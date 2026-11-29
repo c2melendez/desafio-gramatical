@@ -74,22 +74,33 @@ const macroFixture=()=>{
  const rows=Array.from({length:90},(_,n)=>['clasificar','quiz','construir'].flatMap(mode=>Object.entries({principiante:30,intermedio:50,avanzado:70}).map(([level,target])=>({area:'fixture',topic:'fixture',subtopic:'s'+n,mode,level,target,available:target})))).flat();
  const f={block_id:'one',scope:{area:'fixture',topic:'fixture',subtopic:'s0'},phase:'P2',rdg_status:'RDG_READY'};
  const index={block_id:'one',entries:[{id:'x',queue:'EVIDENCIA_VIGENTE',content_sha256:h,live_content_sha256:h,reasons:[],ledger:'l'}],counts:{selected:1,reusable:1,new_pass:0}};
- return {rows,fronts:[f],indexes:[index],cells:new Map([['one',new Map([['x',JSON.stringify(['quiz','principiante'])]])]])};
+ const inventory=rows.map(r=>({area:r.area,tema:r.topic,subtema:r.subtopic,juego:r.mode,nivel:r.level,matches:true,ids:Array.from({length:r.available},(_,n)=>r.subtopic==='s0'&&r.mode==='quiz'&&r.level==='principiante'&&n===0?'x':JSON.stringify([r.subtopic,r.mode,r.level,n]))}));
+ return {rows,inventory,fronts:[f],indexes:[index],cells:new Map([['one',new Map([['x',JSON.stringify(['quiz','principiante'])]])]])};
 };
 test('macro preserves 40500 denominator and unobserved subtopics are unknown',()=>{
- const x=macroFixture(),r=macroProjection(x.rows,x.fronts,x.indexes,x.cells);
+ const x=macroFixture(),r=macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory);
  assert.equal(r.denominator,40500);assert.equal(r.confirmed_minimum,1);assert.equal(r.certified,null);assert.equal(r.remaining,null);assert.equal(r.remaining_upper_bound,40499);
  assert.equal(r.subtopics.length,90);assert.equal(r.subtopics[1].certified,null);assert.equal(r.subtopics[0].cells.find(c=>c.mode==='quiz'&&c.level==='principiante').confirmed_minimum,1);
 });
 test('macro refuses shortened catalog and invalid quotas',()=>{
- const x=macroFixture();assert.throws(()=>macroProjection(x.rows.slice(9),x.fronts,x.indexes,x.cells),/90 subtopics/);
- x.rows[0].target=31;assert.throws(()=>macroProjection(x.rows,x.fronts,x.indexes,x.cells),/invalid macro quota/);
+ const x=macroFixture();assert.throws(()=>macroProjection(x.rows.slice(9),x.fronts,x.indexes,x.cells,x.inventory),/90 subtopics/);
+ x.rows[0].target=31;assert.throws(()=>macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory),/invalid macro quota/);
 });
 test('macro refuses stale evidence and duplicate selected ID',()=>{
- const x=macroFixture();x.indexes[0].entries[0].live_content_sha256=other;assert.throws(()=>macroProjection(x.rows,x.fronts,x.indexes,x.cells),/invalid current macro evidence/);
- x.indexes[0].entries[0].live_content_sha256=h;x.indexes[0].entries.push(x.indexes[0].entries[0]);assert.throws(()=>macroProjection(x.rows,x.fronts,x.indexes,x.cells),/duplicate selected ID/);
+ const x=macroFixture();x.indexes[0].entries[0].live_content_sha256=other;assert.throws(()=>macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory),/invalid current macro evidence/);
+ x.indexes[0].entries[0].live_content_sha256=h;x.indexes[0].entries.push(x.indexes[0].entries[0]);assert.throws(()=>macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory),/duplicate selected ID/);
 });
 test('macro does not count an unmapped missing ID in revalidation',()=>{
  const x=macroFixture();x.indexes[0].entries[0].queue='REVALIDACION';x.indexes[0].counts.reusable=0;x.cells.get('one').clear();
- assert.equal(macroProjection(x.rows,x.fronts,x.indexes,x.cells).confirmed_minimum,0);
+ assert.equal(macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory).confirmed_minimum,0);
+});
+
+test('macro refuses an ID reused outside an observed subtopic',()=>{
+ const x=macroFixture();x.inventory.find(g=>g.subtema==='s1').ids[0]='x';
+ assert.throws(()=>macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory),/ambiguous global ID ownership/);
+});
+test('macro validates complete technical inventory and reports unique counts',()=>{
+ const x=macroFixture(),r=macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory);
+ assert.equal(r.inventory_positions,40500);assert.equal(r.unique_inventory_ids,40500);assert.equal(r.shared_inventory_ids,0);
+ x.inventory.pop();assert.throws(()=>macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory),/missing global ID inventory/);
 });
