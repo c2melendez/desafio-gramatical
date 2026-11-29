@@ -150,9 +150,9 @@
           ]
         },
         {
-          "prompt": "En una feria algunos puestos muestran precios por unidad y otros por peso. Una guía propone convertirlos a la misma unidad antes de elegir. ¿Qué recomendación integra el texto?",
-          "solution": "Comparar precios utilizando una unidad común.",
-          "oracle": "Contrastar las dos formas de precio con la recomendación final; no afirmar que un tipo siempre es más barato.",
+          "prompt": "En un barrio, los talleres trasladaron las cargas ruidosas a la mañana. Los vecinos reorganizaron reuniones para evitar las horas de trabajo. Aunque persisten molestias, ambos grupos acordaron revisar los horarios cada mes. ¿Qué idea integra las tres acciones?",
+          "solution": "Los grupos ajustan y revisan sus horarios para reducir conflictos por ruido.",
+          "oracle": "El cambio de horarios en ambos grupos y la revisión mensual apuntan a gestionar el conflicto; la persistencia de molestias impide afirmar una solución total.",
           "objective_ids": [
             "IP-02"
           ]
