@@ -1,6 +1,8 @@
 import type {MathModel} from "./math-m1";
 import {r23TruthMask} from "./math-operations-r23-candidate";
 import {r21Mask} from "./math-operations-classification-r21-candidate";
+import {R36_IDS} from "./math-operations-r36-candidate";
+import {R37_IDS} from "./math-operations-r37-candidate";
 import {operationClassificationR20TruthCount} from "./math-operations-classification-r20";
 
 // R5: M3 non-rational classification. R6 extends this to M1/M2 at the cumulative runtime boundary.
@@ -17,6 +19,15 @@ function maskFor(item:MathModel){
  return masks[index%masks.length];
 }
 export function expectedOperationClassificationTruthCount(item:MathModel):number{
+ // R38: only the frozen candidate scopes may use the new schedules.
+ if(item.modeOperation==="contrastar-expresiones-independientes-r36-candidate"){
+  if(!R36_IDS.includes(item.id)||item.subtopic!=="Operaciones"||item.level!=="avanzado"||item.mode!=="clasificar"||item.oracle.kind!=="Operaciones-R36-candidate")return -1;
+  return r21Mask(item.id)?.filter(Boolean).length??-1;
+ }
+ if(item.modeOperation==="contrastar-expresiones-independientes-r37-candidate"){
+  if(!R37_IDS.includes(item.id)||item.subtopic!=="Operaciones"||item.mode!=="clasificar"||item.oracle.kind!=="Operaciones"||item.level!==(item.id.includes("-principiante-")?"principiante":"intermedio"))return -1;
+  return r21Mask(item.id)?.filter(Boolean).length??-1;
+ }
  // R23 is a structural schedule, not an oracle of mathematical truth. Reject a misplaced
  // revision marker rather than allowing it to fall through to a legacy truth-count rule.
  if(item.modeOperation==="contrastar-tres-decisiones-distintas-r23"){
