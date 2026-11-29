@@ -151,20 +151,20 @@ export const IDEA_REVIEW:ReviewRoute={
       "objectiveIds": [
         "IP-02"
       ],
-      "title": "Precios comparables",
-      "prompt": "En una feria algunos puestos muestran precios por unidad y otros por peso. Una guía propone convertirlos a la misma unidad antes de elegir. ¿Qué recomendación integra el texto?",
+      "title": "Dos medidas para un mismo problema",
+      "prompt": "En un barrio, los talleres trasladaron las cargas ruidosas a la mañana. Los vecinos reorganizaron reuniones para evitar las horas de trabajo. Aunque persisten molestias, ambos grupos acordaron revisar los horarios cada mes. ¿Qué idea integra las tres acciones?",
       "options": [
-        "Comparar precios utilizando una unidad común.",
-        "Comprar siempre por peso.",
-        "Elegir el número más pequeño.",
-        "Evitar todos los puestos."
+        "Los grupos ajustan y revisan sus horarios para reducir conflictos por ruido.",
+        "Los talleres dejaron de producir ruido.",
+        "Los vecinos aceptaron trabajar en los talleres.",
+        "El acuerdo eliminó todas las molestias."
       ],
-      "answer": "Comparar precios utilizando una unidad común.",
-      "explanation": "Una unidad común permite comparar precios de forma pertinente.",
+      "answer": "Los grupos ajustan y revisan sus horarios para reducir conflictos por ruido.",
+      "explanation": "El cambio de horarios en ambos grupos y la revisión mensual apuntan a gestionar el conflicto; la persistencia de molestias impide afirmar una solución total.",
       "errors": {
-        "Comprar siempre por peso.": "No hay evidencia de que siempre convenga.",
-        "Elegir el número más pequeño.": "Los números pueden corresponder a unidades distintas.",
-        "Evitar todos los puestos.": "La guía propone comparar, no evitar."
+        "Los talleres dejaron de producir ruido.": "El texto indica que trasladaron las cargas ruidosas.",
+        "Los vecinos aceptaron trabajar en los talleres.": "La reorganización se refiere a reuniones, no a empleo.",
+        "El acuerdo eliminó todas las molestias.": "El texto señala que persisten molestias."
       }
     },
     {
@@ -356,20 +356,20 @@ export const CELL_REVIEW:ReviewRoute={
       "objectiveIds": [
         "CE-01"
       ],
-      "title": "Dependencia del hospedero",
-      "prompt": "Se observa una estructura acelular con material genético que solo se replica en un hospedero. ¿Qué impide considerarla célula?",
+      "title": "Origen de nuevas células",
+      "prompt": "En un cultivo estéril se introducen células de levadura. Después de observar varias divisiones aumenta el número de células. ¿Qué postulado de la teoría celular explica directamente esta observación?",
       "options": [
-        "Ausencia de organización celular y dependencia de hospedero.",
-        "Presencia de ADN o ARN.",
-        "Tamaño pequeño.",
-        "Capacidad de cambiar con el tiempo."
+        "Las células nuevas provienen de células preexistentes.",
+        "Las células aparecen espontáneamente del medio sin progenitor.",
+        "Toda célula necesita un hospedero para multiplicarse.",
+        "El número de células depende solamente de su tamaño."
       ],
-      "answer": "Ausencia de organización celular y dependencia de hospedero.",
-      "explanation": "Una entidad acelular no adquiere organización celular por poseer material genético.",
+      "answer": "Las células nuevas provienen de células preexistentes.",
+      "explanation": "La observación de divisiones de células iniciales sustenta el postulado de que las células proceden de otras células.",
       "errors": {
-        "Presencia de ADN o ARN.": "El material genético no basta para definir célula.",
-        "Tamaño pequeño.": "Hay células pequeñas.",
-        "Capacidad de cambiar con el tiempo.": "No es el criterio de organización celular."
+        "Las células aparecen espontáneamente del medio sin progenitor.": "Se observó la división de células introducidas, no aparición espontánea.",
+        "Toda célula necesita un hospedero para multiplicarse.": "La dependencia obligada de un hospedero caracteriza a los virus, no a toda célula.",
+        "El número de células depende solamente de su tamaño.": "La evidencia relevante es la división y no el tamaño."
       }
     },
     {
@@ -377,20 +377,20 @@ export const CELL_REVIEW:ReviewRoute={
       "objectiveIds": [
         "CE-02"
       ],
-      "title": "Organización del ADN",
-      "prompt": "Un microorganismo presenta membrana, citoplasma, ADN y ribosomas, pero no envoltura nuclear. ¿Qué organización celular describe?",
+      "title": "Evidencia que distingue modelos",
+      "prompt": "Dos microorganismos tienen membrana, ADN y ribosomas. Una técnica permite observar que en uno el ADN está dentro de una envoltura membranosa. ¿Qué conclusión está sustentada por ese hallazgo?",
       "options": [
-        "Procariota.",
-        "Eucariota vegetal.",
-        "Eucariota animal.",
-        "Virus acelular."
+        "El microorganismo con envoltura nuclear presenta organización eucariota.",
+        "Ambos son procariotas porque contienen ribosomas.",
+        "El microorganismo con envoltura es necesariamente vegetal.",
+        "La presencia de membrana plasmática basta para distinguirlos."
       ],
-      "answer": "Procariota.",
-      "explanation": "La ausencia de envoltura nuclear en ese modelo indica organización procariota.",
+      "answer": "El microorganismo con envoltura nuclear presenta organización eucariota.",
+      "explanation": "La envoltura que delimita el núcleo es evidencia diagnóstica de organización eucariota; no permite distinguir por sí sola animal, vegetal u otros eucariotas.",
       "errors": {
-        "Eucariota vegetal.": "El modelo típico vegetal tiene núcleo.",
-        "Eucariota animal.": "El modelo típico animal tiene núcleo.",
-        "Virus acelular.": "El modelo presenta organización celular y ribosomas."
+        "Ambos son procariotas porque contienen ribosomas.": "Los ribosomas están presentes en ambos tipos de organización.",
+        "El microorganismo con envoltura es necesariamente vegetal.": "El núcleo no demuestra que el organismo sea vegetal.",
+        "La presencia de membrana plasmática basta para distinguirlos.": "Ambos modelos presentan membrana plasmática."
       }
     },
     {
@@ -419,20 +419,20 @@ export const CELL_REVIEW:ReviewRoute={
       "objectiveIds": [
         "CE-04"
       ],
-      "title": "Rasgos de tejido vegetal",
-      "prompt": "Dos modelos eucariotas poseen núcleo y mitocondrias. Solo uno presenta pared de celulosa y cloroplastos. ¿Cuál representa tejido fotosintético vegetal típico?",
+      "title": "Una célula de raíz",
+      "prompt": "Una célula de raíz de una planta presenta núcleo, pared de celulosa y mitocondrias, pero no cloroplastos visibles. ¿Qué interpretación concuerda con estas observaciones?",
       "options": [
-        "El modelo con pared de celulosa y cloroplastos.",
-        "El modelo sin pared.",
-        "Los dos por tener núcleo.",
-        "Ninguno por tener mitocondrias."
+        "Puede ser una célula vegetal no fotosintética.",
+        "Es necesariamente animal porque tiene mitocondrias.",
+        "Es procariota porque carece de cloroplastos.",
+        "No puede ser vegetal sin cloroplastos visibles."
       ],
-      "answer": "El modelo con pared de celulosa y cloroplastos.",
-      "explanation": "Los rasgos diagnósticos aquí son la pared de celulosa y los cloroplastos.",
+      "answer": "Puede ser una célula vegetal no fotosintética.",
+      "explanation": "No todas las células vegetales poseen cloroplastos. Una célula de raíz puede tener pared de celulosa, núcleo y mitocondrias sin fotosintetizar.",
       "errors": {
-        "El modelo sin pared.": "No presenta los rasgos indicados del tejido fotosintético típico.",
-        "Los dos por tener núcleo.": "El núcleo es compartido.",
-        "Ninguno por tener mitocondrias.": "Las células vegetales también poseen mitocondrias."
+        "Es necesariamente animal porque tiene mitocondrias.": "Las células vegetales también tienen mitocondrias.",
+        "Es procariota porque carece de cloroplastos.": "El núcleo delimitado caracteriza la organización eucariota.",
+        "No puede ser vegetal sin cloroplastos visibles.": "Confunde una célula fotosintética típica con todas las células vegetales."
       }
     }
   ]
