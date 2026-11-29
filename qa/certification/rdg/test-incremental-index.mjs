@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {indexEvidence,loadFront,prioritizePending,loadRepairGroups} from './incremental-index.mjs';
+import {indexEvidence,loadFront,prioritizePending,loadRepairGroups,macroEvidence} from './incremental-index.mjs';
 const h='a'.repeat(64),other='b'.repeat(64),scope={area:'fixture',topic:'fixture',subtopic:'fixture'};
 const fixture=()=>({scope,manifests:[{path:'s',data:{subtopic_scope:scope,items:[{id:'x',content_sha256:h},{id:'y',content_sha256:other}]}}],ledgers:[{path:'l',data:{records:[{id:'x',area:'fixture',tema:'fixture',subtema:'fixture',content_hash:h,semantic_status:'PASS_SEMANTIC',criteria_revision:'7.9',oracle_status:'VERIFIED',rubric:Object.fromEntries([... 'ABCDEFGH'].map(k=>[k,{score:3,reason:'fixture'}])),reason_codes:[],dependency_hashes:{p:h},evidence_fingerprint:{id:'x',hash:h}}]}}],dependencies:{p:h},currentDependencies:{p:h},currentItems:new Map([['x',h],['y',other]])});
 test('existing PASS reused; no new PASS from index',()=>assert.deepEqual(indexEvidence(fixture()).counts,{selected:2,registered_pass:1,reusable:1,revalidation:0,review:1,new_pass:0}));
@@ -68,4 +68,34 @@ test('real repository index and preserved legacy continuity',async()=>{
  assert.equal(queue.new_pass,0);assert.equal(queue.publication_authorized,false);
  assert.ok(queue.entries.every(e=>e.action!=='REVISION_ORDINARIA'||e.repair===null));
  console.log('RDG_STEM05_QUEUE '+JSON.stringify(queue.counts));
+});
+
+function macroFixture(){
+ const rows=[],groups=[];
+ for(let j=0;j<90;j++)for(const mode of ['clasificar','quiz','construir'])for(const [level,target] of Object.entries({principiante:30,intermedio:50,avanzado:70})){
+  const row={area:'a',topic:'t',subtopic:'s'+j,mode,level,target,available:1};
+  rows.push(row);groups.push({...row,count:1,matches:true,ids:[j+'/'+mode+'/'+level]});
+ }
+ const front={block_id:'first',scope:{area:'a',topic:'t',subtopic:'s0'},phase:'P2',rdg_status:'RDG_READY'};
+ const e={id:groups[0].ids[0],queue:'EVIDENCIA_VIGENTE',ledger:'fixture',content_sha256:h,live_content_sha256:h,reasons:[]};
+ return {rows,groups,fronts:[front],indexes:[{block_id:'first',entries:[e]}]};
+}
+test('macro denominator stays fixed and unobserved subtopics stay unknown',()=>{
+ const m=macroEvidence(macroFixture());assert.equal(m.target,40500);assert.equal(m.by_subtopic.length,90);assert.equal(m.confirmed_min,1);assert.equal(m.semantic_exact,null);assert.equal(m.remaining_exact,null);assert.equal(m.by_subtopic[1].phase,'UNKNOWN');
+});
+test('shared IDs cannot contribute to macro minimum',()=>{
+ const x=macroFixture();x.groups[9].ids[0]=x.groups[0].ids[0];const m=macroEvidence(x);assert.equal(m.confirmed_min,0);assert.equal(m.excluded_ambiguous_pass,1);
+});
+test('macro fails closed on missing cell or drifted denominator',()=>{
+ const x=macroFixture();x.groups.pop();assert.throws(()=>macroEvidence(x),/incomplete macro inventory/);
+ const y=macroFixture();y.rows.pop();assert.throws(()=>macroEvidence(y),/macro contract/);
+});
+test('real macro projection reconciles existing evidence without promotion',async()=>{
+ const [{coverageRows},{inventoryItems}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
+ const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v80.json','utf8'));
+ const indexes=await Promise.all(checkpoint.fronts.filter(f=>f.phase==='P2').map(async f=>({block_id:f.block_id,...await loadFront(f)})));
+ const inv=inventoryItems(),m=macroEvidence({rows:coverageRows(),groups:inv.groups,fronts:checkpoint.fronts,indexes});
+ assert.equal(m.target,40500);assert.equal(m.by_subtopic.length,90);assert.equal(m.semantic_exact,null);
+ assert.ok(m.confirmed_min<=indexes.reduce((n,i)=>n+i.counts.reusable,0));
+ console.log('RDG_MACRO '+JSON.stringify({target:m.target,inventory_positions:m.inventory_positions,unique_inventory_ids:m.unique_inventory_ids,shared_ids:m.shared_ids,confirmed_min:m.confirmed_min,semantic_exact:m.semantic_exact,subtopics_with_exact_evidence:m.subtopics_with_exact_evidence}));
 });
