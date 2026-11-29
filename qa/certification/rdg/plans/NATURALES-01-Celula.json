@@ -164,17 +164,17 @@
       ],
       "transfer_tasks": [
         {
-          "prompt": "Se observa una estructura acelular con material genético que solo se replica en un hospedero. ¿Qué impide considerarla célula?",
-          "solution": "Ausencia de organización celular y dependencia de hospedero.",
-          "oracle": "Teoría celular y criterio de organización; contrastar rasgos no diagnósticos.",
+          "prompt": "En un cultivo estéril se introducen células de levadura. Después de observar varias divisiones aumenta el número de células. ¿Qué postulado de la teoría celular explica directamente esta observación?",
+          "solution": "Las células nuevas provienen de células preexistentes.",
+          "oracle": "La observación de divisiones de células iniciales sustenta el postulado de que las células proceden de otras células.",
           "objective_ids": [
             "CE-01"
           ]
         },
         {
-          "prompt": "Un microorganismo presenta membrana, citoplasma, ADN y ribosomas, pero no envoltura nuclear. ¿Qué organización celular describe?",
-          "solution": "Procariota.",
-          "oracle": "Clasificación basada en envoltura nuclear, no ausencia de ADN ni tamaño.",
+          "prompt": "Dos microorganismos tienen membrana, ADN y ribosomas. Una técnica permite observar que en uno el ADN está dentro de una envoltura membranosa. ¿Qué conclusión está sustentada por ese hallazgo?",
+          "solution": "El microorganismo con envoltura nuclear presenta organización eucariota.",
+          "oracle": "La envoltura que delimita el núcleo es evidencia diagnóstica de organización eucariota; no permite distinguir por sí sola animal, vegetal u otros eucariotas.",
           "objective_ids": [
             "CE-02"
           ]
@@ -188,9 +188,9 @@
           ]
         },
         {
-          "prompt": "Dos modelos eucariotas poseen núcleo y mitocondrias. Solo uno presenta pared de celulosa y cloroplastos. ¿Cuál representa tejido fotosintético vegetal típico?",
-          "solution": "El modelo con pared de celulosa y cloroplastos.",
-          "oracle": "Comparación de rasgos diagnósticos; núcleo y mitocondrias no distinguen.",
+          "prompt": "Una célula de raíz de una planta presenta núcleo, pared de celulosa y mitocondrias, pero no cloroplastos visibles. ¿Qué interpretación concuerda con estas observaciones?",
+          "solution": "Puede ser una célula vegetal no fotosintética.",
+          "oracle": "No todas las células vegetales poseen cloroplastos. Una célula de raíz puede tener pared de celulosa, núcleo y mitocondrias sin fotosintetizar.",
           "objective_ids": [
             "CE-04"
           ]
