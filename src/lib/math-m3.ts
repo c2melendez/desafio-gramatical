@@ -1,3 +1,5 @@
+import {repairOperationR36Candidate} from "./math-operations-r36-candidate";
+import {repairOperationR37Candidate} from "./math-operations-r37-candidate";
 import {repairOperationR22Candidate} from "./math-operations-r22-candidate";
 import {repairOperationR23Candidate} from "./math-operations-r23-candidate";
 import {repairOperationRootR28Candidate} from "./math-operations-root-r28-candidate";
@@ -125,4 +127,10 @@ export function mathM3R26Pool(topic:string,subtopic:string,level:Level,mode:Mode
 /** R30: combine the disjoint R21, R26 and R28 successors. */
 export function mathM3Pool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{
  return mathM3R21CandidatePool(topic,subtopic,level,mode).map(repairOperationR22Candidate).map(repairOperationR23Candidate).map(repairOperationZeroR28Candidate).map(repairOperationRootR28Candidate);
+}
+
+/** R38 preflight only. Preserve the R30 bank and all historical evidence until
+ * the new oracles, manifest hashes, distribution and C09 are reconciled. */
+export function mathM3R38CandidatePool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{
+ return mathM3Pool(topic,subtopic,level,mode).map(repairOperationR36Candidate).map(repairOperationR37Candidate);
 }
