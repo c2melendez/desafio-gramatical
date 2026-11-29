@@ -35,3 +35,23 @@ for(const route of [IDEA_REVIEW,CELL_REVIEW]){
   }
  });
 }
+
+
+it("R42: transfer keys require a new inference rather than repeating the guided examples",()=>{
+ const checks=[
+  [IDEA_REVIEW,"IP-T2","Los grupos ajustan y revisan sus horarios para reducir conflictos por ruido.","persisten molestias"],
+  [CELL_REVIEW,"CE-T1","Las células nuevas provienen de células preexistentes.","varias divisiones"],
+  [CELL_REVIEW,"CE-T2","El microorganismo con envoltura nuclear presenta organización eucariota.","envoltura membranosa"],
+  [CELL_REVIEW,"CE-T4","Puede ser una célula vegetal no fotosintética.","no cloroplastos visibles"]
+ ] as const;
+ for(const [route,id,expected,evidence] of checks){
+  const task=route.transfer.find(x=>x.id===id)!;
+  expect(task).toBeTruthy();expect(task.prompt).toContain(evidence);
+  expect(task.answer).toBe(expected);
+  expect(route.lessons.some(x=>x.prompt===task.prompt||x.answer===task.answer)).toBe(false);
+  expect(task.options.filter(x=>x===expected)).toHaveLength(1);
+  expect(Object.keys(task.errors).sort()).toEqual(task.options.filter(x=>x!==expected).sort());
+  expect(task.bridge).toBeUndefined();expect(task.hint).toBeUndefined();
+ }
+ console.log("RDG_R42_TRANSFER "+JSON.stringify({routes:2,repaired:4,transferObjectives:7,semanticPass:0}));
+});
