@@ -124,7 +124,7 @@ export function loadRepairGroups(front,read=path=>readFileSync(path)){
 
  // The catalog fixes the macro denominator; only the existing RDG index supplies
  // current semantic evidence. Missing observations are UNKNOWN, never zero PASS.
-export function macroProjection(rows,fronts,indexes,liveCells){
+export function macroProjection(rows,fronts,indexes,liveCells,globalInventory){
  const modes=['clasificar','quiz','construir'], quotas={principiante:30,intermedio:50,avanzado:70};
  const key=r=>JSON.stringify([r.mode,r.level]), groups=new Map(),ids=new Set();
  for(const r of rows){
@@ -136,6 +136,22 @@ export function macroProjection(rows,fronts,indexes,liveCells){
   g.cells.set(cell,{mode:r.mode,level:r.level,target:r.target,technical_records:r.available,selected:0,confirmed_minimum:0,status:'UNKNOWN'});
  }
  need(groups.size===90&&rows.length===810&&[...groups.values()].every(g=>g.cells.size===9),'macro catalog must contain 90 subtopics and 810 cells');
+ // Check the full technical inventory before accepting any local ID as unique.
+ const globalOwners=new Map();
+ need(Array.isArray(globalInventory)&&globalInventory.length===rows.length,'missing global ID inventory');
+ const inventoryCells=new Set();
+ for(const g of globalInventory){
+  const scope=groups.get(scopeKey({area:g.area,topic:g.tema,subtopic:g.subtema}));
+  const cell=scope?.cells.get(key({mode:g.juego,level:g.nivel}));
+  const ck=JSON.stringify([g.area,g.tema,g.subtema,g.juego,g.nivel]);
+  need(cell&&!inventoryCells.has(ck)&&g.matches===true&&g.ids.length===cell.technical_records&&new Set(g.ids).size===g.ids.length,'invalid global inventory cell');
+  inventoryCells.add(ck);
+  for(const id of g.ids){
+   need(typeof id==='string'&&id.trim(),'invalid global inventory ID');
+   if(!globalOwners.has(id))globalOwners.set(id,[]);
+   globalOwners.get(id).push(ck);
+  }
+ }
  const byBlock=new Map();
  for(const f of fronts){
   const g=groups.get(scopeKey(f.scope));
@@ -155,6 +171,9 @@ export function macroProjection(rows,fronts,indexes,liveCells){
    cell.selected++;need(cell.selected<=cell.target,'selected IDs exceed cell quota');
    if(e.queue==='EVIDENCIA_VIGENTE'){
     need(hex(e.content_sha256)&&e.content_sha256===e.live_content_sha256&&Array.isArray(e.reasons)&&e.reasons.length===0&&e.ledger,'invalid current macro evidence');
+    const expectedOwner=JSON.stringify([g.scope.area,g.scope.topic,g.scope.subtopic,cell.mode,cell.level]);
+    const owners=globalOwners.get(e.id);
+    need(owners?.length===1&&owners[0]===expectedOwner,'current evidence has ambiguous global ID ownership');
     cell.confirmed_minimum++;counted++;
    }
   }
@@ -167,6 +186,7 @@ export function macroProjection(rows,fronts,indexes,liveCells){
  });
  const minimum=subtopics.reduce((n,s)=>n+s.confirmed_minimum,0),known=subtopics.every(s=>s.status==='OBSERVED');
  return {schema:1,authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',denominator:40500,subtopic_target:90,subtopics_observed:subtopics.filter(s=>s.status==='OBSERVED').length,
+  inventory_positions:[...globalOwners.values()].reduce((n,v)=>n+v.length,0),unique_inventory_ids:globalOwners.size,shared_inventory_ids:[...globalOwners.values()].filter(v=>v.length>1).length,
   status:known?'OBSERVED':'UNKNOWN',certified:known?minimum:null,confirmed_minimum:minimum,percentage:known?minimum/40500*100:null,minimum_percentage:minimum/40500*100,
   remaining:known?40500-minimum:null,remaining_upper_bound:40500-minimum,subtopics,
   limitations:'Technical record counts are not certified IDs. Unobserved cells are not zero. C09, teacher, empirical and publication closure are not established by this projection.'};
@@ -175,13 +195,14 @@ export function macroProjection(rows,fronts,indexes,liveCells){
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  try{
   const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v80.json','utf8'));
-  const {coverageRows}=await import('../../../src/lib/coverage.ts');
+  const [{coverageRows},{inventoryItems}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
   const liveCells=new Map();
   const result=await Promise.all(checkpoint.fronts.filter(f=>f.phase==='P2').map(async f=>{
    const locations=new Map();liveCells.set(f.block_id,locations);
    const index=await loadFront(f,undefined,scope=>liveInventory(scope,locations));
    return {block_id:f.block_id,...index,work_queue:prioritizePending(index,loadRepairGroups(f))};
   }));
-  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,macro:macroProjection(coverageRows(),checkpoint.fronts,result,liveCells)},null,2));
+  const inventory=inventoryItems();
+  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,macro:{...macroProjection(coverageRows(),checkpoint.fronts,result,liveCells,inventory.groups),checkout:inventory.sha}},null,2));
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
