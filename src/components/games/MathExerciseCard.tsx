@@ -16,6 +16,7 @@ import {MathVisualStimulus} from "./MathVisualStimulus";
 export function MathExerciseCard({item,onResult,onNext,isLast}:{
  item:MathModel;onResult:(correct:boolean,given:string)=>void;onNext:()=>void;isLast:boolean;
 }){
+ const independentClaims=item.mode==="clasificar"&&["contrastar-expresiones-independientes-r36-candidate","contrastar-expresiones-independientes-r37-candidate"].includes(item.modeOperation??"");
  const [choices,setChoices]=useState<number[]>([]);
  // New order for each mounted round; separate permutations for each construction step.
  const [orders]=useState(()=>item.subtopic==="Operaciones"?(item.mode==="construir"?item.steps.map(s=>operationChoiceOrder(s.choices.length)):item.mode==="quiz"?[operationChoiceOrder(item.options.length)]:[]):[]);
@@ -74,15 +75,19 @@ export function MathExerciseCard({item,onResult,onNext,isLast}:{
     return [i===0&&item.oracle.kind==="Operaciones"?`Paso elegido: ${chosen}. ${operationStepReason(item,chosen)??item.explanation} El valor correcto de este paso es ${s.choices[s.answerIndex]}.`:i===0?`Raíz elegida: ${chosen}. La raíz principal debe ser no negativa y su cuadrado debe coincidir con el radicando; el valor correcto es ${s.choices[s.answerIndex]}.`:item.oracle.kind==="Operaciones"?`Resultado elegido: ${chosen}. ${item.optionExplanations?.[chosen]??item.explanation} El valor de la expresión solicitada es ${item.expected}, no ${chosen}. Verifica el paso anterior antes de multiplicar o cancelar.`:`Resultado elegido: ${chosen}. ${item.optionExplanations?.[chosen]??"Comprueba la precedencia y las unidades fraccionarias."}`];
    }).join(" "):""
   :"";
+ // Independent claims have no common worked reference: explain the actual
+ // three decisions, including correct ones, rather than an unrelated formula.
+ const independentFeedback=complete&&independentClaims?item.assertions.map((a,i)=>
+  `Afirmación «${a.text}»: es ${a.truth?"verdadera":"falsa"}. Tu elección: ${choices[i]===0?"Verdadero":"Falso"}. ${operationClaimReason(a.text,a.truth)}`).join(" "):"";
  const selection=item.mode==="construir"?item.steps[choices.length]?.choices:
   item.mode==="quiz"?item.options:null;
  const presented=selection?(orders[item.mode==="construir"?choices.length:0]??selection.map((_,i)=>i)).map(index=>({index,value:selection[index]})):[];
  return <section className="card-ink bg-card p-5 space-y-4" aria-label="Ejercicio matemático">
   <p className="text-xs font-bold uppercase tracking-wide text-primary">{item.subtopic} · {item.mode==="quiz"?"Selección":item.mode==="clasificar"?"Clasificación":"Construcción"}</p>
-  <h2 className="text-xl font-black leading-relaxed">{item.prompt}</h2>
+  <h2 className="text-xl font-black leading-relaxed">{independentClaims?"Clasifica las tres afirmaciones independientes.":item.prompt}</h2>
   {item.visual&&<MathVisualStimulus visual={item.visual}/> }
   {item.mode==="clasificar"&&!complete&&<div className="space-y-4">
-   <p className="text-sm text-muted-foreground">Evalúa cada afirmación con los datos del ejercicio. Las tres decisiones forman una sola ronda.</p>
+   <p className="text-sm text-muted-foreground">{independentClaims?"Evalúa cada expresión por separado. Las tres decisiones forman una sola ronda.":"Evalúa cada afirmación con los datos del ejercicio. Las tres decisiones forman una sola ronda."}</p>
    <div className="card-ink bg-background p-4"><p className="text-sm font-bold">Afirmación {choices.length+1} de 3</p>
     <p className="mt-2">{item.assertions[choices.length].text}</p></div>
    <div className="grid grid-cols-2 gap-2">
@@ -104,7 +109,7 @@ export function MathExerciseCard({item,onResult,onNext,isLast}:{
   </div>}
   {complete&&<div className="space-y-3">
    <LearningFeedback correct={correct} subtopic={item.subtopic} selected={given} expected={expected}
-    explanation={(subdecisionFeedback?subdecisionFeedback+" ":"")+(!correct&&item.mode==="quiz"&&item.optionExplanations?.[given]?item.optionExplanations[given]+" ":"")+item.explanation+" Procedimiento comprobable: "+item.formula+"."}/>
+    explanation={independentClaims?independentFeedback:(subdecisionFeedback?subdecisionFeedback+" ":"")+(!correct&&item.mode==="quiz"&&item.optionExplanations?.[given]?item.optionExplanations[given]+" ":"")+item.explanation+" Procedimiento comprobable: "+item.formula+"."}/>
    <button type="button" className="tile w-full bg-primary text-primary-foreground" onClick={onNext}>
     {isLast?"Ver resultados":"Continuar"}
    </button>
