@@ -120,10 +120,84 @@ export function loadRepairGroups(front,read=path=>readFileSync(path)){
  ];
 }
 
+
+/** Projection of the existing evidence index, never a second PASS ledger.
+ * Unknown fronts remain unknown. A shared ID or excess in one cell cannot
+ * fill a missing slot in another cell. Only live, reconciled evidence counts.
+ */
+export function macroEvidence({rows,groups,fronts,indexes}){
+ const targetByLevel={principiante:30,intermedio:50,avanzado:70};
+ const cellKey=r=>JSON.stringify([r.area,r.topic??r.tema,r.subtopic??r.subtema,r.mode??r.juego,r.level??r.nivel]);
+ const scopeOf=r=>({area:r.area,topic:r.topic??r.tema,subtopic:r.subtopic??r.subtema});
+ const cells=new Map(), owners=new Map(), scopes=new Map(), seenFronts=new Map(), seenIndexes=new Map();
+ for(const r of rows){
+  const key=cellKey(r),sk=scopeKey(r);
+  need(!cells.has(key)&&['clasificar','quiz','construir'].includes(r.mode)&&r.target===targetByLevel[r.level],'invalid macro cell');
+  cells.set(key,{...r,ids:null,confirmed:0});
+  if(!scopes.has(sk))scopes.set(sk,{scope:scopeOf(r),cells:[]});
+  scopes.get(sk).cells.push(key);
+ }
+ need(scopes.size===90&&cells.size===810&&[...scopes.values()].every(s=>s.cells.length===9),'macro contract must be 90 x 9 cells');
+ need([...cells.values()].reduce((n,r)=>n+r.target,0)===40500,'macro target mismatch');
+ for(const g of groups){
+  const k=cellKey(g),cell=cells.get(k);
+  need(cell&&cell.ids===null&&g.matches===true&&g.count===cell.available&&g.ids.length===g.count,'invalid inventory cell');
+  const ids=new Set(g.ids);need(ids.size===g.count,'duplicate cell ID');
+  cell.ids=ids;
+  for(const id of ids){
+   need(typeof id==='string'&&id.trim(),'invalid macro ID');
+   if(!owners.has(id))owners.set(id,[]);
+   owners.get(id).push(k);
+  }
+ }
+ need([...cells.values()].every(c=>c.ids!==null),'incomplete macro inventory');
+ for(const f of fronts){
+  const sk=scopeKey(f.scope);
+  need(scopes.has(sk)&&!seenFronts.has(sk),'unknown or duplicate front scope');
+  seenFronts.set(sk,f);
+ }
+ for(const i of indexes){
+  need(!seenIndexes.has(i.block_id),'duplicate indexed block');
+  seenIndexes.set(i.block_id,i);
+ }
+ const result=[];let excluded=0;
+ for(const [sk,s] of scopes){
+  const f=seenFronts.get(sk),i=f&&seenIndexes.get(f.block_id);
+  const selected=new Set(),selectedPerCell=new Map(),acceptedPerCell=new Map();
+  let ambiguousSelection=false;
+  if(i){
+   need(f.phase==='P2'&&f.rdg_status==='RDG_READY','unexpected macro evidence front');
+   for(const e of i.entries){
+    need(!selected.has(e.id),'duplicate indexed ID');selected.add(e.id);
+    const places=owners.get(e.id)??[];
+    const uniqueHere=places.length===1&&s.cells.includes(places[0]);
+    if(!uniqueHere){ambiguousSelection=true;if(e.queue==='EVIDENCIA_VIGENTE')excluded++;continue;}
+    const key=places[0];
+    selectedPerCell.set(key,(selectedPerCell.get(key)??0)+1);
+    if(e.queue==='EVIDENCIA_VIGENTE'&&e.ledger&&hex(e.content_sha256)&&e.content_sha256===e.live_content_sha256&&Array.isArray(e.reasons)&&e.reasons.length===0)
+     acceptedPerCell.set(key,(acceptedPerCell.get(key)??0)+1);
+   }
+  }
+  const strata=s.cells.map(k=>{
+   const c=cells.get(k),confirmed=Math.min(c.target,acceptedPerCell.get(k)??0);
+   return {mode:c.mode,level:c.level,target:c.target,inventory:c.ids.size,unique_inventory:[...c.ids].filter(id=>owners.get(id).length===1).length,selected:selectedPerCell.get(k)??0,confirmed};
+  });
+  const confirmed=strata.reduce((n,c)=>n+c.confirmed,0);
+  const exact=Boolean(i&&!ambiguousSelection&&strata.every(c=>c.selected===c.target));
+  result.push({...s.scope,phase:f?.phase??'UNKNOWN',rdg:f?.rdg_status??'UNKNOWN',c09:'UNKNOWN',closure:'UNKNOWN',target:450,confirmed_min:confirmed,semantic_exact:exact?confirmed:null,strata});
+ }
+ const confirmed=result.reduce((n,s)=>n+s.confirmed_min,0);
+ const exact=result.every(s=>s.semantic_exact!==null);
+ return {authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',target:40500,subtopics:90,cells:810,inventory_positions:[...cells.values()].reduce((n,c)=>n+c.ids.size,0),unique_inventory_ids:owners.size,shared_ids:[...owners.values()].filter(v=>v.length>1).length,excluded_ambiguous_pass:excluded,confirmed_min:confirmed,semantic_exact:exact?confirmed:null,remaining_exact:exact?40500-confirmed:null,unconfirmed_slots:40500-confirmed,subtopics_with_exact_evidence:result.filter(s=>s.semantic_exact!==null).length,by_subtopic:result};
+}
+
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  try{
   const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v80.json','utf8'));
   const result=await Promise.all(checkpoint.fronts.filter(f=>f.phase==='P2').map(async f=>{const index=await loadFront(f);return {block_id:f.block_id,...index,work_queue:prioritizePending(index,loadRepairGroups(f))};}));
-  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result},null,2));
+  const [{coverageRows},{inventoryItems}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
+  const inventory=inventoryItems();
+  const macro=macroEvidence({rows:coverageRows(),groups:inventory.groups,fronts:checkpoint.fronts,indexes:result});
+  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,macro:{...macro,checkout:inventory.sha}},null,2));
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
