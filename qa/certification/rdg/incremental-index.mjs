@@ -9,12 +9,13 @@ const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 const scopeKey=s=>JSON.stringify([s.area,s.topic,s.subtopic]);
 // Reuse the live inventory producer and the selector's exact item serialization.
-export async function liveInventory(scope){
+export async function liveInventory(scope,locations=null){
  const [{coverageRows},{pool}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
  const current=new Map();
  for(const row of coverageRows().filter(row=>sameScope(row,scope)))for(const item of pool(row)){
   need(typeof item.id==='string'&&item.id.length>0&&!current.has(item.id),'invalid or duplicate live ID: '+item.id);
   current.set(item.id,hash(JSON.stringify(item)));
+  if(locations)locations.set(item.id,JSON.stringify([row.mode,row.level]));
  }
  need(current.size>0,'live inventory unavailable for scope');
  return current;
@@ -120,10 +121,67 @@ export function loadRepairGroups(front,read=path=>readFileSync(path)){
  ];
 }
 
+
+ // The catalog fixes the macro denominator; only the existing RDG index supplies
+ // current semantic evidence. Missing observations are UNKNOWN, never zero PASS.
+export function macroProjection(rows,fronts,indexes,liveCells){
+ const modes=['clasificar','quiz','construir'], quotas={principiante:30,intermedio:50,avanzado:70};
+ const key=r=>JSON.stringify([r.mode,r.level]), groups=new Map(),ids=new Set();
+ for(const r of rows){
+  const k=scopeKey(r),cell=key(r);
+  need(modes.includes(r.mode)&&Object.hasOwn(quotas,r.level)&&r.target===quotas[r.level],'invalid macro quota');
+  need(Number.isInteger(r.available)&&r.available>=0,'invalid technical count');
+  if(!groups.has(k))groups.set(k,{scope:{area:r.area,topic:r.topic,subtopic:r.subtopic},cells:new Map(),front:null,index:null});
+  const g=groups.get(k);need(!g.cells.has(cell),'duplicate macro cell');
+  g.cells.set(cell,{mode:r.mode,level:r.level,target:r.target,technical_records:r.available,selected:0,confirmed_minimum:0,status:'UNKNOWN'});
+ }
+ need(groups.size===90&&rows.length===810&&[...groups.values()].every(g=>g.cells.size===9),'macro catalog must contain 90 subtopics and 810 cells');
+ const byBlock=new Map();
+ for(const f of fronts){
+  const g=groups.get(scopeKey(f.scope));
+  need(g&&!g.front&&!byBlock.has(f.block_id),'unknown or duplicate macro front');
+  g.front=f;byBlock.set(f.block_id,g);
+ }
+ for(const i of indexes){
+  const g=byBlock.get(i.block_id);
+  need(g&&!g.index&&g.front.phase==='P2'&&g.front.rdg_status==='RDG_READY','invalid macro index front');
+  g.index=i;
+  const locations=liveCells.get(i.block_id);need(locations instanceof Map,'missing live cell mapping');
+  let counted=0;
+  for(const e of i.entries){
+   need(!ids.has(e.id),'duplicate selected ID across macro fronts');ids.add(e.id);
+   const cell=g.cells.get(locations.get(e.id));
+   if(!cell){need(e.queue==='REVALIDACION','unmapped current evidence');continue;}
+   cell.selected++;need(cell.selected<=cell.target,'selected IDs exceed cell quota');
+   if(e.queue==='EVIDENCIA_VIGENTE'){
+    need(hex(e.content_sha256)&&e.content_sha256===e.live_content_sha256&&Array.isArray(e.reasons)&&e.reasons.length===0&&e.ledger,'invalid current macro evidence');
+    cell.confirmed_minimum++;counted++;
+   }
+  }
+  need(i.counts.selected===i.entries.length&&i.counts.reusable===counted&&i.counts.new_pass===0,'macro index counts disagree');
+  for(const c of g.cells.values())if(c.selected===c.target)c.status='OBSERVED';
+ }
+ const subtopics=[...groups.values()].map(g=>{
+  const cells=[...g.cells.values()],minimum=cells.reduce((n,c)=>n+c.confirmed_minimum,0),known=cells.every(c=>c.status==='OBSERVED');
+  return {...g.scope,block_id:g.front?.block_id??null,phase:g.front?.phase??'UNKNOWN',rdg_status:g.front?.rdg_status??'UNKNOWN',c09:'UNKNOWN',target:450,status:known?'OBSERVED':'UNKNOWN',confirmed_minimum:minimum,certified:known?minimum:null,cells};
+ });
+ const minimum=subtopics.reduce((n,s)=>n+s.confirmed_minimum,0),known=subtopics.every(s=>s.status==='OBSERVED');
+ return {schema:1,authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',denominator:40500,subtopic_target:90,subtopics_observed:subtopics.filter(s=>s.status==='OBSERVED').length,
+  status:known?'OBSERVED':'UNKNOWN',certified:known?minimum:null,confirmed_minimum:minimum,percentage:known?minimum/40500*100:null,minimum_percentage:minimum/40500*100,
+  remaining:known?40500-minimum:null,remaining_upper_bound:40500-minimum,subtopics,
+  limitations:'Technical record counts are not certified IDs. Unobserved cells are not zero. C09, teacher, empirical and publication closure are not established by this projection.'};
+}
+
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  try{
   const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v80.json','utf8'));
-  const result=await Promise.all(checkpoint.fronts.filter(f=>f.phase==='P2').map(async f=>{const index=await loadFront(f);return {block_id:f.block_id,...index,work_queue:prioritizePending(index,loadRepairGroups(f))};}));
-  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result},null,2));
+  const {coverageRows}=await import('../../../src/lib/coverage.ts');
+  const liveCells=new Map();
+  const result=await Promise.all(checkpoint.fronts.filter(f=>f.phase==='P2').map(async f=>{
+   const locations=new Map();liveCells.set(f.block_id,locations);
+   const index=await loadFront(f,undefined,scope=>liveInventory(scope,locations));
+   return {block_id:f.block_id,...index,work_queue:prioritizePending(index,loadRepairGroups(f))};
+  }));
+  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,macro:macroProjection(coverageRows(),checkpoint.fronts,result,liveCells)},null,2));
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
