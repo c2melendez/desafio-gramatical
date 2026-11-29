@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {indexEvidence,loadFront,prioritizePending,loadRepairGroups} from './incremental-index.mjs';
+import {indexEvidence,loadFront,prioritizePending,loadRepairGroups,macroProjection} from './incremental-index.mjs';
 const h='a'.repeat(64),other='b'.repeat(64),scope={area:'fixture',topic:'fixture',subtopic:'fixture'};
 const fixture=()=>({scope,manifests:[{path:'s',data:{subtopic_scope:scope,items:[{id:'x',content_sha256:h},{id:'y',content_sha256:other}]}}],ledgers:[{path:'l',data:{records:[{id:'x',area:'fixture',tema:'fixture',subtema:'fixture',content_hash:h,semantic_status:'PASS_SEMANTIC',criteria_revision:'7.9',oracle_status:'VERIFIED',rubric:Object.fromEntries([... 'ABCDEFGH'].map(k=>[k,{score:3,reason:'fixture'}])),reason_codes:[],dependency_hashes:{p:h},evidence_fingerprint:{id:'x',hash:h}}]}}],dependencies:{p:h},currentDependencies:{p:h},currentItems:new Map([['x',h],['y',other]])});
 test('existing PASS reused; no new PASS from index',()=>assert.deepEqual(indexEvidence(fixture()).counts,{selected:2,registered_pass:1,reusable:1,revalidation:0,review:1,new_pass:0}));
@@ -68,4 +68,28 @@ test('real repository index and preserved legacy continuity',async()=>{
  assert.equal(queue.new_pass,0);assert.equal(queue.publication_authorized,false);
  assert.ok(queue.entries.every(e=>e.action!=='REVISION_ORDINARIA'||e.repair===null));
  console.log('RDG_STEM05_QUEUE '+JSON.stringify(queue.counts));
+});
+
+const macroFixture=()=>{
+ const rows=Array.from({length:90},(_,n)=>['clasificar','quiz','construir'].flatMap(mode=>Object.entries({principiante:30,intermedio:50,avanzado:70}).map(([level,target])=>({area:'fixture',topic:'fixture',subtopic:'s'+n,mode,level,target,available:target})))).flat();
+ const f={block_id:'one',scope:{area:'fixture',topic:'fixture',subtopic:'s0'},phase:'P2',rdg_status:'RDG_READY'};
+ const index={block_id:'one',entries:[{id:'x',queue:'EVIDENCIA_VIGENTE',content_sha256:h,live_content_sha256:h,reasons:[],ledger:'l'}],counts:{selected:1,reusable:1,new_pass:0}};
+ return {rows,fronts:[f],indexes:[index],cells:new Map([['one',new Map([['x',JSON.stringify(['quiz','principiante'])]])]])};
+};
+test('macro preserves 40500 denominator and unobserved subtopics are unknown',()=>{
+ const x=macroFixture(),r=macroProjection(x.rows,x.fronts,x.indexes,x.cells);
+ assert.equal(r.denominator,40500);assert.equal(r.confirmed_minimum,1);assert.equal(r.certified,null);assert.equal(r.remaining,null);assert.equal(r.remaining_upper_bound,40499);
+ assert.equal(r.subtopics.length,90);assert.equal(r.subtopics[1].certified,null);assert.equal(r.subtopics[0].cells.find(c=>c.mode==='quiz'&&c.level==='principiante').confirmed_minimum,1);
+});
+test('macro refuses shortened catalog and invalid quotas',()=>{
+ const x=macroFixture();assert.throws(()=>macroProjection(x.rows.slice(9),x.fronts,x.indexes,x.cells),/90 subtopics/);
+ x.rows[0].target=31;assert.throws(()=>macroProjection(x.rows,x.fronts,x.indexes,x.cells),/invalid macro quota/);
+});
+test('macro refuses stale evidence and duplicate selected ID',()=>{
+ const x=macroFixture();x.indexes[0].entries[0].live_content_sha256=other;assert.throws(()=>macroProjection(x.rows,x.fronts,x.indexes,x.cells),/invalid current macro evidence/);
+ x.indexes[0].entries[0].live_content_sha256=h;x.indexes[0].entries.push(x.indexes[0].entries[0]);assert.throws(()=>macroProjection(x.rows,x.fronts,x.indexes,x.cells),/duplicate selected ID/);
+});
+test('macro does not count an unmapped missing ID in revalidation',()=>{
+ const x=macroFixture();x.indexes[0].entries[0].queue='REVALIDACION';x.indexes[0].counts.reusable=0;x.cells.get('one').clear();
+ assert.equal(macroProjection(x.rows,x.fronts,x.indexes,x.cells).confirmed_minimum,0);
 });
