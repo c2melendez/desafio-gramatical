@@ -40,7 +40,15 @@ it("R38 joint preflight: exact scope, 9900 records, 138 visible decisions and al
    expect(y.assertions).toHaveLength(3);expect(y.assertions.filter(q=>q.truth)).toHaveLength(x.assertions.filter(q=>q.truth).length);
    for(const q of y.assertions){
     const result=resolveR38Assertion(q.text);
-    expect(result.truth).toBe(q.truth);expect(result.truth).not.toBe(!q.truth);
+    expect(result.truth).toBe(q.truth);
+    // Mutate the displayed claim, not merely its stored boolean: both directions
+    // are tested for every actual candidate, independently of the generator.
+    const value=result.calculated;
+    const exact=value.d===1?String(value.n):value.n+"/"+value.d;
+    const wrong=String(Math.floor(value.n/value.d)+1);
+    expect(resolveR38Assertion("La expresión "+result.expression+" vale "+exact+".").truth).toBe(true);
+    expect(resolveR38Assertion("La expresión "+result.expression+" vale "+wrong+".").truth).toBe(false);
+    expect(resolveR38Assertion("La expresión "+result.expression+" vale "+(q.truth?wrong:exact)+".").truth).toBe(!q.truth);
     expect(expressions.has(result.expression)).toBe(false);expressions.add(result.expression);
     expect(y.assertionExplanations?.[q.text]).toBeTruthy();claims++;
    }
@@ -50,6 +58,7 @@ it("R38 joint preflight: exact scope, 9900 records, 138 visible decisions and al
     expect(equalR38(exact,parseR38Value(y.expected))).toBe(true);
     expect(equalR38(exact,y.oracle.answer)).toBe(true);
     expect(new Set(y.options.map(v=>JSON.stringify(parseR38Value(v)))).size).toBe(4);
+    expect(y.options.map((v,i)=>equalR38(exact,parseR38Value(v))?i:-1).filter(i=>i>=0)).toEqual([y.answerIndex]);
     expect(y.explanation).toContain(y.expected);
    }else{
     if(y.level==="principiante")basic++;else intermediate++;
