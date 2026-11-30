@@ -18,9 +18,10 @@ it("offers voluntary review before games, supports errors and contextual return"
  fireEvent.click(link);await screen.findByRole("heading",{name:"Modo Repaso: Operaciones"});
  fireEvent.click(screen.getByRole("button",{name:"+6"}));expect(screen.getByText("Posición actual: 2")).toBeInTheDocument();
  fireEvent.click(screen.getByRole("button",{name:"−3"}));expect(screen.getByText("Posición actual: -1")).toBeInTheDocument();
+ const firstAnswer=within(screen.getByRole("group",{name:"Respuestas"})).getAllByRole("button")[0];
  fireEvent.click(screen.getByRole("button",{name:"5",exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));
- expect(screen.getByRole("status")).toHaveTextContent("La segunda acción es restar");
- fireEvent.click(screen.getByRole("button",{name:"Intentar de nuevo"}));fireEvent.click(screen.getByRole("button",{name:"−1",exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));expect(screen.getByRole("status")).toHaveTextContent("¡Bien razonado!");
+ const feedback=screen.getByTestId("operations-feedback");expect(feedback).toHaveTextContent("La segunda acción es restar");expect(feedback).toHaveAttribute("aria-atomic","true");expect(feedback).toHaveFocus();
+ fireEvent.click(screen.getByRole("button",{name:"Intentar de nuevo"}));await waitFor(()=>expect(firstAnswer).toHaveFocus());fireEvent.click(screen.getByRole("button",{name:"−1",exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));expect(screen.getByRole("status")).toHaveTextContent("¡Bien razonado!");
  fireEvent.click(screen.getByRole("link",{name:/Volver a los juegos/}));await screen.findByRole("heading",{name:/Elige un juego/});
  expect(screen.getByRole("combobox",{name:"Subtema de estudio"})).toHaveValue("Operaciones");
  expect(router.state.location.search).toMatchObject({area:"matematicas",subtema:"Operaciones",modo:"construir",nivel:"avanzado"});
