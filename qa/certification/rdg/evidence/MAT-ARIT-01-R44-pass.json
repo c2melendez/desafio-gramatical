@@ -1,0 +1,827 @@
+{
+  "scope": "MAT-ARIT-01",
+  "status": "SEMANTIC_PASS_CANDIDATE_LEDGER",
+  "criteria_revision": "7.9",
+  "policy_version": "8.0",
+  "summary": {
+    "prior_pass": 141,
+    "new_pass": 6,
+    "total_pass": 147,
+    "remaining": 303,
+    "remaining_r21": 46
+  },
+  "source_paths": [
+    "qa/certification/rdg/evidence/MAT-ARIT-01-09-R9-review.json"
+  ],
+  "publication_evidence": {
+    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
+    "production_ci": 46321327381,
+    "production_ci_status": "SUCCESS",
+    "production_ci_job": 141529878140,
+    "browser_job": 141529878428,
+    "render_deploy": "dep-dc6av7o473hc73bj0db0",
+    "render_status": "LIVE_WHEN_OBSERVED",
+    "pr_ci": 46285432498,
+    "pr_ci_status": "SUCCESS",
+    "pr_job": 141416875855,
+    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
+    "bilateral_ci": 46285946611,
+    "bilateral_screen_ci": 46285475119,
+    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
+  },
+  "records": [
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-principiante-0",
+      "content_hash": "9e3cc886670943b439a58245de1852e9d5923318585cc984ce72b6364b7a5bf8",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "quiz",
+      "nivel": "principiante",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "p. física 7 (impresa 6); ejemplos físicos 54, 56; calibración cualitativa",
+      "operation": "division-producto-izquierda-derecha",
+      "family_id": "division-producto-izquierda-derecha",
+      "stimulus": "Calcula 24÷3×2−3. ¿Cuál es el resultado?",
+      "respuesta_esperada": "13",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "División por restas repetidas y producto por sumas; resta final",
+        "value": 13,
+        "step": 8,
+        "source_ci": 46321327381,
+        "source_job": 141529878140
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "División y multiplicación tienen igual prioridad: de izquierda a derecha, 24÷3=8; luego 8×2=16. Finalmente resta 3: 13.",
+      "distractors": {
+        "5": "Se omitió multiplicar por el factor siguiente.",
+        "16": "Se omitió la resta final.",
+        "19": "Se sumó el último término en vez de restarlo."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: aplica prioridad izquierda-derecha y resta posterior; guía UNAH 2026 p. impresa 6, ejemplos físicos 54 y 56 como anclas cualitativas."
+        },
+        "B": {
+          "score": 4,
+          "reason": "24÷3=8; 8×2=16; 16−3=13; R43 reconstruye desde el estímulo por restas/sumas repetidas o simulación de cajas."
+        },
+        "C": {
+          "score": 3,
+          "reason": "5: Se omitió multiplicar por el factor siguiente. | 16: Se omitió la resta final. | 19: Se sumó el último término en vez de restarlo.; tres alternativas numéricas distintas de la respuesta y una clave única."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Calcula 24÷3×2−3. ¿Cuál es el resultado? Condiciones completas; división exacta y operaciones explícitas."
+        },
+        "E": {
+          "score": 3,
+          "reason": "División y multiplicación tienen igual prioridad: de izquierda a derecha, 24÷3=8; luego 8×2=16. Finalmente resta 3: 13.; feedback específico de las tres alternativas verificado en UI R43."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Básico: aplica una regla de prioridad a tres operaciones explícitas, sin modelación; 24÷3=8; 8×2=16; 16−3=13."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Práctica espaciada de igualdad de prioridad con resta posterior; cociente 8 y clave 13 distintos. La pregunta Sim op-left solo exige cociente y producto, no resta final; sin señales exactas R43, tres ítems de esta familia en celda de 30, cap 3/10, no se memoriza la respuesta."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Cuatro rutas de respuesta por ID comprobadas en MathExerciseCard (botones, feedback textual y continuación); no requiere imagen ni distingue por color exclusivamente. Alcance JSDOM y CI general, no aval físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.9",
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "division-producto-izquierda-derecha|24|3|2|3",
+      "variation_justification": "Práctica espaciada de igualdad de prioridad con resta posterior; cociente 8 y clave 13 distintos. La pregunta Sim op-left solo exige cociente y producto, no resta final; sin señales exactas R43, tres ítems de esta familia en celda de 30, cap 3/10, no se memoriza la respuesta.",
+      "distribution_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-09-R9-review.json",
+        "src/test/rdg-operations-r43-active-adjudication.test.tsx",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46321327381/job/141529878140",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46285475119/job/141417009861",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-quiz-principiante-0",
+        "hash": "9e3cc886670943b439a58245de1852e9d5923318585cc984ce72b6364b7a5bf8",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.9",
+        "oraculo": "R43-visible-independent",
+        "production_ci": 46321327381,
+        "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+      },
+      "reviewed_at": "2026-11-29",
+      "modelo_revisor": "Adjudicación individual asistida; sin firma docente",
+      "decision_basis": "Revisión individual A–H sobre estímulo publicado y hash vigente; integración condicionada a CI de unión.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
+        "production_ci": 46321327381,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 141529878140,
+        "browser_job": 141529878428,
+        "render_deploy": "dep-dc6av7o473hc73bj0db0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "pr_ci": 46285432498,
+        "pr_ci_status": "SUCCESS",
+        "pr_job": 141416875855,
+        "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
+        "bilateral_ci": 46285946611,
+        "bilateral_screen_ci": 46285475119,
+        "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "CRIBADO_BILATERAL_ACOTADO_NO_PRUEBA_SEMANTICA_EXHAUSTIVA",
+        "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-principiante-1",
+      "content_hash": "0b41ea5d4a8a31e2c6c9df477d947fd2109c87a044520cf9b2254282c1f5863a",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "quiz",
+      "nivel": "principiante",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "p. física 7 (impresa 6); ejemplos físicos 54, 56; calibración cualitativa",
+      "operation": "division-producto-izquierda-derecha",
+      "family_id": "division-producto-izquierda-derecha",
+      "stimulus": "Calcula 44÷4×3−4. ¿Cuál es el resultado?",
+      "respuesta_esperada": "29",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "División por restas repetidas y producto por sumas; resta final",
+        "value": 29,
+        "step": 11,
+        "source_ci": 46321327381,
+        "source_job": 141529878140
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "División y multiplicación tienen igual prioridad: de izquierda a derecha, 44÷4=11; luego 11×3=33. Finalmente resta 4: 29.",
+      "distractors": {
+        "7": "Se omitió multiplicar por el factor siguiente.",
+        "33": "Se omitió la resta final.",
+        "37": "Se sumó el último término en vez de restarlo."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: aplica prioridad izquierda-derecha y resta posterior; guía UNAH 2026 p. impresa 6, ejemplos físicos 54 y 56 como anclas cualitativas."
+        },
+        "B": {
+          "score": 4,
+          "reason": "44÷4=11; 11×3=33; 33−4=29; R43 reconstruye desde el estímulo por restas/sumas repetidas o simulación de cajas."
+        },
+        "C": {
+          "score": 3,
+          "reason": "7: Se omitió multiplicar por el factor siguiente. | 33: Se omitió la resta final. | 37: Se sumó el último término en vez de restarlo.; tres alternativas numéricas distintas de la respuesta y una clave única."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Calcula 44÷4×3−4. ¿Cuál es el resultado? Condiciones completas; división exacta y operaciones explícitas."
+        },
+        "E": {
+          "score": 3,
+          "reason": "División y multiplicación tienen igual prioridad: de izquierda a derecha, 44÷4=11; luego 11×3=33. Finalmente resta 4: 29.; feedback específico de las tres alternativas verificado en UI R43."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Básico: aplica una regla de prioridad a tres operaciones explícitas, sin modelación; 44÷4=11; 11×3=33; 33−4=29."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Práctica espaciada de igualdad de prioridad con resta posterior; cociente 11 y clave 29 distintos. La pregunta Sim op-left solo exige cociente y producto, no resta final; sin señales exactas R43, tres ítems de esta familia en celda de 30, cap 3/10, no se memoriza la respuesta."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Cuatro rutas de respuesta por ID comprobadas en MathExerciseCard (botones, feedback textual y continuación); no requiere imagen ni distingue por color exclusivamente. Alcance JSDOM y CI general, no aval físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.9",
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "division-producto-izquierda-derecha|44|4|3|4",
+      "variation_justification": "Práctica espaciada de igualdad de prioridad con resta posterior; cociente 11 y clave 29 distintos. La pregunta Sim op-left solo exige cociente y producto, no resta final; sin señales exactas R43, tres ítems de esta familia en celda de 30, cap 3/10, no se memoriza la respuesta.",
+      "distribution_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-09-R9-review.json",
+        "src/test/rdg-operations-r43-active-adjudication.test.tsx",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46321327381/job/141529878140",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46285475119/job/141417009861",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-quiz-principiante-1",
+        "hash": "0b41ea5d4a8a31e2c6c9df477d947fd2109c87a044520cf9b2254282c1f5863a",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.9",
+        "oraculo": "R43-visible-independent",
+        "production_ci": 46321327381,
+        "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+      },
+      "reviewed_at": "2026-11-29",
+      "modelo_revisor": "Adjudicación individual asistida; sin firma docente",
+      "decision_basis": "Revisión individual A–H sobre estímulo publicado y hash vigente; integración condicionada a CI de unión.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
+        "production_ci": 46321327381,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 141529878140,
+        "browser_job": 141529878428,
+        "render_deploy": "dep-dc6av7o473hc73bj0db0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "pr_ci": 46285432498,
+        "pr_ci_status": "SUCCESS",
+        "pr_job": 141416875855,
+        "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
+        "bilateral_ci": 46285946611,
+        "bilateral_screen_ci": 46285475119,
+        "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "CRIBADO_BILATERAL_ACOTADO_NO_PRUEBA_SEMANTICA_EXHAUSTIVA",
+        "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-principiante-2",
+      "content_hash": "b1ace4d0d34a0bb4226869e13ef90cf39eb21bbbd80829ec853596056f3c269c",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "quiz",
+      "nivel": "principiante",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "p. física 7 (impresa 6); ejemplos físicos 54, 56; calibración cualitativa",
+      "operation": "division-producto-izquierda-derecha",
+      "family_id": "division-producto-izquierda-derecha",
+      "stimulus": "Calcula 70÷5×4−5. ¿Cuál es el resultado?",
+      "respuesta_esperada": "51",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "División por restas repetidas y producto por sumas; resta final",
+        "value": 51,
+        "step": 14,
+        "source_ci": 46321327381,
+        "source_job": 141529878140
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "División y multiplicación tienen igual prioridad: de izquierda a derecha, 70÷5=14; luego 14×4=56. Finalmente resta 5: 51.",
+      "distractors": {
+        "9": "Se omitió multiplicar por el factor siguiente.",
+        "56": "Se omitió la resta final.",
+        "61": "Se sumó el último término en vez de restarlo."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: aplica prioridad izquierda-derecha y resta posterior; guía UNAH 2026 p. impresa 6, ejemplos físicos 54 y 56 como anclas cualitativas."
+        },
+        "B": {
+          "score": 4,
+          "reason": "70÷5=14; 14×4=56; 56−5=51; R43 reconstruye desde el estímulo por restas/sumas repetidas o simulación de cajas."
+        },
+        "C": {
+          "score": 3,
+          "reason": "9: Se omitió multiplicar por el factor siguiente. | 56: Se omitió la resta final. | 61: Se sumó el último término en vez de restarlo.; tres alternativas numéricas distintas de la respuesta y una clave única."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Calcula 70÷5×4−5. ¿Cuál es el resultado? Condiciones completas; división exacta y operaciones explícitas."
+        },
+        "E": {
+          "score": 3,
+          "reason": "División y multiplicación tienen igual prioridad: de izquierda a derecha, 70÷5=14; luego 14×4=56. Finalmente resta 5: 51.; feedback específico de las tres alternativas verificado en UI R43."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Básico: aplica una regla de prioridad a tres operaciones explícitas, sin modelación; 70÷5=14; 14×4=56; 56−5=51."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Práctica espaciada de igualdad de prioridad con resta posterior; cociente 14 y clave 51 distintos. La pregunta Sim op-left solo exige cociente y producto, no resta final; sin señales exactas R43, tres ítems de esta familia en celda de 30, cap 3/10, no se memoriza la respuesta."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Cuatro rutas de respuesta por ID comprobadas en MathExerciseCard (botones, feedback textual y continuación); no requiere imagen ni distingue por color exclusivamente. Alcance JSDOM y CI general, no aval físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.9",
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "division-producto-izquierda-derecha|70|5|4|5",
+      "variation_justification": "Práctica espaciada de igualdad de prioridad con resta posterior; cociente 14 y clave 51 distintos. La pregunta Sim op-left solo exige cociente y producto, no resta final; sin señales exactas R43, tres ítems de esta familia en celda de 30, cap 3/10, no se memoriza la respuesta.",
+      "distribution_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-09-R9-review.json",
+        "src/test/rdg-operations-r43-active-adjudication.test.tsx",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46321327381/job/141529878140",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46285475119/job/141417009861",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-quiz-principiante-2",
+        "hash": "b1ace4d0d34a0bb4226869e13ef90cf39eb21bbbd80829ec853596056f3c269c",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.9",
+        "oraculo": "R43-visible-independent",
+        "production_ci": 46321327381,
+        "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+      },
+      "reviewed_at": "2026-11-29",
+      "modelo_revisor": "Adjudicación individual asistida; sin firma docente",
+      "decision_basis": "Revisión individual A–H sobre estímulo publicado y hash vigente; integración condicionada a CI de unión.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
+        "production_ci": 46321327381,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 141529878140,
+        "browser_job": 141529878428,
+        "render_deploy": "dep-dc6av7o473hc73bj0db0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "pr_ci": 46285432498,
+        "pr_ci_status": "SUCCESS",
+        "pr_job": 141416875855,
+        "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
+        "bilateral_ci": 46285946611,
+        "bilateral_screen_ci": 46285475119,
+        "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "CRIBADO_BILATERAL_ACOTADO_NO_PRUEBA_SEMANTICA_EXHAUSTIVA",
+        "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-intermedio-0",
+      "content_hash": "911c58088ab023664dbb73950adb0f4941398ef9a69e696460154a2fcbbb8e55",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "quiz",
+      "nivel": "intermedio",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "p. física 7 (impresa 6); ejemplos físicos 54, 56; calibración cualitativa",
+      "operation": "cambio-contextual-inventario",
+      "family_id": "cambio-contextual-inventario",
+      "stimulus": "Una bodega tiene 8 cajas con 8 piezas cada una. Retira 2 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?",
+      "respuesta_esperada": "60",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "Simulación explícita de cajas, retirada y suma de piezas",
+        "value": 60,
+        "step": 6,
+        "source_ci": 46321327381,
+        "source_job": 141529878140
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Primero cambia la cantidad de cajas: 8−2=6. Cada caja restante contiene 8+2=10 piezas. Multiplica las cantidades nuevas: 60.",
+      "distractors": {
+        "48": "Se omitió agregar piezas a cada caja restante.",
+        "50": "Se agregaron las piezas una sola vez, no a cada caja.",
+        "80": "Se agregaron piezas también a las cajas retiradas."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: modela dos modificaciones de cantidades agrupadas; guía UNAH 2026 p. impresa 6, ejemplos físicos 54 y 56 como anclas cualitativas."
+        },
+        "B": {
+          "score": 4,
+          "reason": "8−2=6; 8+2=10; 6×10=60; R43 reconstruye desde el estímulo por restas/sumas repetidas o simulación de cajas."
+        },
+        "C": {
+          "score": 3,
+          "reason": "48: Se omitió agregar piezas a cada caja restante. | 50: Se agregaron las piezas una sola vez, no a cada caja. | 80: Se agregaron piezas también a las cajas retiradas.; tres alternativas numéricas distintas de la respuesta y una clave única."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Una bodega tiene 8 cajas con 8 piezas cada una. Retira 2 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total? Condiciones completas; cantidad de cajas y piezas enteras, retirar y agregar a cada caja restante sin ambigüedad."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Primero cambia la cantidad de cajas: 8−2=6. Cada caja restante contiene 8+2=10 piezas. Multiplica las cantidades nuevas: 60.; feedback específico de las tres alternativas verificado en UI R43."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Intermedio: traduce retiro de grupos y aumento por grupo a dos cantidades modificadas antes de multiplicar; 8−2=6; 8+2=10; 6×10=60."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Práctica de cambiar simultáneamente cantidad de grupos y contenido; 6 cajas restantes de 10 piezas. Sim op-reconstruct solicita inventario inicial tras flujos de paquetes, no modificar contenido por caja. Sin señales exactas R43, tres ítems en celda de 50, cap 3/10; claves diferentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Cuatro rutas de respuesta por ID comprobadas en MathExerciseCard (botones, feedback textual y continuación); no requiere imagen ni distingue por color exclusivamente. Alcance JSDOM y CI general, no aval físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.9",
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "cambio-contextual-inventario|8|8|2|2",
+      "variation_justification": "Práctica de cambiar simultáneamente cantidad de grupos y contenido; 6 cajas restantes de 10 piezas. Sim op-reconstruct solicita inventario inicial tras flujos de paquetes, no modificar contenido por caja. Sin señales exactas R43, tres ítems en celda de 50, cap 3/10; claves diferentes.",
+      "distribution_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-09-R9-review.json",
+        "src/test/rdg-operations-r43-active-adjudication.test.tsx",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46321327381/job/141529878140",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46285475119/job/141417009861",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-quiz-intermedio-0",
+        "hash": "911c58088ab023664dbb73950adb0f4941398ef9a69e696460154a2fcbbb8e55",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.9",
+        "oraculo": "R43-visible-independent",
+        "production_ci": 46321327381,
+        "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+      },
+      "reviewed_at": "2026-11-29",
+      "modelo_revisor": "Adjudicación individual asistida; sin firma docente",
+      "decision_basis": "Revisión individual A–H sobre estímulo publicado y hash vigente; integración condicionada a CI de unión.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
+        "production_ci": 46321327381,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 141529878140,
+        "browser_job": 141529878428,
+        "render_deploy": "dep-dc6av7o473hc73bj0db0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "pr_ci": 46285432498,
+        "pr_ci_status": "SUCCESS",
+        "pr_job": 141416875855,
+        "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
+        "bilateral_ci": 46285946611,
+        "bilateral_screen_ci": 46285475119,
+        "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "CRIBADO_BILATERAL_ACOTADO_NO_PRUEBA_SEMANTICA_EXHAUSTIVA",
+        "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-intermedio-1",
+      "content_hash": "c71358f67f3fb979dfe200611edf7c2801ca921e28aced63f545eec52546bd2e",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "quiz",
+      "nivel": "intermedio",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "p. física 7 (impresa 6); ejemplos físicos 54, 56; calibración cualitativa",
+      "operation": "cambio-contextual-inventario",
+      "family_id": "cambio-contextual-inventario",
+      "stimulus": "Una bodega tiene 11 cajas con 9 piezas cada una. Retira 3 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?",
+      "respuesta_esperada": "88",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "Simulación explícita de cajas, retirada y suma de piezas",
+        "value": 88,
+        "step": 8,
+        "source_ci": 46321327381,
+        "source_job": 141529878140
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Primero cambia la cantidad de cajas: 11−3=8. Cada caja restante contiene 9+2=11 piezas. Multiplica las cantidades nuevas: 88.",
+      "distractors": {
+        "72": "Se omitió agregar piezas a cada caja restante.",
+        "74": "Se agregaron las piezas una sola vez, no a cada caja.",
+        "121": "Se agregaron piezas también a las cajas retiradas."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: modela dos modificaciones de cantidades agrupadas; guía UNAH 2026 p. impresa 6, ejemplos físicos 54 y 56 como anclas cualitativas."
+        },
+        "B": {
+          "score": 4,
+          "reason": "11−3=8; 9+2=11; 8×11=88; R43 reconstruye desde el estímulo por restas/sumas repetidas o simulación de cajas."
+        },
+        "C": {
+          "score": 3,
+          "reason": "72: Se omitió agregar piezas a cada caja restante. | 74: Se agregaron las piezas una sola vez, no a cada caja. | 121: Se agregaron piezas también a las cajas retiradas.; tres alternativas numéricas distintas de la respuesta y una clave única."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Una bodega tiene 11 cajas con 9 piezas cada una. Retira 3 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total? Condiciones completas; cantidad de cajas y piezas enteras, retirar y agregar a cada caja restante sin ambigüedad."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Primero cambia la cantidad de cajas: 11−3=8. Cada caja restante contiene 9+2=11 piezas. Multiplica las cantidades nuevas: 88.; feedback específico de las tres alternativas verificado en UI R43."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Intermedio: traduce retiro de grupos y aumento por grupo a dos cantidades modificadas antes de multiplicar; 11−3=8; 9+2=11; 8×11=88."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Práctica de cambiar simultáneamente cantidad de grupos y contenido; 8 cajas restantes de 11 piezas. Sim op-reconstruct solicita inventario inicial tras flujos de paquetes, no modificar contenido por caja. Sin señales exactas R43, tres ítems en celda de 50, cap 3/10; claves diferentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Cuatro rutas de respuesta por ID comprobadas en MathExerciseCard (botones, feedback textual y continuación); no requiere imagen ni distingue por color exclusivamente. Alcance JSDOM y CI general, no aval físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.9",
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "cambio-contextual-inventario|11|9|3|2",
+      "variation_justification": "Práctica de cambiar simultáneamente cantidad de grupos y contenido; 8 cajas restantes de 11 piezas. Sim op-reconstruct solicita inventario inicial tras flujos de paquetes, no modificar contenido por caja. Sin señales exactas R43, tres ítems en celda de 50, cap 3/10; claves diferentes.",
+      "distribution_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-09-R9-review.json",
+        "src/test/rdg-operations-r43-active-adjudication.test.tsx",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46321327381/job/141529878140",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46285475119/job/141417009861",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-quiz-intermedio-1",
+        "hash": "c71358f67f3fb979dfe200611edf7c2801ca921e28aced63f545eec52546bd2e",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.9",
+        "oraculo": "R43-visible-independent",
+        "production_ci": 46321327381,
+        "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+      },
+      "reviewed_at": "2026-11-29",
+      "modelo_revisor": "Adjudicación individual asistida; sin firma docente",
+      "decision_basis": "Revisión individual A–H sobre estímulo publicado y hash vigente; integración condicionada a CI de unión.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
+        "production_ci": 46321327381,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 141529878140,
+        "browser_job": 141529878428,
+        "render_deploy": "dep-dc6av7o473hc73bj0db0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "pr_ci": 46285432498,
+        "pr_ci_status": "SUCCESS",
+        "pr_job": 141416875855,
+        "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
+        "bilateral_ci": 46285946611,
+        "bilateral_screen_ci": 46285475119,
+        "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "CRIBADO_BILATERAL_ACOTADO_NO_PRUEBA_SEMANTICA_EXHAUSTIVA",
+        "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-intermedio-2",
+      "content_hash": "e9ec7d223ed2f686373b55ffd67869ffc1ee209e7d225f5725af5863df9e9f30",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "quiz",
+      "nivel": "intermedio",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "p. física 7 (impresa 6); ejemplos físicos 54, 56; calibración cualitativa",
+      "operation": "cambio-contextual-inventario",
+      "family_id": "cambio-contextual-inventario",
+      "stimulus": "Una bodega tiene 14 cajas con 10 piezas cada una. Retira 4 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?",
+      "respuesta_esperada": "120",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "Simulación explícita de cajas, retirada y suma de piezas",
+        "value": 120,
+        "step": 10,
+        "source_ci": 46321327381,
+        "source_job": 141529878140
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Primero cambia la cantidad de cajas: 14−4=10. Cada caja restante contiene 10+2=12 piezas. Multiplica las cantidades nuevas: 120.",
+      "distractors": {
+        "100": "Se omitió agregar piezas a cada caja restante.",
+        "102": "Se agregaron las piezas una sola vez, no a cada caja.",
+        "168": "Se agregaron piezas también a las cajas retiradas."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: modela dos modificaciones de cantidades agrupadas; guía UNAH 2026 p. impresa 6, ejemplos físicos 54 y 56 como anclas cualitativas."
+        },
+        "B": {
+          "score": 4,
+          "reason": "14−4=10; 10+2=12; 10×12=120; R43 reconstruye desde el estímulo por restas/sumas repetidas o simulación de cajas."
+        },
+        "C": {
+          "score": 3,
+          "reason": "100: Se omitió agregar piezas a cada caja restante. | 102: Se agregaron las piezas una sola vez, no a cada caja. | 168: Se agregaron piezas también a las cajas retiradas.; tres alternativas numéricas distintas de la respuesta y una clave única."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Una bodega tiene 14 cajas con 10 piezas cada una. Retira 4 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total? Condiciones completas; cantidad de cajas y piezas enteras, retirar y agregar a cada caja restante sin ambigüedad."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Primero cambia la cantidad de cajas: 14−4=10. Cada caja restante contiene 10+2=12 piezas. Multiplica las cantidades nuevas: 120.; feedback específico de las tres alternativas verificado en UI R43."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Intermedio: traduce retiro de grupos y aumento por grupo a dos cantidades modificadas antes de multiplicar; 14−4=10; 10+2=12; 10×12=120."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Práctica de cambiar simultáneamente cantidad de grupos y contenido; 10 cajas restantes de 12 piezas. Sim op-reconstruct solicita inventario inicial tras flujos de paquetes, no modificar contenido por caja. Sin señales exactas R43, tres ítems en celda de 50, cap 3/10; claves diferentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Cuatro rutas de respuesta por ID comprobadas en MathExerciseCard (botones, feedback textual y continuación); no requiere imagen ni distingue por color exclusivamente. Alcance JSDOM y CI general, no aval físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.9",
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "cambio-contextual-inventario|14|10|4|2",
+      "variation_justification": "Práctica de cambiar simultáneamente cantidad de grupos y contenido; 10 cajas restantes de 12 piezas. Sim op-reconstruct solicita inventario inicial tras flujos de paquetes, no modificar contenido por caja. Sin señales exactas R43, tres ítems en celda de 50, cap 3/10; claves diferentes.",
+      "distribution_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-09-R9-review.json",
+        "src/test/rdg-operations-r43-active-adjudication.test.tsx",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46321327381/job/141529878140",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46285475119/job/141417009861",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-quiz-intermedio-2",
+        "hash": "e9ec7d223ed2f686373b55ffd67869ffc1ee209e7d225f5725af5863df9e9f30",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.9",
+        "oraculo": "R43-visible-independent",
+        "production_ci": 46321327381,
+        "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+      },
+      "reviewed_at": "2026-11-29",
+      "modelo_revisor": "Adjudicación individual asistida; sin firma docente",
+      "decision_basis": "Revisión individual A–H sobre estímulo publicado y hash vigente; integración condicionada a CI de unión.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
+        "production_ci": 46321327381,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 141529878140,
+        "browser_job": 141529878428,
+        "render_deploy": "dep-dc6av7o473hc73bj0db0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "pr_ci": 46285432498,
+        "pr_ci_status": "SUCCESS",
+        "pr_job": 141416875855,
+        "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
+        "bilateral_ci": 46285946611,
+        "bilateral_screen_ci": 46285475119,
+        "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "CRIBADO_BILATERAL_ACOTADO_NO_PRUEBA_SEMANTICA_EXHAUSTIVA",
+        "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA"
+      ]
+    }
+  ],
+  "limits": "Integración sujeta a CI. No se activa ni modifica contenido. C09 pendiente; no prueba de originalidad semántica exhaustiva."
+}
