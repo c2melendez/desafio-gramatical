@@ -37,6 +37,19 @@ for(const route of [IDEA_REVIEW,CELL_REVIEW]){
 }
 
 
+it("R43: retry returns keyboard focus to the first available answer",async()=>{
+ const task=IDEA_REVIEW.lessons[0];
+ const incorrect=task.options.find(option=>option!==task.answer)!;
+ render(<ReviewActivity task={task}/>);
+ const answers=within(screen.getByRole("group",{name:"Respuestas"}));
+ const first=answers.getAllByRole("button")[0];
+ fireEvent.click(answers.getByRole("button",{name:incorrect,exact:true}));
+ fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));
+ fireEvent.click(screen.getByRole("button",{name:"Intentar de nuevo"}));
+ await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+ expect(first).toHaveFocus();
+});
+
 it("R42: transfer keys require a new inference rather than repeating the guided examples",()=>{
  const checks=[
   [IDEA_REVIEW,"IP-T2","Los grupos ajustan y revisan sus horarios para reducir conflictos por ruido.","persisten molestias"],

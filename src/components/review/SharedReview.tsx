@@ -28,15 +28,17 @@ export function ReviewActivity({task,transfer=false,options=task.options}:{task:
  const [checked,setChecked]=useState(false);
  const [hint,setHint]=useState(false);
  const feedback=useRef<HTMLElement>(null);
+ const firstOption=useRef<HTMLButtonElement>(null);
  const correct=choice===task.answer;
  useEffect(()=>{if(checked)feedback.current?.focus()},[checked]);
+ const retry=()=>{setChecked(false);setChoice("");requestAnimationFrame(()=>firstOption.current?.focus());};
  return <section aria-labelledby={"task-"+task.id} className="card-ink bg-card p-4 sm:p-6 space-y-4">
   <h2 id={"task-"+task.id} className="text-2xl font-black">{task.title}</h2>
   {!transfer&&task.bridge&&<Bridge steps={task.bridge}/>}
   <p className="font-bold text-lg">{task.prompt}</p>
   {!transfer&&task.hint&&<><button className={tile} onClick={()=>setHint(v=>!v)} aria-expanded={hint}>{hint?"Ocultar pista":"Necesito una pista"}</button>{hint&&<p className="bg-accent/40 rounded p-3">{task.hint}</p>}</>}
-  <div role="group" aria-label="Respuestas" className="grid grid-cols-1 sm:grid-cols-2 gap-2">{options.map(x=><button key={x} className={tile+(choice===x?" ring-2 ring-primary":"")} disabled={checked} aria-pressed={choice===x} onClick={()=>setChoice(x)}>{choice===x?"✓ ":""}{x}</button>)}</div>
-  {!checked?<button className="tile w-full bg-primary text-primary-foreground" disabled={!choice} onClick={()=>setChecked(true)}>Comprobar</button>:<><section ref={feedback} tabIndex={-1} role="status" aria-atomic="true" data-testid="review-feedback" className={"rounded-lg border-2 border-foreground p-3 space-y-2 "+(correct?"bg-success-soft":"bg-destructive-soft")}><p className="font-bold">{correct?"¡Bien razonado!":"Revisa este paso"}</p><p>{!correct&&task.errors[choice]}</p><p>{task.explanation}</p></section>{!transfer&&<button className={tile} onClick={()=>{setChecked(false);setChoice("");}}>Intentar de nuevo</button>}</>}
+  <div role="group" aria-label="Respuestas" className="grid grid-cols-1 sm:grid-cols-2 gap-2">{options.map(x=><button key={x} className={tile+(choice===x?" ring-2 ring-primary":"")} disabled={checked} aria-pressed={choice===x} ref={x===options[0]?firstOption:undefined} onClick={()=>setChoice(x)}>{choice===x?"✓ ":""}{x}</button>)}</div>
+  {!checked?<button className="tile w-full bg-primary text-primary-foreground" disabled={!choice} onClick={()=>setChecked(true)}>Comprobar</button>:<><section ref={feedback} tabIndex={-1} role="status" aria-atomic="true" data-testid="review-feedback" className={"rounded-lg border-2 border-foreground p-3 space-y-2 "+(correct?"bg-success-soft":"bg-destructive-soft")}><p className="font-bold">{correct?"¡Bien razonado!":"Revisa este paso"}</p><p>{!correct&&task.errors[choice]}</p><p>{task.explanation}</p></section>{!transfer&&<button className={tile} onClick={retry}>Intentar de nuevo</button>}</>}
  </section>;
 }
 export type ReviewRoute={context:string;title:string;intro:string;lessons:readonly SharedTask[];transfer:readonly SharedTask[];summary:readonly {label:string;text:string}[]};
