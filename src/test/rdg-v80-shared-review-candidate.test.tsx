@@ -27,7 +27,7 @@ for(const route of [IDEA_REVIEW,CELL_REVIEW]){
     render(<ReviewActivity task={task} transfer={transfer}/>);
     fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:option,exact:true}));
     fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));
-    const status=screen.getByTestId("review-feedback");expect(status).toHaveAttribute("aria-atomic","true");expect(status).toHaveTextContent(task.explanation);
+    const status=screen.getByTestId("review-feedback");expect(status).toHaveAttribute("aria-atomic","true");expect(status).toHaveAttribute("tabindex","-1");expect(status).toHaveFocus();expect(status).toHaveTextContent(task.explanation);
     if(option===task.answer)expect(status).toHaveTextContent("¡Bien razonado!");
     else{expect(task.errors[option]).toBeTruthy();expect(status).toHaveTextContent(task.errors[option]);}
     cleanup();
