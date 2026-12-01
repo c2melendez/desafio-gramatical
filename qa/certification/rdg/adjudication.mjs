@@ -1,0 +1,97 @@
+// Advisory A-H dossier assembly. The native index/ledger remain the authority.
+// Never turns technical subchecks, a family, or missing evidence into PASS.
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+const need=(x,m)=>{if(!x)throw Error(m)};
+const text=x=>typeof x==='string'&&x.trim().length>0;
+const hex=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
+const criteria=[...'ABCDEFGH'];
+const blob=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const criterionState=()=>({status:'MISSING',score:null,reason:null,evidence:[]});
+// Strict, non-promoting assembler. Complete assessments must be explicit,
+// individual, version-bound and from an authorized review input; authenticity
+// and review authority must be established externally before ledger admission.
+export function assembleDossiers(index,receipts,context){
+ need(Array.isArray(index.entries)&&Array.isArray(receipts)&&text(context.scope)&&text(context.repository)&&context.criteria_revision==='7.9','invalid adjudication context');
+ need(context.dependencies&&Object.keys(context.dependencies).length>0&&Object.values(context.dependencies).every(hex),'missing dependencies');
+ const rows=new Map();
+ for(const e of index.entries){
+  need(text(e.id)&&!rows.has(e.id)&&hex(e.content_sha256)&&['EVIDENCIA_VIGENTE','REVISION_SEMANTICA','REVALIDACION'].includes(e.queue),'invalid native index entry');
+  rows.set(e.id,{id:e.id,content_sha256:e.content_sha256,native_queue:e.queue,
+   live_current:e.content_sha256===e.live_content_sha256,
+   criteria:Object.fromEntries(criteria.map(c=>[c,criterionState()])),stale_receipts:[],conflicts:[],blockers:[...(e.reasons??[]).filter(r=>r!=='NO_PASS_RECORD')]});
+ }
+ const seen=new Set();
+ for(const r of receipts){
+  need(text(r.receipt_id)&&!seen.has(r.receipt_id)&&rows.has(r.id)&&hex(r.content_sha256)&&criteria.includes(r.criterion),'invalid or duplicate receipt');
+  seen.add(r.receipt_id);
+  need(r.repository===context.repository&&r.scope===context.scope&&r.criteria_revision===context.criteria_revision,'cross-product/scope/revision receipt');
+  need(['SUBCHECK','INDIVIDUAL_CRITERION'].includes(r.kind)&&text(r.source_ref)&&hex(r.source_sha256)&&text(r.reason),'invalid receipt authority');
+  const row=rows.get(r.id),c=row.criteria[r.criterion];
+  const validDeps=r.dependencies&&Object.keys(r.dependencies).length===Object.keys(context.dependencies).length&&Object.entries(context.dependencies).every(([k,v])=>r.dependencies[k]===v);
+  if(row.native_queue==='REVALIDACION'||!row.live_current||r.content_sha256!==row.content_sha256||!validDeps){
+   row.stale_receipts.push({receipt_id:r.receipt_id,criterion:r.criterion});continue;
+  }
+  c.evidence.push({receipt_id:r.receipt_id,kind:r.kind,source_ref:r.source_ref,source_sha256:r.source_sha256,reason:r.reason});
+  if(r.kind==='SUBCHECK'){
+   need(r.score===undefined&&r.oracle_status===undefined,'subcheck cannot carry a complete score/oracle');
+   if(c.status==='MISSING')c.status='PARTIAL';
+   continue;
+  }
+  need(Number.isInteger(r.score)&&r.score>=0&&r.score<=4,'invalid criterion score');
+  if(r.criterion==='B')need(['VERIFIED','INCONCLUSIVE','FAILED'].includes(r.oracle_status)&& (r.score<3||r.oracle_status==='VERIFIED'),'B requires verified independent oracle');
+  if(c.status==='CONFLICT')continue;
+  if(c.score!==null&&(c.score!==r.score||c.reason!==r.reason||(r.criterion==='B'&&c.oracle_status!==r.oracle_status))){
+   c.status='CONFLICT';c.score=null;c.reason=null;delete c.oracle_status;row.conflicts.push(r.criterion);continue;
+  }
+  c.status=r.score>=3?'ASSESSED_SUFFICIENT':'ASSESSED_INSUFFICIENT';c.score=r.score;c.reason=r.reason;
+  if(r.criterion==='B')c.oracle_status=r.oracle_status;
+ }
+ const records=[...rows.values()].map(row=>{
+  const pending=criteria.filter(k=>!['ASSESSED_SUFFICIENT','ASSESSED_INSUFFICIENT'].includes(row.criteria[k].status));
+  const insufficient=criteria.filter(k=>row.criteria[k].status==='ASSESSED_INSUFFICIENT');
+  const decision=row.native_queue==='EVIDENCIA_VIGENTE'?'PRESERVE_NATIVE_LEDGER':
+   row.native_queue==='REVALIDACION'||!row.live_current?'REVALIDATE':
+   row.conflicts.length?'RESOLVE_CONFLICT':insufficient.length?'REPAIR':
+   row.blockers.length?'RESOLVE_BLOCKERS':pending.length?'COMPLETE_CRITERIA':'SUBMIT_NATIVE_ADJUDICATION';
+  return {...row,pending,insufficient,decision,semantic_status:row.native_queue==='EVIDENCIA_VIGENTE'?'EXISTING_LEDGER_ONLY':'REVIEW',new_pass:false};
+ });
+ const counts=Object.fromEntries(['PRESERVE_NATIVE_LEDGER','REVALIDATE','RESOLVE_CONFLICT','REPAIR','RESOLVE_BLOCKERS','COMPLETE_CRITERIA','SUBMIT_NATIVE_ADJUDICATION'].map(k=>[k,records.filter(r=>r.decision===k).length]));
+ return {authority:'DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE',scope:context.scope,repository:context.repository,criteria_revision:context.criteria_revision,counts,records,new_pass:0,publication_authorized:false};
+}
+const root='qa/certification/rdg/evidence/';
+const sources={
+ r76:root+'MAT-ARIT-01-R76-third-claim-review.json',
+ r78:root+'MAT-ARIT-01-R78-f-observed.json',
+ r79:root+'MAT-ARIT-01-R79-bilateral-third-claim.json'
+};
+// Adapt the actual 51-record cohort. Pins refer to inspected immutable blobs.
+// The historical bilateral screen is a subcheck only; it cannot settle G,
+// and a new comparison against the current Sim checkout is still required.
+export function operationsReceipts(context,read=path=>readFileSync(path)){
+ need(context.scope==='MAT-ARIT-01'&&context.repository==='c2melendez/desafio-gramatical','wrong pilot scope');
+ const pins={r76:'7b94b84f934d9f614669269f7d9d3c85994cf55e',r78:'97f0fb3cac623a0d3c08d24dfa90f574d580401f',r79:'83544549019d38387c5da99fc08ad78ea362174a'};
+ const raw=Object.fromEntries(Object.entries(sources).map(([k,p])=>{const bytes=read(p);need(blob(bytes)===pins[k],'changed evidence source '+k);return [k,{data:JSON.parse(bytes),hash:sha(bytes)}]}));
+ const a=raw.r76.data,b=raw.r78.data,c=raw.r79.data;
+ need(a.authority==='PARTIAL_REVIEW_NO_PASS_NO_LEDGER'&&b.authority==='F_INDIVIDUAL_REVIEW_NO_PASS'&&c.authority==='G_PARTIAL_BILATERAL_REVIEW_NO_PASS'&&c.source_r76_blob===pins.r76,'unexpected evidence authority');
+ const maps=[a,b,c].map(x=>{need(x.scope===context.scope&&x.records.length===51,'unexpected pilot cohort');const m=new Map(x.records.map(r=>[r.id,r]));need(m.size===51,'duplicate evidence ID');return m});
+ const receipts=[];
+ // Bind to original frozen R4 dependency set, not the caller's new values.
+ const dependencies={
+ 'qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json':'f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237',
+ 'src/components/review/OperationsReview.tsx':'313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c',
+ 'src/lib/rdg/operations.ts':'9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf',
+ 'docs/fuentes_certificacion_paa_phuma_v6.json':'8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f'};
+ for(const [id,r] of maps[0]){
+  const f=maps[1].get(id),g=maps[2].get(id);
+  need(f&&g&&r.semantic_status==='REVIEW'&&f.status==='REVIEW'&&g.semantic_status==='REVIEW'&&f.hash===r.content_hash&&g.content_hash===r.content_hash&&g.visible===r.subdecision.visible&&f.claims.includes(g.visible),'inconsistent individual evidence '+id);
+  const add=(source,criterion,kind,reason,extra={})=>receipts.push({receipt_id:id+':'+source+':'+criterion,id,content_sha256:r.content_hash,repository:context.repository,scope:context.scope,criteria_revision:'7.9',dependencies,criterion,kind,reason,source_ref:sources[source],source_sha256:raw[source].hash,...extra});
+  add('r76','B','SUBCHECK','Third claim independently reconstructed: '+r.subdecision.reconstructed+'; other claims and complete oracle not inferred.');
+  add('r76','E','SUBCHECK','Third claim feedback value matched; causal feedback for all decisions remains to be adjudicated.');
+  add('r76','H','SUBCHECK','Recorded '+r.ui_paths+' UI paths for the third-claim review; accessibility and complete experience remain open.');
+  add('r78','F','INDIVIDUAL_CRITERION',f.F.reason,{score:f.F.score});
+  add('r79','G','SUBCHECK',g.reason+' Historical comparison only; current bilateral scope and distribution pending.');
+ }
+ return receipts;
+}

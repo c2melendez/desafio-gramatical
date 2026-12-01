@@ -1,0 +1,1367 @@
+{
+  "authority": "F_INDIVIDUAL_REVIEW_NO_PASS",
+  "scope": "MAT-ARIT-01",
+  "source_run": 46644572420,
+  "source_job": 142632279058,
+  "source_log_marker": "R78_F_ID",
+  "records": [
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-0",
+      "hash": "8eebd0eca550de2176b051188e21d2a36e1eb390c66bcc7667348fbefd0e0b16",
+      "level": "principiante",
+      "operation": "resta-de-entero-negativo",
+      "prompt": "Calcula 38 − (−7) − 4. ¿Cuál es el resultado?",
+      "claims": [
+        "El valor correcto del paso «Calcula la resta del entero negativo» es 45.",
+        "El resultado solicitado es 27.",
+        "En otro cálculo, la expresión 56−(−4)−2 vale 58."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Reconocer el opuesto al restar un entero negativo y aplicar la resta final; transferencia elemental de signos."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-1",
+      "hash": "cf49f1e8de6e911e951138eb7ba1d4ced496598071180dc8badb2acb74281fcc",
+      "level": "principiante",
+      "operation": "resta-de-entero-negativo",
+      "prompt": "Calcula 39 − (−8) − 4. ¿Cuál es el resultado?",
+      "claims": [
+        "El resultado solicitado es 27.",
+        "En otro cálculo, la expresión 60−(−4)−3 vale 61.",
+        "El valor correcto del paso «Calcula la resta del entero negativo» es 31."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Reconocer el opuesto al restar un entero negativo y aplicar la resta final; transferencia elemental de signos."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-2",
+      "hash": "4b991963d8f9efb4efc1059d849f2c273e507392f81be509b35e133f2bdc8959",
+      "level": "principiante",
+      "operation": "resta-de-entero-negativo",
+      "prompt": "Calcula 40 − (−9) − 4. ¿Cuál es el resultado?",
+      "claims": [
+        "El resultado solicitado es 45.",
+        "El valor correcto del paso «Calcula la resta del entero negativo» es 49.",
+        "En otro cálculo, la expresión 64−(−4)−4 vale 56."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Reconocer el opuesto al restar un entero negativo y aplicar la resta final; transferencia elemental de signos."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-3",
+      "hash": "a9f1981eca8683acf63943c2d3d0d3c53666febf4c28bd7a09cc253a04272e79",
+      "level": "principiante",
+      "operation": "cociente-con-agrupacion",
+      "prompt": "Calcula 90 ÷ (3 + 7). ¿Cuál es el resultado?",
+      "claims": [
+        "El valor correcto del paso «Suma los términos del divisor» es 21.",
+        "El resultado solicitado es 37.",
+        "En otro cálculo, la expresión 972÷(4+5) vale 108."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Determinar el divisor completo antes de dividir; una agrupación y un cociente exacto."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-4",
+      "hash": "b52390cf34e58b1f38f667764219041a150eafed56bbca1ad6c0d13e17bf10ff",
+      "level": "principiante",
+      "operation": "cociente-con-agrupacion",
+      "prompt": "Calcula 132 ÷ (4 + 7). ¿Cuál es el resultado?",
+      "claims": [
+        "El resultado solicitado es 40.",
+        "En otro cálculo, la expresión 1500÷(4+6) vale 150.",
+        "El valor correcto del paso «Suma los términos del divisor» es 11."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Determinar el divisor completo antes de dividir; una agrupación y un cociente exacto."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-5",
+      "hash": "25711e58d3cb96ec1972aeaa51b821f07bca08f7579bee9c1839325361c768f3",
+      "level": "principiante",
+      "operation": "cociente-con-agrupacion",
+      "prompt": "Calcula 180 ÷ (5 + 7). ¿Cuál es el resultado?",
+      "claims": [
+        "El resultado solicitado es 15.",
+        "El valor correcto del paso «Suma los términos del divisor» es 35.",
+        "En otro cálculo, la expresión 2814÷(7+7) vale 409."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Determinar el divisor completo antes de dividir; una agrupación y un cociente exacto."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-0",
+      "hash": "5743b852c41a3152c028ba778c0c75d3a1d63e442988c055c26f09a3ccba072e",
+      "level": "principiante",
+      "operation": "division-producto-izquierda-derecha",
+      "prompt": "Calcula 72÷4×3−4. ¿Cuál es el resultado?",
+      "claims": [
+        "El valor correcto del paso «Resuelve primero la división» es 18.",
+        "El resultado correcto es 54.",
+        "En otro cálculo, la expresión 360÷4×6−5 vale 535."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Decidir el orden entre división y producto de igual prioridad y aplicar la resta final."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-1",
+      "hash": "5bed0a83d8e235201ff9cb1d3c4ab4f44a77dd3e3da4da2fa93e2c6a78477f20",
+      "level": "principiante",
+      "operation": "division-producto-izquierda-derecha",
+      "prompt": "Calcula 105÷5×4−5. ¿Cuál es el resultado?",
+      "claims": [
+        "El resultado de la situación o expresión es 79.",
+        "El valor correcto del paso «Resuelve primero la división» es 525.",
+        "En otro cálculo, la expresión 492÷4×7−6 vale 861."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Decidir el orden entre división y producto de igual prioridad y aplicar la resta final."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-2",
+      "hash": "ee033ecf01681b5373e62c764b506de13b2cb66e673909c07f24038c1ae4b3e7",
+      "level": "principiante",
+      "operation": "division-producto-izquierda-derecha",
+      "prompt": "Calcula 144÷6×5−6. ¿Cuál es el resultado?",
+      "claims": [
+        "El resultado correcto es 120.",
+        "En otro cálculo, la expresión 648÷4×8−2 vale 1294.",
+        "El valor correcto del paso «Resuelve primero la división» es 24."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Decidir el orden entre división y producto de igual prioridad y aplicar la resta final."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-3",
+      "hash": "dc67d7c6924393ef09cbb74a03201d3d6a438d96ab989b59eb80c30dc9ae4865",
+      "level": "principiante",
+      "operation": "enteros-desplazamiento-signos",
+      "prompt": "Un ascensor parte del nivel −24, sube 7 niveles y baja 2. ¿En qué nivel termina?",
+      "claims": [
+        "El valor correcto del paso «Determina el nivel después de subir» es -31.",
+        "El resultado solicitado es -15.",
+        "En otro cálculo, la expresión −42+4−2 vale -40."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Traducir subir/bajar a desplazamientos orientados y conservar el signo en el cálculo independiente."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-4",
+      "hash": "d66a73a0c8fea9f61580ef6073ea63390bde2eecbb225fbdb440cc5554c155e3",
+      "level": "principiante",
+      "operation": "enteros-desplazamiento-signos",
+      "prompt": "Un ascensor parte del nivel −27, sube 8 niveles y baja 3. ¿En qué nivel termina?",
+      "claims": [
+        "El resultado solicitado es -22.",
+        "El valor correcto del paso «Determina el nivel después de subir» es -19.",
+        "En otro cálculo, la expresión −45+4−3 vale -38."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Traducir subir/bajar a desplazamientos orientados y conservar el signo en el cálculo independiente."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-5",
+      "hash": "c5eb75714172f354a032bb80b174d8c12dac280be38263d7411ee5bac05d5b4e",
+      "level": "principiante",
+      "operation": "enteros-desplazamiento-signos",
+      "prompt": "Un ascensor parte del nivel −30, sube 9 niveles y baja 4. ¿En qué nivel termina?",
+      "claims": [
+        "El resultado solicitado es -17.",
+        "En otro cálculo, la expresión −48+4−4 vale -48.",
+        "El valor correcto del paso «Determina el nivel después de subir» es -39."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Traducir subir/bajar a desplazamientos orientados y conservar el signo en el cálculo independiente."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-6",
+      "hash": "283e1385f39e7628acad7f4d86cb9a9a87e6483e8a6ac56aeb33c0f19c9f3f48",
+      "level": "principiante",
+      "operation": "precedencia-sin-parentesis",
+      "prompt": "Calcula 24+7×2. ¿Cuál es el resultado?",
+      "claims": [
+        "El valor correcto del paso «Calcula el producto antes de sumar» es 14.",
+        "El resultado solicitado es 62.",
+        "En otro cálculo, la expresión 42+4×2 vale 50."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Distinguir suma y producto sin agrupación y reconocer un error de precedencia."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-7",
+      "hash": "273ac85accb0f4a54249e0bf007e54ff90cf23d46d6e297262b2a2815a70f0c1",
+      "level": "principiante",
+      "operation": "precedencia-sin-parentesis",
+      "prompt": "Calcula 27+8×3. ¿Cuál es el resultado?",
+      "claims": [
+        "El resultado solicitado es 51.",
+        "El valor correcto del paso «Calcula el producto antes de sumar» es 11.",
+        "En otro cálculo, la expresión 45+4×3 vale 147."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Distinguir suma y producto sin agrupación y reconocer un error de precedencia."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-8",
+      "hash": "fd71bb9cbf54f161fdaf88c56dd7d5603133d4c7e8a3465f9ccd457044803d44",
+      "level": "principiante",
+      "operation": "precedencia-sin-parentesis",
+      "prompt": "Calcula 30+9×4. ¿Cuál es el resultado?",
+      "claims": [
+        "El resultado solicitado es 156.",
+        "En otro cálculo, la expresión 48+4×4 vale 64.",
+        "El valor correcto del paso «Calcula el producto antes de sumar» es 36."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Distinguir suma y producto sin agrupación y reconocer un error de precedencia."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-0",
+      "hash": "2bd28e15a6dca2b25eff4a56b0915297eeec7d14e0edb7ed165e35d44277d35e",
+      "level": "intermedio",
+      "operation": "presupuesto-dos-compras",
+      "prompt": "Una persona tiene L 230. Compra 8 artículos a L 6 cada uno y otro artículo por L 13. ¿Cuánto dinero le queda, en lempiras?",
+      "claims": [
+        "El resultado solicitado es 195.",
+        "En otro cálculo, la expresión 248−4×3−3 vale 233.",
+        "El valor correcto del paso «Calcula el costo de los artículos de igual precio» es 48."
+      ],
+      "objective_ids_proposed": [
+        "OP-02",
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Interpretar dos gastos, uno multiplicativo, y determinar el saldo; verificar la expresión de transferencia separada."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-1",
+      "hash": "4bc9440216cc6a5c7d8758137b14ee9ab2ee71308931e5552f0e8a41ad91e7d1",
+      "level": "intermedio",
+      "operation": "presupuesto-dos-compras",
+      "prompt": "Una persona tiene L 241. Compra 9 artículos a L 6 cada uno y otro artículo por L 16. ¿Cuánto dinero le queda, en lempiras?",
+      "claims": [
+        "El resultado solicitado es 171.",
+        "El valor correcto del paso «Calcula el costo de los artículos de igual precio» es 15.",
+        "En otro cálculo, la expresión 259−4×4−3 vale 246."
+      ],
+      "objective_ids_proposed": [
+        "OP-02",
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Interpretar dos gastos, uno multiplicativo, y determinar el saldo; verificar la expresión de transferencia separada."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-2",
+      "hash": "5995dc1aa19948a7cc92d04ab9b0b47dec0a92a155fb90abe2c5dc5d1cd1c9bb",
+      "level": "intermedio",
+      "operation": "presupuesto-dos-compras",
+      "prompt": "Una persona tiene L 252. Compra 10 artículos a L 6 cada uno y otro artículo por L 19. ¿Cuánto dinero le queda, en lempiras?",
+      "claims": [
+        "El valor correcto del paso «Calcula el costo de los artículos de igual precio» es 60.",
+        "El resultado solicitado es 211.",
+        "En otro cálculo, la expresión 270−4×5−3 vale 247."
+      ],
+      "objective_ids_proposed": [
+        "OP-02",
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Interpretar dos gastos, uno multiplicativo, y determinar el saldo; verificar la expresión de transferencia separada."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-3",
+      "hash": "8ded3aa11ae3eedadb8e60983a73a32461c1b9f88ecbbdff59b4c048fe6d41b2",
+      "level": "intermedio",
+      "operation": "reconstruir-inventario-inicial",
+      "prompt": "Un depósito termina con 135 unidades tras recibir 6 cajas de 4 unidades y retirar 11 unidades. ¿Cuántas unidades tenía antes de esos movimientos?",
+      "claims": [
+        "El resultado solicitado es 148.",
+        "En otro cálculo, la expresión 153−(4×8−6) vale 127.",
+        "El valor correcto del paso «Calcula las unidades recibidas» es 10."
+      ],
+      "objective_ids_proposed": [
+        "OP-02",
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Invertir entradas y salidas para reconstruir el estado inicial; distinguir resta de grupo y signo interior."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-4",
+      "hash": "8c2dca4095591cde1c91133b302132dadaad6a94d15491af420e247395451233",
+      "level": "intermedio",
+      "operation": "reconstruir-inventario-inicial",
+      "prompt": "Un depósito termina con 142 unidades tras recibir 7 cajas de 4 unidades y retirar 13 unidades. ¿Cuántas unidades tenía antes de esos movimientos?",
+      "claims": [
+        "El resultado solicitado es 127.",
+        "El valor correcto del paso «Calcula las unidades recibidas» es 28.",
+        "En otro cálculo, la expresión 160−(4×2−6) vale 146."
+      ],
+      "objective_ids_proposed": [
+        "OP-02",
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Invertir entradas y salidas para reconstruir el estado inicial; distinguir resta de grupo y signo interior."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-5",
+      "hash": "25977688403b9a7b4a614c1937b59b94b29112b414e99cc8dcc4e7f5b3849548",
+      "level": "intermedio",
+      "operation": "reconstruir-inventario-inicial",
+      "prompt": "Un depósito termina con 149 unidades tras recibir 8 cajas de 4 unidades y retirar 15 unidades. ¿Cuántas unidades tenía antes de esos movimientos?",
+      "claims": [
+        "El valor correcto del paso «Calcula las unidades recibidas» es 12.",
+        "El resultado solicitado es 166.",
+        "En otro cálculo, la expresión 167−(4×3−6) vale 161."
+      ],
+      "objective_ids_proposed": [
+        "OP-02",
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Invertir entradas y salidas para reconstruir el estado inicial; distinguir resta de grupo y signo interior."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-0",
+      "hash": "085c51a2c3daaca3fca042fbee834d6201a540459efa75edb9f0e8b3e0843fec",
+      "level": "intermedio",
+      "operation": "cambio-contextual-inventario",
+      "prompt": "Una bodega tiene 18 cajas con 9 piezas cada una. Retira 3 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?",
+      "claims": [
+        "El resultado de la situación o expresión es 165.",
+        "El valor correcto del paso «Calcula cuántas cajas quedan» es 15.",
+        "En otro cálculo, la expresión (36−4)×(4+5) vale 324."
+      ],
+      "objective_ids_proposed": [
+        "OP-02",
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Modificar cantidad de cajas y contenido de cada caja restante, no el total original directamente."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-1",
+      "hash": "d11eae9d2b101727e570734d5543aee84764fe4f04ec3be60274b13dc287d16c",
+      "level": "intermedio",
+      "operation": "cambio-contextual-inventario",
+      "prompt": "Una bodega tiene 21 cajas con 10 piezas cada una. Retira 4 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?",
+      "claims": [
+        "El resultado correcto es 252.",
+        "En otro cálculo, la expresión (39−4)×(5+6) vale 385.",
+        "El valor correcto del paso «Calcula cuántas cajas quedan» es 25."
+      ],
+      "objective_ids_proposed": [
+        "OP-02",
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Modificar cantidad de cajas y contenido de cada caja restante, no el total original directamente."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-2",
+      "hash": "ccc09d49dfd62b3f795b155689d808a78cfbcf76495eda71b454bdb35559e825",
+      "level": "intermedio",
+      "operation": "cambio-contextual-inventario",
+      "prompt": "Una bodega tiene 24 cajas con 11 piezas cada una. Retira 5 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?",
+      "claims": [
+        "El valor correcto del paso «Calcula cuántas cajas quedan» es 19.",
+        "El resultado correcto es 312.",
+        "En otro cálculo, la expresión (42−4)×(6+2) vale 304."
+      ],
+      "objective_ids_proposed": [
+        "OP-02",
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Modificar cantidad de cajas y contenido de cada caja restante, no el total original directamente."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-3",
+      "hash": "99d6eebfa654fff6b4e5f79c1a9fef6f14b5c29996f61314f5dff4fbcdd9da87",
+      "level": "intermedio",
+      "operation": "inventario-flujos-independientes",
+      "prompt": "Entran 24 paquetes de 7 unidades y salen 2 paquetes de 4 unidades. ¿Cuál es el aumento neto de unidades?",
+      "claims": [
+        "El resultado solicitado es 160.",
+        "El valor correcto del paso «Calcula las unidades que entran» es 31.",
+        "En otro cálculo, la expresión 43×5−2×4 vale 223."
+      ],
+      "objective_ids_proposed": [
+        "OP-02",
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Modelar dos flujos multiplicativos con signos opuestos; la transferencia tiene factores independientes, sin cancelación exigida."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-4",
+      "hash": "cac6fdd94c2d4a3cfb600ba9001e9eb180055d11bd11f589bdacd6ae47030ea7",
+      "level": "intermedio",
+      "operation": "inventario-flujos-independientes",
+      "prompt": "Entran 27 paquetes de 8 unidades y salen 3 paquetes de 5 unidades. ¿Cuál es el aumento neto de unidades?",
+      "claims": [
+        "El resultado solicitado es 231.",
+        "En otro cálculo, la expresión 45×4−3×5 vale 165.",
+        "El valor correcto del paso «Calcula las unidades que entran» es 216."
+      ],
+      "objective_ids_proposed": [
+        "OP-02",
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Modelar dos flujos multiplicativos con signos opuestos; la transferencia tiene factores independientes, sin cancelación exigida."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-5",
+      "hash": "84f263810f845a0e3663f2b0b306a366085c862747591ca774e426770c77669b",
+      "level": "intermedio",
+      "operation": "inventario-flujos-independientes",
+      "prompt": "Entran 30 paquetes de 9 unidades y salen 4 paquetes de 6 unidades. ¿Cuál es el aumento neto de unidades?",
+      "claims": [
+        "El valor correcto del paso «Calcula las unidades que entran» es 39.",
+        "El resultado solicitado es 294.",
+        "En otro cálculo, la expresión 48×4−4×6 vale 168."
+      ],
+      "objective_ids_proposed": [
+        "OP-02",
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Modelar dos flujos multiplicativos con signos opuestos; la transferencia tiene factores independientes, sin cancelación exigida."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-6",
+      "hash": "935ccc7d122f58106b9df15174ba00e5a5add9e49513f459b011555dff59bc1f",
+      "level": "intermedio",
+      "operation": "reparto-neto-exacto",
+      "prompt": "Hay 24 cajas con 12 piezas cada una. Se retiran 2 grupos de 6 piezas y se reparte el resto entre 6 personas por igual. ¿Cuántas piezas recibe cada persona?",
+      "claims": [
+        "El resultado solicitado es 46.",
+        "El valor correcto del paso «Calcula el total de piezas después de retirar los grupos» es 276.",
+        "En otro cálculo, la expresión (42×4−7×4)÷4 vale 14."
+      ],
+      "objective_ids_proposed": [
+        "OP-02",
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Calcular inventario neto antes del reparto y aplicar el divisor al grupo completo."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-7",
+      "hash": "b09cba0357f84b93b398ceaa636053f0b59114f8310ef992b9802ca89038c6ea",
+      "level": "intermedio",
+      "operation": "reparto-neto-exacto",
+      "prompt": "Hay 27 cajas con 14 piezas cada una. Se retiran 3 grupos de 7 piezas y se reparte el resto entre 7 personas por igual. ¿Cuántas piezas recibe cada persona?",
+      "claims": [
+        "El resultado solicitado es 57.",
+        "En otro cálculo, la expresión (45×4−2×4)÷4 vale 43.",
+        "El valor correcto del paso «Calcula el total de piezas después de retirar los grupos» es 378."
+      ],
+      "objective_ids_proposed": [
+        "OP-02",
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Calcular inventario neto antes del reparto y aplicar el divisor al grupo completo."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-8",
+      "hash": "3258bb902d1efc9ea794a9ad1d0775efa6e4ae96fcb1582fbcb08a57af9e56d0",
+      "level": "intermedio",
+      "operation": "reparto-neto-exacto",
+      "prompt": "Hay 30 cajas con 16 piezas cada una. Se retiran 4 grupos de 8 piezas y se reparte el resto entre 8 personas por igual. ¿Cuántas piezas recibe cada persona?",
+      "claims": [
+        "El valor correcto del paso «Calcula el total de piezas después de retirar los grupos» es 448.",
+        "El resultado solicitado es 64.",
+        "En otro cálculo, la expresión (48×4−4×4)÷4 vale 44."
+      ],
+      "objective_ids_proposed": [
+        "OP-02",
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Calcular inventario neto antes del reparto y aplicar el divisor al grupo completo."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-9",
+      "hash": "a752d59d2f6adb2011ba553851b80a4443a8dd00000742a9cd5c7193434087d0",
+      "level": "intermedio",
+      "operation": "raiz-producto-suma-resta",
+      "prompt": "Calcula √49 + 10 × 3 − 17. ¿Cuál es el resultado?",
+      "claims": [
+        "El resultado solicitado es 20.",
+        "El valor correcto del paso «Determina la raíz cuadrada principal» es -7.",
+        "En otro cálculo, la expresión √16+67×5−5 vale 350."
+      ],
+      "objective_ids_proposed": [
+        "OP-01",
+        "OP-04"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Combinar raíz principal, multiplicación y operaciones de menor prioridad sin apoyo visual."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-10",
+      "hash": "37b83ea24e3addf78d08204dea2609820b3ea1907d3f6dc9e1886979d72a4c80",
+      "level": "intermedio",
+      "operation": "raiz-producto-suma-resta",
+      "prompt": "Calcula √64 + 11 × 4 − 20. ¿Cuál es el resultado?",
+      "claims": [
+        "El resultado solicitado es 16.",
+        "En otro cálculo, la expresión √16+82×6−6 vale 490.",
+        "El valor correcto del paso «Determina la raíz cuadrada principal» es 8."
+      ],
+      "objective_ids_proposed": [
+        "OP-01",
+        "OP-04"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Combinar raíz principal, multiplicación y operaciones de menor prioridad sin apoyo visual."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-11",
+      "hash": "598edd359f4ce1c836479650c91d626a91e27c6df2af51af4ff6ec6aa6f1218d",
+      "level": "intermedio",
+      "operation": "raiz-producto-suma-resta",
+      "prompt": "Calcula √81 + 12 × 5 − 23. ¿Cuál es el resultado?",
+      "claims": [
+        "El valor correcto del paso «Determina la raíz cuadrada principal» es -9.",
+        "El resultado solicitado es 28.",
+        "En otro cálculo, la expresión √16+99×7−2 vale 695."
+      ],
+      "objective_ids_proposed": [
+        "OP-01",
+        "OP-04"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Combinar raíz principal, multiplicación y operaciones de menor prioridad sin apoyo visual."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-0",
+      "hash": "9904eaca509ea00ff59e7e97e92733c454ed2230a2c8b14bf588c8ed0568232a",
+      "level": "avanzado",
+      "operation": "factor-comun-diferencia-compuesta",
+      "prompt": "Simplifica 48 × 5 − (48 − 7) × 5. ¿Cuál es el valor?",
+      "claims": [
+        "El resultado solicitado es 35.",
+        "El valor correcto del paso «Calcula el factor dentro del paréntesis» es 41.",
+        "En otro cálculo, la expresión 66×(4+7)−(66−5)×(4+7) vale 1397."
+      ],
+      "objective_ids_proposed": [
+        "OP-01",
+        "OP-03"
+      ],
+      "F": {
+        "score": 2,
+        "reason": "El resultado puede obtenerse calculando ambos productos. La afirmación no exige justificar factor común ni equivalencia; falta evidencia de estrategia avanzada."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-1",
+      "hash": "e3b06c4ae9d50948fa24f991a0e146fad04f56eccce8b370837a635bc9c9d98d",
+      "level": "avanzado",
+      "operation": "factor-comun-diferencia-compuesta",
+      "prompt": "Simplifica 53 × 6 − (53 − 8) × 6. ¿Cuál es el valor?",
+      "claims": [
+        "El valor correcto del paso «Calcula el factor dentro del paréntesis» es 61.",
+        "El resultado solicitado es 273.",
+        "En otro cálculo, la expresión 71×(4+8)−(71−5)×(4+8) vale 60."
+      ],
+      "objective_ids_proposed": [
+        "OP-01",
+        "OP-03"
+      ],
+      "F": {
+        "score": 2,
+        "reason": "El resultado puede obtenerse calculando ambos productos. La afirmación no exige justificar factor común ni equivalencia; falta evidencia de estrategia avanzada."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-2",
+      "hash": "f5f7bcf6cad3bf9819e5504a9fd1b35eb99232667a41c12a176ba9e3b9fd67c3",
+      "level": "avanzado",
+      "operation": "factor-comun-diferencia-compuesta",
+      "prompt": "Simplifica 58 × 7 − (58 − 9) × 7. ¿Cuál es el valor?",
+      "claims": [
+        "El resultado solicitado es 357.",
+        "En otro cálculo, la expresión 76×(4+2)−(76−5)×(4+2) vale 30.",
+        "El valor correcto del paso «Calcula el factor dentro del paréntesis» es 49."
+      ],
+      "objective_ids_proposed": [
+        "OP-01",
+        "OP-03"
+      ],
+      "F": {
+        "score": 2,
+        "reason": "El resultado puede obtenerse calculando ambos productos. La afirmación no exige justificar factor común ni equivalencia; falta evidencia de estrategia avanzada."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-3",
+      "hash": "a4095a447f96d906bbc35c51d0770585ae6564fc59578b0343c05f8f815eea53",
+      "level": "avanzado",
+      "operation": "resta-anidada-distributiva",
+      "prompt": "Calcula 57 − [17 − 4 × (13 − 3)]. ¿Cuál es el resultado?",
+      "claims": [
+        "El resultado solicitado es 80.",
+        "El valor correcto del paso «Resuelve el paréntesis interior» es 16.",
+        "En otro cálculo, la expresión 75−[4−5×(6−8)] vale 81."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Agrupaciones anidadas, resta exterior y cambio de signo del producto; transferencia con diferencia interna negativa. No acredita por sí sola justificación distributiva OP-03."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-4",
+      "hash": "8c72ac2049cb85b4c209764196c06d1903e5ec0a9769b8c2dc5162055e207316",
+      "level": "avanzado",
+      "operation": "resta-anidada-distributiva",
+      "prompt": "Calcula 62 − [18 − 4 × (14 − 4)]. ¿Cuál es el resultado?",
+      "claims": [
+        "El valor correcto del paso «Resuelve el paréntesis interior» es 10.",
+        "El resultado solicitado es 4.",
+        "En otro cálculo, la expresión 80−[4−6×(6−8)] vale 64."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Agrupaciones anidadas, resta exterior y cambio de signo del producto; transferencia con diferencia interna negativa. No acredita por sí sola justificación distributiva OP-03."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-5",
+      "hash": "c50f92a289f2fc73b38e83ae93e68dee6dbc09d994d7da73e28bcb815dd2a3e1",
+      "level": "avanzado",
+      "operation": "resta-anidada-distributiva",
+      "prompt": "Calcula 67 − [19 − 4 × (15 − 5)]. ¿Cuál es el resultado?",
+      "claims": [
+        "El resultado solicitado es 8.",
+        "En otro cálculo, la expresión 85−[4−7×(6−8)] vale 67.",
+        "El valor correcto del paso «Resuelve el paréntesis interior» es 20."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Agrupaciones anidadas, resta exterior y cambio de signo del producto; transferencia con diferencia interna negativa. No acredita por sí sola justificación distributiva OP-03."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-0",
+      "hash": "abd323e83f63bb44ffa45631fe4f33ce2dc7d49dbce244466b191966c0d168fa",
+      "level": "avanzado",
+      "operation": "distributiva-signo-negativo",
+      "prompt": "Simplifica 3×(18−4)−3×18. ¿Qué valor se obtiene?",
+      "claims": [
+        "El resultado correcto es 12.",
+        "En otro cálculo, la expresión 21×(4−10)−6×(4−10) vale -90.",
+        "El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 4."
+      ],
+      "objective_ids_proposed": [
+        "OP-01",
+        "OP-03"
+      ],
+      "F": {
+        "score": 2,
+        "reason": "El paso del estímulo apunta al término negativo, pero el nuevo cálculo permite evaluar productos sin justificar la transformación; el nivel avanzado completo queda pendiente."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-1",
+      "hash": "319c1df8cf116b7335ca6ddc3004fa81c3f2a58f62ba25a0adf4487f349c30ef",
+      "level": "avanzado",
+      "operation": "distributiva-signo-negativo",
+      "prompt": "Simplifica 4×(21−5)−4×21. ¿Qué valor se obtiene?",
+      "claims": [
+        "El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 21.",
+        "El resultado correcto es 20.",
+        "En otro cálculo, la expresión 22×(4−6)−2×(4−6) vale -40."
+      ],
+      "objective_ids_proposed": [
+        "OP-01",
+        "OP-03"
+      ],
+      "F": {
+        "score": 2,
+        "reason": "El paso del estímulo apunta al término negativo, pero el nuevo cálculo permite evaluar productos sin justificar la transformación; el nivel avanzado completo queda pendiente."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-2",
+      "hash": "715a77e6be8626c2377fc3190a8e305d690cf8c5c23c28837edccb26206eb0b1",
+      "level": "avanzado",
+      "operation": "distributiva-signo-negativo",
+      "prompt": "Simplifica 5×(24−6)−5×24. ¿Qué valor se obtiene?",
+      "claims": [
+        "El resultado de la situación o expresión es -30.",
+        "El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 6.",
+        "En otro cálculo, la expresión 23×(4−9)−3×(4−9) vale -130."
+      ],
+      "objective_ids_proposed": [
+        "OP-01",
+        "OP-03"
+      ],
+      "F": {
+        "score": 2,
+        "reason": "El paso del estímulo apunta al término negativo, pero el nuevo cálculo permite evaluar productos sin justificar la transformación; el nivel avanzado completo queda pendiente."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-3",
+      "hash": "9678c8ad901135f4eea835c73653d69258592d13d38d5d297d13fc9ea9d70818",
+      "level": "avanzado",
+      "operation": "factor-comun-dos-grupos",
+      "prompt": "Simplifica 24×11−24×2+4×11−4×2. ¿Cuál es el valor?",
+      "claims": [
+        "El resultado solicitado es 180.",
+        "En otro cálculo, la expresión 42×4−42×6+6×4−6×6 vale -96.",
+        "El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 13."
+      ],
+      "objective_ids_proposed": [
+        "OP-01",
+        "OP-03"
+      ],
+      "F": {
+        "score": 2,
+        "reason": "Reconocer diferencia común es útil, pero comprobar valores no obliga a explicar por qué se conserva la equivalencia ni a elegir una estrategia."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-4",
+      "hash": "16b7e5907650c66807faa78844e534cd9b0f9f39d2b196a578322da06ab2f7d0",
+      "level": "avanzado",
+      "operation": "factor-comun-dos-grupos",
+      "prompt": "Simplifica 27×12−27×3+5×12−5×3. ¿Cuál es el valor?",
+      "claims": [
+        "El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 9.",
+        "El resultado solicitado es 198.",
+        "En otro cálculo, la expresión 45×4−45×7+4×4−4×7 vale -147."
+      ],
+      "objective_ids_proposed": [
+        "OP-01",
+        "OP-03"
+      ],
+      "F": {
+        "score": 2,
+        "reason": "Reconocer diferencia común es útil, pero comprobar valores no obliga a explicar por qué se conserva la equivalencia ni a elegir una estrategia."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-5",
+      "hash": "c18c2bc3d7dd1594a3c0351eb92d3ba6cb7c35352b3fddead0b4c71007e9c42f",
+      "level": "avanzado",
+      "operation": "factor-comun-dos-grupos",
+      "prompt": "Simplifica 30×13−30×4+6×13−6×4. ¿Cuál es el valor?",
+      "claims": [
+        "El resultado solicitado es 324.",
+        "El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 17.",
+        "En otro cálculo, la expresión 48×4−48×8+2×4−2×8 vale -184."
+      ],
+      "objective_ids_proposed": [
+        "OP-01",
+        "OP-03"
+      ],
+      "F": {
+        "score": 2,
+        "reason": "Reconocer diferencia común es útil, pero comprobar valores no obliga a explicar por qué se conserva la equivalencia ni a elegir una estrategia."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-6",
+      "hash": "174c48e9741da424cb21c8f49fb9b726767ad39d8e8869d9fa0bbe2c0239f0e7",
+      "level": "avanzado",
+      "operation": "diferencia-productos-no-identicos",
+      "prompt": "Calcula 24×(13−2)−4×(13+2). ¿Cuál es el valor?",
+      "claims": [
+        "El resultado solicitado es 324.",
+        "En otro cálculo, la expresión 42×(4−8)−4×(4+8) vale -216.",
+        "El valor correcto del paso «Calcula el primer producto completo» es 264."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 2,
+        "reason": "Se evalúan dos productos con grupos distintos; no se solicita reconocer una cancelación inválida ni justificar una equivalencia. Reforzar decisión estratégica antes de certificar como avanzado."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-7",
+      "hash": "0327165b411578b66742843f190b283848faee46d904dffea85d16cdc793736c",
+      "level": "avanzado",
+      "operation": "diferencia-productos-no-identicos",
+      "prompt": "Calcula 27×(14−3)−5×(14+3). ¿Cuál es el valor?",
+      "claims": [
+        "El valor correcto del paso «Calcula el primer producto completo» es 375.",
+        "El resultado solicitado es 382.",
+        "En otro cálculo, la expresión 45×(4−2)−5×(4+2) vale 60."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 2,
+        "reason": "Se evalúan dos productos con grupos distintos; no se solicita reconocer una cancelación inválida ni justificar una equivalencia. Reforzar decisión estratégica antes de certificar como avanzado."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-8",
+      "hash": "c819cf7588cceb675a8f3e8f91f325d46266bce4f4e7ed1756989d949509eb41",
+      "level": "avanzado",
+      "operation": "diferencia-productos-no-identicos",
+      "prompt": "Calcula 30×(15−4)−6×(15+4). ¿Cuál es el valor?",
+      "claims": [
+        "El resultado solicitado es 216.",
+        "El valor correcto del paso «Calcula el primer producto completo» es 330.",
+        "En otro cálculo, la expresión 48×(4−3)−6×(4+3) vale 90."
+      ],
+      "objective_ids_proposed": [
+        "OP-01"
+      ],
+      "F": {
+        "score": 2,
+        "reason": "Se evalúan dos productos con grupos distintos; no se solicita reconocer una cancelación inválida ni justificar una equivalencia. Reforzar decisión estratégica antes de certificar como avanzado."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-9",
+      "hash": "3f8d2c20783acce3fd8f895edbb7d5bf88371cffb57007bdb6fe28b24bd542b7",
+      "level": "avanzado",
+      "operation": "raiz-producto-cociente-agrupado",
+      "prompt": "Calcula 10 − √49 × 3 + (12 − 3) ÷ 3. ¿Cuál es el resultado?",
+      "claims": [
+        "El resultado solicitado es 34.",
+        "En otro cálculo, la expresión 28−√16×2+(16−6)÷2 vale 25.",
+        "El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es -21."
+      ],
+      "objective_ids_proposed": [
+        "OP-01",
+        "OP-04"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Combinar dos ramas independientes, raíz principal y producto con signo exterior, cociente de una agrupación y suma final; requiere coordinar el procedimiento."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-10",
+      "hash": "29a8fa4ff84ee2f69ce91e1cb82d145efa04a60c46c26f12173bf00552d605fd",
+      "level": "avanzado",
+      "operation": "raiz-producto-cociente-agrupado",
+      "prompt": "Calcula 11 − √64 × 4 + (19 − 3) ÷ 4. ¿Cuál es el resultado?",
+      "claims": [
+        "El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es 32.",
+        "El resultado solicitado es 47.",
+        "En otro cálculo, la expresión 29−√16×3+(27−9)÷3 vale 23."
+      ],
+      "objective_ids_proposed": [
+        "OP-01",
+        "OP-04"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Combinar dos ramas independientes, raíz principal y producto con signo exterior, cociente de una agrupación y suma final; requiere coordinar el procedimiento."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-11",
+      "hash": "70f932921476f37d4df0c88aeb635d25fe8243e894eb5e34fe74dfcb6ccdca76",
+      "level": "avanzado",
+      "operation": "raiz-producto-cociente-agrupado",
+      "prompt": "Calcula 12 − √81 × 5 + (28 − 3) ÷ 5. ¿Cuál es el resultado?",
+      "claims": [
+        "El resultado solicitado es -28.",
+        "El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es -45.",
+        "En otro cálculo, la expresión 30−√16×6+(30−18)÷6 vale 56."
+      ],
+      "objective_ids_proposed": [
+        "OP-01",
+        "OP-04"
+      ],
+      "F": {
+        "score": 3,
+        "reason": "Combinar dos ramas independientes, raíz principal y producto con signo exterior, cociente de una agrupación y suma final; requiere coordinar el procedimiento."
+      },
+      "source": "PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas",
+      "status": "REVIEW",
+      "remaining": [
+        "A_H_COMPLETE",
+        "G_BILATERAL_DISTRIBUTION",
+        "PUBLICATION"
+      ]
+    }
+  ],
+  "source_head_sha": "74383d3d5e54f8b050a6ad6d3cd38d47f709a40a",
+  "tested_checkout": "7161e77e565c610004dc23e29d13f3a1d267938d"
+}
