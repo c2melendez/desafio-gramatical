@@ -75,7 +75,7 @@
     "plan_sha256": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "external_research_required": true,
     "research_status": "CALIBRACION_CUALITATIVA_CON_LIMITACIONES",
-    "next_action": "R46: adjudicar por ID los 46 sucesores R36/R37/R41 con las 138 señales G locales de R45 (A–H, oráculo independiente); C09 pendiente; Idea principal/Célula P1.",
+    "next_action": "R46 verificado (46 candidatos, 138 afirmaciones, 0 REVIEW) pero pendiente de activación: live hash != candidate hash. Próximo: P1 activar R36/R37/R41 en mathM3Pool + regenerar selección y reconciliar 4 PASS R33 afectados, o R47 (257 revisión). C09 pendiente.",
     "previous_publication": {
       "sha": "f76f67b48019e982928bc0c0f8cb53d69dd4e5c9",
       "candidate_ci": 45710370482,
@@ -969,6 +969,22 @@
       "semantic_pass": 0,
       "scope_note": "Señales exactas/estructurales/repaso son diagnóstico, no duplicado material ni promoción.",
       "remaining_r21": 46
+    },
+    "r46_revision": {
+      "status": "CANDIDATE_VERIFIED_PENDING_ACTIVATION",
+      "verifier": "qa/certification/rdg/verify-r46-successors.mjs",
+      "generator": "qa/certification/rdg/generate-r46-pass.mjs",
+      "pass_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R46-pass.json",
+      "verification_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R46-verification.json",
+      "candidates": 46,
+      "assertions": 138,
+      "pass_candidate": 46,
+      "review": 0,
+      "reusable_counted": 0,
+      "macro_confirmed_minimum": 147,
+      "index_result": "147 reutilizables, 46 revalidacion, 257 revision, registered_pass 193",
+      "blocker": "live content hash != candidate hash; activation (wire R36/R37/R41 into mathM3Pool + regenerate selection) required before counting",
+      "note": "No PASS transferido. content_hash permanece como hash de candidato verificado; live_content_sha256 documenta el hash live divergente."
     }
   }
 }
