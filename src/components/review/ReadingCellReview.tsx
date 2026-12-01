@@ -1,5 +1,6 @@
 import {useState,useEffect,useRef} from "react";
 import {ReviewConceptDiagram} from "./ReviewConceptDiagram";
+import {ReadingFoundationMap} from "./ReadingFoundationMap";
 import {CellFoundationMap} from "./CellFoundationMap";
 import {IDEA_PRINCIPAL_ROUTE,CELULA_ROUTE} from "@/lib/rdg/reading-cell-candidates";
 import {DISCOVERY} from "@/lib/rdg/reading-cell-discovery";
@@ -21,6 +22,7 @@ export function ReadingCellReview({route}:{route:Route}){
   <h2 className="text-xl font-bold">{title} · {guided?"Descubrimiento guiado":"Transferencia inédita"}</h2>
   <p aria-live="polite">Actividad {index+1} de {tasks.length}</p><progress aria-label="Avance del repaso" value={index} max={tasks.length}/>
   {guided&&route.id===CELULA_ROUTE.id&&<CellFoundationMap/>}
+  {guided&&route.id===IDEA_PRINCIPAL_ROUTE.id&&<ReadingFoundationMap/>}
   <h3 className="font-bold">{task.title}</h3>
   <p>{task.prompt}</p>
   {guided&&bridge.length>0&&<section aria-label="Organizador de razonamiento" className="space-y-2">
