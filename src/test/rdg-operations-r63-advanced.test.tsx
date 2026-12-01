@@ -64,6 +64,13 @@ it("R63: all 62 advanced replacements, exact independent key and step, eight fam
   changed.push({id:q.id,previous_sha256:sha(old),candidate_sha256:sha(q),family:q.operation,prompt:q.prompt,key:k,step:s,semantic_status:"REVIEW"});
  }
  expect(changed).toHaveLength(62);expect(new Set(changed.map(x=>x.id))).toEqual(new Set(R63_IDS));expect(families.size).toBe(8);expect(routes).toBe(620);
+ if(front.r63_repair_path){
+  const receipt=read(front.r63_repair_path);
+  expect(receipt.authority).toBe("RECONCILED_CANDIDATE_NO_PASS_NO_ACTIVATION");
+  const frozen=new Map<string,{id:string;previous_sha256:string;candidate_sha256:string;family:string;prompt:string;key:string;step:string;semantic_status:string}>(receipt.records.map((x:{id:string})=>[x.id,x]));
+  expect(frozen.size).toBe(62);
+  for(const x of changed){const f=frozen.get(x.id);expect(f).toBeDefined();expect(f).toMatchObject(x);}
+ }
  for(const x of changed)console.log("R63_INDIVIDUAL "+JSON.stringify(x));
  console.log("R63_SUMMARY "+JSON.stringify({replaced:62,unique_stimuli:stimuli.size,families:families.size,ui_paths:routes,preserved:passed.size,new_pass:0}));
 },120000);
