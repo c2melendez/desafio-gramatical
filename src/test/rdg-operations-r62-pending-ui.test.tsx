@@ -118,14 +118,19 @@ it("R79 isolated equivalence successors: polynomial identity oracle, hashes, all
  const active=mathM3ActivePool("Aritmética","Operaciones","avanzado","clasificar");
  const eligible=new Set(R79_IDS);expect(eligible.size).toBe(12);
  const found=active.filter(q=>eligible.has(q.id));expect(found).toHaveLength(12);
- // With no division or roots and at most two occurrences of the unknown
- // per side, each expression is a polynomial of degree at most two.
- // Three distinct evaluations prove equality; a mismatch is a counterexample.
+ // Bound the degree structurally: multiplication adds degrees, sums take
+ // the maximum, unary signs preserve degree. No division or roots admitted.
+ const degree=(s:string)=>{
+  const tokens=s.replace(/−/g,"-").match(/\d+|[□()+×-]/g)??[];
+  if(tokens.join("")!==s.replace(/−/g,"-"))throw Error("unsupported polynomial");
+  let i=0;
+  const atom=():number=>{const t=tokens[i++];if(t==="+"||t==="-")return atom();if(t==="("){const d=sum();if(tokens[i++]!==")")throw Error("missing group");return d;}if(t==="□")return 1;if(t&&/^\d+$/.test(t))return 0;throw Error("invalid atom");};
+  const product=():number=>{let d=atom();while(tokens[i]==="×"){i++;d+=atom();}return d;};
+  const sum=():number=>{let d=product();while(tokens[i]==="+"||tokens[i]==="-"){i++;d=Math.max(d,product());}return d;};
+  const d=sum();if(i!==tokens.length)throw Error("trailing tokens");return d;
+ };
  const identity=(left:string,right:string)=>{
-  for(const s of [left,right]){
-   expect(s).toMatch(/^[0-9□()+−×-]+$/);
-   expect((s.match(/□/g)??[]).length).toBeLessThanOrEqual(2);
-  }
+  for(const s of [left,right])expect(degree(s)).toBeLessThanOrEqual(2);
   const points=[0n,1n,-1n].map(n=>{
    const a=evaluateVisibleExpression(left,[n,1n]) as [bigint,bigint];
    const b=evaluateVisibleExpression(right,[n,1n]) as [bigint,bigint];
@@ -135,6 +140,7 @@ it("R79 isolated equivalence successors: polynomial identity oracle, hashes, all
  };
  expect(identity("(□+1)×(□−1)","□×□−1").truth).toBe(true);
  expect(identity("□×□","□").truth).toBe(false);
+ expect(()=>identity("□×(□−1)×(□+1)","0")).toThrow();
  for(const old of found){
   const q=repairOperationR79Candidate(old),previous=sha(old),candidate=sha(q);
   expect(previous).toBe(selections.get(old.id));expect(candidate).not.toBe(previous);
