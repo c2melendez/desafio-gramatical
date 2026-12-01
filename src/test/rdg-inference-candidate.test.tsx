@@ -1,0 +1,34 @@
+import {afterEach,expect,it} from "vitest";
+import {cleanup,fireEvent,render,screen,within} from "@testing-library/react";
+import {SharedReview,ReviewActivity} from "@/components/review/SharedReview";
+import {INFERENCE_REVIEW} from "@/lib/rdg/inference-candidate";
+import {readingPool} from "@/lib/reading";
+import {LEVELS,type Mode} from "@/lib/grammar";
+afterEach(cleanup);
+const expected:Record<string,string>={"IN-A1":"El grupo probablemente no verá esa función","IN-A2":"La humedad dificultó que las piezas estuvieran listas","IN-A3":"El sistema nuevo pudo contribuir, pero no se aisló su efecto","IN-T1":"Nuria probablemente busca algo que olvidó","IN-T2":"Dependía de información que todavía no estaba disponible","IN-T3":"El horario pudo ayudar, pero la gratuidad también pudo influir"};
+it("R72 inference: six original stimuli, independent keyed reconstruction and all 24 feedback paths",()=>{
+ for(const [transfer,tasks] of [[false,INFERENCE_REVIEW.lessons],[true,INFERENCE_REVIEW.transfer]] as const)for(const task of tasks){
+  expect(task.answer).toBe(expected[task.id]);expect(new Set(task.options).size).toBe(4);
+  for(const option of task.options){render(<ReviewActivity task={task} transfer={transfer}/>);fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:option,exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));const feedback=screen.getByRole("status");expect(feedback).toHaveTextContent(task.explanation);if(option!==task.answer)expect(feedback).toHaveTextContent(task.errors[option]);cleanup();}
+ }
+});
+it("R72 inference: voluntary navigation, conceptual reveal, no hints during transfer",()=>{
+ render(<SharedReview route={INFERENCE_REVIEW} back={<a href="/?subtema=Inferencias">Volver a los juegos</a>}/>);
+ expect(screen.getByRole("heading",{name:"Modo Repaso: Inferencias"})).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Revelar siguiente paso"}));
+ expect(screen.getByText("2 de 3 pasos visibles")).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
+ expect(screen.queryByRole("region",{name:"Organizador de razonamiento"})).not.toBeInTheDocument();
+ expect(screen.queryByRole("button",{name:"Necesito una pista"})).not.toBeInTheDocument();
+ expect(screen.getByRole("link",{name:"Volver a los juegos"})).toHaveAttribute("href","/?subtema=Inferencias");
+});
+it("R72 local transfer screen on actual Inferencias pool, no semantic claim",()=>{
+ const modes:Mode[]=["clasificar","quiz","construir"];
+ const bank=LEVELS.flatMap(l=>modes.flatMap(m=>readingPool(l,"Inferencias",m)));
+ expect(bank.length).toBe(450);
+ const norm=(s:string)=>s.normalize("NFKC").toLocaleLowerCase("es").replace(/\s+/g," ").trim();
+ const fields=bank.flatMap(q=>{const r=q as unknown as Record<string,unknown>;return ["prompt","question","passage"].flatMap(k=>typeof r[k]==="string"?[norm(r[k] as string)]:[]);});
+ expect(fields.length).toBeGreaterThan(0);
+ for(const t of INFERENCE_REVIEW.transfer)expect(fields.includes(norm(t.prompt))).toBe(false);
+ console.log("R72_INFERENCE_CANDIDATE "+JSON.stringify({bank_records:bank.length,activities:3,transfers:3,exact_matches:0,authority:"LOCAL_SCREEN_ONLY",rdg_ready:false}));
+});
