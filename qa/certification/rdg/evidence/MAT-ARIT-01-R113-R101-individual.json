@@ -1,0 +1,673 @@
+{
+  "authority": "INDIVIDUAL_R101_REVIEW_NO_PASS",
+  "scope": "MAT-ARIT-01",
+  "criteria_revision": "7.9",
+  "local": {
+    "checkout": "371ea593a1822fc99fd6d5b1376c593dc2be0f7d",
+    "run": 46735533404,
+    "job": 142958250173,
+    "conclusion": "success"
+  },
+  "bilateral": {
+    "checkout": "a694362e455a90dcfa1843f9b05b078ac740e4f1",
+    "run": 46732820551,
+    "job": 142948531968,
+    "conclusion": "success"
+  },
+  "records": [
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-0",
+      "content_sha256": "772a9a564d18f9044f500eedd4a694816dc7f44555cb481619093833a3e0f8ee",
+      "prompt": "Completa (□+7)×6−18 = 78. ¿Qué entero sustituye □?",
+      "key": "9",
+      "step": "96",
+      "mode": "quiz",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "anchors": [
+        "A8",
+        "A16"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Recuperar 18, dividir por 6 y deshacer la suma interior de 7."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Recuperar 18, dividir por 6 y deshacer la suma interior de 7. Resultado independiente 9, paso 96; oráculo visible y seis alternativas comprobados en CI R108."
+        },
+        "C": {
+          "score": 3,
+          "reason": "16 omite la resta interior; 3 invierte la recuperación de 18; 23 suma 7. En el paso, 78 omite recuperar, 60 resta y −96 cambia signo."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad textual Completa (□+7)×6−18 = 78. ¿Qué entero sustituye □? define un único entero; agrupaciones y operación solicitada explícitas."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Recuperar 18, dividir por 6 y deshacer la suma interior de 7. 16 omite la resta interior; 3 invierte la recuperación de 18; 23 suma 7. En el paso, 78 omite recuperar, 60 resta y −96 cambia signo. Se verificó el feedback de todas las decisiones visibles en CI R108."
+        },
+        "F": {
+          "score": 2,
+          "reason": "Tres inversas directas de constantes, sin elección entre cálculos independientes. Requiere aumentar profundidad para nivel avanzado."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Distingue recuperar el sustraendo exterior y la suma interna; no es calcular un producto conocido ni cancelar términos. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 15 veces y máximo por sesión 1."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo simbólico textual, sin imagen ni dependencia de color; 4 trayectorias funcionales con feedback y continuar verificadas. No acredita lector de pantalla físico."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "local": {
+        "exact": [],
+        "structural": [],
+        "appearances": 15,
+        "max_same_operation": 1
+      },
+      "bilateral": {
+        "exact": [],
+        "structural": [],
+        "near": [
+          {
+            "id": "matematicas-v2-basico-30",
+            "prompt": "¿Qué valor tiene 7 × (12 − 9)?",
+            "score": 0.16666666666666666
+          },
+          {
+            "id": "adm-mat-arit-01-r3-op03-distribution-negative",
+            "prompt": "¿Qué expresión es equivalente a −6 × (11 − 4) sin resolver el paréntesis?",
+            "score": 0.1111111111111111
+          },
+          {
+            "id": "matematicas-v2-intermedio-30",
+            "prompt": "Un registro resta 6 × 4 a 53. Se corrige el registro: debía restar 6 × 7. ¿Cuánto vale el resultado corregido?",
+            "score": 0.08695652173913043
+          }
+        ]
+      },
+      "ui_paths": 4,
+      "semantic_status": "REVIEW",
+      "activation_decision": "REPAIR_F"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-8",
+      "content_sha256": "2e46e0396ba3745d33f3524ab801ec46ca5244d05b1fd041d81f695123a6d9f0",
+      "prompt": "Completa 84−4×(□+3) = 28. ¿Qué entero sustituye □?",
+      "key": "11",
+      "step": "56",
+      "mode": "quiz",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "anchors": [
+        "A8",
+        "A16"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Aislar el producto como sustraendo: 84−28, dividir por 4 y restar 3."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Aislar el producto como sustraendo: 84−28, dividir por 4 y restar 3. Resultado independiente 11, paso 56; oráculo visible y seis alternativas comprobados en CI R108."
+        },
+        "C": {
+          "score": 3,
+          "reason": "14 omite restar 3, 17 lo suma, −17 invierte 84−28; 112 suma 84 y 28, 28 confunde resultado, −56 invierte diferencia."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad textual Completa 84−4×(□+3) = 28. ¿Qué entero sustituye □? define un único entero; agrupaciones y operación solicitada explícitas."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Aislar el producto como sustraendo: 84−28, dividir por 4 y restar 3. 14 omite restar 3, 17 lo suma, −17 invierte 84−28; 112 suma 84 y 28, 28 confunde resultado, −56 invierte diferencia. Se verificó el feedback de todas las decisiones visibles en CI R108."
+        },
+        "F": {
+          "score": 2,
+          "reason": "La inversión de una resta con sustraendo desconocido es útil, pero el problema solo tiene una cadena lineal de inversas explícitas. Falta profundidad avanzada."
+        },
+        "G": {
+          "score": 3,
+          "reason": "La incógnita está en el producto restado de un minuendo fijo; las referencias Sim evalúan expresiones ya determinadas. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 12 veces y máximo por sesión 1."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo simbólico textual, sin imagen ni dependencia de color; 4 trayectorias funcionales con feedback y continuar verificadas. No acredita lector de pantalla físico."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "local": {
+        "exact": [],
+        "structural": [],
+        "appearances": 12,
+        "max_same_operation": 1
+      },
+      "bilateral": {
+        "exact": [],
+        "structural": [],
+        "near": [
+          {
+            "id": "matematicas-v2-avanzado-30",
+            "prompt": "¿Cuál es el valor de −3 × [4 − (−2)] + 5?",
+            "score": 0.13333333333333333
+          },
+          {
+            "id": "adm-mat-arit-01-r3-op03-distribution-negative",
+            "prompt": "¿Qué expresión es equivalente a −6 × (11 − 4) sin resolver el paréntesis?",
+            "score": 0.1111111111111111
+          },
+          {
+            "id": "adm-mat-arit-01-r3-op04-root-fraction",
+            "prompt": "¿Cuál es el valor exacto de √(49/64) − 3/4 + 1/16?",
+            "score": 0.1111111111111111
+          }
+        ]
+      },
+      "ui_paths": 4,
+      "semantic_status": "REVIEW",
+      "activation_decision": "REPAIR_F"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-16",
+      "content_sha256": "ff865c73239f642e2a80cb0bd5ecfb2f1ade7551edbed0acac02ab0230905df4",
+      "prompt": "Completa 5×(□−2)+3×7 = 86. ¿Qué entero sustituye □?",
+      "key": "15",
+      "step": "65",
+      "mode": "quiz",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "anchors": [
+        "A8",
+        "A16"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Calcular 3×7 independientemente, restar 21, dividir por 5 y recuperar 2."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Calcular 3×7 independientemente, restar 21, dividir por 5 y recuperar 2. Resultado independiente 15, paso 65; oráculo visible y seis alternativas comprobados en CI R108."
+        },
+        "C": {
+          "score": 3,
+          "reason": "13 omite recuperar 2, 11 resta 2, 67 omite dividir; 86 omite restar producto, 107 lo suma, 21 confunde los productos."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad textual Completa 5×(□−2)+3×7 = 86. ¿Qué entero sustituye □? define un único entero; agrupaciones y operación solicitada explícitas."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Calcular 3×7 independientemente, restar 21, dividir por 5 y recuperar 2. 13 omite recuperar 2, 11 resta 2, 67 omite dividir; 86 omite restar producto, 107 lo suma, 21 confunde los productos. Se verificó el feedback de todas las decisiones visibles en CI R108."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Exige evaluar un producto conocido antes de aislar el otro, invertir operaciones y comprobar igualdad; amplía A8 sin repetir sus dos productos conocidos."
+        },
+        "G": {
+          "score": 3,
+          "reason": "La rama independiente 3×7 y el producto con incógnita son decisiones diferentes de una mera evaluación racional o de potencia. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 12 veces y máximo por sesión 1."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo simbólico textual, sin imagen ni dependencia de color; 4 trayectorias funcionales con feedback y continuar verificadas. No acredita lector de pantalla físico."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "local": {
+        "exact": [],
+        "structural": [],
+        "appearances": 12,
+        "max_same_operation": 1
+      },
+      "bilateral": {
+        "exact": [],
+        "structural": [],
+        "near": [
+          {
+            "id": "adm-mat-arit-01-r3-op04-order-rational",
+            "prompt": "¿Cuánto vale 1/3 − (−5/6 ÷ 5/2) × √16?",
+            "score": 0.21428571428571427
+          },
+          {
+            "id": "matematicas-v2-avanzado-30",
+            "prompt": "¿Cuál es el valor de −3 × [4 − (−2)] + 5?",
+            "score": 0.2
+          },
+          {
+            "id": "adm-mat-arit-01-r3-op04-power-exterior-sign",
+            "prompt": "¿Cuánto vale (−3)^2 − [−(3^2)]?",
+            "score": 0.18181818181818182
+          }
+        ]
+      },
+      "ui_paths": 4,
+      "semantic_status": "REVIEW",
+      "activation_decision": "ELIGIBLE_PENDING_ACTIVATION"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-15",
+      "content_sha256": "287908a6d9c700e228d06ff0a9da59456a00a5a396dc0b9bef9b582acfa76cd7",
+      "prompt": "Completa 3×(42−□)+8 = 92. ¿Qué entero sustituye □?",
+      "key": "14",
+      "step": "84",
+      "mode": "quiz",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "anchors": [
+        "A8",
+        "A16"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Quitar 8, dividir por 3 y reconstruir un sustraendo interior a partir de 42−28."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Quitar 8, dividir por 3 y reconstruir un sustraendo interior a partir de 42−28. Resultado independiente 14, paso 84; oráculo visible y seis alternativas comprobados en CI R108."
+        },
+        "C": {
+          "score": 3,
+          "reason": "28 toma el paréntesis por incógnita; −14 invierte la resta; 70 suma 42 y 28; 92 omite quitar 8, 100 suma y −84 invierte la diferencia."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad textual Completa 3×(42−□)+8 = 92. ¿Qué entero sustituye □? define un único entero; agrupaciones y operación solicitada explícitas."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Quitar 8, dividir por 3 y reconstruir un sustraendo interior a partir de 42−28. 28 toma el paréntesis por incógnita; −14 invierte la resta; 70 suma 42 y 28; 92 omite quitar 8, 100 suma y −84 invierte la diferencia. Se verificó el feedback de todas las decisiones visibles en CI R108."
+        },
+        "F": {
+          "score": 3,
+          "reason": "La incógnita ocupa el sustraendo interno, por lo que la última inversión exige reconocer una relación no conmutativa, no restar mecánicamente una constante."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Reconstruye un sustraendo dentro del producto, frente a las referencias de evaluación directa o cancelación sin incógnita. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 15 veces y máximo por sesión 1."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo simbólico textual, sin imagen ni dependencia de color; 4 trayectorias funcionales con feedback y continuar verificadas. No acredita lector de pantalla físico."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "local": {
+        "exact": [],
+        "structural": [],
+        "appearances": 15,
+        "max_same_operation": 1
+      },
+      "bilateral": {
+        "exact": [],
+        "structural": [],
+        "near": [
+          {
+            "id": "matematicas-v2-basico-45",
+            "prompt": "En 72 ÷ 8 × 3, ¿cuál es el resultado?",
+            "score": 0.14285714285714285
+          },
+          {
+            "id": "matematicas-v2-basico-15",
+            "prompt": "Un rótulo muestra 42 − 18 ÷ 3. ¿Cuál es su valor?",
+            "score": 0.125
+          },
+          {
+            "id": "adm-mat-arit-01-r3-op03-cancellation-condition",
+            "prompt": "Al simplificar 14 × 9 − 14 × 8 + 5 × 8, ¿qué expresión conserva exactamente el valor?",
+            "score": 0.1111111111111111
+          }
+        ]
+      },
+      "ui_paths": 4,
+      "semantic_status": "REVIEW",
+      "activation_decision": "ELIGIBLE_PENDING_ACTIVATION"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-1",
+      "content_sha256": "e30c834c39b49386af8549ec11a22b5ce6df3b881d3ae85584ef368444c1c292",
+      "prompt": "Completa (□−9)×(14−8) = 72. ¿Qué entero sustituye □?",
+      "key": "21",
+      "step": "6",
+      "mode": "construir",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "anchors": [
+        "A8",
+        "A16"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Evaluar 14−8, dividir 72 por ese factor y recuperar 9."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Evaluar 14−8, dividir 72 por ese factor y recuperar 9. Resultado independiente 21, paso 6; oráculo visible y seis alternativas comprobados en CI R108."
+        },
+        "C": {
+          "score": 3,
+          "reason": "12 omite recuperar 9; 3 resta 9; 81 omite dividir; 22 suma el segundo factor, 14 omite 8 y −6 invierte resta."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad textual Completa (□−9)×(14−8) = 72. ¿Qué entero sustituye □? define un único entero; agrupaciones y operación solicitada explícitas."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Evaluar 14−8, dividir 72 por ese factor y recuperar 9. 12 omite recuperar 9; 3 resta 9; 81 omite dividir; 22 suma el segundo factor, 14 omite 8 y −6 invierte resta. Se verificó el feedback de todas las decisiones visibles en CI R108."
+        },
+        "F": {
+          "score": 2,
+          "reason": "El primer paso está explícitamente indicado y el resto es una inversión simple; el nivel avanzado requiere mayor autonomía o profundidad."
+        },
+        "G": {
+          "score": 3,
+          "reason": "El factor conocido es una diferencia agrupada, y el estudiante reconstruye el otro factor en dos decisiones, no extrae factor común de cuatro productos. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 12 veces y máximo por sesión 1."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo simbólico textual, sin imagen ni dependencia de color; 16 trayectorias funcionales con feedback y continuar verificadas. No acredita lector de pantalla físico."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "local": {
+        "exact": [],
+        "structural": [],
+        "appearances": 12,
+        "max_same_operation": 1
+      },
+      "bilateral": {
+        "exact": [],
+        "structural": [],
+        "near": [
+          {
+            "id": "adm-mat-arit-01-r3-op03-cancellation-condition",
+            "prompt": "Al simplificar 14 × 9 − 14 × 8 + 5 × 8, ¿qué expresión conserva exactamente el valor?",
+            "score": 0.25
+          },
+          {
+            "id": "matematicas-v2-basico-30",
+            "prompt": "¿Qué valor tiene 7 × (12 − 9)?",
+            "score": 0.16666666666666666
+          },
+          {
+            "id": "matematicas-v2-basico-45",
+            "prompt": "En 72 ÷ 8 × 3, ¿cuál es el resultado?",
+            "score": 0.14285714285714285
+          }
+        ]
+      },
+      "ui_paths": 16,
+      "semantic_status": "REVIEW",
+      "activation_decision": "REPAIR_F"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-9",
+      "content_sha256": "432da0c2638d4e7c3d90d5c2a50958e5a40cc83e8932242f34b4d0d1991acf9d",
+      "prompt": "Completa 4×□+96÷(8−2) = 92. ¿Qué entero sustituye □?",
+      "key": "19",
+      "step": "16",
+      "mode": "construir",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "anchors": [
+        "A8",
+        "A16"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Evaluar primero el divisor 8−2 y 96÷6, después aislar 4×□ y dividir."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Evaluar primero el divisor 8−2 y 96÷6, después aislar 4×□ y dividir. Resultado independiente 19, paso 16; oráculo visible y seis alternativas comprobados en CI R108."
+        },
+        "C": {
+          "score": 3,
+          "reason": "23 omite restar el cociente; 27 lo suma; 76 omite dividir; 6 confunde divisor, 12 omite restar 2, 10 divide antes de agrupar."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad textual Completa 4×□+96÷(8−2) = 92. ¿Qué entero sustituye □? define un único entero; agrupaciones y operación solicitada explícitas."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Evaluar primero el divisor 8−2 y 96÷6, después aislar 4×□ y dividir. 23 omite restar el cociente; 27 lo suma; 76 omite dividir; 6 confunde divisor, 12 omite restar 2, 10 divide antes de agrupar. Se verificó el feedback de todas las decisiones visibles en CI R108."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Combina jerarquía de un cociente agrupado con reconstrucción de un factor y verificación de igualdad; integra T16 y A8 con condiciones nuevas."
+        },
+        "G": {
+          "score": 3,
+          "reason": "La división agrupada constituye una rama independiente que debe resolverse antes de reconstruir el producto desconocido. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 13 veces y máximo por sesión 1."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo simbólico textual, sin imagen ni dependencia de color; 16 trayectorias funcionales con feedback y continuar verificadas. No acredita lector de pantalla físico."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "local": {
+        "exact": [],
+        "structural": [],
+        "appearances": 13,
+        "max_same_operation": 1
+      },
+      "bilateral": {
+        "exact": [],
+        "structural": [],
+        "near": [
+          {
+            "id": "matematicas-v2-avanzado-30",
+            "prompt": "¿Cuál es el valor de −3 × [4 − (−2)] + 5?",
+            "score": 0.125
+          },
+          {
+            "id": "matematicas-v2-avanzado-15",
+            "prompt": "Un depósito contiene 3/4 de litro. Se extrae 1/2 de esa cantidad y luego se agrega 1/8 de litro. ¿Cuánto queda?",
+            "score": 0.12
+          },
+          {
+            "id": "adm-mat-arit-01-r3-op03-cancellation-condition",
+            "prompt": "Al simplificar 14 × 9 − 14 × 8 + 5 × 8, ¿qué expresión conserva exactamente el valor?",
+            "score": 0.10526315789473684
+          }
+        ]
+      },
+      "ui_paths": 16,
+      "semantic_status": "REVIEW",
+      "activation_decision": "ELIGIBLE_PENDING_ACTIVATION"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-17",
+      "content_sha256": "b13470bf8ae4b0fd4fd418f4002631ed1d4604e1d0d73744ebb45d1e2c695a8a",
+      "prompt": "Completa 7×(□+5)−(36÷4) = 103. ¿Qué entero sustituye □?",
+      "key": "11",
+      "step": "9",
+      "mode": "construir",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "anchors": [
+        "A8",
+        "A16"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Evaluar 36÷4, recuperar 9, dividir por 7 y restar 5."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Evaluar 36÷4, recuperar 9, dividir por 7 y restar 5. Resultado independiente 11, paso 9; oráculo visible y seis alternativas comprobados en CI R108."
+        },
+        "C": {
+          "score": 3,
+          "reason": "16 omite restar 5, 21 lo suma, 107 omite dividir; 36 omite dividir, 4 confunde divisor, 32 resta en vez de dividir."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad textual Completa 7×(□+5)−(36÷4) = 103. ¿Qué entero sustituye □? define un único entero; agrupaciones y operación solicitada explícitas."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Evaluar 36÷4, recuperar 9, dividir por 7 y restar 5. 16 omite restar 5, 21 lo suma, 107 omite dividir; 36 omite dividir, 4 confunde divisor, 32 resta en vez de dividir. Se verificó el feedback de todas las decisiones visibles en CI R108."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Integra cociente independiente sustraído, inversión de resta y desagrupación. Aunque hay guía inicial, la respuesta final exige integrar las operaciones."
+        },
+        "G": {
+          "score": 3,
+          "reason": "El término sustraído es un cociente que debe recuperarse; cambia la decisión respecto de un producto añadido o una constante directa. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 14 veces y máximo por sesión 1."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo simbólico textual, sin imagen ni dependencia de color; 16 trayectorias funcionales con feedback y continuar verificadas. No acredita lector de pantalla físico."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "local": {
+        "exact": [],
+        "structural": [],
+        "appearances": 14,
+        "max_same_operation": 1
+      },
+      "bilateral": {
+        "exact": [],
+        "structural": [],
+        "near": [
+          {
+            "id": "matematicas-v2-basico-30",
+            "prompt": "¿Qué valor tiene 7 × (12 − 9)?",
+            "score": 0.15384615384615385
+          },
+          {
+            "id": "matematicas-v2-avanzado-30",
+            "prompt": "¿Cuál es el valor de −3 × [4 − (−2)] + 5?",
+            "score": 0.125
+          },
+          {
+            "id": "adm-mat-arit-01-r3-op03-cancellation-condition",
+            "prompt": "Al simplificar 14 × 9 − 14 × 8 + 5 × 8, ¿qué expresión conserva exactamente el valor?",
+            "score": 0.10526315789473684
+          }
+        ]
+      },
+      "ui_paths": 16,
+      "semantic_status": "REVIEW",
+      "activation_decision": "ELIGIBLE_PENDING_ACTIVATION"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-16",
+      "content_sha256": "2b53d6b387d5e64e2a13ab61aa1f3a5a3e9996851860d2960320ac4a90e2baeb",
+      "prompt": "Completa 5×[30−(□+4)] = 65. ¿Qué entero sustituye □?",
+      "key": "13",
+      "step": "13",
+      "mode": "construir",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "anchors": [
+        "A8",
+        "A16"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Dividir 65 entre 5 y resolver 30−(□+4)=13, respetando el orden interior."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Dividir 65 entre 5 y resolver 30−(□+4)=13, respetando el orden interior. Resultado independiente 13, paso 13; oráculo visible y seis alternativas comprobados en CI R108."
+        },
+        "C": {
+          "score": 3,
+          "reason": "17 omite restar 4; 21 lo suma; −13 invierte la diferencia y suma 4; 65 omite dividir, 325 multiplica, −13 invierte signo del cociente."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad textual Completa 5×[30−(□+4)] = 65. ¿Qué entero sustituye □? define un único entero; agrupaciones y operación solicitada explícitas."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Dividir 65 entre 5 y resolver 30−(□+4)=13, respetando el orden interior. 17 omite restar 4; 21 lo suma; −13 invierte la diferencia y suma 4; 65 omite dividir, 325 multiplica, −13 invierte signo del cociente. Se verificó el feedback de todas las decisiones visibles en CI R108."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Invierte factor y corchete anidado con incógnita en sustraendo compuesto; exige respetar orden de inversiones y signos."
+        },
+        "G": {
+          "score": 3,
+          "reason": "El sustraendo interior contiene otra suma bajo un corchete, distinto de evaluar dos productos cruzados o una resta exterior simple. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 15 veces y máximo por sesión 1."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo simbólico textual, sin imagen ni dependencia de color; 16 trayectorias funcionales con feedback y continuar verificadas. No acredita lector de pantalla físico."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "local": {
+        "exact": [],
+        "structural": [],
+        "appearances": 15,
+        "max_same_operation": 1
+      },
+      "bilateral": {
+        "exact": [],
+        "structural": [],
+        "near": [
+          {
+            "id": "matematicas-v2-avanzado-30",
+            "prompt": "¿Cuál es el valor de −3 × [4 − (−2)] + 5?",
+            "score": 0.13333333333333333
+          },
+          {
+            "id": "adm-mat-arit-01-r3-op03-cancellation-condition",
+            "prompt": "Al simplificar 14 × 9 − 14 × 8 + 5 × 8, ¿qué expresión conserva exactamente el valor?",
+            "score": 0.1111111111111111
+          },
+          {
+            "id": "adm-mat-arit-01-r3-op03-distribution-negative",
+            "prompt": "¿Qué expresión es equivalente a −6 × (11 − 4) sin resolver el paréntesis?",
+            "score": 0.1111111111111111
+          }
+        ]
+      },
+      "ui_paths": 16,
+      "semantic_status": "REVIEW",
+      "activation_decision": "ELIGIBLE_PENDING_ACTIVATION"
+    }
+  ],
+  "summary": {
+    "reviewed": 8,
+    "eligible": 5,
+    "repair": 3,
+    "new_pass": 0
+  }
+}

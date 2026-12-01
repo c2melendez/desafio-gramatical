@@ -192,3 +192,21 @@ export function operationsR99Receipts(context,read=path=>readFileSync(path)){
   });
  });
 }
+
+// R113 individual review of R101 successors. Old/live predecessor hashes
+// cannot acquire the candidate's decisions. No activation or PASS here.
+export function operationsR113Receipts(context,read=path=>readFileSync(path)){
+ need(context.scope==='MAT-ARIT-01'&&context.repository==='c2melendez/desafio-gramatical','wrong R113 scope');
+ const path='qa/certification/rdg/evidence/MAT-ARIT-01-R113-R101-individual.json',bytes=read(path);
+ need(blob(bytes)==='b11ff78e806d7347106dcc01f366382006f6a38d','changed R113 review source');
+ const e=JSON.parse(bytes),dependencies=JSON.parse(read('qa/certification/rdg/contracts/MAT-ARIT-01-R4.json')).dependency_hashes;
+ need(e.authority==='INDIVIDUAL_R101_REVIEW_NO_PASS'&&e.criteria_revision==='7.9'&&e.scope===context.scope&&e.local.run===46735533404&&e.local.job===142958250173&&e.local.conclusion==='success'&&e.bilateral.run===46732820551&&e.bilateral.job===142948531968&&e.bilateral.conclusion==='success'&&e.records.length===8&&new Set(e.records.map(r=>r.id)).size===8&&e.summary.new_pass===0,'invalid R113 evidence');
+ return e.records.flatMap(r=>{
+  need(r.semantic_status==='REVIEW'&&r.oracle_status==='VERIFIED'&&hex(r.content_sha256)&&r.local.exact.length===0&&r.local.structural.length===0&&r.bilateral.exact.length===0&&r.bilateral.structural.length===0&&r.local.appearances>0&&r.local.max_same_operation<=3&&r.ui_paths===(r.mode==='quiz'?4:16)&&Object.keys(r.rubric).sort().join('')==='ABCDEFGH','invalid R113 record '+r.id);
+  need(r.activation_decision===(r.rubric.F.score>=3?'ELIGIBLE_PENDING_ACTIVATION':'REPAIR_F'),'R113 F inconsistency');
+  return Object.entries(r.rubric).map(([criterion,v])=>{
+   need(Number.isInteger(v.score)&&v.score>=2&&v.score<=4&&text(v.reason)&&(criterion==='F'||v.score>=3),'invalid R113 criterion '+r.id);
+   return {receipt_id:r.id+':r113:'+criterion,id:r.id,content_sha256:r.content_sha256,repository:context.repository,scope:context.scope,criteria_revision:'7.9',dependencies,criterion,kind:'INDIVIDUAL_CRITERION',reason:v.reason,score:v.score,source_ref:path,source_sha256:sha(bytes),...(criterion==='B'?{oracle_status:'VERIFIED'}:{})};
+  });
+ });
+}
