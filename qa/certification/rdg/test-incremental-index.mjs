@@ -200,19 +200,19 @@ test('A-H dossier refuses reuse after dependency or live content drift',()=>{
  const y=assembleDossiers(indexEvidence(fixture()),[receipt('F',{dependencies:{p:other}})],adjContext).records.find(r=>r.id==='y');
  assert.equal(y.criteria.F.status,'MISSING');assert.equal(y.stale_receipts.length,1);
 });
-test('A-H real R76/R78/R79 evidence cohort yields 39 sufficient F, 12 repairs and no promotion',()=>{
+test('A-H real R76/R78/R79/R81 evidence cohort yields 51 verified B, 39 sufficient F, 12 repairs and no promotion',()=>{
  const f=JSON.parse(readFileSync('qa/certification/rdg/continuity-v80.json','utf8')).fronts.find(x=>x.block_id==='MAT-ARIT-01');
  const context={scope:f.block_id,repository:'c2melendez/desafio-gramatical',criteria_revision:'7.9',dependencies:JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes};
  const receipts=operationsReceipts(context);
- assert.equal(receipts.length,255);
+ assert.equal(receipts.length,306);
  const selected=new Map(f.selection_paths.flatMap(p=>JSON.parse(readFileSync(p,'utf8')).items).map(x=>[x.id,x.content_sha256]));
  const ids=[...new Set(receipts.map(r=>r.id))];assert.equal(ids.length,51);
  for(const r of receipts)assert.equal(r.content_sha256,selected.get(r.id),'frozen identity '+r.id);
  const index={entries:ids.map(id=>({id,content_sha256:selected.get(id),live_content_sha256:selected.get(id),queue:'REVISION_SEMANTICA',reasons:['NO_PASS_RECORD']}))};
  const result=assembleDossiers(index,receipts,context);
  assert.equal(result.counts.REPAIR,12);assert.equal(result.counts.COMPLETE_CRITERIA,39);assert.equal(result.counts.SUBMIT_NATIVE_ADJUDICATION,0);assert.equal(result.new_pass,0);
- assert.ok(result.records.every(r=>r.criteria.B.status==='PARTIAL'&&r.criteria.G.status==='PARTIAL'&&r.pending.length===7));
- console.log('ADM_AH_PILOT '+JSON.stringify({ids:51,receipts:255,counts:result.counts,new_pass:0}));
+ assert.ok(result.records.every(r=>r.criteria.B.status==='ASSESSED_SUFFICIENT'&&r.criteria.B.score===4&&r.criteria.B.oracle_status==='VERIFIED'&&r.criteria.G.status==='PARTIAL'&&r.pending.length===6));
+ console.log('ADM_AH_PILOT '+JSON.stringify({ids:51,receipts:306,verified_B:51,counts:result.counts,new_pass:0}));
 });
 test('A-H real evidence rejects changed immutable blob',()=>{
  const context={...adjContext,scope:'MAT-ARIT-01',repository:'c2melendez/desafio-gramatical'};
