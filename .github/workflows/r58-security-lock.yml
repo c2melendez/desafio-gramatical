@@ -1,0 +1,26 @@
+name: R58 security lock reconciliation
+on:
+  push:
+    branches: [adm/r56-activate-operations]
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Resolve only patched dependency
+        run: |
+          npm view cross-spawn@7.1.0 version dist.integrity dependencies --json
+          bun update cross-spawn --lockfile-only
+          git diff --stat -- bun.lock package.json
+          git diff -- bun.lock package.json
+          bun audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r58-security-lock
+          path: |
+            bun.lock
+            package.json
