@@ -32,12 +32,13 @@
         "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
         "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
         "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json",
-        "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json"
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R87-pass.json"
       ],
-      "registered_pass": 193,
+      "registered_pass": 227,
       "selected": 450,
-      "remaining": 257,
-      "next_action": "R63: 62 huellas reconciliadas con R65; adjudicar F/G y correspondencia de objetivos, preparar activación sin alterar 193 PASS. R64: 51 sucesores activos pendientes de A–H; C09 pendiente.",
+      "remaining": 223,
+      "next_action": "R87: 34 decisiones nuevas propuestas; resolver 12 reparaciones F y cinco expedientes A/C/E/G de R64, continuar 62 candidatos R63 y C09 sin bloquear frentes independientes.",
       "r56_previous_selection_paths": [
         "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30.json",
         "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30.json",
@@ -70,7 +71,17 @@
         "qa/certification/rdg/selections/MAT-ARIT-01-R4-09-R56.json"
       ],
       "r64_repair_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R64-successors.json",
-      "r63_repair_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R63-reconciled.json"
+      "r63_repair_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R63-reconciled.json",
+      "r87_prior_ledger_paths": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-OP04-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R15-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R12-R14-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json"
+      ]
     },
     {
       "block_id": "ESPANOL-01",

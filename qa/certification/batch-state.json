@@ -75,7 +75,7 @@
     "plan_sha256": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "external_research_required": true,
     "research_status": "CALIBRACION_CUALITATIVA_CON_LIMITACIONES",
-    "next_action": "R64 activar 51 correcciones; adjudicar por ID y reparar 62 avanzados; C09 pendiente.",
+    "next_action": "R87: 34 decisiones nuevas propuestas; resolver 12 reparaciones F y cinco expedientes A/C/E/G de R64, continuar 62 candidatos R63 y C09 sin bloquear frentes independientes.",
     "previous_publication": {
       "sha": "f76f67b48019e982928bc0c0f8cb53d69dd4e5c9",
       "candidate_ci": 45710370482,
@@ -133,8 +133,8 @@
     ],
     "selection_total": 450,
     "examined_semantic_ids": 450,
-    "semantic_pass_ids": 193,
-    "review_ids": 257,
+    "semantic_pass_ids": 227,
+    "review_ids": 223,
     "review_evidence": [
       "qa/certification/rdg/evidence/MAT-ARIT-01-01-OP04-review.json",
       "qa/certification/rdg/evidence/MAT-ARIT-01-01-OP02-03-review.json",
@@ -573,7 +573,8 @@
       "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
       "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
       "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json",
-      "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json"
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R87-pass.json"
     ],
     "r17_selection_paths": [
       "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R17.json",
@@ -779,8 +780,8 @@
     },
     "v79_individual_accounting": {
       "total": 450,
-      "pass": 193,
-      "not_pass": 257,
+      "pass": 227,
+      "not_pass": 223,
       "source": "union unique PASS_SEMANTIC IDs from v79_semantic_pass_paths; historical counters retained separately",
       "teacher_approved": 0,
       "empirical_evaluated": 0
@@ -1025,6 +1026,40 @@
       "remaining": 257,
       "repair_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R64-successors.json",
       "source_ci": 46601297750
+    },
+    "r87_prior_ledger_paths": [
+      "qa/certification/rdg/evidence/MAT-ARIT-01-v79-OP04-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R15-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R12-R14-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json"
+    ],
+    "r87_revision": {
+      "status": "SEMANTIC_PASS_LEDGER_PROPOSED",
+      "prior_pass": 193,
+      "new_pass": 34,
+      "total_pass": 227,
+      "remaining": 223,
+      "pass_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R87-pass.json",
+      "publication_evidence": {
+        "published_sha": "ab1be5c01e7ffd625c6fea91b0d7152d44409e36",
+        "production_ci": 46692852675,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 142804704540,
+        "browser_job": 142804705074,
+        "render_deploy": "dep-dc7fe7gae00c73b7l4q0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "f6862ebea2b2eda663f0287832a052370dcb4e6e",
+        "pr_ci": 46690523784,
+        "pr_ci_status": "SUCCESS",
+        "bilateral_screen_ci": 46683725928,
+        "bilateral_sha": "edfa246da679ee6482b48e095fbd3eef430a3dd1",
+        "bilateral_scope": "989 activos y 90 candidatos Sim; 34 estímulos Play R85",
+        "observed_at": "2026-12-01"
+      }
     }
   }
 }

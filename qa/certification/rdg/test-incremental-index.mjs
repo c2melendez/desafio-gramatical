@@ -171,7 +171,7 @@ test('dispatch lists every pending group, never caps work or counts current PASS
 });
 
 
-import {assembleDossiers,operationsReceipts} from './adjudication.mjs';
+import {assembleDossiers,operationsReceipts,admitReviewedRecords} from './adjudication.mjs';
 const adjContext={scope:'fixture',repository:'fixture/play',criteria_revision:'7.9',dependencies:{p:h}};
 const receipt=(criterion,extra={})=>({receipt_id:'y:'+criterion,id:'y',content_sha256:other,repository:adjContext.repository,scope:adjContext.scope,criteria_revision:'7.9',dependencies:{p:h},criterion,kind:'INDIVIDUAL_CRITERION',score:3,source_ref:'fixture',source_sha256:h,reason:'individual fixture',...(criterion==='B'?{oracle_status:'VERIFIED'}:{}),...extra});
 test('A-H dossier submits complete individual evidence to native adjudication, never grants PASS',()=>{
@@ -317,4 +317,28 @@ test('native B receipts are isolated by live hash and do not reschedule complete
  assert.equal(after.records[0].pending.length,7);assert.equal(after.new_pass,0);
  assert.equal(executeOperationsB(index,models,after,context).counts.attempted,0);
  assert.throws(()=>executeOperationsB(index,new Map([[q.id,{...q,answerIndex:1}]]),before,context),/live model hash/);
+});
+
+test('R87 native admission: exact live ID, independent A–H decisions, historical union and mutation rejection',async()=>{
+ const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v80.json','utf8'));
+ const f=checkpoint.fronts.find(x=>x.block_id==='MAT-ARIT-01');
+ const ledger=JSON.parse(readFileSync('qa/certification/rdg/evidence/MAT-ARIT-01-R87-pass.json','utf8'));
+ const context={scope:f.block_id,repository:'c2melendez/desafio-gramatical',criteria_revision:'7.9',dependencies:JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes};
+ const before=await loadFront({...f,ledger_paths:f.r87_prior_ledger_paths});
+ assert.equal(before.counts.registered_pass,193);assert.equal(before.counts.reusable,193);
+ const dossier=assembleDossiers(before,operationsReceipts(context),context);
+ const admission=admitReviewedRecords(before,dossier,ledger.records,ledger.publication_evidence,context);
+ assert.equal(admission.new_pass,34);assert.equal(admission.total_pass,227);
+ const after=await loadFront(f);
+ assert.equal(after.counts.registered_pass,227);assert.equal(after.counts.reusable,227);assert.equal(after.counts.revalidation,0);assert.equal(after.counts.review,223);
+ assert.equal(new Set(ledger.records.map(r=>r.id)).size,34);
+ const row=ledger.records[0],proof=ledger.publication_evidence;
+ assert.throws(()=>admitReviewedRecords(before,dossier,[{...row,content_hash:'0'.repeat(64)}],proof,context),/identity/);
+ assert.throws(()=>admitReviewedRecords(before,dossier,[{...row,rubric:{...row.rubric,G:{score:2,reason:'insufficient'}}}],proof,context),/rubric/);
+ assert.throws(()=>admitReviewedRecords(before,dossier,[row,row],proof,context),/identity/);
+ assert.throws(()=>admitReviewedRecords(before,dossier,[row],{...proof,production_ci_status:'IN_PROGRESS'},context),/publication proof/);
+ assert.throws(()=>admitReviewedRecords(before,dossier,[row],{...proof,published_sha:'1'.repeat(40)},context),/publication/);
+ assert.throws(()=>admitReviewedRecords(before,dossier,[{...row,dependency_hashes:{}}],proof,context),/dependencies/);
+ assert.equal(after.entries.filter(e=>e.queue==='EVIDENCIA_VIGENTE').length,227);
+ console.log('ADM_R87_NATIVE_ADMISSION '+JSON.stringify({prior:193,admitted:34,registered:227,reusable:227,remaining:223,teacher_approved:0,empirical:0}));
 });

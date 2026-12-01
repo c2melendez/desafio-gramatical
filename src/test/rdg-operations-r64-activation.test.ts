@@ -30,7 +30,9 @@ it("R64: exact 51 replacements, all 450 selections and 193 prior PASS; global re
  for(const q of selected)expect(sha(live.get(q.id))).toBe(q.content_sha256);
  const pass=f.ledger_paths.flatMap((p:string)=>load(p).records).filter((q:{semantic_status:string})=>q.semantic_status==="PASS_SEMANTIC");
  expect(pass).toHaveLength(f.registered_pass);expect(pass.length).toBeGreaterThanOrEqual(193);
- for(const q of pass){expect(changed.has(q.id)).toBe(false);expect(sha(live.get(q.id))).toBe(q.content_hash);}
+ const r87Path="qa/certification/rdg/evidence/MAT-ARIT-01-R87-pass.json";
+ const newlyAdmitted=new Set<string>(f.ledger_paths.includes(r87Path)?load(r87Path).records.map((q:{id:string})=>q.id):[]);
+ for(const q of pass){if(newlyAdmitted.has(q.id)){expect(changed.has(q.id)).toBe(true);expect(map.get(q.id)?.candidate_sha256).toBe(q.content_hash);}else expect(changed.has(q.id)).toBe(false);expect(sha(live.get(q.id))).toBe(q.content_hash);}
  const references=[...live.values()].flatMap(q=>[{id:q.id,text:q.prompt},...q.assertions.map(a=>({id:q.id,text:a.text}))]).concat([...OPERATIONS_ROUTE.lessons,...OPERATIONS_ROUTE.transfer].map(q=>({id:q.id,text:q.prompt})));
  for(const [id,q] of map){
   const m=/^En otro cálculo, la expresión (.+) vale (-?\d+)\.$/.exec(q.assertion.text);if(!m)throw Error("visible claim");

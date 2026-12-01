@@ -150,3 +150,25 @@ export function operationsReceipts(context,read=path=>readFileSync(path)){
 
  return receipts;
 }
+
+
+/** Native admission against the PRE-admission index. Provider evidence must be
+ * independently established; the local function cannot authenticate remote CI. */
+export function admitReviewedRecords(index,dossiers,records,publication,context){
+ need(context.criteria_revision==='7.9'&&dossiers.scope===context.scope&&dossiers.repository===context.repository&&Array.isArray(records)&&records.length>0,'invalid native admission scope');
+ need(publication.production_ci_status==='SUCCESS'&&publication.render_status==='LIVE_WHEN_OBSERVED'&&/^[a-f0-9]{40}$/.test(publication.published_sha)&&Number.isSafeInteger(publication.production_ci)&&publication.production_ci>0&&text(publication.render_deploy)&&publication.pr_ci_status==='SUCCESS'&&/^[a-f0-9]{40}$/.test(publication.review_head)&&Number.isSafeInteger(publication.pr_ci)&&publication.pr_ci>0,'publication proof required');
+ const indexed=new Map(index.entries.map(e=>[e.id,e])),assessed=new Map(dossiers.records.map(r=>[r.id,r])),seen=new Set();
+ need(indexed.size===index.entries.length&&assessed.size===dossiers.records.length,'duplicate native admission input');
+ for(const r of records){
+  const e=indexed.get(r.id),d=assessed.get(r.id);
+  need(!seen.has(r.id)&&e&&d&&e.queue==='REVISION_SEMANTICA'&&e.content_sha256===e.live_content_sha256&&r.content_hash===e.content_sha256&&d.content_sha256===e.content_sha256,'invalid native admission identity '+r.id);
+  seen.add(r.id);
+  need(d.decision==='SUBMIT_NATIVE_ADJUDICATION'&&d.pending.length===0&&d.insufficient.length===0&&d.conflicts.length===0&&d.blockers.length===0&&d.live_current,'incomplete native adjudication '+r.id);
+  need(r.semantic_status==='PASS_SEMANTIC'&&r.technical_status==='PASS'&&r.teacher_status==='PENDING'&&r.empirical_status==='NOT_RUN'&&r.criteria_revision===context.criteria_revision&&r.oracle_status==='VERIFIED'&&Array.isArray(r.reason_codes)&&r.reason_codes.length===0,'invalid native decision '+r.id);
+  need(Object.keys(r.rubric).sort().join('')==='ABCDEFGH'&&criteria.every(k=>d.criteria[k].status==='ASSESSED_SUFFICIENT'&&d.criteria[k].score===r.rubric[k].score&&d.criteria[k].reason===r.rubric[k].reason&&r.rubric[k].score>=3&&r.rubric[k].score<=4&&text(r.rubric[k].reason))&&d.criteria.B.oracle_status==='VERIFIED','rubric differs from individual adjudication '+r.id);
+  need(Object.keys(r.dependency_hashes).length===Object.keys(context.dependencies).length&&Object.entries(context.dependencies).every(([k,v])=>r.dependency_hashes[k]===v),'stale native dependencies '+r.id);
+  need(r.evidence_fingerprint.id===r.id&&r.evidence_fingerprint.hash===r.content_hash&&r.evidence_fingerprint.published_sha===publication.published_sha&&r.evidence_fingerprint.production_ci===publication.production_ci&&JSON.stringify(r.publication_evidence)===JSON.stringify(publication),'unbound publication or fingerprint '+r.id);
+  need(text(r.stimulus)&&text(r.respuesta_esperada)&&text(r.explicacion_verificada)&&text(r.variation_justification)&&Array.isArray(r.objective_ids)&&r.objective_ids.length>0&&Array.isArray(r.evidence_refs)&&r.evidence_refs.length>0&&r.oraculo_independiente.status==='VERIFIED'&&r.oraculo_independiente.mismatches===0,'incomplete native ledger record '+r.id);
+ }
+ return {records,new_pass:seen.size,prior_pass:index.counts.registered_pass,total_pass:index.counts.registered_pass+seen.size};
+}
