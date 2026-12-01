@@ -14,7 +14,7 @@ import {solveVisiblePrompt} from "../../qa/certification/rdg/visible-operation-o
 const read=(p:string)=>JSON.parse(readFileSync(p,"utf8"));
 const sha=(q:unknown)=>createHash("sha256").update(JSON.stringify(q)).digest("hex");
 const norm=(s:string)=>s.normalize("NFKC").toLowerCase().replace(/[−–—]/g,"-").replace(/×/g,"*").replace(/÷/g,"/").replace(/\[/g,"(").replace(/\]/g,")").replace(/\s+/g,"");
-const atoms=(s:string)=>(norm(s).match(/[\d□()+*/\-√=]+/g)??[]).filter(x=>/\d/.test(x)&&/[+*/=\-]/.test(x)&&x.replace(/\D/g,"").length>=2);
+const atoms=(s:string)=>(norm(s).match(/[\d□()+*/\-√=]+/g)??[]).filter(x=>/\d/.test(x)&&/[+*/=-]/.test(x)&&x.replace(/\D/g,"").length>=2);
 const shape=(s:string)=>s.replace(/\d+/g,"#");
 type Q=ReturnType<typeof mathM3ActivePool>[number];
 const fields=(q:Q)=>[q.prompt,...(q.mode==="clasificar"?q.assertions.flatMap(a=>{
