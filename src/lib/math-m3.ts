@@ -1,3 +1,4 @@
+import {projectR114Activation} from "./math-operations-r114-activation";
 import {projectR99Activation} from "./math-operations-r99-activation";
 import {repairOperationR61Candidate} from "./math-operations-r61-candidate";
 import {repairOperationR41Candidate} from "./math-operations-r41-candidate";
@@ -154,4 +155,10 @@ export function mathM3ActivePool(topic:string,subtopic:string,level:Level,mode:M
 export function mathM3PublishedPool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{
  const bank=mathM3ActivePool(topic,subtopic,level,mode);
  return topic==="Aritmética"&&subtopic==="Operaciones"?bank.map(projectR99Activation):bank;
+}
+
+/** R114 runtime; R103 pool remains immutable for historical evidence. */
+export function mathM3CurrentPool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{
+ const bank=mathM3PublishedPool(topic,subtopic,level,mode);
+ return topic==="Aritmética"&&subtopic==="Operaciones"?bank.map(projectR114Activation):bank;
 }
