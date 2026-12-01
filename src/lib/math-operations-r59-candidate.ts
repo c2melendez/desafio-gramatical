@@ -18,12 +18,12 @@ function third(q:MathModel):Decision {
  case "inventario-flujos-independientes":return {prefix:"La cantidad total de unidades que salen es ",value:c*d,wrong:c+d,reason:"Cada uno de los "+c+" paquetes contiene "+d+" unidades."};
  case "reparto-neto-exacto":return {prefix:"La cantidad total de piezas retiradas antes del reparto es ",value:c*d,wrong:c+d,reason:"Se retiran "+c+" grupos, cada uno de "+d+" piezas."};
  case "raiz-producto-suma-resta":return {prefix:"El producto que debe calcularse antes de las sumas y restas es ",value:b*c,wrong:b+c,reason:"La multiplicación "+b+" × "+c+" precede a las sumas y restas."};
- case "factor-comun-diferencia-compuesta":return {prefix:"Si el segundo producto se cambia por una suma del mismo producto, el resultado es ",value:a*b+(c-d)*e,wrong:a*b-(c-d)*e,reason:"Suma el primer producto y el producto del paréntesis, sin cambiar sus factores."};
+ case "factor-comun-diferencia-compuesta":return {prefix:"Si se suman los dos productos en lugar de restarlos, el resultado es ",value:a*b+(c-d)*e,wrong:a*b-(c-d)*e,reason:"Suma el primer producto y el producto del paréntesis, sin cambiar sus factores."};
  case "resta-anidada-distributiva":return {prefix:"El valor de todo el corchete antes de aplicar la resta exterior es ",value:b-c*(d-e),wrong:b+c*(d-e),reason:"Dentro del corchete se resta el producto "+c+" × ("+d+" − "+e+")."};
  case "distributiva-signo-negativo":return {prefix:"El primer producto, antes de restar el segundo, vale ",value:a*(b-c),wrong:a*b-c,reason:"El factor exterior multiplica toda la diferencia."};
  case "factor-comun-dos-grupos":return {prefix:"Al factorizar por agrupación, la suma de los dos factores exteriores vale ",value:a+e,wrong:a-e,reason:"Los dos grupos comparten la diferencia interior; se suman los factores exteriores."};
  case "diferencia-productos-no-identicos":return {prefix:"El segundo producto, antes de restarlo del primero, vale ",value:d*(e+f),wrong:d*e+f,reason:"El segundo factor exterior multiplica la suma completa."};
- case "raiz-producto-cociente-agrupado":return {prefix:"El cociente del paréntesis final entre el divisor vale ",value:(d-e)/f,wrong:d-e/f,reason:"El paréntesis determina el numerador completo antes de dividir."};
+ case "raiz-producto-cociente-agrupado":return {prefix:"El cociente del paréntesis final entre el divisor vale ",value:(d-e)/f,wrong:d-e,reason:"El paréntesis determina el numerador completo antes de dividir."};
  default:throw Error("R59 unsupported family "+q.operation);
  }
 }
