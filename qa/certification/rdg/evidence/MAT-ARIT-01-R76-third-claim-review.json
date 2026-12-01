@@ -1,0 +1,1091 @@
+{
+  "scope": "MAT-ARIT-01",
+  "authority": "PARTIAL_REVIEW_NO_PASS_NO_LEDGER",
+  "source_blob": "10ef8b6e29c0be88ca6c55b9353bc4a09c55459e",
+  "source_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R64-successors.json",
+  "source_ci": 46636994930,
+  "source_job": 142606023034,
+  "tested_checkout": "7ce0a19b700223d1b26f802c9922f56e256fe230",
+  "source_integrated_sha": "bb3a4f37b791f6ff489dda1334a8900ac6655067",
+  "method": "Recomputed each replacement using independent recursive expression evaluation (integer result) and compared the recorded candidate hash and per-ID UI route from R75; feedback value check only. Other two claims and full A–H not adjudicated here.",
+  "summary": {
+    "inspected": 51,
+    "correct": 51,
+    "structural_groups": 17,
+    "semantic_pass": 0,
+    "review": 51
+  },
+  "records": [
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-0",
+      "content_hash": "8eebd0eca550de2176b051188e21d2a36e1eb390c66bcc7667348fbefd0e0b16",
+      "level": "principiante",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 56−(−4)−2 vale 58.",
+        "reconstructed": "58",
+        "truth": true,
+        "feedback": "Restar un negativo equivale a sumar su opuesto. 56−(−4)−2 = 58. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#−(−#)−#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-1",
+      "content_hash": "cf49f1e8de6e911e951138eb7ba1d4ced496598071180dc8badb2acb74281fcc",
+      "level": "principiante",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 60−(−4)−3 vale 61.",
+        "reconstructed": "61",
+        "truth": true,
+        "feedback": "Restar un negativo equivale a sumar su opuesto. 60−(−4)−3 = 61. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#−(−#)−#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-2",
+      "content_hash": "4b991963d8f9efb4efc1059d849f2c273e507392f81be509b35e133f2bdc8959",
+      "level": "principiante",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 64−(−4)−4 vale 56.",
+        "reconstructed": "64",
+        "truth": false,
+        "feedback": "Restar un negativo equivale a sumar su opuesto. 64−(−4)−4 = 64. Se restó 4 como si fuera positivo. La afirmación no coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#−(−#)−#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-3",
+      "content_hash": "a9f1981eca8683acf63943c2d3d0d3c53666febf4c28bd7a09cc253a04272e79",
+      "level": "principiante",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 972÷(4+5) vale 108.",
+        "reconstructed": "108",
+        "truth": true,
+        "feedback": "La suma dentro del divisor se calcula completa. 972÷(4+5) = 108. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#÷(#+#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-4",
+      "content_hash": "b52390cf34e58b1f38f667764219041a150eafed56bbca1ad6c0d13e17bf10ff",
+      "level": "principiante",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 1500÷(4+6) vale 150.",
+        "reconstructed": "150",
+        "truth": true,
+        "feedback": "La suma dentro del divisor se calcula completa. 1500÷(4+6) = 150. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#÷(#+#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-5",
+      "content_hash": "25711e58d3cb96ec1972aeaa51b821f07bca08f7579bee9c1839325361c768f3",
+      "level": "principiante",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 2814÷(7+7) vale 409.",
+        "reconstructed": "201",
+        "truth": false,
+        "feedback": "La suma dentro del divisor se calcula completa. 2814÷(7+7) = 201. Se dividió solo por el primer sumando y luego se añadió el segundo. La afirmación no coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#÷(#+#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-0",
+      "content_hash": "5743b852c41a3152c028ba778c0c75d3a1d63e442988c055c26f09a3ccba072e",
+      "level": "principiante",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 360÷4×6−5 vale 535.",
+        "reconstructed": "535",
+        "truth": true,
+        "feedback": "División y producto se resuelven de izquierda a derecha; después la resta. 360÷4×6−5 = 535. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#÷#×#−#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-1",
+      "content_hash": "5bed0a83d8e235201ff9cb1d3c4ab4f44a77dd3e3da4da2fa93e2c6a78477f20",
+      "level": "principiante",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 492÷4×7−6 vale 861.",
+        "reconstructed": "855",
+        "truth": false,
+        "feedback": "División y producto se resuelven de izquierda a derecha; después la resta. 492÷4×7−6 = 855. Se omitió la resta final. La afirmación no coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#÷#×#−#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-2",
+      "content_hash": "ee033ecf01681b5373e62c764b506de13b2cb66e673909c07f24038c1ae4b3e7",
+      "level": "principiante",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 648÷4×8−2 vale 1294.",
+        "reconstructed": "1294",
+        "truth": true,
+        "feedback": "División y producto se resuelven de izquierda a derecha; después la resta. 648÷4×8−2 = 1294. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#÷#×#−#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-3",
+      "content_hash": "dc67d7c6924393ef09cbb74a03201d3d6a438d96ab989b59eb80c30dc9ae4865",
+      "level": "principiante",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión −42+4−2 vale -40.",
+        "reconstructed": "-40",
+        "truth": true,
+        "feedback": "El signo de cada desplazamiento determina si se suma o resta. −42+4−2 = -40. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "−#+#−#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-4",
+      "content_hash": "d66a73a0c8fea9f61580ef6073ea63390bde2eecbb225fbdb440cc5554c155e3",
+      "level": "principiante",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión −45+4−3 vale -38.",
+        "reconstructed": "-44",
+        "truth": false,
+        "feedback": "El signo de cada desplazamiento determina si se suma o resta. −45+4−3 = -44. Se interpretó la última resta como suma. La afirmación no coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "−#+#−#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-5",
+      "content_hash": "c5eb75714172f354a032bb80b174d8c12dac280be38263d7411ee5bac05d5b4e",
+      "level": "principiante",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión −48+4−4 vale -48.",
+        "reconstructed": "-48",
+        "truth": true,
+        "feedback": "El signo de cada desplazamiento determina si se suma o resta. −48+4−4 = -48. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "−#+#−#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-6",
+      "content_hash": "283e1385f39e7628acad7f4d86cb9a9a87e6483e8a6ac56aeb33c0f19c9f3f48",
+      "level": "principiante",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 42+4×2 vale 50.",
+        "reconstructed": "50",
+        "truth": true,
+        "feedback": "Se resuelve la multiplicación antes de la suma. 42+4×2 = 50. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#+#×#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-7",
+      "content_hash": "273ac85accb0f4a54249e0bf007e54ff90cf23d46d6e297262b2a2815a70f0c1",
+      "level": "principiante",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 45+4×3 vale 147.",
+        "reconstructed": "57",
+        "truth": false,
+        "feedback": "Se resuelve la multiplicación antes de la suma. 45+4×3 = 57. Se agrupó la suma sin paréntesis. La afirmación no coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#+#×#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-8",
+      "content_hash": "fd71bb9cbf54f161fdaf88c56dd7d5603133d4c7e8a3465f9ccd457044803d44",
+      "level": "principiante",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 48+4×4 vale 64.",
+        "reconstructed": "64",
+        "truth": true,
+        "feedback": "Se resuelve la multiplicación antes de la suma. 48+4×4 = 64. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#+#×#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-0",
+      "content_hash": "2bd28e15a6dca2b25eff4a56b0915297eeec7d14e0edb7ed165e35d44277d35e",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 248−4×3−3 vale 233.",
+        "reconstructed": "233",
+        "truth": true,
+        "feedback": "Los dos gastos se restan del saldo inicial. 248−4×3−3 = 233. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#−#×#−#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-1",
+      "content_hash": "4bc9440216cc6a5c7d8758137b14ee9ab2ee71308931e5552f0e8a41ad91e7d1",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 259−4×4−3 vale 246.",
+        "reconstructed": "240",
+        "truth": false,
+        "feedback": "Los dos gastos se restan del saldo inicial. 259−4×4−3 = 240. Se sumó el último gasto. La afirmación no coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#−#×#−#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-2",
+      "content_hash": "5995dc1aa19948a7cc92d04ab9b0b47dec0a92a155fb90abe2c5dc5d1cd1c9bb",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 270−4×5−3 vale 247.",
+        "reconstructed": "247",
+        "truth": true,
+        "feedback": "Los dos gastos se restan del saldo inicial. 270−4×5−3 = 247. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#−#×#−#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-3",
+      "content_hash": "8ded3aa11ae3eedadb8e60983a73a32461c1b9f88ecbbdff59b4c048fe6d41b2",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 153−(4×8−6) vale 127.",
+        "reconstructed": "127",
+        "truth": true,
+        "feedback": "Al restar el grupo se invierte el signo de sus términos. 153−(4×8−6) = 127. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#−(#×#−#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-4",
+      "content_hash": "8c2dca4095591cde1c91133b302132dadaad6a94d15491af420e247395451233",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 160−(4×2−6) vale 146.",
+        "reconstructed": "158",
+        "truth": false,
+        "feedback": "Al restar el grupo se invierte el signo de sus términos. 160−(4×2−6) = 158. Se conservó el signo negativo del sustraendo interior. La afirmación no coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#−(#×#−#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-5",
+      "content_hash": "25977688403b9a7b4a614c1937b59b94b29112b414e99cc8dcc4e7f5b3849548",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 167−(4×3−6) vale 161.",
+        "reconstructed": "161",
+        "truth": true,
+        "feedback": "Al restar el grupo se invierte el signo de sus términos. 167−(4×3−6) = 161. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#−(#×#−#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-0",
+      "content_hash": "085c51a2c3daaca3fca042fbee834d6201a540459efa75edb9f0e8b3e0843fec",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión (36−4)×(4+5) vale 324.",
+        "reconstructed": "288",
+        "truth": false,
+        "feedback": "Primero se calculan los grupos de cantidad y contenido. (36−4)×(4+5) = 288. Se omitió retirar 4 del primer grupo. La afirmación no coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "(#−#)×(#+#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-1",
+      "content_hash": "d11eae9d2b101727e570734d5543aee84764fe4f04ec3be60274b13dc287d16c",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión (39−4)×(5+6) vale 385.",
+        "reconstructed": "385",
+        "truth": true,
+        "feedback": "Primero se calculan los grupos de cantidad y contenido. (39−4)×(5+6) = 385. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "(#−#)×(#+#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-2",
+      "content_hash": "ccc09d49dfd62b3f795b155689d808a78cfbcf76495eda71b454bdb35559e825",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión (42−4)×(6+2) vale 304.",
+        "reconstructed": "304",
+        "truth": true,
+        "feedback": "Primero se calculan los grupos de cantidad y contenido. (42−4)×(6+2) = 304. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "(#−#)×(#+#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-3",
+      "content_hash": "99d6eebfa654fff6b4e5f79c1a9fef6f14b5c29996f61314f5dff4fbcdd9da87",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 43×5−2×4 vale 223.",
+        "reconstructed": "207",
+        "truth": false,
+        "feedback": "Se calculan los productos y se resta el segundo. 43×5−2×4 = 207. Se sumaron los dos productos. La afirmación no coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#×#−#×#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-4",
+      "content_hash": "cac6fdd94c2d4a3cfb600ba9001e9eb180055d11bd11f589bdacd6ae47030ea7",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 45×4−3×5 vale 165.",
+        "reconstructed": "165",
+        "truth": true,
+        "feedback": "Se calculan los productos y se resta el segundo. 45×4−3×5 = 165. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#×#−#×#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-5",
+      "content_hash": "84f263810f845a0e3663f2b0b306a366085c862747591ca774e426770c77669b",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 48×4−4×6 vale 168.",
+        "reconstructed": "168",
+        "truth": true,
+        "feedback": "Se calculan los productos y se resta el segundo. 48×4−4×6 = 168. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#×#−#×#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-6",
+      "content_hash": "935ccc7d122f58106b9df15174ba00e5a5add9e49513f459b011555dff59bc1f",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión (42×4−7×4)÷4 vale 14.",
+        "reconstructed": "35",
+        "truth": false,
+        "feedback": "El divisor se aplica al numerador completo, después de la resta. (42×4−7×4)÷4 = 35. Se dividió solo el primer producto. La afirmación no coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "(#×#−#×#)÷#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-7",
+      "content_hash": "b09cba0357f84b93b398ceaa636053f0b59114f8310ef992b9802ca89038c6ea",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión (45×4−2×4)÷4 vale 43.",
+        "reconstructed": "43",
+        "truth": true,
+        "feedback": "El divisor se aplica al numerador completo, después de la resta. (45×4−2×4)÷4 = 43. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "(#×#−#×#)÷#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-8",
+      "content_hash": "3258bb902d1efc9ea794a9ad1d0775efa6e4ae96fcb1582fbcb08a57af9e56d0",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión (48×4−4×4)÷4 vale 44.",
+        "reconstructed": "44",
+        "truth": true,
+        "feedback": "El divisor se aplica al numerador completo, después de la resta. (48×4−4×4)÷4 = 44. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "(#×#−#×#)÷#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-9",
+      "content_hash": "a752d59d2f6adb2011ba553851b80a4443a8dd00000742a9cd5c7193434087d0",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión √16+67×5−5 vale 350.",
+        "reconstructed": "334",
+        "truth": false,
+        "feedback": "Raíz y producto preceden a las sumas y restas. √16+67×5−5 = 334. Se sumó la raíz al primer factor antes de multiplicar. La afirmación no coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "√#+#×#−#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-10",
+      "content_hash": "37b83ea24e3addf78d08204dea2609820b3ea1907d3f6dc9e1886979d72a4c80",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión √16+82×6−6 vale 490.",
+        "reconstructed": "490",
+        "truth": true,
+        "feedback": "Raíz y producto preceden a las sumas y restas. √16+82×6−6 = 490. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "√#+#×#−#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-11",
+      "content_hash": "598edd359f4ce1c836479650c91d626a91e27c6df2af51af4ff6ec6aa6f1218d",
+      "level": "intermedio",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión √16+99×7−2 vale 695.",
+        "reconstructed": "695",
+        "truth": true,
+        "feedback": "Raíz y producto preceden a las sumas y restas. √16+99×7−2 = 695. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "√#+#×#−#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-0",
+      "content_hash": "9904eaca509ea00ff59e7e97e92733c454ed2230a2c8b14bf588c8ed0568232a",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 66×(4+7)−(66−5)×(4+7) vale 1397.",
+        "reconstructed": "55",
+        "truth": false,
+        "feedback": "Se extrae el grupo común; la diferencia de factores deja 5. 66×(4+7)−(66−5)×(4+7) = 55. Se sumaron los factores en lugar de restarlos. La afirmación no coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#×(#+#)−(#−#)×(#+#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-1",
+      "content_hash": "e3b06c4ae9d50948fa24f991a0e146fad04f56eccce8b370837a635bc9c9d98d",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 71×(4+8)−(71−5)×(4+8) vale 60.",
+        "reconstructed": "60",
+        "truth": true,
+        "feedback": "Se extrae el grupo común; la diferencia de factores deja 5. 71×(4+8)−(71−5)×(4+8) = 60. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#×(#+#)−(#−#)×(#+#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-2",
+      "content_hash": "f5f7bcf6cad3bf9819e5504a9fd1b35eb99232667a41c12a176ba9e3b9fd67c3",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 76×(4+2)−(76−5)×(4+2) vale 30.",
+        "reconstructed": "30",
+        "truth": true,
+        "feedback": "Se extrae el grupo común; la diferencia de factores deja 5. 76×(4+2)−(76−5)×(4+2) = 30. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#×(#+#)−(#−#)×(#+#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-3",
+      "content_hash": "a4095a447f96d906bbc35c51d0770585ae6564fc59578b0343c05f8f815eea53",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 75−[4−5×(6−8)] vale 81.",
+        "reconstructed": "61",
+        "truth": false,
+        "feedback": "El grupo interior vale −2; se resta el corchete completo. 75−[4−5×(6−8)] = 61. Se perdió el signo del producto al abrir el corchete. La afirmación no coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#−[#−#×(#−#)]",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-4",
+      "content_hash": "8c72ac2049cb85b4c209764196c06d1903e5ec0a9769b8c2dc5162055e207316",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 80−[4−6×(6−8)] vale 64.",
+        "reconstructed": "64",
+        "truth": true,
+        "feedback": "El grupo interior vale −2; se resta el corchete completo. 80−[4−6×(6−8)] = 64. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#−[#−#×(#−#)]",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-5",
+      "content_hash": "c50f92a289f2fc73b38e83ae93e68dee6dbc09d994d7da73e28bcb815dd2a3e1",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 85−[4−7×(6−8)] vale 67.",
+        "reconstructed": "67",
+        "truth": true,
+        "feedback": "El grupo interior vale −2; se resta el corchete completo. 85−[4−7×(6−8)] = 67. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#−[#−#×(#−#)]",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-0",
+      "content_hash": "abd323e83f63bb44ffa45631fe4f33ce2dc7d49dbce244466b191966c0d168fa",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 21×(4−10)−6×(4−10) vale -90.",
+        "reconstructed": "-90",
+        "truth": true,
+        "feedback": "Extrae la diferencia negativa como factor común y resta los factores exteriores. 21×(4−10)−6×(4−10) = -90. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#×(#−#)−#×(#−#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-1",
+      "content_hash": "319c1df8cf116b7335ca6ddc3004fa81c3f2a58f62ba25a0adf4487f349c30ef",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 22×(4−6)−2×(4−6) vale -40.",
+        "reconstructed": "-40",
+        "truth": true,
+        "feedback": "Extrae la diferencia negativa como factor común y resta los factores exteriores. 22×(4−6)−2×(4−6) = -40. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#×(#−#)−#×(#−#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-2",
+      "content_hash": "715a77e6be8626c2377fc3190a8e305d690cf8c5c23c28837edccb26206eb0b1",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 23×(4−9)−3×(4−9) vale -130.",
+        "reconstructed": "-100",
+        "truth": false,
+        "feedback": "Extrae la diferencia negativa como factor común y resta los factores exteriores. 23×(4−9)−3×(4−9) = -100. Se sumaron los factores exteriores. La afirmación no coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#×(#−#)−#×(#−#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-3",
+      "content_hash": "9678c8ad901135f4eea835c73653d69258592d13d38d5d297d13fc9ea9d70818",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 42×4−42×6+6×4−6×6 vale -96.",
+        "reconstructed": "-96",
+        "truth": true,
+        "feedback": "Los dos grupos comparten la diferencia; se suman los factores exteriores. 42×4−42×6+6×4−6×6 = -96. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#×#−#×#+#×#−#×#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-4",
+      "content_hash": "16b7e5907650c66807faa78844e534cd9b0f9f39d2b196a578322da06ab2f7d0",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 45×4−45×7+4×4−4×7 vale -147.",
+        "reconstructed": "-147",
+        "truth": true,
+        "feedback": "Los dos grupos comparten la diferencia; se suman los factores exteriores. 45×4−45×7+4×4−4×7 = -147. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#×#−#×#+#×#−#×#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-5",
+      "content_hash": "c18c2bc3d7dd1594a3c0351eb92d3ba6cb7c35352b3fddead0b4c71007e9c42f",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 48×4−48×8+2×4−2×8 vale -184.",
+        "reconstructed": "-200",
+        "truth": false,
+        "feedback": "Los dos grupos comparten la diferencia; se suman los factores exteriores. 48×4−48×8+2×4−2×8 = -200. Se restaron los factores exteriores. La afirmación no coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#×#−#×#+#×#−#×#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-6",
+      "content_hash": "174c48e9741da424cb21c8f49fb9b726767ad39d8e8869d9fa0bbe2c0239f0e7",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 42×(4−8)−4×(4+8) vale -216.",
+        "reconstructed": "-216",
+        "truth": true,
+        "feedback": "Evalúa cada grupo, multiplica y resta los productos completos. 42×(4−8)−4×(4+8) = -216. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#×(#−#)−#×(#+#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-7",
+      "content_hash": "0327165b411578b66742843f190b283848faee46d904dffea85d16cdc793736c",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 45×(4−2)−5×(4+2) vale 60.",
+        "reconstructed": "60",
+        "truth": true,
+        "feedback": "Evalúa cada grupo, multiplica y resta los productos completos. 45×(4−2)−5×(4+2) = 60. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#×(#−#)−#×(#+#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-8",
+      "content_hash": "c819cf7588cceb675a8f3e8f91f325d46266bce4f4e7ed1756989d949509eb41",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 48×(4−3)−6×(4+3) vale 90.",
+        "reconstructed": "6",
+        "truth": false,
+        "feedback": "Evalúa cada grupo, multiplica y resta los productos completos. 48×(4−3)−6×(4+3) = 6. Se sumó el segundo producto. La afirmación no coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#×(#−#)−#×(#+#)",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-9",
+      "content_hash": "3f8d2c20783acce3fd8f895edbb7d5bf88371cffb57007bdb6fe28b24bd542b7",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 28−√16×2+(16−6)÷2 vale 25.",
+        "reconstructed": "25",
+        "truth": true,
+        "feedback": "Raíz principal y producto primero; el cociente se aplica al grupo completo. 28−√16×2+(16−6)÷2 = 25. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#−√#×#+(#−#)÷#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-10",
+      "content_hash": "29a8fa4ff84ee2f69ce91e1cb82d145efa04a60c46c26f12173bf00552d605fd",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 29−√16×3+(27−9)÷3 vale 23.",
+        "reconstructed": "23",
+        "truth": true,
+        "feedback": "Raíz principal y producto primero; el cociente se aplica al grupo completo. 29−√16×3+(27−9)÷3 = 23. La afirmación coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#−√#×#+(#−#)÷#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-11",
+      "content_hash": "70f932921476f37d4df0c88aeb635d25fe8243e894eb5e34fe74dfcb6ccdca76",
+      "level": "avanzado",
+      "subdecision": {
+        "visible": "En otro cálculo, la expresión 30−√16×6+(30−18)÷6 vale 56.",
+        "reconstructed": "8",
+        "truth": false,
+        "feedback": "Raíz principal y producto primero; el cociente se aplica al grupo completo. 30−√16×6+(30−18)÷6 = 8. Se sumó el producto en vez de restarlo. La afirmación no coincide.",
+        "feedback_value_matches": true
+      },
+      "structural_signature": "#−√#×#+(#−#)÷#",
+      "ui_paths": 2,
+      "semantic_status": "REVIEW",
+      "reason_codes": [
+        "A_H_COMPLETE_PENDING",
+        "G_BILATERAL_PENDING",
+        "F_WHOLE_ITEM_PENDING"
+      ],
+      "partial_decision": "THIRD_CLAIM_CORRECT"
+    }
+  ]
+}
