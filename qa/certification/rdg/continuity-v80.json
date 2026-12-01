@@ -31,13 +31,9 @@
         "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
         "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
         "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
-        "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json",
-        "qa/certification/rdg/evidence/MAT-ARIT-01-R46-pass.json"
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json"
       ],
-      "registered_pass": 193,
-      "reusable_pass": 147,
-      "revalidation": 46,
-      "review": 257,
+      "registered_pass": 147,
       "selected": 450,
       "remaining": 303,
       "next_action": "R47: adjudicar los 257 restantes por ID (4 independientes retenidos R33 + 253 de revisión) con oráculo independiente; C09 pendiente; Idea principal/Célula P1."
@@ -67,5 +63,5 @@
       "next_action": "Complete external calibration and validate candidate, no public navigation."
     }
   ],
-  "notes": "R46 verificó 46 candidatos sucesores R36/R37/R41 con recálculo racional exacto (46 PASS_CANDIDATE, 138 afirmaciones). NO contabilizados: su hash de candidato difiere del hash live (contenido no activado). Índice: 147 reutilizables, 46 revalidación, 257 revisión. Activación P1 (cablear R36/R37/R41 en mathM3Pool + regenerar selección) requerida para contarlos. R45 G local y R44 evidencia previa; C09 pendiente."
+  "notes": "R46 verificó 46 candidatos sucesores R36/R37/R41 (46 PASS_CANDIDATE, 138 afirmaciones). NO contabilizados: hash de candidato != hash live (contenido no activado; R46 excluido de ledger_paths por ser evidencia candidata, no contable). Índice: 147 reutilizables, 0 revalidación, 303 revisión. Activación P1 (cablear R36/R37/R41 en mathM3Pool + regenerar selección + reconciliar 4 PASS R33) requerida para contarlos. R45 G local y R44 evidencia previa; C09 pendiente."
 }

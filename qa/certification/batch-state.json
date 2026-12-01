@@ -982,7 +982,7 @@
       "review": 0,
       "reusable_counted": 0,
       "macro_confirmed_minimum": 147,
-      "index_result": "147 reutilizables, 46 revalidacion, 257 revision, registered_pass 193",
+      "index_result": "R46 excluido de ledger_paths (evidencia candidata, no contable): 147 reutilizables, 0 revalidacion, 303 revision, registered_pass 147",
       "blocker": "live content hash != candidate hash; activation (wire R36/R37/R41 into mathM3Pool + regenerate selection) required before counting",
       "note": "No PASS transferido. content_hash permanece como hash de candidato verificado; live_content_sha256 documenta el hash live divergente."
     }
