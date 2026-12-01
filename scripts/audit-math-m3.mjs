@@ -2,7 +2,9 @@ import {operationInverseR22FromPrompt} from "./oracle-operation-inverse-r22.mjs"
 import {MATH_LEVELS,MATH_MODES,MATH_TOPICS,MATH_LEVEL_COUNT,mathPool} from "../src/lib/math-m1.ts";
 import {MATH_M2_LEVEL_COUNT,mathM2Pool} from "../src/lib/math-m2.ts";
 import {MATH_M3_LEVEL_COUNT,MATH_M3_NEW_PER_LEVEL,MATH_M3_TOTAL,MATH_M3_NEW_TOTAL,mathM3ActivePool,mathM3NewPool,mathStimulusSignature} from "../src/lib/math-m3.ts";
-import {mathM3R21CandidatePool} from "../src/lib/math-m3.ts";
+import {mathM3R21CandidatePool,mathM3Pool} from "../src/lib/math-m3.ts";
+import {resolveR36Reference,resolveR38Assertion} from "../src/lib/math-operations-r38-visible-oracle.ts";
+import {solveR41} from "../src/lib/math-operations-r41-visible-oracle.ts";
 import {repairOperationR22Candidate} from "../src/lib/math-operations-r22-candidate.ts";
 import {repairOperationR23Candidate} from "../src/lib/math-operations-r23-candidate.ts";
 import {selectRotation,emptyRotation,recordRotation} from "../src/lib/rotation.ts";
@@ -81,7 +83,7 @@ for(const topic of MATH_TOPICS)for(const subtopic of topic.subtopics)
   if(localKeys.has(signature))issues.push(cell+": duplicate stimulus "+item.id);
   localKeys.add(signature);
   if(item.oracle.kind==="Operaciones-contraste"&&item.oracle.inputs[5]===7&&(!["math-m2-aritmetica-operaciones-quiz-principiante-9","math-m2-aritmetica-operaciones-construir-principiante-8"].includes(item.id)||subtopic!=="Operaciones"||level!=="principiante"||mode==="clasificar"))issues.push(cell+": R28 oracle outside exact scope "+item.id);
-  const oracle=item.oracle.kind==="Operaciones-inversa-r22"?operationInverseR22FromPrompt(item.prompt):independentOracle(item.oracle.kind,item.oracle.inputs);
+  const oracle=item.oracle.kind==="Operaciones-R36-candidate"?resolveR36Reference(item.prompt):item.oracle.kind==="Operaciones-inversa-r22"?operationInverseR22FromPrompt(item.prompt):independentOracle(item.oracle.kind,item.oracle.inputs);
   if(item.oracle.kind==="Operaciones-inversa-r22"&&(subtopic!=="Operaciones"||level!=="avanzado"||mode==="clasificar"||!inverseOps.has(item.operation)||!/^math-m2-aritmetica-operaciones-(quiz|construir)-avanzado-(0|1|2|3|4|5|9|10|11)$/.test(item.id)))issues.push(cell+": inverse oracle outside exact R22 scope "+item.id);
   if(!eq(item.oracle.answer,oracle)||!eq(item.oracle.answer,(()=>{const p=item.expected.split("/").map(Number);return ratio(p[0],p[1]??1)})()))
    issues.push(cell+": invalid independent oracle "+item.id);
@@ -100,23 +102,29 @@ for(const topic of MATH_TOPICS)for(const subtopic of topic.subtopics)
   if(item.visual && item.visualRequirement!=="essential")issues.push(cell+": graphic not required "+item.id);
   if(item.requiredEvidence && item.requiredEvidence.length<stage[level]+1)issues.push(cell+": deficient cognitive evidence "+item.id);
   if(item.reviewStatus!=="editorial-draft")issues.push(cell+": invalid review status "+item.id);
+  if(item.modeOperation==="contrastar-expresiones-independientes-r36-candidate"||item.modeOperation==="contrastar-expresiones-independientes-r37-candidate")for(const a of item.assertions){const v=a.text.startsWith("La expresión ")?resolveR38Assertion(a.text):solveR41(a.text);if(v.truth!==a.truth)issues.push(cell+": visible assertion mismatch "+item.id);}
   operations.add(item.operation);
  }
  // v7.8.1 requires actual curricular breadth, not one numerical template per cell.
  // Exception is exact and limited to the 3 corrective OP-04 records in each middle/advanced Operaciones cell.
  if(subtopic==="Operaciones"){
+  // The exact legacy quota matrix describes the R30 cohort, not the new
+  // independent-claim families. Keep its historical audit and independently
+  // verify every live successor above and the R56 selection/scope regression.
+  const quotaBank=candidate?bank:mathM3Pool(topic.name,subtopic,level,mode);
+  const quotaOperations=new Set(quotaBank.map(x=>x.operation));
   const old=level==="principiante"?"prioridad-de-operaciones":level==="intermedio"?"modificar-parentesis-y-factor":"distributiva-y-cancelacion";
   const expected=new Set([old,R8_OPERATIONS[level],...R10_OPERATIONS[level],...R12_OPERATIONS[level],...R13_OPERATIONS[level]]);
   if(level!=="principiante"){
    expected.add(level==="intermedio"?"raiz-racionales-signos":"raiz-producto-racionales-combinados");
    expected.add(R11_OPERATIONS[level]);
-   if(bank.filter(x=>x.operation===R11_OPERATIONS[level]&&x.oracle.kind==="Operaciones-mixtas").length!==3)issues.push(cell+": invalid R11 mixed-operation coverage");
+   if(quotaBank.filter(x=>x.operation===R11_OPERATIONS[level]&&x.oracle.kind==="Operaciones-mixtas").length!==3)issues.push(cell+": invalid R11 mixed-operation coverage");
   }
-  if(level==="intermedio"){for(const op of R15_OPERATIONS)expected.add(op);if(R15_OPERATIONS.some(op=>bank.filter(x=>x.operation===op&&x.oracle.kind==="Operaciones-decision").length!==3))issues.push(cell+": invalid R15 exact coverage");}
-  if(level==="avanzado"){for(const op of R14_OPERATIONS)expected.add(op);if(R14_OPERATIONS.some(op=>bank.filter(x=>x.operation===op&&(x.oracle.kind==="Operaciones-avanzadas"||(mode!=="clasificar"&&inverseOps.has(op)&&x.oracle.kind==="Operaciones-inversa-r22"))).length!==3))issues.push(cell+": invalid R14 exact coverage");}
-  if(R13_OPERATIONS[level].some(op=>bank.filter(x=>x.operation===op&&(x.oracle.kind==="Operaciones-contraste"||(level==="avanzado"&&mode!=="clasificar"&&inverseOps.has(op)&&x.oracle.kind==="Operaciones-inversa-r22"))).length!==(level==="principiante"?2:3)))issues.push(cell+": invalid R13 exact coverage");
-  if(R12_OPERATIONS[level].some(op=>bank.filter(x=>x.operation===op&&(x.oracle.kind==="Operaciones-transferencia"||(level==="avanzado"&&mode!=="clasificar"&&inverseOps.has(op)&&x.oracle.kind==="Operaciones-inversa-r22"))).length!==3))issues.push(cell+": invalid R12 exact coverage");
-  if(operations.size!==expected.size||[...expected].some(x=>!operations.has(x))||bank.filter(x=>x.operation===R8_OPERATIONS[level]&&x.oracle.kind==="Operaciones-diversidad").length!==3||R10_OPERATIONS[level].some(op=>bank.filter(x=>x.operation===op&&x.oracle.kind==="Operaciones-diversidad").length!==3)||bank.filter(x=>x.oracle.kind==="Operaciones-racionales").length!==(level==="principiante"?0:3))issues.push(cell+": invalid R8/R10/OP04 exact coverage");
+  if(level==="intermedio"){for(const op of R15_OPERATIONS)expected.add(op);if(R15_OPERATIONS.some(op=>quotaBank.filter(x=>x.operation===op&&x.oracle.kind==="Operaciones-decision").length!==3))issues.push(cell+": invalid R15 exact coverage");}
+  if(level==="avanzado"){for(const op of R14_OPERATIONS)expected.add(op);if(R14_OPERATIONS.some(op=>quotaBank.filter(x=>x.operation===op&&(x.oracle.kind==="Operaciones-avanzadas"||(mode!=="clasificar"&&inverseOps.has(op)&&x.oracle.kind==="Operaciones-inversa-r22"))).length!==3))issues.push(cell+": invalid R14 exact coverage");}
+  if(R13_OPERATIONS[level].some(op=>quotaBank.filter(x=>x.operation===op&&(x.oracle.kind==="Operaciones-contraste"||(level==="avanzado"&&mode!=="clasificar"&&inverseOps.has(op)&&x.oracle.kind==="Operaciones-inversa-r22"))).length!==(level==="principiante"?2:3)))issues.push(cell+": invalid R13 exact coverage");
+  if(R12_OPERATIONS[level].some(op=>quotaBank.filter(x=>x.operation===op&&(x.oracle.kind==="Operaciones-transferencia"||(level==="avanzado"&&mode!=="clasificar"&&inverseOps.has(op)&&x.oracle.kind==="Operaciones-inversa-r22"))).length!==3))issues.push(cell+": invalid R12 exact coverage");
+  if(quotaOperations.size!==expected.size||[...expected].some(x=>!quotaOperations.has(x))||quotaBank.filter(x=>x.operation===R8_OPERATIONS[level]&&x.oracle.kind==="Operaciones-diversidad").length!==3||R10_OPERATIONS[level].some(op=>quotaBank.filter(x=>x.operation===op&&x.oracle.kind==="Operaciones-diversidad").length!==3)||quotaBank.filter(x=>x.oracle.kind==="Operaciones-racionales").length!==(level==="principiante"?0:3))issues.push(cell+": invalid R8/R10/OP04 exact coverage");
  }else if(subtopic==="Operaciones"&&level!=="principiante"){
   const old=level==="intermedio"?"modificar-parentesis-y-factor":"distributiva-y-cancelacion";
   const added=level==="intermedio"?"raiz-racionales-signos":"raiz-producto-racionales-combinados";
