@@ -2,7 +2,7 @@ import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {expect,it} from "vitest";
 import {MATH_LEVELS,MATH_MODES} from "@/lib/math-m1";
-import {mathM3Pool,mathM3R26Pool} from "@/lib/math-m3";
+import {mathM3ActivePool,mathM3R26Pool} from "@/lib/math-m3";
 const load=(p:string)=>JSON.parse(readFileSync(p,"utf8"));
 const hash=(x:unknown)=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const d=load("qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json"),s=load("qa/certification/batch-state.json").rdg_continuity,c=load(s.rdg_contract_path);
@@ -11,7 +11,7 @@ type ReviewEntry=LedgerEntry & {rubric:Record<string,{score:number;reason:string
 type PassEntry=ReviewEntry & {criteria_revision:string;oracle_status:string;reason_codes:string[];teacher_status:string;empirical_status:string;publication_evidence:{production_ci_status:string;render_status:string;pr_ci_status:string}};
 function eligible(f:PassEntry,actual:string){return f.content_hash===actual&&f.criteria_revision==="7.9"&&f.oracle_status==="VERIFIED"&&Object.keys(f.rubric).sort().join("")==="ABCDEFGH"&&Object.values(f.rubric as Record<string,{score:number;reason:string}>).every(v=>Number.isInteger(v.score)&&v.score>=3&&v.score<=4&&v.reason.trim())&&f.reason_codes.length===0&&f.teacher_status==="PENDING"&&f.empirical_status==="NOT_RUN"&&f.publication_evidence.production_ci_status==="SUCCESS"&&f.publication_evidence.render_status==="LIVE_WHEN_OBSERVED"&&f.publication_evidence.pr_ci_status==="SUCCESS";}
 it("R29 27 new individual PASS, 3 retained; active union 125 with exact hashes",()=>{
- const bank=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3Pool("Aritmética","Operaciones",l,m)));
+ const bank=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3ActivePool("Aritmética","Operaciones",l,m)));
  const historical=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3R26Pool("Aritmética","Operaciones",l,m)));
  const original=load("qa/certification/rdg/evidence/MAT-ARIT-01-R27-individual-review.json");
  expect(d.records).toHaveLength(30);let pass=0,review=0;

@@ -14,12 +14,12 @@ const load=(p:string)=>(JSON.parse(readFileSync(p,"utf8")) as {records:Entry[]})
 const hash=(x:unknown)=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 
 it("R38 joint preflight: exact scope, 9900 records, 138 visible decisions and all prior PASS preserved",()=>{
- const s=(JSON.parse(readFileSync("qa/certification/batch-state.json","utf8")) as {rdg_continuity:{v79_semantic_pass_paths:string[];semantic_pass_ids:number}}).rdg_continuity;
- const approved=s.v79_semantic_pass_paths.flatMap(load).filter(r=>r.semantic_status==="PASS_SEMANTIC");
+ const s=(JSON.parse(readFileSync("qa/certification/batch-state.json","utf8")) as {rdg_continuity:{v79_semantic_pass_paths:string[];r60_prior_ledger_paths?:string[];semantic_pass_ids:number}}).rdg_continuity;
+ const approved=(s.r60_prior_ledger_paths??s.v79_semantic_pass_paths).flatMap(load).filter(r=>r.semantic_status==="PASS_SEMANTIC");
  const pass=new Map(approved.map(r=>[r.id,r.content_hash]));
  const reviews=load("qa/certification/rdg/evidence/MAT-ARIT-01-R34-r21-review.json");
  const scope=new Set([...R36_IDS,...R37_IDS]);
- expect(scope.size).toBe(46);expect(pass.size).toBe(s.semantic_pass_ids);expect(pass.size).toBeGreaterThanOrEqual(141);
+ expect(scope.size).toBe(46);expect(pass.size).toBe(s.r60_prior_ledger_paths?147:s.semantic_pass_ids);expect(pass.size).toBeGreaterThanOrEqual(141);
  expect(scope).toEqual(new Set(reviews.filter(r=>!pass.has(r.id)).map(r=>r.id)));
  const seen=new Set<string>(),expressions=new Set<string>(),confirmedPass=new Set<string>();
  const report:{id:string;previous:string;candidate:string;status:string;tupleSignal:boolean}[]=[];

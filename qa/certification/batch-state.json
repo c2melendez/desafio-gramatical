@@ -779,8 +779,8 @@
     },
     "v79_individual_accounting": {
       "total": 450,
-      "pass": 147,
-      "not_pass": 303,
+      "pass": 193,
+      "not_pass": 257,
       "source": "union unique PASS_SEMANTIC IDs from v79_semantic_pass_paths; historical counters retained separately",
       "teacher_approved": 0,
       "empirical_evaluated": 0
@@ -1008,6 +1008,15 @@
         "observed_at": "2026-12-01"
       },
       "status": "SEMANTIC_PASS_LEDGER_PROPOSED"
-    }
+    },
+    "r60_prior_ledger_paths": [
+      "qa/certification/rdg/evidence/MAT-ARIT-01-v79-OP04-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R15-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R12-R14-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json"
+    ]
   }
 }

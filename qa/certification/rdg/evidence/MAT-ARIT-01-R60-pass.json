@@ -24,7 +24,10 @@
   "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
   "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
   "artifact": 15462216229,
-  "observed_at": "2026-12-01"
+  "observed_at": "2026-12-01",
+  "pr_ci": 46596513062,
+  "pr_ci_status": "SUCCESS",
+  "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
  },
  "records": [
   {
@@ -171,7 +174,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -344,7 +350,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -517,7 +526,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -690,7 +702,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -863,7 +878,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -1033,7 +1051,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -1203,7 +1224,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -1373,7 +1397,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -1543,7 +1570,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -1713,7 +1743,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -1883,7 +1916,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -2053,7 +2089,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -2223,7 +2262,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -2393,7 +2435,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -2563,7 +2608,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -2733,7 +2781,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -2906,7 +2957,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -3079,7 +3133,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -3252,7 +3309,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -3425,7 +3485,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -3598,7 +3661,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -3771,7 +3837,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -3944,7 +4013,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -4117,7 +4189,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -4290,7 +4365,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -4463,7 +4541,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -4636,7 +4717,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -4809,7 +4893,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -4982,7 +5069,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -5155,7 +5245,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -5328,7 +5421,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -5501,7 +5597,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -5674,7 +5773,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -5847,7 +5949,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -6020,7 +6125,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -6193,7 +6301,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -6366,7 +6477,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -6539,7 +6653,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -6712,7 +6829,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -6885,7 +7005,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -7058,7 +7181,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -7231,7 +7357,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -7404,7 +7533,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -7577,7 +7709,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -7750,7 +7885,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
@@ -7923,7 +8061,10 @@
     "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
     "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
     "artifact": 15462216229,
-    "observed_at": "2026-12-01"
+    "observed_at": "2026-12-01",
+    "pr_ci": 46596513062,
+    "pr_ci_status": "SUCCESS",
+    "review_head": "a54c245142cb5c9ca014b4e744e0aa1f3812374b"
    },
    "risks": [
     "CALIBRACION_CUALITATIVA",
