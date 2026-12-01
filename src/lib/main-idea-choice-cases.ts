@@ -19,7 +19,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "La cantidad de préstamos se duplicó exactamente."
     ],
     "answer": 0,
-    "explanation": "El tema central es: «Una ampliación de horarios que será evaluada mediante el registro de visitas.». El dato «La biblioteca abrirá tres tardes adicionales.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: La ampliación responde a solicitudes y se evaluará durante un mes. Alternativas descartadas: «La biblioteca abrirá tres tardes adicionales.»: Solo indica cuántas tardes se añaden. «La biblioteca compró nuevos edificios en todos los barrios.»: No se prometen siquiera libros o personal, mucho menos edificios. «La cantidad de préstamos se duplicó exactamente.»: Se anuncia un registro futuro, no un resultado de préstamos.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -36,7 +36,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Un huerto escolar utilizado para observar plantas y comparar sus condiciones de cultivo."
     ],
     "answer": 3,
-    "explanation": "El tema central es: «Un huerto escolar utilizado para observar plantas y comparar sus condiciones de cultivo.». El dato «Dos macetas estaban cerca de la ventana.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: La comparación de condiciones evita atribuir el crecimiento a una sola causa. Alternativas descartadas: «Dos macetas estaban cerca de la ventana.»: La ubicación de dos macetas es un detalle de la comparación. «Todas las plantas recibieron luz idéntica.»: El texto afirma que la exposición a la luz fue desigual. «El experimento probó que el agua nunca importa.»: No se aisló el efecto del agua.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -53,7 +53,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Se colocaron recipientes de separación."
     ],
     "answer": 2,
-    "explanation": "El tema central es: «Una jornada de limpieza comunitaria y la posibilidad de darle continuidad.». El dato «La alcaldía aprobó limpieza semanal permanente.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: La colaboración produjo una limpieza y una propuesta de continuidad aún sin fecha. Alternativas descartadas: «La alcaldía aprobó limpieza semanal permanente.»: La propuesta fue mensual y todavía no se aprobó un calendario. «Los residuos desaparecieron del parque para siempre.»: El informe evita afirmar una solución definitiva. «Se colocaron recipientes de separación.»: Los recipientes son un medio de la jornada, no toda su finalidad.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -70,7 +70,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Todos los libros del intercambio eran nuevos."
     ],
     "answer": 1,
-    "explanation": "El tema central es: «Un intercambio escolar de libros que promovió compartir lecturas entre cursos.». El dato «Se canceló toda la biblioteca escolar.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: El intercambio de ejemplares usados entre cursos es el hecho organizador. Alternativas descartadas: «Se canceló toda la biblioteca escolar.»: No se anuncia una cancelación de la biblioteca. «Los docentes revisaron los ejemplares.»: La revisión fue una tarea logística dentro del intercambio. «Todos los libros del intercambio eran nuevos.»: Los ejemplares eran usados.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -87,7 +87,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Las canchas quedaron cerradas definitivamente."
     ],
     "answer": 0,
-    "explanation": "El tema central es: «La mejora del acceso al agua en el recreo acompañada de cuidados de mantenimiento.». El dato «Las fuentes quedaron cerca de las canchas.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: El acceso durante el recreo mejora, pero exige mantenimiento e informes de desperfectos. Alternativas descartadas: «Las fuentes quedaron cerca de las canchas.»: La ubicación explica cómo se reduce el desplazamiento, no el propósito completo. «El acceso al agua eliminó el mantenimiento.»: La dirección exige limpieza periódica. «Las canchas quedaron cerradas definitivamente.»: No se comunica ningún cierre de las canchas.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -104,7 +104,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "La recopilación de recuerdos diversos para conservar la memoria de juegos tradicionales."
     ],
     "answer": 3,
-    "explanation": "El tema central es: «La recopilación de recuerdos diversos para conservar la memoria de juegos tradicionales.». El dato «El museo recibió fotografías y relatos.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Los relatos y fotografías reúnen recuerdos diversos sin pretender representatividad universal. Alternativas descartadas: «El museo recibió fotografías y relatos.»: Enumera dos formas de testimonio sin explicar para qué se reúnen. «Los testimonios probaron los juegos de toda la ciudad.»: La curadora advierte que los relatos no representan necesariamente a todas las familias. «Todos los vecinos recordaban experiencias idénticas.»: Las edades y experiencias son diversas, no idénticas.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -121,7 +121,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Las familias tomaron fotografías de la calle."
     ],
     "answer": 2,
-    "explanation": "El tema central es: «La documentación de problemas de acceso escolar para solicitar una solución.». El dato «Las autoridades repararon la vía al día siguiente.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: La documentación de baches e inundaciones respalda una solicitud aún pendiente de reparación. Alternativas descartadas: «Las autoridades repararon la vía al día siguiente.»: Solo se anunció una inspección sin fecha de reparación. «La lluvia dejó de afectar el acceso escolar.»: Las inundaciones observadas muestran que la lluvia sí afecta el acceso. «Las familias tomaron fotografías de la calle.»: Las fotografías son un recurso de documentación, no toda la gestión.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -138,7 +138,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Todas las visitas adicionales fueron por publicidad."
     ],
     "answer": 1,
-    "explanation": "El tema central es: «La necesidad de interpretar el aumento de visitantes considerando cambios en la medición.». El dato «El nuevo sistema excluyó excursiones escolares.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Cambiar quién se cuenta impide atribuir directamente el incremento al interés público. Alternativas descartadas: «El nuevo sistema excluyó excursiones escolares.»: Antes se excluían las excursiones; ahora se incluyen. «El nuevo sistema incluye excursiones escolares.»: La inclusión de excursiones es el ejemplo concreto del cambio de medición. «Todas las visitas adicionales fueron por publicidad.»: No se menciona publicidad ni se atribuyen a ella todas las visitas.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -155,7 +155,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "No hubo crecimiento residencial en veinte años."
     ],
     "answer": 0,
-    "explanation": "El tema central es: «Una comparación histórica de mapas que reconoce límites de escala y cobertura.». El dato «Los mapas utilizaban escalas distintas.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: El uso de referencias comunes y la exclusión de zonas incompletas permiten una comparación cautelosa. Alternativas descartadas: «Los mapas utilizaban escalas distintas.»: La diferencia de escalas es una de las limitaciones. «Los mapas tenían escalas iguales y completas.»: Las escalas eran distintas y faltaban registros. «No hubo crecimiento residencial en veinte años.»: Los investigadores sí encontraron expansión residencial.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -172,7 +172,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "El aprendizaje de una comunicación responsable mediante verificación de fuentes."
     ],
     "answer": 3,
-    "explanation": "El tema central es: «El aprendizaje de una comunicación responsable mediante verificación de fuentes.». El dato «Los jóvenes corrigieron un guion.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: La consulta documental y la distinción entre hechos y opiniones muestran comunicación responsable. Alternativas descartadas: «Los jóvenes corrigieron un guion.»: La corrección del guion es una de las acciones. «El taller prohibió verificar noticias.»: El taller precisamente enseñó a verificar fuentes. «Todos los programas de radio eran falsos.»: Una discrepancia puntual no vuelve falsos todos los programas.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -189,7 +189,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "El barrio central registró más viajes."
     ],
     "answer": 2,
-    "explanation": "El tema central es: «La interpretación de los préstamos de bicicletas mediante indicadores comparables.». El dato «Se cerraron las estaciones de otros barrios.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Comparar préstamos por estación evita confundir volumen de viajes con demanda relativa. Alternativas descartadas: «Se cerraron las estaciones de otros barrios.»: No se informa el cierre de ninguna estación. «La demanda por estación fue idéntica en todos los sectores.»: Todavía no se compararon tasas por estación. «El barrio central registró más viajes.»: Más viajes en el centro es el dato bruto que requiere interpretación.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -206,7 +206,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Una fotografía representaba a todas las familias."
     ],
     "answer": 1,
-    "explanation": "El tema central es: «La integración crítica de fuentes distintas para comprender costumbres históricas.». El dato «Los anuncios fueron descartados por completo.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: La procedencia y finalidad de cada fuente limitan las generalizaciones históricas. Alternativas descartadas: «Los anuncios fueron descartados por completo.»: Los anuncios forman parte de la exposición. «Se utilizaron fotografías y anuncios.»: La enumeración de materiales omite cómo se interpretan. «Una fotografía representaba a todas las familias.»: La curadora rechaza que una imagen represente a toda una generación.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -223,7 +223,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "No hubo días de vacaciones en ese período."
     ],
     "answer": 0,
-    "explanation": "El tema central es: «La evaluación cautelosa de una reducción energética ocurrida durante varios cambios.». El dato «Se realizaron charlas de ahorro eléctrico.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Lámparas, charlas y vacaciones coinciden con el descenso; se necesitan días comparables. Alternativas descartadas: «Se realizaron charlas de ahorro eléctrico.»: Las charlas son solo uno de los cambios. «Solo las lámparas explicaron el ahorro observado.»: No se aisló el efecto de las lámparas. «No hubo días de vacaciones en ese período.»: El texto menciona vacaciones.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -240,7 +240,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "La necesidad de comparar rutas por el tiempo total y no solo por el trayecto."
     ],
     "answer": 3,
-    "explanation": "El tema central es: «La necesidad de comparar rutas por el tiempo total y no solo por el trayecto.». El dato «Una ruta tenía esperas más largas.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: El trayecto, la espera y las conexiones determinan el tiempo total pertinente. Alternativas descartadas: «Una ruta tenía esperas más largas.»: Las esperas largas son un componente del análisis. «La ruta más corta fue siempre la más rápida.»: Un trayecto corto puede tener una espera mayor. «Todas las rutas fueron canceladas.»: No se cancelaron las rutas.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -257,7 +257,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "El riego no había sido uniforme."
     ],
     "answer": 2,
-    "explanation": "El tema central es: «La importancia de controlar variables antes de atribuir diferencias de crecimiento.». El dato «La luz quedó probada como causa única.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Al variar luz y agua, controlar el riego permite investigar mejor el efecto luminoso. Alternativas descartadas: «La luz quedó probada como causa única.»: La luz es una sospecha, no una causa única probada. «Todas las macetas tuvieron idéntico riego.»: Se observó variación del riego. «El riego no había sido uniforme.»: La desigualdad del riego es la evidencia que motiva el control.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -274,7 +274,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Toda la ciudad respondió la encuesta."
     ],
     "answer": 1,
-    "explanation": "El tema central es: «Una encuesta con resultados útiles pero limitados por la selección de participantes.». El dato «Nadie sin internet quedó fuera de la muestra.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: La encuesta informa sobre sus participantes, pero excluye a quienes no usan internet. Alternativas descartadas: «Nadie sin internet quedó fuera de la muestra.»: El texto identifica precisamente esa exclusión. «Las novelas fueron populares entre quienes respondieron.»: La preferencia por novelas es un resultado de los respondientes. «Toda la ciudad respondió la encuesta.»: Solo participaron seguidores de las redes que respondieron.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -291,7 +291,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "El río nunca presentó turbidez."
     ],
     "answer": 0,
-    "explanation": "El tema central es: «Una observación ambiental acompañada de cautela al determinar sus causas.». El dato «La turbidez creció después de días lluviosos.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: El aumento de turbidez observado no basta para identificar todas las fuentes de sedimentos. Alternativas descartadas: «La turbidez creció después de días lluviosos.»: La asociación con las lluvias es un resultado parcial. «Una fábrica resultó culpable de todos los sedimentos.»: El comunicado evita culpar a una actividad concreta sin pruebas. «El río nunca presentó turbidez.»: Se midió turbidez y se observaron aumentos.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -308,7 +308,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "La verificación y corrección de datos como parte de una noticia responsable."
     ],
     "answer": 3,
-    "explanation": "El tema central es: «La verificación y corrección de datos como parte de una noticia responsable.». El dato «La redacción consultó actas del torneo.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Contrastar actas y comunicar las correcciones muestra un procedimiento responsable. Alternativas descartadas: «La redacción consultó actas del torneo.»: La consulta de actas es un paso del proceso. «Las noticias se imprimieron sin comprobar nada.»: Los redactores verificaron antes de imprimir. «El instituto eliminó todos los torneos.»: No se menciona eliminación de torneos.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -325,7 +325,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Algunas narraciones discreparon sobre fechas."
     ],
     "answer": 2,
-    "explanation": "El tema central es: «La preservación de memorias comunitarias sin ocultar discrepancias entre relatos.». El dato «Todas las fechas de los relatos fueron idénticas.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Los relatos se conservan con su contexto y las discrepancias quedan abiertas a verificación. Alternativas descartadas: «Todas las fechas de los relatos fueron idénticas.»: Se registraron diferencias de fechas. «Los organizadores eligieron una única versión verdadera.»: Se publicaron versiones, no una única versión definitiva. «Algunas narraciones discreparon sobre fechas.»: Las fechas discrepantes son un ejemplo de lo que requiere comprobación.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -342,7 +342,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "La tasa más alta demostró el peor programa."
     ],
     "answer": 1,
-    "explanation": "El tema central es: «La necesidad de definir de forma equivalente un indicador antes de comparar tasas.». El dato «Ambos programas contaban el abandono igual.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Las dos definiciones de abandono deben armonizarse para que las tasas sean comparables. Alternativas descartadas: «Ambos programas contaban el abandono igual.»: Una usa un mes y otra el retorno al año siguiente. «Los programas contaban el abandono de manera distinta.»: La diferencia entre criterios es el motivo, no la conclusión metodológica. «La tasa más alta demostró el peor programa.»: Sin equivalencia no se puede ordenar el desempeño por la tasa bruta.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -359,7 +359,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "No se perdió ningún participante del seguimiento."
     ],
     "answer": 0,
-    "explanation": "El tema central es: «La dificultad de interpretar resultados de tutorías cuando se pierde parte de la muestra.». El dato «Cuarenta alumnos no completaron el seguimiento.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Los resultados de quienes permanecen pueden diferir de los de quienes abandonan. Alternativas descartadas: «Cuarenta alumnos no completaron el seguimiento.»: La pérdida de cuarenta alumnos es el dato que genera el riesgo de sesgo. «Quienes abandonaron necesariamente mejoraron.»: No se midió la mejora de quienes no terminaron. «No se perdió ningún participante del seguimiento.»: Cuarenta no completaron la medición.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -376,7 +376,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "La importancia de verificar equivalencia conceptual antes de combinar medidas de bienestar."
     ],
     "answer": 3,
-    "explanation": "El tema central es: «La importancia de verificar equivalencia conceptual antes de combinar medidas de bienestar.». El dato «Los cuestionarios tenían diseños distintos.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Compartir el nombre bienestar no garantiza que los instrumentos midan el mismo constructo. Alternativas descartadas: «Los cuestionarios tenían diseños distintos.»: Los diseños distintos son evidencia del problema. «Las escalas de bienestar eran equivalentes por su nombre.»: La equivalencia debe comprobarse, no deducirse del nombre. «Los cuestionarios medían dimensiones idénticas.»: Unos instrumentos evalúan varias dimensiones y otros son breves.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -393,7 +393,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Se ampliaron becas y cambiaron horarios."
     ],
     "answer": 2,
-    "explanation": "El tema central es: «La cautela necesaria para atribuir resultados cuando existen cambios simultáneos.». El dato «Las becas fueron la causa exclusiva de la mejora.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Becas y horarios cambiaron simultáneamente, de modo que la mejora no identifica una causa exclusiva. Alternativas descartadas: «Las becas fueron la causa exclusiva de la mejora.»: El boletín atribuye todo a las becas sin aislar el efecto. «Los horarios permanecieron iguales.»: Las escuelas sí cambiaron sus horarios. «Se ampliaron becas y cambiaron horarios.»: Enumera los cambios, pero omite la cautela causal.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -410,7 +410,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Las tasas brutas demostraron mejor atención sin ajustes."
     ],
     "answer": 1,
-    "explanation": "El tema central es: «La comparación de tasas sanitarias condicionada por diferencias demográficas y metodológicas.». El dato «Las regiones tenían edades idénticas.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Edad y definición de consulta deben considerarse antes de comparar desempeño o promedios. Alternativas descartadas: «Las regiones tenían edades idénticas.»: El texto señala variaciones de edad. «Las regiones tenían distintas estructuras de edad.»: La estructura etaria es uno de dos factores relevantes. «Las tasas brutas demostraron mejor atención sin ajustes.»: Las tasas brutas no eliminan diferencias metodológicas.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -427,7 +427,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Todos los testigos recordaban la misma fecha."
     ],
     "answer": 0,
-    "explanation": "El tema central es: «La evaluación contextual de testimonios tardíos mediante comparación documental.». El dato «Hubo discrepancias en las fechas recordadas.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Contextualizar y corroborar permite valorar testimonios tardíos sin rechazarlos por principio. Alternativas descartadas: «Hubo discrepancias en las fechas recordadas.»: Las diferencias de fecha son una limitación específica. «Las memorias tardías fueron descartadas automáticamente.»: Se evita descartar automáticamente la memoria oral. «Todos los testigos recordaban la misma fecha.»: Los testimonios difieren en fechas.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -444,7 +444,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "La interpretación de una mejora media junto con la heterogeneidad entre grupos."
     ],
     "answer": 3,
-    "explanation": "El tema central es: «La interpretación de una mejora media junto con la heterogeneidad entre grupos.». El dato «Algunas escuelas no registraron progreso.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Una media positiva puede coexistir con escuelas sin avances; los grupos deben distinguirse. Alternativas descartadas: «Algunas escuelas no registraron progreso.»: La ausencia de progreso en algunas escuelas es una evidencia parcial. «El promedio implicaba mejora uniforme.»: La media no implica resultados uniformes. «Se ocultaron los datos por escuela.»: Los autores publicaron los resultados por grupos.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -458,10 +458,10 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Cada aviso fue causado por una fábrica nueva.",
       "Los sensores tenían la misma sensibilidad anterior.",
       "La necesidad de separar cambios reales de cambios en la capacidad de detección.",
-      "Los sensores nuevos eran más sensibles."
+      "Los sensores nuevos podrían detectar más episodios."
     ],
     "answer": 2,
-    "explanation": "El tema central es: «La necesidad de separar cambios reales de cambios en la capacidad de detección.». El dato «Cada aviso fue causado por una fábrica nueva.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: La sensibilidad de los instrumentos puede modificar los registros sin que cambie igual la contaminación real. Alternativas descartadas: «Cada aviso fue causado por una fábrica nueva.»: No hay pruebas de que cada episodio provenga de fábricas nuevas. «Los sensores tenían la misma sensibilidad anterior.»: La mayor detección se plantea como posibilidad, no se descarta. «Los sensores nuevos podrían detectar más episodios.»: Es una hipótesis parcial que requiere comparar instrumentos.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -478,7 +478,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "El gasto menor demostró menos consumo físico."
     ],
     "answer": 1,
-    "explanation": "El tema central es: «La diferencia entre una reducción monetaria y una mejora energética demostrada.». El dato «Las tarifas nunca cambiaron.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: El gasto depende de tarifas y funcionamiento; la eficiencia requiere medir energía por día activo. Alternativas descartadas: «Las tarifas nunca cambiaron.»: Las tarifas disminuyeron. «Los edificios tuvieron cierres temporales.»: Los cierres son uno de los factores que explican el gasto. «El gasto menor demostró menos consumo físico.»: El gasto menor no demuestra menor consumo físico.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -495,7 +495,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Todas las fuentes probaban causas con el mismo diseño."
     ],
     "answer": 0,
-    "explanation": "El tema central es: «Una síntesis crítica que compara resultados y diseños antes de extraer conclusiones.». El dato «Se analizaron trabajos favorables y desfavorables.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: La comparación de diseños y resultados permite distinguir asociaciones de inferencias causales. Alternativas descartadas: «Se analizaron trabajos favorables y desfavorables.»: La inclusión de estudios diversos es una parte del método. «Se excluyeron todos los estudios negativos.»: Los trabajos discrepantes se conservaron. «Todas las fuentes probaban causas con el mismo diseño.»: Los diseños y el alcance causal se examinaron por separado.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -512,7 +512,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "El efecto de las definiciones y preguntas sobre la comparación de encuestas."
     ],
     "answer": 3,
-    "explanation": "El tema central es: «El efecto de las definiciones y preguntas sobre la comparación de encuestas.». El dato «Las encuestas preguntaron sobre lecturas diferentes.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Las preguntas sobre placer y obligación miden conductas distintas; se requieren definiciones equivalentes. Alternativas descartadas: «Las encuestas preguntaron sobre lecturas diferentes.»: La diferencia de preguntas es la evidencia concreta. «Las preguntas eran idénticas en ambas encuestas.»: Las preguntas tenían objetos diferentes. «La diferencia confirmó que una encuesta era falsa.»: La discrepancia no demuestra falsedad de una encuesta.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -529,7 +529,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Se había eliminado parte de la muestra."
     ],
     "answer": 2,
-    "explanation": "El tema central es: «La necesidad de justificar la eliminación de datos y revisar su efecto en los resultados.». El dato «Quitar datos extremos siempre mejora la precisión.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Documentar la exclusión y recalcular con todos los datos permite evaluar su efecto. Alternativas descartadas: «Quitar datos extremos siempre mejora la precisión.»: No toda exclusión mejora precisión; puede alterar estimaciones. «La exclusión fue justificada desde el inicio.»: La exclusión inicial carecía de justificación. «Se había eliminado parte de la muestra.»: La eliminación es el hecho inicial, no la conclusión metodológica.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -546,7 +546,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Las proyecciones eran un censo futuro exacto."
     ],
     "answer": 1,
-    "explanation": "El tema central es: «La naturaleza condicional de las proyecciones de población y su incertidumbre.». El dato «Los tres escenarios garantizaban un único resultado.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Las cifras futuras dependen de supuestos y escenarios, no de un conteo realizado. Alternativas descartadas: «Los tres escenarios garantizaban un único resultado.»: Tres escenarios expresan alternativas condicionadas. «Se contemplaron tres escenarios.»: El número de escenarios es un detalle. «Las proyecciones eran un censo futuro exacto.»: Una proyección no es un censo del futuro.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -563,7 +563,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "La línea de emergencia no cambió el registro."
     ],
     "answer": 0,
-    "explanation": "El tema central es: «La interpretación de avisos de riesgo considerando la detección y las condiciones.». El dato «Se habilitó una línea de emergencias.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Avisos, incendios confirmados, calor y brigadas deben distinguirse antes de inferir una tendencia. Alternativas descartadas: «Se habilitó una línea de emergencias.»: La apertura de la línea es un hecho parcial. «Todos los avisos eran incendios nuevos confirmados.»: Todavía deben separarse avisos e incidentes comprobados. «La línea de emergencia no cambió el registro.»: No se demuestra que la línea carezca de efecto sobre el registro.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -580,7 +580,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "La necesidad de integrar beneficios, costos y límites antes de ampliar un programa."
     ],
     "answer": 3,
-    "explanation": "El tema central es: «La necesidad de integrar beneficios, costos y límites antes de ampliar un programa.». El dato «Se registraron costos de transporte.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: La recomendación considera acceso, costos y resultados pendientes antes de ampliar el programa. Alternativas descartadas: «Se registraron costos de transporte.»: El transporte es solo uno de los costos. «Se aprobó expandir sin revisar costos.»: Se recomienda ampliar de forma gradual y evaluar gastos. «Todos los efectos habían sido medidos.»: Todavía hay resultados sin medir.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -597,7 +597,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Las fuentes coincidían en el lugar."
     ],
     "answer": 2,
-    "explanation": "El tema central es: «La integración cuidadosa de fuentes históricas que contienen coincidencias y desacuerdos.». El dato «Todos los relatos coincidían en participantes.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: Los orígenes de fuentes y las discrepancias de participantes deben mantenerse visibles. Alternativas descartadas: «Todos los relatos coincidían en participantes.»: Coinciden en lugar, no en participantes. «El resumen anónimo fue declarado la mejor fuente.»: No se jerarquiza el resumen anónimo como mejor fuente. «Las fuentes coincidían en el lugar.»: El lugar común es un aspecto parcial de la comparación.",
     "reviewStatus": "editorial-draft"
   },
   {
@@ -614,7 +614,7 @@ export const MAIN_IDEA_CHOICE_CASES:MainIdeaChoiceCase[]=[
       "Todos los distritos mejoraron idénticamente."
     ],
     "answer": 1,
-    "explanation": "El tema central es: «Los resultados de asistencia a bibliotecas deben interpretarse considerando diferencias entre distritos y selección de participantes.». El dato «Las encuestas voluntarias probaron una causa exclusiva.» forma parte del desarrollo, pero no resume el propósito completo. La respuesta debe recoger el sentido global sin generalizar más allá de lo leído.",
+    "explanation": "Idea central: La comparación debe distinguir distritos y reconocer la selección voluntaria de la muestra. Alternativas descartadas: «Las encuestas voluntarias probaron una causa exclusiva.»: La selección voluntaria no identifica una causa exclusiva. «Las encuestas fueron voluntarias.»: La voluntariedad es una limitación parcial. «Todos los distritos mejoraron idénticamente.»: Algunos distritos mejoraron y otros tuvieron cierres.",
     "reviewStatus": "editorial-draft"
   }
 ];
