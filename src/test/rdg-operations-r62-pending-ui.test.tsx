@@ -19,6 +19,27 @@ const selections=new Map<string,string>(front.selection_paths.flatMap((p:string)
 const repairs=new Map<string,{previous_sha256:string;candidate_sha256:string}>(load(front.r64_repair_path).records.map((x:{id:string;previous_sha256:string;candidate_sha256:string})=>[x.id,x]));
 const partial=load("qa/certification/rdg/evidence/MAT-ARIT-01-R76-third-claim-review.json");
 const partialById=new Map<string,{content_hash:string;subdecision:{visible:string;reconstructed:string;truth:boolean;feedback:string};semantic_status:string}>(partial.records.map((x:{id:string})=>[x.id,x]));
+// Qualitative adjudication of the whole visible task, not a count of
+// operators or the declared cognitive stage. A score below 3 blocks PASS.
+const familyF:Record<string,{score:number;objectives:string[];reason:string}>={
+ "resta-de-entero-negativo":{score:3,objectives:["OP-01"],reason:"Reconocer el opuesto al restar un entero negativo y aplicar la resta final; transferencia elemental de signos."},
+ "cociente-con-agrupacion":{score:3,objectives:["OP-01"],reason:"Determinar el divisor completo antes de dividir; una agrupación y un cociente exacto."},
+ "division-producto-izquierda-derecha":{score:3,objectives:["OP-01"],reason:"Decidir el orden entre división y producto de igual prioridad y aplicar la resta final."},
+ "enteros-desplazamiento-signos":{score:3,objectives:["OP-01"],reason:"Traducir subir/bajar a desplazamientos orientados y conservar el signo en el cálculo independiente."},
+ "precedencia-sin-parentesis":{score:3,objectives:["OP-01"],reason:"Distinguir suma y producto sin agrupación y reconocer un error de precedencia."},
+ "presupuesto-dos-compras":{score:3,objectives:["OP-02","OP-01"],reason:"Interpretar dos gastos, uno multiplicativo, y determinar el saldo; verificar la expresión de transferencia separada."},
+ "reconstruir-inventario-inicial":{score:3,objectives:["OP-02","OP-01"],reason:"Invertir entradas y salidas para reconstruir el estado inicial; distinguir resta de grupo y signo interior."},
+ "cambio-contextual-inventario":{score:3,objectives:["OP-02","OP-01"],reason:"Modificar cantidad de cajas y contenido de cada caja restante, no el total original directamente."},
+ "inventario-flujos-independientes":{score:3,objectives:["OP-02","OP-01"],reason:"Modelar dos flujos multiplicativos con signos opuestos; la transferencia tiene factores independientes, sin cancelación exigida."},
+ "reparto-neto-exacto":{score:3,objectives:["OP-02","OP-01"],reason:"Calcular inventario neto antes del reparto y aplicar el divisor al grupo completo."},
+ "raiz-producto-suma-resta":{score:3,objectives:["OP-01","OP-04"],reason:"Combinar raíz principal, multiplicación y operaciones de menor prioridad sin apoyo visual."},
+ "factor-comun-diferencia-compuesta":{score:2,objectives:["OP-01","OP-03"],reason:"El resultado puede obtenerse calculando ambos productos. La afirmación no exige justificar factor común ni equivalencia; falta evidencia de estrategia avanzada."},
+ "resta-anidada-distributiva":{score:3,objectives:["OP-01"],reason:"Agrupaciones anidadas, resta exterior y cambio de signo del producto; transferencia con diferencia interna negativa. No acredita por sí sola justificación distributiva OP-03."},
+ "distributiva-signo-negativo":{score:2,objectives:["OP-01","OP-03"],reason:"El paso del estímulo apunta al término negativo, pero el nuevo cálculo permite evaluar productos sin justificar la transformación; el nivel avanzado completo queda pendiente."},
+ "factor-comun-dos-grupos":{score:2,objectives:["OP-01","OP-03"],reason:"Reconocer diferencia común es útil, pero comprobar valores no obliga a explicar por qué se conserva la equivalencia ni a elegir una estrategia."},
+ "diferencia-productos-no-identicos":{score:2,objectives:["OP-01"],reason:"Se evalúan dos productos con grupos distintos; no se solicita reconocer una cancelación inválida ni justificar una equivalencia. Reforzar decisión estratégica antes de certificar como avanzado."},
+ "raiz-producto-cociente-agrupado":{score:3,objectives:["OP-01","OP-04"],reason:"Combinar dos ramas independientes, raíz principal y producto con signo exterior, cociente de una agrupación y suma final; requiere coordinar el procedimiento."}
+};
 afterEach(cleanup);
 for(const level of MATH_LEVELS)it("R75 live per-ID UI and subdecision checks "+level,()=>{
  const bank=MATH_MODES.flatMap(m=>mathM3R50ActivationPool("Aritmética","Operaciones",level,m)).filter(q=>!certified.has(q.id)&&!successor.has(q.id));
@@ -47,6 +68,9 @@ for(const level of MATH_LEVELS)it("R75 live per-ID UI and subdecision checks "+l
     const claim=q.assertions.find(a=>a.text.startsWith("En otro cálculo, la expresión "));if(!claim||!reviewed)throw Error("review scope "+q.id);
     const m=/^En otro cálculo, la expresión (.+) vale (-?\d+)\.$/.exec(claim.text);if(!m)throw Error("visible claim");
     const [n,d]=evaluateVisibleExpression(m[1]) as [bigint,bigint];expect(reviewed.subdecision.visible).toBe(claim.text);expect(d).toBe(1n);expect(String(n)).toBe(reviewed.subdecision.reconstructed);expect(claim.truth).toBe(reviewed.subdecision.truth);expect(q.assertionExplanations?.[claim.text]).toBe(reviewed.subdecision.feedback);
+    const family=familyF[q.operation];if(!family)throw Error('missing F adjudication '+q.id);
+    expect(q.assertions).toHaveLength(3);expect(q.prompt).toBe(old.prompt);
+    console.log('R78_F_ID '+JSON.stringify({id:q.id,hash:candidate,level:q.level,operation:q.operation,prompt:q.prompt,claims:q.assertions.map(a=>a.text),objective_ids_proposed:family.objectives,F:{score:family.score,reason:family.reason},source:'PHUMA-UNAH-2026; plan MAT-ARIT-01-R4-candidate; pp. 6, 53, 55, 57, 60 impresas',status:'REVIEW',remaining:['A_H_COMPLETE','G_BILATERAL_DISTRIBUTION','PUBLICATION']}));
    }
    // For repaired claims verify all combinations, not just uniform inversion.
    for(const mask of (changed?[0,1,2,3,4,5,6,7]:[0,7])){
