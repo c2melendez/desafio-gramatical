@@ -218,3 +218,33 @@ test('A-H real evidence rejects changed immutable blob',()=>{
  const context={...adjContext,scope:'MAT-ARIT-01',repository:'c2melendez/desafio-gramatical'};
  assert.throws(()=>operationsReceipts(context,p=>Buffer.concat([readFileSync(p),Buffer.from(' ')])),/changed evidence source/);
 });
+
+import {candidateScreen,universalIdentity} from './preventive-originality.mjs';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+test('preventive symmetric identity preserves signs and distinguishes structural coincidence',()=>{
+ const claim=(a,b)=>'En otro cálculo, la expresión '+a+' es equivalente a '+b+' para todo entero □.';
+ const a=universalIdentity(claim('3×(□+1)','3×□+3')),b=universalIdentity(claim('3×□+3','3×(□+1)'));
+ assert.equal(a.exact,b.exact);
+ const c=universalIdentity(claim('5×(□+2)','5×□+10'));
+ assert.notEqual(a.exact,c.exact);assert.equal(a.structure,c.structure);
+ assert.notEqual(a.exact,universalIdentity(claim('3×(□-1)','3×□+3')).exact);
+ assert.throws(()=>universalIdentity('calcula 3+4'),/unsupported/);
+});
+test('preventive successor screen rejects stale manifest and duplicate candidate, excludes own predecessor',()=>{
+ const q={id:'old',mode:'clasificar',level:'avanzado',family:'test',prompt:'fixture',assertions:[{text:'old'}]};
+ const cand={...q,assertions:[{text:'En otro cálculo, la expresión 3×(□+1) es equivalente a 3×□+3 para todo entero □.'}]};
+ const selection=new Map([[q.id,createHash('sha256').update(JSON.stringify(q)).digest('hex')]]);
+ const r=candidateScreen([q],[cand],selection);
+ assert.equal(r.records[0].signals.length,0);assert.equal(r.semantic_pass,0);assert.equal(r.activation_authorized,false);
+ assert.throws(()=>candidateScreen([q],[cand,cand],selection),/isolated successor/);
+ assert.throws(()=>candidateScreen([q],[cand],new Map([[q.id,'a'.repeat(64)]])),/manifest mismatch/);
+});
+test('preventive real Play screen reconciles 450 active items and 12 isolated R79 successors',()=>{
+ const result=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','scripts/phuma-pair-preventive-candidates.mjs'],{encoding:'utf8'}));
+ assert.equal(result.active,450);assert.equal(result.candidates,12);assert.equal(result.semantic_pass,0);
+ assert.equal(result.activation_authorized,false);
+ assert.ok(result.records.every(r=>r.previous_sha256!==r.candidate_sha256&&r.semantic_status==='REVIEW'));
+ assert.equal(new Set(result.records.map(r=>r.id)).size,12);
+ console.log('PLAY_PREVENTIVE '+JSON.stringify({checkout:result.checkout,active:result.active,candidates:result.candidates,signal_ids:result.records.filter(r=>r.signals.length).length,families:result.family_counts,new_pass:0}));
+});
