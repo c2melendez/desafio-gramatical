@@ -126,7 +126,10 @@ export function loadRepairGroups(front,read=path=>readFileSync(path)){
    replacements.set(x.id,{id:x.id,previous_sha256:x.live_content_sha256,candidate_sha256:x.content_hash});
   }
  }
+ const r64=front.r64_repair_path?JSON.parse(read(front.r64_repair_path)):null;
+ if(r64)need(r64.scope===front.block_id&&r64.authority==='ACTIVATION_PROPOSED_NO_PASS'&&r64.records.length===51&&r64.records.every(x=>x.semantic_status==='REVIEW'),'invalid R64 repair records');
  return [
+  ...(r64?[{source:front.r64_repair_path,kind:'CANDIDATE_REPAIR',records:r64.records.map(x=>({id:x.id,previous_sha256:x.previous_sha256,candidate_sha256:x.candidate_sha256}))}]:[]),
   {source:candidatePath,kind:'CANDIDATE_REPAIR',records:candidate.records.filter(r=>!replacements.has(r.id)).map(r=>({id:r.id,previous_sha256:r.previous_sha256,candidate_sha256:r.content_sha256}))},
   ...(replacements.size?[{source:'qa/certification/rdg/evidence/MAT-ARIT-01-R56-individual-review.json',kind:'CANDIDATE_REPAIR',records:[...replacements.values()]}]:[]),
   {source:r28Path,kind:'CANDIDATE_REPAIR',records:r28.records.map(r=>({id:r.id,previous_sha256:r.previous_hash,candidate_sha256:r.hash,reason_codes:blockers.find(b=>b.id===r.id).reason_codes}))}

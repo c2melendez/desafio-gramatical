@@ -76,6 +76,16 @@ jobs:
       - name: R57 - evaluación intensiva de 303 IDs pendientes
         if: ${{ !cancelled() && steps.install_cert_deps.outcome == 'success' }}
         run: node --import ./scripts/ts-resolve.mjs qa/certification/rdg/review-r57-intensive.mjs r57-intensive.json
+      - name: R62 - verificar subdecisiones de los 257 ejercicios restantes
+        if: ${{ !cancelled() && steps.install_cert_deps.outcome == 'success' }}
+        run: node qa/certification/rdg/review-r62-subdecisions.mjs r57-intensive.json r62-subdecisions.json
+      - name: R62 - conservar evidencia exacta de subdecisiones
+        if: ${{ !cancelled() && steps.install_cert_deps.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: r62-subdecisions
+          path: r62-subdecisions.json
+          if-no-files-found: error
       - name: R57 - conservar expedientes individuales de evaluación
         if: ${{ !cancelled() && steps.install_cert_deps.outcome == 'success' }}
         uses: actions/upload-artifact@v4

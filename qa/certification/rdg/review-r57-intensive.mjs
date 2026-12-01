@@ -1,7 +1,7 @@
 import {createHash} from "node:crypto";
 import {readFileSync,writeFileSync} from "node:fs";
 import {execFileSync} from "node:child_process";
-import {mathM3ActivePool} from "../../../src/lib/math-m3.ts";
+import {mathM3R50ActivationPool} from "../../../src/lib/math-m3.ts";
 import {MATH_LEVELS,MATH_MODES} from "../../../src/lib/math-m1.ts";
 import {resolveR38Assertion} from "../../../src/lib/math-operations-r38-visible-oracle.ts";
 import {solveR41} from "../../../src/lib/math-operations-r41-visible-oracle.ts";
@@ -17,9 +17,9 @@ const front=load("qa/certification/rdg/continuity-v80.json").fronts.find(x=>x.bl
 const state=load("qa/certification/batch-state.json").rdg_continuity;
 const contract=load(front.contract_path);
 const passes=new Map((front.r60_prior_ledger_paths??front.ledger_paths).flatMap(p=>load(p).records).filter(x=>x.semantic_status==="PASS_SEMANTIC").map(x=>[x.id,x]));
-const selections=new Map(front.selection_paths.flatMap(p=>load(p).items).map(x=>[x.id,x]));
+const selections=new Map((front.r64_previous_selection_paths??front.selection_paths).flatMap(p=>load(p).items).map(x=>[x.id,x]));
 const successor=new Map(load("qa/certification/rdg/evidence/MAT-ARIT-01-R56-individual-review.json").records.map(x=>[x.id,x]));
-const bank=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3ActivePool("Aritmética","Operaciones",l,m)));
+const bank=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3R50ActivationPool("Aritmética","Operaciones",l,m)));
 need(bank.length===450&&new Set(bank.map(x=>x.id)).size===450&&passes.size===147&&successor.size===46&&selections.size===450,"scope mismatch");
 for(const q of bank){need(selections.get(q.id)?.content_sha256===sha(q),"selection mismatch "+q.id);if(passes.has(q.id))need(passes.get(q.id).content_hash===sha(q),"prior PASS changed "+q.id)}
 const priorPaths=[...new Set([...state.review_evidence,"qa/certification/rdg/evidence/MAT-ARIT-01-R27-individual-review.json","qa/certification/rdg/evidence/MAT-ARIT-01-R34-r21-review.json","qa/certification/rdg/evidence/MAT-ARIT-01-R32-r21-basic-review.json"])];
