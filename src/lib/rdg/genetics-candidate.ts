@@ -224,6 +224,114 @@ export const GENETICS_REVIEW:ReviewRoute={
         }
       ],
       "hint": "Relaciona las condiciones del caso antes de elegir."
+    },
+    {
+      "id": "GE-A6",
+      "objectiveIds": [
+        "GE-06"
+      ],
+      "title": "ABO y factor Rh",
+      "prompt": "Un modelo de tipificación informa grupo B y presencia del antígeno D del sistema Rh en los eritrocitos. ¿Cómo se expresa ese resultado?",
+      "options": [
+        "B−",
+        "AB+",
+        "B+",
+        "O+"
+      ],
+      "answer": "B+",
+      "explanation": "El grupo ABO es B y la presencia del antígeno D corresponde al Rh positivo en la tipificación habitual.",
+      "errors": {
+        "B−": "El signo negativo indica ausencia del antígeno D.",
+        "AB+": "La información ABO es B, no AB.",
+        "O+": "El grupo ABO no es O."
+      },
+      "bridge": [
+        {
+          "label": "Sistema ABO",
+          "text": "Determina A, B, AB u O."
+        },
+        {
+          "label": "Sistema Rh",
+          "text": "La presencia de D da signo positivo en la tipificación habitual."
+        },
+        {
+          "label": "Integración",
+          "text": "Se comunican ambos resultados por separado en una etiqueta."
+        }
+      ],
+      "hint": "Identifica qué evidencia distingue los modelos."
+    },
+    {
+      "id": "GE-A7",
+      "objectiveIds": [
+        "GE-07"
+      ],
+      "title": "Herencia ligada al cromosoma X",
+      "prompt": "En un modelo simplificado, un padre XY presenta una variante en su cromosoma X y una madre XX no la porta. ¿Qué descendencia recibe necesariamente el X paterno en el modelo?",
+      "options": [
+        "Los hijos XY",
+        "Las hijas XX",
+        "Toda la descendencia",
+        "Ninguna persona descendiente"
+      ],
+      "answer": "Las hijas XX",
+      "explanation": "Las hijas XX reciben un X de cada progenitor; los hijos XY reciben el Y paterno. Recibir la variante no garantiza por sí solo manifestar un trastorno.",
+      "errors": {
+        "Los hijos XY": "Los hijos XY reciben el Y paterno.",
+        "Toda la descendencia": "Los hijos XY no reciben ese X.",
+        "Ninguna persona descendiente": "Las hijas XX sí reciben el X paterno."
+      },
+      "bridge": [
+        {
+          "label": "Genoma",
+          "text": "Conjunto de información genética; incluye regiones en cromosomas."
+        },
+        {
+          "label": "Modelo cromosómico",
+          "text": "Un progenitor XY aporta X o Y; el XX aporta X."
+        },
+        {
+          "label": "Límite",
+          "text": "La transmisión de una variante no equivale a su expresión clínica."
+        }
+      ],
+      "hint": "Identifica qué evidencia distingue los modelos."
+    },
+    {
+      "id": "GE-A8",
+      "objectiveIds": [
+        "GE-08"
+      ],
+      "title": "Ambiente y variantes",
+      "prompt": "En células de piel expuestas a radiación ultravioleta se detecta una sustitución de ADN ausente en una muestra de células germinales del mismo individuo. ¿Qué interpretación está apoyada?",
+      "options": [
+        "La variante somática se detectó en piel, sin evidencia de transmisión germinal",
+        "El sol modifica necesariamente todos los genes del organismo",
+        "El cambio demuestra que todo descendiente lo heredará",
+        "La sustitución no es un cambio genético"
+      ],
+      "answer": "La variante somática se detectó en piel, sin evidencia de transmisión germinal",
+      "explanation": "La radiación UV puede contribuir a variantes adquiridas; el dato muestra una sustitución en piel, no una transmisión hereditaria ni causalidad exclusiva.",
+      "errors": {
+        "El sol modifica necesariamente todos los genes del organismo": "No se observó cambio de todos los genes.",
+        "El cambio demuestra que todo descendiente lo heredará": "No hay evidencia de variante en células germinales.",
+        "La sustitución no es un cambio genético": "Una sustitución de ADN sí es un cambio genético."
+      },
+      "bridge": [
+        {
+          "label": "Exposición",
+          "text": "Algunos factores ambientales pueden favorecer alteraciones del ADN."
+        },
+        {
+          "label": "Muestra",
+          "text": "La sustitución se detecta en piel, no en la muestra germinal."
+        },
+        {
+          "label": "Conclusión",
+          "text": "Distingue daño o variante somática de herencia; no atribuyas todos los cambios al ambiente."
+        }
+      ],
+      "hint": "Identifica qué evidencia distingue los modelos."
     }
   ],
   "transfer": [
@@ -331,6 +439,69 @@ export const GENETICS_REVIEW:ReviewRoute={
         "No ocurrió ningún cambio genético": "La sustitución observada es un cambio de secuencia.",
         "Todos los rasgos cambiarán": "El efecto fenotípico depende del contexto."
       }
+    },
+    {
+      "id": "GE-T6",
+      "objectiveIds": [
+        "GE-06"
+      ],
+      "title": "Interpretar dos sistemas",
+      "prompt": "En un ejercicio de laboratorio escolar simulado, el resultado ABO es A y no se detecta el antígeno D en la prueba Rh habitual. ¿Qué etiqueta corresponde?",
+      "options": [
+        "O−",
+        "A+",
+        "AB−",
+        "A−"
+      ],
+      "answer": "A−",
+      "explanation": "El grupo es A y la prueba Rh indica ausencia de D; ambos datos se conservan en A−.",
+      "errors": {
+        "O−": "El grupo ABO no es O.",
+        "A+": "El signo positivo contradice la prueba D.",
+        "AB−": "No se informó AB."
+      }
+    },
+    {
+      "id": "GE-T7",
+      "objectiveIds": [
+        "GE-07"
+      ],
+      "title": "Rastrear cromosomas",
+      "prompt": "En un modelo XX/XY, se sigue una variante situada en el X paterno. Si nace un descendiente XY, ¿de qué progenitor recibió su cromosoma X?",
+      "options": [
+        "De ambos en partes iguales",
+        "Del padre exclusivamente",
+        "De la madre",
+        "De ninguno"
+      ],
+      "answer": "De la madre",
+      "explanation": "El cromosoma X de un descendiente XY proviene del progenitor XX en este modelo; el Y, del progenitor XY.",
+      "errors": {
+        "De ambos en partes iguales": "Se pregunta por el origen del cromosoma X completo.",
+        "Del padre exclusivamente": "El padre aporta Y a este descendiente.",
+        "De ninguno": "El cromosoma X tiene origen parental."
+      }
+    },
+    {
+      "id": "GE-T8",
+      "objectiveIds": [
+        "GE-08"
+      ],
+      "title": "Distinguir cambio y exposición",
+      "prompt": "En una población de plantas sometida a un contaminante, un grupo cambia de color. No se analizó el ADN ni la descendencia. ¿Qué conclusión respeta la evidencia?",
+      "options": [
+        "El cambio demuestra una mutación hereditaria",
+        "La diferencia de color es observada, pero no demuestra una variante genética hereditaria",
+        "Todos los contaminantes producen la misma mutación",
+        "El ADN quedó necesariamente intacto"
+      ],
+      "answer": "La diferencia de color es observada, pero no demuestra una variante genética hereditaria",
+      "explanation": "El color es un fenotipo; para atribuir un cambio heredable se requieren evidencias genéticas y de transmisión. No se puede descartar ni afirmar una mutación solo con ese dato.",
+      "errors": {
+        "El cambio demuestra una mutación hereditaria": "El fenotipo solo no demuestra herencia.",
+        "Todos los contaminantes producen la misma mutación": "Generaliza sin evidencia.",
+        "El ADN quedó necesariamente intacto": "No se evaluó el ADN."
+      }
     }
   ],
   "summary": [
@@ -345,6 +516,10 @@ export const GENETICS_REVIEW:ReviewRoute={
     {
       "label": "Variación",
       "text": "Distinguir ambiente, secuencia y cromosomas."
+    },
+    {
+      "label": "Genética humana y ambiente",
+      "text": "Integra ABO/Rh, transmisión ligada a X y distinción entre variantes adquiridas y hereditarias."
     }
   ]
 };

@@ -23,7 +23,7 @@
           "pages": [
             8
           ],
-          "finding": "Página física 8: herencia, teoría cromosómica, ADN/ARN, genética humana, cambios genéticos, grupo sanguíneo y Rh. Ruta parcial: Rh y genética humana ampliada pendientes."
+          "finding": "Página física 8: herencia, teoría cromosómica, ADN/ARN, genética humana, cambios genéticos, grupo sanguíneo y Rh; se cubren fundamentos, no todos los casos ni complejidades."
         }
       ],
       "didactic_evidence": [
@@ -44,6 +44,30 @@
           "accessed_at": "2026-12-01",
           "finding": "Definiciones de genotipo, fenotipo, ADN y ARN en resultados indexados.",
           "limitations": "No equivalencia de dificultad PHUMA; no se ejecutaron actividades externas."
+        },
+        {
+          "url": "https://www.genome.gov/es/genetics-glossary/Codominancia",
+          "accessed_at": "2026-12-01",
+          "finding": "Codominancia y ejemplo ABO, líneas 13–20.",
+          "limitations": "No sustituye calibración PHUMA; modelos didácticos simplificados."
+        },
+        {
+          "url": "https://www.medlineplus.gov/spanish/ency/article/003345.htm",
+          "accessed_at": "2026-12-01",
+          "finding": "Separación de grupo ABO y signo Rh, líneas 44–62.",
+          "limitations": "No sustituye calibración PHUMA; modelos didácticos simplificados."
+        },
+        {
+          "url": "https://medlineplus.gov/spanish/genetica/entender/variantesytrastornos/genvariante/",
+          "accessed_at": "2026-12-01",
+          "finding": "Variantes somáticas y germinales, radiación UV y límites, líneas 48–54.",
+          "limitations": "No sustituye calibración PHUMA; modelos didácticos simplificados."
+        },
+        {
+          "url": "https://medlineplus.gov/spanish/genetica/entender/herencia/patroneshereditarios/",
+          "accessed_at": "2026-12-01",
+          "finding": "Herencia ligada a X y ausencia de transmisión paterna X a hijos XY en modelo usual, líneas 53–66.",
+          "limitations": "No sustituye calibración PHUMA; modelos didácticos simplificados."
         }
       ],
       "objectives": [
@@ -96,24 +120,60 @@
             "PHUMA-UNAH-2026"
           ],
           "classification": "PHUMA"
+        },
+        {
+          "id": "GE-06",
+          "statement": "Distinguir el resultado ABO y el factor Rh en la tipificación habitual",
+          "operation": "Distinguir el resultado ABO y el factor Rh en la tipificación habitual",
+          "depth": "Aplicación y límites de evidencia",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "GE-07",
+          "statement": "Relacionar genoma y transmisión cromosómica ligada a X en un modelo explícito",
+          "operation": "Relacionar genoma y transmisión cromosómica ligada a X en un modelo explícito",
+          "depth": "Aplicación y límites de evidencia",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "GE-08",
+          "statement": "Distinguir variante somática, hereditaria y efecto ambiental observado",
+          "operation": "Distinguir variante somática, hereditaria y efecto ambiental observado",
+          "depth": "Aplicación y límites de evidencia",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
         }
       ],
       "foundations": [
         "ADN conserva información; los genes pueden dar productos funcionales; cromosomas organizan ADN.",
         "Segregación, dominancia completa y codominancia ABO en modelos explícitos; probabilidad esperada no garantía.",
-        "Fenotipo puede depender del ambiente y de la composición genética."
+        "Fenotipo puede depender del ambiente y de la composición genética.",
+        "ABO y Rh son sistemas distintos; el antígeno D permite interpretar Rh habitual.",
+        "Los cromosomas sexuales permiten rastrear transmisiones ligadas a X en un modelo simplificado; las variantes somáticas no implican transmisión germinal."
       ],
       "bridges": [
         "ADN, gen y ARN: Cromosoma → Gen → Expresión",
         "Segregación y cuadro de Punnett: Progenitor 1 → Progenitor 2 → Combinar",
         "Genotipo y ambiente: Genotipo → Ambiente → Fenotipo",
         "Grupo ABO: Alelos → Gametos → Resultado",
-        "Alteraciones cromosómicas: Nivel molecular → Nivel cromosómico → Límite"
+        "Alteraciones cromosómicas: Nivel molecular → Nivel cromosómico → Límite",
+        "ABO y factor Rh: Sistema ABO → Sistema Rh → Integración",
+        "Herencia ligada al cromosoma X: Genoma → Modelo cromosómico → Límite",
+        "Ambiente y variantes: Exposición → Muestra → Conclusión"
       ],
       "common_errors": [
         "Confundir genotipo con fenotipo",
         "Tratar probabilidad como certeza",
-        "Confundir mutación molecular y alteración cromosómica"
+        "Confundir mutación molecular y alteración cromosómica",
+        "Confundir signo Rh con grupo ABO, variante somática con herencia o fenotipo con prueba de mutación."
       ],
       "activities": [
         {
@@ -185,6 +245,48 @@
           "feedback": "Afectaría una posición de la secuencia, no el número de cromosomas. La traducción es expresión genética. El riego no describe un cariotipo.",
           "help": "Relaciona las condiciones del caso antes de elegir.",
           "acceptance": "Cuatro opciones distintas; una clave, explicación causal y ayudas voluntarias."
+        },
+        {
+          "id": "GE-A6",
+          "objective_ids": [
+            "GE-06"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Tarjetas de relaciones revelables y decisión con feedback",
+          "representation": "Secuencia de tarjetas",
+          "prompt": "Un modelo de tipificación informa grupo B y presencia del antígeno D del sistema Rh en los eritrocitos. ¿Cómo se expresa ese resultado?",
+          "expected_reasoning": "El grupo ABO es B y la presencia del antígeno D corresponde al Rh positivo en la tipificación habitual.",
+          "feedback": "El signo negativo indica ausencia del antígeno D. La información ABO es B, no AB. El grupo ABO no es O.",
+          "help": "Identifica qué evidencia distingue los modelos.",
+          "acceptance": "Una clave, cuatro alternativas y causalidad explícita; sin afirmar diagnóstico clínico."
+        },
+        {
+          "id": "GE-A7",
+          "objective_ids": [
+            "GE-07"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Tarjetas de relaciones revelables y decisión con feedback",
+          "representation": "Secuencia de tarjetas",
+          "prompt": "En un modelo simplificado, un padre XY presenta una variante en su cromosoma X y una madre XX no la porta. ¿Qué descendencia recibe necesariamente el X paterno en el modelo?",
+          "expected_reasoning": "Las hijas XX reciben un X de cada progenitor; los hijos XY reciben el Y paterno. Recibir la variante no garantiza por sí solo manifestar un trastorno.",
+          "feedback": "Los hijos XY reciben el Y paterno. Los hijos XY no reciben ese X. Las hijas XX sí reciben el X paterno.",
+          "help": "Identifica qué evidencia distingue los modelos.",
+          "acceptance": "Una clave, cuatro alternativas y causalidad explícita; sin afirmar diagnóstico clínico."
+        },
+        {
+          "id": "GE-A8",
+          "objective_ids": [
+            "GE-08"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Tarjetas de relaciones revelables y decisión con feedback",
+          "representation": "Secuencia de tarjetas",
+          "prompt": "En células de piel expuestas a radiación ultravioleta se detecta una sustitución de ADN ausente en una muestra de células germinales del mismo individuo. ¿Qué interpretación está apoyada?",
+          "expected_reasoning": "La radiación UV puede contribuir a variantes adquiridas; el dato muestra una sustitución en piel, no una transmisión hereditaria ni causalidad exclusiva.",
+          "feedback": "No se observó cambio de todos los genes. No hay evidencia de variante en células germinales. Una sustitución de ADN sí es un cambio genético.",
+          "help": "Identifica qué evidencia distingue los modelos.",
+          "acceptance": "Una clave, cuatro alternativas y causalidad explícita; sin afirmar diagnóstico clínico."
         }
       ],
       "worked_examples": [
@@ -230,6 +332,30 @@
           "objective_ids": [
             "GE-05"
           ]
+        },
+        {
+          "prompt": "En un ejercicio de laboratorio escolar simulado, el resultado ABO es A y no se detecta el antígeno D en la prueba Rh habitual. ¿Qué etiqueta corresponde?",
+          "solution": "A−",
+          "oracle": "El grupo es A y la prueba Rh indica ausencia de D; ambos datos se conservan en A−.",
+          "objective_ids": [
+            "GE-06"
+          ]
+        },
+        {
+          "prompt": "En un modelo XX/XY, se sigue una variante situada en el X paterno. Si nace un descendiente XY, ¿de qué progenitor recibió su cromosoma X?",
+          "solution": "De la madre",
+          "oracle": "El cromosoma X de un descendiente XY proviene del progenitor XX en este modelo; el Y, del progenitor XY.",
+          "objective_ids": [
+            "GE-07"
+          ]
+        },
+        {
+          "prompt": "En una población de plantas sometida a un contaminante, un grupo cambia de color. No se analizó el ADN ni la descendencia. ¿Qué conclusión respeta la evidencia?",
+          "solution": "La diferencia de color es observada, pero no demuestra una variante genética hereditaria",
+          "oracle": "El color es un fenotipo; para atribuir un cambio heredable se requieren evidencias genéticas y de transmisión. No se puede descartar ni afirmar una mutación solo con ese dato.",
+          "objective_ids": [
+            "GE-08"
+          ]
         }
       ],
       "games": [
@@ -241,7 +367,10 @@
             "GE-02",
             "GE-03",
             "GE-04",
-            "GE-05"
+            "GE-05",
+            "GE-06",
+            "GE-07",
+            "GE-08"
           ],
           "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
         },
@@ -253,7 +382,10 @@
             "GE-02",
             "GE-03",
             "GE-04",
-            "GE-05"
+            "GE-05",
+            "GE-06",
+            "GE-07",
+            "GE-08"
           ],
           "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
         },
@@ -265,7 +397,10 @@
             "GE-02",
             "GE-03",
             "GE-04",
-            "GE-05"
+            "GE-05",
+            "GE-06",
+            "GE-07",
+            "GE-08"
           ],
           "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
         },
@@ -277,7 +412,10 @@
             "GE-02",
             "GE-03",
             "GE-04",
-            "GE-05"
+            "GE-05",
+            "GE-06",
+            "GE-07",
+            "GE-08"
           ],
           "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
         },
@@ -289,7 +427,10 @@
             "GE-02",
             "GE-03",
             "GE-04",
-            "GE-05"
+            "GE-05",
+            "GE-06",
+            "GE-07",
+            "GE-08"
           ],
           "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
         },
@@ -301,7 +442,10 @@
             "GE-02",
             "GE-03",
             "GE-04",
-            "GE-05"
+            "GE-05",
+            "GE-06",
+            "GE-07",
+            "GE-08"
           ],
           "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
         },
@@ -313,7 +457,10 @@
             "GE-02",
             "GE-03",
             "GE-04",
-            "GE-05"
+            "GE-05",
+            "GE-06",
+            "GE-07",
+            "GE-08"
           ],
           "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
         },
@@ -325,7 +472,10 @@
             "GE-02",
             "GE-03",
             "GE-04",
-            "GE-05"
+            "GE-05",
+            "GE-06",
+            "GE-07",
+            "GE-08"
           ],
           "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
         },
@@ -337,7 +487,10 @@
             "GE-02",
             "GE-03",
             "GE-04",
-            "GE-05"
+            "GE-05",
+            "GE-06",
+            "GE-07",
+            "GE-08"
           ],
           "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
         }
@@ -357,6 +510,13 @@
             "channel": "web",
             "results_reviewed": 3,
             "finding": "Contraste institucional; sin simulacro específico ni reproducción audiovisual."
+          },
+          {
+            "query": "MedlinePlus tipificación ABO Rh, variantes ambientales, herencia ligada a X y NHGRI codominancia",
+            "date": "2026-12-01",
+            "channel": "web",
+            "results_reviewed": 4,
+            "finding": "Cuatro páginas abiertas; modelo básico y límites explícitos."
           }
         ],
         "resources": [
@@ -404,11 +564,71 @@
             "quality": "Fuente complementaria institucional",
             "limitations": "No equivalencia de dificultad PHUMA; no se ejecutaron actividades externas.",
             "decision": "REFUERZA"
+          },
+          {
+            "id": "nhgri-codom",
+            "url": "https://www.genome.gov/es/genetics-glossary/Codominancia",
+            "title": "nhgri-codom",
+            "producer": "NHGRI",
+            "lineage": "nhgri",
+            "kind": "GUIA",
+            "scope": "DISCIPLINAR",
+            "access": "CONSULTADO",
+            "locator": "Texto de la página abierto el 2026-12-01",
+            "finding": "Codominancia y ejemplo ABO, líneas 13–20.",
+            "quality": "Fuente institucional complementaria",
+            "limitations": "No sustituye calibración PHUMA; modelos didácticos simplificados.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "med-rh",
+            "url": "https://www.medlineplus.gov/spanish/ency/article/003345.htm",
+            "title": "med-rh",
+            "producer": "MedlinePlus",
+            "lineage": "medlineplus",
+            "kind": "GUIA",
+            "scope": "DISCIPLINAR",
+            "access": "CONSULTADO",
+            "locator": "Texto de la página abierto el 2026-12-01",
+            "finding": "Separación de grupo ABO y signo Rh, líneas 44–62.",
+            "quality": "Fuente institucional complementaria",
+            "limitations": "No sustituye calibración PHUMA; modelos didácticos simplificados.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "med-variants",
+            "url": "https://medlineplus.gov/spanish/genetica/entender/variantesytrastornos/genvariante/",
+            "title": "med-variants",
+            "producer": "MedlinePlus",
+            "lineage": "medlineplus",
+            "kind": "GUIA",
+            "scope": "DISCIPLINAR",
+            "access": "CONSULTADO",
+            "locator": "Texto de la página abierto el 2026-12-01",
+            "finding": "Variantes somáticas y germinales, radiación UV y límites, líneas 48–54.",
+            "quality": "Fuente institucional complementaria",
+            "limitations": "No sustituye calibración PHUMA; modelos didácticos simplificados.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "med-x",
+            "url": "https://medlineplus.gov/spanish/genetica/entender/herencia/patroneshereditarios/",
+            "title": "med-x",
+            "producer": "MedlinePlus",
+            "lineage": "medlineplus",
+            "kind": "GUIA",
+            "scope": "DISCIPLINAR",
+            "access": "CONSULTADO",
+            "locator": "Texto de la página abierto el 2026-12-01",
+            "finding": "Herencia ligada a X y ausencia de transmisión paterna X a hijos XY en modelo usual, líneas 53–66.",
+            "quality": "Fuente institucional complementaria",
+            "limitations": "No sustituye calibración PHUMA; modelos didácticos simplificados.",
+            "decision": "REFUERZA"
           }
         ],
         "coverage_note": "Ancla de temario oficial verificada; contraste cualitativo parcial.",
         "stop_reason": "Checkpoint P0/P1 candidato; falta calibración PHUMA específica y cobertura de todos los objetivos del banco.",
-        "limitations": "Rh, anomalías humanas, mutaciones ambientales y genética humana requieren ampliación; sin equivalencia psicométrica.",
+        "limitations": "Faltan contrastes específicos PHUMA, videos, ejemplos adicionales de anomalías humanas y mecanismos ambientales/climáticos; sin calibración psicométrica ni certificación bilateral.",
         "profiles": [
           {
             "level": "principiante",
@@ -418,7 +638,11 @@
             "external_resource_ids": [
               "nhgri",
               "unam-mendel",
-              "nhgri-terms"
+              "nhgri-terms",
+              "nhgri-codom",
+              "med-rh",
+              "med-variants",
+              "med-x"
             ],
             "operation": "Relacionar ADN, gen, cromosoma y ARN",
             "reasoning_steps": "Identificar evidencia",
@@ -441,7 +665,11 @@
             "external_resource_ids": [
               "nhgri",
               "unam-mendel",
-              "nhgri-terms"
+              "nhgri-terms",
+              "nhgri-codom",
+              "med-rh",
+              "med-variants",
+              "med-x"
             ],
             "operation": "Aplicar segregación mendeliana y probabilidad en cruces simples",
             "reasoning_steps": "Relacionar condiciones",
@@ -464,7 +692,11 @@
             "external_resource_ids": [
               "nhgri",
               "unam-mendel",
-              "nhgri-terms"
+              "nhgri-terms",
+              "nhgri-codom",
+              "med-rh",
+              "med-variants",
+              "med-x"
             ],
             "operation": "Distinguir genotipo, fenotipo y ambiente",
             "reasoning_steps": "Evaluar límites",
@@ -499,6 +731,25 @@
             ],
             "action": "REFUERZA",
             "rationale": "Contraste de fundamentos y representación; contenido original, no copia de preguntas."
+          },
+          {
+            "objective_ids": [
+              "GE-04",
+              "GE-06",
+              "GE-07",
+              "GE-08"
+            ],
+            "resource_ids": [
+              "nhgri-codom",
+              "med-rh",
+              "med-variants",
+              "med-x"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Amplía alcance a Rh, transmisión ligada a X y variantes somáticas; evita inferencias clínicas o ambientales absolutas."
           }
         ]
       }

@@ -8,6 +8,7 @@ import {scienceM3Pool} from "@/lib/science-m3";
 import {LEVELS,type Mode} from "@/lib/grammar";
 afterEach(cleanup);
 const expected:Record<string,string>={"LC-A1":"La afirmación de que es el espacio más acogedor","LC-A2":"Mediciones comparables de gradas cubiertas y descubiertas en horarios equivalentes","LC-A3":"El anuncio busca persuadir y la selección desconocida limita la generalización","LC-T1":"Que se repararon seis pupitres","LC-T2":"Los tiempos de espera antes y después, con demanda y personal comparables","LC-T3":"La selección de casos y la ausencia de comparación impiden establecer superioridad general","GE-A1":"La información de la región de ADN se transcribe en ARN","GE-A2":"50 %","GE-A3":"El ambiente puede influir en el fenotipo aun con genotipos iguales","GE-A4":"A y O","GE-A5":"Alteración numérica cromosómica","GE-T1":"ARN mensajero","GE-T2":"25 %","GE-T3":"Una comparación directa de las secuencias de ADN relevantes","GE-T4":"A y B","GE-T5":"Existe un cambio en la secuencia de ADN sin evidencia de cambio en el número cromosómico"};
+Object.assign(expected,{"GE-A6":"B+","GE-A7":"Las hijas XX","GE-A8":"La variante somática se detectó en piel, sin evidencia de transmisión germinal","GE-T6":"A−","GE-T7":"De la madre","GE-T8":"La diferencia de color es observada, pero no demuestra una variante genética hereditaria"});
 for(const route of [CRITICAL_REVIEW,GENETICS_REVIEW])it(route.title+" R74 every choice, transfer isolation and progressive matrix",()=>{
  for(const [transfer,tasks] of [[false,route.lessons],[true,route.transfer]] as const)for(const task of tasks){
   expect(task.answer).toBe(expected[task.id]);expect(new Set(task.options).size).toBe(4);
@@ -30,4 +31,14 @@ it("R74 screen transfer prompts against both real local banks",()=>{
   expect(fields.length).toBeGreaterThan(0);for(const t of route.transfer)expect(fields.includes(norm(t.prompt))).toBe(false);
   console.log("R74_CANDIDATE "+JSON.stringify({route:route.title,bank_records:bank.length,activities:route.lessons.length,transfers:route.transfer.length,exact_matches:0,authority:"LOCAL_SCREEN_ONLY",rdg_ready:false}));
  }
+});
+
+it("R74 independent cross enumeration and hidden matrix in transfer",()=>{
+ const outcomes=(a:string[],b:string[])=>a.flatMap(x=>b.map(y=>x+y));
+ const expectedHalf=outcomes(["R","r"],["r","r"]).filter(x=>x==="rr").length/4;
+ const expectedQuarter=outcomes(["B","b"],["B","b"]).filter(x=>x==="bb").length/4;
+ expect(GENETICS_REVIEW.lessons.find(x=>x.id==="GE-A2")?.answer).toBe((100*expectedHalf)+" %");
+ expect(GENETICS_REVIEW.transfer.find(x=>x.id==="GE-T2")?.answer).toBe((100*expectedQuarter)+" %");
+ const task=GENETICS_REVIEW.lessons.find(x=>x.id==="GE-A2")!;
+ render(<ReviewActivity task={task} transfer/>);expect(screen.queryByRole("table")).not.toBeInTheDocument();expect(screen.queryByRole("region",{name:"Organizador de razonamiento"})).not.toBeInTheDocument();
 });
