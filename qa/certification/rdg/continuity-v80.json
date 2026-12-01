@@ -1,7 +1,7 @@
 {
   "policy_version": "8.0",
   "criteria_revision": "7.9",
-  "observed_base_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
+  "observed_base_sha": "4df63deef745852b63528509d8df2c276f18bf50",
   "fronts": [
     {
       "block_id": "MAT-ARIT-01",
@@ -32,12 +32,13 @@
         "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
         "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
         "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json",
-        "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json"
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R86-pass.json"
       ],
-      "registered_pass": 193,
+      "registered_pass": 204,
       "selected": 450,
-      "remaining": 257,
-      "next_action": "R63: 62 huellas reconciliadas con R65; adjudicar F/G y correspondencia de objetivos, preparar activación sin alterar 193 PASS. R64: 51 sucesores activos pendientes de A–H; C09 pendiente.",
+      "remaining": 246,
+      "next_action": "R86: preservar 204; revisar los 23 restantes del corte de 34, reparar los 12 con F insuficiente y avanzar otras familias. C09 pendiente.",
       "r56_previous_selection_paths": [
         "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30.json",
         "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30.json",
@@ -97,5 +98,5 @@
       "next_action": "Complete external calibration and validate candidate, no public navigation."
     }
   ],
-  "notes": "R64 activa 51 correcciones con 49 hashes de CI R62 y 2 variaciones corregidas por repetición de clave, sujetos a CI. 193 PASS R60 conservados, 257 pendientes."
+  "notes": "R86: 11 fichas A–H añadidas, 193 previas conservadas. 204 PASS y 246 pendientes. Sin cambio de contenido."
 }

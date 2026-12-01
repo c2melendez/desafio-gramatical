@@ -75,7 +75,7 @@
     "plan_sha256": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "external_research_required": true,
     "research_status": "CALIBRACION_CUALITATIVA_CON_LIMITACIONES",
-    "next_action": "R64 activar 51 correcciones; adjudicar por ID y reparar 62 avanzados; C09 pendiente.",
+    "next_action": "R86: preservar 204; revisar los 23 restantes del corte de 34, reparar los 12 con F insuficiente y avanzar otras familias. C09 pendiente.",
     "previous_publication": {
       "sha": "f76f67b48019e982928bc0c0f8cb53d69dd4e5c9",
       "candidate_ci": 45710370482,
@@ -133,8 +133,8 @@
     ],
     "selection_total": 450,
     "examined_semantic_ids": 450,
-    "semantic_pass_ids": 193,
-    "review_ids": 257,
+    "semantic_pass_ids": 204,
+    "review_ids": 246,
     "review_evidence": [
       "qa/certification/rdg/evidence/MAT-ARIT-01-01-OP04-review.json",
       "qa/certification/rdg/evidence/MAT-ARIT-01-01-OP02-03-review.json",
@@ -573,7 +573,8 @@
       "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
       "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
       "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json",
-      "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json"
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R86-pass.json"
     ],
     "r17_selection_paths": [
       "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R17.json",
@@ -779,8 +780,8 @@
     },
     "v79_individual_accounting": {
       "total": 450,
-      "pass": 193,
-      "not_pass": 257,
+      "pass": 204,
+      "not_pass": 246,
       "source": "union unique PASS_SEMANTIC IDs from v79_semantic_pass_paths; historical counters retained separately",
       "teacher_approved": 0,
       "empirical_evaluated": 0
