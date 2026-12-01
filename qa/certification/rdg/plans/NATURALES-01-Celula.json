@@ -333,6 +333,13 @@
             "channel": "web",
             "results_reviewed": 4,
             "finding": "Dos linajes disciplinarios contrastados; guía docente CCH propone comparaciones y modelos."
+          },
+          {
+            "query": "célula procariota eucariota organelos bachillerato ejercicios y simulacro PHUMA",
+            "date": "2026-12-01",
+            "channel": "web",
+            "results_reviewed": 4,
+            "finding": "Guía docente y ejercicio UNAM CCH consultados; Studocu cache miss; sin ejecución del interactivo."
           }
         ],
         "resources": [
@@ -395,10 +402,55 @@
             "quality": "Recurso académico disciplinar",
             "limitations": "No prueba dificultad PHUMA ni eficacia de una ruta digital.",
             "decision": "REFUERZA"
+          },
+          {
+            "id": "unam-models",
+            "url": "https://portalacademico.cch.unam.mx/materiales/prof/matdidac/sitpro/exp/bio/guia-biologia1/estructuras_de_las_clulas_procariota_y_eucariota.html",
+            "title": "Estructuras de las células procariota y eucariota",
+            "producer": "UNAM CCH",
+            "lineage": "unam-cch",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Apertura, desarrollo y evaluación, texto visible",
+            "finding": "Organización por esquemas, comparación de estructuras y modelos, diagnóstico separado de evaluación.",
+            "quality": "Guía docente de bachillerato",
+            "limitations": "No se abrieron anexos ni ejecutaron actividades externas.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "unam-drag",
+            "url": "https://e1.portalacademico.cch.unam.mx/alumno/biologia2/endosimbiosis/ejercicio1",
+            "title": "Ejercicio 1: diferencias entre procariotas y eucariotas",
+            "producer": "UNAM CCH",
+            "lineage": "unam-cch",
+            "kind": "EJERCICIOS_RESUELTOS",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Instrucciones y listado visible de estructuras",
+            "finding": "Contraste de estructuras comunes y distintivas con retroalimentación por decisión.",
+            "quality": "Recurso didáctico de bachillerato",
+            "limitations": "Texto consultado; no se ejecutó arrastre ni se inspeccionaron imágenes enlazadas.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "studocu-cell",
+            "url": "https://www.studocu.com/latam/document/universidad-nacional-autonoma-de-honduras/examen-de-admision/simulacro-phuma-prueba-de-practica-con-60-preguntas-de-seleccion-multiple/169715982",
+            "title": "Simulacro PHUMA de 60 preguntas",
+            "producer": "Usuario Studocu no verificado",
+            "lineage": "studocu-169715982",
+            "kind": "SIMULACRO",
+            "scope": "DIDACTICO",
+            "access": "SIN_ACCESO",
+            "locator": "Apertura cache miss",
+            "finding": "No se pudo inspeccionar documento.",
+            "quality": "No evaluado",
+            "limitations": "No sostiene calibración.",
+            "decision": "DESCARTA"
           }
         ],
-        "coverage_note": "Guía oficial p. 8 inspeccionada; un linaje externo parcial. P. 28 y 73 anclan tipo de operación, no dificultad de Célula. Contraste ampliado a OpenStax y UNAM CCH, sin ancla específica de dificultad PHUMA.",
-        "stop_reason": "Checkpoint parcial: revisar fuentes completas, videos y ejercicios de célula y comprobar banco antes de congelar P0.",
+        "coverage_note": "Guía oficial p. 8 inspeccionada; un linaje externo parcial. P. 28 y 73 anclan tipo de operación, no dificultad de Célula. Contraste ampliado a OpenStax y UNAM CCH, sin ancla específica de dificultad PHUMA. R70: contraste complementario actualizado con recursos accesibles y límites explícitos.",
+        "stop_reason": "Persisten brechas de contraste específico PHUMA y audiovisual; no promover P0 por conteo de linajes.",
         "limitations": "Sin reactivo oficial específico de célula observado, ni equivalencia psicométrica ni reproducción audiovisual. Comparabilidad de operación es provisional.",
         "profiles": [
           {
@@ -407,7 +459,9 @@
               "PHUMA-UNAH-2026"
             ],
             "external_resource_ids": [
-              "os42"
+              "os42",
+              "unam-models",
+              "unam-drag"
             ],
             "operation": "Identificar estructuras y tipos",
             "reasoning_steps": "Reconocer rasgos comunes",
@@ -429,7 +483,9 @@
             ],
             "external_resource_ids": [
               "os42",
-              "os43"
+              "os43",
+              "unam-models",
+              "unam-drag"
             ],
             "operation": "Clasificar y relacionar estructura-función",
             "reasoning_steps": "Contrastar rasgos y función directa",
@@ -450,7 +506,9 @@
               "PHUMA-UNAH-2026"
             ],
             "external_resource_ids": [
-              "os43"
+              "os43",
+              "unam-models",
+              "unam-drag"
             ],
             "operation": "Inferir consecuencias y excepciones",
             "reasoning_steps": "Relacionar causa específica y función, excluir inferencias absolutas",
@@ -500,6 +558,22 @@
             ],
             "action": "REFUERZA",
             "rationale": "Contrastar estructura-función y evitar generalizaciones sobre tipos celulares."
+          },
+          {
+            "objective_ids": [
+              "CE-02",
+              "CE-03",
+              "CE-04"
+            ],
+            "resource_ids": [
+              "unam-models",
+              "unam-drag"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Comparar estructuras comunes y distintivas y vincularlas con función, con modelos propios y texto alternativo."
           }
         ]
       }
