@@ -75,7 +75,7 @@
     "plan_sha256": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "external_research_required": true,
     "research_status": "CALIBRACION_CUALITATIVA_CON_LIMITACIONES",
-    "next_action": "R45: activar por contrato 46 sucesores R36–R41 tras control G bilateral y reconciliación de hashes; C09 pendiente; Idea principal/Célula P1.",
+    "next_action": "R46: adjudicar por ID los 46 sucesores R36/R37/R41 con las 138 señales G locales de R45 (A–H, oráculo independiente); C09 pendiente; Idea principal/Célula P1.",
     "previous_publication": {
       "sha": "f76f67b48019e982928bc0c0f8cb53d69dd4e5c9",
       "candidate_ci": 45710370482,
@@ -950,6 +950,24 @@
       "new_pass": 6,
       "remaining": 303,
       "review_ci": 46321327381,
+      "remaining_r21": 46,
+      "merged_sha": "b3cf48c6e1b1feef627784a55a3a39f5bac0d6c5",
+      "merge_ci": 46548376358,
+      "merge_ci_status": "SUCCESS",
+      "local_lf_reproduction": "450 seleccionados, 147 vigentes, 0 revisión, 0 revalidación; macro confirmed_minimum=147"
+    },
+    "r45_revision": {
+      "status": "G_LOCAL_SCREEN_MERGED",
+      "pr": 143,
+      "merge_sha": "aef4b3016569564c633556badc3a5165d604745b",
+      "merge_ci": 46547758168,
+      "merge_ci_status": "SUCCESS",
+      "test": "src/test/rdg-operations-r45-visible-decision-g.test.ts",
+      "candidates": 46,
+      "decisions": 138,
+      "active_items": 450,
+      "semantic_pass": 0,
+      "scope_note": "Señales exactas/estructurales/repaso son diagnóstico, no duplicado material ni promoción.",
       "remaining_r21": 46
     }
   }

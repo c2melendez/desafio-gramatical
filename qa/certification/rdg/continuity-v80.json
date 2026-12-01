@@ -36,7 +36,7 @@
       "registered_pass": 147,
       "selected": 450,
       "remaining": 303,
-      "next_action": "R45: activar por contrato 46 sucesores R36–R41 tras control G bilateral y reconciliación de hashes; C09 pendiente; Idea principal/Célula P1."
+      "next_action": "R46: adjudicar por ID los 46 sucesores R36/R37/R41 con las 138 señales G locales de R45 (A–H, oráculo independiente); C09 pendiente; Idea principal/Célula P1."
     },
     {
       "block_id": "ESPANOL-01",
@@ -63,5 +63,5 @@
       "next_action": "Complete external calibration and validate candidate, no public navigation."
     }
   ],
-  "notes": "R44 candidato de unión; 141 previos y 6 fichas nuevas sujetos a CI."
+  "notes": "R44 unión confirmada en 147/450 por reproducción local LF y macro observation; R45 G local mergeada (46 candidatos, 138 decisiones, 0 PASS); R46 pendiente sobre 46 sucesores; 303 restantes."
 }
