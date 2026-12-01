@@ -115,8 +115,20 @@ export function loadRepairGroups(front,read=path=>readFileSync(path)){
  need(r28.scope===front.block_id&&r28.status==='CANDIDATE_SCREEN_REVIEW'&&r28.summary.semantic_pass===0&&r28.records.length===blockers.length,'unexpected R28 screen');
  for(const r of r28.records)need(blockers.some(b=>b.id===r.id&&b.content_hash===r.previous_hash)&&r.semantic_status==='REVIEW','R28 predecessor does not match blocker');
  need(blockers.every(r=>Array.isArray(r.reason_codes)&&r.reason_codes.length>0),'review record without blocker');
+ const replacements=new Map();
+ if(front.r56_previous_selection_paths){
+  const path='qa/certification/rdg/evidence/MAT-ARIT-01-R56-individual-review.json';
+  const data=JSON.parse(read(path));
+  need(data.scope===front.block_id&&data.authority==='INDIVIDUAL_REVIEW_NO_NEW_PASS'&&data.records.length===46,'invalid R56 review scope');
+  for(const x of data.records){
+   const prior=candidate.records.find(r=>r.id===x.id);
+   need(prior&&prior.content_sha256===x.live_content_sha256&&x.semantic_status==='REVIEW'&&!replacements.has(x.id),'invalid R56 successor chain');
+   replacements.set(x.id,{id:x.id,previous_sha256:x.live_content_sha256,candidate_sha256:x.content_hash});
+  }
+ }
  return [
-  {source:candidatePath,kind:'CANDIDATE_REPAIR',records:candidate.records.map(r=>({id:r.id,previous_sha256:r.previous_sha256,candidate_sha256:r.content_sha256}))},
+  {source:candidatePath,kind:'CANDIDATE_REPAIR',records:candidate.records.filter(r=>!replacements.has(r.id)).map(r=>({id:r.id,previous_sha256:r.previous_sha256,candidate_sha256:r.content_sha256}))},
+  ...(replacements.size?[{source:'qa/certification/rdg/evidence/MAT-ARIT-01-R56-individual-review.json',kind:'CANDIDATE_REPAIR',records:[...replacements.values()]}]:[]),
   {source:r28Path,kind:'CANDIDATE_REPAIR',records:r28.records.map(r=>({id:r.id,previous_sha256:r.previous_hash,candidate_sha256:r.hash,reason_codes:blockers.find(b=>b.id===r.id).reason_codes}))}
  ];
 }

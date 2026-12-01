@@ -73,6 +73,16 @@ jobs:
           name: phuma-r52-visible
           path: phuma-r52-visible.json
           if-no-files-found: error
+      - name: R57 - evaluación intensiva de 303 IDs pendientes
+        if: ${{ !cancelled() && steps.install_cert_deps.outcome == 'success' }}
+        run: node --import ./scripts/ts-resolve.mjs qa/certification/rdg/review-r57-intensive.mjs r57-intensive.json
+      - name: R57 - conservar expedientes individuales de evaluación
+        if: ${{ !cancelled() && steps.install_cert_deps.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: r57-intensive
+          path: r57-intensive.json
+          if-no-files-found: error
       - name: R50 - comprobar reconciliación de sucesores sin activación
         run: node --import ./scripts/ts-resolve.mjs qa/certification/rdg/prepare-r50-selection.mjs
       - name: STEM-05 - conservar cola incremental por ID y hash
