@@ -16,14 +16,14 @@ import {M1_NEXT_ACTIVITIES} from '../src/lib/grammar-m1-next-activities.ts';
 import {M1_LITERATURE_ACTIVITIES} from '../src/lib/grammar-m1-literature.ts';
 import { readingPool } from '../src/lib/reading.ts';
 import { writingPool } from '../src/lib/writing.ts';
-import {mathM3ActivePool,mathM3PublishedPool} from '../src/lib/math-m3.ts';
+import {mathM3ActivePool,mathM3PublishedPool,mathM3CurrentPool} from '../src/lib/math-m3.ts';
 import {scienceM3Pool} from '../src/lib/science-m3.ts';
 import {socialM3Pool} from '../src/lib/social-m3.ts';
 import {softM3Pool} from '../src/lib/soft-m3.ts';
 
-export function pool(row,historical=false) {
+export function pool(row,historical=false,revision='current') {
   const {area,topic,subtopic,mode,level}=row;
-  if(area==='matematicas')return (historical?mathM3ActivePool:mathM3PublishedPool)(topic,subtopic,level,mode);
+  if(area==='matematicas')return (historical?mathM3ActivePool:revision==='R103'?mathM3PublishedPool:mathM3CurrentPool)(topic,subtopic,level,mode);
   if(area==='naturales')return scienceM3Pool(topic,subtopic,level,mode);
   if(area==='sociales')return socialM3Pool(topic,subtopic,level,mode);
   if(area==='blandas')return softM3Pool(topic,subtopic,level,mode);

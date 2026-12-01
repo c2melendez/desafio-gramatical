@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
-import {assembleDossiers,operationsReceipts,operationsR99Receipts} from './adjudication.mjs';
+import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts} from './adjudication.mjs';
 import {playBatches,runFronts} from './production-batches.mjs';
 import {executeOperationsB} from './operations-b-executor.mjs';
 const need=(condition,message)=>{if(!condition)throw Error(message)};
@@ -12,10 +12,10 @@ const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 const scopeKey=s=>JSON.stringify([s.area,s.topic,s.subtopic]);
 // Reuse the live inventory producer and the selector's exact item serialization.
-export async function liveInventory(scope,locations=null,models=null,historical=false){
+export async function liveInventory(scope,locations=null,models=null,historical=false,revision='current'){
  const [{coverageRows},{pool}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
  const current=new Map();
- for(const row of coverageRows().filter(row=>sameScope(row,scope)))for(const item of pool(row,historical)){
+ for(const row of coverageRows().filter(row=>sameScope(row,scope)))for(const item of pool(row,historical,revision)){
   need(typeof item.id==='string'&&item.id.length>0&&!current.has(item.id),'invalid or duplicate live ID: '+item.id);
   current.set(item.id,hash(JSON.stringify(item)));
   if(locations)locations.set(item.id,JSON.stringify([row.mode,row.level]));
@@ -63,7 +63,7 @@ export function indexEvidence({scope,manifests,ledgers,dependencies,currentDepen
  const counts={selected:entries.length,registered_pass:pass.size,reusable:entries.filter(x=>x.queue==='EVIDENCIA_VIGENTE').length,revalidation:entries.filter(x=>x.queue==='REVALIDACION').length,review:entries.filter(x=>x.queue==='REVISION_SEMANTICA').length,new_pass:0};
  return {counts,stale_dependencies:staleDeps,entries};
 }
-export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>liveInventory(scope,null,null,!front.r99_selection_path)){
+export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>liveInventory(scope,null,null,!front.r99_selection_path,front.r114_selection_path?'current':'R103')){
  const load=path=>JSON.parse(read(path));
  need(front.rdg_status==='RDG_READY','route is not RDG_READY');
  const contract=load(front.contract_path);
@@ -186,6 +186,7 @@ export function loadRepairGroups(front,read=path=>readFileSync(path)){
  const r99=front.r99_selection_path?JSON.parse(read(front.r99_selection_path)):null;
  const selectedR99=new Map((r99?.records??[]).filter(r=>r.activation_decision==='ELIGIBLE_PENDING_FULL_CI_AND_PUBLICATION').map(r=>[r.id,r]));
  if(r99)need(r99.scope===front.block_id&&selectedR99.size===54,'invalid R99 repair authority');
+ if(front.r114_selection_path){const r=JSON.parse(read('qa/certification/rdg/evidence/MAT-ARIT-01-R113-R101-individual.json'));for(const x of r.records.filter(x=>x.activation_decision==='ELIGIBLE_PENDING_ACTIVATION'))selectedR99.set(x.id,{candidate_sha256:x.content_sha256});}
  if(r63)need(r63.scope===front.block_id&&r63.authority==='RECONCILED_CANDIDATE_NO_PASS_NO_ACTIVATION'&&r63.summary.changed===62&&r63.summary.semantic_pass===0&&r63.records.length===62&&r63.records.every(x=>x.semantic_status==='REVIEW'&&Array.isArray(x.reason_codes)&&x.reason_codes.length>0),'invalid R63 reconciled candidates');
  return [
   ...(r63?[{source:front.r63_repair_path,kind:'CANDIDATE_REPAIR',records:r63.records.map(x=>({id:x.id,previous_sha256:x.previous_sha256,candidate_sha256:selectedR99.get(x.id)?.candidate_sha256??x.candidate_sha256,reason_codes:x.reason_codes}))}]:[]),
@@ -269,14 +270,14 @@ export function macroProjection(rows,fronts,indexes,liveCells,globalInventory){
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  try{
-  const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v107.json','utf8'));
+  const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v114.json','utf8'));
   const [{coverageRows},{inventoryItems}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
   const liveCells=new Map();
   const executed=await runFronts(checkpoint.fronts.filter(f=>f.phase==='P2'),async f=>{
    const locations=new Map(),models=new Map();liveCells.set(f.block_id,locations);
    const index=await loadFront(f,undefined,scope=>liveInventory(scope,locations,models));
    const context={scope:f.block_id,repository:'c2melendez/desafio-gramatical',criteria_revision:checkpoint.criteria_revision,dependencies:JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes};
-   const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(context),...operationsR99Receipts(context)]:[];
+   const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(context),...operationsR99Receipts(context),...operationsR113Receipts(context)]:[];
    const initial=assembleDossiers(index,prior,context);
    const b_execution=f.block_id==='MAT-ARIT-01'?executeOperationsB(index,models,initial,context):null;
    const adjudication=b_execution?assembleDossiers(index,[...prior,...b_execution.receipts],context):initial;
