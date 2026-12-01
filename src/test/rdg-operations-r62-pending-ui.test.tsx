@@ -5,6 +5,7 @@ import {cleanup,fireEvent,render,screen} from "@testing-library/react";
 import {MathExerciseCard} from "@/components/games/MathExerciseCard";
 import {MATH_LEVELS,MATH_MODES} from "@/lib/math-m1";
 import {mathM3R50ActivationPool,mathM3ActivePool} from "@/lib/math-m3";
+import {R79_IDS,repairOperationR79Candidate} from "@/lib/math-operations-r79-candidate";
 import {operationStepReason} from "@/lib/math-operations-distractors";
 // @ts-expect-error JS independent oracle used by CI and Vitest
 import {auditSubdecisions} from "../../qa/certification/rdg/review-r62-subdecisions.mjs";
@@ -112,3 +113,49 @@ for(const level of MATH_LEVELS)it("R75 live per-ID UI and subdecision checks "+l
  expect(partial.authority).toBe("PARTIAL_REVIEW_NO_PASS_NO_LEDGER");
  console.log("R75_LIVE_UI_SUMMARY "+JSON.stringify({level,ids:bank.length,paths:totalPaths,repair_candidates:repaired,fallback,semantic_pass:0}));
 },120000);
+
+it("R79 isolated equivalence successors: polynomial identity oracle, hashes, all response paths",()=>{
+ const active=mathM3ActivePool("Aritmética","Operaciones","avanzado","clasificar");
+ const eligible=new Set(R79_IDS);expect(eligible.size).toBe(12);
+ const found=active.filter(q=>eligible.has(q.id));expect(found).toHaveLength(12);
+ // With no division or roots and at most two occurrences of the unknown
+ // per side, each expression is a polynomial of degree at most two.
+ // Three distinct evaluations prove equality; a mismatch is a counterexample.
+ const identity=(left:string,right:string)=>{
+  for(const s of [left,right]){
+   expect(s).toMatch(/^[0-9□()+−×-]+$/);
+   expect((s.match(/□/g)??[]).length).toBeLessThanOrEqual(2);
+  }
+  const points=[0n,1n,-1n].map(n=>{
+   const a=evaluateVisibleExpression(left,[n,1n]) as [bigint,bigint];
+   const b=evaluateVisibleExpression(right,[n,1n]) as [bigint,bigint];
+   return {x:String(n),left:String(a[0]),right:String(b[0]),equal:a[0]*b[1]===b[0]*a[1]};
+  });
+  return {truth:points.every(p=>p.equal),points};
+ };
+ expect(identity("(□+1)×(□−1)","□×□−1").truth).toBe(true);
+ expect(identity("□×□","□").truth).toBe(false);
+ for(const old of found){
+  const q=repairOperationR79Candidate(old),previous=sha(old),candidate=sha(q);
+  expect(previous).toBe(selections.get(old.id));expect(candidate).not.toBe(previous);
+  expect(q.id).toBe(old.id);expect(q.prompt).toBe(old.prompt);
+  const changed=q.assertions.map((a,i)=>a.text!==old.assertions[i].text?i:-1).filter(i=>i>=0);expect(changed).toHaveLength(1);
+  const index=changed[0],claim=q.assertions[index];
+  const m=/^En otro cálculo, la expresión (.+) es equivalente a (.+) para todo entero □\.$/.exec(claim.text);
+  if(!m)throw Error("unrecognized R79 claim "+q.id);
+  const proof=identity(m[1],m[2]);expect(proof.truth).toBe(claim.truth);
+  expect(q.assertions.map(a=>a.truth)).toEqual(old.assertions.map(a=>a.truth));
+  expect(q.assertionExplanations?.[claim.text]).toBeTruthy();
+  for(let mask=0;mask<8;mask++){
+   const report=vi.fn(),next=vi.fn();
+   render(<MathExerciseCard item={q} onResult={report} onNext={next} isLast={false}/>);
+   const chosen=q.assertions.map((a,i)=>(mask&(1<<i)?!a.truth:a.truth)?"Verdadero":"Falso");
+   for(let i=0;i<3;i++){expect(screen.getByText(q.assertions[i].text,{exact:true})).toBeTruthy();fireEvent.click(screen.getByRole("button",{name:chosen[i],exact:true}));}
+   expect(report).toHaveBeenCalledExactlyOnceWith(mask===0,chosen.join(" · "));
+   expect(screen.getByTestId("learning-feedback")).toHaveTextContent(q.assertionExplanations![claim.text]);
+   fireEvent.click(screen.getByRole("button",{name:"Continuar"}));expect(next).toHaveBeenCalledTimes(1);cleanup();
+  }
+  console.log("R79_CANDIDATE "+JSON.stringify({id:q.id,previous_sha256:previous,candidate_sha256:candidate,claim:claim.text,proof,feedback:q.assertionExplanations![claim.text],ui_paths:8,status:"REVIEW",activation:false}));
+ }
+ expect(active.filter(q=>!eligible.has(q.id)).every(q=>repairOperationR79Candidate(q)===q)).toBe(true);
+},60000);
