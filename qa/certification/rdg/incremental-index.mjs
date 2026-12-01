@@ -5,6 +5,7 @@ import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
 import {assembleDossiers,operationsReceipts} from './adjudication.mjs';
+import {playBatches,runFronts} from './production-batches.mjs';
 const need=(condition,message)=>{if(!condition)throw Error(message)};
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
@@ -266,14 +267,20 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v80.json','utf8'));
   const [{coverageRows},{inventoryItems}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
   const liveCells=new Map();
-  const result=await Promise.all(checkpoint.fronts.filter(f=>f.phase==='P2').map(async f=>{
+  const executed=await runFronts(checkpoint.fronts.filter(f=>f.phase==='P2'),async f=>{
    const locations=new Map();liveCells.set(f.block_id,locations);
    const index=await loadFront(f,undefined,scope=>liveInventory(scope,locations));
    const context={scope:f.block_id,repository:'c2melendez/desafio-gramatical',criteria_revision:checkpoint.criteria_revision,dependencies:JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes};
    const adjudication=assembleDossiers(index,f.block_id==='MAT-ARIT-01'?operationsReceipts(context):[],context);
-   return {block_id:f.block_id,...index,work_queue:prioritizePending(index,loadRepairGroups(f)),adjudication};
-  }));
+   const work_queue=prioritizePending(index,loadRepairGroups(f));
+   return {block_id:f.block_id,...index,work_queue,adjudication,production_batches:playBatches(index,work_queue,adjudication)};
+  });
+  const result=executed.results;
+  if(executed.errors.length){
+   console.log(JSON.stringify({scope:'partial native observations; global validation failed',fronts:result,front_errors:executed.errors,front_timings:executed.timings,macro:null},null,2));
+   throw Error('Independent front validation failed; successful observations retained');
+  }
   const inventory=inventoryItems();
-  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,dispatch:productionDispatch(checkpoint.fronts,result),macro:{...macroProjection(coverageRows(),checkpoint.fronts,result,liveCells,inventory.groups),checkout:inventory.sha}},null,2));
+  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch:productionDispatch(checkpoint.fronts,result),macro:{...macroProjection(coverageRows(),checkpoint.fronts,result,liveCells,inventory.groups),checkout:inventory.sha}},null,2));
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
