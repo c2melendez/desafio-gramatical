@@ -77,7 +77,21 @@ test('real repository index and preserved legacy continuity',async()=>{
  // R30 introduced 62 successors; current PASS may consume those repairs.
  const repairs=new Set(loadRepairGroups(f).flatMap(g=>g.records.map(r=>r.id)));
  const resolved=result.entries.filter(e=>repairs.has(e.id)&&e.queue==='EVIDENCIA_VIGENTE').length;
- const expectedRepairs=62+(f.r64_repair_path?51:0);assert.equal(repairs.size,expectedRepairs);assert.equal(queue.counts.ADJUDICAR_SUCESOR,expectedRepairs-resolved);assert.equal(queue.counts.REVALIDAR,0);assert.equal(queue.counts.PRESERVAR_EVIDENCIA,f.registered_pass);assert.equal(queue.counts.REVISION_ORDINARIA,450-f.registered_pass-(expectedRepairs-resolved));
+ const pendingR63=f.r63_repair_path?JSON.parse(readFileSync(f.r63_repair_path,'utf8')).records:[];
+ const expectedRepairs=62+(f.r64_repair_path?51:0)+pendingR63.length;
+ assert.equal(repairs.size,expectedRepairs);
+ assert.equal(queue.counts.RECONCILIAR_CANDIDATO,pendingR63.length);
+ assert.equal(queue.counts.ADJUDICAR_SUCESOR,expectedRepairs-resolved-pendingR63.length);
+ assert.equal(queue.counts.REVALIDAR,0);
+ assert.equal(queue.counts.PRESERVAR_EVIDENCIA,f.registered_pass);
+ assert.equal(queue.counts.REVISION_ORDINARIA,450-f.registered_pass-(expectedRepairs-resolved));
+ for(const candidate of pendingR63){
+  const entry=queue.entries.find(e=>e.id===candidate.id);
+  assert.equal(entry.action,'RECONCILIAR_CANDIDATO');
+  assert.equal(entry.content_sha256,candidate.previous_sha256);
+  assert.equal(entry.repair.candidate_sha256,candidate.candidate_sha256);
+  assert.notEqual(entry.content_sha256,candidate.candidate_sha256);
+ }
  assert.equal(queue.new_pass,0);assert.equal(queue.publication_authorized,false);
  assert.ok(queue.entries.every(e=>e.action!=='REVISION_ORDINARIA'||e.repair===null));
  console.log('RDG_STEM05_QUEUE '+JSON.stringify(queue.counts));
