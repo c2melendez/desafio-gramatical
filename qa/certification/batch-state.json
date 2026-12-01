@@ -75,7 +75,7 @@
     "plan_sha256": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "external_research_required": true,
     "research_status": "CALIBRACION_CUALITATIVA_CON_LIMITACIONES",
-    "next_action": "R46 verificado (46 candidatos, 138 afirmaciones, 0 REVIEW) pero pendiente de activación: live hash != candidate hash. Próximo: P1 activar R36/R37/R41 en mathM3Pool + regenerar selección y reconciliar 4 PASS R33 afectados, o R47 (257 revisión). C09 pendiente.",
+    "next_action": "R56: branch activation of 46; adjudicate A–H and remaining 257 with independent oracles; C09 pending.",
     "previous_publication": {
       "sha": "f76f67b48019e982928bc0c0f8cb53d69dd4e5c9",
       "candidate_ci": 45710370482,
@@ -121,13 +121,13 @@
       "limits": "No evaluación docente, empírica, lector de pantalla o dispositivo físico. R04 bidireccional completa y expediente individual en P2."
     },
     "selection_paths": [
-      "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30.json",
-      "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30.json",
+      "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30-R56.json",
+      "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30-R56.json",
       "qa/certification/rdg/selections/MAT-ARIT-01-R4-03.json",
-      "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R26-R30.json",
+      "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R26-R30-R56.json",
       "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26.json",
       "qa/certification/rdg/selections/MAT-ARIT-01-R4-06-R26-R30.json",
-      "qa/certification/rdg/selections/MAT-ARIT-01-R4-07-R26-R30.json",
+      "qa/certification/rdg/selections/MAT-ARIT-01-R4-07-R26-R30-R56.json",
       "qa/certification/rdg/selections/MAT-ARIT-01-R4-08-R20-R30.json",
       "qa/certification/rdg/selections/MAT-ARIT-01-R4-09.json"
     ],
@@ -985,6 +985,33 @@
       "index_result": "R46 excluido de ledger_paths (evidencia candidata, no contable): 147 reutilizables, 0 revalidacion, 303 revision, registered_pass 147",
       "blocker": "live content hash != candidate hash; activation (wire R36/R37/R41 into mathM3Pool + regenerate selection) required before counting",
       "note": "No PASS transferido. content_hash permanece como hash de candidato verificado; live_content_sha256 documenta el hash live divergente."
+    },
+    "r56_revision": {
+      "status": "ACTIVATION_BRANCH_REVIEW",
+      "successor_count": 46,
+      "semantic_pass_added": 0,
+      "predecessor_selection_paths": [
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-03.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R26-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-06-R26-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-07-R26-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-08-R20-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-09.json"
+      ],
+      "selection_paths": [
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-03.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R26-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-06-R26-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-07-R26-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-08-R20-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-09.json"
+      ]
     }
   }
 }
