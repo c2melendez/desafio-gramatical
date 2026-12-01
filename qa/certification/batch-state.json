@@ -75,7 +75,7 @@
     "plan_sha256": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "external_research_required": true,
     "research_status": "CALIBRACION_CUALITATIVA_CON_LIMITACIONES",
-    "next_action": "R35: CI de unión de seis intermedios; reparar 46 R21 restantes (4 básicos, 11 intermedios, 31 avanzados); C09 pendiente.",
+    "next_action": "R45: activar por contrato 46 sucesores R36–R41 tras control G bilateral y reconciliación de hashes; C09 pendiente; Idea principal/Célula P1.",
     "previous_publication": {
       "sha": "f76f67b48019e982928bc0c0f8cb53d69dd4e5c9",
       "candidate_ci": 45710370482,
@@ -133,7 +133,7 @@
     ],
     "selection_total": 450,
     "examined_semantic_ids": 450,
-    "semantic_pass_ids": 141,
+    "semantic_pass_ids": 147,
     "review_ids": 59,
     "review_evidence": [
       "qa/certification/rdg/evidence/MAT-ARIT-01-01-OP04-review.json",
@@ -571,7 +571,8 @@
       "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R12-R14-pass.json",
       "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
       "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
-      "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json"
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json"
     ],
     "r17_selection_paths": [
       "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R17.json",
@@ -777,8 +778,8 @@
     },
     "v79_individual_accounting": {
       "total": 450,
-      "pass": 141,
-      "not_pass": 309,
+      "pass": 147,
+      "not_pass": 303,
       "source": "union unique PASS_SEMANTIC IDs from v79_semantic_pass_paths; historical counters retained separately",
       "teacher_approved": 0,
       "empirical_evaluated": 0
@@ -940,6 +941,15 @@
       "new_pass": 6,
       "remaining": 309,
       "review_ci": 46105334314,
+      "remaining_r21": 46
+    },
+    "r44_revision": {
+      "status": "SEMANTIC_PASS_CANDIDATE_LEDGER",
+      "pass_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json",
+      "prior_pass": 141,
+      "new_pass": 6,
+      "remaining": 303,
+      "review_ci": 46321327381,
       "remaining_r21": 46
     }
   }

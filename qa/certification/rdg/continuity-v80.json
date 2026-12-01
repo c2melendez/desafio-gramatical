@@ -1,7 +1,7 @@
 {
   "policy_version": "8.0",
   "criteria_revision": "7.9",
-  "observed_base_sha": "bc654b24f001c7c1a1d2dc8b56495367a21f85b9",
+  "observed_base_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
   "fronts": [
     {
       "block_id": "MAT-ARIT-01",
@@ -30,12 +30,13 @@
         "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R12-R14-pass.json",
         "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
         "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
-        "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json"
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json"
       ],
-      "registered_pass": 141,
+      "registered_pass": 147,
       "selected": 450,
-      "remaining": 309,
-      "next_action": "R35: CI de unión de seis intermedios; reparar 46 R21 restantes (4 básicos, 11 intermedios, 31 avanzados); C09 pendiente."
+      "remaining": 303,
+      "next_action": "R45: activar por contrato 46 sucesores R36–R41 tras control G bilateral y reconciliación de hashes; C09 pendiente; Idea principal/Célula P1."
     },
     {
       "block_id": "ESPANOL-01",
@@ -62,5 +63,5 @@
       "next_action": "Complete external calibration and validate candidate, no public navigation."
     }
   ],
-  "notes": "R34 CI SUCCESS; R35 candidato de unión; C09 pendiente. Cursor histórico conservado."
+  "notes": "R44 candidato de unión; 141 previos y 6 fichas nuevas sujetos a CI."
 }
