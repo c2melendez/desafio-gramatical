@@ -116,5 +116,22 @@ export function operationsReceipts(context,read=path=>readFileSync(path)){
   add('r78','F','INDIVIDUAL_CRITERION',f.F.reason,{score:f.F.score});
   add('r79','G','SUBCHECK',g.reason+' Historical comparison only; current bilateral scope and distribution pending.');
  }
+
+ // R82: reviewed exact per-ID stimulus, causal explanations and UI evidence.
+ // Explicit source bytes and frozen identity are verified before importing a score.
+ const r82path='qa/certification/rdg/evidence/MAT-ARIT-01-R82-ACDEH-individual.json';
+ const r82raw=read(r82path),r82=JSON.parse(r82raw);
+ need(r82.authority==='INDIVIDUAL_ACDEH_REVIEW_NO_PASS'&&r82.scope===context.scope&&r82.source_run===46679041675&&r82.source_job===142754932181&&r82.source_head==='1f369c2dbe5647aa276670ddda59c9eff29ae6d6'&&r82.records.length===51&&r82.summary.new_pass===0,'invalid R82 individual review');
+ const reviewed=new Set();
+ for(const row of r82.records){
+  const prior=maps[3].get(row.id),f=maps[1].get(row.id);
+  need(prior&&f&&!reviewed.has(row.id)&&row.content_hash===prior.content_hash&&row.prompt===prior.prompt&&row.operation===prior.operation&&row.ui_paths===8&&row.semantic_status==='REVIEW','invalid R82 identity '+row.id);
+  reviewed.add(row.id);
+  need(row.claims.length===3&&row.claims.every((a,i)=>a.text===prior.decisions[i].claim&&a.computed===prior.decisions[i].computed&&a.truth===prior.decisions[i].truth&&text(a.feedback)),'R82 claims differ from oracle '+row.id);
+  for(const [criterion,v] of Object.entries(row.rubric)){
+   need(['A','C','D','E','H'].includes(criterion)&&v.score===3&&text(v.reason),'unexpected R82 criterion');
+   receipts.push({receipt_id:row.id+':r82:'+criterion,id:row.id,content_sha256:row.content_hash,repository:context.repository,scope:context.scope,criteria_revision:'7.9',dependencies,criterion,kind:'INDIVIDUAL_CRITERION',reason:v.reason,score:v.score,source_ref:r82path,source_sha256:sha(r82raw)});
+  }
+ }
  return receipts;
 }

@@ -1,0 +1,3078 @@
+{
+  "authority": "INDIVIDUAL_ACDEH_REVIEW_NO_PASS",
+  "scope": "MAT-ARIT-01",
+  "source_run": 46679041675,
+  "source_job": 142754932181,
+  "source_head": "1f369c2dbe5647aa276670ddda59c9eff29ae6d6",
+  "records": [
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-0",
+      "content_hash": "8eebd0eca550de2176b051188e21d2a36e1eb390c66bcc7667348fbefd0e0b16",
+      "operation": "resta-de-entero-negativo",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "prompt": "Calcula 38 − (−7) − 4. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Calcula la resta del entero negativo» es 45.",
+          "target": "step",
+          "computed": "45",
+          "declared": "45",
+          "truth": true,
+          "feedback": "El paso correcto da 45. Restar un entero negativo equivale a sumar su opuesto: 38+7=45. Después resta 4; resultado 41."
+        },
+        {
+          "text": "El resultado solicitado es 27.",
+          "target": "value",
+          "computed": "41",
+          "declared": "27",
+          "truth": false,
+          "feedback": "Se restó un positivo en vez de un negativo. El resultado correcto es 41."
+        },
+        {
+          "text": "En otro cálculo, la expresión 56−(−4)−2 vale 58.",
+          "target": "independent-expression",
+          "computed": "58",
+          "declared": "58",
+          "truth": true,
+          "feedback": "Restar un negativo equivale a sumar su opuesto. 56−(−4)−2 = 58. La afirmación coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m2-aritmetica-operaciones-clasificar-principiante-1",
+        "math-m2-aritmetica-operaciones-quiz-principiante-0",
+        "math-m3-aritmetica-operaciones-quiz-intermedio-7"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: interpretar el signo de una resta de entero negativo y completar la resta. Estímulo «Calcula 38 − (−7) − 4. ¿Cuál es el resultado?»; se comprueban el paso 45, el resultado 41 y la transferencia 58. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 38 − (−7) − 4. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Calcula la resta del entero negativo» es 45.» identifica el paso, «El resultado solicitado es 27.» se refiere al resultado y «En otro cálculo, la expresión 56−(−4)−2 vale 58.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual resta-de-entero-negativo, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 45: El paso correcto da 45. Restar un entero negativo equivale a sumar su opuesto: 38+7=45. Después resta 4; resultado 41. Resultado 41: Se restó un positivo en vez de un negativo. El resultado correcto es 41. Transferencia 58: Restar un negativo equivale a sumar su opuesto. 56−(−4)−2 = 58. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 45, resultado 41 y transferencia 58, sin revelar respuestas antes de terminar. Falsas: «El resultado solicitado es 27.» — Se restó un positivo en vez de un negativo. El resultado correcto es 41.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-1",
+      "content_hash": "cf49f1e8de6e911e951138eb7ba1d4ced496598071180dc8badb2acb74281fcc",
+      "operation": "resta-de-entero-negativo",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "prompt": "Calcula 39 − (−8) − 4. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 27.",
+          "target": "value",
+          "computed": "43",
+          "declared": "27",
+          "truth": false,
+          "feedback": "Se restó un positivo en vez de un negativo. El resultado correcto es 43."
+        },
+        {
+          "text": "En otro cálculo, la expresión 60−(−4)−3 vale 61.",
+          "target": "independent-expression",
+          "computed": "61",
+          "declared": "61",
+          "truth": true,
+          "feedback": "Restar un negativo equivale a sumar su opuesto. 60−(−4)−3 = 61. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula la resta del entero negativo» es 31.",
+          "target": "step",
+          "computed": "47",
+          "declared": "31",
+          "truth": false,
+          "feedback": "Se ignoró el signo negativo. El paso correcto da 47."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m2-aritmetica-operaciones-clasificar-principiante-0",
+        "math-m2-aritmetica-operaciones-quiz-principiante-0",
+        "math-m3-aritmetica-operaciones-quiz-intermedio-7"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: interpretar el signo de una resta de entero negativo y completar la resta. Estímulo «Calcula 39 − (−8) − 4. ¿Cuál es el resultado?»; se comprueban el paso 47, el resultado 43 y la transferencia 61. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 39 − (−8) − 4. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Calcula la resta del entero negativo» es 31.» identifica el paso, «El resultado solicitado es 27.» se refiere al resultado y «En otro cálculo, la expresión 60−(−4)−3 vale 61.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual resta-de-entero-negativo, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 47: Se ignoró el signo negativo. El paso correcto da 47. Resultado 43: Se restó un positivo en vez de un negativo. El resultado correcto es 43. Transferencia 61: Restar un negativo equivale a sumar su opuesto. 60−(−4)−3 = 61. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 47, resultado 43 y transferencia 61, sin revelar respuestas antes de terminar. Falsas: «El resultado solicitado es 27.» — Se restó un positivo en vez de un negativo. El resultado correcto es 43. | «El valor correcto del paso «Calcula la resta del entero negativo» es 31.» — Se ignoró el signo negativo. El paso correcto da 47.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-2",
+      "content_hash": "4b991963d8f9efb4efc1059d849f2c273e507392f81be509b35e133f2bdc8959",
+      "operation": "resta-de-entero-negativo",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "prompt": "Calcula 40 − (−9) − 4. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 45.",
+          "target": "value",
+          "computed": "45",
+          "declared": "45",
+          "truth": true,
+          "feedback": "Restar un entero negativo equivale a sumar su opuesto: 40+9=49. Después resta 4; resultado 45."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula la resta del entero negativo» es 49.",
+          "target": "step",
+          "computed": "49",
+          "declared": "49",
+          "truth": true,
+          "feedback": "El paso correcto da 49. Restar un entero negativo equivale a sumar su opuesto: 40+9=49. Después resta 4; resultado 45."
+        },
+        {
+          "text": "En otro cálculo, la expresión 64−(−4)−4 vale 56.",
+          "target": "independent-expression",
+          "computed": "64",
+          "declared": "56",
+          "truth": false,
+          "feedback": "Restar un negativo equivale a sumar su opuesto. 64−(−4)−4 = 64. Se restó 4 como si fuera positivo. La afirmación no coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: interpretar el signo de una resta de entero negativo y completar la resta. Estímulo «Calcula 40 − (−9) − 4. ¿Cuál es el resultado?»; se comprueban el paso 49, el resultado 45 y la transferencia 64. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 40 − (−9) − 4. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Calcula la resta del entero negativo» es 49.» identifica el paso, «El resultado solicitado es 45.» se refiere al resultado y «En otro cálculo, la expresión 64−(−4)−4 vale 56.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual resta-de-entero-negativo, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 49: El paso correcto da 49. Restar un entero negativo equivale a sumar su opuesto: 40+9=49. Después resta 4; resultado 45. Resultado 45: Restar un entero negativo equivale a sumar su opuesto: 40+9=49. Después resta 4; resultado 45. Transferencia 64: Restar un negativo equivale a sumar su opuesto. 64−(−4)−4 = 64. Se restó 4 como si fuera positivo. La afirmación no coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 49, resultado 45 y transferencia 64, sin revelar respuestas antes de terminar. Falsas: «En otro cálculo, la expresión 64−(−4)−4 vale 56.» — Restar un negativo equivale a sumar su opuesto. 64−(−4)−4 = 64. Se restó 4 como si fuera positivo. La afirmación no coincide.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-3",
+      "content_hash": "a9f1981eca8683acf63943c2d3d0d3c53666febf4c28bd7a09cc253a04272e79",
+      "operation": "cociente-con-agrupacion",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "prompt": "Calcula 90 ÷ (3 + 7). ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Suma los términos del divisor» es 21.",
+          "target": "step",
+          "computed": "10",
+          "declared": "21",
+          "truth": false,
+          "feedback": "Se multiplicaron los sumandos. El paso correcto da 10."
+        },
+        {
+          "text": "El resultado solicitado es 37.",
+          "target": "value",
+          "computed": "9",
+          "declared": "37",
+          "truth": false,
+          "feedback": "Se dividió antes de resolver el paréntesis. El resultado correcto es 9."
+        },
+        {
+          "text": "En otro cálculo, la expresión 972÷(4+5) vale 108.",
+          "target": "independent-expression",
+          "computed": "108",
+          "declared": "108",
+          "truth": true,
+          "feedback": "La suma dentro del divisor se calcula completa. 972÷(4+5) = 108. La afirmación coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: resolver el divisor agrupado completo antes del cociente. Estímulo «Calcula 90 ÷ (3 + 7). ¿Cuál es el resultado?»; se comprueban el paso 10, el resultado 9 y la transferencia 108. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 90 ÷ (3 + 7). ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Suma los términos del divisor» es 21.» identifica el paso, «El resultado solicitado es 37.» se refiere al resultado y «En otro cálculo, la expresión 972÷(4+5) vale 108.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual cociente-con-agrupacion, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 10: Se multiplicaron los sumandos. El paso correcto da 10. Resultado 9: Se dividió antes de resolver el paréntesis. El resultado correcto es 9. Transferencia 108: La suma dentro del divisor se calcula completa. 972÷(4+5) = 108. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 10, resultado 9 y transferencia 108, sin revelar respuestas antes de terminar. Falsas: «El valor correcto del paso «Suma los términos del divisor» es 21.» — Se multiplicaron los sumandos. El paso correcto da 10. | «El resultado solicitado es 37.» — Se dividió antes de resolver el paréntesis. El resultado correcto es 9.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-4",
+      "content_hash": "b52390cf34e58b1f38f667764219041a150eafed56bbca1ad6c0d13e17bf10ff",
+      "operation": "cociente-con-agrupacion",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "prompt": "Calcula 132 ÷ (4 + 7). ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 40.",
+          "target": "value",
+          "computed": "12",
+          "declared": "40",
+          "truth": false,
+          "feedback": "Se dividió antes de resolver el paréntesis. El resultado correcto es 12."
+        },
+        {
+          "text": "En otro cálculo, la expresión 1500÷(4+6) vale 150.",
+          "target": "independent-expression",
+          "computed": "150",
+          "declared": "150",
+          "truth": true,
+          "feedback": "La suma dentro del divisor se calcula completa. 1500÷(4+6) = 150. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Suma los términos del divisor» es 11.",
+          "target": "step",
+          "computed": "11",
+          "declared": "11",
+          "truth": true,
+          "feedback": "El paso correcto da 11. El divisor completo es 4+7=11. Divide 132 entre 11: resultado 12. No se puede dividir solo por el primer sumando."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m2-aritmetica-operaciones-clasificar-intermedio-6",
+        "math-m2-aritmetica-operaciones-clasificar-intermedio-7",
+        "math-m3-aritmetica-operaciones-quiz-intermedio-8"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: resolver el divisor agrupado completo antes del cociente. Estímulo «Calcula 132 ÷ (4 + 7). ¿Cuál es el resultado?»; se comprueban el paso 11, el resultado 12 y la transferencia 150. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 132 ÷ (4 + 7). ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Suma los términos del divisor» es 11.» identifica el paso, «El resultado solicitado es 40.» se refiere al resultado y «En otro cálculo, la expresión 1500÷(4+6) vale 150.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual cociente-con-agrupacion, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 11: El paso correcto da 11. El divisor completo es 4+7=11. Divide 132 entre 11: resultado 12. No se puede dividir solo por el primer sumando. Resultado 12: Se dividió antes de resolver el paréntesis. El resultado correcto es 12. Transferencia 150: La suma dentro del divisor se calcula completa. 1500÷(4+6) = 150. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 11, resultado 12 y transferencia 150, sin revelar respuestas antes de terminar. Falsas: «El resultado solicitado es 40.» — Se dividió antes de resolver el paréntesis. El resultado correcto es 12.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-5",
+      "content_hash": "25711e58d3cb96ec1972aeaa51b821f07bca08f7579bee9c1839325361c768f3",
+      "operation": "cociente-con-agrupacion",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "prompt": "Calcula 180 ÷ (5 + 7). ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 15.",
+          "target": "value",
+          "computed": "15",
+          "declared": "15",
+          "truth": true,
+          "feedback": "El divisor completo es 5+7=12. Divide 180 entre 12: resultado 15. No se puede dividir solo por el primer sumando."
+        },
+        {
+          "text": "El valor correcto del paso «Suma los términos del divisor» es 35.",
+          "target": "step",
+          "computed": "12",
+          "declared": "35",
+          "truth": false,
+          "feedback": "Se multiplicaron los sumandos. El paso correcto da 12."
+        },
+        {
+          "text": "En otro cálculo, la expresión 2814÷(7+7) vale 409.",
+          "target": "independent-expression",
+          "computed": "201",
+          "declared": "409",
+          "truth": false,
+          "feedback": "La suma dentro del divisor se calcula completa. 2814÷(7+7) = 201. Se dividió solo por el primer sumando y luego se añadió el segundo. La afirmación no coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m2-aritmetica-operaciones-clasificar-principiante-8",
+        "math-m2-aritmetica-operaciones-quiz-intermedio-11"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: resolver el divisor agrupado completo antes del cociente. Estímulo «Calcula 180 ÷ (5 + 7). ¿Cuál es el resultado?»; se comprueban el paso 12, el resultado 15 y la transferencia 201. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 180 ÷ (5 + 7). ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Suma los términos del divisor» es 35.» identifica el paso, «El resultado solicitado es 15.» se refiere al resultado y «En otro cálculo, la expresión 2814÷(7+7) vale 409.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual cociente-con-agrupacion, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 12: Se multiplicaron los sumandos. El paso correcto da 12. Resultado 15: El divisor completo es 5+7=12. Divide 180 entre 12: resultado 15. No se puede dividir solo por el primer sumando. Transferencia 201: La suma dentro del divisor se calcula completa. 2814÷(7+7) = 201. Se dividió solo por el primer sumando y luego se añadió el segundo. La afirmación no coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 12, resultado 15 y transferencia 201, sin revelar respuestas antes de terminar. Falsas: «El valor correcto del paso «Suma los términos del divisor» es 35.» — Se multiplicaron los sumandos. El paso correcto da 12. | «En otro cálculo, la expresión 2814÷(7+7) vale 409.» — La suma dentro del divisor se calcula completa. 2814÷(7+7) = 201. Se dividió solo por el primer sumando y luego se añadió el segundo. La afirmación no coincide.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-0",
+      "content_hash": "5743b852c41a3152c028ba778c0c75d3a1d63e442988c055c26f09a3ccba072e",
+      "operation": "division-producto-izquierda-derecha",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "prompt": "Calcula 72÷4×3−4. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Resuelve primero la división» es 18.",
+          "target": "step",
+          "computed": "18",
+          "declared": "18",
+          "truth": true,
+          "feedback": "El paso correcto da 18. División y multiplicación tienen igual prioridad: de izquierda a derecha, 72÷4=18; luego 18×3=54. Finalmente resta 4: 50."
+        },
+        {
+          "text": "El resultado correcto es 54.",
+          "target": "value",
+          "computed": "50",
+          "declared": "54",
+          "truth": false,
+          "feedback": "Se omitió la resta final. El resultado correcto es 50."
+        },
+        {
+          "text": "En otro cálculo, la expresión 360÷4×6−5 vale 535.",
+          "target": "independent-expression",
+          "computed": "535",
+          "declared": "535",
+          "truth": true,
+          "feedback": "División y producto se resuelven de izquierda a derecha; después la resta. 360÷4×6−5 = 535. La afirmación coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: aplicar la precedencia igual de división y producto, después la resta. Estímulo «Calcula 72÷4×3−4. ¿Cuál es el resultado?»; se comprueban el paso 18, el resultado 50 y la transferencia 535. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 72÷4×3−4. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Resuelve primero la división» es 18.» identifica el paso, «El resultado correcto es 54.» se refiere al resultado y «En otro cálculo, la expresión 360÷4×6−5 vale 535.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual division-producto-izquierda-derecha, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 18: El paso correcto da 18. División y multiplicación tienen igual prioridad: de izquierda a derecha, 72÷4=18; luego 18×3=54. Finalmente resta 4: 50. Resultado 50: Se omitió la resta final. El resultado correcto es 50. Transferencia 535: División y producto se resuelven de izquierda a derecha; después la resta. 360÷4×6−5 = 535. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 18, resultado 50 y transferencia 535, sin revelar respuestas antes de terminar. Falsas: «El resultado correcto es 54.» — Se omitió la resta final. El resultado correcto es 50.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-1",
+      "content_hash": "5bed0a83d8e235201ff9cb1d3c4ab4f44a77dd3e3da4da2fa93e2c6a78477f20",
+      "operation": "division-producto-izquierda-derecha",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "prompt": "Calcula 105÷5×4−5. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El resultado de la situación o expresión es 79.",
+          "target": "value",
+          "computed": "79",
+          "declared": "79",
+          "truth": true,
+          "feedback": "División y multiplicación tienen igual prioridad: de izquierda a derecha, 105÷5=21; luego 21×4=84. Finalmente resta 5: 79."
+        },
+        {
+          "text": "El valor correcto del paso «Resuelve primero la división» es 525.",
+          "target": "step",
+          "computed": "21",
+          "declared": "525",
+          "truth": false,
+          "feedback": "Se multiplicó en vez de dividir. El paso correcto da 21."
+        },
+        {
+          "text": "En otro cálculo, la expresión 492÷4×7−6 vale 861.",
+          "target": "independent-expression",
+          "computed": "855",
+          "declared": "861",
+          "truth": false,
+          "feedback": "División y producto se resuelven de izquierda a derecha; después la resta. 492÷4×7−6 = 855. Se omitió la resta final. La afirmación no coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: aplicar la precedencia igual de división y producto, después la resta. Estímulo «Calcula 105÷5×4−5. ¿Cuál es el resultado?»; se comprueban el paso 21, el resultado 79 y la transferencia 855. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 105÷5×4−5. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Resuelve primero la división» es 525.» identifica el paso, «El resultado de la situación o expresión es 79.» se refiere al resultado y «En otro cálculo, la expresión 492÷4×7−6 vale 861.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual division-producto-izquierda-derecha, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 21: Se multiplicó en vez de dividir. El paso correcto da 21. Resultado 79: División y multiplicación tienen igual prioridad: de izquierda a derecha, 105÷5=21; luego 21×4=84. Finalmente resta 5: 79. Transferencia 855: División y producto se resuelven de izquierda a derecha; después la resta. 492÷4×7−6 = 855. Se omitió la resta final. La afirmación no coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 21, resultado 79 y transferencia 855, sin revelar respuestas antes de terminar. Falsas: «El valor correcto del paso «Resuelve primero la división» es 525.» — Se multiplicó en vez de dividir. El paso correcto da 21. | «En otro cálculo, la expresión 492÷4×7−6 vale 861.» — División y producto se resuelven de izquierda a derecha; después la resta. 492÷4×7−6 = 855. Se omitió la resta final. La afirmación no coincide.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-2",
+      "content_hash": "ee033ecf01681b5373e62c764b506de13b2cb66e673909c07f24038c1ae4b3e7",
+      "operation": "division-producto-izquierda-derecha",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "prompt": "Calcula 144÷6×5−6. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El resultado correcto es 120.",
+          "target": "value",
+          "computed": "114",
+          "declared": "120",
+          "truth": false,
+          "feedback": "Se omitió la resta final. El resultado correcto es 114."
+        },
+        {
+          "text": "En otro cálculo, la expresión 648÷4×8−2 vale 1294.",
+          "target": "independent-expression",
+          "computed": "1294",
+          "declared": "1294",
+          "truth": true,
+          "feedback": "División y producto se resuelven de izquierda a derecha; después la resta. 648÷4×8−2 = 1294. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Resuelve primero la división» es 24.",
+          "target": "step",
+          "computed": "24",
+          "declared": "24",
+          "truth": true,
+          "feedback": "El paso correcto da 24. División y multiplicación tienen igual prioridad: de izquierda a derecha, 144÷6=24; luego 24×5=120. Finalmente resta 6: 114."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: aplicar la precedencia igual de división y producto, después la resta. Estímulo «Calcula 144÷6×5−6. ¿Cuál es el resultado?»; se comprueban el paso 24, el resultado 114 y la transferencia 1294. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 144÷6×5−6. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Resuelve primero la división» es 24.» identifica el paso, «El resultado correcto es 120.» se refiere al resultado y «En otro cálculo, la expresión 648÷4×8−2 vale 1294.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual division-producto-izquierda-derecha, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 24: El paso correcto da 24. División y multiplicación tienen igual prioridad: de izquierda a derecha, 144÷6=24; luego 24×5=120. Finalmente resta 6: 114. Resultado 114: Se omitió la resta final. El resultado correcto es 114. Transferencia 1294: División y producto se resuelven de izquierda a derecha; después la resta. 648÷4×8−2 = 1294. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 24, resultado 114 y transferencia 1294, sin revelar respuestas antes de terminar. Falsas: «El resultado correcto es 120.» — Se omitió la resta final. El resultado correcto es 114.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-3",
+      "content_hash": "dc67d7c6924393ef09cbb74a03201d3d6a438d96ab989b59eb80c30dc9ae4865",
+      "operation": "enteros-desplazamiento-signos",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "prompt": "Un ascensor parte del nivel −24, sube 7 niveles y baja 2. ¿En qué nivel termina?",
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Determina el nivel después de subir» es -31.",
+          "target": "step",
+          "computed": "-17",
+          "declared": "-31",
+          "truth": false,
+          "feedback": "Se restó la subida. El paso correcto da -17."
+        },
+        {
+          "text": "El resultado solicitado es -15.",
+          "target": "value",
+          "computed": "-19",
+          "declared": "-15",
+          "truth": false,
+          "feedback": "Se sumó el descenso en lugar de restarlo. El resultado correcto es -19."
+        },
+        {
+          "text": "En otro cálculo, la expresión −42+4−2 vale -40.",
+          "target": "independent-expression",
+          "computed": "-40",
+          "declared": "-40",
+          "truth": true,
+          "feedback": "El signo de cada desplazamiento determina si se suma o resta. −42+4−2 = -40. La afirmación coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m3-aritmetica-operaciones-quiz-principiante-5"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: interpretar desplazamiento orientado y operar enteros. Estímulo «Un ascensor parte del nivel −24, sube 7 niveles y baja 2. ¿En qué nivel termina?»; se comprueban el paso -17, el resultado -19 y la transferencia -40. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Un ascensor parte del nivel −24, sube 7 niveles y baja 2. ¿En qué nivel termina?» aporta los datos completos; «El valor correcto del paso «Determina el nivel después de subir» es -31.» identifica el paso, «El resultado solicitado es -15.» se refiere al resultado y «En otro cálculo, la expresión −42+4−2 vale -40.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual enteros-desplazamiento-signos, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso -17: Se restó la subida. El paso correcto da -17. Resultado -19: Se sumó el descenso en lugar de restarlo. El resultado correcto es -19. Transferencia -40: El signo de cada desplazamiento determina si se suma o resta. −42+4−2 = -40. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso -17, resultado -19 y transferencia -40, sin revelar respuestas antes de terminar. Falsas: «El valor correcto del paso «Determina el nivel después de subir» es -31.» — Se restó la subida. El paso correcto da -17. | «El resultado solicitado es -15.» — Se sumó el descenso en lugar de restarlo. El resultado correcto es -19.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-4",
+      "content_hash": "d66a73a0c8fea9f61580ef6073ea63390bde2eecbb225fbdb440cc5554c155e3",
+      "operation": "enteros-desplazamiento-signos",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "prompt": "Un ascensor parte del nivel −27, sube 8 niveles y baja 3. ¿En qué nivel termina?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es -22.",
+          "target": "value",
+          "computed": "-22",
+          "declared": "-22",
+          "truth": true,
+          "feedback": "Subir suma y bajar resta, aun si la posición es negativa. −27+8=-19; -19−3=-22. El resultado es el nivel final, no la distancia recorrida."
+        },
+        {
+          "text": "El valor correcto del paso «Determina el nivel después de subir» es -19.",
+          "target": "step",
+          "computed": "-19",
+          "declared": "-19",
+          "truth": true,
+          "feedback": "El paso correcto da -19. Subir suma y bajar resta, aun si la posición es negativa. −27+8=-19; -19−3=-22. El resultado es el nivel final, no la distancia recorrida."
+        },
+        {
+          "text": "En otro cálculo, la expresión −45+4−3 vale -38.",
+          "target": "independent-expression",
+          "computed": "-44",
+          "declared": "-38",
+          "truth": false,
+          "feedback": "El signo de cada desplazamiento determina si se suma o resta. −45+4−3 = -44. Se interpretó la última resta como suma. La afirmación no coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: interpretar desplazamiento orientado y operar enteros. Estímulo «Un ascensor parte del nivel −27, sube 8 niveles y baja 3. ¿En qué nivel termina?»; se comprueban el paso -19, el resultado -22 y la transferencia -44. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Un ascensor parte del nivel −27, sube 8 niveles y baja 3. ¿En qué nivel termina?» aporta los datos completos; «El valor correcto del paso «Determina el nivel después de subir» es -19.» identifica el paso, «El resultado solicitado es -22.» se refiere al resultado y «En otro cálculo, la expresión −45+4−3 vale -38.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual enteros-desplazamiento-signos, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso -19: El paso correcto da -19. Subir suma y bajar resta, aun si la posición es negativa. −27+8=-19; -19−3=-22. El resultado es el nivel final, no la distancia recorrida. Resultado -22: Subir suma y bajar resta, aun si la posición es negativa. −27+8=-19; -19−3=-22. El resultado es el nivel final, no la distancia recorrida. Transferencia -44: El signo de cada desplazamiento determina si se suma o resta. −45+4−3 = -44. Se interpretó la última resta como suma. La afirmación no coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso -19, resultado -22 y transferencia -44, sin revelar respuestas antes de terminar. Falsas: «En otro cálculo, la expresión −45+4−3 vale -38.» — El signo de cada desplazamiento determina si se suma o resta. −45+4−3 = -44. Se interpretó la última resta como suma. La afirmación no coincide.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-5",
+      "content_hash": "c5eb75714172f354a032bb80b174d8c12dac280be38263d7411ee5bac05d5b4e",
+      "operation": "enteros-desplazamiento-signos",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "prompt": "Un ascensor parte del nivel −30, sube 9 niveles y baja 4. ¿En qué nivel termina?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es -17.",
+          "target": "value",
+          "computed": "-25",
+          "declared": "-17",
+          "truth": false,
+          "feedback": "Se sumó el descenso en lugar de restarlo. El resultado correcto es -25."
+        },
+        {
+          "text": "En otro cálculo, la expresión −48+4−4 vale -48.",
+          "target": "independent-expression",
+          "computed": "-48",
+          "declared": "-48",
+          "truth": true,
+          "feedback": "El signo de cada desplazamiento determina si se suma o resta. −48+4−4 = -48. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Determina el nivel después de subir» es -39.",
+          "target": "step",
+          "computed": "-21",
+          "declared": "-39",
+          "truth": false,
+          "feedback": "Se restó la subida. El paso correcto da -21."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m3-aritmetica-operaciones-quiz-avanzado-11"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: interpretar desplazamiento orientado y operar enteros. Estímulo «Un ascensor parte del nivel −30, sube 9 niveles y baja 4. ¿En qué nivel termina?»; se comprueban el paso -21, el resultado -25 y la transferencia -48. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Un ascensor parte del nivel −30, sube 9 niveles y baja 4. ¿En qué nivel termina?» aporta los datos completos; «El valor correcto del paso «Determina el nivel después de subir» es -39.» identifica el paso, «El resultado solicitado es -17.» se refiere al resultado y «En otro cálculo, la expresión −48+4−4 vale -48.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual enteros-desplazamiento-signos, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso -21: Se restó la subida. El paso correcto da -21. Resultado -25: Se sumó el descenso en lugar de restarlo. El resultado correcto es -25. Transferencia -48: El signo de cada desplazamiento determina si se suma o resta. −48+4−4 = -48. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso -21, resultado -25 y transferencia -48, sin revelar respuestas antes de terminar. Falsas: «El resultado solicitado es -17.» — Se sumó el descenso en lugar de restarlo. El resultado correcto es -25. | «El valor correcto del paso «Determina el nivel después de subir» es -39.» — Se restó la subida. El paso correcto da -21.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-6",
+      "content_hash": "283e1385f39e7628acad7f4d86cb9a9a87e6483e8a6ac56aeb33c0f19c9f3f48",
+      "operation": "precedencia-sin-parentesis",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "prompt": "Calcula 24+7×2. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Calcula el producto antes de sumar» es 14.",
+          "target": "step",
+          "computed": "14",
+          "declared": "14",
+          "truth": true,
+          "feedback": "El paso correcto da 14. Sin paréntesis, la multiplicación tiene prioridad sobre la suma. 7×2=14; luego 24+14=38."
+        },
+        {
+          "text": "El resultado solicitado es 62.",
+          "target": "value",
+          "computed": "38",
+          "declared": "62",
+          "truth": false,
+          "feedback": "Se sumó antes de multiplicar. El resultado correcto es 38."
+        },
+        {
+          "text": "En otro cálculo, la expresión 42+4×2 vale 50.",
+          "target": "independent-expression",
+          "computed": "50",
+          "declared": "50",
+          "truth": true,
+          "feedback": "Se resuelve la multiplicación antes de la suma. 42+4×2 = 50. La afirmación coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: priorizar el producto sobre la suma. Estímulo «Calcula 24+7×2. ¿Cuál es el resultado?»; se comprueban el paso 14, el resultado 38 y la transferencia 50. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 24+7×2. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Calcula el producto antes de sumar» es 14.» identifica el paso, «El resultado solicitado es 62.» se refiere al resultado y «En otro cálculo, la expresión 42+4×2 vale 50.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual precedencia-sin-parentesis, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 14: El paso correcto da 14. Sin paréntesis, la multiplicación tiene prioridad sobre la suma. 7×2=14; luego 24+14=38. Resultado 38: Se sumó antes de multiplicar. El resultado correcto es 38. Transferencia 50: Se resuelve la multiplicación antes de la suma. 42+4×2 = 50. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 14, resultado 38 y transferencia 50, sin revelar respuestas antes de terminar. Falsas: «El resultado solicitado es 62.» — Se sumó antes de multiplicar. El resultado correcto es 38.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-7",
+      "content_hash": "273ac85accb0f4a54249e0bf007e54ff90cf23d46d6e297262b2a2815a70f0c1",
+      "operation": "precedencia-sin-parentesis",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "prompt": "Calcula 27+8×3. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 51.",
+          "target": "value",
+          "computed": "51",
+          "declared": "51",
+          "truth": true,
+          "feedback": "Sin paréntesis, la multiplicación tiene prioridad sobre la suma. 8×3=24; luego 27+24=51."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el producto antes de sumar» es 11.",
+          "target": "step",
+          "computed": "24",
+          "declared": "11",
+          "truth": false,
+          "feedback": "Se sumaron los factores. El paso correcto da 24."
+        },
+        {
+          "text": "En otro cálculo, la expresión 45+4×3 vale 147.",
+          "target": "independent-expression",
+          "computed": "57",
+          "declared": "147",
+          "truth": false,
+          "feedback": "Se resuelve la multiplicación antes de la suma. 45+4×3 = 57. Se agrupó la suma sin paréntesis. La afirmación no coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m3-aritmetica-operaciones-quiz-principiante-8",
+        "math-m3-aritmetica-operaciones-construir-principiante-6",
+        "math-m2-aritmetica-operaciones-construir-intermedio-6"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: priorizar el producto sobre la suma. Estímulo «Calcula 27+8×3. ¿Cuál es el resultado?»; se comprueban el paso 24, el resultado 51 y la transferencia 57. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 27+8×3. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Calcula el producto antes de sumar» es 11.» identifica el paso, «El resultado solicitado es 51.» se refiere al resultado y «En otro cálculo, la expresión 45+4×3 vale 147.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual precedencia-sin-parentesis, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 24: Se sumaron los factores. El paso correcto da 24. Resultado 51: Sin paréntesis, la multiplicación tiene prioridad sobre la suma. 8×3=24; luego 27+24=51. Transferencia 57: Se resuelve la multiplicación antes de la suma. 45+4×3 = 57. Se agrupó la suma sin paréntesis. La afirmación no coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 24, resultado 51 y transferencia 57, sin revelar respuestas antes de terminar. Falsas: «El valor correcto del paso «Calcula el producto antes de sumar» es 11.» — Se sumaron los factores. El paso correcto da 24. | «En otro cálculo, la expresión 45+4×3 vale 147.» — Se resuelve la multiplicación antes de la suma. 45+4×3 = 57. Se agrupó la suma sin paréntesis. La afirmación no coincide.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-8",
+      "content_hash": "fd71bb9cbf54f161fdaf88c56dd7d5603133d4c7e8a3465f9ccd457044803d44",
+      "operation": "precedencia-sin-parentesis",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "prompt": "Calcula 30+9×4. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 156.",
+          "target": "value",
+          "computed": "66",
+          "declared": "156",
+          "truth": false,
+          "feedback": "Se sumó antes de multiplicar. El resultado correcto es 66."
+        },
+        {
+          "text": "En otro cálculo, la expresión 48+4×4 vale 64.",
+          "target": "independent-expression",
+          "computed": "64",
+          "declared": "64",
+          "truth": true,
+          "feedback": "Se resuelve la multiplicación antes de la suma. 48+4×4 = 64. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el producto antes de sumar» es 36.",
+          "target": "step",
+          "computed": "36",
+          "declared": "36",
+          "truth": true,
+          "feedback": "El paso correcto da 36. Sin paréntesis, la multiplicación tiene prioridad sobre la suma. 9×4=36; luego 30+36=66."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: priorizar el producto sobre la suma. Estímulo «Calcula 30+9×4. ¿Cuál es el resultado?»; se comprueban el paso 36, el resultado 66 y la transferencia 64. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 30+9×4. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Calcula el producto antes de sumar» es 36.» identifica el paso, «El resultado solicitado es 156.» se refiere al resultado y «En otro cálculo, la expresión 48+4×4 vale 64.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual precedencia-sin-parentesis, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 36: El paso correcto da 36. Sin paréntesis, la multiplicación tiene prioridad sobre la suma. 9×4=36; luego 30+36=66. Resultado 66: Se sumó antes de multiplicar. El resultado correcto es 66. Transferencia 64: Se resuelve la multiplicación antes de la suma. 48+4×4 = 64. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 36, resultado 66 y transferencia 64, sin revelar respuestas antes de terminar. Falsas: «El resultado solicitado es 156.» — Se sumó antes de multiplicar. El resultado correcto es 66.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-0",
+      "content_hash": "2bd28e15a6dca2b25eff4a56b0915297eeec7d14e0edb7ed165e35d44277d35e",
+      "operation": "presupuesto-dos-compras",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "prompt": "Una persona tiene L 230. Compra 8 artículos a L 6 cada uno y otro artículo por L 13. ¿Cuánto dinero le queda, en lempiras?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 195.",
+          "target": "value",
+          "computed": "169",
+          "declared": "195",
+          "truth": false,
+          "feedback": "Se sumó el segundo gasto. El resultado correcto es 169."
+        },
+        {
+          "text": "En otro cálculo, la expresión 248−4×3−3 vale 233.",
+          "target": "independent-expression",
+          "computed": "233",
+          "declared": "233",
+          "truth": true,
+          "feedback": "Los dos gastos se restan del saldo inicial. 248−4×3−3 = 233. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el costo de los artículos de igual precio» es 48.",
+          "target": "step",
+          "computed": "48",
+          "declared": "48",
+          "truth": true,
+          "feedback": "El paso correcto da 48. El primer costo es 8×6=48. El otro costo es 13; ambos se restan del presupuesto: 230−48−13=169 lempiras."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m3-aritmetica-operaciones-quiz-avanzado-7"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: traducir precio unitario y dos gastos a saldo restante. Estímulo «Una persona tiene L 230. Compra 8 artículos a L 6 cada uno y otro artículo por L 13. ¿Cuánto dinero le queda, en lempiras?»; se comprueban el paso 48, el resultado 169 y la transferencia 233. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Una persona tiene L 230. Compra 8 artículos a L 6 cada uno y otro artículo por L 13. ¿Cuánto dinero le queda, en lempiras?» aporta los datos completos; «El valor correcto del paso «Calcula el costo de los artículos de igual precio» es 48.» identifica el paso, «El resultado solicitado es 195.» se refiere al resultado y «En otro cálculo, la expresión 248−4×3−3 vale 233.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual presupuesto-dos-compras, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 48: El paso correcto da 48. El primer costo es 8×6=48. El otro costo es 13; ambos se restan del presupuesto: 230−48−13=169 lempiras. Resultado 169: Se sumó el segundo gasto. El resultado correcto es 169. Transferencia 233: Los dos gastos se restan del saldo inicial. 248−4×3−3 = 233. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 48, resultado 169 y transferencia 233, sin revelar respuestas antes de terminar. Falsas: «El resultado solicitado es 195.» — Se sumó el segundo gasto. El resultado correcto es 169.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-1",
+      "content_hash": "4bc9440216cc6a5c7d8758137b14ee9ab2ee71308931e5552f0e8a41ad91e7d1",
+      "operation": "presupuesto-dos-compras",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "prompt": "Una persona tiene L 241. Compra 9 artículos a L 6 cada uno y otro artículo por L 16. ¿Cuánto dinero le queda, en lempiras?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 171.",
+          "target": "value",
+          "computed": "171",
+          "declared": "171",
+          "truth": true,
+          "feedback": "El primer costo es 9×6=54. El otro costo es 16; ambos se restan del presupuesto: 241−54−16=171 lempiras."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el costo de los artículos de igual precio» es 15.",
+          "target": "step",
+          "computed": "54",
+          "declared": "15",
+          "truth": false,
+          "feedback": "Se sumaron cantidad y precio unitario. El paso correcto da 54."
+        },
+        {
+          "text": "En otro cálculo, la expresión 259−4×4−3 vale 246.",
+          "target": "independent-expression",
+          "computed": "240",
+          "declared": "246",
+          "truth": false,
+          "feedback": "Los dos gastos se restan del saldo inicial. 259−4×4−3 = 240. Se sumó el último gasto. La afirmación no coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m2-aritmetica-operaciones-quiz-intermedio-2",
+        "math-m2-aritmetica-operaciones-construir-intermedio-0"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: traducir precio unitario y dos gastos a saldo restante. Estímulo «Una persona tiene L 241. Compra 9 artículos a L 6 cada uno y otro artículo por L 16. ¿Cuánto dinero le queda, en lempiras?»; se comprueban el paso 54, el resultado 171 y la transferencia 240. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Una persona tiene L 241. Compra 9 artículos a L 6 cada uno y otro artículo por L 16. ¿Cuánto dinero le queda, en lempiras?» aporta los datos completos; «El valor correcto del paso «Calcula el costo de los artículos de igual precio» es 15.» identifica el paso, «El resultado solicitado es 171.» se refiere al resultado y «En otro cálculo, la expresión 259−4×4−3 vale 246.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual presupuesto-dos-compras, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 54: Se sumaron cantidad y precio unitario. El paso correcto da 54. Resultado 171: El primer costo es 9×6=54. El otro costo es 16; ambos se restan del presupuesto: 241−54−16=171 lempiras. Transferencia 240: Los dos gastos se restan del saldo inicial. 259−4×4−3 = 240. Se sumó el último gasto. La afirmación no coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 54, resultado 171 y transferencia 240, sin revelar respuestas antes de terminar. Falsas: «El valor correcto del paso «Calcula el costo de los artículos de igual precio» es 15.» — Se sumaron cantidad y precio unitario. El paso correcto da 54. | «En otro cálculo, la expresión 259−4×4−3 vale 246.» — Los dos gastos se restan del saldo inicial. 259−4×4−3 = 240. Se sumó el último gasto. La afirmación no coincide.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-2",
+      "content_hash": "5995dc1aa19948a7cc92d04ab9b0b47dec0a92a155fb90abe2c5dc5d1cd1c9bb",
+      "operation": "presupuesto-dos-compras",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "prompt": "Una persona tiene L 252. Compra 10 artículos a L 6 cada uno y otro artículo por L 19. ¿Cuánto dinero le queda, en lempiras?",
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Calcula el costo de los artículos de igual precio» es 60.",
+          "target": "step",
+          "computed": "60",
+          "declared": "60",
+          "truth": true,
+          "feedback": "El paso correcto da 60. El primer costo es 10×6=60. El otro costo es 19; ambos se restan del presupuesto: 252−60−19=173 lempiras."
+        },
+        {
+          "text": "El resultado solicitado es 211.",
+          "target": "value",
+          "computed": "173",
+          "declared": "211",
+          "truth": false,
+          "feedback": "Se sumó el segundo gasto. El resultado correcto es 173."
+        },
+        {
+          "text": "En otro cálculo, la expresión 270−4×5−3 vale 247.",
+          "target": "independent-expression",
+          "computed": "247",
+          "declared": "247",
+          "truth": true,
+          "feedback": "Los dos gastos se restan del saldo inicial. 270−4×5−3 = 247. La afirmación coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: traducir precio unitario y dos gastos a saldo restante. Estímulo «Una persona tiene L 252. Compra 10 artículos a L 6 cada uno y otro artículo por L 19. ¿Cuánto dinero le queda, en lempiras?»; se comprueban el paso 60, el resultado 173 y la transferencia 247. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Una persona tiene L 252. Compra 10 artículos a L 6 cada uno y otro artículo por L 19. ¿Cuánto dinero le queda, en lempiras?» aporta los datos completos; «El valor correcto del paso «Calcula el costo de los artículos de igual precio» es 60.» identifica el paso, «El resultado solicitado es 211.» se refiere al resultado y «En otro cálculo, la expresión 270−4×5−3 vale 247.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual presupuesto-dos-compras, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 60: El paso correcto da 60. El primer costo es 10×6=60. El otro costo es 19; ambos se restan del presupuesto: 252−60−19=173 lempiras. Resultado 173: Se sumó el segundo gasto. El resultado correcto es 173. Transferencia 247: Los dos gastos se restan del saldo inicial. 270−4×5−3 = 247. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 60, resultado 173 y transferencia 247, sin revelar respuestas antes de terminar. Falsas: «El resultado solicitado es 211.» — Se sumó el segundo gasto. El resultado correcto es 173.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-3",
+      "content_hash": "8ded3aa11ae3eedadb8e60983a73a32461c1b9f88ecbbdff59b4c048fe6d41b2",
+      "operation": "reconstruir-inventario-inicial",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "prompt": "Un depósito termina con 135 unidades tras recibir 6 cajas de 4 unidades y retirar 11 unidades. ¿Cuántas unidades tenía antes de esos movimientos?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 148.",
+          "target": "value",
+          "computed": "122",
+          "declared": "148",
+          "truth": false,
+          "feedback": "Se aplicaron los movimientos en el sentido original. El resultado correcto es 122."
+        },
+        {
+          "text": "En otro cálculo, la expresión 153−(4×8−6) vale 127.",
+          "target": "independent-expression",
+          "computed": "127",
+          "declared": "127",
+          "truth": true,
+          "feedback": "Al restar el grupo se invierte el signo de sus términos. 153−(4×8−6) = 127. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula las unidades recibidas» es 10.",
+          "target": "step",
+          "computed": "24",
+          "declared": "10",
+          "truth": false,
+          "feedback": "Se sumaron cantidad y contenido. El paso correcto da 24."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m2-aritmetica-operaciones-quiz-intermedio-4"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: invertir entradas y salidas a partir de inventario final. Estímulo «Un depósito termina con 135 unidades tras recibir 6 cajas de 4 unidades y retirar 11 unidades. ¿Cuántas unidades tenía antes de esos movimientos?»; se comprueban el paso 24, el resultado 122 y la transferencia 127. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Un depósito termina con 135 unidades tras recibir 6 cajas de 4 unidades y retirar 11 unidades. ¿Cuántas unidades tenía antes de esos movimientos?» aporta los datos completos; «El valor correcto del paso «Calcula las unidades recibidas» es 10.» identifica el paso, «El resultado solicitado es 148.» se refiere al resultado y «En otro cálculo, la expresión 153−(4×8−6) vale 127.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual reconstruir-inventario-inicial, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 24: Se sumaron cantidad y contenido. El paso correcto da 24. Resultado 122: Se aplicaron los movimientos en el sentido original. El resultado correcto es 122. Transferencia 127: Al restar el grupo se invierte el signo de sus términos. 153−(4×8−6) = 127. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 24, resultado 122 y transferencia 127, sin revelar respuestas antes de terminar. Falsas: «El resultado solicitado es 148.» — Se aplicaron los movimientos en el sentido original. El resultado correcto es 122. | «El valor correcto del paso «Calcula las unidades recibidas» es 10.» — Se sumaron cantidad y contenido. El paso correcto da 24.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-4",
+      "content_hash": "8c2dca4095591cde1c91133b302132dadaad6a94d15491af420e247395451233",
+      "operation": "reconstruir-inventario-inicial",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "prompt": "Un depósito termina con 142 unidades tras recibir 7 cajas de 4 unidades y retirar 13 unidades. ¿Cuántas unidades tenía antes de esos movimientos?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 127.",
+          "target": "value",
+          "computed": "127",
+          "declared": "127",
+          "truth": true,
+          "feedback": "Se recibieron 28 unidades. Para reconstruir el inicio desde el final, deshaz los movimientos: resta la entrada y suma la salida. 142−28+13=127. Comprobación: 127+28−13=142."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula las unidades recibidas» es 28.",
+          "target": "step",
+          "computed": "28",
+          "declared": "28",
+          "truth": true,
+          "feedback": "El paso correcto da 28. Se recibieron 28 unidades. Para reconstruir el inicio desde el final, deshaz los movimientos: resta la entrada y suma la salida. 142−28+13=127. Comprobación: 127+28−13=142."
+        },
+        {
+          "text": "En otro cálculo, la expresión 160−(4×2−6) vale 146.",
+          "target": "independent-expression",
+          "computed": "158",
+          "declared": "146",
+          "truth": false,
+          "feedback": "Al restar el grupo se invierte el signo de sus términos. 160−(4×2−6) = 158. Se conservó el signo negativo del sustraendo interior. La afirmación no coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: invertir entradas y salidas a partir de inventario final. Estímulo «Un depósito termina con 142 unidades tras recibir 7 cajas de 4 unidades y retirar 13 unidades. ¿Cuántas unidades tenía antes de esos movimientos?»; se comprueban el paso 28, el resultado 127 y la transferencia 158. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Un depósito termina con 142 unidades tras recibir 7 cajas de 4 unidades y retirar 13 unidades. ¿Cuántas unidades tenía antes de esos movimientos?» aporta los datos completos; «El valor correcto del paso «Calcula las unidades recibidas» es 28.» identifica el paso, «El resultado solicitado es 127.» se refiere al resultado y «En otro cálculo, la expresión 160−(4×2−6) vale 146.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual reconstruir-inventario-inicial, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 28: El paso correcto da 28. Se recibieron 28 unidades. Para reconstruir el inicio desde el final, deshaz los movimientos: resta la entrada y suma la salida. 142−28+13=127. Comprobación: 127+28−13=142. Resultado 127: Se recibieron 28 unidades. Para reconstruir el inicio desde el final, deshaz los movimientos: resta la entrada y suma la salida. 142−28+13=127. Comprobación: 127+28−13=142. Transferencia 158: Al restar el grupo se invierte el signo de sus términos. 160−(4×2−6) = 158. Se conservó el signo negativo del sustraendo interior. La afirmación no coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 28, resultado 127 y transferencia 158, sin revelar respuestas antes de terminar. Falsas: «En otro cálculo, la expresión 160−(4×2−6) vale 146.» — Al restar el grupo se invierte el signo de sus términos. 160−(4×2−6) = 158. Se conservó el signo negativo del sustraendo interior. La afirmación no coincide.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-5",
+      "content_hash": "25977688403b9a7b4a614c1937b59b94b29112b414e99cc8dcc4e7f5b3849548",
+      "operation": "reconstruir-inventario-inicial",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "prompt": "Un depósito termina con 149 unidades tras recibir 8 cajas de 4 unidades y retirar 15 unidades. ¿Cuántas unidades tenía antes de esos movimientos?",
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Calcula las unidades recibidas» es 12.",
+          "target": "step",
+          "computed": "32",
+          "declared": "12",
+          "truth": false,
+          "feedback": "Se sumaron cantidad y contenido. El paso correcto da 32."
+        },
+        {
+          "text": "El resultado solicitado es 166.",
+          "target": "value",
+          "computed": "132",
+          "declared": "166",
+          "truth": false,
+          "feedback": "Se aplicaron los movimientos en el sentido original. El resultado correcto es 132."
+        },
+        {
+          "text": "En otro cálculo, la expresión 167−(4×3−6) vale 161.",
+          "target": "independent-expression",
+          "computed": "161",
+          "declared": "161",
+          "truth": true,
+          "feedback": "Al restar el grupo se invierte el signo de sus términos. 167−(4×3−6) = 161. La afirmación coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m2-aritmetica-operaciones-construir-intermedio-4"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: invertir entradas y salidas a partir de inventario final. Estímulo «Un depósito termina con 149 unidades tras recibir 8 cajas de 4 unidades y retirar 15 unidades. ¿Cuántas unidades tenía antes de esos movimientos?»; se comprueban el paso 32, el resultado 132 y la transferencia 161. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Un depósito termina con 149 unidades tras recibir 8 cajas de 4 unidades y retirar 15 unidades. ¿Cuántas unidades tenía antes de esos movimientos?» aporta los datos completos; «El valor correcto del paso «Calcula las unidades recibidas» es 12.» identifica el paso, «El resultado solicitado es 166.» se refiere al resultado y «En otro cálculo, la expresión 167−(4×3−6) vale 161.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual reconstruir-inventario-inicial, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 32: Se sumaron cantidad y contenido. El paso correcto da 32. Resultado 132: Se aplicaron los movimientos en el sentido original. El resultado correcto es 132. Transferencia 161: Al restar el grupo se invierte el signo de sus términos. 167−(4×3−6) = 161. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 32, resultado 132 y transferencia 161, sin revelar respuestas antes de terminar. Falsas: «El valor correcto del paso «Calcula las unidades recibidas» es 12.» — Se sumaron cantidad y contenido. El paso correcto da 32. | «El resultado solicitado es 166.» — Se aplicaron los movimientos en el sentido original. El resultado correcto es 132.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-0",
+      "content_hash": "085c51a2c3daaca3fca042fbee834d6201a540459efa75edb9f0e8b3e0843fec",
+      "operation": "cambio-contextual-inventario",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "prompt": "Una bodega tiene 18 cajas con 9 piezas cada una. Retira 3 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?",
+      "claims": [
+        {
+          "text": "El resultado de la situación o expresión es 165.",
+          "target": "value",
+          "computed": "165",
+          "declared": "165",
+          "truth": true,
+          "feedback": "Primero cambia la cantidad de cajas: 18−3=15. Cada caja restante contiene 9+2=11 piezas. Multiplica las cantidades nuevas: 165."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula cuántas cajas quedan» es 15.",
+          "target": "step",
+          "computed": "15",
+          "declared": "15",
+          "truth": true,
+          "feedback": "El paso correcto da 15. Primero cambia la cantidad de cajas: 18−3=15. Cada caja restante contiene 9+2=11 piezas. Multiplica las cantidades nuevas: 165."
+        },
+        {
+          "text": "En otro cálculo, la expresión (36−4)×(4+5) vale 324.",
+          "target": "independent-expression",
+          "computed": "288",
+          "declared": "324",
+          "truth": false,
+          "feedback": "Primero se calculan los grupos de cantidad y contenido. (36−4)×(4+5) = 288. Se omitió retirar 4 del primer grupo. La afirmación no coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: distinguir cajas restantes y contenido modificado por caja. Estímulo «Una bodega tiene 18 cajas con 9 piezas cada una. Retira 3 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?»; se comprueban el paso 15, el resultado 165 y la transferencia 288. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Una bodega tiene 18 cajas con 9 piezas cada una. Retira 3 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?» aporta los datos completos; «El valor correcto del paso «Calcula cuántas cajas quedan» es 15.» identifica el paso, «El resultado de la situación o expresión es 165.» se refiere al resultado y «En otro cálculo, la expresión (36−4)×(4+5) vale 324.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual cambio-contextual-inventario, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 15: El paso correcto da 15. Primero cambia la cantidad de cajas: 18−3=15. Cada caja restante contiene 9+2=11 piezas. Multiplica las cantidades nuevas: 165. Resultado 165: Primero cambia la cantidad de cajas: 18−3=15. Cada caja restante contiene 9+2=11 piezas. Multiplica las cantidades nuevas: 165. Transferencia 288: Primero se calculan los grupos de cantidad y contenido. (36−4)×(4+5) = 288. Se omitió retirar 4 del primer grupo. La afirmación no coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 15, resultado 165 y transferencia 288, sin revelar respuestas antes de terminar. Falsas: «En otro cálculo, la expresión (36−4)×(4+5) vale 324.» — Primero se calculan los grupos de cantidad y contenido. (36−4)×(4+5) = 288. Se omitió retirar 4 del primer grupo. La afirmación no coincide.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-1",
+      "content_hash": "d11eae9d2b101727e570734d5543aee84764fe4f04ec3be60274b13dc287d16c",
+      "operation": "cambio-contextual-inventario",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "prompt": "Una bodega tiene 21 cajas con 10 piezas cada una. Retira 4 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?",
+      "claims": [
+        {
+          "text": "El resultado correcto es 252.",
+          "target": "value",
+          "computed": "204",
+          "declared": "252",
+          "truth": false,
+          "feedback": "Se agregaron piezas también a las cajas retiradas. El resultado correcto es 204."
+        },
+        {
+          "text": "En otro cálculo, la expresión (39−4)×(5+6) vale 385.",
+          "target": "independent-expression",
+          "computed": "385",
+          "declared": "385",
+          "truth": true,
+          "feedback": "Primero se calculan los grupos de cantidad y contenido. (39−4)×(5+6) = 385. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula cuántas cajas quedan» es 25.",
+          "target": "step",
+          "computed": "17",
+          "declared": "25",
+          "truth": false,
+          "feedback": "Se sumaron las cajas retiradas. El paso correcto da 17."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: distinguir cajas restantes y contenido modificado por caja. Estímulo «Una bodega tiene 21 cajas con 10 piezas cada una. Retira 4 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?»; se comprueban el paso 17, el resultado 204 y la transferencia 385. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Una bodega tiene 21 cajas con 10 piezas cada una. Retira 4 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?» aporta los datos completos; «El valor correcto del paso «Calcula cuántas cajas quedan» es 25.» identifica el paso, «El resultado correcto es 252.» se refiere al resultado y «En otro cálculo, la expresión (39−4)×(5+6) vale 385.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual cambio-contextual-inventario, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 17: Se sumaron las cajas retiradas. El paso correcto da 17. Resultado 204: Se agregaron piezas también a las cajas retiradas. El resultado correcto es 204. Transferencia 385: Primero se calculan los grupos de cantidad y contenido. (39−4)×(5+6) = 385. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 17, resultado 204 y transferencia 385, sin revelar respuestas antes de terminar. Falsas: «El resultado correcto es 252.» — Se agregaron piezas también a las cajas retiradas. El resultado correcto es 204. | «El valor correcto del paso «Calcula cuántas cajas quedan» es 25.» — Se sumaron las cajas retiradas. El paso correcto da 17.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-2",
+      "content_hash": "ccc09d49dfd62b3f795b155689d808a78cfbcf76495eda71b454bdb35559e825",
+      "operation": "cambio-contextual-inventario",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "prompt": "Una bodega tiene 24 cajas con 11 piezas cada una. Retira 5 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?",
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Calcula cuántas cajas quedan» es 19.",
+          "target": "step",
+          "computed": "19",
+          "declared": "19",
+          "truth": true,
+          "feedback": "El paso correcto da 19. Primero cambia la cantidad de cajas: 24−5=19. Cada caja restante contiene 11+2=13 piezas. Multiplica las cantidades nuevas: 247."
+        },
+        {
+          "text": "El resultado correcto es 312.",
+          "target": "value",
+          "computed": "247",
+          "declared": "312",
+          "truth": false,
+          "feedback": "Se agregaron piezas también a las cajas retiradas. El resultado correcto es 247."
+        },
+        {
+          "text": "En otro cálculo, la expresión (42−4)×(6+2) vale 304.",
+          "target": "independent-expression",
+          "computed": "304",
+          "declared": "304",
+          "truth": true,
+          "feedback": "Primero se calculan los grupos de cantidad y contenido. (42−4)×(6+2) = 304. La afirmación coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: distinguir cajas restantes y contenido modificado por caja. Estímulo «Una bodega tiene 24 cajas con 11 piezas cada una. Retira 5 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?»; se comprueban el paso 19, el resultado 247 y la transferencia 304. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Una bodega tiene 24 cajas con 11 piezas cada una. Retira 5 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?» aporta los datos completos; «El valor correcto del paso «Calcula cuántas cajas quedan» es 19.» identifica el paso, «El resultado correcto es 312.» se refiere al resultado y «En otro cálculo, la expresión (42−4)×(6+2) vale 304.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual cambio-contextual-inventario, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-3",
+      "content_hash": "99d6eebfa654fff6b4e5f79c1a9fef6f14b5c29996f61314f5dff4fbcdd9da87",
+      "operation": "inventario-flujos-independientes",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "prompt": "Entran 24 paquetes de 7 unidades y salen 2 paquetes de 4 unidades. ¿Cuál es el aumento neto de unidades?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 160.",
+          "target": "value",
+          "computed": "160",
+          "declared": "160",
+          "truth": true,
+          "feedback": "Las entradas son 24×7=168; las salidas son 2×4=8. Resta unidades, no paquetes: 168−8=160."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula las unidades que entran» es 31.",
+          "target": "step",
+          "computed": "168",
+          "declared": "31",
+          "truth": false,
+          "feedback": "Se sumaron paquetes y unidades por paquete. El paso correcto da 168."
+        },
+        {
+          "text": "En otro cálculo, la expresión 43×5−2×4 vale 223.",
+          "target": "independent-expression",
+          "computed": "207",
+          "declared": "223",
+          "truth": false,
+          "feedback": "Se calculan los productos y se resta el segundo. 43×5−2×4 = 207. Se sumaron los dos productos. La afirmación no coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m2-aritmetica-operaciones-construir-avanzado-14"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: comparar entradas y salidas como productos completos. Estímulo «Entran 24 paquetes de 7 unidades y salen 2 paquetes de 4 unidades. ¿Cuál es el aumento neto de unidades?»; se comprueban el paso 168, el resultado 160 y la transferencia 207. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Entran 24 paquetes de 7 unidades y salen 2 paquetes de 4 unidades. ¿Cuál es el aumento neto de unidades?» aporta los datos completos; «El valor correcto del paso «Calcula las unidades que entran» es 31.» identifica el paso, «El resultado solicitado es 160.» se refiere al resultado y «En otro cálculo, la expresión 43×5−2×4 vale 223.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual inventario-flujos-independientes, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 168: Se sumaron paquetes y unidades por paquete. El paso correcto da 168. Resultado 160: Las entradas son 24×7=168; las salidas son 2×4=8. Resta unidades, no paquetes: 168−8=160. Transferencia 207: Se calculan los productos y se resta el segundo. 43×5−2×4 = 207. Se sumaron los dos productos. La afirmación no coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 168, resultado 160 y transferencia 207, sin revelar respuestas antes de terminar. Falsas: «El valor correcto del paso «Calcula las unidades que entran» es 31.» — Se sumaron paquetes y unidades por paquete. El paso correcto da 168. | «En otro cálculo, la expresión 43×5−2×4 vale 223.» — Se calculan los productos y se resta el segundo. 43×5−2×4 = 207. Se sumaron los dos productos. La afirmación no coincide.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-4",
+      "content_hash": "cac6fdd94c2d4a3cfb600ba9001e9eb180055d11bd11f589bdacd6ae47030ea7",
+      "operation": "inventario-flujos-independientes",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "prompt": "Entran 27 paquetes de 8 unidades y salen 3 paquetes de 5 unidades. ¿Cuál es el aumento neto de unidades?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 231.",
+          "target": "value",
+          "computed": "201",
+          "declared": "231",
+          "truth": false,
+          "feedback": "Se sumaron las salidas. El resultado correcto es 201."
+        },
+        {
+          "text": "En otro cálculo, la expresión 45×4−3×5 vale 165.",
+          "target": "independent-expression",
+          "computed": "165",
+          "declared": "165",
+          "truth": true,
+          "feedback": "Se calculan los productos y se resta el segundo. 45×4−3×5 = 165. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula las unidades que entran» es 216.",
+          "target": "step",
+          "computed": "216",
+          "declared": "216",
+          "truth": true,
+          "feedback": "El paso correcto da 216. Las entradas son 27×8=216; las salidas son 3×5=15. Resta unidades, no paquetes: 216−15=201."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: comparar entradas y salidas como productos completos. Estímulo «Entran 27 paquetes de 8 unidades y salen 3 paquetes de 5 unidades. ¿Cuál es el aumento neto de unidades?»; se comprueban el paso 216, el resultado 201 y la transferencia 165. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Entran 27 paquetes de 8 unidades y salen 3 paquetes de 5 unidades. ¿Cuál es el aumento neto de unidades?» aporta los datos completos; «El valor correcto del paso «Calcula las unidades que entran» es 216.» identifica el paso, «El resultado solicitado es 231.» se refiere al resultado y «En otro cálculo, la expresión 45×4−3×5 vale 165.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual inventario-flujos-independientes, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 216: El paso correcto da 216. Las entradas son 27×8=216; las salidas son 3×5=15. Resta unidades, no paquetes: 216−15=201. Resultado 201: Se sumaron las salidas. El resultado correcto es 201. Transferencia 165: Se calculan los productos y se resta el segundo. 45×4−3×5 = 165. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 216, resultado 201 y transferencia 165, sin revelar respuestas antes de terminar. Falsas: «El resultado solicitado es 231.» — Se sumaron las salidas. El resultado correcto es 201.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-5",
+      "content_hash": "84f263810f845a0e3663f2b0b306a366085c862747591ca774e426770c77669b",
+      "operation": "inventario-flujos-independientes",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "prompt": "Entran 30 paquetes de 9 unidades y salen 4 paquetes de 6 unidades. ¿Cuál es el aumento neto de unidades?",
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Calcula las unidades que entran» es 39.",
+          "target": "step",
+          "computed": "270",
+          "declared": "39",
+          "truth": false,
+          "feedback": "Se sumaron paquetes y unidades por paquete. El paso correcto da 270."
+        },
+        {
+          "text": "El resultado solicitado es 294.",
+          "target": "value",
+          "computed": "246",
+          "declared": "294",
+          "truth": false,
+          "feedback": "Se sumaron las salidas. El resultado correcto es 246."
+        },
+        {
+          "text": "En otro cálculo, la expresión 48×4−4×6 vale 168.",
+          "target": "independent-expression",
+          "computed": "168",
+          "declared": "168",
+          "truth": true,
+          "feedback": "Se calculan los productos y se resta el segundo. 48×4−4×6 = 168. La afirmación coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: comparar entradas y salidas como productos completos. Estímulo «Entran 30 paquetes de 9 unidades y salen 4 paquetes de 6 unidades. ¿Cuál es el aumento neto de unidades?»; se comprueban el paso 270, el resultado 246 y la transferencia 168. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Entran 30 paquetes de 9 unidades y salen 4 paquetes de 6 unidades. ¿Cuál es el aumento neto de unidades?» aporta los datos completos; «El valor correcto del paso «Calcula las unidades que entran» es 39.» identifica el paso, «El resultado solicitado es 294.» se refiere al resultado y «En otro cálculo, la expresión 48×4−4×6 vale 168.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual inventario-flujos-independientes, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 270: Se sumaron paquetes y unidades por paquete. El paso correcto da 270. Resultado 246: Se sumaron las salidas. El resultado correcto es 246. Transferencia 168: Se calculan los productos y se resta el segundo. 48×4−4×6 = 168. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 270, resultado 246 y transferencia 168, sin revelar respuestas antes de terminar. Falsas: «El valor correcto del paso «Calcula las unidades que entran» es 39.» — Se sumaron paquetes y unidades por paquete. El paso correcto da 270. | «El resultado solicitado es 294.» — Se sumaron las salidas. El resultado correcto es 246.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-6",
+      "content_hash": "935ccc7d122f58106b9df15174ba00e5a5add9e49513f459b011555dff59bc1f",
+      "operation": "reparto-neto-exacto",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "prompt": "Hay 24 cajas con 12 piezas cada una. Se retiran 2 grupos de 6 piezas y se reparte el resto entre 6 personas por igual. ¿Cuántas piezas recibe cada persona?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 46.",
+          "target": "value",
+          "computed": "46",
+          "declared": "46",
+          "truth": true,
+          "feedback": "El total inicial es 288 y se retiran 12 piezas. Quedan 276; repartir por igual entre 6 da 46 piezas por persona."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el total de piezas después de retirar los grupos» es 276.",
+          "target": "step",
+          "computed": "276",
+          "declared": "276",
+          "truth": true,
+          "feedback": "El paso correcto da 276. El total inicial es 288 y se retiran 12 piezas. Quedan 276; repartir por igual entre 6 da 46 piezas por persona."
+        },
+        {
+          "text": "En otro cálculo, la expresión (42×4−7×4)÷4 vale 14.",
+          "target": "independent-expression",
+          "computed": "35",
+          "declared": "14",
+          "truth": false,
+          "feedback": "El divisor se aplica al numerador completo, después de la resta. (42×4−7×4)÷4 = 35. Se dividió solo el primer producto. La afirmación no coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m3-aritmetica-operaciones-quiz-principiante-8"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: obtener saldo y repartirlo por igual. Estímulo «Hay 24 cajas con 12 piezas cada una. Se retiran 2 grupos de 6 piezas y se reparte el resto entre 6 personas por igual. ¿Cuántas piezas recibe cada persona?»; se comprueban el paso 276, el resultado 46 y la transferencia 35. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Hay 24 cajas con 12 piezas cada una. Se retiran 2 grupos de 6 piezas y se reparte el resto entre 6 personas por igual. ¿Cuántas piezas recibe cada persona?» aporta los datos completos; «El valor correcto del paso «Calcula el total de piezas después de retirar los grupos» es 276.» identifica el paso, «El resultado solicitado es 46.» se refiere al resultado y «En otro cálculo, la expresión (42×4−7×4)÷4 vale 14.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual reparto-neto-exacto, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 276: El paso correcto da 276. El total inicial es 288 y se retiran 12 piezas. Quedan 276; repartir por igual entre 6 da 46 piezas por persona. Resultado 46: El total inicial es 288 y se retiran 12 piezas. Quedan 276; repartir por igual entre 6 da 46 piezas por persona. Transferencia 35: El divisor se aplica al numerador completo, después de la resta. (42×4−7×4)÷4 = 35. Se dividió solo el primer producto. La afirmación no coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 276, resultado 46 y transferencia 35, sin revelar respuestas antes de terminar. Falsas: «En otro cálculo, la expresión (42×4−7×4)÷4 vale 14.» — El divisor se aplica al numerador completo, después de la resta. (42×4−7×4)÷4 = 35. Se dividió solo el primer producto. La afirmación no coincide.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-7",
+      "content_hash": "b09cba0357f84b93b398ceaa636053f0b59114f8310ef992b9802ca89038c6ea",
+      "operation": "reparto-neto-exacto",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "prompt": "Hay 27 cajas con 14 piezas cada una. Se retiran 3 grupos de 7 piezas y se reparte el resto entre 7 personas por igual. ¿Cuántas piezas recibe cada persona?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 57.",
+          "target": "value",
+          "computed": "51",
+          "declared": "57",
+          "truth": false,
+          "feedback": "Se sumaron los grupos retirados. El resultado correcto es 51."
+        },
+        {
+          "text": "En otro cálculo, la expresión (45×4−2×4)÷4 vale 43.",
+          "target": "independent-expression",
+          "computed": "43",
+          "declared": "43",
+          "truth": true,
+          "feedback": "El divisor se aplica al numerador completo, después de la resta. (45×4−2×4)÷4 = 43. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el total de piezas después de retirar los grupos» es 378.",
+          "target": "step",
+          "computed": "357",
+          "declared": "378",
+          "truth": false,
+          "feedback": "Se omitió el retiro. El paso correcto da 357."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m2-aritmetica-operaciones-construir-principiante-1"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: obtener saldo y repartirlo por igual. Estímulo «Hay 27 cajas con 14 piezas cada una. Se retiran 3 grupos de 7 piezas y se reparte el resto entre 7 personas por igual. ¿Cuántas piezas recibe cada persona?»; se comprueban el paso 357, el resultado 51 y la transferencia 43. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Hay 27 cajas con 14 piezas cada una. Se retiran 3 grupos de 7 piezas y se reparte el resto entre 7 personas por igual. ¿Cuántas piezas recibe cada persona?» aporta los datos completos; «El valor correcto del paso «Calcula el total de piezas después de retirar los grupos» es 378.» identifica el paso, «El resultado solicitado es 57.» se refiere al resultado y «En otro cálculo, la expresión (45×4−2×4)÷4 vale 43.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual reparto-neto-exacto, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 357: Se omitió el retiro. El paso correcto da 357. Resultado 51: Se sumaron los grupos retirados. El resultado correcto es 51. Transferencia 43: El divisor se aplica al numerador completo, después de la resta. (45×4−2×4)÷4 = 43. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 357, resultado 51 y transferencia 43, sin revelar respuestas antes de terminar. Falsas: «El resultado solicitado es 57.» — Se sumaron los grupos retirados. El resultado correcto es 51. | «El valor correcto del paso «Calcula el total de piezas después de retirar los grupos» es 378.» — Se omitió el retiro. El paso correcto da 357.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-8",
+      "content_hash": "3258bb902d1efc9ea794a9ad1d0775efa6e4ae96fcb1582fbcb08a57af9e56d0",
+      "operation": "reparto-neto-exacto",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "prompt": "Hay 30 cajas con 16 piezas cada una. Se retiran 4 grupos de 8 piezas y se reparte el resto entre 8 personas por igual. ¿Cuántas piezas recibe cada persona?",
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Calcula el total de piezas después de retirar los grupos» es 448.",
+          "target": "step",
+          "computed": "448",
+          "declared": "448",
+          "truth": true,
+          "feedback": "El paso correcto da 448. El total inicial es 480 y se retiran 32 piezas. Quedan 448; repartir por igual entre 8 da 56 piezas por persona."
+        },
+        {
+          "text": "El resultado solicitado es 64.",
+          "target": "value",
+          "computed": "56",
+          "declared": "64",
+          "truth": false,
+          "feedback": "Se sumaron los grupos retirados. El resultado correcto es 56."
+        },
+        {
+          "text": "En otro cálculo, la expresión (48×4−4×4)÷4 vale 44.",
+          "target": "independent-expression",
+          "computed": "44",
+          "declared": "44",
+          "truth": true,
+          "feedback": "El divisor se aplica al numerador completo, después de la resta. (48×4−4×4)÷4 = 44. La afirmación coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02: obtener saldo y repartirlo por igual. Estímulo «Hay 30 cajas con 16 piezas cada una. Se retiran 4 grupos de 8 piezas y se reparte el resto entre 8 personas por igual. ¿Cuántas piezas recibe cada persona?»; se comprueban el paso 448, el resultado 56 y la transferencia 44. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Hay 30 cajas con 16 piezas cada una. Se retiran 4 grupos de 8 piezas y se reparte el resto entre 8 personas por igual. ¿Cuántas piezas recibe cada persona?» aporta los datos completos; «El valor correcto del paso «Calcula el total de piezas después de retirar los grupos» es 448.» identifica el paso, «El resultado solicitado es 64.» se refiere al resultado y «En otro cálculo, la expresión (48×4−4×4)÷4 vale 44.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual reparto-neto-exacto, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 448: El paso correcto da 448. El total inicial es 480 y se retiran 32 piezas. Quedan 448; repartir por igual entre 8 da 56 piezas por persona. Resultado 56: Se sumaron los grupos retirados. El resultado correcto es 56. Transferencia 44: El divisor se aplica al numerador completo, después de la resta. (48×4−4×4)÷4 = 44. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 448, resultado 56 y transferencia 44, sin revelar respuestas antes de terminar. Falsas: «El resultado solicitado es 64.» — Se sumaron los grupos retirados. El resultado correcto es 56.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-9",
+      "content_hash": "a752d59d2f6adb2011ba553851b80a4443a8dd00000742a9cd5c7193434087d0",
+      "operation": "raiz-producto-suma-resta",
+      "objective_ids": [
+        "OP-01",
+        "OP-04"
+      ],
+      "prompt": "Calcula √49 + 10 × 3 − 17. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 20.",
+          "target": "value",
+          "computed": "20",
+          "declared": "20",
+          "truth": true,
+          "feedback": "La raíz principal es 7 porque 7² = 49. El producto 10×3 = 30 se resuelve antes de sumar y restar. Finalmente 7 + 30 − 17 = 20."
+        },
+        {
+          "text": "El valor correcto del paso «Determina la raíz cuadrada principal» es -7.",
+          "target": "step",
+          "computed": "7",
+          "declared": "-7",
+          "truth": false,
+          "feedback": "La raíz principal no es negativa. El paso correcto da 7."
+        },
+        {
+          "text": "En otro cálculo, la expresión √16+67×5−5 vale 350.",
+          "target": "independent-expression",
+          "computed": "334",
+          "declared": "350",
+          "truth": false,
+          "feedback": "Raíz y producto preceden a las sumas y restas. √16+67×5−5 = 334. Se sumó la raíz al primer factor antes de multiplicar. La afirmación no coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m2-aritmetica-operaciones-construir-principiante-5",
+        "math-m2-aritmetica-operaciones-construir-principiante-9",
+        "math-m2-aritmetica-operaciones-construir-intermedio-10"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01, OP-04: distinguir raíz principal no negativa y prioridad del producto. Estímulo «Calcula √49 + 10 × 3 − 17. ¿Cuál es el resultado?»; se comprueban el paso 7, el resultado 20 y la transferencia 334. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula √49 + 10 × 3 − 17. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Determina la raíz cuadrada principal» es -7.» identifica el paso, «El resultado solicitado es 20.» se refiere al resultado y «En otro cálculo, la expresión √16+67×5−5 vale 350.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual raiz-producto-suma-resta, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 7: La raíz principal no es negativa. El paso correcto da 7. Resultado 20: La raíz principal es 7 porque 7² = 49. El producto 10×3 = 30 se resuelve antes de sumar y restar. Finalmente 7 + 30 − 17 = 20. Transferencia 334: Raíz y producto preceden a las sumas y restas. √16+67×5−5 = 334. Se sumó la raíz al primer factor antes de multiplicar. La afirmación no coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 7, resultado 20 y transferencia 334, sin revelar respuestas antes de terminar. Falsas: «El valor correcto del paso «Determina la raíz cuadrada principal» es -7.» — La raíz principal no es negativa. El paso correcto da 7. | «En otro cálculo, la expresión √16+67×5−5 vale 350.» — Raíz y producto preceden a las sumas y restas. √16+67×5−5 = 334. Se sumó la raíz al primer factor antes de multiplicar. La afirmación no coincide.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-10",
+      "content_hash": "37b83ea24e3addf78d08204dea2609820b3ea1907d3f6dc9e1886979d72a4c80",
+      "operation": "raiz-producto-suma-resta",
+      "objective_ids": [
+        "OP-01",
+        "OP-04"
+      ],
+      "prompt": "Calcula √64 + 11 × 4 − 20. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 16.",
+          "target": "value",
+          "computed": "32",
+          "declared": "16",
+          "truth": false,
+          "feedback": "Se eligió la raíz negativa, pero la raíz principal es no negativa. El resultado correcto es 32."
+        },
+        {
+          "text": "En otro cálculo, la expresión √16+82×6−6 vale 490.",
+          "target": "independent-expression",
+          "computed": "490",
+          "declared": "490",
+          "truth": true,
+          "feedback": "Raíz y producto preceden a las sumas y restas. √16+82×6−6 = 490. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Determina la raíz cuadrada principal» es 8.",
+          "target": "step",
+          "computed": "8",
+          "declared": "8",
+          "truth": true,
+          "feedback": "El paso correcto da 8. La raíz principal es 8 porque 8² = 64. El producto 11×4 = 44 se resuelve antes de sumar y restar. Finalmente 8 + 44 − 20 = 32."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m2-aritmetica-operaciones-construir-principiante-4",
+        "math-m2-aritmetica-operaciones-clasificar-intermedio-13"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01, OP-04: distinguir raíz principal no negativa y prioridad del producto. Estímulo «Calcula √64 + 11 × 4 − 20. ¿Cuál es el resultado?»; se comprueban el paso 8, el resultado 32 y la transferencia 490. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula √64 + 11 × 4 − 20. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Determina la raíz cuadrada principal» es 8.» identifica el paso, «El resultado solicitado es 16.» se refiere al resultado y «En otro cálculo, la expresión √16+82×6−6 vale 490.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual raiz-producto-suma-resta, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 8: El paso correcto da 8. La raíz principal es 8 porque 8² = 64. El producto 11×4 = 44 se resuelve antes de sumar y restar. Finalmente 8 + 44 − 20 = 32. Resultado 32: Se eligió la raíz negativa, pero la raíz principal es no negativa. El resultado correcto es 32. Transferencia 490: Raíz y producto preceden a las sumas y restas. √16+82×6−6 = 490. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 8, resultado 32 y transferencia 490, sin revelar respuestas antes de terminar. Falsas: «El resultado solicitado es 16.» — Se eligió la raíz negativa, pero la raíz principal es no negativa. El resultado correcto es 32.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-11",
+      "content_hash": "598edd359f4ce1c836479650c91d626a91e27c6df2af51af4ff6ec6aa6f1218d",
+      "operation": "raiz-producto-suma-resta",
+      "objective_ids": [
+        "OP-01",
+        "OP-04"
+      ],
+      "prompt": "Calcula √81 + 12 × 5 − 23. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Determina la raíz cuadrada principal» es -9.",
+          "target": "step",
+          "computed": "9",
+          "declared": "-9",
+          "truth": false,
+          "feedback": "La raíz principal no es negativa. El paso correcto da 9."
+        },
+        {
+          "text": "El resultado solicitado es 28.",
+          "target": "value",
+          "computed": "46",
+          "declared": "28",
+          "truth": false,
+          "feedback": "Se eligió la raíz negativa, pero la raíz principal es no negativa. El resultado correcto es 46."
+        },
+        {
+          "text": "En otro cálculo, la expresión √16+99×7−2 vale 695.",
+          "target": "independent-expression",
+          "computed": "695",
+          "declared": "695",
+          "truth": true,
+          "feedback": "Raíz y producto preceden a las sumas y restas. √16+99×7−2 = 695. La afirmación coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m2-aritmetica-operaciones-quiz-principiante-5"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01, OP-04: distinguir raíz principal no negativa y prioridad del producto. Estímulo «Calcula √81 + 12 × 5 − 23. ¿Cuál es el resultado?»; se comprueban el paso 9, el resultado 46 y la transferencia 695. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula √81 + 12 × 5 − 23. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Determina la raíz cuadrada principal» es -9.» identifica el paso, «El resultado solicitado es 28.» se refiere al resultado y «En otro cálculo, la expresión √16+99×7−2 vale 695.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual raiz-producto-suma-resta, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 9: La raíz principal no es negativa. El paso correcto da 9. Resultado 46: Se eligió la raíz negativa, pero la raíz principal es no negativa. El resultado correcto es 46. Transferencia 695: Raíz y producto preceden a las sumas y restas. √16+99×7−2 = 695. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 9, resultado 46 y transferencia 695, sin revelar respuestas antes de terminar. Falsas: «El valor correcto del paso «Determina la raíz cuadrada principal» es -9.» — La raíz principal no es negativa. El paso correcto da 9. | «El resultado solicitado es 28.» — Se eligió la raíz negativa, pero la raíz principal es no negativa. El resultado correcto es 46.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-0",
+      "content_hash": "9904eaca509ea00ff59e7e97e92733c454ed2230a2c8b14bf588c8ed0568232a",
+      "operation": "factor-comun-diferencia-compuesta",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "prompt": "Simplifica 48 × 5 − (48 − 7) × 5. ¿Cuál es el valor?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 35.",
+          "target": "value",
+          "computed": "35",
+          "declared": "35",
+          "truth": true,
+          "feedback": "Extrae el factor común 5. Queda 48−(48−7)=7, pues la resta exterior invierte ambos signos. Por tanto 7×5=35. Comprobación directa: 240−205=35."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el factor dentro del paréntesis» es 41.",
+          "target": "step",
+          "computed": "41",
+          "declared": "41",
+          "truth": true,
+          "feedback": "El paso correcto da 41. Extrae el factor común 5. Queda 48−(48−7)=7, pues la resta exterior invierte ambos signos. Por tanto 7×5=35. Comprobación directa: 240−205=35."
+        },
+        {
+          "text": "En otro cálculo, la expresión 66×(4+7)−(66−5)×(4+7) vale 1397.",
+          "target": "independent-expression",
+          "computed": "55",
+          "declared": "1397",
+          "truth": false,
+          "feedback": "Se extrae el grupo común; la diferencia de factores deja 5. 66×(4+7)−(66−5)×(4+7) = 55. Se sumaron los factores en lugar de restarlos. La afirmación no coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "D": {
+          "score": 3,
+          "reason": "«Simplifica 48 × 5 − (48 − 7) × 5. ¿Cuál es el valor?» aporta los datos completos; «El valor correcto del paso «Calcula el factor dentro del paréntesis» es 41.» identifica el paso, «El resultado solicitado es 35.» se refiere al resultado y «En otro cálculo, la expresión 66×(4+7)−(66−5)×(4+7) vale 1397.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual factor-comun-diferencia-compuesta, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 41: El paso correcto da 41. Extrae el factor común 5. Queda 48−(48−7)=7, pues la resta exterior invierte ambos signos. Por tanto 7×5=35. Comprobación directa: 240−205=35. Resultado 35: Extrae el factor común 5. Queda 48−(48−7)=7, pues la resta exterior invierte ambos signos. Por tanto 7×5=35. Comprobación directa: 240−205=35. Transferencia 55: Se extrae el grupo común; la diferencia de factores deja 5. 66×(4+7)−(66−5)×(4+7) = 55. Se sumaron los factores en lugar de restarlos. La afirmación no coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-1",
+      "content_hash": "e3b06c4ae9d50948fa24f991a0e146fad04f56eccce8b370837a635bc9c9d98d",
+      "operation": "factor-comun-diferencia-compuesta",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "prompt": "Simplifica 53 × 6 − (53 − 8) × 6. ¿Cuál es el valor?",
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Calcula el factor dentro del paréntesis» es 61.",
+          "target": "step",
+          "computed": "45",
+          "declared": "61",
+          "truth": false,
+          "feedback": "Se sumó dentro del paréntesis. El paso correcto da 45."
+        },
+        {
+          "text": "El resultado solicitado es 273.",
+          "target": "value",
+          "computed": "48",
+          "declared": "273",
+          "truth": false,
+          "feedback": "Se omitió el factor del segundo producto. El resultado correcto es 48."
+        },
+        {
+          "text": "En otro cálculo, la expresión 71×(4+8)−(71−5)×(4+8) vale 60.",
+          "target": "independent-expression",
+          "computed": "60",
+          "declared": "60",
+          "truth": true,
+          "feedback": "Se extrae el grupo común; la diferencia de factores deja 5. 71×(4+8)−(71−5)×(4+8) = 60. La afirmación coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m2-aritmetica-operaciones-construir-intermedio-14"
+      ],
+      "rubric": {
+        "D": {
+          "score": 3,
+          "reason": "«Simplifica 53 × 6 − (53 − 8) × 6. ¿Cuál es el valor?» aporta los datos completos; «El valor correcto del paso «Calcula el factor dentro del paréntesis» es 61.» identifica el paso, «El resultado solicitado es 273.» se refiere al resultado y «En otro cálculo, la expresión 71×(4+8)−(71−5)×(4+8) vale 60.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual factor-comun-diferencia-compuesta, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 45: Se sumó dentro del paréntesis. El paso correcto da 45. Resultado 48: Se omitió el factor del segundo producto. El resultado correcto es 48. Transferencia 60: Se extrae el grupo común; la diferencia de factores deja 5. 71×(4+8)−(71−5)×(4+8) = 60. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-2",
+      "content_hash": "f5f7bcf6cad3bf9819e5504a9fd1b35eb99232667a41c12a176ba9e3b9fd67c3",
+      "operation": "factor-comun-diferencia-compuesta",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "prompt": "Simplifica 58 × 7 − (58 − 9) × 7. ¿Cuál es el valor?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 357.",
+          "target": "value",
+          "computed": "63",
+          "declared": "357",
+          "truth": false,
+          "feedback": "Se omitió el factor del segundo producto. El resultado correcto es 63."
+        },
+        {
+          "text": "En otro cálculo, la expresión 76×(4+2)−(76−5)×(4+2) vale 30.",
+          "target": "independent-expression",
+          "computed": "30",
+          "declared": "30",
+          "truth": true,
+          "feedback": "Se extrae el grupo común; la diferencia de factores deja 5. 76×(4+2)−(76−5)×(4+2) = 30. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el factor dentro del paréntesis» es 49.",
+          "target": "step",
+          "computed": "49",
+          "declared": "49",
+          "truth": true,
+          "feedback": "El paso correcto da 49. Extrae el factor común 7. Queda 58−(58−9)=9, pues la resta exterior invierte ambos signos. Por tanto 9×7=63. Comprobación directa: 406−343=63."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "D": {
+          "score": 3,
+          "reason": "«Simplifica 58 × 7 − (58 − 9) × 7. ¿Cuál es el valor?» aporta los datos completos; «El valor correcto del paso «Calcula el factor dentro del paréntesis» es 49.» identifica el paso, «El resultado solicitado es 357.» se refiere al resultado y «En otro cálculo, la expresión 76×(4+2)−(76−5)×(4+2) vale 30.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual factor-comun-diferencia-compuesta, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 49: El paso correcto da 49. Extrae el factor común 7. Queda 58−(58−9)=9, pues la resta exterior invierte ambos signos. Por tanto 9×7=63. Comprobación directa: 406−343=63. Resultado 63: Se omitió el factor del segundo producto. El resultado correcto es 63. Transferencia 30: Se extrae el grupo común; la diferencia de factores deja 5. 76×(4+2)−(76−5)×(4+2) = 30. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-3",
+      "content_hash": "a4095a447f96d906bbc35c51d0770585ae6564fc59578b0343c05f8f815eea53",
+      "operation": "resta-anidada-distributiva",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "prompt": "Calcula 57 − [17 − 4 × (13 − 3)]. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 80.",
+          "target": "value",
+          "computed": "80",
+          "declared": "80",
+          "truth": true,
+          "feedback": "El paréntesis vale 10 y el producto 40. El corchete vale -23. Restar el corchete equivale a restar 17 y sumar 40: 57−17+4×10=80."
+        },
+        {
+          "text": "El valor correcto del paso «Resuelve el paréntesis interior» es 16.",
+          "target": "step",
+          "computed": "10",
+          "declared": "16",
+          "truth": false,
+          "feedback": "Se sumó en vez de restar. El paso correcto da 10."
+        },
+        {
+          "text": "En otro cálculo, la expresión 75−[4−5×(6−8)] vale 81.",
+          "target": "independent-expression",
+          "computed": "61",
+          "declared": "81",
+          "truth": false,
+          "feedback": "El grupo interior vale −2; se resta el corchete completo. 75−[4−5×(6−8)] = 61. Se perdió el signo del producto al abrir el corchete. La afirmación no coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m3-aritmetica-operaciones-construir-intermedio-8",
+        "math-m2-aritmetica-operaciones-quiz-avanzado-14"
+      ],
+      "rubric": {
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 57 − [17 − 4 × (13 − 3)]. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Resuelve el paréntesis interior» es 16.» identifica el paso, «El resultado solicitado es 80.» se refiere al resultado y «En otro cálculo, la expresión 75−[4−5×(6−8)] vale 81.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual resta-anidada-distributiva, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-4",
+      "content_hash": "8c72ac2049cb85b4c209764196c06d1903e5ec0a9769b8c2dc5162055e207316",
+      "operation": "resta-anidada-distributiva",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "prompt": "Calcula 62 − [18 − 4 × (14 − 4)]. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Resuelve el paréntesis interior» es 10.",
+          "target": "step",
+          "computed": "10",
+          "declared": "10",
+          "truth": true,
+          "feedback": "El paso correcto da 10. El paréntesis vale 10 y el producto 40. El corchete vale -22. Restar el corchete equivale a restar 18 y sumar 40: 62−18+4×10=84."
+        },
+        {
+          "text": "El resultado solicitado es 4.",
+          "target": "value",
+          "computed": "84",
+          "declared": "4",
+          "truth": false,
+          "feedback": "No se invirtió el signo del producto al quitar el corchete. El resultado correcto es 84."
+        },
+        {
+          "text": "En otro cálculo, la expresión 80−[4−6×(6−8)] vale 64.",
+          "target": "independent-expression",
+          "computed": "64",
+          "declared": "64",
+          "truth": true,
+          "feedback": "El grupo interior vale −2; se resta el corchete completo. 80−[4−6×(6−8)] = 64. La afirmación coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 62 − [18 − 4 × (14 − 4)]. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Resuelve el paréntesis interior» es 10.» identifica el paso, «El resultado solicitado es 4.» se refiere al resultado y «En otro cálculo, la expresión 80−[4−6×(6−8)] vale 64.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual resta-anidada-distributiva, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 10: El paso correcto da 10. El paréntesis vale 10 y el producto 40. El corchete vale -22. Restar el corchete equivale a restar 18 y sumar 40: 62−18+4×10=84. Resultado 84: No se invirtió el signo del producto al quitar el corchete. El resultado correcto es 84. Transferencia 64: El grupo interior vale −2; se resta el corchete completo. 80−[4−6×(6−8)] = 64. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 10, resultado 84 y transferencia 64, sin revelar respuestas antes de terminar. Falsas: «El resultado solicitado es 4.» — No se invirtió el signo del producto al quitar el corchete. El resultado correcto es 84.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-5",
+      "content_hash": "c50f92a289f2fc73b38e83ae93e68dee6dbc09d994d7da73e28bcb815dd2a3e1",
+      "operation": "resta-anidada-distributiva",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "prompt": "Calcula 67 − [19 − 4 × (15 − 5)]. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 8.",
+          "target": "value",
+          "computed": "88",
+          "declared": "8",
+          "truth": false,
+          "feedback": "No se invirtió el signo del producto al quitar el corchete. El resultado correcto es 88."
+        },
+        {
+          "text": "En otro cálculo, la expresión 85−[4−7×(6−8)] vale 67.",
+          "target": "independent-expression",
+          "computed": "67",
+          "declared": "67",
+          "truth": true,
+          "feedback": "El grupo interior vale −2; se resta el corchete completo. 85−[4−7×(6−8)] = 67. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Resuelve el paréntesis interior» es 20.",
+          "target": "step",
+          "computed": "10",
+          "declared": "20",
+          "truth": false,
+          "feedback": "Se sumó en vez de restar. El paso correcto da 10."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m2-aritmetica-operaciones-quiz-principiante-4",
+        "math-m2-aritmetica-operaciones-quiz-intermedio-9",
+        "math-m2-aritmetica-operaciones-quiz-intermedio-10",
+        "math-m2-aritmetica-operaciones-quiz-intermedio-11"
+      ],
+      "rubric": {
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 67 − [19 − 4 × (15 − 5)]. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Resuelve el paréntesis interior» es 20.» identifica el paso, «El resultado solicitado es 8.» se refiere al resultado y «En otro cálculo, la expresión 85−[4−7×(6−8)] vale 67.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual resta-anidada-distributiva, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 10: Se sumó en vez de restar. El paso correcto da 10. Resultado 88: No se invirtió el signo del producto al quitar el corchete. El resultado correcto es 88. Transferencia 67: El grupo interior vale −2; se resta el corchete completo. 85−[4−7×(6−8)] = 67. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 10, resultado 88 y transferencia 67, sin revelar respuestas antes de terminar. Falsas: «El resultado solicitado es 8.» — No se invirtió el signo del producto al quitar el corchete. El resultado correcto es 88. | «El valor correcto del paso «Resuelve el paréntesis interior» es 20.» — Se sumó en vez de restar. El paso correcto da 10.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-0",
+      "content_hash": "abd323e83f63bb44ffa45631fe4f33ce2dc7d49dbce244466b191966c0d168fa",
+      "operation": "distributiva-signo-negativo",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "prompt": "Simplifica 3×(18−4)−3×18. ¿Qué valor se obtiene?",
+      "claims": [
+        {
+          "text": "El resultado correcto es 12.",
+          "target": "value",
+          "computed": "-12",
+          "declared": "12",
+          "truth": false,
+          "feedback": "Se perdió el signo negativo del término restante. El resultado correcto es -12."
+        },
+        {
+          "text": "En otro cálculo, la expresión 21×(4−10)−6×(4−10) vale -90.",
+          "target": "independent-expression",
+          "computed": "-90",
+          "declared": "-90",
+          "truth": true,
+          "feedback": "Extrae la diferencia negativa como factor común y resta los factores exteriores. 21×(4−10)−6×(4−10) = -90. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 4.",
+          "target": "step",
+          "computed": "4",
+          "declared": "4",
+          "truth": true,
+          "feedback": "El paso correcto da 4. Distribuye el factor sobre ambos términos: 3×18−3×4−3×18. Los productos iguales con signo opuesto se cancelan, por lo que queda −3×4=-12. Comprueba mediante cálculo directo."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "D": {
+          "score": 3,
+          "reason": "«Simplifica 3×(18−4)−3×18. ¿Qué valor se obtiene?» aporta los datos completos; «El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 4.» identifica el paso, «El resultado correcto es 12.» se refiere al resultado y «En otro cálculo, la expresión 21×(4−10)−6×(4−10) vale -90.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual distributiva-signo-negativo, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 4: El paso correcto da 4. Distribuye el factor sobre ambos términos: 3×18−3×4−3×18. Los productos iguales con signo opuesto se cancelan, por lo que queda −3×4=-12. Comprueba mediante cálculo directo. Resultado -12: Se perdió el signo negativo del término restante. El resultado correcto es -12. Transferencia -90: Extrae la diferencia negativa como factor común y resta los factores exteriores. 21×(4−10)−6×(4−10) = -90. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-1",
+      "content_hash": "319c1df8cf116b7335ca6ddc3004fa81c3f2a58f62ba25a0adf4487f349c30ef",
+      "operation": "distributiva-signo-negativo",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "prompt": "Simplifica 4×(21−5)−4×21. ¿Qué valor se obtiene?",
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 21.",
+          "target": "step",
+          "computed": "5",
+          "declared": "21",
+          "truth": false,
+          "feedback": "Se conservó el sumando que se cancela. El paso correcto da 5."
+        },
+        {
+          "text": "El resultado correcto es 20.",
+          "target": "value",
+          "computed": "-20",
+          "declared": "20",
+          "truth": false,
+          "feedback": "Se perdió el signo negativo del término restante. El resultado correcto es -20."
+        },
+        {
+          "text": "En otro cálculo, la expresión 22×(4−6)−2×(4−6) vale -40.",
+          "target": "independent-expression",
+          "computed": "-40",
+          "declared": "-40",
+          "truth": true,
+          "feedback": "Extrae la diferencia negativa como factor común y resta los factores exteriores. 22×(4−6)−2×(4−6) = -40. La afirmación coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "D": {
+          "score": 3,
+          "reason": "«Simplifica 4×(21−5)−4×21. ¿Qué valor se obtiene?» aporta los datos completos; «El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 21.» identifica el paso, «El resultado correcto es 20.» se refiere al resultado y «En otro cálculo, la expresión 22×(4−6)−2×(4−6) vale -40.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual distributiva-signo-negativo, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 5: Se conservó el sumando que se cancela. El paso correcto da 5. Resultado -20: Se perdió el signo negativo del término restante. El resultado correcto es -20. Transferencia -40: Extrae la diferencia negativa como factor común y resta los factores exteriores. 22×(4−6)−2×(4−6) = -40. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-2",
+      "content_hash": "715a77e6be8626c2377fc3190a8e305d690cf8c5c23c28837edccb26206eb0b1",
+      "operation": "distributiva-signo-negativo",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "prompt": "Simplifica 5×(24−6)−5×24. ¿Qué valor se obtiene?",
+      "claims": [
+        {
+          "text": "El resultado de la situación o expresión es -30.",
+          "target": "value",
+          "computed": "-30",
+          "declared": "-30",
+          "truth": true,
+          "feedback": "Distribuye el factor sobre ambos términos: 5×24−5×6−5×24. Los productos iguales con signo opuesto se cancelan, por lo que queda −5×6=-30. Comprueba mediante cálculo directo."
+        },
+        {
+          "text": "El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 6.",
+          "target": "step",
+          "computed": "6",
+          "declared": "6",
+          "truth": true,
+          "feedback": "El paso correcto da 6. Distribuye el factor sobre ambos términos: 5×24−5×6−5×24. Los productos iguales con signo opuesto se cancelan, por lo que queda −5×6=-30. Comprueba mediante cálculo directo."
+        },
+        {
+          "text": "En otro cálculo, la expresión 23×(4−9)−3×(4−9) vale -130.",
+          "target": "independent-expression",
+          "computed": "-100",
+          "declared": "-130",
+          "truth": false,
+          "feedback": "Extrae la diferencia negativa como factor común y resta los factores exteriores. 23×(4−9)−3×(4−9) = -100. Se sumaron los factores exteriores. La afirmación no coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "D": {
+          "score": 3,
+          "reason": "«Simplifica 5×(24−6)−5×24. ¿Qué valor se obtiene?» aporta los datos completos; «El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 6.» identifica el paso, «El resultado de la situación o expresión es -30.» se refiere al resultado y «En otro cálculo, la expresión 23×(4−9)−3×(4−9) vale -130.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual distributiva-signo-negativo, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 6: El paso correcto da 6. Distribuye el factor sobre ambos términos: 5×24−5×6−5×24. Los productos iguales con signo opuesto se cancelan, por lo que queda −5×6=-30. Comprueba mediante cálculo directo. Resultado -30: Distribuye el factor sobre ambos términos: 5×24−5×6−5×24. Los productos iguales con signo opuesto se cancelan, por lo que queda −5×6=-30. Comprueba mediante cálculo directo. Transferencia -100: Extrae la diferencia negativa como factor común y resta los factores exteriores. 23×(4−9)−3×(4−9) = -100. Se sumaron los factores exteriores. La afirmación no coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-3",
+      "content_hash": "9678c8ad901135f4eea835c73653d69258592d13d38d5d297d13fc9ea9d70818",
+      "operation": "factor-comun-dos-grupos",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "prompt": "Simplifica 24×11−24×2+4×11−4×2. ¿Cuál es el valor?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 180.",
+          "target": "value",
+          "computed": "252",
+          "declared": "180",
+          "truth": false,
+          "feedback": "Se restaron los factores de los grupos que se suman. El resultado correcto es 252."
+        },
+        {
+          "text": "En otro cálculo, la expresión 42×4−42×6+6×4−6×6 vale -96.",
+          "target": "independent-expression",
+          "computed": "-96",
+          "declared": "-96",
+          "truth": true,
+          "feedback": "Los dos grupos comparten la diferencia; se suman los factores exteriores. 42×4−42×6+6×4−6×6 = -96. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 13.",
+          "target": "step",
+          "computed": "9",
+          "declared": "13",
+          "truth": false,
+          "feedback": "Se sumaron los términos de la diferencia. El paso correcto da 9."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m3-aritmetica-operaciones-quiz-avanzado-4"
+      ],
+      "rubric": {
+        "D": {
+          "score": 3,
+          "reason": "«Simplifica 24×11−24×2+4×11−4×2. ¿Cuál es el valor?» aporta los datos completos; «El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 13.» identifica el paso, «El resultado solicitado es 180.» se refiere al resultado y «En otro cálculo, la expresión 42×4−42×6+6×4−6×6 vale -96.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual factor-comun-dos-grupos, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 9: Se sumaron los términos de la diferencia. El paso correcto da 9. Resultado 252: Se restaron los factores de los grupos que se suman. El resultado correcto es 252. Transferencia -96: Los dos grupos comparten la diferencia; se suman los factores exteriores. 42×4−42×6+6×4−6×6 = -96. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-4",
+      "content_hash": "16b7e5907650c66807faa78844e534cd9b0f9f39d2b196a578322da06ab2f7d0",
+      "operation": "factor-comun-dos-grupos",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "prompt": "Simplifica 27×12−27×3+5×12−5×3. ¿Cuál es el valor?",
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 9.",
+          "target": "step",
+          "computed": "9",
+          "declared": "9",
+          "truth": true,
+          "feedback": "El paso correcto da 9. Agrupa cada par: 27×(12−3)+5×(12−3). Extrae la diferencia común 9: (27+5)×9=288. La expansión directa verifica el resultado."
+        },
+        {
+          "text": "El resultado solicitado es 198.",
+          "target": "value",
+          "computed": "288",
+          "declared": "198",
+          "truth": false,
+          "feedback": "Se restaron los factores de los grupos que se suman. El resultado correcto es 288."
+        },
+        {
+          "text": "En otro cálculo, la expresión 45×4−45×7+4×4−4×7 vale -147.",
+          "target": "independent-expression",
+          "computed": "-147",
+          "declared": "-147",
+          "truth": true,
+          "feedback": "Los dos grupos comparten la diferencia; se suman los factores exteriores. 45×4−45×7+4×4−4×7 = -147. La afirmación coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m2-aritmetica-operaciones-quiz-avanzado-17"
+      ],
+      "rubric": {
+        "D": {
+          "score": 3,
+          "reason": "«Simplifica 27×12−27×3+5×12−5×3. ¿Cuál es el valor?» aporta los datos completos; «El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 9.» identifica el paso, «El resultado solicitado es 198.» se refiere al resultado y «En otro cálculo, la expresión 45×4−45×7+4×4−4×7 vale -147.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual factor-comun-dos-grupos, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 9: El paso correcto da 9. Agrupa cada par: 27×(12−3)+5×(12−3). Extrae la diferencia común 9: (27+5)×9=288. La expansión directa verifica el resultado. Resultado 288: Se restaron los factores de los grupos que se suman. El resultado correcto es 288. Transferencia -147: Los dos grupos comparten la diferencia; se suman los factores exteriores. 45×4−45×7+4×4−4×7 = -147. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-5",
+      "content_hash": "c18c2bc3d7dd1594a3c0351eb92d3ba6cb7c35352b3fddead0b4c71007e9c42f",
+      "operation": "factor-comun-dos-grupos",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "prompt": "Simplifica 30×13−30×4+6×13−6×4. ¿Cuál es el valor?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 324.",
+          "target": "value",
+          "computed": "324",
+          "declared": "324",
+          "truth": true,
+          "feedback": "Agrupa cada par: 30×(13−4)+6×(13−4). Extrae la diferencia común 9: (30+6)×9=324. La expansión directa verifica el resultado."
+        },
+        {
+          "text": "El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 17.",
+          "target": "step",
+          "computed": "9",
+          "declared": "17",
+          "truth": false,
+          "feedback": "Se sumaron los términos de la diferencia. El paso correcto da 9."
+        },
+        {
+          "text": "En otro cálculo, la expresión 48×4−48×8+2×4−2×8 vale -184.",
+          "target": "independent-expression",
+          "computed": "-200",
+          "declared": "-184",
+          "truth": false,
+          "feedback": "Los dos grupos comparten la diferencia; se suman los factores exteriores. 48×4−48×8+2×4−2×8 = -200. Se restaron los factores exteriores. La afirmación no coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m3-aritmetica-operaciones-clasificar-avanzado-6",
+        "math-m3-aritmetica-operaciones-construir-avanzado-4"
+      ],
+      "rubric": {
+        "D": {
+          "score": 3,
+          "reason": "«Simplifica 30×13−30×4+6×13−6×4. ¿Cuál es el valor?» aporta los datos completos; «El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 17.» identifica el paso, «El resultado solicitado es 324.» se refiere al resultado y «En otro cálculo, la expresión 48×4−48×8+2×4−2×8 vale -184.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual factor-comun-dos-grupos, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 9: Se sumaron los términos de la diferencia. El paso correcto da 9. Resultado 324: Agrupa cada par: 30×(13−4)+6×(13−4). Extrae la diferencia común 9: (30+6)×9=324. La expansión directa verifica el resultado. Transferencia -200: Los dos grupos comparten la diferencia; se suman los factores exteriores. 48×4−48×8+2×4−2×8 = -200. Se restaron los factores exteriores. La afirmación no coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-6",
+      "content_hash": "174c48e9741da424cb21c8f49fb9b726767ad39d8e8869d9fa0bbe2c0239f0e7",
+      "operation": "diferencia-productos-no-identicos",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "prompt": "Calcula 24×(13−2)−4×(13+2). ¿Cuál es el valor?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 324.",
+          "target": "value",
+          "computed": "204",
+          "declared": "324",
+          "truth": false,
+          "feedback": "Se cambió la resta exterior por suma. El resultado correcto es 204."
+        },
+        {
+          "text": "En otro cálculo, la expresión 42×(4−8)−4×(4+8) vale -216.",
+          "target": "independent-expression",
+          "computed": "-216",
+          "declared": "-216",
+          "truth": true,
+          "feedback": "Evalúa cada grupo, multiplica y resta los productos completos. 42×(4−8)−4×(4+8) = -216. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el primer producto completo» es 264.",
+          "target": "step",
+          "computed": "264",
+          "declared": "264",
+          "truth": true,
+          "feedback": "El paso correcto da 264. Los grupos no son idénticos y no se pueden cancelar. El primero vale 264; el segundo vale 60. Resta el segundo producto completo: 204."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m3-aritmetica-operaciones-clasificar-avanzado-5"
+      ],
+      "rubric": {
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 24×(13−2)−4×(13+2). ¿Cuál es el valor?» aporta los datos completos; «El valor correcto del paso «Calcula el primer producto completo» es 264.» identifica el paso, «El resultado solicitado es 324.» se refiere al resultado y «En otro cálculo, la expresión 42×(4−8)−4×(4+8) vale -216.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual diferencia-productos-no-identicos, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 264: El paso correcto da 264. Los grupos no son idénticos y no se pueden cancelar. El primero vale 264; el segundo vale 60. Resta el segundo producto completo: 204. Resultado 204: Se cambió la resta exterior por suma. El resultado correcto es 204. Transferencia -216: Evalúa cada grupo, multiplica y resta los productos completos. 42×(4−8)−4×(4+8) = -216. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-7",
+      "content_hash": "0327165b411578b66742843f190b283848faee46d904dffea85d16cdc793736c",
+      "operation": "diferencia-productos-no-identicos",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "prompt": "Calcula 27×(14−3)−5×(14+3). ¿Cuál es el valor?",
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Calcula el primer producto completo» es 375.",
+          "target": "step",
+          "computed": "297",
+          "declared": "375",
+          "truth": false,
+          "feedback": "Se multiplicó únicamente el primer término. El paso correcto da 297."
+        },
+        {
+          "text": "El resultado solicitado es 382.",
+          "target": "value",
+          "computed": "212",
+          "declared": "382",
+          "truth": false,
+          "feedback": "Se cambió la resta exterior por suma. El resultado correcto es 212."
+        },
+        {
+          "text": "En otro cálculo, la expresión 45×(4−2)−5×(4+2) vale 60.",
+          "target": "independent-expression",
+          "computed": "60",
+          "declared": "60",
+          "truth": true,
+          "feedback": "Evalúa cada grupo, multiplica y resta los productos completos. 45×(4−2)−5×(4+2) = 60. La afirmación coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 27×(14−3)−5×(14+3). ¿Cuál es el valor?» aporta los datos completos; «El valor correcto del paso «Calcula el primer producto completo» es 375.» identifica el paso, «El resultado solicitado es 382.» se refiere al resultado y «En otro cálculo, la expresión 45×(4−2)−5×(4+2) vale 60.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual diferencia-productos-no-identicos, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 297: Se multiplicó únicamente el primer término. El paso correcto da 297. Resultado 212: Se cambió la resta exterior por suma. El resultado correcto es 212. Transferencia 60: Evalúa cada grupo, multiplica y resta los productos completos. 45×(4−2)−5×(4+2) = 60. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-8",
+      "content_hash": "c819cf7588cceb675a8f3e8f91f325d46266bce4f4e7ed1756989d949509eb41",
+      "operation": "diferencia-productos-no-identicos",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "prompt": "Calcula 30×(15−4)−6×(15+4). ¿Cuál es el valor?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 216.",
+          "target": "value",
+          "computed": "216",
+          "declared": "216",
+          "truth": true,
+          "feedback": "Los grupos no son idénticos y no se pueden cancelar. El primero vale 330; el segundo vale 114. Resta el segundo producto completo: 216."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el primer producto completo» es 330.",
+          "target": "step",
+          "computed": "330",
+          "declared": "330",
+          "truth": true,
+          "feedback": "El paso correcto da 330. Los grupos no son idénticos y no se pueden cancelar. El primero vale 330; el segundo vale 114. Resta el segundo producto completo: 216."
+        },
+        {
+          "text": "En otro cálculo, la expresión 48×(4−3)−6×(4+3) vale 90.",
+          "target": "independent-expression",
+          "computed": "6",
+          "declared": "90",
+          "truth": false,
+          "feedback": "Evalúa cada grupo, multiplica y resta los productos completos. 48×(4−3)−6×(4+3) = 6. Se sumó el segundo producto. La afirmación no coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 30×(15−4)−6×(15+4). ¿Cuál es el valor?» aporta los datos completos; «El valor correcto del paso «Calcula el primer producto completo» es 330.» identifica el paso, «El resultado solicitado es 216.» se refiere al resultado y «En otro cálculo, la expresión 48×(4−3)−6×(4+3) vale 90.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual diferencia-productos-no-identicos, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 330: El paso correcto da 330. Los grupos no son idénticos y no se pueden cancelar. El primero vale 330; el segundo vale 114. Resta el segundo producto completo: 216. Resultado 216: Los grupos no son idénticos y no se pueden cancelar. El primero vale 330; el segundo vale 114. Resta el segundo producto completo: 216. Transferencia 6: Evalúa cada grupo, multiplica y resta los productos completos. 48×(4−3)−6×(4+3) = 6. Se sumó el segundo producto. La afirmación no coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-9",
+      "content_hash": "3f8d2c20783acce3fd8f895edbb7d5bf88371cffb57007bdb6fe28b24bd542b7",
+      "operation": "raiz-producto-cociente-agrupado",
+      "objective_ids": [
+        "OP-01",
+        "OP-04"
+      ],
+      "prompt": "Calcula 10 − √49 × 3 + (12 − 3) ÷ 3. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es 34.",
+          "target": "value",
+          "computed": "-8",
+          "declared": "34",
+          "truth": false,
+          "feedback": "Se sumó el producto que debía restarse. El resultado correcto es -8."
+        },
+        {
+          "text": "En otro cálculo, la expresión 28−√16×2+(16−6)÷2 vale 25.",
+          "target": "independent-expression",
+          "computed": "25",
+          "declared": "25",
+          "truth": true,
+          "feedback": "Raíz principal y producto primero; el cociente se aplica al grupo completo. 28−√16×2+(16−6)÷2 = 25. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es -21.",
+          "target": "step",
+          "computed": "21",
+          "declared": "-21",
+          "truth": false,
+          "feedback": "Se incorporó la resta exterior al producto pedido. El paso correcto da 21."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m3-aritmetica-operaciones-quiz-principiante-6",
+        "math-m2-aritmetica-operaciones-construir-principiante-6",
+        "math-m3-aritmetica-operaciones-quiz-intermedio-11",
+        "math-m3-aritmetica-operaciones-construir-intermedio-11"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01, OP-04: combinar raíz principal, producto, cociente de grupo y signos exteriores. Estímulo «Calcula 10 − √49 × 3 + (12 − 3) ÷ 3. ¿Cuál es el resultado?»; se comprueban el paso 21, el resultado -8 y la transferencia 25. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 10 − √49 × 3 + (12 − 3) ÷ 3. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es -21.» identifica el paso, «El resultado solicitado es 34.» se refiere al resultado y «En otro cálculo, la expresión 28−√16×2+(16−6)÷2 vale 25.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual raiz-producto-cociente-agrupado, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-10",
+      "content_hash": "29a8fa4ff84ee2f69ce91e1cb82d145efa04a60c46c26f12173bf00552d605fd",
+      "operation": "raiz-producto-cociente-agrupado",
+      "objective_ids": [
+        "OP-01",
+        "OP-04"
+      ],
+      "prompt": "Calcula 11 − √64 × 4 + (19 − 3) ÷ 4. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es 32.",
+          "target": "step",
+          "computed": "32",
+          "declared": "32",
+          "truth": true,
+          "feedback": "El paso correcto da 32. Primero √64 = 8 y el paréntesis 19−3 = 16. Luego el producto 8×4 = 32 y la división 16÷4 = 4. Respeta los signos al combinar: 11 − 32 + 4 = -17."
+        },
+        {
+          "text": "El resultado solicitado es 47.",
+          "target": "value",
+          "computed": "-17",
+          "declared": "47",
+          "truth": false,
+          "feedback": "Se sumó el producto que debía restarse. El resultado correcto es -17."
+        },
+        {
+          "text": "En otro cálculo, la expresión 29−√16×3+(27−9)÷3 vale 23.",
+          "target": "independent-expression",
+          "computed": "23",
+          "declared": "23",
+          "truth": true,
+          "feedback": "Raíz principal y producto primero; el cociente se aplica al grupo completo. 29−√16×3+(27−9)÷3 = 23. La afirmación coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [
+        "math-m3-aritmetica-operaciones-construir-avanzado-9"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01, OP-04: combinar raíz principal, producto, cociente de grupo y signos exteriores. Estímulo «Calcula 11 − √64 × 4 + (19 − 3) ÷ 4. ¿Cuál es el resultado?»; se comprueban el paso 32, el resultado -17 y la transferencia 23. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 11 − √64 × 4 + (19 − 3) ÷ 4. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es 32.» identifica el paso, «El resultado solicitado es 47.» se refiere al resultado y «En otro cálculo, la expresión 29−√16×3+(27−9)÷3 vale 23.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual raiz-producto-cociente-agrupado, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 32: El paso correcto da 32. Primero √64 = 8 y el paréntesis 19−3 = 16. Luego el producto 8×4 = 32 y la división 16÷4 = 4. Respeta los signos al combinar: 11 − 32 + 4 = -17. Resultado -17: Se sumó el producto que debía restarse. El resultado correcto es -17. Transferencia 23: Raíz principal y producto primero; el cociente se aplica al grupo completo. 29−√16×3+(27−9)÷3 = 23. La afirmación coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 32, resultado -17 y transferencia 23, sin revelar respuestas antes de terminar. Falsas: «El resultado solicitado es 47.» — Se sumó el producto que debía restarse. El resultado correcto es -17.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-11",
+      "content_hash": "70f932921476f37d4df0c88aeb635d25fe8243e894eb5e34fe74dfcb6ccdca76",
+      "operation": "raiz-producto-cociente-agrupado",
+      "objective_ids": [
+        "OP-01",
+        "OP-04"
+      ],
+      "prompt": "Calcula 12 − √81 × 5 + (28 − 3) ÷ 5. ¿Cuál es el resultado?",
+      "claims": [
+        {
+          "text": "El resultado solicitado es -28.",
+          "target": "value",
+          "computed": "-28",
+          "declared": "-28",
+          "truth": true,
+          "feedback": "Primero √81 = 9 y el paréntesis 28−3 = 25. Luego el producto 9×5 = 45 y la división 25÷5 = 5. Respeta los signos al combinar: 12 − 45 + 5 = -28."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es -45.",
+          "target": "step",
+          "computed": "45",
+          "declared": "-45",
+          "truth": false,
+          "feedback": "Se incorporó la resta exterior al producto pedido. El paso correcto da 45."
+        },
+        {
+          "text": "En otro cálculo, la expresión 30−√16×6+(30−18)÷6 vale 56.",
+          "target": "independent-expression",
+          "computed": "8",
+          "declared": "56",
+          "truth": false,
+          "feedback": "Raíz principal y producto primero; el cociente se aplica al grupo completo. 30−√16×6+(30−18)÷6 = 8. Se sumó el producto en vez de restarlo. La afirmación no coincide."
+        }
+      ],
+      "ui_paths": 8,
+      "exact_visible_matches": [],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01, OP-04: combinar raíz principal, producto, cociente de grupo y signos exteriores. Estímulo «Calcula 12 − √81 × 5 + (28 − 3) ÷ 5. ¿Cuál es el resultado?»; se comprueban el paso 45, el resultado -28 y la transferencia 8. Plan R4, guía PHUMA-UNAH-2026 p. física 7; anclas 54, 56, 58 y 61 según operación, no equivalencia psicométrica."
+        },
+        "D": {
+          "score": 3,
+          "reason": "«Calcula 12 − √81 × 5 + (28 − 3) ÷ 5. ¿Cuál es el resultado?» aporta los datos completos; «El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es -45.» identifica el paso, «El resultado solicitado es -28.» se refiere al resultado y «En otro cálculo, la expresión 30−√16×6+(30−18)÷6 vale 56.» es otro cálculo explícito. La interfaz distingue los dos contextos; no se necesita figura para interpretar estos datos."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual raiz-producto-cociente-agrupado, sin rasgos sensibles ni dependencia de color; la interfaz presenta Verdadero/Falso por decisión, informa acierto y error en texto y permite Continuar. Ocho trayectorias de respuestas de este ID probadas en CI R68. No equivale a prueba física o lector de pantalla."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Paso 45: Se incorporó la resta exterior al producto pedido. El paso correcto da 45. Resultado -28: Primero √81 = 9 y el paréntesis 28−3 = 25. Luego el producto 9×5 = 45 y la división 25÷5 = 5. Respeta los signos al combinar: 12 − 45 + 5 = -28. Transferencia 8: Raíz principal y producto primero; el cociente se aplica al grupo completo. 30−√16×6+(30−18)÷6 = 8. Se sumó el producto en vez de restarlo. La afirmación no coincide. Las tres decisiones muestran verdad y elección del alumno; el procedimiento completo se muestra al finalizar. R68 probó las ocho trayectorias."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Se evalúan por separado paso 45, resultado -28 y transferencia 8, sin revelar respuestas antes de terminar. Falsas: «El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es -45.» — Se incorporó la resta exterior al producto pedido. El paso correcto da 45. | «En otro cálculo, la expresión 30−√16×6+(30−18)÷6 vale 56.» — Raíz principal y producto primero; el cociente se aplica al grupo completo. 30−√16×6+(30−18)÷6 = 8. Se sumó el producto en vez de restarlo. La afirmación no coincide.. No hay equivalencia entre los tres blancos de decisión; la verdad requiere reconstrucción de cada valor y el orden varía en la cohorte."
+        }
+      },
+      "semantic_status": "REVIEW",
+      "pending": "G actual bilateral y distribución individual; F/A/C/E según expediente"
+    }
+  ],
+  "summary": {
+    "ids": 51,
+    "counts": {
+      "A": 36,
+      "C": 36,
+      "D": 51,
+      "E": 48,
+      "H": 51
+    },
+    "new_pass": 0
+  }
+}
