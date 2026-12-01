@@ -1,3 +1,4 @@
+import {repairOperationR41Candidate} from "./math-operations-r41-candidate";
 import {repairOperationR36Candidate} from "./math-operations-r36-candidate";
 import {repairOperationR37Candidate} from "./math-operations-r37-candidate";
 import {repairOperationR22Candidate} from "./math-operations-r22-candidate";
@@ -133,4 +134,11 @@ export function mathM3Pool(topic:string,subtopic:string,level:Level,mode:Mode):M
  * the new oracles, manifest hashes, distribution and C09 are reconciled. */
 export function mathM3R38CandidatePool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{
  return mathM3Pool(topic,subtopic,level,mode).map(repairOperationR36Candidate).map(repairOperationR37Candidate);
+}
+
+/** R50 integration preview, intentionally not connected to student sessions.
+ * R30/R38 retain their historical semantics. Activation requires bilateral G
+ * adjudication, updated frozen selections and CI. */
+export function mathM3R50ActivationPool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{
+ return mathM3R38CandidatePool(topic,subtopic,level,mode).map(repairOperationR41Candidate);
 }
