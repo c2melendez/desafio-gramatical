@@ -36,7 +36,7 @@
       "registered_pass": 147,
       "selected": 450,
       "remaining": 303,
-      "next_action": "R45: activar por contrato 46 sucesores R36–R41 tras control G bilateral y reconciliación de hashes; C09 pendiente; Idea principal/Célula P1."
+      "next_action": "R47: adjudicar los 257 restantes por ID (4 independientes retenidos R33 + 253 de revisión) con oráculo independiente; C09 pendiente; Idea principal/Célula P1."
     },
     {
       "block_id": "ESPANOL-01",
@@ -63,5 +63,5 @@
       "next_action": "Complete external calibration and validate candidate, no public navigation."
     }
   ],
-  "notes": "R44 candidato de unión; 141 previos y 6 fichas nuevas sujetos a CI."
+  "notes": "R46 verificó 46 candidatos sucesores R36/R37/R41 (46 PASS_CANDIDATE, 138 afirmaciones). NO contabilizados: hash de candidato != hash live (contenido no activado; R46 excluido de ledger_paths por ser evidencia candidata, no contable). Índice: 147 reutilizables, 0 revalidación, 303 revisión. Activación P1 (cablear R36/R37/R41 en mathM3Pool + regenerar selección + reconciliar 4 PASS R33) requerida para contarlos. R45 G local y R44 evidencia previa; C09 pendiente."
 }
