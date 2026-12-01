@@ -17,6 +17,7 @@ export function MathExerciseCard({item,onResult,onNext,isLast}:{
  item:MathModel;onResult:(correct:boolean,given:string)=>void;onNext:()=>void;isLast:boolean;
 }){
  const independentClaims=item.mode==="clasificar"&&["contrastar-expresiones-independientes-r36-candidate","contrastar-expresiones-independientes-r37-candidate"].includes(item.modeOperation??"");
+ const transferClaim=item.subtopic==="Operaciones"&&item.mode==="clasificar"&&item.assertions.some(a=>a.text.startsWith("En otro cálculo, la expresión "));
  const [choices,setChoices]=useState<number[]>([]);
  // New order for each mounted round; separate permutations for each construction step.
  const [orders]=useState(()=>item.subtopic==="Operaciones"?(item.mode==="construir"?item.steps.map(s=>operationChoiceOrder(s.choices.length)):item.mode==="quiz"?[operationChoiceOrder(item.options.length)]:[]):[]);
@@ -77,7 +78,7 @@ export function MathExerciseCard({item,onResult,onNext,isLast}:{
   :"";
  // Independent claims have no common worked reference: explain the actual
  // three decisions, including correct ones, rather than an unrelated formula.
- const independentFeedback=complete&&independentClaims?item.assertions.map((a,i)=>
+ const independentFeedback=complete&&(independentClaims||transferClaim)?item.assertions.map((a,i)=>
   `Afirmación «${a.text}»: es ${a.truth?"verdadera":"falsa"}. Tu elección: ${choices[i]===0?"Verdadero":"Falso"}. ${operationClaimReason(a.text,a.truth)}`).join(" "):"";
  const selection=item.mode==="construir"?item.steps[choices.length]?.choices:
   item.mode==="quiz"?item.options:null;
@@ -87,7 +88,7 @@ export function MathExerciseCard({item,onResult,onNext,isLast}:{
   <h2 className="text-xl font-black leading-relaxed">{independentClaims?"Clasifica las tres afirmaciones independientes.":item.prompt}</h2>
   {item.visual&&<MathVisualStimulus visual={item.visual}/> }
   {item.mode==="clasificar"&&!complete&&<div className="space-y-4">
-   <p className="text-sm text-muted-foreground">{independentClaims?"Evalúa cada expresión por separado. Las tres decisiones forman una sola ronda.":"Evalúa cada afirmación con los datos del ejercicio. Las tres decisiones forman una sola ronda."}</p>
+   <p className="text-sm text-muted-foreground">{independentClaims?"Evalúa cada expresión por separado. Las tres decisiones forman una sola ronda.":transferClaim?"Usa los datos del ejercicio para las dos afirmaciones relacionadas; la expresión de otro cálculo se resuelve por separado. Las tres decisiones forman una sola ronda.":"Evalúa cada afirmación con los datos del ejercicio. Las tres decisiones forman una sola ronda."}</p>
    <div className="card-ink bg-background p-4"><p className="text-sm font-bold">Afirmación {choices.length+1} de 3</p>
     <p className="mt-2">{item.assertions[choices.length].text}</p></div>
    <div className="grid grid-cols-2 gap-2">
@@ -109,7 +110,7 @@ export function MathExerciseCard({item,onResult,onNext,isLast}:{
   </div>}
   {complete&&<div className="space-y-3">
    <LearningFeedback correct={correct} subtopic={item.subtopic} selected={given} expected={expected}
-    explanation={independentClaims?independentFeedback:(subdecisionFeedback?subdecisionFeedback+" ":"")+(!correct&&item.mode==="quiz"&&item.optionExplanations?.[given]?item.optionExplanations[given]+" ":"")+item.explanation+" Procedimiento comprobable: "+item.formula+"."}/>
+    explanation={independentClaims?independentFeedback:transferClaim?independentFeedback+" "+item.explanation+" Procedimiento comprobable: "+item.formula+".":(subdecisionFeedback?subdecisionFeedback+" ":"")+(!correct&&item.mode==="quiz"&&item.optionExplanations?.[given]?item.optionExplanations[given]+" ":"")+item.explanation+" Procedimiento comprobable: "+item.formula+"."}/>
    <button type="button" className="tile w-full bg-primary text-primary-foreground" onClick={onNext}>
     {isLast?"Ver resultados":"Continuar"}
    </button>
