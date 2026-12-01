@@ -1,0 +1,406 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-01",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Lectura crítica"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "espanol",
+        "topic": "Comprensión lectora",
+        "subtopic": "Lectura crítica"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            6
+          ],
+          "finding": "Página física 6: comprensión criterial, intencionalidad del autor, ideas explícitas e implícitas."
+        },
+        {
+          "source_id": "PAA-CB-GUIA",
+          "sha256": "6bcb3efc6c4074e0a7b1272d67b50bd8835cfb3e486411020039ba84b932e1fc",
+          "pages": [
+            11
+          ],
+          "finding": "Página física 11: seguir razonamiento, actitud, tono y estilo; responder por lo afirmado o implicado."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://formacion.intef.es/aulaenabierto/mod/book/view.php?chapterid=12664&id=8426",
+          "accessed_at": "2026-12-01",
+          "finding": "Evaluar fiabilidad, propósito y hecho/opinión; líneas 126–141.",
+          "limitations": "No equivalencia de dificultad PHUMA; no se ejecutaron actividades externas."
+        },
+        {
+          "url": "https://portalacademico.cch.unam.mx/alumno/tlriid2/unidad1/textosmodelo/textoArgumentativo",
+          "accessed_at": "2026-12-01",
+          "finding": "Tesis, finalidad y tipos de argumentos; líneas 79–98.",
+          "limitations": "No equivalencia de dificultad PHUMA; no se ejecutaron actividades externas."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "LC-01",
+          "statement": "Distinguir hechos comprobables y valoraciones",
+          "operation": "Distinguir hechos comprobables y valoraciones",
+          "depth": "Fundamentos",
+          "source_refs": [
+            "PHUMA-UNAH-2026",
+            "PAA-CB-GUIA"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "LC-02",
+          "statement": "Evaluar pertinencia de argumentos y evidencia",
+          "operation": "Evaluar pertinencia de argumentos y evidencia",
+          "depth": "Aplicación",
+          "source_refs": [
+            "PHUMA-UNAH-2026",
+            "PAA-CB-GUIA"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "LC-03",
+          "statement": "Identificar propósito, perspectiva y límites de una fuente",
+          "operation": "Identificar propósito, perspectiva y límites de una fuente",
+          "depth": "Contraste y límites",
+          "source_refs": [
+            "PHUMA-UNAH-2026",
+            "PAA-CB-GUIA"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "Un hecho comprobable no es necesariamente ya verificado; una valoración necesita criterios.",
+        "Tesis, argumentos, evidencia y propósito son elementos diferentes."
+      ],
+      "bridges": [
+        "Hecho frente a valoración: Registro → Valoración → Control",
+        "Tesis y argumento: Tesis → Evidencia inicial → Contraste",
+        "Propósito y límites: Emisor → Propósito → Límite"
+      ],
+      "common_errors": [
+        "Generalizar testimonios",
+        "Confundir opinión con dato",
+        "Confundir ausencia de evidencia con falsedad"
+      ],
+      "activities": [
+        {
+          "id": "LC-A1",
+          "objective_ids": [
+            "LC-01"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Revelación de relaciones y decisión con feedback",
+          "representation": "Matriz de contraste",
+          "prompt": "Un boletín dice: «La sala abrió a las 8 y registró 42 visitas. Es el espacio más acogedor del municipio». ¿Qué parte exige criterios de valoración adicionales?",
+          "expected_reasoning": "La superioridad en acogida es una valoración comparativa sin criterio ni medición; hora y visitas son afirmaciones verificables.",
+          "feedback": "La hora puede contrastarse con el registro. El conteo puede verificarse. La existencia de la sala no es la valoración comparativa.",
+          "help": "Relaciona las condiciones del caso antes de elegir.",
+          "acceptance": "Cuatro opciones distintas; una clave, explicación causal y ayudas voluntarias."
+        },
+        {
+          "id": "LC-A2",
+          "objective_ids": [
+            "LC-02"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Revelación de relaciones y decisión con feedback",
+          "representation": "Secuencia de tarjetas",
+          "prompt": "En una carta se propone instalar sombra en una cancha porque las mediciones al mediodía muestran temperaturas altas en las gradas sin cubierta. ¿Qué evidencia respaldaría más directamente la propuesta?",
+          "expected_reasoning": "Comparar condiciones equivalentes permite valorar si la sombra se relaciona con la temperatura; los demás materiales no examinan ese efecto.",
+          "feedback": "El plano no mide el efecto propuesto. La fotografía no compara temperaturas. El color de uniformes no prueba la utilidad de la sombra.",
+          "help": "Relaciona las condiciones del caso antes de elegir.",
+          "acceptance": "Cuatro opciones distintas; una clave, explicación causal y ayudas voluntarias."
+        },
+        {
+          "id": "LC-A3",
+          "objective_ids": [
+            "LC-03"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Revelación de relaciones y decisión con feedback",
+          "representation": "Secuencia de tarjetas",
+          "prompt": "Una empresa publica un anuncio: «Elija nuestras lámparas: diez clientes entrevistados dijeron que iluminan bien». No informa cómo seleccionó a los clientes. ¿Cuál evaluación es más precisa?",
+          "expected_reasoning": "El imperativo y la marca indican finalidad persuasiva; la muestra no permite generalizar, pero tampoco demuestra falsedad.",
+          "feedback": "Una muestra de selección desconocida no representa necesariamente a todos. El llamado a elegir el producto evidencia persuasión. Falta de información metodológica no equivale a falsedad.",
+          "help": "Relaciona las condiciones del caso antes de elegir.",
+          "acceptance": "Cuatro opciones distintas; una clave, explicación causal y ayudas voluntarias."
+        }
+      ],
+      "worked_examples": [
+        "La superioridad en acogida es una valoración comparativa sin criterio ni medición; hora y visitas son afirmaciones verificables."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "Un acta indica que se repararon seis pupitres en junio y añade que la reparación fue «extraordinaria». ¿Qué afirmación puede comprobarse mediante el inventario, sin establecer una escala de calidad?",
+          "solution": "Que se repararon seis pupitres",
+          "oracle": "El inventario permite contrastar la cantidad reparada; los juicios sobre calidad o satisfacción requieren otros criterios.",
+          "objective_ids": [
+            "LC-01"
+          ]
+        },
+        {
+          "prompt": "Una editorial sostiene que reorganizar las filas del comedor reduce la espera. ¿Qué información permitiría evaluar mejor ese argumento?",
+          "solution": "Los tiempos de espera antes y después, con demanda y personal comparables",
+          "oracle": "La comparación de tiempos controlando factores relevantes examina la consecuencia afirmada.",
+          "objective_ids": [
+            "LC-02"
+          ]
+        },
+        {
+          "prompt": "Un folleto de una academia asegura que su método es superior porque tres estudiantes elegidos por la propia academia mejoraron. ¿Qué límite debe señalar un lector crítico?",
+          "solution": "La selección de casos y la ausencia de comparación impiden establecer superioridad general",
+          "oracle": "Los casos seleccionados pueden ser reales; sin muestra representativa ni comparación no prueban superioridad.",
+          "objective_ids": [
+            "LC-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "LC-01",
+            "LC-02",
+            "LC-03"
+          ],
+          "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "LC-01",
+            "LC-02",
+            "LC-03"
+          ],
+          "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "LC-01",
+            "LC-02",
+            "LC-03"
+          ],
+          "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "LC-01",
+            "LC-02",
+            "LC-03"
+          ],
+          "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "LC-01",
+            "LC-02",
+            "LC-03"
+          ],
+          "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "LC-01",
+            "LC-02",
+            "LC-03"
+          ],
+          "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "LC-01",
+            "LC-02",
+            "LC-03"
+          ],
+          "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "LC-01",
+            "LC-02",
+            "LC-03"
+          ],
+          "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "LC-01",
+            "LC-02",
+            "LC-03"
+          ],
+          "operation": "Mapeo previsto por objetivo; cotejar correspondencia por ID en P2."
+        }
+      ],
+      "acceptance": [
+        "Acceso voluntario, retorno contextual y sin alteración del historial; sin puntaje ni racha del Repaso.",
+        "Reutilizar navegación y Task/Bridge del piloto solo mediante extracción con regresión y dependencias reconciliadas.",
+        "Comprobar cada decisión desde estímulo, opciones no equivalentes, feedback causal por error, foco y teclado; alternativa textual de organizadores.",
+        "Verificar transferencia nueva frente a banco real, Repaso y simulacro; C09 permanece abierto hasta P2."
+      ],
+      "external_research": {
+        "status": "LIMITADA",
+        "searches": [
+          {
+            "query": "INTEF UNAM lectura crítica argumentos evidencia propósito",
+            "date": "2026-12-01",
+            "channel": "web",
+            "results_reviewed": 2,
+            "finding": "Contraste institucional; sin simulacro específico ni reproducción audiovisual."
+          }
+        ],
+        "resources": [
+          {
+            "id": "intef-crit",
+            "url": "https://formacion.intef.es/aulaenabierto/mod/book/view.php?chapterid=12664&id=8426",
+            "title": "intef-crit",
+            "producer": "INTEF",
+            "lineage": "intef",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Texto visible en búsqueda/apertura 2026-12-01",
+            "finding": "Evaluar fiabilidad, propósito y hecho/opinión; líneas 126–141.",
+            "quality": "Fuente complementaria institucional",
+            "limitations": "No equivalencia de dificultad PHUMA; no se ejecutaron actividades externas.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "unam-arg",
+            "url": "https://portalacademico.cch.unam.mx/alumno/tlriid2/unidad1/textosmodelo/textoArgumentativo",
+            "title": "unam-arg",
+            "producer": "UNAM CCH",
+            "lineage": "unam",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Texto visible en búsqueda/apertura 2026-12-01",
+            "finding": "Tesis, finalidad y tipos de argumentos; líneas 79–98.",
+            "quality": "Fuente complementaria institucional",
+            "limitations": "No equivalencia de dificultad PHUMA; no se ejecutaron actividades externas.",
+            "decision": "REFUERZA"
+          }
+        ],
+        "coverage_note": "Ancla de temario oficial verificada; contraste cualitativo parcial.",
+        "stop_reason": "Checkpoint P0/P1 candidato; falta calibración PHUMA específica y cobertura de todos los objetivos del banco.",
+        "limitations": "Sin medición de dificultad ni adjudicación bilateral.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "intef-crit",
+              "unam-arg"
+            ],
+            "operation": "Distinguir hechos comprobables y valoraciones",
+            "reasoning_steps": "Identificar evidencia",
+            "prerequisites": "Lectura literal y fundamentos del subtema",
+            "representations": "Tarjetas progresivas y matrices",
+            "reading_load": "Variable según operación",
+            "distractors": "Confusiones de concepto, alcance y condición",
+            "format": "Cuatro alternativas; modalidades de juegos preservadas.",
+            "autonomy": "Ayudas voluntarias en aprendizaje, no en transferencia.",
+            "time_basis": "Sin medición",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Hecho frente a valoración",
+            "decision": "Comparable por operación curricular, no por dificultad medida."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "intef-crit",
+              "unam-arg"
+            ],
+            "operation": "Evaluar pertinencia de argumentos y evidencia",
+            "reasoning_steps": "Relacionar condiciones",
+            "prerequisites": "Lectura literal y fundamentos del subtema",
+            "representations": "Tarjetas progresivas y matrices",
+            "reading_load": "Variable según operación",
+            "distractors": "Confusiones de concepto, alcance y condición",
+            "format": "Cuatro alternativas; modalidades de juegos preservadas.",
+            "autonomy": "Ayudas voluntarias en aprendizaje, no en transferencia.",
+            "time_basis": "Sin medición",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "Tesis y argumento",
+            "decision": "Comparable por operación curricular, no por dificultad medida."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "intef-crit",
+              "unam-arg"
+            ],
+            "operation": "Identificar propósito, perspectiva y límites de una fuente",
+            "reasoning_steps": "Evaluar límites",
+            "prerequisites": "Lectura literal y fundamentos del subtema",
+            "representations": "Tarjetas progresivas y matrices",
+            "reading_load": "Variable según operación",
+            "distractors": "Confusiones de concepto, alcance y condición",
+            "format": "Cuatro alternativas; modalidades de juegos preservadas.",
+            "autonomy": "Ayudas voluntarias en aprendizaje, no en transferencia.",
+            "time_basis": "Sin medición",
+            "phuma_relation": "AMPLIACION",
+            "original_example": "Propósito y límites",
+            "decision": "Comparable por operación curricular, no por dificultad medida."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "LC-01",
+              "LC-02",
+              "LC-03"
+            ],
+            "resource_ids": [
+              "intef-crit",
+              "unam-arg"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Contraste de fundamentos y representación; contenido original, no copia de preguntas."
+          }
+        ]
+      }
+    }
+  ]
+}
