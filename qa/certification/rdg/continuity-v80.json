@@ -14,15 +14,15 @@
       "rdg_status": "RDG_READY",
       "contract_path": "qa/certification/rdg/contracts/MAT-ARIT-01-R4.json",
       "selection_paths": [
-        "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30-R56.json",
-        "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30-R56.json",
-        "qa/certification/rdg/selections/MAT-ARIT-01-R4-03-R56.json",
-        "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R26-R30-R56.json",
-        "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26-R56.json",
-        "qa/certification/rdg/selections/MAT-ARIT-01-R4-06-R26-R30-R56.json",
-        "qa/certification/rdg/selections/MAT-ARIT-01-R4-07-R26-R30-R56.json",
-        "qa/certification/rdg/selections/MAT-ARIT-01-R4-08-R20-R30-R56.json",
-        "qa/certification/rdg/selections/MAT-ARIT-01-R4-09-R56.json"
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30-R56-R64.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30-R56-R64.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-03-R56-R64.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R26-R30-R56-R64.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26-R56-R64.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-06-R26-R30-R56-R64.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-07-R26-R30-R56-R64.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-08-R20-R30-R56-R64.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-09-R56-R64.json"
       ],
       "ledger_paths": [
         "qa/certification/rdg/evidence/MAT-ARIT-01-v79-OP04-pass.json",
@@ -37,7 +37,7 @@
       "registered_pass": 193,
       "selected": 450,
       "remaining": 257,
-      "next_action": "R59: reparar 51 juicios redundantes por ID, verificar pasos y feedback de 257 pendientes; integrar solo sucesores con hashes reconciliados. C09 pendiente.",
+      "next_action": "R64: activar 51 reparaciones de clasificación y verificar 193 PASS previos. R63: 62 avanzados en reparación por profundidad. Adjudicación A–H y C09 pendientes.",
       "r56_previous_selection_paths": [
         "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30.json",
         "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30.json",
@@ -57,7 +57,19 @@
         "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
         "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
         "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json"
-      ]
+      ],
+      "r64_previous_selection_paths": [
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-03-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R26-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-06-R26-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-07-R26-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-08-R20-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-09-R56.json"
+      ],
+      "r64_repair_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R64-successors.json"
     },
     {
       "block_id": "ESPANOL-01",
@@ -84,5 +96,5 @@
       "next_action": "Complete external calibration and validate candidate, no public navigation."
     }
   ],
-  "notes": "R60: 46 expedientes A–H de contenido publicado bc3dc0a; CI 46597101097 SUCCESS y Render dep-dc778s8ae00c73aqpn10 LIVE; 193 PASS propuestos en registro, 257 REVIEW. C09 pendiente."
+  "notes": "R64 activa 51 correcciones con 49 hashes de CI R62 y 2 variaciones corregidas por repetición de clave, sujetos a CI. 193 PASS R60 conservados, 257 pendientes."
 }
