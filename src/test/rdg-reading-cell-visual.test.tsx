@@ -21,3 +21,14 @@ for(const route of REVIEW_CANDIDATE_ROUTES)it(route.id+" progressive visual orga
  expect(screen.queryByRole("region",{name:"Decisión conceptual"})).not.toBeInTheDocument();
  expect(screen.queryByRole("button",{name:"Revelar siguiente relación"})).not.toBeInTheDocument();
 });
+
+import {ReviewConceptDiagram} from "@/components/review/ReviewConceptDiagram";
+it("CE-A4 reveals shared structures before the two distinct models, without premature clues",()=>{
+ const {rerender}=render(<ReviewConceptDiagram taskId="CE-A4" shown={0}/>);
+ const labels=["Compartidos: núcleo, ADN y mitocondrias","Hoja: pared y cloroplastos","Otro: sin pared ni cloroplastos"];
+ for(let shown=0;shown<=3;shown++){
+  rerender(<ReviewConceptDiagram taskId="CE-A4" shown={shown}/>);
+  expect(screen.getByRole("img",{name:new RegExp(shown+" de 3 relaciones visibles")})).toBeInTheDocument();
+  labels.forEach((label,i)=>{if(i<shown)expect(screen.getByText(label,{exact:true})).toBeInTheDocument();else expect(screen.queryByText(label,{exact:true})).not.toBeInTheDocument();});
+ }
+});
