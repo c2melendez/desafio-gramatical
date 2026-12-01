@@ -1,7 +1,7 @@
 import {operationInverseR22FromPrompt} from "./oracle-operation-inverse-r22.mjs";
 import {MATH_LEVELS,MATH_MODES,MATH_TOPICS,MATH_LEVEL_COUNT,mathPool} from "../src/lib/math-m1.ts";
 import {MATH_M2_LEVEL_COUNT,mathM2Pool} from "../src/lib/math-m2.ts";
-import {MATH_M3_LEVEL_COUNT,MATH_M3_NEW_PER_LEVEL,MATH_M3_TOTAL,MATH_M3_NEW_TOTAL,mathM3Pool,mathM3NewPool,mathStimulusSignature} from "../src/lib/math-m3.ts";
+import {MATH_M3_LEVEL_COUNT,MATH_M3_NEW_PER_LEVEL,MATH_M3_TOTAL,MATH_M3_NEW_TOTAL,mathM3ActivePool,mathM3NewPool,mathStimulusSignature} from "../src/lib/math-m3.ts";
 import {mathM3R21CandidatePool} from "../src/lib/math-m3.ts";
 import {repairOperationR22Candidate} from "../src/lib/math-operations-r22-candidate.ts";
 import {repairOperationR23Candidate} from "../src/lib/math-operations-r23-candidate.ts";
@@ -67,7 +67,7 @@ let coreCount=0,newCount=0;
 for(const topic of MATH_TOPICS)for(const subtopic of topic.subtopics)
  for(const mode of MATH_MODES)for(const level of MATH_LEVELS){
  const core=mathM2Pool(topic.name,subtopic,level,mode),fresh=mathM3NewPool(topic.name,subtopic,level,mode);
- const bank=candidate?mathM3R21CandidatePool(topic.name,subtopic,level,mode).map(repairOperationR22Candidate).map(repairOperationR23Candidate):mathM3Pool(topic.name,subtopic,level,mode);
+ const bank=candidate?mathM3R21CandidatePool(topic.name,subtopic,level,mode).map(repairOperationR22Candidate).map(repairOperationR23Candidate):mathM3ActivePool(topic.name,subtopic,level,mode);
  const cell=topic.name+"/"+subtopic+"/"+mode+"/"+level,issuesBefore=issues.length;
  for(const issue of verifyMathM3Cell(bank,level))issues.push(cell+": structural guard "+issue);
  if(core.length!==MATH_M2_LEVEL_COUNT[level]||fresh.length!==MATH_M3_NEW_PER_LEVEL[level]||bank.length!==MATH_M3_LEVEL_COUNT[level])

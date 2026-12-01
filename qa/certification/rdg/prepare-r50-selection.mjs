@@ -16,7 +16,7 @@ const pass=front.ledger_paths.flatMap(p=>load(p).records).filter(q=>q.semantic_s
 need(pass.length===front.registered_pass&&new Set(pass.map(q=>q.id)).size===pass.length,'PASS union mismatch');
 for(const q of pass)need(old.get(q.id)===q.content_hash&&next.get(q.id)===q.content_hash,'PASS changed '+q.id);
 const seen=new Set(),changed=new Set();
-const manifests=front.selection_paths.map(p=>{
+const manifests=(front.r56_previous_selection_paths??front.selection_paths).map(p=>{
  const data=load(p);
  for(const q of data.items){
   need(!seen.has(q.id)&&old.get(q.id)===q.content_sha256,'selection mismatch '+q.id);seen.add(q.id);

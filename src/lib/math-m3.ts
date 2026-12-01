@@ -142,3 +142,8 @@ export function mathM3R38CandidatePool(topic:string,subtopic:string,level:Level,
 export function mathM3R50ActivationPool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{
  return mathM3R38CandidatePool(topic,subtopic,level,mode).map(repairOperationR41Candidate);
 }
+
+/** Student-facing R56 pool. R30 remains reproducible for historical evidence. */
+export function mathM3ActivePool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{
+ return mathM3R50ActivationPool(topic,subtopic,level,mode);
+}
