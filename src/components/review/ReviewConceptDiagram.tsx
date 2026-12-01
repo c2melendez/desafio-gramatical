@@ -10,6 +10,9 @@ export function ReviewConceptDiagram({taskId,shown}:{taskId:string;shown:number}
  const nodes=labels[taskId];if(!nodes)return null;
  const cell=taskId==="CE-A2"||taskId==="CE-A4";
  const process=taskId==="CE-A3";
+ const converge=taskId==="IP-A2"||taskId==="IP-A3";
+ const contrast=taskId==="CE-A1";
+ const tokens:Record<string,readonly string[]>={"IP-A1":["Semillas","Medios","Siembra"],"IP-A2":["Recipientes","Bolsas"],"IP-A3":["Sábado","Otros días","Acceso"],"CE-A1":["Organización","Dependencia"]};
  const count=Math.max(0,Math.min(shown,nodes.length));
  const x=(i:number)=>nodes.length===2?100+i*200:70+i*130;
  return <figure className="rounded-lg border border-foreground p-2">
@@ -21,11 +24,13 @@ export function ReviewConceptDiagram({taskId,shown}:{taskId:string;shown:number}
  </g>}
  {count>=2&&<g transform="translate(300 73)"><ellipse rx="64" ry="48" fill="#dbeafe" stroke="#2563eb" strokeWidth="3"/><circle r="21" fill="#c4b5fd" stroke="#6d28d9" strokeWidth="3"/><ellipse cx="-37" cy="20" rx="13" ry="7" fill="#fde68a" stroke="#92400e"/><ellipse cx="37" cy="-19" rx="13" ry="7" fill="#fde68a" stroke="#92400e"/></g>}
  </>:<>
- {nodes.map((_,i)=>i>0&&i<count?<path key={i} d={`M${x(i-1)+46} 72 H${x(i)-46} m-7 -5 l7 5 -7 5`} fill="none" stroke="currentColor" strokeWidth="2"/>:null)}
+ {nodes.map((_,i)=>!converge&&!contrast&&i>0&&i<count?<path key={i} d={`M${x(i-1)+46} 72 H${x(i)-46} m-7 -5 l7 5 -7 5`} fill="none" stroke="currentColor" strokeWidth="2"/>:null)}
+ {converge&&count===nodes.length&&<g stroke="currentColor" fill="none" strokeWidth="2">{nodes.map((name,i)=><path key={name} d={`M${x(i)} 105 L200 125`}/>)}</g>}
+ {converge&&count===nodes.length&&<text x="200" y="139" textAnchor="middle" fontSize="12" fill="currentColor">{taskId==="IP-A2"?"Efecto común":"Síntesis fiel"}</text>}
  {nodes.map((name,i)=><g key={name} transform={`translate(${x(i)} 72)`}>
  <rect x="-44" y="-31" width="88" height="62" rx="12" fill={i<count?"#dbeafe":"none"} stroke={i<count?"#2563eb":"currentColor"} strokeDasharray={i<count?undefined:"4 4"}/>
- <text textAnchor="middle" y="5" fontSize="11" fill={i<count?"#1e3a8a":"currentColor"}>{i<count?(process?["ARNm","Ribosoma","Proteína"][i]:"✓"):"?"}</text></g>)}
+ <text textAnchor="middle" y="5" fontSize="11" fill={i<count?"#1e3a8a":"currentColor"}>{i<count?(process?["ARNm","Ribosoma","Proteína"][i]:tokens[taskId]?.[i]??"✓"):"?"}</text></g>)}
  </>}
- {nodes.map((name,i)=><text key={name} x={x(i)} y="146" textAnchor="middle" fontSize="13" fill="currentColor">{i<count?name:"Por explorar"}</text>)}
+ {nodes.map((name,i)=><text key={name} x={x(i)} y={converge?165:146} textAnchor="middle" fontSize="13" fill="currentColor">{i<count?name:"Por explorar"}</text>)}
  </svg><figcaption className="text-xs text-muted-foreground">{cell?"Modelo esquemático, no a escala.":"Relaciones del razonamiento."} Los detalles se revelan en las tarjetas siguientes.</figcaption></figure>;
 }
