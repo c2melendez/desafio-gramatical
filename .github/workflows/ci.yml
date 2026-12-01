@@ -73,6 +73,16 @@ jobs:
           name: phuma-r52-visible
           path: phuma-r52-visible.json
           if-no-files-found: error
+      - name: R56 - evaluación intensiva de los 303 ejercicios pendientes
+        run: |
+          node --import ./scripts/ts-resolve.mjs qa/certification/rdg/audit-r56-intensive.mjs > r56-intensive.json
+          node -e 'const r=require("./r56-intensive.json");console.log(JSON.stringify(r.summary));if(r.summary.examined!==303||r.summary.historical_preserved!==147)process.exit(1)'
+      - name: R56 - conservar expedientes diagnósticos individuales
+        uses: actions/upload-artifact@v4
+        with:
+          name: r56-intensive-operations
+          path: r56-intensive.json
+          if-no-files-found: error
       - name: R50 - comprobar reconciliación de sucesores sin activación
         run: node --import ./scripts/ts-resolve.mjs qa/certification/rdg/prepare-r50-selection.mjs
       - name: STEM-05 - conservar cola incremental por ID y hash
