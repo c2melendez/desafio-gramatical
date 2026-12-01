@@ -12,8 +12,8 @@ const bank=fn=>new Map(MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>fn('Aritmét
 const old=bank(mathM3Pool),next=bank(mathM3R50ActivationPool);
 need(old.size===450&&next.size===450&&expected.size===46,'scope mismatch');
 for(const [id,h] of old){const q=expected.get(id);need(q?h===q.live_content_sha256&&next.get(id)===q.content_hash:next.get(id)===h,'unexpected content '+id);}
-const pass=front.ledger_paths.flatMap(p=>load(p).records).filter(q=>q.semantic_status==='PASS_SEMANTIC');
-need(pass.length===front.registered_pass&&new Set(pass.map(q=>q.id)).size===pass.length,'PASS union mismatch');
+const pass=(front.r60_prior_ledger_paths??front.ledger_paths).flatMap(p=>load(p).records).filter(q=>q.semantic_status==='PASS_SEMANTIC');
+need(pass.length===(front.r60_prior_ledger_paths?147:front.registered_pass)&&new Set(pass.map(q=>q.id)).size===pass.length,'PASS union mismatch');
 for(const q of pass)need(old.get(q.id)===q.content_hash&&next.get(q.id)===q.content_hash,'PASS changed '+q.id);
 const seen=new Set(),changed=new Set();
 const manifests=(front.r56_previous_selection_paths??front.selection_paths).map(p=>{

@@ -16,7 +16,7 @@ const need=(c,m)=>{if(!c)throw Error(m)};
 const front=load("qa/certification/rdg/continuity-v80.json").fronts.find(x=>x.block_id==="MAT-ARIT-01");
 const state=load("qa/certification/batch-state.json").rdg_continuity;
 const contract=load(front.contract_path);
-const passes=new Map(front.ledger_paths.flatMap(p=>load(p).records).filter(x=>x.semantic_status==="PASS_SEMANTIC").map(x=>[x.id,x]));
+const passes=new Map((front.r60_prior_ledger_paths??front.ledger_paths).flatMap(p=>load(p).records).filter(x=>x.semantic_status==="PASS_SEMANTIC").map(x=>[x.id,x]));
 const selections=new Map(front.selection_paths.flatMap(p=>load(p).items).map(x=>[x.id,x]));
 const successor=new Map(load("qa/certification/rdg/evidence/MAT-ARIT-01-R56-individual-review.json").records.map(x=>[x.id,x]));
 const bank=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3ActivePool("Aritmética","Operaciones",l,m)));
