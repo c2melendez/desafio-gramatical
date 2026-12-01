@@ -28,7 +28,7 @@ export function buildBatches(tasks,limit=450){
  return {authority:'WORK_BATCHES_ONLY_NO_PASS_NO_REUSE',unique_ids:seen.size,batch_limit:limit,batches,new_pass:0};
 }
 
-export function playBatches(index,queue,dossiers){
+export function playBatches(index,queue,dossiers,models=new Map()){
  need(dossiers.authority==='DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE'&&dossiers.new_pass===0&&queue.new_pass===0,'invalid native authority');
  const work=new Map(queue.entries.map(e=>[e.id,e])),rows=new Map(index.entries.map(e=>[e.id,e]));
  need(work.size===queue.entries.length&&rows.size===index.entries.length&&work.size===rows.size&&dossiers.records.length===rows.size,'cohort mismatch');
@@ -48,7 +48,7 @@ export function playBatches(index,queue,dossiers){
    need(e.queue==='REVISION_SEMANTICA'&&e.live_content_sha256===e.content_sha256&&r.live_current&&r.blockers.length===0&&r.conflicts.length===0&&r.insufficient.length===0&&r.pending.length===0&&criteria.every(c=>r.criteria[c].status==='ASSESSED_SUFFICIENT'&&r.criteria[c].score>=3&&r.criteria[c].score<=4)&&r.criteria.B.oracle_status==='VERIFIED','submission not complete');
    missing=[];
   }
-  tasks.push({id:r.id,hash:r.content_sha256,scope:dossiers.scope,stage,criteria:missing});
+  tasks.push({id:r.id,hash:r.content_sha256,scope:dossiers.scope,stage,criteria:missing,family:models.get(r.id)?.operation});
  }
  const result=buildBatches(tasks);
  return {...result,preserved:rows.size-tasks.length};

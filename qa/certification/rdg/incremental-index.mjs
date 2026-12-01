@@ -6,18 +6,20 @@ import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
 import {assembleDossiers,operationsReceipts} from './adjudication.mjs';
 import {playBatches,runFronts} from './production-batches.mjs';
+import {executeOperationsB} from './operations-b-executor.mjs';
 const need=(condition,message)=>{if(!condition)throw Error(message)};
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 const scopeKey=s=>JSON.stringify([s.area,s.topic,s.subtopic]);
 // Reuse the live inventory producer and the selector's exact item serialization.
-export async function liveInventory(scope,locations=null){
+export async function liveInventory(scope,locations=null,models=null){
  const [{coverageRows},{pool}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
  const current=new Map();
  for(const row of coverageRows().filter(row=>sameScope(row,scope)))for(const item of pool(row)){
   need(typeof item.id==='string'&&item.id.length>0&&!current.has(item.id),'invalid or duplicate live ID: '+item.id);
   current.set(item.id,hash(JSON.stringify(item)));
   if(locations)locations.set(item.id,JSON.stringify([row.mode,row.level]));
+  if(models)models.set(item.id,item);
  }
  need(current.size>0,'live inventory unavailable for scope');
  return current;
@@ -268,12 +270,15 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const [{coverageRows},{inventoryItems}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
   const liveCells=new Map();
   const executed=await runFronts(checkpoint.fronts.filter(f=>f.phase==='P2'),async f=>{
-   const locations=new Map();liveCells.set(f.block_id,locations);
-   const index=await loadFront(f,undefined,scope=>liveInventory(scope,locations));
+   const locations=new Map(),models=new Map();liveCells.set(f.block_id,locations);
+   const index=await loadFront(f,undefined,scope=>liveInventory(scope,locations,models));
    const context={scope:f.block_id,repository:'c2melendez/desafio-gramatical',criteria_revision:checkpoint.criteria_revision,dependencies:JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes};
-   const adjudication=assembleDossiers(index,f.block_id==='MAT-ARIT-01'?operationsReceipts(context):[],context);
+   const prior=f.block_id==='MAT-ARIT-01'?operationsReceipts(context):[];
+   const initial=assembleDossiers(index,prior,context);
+   const b_execution=f.block_id==='MAT-ARIT-01'?executeOperationsB(index,models,initial,context):null;
+   const adjudication=b_execution?assembleDossiers(index,[...prior,...b_execution.receipts],context):initial;
    const work_queue=prioritizePending(index,loadRepairGroups(f));
-   return {block_id:f.block_id,...index,work_queue,adjudication,production_batches:playBatches(index,work_queue,adjudication)};
+   return {block_id:f.block_id,...index,work_queue,adjudication,b_execution,production_batches:playBatches(index,work_queue,adjudication,models)};
   });
   const result=executed.results;
   if(executed.errors.length){

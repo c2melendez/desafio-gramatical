@@ -283,3 +283,30 @@ test('native independent fronts retain successful results on sibling failure',as
  assert.deepEqual(result.results,['b']);assert.equal(result.errors[0].block_id,'a');
  assert.equal(result.timings[0].block_id,'b');
 });
+
+import {evaluateVisibleB,executeOperationsB} from './operations-b-executor.mjs';
+test('native B executes visible keys independently and fails closed on ambiguous options or unsupported steps',()=>{
+ const quiz={id:'quiz',mode:'quiz',operation:'sum',prompt:'Calcula 3+4. ¿Cuál es el resultado?',options:['7','8','6','9'],answerIndex:0};
+ assert.equal(evaluateVisibleB(quiz).status,'VERIFIED');
+ assert.equal(evaluateVisibleB({...quiz,answerIndex:1}).status,'REVIEW');
+ assert.equal(evaluateVisibleB({...quiz,options:['7','14/2','6','9']}).status,'REVIEW');
+ assert.equal(evaluateVisibleB({...quiz,mode:'construir'}).status,'PARTIAL');
+ assert.equal(evaluateVisibleB({...quiz,prompt:'Completa □×□=4. ¿Qué entero sustituye □?'}).status,'REVIEW');
+ const cls={mode:'clasificar',assertions:[{text:'La expresión 2+3 vale 5.',truth:true},{text:'La expresión 4×2 vale 7.',truth:false},{text:'La expresión 9−3 vale 6.',truth:true}]};
+ assert.equal(evaluateVisibleB(cls).status,'VERIFIED');
+ assert.equal(evaluateVisibleB({...cls,assertions:cls.assertions.map(a=>({...a,truth:!a.truth}))}).status,'REVIEW');
+});
+test('native B receipts are isolated by live hash and do not reschedule complete B or PASS',()=>{
+ const q={id:'new',mode:'quiz',operation:'sum',prompt:'Calcula 3+4. ¿Cuál es el resultado?',options:['7','8','6','9'],answerIndex:0};
+ const digest=createHash('sha256').update(JSON.stringify(q)).digest('hex');
+ const context={scope:'MAT-ARIT-01',repository:'c2melendez/desafio-gramatical',criteria_revision:'7.9',dependencies:{p:h}};
+ const index={entries:[{id:q.id,content_sha256:digest,live_content_sha256:digest,queue:'REVISION_SEMANTICA',reasons:['NO_PASS_RECORD']}]};
+ const models=new Map([[q.id,q]]);
+ const before=assembleDossiers(index,[],context),run=executeOperationsB(index,models,before,context);
+ assert.equal(run.counts.verified,1);assert.equal(run.new_pass,0);
+ const after=assembleDossiers(index,run.receipts,context);
+ assert.equal(after.records[0].criteria.B.status,'ASSESSED_SUFFICIENT');
+ assert.equal(after.records[0].pending.length,7);assert.equal(after.new_pass,0);
+ assert.equal(executeOperationsB(index,models,after,context).counts.attempted,0);
+ assert.throws(()=>executeOperationsB(index,new Map([[q.id,{...q,answerIndex:1}]]),before,context),/live model hash/);
+});
