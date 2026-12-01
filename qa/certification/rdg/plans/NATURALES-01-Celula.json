@@ -88,12 +88,14 @@
         "La célula es unidad estructural y funcional de los seres vivos; células provienen de células preexistentes. Virus son acelulares y requieren hospedero para replicarse.",
         "Modelos típicos comparten membrana, citoplasma, material genético y ribosomas; procariotas no tienen núcleo delimitado por membrana.",
         "Núcleo, ribosomas, mitocondrias, retículo, Golgi, membrana, pared, cloroplastos y vacuolas: estructura y función; no atribuir todos los organelos a toda célula.",
-        "Célula vegetal típica fotosintética: pared de celulosa y cloroplastos; células animales carecen de ambos; no toda célula vegetal tiene cloroplastos."
+        "Célula vegetal típica fotosintética: pared de celulosa y cloroplastos; células animales carecen de ambos; no toda célula vegetal tiene cloroplastos.",
+        "Mapa funcional de apoyo CE-02/03/04: membrana, pared, vacuola, citoplasma, núcleo, ribosoma, retículo rugoso, Golgi, mitocondria, cloroplasto y organización procariota; distinguir estructura, función, ejemplo y modelo sin universalizaciones."
       ],
       "bridges": [
         "Organizador de teoría → componentes → tipos → función, con descripción textual equivalente.",
         "Comparar modelos típicos con etiquetas seleccionables, no solo color.",
-        "Enlazar organelo → proceso → consecuencia; distinguir ATP, proteína y material genético."
+        "Enlazar organelo → proceso → consecuencia; distinguir ATP, proteína y material genético.",
+        "Explorar agrupaciones de intercambio y soporte, información y fabricación, transformación de energía y organización procariota; reconstruir mapa voluntario y ocultarlo en transferencia."
       ],
       "common_errors": [
         "Confundir virus con célula procariota.",
