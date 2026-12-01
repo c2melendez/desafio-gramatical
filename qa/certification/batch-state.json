@@ -75,7 +75,7 @@
     "plan_sha256": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "external_research_required": true,
     "research_status": "CALIBRACION_CUALITATIVA_CON_LIMITACIONES",
-    "next_action": "R59: reparar 51 juicios redundantes por ID, verificar pasos y feedback de 257 pendientes; integrar solo sucesores con hashes reconciliados. C09 pendiente.",
+    "next_action": "R64 activar 51 correcciones; adjudicar por ID y reparar 62 avanzados; C09 pendiente.",
     "previous_publication": {
       "sha": "f76f67b48019e982928bc0c0f8cb53d69dd4e5c9",
       "candidate_ci": 45710370482,
@@ -1017,6 +1017,14 @@
       "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
       "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
       "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json"
-    ]
+    ],
+    "r64_revision": {
+      "status": "ACTIVATION_PROPOSED",
+      "successors": 51,
+      "registered_pass": 193,
+      "remaining": 257,
+      "repair_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R64-successors.json",
+      "source_ci": 46601297750
+    }
   }
 }

@@ -56,12 +56,17 @@ test('real repository index and preserved legacy continuity',async()=>{
  const f=checkpoint.fronts.find(x=>x.block_id==='MAT-ARIT-01');
  assert.deepEqual(f.r56_previous_selection_paths??f.selection_paths,state.rdg_continuity.selection_paths);
  if(f.r56_previous_selection_paths){
-  assert.equal(f.selection_paths.length,f.r56_previous_selection_paths.length);
-  for(let i=0;i<f.selection_paths.length;i++){
-   const current=JSON.parse(readFileSync(f.selection_paths[i],'utf8')),previous=JSON.parse(readFileSync(f.r56_previous_selection_paths[i],'utf8'));
+  const r56=f.r64_previous_selection_paths??f.selection_paths;
+  assert.equal(r56.length,f.r56_previous_selection_paths.length);
+  for(let i=0;i<r56.length;i++){
+   const current=JSON.parse(readFileSync(r56[i],'utf8')),previous=JSON.parse(readFileSync(f.r56_previous_selection_paths[i],'utf8'));
    assert.equal(current.previous_selection,f.r56_previous_selection_paths[i]);
    assert.deepEqual(current.items.map(x=>x.id),previous.items.map(x=>x.id));
   }
+ }
+ if(f.r64_previous_selection_paths){
+  assert.equal(f.selection_paths.length,f.r64_previous_selection_paths.length);
+  for(let i=0;i<f.selection_paths.length;i++){const current=JSON.parse(readFileSync(f.selection_paths[i],'utf8')),prior=JSON.parse(readFileSync(f.r64_previous_selection_paths[i],'utf8'));assert.equal(current.previous_selection,f.r64_previous_selection_paths[i]);assert.deepEqual(current.items.map(x=>x.id),prior.items.map(x=>x.id));}
  }assert.deepEqual(f.ledger_paths,state.rdg_continuity.v79_semantic_pass_paths);
  const result=await loadFront(f);
  assert.equal(result.counts.selected,450);assert.equal(result.counts.registered_pass,state.rdg_continuity.semantic_pass_ids);assert.equal(result.counts.new_pass,0);assert.equal(result.counts.reusable+result.counts.revalidation+result.counts.review,result.counts.selected);
@@ -72,7 +77,7 @@ test('real repository index and preserved legacy continuity',async()=>{
  // R30 introduced 62 successors; current PASS may consume those repairs.
  const repairs=new Set(loadRepairGroups(f).flatMap(g=>g.records.map(r=>r.id)));
  const resolved=result.entries.filter(e=>repairs.has(e.id)&&e.queue==='EVIDENCIA_VIGENTE').length;
- assert.equal(repairs.size,62);assert.equal(queue.counts.ADJUDICAR_SUCESOR,62-resolved);assert.equal(queue.counts.REVALIDAR,0);assert.equal(queue.counts.PRESERVAR_EVIDENCIA,f.registered_pass);assert.equal(queue.counts.REVISION_ORDINARIA,450-f.registered_pass-(62-resolved));
+ const expectedRepairs=62+(f.r64_repair_path?51:0);assert.equal(repairs.size,expectedRepairs);assert.equal(queue.counts.ADJUDICAR_SUCESOR,expectedRepairs-resolved);assert.equal(queue.counts.REVALIDAR,0);assert.equal(queue.counts.PRESERVAR_EVIDENCIA,f.registered_pass);assert.equal(queue.counts.REVISION_ORDINARIA,450-f.registered_pass-(expectedRepairs-resolved));
  assert.equal(queue.new_pass,0);assert.equal(queue.publication_authorized,false);
  assert.ok(queue.entries.every(e=>e.action!=='REVISION_ORDINARIA'||e.repair===null));
  console.log('RDG_STEM05_QUEUE '+JSON.stringify(queue.counts));

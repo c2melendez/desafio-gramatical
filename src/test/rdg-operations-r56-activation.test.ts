@@ -1,7 +1,7 @@
 import {expect,it} from "vitest";
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
-import {mathM3ActivePool,mathM3Pool} from "@/lib/math-m3";
+import {mathM3R50ActivationPool,mathM3Pool} from "@/lib/math-m3";
 import {MATH_LEVELS,MATH_MODES,MATH_TOPICS} from "@/lib/math-m1";
 import {verifyMathM3Cell} from "@/lib/math-m3-guards";
 const sha=(x:unknown)=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
@@ -12,7 +12,7 @@ it("R56 activates exactly 46 replacements, preserves all other math content and 
  const candidate=new Map<string,string>(oldLedger.map((q:{id:string;content_hash:string})=>[q.id,q.content_hash]));
  const changed=new Set<string>(),live=new Map<string,string>();
  for(const t of MATH_TOPICS)for(const s of t.subtopics)for(const l of MATH_LEVELS)for(const m of MATH_MODES){
-  const old=mathM3Pool(t.name,s,l,m),next=mathM3ActivePool(t.name,s,l,m);
+  const old=mathM3Pool(t.name,s,l,m),next=mathM3R50ActivationPool(t.name,s,l,m);
   expect(next.length).toBe(old.length);expect(verifyMathM3Cell(next,l)).toEqual([]);
   for(let i=0;i<old.length;i++){expect(next[i].id).toBe(old[i].id);const h=sha(next[i]);
    if(h!==sha(old[i])){expect(candidate.get(next[i].id)).toBe(h);changed.add(next[i].id);}
@@ -20,7 +20,7 @@ it("R56 activates exactly 46 replacements, preserves all other math content and 
   }
  }
  expect(changed.size).toBe(46);expect(live.size).toBe(450);
- const selections=front.selection_paths.flatMap((p:string)=>load(p).items);
+ const selections=(front.r64_previous_selection_paths??front.selection_paths).flatMap((p:string)=>load(p).items);
  expect(selections).toHaveLength(450);
  expect(new Set(selections.map((x:{id:string})=>x.id)).size).toBe(450);
  for(const x of selections)expect(live.get(x.id)).toBe(x.content_sha256);
