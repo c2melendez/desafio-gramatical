@@ -28,7 +28,10 @@ it("R99: reconcile exactly 54 approved-for-projection successors with the native
  const manifests=f.selection_paths.map((path:string)=>({path,data:read(path)})),reconciled=reconcileR99Selections(manifests,e.records,old,future,passed);
  expect(reconciled.changes).toHaveLength(54);
  const dependencies=read(f.contract_path).dependency_hashes;
- const idx=indexEvidence({scope:f.scope,manifests:reconciled.manifests,ledgers,dependencies,currentDependencies:dependencies,currentItems:future});
+ const currentDependencies=Object.fromEntries(Object.keys(dependencies).map(path=>[path,createHash("sha256").update(readFileSync(path)).digest("hex")]));
+ expect(currentDependencies).toEqual(dependencies);
+ expect(e.sources.local.conclusion).toBe("success");
+ const idx=indexEvidence({scope:f.scope,manifests:reconciled.manifests,ledgers,dependencies,currentDependencies,currentItems:future});
  expect(idx.counts).toEqual({selected:450,registered_pass:227,reusable:227,revalidation:0,review:223,new_pass:0});
  for(const id of passed)expect(future.get(id)).toBe(old.get(id));
  const retained=e.records.filter((r:{activation_decision:string})=>r.activation_decision==="REPAIR_BEFORE_ACTIVATION");
