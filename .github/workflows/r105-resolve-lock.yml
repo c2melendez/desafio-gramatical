@@ -16,7 +16,8 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - name: Resolve exact patched dependency and record registry metadata
         run: |
-          npm view minimatch@11.0.10 version dist.integrity dependencies --json
+          npm view minimatch time --json > /tmp/minimatch-times.json
+          node --input-type=module -e 'import fs from "node:fs"; const t=JSON.parse(fs.readFileSync("/tmp/minimatch-times.json")); const versions=Object.keys(t).filter(v=>/^11\\.0\\.\\d+$/.test(v)&&Number(v.split(".")[2])>=7&&Date.now()-Date.parse(t[v])>=86400000).sort((a,b)=>Number(b.split(".")[2])-Number(a.split(".")[2])); console.log("Mature patched versions:",versions.map(v=>[v,t[v]])); if(!versions.length)process.exit(2); const p=JSON.parse(fs.readFileSync("package.json")); p.overrides["@typescript-eslint/typescript-estree>minimatch"]=versions[0]; fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\\n"); console.log("Selected",versions[0]);'
           bun install --lockfile-only --ignore-scripts
           git diff -- bun.lock
           bun audit
@@ -24,4 +25,6 @@ jobs:
         if: always()
         with:
           name: r105-resolved-lock
-          path: bun.lock
+          path: |
+            bun.lock
+            package.json
