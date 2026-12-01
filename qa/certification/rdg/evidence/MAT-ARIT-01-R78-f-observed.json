@@ -3,7 +3,6 @@
   "scope": "MAT-ARIT-01",
   "source_run": 46644572420,
   "source_job": 142632279058,
-  "source_integrated_sha": "74383d3d5e54f8b050a6ad6d3cd38d47f709a40a",
   "source_log_marker": "R78_F_ID",
   "records": [
     {
@@ -1362,5 +1361,7 @@
         "PUBLICATION"
       ]
     }
-  ]
+  ],
+  "source_head_sha": "74383d3d5e54f8b050a6ad6d3cd38d47f709a40a",
+  "tested_checkout": "7161e77e565c610004dc23e29d13f3a1d267938d"
 }
