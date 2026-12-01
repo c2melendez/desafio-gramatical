@@ -31,8 +31,8 @@ function parseClaim(s:string){
 it("R37: all 15 pending R21 IDs, 45 independent visible decisions, no live bank change",()=>{
  const bank=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3Pool("Aritmética","Operaciones",l,m)));
  const reviews=readRecords("qa/certification/rdg/evidence/MAT-ARIT-01-R34-r21-review.json");
- const continuity=JSON.parse(readFileSync("qa/certification/batch-state.json","utf8")) as {rdg_continuity:{v79_semantic_pass_paths:string[];semantic_pass_ids:number}};
- const pass=continuity.rdg_continuity.v79_semantic_pass_paths.flatMap(readRecords).filter(r=>r.semantic_status==="PASS_SEMANTIC");
+ const continuity=JSON.parse(readFileSync("qa/certification/batch-state.json","utf8")) as {rdg_continuity:{v79_semantic_pass_paths:string[];r60_prior_ledger_paths?:string[];semantic_pass_ids:number}};
+ const pass=(continuity.rdg_continuity.r60_prior_ledger_paths??continuity.rdg_continuity.v79_semantic_pass_paths).flatMap(readRecords).filter(r=>r.semantic_status==="PASS_SEMANTIC");
  const approved=new Set(pass.map(r=>r.id));
  const pending=reviews.filter(r=>!r.id.includes("-avanzado-")&&!approved.has(r.id));
  expect(new Set(R37_IDS)).toEqual(new Set(pending.map(r=>r.id)));
@@ -66,7 +66,7 @@ it("R37: all 15 pending R21 IDs, 45 independent visible decisions, no live bank 
   console.log("RDG_R37_CANDIDATE "+JSON.stringify({id:x.id,previous:hash(x),candidate:hash(y),assertions:y.assertions,semantic_status:"REVIEW"}));
  }
  expect({basic,intermediate,claims,tupleSignals}).toEqual({basic:4,intermediate:11,claims:45,tupleSignals:2});
- expect(approved.size).toBe(continuity.rdg_continuity.semantic_pass_ids);
+ expect(approved.size).toBe(continuity.rdg_continuity.r60_prior_ledger_paths?147:continuity.rdg_continuity.semantic_pass_ids);
  for(const r of pass)expect(hash(bank.find(x=>x.id===r.id))).toBe(r.content_hash);
  console.log("RDG_R37_SUMMARY "+JSON.stringify({basic,intermediate,claims,tupleSignals,old_pass:approved.size,new_pass:0}));
 });

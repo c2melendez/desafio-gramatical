@@ -22,7 +22,7 @@ it("R36: 31 inactive successors, 93 independent visible judgments, scope and neg
  const bank=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3Pool("Aritmética","Operaciones",l,m)));
  const review=load("qa/certification/rdg/evidence/MAT-ARIT-01-R34-r21-review.json");
  const s=load("qa/certification/batch-state.json").rdg_continuity;
- const old=s.v79_semantic_pass_paths.flatMap((p:string)=>load(p).records.filter((r:{semantic_status:string})=>r.semantic_status==="PASS_SEMANTIC"));
+ const old=(s.r60_prior_ledger_paths??s.v79_semantic_pass_paths).flatMap((p:string)=>load(p).records.filter((r:{semantic_status:string})=>r.semantic_status==="PASS_SEMANTIC"));
  const pass=new Set(old.map((r:{id:string})=>r.id)),ids=new Set(R36_IDS),families=new Set<string>(),expressions=new Set<string>(),prompts=new Set<string>(),masks=new Set<string>();
  let claims=0,changed=0;
  expect(bank).toHaveLength(450);expect(ids.size).toBe(31);

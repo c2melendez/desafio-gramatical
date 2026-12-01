@@ -31,12 +31,13 @@
         "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
         "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
         "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
-        "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json"
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json"
       ],
-      "registered_pass": 147,
+      "registered_pass": 193,
       "selected": 450,
-      "remaining": 303,
-      "next_action": "R56: verificar activación 46, adjudicar A–H y revisar los 257 restantes. C09 pendiente.",
+      "remaining": 257,
+      "next_action": "R59: reparar 51 juicios redundantes por ID, verificar pasos y feedback de 257 pendientes; integrar solo sucesores con hashes reconciliados. C09 pendiente.",
       "r56_previous_selection_paths": [
         "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30.json",
         "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30.json",
@@ -47,6 +48,15 @@
         "qa/certification/rdg/selections/MAT-ARIT-01-R4-07-R26-R30.json",
         "qa/certification/rdg/selections/MAT-ARIT-01-R4-08-R20-R30.json",
         "qa/certification/rdg/selections/MAT-ARIT-01-R4-09.json"
+      ],
+      "r60_prior_ledger_paths": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-OP04-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R15-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R12-R14-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json"
       ]
     },
     {
@@ -74,5 +84,5 @@
       "next_action": "Complete external calibration and validate candidate, no public navigation."
     }
   ],
-  "notes": "R56: capa activa propuesta con 46 sustituciones; 147 PASS registrados preservados, 303 sin PASS nuevo. R54 cribado bilateral sin coincidencias textuales, no prueba semántica."
+  "notes": "R60: 46 expedientes A–H de contenido publicado bc3dc0a; CI 46597101097 SUCCESS y Render dep-dc778s8ae00c73aqpn10 LIVE; 193 PASS propuestos en registro, 257 REVIEW. C09 pendiente."
 }

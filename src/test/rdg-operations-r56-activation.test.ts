@@ -25,6 +25,6 @@ it("R56 activates exactly 46 replacements, preserves all other math content and 
  expect(new Set(selections.map((x:{id:string})=>x.id)).size).toBe(450);
  for(const x of selections)expect(live.get(x.id)).toBe(x.content_sha256);
  const passes=front.ledger_paths.flatMap((p:string)=>load(p).records).filter((x:{semantic_status:string})=>x.semantic_status==="PASS_SEMANTIC");
- expect(passes).toHaveLength(147);
+ expect(passes).toHaveLength(front.registered_pass);
  for(const x of passes)expect(live.get(x.id)).toBe(x.content_hash);
 },90000);

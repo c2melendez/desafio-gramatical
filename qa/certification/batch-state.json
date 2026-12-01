@@ -75,7 +75,7 @@
     "plan_sha256": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "external_research_required": true,
     "research_status": "CALIBRACION_CUALITATIVA_CON_LIMITACIONES",
-    "next_action": "R46 verificado (46 candidatos, 138 afirmaciones, 0 REVIEW) pero pendiente de activación: live hash != candidate hash. Próximo: P1 activar R36/R37/R41 en mathM3Pool + regenerar selección y reconciliar 4 PASS R33 afectados, o R47 (257 revisión). C09 pendiente.",
+    "next_action": "R59: reparar 51 juicios redundantes por ID, verificar pasos y feedback de 257 pendientes; integrar solo sucesores con hashes reconciliados. C09 pendiente.",
     "previous_publication": {
       "sha": "f76f67b48019e982928bc0c0f8cb53d69dd4e5c9",
       "candidate_ci": 45710370482,
@@ -133,8 +133,8 @@
     ],
     "selection_total": 450,
     "examined_semantic_ids": 450,
-    "semantic_pass_ids": 147,
-    "review_ids": 59,
+    "semantic_pass_ids": 193,
+    "review_ids": 257,
     "review_evidence": [
       "qa/certification/rdg/evidence/MAT-ARIT-01-01-OP04-review.json",
       "qa/certification/rdg/evidence/MAT-ARIT-01-01-OP02-03-review.json",
@@ -572,7 +572,8 @@
       "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
       "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
       "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
-      "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json"
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json"
     ],
     "r17_selection_paths": [
       "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R17.json",
@@ -778,8 +779,8 @@
     },
     "v79_individual_accounting": {
       "total": 450,
-      "pass": 147,
-      "not_pass": 303,
+      "pass": 193,
+      "not_pass": 257,
       "source": "union unique PASS_SEMANTIC IDs from v79_semantic_pass_paths; historical counters retained separately",
       "teacher_approved": 0,
       "empirical_evaluated": 0
@@ -985,6 +986,37 @@
       "index_result": "R46 excluido de ledger_paths (evidencia candidata, no contable): 147 reutilizables, 0 revalidacion, 303 revision, registered_pass 147",
       "blocker": "live content hash != candidate hash; activation (wire R36/R37/R41 into mathM3Pool + regenerate selection) required before counting",
       "note": "No PASS transferido. content_hash permanece como hash de candidato verificado; live_content_sha256 documenta el hash live divergente."
-    }
+    },
+    "r60_revision": {
+      "prior_pass": 147,
+      "new_pass": 46,
+      "total_pass": 193,
+      "remaining": 257,
+      "pass_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json",
+      "publication_evidence": {
+        "published_sha": "bc3dc0a7b46315746db55719cea8e248ea679437",
+        "production_ci": 46597101097,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 142468829607,
+        "browser_job": 142468830246,
+        "render_deploy": "dep-dc778s8ae00c73aqpn10",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "bilateral_screen_ci": 46593092626,
+        "bilateral_sha": "a7f0b1d3642f3fffda0947f157c8e4921c9b345d",
+        "bilateral_scope": "18 activos y 12 candidatos Operaciones; variantes de capacidad R55–R57 sin Operaciones",
+        "artifact": 15462216229,
+        "observed_at": "2026-12-01"
+      },
+      "status": "SEMANTIC_PASS_LEDGER_PROPOSED"
+    },
+    "r60_prior_ledger_paths": [
+      "qa/certification/rdg/evidence/MAT-ARIT-01-v79-OP04-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R15-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R12-R14-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json"
+    ]
   }
 }

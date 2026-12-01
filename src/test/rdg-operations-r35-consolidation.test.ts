@@ -2,14 +2,14 @@ import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {expect,it} from "vitest";
 import {MATH_LEVELS,MATH_MODES} from "@/lib/math-m1";
-import {mathM3Pool} from "@/lib/math-m3";
+import {mathM3ActivePool} from "@/lib/math-m3";
 // @ts-expect-error shared diagnostic JS
 import {inspectR21} from "../../qa/certification/rdg/inspect-r21-independence.mjs";
 const load=(p:string)=>JSON.parse(readFileSync(p,"utf8"));
 const hash=(x:unknown)=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 it("R35: six individually adjudicated intermedios, visible arithmetic, immutable evidence and unique union",()=>{
  const path="qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",l=load(path),s=load("qa/certification/batch-state.json").rdg_continuity,source=load(l.source_paths[0]);
- const bank=MATH_LEVELS.flatMap(level=>MATH_MODES.flatMap(mode=>mathM3Pool("Aritmética","Operaciones",level,mode)));
+ const bank=MATH_LEVELS.flatMap(level=>MATH_MODES.flatMap(mode=>mathM3ActivePool("Aritmética","Operaciones",level,mode)));
  const contract=load(s.rdg_contract_path);
  const eligible=source.records.filter((r:{nivel:string;rubric:Record<string,{score:number}>})=>r.nivel==="intermedio"&&Object.values(r.rubric).every((v:{score:number})=>v.score>=3));
  expect(eligible).toHaveLength(6);expect(l.records.map((r:{id:string})=>r.id)).toEqual(eligible.map((r:{id:string})=>r.id));

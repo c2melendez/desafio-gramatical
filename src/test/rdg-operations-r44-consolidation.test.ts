@@ -2,14 +2,14 @@ import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {expect,it} from "vitest";
 import {MATH_LEVELS,MATH_MODES} from "@/lib/math-m1";
-import {mathM3Pool} from "@/lib/math-m3";
+import {mathM3ActivePool} from "@/lib/math-m3";
 const load=(p:string)=>JSON.parse(readFileSync(p,"utf8"));
 const hash=(x:unknown)=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 type RubricEntry={score:number;reason:string};
 type PassRecord={id:string;content_hash:string;semantic_status:string};
 it("R44: six adjudications preserve active identities, independent results, A-H and unique union",()=>{
  const l=load("qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json"),s=load("qa/certification/batch-state.json").rdg_continuity;
- const bank=MATH_LEVELS.flatMap(level=>MATH_MODES.flatMap(mode=>mathM3Pool("Aritmética","Operaciones",level,mode)));
+ const bank=MATH_LEVELS.flatMap(level=>MATH_MODES.flatMap(mode=>mathM3ActivePool("Aritmética","Operaciones",level,mode)));
  const contract=load(s.rdg_contract_path);
  expect(l.records).toHaveLength(6);
  for(const r of l.records){

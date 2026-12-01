@@ -44,8 +44,8 @@ it("R47 activation preflight: frozen candidate and live hashes reconcile against
  const scope=new Set(records.map((x:{id:string})=>x.id));
  for(const x of records){expect(old.get(x.id)).toBe(x.live_content_sha256);expect(successors.get(x.id)).toBe(x.content_hash);}
  for(const [id,hash] of old)if(!scope.has(id))expect(successors.get(id)).toBe(hash);
- const pass=front.ledger_paths.flatMap((p:string)=>load(p).records).filter((x:{semantic_status:string})=>x.semantic_status==="PASS_SEMANTIC");
- expect(pass).toHaveLength(front.registered_pass);
+ const pass=(front.r60_prior_ledger_paths??front.ledger_paths).flatMap((p:string)=>load(p).records).filter((x:{semantic_status:string})=>x.semantic_status==="PASS_SEMANTIC");
+ expect(pass).toHaveLength(front.r60_prior_ledger_paths?147:front.registered_pass);
  const changed=pass.filter((x:{id:string;content_hash:string})=>successors.get(x.id)!==x.content_hash);
  for(const x of pass)expect(old.get(x.id)).toBe(x.content_hash);
  console.log("R47_PASS_REVALIDATION_REQUIRED "+JSON.stringify(changed.map((x:{id:string})=>x.id)));

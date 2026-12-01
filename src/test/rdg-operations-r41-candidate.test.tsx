@@ -52,8 +52,8 @@ it("R41: 11 contextual successors, nine decision families, distinct combinations
  expect({changed,claims,feedbackPaths,families:shapes.size,combinations:combos.size}).toEqual({changed:11,claims:33,feedbackPaths:66,families:9,combinations:11});
  const bank=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3Pool("Aritmética","Operaciones",l,m)));
  const state=JSON.parse(readFileSync("qa/certification/batch-state.json","utf8")).rdg_continuity;
- const pass=state.v79_semantic_pass_paths.flatMap((p:string)=>JSON.parse(readFileSync(p,"utf8")).records).filter((q:{semantic_status:string})=>q.semantic_status==="PASS_SEMANTIC");
- expect(pass.length).toBeGreaterThanOrEqual(141);expect(pass).toHaveLength(state.semantic_pass_ids);
+ const pass=(state.r60_prior_ledger_paths??state.v79_semantic_pass_paths).flatMap((p:string)=>JSON.parse(readFileSync(p,"utf8")).records).filter((q:{semantic_status:string})=>q.semantic_status==="PASS_SEMANTIC");
+ expect(pass.length).toBeGreaterThanOrEqual(141);expect(pass).toHaveLength(state.r60_prior_ledger_paths?147:state.semantic_pass_ids);
  for(const f of pass){expect(hash(bank.find(q=>q.id===f.id))).toBe(f.content_hash);expect(R41_IDS.includes(f.id)).toBe(false);}
  for(const q of next.filter(x=>R41_IDS.includes(x.id)))expect(hash(bank.find(x=>x.id===q.id))).not.toBe(hash(q));
  console.log("RDG_R41_SUMMARY "+JSON.stringify({changed,claims,feedbackPaths,families:shapes.size,combinations:combos.size,preservedPass:pass.length,newPass:0}));
