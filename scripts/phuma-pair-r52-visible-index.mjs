@@ -6,6 +6,9 @@ import {MATH_LEVELS,MATH_MODES} from '../src/lib/math-m1.ts';
 import {canonicalPrompt} from './phuma-pair-identity.mjs';
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const task=s=>s.replace(/^(?:La expresión|En otro cálculo, la expresión) (.+) vale [−-]?\d+(?:\/\d+)?\.$/,'$1').replace(/\s*El resultado es [−-]?\d+(?:\/\d+)?\.$/,'');
+// Match maximal symbolic expressions across the quiz/classification wrapper.
+// These are signals only; a matching expression does not adjudicate the task.
+const expressions=s=>[...new Set((canonicalPrompt(s).match(/[0-9√□()+\-×÷*/^\[\]\s]+/g)??[]).map(x=>x.trim().replace(/\s+/g,'').replace(/\[/g,'(').replace(/\]/g,')').replace(/\*/g,'×').replace(/\//g,'÷')).filter(x=>/\d.*\d/.test(x)&&/[+\-×÷^]/.test(x)))];
 const bank=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3ActivePool('Aritmética','Operaciones',l,m)));
 if(bank.length!==450||new Set(bank.map(q=>q.id)).size!==450)throw Error('scope mismatch');
 const front=JSON.parse(readFileSync('qa/certification/rdg/continuity-v80.json','utf8')).fronts.find(f=>f.block_id==='MAT-ARIT-01');
@@ -19,7 +22,8 @@ const records=bank.flatMap(q=>(q.mode==='clasificar'?q.assertions.map(a=>task(a.
  id:q.id,decision:i,level:q.level,mode:q.mode,content_sha256:manifest.get(q.id),
  r64_transfer:repaired.get(q.id)?.assertion.text===q.assertions[i]?.text&&q.mode==='clasificar',
  task_sha256:sha(canonicalPrompt(s)),
- structure_sha256:sha(canonicalPrompt(s).replace(/\d+(?:[.,]\d+)?/g,'#'))
+ structure_sha256:sha(canonicalPrompt(s).replace(/\d+(?:[.,]\d+)?/g,'#')),
+ expression_signals:expressions(s).map(x=>({exact:sha(x),structure:sha(x.replace(/\d+/g,'#'))}))
 })));
 if(records.filter(r=>r.r64_transfer).length!==51)throw Error('missing R64 transfer');
 console.log(JSON.stringify({schema:1,bank_revision:'ACTIVE_MANIFEST_R64',scope:'MAT-ARIT-01',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),authority:'SCREEN_ONLY_NO_PASS',records},null,2));
