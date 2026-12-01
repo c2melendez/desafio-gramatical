@@ -1,0 +1,504 @@
+{
+  "authority": "G_PARTIAL_BILATERAL_REVIEW_NO_PASS",
+  "scope": "MAT-ARIT-01",
+  "source_run": 46644412437,
+  "source_job": 142631710730,
+  "play_checkout": "a232d03ea40d6a42a657fa1036b23b1017077c50",
+  "sim_checkout": "5289e89d0e9723ce9502c33ab7cf822ad41404f0",
+  "source_r76_blob": "7b94b84f934d9f614669269f7d9d3c85994cf55e",
+  "compared_sim": 30,
+  "summary": {
+    "ids": 51,
+    "with_structural_signal": 3,
+    "without_signal": 48,
+    "semantic_pass": 0
+  },
+  "records": [
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-0",
+      "content_hash": "8eebd0eca550de2176b051188e21d2a36e1eb390c66bcc7667348fbefd0e0b16",
+      "visible": "En otro cálculo, la expresión 56−(−4)−2 vale 58.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-1",
+      "content_hash": "cf49f1e8de6e911e951138eb7ba1d4ced496598071180dc8badb2acb74281fcc",
+      "visible": "En otro cálculo, la expresión 60−(−4)−3 vale 61.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-2",
+      "content_hash": "4b991963d8f9efb4efc1059d849f2c273e507392f81be509b35e133f2bdc8959",
+      "visible": "En otro cálculo, la expresión 64−(−4)−4 vale 56.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-3",
+      "content_hash": "a9f1981eca8683acf63943c2d3d0d3c53666febf4c28bd7a09cc253a04272e79",
+      "visible": "En otro cálculo, la expresión 972÷(4+5) vale 108.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-4",
+      "content_hash": "b52390cf34e58b1f38f667764219041a150eafed56bbca1ad6c0d13e17bf10ff",
+      "visible": "En otro cálculo, la expresión 1500÷(4+6) vale 150.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-5",
+      "content_hash": "25711e58d3cb96ec1972aeaa51b821f07bca08f7579bee9c1839325361c768f3",
+      "visible": "En otro cálculo, la expresión 2814÷(7+7) vale 409.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-0",
+      "content_hash": "5743b852c41a3152c028ba778c0c75d3a1d63e442988c055c26f09a3ccba072e",
+      "visible": "En otro cálculo, la expresión 360÷4×6−5 vale 535.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-1",
+      "content_hash": "5bed0a83d8e235201ff9cb1d3c4ab4f44a77dd3e3da4da2fa93e2c6a78477f20",
+      "visible": "En otro cálculo, la expresión 492÷4×7−6 vale 861.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-2",
+      "content_hash": "ee033ecf01681b5373e62c764b506de13b2cb66e673909c07f24038c1ae4b3e7",
+      "visible": "En otro cálculo, la expresión 648÷4×8−2 vale 1294.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-3",
+      "content_hash": "dc67d7c6924393ef09cbb74a03201d3d6a438d96ab989b59eb80c30dc9ae4865",
+      "visible": "En otro cálculo, la expresión −42+4−2 vale -40.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-4",
+      "content_hash": "d66a73a0c8fea9f61580ef6073ea63390bde2eecbb225fbdb440cc5554c155e3",
+      "visible": "En otro cálculo, la expresión −45+4−3 vale -38.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-5",
+      "content_hash": "c5eb75714172f354a032bb80b174d8c12dac280be38263d7411ee5bac05d5b4e",
+      "visible": "En otro cálculo, la expresión −48+4−4 vale -48.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-6",
+      "content_hash": "283e1385f39e7628acad7f4d86cb9a9a87e6483e8a6ac56aeb33c0f19c9f3f48",
+      "visible": "En otro cálculo, la expresión 42+4×2 vale 50.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-7",
+      "content_hash": "273ac85accb0f4a54249e0bf007e54ff90cf23d46d6e297262b2a2815a70f0c1",
+      "visible": "En otro cálculo, la expresión 45+4×3 vale 147.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-8",
+      "content_hash": "fd71bb9cbf54f161fdaf88c56dd7d5603133d4c7e8a3465f9ccd457044803d44",
+      "visible": "En otro cálculo, la expresión 48+4×4 vale 64.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-0",
+      "content_hash": "2bd28e15a6dca2b25eff4a56b0915297eeec7d14e0edb7ed165e35d44277d35e",
+      "visible": "En otro cálculo, la expresión 248−4×3−3 vale 233.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-1",
+      "content_hash": "4bc9440216cc6a5c7d8758137b14ee9ab2ee71308931e5552f0e8a41ad91e7d1",
+      "visible": "En otro cálculo, la expresión 259−4×4−3 vale 246.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-2",
+      "content_hash": "5995dc1aa19948a7cc92d04ab9b0b47dec0a92a155fb90abe2c5dc5d1cd1c9bb",
+      "visible": "En otro cálculo, la expresión 270−4×5−3 vale 247.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-3",
+      "content_hash": "8ded3aa11ae3eedadb8e60983a73a32461c1b9f88ecbbdff59b4c048fe6d41b2",
+      "visible": "En otro cálculo, la expresión 153−(4×8−6) vale 127.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-4",
+      "content_hash": "8c2dca4095591cde1c91133b302132dadaad6a94d15491af420e247395451233",
+      "visible": "En otro cálculo, la expresión 160−(4×2−6) vale 146.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-5",
+      "content_hash": "25977688403b9a7b4a614c1937b59b94b29112b414e99cc8dcc4e7f5b3849548",
+      "visible": "En otro cálculo, la expresión 167−(4×3−6) vale 161.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-0",
+      "content_hash": "085c51a2c3daaca3fca042fbee834d6201a540459efa75edb9f0e8b3e0843fec",
+      "visible": "En otro cálculo, la expresión (36−4)×(4+5) vale 324.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-1",
+      "content_hash": "d11eae9d2b101727e570734d5543aee84764fe4f04ec3be60274b13dc287d16c",
+      "visible": "En otro cálculo, la expresión (39−4)×(5+6) vale 385.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-2",
+      "content_hash": "ccc09d49dfd62b3f795b155689d808a78cfbcf76495eda71b454bdb35559e825",
+      "visible": "En otro cálculo, la expresión (42−4)×(6+2) vale 304.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-3",
+      "content_hash": "99d6eebfa654fff6b4e5f79c1a9fef6f14b5c29996f61314f5dff4fbcdd9da87",
+      "visible": "En otro cálculo, la expresión 43×5−2×4 vale 223.",
+      "signals": [
+        {
+          "sim_id": "matematicas-v2-avanzado-0",
+          "match": "STRUCTURAL",
+          "decision": 2,
+          "kind": [
+            "COMPOUND_EXPRESSION"
+          ]
+        }
+      ],
+      "disposition": "REVIEW_DISTINCT_OPERATION",
+      "reason": "Comparte esqueleto de diferencia de dos productos con Sim matematicas-v2-avanzado-0. Play tiene dos coeficientes y multiplicadores distintos; Sim comparte factor 37 y exige simplificar sin efectuar ambos productos. No es el mismo cálculo ni la misma decisión estratégica.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-4",
+      "content_hash": "cac6fdd94c2d4a3cfb600ba9001e9eb180055d11bd11f589bdacd6ae47030ea7",
+      "visible": "En otro cálculo, la expresión 45×4−3×5 vale 165.",
+      "signals": [
+        {
+          "sim_id": "matematicas-v2-avanzado-0",
+          "match": "STRUCTURAL",
+          "decision": 1,
+          "kind": [
+            "COMPOUND_EXPRESSION"
+          ]
+        }
+      ],
+      "disposition": "REVIEW_DISTINCT_OPERATION",
+      "reason": "Comparte esqueleto de diferencia de dos productos con Sim matematicas-v2-avanzado-0. Play tiene dos coeficientes y multiplicadores distintos; Sim comparte factor 37 y exige simplificar sin efectuar ambos productos. No es el mismo cálculo ni la misma decisión estratégica.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-5",
+      "content_hash": "84f263810f845a0e3663f2b0b306a366085c862747591ca774e426770c77669b",
+      "visible": "En otro cálculo, la expresión 48×4−4×6 vale 168.",
+      "signals": [
+        {
+          "sim_id": "matematicas-v2-avanzado-0",
+          "match": "STRUCTURAL",
+          "decision": 2,
+          "kind": [
+            "COMPOUND_EXPRESSION"
+          ]
+        }
+      ],
+      "disposition": "REVIEW_DISTINCT_OPERATION",
+      "reason": "Comparte esqueleto de diferencia de dos productos con Sim matematicas-v2-avanzado-0. Play tiene dos coeficientes y multiplicadores distintos; Sim comparte factor 37 y exige simplificar sin efectuar ambos productos. No es el mismo cálculo ni la misma decisión estratégica.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-6",
+      "content_hash": "935ccc7d122f58106b9df15174ba00e5a5add9e49513f459b011555dff59bc1f",
+      "visible": "En otro cálculo, la expresión (42×4−7×4)÷4 vale 14.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-7",
+      "content_hash": "b09cba0357f84b93b398ceaa636053f0b59114f8310ef992b9802ca89038c6ea",
+      "visible": "En otro cálculo, la expresión (45×4−2×4)÷4 vale 43.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-8",
+      "content_hash": "3258bb902d1efc9ea794a9ad1d0775efa6e4ae96fcb1582fbcb08a57af9e56d0",
+      "visible": "En otro cálculo, la expresión (48×4−4×4)÷4 vale 44.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-9",
+      "content_hash": "a752d59d2f6adb2011ba553851b80a4443a8dd00000742a9cd5c7193434087d0",
+      "visible": "En otro cálculo, la expresión √16+67×5−5 vale 350.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-10",
+      "content_hash": "37b83ea24e3addf78d08204dea2609820b3ea1907d3f6dc9e1886979d72a4c80",
+      "visible": "En otro cálculo, la expresión √16+82×6−6 vale 490.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-11",
+      "content_hash": "598edd359f4ce1c836479650c91d626a91e27c6df2af51af4ff6ec6aa6f1218d",
+      "visible": "En otro cálculo, la expresión √16+99×7−2 vale 695.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-0",
+      "content_hash": "9904eaca509ea00ff59e7e97e92733c454ed2230a2c8b14bf588c8ed0568232a",
+      "visible": "En otro cálculo, la expresión 66×(4+7)−(66−5)×(4+7) vale 1397.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-1",
+      "content_hash": "e3b06c4ae9d50948fa24f991a0e146fad04f56eccce8b370837a635bc9c9d98d",
+      "visible": "En otro cálculo, la expresión 71×(4+8)−(71−5)×(4+8) vale 60.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-2",
+      "content_hash": "f5f7bcf6cad3bf9819e5504a9fd1b35eb99232667a41c12a176ba9e3b9fd67c3",
+      "visible": "En otro cálculo, la expresión 76×(4+2)−(76−5)×(4+2) vale 30.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-3",
+      "content_hash": "a4095a447f96d906bbc35c51d0770585ae6564fc59578b0343c05f8f815eea53",
+      "visible": "En otro cálculo, la expresión 75−[4−5×(6−8)] vale 81.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-4",
+      "content_hash": "8c72ac2049cb85b4c209764196c06d1903e5ec0a9769b8c2dc5162055e207316",
+      "visible": "En otro cálculo, la expresión 80−[4−6×(6−8)] vale 64.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-5",
+      "content_hash": "c50f92a289f2fc73b38e83ae93e68dee6dbc09d994d7da73e28bcb815dd2a3e1",
+      "visible": "En otro cálculo, la expresión 85−[4−7×(6−8)] vale 67.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-0",
+      "content_hash": "abd323e83f63bb44ffa45631fe4f33ce2dc7d49dbce244466b191966c0d168fa",
+      "visible": "En otro cálculo, la expresión 21×(4−10)−6×(4−10) vale -90.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-1",
+      "content_hash": "319c1df8cf116b7335ca6ddc3004fa81c3f2a58f62ba25a0adf4487f349c30ef",
+      "visible": "En otro cálculo, la expresión 22×(4−6)−2×(4−6) vale -40.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-2",
+      "content_hash": "715a77e6be8626c2377fc3190a8e305d690cf8c5c23c28837edccb26206eb0b1",
+      "visible": "En otro cálculo, la expresión 23×(4−9)−3×(4−9) vale -130.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-3",
+      "content_hash": "9678c8ad901135f4eea835c73653d69258592d13d38d5d297d13fc9ea9d70818",
+      "visible": "En otro cálculo, la expresión 42×4−42×6+6×4−6×6 vale -96.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-4",
+      "content_hash": "16b7e5907650c66807faa78844e534cd9b0f9f39d2b196a578322da06ab2f7d0",
+      "visible": "En otro cálculo, la expresión 45×4−45×7+4×4−4×7 vale -147.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-5",
+      "content_hash": "c18c2bc3d7dd1594a3c0351eb92d3ba6cb7c35352b3fddead0b4c71007e9c42f",
+      "visible": "En otro cálculo, la expresión 48×4−48×8+2×4−2×8 vale -184.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-6",
+      "content_hash": "174c48e9741da424cb21c8f49fb9b726767ad39d8e8869d9fa0bbe2c0239f0e7",
+      "visible": "En otro cálculo, la expresión 42×(4−8)−4×(4+8) vale -216.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-7",
+      "content_hash": "0327165b411578b66742843f190b283848faee46d904dffea85d16cdc793736c",
+      "visible": "En otro cálculo, la expresión 45×(4−2)−5×(4+2) vale 60.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-8",
+      "content_hash": "c819cf7588cceb675a8f3e8f91f325d46266bce4f4e7ed1756989d949509eb41",
+      "visible": "En otro cálculo, la expresión 48×(4−3)−6×(4+3) vale 90.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-9",
+      "content_hash": "3f8d2c20783acce3fd8f895edbb7d5bf88371cffb57007bdb6fe28b24bd542b7",
+      "visible": "En otro cálculo, la expresión 28−√16×2+(16−6)÷2 vale 25.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-10",
+      "content_hash": "29a8fa4ff84ee2f69ce91e1cb82d145efa04a60c46c26f12173bf00552d605fd",
+      "visible": "En otro cálculo, la expresión 29−√16×3+(27−9)÷3 vale 23.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-11",
+      "content_hash": "70f932921476f37d4df0c88aeb635d25fe8243e894eb5e34fe74dfcb6ccdca76",
+      "visible": "En otro cálculo, la expresión 30−√16×6+(30−18)÷6 vale 56.",
+      "signals": [],
+      "disposition": "NO_SIGNAL_IN_SCOPE",
+      "reason": "Sin coincidencia en las huellas simbólicas de la tercera afirmación contra los 30 estímulos Sim de Operaciones. No acredita ausencia de paráfrasis ni originalidad del resto del ejercicio.",
+      "semantic_status": "REVIEW"
+    }
+  ]
+}
