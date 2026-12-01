@@ -1,0 +1,1193 @@
+{
+  "scope": "MAT-ARIT-01",
+  "authority": "RECONCILED_CANDIDATE_NO_PASS_NO_ACTIVATION",
+  "source_ci": 46608747471,
+  "source_job": 142508186872,
+  "source_head": "97e4e92606e1d3371b55322d71fd826b9cefffde",
+  "reconciled_against": "a5dc98d447af0815ab009f5d04df63ba32e8fa1f",
+  "summary": {
+    "changed": 62,
+    "semantic_pass": 0,
+    "ui_paths": 620
+  },
+  "records": [
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-0",
+      "previous_sha256": "ed283d9fd83af11fdb57c0bc14d2e6bfd1ed6e3b0b68ff5e832f983ee26caeb0",
+      "candidate_sha256": "ea5e473d8cebbb1e53fbc6ca3f2507d67e873f32ea087eb3a17e432a49f7774a",
+      "family": "r63-igualdad-dos-productos",
+      "prompt": "Completa 37×(□+12)−3×(□−2) = 620. ¿Qué entero sustituye □?",
+      "key": "5",
+      "step": "34",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-1",
+      "previous_sha256": "1614ac913a5d5a637577fe7d0a919f45854b78008fe01e97966f0ffb8b3dbd4d",
+      "candidate_sha256": "681c423bf63ed8300e8fa17a2cc05e73b9ad9de380a768e483c076bb44b4fcb5",
+      "family": "r63-inversa-corchete",
+      "prompt": "Completa 40−[13−4×(□−3)] = 67. ¿Qué entero sustituye □?",
+      "key": "13",
+      "step": "40",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-2",
+      "previous_sha256": "83787f7fa6b58395158b222925c285a76d68b5585d6ba0affad2d592d4ccd490",
+      "candidate_sha256": "f6bbad57e886ab977441417e96c348e0ba2d96c7f66ef69f5e60a06860876118",
+      "family": "r63-diferencia-productos-cociente",
+      "prompt": "Calcula (172×(14−5)−16×(14+5))÷4. ¿Cuál es el resultado?",
+      "key": "311",
+      "step": "1244",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-3",
+      "previous_sha256": "7ec99f82d46dcfe2bbb390e0429191ff26b3e73f5a0568ad20ac1976192b83e9",
+      "candidate_sha256": "1af37b282ee1e6f0b46920a0e7ced4515960002c4b1d67a8e1efa772bf888233",
+      "family": "r63-no-cancelacion-grupos-distintos",
+      "prompt": "Calcula 46×(15−6)−(46−5)×(15−6−1). ¿Cuál es el resultado?",
+      "key": "86",
+      "step": "8",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-4",
+      "previous_sha256": "31b3edeb5f7d82724342fe5c4c27e44acdec13ccec5fc58b06ba01ba345ddedb",
+      "candidate_sha256": "3addcb8ebc394034dbabdf086a659912aab6f459338260f422b98dc624e7e91c",
+      "family": "r63-inversa-dos-raices",
+      "prompt": "Completa (√361−3)×(□−√36)+49 = 273. ¿Qué entero sustituye □?",
+      "key": "20",
+      "step": "16",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-5",
+      "previous_sha256": "1fb45d8473ff9ebd22f587d892a45ae515b8cef13c70ca563fa8f990484a2357",
+      "candidate_sha256": "c72c12d3df1550cef665ba6fcc70f94a5f74a4bbdc21d77f696d96c6d5eef831",
+      "family": "r63-incognita-ambos-miembros",
+      "prompt": "Completa 52×(32−□) = 4×(□+2)+1208. ¿Qué entero sustituye □?",
+      "key": "8",
+      "step": "56",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-6",
+      "previous_sha256": "7caf6b86fcc27d8099503e7968551e90db10e7ea08b077bfa78cca96426bb55d",
+      "candidate_sha256": "b1eed83c63b6e95c5d0e61d8f4acbf036b99470b8c407524e5276f82b2d87d50",
+      "family": "r63-raiz-corchete-dos-productos",
+      "prompt": "Calcula 55−[18−√25×(6−2)]+2×13. ¿Cuál es el resultado?",
+      "key": "83",
+      "step": "-2",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-7",
+      "previous_sha256": "2eeb7e6526d536116e09c3270fedd735044b6f4ffebcebeef46334f59fe94ecf",
+      "candidate_sha256": "11281403e205dc2fabb5f7b6219dfc727ffb15d072e6f3d87d7abc6926e5fc62",
+      "family": "r63-factor-comun-cociente-traslado",
+      "prompt": "Calcula [(58−12)×15−(58−12)×6]÷3+4. ¿Cuál es el resultado?",
+      "key": "142",
+      "step": "9",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-8",
+      "previous_sha256": "77004329aa5afc0f8734e16f7e815dc5f456eff22e8bc10bf7542e9660cd9e0d",
+      "candidate_sha256": "37ed79ae3ba7874223bcde6e2976524632abf51e65a229e45b129347507b91ef",
+      "family": "r63-igualdad-dos-productos",
+      "prompt": "Completa 61×(□+13)−3×(□−5) = 1504. ¿Qué entero sustituye □?",
+      "key": "12",
+      "step": "58",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-9",
+      "previous_sha256": "ef51f1c972de4436db215e33e9b5d2b2a6a88f2f8c0fdeaef6124dafb96e7ae8",
+      "candidate_sha256": "54e811e0710b1ee08a626f3554af1ffa028b3227c66a75cd4c2f7cfced8a7812",
+      "family": "r63-inversa-corchete",
+      "prompt": "Completa 64−[14−4×(□−6)] = 74. ¿Qué entero sustituye □?",
+      "key": "12",
+      "step": "24",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-10",
+      "previous_sha256": "fce290ee08156f144121ccb6d2e0b0d1c57d39127ffce86acf14aa11fd796ace",
+      "candidate_sha256": "6e6b72106edb8eb87ea2810050239b79dbe55d8d20471d94dca52b2c33dbea64",
+      "family": "r63-diferencia-productos-cociente",
+      "prompt": "Calcula (201×(15−5)−6×(15+5))÷3. ¿Cuál es el resultado?",
+      "key": "630",
+      "step": "1890",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-11",
+      "previous_sha256": "30e57049f7b2f623e8dcfa9f26909ccd9dabb9a99e33c675326bc639d5c7c12a",
+      "candidate_sha256": "6434093f81e5c9e6580e87deb4876ce96e3e12136540e5ce63cbdf6d30c22a7e",
+      "family": "r63-no-cancelacion-grupos-distintos",
+      "prompt": "Calcula 70×(16−6)−(70−3)×(16−6−1). ¿Cuál es el resultado?",
+      "key": "97",
+      "step": "9",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-12",
+      "previous_sha256": "0fc75c8c08e3aa26cd45d1de9506b8de9c3e5b5735ddde3bb8c3785da5a02f20",
+      "candidate_sha256": "9220b109750335a0a7f73b0029c65ece1e45e549de98058f4972c656447491b3",
+      "family": "r63-inversa-dos-raices",
+      "prompt": "Completa (√400−3)×(□−√16)+73 = 243. ¿Qué entero sustituye □?",
+      "key": "14",
+      "step": "17",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-13",
+      "previous_sha256": "6fefd28f706a1a55f3481779ea68e5b8b6458bbd9879543b7d9988394531a345",
+      "candidate_sha256": "b40d1b84cbcf166dfb72c7e460100a0c28bb84e169ef1cd97c8f297ab9037e7f",
+      "family": "r63-incognita-ambos-miembros",
+      "prompt": "Completa 76×(40−□) = 4×(□+5)+1820. ¿Qué entero sustituye □?",
+      "key": "15",
+      "step": "80",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-14",
+      "previous_sha256": "a2f8ec72310465028353904fd411d6c5fde34265ae4e5c36c5ecee6c2fd16578",
+      "candidate_sha256": "affa592937038bbe655aa898aeb3800b897e49c93377d5434a7c4c4d7cd9c699",
+      "family": "r63-raiz-corchete-dos-productos",
+      "prompt": "Calcula 79−[12−√25×(11−4)]+2×9. ¿Cuál es el resultado?",
+      "key": "120",
+      "step": "-23",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-15",
+      "previous_sha256": "6ee55f84cf66d7f044c9185cbfa938f8b2f3f30c0f24a3742bce2893895a633e",
+      "candidate_sha256": "6fd250250dfd76161858606e55a1417b23f5c52e654aa532393200f848b71029",
+      "family": "r63-factor-comun-cociente-traslado",
+      "prompt": "Calcula [(82−13)×12−(82−13)×6]÷2+2. ¿Cuál es el resultado?",
+      "key": "209",
+      "step": "6",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-16",
+      "previous_sha256": "7152c5e29a41902f4b488278185720dc93c6ecc178a6c1bf94345466349165d4",
+      "candidate_sha256": "01095f441407838f0beb330df0287d333954e53db77506bcc25c5cff51eca5c2",
+      "family": "r63-igualdad-dos-productos",
+      "prompt": "Completa 85×(□+14)−3×(□−3) = 1855. ¿Qué entero sustituye □?",
+      "key": "8",
+      "step": "82",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-17",
+      "previous_sha256": "6611283d4fd79176a0dd154386c4ef44ef56f9be7b215c3a01582c3fb2097a8c",
+      "candidate_sha256": "365af8533ab706a2cd1b7a83e35964b0b5352dcf18a4b25ff8aef4d33473048f",
+      "family": "r63-inversa-corchete",
+      "prompt": "Completa 88−[15−4×(□−4)] = 125. ¿Qué entero sustituye □?",
+      "key": "17",
+      "step": "52",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-18",
+      "previous_sha256": "4197276271c1fa7e51983fa1b6588ed35f59a6b1234ab841ddd96c176f916933",
+      "candidate_sha256": "68389f25417f21d1313e39dc58976c7183b0e0151e00852ff9379dce8b96d765",
+      "family": "r63-diferencia-productos-cociente",
+      "prompt": "Calcula (182×(16−5)−10×(16+5))÷2. ¿Cuál es el resultado?",
+      "key": "896",
+      "step": "1792",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-19",
+      "previous_sha256": "937ec10ed3568fc47bc5a8ca85858f42e2b92a555535a649d57a1f413459c9b9",
+      "candidate_sha256": "12c1eb0fa0621660455506c13bf91ddfabaaae18298b6614fd0c940bc5cb039c",
+      "family": "r63-no-cancelacion-grupos-distintos",
+      "prompt": "Calcula 94×(17−6)−(94−6)×(17−6−1). ¿Cuál es el resultado?",
+      "key": "154",
+      "step": "10",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-quiz-avanzado-24",
+      "previous_sha256": "0584f755035ca7c7c672416f557566f892145c2d00183e3793437289e13e899d",
+      "candidate_sha256": "62ef5b377276b03db0f07672c57f68e8232729fafe7e333a5d4eedf6a45b691f",
+      "family": "r63-inversa-dos-raices",
+      "prompt": "Completa (√441−3)×(□−√4)+97 = 205. ¿Qué entero sustituye □?",
+      "key": "8",
+      "step": "18",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-12",
+      "previous_sha256": "83035882c41536f4df2419dbd431a34ccdd29760996d933356d8b8f908a40f5c",
+      "candidate_sha256": "c31b64c78178e909bf76bb29f846dcc8c949047a426e31588b4fa2ff4f804f56",
+      "family": "r63-incognita-ambos-miembros",
+      "prompt": "Completa 100×(30−□) = 4×(□+3)+1844. ¿Qué entero sustituye □?",
+      "key": "11",
+      "step": "104",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-13",
+      "previous_sha256": "81131664658c9f928c9ea7babbbe4602babc3e5445b7ead33ce693964c5dcc9f",
+      "candidate_sha256": "5fbe889f17776ecc71844af4188d41d5b81bef5c111a136e90b76cad62a72aec",
+      "family": "r63-raiz-corchete-dos-productos",
+      "prompt": "Calcula 103−[13−√25×(8−3)]+2×5. ¿Cuál es el resultado?",
+      "key": "125",
+      "step": "-12",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-14",
+      "previous_sha256": "135dd8ebb6a6e611d1052003b0243db19983156f9c88d14d5cd406e43aaed75e",
+      "candidate_sha256": "185226c4be09bf5df432cbdbe336a3739e4a855388971b5c7eeb994aca00474d",
+      "family": "r63-factor-comun-cociente-traslado",
+      "prompt": "Calcula [(106−14)×18−(106−14)×6]÷4+5. ¿Cuál es el resultado?",
+      "key": "281",
+      "step": "12",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-15",
+      "previous_sha256": "0e863b5df98cae9a10b99e5d3c271a71e8c9f3e1ec1f11fdca5de37b01d8ddfd",
+      "candidate_sha256": "152c6619f618a9e1ac15abdfd8b7d4f7a02282a6642cb870c91491a70c03d513",
+      "family": "r63-igualdad-dos-productos",
+      "prompt": "Completa 109×(□+15)−3×(□−6) = 3243. ¿Qué entero sustituye □?",
+      "key": "15",
+      "step": "106",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-16",
+      "previous_sha256": "569fe86e41f8ee51e71557e648fa37012eb16911a6f033cf8438015c62afa2e1",
+      "candidate_sha256": "f33bc14cadedd27468eefcac278525d2f7688a1ac18541fba0f0ab29050e02ab",
+      "family": "r63-inversa-corchete",
+      "prompt": "Completa 112−[16−4×(□−2)] = 132. ¿Qué entero sustituye □?",
+      "key": "11",
+      "step": "36",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-17",
+      "previous_sha256": "23114013c44ad981b03b7812a3ef02532dbd286d7ff0dcf868bb397df023275d",
+      "candidate_sha256": "129cc64a37ca3e400eef1281b8463bb5bc1ce15c04fe1367507881c2f1522c68",
+      "family": "r63-diferencia-productos-cociente",
+      "prompt": "Calcula (460×(17−5)−12×(17+5))÷4. ¿Cuál es el resultado?",
+      "key": "1314",
+      "step": "5256",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-18",
+      "previous_sha256": "8457931f404dece2d733d469e86182484f2d7a4440387ddb7366dff1c881f039",
+      "candidate_sha256": "bda5a18a7b32d2b06537b4e3a1b56931cc5394c86a69a4d35ff27538a99a1351",
+      "family": "r63-no-cancelacion-grupos-distintos",
+      "prompt": "Calcula 118×(18−6)−(118−4)×(18−6−1). ¿Cuál es el resultado?",
+      "key": "162",
+      "step": "11",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-19",
+      "previous_sha256": "8014e7f12d2dc5fa6a4413b87fa2b02abe516e9307da00057931b275be0ef248",
+      "candidate_sha256": "876ff3910ceed4a5d8b0669d33ea311acb3a227141c2b214a4f5834ba00858f2",
+      "family": "r63-inversa-dos-raices",
+      "prompt": "Completa (√225−3)×(□−√25)+121 = 277. ¿Qué entero sustituye □?",
+      "key": "18",
+      "step": "12",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-20",
+      "previous_sha256": "405182492219c2fafd30fc0347c6ba70cde101e9c560e5d65af0b40a712fb857",
+      "candidate_sha256": "acfe0ae41864be7719b0acda8d4f95bfc318a71c4d84143b207694f794cbae09",
+      "family": "r63-incognita-ambos-miembros",
+      "prompt": "Completa 124×(27−□) = 4×(□+6)+2428. ¿Qué entero sustituye □?",
+      "key": "7",
+      "step": "128",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-21",
+      "previous_sha256": "e82a572faa7158f9c7442f680820194a98f629235f5a65e3b21c9921438f9fd9",
+      "candidate_sha256": "cca0939efdb2062820ea85ca0033f3a0e269332bd916b57d6a52120c49d19e56",
+      "family": "r63-raiz-corchete-dos-productos",
+      "prompt": "Calcula 127−[14−√25×(5−2)]+2×12. ¿Cuál es el resultado?",
+      "key": "152",
+      "step": "-1",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-0",
+      "previous_sha256": "587b47dbe6bda5aeb44f948bfb06bdc2430d022caf35cdc95fbf566bc5713a93",
+      "candidate_sha256": "c31de1809d78f45a6dc79cb9ee5e8529c90154c61149d398ccda8d6a0ceec9f1",
+      "family": "r63-factor-comun-cociente-traslado",
+      "prompt": "Calcula [(130−15)×15−(130−15)×6]÷3+3. ¿Cuál es el resultado?",
+      "key": "348",
+      "step": "9",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-1",
+      "previous_sha256": "bfaf027ab7aff6f4164b5d027a5298da44450bdf6ad54f9a8230e290368f7505",
+      "candidate_sha256": "e19a8cf8923cf0609fe3eb7256a53aa263fd7fe98cc197b8fa29a2e071e93bd7",
+      "family": "r63-igualdad-dos-productos",
+      "prompt": "Completa 133×(□+16)−3×(□−4) = 3570. ¿Qué entero sustituye □?",
+      "key": "11",
+      "step": "130",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-2",
+      "previous_sha256": "db9a53253246378173ec6163e623b29531a954ca1ba0d8d10fbd064faba2e396",
+      "candidate_sha256": "233a78f0cc5675fc35d7f4c8167a7297afd1fba1c2a5c542b65866465f8d8e5b",
+      "family": "r63-inversa-corchete",
+      "prompt": "Completa 136−[17−4×(□−5)] = 139. ¿Qué entero sustituye □?",
+      "key": "10",
+      "step": "20",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-3",
+      "previous_sha256": "6089811eb8e07e2bf013e46a5f83fb6ca3497ff80a681c12f91ac847769f98ac",
+      "candidate_sha256": "a5bc4902d39af7f77b012e3fe61c088da46578c1071028445a329e917da5b4e9",
+      "family": "r63-diferencia-productos-cociente",
+      "prompt": "Calcula (417×(18−5)−18×(18+5))÷3. ¿Cuál es el resultado?",
+      "key": "1669",
+      "step": "5007",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-4",
+      "previous_sha256": "31d3aba56dc7d37c878cf4517982e8277804bdcd54fab258eeef5b77d65ef735",
+      "candidate_sha256": "9dd00eea429ef455fe823f9d8b5b74c2d36701e1293f03732f55ac4dc87f6b4c",
+      "family": "r63-no-cancelacion-grupos-distintos",
+      "prompt": "Calcula 142×(12−6)−(142−2)×(12−6−1). ¿Cuál es el resultado?",
+      "key": "152",
+      "step": "5",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-5",
+      "previous_sha256": "97e273d9daedb05a89529aaea9e7fca302cf35dfc79e4388c879a0aa41e3a59c",
+      "candidate_sha256": "7d476c267f079d73e354ff73f6bc131009d3d47fe575f7dc47cd64ee03188950",
+      "family": "r63-inversa-dos-raices",
+      "prompt": "Completa (√256−3)×(□−√9)+145 = 262. ¿Qué entero sustituye □?",
+      "key": "12",
+      "step": "13",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-6",
+      "previous_sha256": "ee2470371f8526bec232291407faffe321e9c1755b5678c699554267a2a11307",
+      "candidate_sha256": "c45feffc4d5f145553dd629d66bd5ac76a802ed9b0559e3b45a09c2f3dba9063",
+      "family": "r63-incognita-ambos-miembros",
+      "prompt": "Completa 148×(35−□) = 4×(□+4)+3036. ¿Qué entero sustituye □?",
+      "key": "14",
+      "step": "152",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-7",
+      "previous_sha256": "639d9177f347ba7d166da603347d206a2691db77540d625686370001f2f97bc9",
+      "candidate_sha256": "d763eb74012f33dc15be1b30c8932a21c3d73dce8d3bd2d9e3cafcba3b7aa425",
+      "family": "r63-raiz-corchete-dos-productos",
+      "prompt": "Calcula 151−[15−√25×(10−4)]+2×8. ¿Cuál es el resultado?",
+      "key": "182",
+      "step": "-15",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-8",
+      "previous_sha256": "b620132ffe50547078fc12241f128a5c2bd335628485df65ef0d4f37944fad47",
+      "candidate_sha256": "095e70778c424c18097929b42ad4ac865a76e362b8c9c318a5053854e71e6259",
+      "family": "r63-factor-comun-cociente-traslado",
+      "prompt": "Calcula [(154−16)×12−(154−16)×6]÷2+6. ¿Cuál es el resultado?",
+      "key": "420",
+      "step": "6",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-9",
+      "previous_sha256": "dc315cabdcc417fab352b1d75c301c34aa359f5460745647ec312afb35868a2e",
+      "candidate_sha256": "e7f2befed5fe1192432bf78415870d300eb94f72744d45bbcd6ab02c75764a9d",
+      "family": "r63-igualdad-dos-productos",
+      "prompt": "Completa 157×(□+17)−3×(□−2) = 3753. ¿Qué entero sustituye □?",
+      "key": "7",
+      "step": "154",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-10",
+      "previous_sha256": "9c72022788079a06d769ced9ee41c01a9fa5aac19d79325ab7b5770e6f49d1e9",
+      "candidate_sha256": "27b6fe246339b6ff2fa1f906d73d6346ae38d2619b5672b926a1b10677606d9a",
+      "family": "r63-inversa-corchete",
+      "prompt": "Completa 160−[18−4×(□−3)] = 190. ¿Qué entero sustituye □?",
+      "key": "15",
+      "step": "48",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-11",
+      "previous_sha256": "54907cd3882d3266a9c67aa9e375c1a72afc48a21b7f4b8408dbb2e5fb8bf68b",
+      "candidate_sha256": "cd4da0a864d32ad1bb0e34d7cf3643519240d74e4aa9092c8fcbc8d907ce7413",
+      "family": "r63-diferencia-productos-cociente",
+      "prompt": "Calcula (326×(12−5)−8×(12+5))÷2. ¿Cuál es el resultado?",
+      "key": "1073",
+      "step": "2146",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-12",
+      "previous_sha256": "318c730423bfd82ac2d5f891a8ca8a09c7332f15d6c31c8dd31b1c563f25c16b",
+      "candidate_sha256": "ae8011d6b8adf163428c57cd1d4dfd93d5a8937e68d56afda3c09b7945c51d0a",
+      "family": "r63-no-cancelacion-grupos-distintos",
+      "prompt": "Calcula 166×(13−6)−(166−5)×(13−6−1). ¿Cuál es el resultado?",
+      "key": "196",
+      "step": "6",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-13",
+      "previous_sha256": "2124795627d093180a2ed4e93ec97705616ff3111765d5beeb720542d8ff5d0d",
+      "candidate_sha256": "a60c5c27127725da75b4b93f8da31c75f8b25588a9c8704c0f177210ccc1eefe",
+      "family": "r63-inversa-dos-raices",
+      "prompt": "Completa (√289−3)×(□−√36)+169 = 239. ¿Qué entero sustituye □?",
+      "key": "11",
+      "step": "14",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-14",
+      "previous_sha256": "686aeeba41b2258a16ec2289a69bccaadd41291a60658fd209f7ff89410ca624",
+      "candidate_sha256": "29f7a5c558035a7547bff9105bfc86cf9633c3648a0ece3db165ad8f0477a692",
+      "family": "r63-incognita-ambos-miembros",
+      "prompt": "Completa 172×(32−□) = 4×(□+2)+3736. ¿Qué entero sustituye □?",
+      "key": "10",
+      "step": "176",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-15",
+      "previous_sha256": "b7b9504580020781ddc24926b04e003f2348510528a4413f67c69fd84eb7e479",
+      "candidate_sha256": "c39904a44cd1cfff342ae5f8edc3de88e295f5b2906349551bf842fcbe8eece6",
+      "family": "r63-raiz-corchete-dos-productos",
+      "prompt": "Calcula 175−[16−√25×(7−3)]+2×15. ¿Cuál es el resultado?",
+      "key": "209",
+      "step": "-4",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-16",
+      "previous_sha256": "bf34425a7e22e9afa3cd41ab3a3a33649c2e31344df3290cc2826700e5800719",
+      "candidate_sha256": "d449dd2a07bf639a2dd60d55308f3b6230bbb39f94281e2aef74bfd218ea81df",
+      "family": "r63-factor-comun-cociente-traslado",
+      "prompt": "Calcula [(178−17)×18−(178−17)×6]÷4+4. ¿Cuál es el resultado?",
+      "key": "487",
+      "step": "12",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-17",
+      "previous_sha256": "669398a2becaaefacbf6b0c9aedcc5255d42bed4cf19d4e470f2c4d6bdadb7ac",
+      "candidate_sha256": "c571c1d7fa56f246856b81456277aa78d0c164a770499ddd60cd835a98001d9c",
+      "family": "r63-igualdad-dos-productos",
+      "prompt": "Completa 181×(□+18)−3×(□−5) = 5765. ¿Qué entero sustituye □?",
+      "key": "14",
+      "step": "178",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-18",
+      "previous_sha256": "c1f80b09a38f23eb71969f8dfabe82a40f7545a2744a1b927ec8c698c49e97e1",
+      "candidate_sha256": "fcbceff37bc6e25397142a79e093a2c12801f423528de9f62aeb8392f5f6ecea",
+      "family": "r63-inversa-corchete",
+      "prompt": "Completa 184−[12−4×(□−6)] = 204. ¿Qué entero sustituye □?",
+      "key": "14",
+      "step": "32",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-19",
+      "previous_sha256": "3f2e2045ba7d9e529c8a66e819d2f451594db0c5e474bc32917026c5a0124935",
+      "candidate_sha256": "41cd4a963cd0a4028897d8769fc52d46bfa55361ccc0cd4c6362f7843e5b8aec",
+      "family": "r63-diferencia-productos-cociente",
+      "prompt": "Calcula (748×(13−5)−8×(13+5))÷4. ¿Cuál es el resultado?",
+      "key": "1460",
+      "step": "5840",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-construir-avanzado-24",
+      "previous_sha256": "e741671374761252d9fb2b57aa74c71a9f32848ebf9ec20190d09a199ef09cee",
+      "candidate_sha256": "768934e30728ac8f3008427ecdeff997bb76784ad43a4ab39315faa6ce1dbd2c",
+      "family": "r63-no-cancelacion-grupos-distintos",
+      "prompt": "Calcula 190×(14−6)−(190−3)×(14−6−1). ¿Cuál es el resultado?",
+      "key": "211",
+      "step": "7",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-12",
+      "previous_sha256": "ca5af24d4e2b556378d46c6a5420292e8aa43464fbd1d14c255fe50232b65794",
+      "candidate_sha256": "dba104f0ceed5f4735b232a3baf50f7e0fd6a9a8684030fc0b490551ca35eba6",
+      "family": "r63-inversa-dos-raices",
+      "prompt": "Completa (√324−3)×(□−√16)+193 = 373. ¿Qué entero sustituye □?",
+      "key": "16",
+      "step": "15",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-13",
+      "previous_sha256": "a2e1b7a5575034bed57822c2c9436fe6a44db0270d9bf360031226c5760ac1e9",
+      "candidate_sha256": "00b87de5e8c6fe5fcdd51844cebf2761cab080123fdc088baac499477b8a9b22",
+      "family": "r63-incognita-ambos-miembros",
+      "prompt": "Completa 196×(29−□) = 4×(□+5)+4464. ¿Qué entero sustituye □?",
+      "key": "6",
+      "step": "200",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-14",
+      "previous_sha256": "b672090ebe6e2ca91595c159b200d01178987c494b2f7d4b70f7d39d45f4005a",
+      "candidate_sha256": "82b19d85a5351854807fde6cccbae55dc24ab7616a3e1a1a8d74825aac1ca79d",
+      "family": "r63-raiz-corchete-dos-productos",
+      "prompt": "Calcula 199−[17−√25×(9−2)]+2×11. ¿Cuál es el resultado?",
+      "key": "239",
+      "step": "-18",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-15",
+      "previous_sha256": "7e2af034f8947ada9d4df2ffd05f3bd66f080982c5f573b3dca823e89fbafc3e",
+      "candidate_sha256": "b2dd58dab4d172d7903408c9f754567a12c562e7fd5ce8926a22e36c7a415bb5",
+      "family": "r63-factor-comun-cociente-traslado",
+      "prompt": "Calcula [(202−18)×15−(202−18)×6]÷3+2. ¿Cuál es el resultado?",
+      "key": "554",
+      "step": "9",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-16",
+      "previous_sha256": "eaaa02a5a58c76cf3ab18c5a2465c2278ba66a7cc5ecc6df6f57f1095780a908",
+      "candidate_sha256": "5d4fce0231b6cfae3a0e65e7f89d20089bf606ad64b8029b326c0af0b6231e26",
+      "family": "r63-igualdad-dos-productos",
+      "prompt": "Completa 205×(□+12)−3×(□−3) = 4489. ¿Qué entero sustituye □?",
+      "key": "10",
+      "step": "202",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-17",
+      "previous_sha256": "40ea8f2be28550b22fdc55053e7d8c9582a7dbdac6c60289000c693203c6e017",
+      "candidate_sha256": "ff8f7e1b8dfe7e9c6865d998f441a5d491777667ca0811d30af260c9a29bfa46",
+      "family": "r63-inversa-corchete",
+      "prompt": "Completa 208−[13−4×(□−4)] = 255. ¿Qué entero sustituye □?",
+      "key": "19",
+      "step": "60",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-18",
+      "previous_sha256": "bda57c5caf377ccc3949bd0ccd3c598911e35531f37857cbe2793f06a243730a",
+      "candidate_sha256": "96041434f467b0f0b806e9a0a23b48e57055c1b14ce1b9df63c4e5397eca4f67",
+      "family": "r63-diferencia-productos-cociente",
+      "prompt": "Calcula (633×(14−5)−15×(14+5))÷3. ¿Cuál es el resultado?",
+      "key": "1804",
+      "step": "5412",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-19",
+      "previous_sha256": "06fdc0b2879b76e072c465625cb73908717fdb9ba1d4289fda60613b5d02033e",
+      "candidate_sha256": "a8243f927337aa89c791c90fa8c5a7e26a47909a6e9e861ee3c3d3927a25c188",
+      "family": "r63-no-cancelacion-grupos-distintos",
+      "prompt": "Calcula 214×(15−6)−(214−6)×(15−6−1). ¿Cuál es el resultado?",
+      "key": "262",
+      "step": "8",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-20",
+      "previous_sha256": "a71923756455bf56a72a7f399f524f9872ebea866878dbcdccedca15a7fb04d7",
+      "candidate_sha256": "953b7e8c8d5e5bf1afcbc81784fb850a30ecf9a93487326b6b57959ac29d406e",
+      "family": "r63-inversa-dos-raices",
+      "prompt": "Completa (√361−3)×(□−√4)+217 = 345. ¿Qué entero sustituye □?",
+      "key": "10",
+      "step": "16",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-21",
+      "previous_sha256": "624718fbfffafe8e3d32daf763c3bc6ba2360793cd2af51094121f5422bbdd11",
+      "candidate_sha256": "9a67f40413510a640b391d9fdd6c7a0a73364dc1bca8a76099d690ecbbc6b7f5",
+      "family": "r63-incognita-ambos-miembros",
+      "prompt": "Completa 220×(37−□) = 4×(□+3)+5216. ¿Qué entero sustituye □?",
+      "key": "13",
+      "step": "224",
+      "semantic_status": "REVIEW",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "reason_codes": [
+        "G_BILATERAL_SEMANTIC_PENDING",
+        "F_DIFFICULTY_AND_OBJECTIVE_MAPPING_PENDING",
+        "ACTIVATION_AND_PUBLICATION_PENDING",
+        "A_H_ADJUDICATION_PENDING"
+      ]
+    }
+  ]
+}

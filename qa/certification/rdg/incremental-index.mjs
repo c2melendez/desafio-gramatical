@@ -128,7 +128,10 @@ export function loadRepairGroups(front,read=path=>readFileSync(path)){
  }
  const r64=front.r64_repair_path?JSON.parse(read(front.r64_repair_path)):null;
  if(r64)need(r64.scope===front.block_id&&r64.authority==='ACTIVATION_PROPOSED_NO_PASS'&&r64.records.length===51&&r64.records.every(x=>x.semantic_status==='REVIEW'),'invalid R64 repair records');
+ const r63=front.r63_repair_path?JSON.parse(read(front.r63_repair_path)):null;
+ if(r63)need(r63.scope===front.block_id&&r63.authority==='RECONCILED_CANDIDATE_NO_PASS_NO_ACTIVATION'&&r63.summary.changed===62&&r63.summary.semantic_pass===0&&r63.records.length===62&&r63.records.every(x=>x.semantic_status==='REVIEW'&&Array.isArray(x.reason_codes)&&x.reason_codes.length>0),'invalid R63 reconciled candidates');
  return [
+  ...(r63?[{source:front.r63_repair_path,kind:'CANDIDATE_REPAIR',records:r63.records.map(x=>({id:x.id,previous_sha256:x.previous_sha256,candidate_sha256:x.candidate_sha256,reason_codes:x.reason_codes}))}]:[]),
   ...(r64?[{source:front.r64_repair_path,kind:'CANDIDATE_REPAIR',records:r64.records.map(x=>({id:x.id,previous_sha256:x.previous_sha256,candidate_sha256:x.candidate_sha256}))}]:[]),
   {source:candidatePath,kind:'CANDIDATE_REPAIR',records:candidate.records.filter(r=>!replacements.has(r.id)).map(r=>({id:r.id,previous_sha256:r.previous_sha256,candidate_sha256:r.content_sha256}))},
   ...(replacements.size?[{source:'qa/certification/rdg/evidence/MAT-ARIT-01-R56-individual-review.json',kind:'CANDIDATE_REPAIR',records:[...replacements.values()]}]:[]),
