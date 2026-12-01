@@ -19,6 +19,11 @@ def run_stage(name, command):
     start = time.monotonic()
     try:
         result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, timeout=timeout)
+        # Preserve full native regression logs for the independent semantic
+        # reviewers; the bounded JSON report is not the only trace.
+        if command == ["bun", "run", "test"]:
+            if result.stdout: print(result.stdout, end="", flush=True)
+            if result.stderr: print(result.stderr, end="", file=sys.stderr, flush=True)
         return {"name": name, "required": True, "status": "PASS" if result.returncode == 0 else "FAIL",
                 "command": command, "exit_code": result.returncode, "seconds": round(time.monotonic()-start, 3),
                 "stdout": result.stdout[-12000:], "stderr": result.stderr[-12000:]}

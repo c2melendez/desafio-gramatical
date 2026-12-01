@@ -31,34 +31,20 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Compilar aplicación y generar rutas de TanStack Router
         run: bun run build
-      - name: Ejecutar pruebas
-        run: bun run test
-      - name: Validar inventario y grafo de módulos
+      - name: Ejecutar pruebas y evidencia M0 (una ejecución nativa)
+        shell: bash
         run: |
-          node scripts/test-inventory.mjs
-          node --import ./scripts/ts-resolve.mjs scripts/test-inventory-items.mjs
-          node --import ./scripts/ts-resolve.mjs scripts/test-audit-m0-baseline-quality.mjs
-          node --import ./scripts/ts-resolve.mjs scripts/test-m0-critical-mutations.mjs
-          python3 scripts/check_m0_contract_lock.py
-          python3 -m unittest discover -s scripts -p 'test_check_m0_contract_lock.py'
-          python3 scripts/validate_modules.py
-          python3 -m unittest discover -s scripts -p 'test_validate_modules.py'
-          python3 -m unittest discover -s scripts -p 'test_qa_m0.py'
-          python3 -m unittest discover -s scripts -p 'test_verify_state.py'
+          set +e
+          python3 scripts/qa_m0.py --output m0-evidence.json
+          code=$?
+          echo "Runner de M0: salida $code; cero significa cierre de todas las etapas, uno significa bloqueo documentado." >> "$GITHUB_STEP_SUMMARY"
+          test -f m0-evidence.json
+          echo "$code" > m0-exit-code.txt
+      - name: Validaciones adicionales no incluidas en runner M0
+        run: |
           python3 -m unittest discover -s scripts -p 'test_verify_m0_report.py'
           python3 -m unittest discover -s scripts -p 'test_audit_stem_m0_overlap.py'
           node scripts/test-review-draft.mjs
-          python3 scripts/validate_editorial_review.py
-          python3 -m unittest discover -s scripts -p 'test_editorial_review.py'
-          node scripts/test-quarantine.mjs
-          node scripts/check-family-evidence.mjs
-          node scripts/test-selection-audit.mjs
-          node scripts/test-content-contracts.mjs
-          node scripts/check-selection-oracles.mjs
-          node scripts/privacy-m0-static.mjs --test
-          node scripts/privacy-m0-static.mjs
-          node scripts/security-client-audit.mjs --test
-          node scripts/security-client-audit.mjs
       - name: v7.8.1 - verificar integridad de PDF originales y guard G-ACTION
         run: |
           python3 qa/certification/verify_sources.py
@@ -268,8 +254,6 @@ jobs:
           path: m4-accessibility.json
           if-no-files-found: error
           retention-days: 30
-      - name: Auditar cobertura del banco y objetivos de la Fase A
-        run: bun run audit:content
       - name: Medir alcance real y déficit de M1 Español
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-m1-area.mjs > m1-area-progress.json
       - name: Archivar avance y déficit de M1 Español
@@ -576,16 +560,6 @@ jobs:
           path: m1-nucleus-audit.json
           if-no-files-found: error
           retention-days: 30
-      - name: Evidencia ejecutable de M0 (cierre independiente)
-        if: always()
-        shell: bash
-        run: |
-          set +e
-          python3 scripts/qa_m0.py --output m0-evidence.json
-          code=$?
-          echo "Runner de M0: salida $code; cero significa cierre de todas las etapas, uno significa bloqueo documentado." >> "$GITHUB_STEP_SUMMARY"
-          test -f m0-evidence.json
-          echo "$code" > m0-exit-code.txt
       - name: Verificar integridad independiente del resultado M0
         if: always()
         run: |
@@ -603,9 +577,6 @@ jobs:
             m0-stem-overlap.json
           if-no-files-found: warn
           retention-days: 14
-      - name: Comprobar código
-        run: |
-          bunx eslint . --rule "prettier/prettier: off"
       - name: Prueba HTTP publicada de Español, Matemáticas M3 y Naturales M1
         if: github.ref == 'refs/heads/main'
         shell: bash

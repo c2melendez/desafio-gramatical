@@ -2,6 +2,8 @@
 // Never turns technical subchecks, a family, or missing evidence into PASS.
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
+import {independentSubdecisions} from './review-r62-subdecisions.mjs';
+import {canonicalValue} from './visible-operation-oracle.mjs';
 const need=(x,m)=>{if(!x)throw Error(m)};
 const text=x=>typeof x==='string'&&x.trim().length>0;
 const hex=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
@@ -64,18 +66,20 @@ const root='qa/certification/rdg/evidence/';
 const sources={
  r76:root+'MAT-ARIT-01-R76-third-claim-review.json',
  r78:root+'MAT-ARIT-01-R78-f-observed.json',
- r79:root+'MAT-ARIT-01-R79-bilateral-third-claim.json'
+ r79:root+'MAT-ARIT-01-R79-bilateral-third-claim.json',
+ r81:root+'MAT-ARIT-01-R81-B-observed.json'
 };
 // Adapt the actual 51-record cohort. Pins refer to inspected immutable blobs.
 // The historical bilateral screen is a subcheck only; it cannot settle G,
 // and a new comparison against the current Sim checkout is still required.
 export function operationsReceipts(context,read=path=>readFileSync(path)){
  need(context.scope==='MAT-ARIT-01'&&context.repository==='c2melendez/desafio-gramatical','wrong pilot scope');
- const pins={r76:'7b94b84f934d9f614669269f7d9d3c85994cf55e',r78:'97f0fb3cac623a0d3c08d24dfa90f574d580401f',r79:'83544549019d38387c5da99fc08ad78ea362174a'};
+ const pins={r76:'7b94b84f934d9f614669269f7d9d3c85994cf55e',r78:'97f0fb3cac623a0d3c08d24dfa90f574d580401f',r79:'83544549019d38387c5da99fc08ad78ea362174a',r81:'e82902c67d4c7679a00894f5854fd157a4de84d9'};
  const raw=Object.fromEntries(Object.entries(sources).map(([k,p])=>{const bytes=read(p);need(blob(bytes)===pins[k],'changed evidence source '+k);return [k,{data:JSON.parse(bytes),hash:sha(bytes)}]}));
- const a=raw.r76.data,b=raw.r78.data,c=raw.r79.data;
+ const a=raw.r76.data,b=raw.r78.data,c=raw.r79.data,d=raw.r81.data;
+ need(d.authority==='B_INDIVIDUAL_REVIEW_NO_PASS'&&d.source_r78_blob===pins.r78&&d.source_r76_blob===pins.r76&&d.source_run===46662980411&&d.source_job===142697229943&&d.summary.ids===51&&d.summary.decisions===153&&d.summary.ui_paths===408&&d.summary.semantic_pass===0,'invalid R81 oracle evidence');
  need(a.authority==='PARTIAL_REVIEW_NO_PASS_NO_LEDGER'&&b.authority==='F_INDIVIDUAL_REVIEW_NO_PASS'&&c.authority==='G_PARTIAL_BILATERAL_REVIEW_NO_PASS'&&c.source_r76_blob===pins.r76,'unexpected evidence authority');
- const maps=[a,b,c].map(x=>{need(x.scope===context.scope&&x.records.length===51,'unexpected pilot cohort');const m=new Map(x.records.map(r=>[r.id,r]));need(m.size===51,'duplicate evidence ID');return m});
+ const maps=[a,b,c,d].map(x=>{need(x.scope===context.scope&&x.records.length===51,'unexpected pilot cohort');const m=new Map(x.records.map(r=>[r.id,r]));need(m.size===51,'duplicate evidence ID');return m});
  const receipts=[];
  // Bind to original frozen R4 dependency set, not the caller's new values.
  const dependencies={
@@ -88,6 +92,25 @@ export function operationsReceipts(context,read=path=>readFileSync(path)){
   need(f&&g&&r.semantic_status==='REVIEW'&&f.status==='REVIEW'&&g.semantic_status==='REVIEW'&&f.hash===r.content_hash&&g.content_hash===r.content_hash&&g.visible===r.subdecision.visible&&f.claims.includes(g.visible),'inconsistent individual evidence '+id);
   const add=(source,criterion,kind,reason,extra={})=>receipts.push({receipt_id:id+':'+source+':'+criterion,id,content_sha256:r.content_hash,repository:context.repository,scope:context.scope,criteria_revision:'7.9',dependencies,criterion,kind,reason,source_ref:sources[source],source_sha256:raw[source].hash,...extra});
   add('r76','B','SUBCHECK','Third claim independently reconstructed: '+r.subdecision.reconstructed+'; other claims and complete oracle not inferred.');
+  // R81 is the whole-item oracle receipt, not just the transfer subdecision.
+  // Reconstruct from the pinned visible stimulus using the independent solver
+  // and ensure the exact decisions, keys and hashes agree with the observed CI.
+  const full=maps[3].get(id);
+  need(full&&full.content_hash===r.content_hash&&full.operation===f.operation&&full.level===f.level&&full.prompt===f.prompt&&full.semantic_status==='REVIEW'&&full.ui_paths===8&&full.B?.score===4&&full.B.oracle_status==='VERIFIED'&&full.decisions.length===3,'invalid R81 individual receipt '+id);
+  need(new Set(full.decisions.map(x=>x.target)).size===3&&JSON.stringify(full.decisions.map(x=>x.claim))===JSON.stringify(f.claims),'R81 claim scope mismatch '+id);
+  const oracle=independentSubdecisions({id,prompt:f.prompt,operation:f.operation});
+  for(const x of full.decisions){
+   const transfer=/^En otro cálculo, la expresión (.+) vale (-?\d+)\.$/.exec(x.claim);
+   const step=/^El valor correcto del paso «.+» es (-?\d+)\.$/.exec(x.claim);
+   const result=/^El resultado (?:solicitado|correcto|de la situación o expresión) es (-?\d+)\.$/.exec(x.claim);
+   const target=transfer?'TRANSFER':step?'STEP':result?'RESULT':null;
+   need(target!==null&&x.target===target,'unrecognized R81 target '+id);
+   const computed=transfer?canonicalValue(transfer[1]):step?oracle.step:oracle.value;
+   const declared=transfer?transfer[2]:step?step[1]:result[1];
+   need(x.computed===computed&&x.declared===declared&&x.truth===(computed===canonicalValue(declared)),'R81 oracle mismatch '+id);
+   if(transfer)need(x.claim===r.subdecision.visible&&x.computed===r.subdecision.reconstructed&&x.truth===r.subdecision.truth,'R81 transfer mismatch '+id);
+  }
+  add('r81','B','INDIVIDUAL_CRITERION',full.B.reason,{score:full.B.score,oracle_status:full.B.oracle_status});
   add('r76','E','SUBCHECK','Third claim feedback value matched; causal feedback for all decisions remains to be adjudicated.');
   add('r76','H','SUBCHECK','Recorded '+r.ui_paths+' UI paths for the third-claim review; accessibility and complete experience remain open.');
   add('r78','F','INDIVIDUAL_CRITERION',f.F.reason,{score:f.F.score});

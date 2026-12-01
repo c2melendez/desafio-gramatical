@@ -47,4 +47,34 @@ class RunnerTests(unittest.TestCase):
                 self.assertNotIn('stdout', pair[1])
                 self.assertEqual(acceptable(pair), status=='PASS')
 
+    def test_ci_uses_native_runner_once_and_retains_required_controls(self):
+        import ast
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent
+        workflow = (root/'.github/workflows/ci.yml').read_text()
+        native = (root/'scripts/qa_m0.py').read_text()
+        # Compare literal commands in the runner with every outer command
+        # that has been consolidated. No cached or synthetic PASS accepted.
+        commands = []
+        for node in ast.walk(ast.parse(native)):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == 'run_stage' and len(node.args) == 2:
+                try: commands.append(ast.literal_eval(node.args[1]))
+                except (ValueError, TypeError): pass
+        outer = workflow.split('  navegador_m4:', 1)[0]
+        self.assertEqual(outer.count('python3 scripts/qa_m0.py --output m0-evidence.json'), 1)
+        self.assertNotIn('run: bun run test', outer)
+        self.assertIn(['bun','run','test'], commands)
+        self.assertIn('python3 scripts/verify_m0_report.py --report m0-evidence.json --require-closure', outer)
+        self.assertIn('test -f m0-evidence.json', outer)
+        self.assertIn('m0-exit-code.txt', outer)
+        for cmd in commands:
+            if cmd == ['bun','run','build']: continue
+            # only literal shell lines, not invocations of the independent verifier
+            import shlex
+            literal = shlex.join(cmd)
+            self.assertFalse(any(line.strip() in (literal, 'run: '+literal) for line in outer.splitlines()), literal)
+        self.assertIn('test_verify_m0_report.py', outer)
+        self.assertIn('test_audit_stem_m0_overlap.py', outer)
+        self.assertIn('test-review-draft.mjs', outer)
+
 if __name__ == '__main__': unittest.main()
