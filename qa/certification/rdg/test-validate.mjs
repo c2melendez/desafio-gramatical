@@ -52,7 +52,7 @@ test('independent route does not weaken legacy full-block validation',()=>{
  assert.throws(()=>validatePlan(p,a,context,schemas));
 });
 test('P0 actual two independent subtopic candidates; no block completion claim',()=>{
- for(const path of ['qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json','qa/certification/rdg/plans/NATURALES-01-Celula.json']){
+ for(const path of ['qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json','qa/certification/rdg/plans/NATURALES-01-Celula.json','qa/certification/rdg/plans/ESPANOL-01-Lectura-critica.json','qa/certification/rdg/plans/NATURALES-01-Genetica.json']){
   const result=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','qa/certification/rdg/validate.mjs',path],{encoding:'utf8'}));
   assert.equal(result.status,'PASS_STRUCTURAL');assert.equal(result.subtopics,1);
   assert.match(result.scope,/block not certified/);console.log(JSON.stringify(result));

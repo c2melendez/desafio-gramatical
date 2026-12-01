@@ -1,7 +1,8 @@
 // Candidate adapter extracted from OperationsReview. Legacy R4 remains byte-identical until dependency reconciliation.
 import {useEffect,useRef,useState,type ReactNode} from "react";
 import type {ReviewTask} from "@/lib/rdg/operations";
-export type SharedTask=Omit<ReviewTask,"visual">;
+type ReviewMatrix={caption:string;columns:readonly string[];rows:readonly (readonly string[])[]};
+export type SharedTask=Omit<ReviewTask,"visual">&{matrix?:ReviewMatrix};
 const tile="tile bg-card text-left p-3 min-h-11";
 export function balanceTransferOptions(tasks:readonly SharedTask[], random:()=>number=Math.random):Record<string,readonly string[]> {
  const shuffled=<T,>(values:readonly T[])=>{
@@ -19,9 +20,9 @@ export function balanceTransferOptions(tasks:readonly SharedTask[], random:()=>n
  });
  return order;
 }
-function Bridge({steps}:{steps:NonNullable<SharedTask["bridge"]>}){
+function Bridge({steps,matrix}:{steps:NonNullable<SharedTask["bridge"]>;matrix?:ReviewMatrix}){
  const [visible,setVisible]=useState(1);
- return <section aria-label="Organizador de razonamiento" className="space-y-2"><p>Conecta los pasos del procedimiento.</p><ol className="space-y-2">{steps.map((s,i)=><li key={s.label} className="rounded-lg border border-foreground p-3"><strong>{i+1}. {s.label}</strong>{i<visible?<p className="mt-1">{s.text}</p>:<p className="text-sm text-muted-foreground">Paso por explorar</p>}</li>)}</ol><button className={tile} disabled={visible>=steps.length} onClick={()=>setVisible(n=>Math.min(steps.length,n+1))}>Revelar siguiente paso</button><p aria-live="polite" className="text-sm">{visible} de {steps.length} pasos visibles</p></section>;
+ return <section aria-label="Organizador de razonamiento" className="space-y-2"><p>Conecta los pasos del procedimiento.</p><ol className="space-y-2">{steps.map((s,i)=><li key={s.label} className="rounded-lg border border-foreground p-3"><strong>{i+1}. {s.label}</strong>{i<visible?<p className="mt-1">{s.text}</p>:<p className="text-sm text-muted-foreground">Paso por explorar</p>}</li>)}</ol><button className={tile} disabled={visible>=steps.length} onClick={()=>setVisible(n=>Math.min(steps.length,n+1))}>Revelar siguiente paso</button><p aria-live="polite" className="text-sm">{visible} de {steps.length} pasos visibles</p>{matrix&&visible===steps.length&&<div className="overflow-x-auto"><table className="w-full border-collapse text-center"><caption className="font-bold p-2">{matrix.caption}</caption><thead><tr>{matrix.columns.map(c=><th key={c} scope="col" className="border p-2">{c}</th>)}</tr></thead><tbody>{matrix.rows.map((r,i)=><tr key={i}>{r.map((v,j)=>j===0?<th key={j} scope="row" className="border p-2">{v}</th>:<td key={j} className="border p-2">{v}</td>)}</tr>)}</tbody></table></div>}</section>;
 }
 export function ReviewActivity({task,transfer=false,options=task.options}:{task:SharedTask;transfer?:boolean;options?:readonly string[]}){
  const [choice,setChoice]=useState("");
@@ -34,7 +35,7 @@ export function ReviewActivity({task,transfer=false,options=task.options}:{task:
  const retry=()=>{setChecked(false);setChoice("");requestAnimationFrame(()=>firstOption.current?.focus());};
  return <section aria-labelledby={"task-"+task.id} className="card-ink bg-card p-4 sm:p-6 space-y-4">
   <h2 id={"task-"+task.id} className="text-2xl font-black">{task.title}</h2>
-  {!transfer&&task.bridge&&<Bridge steps={task.bridge}/>}
+  {!transfer&&task.bridge&&<Bridge steps={task.bridge} matrix={task.matrix}/>}
   <p className="font-bold text-lg">{task.prompt}</p>
   {!transfer&&task.hint&&<><button className={tile} onClick={()=>setHint(v=>!v)} aria-expanded={hint}>{hint?"Ocultar pista":"Necesito una pista"}</button>{hint&&<p className="bg-accent/40 rounded p-3">{task.hint}</p>}</>}
   <div role="group" aria-label="Respuestas" className="grid grid-cols-1 sm:grid-cols-2 gap-2">{options.map(x=><button key={x} className={tile+(choice===x?" ring-2 ring-primary":"")} disabled={checked} aria-pressed={choice===x} ref={x===options[0]?firstOption:undefined} onClick={()=>setChoice(x)}>{choice===x?"✓ ":""}{x}</button>)}</div>

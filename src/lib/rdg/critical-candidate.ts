@@ -1,0 +1,213 @@
+import type {ReviewRoute} from "@/components/review/SharedReview";
+// Isolated partial candidate; no public activation or RDG_READY.
+export const CRITICAL_REVIEW:ReviewRoute={
+  "context": "Español · Comprensión lectora",
+  "title": "Lectura crítica",
+  "intro": "Construye relaciones y comprueba tu razonamiento mediante ejemplos originales.",
+  "lessons": [
+    {
+      "id": "LC-A1",
+      "objectiveIds": [
+        "LC-01"
+      ],
+      "title": "Hecho frente a valoración",
+      "prompt": "Un boletín dice: «La sala abrió a las 8 y registró 42 visitas. Es el espacio más acogedor del municipio». ¿Qué parte exige criterios de valoración adicionales?",
+      "options": [
+        "La hora de apertura",
+        "El número de visitas",
+        "La afirmación de que es el espacio más acogedor",
+        "Que se trata de una sala"
+      ],
+      "answer": "La afirmación de que es el espacio más acogedor",
+      "explanation": "La superioridad en acogida es una valoración comparativa sin criterio ni medición; hora y visitas son afirmaciones verificables.",
+      "errors": {
+        "La hora de apertura": "La hora puede contrastarse con el registro.",
+        "El número de visitas": "El conteo puede verificarse.",
+        "Que se trata de una sala": "La existencia de la sala no es la valoración comparativa."
+      },
+      "bridge": [
+        {
+          "label": "Registro",
+          "text": "Hora y número son comprobables."
+        },
+        {
+          "label": "Valoración",
+          "text": "«Más acogedor» necesita criterio."
+        },
+        {
+          "label": "Control",
+          "text": "Distingue una afirmación comprobable de una comprobada."
+        }
+      ],
+      "hint": "Relaciona las condiciones del caso antes de elegir.",
+      "matrix": {
+        "caption": "Clasificación de afirmaciones",
+        "columns": [
+          "Afirmación",
+          "Tipo"
+        ],
+        "rows": [
+          [
+            "42 visitas",
+            "Dato comprobable"
+          ],
+          [
+            "Más acogedor",
+            "Juicio valorativo"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "LC-A2",
+      "objectiveIds": [
+        "LC-02"
+      ],
+      "title": "Tesis y argumento",
+      "prompt": "En una carta se propone instalar sombra en una cancha porque las mediciones al mediodía muestran temperaturas altas en las gradas sin cubierta. ¿Qué evidencia respaldaría más directamente la propuesta?",
+      "options": [
+        "Un plano de una cancha de otra ciudad sin datos de temperatura",
+        "Mediciones comparables de gradas cubiertas y descubiertas en horarios equivalentes",
+        "Una fotografía antigua de un torneo",
+        "Una encuesta sobre el color preferido de uniformes"
+      ],
+      "answer": "Mediciones comparables de gradas cubiertas y descubiertas en horarios equivalentes",
+      "explanation": "Comparar condiciones equivalentes permite valorar si la sombra se relaciona con la temperatura; los demás materiales no examinan ese efecto.",
+      "errors": {
+        "Un plano de una cancha de otra ciudad sin datos de temperatura": "El plano no mide el efecto propuesto.",
+        "Una fotografía antigua de un torneo": "La fotografía no compara temperaturas.",
+        "Una encuesta sobre el color preferido de uniformes": "El color de uniformes no prueba la utilidad de la sombra."
+      },
+      "bridge": [
+        {
+          "label": "Tesis",
+          "text": "Instalar sombra."
+        },
+        {
+          "label": "Evidencia inicial",
+          "text": "Temperaturas altas sin cubierta."
+        },
+        {
+          "label": "Contraste",
+          "text": "Comparar con cubierta bajo condiciones similares."
+        }
+      ],
+      "hint": "Relaciona las condiciones del caso antes de elegir."
+    },
+    {
+      "id": "LC-A3",
+      "objectiveIds": [
+        "LC-03"
+      ],
+      "title": "Propósito y límites",
+      "prompt": "Una empresa publica un anuncio: «Elija nuestras lámparas: diez clientes entrevistados dijeron que iluminan bien». No informa cómo seleccionó a los clientes. ¿Cuál evaluación es más precisa?",
+      "options": [
+        "El anuncio busca persuadir y la selección desconocida limita la generalización",
+        "Las diez respuestas prueban que todos los compradores están satisfechos",
+        "La finalidad es exclusivamente informar sin vender",
+        "La falta de selección descrita demuestra que las respuestas son falsas"
+      ],
+      "answer": "El anuncio busca persuadir y la selección desconocida limita la generalización",
+      "explanation": "El imperativo y la marca indican finalidad persuasiva; la muestra no permite generalizar, pero tampoco demuestra falsedad.",
+      "errors": {
+        "Las diez respuestas prueban que todos los compradores están satisfechos": "Una muestra de selección desconocida no representa necesariamente a todos.",
+        "La finalidad es exclusivamente informar sin vender": "El llamado a elegir el producto evidencia persuasión.",
+        "La falta de selección descrita demuestra que las respuestas son falsas": "Falta de información metodológica no equivale a falsedad."
+      },
+      "bridge": [
+        {
+          "label": "Emisor",
+          "text": "Empresa que ofrece un producto."
+        },
+        {
+          "label": "Propósito",
+          "text": "Influir en la elección."
+        },
+        {
+          "label": "Límite",
+          "text": "No se explica cómo se seleccionaron los entrevistados."
+        }
+      ],
+      "hint": "Relaciona las condiciones del caso antes de elegir."
+    }
+  ],
+  "transfer": [
+    {
+      "id": "LC-T1",
+      "objectiveIds": [
+        "LC-01"
+      ],
+      "title": "Verificar una afirmación",
+      "prompt": "Un acta indica que se repararon seis pupitres en junio y añade que la reparación fue «extraordinaria». ¿Qué afirmación puede comprobarse mediante el inventario, sin establecer una escala de calidad?",
+      "options": [
+        "Que la reparación superó cualquier otra",
+        "Que todos quedaron encantados",
+        "Que el trabajo fue perfecto",
+        "Que se repararon seis pupitres"
+      ],
+      "answer": "Que se repararon seis pupitres",
+      "explanation": "El inventario permite contrastar la cantidad reparada; los juicios sobre calidad o satisfacción requieren otros criterios.",
+      "errors": {
+        "Que la reparación superó cualquier otra": "Es una comparación de calidad.",
+        "Que todos quedaron encantados": "No consta una encuesta de satisfacción.",
+        "Que el trabajo fue perfecto": "Es un juicio absoluto."
+      }
+    },
+    {
+      "id": "LC-T2",
+      "objectiveIds": [
+        "LC-02"
+      ],
+      "title": "Seleccionar evidencia pertinente",
+      "prompt": "Una editorial sostiene que reorganizar las filas del comedor reduce la espera. ¿Qué información permitiría evaluar mejor ese argumento?",
+      "options": [
+        "El menú favorito de los alumnos",
+        "La cantidad de sillas pintadas",
+        "Los tiempos de espera antes y después, con demanda y personal comparables",
+        "Los nombres de quienes diseñaron el cartel del comedor"
+      ],
+      "answer": "Los tiempos de espera antes y después, con demanda y personal comparables",
+      "explanation": "La comparación de tiempos controlando factores relevantes examina la consecuencia afirmada.",
+      "errors": {
+        "El menú favorito de los alumnos": "No mide espera.",
+        "La cantidad de sillas pintadas": "No mide espera ni controla demanda.",
+        "Los nombres de quienes diseñaron el cartel del comedor": "La autoría del cartel no aporta tiempos."
+      }
+    },
+    {
+      "id": "LC-T3",
+      "objectiveIds": [
+        "LC-03"
+      ],
+      "title": "Evaluar una fuente",
+      "prompt": "Un folleto de una academia asegura que su método es superior porque tres estudiantes elegidos por la propia academia mejoraron. ¿Qué límite debe señalar un lector crítico?",
+      "options": [
+        "Las mejoras son necesariamente inventadas",
+        "La selección de casos y la ausencia de comparación impiden establecer superioridad general",
+        "La academia no puede comunicar ningún resultado",
+        "Tres mejoras garantizan el mismo resultado a todos"
+      ],
+      "answer": "La selección de casos y la ausencia de comparación impiden establecer superioridad general",
+      "explanation": "Los casos seleccionados pueden ser reales; sin muestra representativa ni comparación no prueban superioridad.",
+      "errors": {
+        "Las mejoras son necesariamente inventadas": "No hay prueba de falsificación.",
+        "La academia no puede comunicar ningún resultado": "Comunicar casos es distinto de probar superioridad.",
+        "Tres mejoras garantizan el mismo resultado a todos": "No se puede garantizar el resultado individual."
+      }
+    }
+  ],
+  "summary": [
+    {
+      "label": "Afirmación",
+      "text": "¿Qué se afirma y con qué propósito?"
+    },
+    {
+      "label": "Evidencia",
+      "text": "¿Es pertinente y suficiente?"
+    },
+    {
+      "label": "Límite",
+      "text": "¿Qué no puede concluirse?"
+    }
+  ]
+};

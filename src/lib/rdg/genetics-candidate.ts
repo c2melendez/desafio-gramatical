@@ -1,0 +1,350 @@
+import type {ReviewRoute} from "@/components/review/SharedReview";
+// Isolated partial candidate; no public activation or RDG_READY.
+export const GENETICS_REVIEW:ReviewRoute={
+  "context": "Ciencias Naturales · Biología",
+  "title": "Genética",
+  "intro": "Construye relaciones y comprueba tu razonamiento mediante ejemplos originales.",
+  "lessons": [
+    {
+      "id": "GE-A1",
+      "objectiveIds": [
+        "GE-01"
+      ],
+      "title": "ADN, gen y ARN",
+      "prompt": "Una célula produce una molécula de ARN mensajero a partir de una región de su ADN. ¿Qué relación describe el proceso?",
+      "options": [
+        "La región de ADN se transforma físicamente en una proteína",
+        "La información de la región de ADN se transcribe en ARN",
+        "El ARN siempre reemplaza al ADN hereditario",
+        "El cromosoma sale entero hacia el ribosoma"
+      ],
+      "answer": "La información de la región de ADN se transcribe en ARN",
+      "explanation": "La transcripción genera ARN a partir de una plantilla de ADN; el ARN mensajero puede utilizarse en la traducción.",
+      "errors": {
+        "La región de ADN se transforma físicamente en una proteína": "La transcripción no convierte físicamente ADN en proteína.",
+        "El ARN siempre reemplaza al ADN hereditario": "En el modelo celular el ADN sigue siendo el material hereditario.",
+        "El cromosoma sale entero hacia el ribosoma": "Un cromosoma entero no se desplaza al ribosoma."
+      },
+      "bridge": [
+        {
+          "label": "Cromosoma",
+          "text": "Organización de ADN y proteínas."
+        },
+        {
+          "label": "Gen",
+          "text": "Región de ADN asociada a un producto funcional."
+        },
+        {
+          "label": "Expresión",
+          "text": "ADN → ARN; el ARNm puede dirigir la síntesis proteica."
+        }
+      ],
+      "hint": "Relaciona las condiciones del caso antes de elegir."
+    },
+    {
+      "id": "GE-A2",
+      "objectiveIds": [
+        "GE-02"
+      ],
+      "title": "Segregación y cuadro de Punnett",
+      "prompt": "En una especie vegetal hipotética, R domina completamente sobre r. Se cruzan Rr × rr; los gametos son equiprobables. ¿Qué proporción esperada de descendientes es rr?",
+      "options": [
+        "100 %",
+        "25 %",
+        "50 %",
+        "0 %"
+      ],
+      "answer": "50 %",
+      "explanation": "El primer progenitor aporta r en la mitad de sus gametos; el segundo siempre aporta r. Dos de las cuatro combinaciones equiprobables son rr.",
+      "errors": {
+        "100 %": "El progenitor Rr también aporta R.",
+        "25 %": "No es el cruce Rr × Rr.",
+        "0 %": "Los dos progenitores pueden aportar r."
+      },
+      "bridge": [
+        {
+          "label": "Progenitor 1",
+          "text": "Gametos R y r en proporción 1:1."
+        },
+        {
+          "label": "Progenitor 2",
+          "text": "Solo gametos r; se repiten para representar cuatro casillas."
+        },
+        {
+          "label": "Combinar",
+          "text": "Cada casilla representa una combinación equiprobable."
+        }
+      ],
+      "hint": "Relaciona las condiciones del caso antes de elegir.",
+      "matrix": {
+        "caption": "Cuadro de Punnett Rr × rr",
+        "columns": [
+          "Gametos",
+          "R",
+          "r"
+        ],
+        "rows": [
+          [
+            "r",
+            "Rr",
+            "rr"
+          ],
+          [
+            "r",
+            "Rr",
+            "rr"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "GE-A3",
+      "objectiveIds": [
+        "GE-03"
+      ],
+      "title": "Genotipo y ambiente",
+      "prompt": "Dos plantas del mismo clon crecen con diferente disponibilidad de agua; una alcanza mayor altura. ¿Qué conclusión es compatible con lo observado?",
+      "options": [
+        "El ambiente puede influir en el fenotipo aun con genotipos iguales",
+        "La planta más alta tiene necesariamente una mutación hereditaria",
+        "El fenotipo depende exclusivamente de los alelos",
+        "La diferencia demuestra que ambas son especies distintas"
+      ],
+      "answer": "El ambiente puede influir en el fenotipo aun con genotipos iguales",
+      "explanation": "La disponibilidad de agua puede modificar el crecimiento sin que sea necesario un cambio de secuencia hereditaria.",
+      "errors": {
+        "La planta más alta tiene necesariamente una mutación hereditaria": "La diferencia de altura no demuestra mutación.",
+        "El fenotipo depende exclusivamente de los alelos": "El ambiente también puede influir.",
+        "La diferencia demuestra que ambas son especies distintas": "El crecimiento desigual no establece especies distintas."
+      },
+      "bridge": [
+        {
+          "label": "Genotipo",
+          "text": "Composición genética."
+        },
+        {
+          "label": "Ambiente",
+          "text": "Disponibilidad de recursos y condiciones."
+        },
+        {
+          "label": "Fenotipo",
+          "text": "Rasgos observables resultantes de su interacción."
+        }
+      ],
+      "hint": "Relaciona las condiciones del caso antes de elegir."
+    },
+    {
+      "id": "GE-A4",
+      "objectiveIds": [
+        "GE-04"
+      ],
+      "title": "Grupo ABO",
+      "prompt": "En el modelo ABO habitual, una persona tiene genotipo Iᴬi y otra ii. ¿Qué grupos sanguíneos pueden resultar en su descendencia?",
+      "options": [
+        "AB y B",
+        "Solo AB",
+        "Solo O",
+        "A y O"
+      ],
+      "answer": "A y O",
+      "explanation": "Los gametos Iᴬ o i se combinan con i: los genotipos Iᴬi e ii corresponden a grupos A y O.",
+      "errors": {
+        "AB y B": "No aparece el alelo Iᴮ.",
+        "Solo AB": "No existe alelo Iᴮ para producir AB.",
+        "Solo O": "Iᴬ también puede transmitirse."
+      },
+      "bridge": [
+        {
+          "label": "Alelos",
+          "text": "Iᴬ e Iᴮ se expresan conjuntamente; i es recesivo en este modelo."
+        },
+        {
+          "label": "Gametos",
+          "text": "Iᴬ o i frente a i."
+        },
+        {
+          "label": "Resultado",
+          "text": "Iᴬi → A; ii → O."
+        }
+      ],
+      "hint": "Relaciona las condiciones del caso antes de elegir.",
+      "matrix": {
+        "caption": "Cruce ABO simplificado",
+        "columns": [
+          "Gametos",
+          "Iᴬ",
+          "i"
+        ],
+        "rows": [
+          [
+            "i",
+            "Iᴬi (A)",
+            "ii (O)"
+          ],
+          [
+            "i",
+            "Iᴬi (A)",
+            "ii (O)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "GE-A5",
+      "objectiveIds": [
+        "GE-05"
+      ],
+      "title": "Alteraciones cromosómicas",
+      "prompt": "En un modelo de cariotipo, aparece una copia adicional completa de un cromosoma. ¿Qué clase de alteración describe?",
+      "options": [
+        "Sustitución de una base de ADN únicamente",
+        "Alteración numérica cromosómica",
+        "Traducción de ARN a proteína",
+        "Cambio de fenotipo por riego"
+      ],
+      "answer": "Alteración numérica cromosómica",
+      "explanation": "Una copia cromosómica adicional cambia el número de cromosomas; no se trata de una mera sustitución de un nucleótido.",
+      "errors": {
+        "Sustitución de una base de ADN únicamente": "Afectaría una posición de la secuencia, no el número de cromosomas.",
+        "Traducción de ARN a proteína": "La traducción es expresión genética.",
+        "Cambio de fenotipo por riego": "El riego no describe un cariotipo."
+      },
+      "bridge": [
+        {
+          "label": "Nivel molecular",
+          "text": "Una mutación puede alterar la secuencia de ADN."
+        },
+        {
+          "label": "Nivel cromosómico",
+          "text": "Puede haber cambios de estructura o número."
+        },
+        {
+          "label": "Límite",
+          "text": "No toda variación fenotípica prueba una alteración hereditaria."
+        }
+      ],
+      "hint": "Relaciona las condiciones del caso antes de elegir."
+    }
+  ],
+  "transfer": [
+    {
+      "id": "GE-T1",
+      "objectiveIds": [
+        "GE-01"
+      ],
+      "title": "Identificar el intermediario",
+      "prompt": "Un laboratorio observa una copia de ARN que lleva información de un gen hacia ribosomas. ¿Cuál molécula corresponde a esa función?",
+      "options": [
+        "ARN mensajero",
+        "Glucógeno",
+        "Fosfolípido",
+        "Colesterol"
+      ],
+      "answer": "ARN mensajero",
+      "explanation": "El ARN mensajero lleva la información que el ribosoma puede traducir.",
+      "errors": {
+        "Glucógeno": "Es reserva de carbohidratos.",
+        "Fosfolípido": "Forma parte de membranas.",
+        "Colesterol": "Es un lípido, no el mensaje de traducción."
+      }
+    },
+    {
+      "id": "GE-T2",
+      "objectiveIds": [
+        "GE-02"
+      ],
+      "title": "Aplicar la segregación",
+      "prompt": "En una especie hipotética, B domina sobre b. Se cruzan Bb × Bb, con segregación y fecundación aleatoria. ¿Qué proporción esperada presenta el fenotipo recesivo?",
+      "options": [
+        "50 %",
+        "75 %",
+        "0 %",
+        "25 %"
+      ],
+      "answer": "25 %",
+      "explanation": "Los genotipos esperados son BB, Bb, Bb y bb. Solo bb presenta el fenotipo recesivo.",
+      "errors": {
+        "50 %": "Confunde heterocigotos con recesivos.",
+        "75 %": "Corresponde al fenotipo dominante.",
+        "0 %": "Ambos progenitores pueden aportar b."
+      }
+    },
+    {
+      "id": "GE-T3",
+      "objectiveIds": [
+        "GE-03"
+      ],
+      "title": "Distinguir evidencia y herencia",
+      "prompt": "Dos esquejes clonales desarrollan distinto número de hojas bajo condiciones de luz diferentes. ¿Qué dato adicional ayudaría a probar si existe una diferencia genética?",
+      "options": [
+        "El color de las macetas únicamente",
+        "Una comparación directa de las secuencias de ADN relevantes",
+        "El número de hojas sin ningún otro análisis",
+        "La fecha de riego solamente"
+      ],
+      "answer": "Una comparación directa de las secuencias de ADN relevantes",
+      "explanation": "Comparar secuencias relevantes aporta evidencia genética directa; el fenotipo solo puede variar por ambiente.",
+      "errors": {
+        "El color de las macetas únicamente": "No aporta evidencia genética.",
+        "El número de hojas sin ningún otro análisis": "No separa genotipo y ambiente.",
+        "La fecha de riego solamente": "No examina secuencias."
+      }
+    },
+    {
+      "id": "GE-T4",
+      "objectiveIds": [
+        "GE-04"
+      ],
+      "title": "Codominancia ABO",
+      "prompt": "En el modelo ABO habitual, se cruzan IᴬIᴮ × ii. ¿Qué grupos sanguíneos pueden obtenerse?",
+      "options": [
+        "AB y O",
+        "Solo O",
+        "A y B",
+        "Solo AB"
+      ],
+      "answer": "A y B",
+      "explanation": "Los gametos Iᴬ o Iᴮ se combinan siempre con i, dando Iᴬi o Iᴮi.",
+      "errors": {
+        "AB y O": "No puede combinarse Iᴬ con Iᴮ ni i con i.",
+        "Solo O": "El primer progenitor no aporta i.",
+        "Solo AB": "Cada descendiente recibe i del segundo progenitor."
+      }
+    },
+    {
+      "id": "GE-T5",
+      "objectiveIds": [
+        "GE-05"
+      ],
+      "title": "Distinguir escalas",
+      "prompt": "Una muestra tiene el número habitual de cromosomas, pero se detecta una sustitución de un nucleótido en un gen. ¿Qué conclusión se sostiene?",
+      "options": [
+        "Es necesariamente una trisomía",
+        "No ocurrió ningún cambio genético",
+        "Todos los rasgos cambiarán",
+        "Existe un cambio en la secuencia de ADN sin evidencia de cambio en el número cromosómico"
+      ],
+      "answer": "Existe un cambio en la secuencia de ADN sin evidencia de cambio en el número cromosómico",
+      "explanation": "La sustitución cambia la secuencia; el recuento normal no excluye mutaciones moleculares.",
+      "errors": {
+        "Es necesariamente una trisomía": "Una trisomía implica una copia cromosómica adicional.",
+        "No ocurrió ningún cambio genético": "La sustitución observada es un cambio de secuencia.",
+        "Todos los rasgos cambiarán": "El efecto fenotípico depende del contexto."
+      }
+    }
+  ],
+  "summary": [
+    {
+      "label": "Información",
+      "text": "Cromosomas, genes, ADN y ARN."
+    },
+    {
+      "label": "Herencia",
+      "text": "Separar gametos y combinar alelos."
+    },
+    {
+      "label": "Variación",
+      "text": "Distinguir ambiente, secuencia y cromosomas."
+    }
+  ]
+};
