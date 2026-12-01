@@ -26,7 +26,7 @@ function stepFromPrompt(prompt:string,label:string){
  default:throw Error("unknown visible step "+label);
  }
 }
-it("R63: all 62 advanced replacements, exact independent key and step, eight families and actual UI feedback",()=>{
+it("R63: all 62 advanced replacements, exact independent key and step, eight families and exhaustive UI feedback",()=>{
  const front=read("qa/certification/rdg/continuity-v80.json").fronts.find((x:{block_id:string})=>x.block_id==="MAT-ARIT-01");
  const passed=new Map<string,string>(front.ledger_paths.flatMap((p:string)=>read(p).records).filter((x:{semantic_status:string})=>x.semantic_status==="PASS_SEMANTIC").map((x:{id:string;content_hash:string})=>[x.id,x.content_hash]));
  const bank=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3ActivePool("Aritmética","Operaciones",l,m)));
@@ -46,10 +46,14 @@ it("R63: all 62 advanced replacements, exact independent key and step, eight fam
    const v=lists[j].map(canonicalValue);expect(new Set(v).size).toBe(4);expect(v[keys[j]]).toBe(expected[j]);
    for(let i=0;i<4;i++)if(i!==keys[j])expect(v[i]).not.toBe(expected[j]);
   }
-  const variants=[keys,...keys.flatMap((k,j)=>lists[j].map((_,i)=>i).filter(i=>i!==k).map(i=>keys.map((v,p)=>p===j?i:v)))];
+  // Exhaust the Cartesian product: simultaneous wrong decisions must preserve both causal explanations.
+  const variants=lists.reduce<number[][]>((paths,options)=>paths.flatMap(path=>options.map((_,i)=>[...path,i])),[[]]);
   for(const picks of variants){
    const report=vi.fn(),next=vi.fn(),values=picks.map((i,j)=>lists[j][i]);render(<MathExerciseCard item={q} onResult={report} onNext={next} isLast={false}/>);
-   for(const value of values)fireEvent.click(screen.getByRole("button",{name:value,exact:true}));
+   for(let j=0;j<values.length;j++){
+    fireEvent.click(screen.getByRole("button",{name:values[j],exact:true}));
+    if(j<values.length-1){expect(report).not.toHaveBeenCalled();expect(screen.queryByTestId("learning-feedback")).not.toBeInTheDocument();}
+   }
    expect(report).toHaveBeenCalledExactlyOnceWith(picks.every((x,i)=>x===keys[i]),values.join(" → "));
    const fb=screen.getByTestId("learning-feedback");expect(fb).toHaveTextContent(q.explanation);
    for(let j=0;j<picks.length;j++)if(picks[j]!==keys[j]){
@@ -59,7 +63,7 @@ it("R63: all 62 advanced replacements, exact independent key and step, eight fam
   }
   changed.push({id:q.id,previous_sha256:sha(old),candidate_sha256:sha(q),family:q.operation,prompt:q.prompt,key:k,step:s,semantic_status:"REVIEW"});
  }
- expect(changed).toHaveLength(62);expect(new Set(changed.map(x=>x.id))).toEqual(new Set(R63_IDS));expect(families.size).toBe(8);expect(routes).toBe(341);
+ expect(changed).toHaveLength(62);expect(new Set(changed.map(x=>x.id))).toEqual(new Set(R63_IDS));expect(families.size).toBe(8);expect(routes).toBe(620);
  for(const x of changed)console.log("R63_INDIVIDUAL "+JSON.stringify(x));
  console.log("R63_SUMMARY "+JSON.stringify({replaced:62,unique_stimuli:stimuli.size,families:families.size,ui_paths:routes,preserved:passed.size,new_pass:0}));
 },120000);
