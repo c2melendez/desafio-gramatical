@@ -1,3 +1,4 @@
+import {repairOperationR63Candidate} from "./math-operations-r63-candidate";
 import {repairOperationR61Candidate} from "./math-operations-r61-candidate";
 import {repairOperationR41Candidate} from "./math-operations-r41-candidate";
 import {repairOperationR36Candidate} from "./math-operations-r36-candidate";
@@ -145,6 +146,13 @@ export function mathM3R50ActivationPool(topic:string,subtopic:string,level:Level
 }
 
 /** Student-facing R56 pool. R30 remains reproducible for historical evidence. */
-export function mathM3ActivePool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{
+export function mathM3R64Pool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{
  return mathM3R50ActivationPool(topic,subtopic,level,mode).map(repairOperationR61Candidate);
+}
+/** R67 isolated preview; active bank stays unchanged until all publication gates pass. */
+export function mathM3R67ActivationPool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{
+ return mathM3R64Pool(topic,subtopic,level,mode).map(repairOperationR63Candidate);
+}
+export function mathM3ActivePool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{
+ return mathM3R64Pool(topic,subtopic,level,mode);
 }
