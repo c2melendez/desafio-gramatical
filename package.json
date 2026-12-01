@@ -16,7 +16,7 @@
   },
   "overrides": {
     "rolldown": "1.2.1",
-    "@typescript-eslint/typescript-estree>minimatch": "11.0.1",
+    "@typescript-eslint/typescript-estree>minimatch": "11.0.10",
     "picomatch": "npm:@ryotsu/picomatch@4.0.7-a"
   },
   "dependencies": {
