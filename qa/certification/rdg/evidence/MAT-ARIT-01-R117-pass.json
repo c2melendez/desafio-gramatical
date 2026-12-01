@@ -1,0 +1,978 @@
+{
+  "scope": "MAT-ARIT-01",
+  "status": "PASS_SEMANTIC",
+  "criteria_revision": "7.9",
+  "policy_version": "8.0",
+  "summary": {
+    "prior_pass": 281,
+    "new_pass": 5,
+    "total_pass": 286,
+    "remaining": 164,
+    "teacher_approved": 0,
+    "empirical_evaluated": 0
+  },
+  "source_paths": [
+    "qa/certification/rdg/evidence/MAT-ARIT-01-R113-R101-individual.json",
+    "qa/certification/rdg/continuity-v114.json"
+  ],
+  "publication_evidence": {
+    "published_sha": "b08c9f7dc707f2598a1456e7071e4b58c07a62cf",
+    "production_ci": 46747347044,
+    "production_ci_status": "SUCCESS",
+    "production_ci_job": 143000645608,
+    "browser_job": 143000644977,
+    "render_deploy": "dep-dc7jj6cipgvc738bhpeg",
+    "render_status": "LIVE_WHEN_OBSERVED",
+    "review_head": "632de03076fa9d00bb5d28fdb2de229f28444a26",
+    "pr_ci": 46743892223,
+    "pr_ci_status": "SUCCESS",
+    "observed_at": "2026-12-01"
+  },
+  "records": [
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-16",
+      "content_hash": "ff865c73239f642e2a80cb0bd5ecfb2f1ade7551edbed0acac02ab0230905df4",
+      "content_identity_sha256": "ff865c73239f642e2a80cb0bd5ecfb2f1ade7551edbed0acac02ab0230905df4",
+      "live_content_sha256": "ff865c73239f642e2a80cb0bd5ecfb2f1ade7551edbed0acac02ab0230905df4",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "quiz",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Calcular 3×7 independientemente, restar 21, dividir por 5 y recuperar 2.",
+      "operation": "r101-aislar-producto-tras-otro-producto",
+      "family_id": "r101-aislar-producto-tras-otro-producto",
+      "stimulus": "Completa 5×(□−2)+3×7 = 86. ¿Qué entero sustituye □?",
+      "respuesta_esperada": "15",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R101: reconstrucción de igualdad visible, primer paso y seis alternativas; R108/R114 CI",
+        "checked": 8,
+        "mismatches": 0,
+        "computed": [
+          {
+            "target": "STEP",
+            "value": "65"
+          },
+          {
+            "target": "FINAL",
+            "value": "15"
+          },
+          {
+            "kind": "final",
+            "option": "13",
+            "reason": "Se omitió recuperar el 2.",
+            "computed": "13",
+            "match": true
+          },
+          {
+            "kind": "final",
+            "option": "11",
+            "reason": "Se restó 2 en vez de sumarlo.",
+            "computed": "11",
+            "match": true
+          },
+          {
+            "kind": "final",
+            "option": "67",
+            "reason": "Se omitió dividir por 5 antes de sumar 2.",
+            "computed": "67",
+            "match": true
+          },
+          {
+            "kind": "mid",
+            "option": "86",
+            "reason": "Se omitió restar el segundo producto.",
+            "computed": "86",
+            "match": true
+          },
+          {
+            "kind": "mid",
+            "option": "107",
+            "reason": "Se sumó el segundo producto.",
+            "computed": "107",
+            "match": true
+          },
+          {
+            "kind": "mid",
+            "option": "21",
+            "reason": "Se confundieron los dos productos.",
+            "computed": "21",
+            "match": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/visible-operation-oracle.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Calcula 3×7=21. Resta 21 a 86: queda 65. Divide por 5: □−2=13. Suma 2: □=15. Comprueba 5×13+21=86.",
+      "distractors": {
+        "final:13": "Se omitió recuperar el 2.",
+        "final:11": "Se restó 2 en vez de sumarlo.",
+        "final:67": "Se omitió dividir por 5 antes de sumar 2.",
+        "mid:86": "Se omitió restar el segundo producto.",
+        "mid:107": "Se sumó el segundo producto.",
+        "mid:21": "Se confundieron los dos productos."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Calcular 3×7 independientemente, restar 21, dividir por 5 y recuperar 2."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Calcular 3×7 independientemente, restar 21, dividir por 5 y recuperar 2. Resultado independiente 15, paso 65; oráculo visible y seis alternativas comprobados en CI R108."
+        },
+        "C": {
+          "score": 3,
+          "reason": "13 omite recuperar 2, 11 resta 2, 67 omite dividir; 86 omite restar producto, 107 lo suma, 21 confunde los productos."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad textual Completa 5×(□−2)+3×7 = 86. ¿Qué entero sustituye □? define un único entero; agrupaciones y operación solicitada explícitas."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Calcular 3×7 independientemente, restar 21, dividir por 5 y recuperar 2. 13 omite recuperar 2, 11 resta 2, 67 omite dividir; 86 omite restar producto, 107 lo suma, 21 confunde los productos. Se verificó el feedback de todas las decisiones visibles en CI R108."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Exige evaluar un producto conocido antes de aislar el otro, invertir operaciones y comprobar igualdad; amplía A8 sin repetir sus dos productos conocidos."
+        },
+        "G": {
+          "score": 3,
+          "reason": "La rama independiente 3×7 y el producto con incógnita son decisiones diferentes de una mera evaluación racional o de potencia. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 12 veces y máximo por sesión 1."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo simbólico textual, sin imagen ni dependencia de color; 4 trayectorias funcionales con feedback y continuar verificadas. No acredita lector de pantalla físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.9",
+      "policy_version": "8.0",
+      "variation_class": "TRANSFERENCIA",
+      "variation_signature": "Completa #×(□−#)+#×# = #. ¿Qué entero sustituye □?",
+      "variation_justification": "La rama independiente 3×7 y el producto con incógnita son decisiones diferentes de una mera evaluación racional o de potencia. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 12 veces y máximo por sesión 1.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46735533404/job/142958250173",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R113-R101-individual.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R113-R101-individual.json",
+        "src/test/rdg-operations-r101-candidate.test.ts",
+        "src/test/rdg-operations-r106-final-cohort.test.tsx",
+        "src/test/rdg-operations-r114-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46747347044",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46732820551"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m1-aritmetica-operaciones-quiz-avanzado-16",
+        "hash": "ff865c73239f642e2a80cb0bd5ecfb2f1ade7551edbed0acac02ab0230905df4",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.9",
+        "oraculo": "R101/R108/R113/R114",
+        "production_ci": 46747347044,
+        "published_sha": "b08c9f7dc707f2598a1456e7071e4b58c07a62cf"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R113; admisión nativa R117; sin firma docente",
+      "decision_basis": "CI y Render LIVE del SHA R114, identidad exacta, expediente A–H individual y oráculo independiente",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "b08c9f7dc707f2598a1456e7071e4b58c07a62cf",
+        "production_ci": 46747347044,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143000645608,
+        "browser_job": 143000644977,
+        "render_deploy": "dep-dc7jj6cipgvc738bhpeg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "632de03076fa9d00bb5d28fdb2de229f28444a26",
+        "pr_ci": 46743892223,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "7152c5e29a41902f4b488278185720dc93c6ecc178a6c1bf94345466349165d4"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-15",
+      "content_hash": "287908a6d9c700e228d06ff0a9da59456a00a5a396dc0b9bef9b582acfa76cd7",
+      "content_identity_sha256": "287908a6d9c700e228d06ff0a9da59456a00a5a396dc0b9bef9b582acfa76cd7",
+      "live_content_sha256": "287908a6d9c700e228d06ff0a9da59456a00a5a396dc0b9bef9b582acfa76cd7",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "quiz",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Quitar 8, dividir por 3 y reconstruir un sustraendo interior a partir de 42−28.",
+      "operation": "r101-incognita-como-sustraendo-interior",
+      "family_id": "r101-incognita-como-sustraendo-interior",
+      "stimulus": "Completa 3×(42−□)+8 = 92. ¿Qué entero sustituye □?",
+      "respuesta_esperada": "14",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R101: reconstrucción de igualdad visible, primer paso y seis alternativas; R108/R114 CI",
+        "checked": 8,
+        "mismatches": 0,
+        "computed": [
+          {
+            "target": "STEP",
+            "value": "84"
+          },
+          {
+            "target": "FINAL",
+            "value": "14"
+          },
+          {
+            "kind": "final",
+            "option": "28",
+            "reason": "Se confundió el valor del paréntesis con el cuadro.",
+            "computed": "28",
+            "match": true
+          },
+          {
+            "kind": "final",
+            "option": "-14",
+            "reason": "Se invirtió la resta 42−28.",
+            "computed": "-14",
+            "match": true
+          },
+          {
+            "kind": "final",
+            "option": "70",
+            "reason": "Se sumaron 42 y 28 en vez de restarlos.",
+            "computed": "70",
+            "match": true
+          },
+          {
+            "kind": "mid",
+            "option": "92",
+            "reason": "Se omitió restar 8.",
+            "computed": "92",
+            "match": true
+          },
+          {
+            "kind": "mid",
+            "option": "100",
+            "reason": "Se sumó 8 en vez de restarlo.",
+            "computed": "100",
+            "match": true
+          },
+          {
+            "kind": "mid",
+            "option": "-84",
+            "reason": "Se invirtió la diferencia.",
+            "computed": "-84",
+            "match": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/visible-operation-oracle.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Resta 8 a 92: queda 84. Divide por 3: 42−□=28. El sustraendo es 42−28=14. Comprueba 3×28+8=92.",
+      "distractors": {
+        "final:28": "Se confundió el valor del paréntesis con el cuadro.",
+        "final:-14": "Se invirtió la resta 42−28.",
+        "final:70": "Se sumaron 42 y 28 en vez de restarlos.",
+        "mid:92": "Se omitió restar 8.",
+        "mid:100": "Se sumó 8 en vez de restarlo.",
+        "mid:-84": "Se invirtió la diferencia."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Quitar 8, dividir por 3 y reconstruir un sustraendo interior a partir de 42−28."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Quitar 8, dividir por 3 y reconstruir un sustraendo interior a partir de 42−28. Resultado independiente 14, paso 84; oráculo visible y seis alternativas comprobados en CI R108."
+        },
+        "C": {
+          "score": 3,
+          "reason": "28 toma el paréntesis por incógnita; −14 invierte la resta; 70 suma 42 y 28; 92 omite quitar 8, 100 suma y −84 invierte la diferencia."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad textual Completa 3×(42−□)+8 = 92. ¿Qué entero sustituye □? define un único entero; agrupaciones y operación solicitada explícitas."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Quitar 8, dividir por 3 y reconstruir un sustraendo interior a partir de 42−28. 28 toma el paréntesis por incógnita; −14 invierte la resta; 70 suma 42 y 28; 92 omite quitar 8, 100 suma y −84 invierte la diferencia. Se verificó el feedback de todas las decisiones visibles en CI R108."
+        },
+        "F": {
+          "score": 3,
+          "reason": "La incógnita ocupa el sustraendo interno, por lo que la última inversión exige reconocer una relación no conmutativa, no restar mecánicamente una constante."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Reconstruye un sustraendo dentro del producto, frente a las referencias de evaluación directa o cancelación sin incógnita. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 15 veces y máximo por sesión 1."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo simbólico textual, sin imagen ni dependencia de color; 4 trayectorias funcionales con feedback y continuar verificadas. No acredita lector de pantalla físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.9",
+      "policy_version": "8.0",
+      "variation_class": "TRANSFERENCIA",
+      "variation_signature": "Completa #×(#−□)+# = #. ¿Qué entero sustituye □?",
+      "variation_justification": "Reconstruye un sustraendo dentro del producto, frente a las referencias de evaluación directa o cancelación sin incógnita. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 15 veces y máximo por sesión 1.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46735533404/job/142958250173",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R113-R101-individual.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R113-R101-individual.json",
+        "src/test/rdg-operations-r101-candidate.test.ts",
+        "src/test/rdg-operations-r106-final-cohort.test.tsx",
+        "src/test/rdg-operations-r114-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46747347044",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46732820551"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-quiz-avanzado-15",
+        "hash": "287908a6d9c700e228d06ff0a9da59456a00a5a396dc0b9bef9b582acfa76cd7",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.9",
+        "oraculo": "R101/R108/R113/R114",
+        "production_ci": 46747347044,
+        "published_sha": "b08c9f7dc707f2598a1456e7071e4b58c07a62cf"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R113; admisión nativa R117; sin firma docente",
+      "decision_basis": "CI y Render LIVE del SHA R114, identidad exacta, expediente A–H individual y oráculo independiente",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "b08c9f7dc707f2598a1456e7071e4b58c07a62cf",
+        "production_ci": 46747347044,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143000645608,
+        "browser_job": 143000644977,
+        "render_deploy": "dep-dc7jj6cipgvc738bhpeg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "632de03076fa9d00bb5d28fdb2de229f28444a26",
+        "pr_ci": 46743892223,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "0e863b5df98cae9a10b99e5d3c271a71e8c9f3e1ec1f11fdca5de37b01d8ddfd"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-9",
+      "content_hash": "432da0c2638d4e7c3d90d5c2a50958e5a40cc83e8932242f34b4d0d1991acf9d",
+      "content_identity_sha256": "432da0c2638d4e7c3d90d5c2a50958e5a40cc83e8932242f34b4d0d1991acf9d",
+      "live_content_sha256": "432da0c2638d4e7c3d90d5c2a50958e5a40cc83e8932242f34b4d0d1991acf9d",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "construir",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Evaluar primero el divisor 8−2 y 96÷6, después aislar 4×□ y dividir.",
+      "operation": "r101-cociente-agrupado-y-factor",
+      "family_id": "r101-cociente-agrupado-y-factor",
+      "stimulus": "Completa 4×□+96÷(8−2) = 92. ¿Qué entero sustituye □?",
+      "respuesta_esperada": "19",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R101: reconstrucción de igualdad visible, primer paso y seis alternativas; R108/R114 CI",
+        "checked": 8,
+        "mismatches": 0,
+        "computed": [
+          {
+            "target": "STEP",
+            "value": "16"
+          },
+          {
+            "target": "FINAL",
+            "value": "19"
+          },
+          {
+            "kind": "final",
+            "option": "23",
+            "reason": "Se omitió restar el cociente.",
+            "computed": "23",
+            "match": true
+          },
+          {
+            "kind": "final",
+            "option": "27",
+            "reason": "Se sumó el cociente en vez de restarlo.",
+            "computed": "27",
+            "match": true
+          },
+          {
+            "kind": "final",
+            "option": "76",
+            "reason": "Se omitió dividir por 4.",
+            "computed": "76",
+            "match": true
+          },
+          {
+            "kind": "mid",
+            "option": "6",
+            "reason": "Se calculó solo el divisor.",
+            "computed": "6",
+            "match": true
+          },
+          {
+            "kind": "mid",
+            "option": "12",
+            "reason": "Se omitió restar 2 en el divisor.",
+            "computed": "12",
+            "match": true
+          },
+          {
+            "kind": "mid",
+            "option": "10",
+            "reason": "Se dividió por 8 y luego se restó 2.",
+            "computed": "10",
+            "match": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/visible-operation-oracle.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Primero 8−2=6, luego 96÷6=16. Resta 16 a 92: 4×□=76. Divide por 4: □=19. Comprueba 16+76=92.",
+      "distractors": {
+        "final:23": "Se omitió restar el cociente.",
+        "final:27": "Se sumó el cociente en vez de restarlo.",
+        "final:76": "Se omitió dividir por 4.",
+        "mid:6": "Se calculó solo el divisor.",
+        "mid:12": "Se omitió restar 2 en el divisor.",
+        "mid:10": "Se dividió por 8 y luego se restó 2."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Evaluar primero el divisor 8−2 y 96÷6, después aislar 4×□ y dividir."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Evaluar primero el divisor 8−2 y 96÷6, después aislar 4×□ y dividir. Resultado independiente 19, paso 16; oráculo visible y seis alternativas comprobados en CI R108."
+        },
+        "C": {
+          "score": 3,
+          "reason": "23 omite restar el cociente; 27 lo suma; 76 omite dividir; 6 confunde divisor, 12 omite restar 2, 10 divide antes de agrupar."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad textual Completa 4×□+96÷(8−2) = 92. ¿Qué entero sustituye □? define un único entero; agrupaciones y operación solicitada explícitas."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Evaluar primero el divisor 8−2 y 96÷6, después aislar 4×□ y dividir. 23 omite restar el cociente; 27 lo suma; 76 omite dividir; 6 confunde divisor, 12 omite restar 2, 10 divide antes de agrupar. Se verificó el feedback de todas las decisiones visibles en CI R108."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Combina jerarquía de un cociente agrupado con reconstrucción de un factor y verificación de igualdad; integra T16 y A8 con condiciones nuevas."
+        },
+        "G": {
+          "score": 3,
+          "reason": "La división agrupada constituye una rama independiente que debe resolverse antes de reconstruir el producto desconocido. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 13 veces y máximo por sesión 1."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo simbólico textual, sin imagen ni dependencia de color; 16 trayectorias funcionales con feedback y continuar verificadas. No acredita lector de pantalla físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.9",
+      "policy_version": "8.0",
+      "variation_class": "TRANSFERENCIA",
+      "variation_signature": "Completa #×□+#÷(#−#) = #. ¿Qué entero sustituye □?",
+      "variation_justification": "La división agrupada constituye una rama independiente que debe resolverse antes de reconstruir el producto desconocido. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 13 veces y máximo por sesión 1.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46735533404/job/142958250173",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R113-R101-individual.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R113-R101-individual.json",
+        "src/test/rdg-operations-r101-candidate.test.ts",
+        "src/test/rdg-operations-r106-final-cohort.test.tsx",
+        "src/test/rdg-operations-r114-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46747347044",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46732820551"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m1-aritmetica-operaciones-construir-avanzado-9",
+        "hash": "432da0c2638d4e7c3d90d5c2a50958e5a40cc83e8932242f34b4d0d1991acf9d",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.9",
+        "oraculo": "R101/R108/R113/R114",
+        "production_ci": 46747347044,
+        "published_sha": "b08c9f7dc707f2598a1456e7071e4b58c07a62cf"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R113; admisión nativa R117; sin firma docente",
+      "decision_basis": "CI y Render LIVE del SHA R114, identidad exacta, expediente A–H individual y oráculo independiente",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "b08c9f7dc707f2598a1456e7071e4b58c07a62cf",
+        "production_ci": 46747347044,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143000645608,
+        "browser_job": 143000644977,
+        "render_deploy": "dep-dc7jj6cipgvc738bhpeg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "632de03076fa9d00bb5d28fdb2de229f28444a26",
+        "pr_ci": 46743892223,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "dc315cabdcc417fab352b1d75c301c34aa359f5460745647ec312afb35868a2e"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-17",
+      "content_hash": "b13470bf8ae4b0fd4fd418f4002631ed1d4604e1d0d73744ebb45d1e2c695a8a",
+      "content_identity_sha256": "b13470bf8ae4b0fd4fd418f4002631ed1d4604e1d0d73744ebb45d1e2c695a8a",
+      "live_content_sha256": "b13470bf8ae4b0fd4fd418f4002631ed1d4604e1d0d73744ebb45d1e2c695a8a",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "construir",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Evaluar 36÷4, recuperar 9, dividir por 7 y restar 5.",
+      "operation": "r101-recuperar-cociente-y-desagrupar",
+      "family_id": "r101-recuperar-cociente-y-desagrupar",
+      "stimulus": "Completa 7×(□+5)−(36÷4) = 103. ¿Qué entero sustituye □?",
+      "respuesta_esperada": "11",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R101: reconstrucción de igualdad visible, primer paso y seis alternativas; R108/R114 CI",
+        "checked": 8,
+        "mismatches": 0,
+        "computed": [
+          {
+            "target": "STEP",
+            "value": "9"
+          },
+          {
+            "target": "FINAL",
+            "value": "11"
+          },
+          {
+            "kind": "final",
+            "option": "16",
+            "reason": "Se omitió restar 5.",
+            "computed": "16",
+            "match": true
+          },
+          {
+            "kind": "final",
+            "option": "21",
+            "reason": "Se sumó 5 en vez de restarlo.",
+            "computed": "21",
+            "match": true
+          },
+          {
+            "kind": "final",
+            "option": "107",
+            "reason": "Se omitió dividir por 7 antes de restar 5.",
+            "computed": "107",
+            "match": true
+          },
+          {
+            "kind": "mid",
+            "option": "36",
+            "reason": "Se omitió dividir por 4.",
+            "computed": "36",
+            "match": true
+          },
+          {
+            "kind": "mid",
+            "option": "4",
+            "reason": "Se confundió el divisor con el cociente.",
+            "computed": "4",
+            "match": true
+          },
+          {
+            "kind": "mid",
+            "option": "32",
+            "reason": "Se restó 4 en vez de dividir.",
+            "computed": "32",
+            "match": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/visible-operation-oracle.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "El cociente vale 36÷4=9. Suma 9 a 103: el producto vale 112. Divide por 7: □+5=16. Resta 5: □=11. Comprueba 7×16−9=103.",
+      "distractors": {
+        "final:16": "Se omitió restar 5.",
+        "final:21": "Se sumó 5 en vez de restarlo.",
+        "final:107": "Se omitió dividir por 7 antes de restar 5.",
+        "mid:36": "Se omitió dividir por 4.",
+        "mid:4": "Se confundió el divisor con el cociente.",
+        "mid:32": "Se restó 4 en vez de dividir."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Evaluar 36÷4, recuperar 9, dividir por 7 y restar 5."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Evaluar 36÷4, recuperar 9, dividir por 7 y restar 5. Resultado independiente 11, paso 9; oráculo visible y seis alternativas comprobados en CI R108."
+        },
+        "C": {
+          "score": 3,
+          "reason": "16 omite restar 5, 21 lo suma, 107 omite dividir; 36 omite dividir, 4 confunde divisor, 32 resta en vez de dividir."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad textual Completa 7×(□+5)−(36÷4) = 103. ¿Qué entero sustituye □? define un único entero; agrupaciones y operación solicitada explícitas."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Evaluar 36÷4, recuperar 9, dividir por 7 y restar 5. 16 omite restar 5, 21 lo suma, 107 omite dividir; 36 omite dividir, 4 confunde divisor, 32 resta en vez de dividir. Se verificó el feedback de todas las decisiones visibles en CI R108."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Integra cociente independiente sustraído, inversión de resta y desagrupación. Aunque hay guía inicial, la respuesta final exige integrar las operaciones."
+        },
+        "G": {
+          "score": 3,
+          "reason": "El término sustraído es un cociente que debe recuperarse; cambia la decisión respecto de un producto añadido o una constante directa. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 14 veces y máximo por sesión 1."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo simbólico textual, sin imagen ni dependencia de color; 16 trayectorias funcionales con feedback y continuar verificadas. No acredita lector de pantalla físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.9",
+      "policy_version": "8.0",
+      "variation_class": "TRANSFERENCIA",
+      "variation_signature": "Completa #×(□+#)−(#÷#) = #. ¿Qué entero sustituye □?",
+      "variation_justification": "El término sustraído es un cociente que debe recuperarse; cambia la decisión respecto de un producto añadido o una constante directa. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 14 veces y máximo por sesión 1.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46735533404/job/142958250173",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R113-R101-individual.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R113-R101-individual.json",
+        "src/test/rdg-operations-r101-candidate.test.ts",
+        "src/test/rdg-operations-r106-final-cohort.test.tsx",
+        "src/test/rdg-operations-r114-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46747347044",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46732820551"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m1-aritmetica-operaciones-construir-avanzado-17",
+        "hash": "b13470bf8ae4b0fd4fd418f4002631ed1d4604e1d0d73744ebb45d1e2c695a8a",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.9",
+        "oraculo": "R101/R108/R113/R114",
+        "production_ci": 46747347044,
+        "published_sha": "b08c9f7dc707f2598a1456e7071e4b58c07a62cf"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R113; admisión nativa R117; sin firma docente",
+      "decision_basis": "CI y Render LIVE del SHA R114, identidad exacta, expediente A–H individual y oráculo independiente",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "b08c9f7dc707f2598a1456e7071e4b58c07a62cf",
+        "production_ci": 46747347044,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143000645608,
+        "browser_job": 143000644977,
+        "render_deploy": "dep-dc7jj6cipgvc738bhpeg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "632de03076fa9d00bb5d28fdb2de229f28444a26",
+        "pr_ci": 46743892223,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "669398a2becaaefacbf6b0c9aedcc5255d42bed4cf19d4e470f2c4d6bdadb7ac"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-16",
+      "content_hash": "2b53d6b387d5e64e2a13ab61aa1f3a5a3e9996851860d2960320ac4a90e2baeb",
+      "content_identity_sha256": "2b53d6b387d5e64e2a13ab61aa1f3a5a3e9996851860d2960320ac4a90e2baeb",
+      "live_content_sha256": "2b53d6b387d5e64e2a13ab61aa1f3a5a3e9996851860d2960320ac4a90e2baeb",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "construir",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Dividir 65 entre 5 y resolver 30−(□+4)=13, respetando el orden interior.",
+      "operation": "r101-invertir-factor-y-corchete",
+      "family_id": "r101-invertir-factor-y-corchete",
+      "stimulus": "Completa 5×[30−(□+4)] = 65. ¿Qué entero sustituye □?",
+      "respuesta_esperada": "13",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R101: reconstrucción de igualdad visible, primer paso y seis alternativas; R108/R114 CI",
+        "checked": 8,
+        "mismatches": 0,
+        "computed": [
+          {
+            "target": "STEP",
+            "value": "13"
+          },
+          {
+            "target": "FINAL",
+            "value": "13"
+          },
+          {
+            "kind": "final",
+            "option": "17",
+            "reason": "Se omitió restar 4 al valor del paréntesis.",
+            "computed": "17",
+            "match": true
+          },
+          {
+            "kind": "final",
+            "option": "21",
+            "reason": "Se sumó 4 en vez de restarlo.",
+            "computed": "21",
+            "match": true
+          },
+          {
+            "kind": "final",
+            "option": "-13",
+            "reason": "Se invirtió la diferencia del corchete y también se sumó 4.",
+            "computed": "-13",
+            "match": true
+          },
+          {
+            "kind": "mid",
+            "option": "65",
+            "reason": "Se omitió dividir por 5.",
+            "computed": "65",
+            "match": true
+          },
+          {
+            "kind": "mid",
+            "option": "325",
+            "reason": "Se multiplicó por 5 en vez de dividir.",
+            "computed": "325",
+            "match": true
+          },
+          {
+            "kind": "mid",
+            "option": "-13",
+            "reason": "Se invirtió el signo del cociente.",
+            "computed": "-13",
+            "match": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/visible-operation-oracle.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Divide 65 entre 5: el corchete vale 13. Entonces □+4=30−13=17. Resta 4: □=13. Comprueba 5×[30−17]=65.",
+      "distractors": {
+        "final:17": "Se omitió restar 4 al valor del paréntesis.",
+        "final:21": "Se sumó 4 en vez de restarlo.",
+        "final:-13": "Se invirtió la diferencia del corchete y también se sumó 4.",
+        "mid:65": "Se omitió dividir por 5.",
+        "mid:325": "Se multiplicó por 5 en vez de dividir.",
+        "mid:-13": "Se invirtió el signo del cociente."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Operaciones reales y mantenimiento de igualdad (guía UNAH 2026 p.6; OP-01/03, A8/A16): Dividir 65 entre 5 y resolver 30−(□+4)=13, respetando el orden interior."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Dividir 65 entre 5 y resolver 30−(□+4)=13, respetando el orden interior. Resultado independiente 13, paso 13; oráculo visible y seis alternativas comprobados en CI R108."
+        },
+        "C": {
+          "score": 3,
+          "reason": "17 omite restar 4; 21 lo suma; −13 invierte la diferencia y suma 4; 65 omite dividir, 325 multiplica, −13 invierte signo del cociente."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad textual Completa 5×[30−(□+4)] = 65. ¿Qué entero sustituye □? define un único entero; agrupaciones y operación solicitada explícitas."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Dividir 65 entre 5 y resolver 30−(□+4)=13, respetando el orden interior. 17 omite restar 4; 21 lo suma; −13 invierte la diferencia y suma 4; 65 omite dividir, 325 multiplica, −13 invierte signo del cociente. Se verificó el feedback de todas las decisiones visibles en CI R108."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Invierte factor y corchete anidado con incógnita en sustraendo compuesto; exige respetar orden de inversiones y signos."
+        },
+        "G": {
+          "score": 3,
+          "reason": "El sustraendo interior contiene otra suma bajo un corchete, distinto de evaluar dos productos cruzados o una resta exterior simple. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 15 veces y máximo por sesión 1."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo simbólico textual, sin imagen ni dependencia de color; 16 trayectorias funcionales con feedback y continuar verificadas. No acredita lector de pantalla físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.9",
+      "policy_version": "8.0",
+      "variation_class": "TRANSFERENCIA",
+      "variation_signature": "Completa #×[#−(□+#)] = #. ¿Qué entero sustituye □?",
+      "variation_justification": "El sustraendo interior contiene otra suma bajo un corchete, distinto de evaluar dos productos cruzados o una resta exterior simple. Cribado actual: cero coincidencias exactas y estructurales locales y bilaterales; operación presente 15 veces y máximo por sesión 1.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46735533404/job/142958250173",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R113-R101-individual.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R113-R101-individual.json",
+        "src/test/rdg-operations-r101-candidate.test.ts",
+        "src/test/rdg-operations-r106-final-cohort.test.tsx",
+        "src/test/rdg-operations-r114-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46747347044",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46732820551"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-construir-avanzado-16",
+        "hash": "2b53d6b387d5e64e2a13ab61aa1f3a5a3e9996851860d2960320ac4a90e2baeb",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.9",
+        "oraculo": "R101/R108/R113/R114",
+        "production_ci": 46747347044,
+        "published_sha": "b08c9f7dc707f2598a1456e7071e4b58c07a62cf"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R113; admisión nativa R117; sin firma docente",
+      "decision_basis": "CI y Render LIVE del SHA R114, identidad exacta, expediente A–H individual y oráculo independiente",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "b08c9f7dc707f2598a1456e7071e4b58c07a62cf",
+        "production_ci": 46747347044,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143000645608,
+        "browser_job": 143000644977,
+        "render_deploy": "dep-dc7jj6cipgvc738bhpeg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "632de03076fa9d00bb5d28fdb2de229f28444a26",
+        "pr_ci": 46743892223,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "eaaa02a5a58c76cf3ab18c5a2465c2278ba66a7cc5ecc6df6f57f1095780a908"
+    }
+  ]
+}
