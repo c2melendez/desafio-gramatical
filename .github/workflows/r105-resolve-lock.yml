@@ -17,9 +17,10 @@ jobs:
       - name: Resolve exact patched dependency and record registry metadata
         run: |
           npm view minimatch time --json > /tmp/minimatch-times.json
-          node --input-type=module -e 'import fs from "node:fs"; const t=JSON.parse(fs.readFileSync("/tmp/minimatch-times.json")); const versions=Object.keys(t).filter(v=>/^11\\.0\\.\\d+$/.test(v)&&Number(v.split(".")[2])>=7&&Date.now()-Date.parse(t[v])>=86400000).sort((a,b)=>Number(b.split(".")[2])-Number(a.split(".")[2])); console.log("Mature patched versions:",versions.map(v=>[v,t[v]])); if(!versions.length)process.exit(2); const p=JSON.parse(fs.readFileSync("package.json")); p.overrides["@typescript-eslint/typescript-estree>minimatch"]=versions[0]; fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\\n"); console.log("Selected",versions[0]);'
+          node --input-type=module -e 'import fs from "node:fs"; const t=JSON.parse(fs.readFileSync("/tmp/minimatch-times.json")); const v=["11.0.10","11.0.9","11.0.8","11.0.7"]; console.log("Registry release dates",v.map(x=>[x,t[x],Date.now()-Date.parse(t[x])])); const selected=v.find(x=>Date.now()-Date.parse(t[x])>=86400000); if(!selected)throw Error("No mature patched release"); const p=JSON.parse(fs.readFileSync("package.json")); p.overrides["@typescript-eslint/typescript-estree>minimatch"]=selected; fs.writeFileSync("package.json",JSON.stringify(p,null,2)+String.fromCharCode(10)); console.log("Selected",selected);'
           bun install --lockfile-only --ignore-scripts
-          git diff -- bun.lock
+          git diff -- package.json bun.lock
+          bun install --frozen-lockfile --ignore-scripts
           bun audit
       - uses: actions/upload-artifact@v4
         if: always()
