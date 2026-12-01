@@ -6,7 +6,8 @@ import {createHash} from "node:crypto";
 import {readFileSync,writeFileSync} from "node:fs";
 
 const sha=(x)=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
-const report=JSON.parse(readFileSync(process.argv[2]??"C:/Users/Krloscsar/academia-work/_tools/r46-report.json","utf8"));
+if(!process.argv[2]) throw Error("Uso: node generate-r46-pass.mjs <report.json>");
+const report=JSON.parse(readFileSync(process.argv[2],"utf8"));
 const contract=JSON.parse(readFileSync("qa/certification/rdg/contracts/MAT-ARIT-01-R4.json","utf8"));
 const continuity=JSON.parse(readFileSync("qa/certification/rdg/continuity-v80.json","utf8"));
 const front=continuity.fronts.find(f=>f.block_id==="MAT-ARIT-01");
@@ -16,8 +17,11 @@ for(const p of front.selection_paths){
  for(const it of data.items??[])if(!manifestHash.has(it.id))manifestHash.set(it.id,it.content_sha256);
 }
 const prior=JSON.parse(readFileSync("qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json","utf8"));
-const publication=prior.publication_evidence;
+const publication=null; // R44 publication cannot attest to R46 candidate content.
 
+const scope=JSON.parse(readFileSync("qa/certification/rdg/evidence/MAT-ARIT-01-R46-candidate-scope.json","utf8"));
+const expected=new Map(scope.ids.map(x=>[x.id,x.hash]));
+if(expected.size!==46||report.records.length!==46||new Set(report.records.map(x=>x.id)).size!==46||report.records.some(x=>expected.get(x.id)!==x.hash||!manifestHash.has(x.id)||manifestHash.get(x.id)===x.hash||x.assertions.length!==3||x.assertions.some(a=>!a.ok))) throw Error("R46 scope/hash/assertion mismatch");
 const bad=report.records.filter(r=>r.verdict!=="PASS_CANDIDATE");
 if(bad.length)throw new Error(`R46 no puede emitir PASS: ${bad.map(b=>b.id+":"+b.reason_codes.join("+")).join(", ")}`);
 
@@ -56,12 +60,12 @@ const records=report.records.map(r=>{
    C:{score:3,reason:"Respuesta dicotómica Verdadero/Falso por afirmación (tres decisiones, 1/8 por azar); no aplica un conjunto de distractores numéricos en esta modalidad."},
    D:{score:3,reason:"Encabezado de UI «Clasifica las tres afirmaciones independientes»; cada afirmación es autocontenida. Los campos prompt/opciones del modelo no se muestran en clasificar: deuda de modelo, no del ítem visible."},
    E:{score:4,reason:reasonE},
-   F:{score:3,reason:`Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel ${r.level}.`},
-   G:{score:3,reason:reasonG},
-   H:{score:3,reason:"Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."}
+   F:{score:2,reason:`Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel ${r.level}.`},
+   G:{score:2,reason:reasonG+" Cribado local no acredita originalidad bilateral."},
+   H:{score:2,reason:"Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."}
   },
-  semantic_status:"PASS_SEMANTIC",technical_status:"PASS",teacher_status:"PENDING",empirical_status:"NOT_RUN",
-  reason_codes:[],promotion_candidate:true,
+  semantic_status:"REVIEW",technical_status:"REVIEW",teacher_status:"PENDING",empirical_status:"NOT_RUN",
+  reason_codes:["PENDING_LIVE_REPLACEMENT","PENDING_INDIVIDUAL_F_G_H"],promotion_candidate:false,
   criteria_revision:"7.9",policy_version:"8.0",
   variation_class:"CONSOLIDACION_PARAMETRICA",
   variation_signature:`contrastar-expresiones-independientes|${r.assertions.map(a=>a.computed).join("|")}`,
@@ -70,11 +74,11 @@ const records=report.records.map(r=>{
   family_evidence_ref:"qa/certification/rdg/evidence/MAT-ARIT-01-v79-distribucion-verificada.json",
   dependency_hashes:contract.dependency_hashes,
   evidence_refs:["qa/certification/rdg/evidence/MAT-ARIT-01-R46-candidate-scope.json","qa/certification/rdg/evidence/MAT-ARIT-01-R46-verification.json","qa/certification/rdg/verify-r46-successors.mjs"],
-  evidence_fingerprint:{id:r.id,hash:r.hash,source:contract.dependency_hashes["docs/fuentes_certificacion_paa_phuma_v6.json"],route:contract.dependency_hashes["qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json"],criteria:"7.9",oraculo:"R46-racional-exacta",production_ci:publication.production_ci,published_sha:publication.published_sha},
+  evidence_fingerprint:{id:r.id,hash:r.hash,source:contract.dependency_hashes["docs/fuentes_certificacion_paa_phuma_v6.json"],route:contract.dependency_hashes["qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json"],criteria:"7.9",oraculo:"R46-racional-exacta",production_ci:null,published_sha:null},
   reviewed_at:"2026-11-30",
   modelo_revisor:"Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
   decision_basis:"Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-  evidence_level:"E1",
+  evidence_level:"E2",
   publication_evidence:publication,
   risks:["CALIBRACION_CUALITATIVA","SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA","CLASIFICAR_SIN_DISTRACTORES_NUMERICOS"]
  };
