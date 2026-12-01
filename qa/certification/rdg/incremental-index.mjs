@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
+import {assembleDossiers,operationsReceipts} from './adjudication.mjs';
 const need=(condition,message)=>{if(!condition)throw Error(message)};
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
@@ -268,7 +269,9 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const result=await Promise.all(checkpoint.fronts.filter(f=>f.phase==='P2').map(async f=>{
    const locations=new Map();liveCells.set(f.block_id,locations);
    const index=await loadFront(f,undefined,scope=>liveInventory(scope,locations));
-   return {block_id:f.block_id,...index,work_queue:prioritizePending(index,loadRepairGroups(f))};
+   const context={scope:f.block_id,repository:'c2melendez/desafio-gramatical',criteria_revision:checkpoint.criteria_revision,dependencies:JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes};
+   const adjudication=assembleDossiers(index,f.block_id==='MAT-ARIT-01'?operationsReceipts(context):[],context);
+   return {block_id:f.block_id,...index,work_queue:prioritizePending(index,loadRepairGroups(f)),adjudication};
   }));
   const inventory=inventoryItems();
   console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,dispatch:productionDispatch(checkpoint.fronts,result),macro:{...macroProjection(coverageRows(),checkpoint.fronts,result,liveCells,inventory.groups),checkout:inventory.sha}},null,2));
