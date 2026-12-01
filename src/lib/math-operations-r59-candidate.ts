@@ -1,12 +1,14 @@
 import type {MathModel} from "./math-m1";
 const resultClaim=/^El resultado (solicitado|correcto|de la situación o expresión) es /;
+const pendingIds=new Set<string>();
+for(const [module,level,n] of [[2,"principiante",6],[2,"intermedio",6],[2,"avanzado",6],[3,"principiante",9],[3,"intermedio",12],[3,"avanzado",12]] as const)for(let i=0;i<n;i++)pendingIds.add("math-m"+module+"-aritmetica-operaciones-clasificar-"+level+"-"+i);
 const families=new Set(["resta-de-entero-negativo","cociente-con-agrupacion","division-producto-izquierda-derecha","enteros-desplazamiento-signos","precedencia-sin-parentesis","presupuesto-dos-compras","reconstruir-inventario-inicial","cambio-contextual-inventario","inventario-flujos-independientes","reparto-neto-exacto","raiz-producto-suma-resta","factor-comun-diferencia-compuesta","resta-anidada-distributiva","distributiva-signo-negativo","factor-comun-dos-grupos","diferencia-productos-no-identicos","raiz-producto-cociente-agrupado"]);
 type Decision={prefix:string;value:number;wrong:number;reason:string};
 function third(q:MathModel):Decision {
  const [a,b,c,d,e,f]=Array.from(q.prompt.matchAll(/\d+/g),m=>Number(m[0]));
  switch(q.operation){
  case "resta-de-entero-negativo":return {prefix:"Si la última resta se sustituye por una suma, el resultado es ",value:a+b+c,wrong:a-b+c,reason:"Restar un negativo equivale a sumar su opuesto; al sumar también el último término se obtiene "+(a+b+c)+"."};
- case "cociente-con-agrupacion":return {prefix:"Si se cambia el divisor por el producto de sus dos términos, la identidad que relaciona divisor original y nuevo es: el producto vale ",value:b*c,wrong:b+c,reason:"El nuevo divisor es el producto "+b+" × "+c+" = "+(b*c)+", no la suma."};
+ case "cociente-con-agrupacion":return {prefix:"Si se multiplican los dos términos del divisor en lugar de sumarlos, el nuevo divisor vale ",value:b*c,wrong:b+c,reason:"El nuevo divisor es el producto "+b+" × "+c+" = "+(b*c)+", no la suma."};
  case "division-producto-izquierda-derecha":return {prefix:"Antes de la resta final, el producto del cociente inicial por el tercer número vale ",value:a/b*c,wrong:a/b,reason:"Multiplica el cociente "+(a/b)+" por "+c+" antes de restar."};
  case "enteros-desplazamiento-signos":return {prefix:"La distancia total recorrida, sin importar el sentido, es de ",value:b+c,wrong:Math.abs(b-c),reason:"La distancia suma los dos desplazamientos en magnitud, sin considerar signos."};
  case "precedencia-sin-parentesis":return {prefix:"Si se introducen paréntesis alrededor de los dos primeros números, el resultado es ",value:(a+b)*c,wrong:a+b*c,reason:"La suma agrupada se realiza primero: ("+a+" + "+b+") × "+c+"."};
@@ -26,9 +28,9 @@ function third(q:MathModel):Decision {
  }
 }
 export function repairOperationR59Candidate(q:MathModel):MathModel{
- if(q.subtopic!=="Operaciones"||q.mode!=="clasificar"||!families.has(q.operation))return q;
+ if(!pendingIds.has(q.id)||q.subtopic!=="Operaciones"||q.mode!=="clasificar"||!families.has(q.operation))return q;
  const repeated=q.assertions.map((a,i)=>resultClaim.test(a.text)?i:-1).filter(i=>i>=0);
- if(repeated.length!==2)return q;
+ if(repeated.length!==2)throw Error("R59 unexpected predecessor "+q.id);
  const index=repeated[1],old=q.assertions[index],d=third(q);
  if(!Number.isFinite(d.value)||!Number.isFinite(d.wrong))throw Error("R59 nonfinite "+q.id);
  const claimed=old.truth?d.value:d.wrong===d.value?d.value+1:d.wrong;
