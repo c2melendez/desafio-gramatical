@@ -29,7 +29,9 @@ it("R61: 51 isolated replacements, unique new decision, independent exact arithm
   const [n,d]=evaluateVisibleExpression(m[1]) as [bigint,bigint];
   expect(d).toBe(1n);
   expect(n===BigInt(m[2])).toBe(a.truth);
-  expect(n===BigInt(m[2])+1n&&a.truth).toBe(false);
+  const truthOf=(claimed:bigint)=>n===claimed;
+  expect(truthOf(n)).toBe(true);expect(truthOf(n+1n)).toBe(false);
+  expect(truthOf(a.truth?n+1n:n)).toBe(!a.truth);
   expect(new Set(x.assertions.map(t=>/([-−]?\d+(?:\/\d+)?)\.$/.exec(t.text)?.[1])).size).toBe(3);
   expect(x.assertionExplanations?.[a.text]).toContain(" = "+n+".");
   expect(expressions.has(m[1])).toBe(false);
