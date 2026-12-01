@@ -248,3 +248,38 @@ test('preventive real Play screen reconciles 450 active items and 12 isolated R7
  assert.equal(new Set(result.records.map(r=>r.id)).size,12);
  console.log('PLAY_PREVENTIVE '+JSON.stringify({checkout:result.checkout,active:result.active,candidates:result.candidates,signal_ids:result.records.filter(r=>r.signals.length).length,families:result.family_counts,new_pass:0}));
 });
+
+
+import {buildBatches,playBatches,runFronts} from './production-batches.mjs';
+test('production closes completed dossiers first and never reschedules preserved evidence',()=>{
+ const i=indexEvidence(fixture()),d=assembleDossiers(i,[...'ABCDEFGH'].map(c=>receipt(c)),adjContext);
+ const r=playBatches(i,prioritizePending(i,[]),d);
+ assert.equal(r.preserved,1);assert.equal(r.unique_ids,1);assert.equal(r.batches[0].stage,'SUBMIT_NATIVE_ADJUDICATION');
+ assert.equal(r.new_pass,0);assert.deepEqual(r.batches[0].criteria,[]);
+ d.records.find(x=>x.id==='y').criteria.B.oracle_status='INCONCLUSIVE';
+ assert.throws(()=>playBatches(i,prioritizePending(i,[]),d),/submission not complete/);
+});
+test('production routes incomplete criteria only and isolates repairs or obsolete candidates',()=>{
+ const i=indexEvidence(fixture()),q=prioritizePending(i,[]),d=assembleDossiers(i,[receipt('F')],adjContext);
+ assert.deepEqual(playBatches(i,q,d).batches[0].criteria,['A','B','C','D','E','G','H']);
+ const repair=assembleDossiers(i,[receipt('F',{score:2})],adjContext);
+ assert.equal(playBatches(i,q,repair).batches[0].stage,'REPAIR');
+ assert.deepEqual(playBatches(i,q,repair).batches[0].criteria,['F']);
+ const stale=prioritizePending(i,[{kind:'CANDIDATE_REPAIR',source:'candidate',records:[{id:'y',previous_sha256:other,candidate_sha256:h}]}]);
+ assert.equal(playBatches(i,stale,d).batches[0].stage,'RECONCILE_CANDIDATE');
+});
+test('production batches do not truncate a cohort and reject duplicate ID',()=>{
+ const t=Array.from({length:451},(_,i)=>({id:String(i),hash:h,scope:'x',stage:'COMPLETE_CRITERIA',criteria:['A']}));
+ assert.deepEqual(buildBatches(t).batches.map(x=>x.items.length),[450,1]);
+ assert.throws(()=>buildBatches([...t,t[0]]),/identity/);
+});
+test('native independent fronts retain successful results on sibling failure',async()=>{
+ const begun=[];
+ const result=await runFronts([{block_id:'a'},{block_id:'b'}],async f=>{
+  begun.push(f.block_id);await Promise.resolve();
+  assert.equal(begun.length,2);
+  if(f.block_id==='a')throw Error('blocked');return f.block_id;
+ });
+ assert.deepEqual(result.results,['b']);assert.equal(result.errors[0].block_id,'a');
+ assert.equal(result.timings[0].block_id,'b');
+});
