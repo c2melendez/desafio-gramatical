@@ -287,6 +287,13 @@
             "channel": "web",
             "results_reviewed": 3,
             "finding": "INTEF página completa; Andalucía 503 y secundariaenlinea 502; no atribuir consulta completa a resultados indexados."
+          },
+          {
+            "query": "idea principal comprensión lectora secundaria guía PAA y simulacro PHUMA",
+            "date": "2026-12-01",
+            "channel": "web",
+            "results_reviewed": 4,
+            "finding": "Texto fp-507 consultado; CNB 403, Andalucía 503 y RutaU cache miss."
           }
         ],
         "resources": [
@@ -319,10 +326,40 @@
             "quality": "Contraste complementario; no sustituye guía oficial",
             "limitations": "No sostiene decisiones.",
             "decision": "DESCARTA"
+          },
+          {
+            "id": "paa-utp-prep",
+            "url": "https://fp-507.github.io/paa-utp-study/verbal/comprension-lectora",
+            "title": "Prepárate PAA: Comprensión lectora",
+            "producer": "Proyecto fp-507 (autoría institucional no verificada)",
+            "lineage": "fp-507",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Idea Principal e Ideas Secundarias, estrategias, títulos y errores (texto visible)",
+            "finding": "Diferencia asunto de proposición, exige cubrir evidencias y controlar alcance; contempla idea implícita y títulos.",
+            "quality": "Recurso complementario no oficial",
+            "limitations": "No acredita dificultad PHUMA ni autoría UTP; no se ejecutó el simulador; un ejemplo final simplifica la distinción.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "rutau-ip",
+            "url": "https://rutauhn.com/blog/comprension-lectora-phuma-ejercicios/",
+            "title": "Comprensión lectora PHUMA",
+            "producer": "RutaU",
+            "lineage": "rutau",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "SIN_ACCESO",
+            "locator": "Apertura cache miss",
+            "finding": "No se pudo inspeccionar contenido.",
+            "quality": "No evaluado",
+            "limitations": "No sostiene calibración.",
+            "decision": "DESCARTA"
           }
         ],
-        "coverage_note": "Guía oficial p. 68 y PAA p. 11 inspeccionadas; un linaje externo accesible.",
-        "stop_reason": "Checkpoint de diseño: ampliar guías/simulacros y videos específicos accesibles antes de congelar P0.",
+        "coverage_note": "Guía oficial p. 68 y PAA p. 11 inspeccionadas; un linaje externo accesible. R70: contraste complementario actualizado con recursos accesibles y límites explícitos.",
+        "stop_reason": "Persisten brechas de contraste específico PHUMA y audiovisual; no promover P0 por conteo de linajes.",
         "limitations": "No equivalencia psicométrica, no videos reproducidos, no verificación de banco por ID.",
         "profiles": [
           {
@@ -331,7 +368,8 @@
               "PHUMA-UNAH-2026"
             ],
             "external_resource_ids": [
-              "intef"
+              "intef",
+              "paa-utp-prep"
             ],
             "operation": "Distinguir tema y oración central",
             "reasoning_steps": "Localizar y comprobar cobertura",
@@ -352,7 +390,8 @@
               "PHUMA-UNAH-2026"
             ],
             "external_resource_ids": [
-              "intef"
+              "intef",
+              "paa-utp-prep"
             ],
             "operation": "Integrar idea central implícita",
             "reasoning_steps": "Cruzar indicios y excluir exageraciones",
@@ -373,7 +412,8 @@
               "PHUMA-UNAH-2026"
             ],
             "external_resource_ids": [
-              "intef"
+              "intef",
+              "paa-utp-prep"
             ],
             "operation": "Evaluar síntesis y títulos",
             "reasoning_steps": "Comparar cobertura, precisión y contraste",
@@ -404,6 +444,21 @@
             ],
             "action": "REFUERZA",
             "rationale": "Modelar jerarquía y relectura, distinguir tema de proposición central."
+          },
+          {
+            "objective_ids": [
+              "IP-01",
+              "IP-02",
+              "IP-03"
+            ],
+            "resource_ids": [
+              "paa-utp-prep"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Comprobar cobertura de evidencias y fidelidad de la síntesis, no memorizar ubicación de oración."
           }
         ]
       }
