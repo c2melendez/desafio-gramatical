@@ -133,5 +133,20 @@ export function operationsReceipts(context,read=path=>readFileSync(path)){
    receipts.push({receipt_id:row.id+':r82:'+criterion,id:row.id,content_sha256:row.content_hash,repository:context.repository,scope:context.scope,criteria_revision:'7.9',dependencies,criterion,kind:'INDIVIDUAL_CRITERION',reason:v.reason,score:v.score,source_ref:r82path,source_sha256:sha(r82raw)});
   }
  }
+ // R86 consumes individual G adjudications based on both successful main CI runs.
+ const gpath='qa/certification/rdg/evidence/MAT-ARIT-01-R86-G-individual.json';
+ const graw=read(gpath),g86=JSON.parse(graw);
+ need(g86.authority==='G_INDIVIDUAL_REVIEW_NO_PASS'&&g86.scope===context.scope&&g86.criteria_revision==='7.9'&&g86.local.head==='4df63deef745852b63528509d8df2c276f18bf50'&&g86.local.run===46684015777&&g86.local.job===142772841803&&g86.local.active===450&&g86.local.sessions===864&&g86.bilateral.head==='edfa246da679ee6482b48e095fbd3eef430a3dd1'&&g86.bilateral.run===46683725928&&g86.bilateral.job===142771805987&&g86.bilateral.active===989&&g86.bilateral.candidates===90&&g86.records.length===34&&g86.summary.semantic_pass===0,'invalid R86 G source');
+ const gseen=new Set();
+ for(const row of g86.records){
+  const prev=r82.records.find(x=>x.id===row.id),f=maps[1].get(row.id),b=maps[3].get(row.id);
+  need(prev&&f&&b&&!gseen.has(row.id)&&row.content_hash===prev.content_hash&&row.content_hash===b.content_hash&&row.operation===prev.operation&&row.semantic_status==='REVIEW'&&row.variation_class==='CONSOLIDACION_PARAMETRICA'&&row.G?.score===3&&text(row.G.reason),'invalid R86 individual assessment '+row.id);
+  need([...'ACDEH'].every(k=>prev.rubric[k]?.score>=3)&&f.F.score>=3&&b.B.score>=3&&b.B.oracle_status==='VERIFIED','R86 incomplete prior assessment '+row.id);
+  const transfer=prev.claims.find(x=>x.target==='independent-expression');
+  need(row.stimuli.length===2&&row.stimuli[0]===prev.prompt&&transfer&&transfer.text.includes(row.stimuli[1])&&row.local_exact.length===0&&row.bilateral_exact.length===0&&Array.isArray(row.local_structural_ids)&&Array.isArray(row.bilateral_structural)&&Number.isInteger(row.appearances)&&row.appearances>0&&Number.isInteger(row.max_same_operation)&&row.max_same_operation<=3&&row.max_same_operation>0,'R86 G evidence mismatch '+row.id);
+  gseen.add(row.id);
+  receipts.push({receipt_id:row.id+':r86:G',id:row.id,content_sha256:row.content_hash,repository:context.repository,scope:context.scope,criteria_revision:'7.9',dependencies,criterion:'G',kind:'INDIVIDUAL_CRITERION',reason:row.G.reason,score:row.G.score,source_ref:gpath,source_sha256:sha(graw)});
+ }
+
  return receipts;
 }
