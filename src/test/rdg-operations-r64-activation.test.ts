@@ -28,9 +28,24 @@ it("R64: exact 51 replacements, all 450 selections and 193 prior PASS; global re
  expect(changed.size).toBe(51);expect(live.size).toBe(450);
  const selected=f.selection_paths.flatMap((p:string)=>load(p).items);expect(selected).toHaveLength(450);expect(new Set(selected.map((q:{id:string})=>q.id)).size).toBe(450);
  for(const q of selected)expect(sha(live.get(q.id))).toBe(q.content_sha256);
+ const priorPaths=[...f.r60_prior_ledger_paths,"qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json"];
+ const prior=priorPaths.flatMap((p:string)=>load(p).records).filter((q:{semantic_status:string})=>q.semantic_status==="PASS_SEMANTIC");
+ expect(prior).toHaveLength(193);expect(new Set(prior.map((q:{id:string})=>q.id)).size).toBe(193);
+ for(const q of prior)expect(changed.has(q.id)).toBe(false);
  const pass=f.ledger_paths.flatMap((p:string)=>load(p).records).filter((q:{semantic_status:string})=>q.semantic_status==="PASS_SEMANTIC");
  expect(pass).toHaveLength(f.registered_pass);expect(pass.length).toBeGreaterThanOrEqual(193);
- for(const q of pass){expect(changed.has(q.id)).toBe(false);expect(sha(live.get(q.id))).toBe(q.content_hash);}
+ expect(new Set(pass.map((q:{id:string})=>q.id)).size).toBe(pass.length);
+ for(const q of pass){
+  expect(sha(live.get(q.id))).toBe(q.content_hash);
+  if(changed.has(q.id)){
+   const successor=map.get(q.id)!;
+   expect(q.predecessor_sha256).toBe(successor.previous_sha256);
+   expect(q.content_hash).toBe(successor.candidate_sha256);
+   expect(q.oracle_status).toBe("VERIFIED");expect(q.reason_codes).toEqual([]);
+   expect(Object.keys(q.rubric).sort().join("")).toBe("ABCDEFGH");
+   for(const v of Object.values(q.rubric) as {score:number;reason:string}[])expect(v.score>=3&&v.score<=4&&v.reason.trim().length>0).toBe(true);
+  }
+ }
  const references=[...live.values()].flatMap(q=>[{id:q.id,text:q.prompt},...q.assertions.map(a=>({id:q.id,text:a.text}))]).concat([...OPERATIONS_ROUTE.lessons,...OPERATIONS_ROUTE.transfer].map(q=>({id:q.id,text:q.prompt})));
  for(const [id,q] of map){
   const m=/^En otro cálculo, la expresión (.+) vale (-?\d+)\.$/.exec(q.assertion.text);if(!m)throw Error("visible claim");
