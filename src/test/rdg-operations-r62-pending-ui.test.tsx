@@ -118,6 +118,24 @@ it("R79 isolated equivalence successors: polynomial identity oracle, hashes, all
  const active=mathM3ActivePool("Aritmética","Operaciones","avanzado","clasificar");
  const eligible=new Set(R79_IDS);expect(eligible.size).toBe(12);
  const found=active.filter(q=>eligible.has(q.id));expect(found).toHaveLength(12);
+ // Individual F reassessment of the isolated R79 successors, bound to the
+ // exact new visible stimulus. Universal equivalence needs a transformation
+ // or a counterexample; a single confirming substitution cannot prove it.
+ const fReview:Record<string,{left:string;right:string;reason:string}> = {
+ "2-0":{left:"(□+4)×7−(□−3)×7",right:"(4−3)×7",reason:"Distinguir la resta de un grupo completo de la resta de constantes; un contraejemplo o la distribución refuta la identidad universal."},
+ "2-1":{left:"9×(□−2)−6×(□−2)",right:"3×(□−2)",reason:"Reconocer y conservar el factor algebraico completo; combinar coeficientes sin sustituir una incógnita concreta."},
+ "2-2":{left:"(□+5)×8−(□+1)×8",right:"4×8",reason:"Extraer el factor constante y justificar la cancelación de la variable al restar dos expresiones."},
+ "3-0":{left:"−5×(□−7)+5×□",right:"35",reason:"Distribuir un coeficiente negativo y distinguir términos opuestos de la constante que permanece."},
+ "3-1":{left:"4×(3−□)−12",right:"−4×□",reason:"Distribuir sobre una diferencia y reconocer que solo se cancela la constante, no el término variable."},
+ "3-2":{left:"−6×(□+2)+6×□",right:"12",reason:"Refutar la pérdida de signo al distribuir un coeficiente negativo; la cancelación de la variable no cambia el signo de la constante."},
+ "3-3":{left:"(□+2)×(□−3)+(□+4)×(□−3)",right:"(2×□+6)×(□−3)",reason:"Factorizar dos productos con factores variables y combinar los términos semejantes del factor restante."},
+ "3-4":{left:"7×(□−4)+2×(□−4)−3×(□−4)",right:"6×(□−4)",reason:"Conservar el factor común en tres términos y combinar coeficientes con sus signos."},
+ "3-5":{left:"(□+2)×(□−1)−(□+2)×(□+1)",right:"0",reason:"Distinguir factores diferentes, extraer el factor común y refutar una cancelación que no es válida para todo entero."},
+ "3-6":{left:"5×(□−4)−3×(□+4)",right:"2×□−32",reason:"Distribuir la resta sobre el segundo producto y combinar separadamente los términos variables y constantes."},
+ "3-7":{left:"(□+3)×(□−3)−□×□",right:"−9",reason:"Reconocer un producto de conjugados y cancelar los términos cuadráticos y lineales para establecer una identidad."},
+ "3-8":{left:"8×(□−2)−5×(□+2)",right:"3×(□−2)",reason:"Refutar una factorización inválida de paréntesis diferentes mediante distribución o contraejemplo; conservar los términos constantes."}
+ };
+ expect(Object.keys(fReview)).toHaveLength(12);
  // Bound the degree structurally: multiplication adds degrees, sums take
  // the maximum, unary signs preserve degree. No division or roots admitted.
  const degree=(s:string)=>{
@@ -150,6 +168,15 @@ it("R79 isolated equivalence successors: polynomial identity oracle, hashes, all
   const m=/^En otro cálculo, la expresión (.+) es equivalente a (.+) para todo entero □\.$/.exec(claim.text);
   if(!m)throw Error("unrecognized R79 claim "+q.id);
   const proof=identity(m[1],m[2]);expect(proof.truth).toBe(claim.truth);
+  const key=/^math-m(2|3)-aritmetica-operaciones-clasificar-avanzado-(\d+)$/.exec(q.id);
+  if(!key)throw Error("unexpected F reassessment ID "+q.id);
+  const f=fReview[key[1]+"-"+key[2]];
+  if(!f)throw Error("missing individual F reassessment "+q.id);
+  expect([m[1],m[2]]).toEqual([f.left,f.right]);
+  expect(f.reason.length).toBeGreaterThan(40);
+  const predecessor=partialById.get(q.id);
+  expect(predecessor?.content_hash).toBe(previous);
+  console.log("R80_CANDIDATE_F_ID "+JSON.stringify({id:q.id,previous_sha256:previous,candidate_sha256:candidate,level:q.level,objective_ids_proposed:["OP-03"],claim:claim.text,F:{score:3,reason:f.reason},authority:"CANDIDATE_F_REVIEW_ONLY",semantic_status:"REVIEW",activation:false,remaining:["A_H_COMPLETE","G_CURRENT_BILATERAL_DISTRIBUTION","NEW_MANIFEST","PUBLICATION"]}));
   expect(q.assertions.map(a=>a.truth)).toEqual(old.assertions.map(a=>a.truth));
   expect(q.assertionExplanations?.[claim.text]).toBeTruthy();
   for(let mask=0;mask<8;mask++){
