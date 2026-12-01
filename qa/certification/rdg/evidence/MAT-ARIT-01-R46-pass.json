@@ -18,22 +18,7 @@
   "qa/certification/rdg/evidence/MAT-ARIT-01-R46-verification.json",
   "qa/certification/rdg/verify-r46-successors.mjs"
  ],
- "publication_evidence": {
-  "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-  "production_ci": 46321327381,
-  "production_ci_status": "SUCCESS",
-  "production_ci_job": 141529878140,
-  "browser_job": 141529878428,
-  "render_deploy": "dep-dc6av7o473hc73bj0db0",
-  "render_status": "LIVE_WHEN_OBSERVED",
-  "pr_ci": 46285432498,
-  "pr_ci_status": "SUCCESS",
-  "pr_job": 141416875855,
-  "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-  "bilateral_ci": 46285946611,
-  "bilateral_screen_ci": 46285475119,
-  "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
- },
+ "publication_evidence": null,
  "records": [
   {
    "id": "math-m1-aritmetica-operaciones-clasificar-principiante-1",
@@ -112,24 +97,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (26, 18, 17); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel principiante."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -155,29 +143,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -261,24 +234,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (22, 44, 42); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel principiante."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -304,29 +280,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -410,24 +371,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (42, 26, 64); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel principiante."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -453,29 +417,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -559,24 +508,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (43, 90, 50); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel principiante."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -602,29 +554,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -708,24 +645,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (57, 47, 14); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel intermedio."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -751,29 +691,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -857,24 +782,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (126, 134, 17); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel intermedio."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -900,29 +828,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -1006,24 +919,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (49, 90, 10); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel intermedio."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -1049,29 +965,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -1155,24 +1056,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (155, 222, 2); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel intermedio."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -1198,29 +1102,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -1304,24 +1193,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (270, 204, 26); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel intermedio."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -1347,29 +1239,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -1453,24 +1330,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (78, 91, 29); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel intermedio."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -1496,29 +1376,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -1602,24 +1467,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (148, 147, 32); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel intermedio."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -1645,29 +1513,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -1751,24 +1604,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (288, 111, -50); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel intermedio."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -1794,29 +1650,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -1900,24 +1741,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (200, 310, 38); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel intermedio."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -1943,29 +1787,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -2049,24 +1878,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (294, 276, 41); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel intermedio."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -2092,29 +1924,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -2198,24 +2015,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (257, 374, -32); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel intermedio."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -2241,29 +2061,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -2347,24 +2152,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (-18, 102, -160); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -2390,29 +2198,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -2496,24 +2289,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (-10, -50, -42); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -2539,29 +2335,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -2645,24 +2426,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (-19, 164, 60/7); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -2688,29 +2472,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -2794,24 +2563,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (-12, -326, 275); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -2837,29 +2609,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -2943,24 +2700,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (-38, -8, 51/4); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -2986,29 +2746,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -3092,24 +2837,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (17, -402, -27); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -3135,29 +2883,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -3241,24 +2974,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (-81, 468, -395); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -3284,29 +3020,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -3390,24 +3111,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (8, -168, -160); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -3433,29 +3157,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -3539,24 +3248,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (74, 583, 71/7); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -3582,29 +3294,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -3688,24 +3385,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (6, -420, 432); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -3731,29 +3431,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -3837,24 +3522,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (-111, 5, 65/4); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -3880,29 +3568,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -3986,24 +3659,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (32, -691, -135); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -4029,29 +3705,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -4135,24 +3796,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (-180, 663, -630); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -4178,29 +3842,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -4284,24 +3933,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (28, -92, 0); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -4327,29 +3979,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -4433,24 +4070,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (0, 786, 82/7); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -4476,29 +4116,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -4582,24 +4207,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (46, -619, 517); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -4625,29 +4253,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -4731,24 +4344,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (-220, 20, 79/4); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -4774,29 +4390,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -4880,24 +4481,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (40, -980, -315); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -4923,29 +4527,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -5029,24 +4618,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (-315, 786, -992); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -5072,29 +4664,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -5178,24 +4755,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (46, -192, -136); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -5221,29 +4801,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -5327,24 +4892,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (562, 93/7, -146); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -5370,29 +4938,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -5476,24 +5029,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (1205, 63, -818); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -5519,29 +5075,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -5625,24 +5166,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (-365, 37, 93/4); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -5668,29 +5212,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -5774,24 +5303,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (-1269, -567, 48); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -5817,29 +5349,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -5923,24 +5440,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (-1263, -486, 1164); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -5966,29 +5486,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -6072,24 +5577,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (58, -328, 86); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -6115,29 +5623,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -6221,24 +5714,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (1323, 153/7, -364); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -6264,29 +5760,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -6370,24 +5851,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (1308, 54, -1017); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -6413,29 +5897,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -6519,24 +5988,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (-546, 81, 107/4); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -6562,29 +6034,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -6668,24 +6125,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (-1558, -396, 56); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -6711,29 +6171,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
@@ -6817,24 +6262,27 @@
      "reason": "assertionExplanations por afirmación cita el valor correcto (-1534, -198, 1215); feedback independiente verificado en MathExerciseCard (independentClaims)."
     },
     "F": {
-     "score": 3,
+     "score": 2,
      "reason": "Tres evaluaciones independientes con paréntesis y negativos; carga coherente con nivel avanzado."
     },
     "G": {
-     "score": 3,
-     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón."
+     "score": 2,
+     "reason": "Sin duplicado textual exacto en el banco visible (138 afirmaciones comparadas); señales estructurales R45 son de forma, no de contenido, y no habilitan respuesta por patrón. Cribado local no acredita originalidad bilateral."
     },
     "H": {
-     "score": 3,
+     "score": 2,
      "reason": "Botones Verdadero/Falso con texto, sin dependencia exclusiva de color ni imagen (visualRequirement none); alcance JSDOM y CI general, no aval físico."
     }
    },
-   "semantic_status": "PASS_SEMANTIC",
-   "technical_status": "PASS",
+   "semantic_status": "REVIEW",
+   "technical_status": "REVIEW",
    "teacher_status": "PENDING",
    "empirical_status": "NOT_RUN",
-   "reason_codes": [],
-   "promotion_candidate": true,
+   "reason_codes": [
+    "PENDING_LIVE_REPLACEMENT",
+    "PENDING_INDIVIDUAL_F_G_H"
+   ],
+   "promotion_candidate": false,
    "criteria_revision": "7.9",
    "policy_version": "8.0",
    "variation_class": "CONSOLIDACION_PARAMETRICA",
@@ -6860,29 +6308,14 @@
     "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
     "criteria": "7.9",
     "oraculo": "R46-racional-exacta",
-    "production_ci": 46321327381,
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4"
+    "production_ci": null,
+    "published_sha": null
    },
    "reviewed_at": "2026-11-30",
    "modelo_revisor": "Adjudicación individual asistida por verificador aritmético exacto; sin firma docente",
    "decision_basis": "Recálculo independiente de las tres afirmaciones por ID, comparación con la verdad declarada y con la explicación; integración condicionada a CI de unión.",
-   "evidence_level": "E1",
-   "publication_evidence": {
-    "published_sha": "38cdcee455e47ec5b96633031dc5e6a1b4dcfff4",
-    "production_ci": 46321327381,
-    "production_ci_status": "SUCCESS",
-    "production_ci_job": 141529878140,
-    "browser_job": 141529878428,
-    "render_deploy": "dep-dc6av7o473hc73bj0db0",
-    "render_status": "LIVE_WHEN_OBSERVED",
-    "pr_ci": 46285432498,
-    "pr_ci_status": "SUCCESS",
-    "pr_job": 141416875855,
-    "review_head": "a7c7039211e85060fe571fcccd2a142d2a03e806",
-    "bilateral_ci": 46285946611,
-    "bilateral_screen_ci": 46285475119,
-    "bilateral_sha": "eeca05ff8081010bdaa7af54999413758ea7544c"
-   },
+   "evidence_level": "E2",
+   "publication_evidence": null,
    "risks": [
     "CALIBRACION_CUALITATIVA",
     "SIN_VALIDACION_FISICA_DOCENTE_O_EMPIRICA",
