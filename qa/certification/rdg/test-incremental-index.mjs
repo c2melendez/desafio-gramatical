@@ -54,7 +54,15 @@ test('real repository index and preserved legacy continuity',async()=>{
  const state=JSON.parse(readFileSync('qa/certification/batch-state.json','utf8')),checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v80.json','utf8'));
  assert.equal(state.active_prompt_version,'8.0');assert.equal(state.batch_policy.criteria_revision,'7.9');assert.equal(checkpoint.fronts.length,3);
  const f=checkpoint.fronts.find(x=>x.block_id==='MAT-ARIT-01');
- assert.deepEqual(f.selection_paths,state.rdg_continuity.selection_paths);assert.deepEqual(f.ledger_paths,state.rdg_continuity.v79_semantic_pass_paths);
+ assert.deepEqual(f.r56_previous_selection_paths??f.selection_paths,state.rdg_continuity.selection_paths);
+ if(f.r56_previous_selection_paths){
+  assert.equal(f.selection_paths.length,f.r56_previous_selection_paths.length);
+  for(let i=0;i<f.selection_paths.length;i++){
+   const current=JSON.parse(readFileSync(f.selection_paths[i],'utf8')),previous=JSON.parse(readFileSync(f.r56_previous_selection_paths[i],'utf8'));
+   assert.equal(current.previous_selection,f.r56_previous_selection_paths[i]);
+   assert.deepEqual(current.items.map(x=>x.id),previous.items.map(x=>x.id));
+  }
+ }assert.deepEqual(f.ledger_paths,state.rdg_continuity.v79_semantic_pass_paths);
  const result=await loadFront(f);
  assert.equal(result.counts.selected,450);assert.equal(result.counts.registered_pass,state.rdg_continuity.semantic_pass_ids);assert.equal(result.counts.new_pass,0);assert.equal(result.counts.reusable+result.counts.revalidation+result.counts.review,result.counts.selected);
  assert.ok(result.counts.reusable<=result.counts.registered_pass);assert.ok(result.entries.every(x=>x.queue!=='EVIDENCIA_VIGENTE'||x.live_content_sha256===x.content_sha256));console.log('RDG_V80_INCREMENTAL '+JSON.stringify(result.counts));
