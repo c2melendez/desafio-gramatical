@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "authority": "AUTHORING_CANDIDATE_ONLY",
+  "families": [
+    {
+      "id": "OP03-AFFINE-UNIVERSAL",
+      "block_id": "MAT-ARIT-01",
+      "scope": {
+        "area": "matematicas",
+        "topic": "Aritmética",
+        "subtopic": "Operaciones"
+      },
+      "plan_path": "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json",
+      "plan_blob": "e3d6cd92cc6c97d162d9455699e34188a186ecee",
+      "objective_id": "OP-03",
+      "level": "avanzado",
+      "mode": "quiz",
+      "oracle_kind": "AFFINE_IDENTITY",
+      "cognitive_requirement": "Distribuir ambos factores con signo y conservar equivalencia para todo entero, justificando términos constantes y coeficientes.",
+      "excluded_shortcut": "Evaluar solo una sustitución o ejecutar dos productos numéricos sin identidad general.",
+      "variation_axis": "Resta de segundo grupo frente a cancelación parcial con primer factor negativo.",
+      "oracle_limit": "Gramática afín restringida; igualdad en 0 y 1 certifica identidad de funciones afines, no dificultad ni originalidad.",
+      "error_codes": [
+        "SIGN_GROUP",
+        "COEFFICIENT",
+        "CONSTANT_SIGN"
+      ],
+      "witnesses": [
+        {
+          "id": "FAM-OP03-01",
+          "stimulus": "3×(□-5)-2×(□+4)",
+          "question": "¿Qué expresión es equivalente para todo entero □?",
+          "decision": "Restar un grupo completo",
+          "options": [
+            "□-7",
+            "□-23",
+            "5×□-23",
+            "□+23"
+          ],
+          "key": 1,
+          "correct_feedback": "Distribuye: 3□-15-2□-8=□-23.",
+          "errors": [
+            {
+              "index": 0,
+              "code": "SIGN_GROUP",
+              "feedback": "Al restar 2(□+4), también se resta 8: -15-8=-23."
+            },
+            {
+              "index": 2,
+              "code": "COEFFICIENT",
+              "feedback": "Los coeficientes son 3-2, no 3+2."
+            },
+            {
+              "index": 3,
+              "code": "CONSTANT_SIGN",
+              "feedback": "Ambos términos constantes son negativos; no se cambia su signo."
+            }
+          ]
+        },
+        {
+          "id": "FAM-OP03-02",
+          "stimulus": "-4×(□+3)+6×(□-2)",
+          "question": "¿Qué expresión es equivalente para todo entero □?",
+          "decision": "Distribuir factor negativo y combinar términos de signo contrario",
+          "options": [
+            "2×□+24",
+            "10×□-24",
+            "2×□",
+            "2×□-24"
+          ],
+          "key": 3,
+          "correct_feedback": "-4□-12+6□-12=2□-24.",
+          "errors": [
+            {
+              "index": 0,
+              "code": "CONSTANT_SIGN",
+              "feedback": "Los dos productos constantes valen -12; su suma es -24."
+            },
+            {
+              "index": 1,
+              "code": "COEFFICIENT",
+              "feedback": "-4+6=2; sumar magnitudes pierde el signo."
+            },
+            {
+              "index": 2,
+              "code": "SIGN_GROUP",
+              "feedback": "El factor negativo multiplica también el 3 y el segundo grupo resta 12; no desaparecen las constantes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IP02-EVIDENCE-INTEGRATION",
+      "block_id": "ESPANOL-01",
+      "scope": {
+        "area": "espanol",
+        "topic": "Comprensión lectora",
+        "subtopic": "Idea principal"
+      },
+      "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json",
+      "plan_blob": "ba9e98b535217d387fafe6820f18cd373a98bd02",
+      "objective_id": "IP-02",
+      "level": "intermedio",
+      "mode": "quiz",
+      "oracle_kind": "READING_EVIDENCE",
+      "cognitive_requirement": "Inferir una proposición que integre dos o más acciones y respete los límites del texto.",
+      "excluded_shortcut": "Elegir un detalle verdadero, una afirmación absoluta o una frase por posición.",
+      "variation_axis": "Integrar cooperación de actores frente a contraste entre resultados y limitaciones.",
+      "oracle_limit": "Las citas y razonamiento son expediente de revisión, no oráculo semántico automático.",
+      "error_codes": [
+        "DETAIL",
+        "OVERGENERALIZE",
+        "UNSUPPORTED"
+      ],
+      "witnesses": [
+        {
+          "id": "FAM-IP02-01",
+          "stimulus": "En el taller municipal, unos vecinos clasifican herramientas y otros reparan las dañadas. Cada viernes las prestan a quienes necesitan arreglar sus viviendas.",
+          "question": "¿Qué idea integra las acciones descritas?",
+          "decision": "Integrar aportes de actores para un propósito común",
+          "options": [
+            "Los vecinos organizan recursos para facilitar reparaciones domésticas",
+            "Las herramientas se clasifican cada día",
+            "Todas las viviendas están reparadas",
+            "El municipio vende herramientas"
+          ],
+          "key": 0,
+          "correct_feedback": "Clasificar, reparar y prestar las herramientas sostiene el propósito de facilitar los arreglos.",
+          "errors": [
+            {
+              "index": 1,
+              "code": "DETAIL",
+              "feedback": "La clasificación es una acción parcial; tampoco se afirma que sea diaria."
+            },
+            {
+              "index": 2,
+              "code": "OVERGENERALIZE",
+              "feedback": "Facilitar reparaciones no implica que todas estén concluidas."
+            },
+            {
+              "index": 3,
+              "code": "UNSUPPORTED",
+              "feedback": "El texto describe préstamos, no ventas."
+            }
+          ],
+          "evidence_quotes": [
+            "unos vecinos clasifican herramientas y otros reparan las dañadas",
+            "las prestan a quienes necesitan arreglar sus viviendas"
+          ],
+          "reasoning": "Las dos tareas de preparación convergen en el préstamo para arreglos; ninguna opción alternativa integra ese propósito."
+        },
+        {
+          "id": "FAM-IP02-02",
+          "stimulus": "La escuela instaló cortinas para reducir el calor en dos aulas. Los docentes registraron temperaturas más bajas por la mañana, pero al mediodía todavía era necesario ventilar.",
+          "question": "¿Qué conclusión recoge el resultado y su límite?",
+          "decision": "Integrar evidencia de mejora parcial y restricción",
+          "options": [
+            "Los docentes registran datos",
+            "La medida elimina el calor durante toda la jornada",
+            "La medida mejora parcialmente las condiciones térmicas",
+            "La escuela cambió los horarios de clase"
+          ],
+          "key": 2,
+          "correct_feedback": "Las temperaturas bajan por la mañana, pero persiste la necesidad de ventilar al mediodía.",
+          "errors": [
+            {
+              "index": 0,
+              "code": "DETAIL",
+              "feedback": "Registrar datos no resume la mejora ni su límite."
+            },
+            {
+              "index": 1,
+              "code": "OVERGENERALIZE",
+              "feedback": "La ventilación sigue siendo necesaria al mediodía."
+            },
+            {
+              "index": 3,
+              "code": "UNSUPPORTED",
+              "feedback": "No se menciona ningún cambio de horario."
+            }
+          ],
+          "evidence_quotes": [
+            "temperaturas más bajas por la mañana",
+            "al mediodía todavía era necesario ventilar"
+          ],
+          "reasoning": "El contraste entre reducción observada y necesidad persistente descarta éxito total."
+        }
+      ]
+    },
+    {
+      "id": "CE02-NUCLEAR-BOUNDARY",
+      "block_id": "NATURALES-01",
+      "scope": {
+        "area": "naturales",
+        "topic": "Biología",
+        "subtopic": "Célula"
+      },
+      "plan_path": "qa/certification/rdg/plans/NATURALES-01-Celula.json",
+      "plan_blob": "d6ebd2ae7a2d35d940e8ec7f6f775d5cc6fe19e1",
+      "objective_id": "CE-02",
+      "level": "intermedio",
+      "mode": "quiz",
+      "oracle_kind": "CELL_MODEL",
+      "cognitive_requirement": "Clasificar dos modelos celulares por delimitación membranosa del ADN, no por ADN o ribosomas compartidos.",
+      "excluded_shortcut": "Confundir material genético con núcleo o clasificar por semejanza superficial.",
+      "variation_axis": "Contrastar tipos diferentes frente a dos modelos de igual tipo; no inferir por posición.",
+      "oracle_limit": "Modelo típico con dos rasgos diagnósticos expresos; no infiere excepciones ni taxonomía general.",
+      "error_codes": [
+        "INVERT",
+        "SHARED_DNA",
+        "IGNORE_BOUNDARY"
+      ],
+      "witnesses": [
+        {
+          "id": "FAM-CE02-01",
+          "stimulus": "Modelo A: ADN dentro de núcleo membranoso; membrana y ribosomas presentes. Modelo B: ADN sin envoltura nuclear; membrana y ribosomas presentes.",
+          "question": "¿Cómo se clasifican ambos modelos?",
+          "decision": "Contrastar delimitación en orden E-P",
+          "options": [
+            "A procariota; B eucariota",
+            "A eucariota; B procariota",
+            "Ambas eucariotas",
+            "Ambas procariotas"
+          ],
+          "key": 1,
+          "correct_feedback": "A tiene envoltura nuclear; B presenta ADN no delimitado. Ambas comparten membrana y ribosomas.",
+          "errors": [
+            {
+              "index": 0,
+              "code": "INVERT",
+              "feedback": "La envoltura pertenece a A, no a B."
+            },
+            {
+              "index": 2,
+              "code": "SHARED_DNA",
+              "feedback": "La presencia de ADN no convierte a B en eucariota."
+            },
+            {
+              "index": 3,
+              "code": "IGNORE_BOUNDARY",
+              "feedback": "La envoltura nuclear de A impide clasificarlo como procariota."
+            }
+          ]
+        },
+        {
+          "id": "FAM-CE02-02",
+          "stimulus": "Modelo A: ADN sin envoltura nuclear; membrana y ribosomas presentes. Modelo B: ADN sin envoltura nuclear; membrana y ribosomas presentes.",
+          "question": "¿Cómo se clasifican ambos modelos?",
+          "decision": "Reconocer igualdad de rasgo diagnóstico sin imponer contraste",
+          "options": [
+            "Ambas eucariotas",
+            "A eucariota; B procariota",
+            "Ambas procariotas",
+            "A procariota; B eucariota"
+          ],
+          "key": 2,
+          "correct_feedback": "En ninguno se observa envoltura nuclear; ambos modelos típicos son procariotas.",
+          "errors": [
+            {
+              "index": 0,
+              "code": "SHARED_DNA",
+              "feedback": "Compartir ADN y ribosomas no acredita núcleo membranoso."
+            },
+            {
+              "index": 1,
+              "code": "IGNORE_BOUNDARY",
+              "feedback": "A tampoco tiene envoltura nuclear."
+            },
+            {
+              "index": 3,
+              "code": "INVERT",
+              "feedback": "La descripción de B no aporta un rasgo diferencial eucariota."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
