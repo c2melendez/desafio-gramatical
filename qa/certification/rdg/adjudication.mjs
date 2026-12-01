@@ -172,3 +172,23 @@ export function admitReviewedRecords(index,dossiers,records,publication,context)
  }
  return {records,new_pass:seen.size,prior_pass:index.counts.registered_pass,total_pass:index.counts.registered_pass+seen.size};
 }
+
+// R99 individual decisions become native receipts only on exact published-model
+// identity. The assembler remains non-promoting; ledger admission is separate.
+export function operationsR99Receipts(context,read=path=>readFileSync(path)){
+ need(context.scope==='MAT-ARIT-01'&&context.repository==='c2melendez/desafio-gramatical','wrong R99 scope');
+ const path='qa/certification/rdg/evidence/MAT-ARIT-01-R99-adjudicated.json',bytes=read(path);
+ need(blob(bytes)==='1874cd0e311a584fc84a520afcbaecdfccba3d38','changed R99 source');
+ const e=JSON.parse(bytes),contract=JSON.parse(read('qa/certification/rdg/contracts/MAT-ARIT-01-R4.json'));
+ const dependencies=contract.dependency_hashes;
+ need(e.scope===context.scope&&e.criteria_revision==='7.9'&&e.authority==='INDIVIDUAL_ADJUDICATION_PREACTIVATION_NO_PASS'&&e.records.length===62&&e.summary.eligible===54&&Object.values(e.sources).every(x=>x.conclusion==='success'),'invalid R99 evidence');
+ const eligible=e.records.filter(r=>r.activation_decision==='ELIGIBLE_PENDING_FULL_CI_AND_PUBLICATION');
+ need(eligible.length===54&&new Set(eligible.map(r=>r.id)).size===54,'invalid R99 cohort');
+ return eligible.flatMap(r=>{
+  need(r.oracle_status==='VERIFIED'&&r.semantic_status==='REVIEW'&&hex(r.candidate_sha256)&&r.local.exact.length===0&&r.bilateral.exact.length===0&&r.causal.length===6&&r.causal.every(x=>x.match===true&&x.computed===x.option)&&Object.keys(r.rubric).sort().join('')==='ABCDEFGH','invalid R99 record '+r.id);
+  return Object.entries(r.rubric).map(([criterion,v])=>{
+   need(Number.isInteger(v.score)&&v.score>=3&&v.score<=4&&text(v.reason),'insufficient R99 criterion '+r.id);
+   return {receipt_id:r.id+':r99:'+criterion,id:r.id,content_sha256:r.candidate_sha256,repository:context.repository,scope:context.scope,criteria_revision:'7.9',dependencies,criterion,kind:'INDIVIDUAL_CRITERION',reason:v.reason,score:v.score,source_ref:path,source_sha256:sha(bytes),...(criterion==='B'?{oracle_status:'VERIFIED'}:{})};
+  });
+ });
+}
