@@ -342,3 +342,23 @@ test('R87 native admission: exact live ID, independent A–H decisions, historic
  assert.equal(after.entries.filter(e=>e.queue==='EVIDENCIA_VIGENTE').length,227);
  console.log('ADM_R87_NATIVE_ADMISSION '+JSON.stringify({prior:193,admitted:34,registered:227,reusable:227,remaining:223,teacher_approved:0,empirical:0}));
 });
+
+
+test('R107 native admission: 54 published exact successors, no automatic family credit, 281 current PASS',async()=>{
+ const prior=JSON.parse(readFileSync('qa/certification/rdg/continuity-v103.json','utf8')).fronts[0];
+ const front=JSON.parse(readFileSync('qa/certification/rdg/continuity-v107.json','utf8')).fronts[0];
+ const ledger=JSON.parse(readFileSync('qa/certification/rdg/evidence/MAT-ARIT-01-R107-pass.json','utf8'));
+ const context={scope:prior.block_id,repository:'c2melendez/desafio-gramatical',criteria_revision:'7.9',dependencies:JSON.parse(readFileSync(prior.contract_path,'utf8')).dependency_hashes};
+ const {operationsR99Receipts}=await import('./adjudication.mjs');
+ const before=await loadFront(prior);assert.equal(before.counts.reusable,227);
+ const dossiers=assembleDossiers(before,operationsR99Receipts(context),context);
+ const admission=admitReviewedRecords(before,dossiers,ledger.records,ledger.publication_evidence,context);
+ assert.equal(admission.new_pass,54);assert.equal(admission.total_pass,281);
+ const after=await loadFront(front);assert.equal(after.counts.registered_pass,281);assert.equal(after.counts.reusable,281);assert.equal(after.counts.revalidation,0);assert.equal(after.counts.review,169);
+ const q=ledger.records[0],p=ledger.publication_evidence;
+ assert.throws(()=>admitReviewedRecords(before,dossiers,[q],{...p,render_status:'BUILD_IN_PROGRESS'},context),/publication proof/);
+ assert.throws(()=>admitReviewedRecords(before,dossiers,[{...q,content_hash:'0'.repeat(64)}],p,context),/identity/);
+ assert.throws(()=>admitReviewedRecords(before,dossiers,[{...q,rubric:{...q.rubric,G:{score:2,reason:'insufficient'}}}],p,context),/rubric/);
+ assert.throws(()=>admitReviewedRecords(before,dossiers,[q,q],p,context),/identity/);
+ console.log('ADM_R107_NATIVE_ADMISSION '+JSON.stringify({prior:227,admitted:54,registered:281,reusable:281,remaining:169,teacher_approved:0,empirical:0}));
+});
