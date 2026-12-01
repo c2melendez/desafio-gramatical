@@ -210,3 +210,14 @@ export function operationsR113Receipts(context,read=path=>readFileSync(path)){
   });
  });
 }
+
+// R126: individual review of the three R119 successors; activation remains separate.
+export function operationsR126Receipts(context,read=path=>readFileSync(path)){
+ need(context.scope==='MAT-ARIT-01'&&context.repository==='c2melendez/desafio-gramatical','wrong R126 scope');
+ const path='qa/certification/rdg/evidence/MAT-ARIT-01-R126-R119-individual.json',bytes=read(path),e=JSON.parse(bytes),dependencies=JSON.parse(read('qa/certification/rdg/contracts/MAT-ARIT-01-R4.json')).dependency_hashes;
+ need(e.authority==='INDIVIDUAL_R119_REVIEW_NO_PASS'&&e.criteria_revision==='7.9'&&e.scope===context.scope&&e.local.run===46764986914&&e.local.job===143063190024&&e.local.conclusion==='success'&&e.bilateral.run===46757785228&&e.bilateral.job===143037975697&&e.bilateral.conclusion==='success'&&e.records.length===3&&new Set(e.records.map(r=>r.id)).size===3&&e.summary.new_pass===0,'invalid R126 evidence');
+ return e.records.flatMap(r=>{
+  need(r.semantic_status==='REVIEW'&&r.oracle_status==='VERIFIED'&&hex(r.content_sha256)&&r.local.hash===r.content_sha256&&r.bilateral.hash===r.content_sha256&&r.local.exact.length===0&&r.local.structural.length===0&&r.bilateral.exact.length===0&&r.bilateral.structural.length===0&&r.local.appearances>0&&r.local.max_same_operation<=3&&r.ui_paths===(r.mode==='quiz'?4:16)&&Object.keys(r.rubric).sort().join('')==='ABCDEFGH'&&r.activation_decision==='ELIGIBLE_PENDING_ACTIVATION','invalid R126 record '+r.id);
+  return Object.entries(r.rubric).map(([criterion,v])=>{need(Number.isInteger(v.score)&&v.score>=3&&v.score<=4&&text(v.reason),'invalid R126 criterion '+r.id);return {receipt_id:r.id+':r126:'+criterion,id:r.id,content_sha256:r.content_sha256,repository:context.repository,scope:context.scope,criteria_revision:'7.9',dependencies,criterion,kind:'INDIVIDUAL_CRITERION',reason:v.reason,score:v.score,source_ref:path,source_sha256:sha(bytes),...(criterion==='B'?{oracle_status:'VERIFIED'}:{})};});
+ });
+}
