@@ -100,6 +100,56 @@ export function prioritizePending(index, repairGroups){
  const counts=Object.fromEntries(['PRESERVAR_EVIDENCIA','REVALIDAR','RECONCILIAR_CANDIDATO','RESOLVER_BLOQUEO','ADJUDICAR_SUCESOR','REVISION_ORDINARIA'].map(action=>[action,entries.filter(e=>e.action===action).length]));
  return {counts,entries,new_pass:0,publication_authorized:false};
 }
+// Read-only execution routing derived from the existing index, not a second ledger.
+// Keep curricular fronts independent; an exception does not exhaust a front.
+export function productionDispatch(fronts,indexes){
+ const actions=['ADJUDICAR_SUCESOR','REVISION_ORDINARIA','RECONCILIAR_CANDIDATO','RESOLVER_BLOQUEO','REVALIDAR','PRESERVAR_EVIDENCIA'];
+ const priority=actions.slice(0,-1),byBlock=new Map(),seen=new Set(),ids=new Set();
+ for(const i of indexes){
+  need(typeof i.block_id==='string'&&!byBlock.has(i.block_id),'duplicate dispatch index');
+  byBlock.set(i.block_id,i);
+ }
+ const lanes=fronts.map(f=>{
+  need(typeof f.block_id==='string'&&f.block_id&&!seen.has(f.block_id),'duplicate dispatch front');
+  seen.add(f.block_id);
+  const i=byBlock.get(f.block_id);
+  const lane={block_id:f.block_id,scope:f.scope,phase:f.phase,rdg_status:f.rdg_status};
+  if(f.phase!=='P2'){
+   need(!i,'index outside P2');
+   // P0/P1 work remains visible even when no frozen exercise selection exists.
+   return {...lane,state:'PREPARAR_O_VERIFICAR_RUTA',next_action:f.next_action??null,plan_path:f.plan_path??null,semantic_eligible:false,groups:[]};
+  }
+  need(f.rdg_status==='RDG_READY'&&i,'missing eligible P2 index');
+  const q=i.work_queue;
+  need(q&&q.new_pass===0&&q.publication_authorized===false&&Array.isArray(q.entries),'invalid dispatch authority');
+  const source=new Map(i.entries.map(e=>[e.id,e]));
+  need(source.size===i.entries.length&&source.size===q.entries.length,'dispatch cohort mismatch');
+  const groups=new Map(actions.map(a=>[a,[]]));
+  for(const e of q.entries){
+   const row=source.get(e.id);
+   need(row&&hex(e.content_sha256)&&row.content_sha256===e.content_sha256&&!ids.has(e.id)&&groups.has(e.action),'invalid or duplicate dispatch ID/hash/action');
+   ids.add(e.id);
+   need((e.action==='PRESERVAR_EVIDENCIA')===(row.queue==='EVIDENCIA_VIGENTE'),'dispatch preservation mismatch');
+   if(e.action==='ADJUDICAR_SUCESOR'||e.action==='REVISION_ORDINARIA')
+    need(row.queue==='REVISION_SEMANTICA'&&row.live_content_sha256===row.content_sha256,'dispatch stale review');
+   groups.get(e.action).push({id:e.id,content_sha256:e.content_sha256});
+  }
+  for(const a of actions)need(q.counts[a]===groups.get(a).length,'dispatch action count mismatch');
+  const review=groups.get('ADJUDICAR_SUCESOR').length+groups.get('REVISION_ORDINARIA').length;
+  const exceptions=priority.slice(2).reduce((n,a)=>n+groups.get(a).length,0);
+  return {...lane,state:review?'REVISION_DISPONIBLE':exceptions?'EXCEPCIONES_PENDIENTES':'SIN_TRABAJO_PENDIENTE',
+   semantic_eligible:review>0,review_candidates:review,exceptions,preserved:groups.get('PRESERVAR_EVIDENCIA').length,
+   groups:priority.filter(a=>groups.get(a).length).map(action=>({action,count:groups.get(action).length,items:groups.get(action)}))};
+ });
+ need([...byBlock.keys()].every(k=>seen.has(k)),'dispatch index outside registered fronts');
+ // Emit the next task per independent front, not a global serial barrier.
+ // Remaining groups are still present; this is not a cap or a promotion.
+ const first_wave=lanes.flatMap(l=>l.state==='PREPARAR_O_VERIFICAR_RUTA'?[{block_id:l.block_id,action:l.state}]:
+   l.groups.length?[{block_id:l.block_id,action:l.groups[0].action,count:l.groups[0].count}]:[]);
+ return {authority:'DISPATCH_ONLY_NO_PASS_NO_REUSE',lanes,first_wave,
+  new_pass:0,publication_authorized:false,limitations:'Routing only. Candidate eligibility is not A–H acceptance; no inferred P0/P1 gate, no claimed concurrency or time savings.'};
+}
+
 export function loadRepairGroups(front,read=path=>readFileSync(path)){
  // Explicit current pilot only; other fronts need their own repair inventory.
  if(front.block_id!=='MAT-ARIT-01')return [];
@@ -221,6 +271,6 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    return {block_id:f.block_id,...index,work_queue:prioritizePending(index,loadRepairGroups(f))};
   }));
   const inventory=inventoryItems();
-  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,macro:{...macroProjection(coverageRows(),checkpoint.fronts,result,liveCells,inventory.groups),checkout:inventory.sha}},null,2));
+  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,dispatch:productionDispatch(checkpoint.fronts,result),macro:{...macroProjection(coverageRows(),checkpoint.fronts,result,liveCells,inventory.groups),checkout:inventory.sha}},null,2));
  }catch(e){console.error(e.message);process.exitCode=1;}
 }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {indexEvidence,loadFront,prioritizePending,loadRepairGroups,macroProjection} from './incremental-index.mjs';
+import {indexEvidence,loadFront,prioritizePending,loadRepairGroups,macroProjection,productionDispatch} from './incremental-index.mjs';
 const h='a'.repeat(64),other='b'.repeat(64),scope={area:'fixture',topic:'fixture',subtopic:'fixture'};
 const fixture=()=>({scope,manifests:[{path:'s',data:{subtopic_scope:scope,items:[{id:'x',content_sha256:h},{id:'y',content_sha256:other}]}}],ledgers:[{path:'l',data:{records:[{id:'x',area:'fixture',tema:'fixture',subtema:'fixture',content_hash:h,semantic_status:'PASS_SEMANTIC',criteria_revision:'7.9',oracle_status:'VERIFIED',rubric:Object.fromEntries([... 'ABCDEFGH'].map(k=>[k,{score:3,reason:'fixture'}])),reason_codes:[],dependency_hashes:{p:h},evidence_fingerprint:{id:'x',hash:h}}]}}],dependencies:{p:h},currentDependencies:{p:h},currentItems:new Map([['x',h],['y',other]])});
 test('existing PASS reused; no new PASS from index',()=>assert.deepEqual(indexEvidence(fixture()).counts,{selected:2,registered_pass:1,reusable:1,revalidation:0,review:1,new_pass:0}));
@@ -130,4 +130,42 @@ test('macro validates complete technical inventory and reports unique counts',()
  const x=macroFixture(),r=macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory);
  assert.equal(r.inventory_positions,40500);assert.equal(r.unique_inventory_ids,40500);assert.equal(r.shared_inventory_ids,0);
  x.inventory.pop();assert.throws(()=>macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory),/missing global ID inventory/);
+});
+
+const dispatchFront={block_id:'one',scope,phase:'P2',rdg_status:'RDG_READY'};
+const preflight={block_id:'reading',scope:{...scope,area:'reading'},phase:'P0',rdg_status:'CANDIDATE_NOT_READY',plan_path:'reading.json',next_action:'review calibration'};
+function dispatchIndex(groups=[],input=fixture()){
+ const index=indexEvidence(input);return {block_id:'one',...index,work_queue:prioritizePending(index,groups)};
+}
+test('dispatch keeps independent route preparation visible and prioritizes current successors without awarding PASS',()=>{
+ const d=productionDispatch([dispatchFront,preflight],[dispatchIndex(repair([{id:'y',previous_sha256:h,candidate_sha256:other}]))]);
+ assert.equal(d.authority,'DISPATCH_ONLY_NO_PASS_NO_REUSE');assert.equal(d.new_pass,0);assert.equal(d.publication_authorized,false);
+ assert.deepEqual(d.first_wave,[{block_id:'one',action:'ADJUDICAR_SUCESOR',count:1},{block_id:'reading',action:'PREPARAR_O_VERIFICAR_RUTA'}]);
+ assert.equal(d.lanes[0].preserved,1);assert.equal(d.lanes[1].semantic_eligible,false);
+ assert.deepEqual(d.lanes[0].groups[0].items,[{id:'y',content_sha256:other}]);
+});
+test('exception in one front does not remove independent preparation',()=>{
+ const d=productionDispatch([dispatchFront,preflight],[dispatchIndex(repair([{id:'y',previous_sha256:other,candidate_sha256:h}]))]);
+ assert.equal(d.lanes[0].state,'EXCEPCIONES_PENDIENTES');assert.equal(d.lanes[0].review_candidates,0);assert.equal(d.lanes[0].exceptions,1);
+ assert.equal(d.first_wave[1].block_id,'reading');
+});
+test('dispatch refuses fabricated actions, hash drift, duplicate IDs and unready P2',()=>{
+ for(const mutate of [
+  x=>x.work_queue.entries[1].content_sha256=h,
+  x=>x.work_queue.entries[1].action='PASS_SEMANTIC',
+  x=>x.work_queue.entries[1].id='x',
+  x=>x.work_queue.counts.REVISION_ORDINARIA=0,
+  x=>x.entries[1].live_content_sha256=h,
+  x=>x.work_queue.publication_authorized=true
+ ]){
+  const x=dispatchIndex();mutate(x);assert.throws(()=>productionDispatch([dispatchFront],[x]));
+ }
+ assert.throws(()=>productionDispatch([{...dispatchFront,rdg_status:'CANDIDATE_NOT_READY'}],[dispatchIndex()]),/missing eligible P2/);
+ assert.throws(()=>productionDispatch([dispatchFront],[]),/missing eligible P2/);
+});
+test('dispatch lists every pending group, never caps work or counts current PASS as new',()=>{
+ const input=fixture();input.manifests[0].data.items.push({id:'z',content_sha256:h});input.currentItems.set('z',h);
+ const d=productionDispatch([dispatchFront],[dispatchIndex(repair([{id:'y',previous_sha256:h,candidate_sha256:other}]),input)]);
+ assert.deepEqual(d.lanes[0].groups.map(g=>[g.action,g.count]),[['ADJUDICAR_SUCESOR',1],['REVISION_ORDINARIA',1]]);
+ assert.equal(d.lanes[0].review_candidates,2);assert.equal(d.new_pass,0);
 });
