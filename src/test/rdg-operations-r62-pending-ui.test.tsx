@@ -4,9 +4,8 @@ import {afterEach,expect,it,vi} from "vitest";
 import {cleanup,fireEvent,render,screen} from "@testing-library/react";
 import {MathExerciseCard} from "@/components/games/MathExerciseCard";
 import {MATH_LEVELS,MATH_MODES} from "@/lib/math-m1";
-import {mathM3R50ActivationPool} from "@/lib/math-m3";
+import {mathM3R50ActivationPool,mathM3ActivePool} from "@/lib/math-m3";
 import {operationStepReason} from "@/lib/math-operations-distractors";
-import {repairOperationR61Candidate} from "@/lib/math-operations-r61-candidate";
 // @ts-expect-error JS independent oracle used by CI and Vitest
 import {auditSubdecisions} from "../../qa/certification/rdg/review-r62-subdecisions.mjs";
 // @ts-expect-error JS exact rational parser
@@ -16,13 +15,21 @@ const sha=(x:unknown)=>createHash("sha256").update(JSON.stringify(x)).digest("he
 const front=load("qa/certification/rdg/continuity-v80.json").fronts.find((x:{block_id:string})=>x.block_id==="MAT-ARIT-01");
 const certified=new Set((front.r60_prior_ledger_paths??front.ledger_paths).flatMap((p:string)=>load(p).records).filter((x:{semantic_status:string})=>x.semantic_status==="PASS_SEMANTIC").map((x:{id:string})=>x.id));
 const successor=new Set(load("qa/certification/rdg/evidence/MAT-ARIT-01-R56-individual-review.json").records.map((x:{id:string})=>x.id));
+const selections=new Map<string,string>(front.selection_paths.flatMap((p:string)=>load(p).items).map((x:{id:string;content_sha256:string})=>[x.id,x.content_sha256]));
+const repairs=new Map<string,{previous_sha256:string;candidate_sha256:string}>(load(front.r64_repair_path).records.map((x:{id:string;previous_sha256:string;candidate_sha256:string})=>[x.id,x]));
 afterEach(cleanup);
-for(const level of MATH_LEVELS)it("R62 per-ID UI and subdecision checks "+level,()=>{
+for(const level of MATH_LEVELS)it("R75 live per-ID UI and subdecision checks "+level,()=>{
  const bank=MATH_MODES.flatMap(m=>mathM3R50ActivationPool("Aritmética","Operaciones",level,m)).filter(q=>!certified.has(q.id)&&!successor.has(q.id));
+ const live=new Map(MATH_MODES.flatMap(m=>mathM3ActivePool("Aritmética","Operaciones",level,m)).map(q=>[q.id,q]));
  let totalPaths=0,repaired=0,fallback=0;
  for(const old of bank){
   const audit=auditSubdecisions(old);
-  const q=repairOperationR61Candidate(old);const changed=q!==old;if(changed)repaired++;
+  const q=live.get(old.id);if(!q)throw Error("live ID missing "+old.id);
+  const baseline=sha(old),candidate=sha(q),changed=baseline!==candidate,repair=repairs.get(old.id);
+  expect(candidate,old.id+" current selection").toBe(selections.get(old.id));
+  if(repair){expect(baseline).toBe(repair.previous_sha256);expect(candidate).toBe(repair.candidate_sha256);expect(changed).toBe(true);}
+  else expect(changed).toBe(false);
+  if(changed)repaired++;
   let routes=0;
   const report=vi.fn(),next=vi.fn();
   if(q.mode==="clasificar"){
@@ -63,9 +70,10 @@ for(const level of MATH_LEVELS)it("R62 per-ID UI and subdecision checks "+level,
     fireEvent.click(screen.getByRole("button",{name:"Continuar"}));expect(next).toHaveBeenCalledTimes(1);cleanup();report.mockClear();next.mockClear();routes++;
    }
   }
-  totalPaths+=routes;console.log("R62_UI_ID "+JSON.stringify({id:q.id,baseline:sha(old),candidate:sha(q),routes,changed,semantic_pass:0}));
+  totalPaths+=routes;console.log("R75_LIVE_UI_ID "+JSON.stringify({id:q.id,baseline:sha(old),candidate:sha(q),routes,changed,semantic_pass:0}));
  }
  const counts={principiante:56,intermedio:79,avanzado:122};
  expect(bank).toHaveLength(counts[level]);
- console.log("R62_UI_SUMMARY "+JSON.stringify({level,ids:bank.length,paths:totalPaths,repair_candidates:repaired,fallback,semantic_pass:0}));
+ expect(repaired).toBe(bank.filter(q=>repairs.has(q.id)).length);
+ console.log("R75_LIVE_UI_SUMMARY "+JSON.stringify({level,ids:bank.length,paths:totalPaths,repair_candidates:repaired,fallback,semantic_pass:0}));
 },120000);
