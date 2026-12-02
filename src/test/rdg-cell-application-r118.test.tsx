@@ -30,3 +30,10 @@ it("R118 no lab in reading or unassisted cell transfer",()=>{
  for(const t of CELULA_ROUTE.transfer){expect(screen.queryByRole("region",{name:"Laboratorio de relaciones celulares"})).not.toBeInTheDocument();fireEvent.click(within(screen.getByRole("group",{name:"Alternativas"})).getByRole("button",{name:t.answer,exact:true}));fireEvent.click(screen.getByRole("button",{name:"Continuar"}));}
  expect(screen.getByRole("status")).toHaveTextContent("Aciertos de transferencia: 4 de 4");
 });
+
+it("R162 guided cases use distinct observations and decisions instead of rehearsing reserved transfer cases",()=>{
+ const expected:Record<number,string>={0:"Las células existentes aumentaron de tamaño; no se demuestra aumento de su número.",5:"Procesos de distintos compartimentos pueden contribuir al ATP celular.",7:"Reconocer que núcleo y mitocondrias son rasgos compartidos y buscar características distintivas adicionales."};
+ for(const [i,key] of Object.entries(expected)){const c=CELL_APPLICATIONS[Number(i)];expect(c[2][c[3]]).toBe(key);expect(c[2]).toHaveLength(3);expect(new Set(c[4]).size).toBe(3);}
+ expect(CELL_APPLICATIONS[0][1]).toContain("mismo número de células");expect(CELL_APPLICATIONS[5][1]).toContain("fracción citosólica");expect(CELL_APPLICATIONS[7][1]).toContain("célula de músculo");
+ for(const task of CELULA_ROUTE.transfer){expect(CELL_APPLICATIONS.every(c=>c[1]!==task.prompt)).toBe(true);}
+});
