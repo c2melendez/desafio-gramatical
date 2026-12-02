@@ -166,3 +166,7 @@ export function mathM3CurrentPool(topic:string,subtopic:string,level:Level,mode:
 
 /** R130 student-facing bank. R114 current-pool name remains an immutable legacy evidence API. */
 export function mathM3RuntimePool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{const bank=mathM3CurrentPool(topic,subtopic,level,mode);return topic==="Aritmética"&&subtopic==="Operaciones"?bank.map(repairOperationR119Candidate):bank;}
+
+import {repairOperationR123Candidate} from "./math-operations-r123-candidate";
+/** R141 live projection; R130 runtime pool stays frozen for historical tests. */
+export function mathM3LivePool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{const bank=mathM3RuntimePool(topic,subtopic,level,mode);return topic==="Aritmética"&&subtopic==="Operaciones"?bank.map(repairOperationR123Candidate):bank;}
