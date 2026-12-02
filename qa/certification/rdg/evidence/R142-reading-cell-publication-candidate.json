@@ -1,0 +1,88 @@
+{
+  "authority": "P1_PUBLICATION_CANDIDATE_NO_RDG_READY",
+  "criteria_revision": "7.10",
+  "source": {
+    "repository": "c2melendez/academia-paa-phuma",
+    "head": "bd5463333f4055df718beea815806b454688f224",
+    "run": 46792905972,
+    "job": 143159595392,
+    "conclusion": "success",
+    "play_checkout": "0c56e69053c055ec2342971ea7691dae1a7ef5af"
+  },
+  "git_blob_dependencies": {
+    "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "ba9e98b535217d387fafe6820f18cd373a98bd02",
+    "qa/certification/rdg/plans/NATURALES-01-Celula.json": "d6ebd2ae7a2d35d940e8ec7f6f775d5cc6fe19e1",
+    "src/lib/rdg/reading-cell-candidates.ts": "fb137115bbf6be689c882ccfc9cbebc14059446f",
+    "src/components/review/ReadingCellCandidateShell.tsx": "6e890ffc5d15a17f8912f41f6d099c6b0b7874f1"
+  },
+  "records": [
+    {
+      "id": "IP-T1",
+      "scope": "ESPANOL-01",
+      "content_hash": "f97a2fb5fbdc6aa4bb59523f63c6bc79c5da29d6dc4811db8a94b52d74f4d03c",
+      "exact_local": [],
+      "near_local": [],
+      "exact_bilateral": [],
+      "near_bilateral": []
+    },
+    {
+      "id": "IP-T2",
+      "scope": "ESPANOL-01",
+      "content_hash": "f0c384f4bd5cf50185a45ac88917fba1ef44c86d8017ca21d5a5423f54570ac2",
+      "exact_local": [],
+      "near_local": [],
+      "exact_bilateral": [],
+      "near_bilateral": []
+    },
+    {
+      "id": "IP-T3",
+      "scope": "ESPANOL-01",
+      "content_hash": "eca9d2cc96bfb306fd9473d9a4feef53d2cc249db474aac5712078c1c240bc23",
+      "exact_local": [],
+      "near_local": [],
+      "exact_bilateral": [],
+      "near_bilateral": []
+    },
+    {
+      "id": "CE-T1",
+      "scope": "NATURALES-01",
+      "content_hash": "b73ce52c82a1b9d11b774b20608c41d7d483a60aa2f07f23ec265f07bf56f2d1",
+      "exact_local": [],
+      "near_local": [],
+      "exact_bilateral": [],
+      "near_bilateral": []
+    },
+    {
+      "id": "CE-T2",
+      "scope": "NATURALES-01",
+      "content_hash": "dd54f8df248c7077004e5555f830d5ea00bb1d0cb40a6e2415bbaa5583971601",
+      "exact_local": [],
+      "near_local": [],
+      "exact_bilateral": [],
+      "near_bilateral": []
+    },
+    {
+      "id": "CE-T3",
+      "scope": "NATURALES-01",
+      "content_hash": "65cd17742c9f1f34dac51190d91b1ea5374d891dfd2a8ba99bf32a5cf279d2ac",
+      "exact_local": [],
+      "near_local": [],
+      "exact_bilateral": [],
+      "near_bilateral": []
+    },
+    {
+      "id": "CE-T4",
+      "scope": "NATURALES-01",
+      "content_hash": "8d2c983b08e9e92dff79ed97ed2e5de67e1783658fe15e92f5d6154bf37a2a48",
+      "exact_local": [],
+      "near_local": [],
+      "exact_bilateral": [],
+      "near_bilateral": []
+    }
+  ],
+  "review": {
+    "ESPANOL_01": "Objetivos IP-01/02/03: diferenciar tema/proposición, integrar indicios y controlar alcance. Transferencias de huerto, horarios de talleres y conservación de fotos son contextos distintos de vivero, mercado y biblioteca; las pistas se ocultan en transferencia. Anclas oficiales y PAA ya registradas; calibración LIMITADA no equivale a dificultad medida.",
+    "NATURALES_01": "Objetivos CE-01/02/03/04: teoría celular, organización, función y comparación vegetal/animal. Transferencias de levadura, envoltura nuclear, respiración aerobia y raíz no fotosintética contrastan postulados y consecuencias sin copiar los modelos guiados. No se afirma universalidad de cloroplastos ni pérdida de todo ATP. Calibración LIMITADA; no reactivo oficial específico de célula demostrado."
+  },
+  "limits": "Cotejo exacto y léxico acotado, no garantía de no paráfrasis. CI de ruta real y Render por mismo SHA pendientes; no PASS_SEMANTIC, C09 ni firma docente/empírica."
+}
