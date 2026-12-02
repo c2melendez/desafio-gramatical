@@ -162,7 +162,7 @@ export function evaluateVisibleB(q){
  }catch(e){return {status:'REVIEW',reason:e instanceof Error?e.message:'oracle unavailable'};}
 }
 export function executeOperationsB(index,items,existing,context){
- need(context.scope==='MAT-ARIT-01'&&context.repository==='c2melendez/desafio-gramatical'&&['7.9','7.10'].includes(context.criteria_revision),'invalid native scope');
+ need(context.scope==='MAT-ARIT-01'&&context.repository==='c2melendez/desafio-gramatical'&&['7.9','7.10','7.11'].includes(context.criteria_revision),'invalid native scope');
  need(items instanceof Map&&Array.isArray(index.entries)&&Array.isArray(existing.records),'invalid inputs');
  const dossiers=new Map(existing.records.map(r=>[r.id,r]));
  need(dossiers.size===index.entries.length,'dossier cohort mismatch');
