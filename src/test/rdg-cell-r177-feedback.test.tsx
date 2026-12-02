@@ -1,6 +1,8 @@
 import {afterEach,expect,it} from "vitest";
 import {cleanup,fireEvent,render,screen,within} from "@testing-library/react";
 import {SCIENCE_LEVELS} from "@/lib/science-m1";
+import {cellR147Classification} from "@/lib/science-cell-r147-candidate";
+import {assessCellR147} from "@/lib/science-cell-r147-oracle";
 import {cellR148Quiz} from "@/lib/science-cell-r148-quiz-candidate";
 import {cellR149Construction} from "@/lib/science-cell-r149-construction-candidate";
 import {assessCellQuiz,assessCellConstruction} from "@/lib/science-cell-r175-oracles";
@@ -146,3 +148,41 @@ it("R193 verifies the repaired respiration/fotosynthesis distinction for each af
  expect(affected).toBeGreaterThan(0);
  console.log("ADM_R193_CELL "+JSON.stringify({affected,new_pass:0}));
 });
+
+it("R201 exercises shared focus, one score event and continuation for every exact Cell candidate",()=>{
+ const hashes=new Set<string>();let routes=0;
+ for(const level of SCIENCE_LEVELS){
+  const bank=[...cellR147Classification(level),...cellR177Quiz(level),...cellR177Construction(level)];
+  for(const q of bank){
+   const key=q.mode==="clasificar"?assessCellR147(q).decisions.map(d=>d.truth?0:1):q.mode==="quiz"?[q.options.indexOf("A: "+assessCellQuiz(q)[0].answer+" | B: "+assessCellQuiz(q)[1].answer)]:assessCellConstruction(q).keys.map((v,i)=>q.steps[i].choices.indexOf(v));
+   expect(key.every(v=>v>=0)).toBe(true);
+   for(const good of [true,false]){
+    const events:boolean[]=[];let advanced=0;
+    const view=render(<ScienceExerciseCard item={q} onResult={ok=>events.push(ok)} onNext={()=>{advanced++}} isLast={false}/>);
+    try{
+     expect(screen.getByRole("heading",{name:q.prompt})).toHaveFocus();
+     expect(screen.queryByTestId("learning-feedback")).toBeNull();
+     expect(screen.queryByRole("button",{name:"Continuar",exact:true})).toBeNull();
+     const chosen=key.map((v,i)=>!good&&i===0?(v+1)%(q.mode==="clasificar"?2:4):v);
+     for(const [i,v] of chosen.entries()){
+      const label=q.mode==="clasificar"?(v===0?"Verdadero":"Falso"):q.mode==="quiz"?q.options[v]:q.steps[i].choices[v];
+      fireEvent.click(screen.getByRole("button",{name:label,exact:true}));
+      if(i<chosen.length-1){
+       expect(events).toEqual([]);expect(screen.queryByTestId("learning-feedback")).toBeNull();
+       const group=q.mode==="clasificar"?"Afirmación "+(i+2)+" de 3":"Alternativas del paso "+(i+2)+" de 2";
+       expect(screen.getByRole("group",{name:group})).toHaveFocus();
+      }
+     }
+     expect(events).toEqual([good]);expect(screen.getByRole("group",{name:"Resultado y continuación"})).toHaveFocus();
+     expect(screen.getByTestId("learning-feedback")).toHaveTextContent(good?"¡Correcto!":"Revisa tu respuesta.");
+     fireEvent.click(screen.getByRole("button",{name:"Continuar",exact:true}));
+     expect(advanced).toBe(1);expect(events).toEqual([good]);routes++;
+    }finally{view.unmount();}
+   }
+   const h=hash(q);expect(hashes.has(h)).toBe(false);hashes.add(h);
+   console.log("ADM_R201_CELL_H "+JSON.stringify({id:q.id,hash:h,paths:2,focus:true,one_score:true,no_early_feedback:true,continuation:true,authority:"COMPONENT_DOM_SUBCHECK_NO_PASS"}));
+  }
+ }
+ expect(hashes.size).toBe(450);expect(routes).toBe(900);
+ console.log("ADM_R201_CELL_H_SUMMARY "+JSON.stringify({ids:450,paths:routes,new_pass:0,limitations:"Candidate DOM; real browser, route, privacy and publication evidence required separately"}));
+},240000);
