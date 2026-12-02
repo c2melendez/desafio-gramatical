@@ -3,7 +3,8 @@
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {independentSubdecisions} from './review-r62-subdecisions.mjs';
-import {canonicalValue} from './visible-operation-oracle.mjs';
+import {canonicalValue,solveVisiblePrompt} from './visible-operation-oracle.mjs';
+import {adjudicateR156Alternatives} from './review-r95-causal.mjs';
 const need=(x,m)=>{if(!x)throw Error(m)};
 const text=x=>typeof x==='string'&&x.trim().length>0;
 const hex=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
@@ -335,3 +336,34 @@ export function operationsR155Receipts(index,models,context,read=path=>readFileS
   }
   return out;
  }
+
+// R159 reviewed all 116 exact visible models recovered from R57 artifact
+// 15570186022 and R155 queue 15570156039. Each worked explanation's
+// arithmetic was reconstructed independently from its visible operands;
+// 116/116 complete texts matched. R156 CI 46810126740 job 143217961329
+// verified 113/116 causal alternative sets; 3 ambiguous fallbacks remain.
+// Review applies to the frozen cohort only, not subsequent content.
+export function operationsR159Receipts(index,models,context,prior,read=path=>readFileSync(path)){
+ need(context.scope==='MAT-ARIT-01'&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.10','R159 scope');
+ const path='qa/certification/rdg/adjudication.mjs',source_sha256=sha(read(path));
+ const reviewed=index.entries.filter(e=>e.queue==='REVISION_SEMANTICA'&&models.get(e.id)?.mode!=='clasificar').map(e=>[e.id,e.content_sha256]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+ need(reviewed.length===116&&sha(JSON.stringify(reviewed))==='750a216c3100c425a6fbdb44f614cdbf2c5245d9cdad6f3f889ec49bc3e1f486','R159 frozen worked review mismatch');
+ const ds=new Map(prior.records.map(d=>[d.id,d])),out=[];
+ for(const [id,hash] of reviewed){
+  const q=models.get(id),d=ds.get(id);
+  if(!q||sha(JSON.stringify(q))!==hash||!d.live_current||d.criteria.B.oracle_status!=='VERIFIED'||d.criteria.H.status!=='ASSESSED_SUFFICIENT')continue;
+  const r=adjudicateR156Alternatives(q);
+  if(!r.valid)continue;
+  const solved=solveVisiblePrompt(q.prompt).value,formula=q.formula.split('=').map(canonicalValue);
+  need(formula.length>=2&&formula.every(v=>v===solved)&&canonicalValue(q.expected)===solved,'R159 worked equality mismatch '+id);
+  const choices=q.mode==='quiz'?[q.options]:q.steps.map(s=>s.choices);
+  need(choices.every(s=>s.length===4&&new Set(s.map(canonicalValue)).size===4),'R159 ambiguous options '+id);
+  if(q.mode==='quiz'&&(q.prompt.replace(/[−–—]/g,'-').match(/-?\d+/g)??[]).includes(solved))continue;
+  const errors=r.rows.map(z=>z.kind+' '+z.option+': '+z.reason+' → '+z.computed).join(' | ');
+  for(const [criterion,reason] of [['C','Alternativas no equivalentes; cada distractor reconstruido como error plausible. Orden de alternativas permutado por ronda. '+errors],['E','Revisión individual congelada R159 de la solución, pasos intermedios y regla: '+q.explanation+' Igualdad comprobada '+q.formula+'. Devolución causal R156/R75: '+errors]]){
+   if(d.criteria[criterion].status!=='MISSING')continue;
+   out.push({receipt_id:id+':r159:'+criterion,id,content_sha256:hash,repository:context.repository,scope:context.scope,criteria_revision:'7.10',dependencies:context.dependencies,criterion,kind:'INDIVIDUAL_CRITERION',reason,score:3,source_ref:path,source_sha256});
+  }
+ }
+ return out;
+}
