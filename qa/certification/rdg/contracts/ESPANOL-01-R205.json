@@ -1,0 +1,62 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-01",
+  "revision": "205",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Idea principal"
+  },
+  "route_path": "src/components/review/ReadingCellCandidateShell.tsx",
+  "route_sha256": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+  "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json",
+  "plan_sha256": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d",
+  "data_path": "src/lib/rdg/reading-cell-candidates.ts",
+  "data_sha256": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+    "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+    "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+    "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+    "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+    "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+    "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+    "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+    "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+    "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+  },
+  "objective_ids": [
+    "IP-01",
+    "IP-02",
+    "IP-03"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/R205-reading-cell-publication.json",
+  "readiness_limit": "Repaso individual; sin lector de pantalla/dispositivo físico, aval docente ni validación empírica. C09 abierto; no PASS.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 46873925406,
+    "ci": "SUCCESS",
+    "tested_sha": "02aec82a70136ccc3db6f4ac1bec380759158ba9",
+    "head_sha": "02aec82a70136ccc3db6f4ac1bec380759158ba9",
+    "event": "push",
+    "jobs": [
+      143435032366,
+      143435032668
+    ],
+    "browser_artifact": 15600985538,
+    "browser_artifact_sha256": "501da68ec6f59ee3a5aa3fda487002f2b3dd1cbe3675a0f8e67c466ea2a76325",
+    "render_deploy": "dep-dc808g67bikc73d9rpv0",
+    "render": "LIVE_WHEN_OBSERVED",
+    "render_sha": "02aec82a70136ccc3db6f4ac1bec380759158ba9",
+    "bilateral_run": 46874155375,
+    "bilateral_job": 143435828586,
+    "bilateral": "SUCCESS",
+    "limits": "Repaso individual; sin lector de pantalla/dispositivo físico, aval docente ni validación empírica. C09 abierto; no PASS."
+  }
+}

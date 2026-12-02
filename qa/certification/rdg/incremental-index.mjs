@@ -66,7 +66,7 @@ export function indexEvidence({scope,manifests,ledgers,dependencies,currentDepen
  const counts={selected:entries.length,registered_pass:pass.size,reusable:entries.filter(x=>x.queue==='EVIDENCIA_VIGENTE').length,revalidation:entries.filter(x=>x.queue==='REVALIDACION').length,review:entries.filter(x=>x.queue==='REVISION_SEMANTICA').length,new_pass:0};
  return {counts,stale_dependencies:staleDeps,entries};
 }
-export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>liveInventory(scope,null,null,!front.r99_selection_path,front.r141_selection_path?'R141':front.r130_selection_path?'current':front.r114_selection_path?'R114':'R103')){
+export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>liveInventory(scope,null,null,!front.r99_selection_path&&!front.r205_selection_path,front.r205_selection_path?'R205':front.r141_selection_path?'R141':front.r130_selection_path?'current':front.r114_selection_path?'R114':'R103')){
  const load=path=>JSON.parse(read(path));
  need(front.rdg_status==='RDG_READY','route is not RDG_READY');
  const contract=load(front.contract_path);
