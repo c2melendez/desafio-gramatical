@@ -1,0 +1,122 @@
+{
+  "authority": "ROUTE_RDG_READY_ONLY_NO_SEMANTIC_PASS",
+  "gate": {
+    "ci_run": 46873925406,
+    "ci": "SUCCESS",
+    "tested_sha": "02aec82a70136ccc3db6f4ac1bec380759158ba9",
+    "head_sha": "02aec82a70136ccc3db6f4ac1bec380759158ba9",
+    "event": "push",
+    "jobs": [
+      143435032366,
+      143435032668
+    ],
+    "browser_artifact": 15600985538,
+    "browser_artifact_sha256": "501da68ec6f59ee3a5aa3fda487002f2b3dd1cbe3675a0f8e67c466ea2a76325",
+    "render_deploy": "dep-dc808g67bikc73d9rpv0",
+    "render": "LIVE_WHEN_OBSERVED",
+    "render_sha": "02aec82a70136ccc3db6f4ac1bec380759158ba9",
+    "bilateral_run": 46874155375,
+    "bilateral_job": 143435828586,
+    "bilateral": "SUCCESS",
+    "limits": "Repaso individual; sin lector de pantalla/dispositivo físico, aval docente ni validación empírica. C09 abierto; no PASS."
+  },
+  "source": "qa/certification/rdg/evidence/R142-reading-cell-publication-candidate.json",
+  "scopes": [
+    {
+      "area": "naturales",
+      "topic": "Biología",
+      "subtopic": "Célula"
+    },
+    {
+      "area": "espanol",
+      "topic": "Comprensión lectora",
+      "subtopic": "Idea principal"
+    }
+  ],
+  "browser_results": [
+    {
+      "route": "reading",
+      "engine": "chromium",
+      "profile": "desktop",
+      "activities": 6,
+      "lab": 4,
+      "transfer": 3,
+      "status": "PASS"
+    },
+    {
+      "route": "reading",
+      "engine": "chromium",
+      "profile": "mobile",
+      "activities": 6,
+      "lab": 4,
+      "transfer": 3,
+      "status": "PASS"
+    },
+    {
+      "route": "reading",
+      "engine": "firefox",
+      "profile": "desktop",
+      "activities": 6,
+      "lab": 4,
+      "transfer": 3,
+      "status": "PASS"
+    },
+    {
+      "route": "reading",
+      "engine": "firefox",
+      "profile": "mobile",
+      "activities": 6,
+      "lab": 4,
+      "transfer": 3,
+      "status": "PASS"
+    },
+    {
+      "route": "cell",
+      "engine": "chromium",
+      "profile": "desktop",
+      "activities": 8,
+      "lab": 8,
+      "transfer": 4,
+      "status": "PASS"
+    },
+    {
+      "route": "cell",
+      "engine": "chromium",
+      "profile": "mobile",
+      "activities": 8,
+      "lab": 8,
+      "transfer": 4,
+      "status": "PASS"
+    },
+    {
+      "route": "cell",
+      "engine": "firefox",
+      "profile": "desktop",
+      "activities": 8,
+      "lab": 8,
+      "transfer": 4,
+      "status": "PASS"
+    },
+    {
+      "route": "cell",
+      "engine": "firefox",
+      "profile": "mobile",
+      "activities": 8,
+      "lab": 8,
+      "transfer": 4,
+      "status": "PASS"
+    }
+  ],
+  "transfer_ids": [
+    "IP-T1",
+    "IP-T2",
+    "IP-T3",
+    "CE-T1",
+    "CE-T2",
+    "CE-T3",
+    "CE-T4"
+  ],
+  "candidate_ids": 375,
+  "c09": "OPEN",
+  "semantic_pass": 0
+}
