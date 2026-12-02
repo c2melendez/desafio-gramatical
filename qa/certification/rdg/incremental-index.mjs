@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
-import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts,operationsR126Receipts,operationsR127Receipts,operationsR130Receipts,operationsR134Receipts,operationsR155Receipts,operationsR157Receipts,operationsR159Receipts,validCriterionRevisions} from './adjudication.mjs';
+import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts,operationsR126Receipts,operationsR127Receipts,operationsR130Receipts,operationsR134Receipts,operationsR155Receipts,operationsR157Receipts,operationsR159Receipts,validCriterionRevisions,admitReviewedRecords} from './adjudication.mjs';
 import {playBatches,runFronts} from './production-batches.mjs';
 import {executeOperationsB} from './operations-b-executor.mjs';
 import {operationsR138Receipts} from './operations-r138-adjudication.mjs';
@@ -89,7 +89,9 @@ export async function readNativeLedger(path,read=path=>readFileSync(path)){
   seen.add(d.id);
   return {...r,semantic_status:d.decision,technical_status:'PASS',activation_status:'PUBLISHED',activation_required:false,reason_codes:[],publication_evidence:proof,evidence_fingerprint:{...r.evidence_fingerprint,production_ci:proof.production_ci,published_sha:proof.published_sha},decision_basis:'Individual A-H dossier recovered exactly; explicit R210 decision after matching production CI and Render.',evidence_level:'E1',reviewed_at:proof.observed_at,teacher_status:'PENDING',empirical_status:'NOT_RUN'};
  });
- return {...data,records};
+ const admission=admitReviewedRecords(prepared.native_index,prepared.native_dossiers,records,proof,prepared.native_context);
+ need(admission.new_pass===data.summary.new_pass&&admission.total_pass===data.summary.registered_pass,'native admission totals disagree');
+ return {...data,records:admission.records};
 }
 export function currentCheckpoint(read=path=>readFileSync(path)){
  const state=JSON.parse(read('qa/certification/batch-state.json'));
