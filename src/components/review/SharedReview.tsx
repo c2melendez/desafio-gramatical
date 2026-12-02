@@ -1,5 +1,5 @@
 // Candidate adapter extracted from OperationsReview. Legacy R4 remains byte-identical until dependency reconciliation.
-import {useEffect,useRef,useState,type ReactNode} from "react";
+import {useEffect,useId,useRef,useState,type ReactNode} from "react";
 import type {ReviewTask} from "@/lib/rdg/operations";
 export type SharedTask=Omit<ReviewTask,"visual">;
 const tile="tile bg-card text-left p-3 min-h-11";
@@ -34,7 +34,7 @@ export function ReviewActivity({task,transfer=false,options=task.options}:{task:
  const effectiveChoice=visibleOptions.includes(choice)?choice:"";
  const correct=effectiveChoice===task.answer;
  const feedbackVisible=checked&&Boolean(effectiveChoice);
- const feedbackId="review-feedback-"+task.id;
+ const feedbackId="review-feedback-"+useId();
  useEffect(()=>{
   if(choice&&!visibleOptions.includes(choice)){
    setChoice("");
