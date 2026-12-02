@@ -14,6 +14,7 @@ export function ScienceExerciseCard({item,onResult,onNext,isLast,areaLabel="Cien
  const given=item.mode==="clasificar"?choices.map(x=>x===0?"Verdadero":"Falso").join(" · "):
   item.mode==="construir"?choices.map((x,i)=>item.steps[i].choices[x]).join(" → "):
   choices.length?item.options[choices[0]]:"";
+ const causal=finished?(item.mode==='quiz'?item.causalFeedback?.optionExplanations?.[choices[0]]:item.mode==='construir'?choices.map((v,i)=>item.causalFeedback?.stepOptionExplanations?.[i]?.[v]).filter(Boolean).join(' '):undefined):undefined;
  const correct=finished&&(item.mode==="clasificar"?choices.every((x,i)=>(x===0)===item.assertions[i].truth):
   item.mode==="construir"?choices.every((x,i)=>x===item.steps[i].answerIndex):choices[0]===item.answerIndex);
  function answer(n:number){
@@ -54,7 +55,7 @@ export function ScienceExerciseCard({item,onResult,onNext,isLast,areaLabel="Cien
   </div>}
   {finished&&<div className="space-y-3">
    <LearningFeedback correct={correct} subtopic={item.subtopic} selected={given} expected={expected}
-    explanation={item.explanation+" Criterio comprobable: "+item.formula+"."}/>
+    explanation={(causal?causal+" ":"")+item.explanation+" Criterio comprobable: "+item.formula+"."}/>
    <button className="tile w-full bg-primary text-primary-foreground" onClick={onNext}>
     {isLast?"Ver resultados":"Continuar"}
    </button>
