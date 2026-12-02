@@ -2,12 +2,12 @@
 // These are candidate receipts, never evidence that the live bank was activated.
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
-import {SCIENCE_LEVELS,SCIENCE_MODES,type ScienceItem} from "@/lib/science-m1";
-import {scienceM3Pool} from "@/lib/science-m3";
-import {cellR147Classification} from "@/lib/science-cell-r147-candidate";
-import {cellR177Quiz,cellR177Construction,addCellCausalFeedback} from "@/lib/science-cell-r177-feedback";
-import {assessCellR147} from "@/lib/science-cell-r147-oracle";
-import {assessCellQuiz,assessCellConstruction} from "@/lib/science-cell-r175-oracles";
+import {SCIENCE_LEVELS,SCIENCE_MODES,type ScienceItem} from "../../../src/lib/science-m1";
+import {scienceM3Pool} from "../../../src/lib/science-m3";
+import {cellR147Classification} from "../../../src/lib/science-cell-r147-candidate";
+import {cellR177Quiz,cellR177Construction,addCellCausalFeedback} from "../../../src/lib/science-cell-r177-feedback";
+import {assessCellR147} from "../../../src/lib/science-cell-r147-oracle";
+import {assessCellQuiz,assessCellConstruction} from "../../../src/lib/science-cell-r175-oracles";
 // @ts-expect-error native JS
 import {assembleDossiers} from "./adjudication.mjs";
 const sha=(b:string|Buffer)=>createHash("sha256").update(b).digest("hex");
