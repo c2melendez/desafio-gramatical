@@ -19,6 +19,11 @@ it("R170 admits only the 20 complete classification dossiers with published exac
  expect(result.summary).toEqual({prior_pass:417,new_pass:20,registered_pass:437,remaining:13});
  expect(admitReviewedRecords(idx,after,result.records,R170_PUBLICATION,ctx).new_pass).toBe(20);
  const mutant=structuredClone(result.records);mutant[0].content_hash="0".repeat(64);expect(()=>admitReviewedRecords(idx,after,mutant,R170_PUBLICATION,ctx)).toThrow();
- for(const row of result.records)console.log("ADM_R170_RECORD "+JSON.stringify(row));
- console.log("ADM_R170_ADMISSION "+JSON.stringify({...result,records:undefined}));
+ const ledger=read("qa/certification/rdg/evidence/MAT-ARIT-01-R171-pass.json");expect(ledger).toEqual(result);
+ const current=await loadFront(read("qa/certification/rdg/continuity-v171.json").fronts[0]);
+ expect(current.counts).toEqual({selected:450,registered_pass:437,reusable:437,revalidation:0,review:13,new_pass:0});
+ expect(current.entries.filter((r:{ledger:string})=>r.ledger==="qa/certification/rdg/evidence/MAT-ARIT-01-R171-pass.json")).toHaveLength(20);
+ const mutation=await loadFront(read("qa/certification/rdg/continuity-v171.json").fronts[0],(p:string)=>{if(p!=="qa/certification/rdg/evidence/MAT-ARIT-01-R171-pass.json")return readFileSync(p);const v=read(p);v.records[0].content_hash="0".repeat(64);return Buffer.from(JSON.stringify(v));});
+ expect(mutation.counts.reusable).toBe(436);expect(mutation.counts.revalidation).toBe(1);
+ console.log("ADM_R171_REGISTERED "+JSON.stringify({prior:417,new_pass:20,registered:437,reusable:437,remaining:13,global_minimum:437/40500}));
 },120000);

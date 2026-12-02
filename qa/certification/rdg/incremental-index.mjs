@@ -277,7 +277,7 @@ export function macroProjection(rows,fronts,indexes,liveCells,globalInventory){
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  try{
-  const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v163.json','utf8'));
+  const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v171.json','utf8'));
   const [{coverageRows},{inventoryItems}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
   const liveCells=new Map();
   const executed=await runFronts(checkpoint.fronts.filter(f=>f.phase==='P2'),async f=>{
@@ -296,7 +296,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    const classificationCE=f.block_id==='MAT-ARIT-01'?operationsR167Receipts(index,models,context,beforeCE):[];
    const adjudication=b_execution?assembleDossiers(index,[...combined,...classificationCE],context):initial;
    // R161 admitted receipts are now persisted; no repeated generation or log flood.
-   if(f.block_id==='MAT-ARIT-01')need(index.counts.registered_pass>=417,'R163 persisted ledger missing');
+   if(f.block_id==='MAT-ARIT-01')need(index.counts.registered_pass>=437,'R171 persisted ledger missing');
    const work_queue=prioritizePending(index,loadRepairGroups(f));
    return {block_id:f.block_id,...index,work_queue,adjudication,b_execution,production_batches:playBatches(index,work_queue,adjudication,models)};
   });
