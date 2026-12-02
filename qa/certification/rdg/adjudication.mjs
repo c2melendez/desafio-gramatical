@@ -16,7 +16,7 @@ const criterionState=()=>({status:'MISSING',score:null,reason:null,evidence:[]})
 // individual, version-bound and from an authorized review input; authenticity
 // and review authority must be established externally before ledger admission.
 export function assembleDossiers(index,receipts,context){
- need(Array.isArray(index.entries)&&Array.isArray(receipts)&&text(context.scope)&&text(context.repository)&&['7.9','7.10'].includes(context.criteria_revision),'invalid adjudication context');
+ need(Array.isArray(index.entries)&&Array.isArray(receipts)&&text(context.scope)&&text(context.repository)&&['7.9','7.10','7.11'].includes(context.criteria_revision),'invalid adjudication context');
  need(context.dependencies&&Object.keys(context.dependencies).length>0&&Object.values(context.dependencies).every(hex),'missing dependencies');
  const rows=new Map();
  for(const e of index.entries){
@@ -29,7 +29,7 @@ export function assembleDossiers(index,receipts,context){
  for(const r of receipts){
   need(text(r.receipt_id)&&!seen.has(r.receipt_id)&&rows.has(r.id)&&hex(r.content_sha256)&&criteria.includes(r.criterion),'invalid or duplicate receipt');
   seen.add(r.receipt_id);
-  need(r.repository===context.repository&&r.scope===context.scope&&(r.criteria_revision===context.criteria_revision||context.criteria_revision==='7.10'&&r.criteria_revision==='7.9'),'cross-product/scope/revision receipt');
+  need(r.repository===context.repository&&r.scope===context.scope&&(['7.9','7.10','7.11'].indexOf(r.criteria_revision)>=0&&['7.9','7.10','7.11'].indexOf(r.criteria_revision)<=['7.9','7.10','7.11'].indexOf(context.criteria_revision)),'cross-product/scope/revision receipt');
   need(['SUBCHECK','INDIVIDUAL_CRITERION'].includes(r.kind)&&text(r.source_ref)&&hex(r.source_sha256)&&text(r.reason),'invalid receipt authority');
   const row=rows.get(r.id),c=row.criteria[r.criterion];
   const validDeps=r.dependencies&&Object.keys(r.dependencies).length===Object.keys(context.dependencies).length&&Object.entries(context.dependencies).every(([k,v])=>r.dependencies[k]===v);
@@ -38,6 +38,19 @@ export function assembleDossiers(index,receipts,context){
   }
   // Under 7.10, F/G require an explicit revised decision; legacy A-E/H remain eligible by exact hash and dependencies.
   if(context.criteria_revision==='7.10'&&r.criteria_revision==='7.9'&&['F','G'].includes(r.criterion)){row.stale_receipts.push({receipt_id:r.receipt_id,criterion:r.criterion,reason:'FG_POLICY_REVIEW_REQUIRED'});continue;}
+  // v1.5: a sufficient historic decision remains reusable at exact identity;
+  // an insufficient adaptive criterion must be explicitly re-adjudicated.
+  if(context.criteria_revision==='7.11'&&r.criteria_revision!=='7.11'&&['G','H','E','F'].includes(r.criterion)&&r.kind==='INDIVIDUAL_CRITERION'&&r.score<3){
+   row.stale_receipts.push({receipt_id:r.receipt_id,criterion:r.criterion,reason:'ADAPTIVE_POLICY_REVIEW_REQUIRED'});continue;
+  }
+  if(context.criteria_revision==='7.11'&&r.criteria_revision==='7.9'&&['F','G'].includes(r.criterion)){
+   row.stale_receipts.push({receipt_id:r.receipt_id,criterion:r.criterion,reason:'FG_POLICY_REVIEW_REQUIRED'});continue;
+  }
+  if(r.criteria_revision==='7.11'&&r.adaptive!==undefined){
+   const a=r.adaptive;
+   need(['G','H','E','F'].includes(r.criterion)&&r.kind==='INDIVIDUAL_CRITERION'&&a&&a.criterion===r.criterion&&['alta','media','limitada'].includes(a.breadth)&&text(a.source)&&text(a.family)&&text(a.exhaustion_reason)&&Array.isArray(a.alternatives)&&a.alternatives.length>=2&&a.alternatives.every(text)&&text(a.application)&&text(a.preserved_controls)&&a.attempt===2,'invalid adaptive adjudication');
+   if(r.criterion==='F')need(text(a.difficulty_research)&&text(a.exam_comparison)&&text(a.relative_ceiling),'F requires researched relative ceiling');
+  }
   c.evidence.push({criteria_revision:r.criteria_revision,receipt_id:r.receipt_id,kind:r.kind,source_ref:r.source_ref,source_sha256:r.source_sha256,reason:r.reason});
   if(r.kind==='SUBCHECK'){
    need(r.score===undefined&&r.oracle_status===undefined,'subcheck cannot carry a complete score/oracle');
