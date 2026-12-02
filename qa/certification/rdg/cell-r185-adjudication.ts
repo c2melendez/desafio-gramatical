@@ -54,7 +54,30 @@ export function buildCellCandidateDossiers(){
     else add("C","Atribuciones reconstruidas; coincidencia literal entre observación y atribución en registros "+cues.join(",")+" requiere revisión de pistas.",source);
    }else{
     add("C","Clave única y alternativas distintas reconstruidas; revisar plausibilidad y pistas literales"+(cues.length?": "+cues.join(","):".") ,source);
-    add("E","Retroalimentación causal por alternativa presente; R179 verifica su presentación, pero queda adjudicar independientemente la suficiencia de cada explicación.", "src/lib/science-cell-r177-feedback.ts");
+    // Reconstruct the feedback decision separately from the generator's answer index.
+    const observed:string[]=[];
+    if(q.mode==="quiz"){
+     for(const [j,option] of q.options.entries()){
+      const pair=/^A: (.+) \| B: (.+)$/.exec(option);
+      const feedback=q.causalFeedback?.optionExplanations?.[j];
+      need(pair&&feedback,"missing quiz feedback "+q.id);
+      const segments=feedback!.split(/ (?=Caso B: (?:Correcto|Elegiste))/);
+      need(segments.length===2,"feedback decision boundaries "+q.id);
+      for(let k=0;k<2;k++){
+       const chosen=pair![k+1],correct=answers[k],segment=segments[k];
+       need(segment.includes("Regla:")&&segment.includes(correct)&&segment.includes(chosen===correct?"Correcto.":"Elegiste «"+chosen+"»"),"feedback contradicts independent decision "+q.id);
+       observed.push(segment);
+      }
+     }
+    }else if(q.mode==="construir"){
+     for(const [k,step] of q.steps.entries())for(const [j,chosen] of step.choices.entries()){
+      const segment=q.causalFeedback?.stepOptionExplanations?.[k]?.[j];
+      need(segment&&segment.includes("Regla:")&&segment.includes(answers[k])&&segment.includes(chosen===answers[k]?"Correcto.":"Elegiste «"+chosen+"»"),"feedback contradicts independent decision "+q.id);
+      observed.push(segment!);
+     }
+    }
+    need(observed.length===8,"incomplete feedback decisions "+q.id);
+    add("E","Ocho decisiones de retroalimentación cotejadas con la clave independiente; queda valorar suficiencia causal disciplinar: "+observed.join(" | "),source);
    }
    add("F","Nivel "+level+"; decisiones "+decisions.length+" sobre "+visible.join(" | ")+". Verificar progresión relativa de estos registros, no inferirla de la etiqueta.",source);
    add("G","Firma de registros completa única en proyección de 450; contrastar con bancos activos, transferencias, familias y similitudes bilaterales antes de puntuar.",source);
