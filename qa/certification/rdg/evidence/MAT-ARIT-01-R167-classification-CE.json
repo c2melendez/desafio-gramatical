@@ -1,0 +1,827 @@
+{
+  "authority": "INDIVIDUAL_CLASSIFICATION_CE_NO_PASS",
+  "scope": "MAT-ARIT-01",
+  "repository": "c2melendez/desafio-gramatical",
+  "criteria_revision": "7.10",
+  "source": {
+    "head": "bfc6a61a1f35a3955c67375d7cf759cda2e0c590",
+    "run": 46818162242,
+    "job": 143244908899,
+    "conclusion": "success"
+  },
+  "records": [
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-6",
+      "hash": "c8250f3e80f4f9a3953bbb6c50afc2daebd405638ff019398a55387b8070a029",
+      "prompt": "Calcula −7 × 3 + 3. ¿Cuál es el resultado?",
+      "assertions": [
+        {
+          "text": "El valor correcto del paso «Calcula el producto con signo» es -21.",
+          "truth": true
+        },
+        {
+          "text": "El resultado solicitado es 24.",
+          "truth": false
+        },
+        {
+          "text": "El producto de los valores absolutos de los factores es 21.",
+          "truth": true
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Calcula el producto con signo» es -21.": "Un factor negativo por uno positivo da un producto negativo: −21. El producto va primero; luego suma 3, resultado -18.",
+        "El resultado solicitado es 24.": "Se perdió el signo negativo del producto. El resultado correcto es -18.",
+        "El producto de los valores absolutos de los factores es 21.": "Los valores absolutos son 7 y 3; su producto es 21, no su suma."
+      },
+      "review": {
+        "C": null,
+        "E": "−7×3=−21; −21+3=−18; 24 reproduce perder el signo; magnitud 21."
+      },
+      "C_review_reason": "Conservar REVIEW: dependencia, coincidencia o implicación entre decisiones requiere separación explícita."
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-7",
+      "hash": "c3312ffef2873f48d4fc3f7108327cbac94ebe21135463add77e3bb1e7c72e74",
+      "prompt": "Calcula −8 × 4 + 3. ¿Cuál es el resultado?",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es -56.",
+          "truth": false
+        },
+        {
+          "text": "El producto de los valores absolutos de los factores es 12.",
+          "truth": false
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el producto con signo» es -32.",
+          "truth": true
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Calcula el producto con signo» es -32.": "Un factor negativo por uno positivo da un producto negativo: −32. El producto va primero; luego suma 3, resultado -29.",
+        "El resultado solicitado es -56.": "Se agrupó una suma sin paréntesis. El resultado correcto es -29.",
+        "El producto de los valores absolutos de los factores es 12.": "Los valores absolutos son 8 y 4; su producto es 32, no su suma."
+      },
+      "review": {
+        "C": null,
+        "E": "−8×4=−32; −32+3=−29; −56 agrupa 4+3; 12 suma magnitudes en vez de multiplicarlas."
+      },
+      "C_review_reason": "Conservar REVIEW: dependencia, coincidencia o implicación entre decisiones requiere separación explícita."
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-8",
+      "hash": "c236127d5c702a0afd13813858ce08295fae4d6d14db1d475cd7393f92aa40c0",
+      "prompt": "Calcula (28 − 28) ÷ 4 + 8. ¿Cuál es el resultado?",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es 15.",
+          "truth": false
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el numerador agrupado» es 28.",
+          "truth": false
+        },
+        {
+          "text": "El cociente antes de sumar el último término vale 0.",
+          "truth": true
+        }
+      ],
+      "feedback": {
+        "El resultado solicitado es 15.": "Se omitió la resta del numerador. El resultado correcto es 8.",
+        "El valor correcto del paso «Calcula el numerador agrupado» es 28.": "Se omitió el segundo término. El paso correcto da 0.",
+        "El cociente antes de sumar el último término vale 0.": "La resta de dos números iguales da cero; 0 ÷ 4=0, porque el divisor no es cero."
+      },
+      "review": {
+        "C": null,
+        "E": "28−28=0, 0÷4=0, +8=8; 15 omite la resta y 28 omite segundo término."
+      },
+      "C_review_reason": "Conservar REVIEW: dependencia, coincidencia o implicación entre decisiones requiere separación explícita."
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-9",
+      "hash": "f9bc7537242ea8a0cb69cca712233c051b7127d12d72c4aeb95aa06d63f7ab34",
+      "prompt": "Calcula (32 − 32) ÷ 4 + 9. ¿Cuál es el resultado?",
+      "assertions": [
+        {
+          "text": "El valor correcto del paso «Calcula el numerador agrupado» es 0.",
+          "truth": true
+        },
+        {
+          "text": "El resultado solicitado es 17.",
+          "truth": false
+        },
+        {
+          "text": "El cociente antes de sumar el último término vale 0.",
+          "truth": true
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Calcula el numerador agrupado» es 0.": "La diferencia de números iguales es cero. Cero dividido por 4, que no es cero, da cero. Después suma 9; resultado 9.",
+        "El resultado solicitado es 17.": "Se omitió la resta del numerador. El resultado correcto es 9.",
+        "El cociente antes de sumar el último término vale 0.": "La resta de dos números iguales da cero; 0 ÷ 4=0, porque el divisor no es cero."
+      },
+      "review": {
+        "C": null,
+        "E": "32−32=0, 0÷4=0, +9=9; 17 omite resta del numerador."
+      },
+      "C_review_reason": "Conservar REVIEW: dependencia, coincidencia o implicación entre decisiones requiere separación explícita."
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-6",
+      "hash": "04bba67ebe7720bf5f1d5ead18fb3c57356434cbdb79a7a58bed7c067c13d5c4",
+      "prompt": "Una expresión vale (19 + 7) × 6. Se aumenta el primer sumando en 3 y se reduce el factor en 2. ¿Cuál es la diferencia (valor nuevo menos valor original)?",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es 40.",
+          "truth": false
+        },
+        {
+          "text": "El factor después del cambio es 4.",
+          "truth": true
+        },
+        {
+          "text": "El valor correcto del paso «Calcula la suma de los operandos originales» es 26.",
+          "truth": true
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Calcula la suma de los operandos originales» es 26.": "El valor original es 156; el nuevo es 29×4=116. La diferencia pedida es nuevo menos original, -40; un valor negativo significa disminución.",
+        "El resultado solicitado es 40.": "Se invirtió el orden de la diferencia. El resultado correcto es -40.",
+        "El factor después del cambio es 4.": "El factor disminuye en 2: 6−2=4."
+      },
+      "review": {
+        "C": "La suma original 26, factor modificado 4 y diferencia orientada −40 son decisiones distintas; 40 invierte la orientación.",
+        "E": "26×6=156; 29×4=116; 116−156=−40; 6−2=4."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-7",
+      "hash": "c19eac08b4c0ba3565ff96c5a24adb5972f15b67ff1ecd0993c689a10feb8ff5",
+      "prompt": "Una expresión vale (20 + 8) × 6. Se aumenta el primer sumando en 4 y se reduce el factor en 2. ¿Cuál es la diferencia (valor nuevo menos valor original)?",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es 40.",
+          "truth": false
+        },
+        {
+          "text": "El valor correcto del paso «Calcula la suma de los operandos originales» es 28.",
+          "truth": true
+        },
+        {
+          "text": "El factor después del cambio es 8.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El resultado solicitado es 40.": "Se invirtió el orden de la diferencia. El resultado correcto es -40.",
+        "El valor correcto del paso «Calcula la suma de los operandos originales» es 28.": "El valor original es 168; el nuevo es 32×4=128. La diferencia pedida es nuevo menos original, -40; un valor negativo significa disminución.",
+        "El factor después del cambio es 8.": "El factor disminuye en 2: 6−2=4."
+      },
+      "review": {
+        "C": "La suma original 28 no determina por sí sola el cambio de factor; 8 aumenta en vez de disminuir; 40 invierte la diferencia.",
+        "E": "28×6=168; 32×4=128; −40; factor 4."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-8",
+      "hash": "990bd687ec4ce41b2dd89a2c5123fde9ab8db3cf6020606a57d2be38ccf81e69",
+      "prompt": "Una expresión vale (21 + 9) × 6. Se aumenta el primer sumando en 5 y se reduce el factor en 2. ¿Cuál es la diferencia (valor nuevo menos valor original)?",
+      "assertions": [
+        {
+          "text": "El valor correcto del paso «Calcula la suma de los operandos originales» es 35.",
+          "truth": false
+        },
+        {
+          "text": "El resultado solicitado es -40.",
+          "truth": true
+        },
+        {
+          "text": "El factor después del cambio es 8.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Calcula la suma de los operandos originales» es 35.": "Se usó el sumando modificado. El paso correcto da 30.",
+        "El resultado solicitado es -40.": "El valor original es 180; el nuevo es 35×4=140. La diferencia pedida es nuevo menos original, -40; un valor negativo significa disminución.",
+        "El factor después del cambio es 8.": "El factor disminuye en 2: 6−2=4."
+      },
+      "review": {
+        "C": "35 confunde suma original con modificada; 8 invierte cambio del factor; −40 requiere comparar los dos estados.",
+        "E": "30×6=180; 35×4=140; −40; factor 4."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-9",
+      "hash": "52f29089acf528359b50dd00b37305b33b1f6ad48c2513dbccb9dca8bf6241dd",
+      "prompt": "Se vaciaron 5 cajas con igual cantidad de piezas. Después de retirar 5 piezas del total, quedan 75. ¿Cuántas piezas tenía cada caja?",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es 11.",
+          "truth": false
+        },
+        {
+          "text": "Para deshacer el retiro se debe agregar al total la cantidad 5.",
+          "truth": true
+        },
+        {
+          "text": "El valor correcto del paso «Reconstruye el total anterior al retiro» es 80.",
+          "truth": true
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Reconstruye el total anterior al retiro» es 80.": "Deshaz el retiro: 75+5=80 piezas en total. Como las 5 cajas tenían la misma cantidad, divide 80÷5=16. Comprueba: 5×16−5=75.",
+        "El resultado solicitado es 11.": "Se restó el retiro a la cantidad por caja. El resultado correcto es 16.",
+        "Para deshacer el retiro se debe agregar al total la cantidad 5.": "Deshacer el retiro significa sumar 5, no volver a restarlo."
+      },
+      "review": {
+        "C": "80 reconstruye total, 5 identifica retiro a invertir, 11 resta indebidamente a cociente; cada decisión corresponde a etapa distinta.",
+        "E": "75+5=80, 80÷5=16; 16−5=11 es error por caja."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-10",
+      "hash": "c1148fd3c54d07f84aaa44e40402bdb9b5543665ba3d5feec0cedb6729addb75",
+      "prompt": "Se vaciaron 6 cajas con igual cantidad de piezas. Después de retirar 6 piezas del total, quedan 96. ¿Cuántas piezas tenía cada caja?",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es 11.",
+          "truth": false
+        },
+        {
+          "text": "El valor correcto del paso «Reconstruye el total anterior al retiro» es 102.",
+          "truth": true
+        },
+        {
+          "text": "Para deshacer el retiro se debe agregar al total la cantidad -6.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El resultado solicitado es 11.": "Se restó el retiro a la cantidad por caja. El resultado correcto es 17.",
+        "El valor correcto del paso «Reconstruye el total anterior al retiro» es 102.": "Deshaz el retiro: 96+6=102 piezas en total. Como las 6 cajas tenían la misma cantidad, divide 102÷6=17. Comprueba: 6×17−6=96.",
+        "Para deshacer el retiro se debe agregar al total la cantidad -6.": "Deshacer el retiro significa sumar 6, no volver a restarlo."
+      },
+      "review": {
+        "C": "102 reconstruye total; −6 invierte signo; 11 aplica retiro a cociente. No son afirmaciones equivalentes.",
+        "E": "96+6=102, 102÷6=17; 17−6=11."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-11",
+      "hash": "fb7405927b6822a97e3d583be066e768f8b402924acb4de54d445f33eb485c27",
+      "prompt": "Se vaciaron 7 cajas con igual cantidad de piezas. Después de retirar 7 piezas del total, quedan 119. ¿Cuántas piezas tenía cada caja?",
+      "assertions": [
+        {
+          "text": "El valor correcto del paso «Reconstruye el total anterior al retiro» es 112.",
+          "truth": false
+        },
+        {
+          "text": "El resultado solicitado es 18.",
+          "truth": true
+        },
+        {
+          "text": "Para deshacer el retiro se debe agregar al total la cantidad -7.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Reconstruye el total anterior al retiro» es 112.": "Se volvió a retirar en lugar de invertir el cambio. El paso correcto da 126.",
+        "El resultado solicitado es 18.": "Deshaz el retiro: 119+7=126 piezas en total. Como las 7 cajas tenían la misma cantidad, divide 126÷7=18. Comprueba: 7×18−7=119.",
+        "Para deshacer el retiro se debe agregar al total la cantidad -7.": "Deshacer el retiro significa sumar 7, no volver a restarlo."
+      },
+      "review": {
+        "C": "112 vuelve a retirar; −7 invierte el retiro; 18 requiere recuperar total y dividir. Las afirmaciones falsas no se implican por forma.",
+        "E": "119+7=126; 126÷7=18; 119−7=112."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-6",
+      "hash": "8aeca044114afad4b1f575bf2574ccc9ca0a2b3372bed46f7f85816ff7e46344",
+      "prompt": "Simplifica 24 × (7 − 3) − 7 × (24 − 4). ¿Cuál es el valor?",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es -44.",
+          "truth": true
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el producto del segundo factor exterior por el último sustraendo» es 28.",
+          "truth": true
+        },
+        {
+          "text": "El producto común que se cancela tiene valor 72.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El resultado solicitado es -44.": "Al distribuir, 24×7−24×3−7×24+7×4. Los productos 24×7 y 7×24 se cancelan por conmutatividad. Queda 28−72=-44.",
+        "El valor correcto del paso «Calcula el producto del segundo factor exterior por el último sustraendo» es 28.": "Al distribuir, 24×7−24×3−7×24+7×4. Los productos 24×7 y 7×24 se cancelan por conmutatividad. Queda 28−72=-44.",
+        "El producto común que se cancela tiene valor 72.": "Por conmutatividad, 24×7 y 7×24 valen 168; son los términos opuestos que se cancelan."
+      },
+      "review": {
+        "C": "−44 combina productos restantes; 28 calcula uno de ellos; 72 confunde el producto cancelado con otro término.",
+        "E": "24×7=168; 24×3=72; 7×4=28; 28−72=−44."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-7",
+      "hash": "88738ead7e06184a36f040b8fefabbe7d77aa8f0750d77c6fca1eccc9540ac64",
+      "prompt": "Simplifica 25 × (8 − 4) − 8 × (25 − 5). ¿Cuál es el valor?",
+      "assertions": [
+        {
+          "text": "El valor correcto del paso «Calcula el producto del segundo factor exterior por el último sustraendo» es 40.",
+          "truth": true
+        },
+        {
+          "text": "El resultado solicitado es -140.",
+          "truth": false
+        },
+        {
+          "text": "El producto común que se cancela tiene valor 100.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Calcula el producto del segundo factor exterior por el último sustraendo» es 40.": "Al distribuir, 25×8−25×4−8×25+8×5. Los productos 25×8 y 8×25 se cancelan por conmutatividad. Queda 40−100=-60.",
+        "El resultado solicitado es -140.": "No se invirtió el signo del último producto. El resultado correcto es -60.",
+        "El producto común que se cancela tiene valor 100.": "Por conmutatividad, 25×8 y 8×25 valen 200; son los términos opuestos que se cancelan."
+      },
+      "review": {
+        "C": "40 es último producto; −140 omite invertir signo exterior; 100 confunde término cancelado con sustraendo.",
+        "E": "25×8=200; 25×4=100; 8×5=40; 40−100=−60; −100−40=−140."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-8",
+      "hash": "1b067bdd11404effb8b7e6beda3db05c8094432291bb4af44499728ce6c633d4",
+      "prompt": "Simplifica 26 × (9 − 5) − 9 × (26 − 6). ¿Cuál es el valor?",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es -76.",
+          "truth": true
+        },
+        {
+          "text": "El producto común que se cancela tiene valor 130.",
+          "truth": false
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el producto del segundo factor exterior por el último sustraendo» es 15.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Calcula el producto del segundo factor exterior por el último sustraendo» es 15.": "Se sumaron los factores. El paso correcto da 54.",
+        "El resultado solicitado es -76.": "Al distribuir, 26×9−26×5−9×26+9×6. Los productos 26×9 y 9×26 se cancelan por conmutatividad. Queda 54−130=-76.",
+        "El producto común que se cancela tiene valor 130.": "Por conmutatividad, 26×9 y 9×26 valen 234; son los términos opuestos que se cancelan."
+      },
+      "review": {
+        "C": "−76 es diferencia completa; 130 confunde producto común; 15 sustituye multiplicación por suma.",
+        "E": "26×9=234; 26×5=130; 9×6=54; 54−130=−76."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-9",
+      "hash": "035d386b35a3f6736b8bcc0c0cd591f4d702aca4cd6b165a6195a3f87db9ab0a",
+      "prompt": "Calcula (√100 − 2) × (6 + √25) − 3. ¿Cuál es el resultado?",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es 85.",
+          "truth": true
+        },
+        {
+          "text": "El valor correcto del paso «Resuelve el primer paréntesis con su raíz principal» es 8.",
+          "truth": true
+        },
+        {
+          "text": "El segundo paréntesis vale 1.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El resultado solicitado es 85.": "Las raíces principales son 10 y 5. Los paréntesis valen 8 y 11; el producto vale 88. Después resta 3: 85.",
+        "El valor correcto del paso «Resuelve el primer paréntesis con su raíz principal» es 8.": "Las raíces principales son 10 y 5. Los paréntesis valen 8 y 11; el producto vale 88. Después resta 3: 85.",
+        "El segundo paréntesis vale 1.": "La segunda raíz principal vale 5; por tanto, el segundo paréntesis es 6+5=11."
+      },
+      "review": {
+        "C": "85 requiere ambos paréntesis y resta; 8 evalúa primero; 1 usa raíz negativa en segundo. Distintas operaciones.",
+        "E": "√100=10; √25=5; 8×11−3=85; 6−5=1."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-10",
+      "hash": "0367c3653870e0e130c27e055e2f2dea76b71734275008e5ecb6045c5d55a83a",
+      "prompt": "Calcula (√121 − 3) × (6 + √36) − 4. ¿Cuál es el resultado?",
+      "assertions": [
+        {
+          "text": "El valor correcto del paso «Resuelve el primer paréntesis con su raíz principal» es 8.",
+          "truth": true
+        },
+        {
+          "text": "El resultado solicitado es -4.",
+          "truth": false
+        },
+        {
+          "text": "El segundo paréntesis vale 0.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Resuelve el primer paréntesis con su raíz principal» es 8.": "Las raíces principales son 11 y 6. Los paréntesis valen 8 y 12; el producto vale 96. Después resta 4: 92.",
+        "El resultado solicitado es -4.": "Se eligió la raíz negativa del segundo radical. El resultado correcto es 92.",
+        "El segundo paréntesis vale 0.": "La segunda raíz principal vale 6; por tanto, el segundo paréntesis es 6+6=12."
+      },
+      "review": {
+        "C": null,
+        "E": "√121=11; √36=6; 8×12−4=92; 6−6=0."
+      },
+      "C_review_reason": "Conservar REVIEW: dependencia, coincidencia o implicación entre decisiones requiere separación explícita."
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-11",
+      "hash": "d6b443f5c558d3075c4fcd1cce9f33fa7e101dfdd9841f5260085e8f2d640395",
+      "prompt": "Calcula (√144 − 4) × (6 + √49) − 5. ¿Cuál es el resultado?",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es 99.",
+          "truth": true
+        },
+        {
+          "text": "El segundo paréntesis vale -1.",
+          "truth": false
+        },
+        {
+          "text": "El valor correcto del paso «Resuelve el primer paréntesis con su raíz principal» es 16.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Resuelve el primer paréntesis con su raíz principal» es 16.": "Se sumó en lugar de restar. El paso correcto da 8.",
+        "El resultado solicitado es 99.": "Las raíces principales son 12 y 7. Los paréntesis valen 8 y 13; el producto vale 104. Después resta 5: 99.",
+        "El segundo paréntesis vale -1.": "La segunda raíz principal vale 7; por tanto, el segundo paréntesis es 6+7=13."
+      },
+      "review": {
+        "C": "99 combina dos raíces y producto; −1 usa raíz negativa; 16 suma en vez de restar primer paréntesis.",
+        "E": "√144=12; √49=7; 8×13−5=99; 6−7=−1; 12+4=16."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-12",
+      "hash": "1d92348dd8008328205a864ff1c53f42bc1775fd3455abefd8b6d989473bd66c",
+      "prompt": "Completa la igualdad 11 × (13 − 4) + □ = 11 × (13 + 3). ¿Qué número sustituye □?",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es 77.",
+          "truth": true
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el producto conocido del lado izquierdo» es 99.",
+          "truth": true
+        },
+        {
+          "text": "El valor completo del lado derecho es 146.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El resultado solicitado es 77.": "El producto izquierdo vale 99 y el derecho 176. Para conservar la igualdad, el número faltante es su diferencia: 11×(13+3)−11×(13−4)=77. Comprueba sumándolo al producto izquierdo.",
+        "El valor correcto del paso «Calcula el producto conocido del lado izquierdo» es 99.": "El producto izquierdo vale 99 y el derecho 176. Para conservar la igualdad, el número faltante es su diferencia: 11×(13+3)−11×(13−4)=77. Comprueba sumándolo al producto izquierdo.",
+        "El valor completo del lado derecho es 146.": "El factor 11 multiplica ambos sumandos del lado derecho: 11×(13+3)=176."
+      },
+      "review": {
+        "C": "77 es diferencia de lados; 99 evalúa producto izquierdo; 146 distribuye incompletamente a la derecha. No equivalentes.",
+        "E": "11×9=99; 11×16=176; 176−99=77; 11×13+3=146."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-13",
+      "hash": "6e1a976486e5c377f58ebaad72e8c7c98a6c477a72a9b514a986e16319e1202c",
+      "prompt": "Completa la igualdad 12 × (14 − 5) + □ = 12 × (14 + 3). ¿Qué número sustituye □?",
+      "assertions": [
+        {
+          "text": "El valor correcto del paso «Calcula el producto conocido del lado izquierdo» es 108.",
+          "truth": true
+        },
+        {
+          "text": "El resultado solicitado es 24.",
+          "truth": false
+        },
+        {
+          "text": "El valor completo del lado derecho es 171.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Calcula el producto conocido del lado izquierdo» es 108.": "El producto izquierdo vale 108 y el derecho 204. Para conservar la igualdad, el número faltante es su diferencia: 12×(14+3)−12×(14−5)=96. Comprueba sumándolo al producto izquierdo.",
+        "El resultado solicitado es 24.": "Se restaron los términos que se deben sumar al deshacer la diferencia. El resultado correcto es 96.",
+        "El valor completo del lado derecho es 171.": "El factor 12 multiplica ambos sumandos del lado derecho: 12×(14+3)=204."
+      },
+      "review": {
+        "C": "108 evalúa lado izquierdo; 24 resta en vez de sumar términos de cambio; 171 aplica factor solo a un sumando.",
+        "E": "12×9=108; 12×17=204; diferencia 96; 12×(5−3)=24; 12×14+3=171."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-14",
+      "hash": "5abaa6bcf28766bfd0ede20eb68f4eee39dedda93a467fbcc290a0af5d51f535",
+      "prompt": "Completa la igualdad 13 × (15 − 6) + □ = 13 × (15 + 3). ¿Qué número sustituye □?",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es 117.",
+          "truth": true
+        },
+        {
+          "text": "El valor completo del lado derecho es 198.",
+          "truth": false
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el producto conocido del lado izquierdo» es 189.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Calcula el producto conocido del lado izquierdo» es 189.": "Se aplicó el factor solo al primer término. El paso correcto da 117.",
+        "El resultado solicitado es 117.": "El producto izquierdo vale 117 y el derecho 234. Para conservar la igualdad, el número faltante es su diferencia: 13×(15+3)−13×(15−6)=117. Comprueba sumándolo al producto izquierdo.",
+        "El valor completo del lado derecho es 198.": "El factor 13 multiplica ambos sumandos del lado derecho: 13×(15+3)=234."
+      },
+      "review": {
+        "C": null,
+        "E": "13×9=117; 13×18=234; diferencia 117; 13×15+3=198; 13×15−6=189."
+      },
+      "C_review_reason": "Conservar REVIEW: dependencia, coincidencia o implicación entre decisiones requiere separación explícita."
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-15",
+      "hash": "f79bef2af9bcd7b25d1170da227b1f41532d4b0f5ac60a5fa3b59d77a5345f22",
+      "prompt": "Completa la igualdad 13 × (16 + 16) − 13 × 16 = 4 × □. ¿Qué número sustituye □?",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es 52.",
+          "truth": true
+        },
+        {
+          "text": "El valor correcto del paso «Simplifica el lado izquierdo» es 208.",
+          "truth": true
+        },
+        {
+          "text": "El producto que aparece con signos opuestos y se cancela vale 416.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El resultado solicitado es 52.": "Al distribuir se cancelan los productos 13×16. Queda 13×16=208. Como 4×□ debe valer 208, divide por 4: 52.",
+        "El valor correcto del paso «Simplifica el lado izquierdo» es 208.": "Al distribuir se cancelan los productos 13×16. Queda 13×16=208. Como 4×□ debe valer 208, divide por 4: 52.",
+        "El producto que aparece con signos opuestos y se cancela vale 416.": "Al distribuir el lado izquierdo aparecen 13×16 y su opuesto; ambos tienen magnitud 208."
+      },
+      "review": {
+        "C": null,
+        "E": "13×16=208; 13×32=416; 416−208=208; 208÷4=52; producto común 208."
+      },
+      "C_review_reason": "Conservar REVIEW: dependencia, coincidencia o implicación entre decisiones requiere separación explícita."
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-16",
+      "hash": "4511556f8b24a1c977edf0d95d9f5bc7469d23fc75d1297ed7cb6e62676db7e4",
+      "prompt": "Completa la igualdad 14 × (17 + 20) − 14 × 17 = 4 × □. ¿Qué número sustituye □?",
+      "assertions": [
+        {
+          "text": "El valor correcto del paso «Simplifica el lado izquierdo» es 280.",
+          "truth": true
+        },
+        {
+          "text": "El resultado solicitado es 5.",
+          "truth": false
+        },
+        {
+          "text": "El producto que aparece con signos opuestos y se cancela vale 518.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Simplifica el lado izquierdo» es 280.": "Al distribuir se cancelan los productos 14×17. Queda 14×20=280. Como 4×□ debe valer 280, divide por 4: 70.",
+        "El resultado solicitado es 5.": "Se dividió el sumando sin conservar el factor común. El resultado correcto es 70.",
+        "El producto que aparece con signos opuestos y se cancela vale 518.": "Al distribuir el lado izquierdo aparecen 14×17 y su opuesto; ambos tienen magnitud 238."
+      },
+      "review": {
+        "C": "280 simplifica izquierda; 5 omite factor antes de dividir; 518 es producto sin cancelar, no producto común.",
+        "E": "14×17=238; 14×37=518; 518−238=280; 280÷4=70; 20÷4=5."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-17",
+      "hash": "66d01b85387c7a2aacbbb4caaffcf2eddb8743a7e9656a73967efb8f685019c6",
+      "prompt": "Completa la igualdad 15 × (18 + 24) − 15 × 18 = 4 × □. ¿Qué número sustituye □?",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es 90.",
+          "truth": true
+        },
+        {
+          "text": "El producto que aparece con signos opuestos y se cancela vale 630.",
+          "truth": false
+        },
+        {
+          "text": "El valor correcto del paso «Simplifica el lado izquierdo» es 630.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Simplifica el lado izquierdo» es 630.": "Se omitió la cancelación. El paso correcto da 360.",
+        "El resultado solicitado es 90.": "Al distribuir se cancelan los productos 15×18. Queda 15×24=360. Como 4×□ debe valer 360, divide por 4: 90.",
+        "El producto que aparece con signos opuestos y se cancela vale 630.": "Al distribuir el lado izquierdo aparecen 15×18 y su opuesto; ambos tienen magnitud 270."
+      },
+      "review": {
+        "C": null,
+        "E": "15×18=270; 15×42=630; 630−270=360; 360÷4=90; 630 omite cancelación."
+      },
+      "C_review_reason": "Conservar REVIEW: dependencia, coincidencia o implicación entre decisiones requiere separación explícita."
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-18",
+      "hash": "bba036b839840704a414162300992323fa318ec47a28353e9943d7fcdd030f11",
+      "prompt": "Calcula √(9/484) − (7/22 − 3/44). Expresa una fracción simplificada.",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es -5/44.",
+          "truth": true
+        },
+        {
+          "text": "El valor correcto del paso «Resuelve la diferencia dentro del paréntesis» es 1/4.",
+          "truth": true
+        },
+        {
+          "text": "La raíz cuadrada principal del radical es -3/22.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El resultado solicitado es -5/44.": "La raíz principal es 3/22. El paréntesis vale 1/4 al convertir a denominador 44. La resta exterior invierte los dos signos internos: (6−14+3)/44=-5/44.",
+        "El valor correcto del paso «Resuelve la diferencia dentro del paréntesis» es 1/4.": "La raíz principal es 3/22. El paréntesis vale 1/4 al convertir a denominador 44. La resta exterior invierte los dos signos internos: (6−14+3)/44=-5/44.",
+        "La raíz cuadrada principal del radical es -3/22.": "La raíz principal es no negativa: 3/22, cuyo cuadrado reproduce el radicando."
+      },
+      "review": {
+        "C": "−5/44 es resultado final; 1/4 diferencia agrupada; −3/22 confunde signo de raíz principal. Decisiones de valor y signo distintas.",
+        "E": "√(9/484)=3/22; 7/22−3/44=11/44; (6−14+3)/44=−5/44."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-19",
+      "hash": "d8833ee5890c24b9cc17f831a2712d6e1995f3683f83da565b0a53bd84c8bab2",
+      "prompt": "Calcula √(16/529) − (8/23 − 4/46). Expresa una fracción simplificada.",
+      "assertions": [
+        {
+          "text": "El valor correcto del paso «Resuelve la diferencia dentro del paréntesis» es 6/23.",
+          "truth": true
+        },
+        {
+          "text": "El resultado solicitado es -6/23.",
+          "truth": false
+        },
+        {
+          "text": "La raíz cuadrada principal del radical es -4/23.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Resuelve la diferencia dentro del paréntesis» es 6/23.": "La raíz principal es 4/23. El paréntesis vale 6/23 al convertir a denominador 46. La resta exterior invierte los dos signos internos: (8−16+4)/46=-2/23.",
+        "El resultado solicitado es -6/23.": "No se invirtió el signo del último término al restar el grupo. El resultado correcto es -2/23.",
+        "La raíz cuadrada principal del radical es -4/23.": "La raíz principal es no negativa: 4/23, cuyo cuadrado reproduce el radicando."
+      },
+      "review": {
+        "C": "6/23 calcula diferencia; −6/23 no invierte signo del último término; −4/23 confunde raíz principal.",
+        "E": "√(16/529)=4/23; (16−4)/46=12/46=6/23; (8−16+4)/46=−2/23; (8−16−4)/46=−6/23."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-20",
+      "hash": "a9e23c89ed2f8a5690a5dd10aaa659c56ac8bc0c8b525e81e3cdc4a655b3511e",
+      "prompt": "Calcula √(25/576) − (9/24 − 5/48). Expresa una fracción simplificada.",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es -1/16.",
+          "truth": true
+        },
+        {
+          "text": "La raíz cuadrada principal del radical es -5/24.",
+          "truth": false
+        },
+        {
+          "text": "El valor correcto del paso «Resuelve la diferencia dentro del paréntesis» es 23/48.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Resuelve la diferencia dentro del paréntesis» es 23/48.": "Se sumaron los términos del paréntesis. El paso correcto da 13/48.",
+        "El resultado solicitado es -1/16.": "La raíz principal es 5/24. El paréntesis vale 13/48 al convertir a denominador 48. La resta exterior invierte los dos signos internos: (10−18+5)/48=-1/16.",
+        "La raíz cuadrada principal del radical es -5/24.": "La raíz principal es no negativa: 5/24, cuyo cuadrado reproduce el radicando."
+      },
+      "review": {
+        "C": "−1/16 resultado completo; −5/24 invierte signo de raíz; 23/48 suma en lugar de restar diferencia.",
+        "E": "√(25/576)=5/24; (18−5)/48=13/48; (10−18+5)/48=−3/48=−1/16."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-21",
+      "hash": "2dd9705c49ae8c85f4aea4e85ba37952304f2c8204d3abf106246927b83d678e",
+      "prompt": "Calcula 2 × (√(16/625) − 11/50) + 5/25. Expresa una fracción simplificada.",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es 2/25.",
+          "truth": true
+        },
+        {
+          "text": "El valor correcto del paso «Resuelve el paréntesis antes de multiplicar» es -3/50.",
+          "truth": true
+        },
+        {
+          "text": "La raíz cuadrada principal del radical es -4/25.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El resultado solicitado es 2/25.": "La raíz principal es 4/25. El paréntesis vale -3/50. Multiplicarlo por 2 da -3/25; al sumar 5/25 se obtiene (8−11+5)/25=2/25.",
+        "El valor correcto del paso «Resuelve el paréntesis antes de multiplicar» es -3/50.": "La raíz principal es 4/25. El paréntesis vale -3/50. Multiplicarlo por 2 da -3/25; al sumar 5/25 se obtiene (8−11+5)/25=2/25.",
+        "La raíz cuadrada principal del radical es -4/25.": "La raíz principal es no negativa: 4/25, cuyo cuadrado reproduce el radicando."
+      },
+      "review": {
+        "C": "2/25 exige distribución y suma; −3/50 diferencia agrupada; −4/25 confunde raíz principal.",
+        "E": "√(16/625)=4/25; (8−11)/50=−3/50; 2×(−3/50)+5/25=2/25."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-22",
+      "hash": "e19fea8918d4b2ac8387ea62febcb3085b79d21f92397fe57a9dc4043bc70067",
+      "prompt": "Calcula 2 × (√(25/676) − 13/52) + 6/26. Expresa una fracción simplificada.",
+      "assertions": [
+        {
+          "text": "El valor correcto del paso «Resuelve el paréntesis antes de multiplicar» es -3/52.",
+          "truth": true
+        },
+        {
+          "text": "El resultado solicitado es 29/26.",
+          "truth": false
+        },
+        {
+          "text": "La raíz cuadrada principal del radical es -5/26.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Resuelve el paréntesis antes de multiplicar» es -3/52.": "La raíz principal es 5/26. El paréntesis vale -3/52. Multiplicarlo por 2 da -3/26; al sumar 6/26 se obtiene (10−13+6)/26=3/26.",
+        "El resultado solicitado es 29/26.": "Se cambió la resta interior por suma. El resultado correcto es 3/26.",
+        "La raíz cuadrada principal del radical es -5/26.": "La raíz principal es no negativa: 5/26, cuyo cuadrado reproduce el radicando."
+      },
+      "review": {
+        "C": "−3/52 calcula grupo; 29/26 sustituye resta por suma; −5/26 confunde signo de raíz principal.",
+        "E": "√(25/676)=5/26; (10−13)/52=−3/52; (10−13+6)/26=3/26; (10+13+6)/26=29/26."
+      },
+      "C_review_reason": null
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-23",
+      "hash": "a6f9945ca6e7c26da6281ca5e2a64d8db32e976af6c199657972ee9df9983459",
+      "prompt": "Calcula 2 × (√(36/729) − 15/54) + 7/27. Expresa una fracción simplificada.",
+      "assertions": [
+        {
+          "text": "El resultado solicitado es 4/27.",
+          "truth": true
+        },
+        {
+          "text": "La raíz cuadrada principal del radical es -2/9.",
+          "truth": false
+        },
+        {
+          "text": "El valor correcto del paso «Resuelve el paréntesis antes de multiplicar» es 1/2.",
+          "truth": false
+        }
+      ],
+      "feedback": {
+        "El valor correcto del paso «Resuelve el paréntesis antes de multiplicar» es 1/2.": "Se sumó dentro del paréntesis. El paso correcto da -1/18.",
+        "El resultado solicitado es 4/27.": "La raíz principal es 2/9. El paréntesis vale -1/18. Multiplicarlo por 2 da -1/9; al sumar 7/27 se obtiene (12−15+7)/27=4/27.",
+        "La raíz cuadrada principal del radical es -2/9.": "La raíz principal es no negativa: 2/9, cuyo cuadrado reproduce el radicando."
+      },
+      "review": {
+        "C": "4/27 exige resultado completo; −2/9 confunde raíz principal; 1/2 suma términos del paréntesis.",
+        "E": "√(36/729)=2/9=6/27; (12−15)/54=−1/18; (12−15+7)/27=4/27; (12+15)/54=1/2."
+      },
+      "C_review_reason": null
+    }
+  ],
+  "new_pass": 0
+}
