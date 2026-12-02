@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
-import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts} from './adjudication.mjs';
+import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts,operationsR126Receipts,operationsR127Receipts,validCriterionRevisions} from './adjudication.mjs';
 import {playBatches,runFronts} from './production-batches.mjs';
 import {executeOperationsB} from './operations-b-executor.mjs';
 const need=(condition,message)=>{if(!condition)throw Error(message)};
@@ -46,7 +46,7 @@ export function indexEvidence({scope,manifests,ledgers,dependencies,currentDepen
   const item=selected.get(f.id),reasons=[];
   if(scopeKey({area:f.area,topic:f.tema,subtopic:f.subtema})!==scopeKey(scope))reasons.push('SCOPE_MISMATCH');
   if(f.content_hash!==item.content_sha256)reasons.push('CONTENT_CHANGED');
-  if(f.criteria_revision!=='7.9')reasons.push('CRITERIA_CHANGED');
+  if(!validCriterionRevisions(f))reasons.push('CRITERIA_CHANGED');
   if(f.oracle_status!=='VERIFIED')reasons.push('ORACLE_NOT_VERIFIED');
   if(!f.rubric||Object.keys(f.rubric).sort().join('')!=='ABCDEFGH'||Object.values(f.rubric).some(v=>!Number.isInteger(v.score)||v.score<3||v.score>4||typeof v.reason!=='string'||!v.reason.trim()))reasons.push('RUBRIC_INCOMPLETE');
   if(!Array.isArray(f.reason_codes)||f.reason_codes.length)reasons.push('BLOCKING_REASON');
@@ -276,8 +276,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const executed=await runFronts(checkpoint.fronts.filter(f=>f.phase==='P2'),async f=>{
    const locations=new Map(),models=new Map();liveCells.set(f.block_id,locations);
    const index=await loadFront(f,undefined,scope=>liveInventory(scope,locations,models));
-   const context={scope:f.block_id,repository:'c2melendez/desafio-gramatical',criteria_revision:checkpoint.criteria_revision,dependencies:JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes};
-   const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(context),...operationsR99Receipts(context),...operationsR113Receipts(context)]:[];
+   const context={scope:f.block_id,repository:'c2melendez/desafio-gramatical',criteria_revision:'7.10',dependencies:JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes};
+   const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(context),...operationsR99Receipts(context),...operationsR113Receipts(context),...operationsR126Receipts(context),...operationsR127Receipts(context)]:[];
    const initial=assembleDossiers(index,prior,context);
    const b_execution=f.block_id==='MAT-ARIT-01'?executeOperationsB(index,models,initial,context):null;
    const adjudication=b_execution?assembleDossiers(index,[...prior,...b_execution.receipts],context):initial;
