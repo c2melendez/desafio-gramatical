@@ -42,6 +42,14 @@ it("keeps the answer selectable when a caller provides an invalid option transfe
  expect(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:task.answer,exact:true})).toBeInTheDocument();
 });
 
+it("clears a stale selection when transfer options change",()=>{
+ const task=IDEA_REVIEW.lessons[0];
+ const {rerender}=render(<ReviewActivity task={task}/>);
+ fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:task.options[0],exact:true}));
+ rerender(<ReviewActivity task={task} options={[task.answer,...task.options.slice(1,3),"Respuesta inválida"]}/>);
+ expect(screen.getByRole("button",{name:"Comprobar"})).toBeDisabled();
+});
+
 it("returns focus to the next actionable control after retry",()=>{
  const task=IDEA_REVIEW.lessons[0];
  render(<ReviewActivity task={task}/>);
