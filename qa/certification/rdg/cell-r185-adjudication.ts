@@ -16,7 +16,8 @@ const norm=(s:string)=>s.normalize("NFKC").toLocaleLowerCase("es").replace(/[.,;
 const need=(v:unknown,m:string)=>{if(!v)throw Error(m)};
 const planPath="qa/certification/rdg/plans/NATURALES-01-Celula.json",oracleClass="src/lib/science-cell-r147-oracle.ts",oracleOther="src/lib/science-cell-r175-oracles.ts";
 const bilateralPath="qa/certification/rdg/evidence/NATURALES-01-R200-bilateral-observed.json";
-const paths=[bilateralPath,planPath,"docs/fuentes_certificacion_paa_phuma_v6.json","src/lib/rdg/reading-cell-candidates.ts","src/lib/science-cell-r147-candidate.ts","src/lib/science-cell-r148-quiz-candidate.ts","src/lib/science-cell-r149-construction-candidate.ts","src/lib/science-cell-r177-feedback.ts",oracleClass,oracleOther,"src/components/games/ScienceExerciseCard.tsx","src/components/games/LearningFeedback.tsx"];
+const hPath="qa/certification/rdg/evidence/NATURALES-01-R203-H-observed.json";
+const paths=[hPath,...["src/components/games/GameSessionHeader.tsx","src/routes/naturales.tsx","src/lib/round-ledger.ts","src/lib/rotation.ts","src/lib/study-context.ts","src/test/rdg-cell-r177-feedback.test.tsx","scripts/audit-m4-browser.mjs","scripts/audit-game-progression.mjs"],bilateralPath,planPath,"docs/fuentes_certificacion_paa_phuma_v6.json","src/lib/rdg/reading-cell-candidates.ts","src/lib/science-cell-r147-candidate.ts","src/lib/science-cell-r148-quiz-candidate.ts","src/lib/science-cell-r149-construction-candidate.ts","src/lib/science-cell-r177-feedback.ts",oracleClass,oracleOther,"src/components/games/ScienceExerciseCard.tsx","src/components/games/LearningFeedback.tsx"];
 type CandidateEntry={id:string;content_sha256:string;live_content_sha256:string;queue:string;reasons:string[]};
 type Receipt={receipt_id:string;id:string;content_sha256:string;repository:string;scope:string;criteria_revision:string;dependencies:Record<string,string>;criterion:string;kind:string;reason:string;source_ref:string;source_sha256:string;score?:number;oracle_status?:string;adaptive?:Record<string,unknown>};
 type CandidateMetadata={id:string;predecessor_sha256:string;candidate_sha256:string;mode:string;level:string;objectives:string[];literal_cues:number[];decision_count:number;activation_status:string};
@@ -53,6 +54,17 @@ export function buildCellCandidateDossiers(){
  type BilateralRow={id:string;hash:string;local_exact_count:number;local_compound_count:number;reserved:Signal;bilateral:Signal};
  const bilateralById=new Map<string,BilateralRow>(bilateral.records.map((v:BilateralRow)=>[v.id,v]));
  need(bilateralById.size===450,"duplicate bilateral evidence");
+ // R203 shared component controls + exact per-ID candidate interaction.
+ const hBytes=readFileSync(hPath);
+ need(createHash("sha1").update("blob "+hBytes.length+"\0").update(hBytes).digest("hex")==="2f3767848d994764d33bc907a4a870b794578f03","changed H observations");
+ const hProof=JSON.parse(hBytes.toString("utf8"));
+ need(hProof.authority==="OBSERVED_CANDIDATE_COMPONENT_H_NO_ACTIVATION"&&hProof.head==="f04b09332cf51022d7bd6db125c197f7801e0e55"&&hProof.run===46870907499&&hProof.dom_job===143424502998&&hProof.browser_job===143424503642&&hProof.conclusion==="success"&&hProof.compatibility.status==="PASS"&&hProof.compatibility.checks===561&&hProof.compatibility.profiles===4&&hProof.gameplay.status==="PASS"&&hProof.gameplay.scenarios===12&&hProof.gameplay.rounds===120,"H shared evidence");
+ for(const [path,pin] of Object.entries(hProof.pins)){
+  const bytes=readFileSync(path);need(createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex")===pin,"H dependency changed "+path);
+ }
+ type HRow={id:string;hash:string;paths:number;focus:boolean;one_score:boolean;no_early_feedback:boolean;continuation:boolean;authority:string};
+ const hById=new Map<string,HRow>(hProof.records.map((v:HRow)=>[v.id,v]));
+ need(hProof.records.length===450&&hById.size===450,"H cohort");
  const entries:CandidateEntry[]=[],receipts:Receipt[]=[],metadata=new Map<string,CandidateMetadata>(),identities=new Set<string>();
  for(const level of SCIENCE_LEVELS)for(const mode of SCIENCE_MODES){
   const old=scienceM3Pool("Biología","Célula",level,mode),rows=mode==="clasificar"?cellR147Classification(level):mode==="quiz"?cellR177Quiz(level):cellR177Construction(level);
@@ -169,6 +181,16 @@ export function buildCellCandidateDossiers(){
       application:visible.join(" | "),preserved_controls:"Identidad completa única, B independiente, ausencia de señales de reserva/bilateral en R187; actualizar bilateral antes del cierre; no transferencia de PASS.",attempt:2
     });
    }else add("G","Evidencia bilateral anterior no reutilizable para este hash o señal pendiente; actualizar solo los registros afectados.",bilateralPath);
+   const hv=hById.get(q.id);
+   if(hv?.hash===h&&hv.paths===2&&hv.focus&&hv.one_score&&hv.no_early_feedback&&hv.continuation&&hv.authority==="COMPONENT_DOM_SUBCHECK_NO_PASS"){
+    add("H","Integración de este candidato en ScienceExerciseCard: dos trayectorias exactas, acierto/error, foco, resultado único, retroalimentación posterior y continuación. Controles compartidos del mismo componente/ruta: 561 comprobaciones de navegador en cuatro perfiles y 120 rondas reales en 12 escenarios. Dependencias fijadas por blob. Suficiencia del candidato, no prueba de selección del nuevo banco ni autorización RDG/producción.",hPath,3,undefined,{
+     criterion:"H",breadth:"limitada",source:"R201 CI 46870907499, jobs 143424502998 y 143424503642, componente compartido y evidencia DOM por ID/hash.",family:q.family,
+     exhaustion_reason:"La modalidad y los componentes se reutilizan; no se exige una interfaz distinta para cada variante.",
+     alternatives:["clasificación con tres decisiones","selección con cuatro alternativas","construcción de dos pasos"],
+     application:"Hash "+h+"; dos trayectorias verificadas con oráculo independiente; foco, envío único y continuación.",
+     preserved_controls:"Accesibilidad funcional y privacidad del componente/ruta comprobadas en CI; comprobar selección real, RDG, C09 y Render al activar.",attempt:2
+    });
+   }else add("H","Evidencia individual no vigente o incompleta",hPath);
    metadata.set(q.id,{id:q.id,predecessor_sha256:hash(old[i]),candidate_sha256:h,mode,level,objectives:[...new Set(mapped)],literal_cues:cues,decision_count:decisions.length,activation_status:"CANDIDATE_ONLY"});
   }
  }
