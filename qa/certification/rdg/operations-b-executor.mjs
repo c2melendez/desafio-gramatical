@@ -98,6 +98,27 @@ function classifyNestedVisible(q){
  return {status:'VERIFIED',method:'exact visible nested subtraction and independent expression',decisions};
 }
 
+// R173: one contextual value plus two distinct arithmetic decisions.
+// Restrict equation prompts to the exact affine forms supported here.
+function classifyIndependentPair(q){
+ const patterns=q.assertions.map(a=>/^En otro cálculo, la expresión (.+) vale ([-−]?\d+(?:\/\d+)?)\.$/.exec(a.text));
+ if(patterns.filter(Boolean).length!==2)return null;
+ const primary=q.assertions.findIndex((a,i)=>!patterns[i]&&/^El resultado solicitado es [-−]?\d+(?:\/\d+)?\.$/.test(a.text));
+ if(primary<0)return null;
+ const norm=x=>x.replace(/[−–—]/g,'-').replace(/\s+/g,'').replace(/\[/g,'(').replace(/\]/g,')');
+ const prompt=norm(q.prompt);
+ if(prompt.includes('□'))need(/^Completalaigualdad\d+×\(\d+-\d+\)\+□=\d+×\(\d+\+\d+\)\.¿Quénúmerosustituye□\?$/.test(prompt)||/^Completalaigualdad\d+×\(\d+\+\d+\)-\d+×\d+=\d+×□\.¿Quénúmerosustituye□\?$/.test(prompt),'unsupported affine primary');
+ const seen=new Set();
+ const decisions=q.assertions.map((a,i)=>{
+  const m=patterns[i];let value,declared,target;
+  if(m){const k=norm(m[1]);need(!seen.has(k)&&!prompt.includes(k),'dependent or repeated visible expression');seen.add(k);value=canonicalValue(m[1]);declared=canonicalValue(m[2]);target='independent-expression';}
+  else{need(i===primary,'unexpected primary');value=solveVisiblePrompt(q.prompt).value;declared=canonicalValue(a.text.slice('El resultado solicitado es '.length,-1));target='value';}
+  const truth=value===declared;need(typeof a.truth==='boolean'&&truth===a.truth,'assertion key differs from independent result');
+  return {stimulus:a.text,target,value,declared,truth};
+ });
+ return {status:'VERIFIED',method:'primary value and two distinct independently solved expressions',decisions};
+}
+
 export function evaluateVisibleB(q){
  try{
   if(q.mode==='quiz'){
@@ -110,6 +131,7 @@ export function evaluateVisibleB(q){
   }
   if(q.mode==='clasificar'){
    need(Array.isArray(q.assertions)&&q.assertions.length===3&&new Set(q.assertions.map(a=>a.text)).size===3,'invalid visible classification');
+   const separate=classifyIndependentPair(q);if(separate)return separate;
    const complete=classifyVisible(q);if(complete)return complete;
    if(q.assertions.some(a=>typeof a.text==='string'&&a.text.startsWith('En otro cálculo, la expresión '))){const mixed=classifyNestedVisible(q);if(mixed)return mixed;}
    const decisions=q.assertions.map(a=>{
