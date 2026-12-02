@@ -170,3 +170,11 @@ export function mathM3RuntimePool(topic:string,subtopic:string,level:Level,mode:
 import {repairOperationR123Candidate} from "./math-operations-r123-candidate";
 /** R141 live projection; R130 runtime pool stays frozen for historical tests. */
 export function mathM3LivePool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{const bank=mathM3RuntimePool(topic,subtopic,level,mode);return topic==="Aritmética"&&subtopic==="Operaciones"?bank.map(repairOperationR123Candidate):bank;}
+
+import {repairOperationR173Candidate} from "./math-operations-r173-candidate";
+/** R197 projection of the eleven remaining successors. Keep R141 frozen.
+ * Not connected to student sessions until manifest reconciliation and admission. */
+export function mathM3R197CandidatePool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{
+ const bank=mathM3LivePool(topic,subtopic,level,mode);
+ return topic==="Aritmética"&&subtopic==="Operaciones"?bank.map(repairOperationR173Candidate):bank;
+}
