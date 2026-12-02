@@ -346,12 +346,13 @@ export function operationsR155Receipts(index,models,context,read=path=>readFileS
 export function operationsR159Receipts(index,models,context,prior,read=path=>readFileSync(path)){
  need(context.scope==='MAT-ARIT-01'&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.10','R159 scope');
  const path='qa/certification/rdg/adjudication.mjs',source_sha256=sha(read(path));
- const reviewed=index.entries.filter(e=>e.queue==='REVISION_SEMANTICA'&&models.get(e.id)?.mode!=='clasificar').map(e=>[e.id,e.content_sha256]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+ const fixed=JSON.parse(read('qa/certification/rdg/continuity-v144.json')).fronts[0],passed=new Set(fixed.ledger_paths.flatMap(p=>JSON.parse(read(p)).records.filter(r=>r.semantic_status==='PASS_SEMANTIC').map(r=>r.id)));
+ const reviewed=fixed.selection_paths.flatMap(p=>JSON.parse(read(p)).items).filter(e=>!passed.has(e.id)&&models.get(e.id)?.mode!=='clasificar').map(e=>[e.id,e.content_sha256]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
  need(reviewed.length===116&&sha(JSON.stringify(reviewed))==='750a216c3100c425a6fbdb44f614cdbf2c5245d9cdad6f3f889ec49bc3e1f486','R159 frozen worked review mismatch');
  const ds=new Map(prior.records.map(d=>[d.id,d])),out=[];
  for(const [id,hash] of reviewed){
   const q=models.get(id),d=ds.get(id);
-  if(!q||sha(JSON.stringify(q))!==hash||!d.live_current||d.criteria.B.oracle_status!=='VERIFIED'||d.criteria.H.status!=='ASSESSED_SUFFICIENT')continue;
+  if(!q||sha(JSON.stringify(q))!==hash||d.native_queue!=='REVISION_SEMANTICA'||!d.live_current||d.criteria.B.oracle_status!=='VERIFIED'||d.criteria.H.status!=='ASSESSED_SUFFICIENT')continue;
   const r=adjudicateR156Alternatives(q);
   if(!r.valid)continue;
   const solved=solveVisiblePrompt(q.prompt).value,formula=q.formula.split('=').map(canonicalValue);
