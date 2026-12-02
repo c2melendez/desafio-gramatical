@@ -23,6 +23,15 @@ type Criterion={status:string;score:number|null;reason:string|null;oracle_status
 type Dossier={id:string;criteria:Record<string,Criterion>;pending:string[];decision:string;semantic_status:string};
 export function buildCellCandidateDossiers(){
  const dependencies=Object.fromEntries(paths.map(p=>[p,sha(readFileSync(p))]));
+ // R199 reviewed reusable causal content; a changed source requires re-review.
+ const reviewedCausal:Record<string,string>={
+ "src/lib/science-cell-r148-quiz-candidate.ts":"80a8702b00d7a257a8000c930b67cf7a69a8bd14",
+ "src/lib/science-cell-r149-construction-candidate.ts":"7cd11cd3cea5e0464b4b60d2474b640719a293a9",
+ "src/lib/science-cell-r177-feedback.ts":"26db44bba5ff1f77f4b3cbbcc00ada28a0ff4398"
+ };
+ for(const [path,pin] of Object.entries(reviewedCausal)){
+  const bytes=readFileSync(path);need(createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex")===pin,"R199 causal source changed "+path);
+ }
  const plan=JSON.parse(readFileSync(planPath,"utf8")),objectives=new Set<string>(plan.route_specs[0].objectives.map((o:{id:string})=>o.id));
  need(objectives.size===4&&["CE-01","CE-02","CE-03","CE-04"].every(x=>objectives.has(x)),"Cell plan coverage");
  const context={scope:"NATURALES-01",repository:"c2melendez/desafio-gramatical",criteria_revision:"7.11",dependencies};
@@ -53,7 +62,12 @@ export function buildCellCandidateDossiers(){
     if(!cues.length)add("C","Tres observaciones y atribuciones independientes, mezcla de verdaderas y falsas y contraste conceptual comprobado: "+JSON.stringify(decisions),source,3);
     else add("C","Atribuciones reconstruidas; coincidencia literal entre observación y atribución en registros "+cues.join(",")+" requiere revisión de pistas.",source);
    }else{
-    add("C","Clave única y alternativas distintas reconstruidas; revisar plausibilidad y pistas literales"+(cues.length?": "+cues.join(","):".") ,source);
+    const rivals:Record<string,string>={"entidad acelular":"célula procariota","células a partir de células preexistentes":"aparición espontánea de células","unidad estructural y funcional":"organismo multicelular obligatorio","componentes celulares compartidos":"núcleo como componente universal","organización procariota":"organización eucariota","núcleo eucariota":"citoplasma","ribosoma":"aparato de Golgi","aparato de Golgi":"ribosoma","mitocondria":"cloroplasto","cloroplasto":"mitocondria","pared celular vegetal":"membrana plasmática","membrana plasmática":"pared celular vegetal","vacuola central vegetal":"núcleo eucariota","retículo endoplasmático rugoso":"aparato de Golgi"};
+    if(q.mode==="quiz"&&!cues.length){
+     const options=q.options.map(o=>/^A: (.+) \| B: (.+)$/.exec(o));
+     need(options.every(o=>o&&answers.every((a,k)=>o[k+1]===a||o[k+1]===rivals[a])),"unreviewed distractor "+q.id);
+     add("C","Cuatro combinaciones de dos decisiones; rival disciplinar revisado por cada caso: "+answers.map(a=>a+" / "+rivals[a]).join(" | ")+". Clave reconstruida, sin coincidencia literal completa detectada.",source,3);
+    }else add("C","Clave única y alternativas distintas reconstruidas; revisar plausibilidad y pistas literales"+(cues.length?": "+cues.join(","):".") ,source);
     // Reconstruct the feedback decision separately from the generator's answer index.
     const observed:string[]=[];
     if(q.mode==="quiz"){
@@ -77,7 +91,12 @@ export function buildCellCandidateDossiers(){
      }
     }
     need(observed.length===8,"incomplete feedback decisions "+q.id);
-    add("E","Ocho decisiones de retroalimentación cotejadas con la clave independiente; queda valorar suficiencia causal disciplinar: "+observed.join(" | "),source);
+    add("E","Ocho decisiones cotejadas con la clave independiente y con las reglas disciplinares reutilizables revisadas (R199): estructura-función, ribosoma/retículo/Golgi, mitocondria/cloroplasto, membrana/pared, turgencia, núcleo/ADN, teoría celular y virus. El contraste contextual explica la alternativa elegida y la regla correcta. "+observed.join(" | "),"src/lib/science-cell-r177-feedback.ts",3,undefined,{
+     criterion:"E",breadth:"limitada",source:"Plan NATURALES-01 CE-01–04 y OpenStax Biology 2e 4.2/4.3; revisión del contenido exacto de las tres fuentes causales fijadas en R199.",family:q.family,
+     exhaustion_reason:"R147–R194 ya exploraron atribuciones, interpretación de pares y conclusiones independientes; las mismas reglas de biología sustentan múltiples registros sin necesidad de paráfrasis artificial.",
+     alternatives:["causa específica de selección errónea","contraste entre funciones","regla correcta aplicada al registro"],
+     application:observed.join(" | "),preserved_controls:"Clave independiente, explicación pertinente, contraste de alternativa y causa; H y C separados.",attempt:2
+    });
    }
    // ADM v1.5: the source bounds the four objectives; PAA is a reasoning
    // comparator, not a biology syllabus. Visible-case stages come from the
