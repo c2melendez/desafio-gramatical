@@ -362,3 +362,24 @@ test('R107 native admission: 54 published exact successors, no automatic family 
  assert.throws(()=>admitReviewedRecords(before,dossiers,[q,q],p,context),/identity/);
  console.log('ADM_R107_NATIVE_ADMISSION '+JSON.stringify({prior:227,admitted:54,registered:281,reusable:281,remaining:169,teacher_approved:0,empirical:0}));
 });
+
+test('ADM 7.11: a UI dependency change preserves exact B evidence, reopens only H',()=>{
+ const input=fixture(),index=indexEvidence(input),context={...adjContext,criteria_revision:'7.11',dependencies:{p:h,ui:other},criterion_dependencies:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,k==='H'?['p','ui']:['p']]))};
+ const receipts=[...'ABCDEFGH'].map(k=>receipt(k,{criteria_revision:'7.11',dependencies:k==='H'?{p:h,ui:h}:{p:h}}));
+ const row=assembleDossiers(index,receipts,context).records.find(r=>r.id==='y');
+ assert.deepEqual(row.pending,['H']);assert.equal(row.criteria.B.oracle_status,'VERIFIED');assert.equal(row.stale_receipts.length,1);assert.equal(row.decision,'COMPLETE_CRITERIA');
+ const repaired=receipts.map(r=>r.criterion==='H'?{...r,dependencies:{p:h,ui:other}}:r);
+ assert.equal(assembleDossiers(index,repaired,context).counts.SUBMIT_NATIVE_ADJUDICATION,1);
+ const missing=repaired.map(r=>r.criterion==='H'?{...r,dependencies:{p:h}}:r);
+ assert.deepEqual(assembleDossiers(index,missing,context).records.find(r=>r.id==='y').pending,['H']);
+ const unknown=repaired.map(r=>r.criterion==='B'?{...r,dependencies:{p:h,unknown:h}}:r);
+ assert.deepEqual(assembleDossiers(index,unknown,context).records.find(r=>r.id==='y').pending,['B']);
+ const drift=fixture();drift.currentItems.set('y',h);
+ assert.equal(assembleDossiers(indexEvidence(drift),repaired,context).records.find(r=>r.id==='y').decision,'REVALIDATE');
+ assert.throws(()=>assembleDossiers(index,repaired,{...context,criterion_dependencies:{...context.criterion_dependencies,H:[]}}),/dependency scope/);
+});
+test('ADM 7.11: historical full-contract receipts cannot silently shed dependencies',()=>{
+ const context={...adjContext,criteria_revision:'7.11',dependencies:{p:h,ui:other},criterion_dependencies:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,['p']]))};
+ const row=assembleDossiers(indexEvidence(fixture()),[receipt('B')],context).records.find(r=>r.id==='y');
+ assert.equal(row.criteria.B.status,'MISSING');
+});
