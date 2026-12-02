@@ -8,7 +8,7 @@ import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113
 import {playBatches,runFronts} from './production-batches.mjs';
 import {executeOperationsB} from './operations-b-executor.mjs';
 import {operationsR138Receipts} from './operations-r138-adjudication.mjs';
-import {operationsR161Receipts,materializeR161Admission} from './operations-r161-admission.mjs';
+import {operationsR161Receipts} from './operations-r161-admission.mjs';
 const need=(condition,message)=>{if(!condition)throw Error(message)};
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
@@ -276,7 +276,7 @@ export function macroProjection(rows,fronts,indexes,liveCells,globalInventory){
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  try{
-  const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v144.json','utf8'));
+  const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v163.json','utf8'));
   const [{coverageRows},{inventoryItems}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
   const liveCells=new Map();
   const executed=await runFronts(checkpoint.fronts.filter(f=>f.phase==='P2'),async f=>{
@@ -291,8 +291,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    const ce=f.block_id==='MAT-ARIT-01'?operationsR159Receipts(index,models,context,verified):[];
    const g=f.block_id==='MAT-ARIT-01'?operationsR161Receipts(index,models,context):[];
    const adjudication=b_execution?assembleDossiers(index,[...prior,...b_execution.receipts,...h,...ce,...g],context):initial;
-   const admission=f.block_id==='MAT-ARIT-01'?materializeR161Admission(index,adjudication,models,context):null;
-   if(admission){for(const r of admission.records)console.error('ADM_R161_LEDGER_ID '+JSON.stringify(r));console.error('ADM_R161_NATIVE '+JSON.stringify(admission.summary));}
+   // R161 admitted receipts are now persisted; no repeated generation or log flood.
+   if(f.block_id==='MAT-ARIT-01')need(index.counts.registered_pass>=417,'R163 persisted ledger missing');
    const work_queue=prioritizePending(index,loadRepairGroups(f));
    return {block_id:f.block_id,...index,work_queue,adjudication,b_execution,production_batches:playBatches(index,work_queue,adjudication,models)};
   });
