@@ -19,6 +19,7 @@ export type ScienceItem={
  reviewStatus:"editorial-draft";cognitiveStage:1|2|3;operation:string;requiredEvidence:string[];
  oracle:{concept:string;property:string;scenario:string};
  options:string[];answerIndex:number;
+ causalFeedback?:{optionExplanations?:string[];stepOptionExplanations?:string[][]};
  assertions:{text:string;truth:boolean}[];
  steps:{label:string;choices:string[];answerIndex:number}[];
 };
