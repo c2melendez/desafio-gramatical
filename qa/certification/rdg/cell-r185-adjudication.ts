@@ -16,12 +16,17 @@ const norm=(s:string)=>s.normalize("NFKC").toLocaleLowerCase("es").replace(/[.,;
 const need=(v:unknown,m:string)=>{if(!v)throw Error(m)};
 const planPath="qa/certification/rdg/plans/NATURALES-01-Celula.json",oracleClass="src/lib/science-cell-r147-oracle.ts",oracleOther="src/lib/science-cell-r175-oracles.ts";
 const paths=[planPath,"docs/fuentes_certificacion_paa_phuma_v6.json","src/lib/rdg/reading-cell-candidates.ts","src/lib/science-cell-r147-candidate.ts","src/lib/science-cell-r148-quiz-candidate.ts","src/lib/science-cell-r149-construction-candidate.ts","src/lib/science-cell-r177-feedback.ts",oracleClass,oracleOther,"src/components/games/ScienceExerciseCard.tsx","src/components/games/LearningFeedback.tsx"];
+type CandidateEntry={id:string;content_sha256:string;live_content_sha256:string;queue:string;reasons:string[]};
+type Receipt={receipt_id:string;id:string;content_sha256:string;repository:string;scope:string;criteria_revision:string;dependencies:Record<string,string>;criterion:string;kind:string;reason:string;source_ref:string;source_sha256:string;score?:number;oracle_status?:string};
+type CandidateMetadata={id:string;predecessor_sha256:string;candidate_sha256:string;mode:string;level:string;objectives:string[];literal_cues:number[];decision_count:number;activation_status:string};
+type Criterion={status:string;score:number|null;reason:string|null;oracle_status?:string};
+type Dossier={id:string;criteria:Record<string,Criterion>;pending:string[];decision:string;semantic_status:string};
 export function buildCellCandidateDossiers(){
  const dependencies=Object.fromEntries(paths.map(p=>[p,sha(readFileSync(p))]));
  const plan=JSON.parse(readFileSync(planPath,"utf8")),objectives=new Set<string>(plan.route_specs[0].objectives.map((o:{id:string})=>o.id));
  need(objectives.size===4&&["CE-01","CE-02","CE-03","CE-04"].every(x=>objectives.has(x)),"Cell plan coverage");
  const context={scope:"NATURALES-01",repository:"c2melendez/desafio-gramatical",criteria_revision:"7.10",dependencies};
- const entries:any[]=[],receipts:any[]=[],metadata=new Map<string,any>(),identities=new Set<string>();
+ const entries:CandidateEntry[]=[],receipts:Receipt[]=[],metadata=new Map<string,CandidateMetadata>(),identities=new Set<string>();
  for(const level of SCIENCE_LEVELS)for(const mode of SCIENCE_MODES){
   const old=scienceM3Pool("Biología","Célula",level,mode),rows=mode==="clasificar"?cellR147Classification(level):mode==="quiz"?cellR177Quiz(level):cellR177Construction(level);
   need(old.length===rows.length&&rows.length===({principiante:30,intermedio:50,avanzado:70})[level],"cell quota");
@@ -59,6 +64,6 @@ export function buildCellCandidateDossiers(){
  need(entries.length===450&&identities.size===450,"incomplete cohort");
  const assembled=assembleDossiers({entries},receipts,context);
  need(assembled.new_pass===0&&assembled.publication_authorized===false,"unexpected promotion");
- const records=assembled.records.map((d:any)=>({...d,...metadata.get(d.id),decision:d.decision,semantic_status:"REVIEW",publication_authorized:false}));
+ const records=assembled.records.map((d:Dossier)=>({...d,...metadata.get(d.id)!,decision:d.decision,semantic_status:"REVIEW",publication_authorized:false}));
  return {...assembled,authority:"PROJECTED_NATIVE_CELL_DOSSIERS_NO_ACTIVATION",records,activation_authorized:false,new_pass:0};
 }
