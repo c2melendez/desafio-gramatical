@@ -41,8 +41,8 @@ try{for(const [engine,browserType] of [['chromium',chromium],['firefox',firefox]
  await page.setViewportSize({width:360,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow');
  await page.screenshot({path:out+'/'+engine+'-'+profile+'-'+spec.key+'.png',fullPage:true});
  const back=page.getByRole('link',{name:'Volver a los juegos'}).first();await back.focus();await page.keyboard.press('Enter');if(production){
-  const sub=page.getByRole('combobox',{name:'Subtema de estudio'});await sub.waitFor();assert.equal(await sub.inputValue(),selection.subtema);
-  assert.equal(await page.getByRole('combobox',{name:'Tema de estudio'}).inputValue(),selection.tema);
+  const sub=page.getByRole('combobox',{name:'Subtema de estudio',exact:true});await sub.waitFor();assert.equal(await sub.inputValue(),selection.subtema);
+  assert.equal(await page.getByRole('combobox',{name:'Tema de estudio',exact:true}).inputValue(),selection.tema);
   const q=new URL(page.url()).searchParams;for(const [k,v] of Object.entries(selection))assert.equal(q.get(k),v,k+' return');assert.equal(q.has('repaso'),false);
   assert.equal(await page.getByRole('link',{name:/Modo Repaso/}).count(),1);
  }else await page.getByRole('heading',{name:spec.name,exact:true}).waitFor();

@@ -64,7 +64,7 @@ export function indexEvidence({scope,manifests,ledgers,dependencies,currentDepen
  const counts={selected:entries.length,registered_pass:pass.size,reusable:entries.filter(x=>x.queue==='EVIDENCIA_VIGENTE').length,revalidation:entries.filter(x=>x.queue==='REVALIDACION').length,review:entries.filter(x=>x.queue==='REVISION_SEMANTICA').length,new_pass:0};
  return {counts,stale_dependencies:staleDeps,entries};
 }
-export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>liveInventory(scope,null,null,!front.r99_selection_path,front.r130_selection_path?'current':front.r114_selection_path?'R114':'R103')){
+export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>liveInventory(scope,null,null,!front.r99_selection_path,front.r141_selection_path?'R141':front.r130_selection_path?'current':front.r114_selection_path?'R114':'R103')){
  const load=path=>JSON.parse(read(path));
  need(front.rdg_status==='RDG_READY','route is not RDG_READY');
  const contract=load(front.contract_path);
@@ -189,10 +189,13 @@ export function loadRepairGroups(front,read=path=>readFileSync(path)){
  if(r99)need(r99.scope===front.block_id&&selectedR99.size===54,'invalid R99 repair authority');
  if(front.r114_selection_path){const r=JSON.parse(read('qa/certification/rdg/evidence/MAT-ARIT-01-R113-R101-individual.json'));for(const x of r.records.filter(x=>x.activation_decision==='ELIGIBLE_PENDING_ACTIVATION'))selectedR99.set(x.id,{candidate_sha256:x.content_sha256});}
  if(front.r130_selection_path){const s=JSON.parse(read(front.r130_selection_path));need(s.authority==='ACTIVATION_PROPOSED_NO_PASS'&&s.scope===front.block_id&&s.records.length===3&&s.new_pass===0,'invalid R130 activation');for(const x of s.records)selectedR99.set(x.id,{candidate_sha256:x.candidate_sha256});}
+ const r141=front.r141_selection_path?JSON.parse(read(front.r141_selection_path)):null;
+ if(r141)need(r141.authority==='ACTIVATION_PROPOSED_NO_PASS'&&r141.scope===front.block_id&&r141.records.length===15&&r141.new_pass===0&&r141.records.every(x=>r64?.records.some(y=>x.id===y.id&&x.previous_sha256===y.candidate_sha256)),'invalid R141 activation');
+ const r141Map=new Map((r141?.records??[]).map(x=>[x.id,x]));
  if(r63)need(r63.scope===front.block_id&&r63.authority==='RECONCILED_CANDIDATE_NO_PASS_NO_ACTIVATION'&&r63.summary.changed===62&&r63.summary.semantic_pass===0&&r63.records.length===62&&r63.records.every(x=>x.semantic_status==='REVIEW'&&Array.isArray(x.reason_codes)&&x.reason_codes.length>0),'invalid R63 reconciled candidates');
  return [
   ...(r63?[{source:front.r63_repair_path,kind:'CANDIDATE_REPAIR',records:r63.records.map(x=>({id:x.id,previous_sha256:x.previous_sha256,candidate_sha256:selectedR99.get(x.id)?.candidate_sha256??x.candidate_sha256,reason_codes:x.reason_codes}))}]:[]),
-  ...(r64?[{source:front.r64_repair_path,kind:'CANDIDATE_REPAIR',records:r64.records.map(x=>({id:x.id,previous_sha256:x.previous_sha256,candidate_sha256:x.candidate_sha256}))}]:[]),
+  ...(r64?[{source:front.r64_repair_path,kind:'CANDIDATE_REPAIR',records:r64.records.map(x=>({id:x.id,previous_sha256:x.previous_sha256,candidate_sha256:r141Map.get(x.id)?.candidate_sha256??x.candidate_sha256}))}]:[]),
   {source:candidatePath,kind:'CANDIDATE_REPAIR',records:candidate.records.filter(r=>!replacements.has(r.id)).map(r=>({id:r.id,previous_sha256:r.previous_sha256,candidate_sha256:r.content_sha256}))},
   ...(replacements.size?[{source:'qa/certification/rdg/evidence/MAT-ARIT-01-R56-individual-review.json',kind:'CANDIDATE_REPAIR',records:[...replacements.values()]}]:[]),
   {source:r28Path,kind:'CANDIDATE_REPAIR',records:r28.records.map(r=>({id:r.id,previous_sha256:r.previous_hash,candidate_sha256:r.hash,reason_codes:blockers.find(b=>b.id===r.id).reason_codes}))}
@@ -272,12 +275,12 @@ export function macroProjection(rows,fronts,indexes,liveCells,globalInventory){
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  try{
-  const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v135.json','utf8'));
+  const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v141.json','utf8'));
   const [{coverageRows},{inventoryItems}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
   const liveCells=new Map();
   const executed=await runFronts(checkpoint.fronts.filter(f=>f.phase==='P2'),async f=>{
    const locations=new Map(),models=new Map();liveCells.set(f.block_id,locations);
-   const index=await loadFront(f,undefined,scope=>liveInventory(scope,locations,models));
+   const index=await loadFront(f,undefined,scope=>liveInventory(scope,locations,models,false,f.r141_selection_path?'R141':'current'));
    const context={scope:f.block_id,repository:'c2melendez/desafio-gramatical',criteria_revision:'7.10',dependencies:JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes};
    const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(context),...operationsR99Receipts(context),...operationsR113Receipts(context),...operationsR126Receipts(context),...operationsR127Receipts(context),...operationsR130Receipts(context),...operationsR134Receipts(context),...operationsR138Receipts(context,models)]:[];
    const initial=assembleDossiers(index,prior,context);

@@ -84,6 +84,10 @@ def main():
         run_stage('seguridad_y_privacidad', ['node','scripts/privacy-m0-static.mjs']),
         run_stage('verificador_independiente_de_estado', ['python3','scripts/verify_state.py','--closure']),
     ]
+    # Print the actual failing stage, not only the aggregate M0 status.
+    for stage in stages:
+        if stage.get("required") and stage.get("status") != "PASS":
+            print("M0_STAGE_FAILURE " + json.dumps({k: stage.get(k) for k in ("name", "status", "exit_code", "error", "stdout", "stderr")}, ensure_ascii=False), flush=True)
     try:
         revision = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
         changed = bool(subprocess.check_output(['git','status','--porcelain','--untracked-files=all'],cwd=ROOT,text=True).strip())
