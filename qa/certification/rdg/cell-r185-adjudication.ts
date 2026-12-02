@@ -5,7 +5,7 @@ import {readFileSync} from "node:fs";
 import {SCIENCE_LEVELS,SCIENCE_MODES,type ScienceItem} from "@/lib/science-m1";
 import {scienceM3Pool} from "@/lib/science-m3";
 import {cellR147Classification} from "@/lib/science-cell-r147-candidate";
-import {cellR177Quiz,cellR177Construction} from "@/lib/science-cell-r177-feedback";
+import {cellR177Quiz,cellR177Construction,addCellCausalFeedback} from "@/lib/science-cell-r177-feedback";
 import {assessCellR147} from "@/lib/science-cell-r147-oracle";
 import {assessCellQuiz,assessCellConstruction} from "@/lib/science-cell-r175-oracles";
 // @ts-expect-error native JS
@@ -33,6 +33,14 @@ export function buildCellCandidateDossiers(){
  for(const [path,pin] of Object.entries(reviewedCausal)){
   const bytes=readFileSync(path);need(createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex")===pin,"R199 causal source changed "+path);
  }
+ // R202: only the R193 explanatory correction differs in this generator.
+ // Reconstruct the exact historical blob, then the historical candidate hash.
+ // The original wording is used solely for evidence identity, never displayed.
+ const corrected="La mitocondria aporta ATP mediante respiración aerobia; el cloroplasto realiza fotosíntesis y la glucólisis puede continuar en el citosol aunque disminuya la producción mitocondrial de ATP.";
+ const historical="La mitocondria aporta ATP por respiración aerobia; la glucólisis no depende directamente del cloroplasto.";
+ const quizSource=readFileSync("src/lib/science-cell-r148-quiz-candidate.ts","utf8");
+ const oldSource=Buffer.from(quizSource.replace(corrected,historical),"utf8");
+ need(quizSource.split(corrected).length===2&&createHash("sha1").update("blob "+oldSource.length+"\0").update(oldSource).digest("hex")==="84cba6596cb361345d5c4fe7e05530a782b2b314","R202 historical generator reconciliation");
  const plan=JSON.parse(readFileSync(planPath,"utf8")),objectives=new Set<string>(plan.route_specs[0].objectives.map((o:{id:string})=>o.id));
  need(objectives.size===4&&["CE-01","CE-02","CE-03","CE-04"].every(x=>objectives.has(x)),"Cell plan coverage");
  const context={scope:"NATURALES-01",repository:"c2melendez/desafio-gramatical",criteria_revision:"7.11",dependencies};
@@ -126,8 +134,18 @@ export function buildCellCandidateDossiers(){
    const prior=bilateralById.get(q.id);
    need(prior,"missing historical screen "+q.id);
    const noConflicts=(v:Signal)=>!v.exact.length&&!v.compound.length&&!v.near.length;
-   if(prior!.hash===h&&prior!.local_compound_count===0&&noConflicts(prior!.reserved)&&noConflicts(prior!.bilateral)){
-    add("G","Consolidación pedagógica controlada de "+visible.join(" | ")+". Firma completa no repetida en el banco proyectado. R187 observó "+prior!.local_exact_count+" coincidencias de registros individuales; repetir un registro dentro de otra combinación de decisiones no equivale a duplicar el ejercicio completo. Sin señales exactas, compuestas ni próximas en reserva/Sim en la ejecución histórica; hash individual idéntico. Comparación bilateral actual al cierre sigue obligatoria.",bilateralPath,3,undefined,{
+   let historicalHash:string|undefined;
+   if(prior!.hash!==h&&q.mode==="quiz"&&q.explanation.includes(corrected)){
+    const old=addCellCausalFeedback({...q,explanation:q.explanation.replaceAll(corrected,historical)});
+    // All fields except the corrected explanation/feedback must be identical.
+    const {explanation:oldExplanation,causalFeedback:oldFeedback,...oldIdentity}=old;
+    const {explanation:newExplanation,causalFeedback:newFeedback,...newIdentity}=q;
+    need(oldExplanation!==newExplanation&&JSON.stringify(oldFeedback)!==JSON.stringify(newFeedback)&&JSON.stringify(oldIdentity)===JSON.stringify(newIdentity),"R202 change affects G identity "+q.id);
+    historicalHash=hash(old);
+   }
+   const feedbackOnly=historicalHash===prior!.hash;
+   if((prior!.hash===h||feedbackOnly)&&prior!.local_compound_count===0&&noConflicts(prior!.reserved)&&noConflicts(prior!.bilateral)){
+    add("G","Consolidación pedagógica controlada de "+visible.join(" | ")+". Firma completa no repetida en el banco proyectado. R187 observó "+prior!.local_exact_count+" coincidencias de registros individuales; repetir un registro dentro de otra combinación de decisiones no equivale a duplicar el ejercicio completo. Sin señales exactas, compuestas ni próximas en reserva/Sim en la ejecución histórica; "+(feedbackOnly?"R193: solo explicación/feedback; hash histórico reconstruido "+historicalHash+" y estímulo, opciones y demás campos idénticos.":"hash individual idéntico.")+" Comparación bilateral actual al cierre sigue obligatoria.",bilateralPath,3,undefined,{
       criterion:"G",breadth:"limitada",source:"NATURALES-01 CE-01–04 y observación bilateral R187, job 143313026128, artefacto 15583333427.",family:q.family,
       exhaustion_reason:"Diseños previos de observación, interpretación y construcción exploran los cuatro objetivos; se permiten combinaciones distintas de decisiones sin exigir conceptos nuevos.",
       alternatives:["clasificar tres atribuciones","interpretar dos casos","construir dos conclusiones"],
