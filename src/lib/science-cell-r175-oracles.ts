@@ -216,7 +216,7 @@ const rules:[string,string,string][]=[
 export function assessCellQuiz(q:ScienceItem){
  const m=/^Caso A: (.+)\. Caso B: (.+)\. ¿Qué interpretación explica cada caso, en ese orden\?$/.exec(q.prompt);
  if(!m||q.mode!=="quiz"||q.subtopic!=="Célula")throw Error("scope/stimulus");
- const decisions=m.slice(1).map(s=>{const matches=rules.filter(([visible])=>visible===s);if(matches.length!==1)throw Error("unsupported observation");return {visible:s,answer:matches[0][1],objective:matches[0][2]};});
+ const decisions=m.slice(1).map(s=>{const matches=rules.filter(([visible])=>visible===s);if(matches.length!==1)throw Error("unsupported observation");return {visible:s,answer:matches[0][1],objective:matches[0][2],stage:rules.indexOf(matches[0])%3};});
  const answer="A: "+decisions[0].answer+" | B: "+decisions[1].answer;
  if(q.options.length!==4||new Set(q.options).size!==4||q.options.filter(o=>o===answer).length!==1||q.options[q.answerIndex]!==answer||q.expected!==answer)throw Error("invalid key");
  const parsed=q.options.map(o=>/^A: (.+) \| B: (.+)$/.exec(o));if(parsed.some(x=>!x))throw Error("option format");
@@ -531,5 +531,5 @@ export function assessCellConstruction(q:ScienceItem){
  const keys=[a[0][1],b[0][2]];
  for(let i=0;i<2;i++){const s=q.steps[i];if(s.choices.length!==4||new Set(s.choices).size!==4||s.choices.filter(c=>c===keys[i]).length!==1||s.choices[s.answerIndex]!==keys[i])throw Error("invalid decision");}
  if(q.expected!==keys.join(" | ")||!q.explanation.includes("A: "+keys[0]+".")||!q.explanation.includes("B: "+keys[1]+"."))throw Error("missing expected/feedback");
- return {keys,objectives:[a[0][3],b[0][3]],stimuli:[p[1],p[2]]};
+ return {keys,objectives:[a[0][3],b[0][3]],stimuli:[p[1],p[2]],stages:[a[0][4],b[0][4]]};
 }
