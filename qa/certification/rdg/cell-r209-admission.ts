@@ -25,7 +25,7 @@ export function assertCellAdmissionIdentity(row:{id:string;candidate_sha256:stri
  const clean=(s:Screen)=>s.exact.length===0&&s.compound.length===0&&s.near.length===0;
  need(screen.local_compound_count===0&&clean(screen.reserved)&&clean(screen.bilateral),"R209 unresolved bilateral identity "+row.id);
 }
-export async function prepareCellAdmission(loader?: (front:any)=>Promise<any>){
+export async function prepareCellAdmission(loader?: typeof import("./incremental-index.mjs").loadFront){
  // Dependency injection keeps the CLI index out of the adapter module graph.
  // Direct callers may recover the same native reader after module evaluation.
  const loadFront=loader??(await import("./incremental-index.mjs")).loadFront;
