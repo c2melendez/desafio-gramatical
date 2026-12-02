@@ -92,6 +92,6 @@ function MathPlay(){
  return <main id="contenido-principal" tabIndex={-1} className="mx-auto max-w-2xl px-4 py-5 space-y-5">
   <GameSessionHeader context={`${subtema} · ${levelName}`} title={title} round={index+1} score={score}
    streak={streak} onRestart={()=>setRun(x=>x+1)} returnTo={returnTo}/>
-  <ScienceExerciseCard key={item.id} item={item} onResult={report} onNext={next} isLast={index===items.length-1}/>
+  <ScienceExerciseCard key={run+":"+item.id} item={item} onResult={report} onNext={next} isLast={index===items.length-1}/>
  </main>;
 }
