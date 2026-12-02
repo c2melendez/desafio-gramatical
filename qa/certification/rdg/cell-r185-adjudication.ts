@@ -2,12 +2,12 @@
 // These are candidate receipts, never evidence that the live bank was activated.
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
-import {SCIENCE_LEVELS,SCIENCE_MODES,type ScienceItem} from "@/lib/science-m1";
-import {scienceM3Pool} from "@/lib/science-m3";
-import {cellR147Classification} from "@/lib/science-cell-r147-candidate";
-import {cellR177Quiz,cellR177Construction,addCellCausalFeedback} from "@/lib/science-cell-r177-feedback";
-import {assessCellR147} from "@/lib/science-cell-r147-oracle";
-import {assessCellQuiz,assessCellConstruction} from "@/lib/science-cell-r175-oracles";
+import {SCIENCE_LEVELS,SCIENCE_MODES,type ScienceItem} from "../../../src/lib/science-m1";
+import {scienceM3Pool} from "../../../src/lib/science-m3";
+import {cellR147Classification} from "../../../src/lib/science-cell-r147-candidate";
+import {cellR177Quiz,cellR177Construction,addCellCausalFeedback} from "../../../src/lib/science-cell-r177-feedback";
+import {assessCellR147} from "../../../src/lib/science-cell-r147-oracle";
+import {assessCellQuiz,assessCellConstruction} from "../../../src/lib/science-cell-r175-oracles";
 // @ts-expect-error native JS
 import {assembleDossiers} from "./adjudication.mjs";
 const sha=(b:string|Buffer)=>createHash("sha256").update(b).digest("hex");
@@ -62,7 +62,7 @@ export function buildCellCandidateDossiers(){
  for(const [path,pin] of Object.entries(hProof.pins)){
   // R205 changes only the provider import/calls; historical H proof binds route mechanics.
   const current=readFileSync(path);
-  const bytes=path==="src/routes/naturales.tsx"?Buffer.from(current.toString("utf8").replace('import {scienceR205LivePool} from "@/lib/science-cell-r205-activation";','import {scienceM3Pool} from "@/lib/science-m3";').replaceAll("scienceR205LivePool(topic,subtema,nivel,modo)","scienceM3Pool(topic,subtema,nivel,modo)")):current;
+  const bytes=path==="src/routes/naturales.tsx"?Buffer.from(current.toString("utf8").replace('import {scienceR205LivePool} from "../../../src/lib/science-cell-r205-activation";','import {scienceM3Pool} from "../../../src/lib/science-m3";').replaceAll("scienceR205LivePool(topic,subtema,nivel,modo)","scienceM3Pool(topic,subtema,nivel,modo)")):current;
   need(createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex")===pin,"H dependency changed "+path);
  }
  type HRow={id:string;hash:string;paths:number;focus:boolean;one_score:boolean;no_early_feedback:boolean;continuation:boolean;authority:string};
