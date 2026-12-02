@@ -14,6 +14,30 @@ const checkedOptions=(choices,key,expected)=>{
  need(values[key]===expected,'key differs from independent result');
  return values;
 };
+// R153: independent exact intermediate reconstruction for the 13 visible
+// construction families previously limited to a final-result subcheck.
+// No generator operation, oracle.inputs, expected, seed, or key enters the solver.
+export function solveConstructionStep(prompt,label){
+ const p=prompt.replace(/[−–—]/g,'-').replace(/\s+/g,' ').trim();
+ const compact=p.replace(/\s+/g,'');
+ let m;
+ const v=(x)=>canonicalValue(x);
+ const pair=(value,required)=>{need(label===required,'unsupported step label');return value};
+ if((m=/^Resuelve\((\d+)\+(\d+)\)×(\d+)\.¿Cuáleselresultado\?$/.exec(compact)))return pair(v(m[1]+'+'+m[2]),'Calcula la suma que queda dentro del paréntesis');
+ if((m=/^La expresión original es \((\d+)\+(\d+)\)×(\d+)\. Si el segundo sumando aumenta 2 y el factor exterior disminuye 1, ¿cuánto vale la expresión modificada\?$/.exec(p)))return pair(v(m[1]+'+'+m[2]+'+2'),'Calcula la suma que queda dentro del paréntesis');
+ if((m=/^Calcula(\d+)÷(\d+)×(\d+)-(\d+)\.¿Cuáleselresultado\?$/.exec(compact)))return pair(v(m[1]+'÷'+m[2]),'Resuelve primero la división');
+ if((m=/^Una bodega tiene (\d+) cajas con (\d+) piezas cada una\. Retira (\d+) cajas completas y agrega (\d+) piezas a cada caja restante\. ¿Cuántas piezas quedan en total\?$/.exec(p)))return pair(v(m[1]+'-'+m[3]),'Calcula cuántas cajas quedan');
+ if((m=/^Simplifica(\d+)×\((\d+)-(\d+)\)-\1×\2\.¿Quévalorseobtiene\?$/.exec(compact)))return pair(v(m[3]),'Identifica el sumando cuyo producto permanece con signo negativo');
+ if((m=/^Un ascensor parte del nivel -(\d+), sube (\d+) niveles y baja (\d+)\. ¿En qué nivel termina\?$/.exec(p)))return pair(v('-'+m[1]+'+'+m[2]),'Determina el nivel después de subir');
+ if((m=/^Calcula(\d+)\+(\d+)×(\d+)\.¿Cuáleselresultado\?$/.exec(compact)))return pair(v(m[2]+'×'+m[3]),'Calcula el producto antes de sumar');
+ if((m=/^Entran (\d+) paquetes de (\d+) unidades y salen (\d+) paquetes de (\d+) unidades\. ¿Cuál es el aumento neto de unidades\?$/.exec(p)))return pair(v(m[1]+'×'+m[2]),'Calcula las unidades que entran');
+ if((m=/^Hay (\d+) cajas con (\d+) piezas cada una\. Se retiran (\d+) grupos de (\d+) piezas y se reparte el resto entre (\d+) personas por igual\. ¿Cuántas piezas recibe cada persona\?$/.exec(p)))return pair(v(m[1]+'×'+m[2]+'-'+m[3]+'×'+m[4]),'Calcula el total de piezas después de retirar los grupos');
+ if((m=/^Simplifica(\d+)×(\d+)-\1×(\d+)\+(\d+)×\2-\4×\3\.¿Cuáleselvalor\?$/.exec(compact)))return pair(v(m[2]+'-'+m[3]),'Identifica la diferencia común de los dos grupos');
+ if((m=/^Calcula(\d+)×\((\d+)-(\d+)\)-(\d+)×\(\2\+\3\)\.¿Cuáleselvalor\?$/.exec(compact)))return pair(v(m[1]+'×('+m[2]+'-'+m[3]+')'),'Calcula el primer producto completo');
+ if((m=/^Calcula√(\d+)\+(\d+)×(\d+)-(\d+)\.¿Cuáleselresultado\?$/.exec(compact)))return pair(v('√'+m[1]),'Determina la raíz cuadrada principal');
+ if((m=/^Calcula(\d+)-√(\d+)×(\d+)\+\((\d+)-(\d+)\)÷(\d+)\.¿Cuáleselresultado\?$/.exec(compact)))return pair(v('√'+m[2]+'×'+m[3]),'Calcula el producto de la raíz principal por el factor');
+ throw Error('unsupported construction stimulus');
+}
 export function evaluateVisibleB(q){
  try{
   if(q.mode==='quiz'){
@@ -43,7 +67,12 @@ export function evaluateVisibleB(q){
   if(q.mode==='construir'){
    need(typeof q.prompt==='string'&&!q.prompt.includes('□'),'equation needs explicit domain proof');
    const o=solveVisiblePrompt(q.prompt);
-   return {status:'PARTIAL',method:o.method,decisions:[{stimulus:q.prompt,value:o.value}],reason:'step-specific oracle required'};
+   const partial={status:'PARTIAL',method:o.method,decisions:[{stimulus:q.prompt,value:o.value}],reason:'step-specific oracle required'};
+   if(!Array.isArray(q.steps)||q.steps.length!==2)return partial;
+   let intermediate;try{intermediate=solveConstructionStep(q.prompt,q.steps[0].label)}catch{return partial;}
+   need(q.steps[1].label==='Resultado final','unsupported final step label');
+   const decisions=[intermediate,o.value].map((value,i)=>({stimulus:q.prompt,label:q.steps[i].label,value,choices:checkedOptions(q.steps[i].choices,q.steps[i].answerIndex,value),selected:q.steps[i].answerIndex}));
+   return {status:'VERIFIED',method:'exact independent intermediate and final construction decisions',decisions};
   }
   return {status:'REVIEW',reason:'unsupported modality'};
  }catch(e){return {status:'REVIEW',reason:e instanceof Error?e.message:'oracle unavailable'};}
