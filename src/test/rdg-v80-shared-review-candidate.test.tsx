@@ -59,6 +59,7 @@ it("keeps feedback identifiers unique when the same task is mounted twice",()=>{
  const feedback=[...container.querySelectorAll<HTMLElement>("[data-testid=review-feedback]")];
  expect(new Set(feedback.map(node=>node.id)).size).toBe(2);
  groups.forEach((group,index)=>expect(within(group).getByRole("button",{name:task.options[0],exact:true})).toHaveAttribute("aria-describedby",feedback[index].id));
+  expect(within(group).getByRole("button",{name:task.options[0],exact:true})).toHaveAttribute("aria-controls",feedback[index].id));
 });
 
 it("returns focus to the next actionable control after retry",()=>{
