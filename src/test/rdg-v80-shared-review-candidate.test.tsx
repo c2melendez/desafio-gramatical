@@ -50,6 +50,17 @@ it("clears a stale selection when transfer options change",()=>{
  expect(screen.getByRole("button",{name:"Comprobar"})).toBeDisabled();
 });
 
+it("keeps feedback identifiers unique when the same task is mounted twice",()=>{
+ const task=IDEA_REVIEW.lessons[0];
+ const {container}=render(<><ReviewActivity task={task}/><ReviewActivity task={task}/></>);
+ const groups=screen.getAllByRole("group",{name:"Respuestas"});
+ groups.forEach(group=>fireEvent.click(within(group).getByRole("button",{name:task.options[0],exact:true})));
+ screen.getAllByRole("button",{name:"Comprobar"}).forEach(button=>fireEvent.click(button));
+ const feedback=[...container.querySelectorAll<HTMLElement>("[data-testid=review-feedback]")];
+ expect(new Set(feedback.map(node=>node.id)).size).toBe(2);
+ groups.forEach((group,index)=>expect(within(group).getByRole("button",{name:task.options[0],exact:true})).toHaveAttribute("aria-describedby",feedback[index].id));
+});
+
 it("returns focus to the next actionable control after retry",()=>{
  const task=IDEA_REVIEW.lessons[0];
  render(<ReviewActivity task={task}/>);
