@@ -16,7 +16,7 @@ const objectiveRules:Record<string,string>={
  "cloroplasto":"CE-04","pared celular vegetal":"CE-04","vacuola central vegetal":"CE-04"
 };
 function examine(q:ScienceItem){
- let objectives:string[],decisions:unknown[],visible:string[],answers:string[],flags:string[]=[];
+ let objectives:string[],decisions:unknown[],visible:string[],answers:string[];const flags:string[]=[];
  if(q.mode==="clasificar"){
   const r=assessCellR147(q);objectives=r.objectives;decisions=r.decisions;visible=r.decisions.map(d=>d.visible);answers=r.decisions.map(d=>d.concept);
  }else if(q.mode==="quiz"){
@@ -40,7 +40,7 @@ function examine(q:ScienceItem){
  return {objectives:[...new Set(objectives)],decisions,visible,answers,flags};
 }
 it("R175 executes all 450 Cell successor dossiers in one exact-hash cohort; no admission without RDG and remaining criteria",()=>{
- const ids=new Set<string>(),stimuli=new Set<string>(),records:any[]=[];
+ const ids=new Set<string>(),stimuli=new Set<string>(),records:{id:string;previous_sha256:string;candidate_sha256:string;mode:ScienceItem["mode"];level:ScienceItem["level"];objectives:string[];A:{proposed_score:number;reason:string};B:{status:string;score:number;reason:string;decisions:unknown[]};C:{status:string;reason:string};D:{proposed_score:number;reason:string};remaining:string[];flags:string[];semantic_status:string}[]=[];
  for(const level of SCIENCE_LEVELS)for(const mode of SCIENCE_MODES){
   const old=scienceM3Pool("Biología","Célula",level,mode);
   const rows=mode==="clasificar"?cellR147Classification(level):mode==="quiz"?cellR148Quiz(level):cellR149Construction(level);
