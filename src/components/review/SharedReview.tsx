@@ -37,6 +37,11 @@ export function ReviewActivity({task,transfer=false,options=task.options}:{task:
   if(choice&&!visibleOptions.includes(choice))setChoice("");
  },[choice,visibleOptions]);
  useEffect(()=>{
+  setChoice("");
+  setChecked(false);
+  setHint(false);
+ },[task.id]);
+ useEffect(()=>{
   if(checked)feedback.current?.focus();
   else if(retried.current){checkButton.current?.focus();retried.current=false;}
  },[checked]);
