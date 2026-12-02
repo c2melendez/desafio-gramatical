@@ -38,3 +38,23 @@ export function materializeR161Admission(index,dossiers,models,context,read=p=>r
  need(a.new_pass===113&&a.total_pass===417,'R161 native admission count');
  return {scope:context.scope,status:'NATIVE_PUBLISHED_SEMANTIC_ADMISSION',criteria_revision:'7.10',policy_version:'8.0',summary:{prior_pass:304,new_pass:113,registered_pass:417,remaining:33},source_paths:[R161_SOURCE,'qa/certification/rdg/adjudication.mjs','qa/certification/rdg/operations-b-executor.mjs'],publication_evidence:R161_PUBLICATION,records:a.records};
 }
+
+ // R166: consume successful R164 bilateral comparison for classification only.
+ // Independent B and content hash are checked locally again; no transferred PASS.
+ export const R166_SOURCE='qa/certification/rdg/evidence/MAT-ARIT-01-R166-classification-G.json';
+ export function operationsR166Receipts(index,models,context,read=p=>readFileSync(p)){
+  const bytes=read(R166_SOURCE),e=JSON.parse(bytes);
+  need(context.scope==='MAT-ARIT-01'&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.10','R166 native context');
+  need(e.authority==='INDIVIDUAL_G_ASSESSMENT_NO_PASS'&&e.scope===context.scope&&e.repository===context.repository&&e.criteria_revision==='7.10'&&e.source.repository==='c2melendez/academia-paa-phuma'&&e.source.head==='47eb66bc2f6c02a5873920f3118d09c5febe44c2'&&e.source.run===46817704126&&e.source.job===143243375805&&e.source.conclusion==='success'&&e.source.play_checkout==='5b2c194de19528a0ec11686a9a2fcd09fa86405b'&&e.source.live===1139&&e.source.rotation_sessions===864&&e.records.length===30&&new Set(e.records.map(r=>r.id)).size===30&&e.records.filter(r=>r.G.score===3).length===28&&e.new_pass===0,'R166 source mismatch');
+  const map=new Map(e.records.map(r=>[r.id,r])),out=[];
+  const clean=x=>Array.isArray(x?.exact)&&x.exact.length===0&&Array.isArray(x.compound)&&x.compound.length===0;
+  for(const x of index.entries){
+   if(x.queue!=='REVISION_SEMANTICA'||x.live_content_sha256!==x.content_sha256)continue;
+   const r=map.get(x.id),q=models.get(x.id);
+   if(!r||r.G.score!==3||!q||r.hash!==x.content_sha256||sha(JSON.stringify(q))!==r.hash)continue;
+   const d=r.decisionEvidence,b=evaluateVisibleB(q);
+   need(r.G.status==='ASSESSED_SUFFICIENT'&&r.mode==='clasificar'&&q.mode===r.mode&&q.level===r.level&&q.operation===r.family&&d?.adequate===true&&d.oracle_checked===true&&d.count===3&&/^[a-f0-9]{64}$/.test(d.signature)&&Array.isArray(d.duplicate)&&!d.duplicate.length&&[r.local,r.bilateral,d.local,d.bilateral].every(clean)&&b.status==='VERIFIED'&&b.decisions.length===3&&Number.isSafeInteger(r.appearances)&&r.appearances>0&&r.max_family>=1&&r.max_family<=3&&r.cell_family>=1&&r.cell_designs>=3,'R166 evidence mismatch '+x.id);
+   out.push({receipt_id:x.id+':r166:G',id:x.id,content_sha256:x.content_sha256,repository:context.repository,scope:context.scope,criteria_revision:'7.10',dependencies:context.dependencies,criterion:'G',kind:'INDIVIDUAL_CRITERION',score:3,reason:r.G.reason,source_ref:R166_SOURCE,source_sha256:sha(bytes)});
+  }
+  return out;
+ }
