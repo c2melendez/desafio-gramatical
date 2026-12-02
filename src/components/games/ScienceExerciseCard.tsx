@@ -7,6 +7,7 @@ export function ScienceExerciseCard({item,onResult,onNext,isLast,areaLabel="Cien
  item:ScienceItem;areaLabel?:string;onResult:(ok:boolean,given:string)=>void;onNext:()=>void;isLast:boolean;
 }){
  const [choices,setChoices]=useState<number[]>([]);
+ const promptFocus=useRef<HTMLHeadingElement>(null);
  const decisionFocus=useRef<HTMLDivElement>(null),feedbackFocus=useRef<HTMLDivElement>(null);
  const submitted=useRef(false);
  const expected=item.mode==="clasificar"?item.assertions.map(x=>x.truth?"Verdadero":"Falso").join(" · "):
@@ -20,7 +21,7 @@ export function ScienceExerciseCard({item,onResult,onNext,isLast,areaLabel="Cien
  const correct=finished&&(item.mode==="clasificar"?choices.every((x,i)=>(x===0)===item.assertions[i].truth):
   item.mode==="construir"?choices.every((x,i)=>x===item.steps[i].answerIndex):choices[0]===item.answerIndex);
  useEffect(()=>{
-  if(!choices.length)return;
+  if(!choices.length){promptFocus.current?.focus();return;}
   (finished?feedbackFocus:decisionFocus).current?.focus();
  },[choices.length,finished]);
  function answer(n:number){
@@ -37,7 +38,7 @@ export function ScienceExerciseCard({item,onResult,onNext,isLast,areaLabel="Cien
  }
  return <section className="card-ink bg-card p-5 space-y-4" aria-label={`Ejercicio de ${areaLabel}`}>
   <p className="text-xs font-bold uppercase tracking-wide text-primary">{item.subtopic} · {item.mode==="quiz"?"Selección":item.mode==="clasificar"?"Clasificación":"Construcción"}</p>
-  <h2 className="text-xl font-black leading-relaxed">{item.prompt}</h2>
+  <h2 ref={promptFocus} tabIndex={-1} className="text-xl font-black leading-relaxed">{item.prompt}</h2>
   {item.mode==="clasificar"&&!finished&&<div className="space-y-3">
    <p className="text-sm text-muted-foreground">Evalúa las tres afirmaciones. Forman una sola ronda.</p>
    <div ref={decisionFocus} tabIndex={-1} role="group" aria-label={`Afirmación ${choices.length+1} de 3`} className="card-ink bg-background p-4">
