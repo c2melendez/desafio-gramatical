@@ -1,0 +1,373 @@
+{
+  "scope": "MAT-ARIT-01",
+  "status": "NATIVE_PUBLISHED_SEMANTIC_ADMISSION",
+  "criteria_revision": "7.10",
+  "policy_version": "8.0",
+  "summary": {
+    "prior_pass": 437,
+    "new_pass": 2,
+    "registered_pass": 439,
+    "remaining": 11
+  },
+  "source_paths": [
+    "qa/certification/rdg/evidence/MAT-ARIT-01-R190-nested-observed.json"
+  ],
+  "publication_evidence": {
+    "published_sha": "9730515e434d8a53b9ec384d9ebf0837e1877bbc",
+    "production_ci": 46811117408,
+    "production_ci_status": "SUCCESS",
+    "production_ci_job": 143221277796,
+    "browser_job": 143221278096,
+    "render_deploy": "dep-dc7q0njclfvs73e63emg",
+    "render_status": "LIVE_WHEN_OBSERVED",
+    "review_head": "3b65c63e00d3fd33ae2d8180e5ea0153d4a69d29",
+    "pr_ci": 46838919850,
+    "pr_ci_status": "SUCCESS",
+    "observed_at": "2026-12-02",
+    "review_job": 143314199526,
+    "review_browser_job": 143314199749,
+    "review_merge": "25d5ebf982d57b2af81c2a82a9d16d23b540c714"
+  },
+  "records": [
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-4",
+      "content_hash": "8c72ac2049cb85b4c209764196c06d1903e5ec0a9769b8c2dc5162055e207316",
+      "content_identity_sha256": "8c72ac2049cb85b4c209764196c06d1903e5ec0a9769b8c2dc5162055e207316",
+      "live_content_sha256": "8c72ac2049cb85b4c209764196c06d1903e5ec0a9769b8c2dc5162055e207316",
+      "activation_required": false,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "OP-01: jerarquía y signos en agrupaciones anidadas; Guía UNAH 2026 p. impresa 6, Repaso R4. Calcula 62 − [18 − 4 × (14 − 4)]. ¿Cuál es el resultado? Se corrige OP-03: no exige demostrar la propiedad distributiva.",
+      "operation": "resta-anidada-distributiva",
+      "family_id": "resta-anidada-distributiva",
+      "stimulus": "Calcula 62 − [18 − 4 × (14 − 4)]. ¿Cuál es el resultado?\nEl valor correcto del paso «Resuelve el paréntesis interior» es 10.\nEl resultado solicitado es 4.\nEn otro cálculo, la expresión 80−[4−6×(6−8)] vale 64.",
+      "respuesta_esperada": "Verdadero | Falso | Verdadero",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R168 exact visible nested arithmetic",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "stimulus": "El valor correcto del paso «Resuelve el paréntesis interior» es 10.",
+            "target": "step",
+            "value": "10",
+            "declared": "10",
+            "truth": true
+          },
+          {
+            "stimulus": "El resultado solicitado es 4.",
+            "target": "value",
+            "value": "84",
+            "declared": "4",
+            "truth": false
+          },
+          {
+            "stimulus": "En otro cálculo, la expresión 80−[4−6×(6−8)] vale 64.",
+            "target": "independent-expression",
+            "value": "64",
+            "declared": "64",
+            "truth": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-b-executor.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "El valor correcto del paso «Resuelve el paréntesis interior» es 10. → El paso correcto da 10. El paréntesis vale 10 y el producto 40. El corchete vale -22. Restar el corchete equivale a restar 18 y sumar 40: 62−18+4×10=84. | El resultado solicitado es 4. → No se invirtió el signo del producto al quitar el corchete. El resultado correcto es 84. | En otro cálculo, la expresión 80−[4−6×(6−8)] vale 64. → El grupo interior vale −2; se resta el corchete completo. 80−[4−6×(6−8)] = 64. La afirmación coincide.",
+      "distractors": {
+        "assertions": {
+          "El valor correcto del paso «Resuelve el paréntesis interior» es 10.": "El paso correcto da 10. El paréntesis vale 10 y el producto 40. El corchete vale -22. Restar el corchete equivale a restar 18 y sumar 40: 62−18+4×10=84.",
+          "El resultado solicitado es 4.": "No se invirtió el signo del producto al quitar el corchete. El resultado correcto es 84.",
+          "En otro cálculo, la expresión 80−[4−6×(6−8)] vale 64.": "El grupo interior vale −2; se resta el corchete completo. 80−[4−6×(6−8)] = 64. La afirmación coincide."
+        }
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: jerarquía y signos en agrupaciones anidadas; Guía UNAH 2026 p. impresa 6, Repaso R4. Calcula 62 − [18 − 4 × (14 − 4)]. ¿Cuál es el resultado? Se corrige OP-03: no exige demostrar la propiedad distributiva."
+        },
+        "B": {
+          "score": 3,
+          "reason": "Tres decisiones exactas reconstruidas por oráculo visible independiente R168: [{\"stimulus\":\"El valor correcto del paso «Resuelve el paréntesis interior» es 10.\",\"target\":\"step\",\"value\":\"10\",\"declared\":\"10\",\"truth\":true},{\"stimulus\":\"El resultado solicitado es 4.\",\"target\":\"value\",\"value\":\"84\",\"declared\":\"4\",\"truth\":false},{\"stimulus\":\"En otro cálculo, la expresión 80−[4−6×(6−8)] vale 64.\",\"target\":\"independent-expression\",\"value\":\"64\",\"declared\":\"64\",\"truth\":true}]"
+        },
+        "C": {
+          "score": 3,
+          "reason": "El 10 corresponde a 14−4; el 4 resulta de no invertir el producto al eliminar el corchete; 64 comprueba una expresión independiente con diferencia interna negativa. Cada afirmación tiene valor de verdad determinado."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Enunciado textual autosuficiente, paréntesis y corchete explícitos; se distingue el resultado, el paso interior y el otro cálculo. Calcula 62 − [18 − 4 × (14 − 4)]. ¿Cuál es el resultado?"
+        },
+        "E": {
+          "score": 3,
+          "reason": "El valor correcto del paso «Resuelve el paréntesis interior» es 10. → El paso correcto da 10. El paréntesis vale 10 y el producto 40. El corchete vale -22. Restar el corchete equivale a restar 18 y sumar 40: 62−18+4×10=84. | El resultado solicitado es 4. → No se invirtió el signo del producto al quitar el corchete. El resultado correcto es 84. | En otro cálculo, la expresión 80−[4−6×(6−8)] vale 64. → El grupo interior vale −2; se resta el corchete completo. 80−[4−6×(6−8)] = 64. La afirmación coincide."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Agrupaciones anidadas, resta exterior y cambio de signo del producto; transferencia con diferencia interna negativa. No acredita por sí sola justificación distributiva OP-03. En el estímulo Calcula 62 − [18 − 4 × (14 − 4)]. ¿Cuál es el resultado? se contrasta el paso interior, el efecto de la resta exterior y una transferencia con diferencia negativa."
+        },
+        "G": {
+          "score": 3,
+          "reason": "7.10: 3 variantes del diseño resta-anidada-distributiva, 19 diseños en la celda; 14 apariciones y máximo 2 por partida en 864 rotaciones. R187 no detecta coincidencia exacta contextual ni expresión compuesta local/bilateral; 0 señales de resultado contextual conservadas, sin coincidencia material de tarea detectada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Ocho trayectorias exactas R68/R157 por hash; tres decisiones textuales, devolución causal y navegación con botones nativos. UI original R157 preservada; sin lector de pantalla ni dispositivo físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "Calcula # − [# − # × (# − #)]. ¿Cuál es el resultado?",
+      "variation_justification": "7.10: 3 variantes del diseño resta-anidada-distributiva, 19 diseños en la celda; 14 apariciones y máximo 2 por partida en 864 rotaciones. R187 no detecta coincidencia exacta contextual ni expresión compuesta local/bilateral; 0 señales de resultado contextual conservadas, sin coincidencia material de tarea detectada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46838569698/job/143313026128",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R190-nested-observed.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R190-nested-observed.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R157-ui-receipts.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R161-G-individual.json",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46811117408",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46833650109",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46838569698"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-4",
+        "hash": "8c72ac2049cb85b4c209764196c06d1903e5ec0a9769b8c2dc5162055e207316",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R168/R68/R187",
+        "production_ci": 46811117408,
+        "published_sha": "9730515e434d8a53b9ec384d9ebf0837e1877bbc"
+      },
+      "reviewed_at": "2026-12-02",
+      "modelo_revisor": "R68/R78/R157/R168/R187/R190; revisión individual sin firma docente",
+      "decision_basis": "Mismo hash publicado y UI intacta; OP-01 reconciliado y señales contextuales verificadas.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "9730515e434d8a53b9ec384d9ebf0837e1877bbc",
+        "production_ci": 46811117408,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143221277796,
+        "browser_job": 143221278096,
+        "render_deploy": "dep-dc7q0njclfvs73e63emg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "3b65c63e00d3fd33ae2d8180e5ea0153d4a69d29",
+        "pr_ci": 46838919850,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-02",
+        "review_job": 143314199526,
+        "review_browser_job": 143314199749,
+        "review_merge": "25d5ebf982d57b2af81c2a82a9d16d23b540c714"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-5",
+      "content_hash": "c50f92a289f2fc73b38e83ae93e68dee6dbc09d994d7da73e28bcb815dd2a3e1",
+      "content_identity_sha256": "c50f92a289f2fc73b38e83ae93e68dee6dbc09d994d7da73e28bcb815dd2a3e1",
+      "live_content_sha256": "c50f92a289f2fc73b38e83ae93e68dee6dbc09d994d7da73e28bcb815dd2a3e1",
+      "activation_required": false,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "OP-01: jerarquía y signos en agrupaciones anidadas; Guía UNAH 2026 p. impresa 6, Repaso R4. Calcula 67 − [19 − 4 × (15 − 5)]. ¿Cuál es el resultado? Se corrige OP-03: no exige demostrar la propiedad distributiva.",
+      "operation": "resta-anidada-distributiva",
+      "family_id": "resta-anidada-distributiva",
+      "stimulus": "Calcula 67 − [19 − 4 × (15 − 5)]. ¿Cuál es el resultado?\nEl resultado solicitado es 8.\nEn otro cálculo, la expresión 85−[4−7×(6−8)] vale 67.\nEl valor correcto del paso «Resuelve el paréntesis interior» es 20.",
+      "respuesta_esperada": "Falso | Verdadero | Falso",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R168 exact visible nested arithmetic",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "stimulus": "El resultado solicitado es 8.",
+            "target": "value",
+            "value": "88",
+            "declared": "8",
+            "truth": false
+          },
+          {
+            "stimulus": "En otro cálculo, la expresión 85−[4−7×(6−8)] vale 67.",
+            "target": "independent-expression",
+            "value": "67",
+            "declared": "67",
+            "truth": true
+          },
+          {
+            "stimulus": "El valor correcto del paso «Resuelve el paréntesis interior» es 20.",
+            "target": "step",
+            "value": "10",
+            "declared": "20",
+            "truth": false
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-b-executor.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "El resultado solicitado es 8. → No se invirtió el signo del producto al quitar el corchete. El resultado correcto es 88. | En otro cálculo, la expresión 85−[4−7×(6−8)] vale 67. → El grupo interior vale −2; se resta el corchete completo. 85−[4−7×(6−8)] = 67. La afirmación coincide. | El valor correcto del paso «Resuelve el paréntesis interior» es 20. → Se sumó en vez de restar. El paso correcto da 10.",
+      "distractors": {
+        "assertions": {
+          "El resultado solicitado es 8.": "No se invirtió el signo del producto al quitar el corchete. El resultado correcto es 88.",
+          "En otro cálculo, la expresión 85−[4−7×(6−8)] vale 67.": "El grupo interior vale −2; se resta el corchete completo. 85−[4−7×(6−8)] = 67. La afirmación coincide.",
+          "El valor correcto del paso «Resuelve el paréntesis interior» es 20.": "Se sumó en vez de restar. El paso correcto da 10."
+        }
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01: jerarquía y signos en agrupaciones anidadas; Guía UNAH 2026 p. impresa 6, Repaso R4. Calcula 67 − [19 − 4 × (15 − 5)]. ¿Cuál es el resultado? Se corrige OP-03: no exige demostrar la propiedad distributiva."
+        },
+        "B": {
+          "score": 3,
+          "reason": "Tres decisiones exactas reconstruidas por oráculo visible independiente R168: [{\"stimulus\":\"El resultado solicitado es 8.\",\"target\":\"value\",\"value\":\"88\",\"declared\":\"8\",\"truth\":false},{\"stimulus\":\"En otro cálculo, la expresión 85−[4−7×(6−8)] vale 67.\",\"target\":\"independent-expression\",\"value\":\"67\",\"declared\":\"67\",\"truth\":true},{\"stimulus\":\"El valor correcto del paso «Resuelve el paréntesis interior» es 20.\",\"target\":\"step\",\"value\":\"10\",\"declared\":\"20\",\"truth\":false}]"
+        },
+        "C": {
+          "score": 3,
+          "reason": "El 8 resulta de no invertir el producto al eliminar el corchete; 67 comprueba una expresión independiente; 20 suma 15+5 en lugar de restar. Cada afirmación tiene valor de verdad determinado."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Enunciado textual autosuficiente, paréntesis y corchete explícitos; se distingue el resultado, el paso interior y el otro cálculo. Calcula 67 − [19 − 4 × (15 − 5)]. ¿Cuál es el resultado?"
+        },
+        "E": {
+          "score": 3,
+          "reason": "El resultado solicitado es 8. → No se invirtió el signo del producto al quitar el corchete. El resultado correcto es 88. | En otro cálculo, la expresión 85−[4−7×(6−8)] vale 67. → El grupo interior vale −2; se resta el corchete completo. 85−[4−7×(6−8)] = 67. La afirmación coincide. | El valor correcto del paso «Resuelve el paréntesis interior» es 20. → Se sumó en vez de restar. El paso correcto da 10."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Agrupaciones anidadas, resta exterior y cambio de signo del producto; transferencia con diferencia interna negativa. No acredita por sí sola justificación distributiva OP-03. En el estímulo Calcula 67 − [19 − 4 × (15 − 5)]. ¿Cuál es el resultado? se contrasta el paso interior, el efecto de la resta exterior y una transferencia con diferencia negativa."
+        },
+        "G": {
+          "score": 3,
+          "reason": "7.10: 3 variantes del diseño resta-anidada-distributiva, 19 diseños en la celda; 14 apariciones y máximo 2 por partida en 864 rotaciones. R187 no detecta coincidencia exacta contextual ni expresión compuesta local/bilateral; 4 señales de resultado contextual conservadas, sin coincidencia material de tarea detectada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Ocho trayectorias exactas R68/R157 por hash; tres decisiones textuales, devolución causal y navegación con botones nativos. UI original R157 preservada; sin lector de pantalla ni dispositivo físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "Calcula # − [# − # × (# − #)]. ¿Cuál es el resultado?",
+      "variation_justification": "7.10: 3 variantes del diseño resta-anidada-distributiva, 19 diseños en la celda; 14 apariciones y máximo 2 por partida en 864 rotaciones. R187 no detecta coincidencia exacta contextual ni expresión compuesta local/bilateral; 4 señales de resultado contextual conservadas, sin coincidencia material de tarea detectada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46838569698/job/143313026128",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R190-nested-observed.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R190-nested-observed.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R157-ui-receipts.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R161-G-individual.json",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46811117408",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46833650109",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46838569698"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-5",
+        "hash": "c50f92a289f2fc73b38e83ae93e68dee6dbc09d994d7da73e28bcb815dd2a3e1",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R168/R68/R187",
+        "production_ci": 46811117408,
+        "published_sha": "9730515e434d8a53b9ec384d9ebf0837e1877bbc"
+      },
+      "reviewed_at": "2026-12-02",
+      "modelo_revisor": "R68/R78/R157/R168/R187/R190; revisión individual sin firma docente",
+      "decision_basis": "Mismo hash publicado y UI intacta; OP-01 reconciliado y señales contextuales verificadas.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "9730515e434d8a53b9ec384d9ebf0837e1877bbc",
+        "production_ci": 46811117408,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143221277796,
+        "browser_job": 143221278096,
+        "render_deploy": "dep-dc7q0njclfvs73e63emg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "3b65c63e00d3fd33ae2d8180e5ea0153d4a69d29",
+        "pr_ci": 46838919850,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-02",
+        "review_job": 143314199526,
+        "review_browser_job": 143314199749,
+        "review_merge": "25d5ebf982d57b2af81c2a82a9d16d23b540c714"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ]
+    }
+  ]
+}
