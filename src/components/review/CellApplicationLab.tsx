@@ -1,20 +1,20 @@
 import {useState} from "react";
 export const CELL_APPLICATIONS=[
   [
-    "Teoría celular: origen",
-    "Se observa que una población de células aumenta después de sucesivas divisiones. ¿Qué relación explica el aumento?",
+    "Teoría celular: unidad de crecimiento",
+    "Dos dibujos de un tejido muestran el mismo número de células, pero en el segundo cada célula ocupa más espacio. ¿Qué conclusión distingue crecimiento y aumento del número de células?",
     [
-      "Las células nuevas proceden de células preexistentes.",
-      "Toda célula contiene cloroplastos.",
-      "Una célula surge cuando se mezclan sustancias sin organización celular."
+      "Las células existentes aumentaron de tamaño; no se demuestra aumento de su número.",
+      "Toda célula nueva surge por agregación de organelos.",
+      "El número de células se duplicó porque el tejido ocupa más espacio."
     ],
     0,
     [
-      "La división de células existentes explica directamente el aumento.",
-      "La presencia de cloroplastos no es universal ni explica la división.",
-      "El caso muestra divisiones, no aparición espontánea."
+      "Comparar número y tamaño permite distinguir crecimiento celular de proliferación.",
+      "Los organelos son componentes celulares y no acreditan la aparición de células nuevas.",
+      "Un mayor tamaño del tejido no demuestra un aumento del número de células."
     ],
-    "Célula preexistente → división → células hijas."
+    "Tamaño de la célula y número de células: dos variables diferentes."
   ],
   [
     "Teoría celular: unidad funcional",
@@ -82,19 +82,19 @@ export const CELL_APPLICATIONS=[
   ],
   [
     "Energía celular",
-    "Una célula animal recibe glucosa y oxígeno; disminuye la respiración mitocondrial. ¿Qué afirmación evita una inferencia excesiva?",
+    "En una preparación de células musculares se detecta producción de ATP en una fracción citosólica y también en una fracción con mitocondrias intactas. ¿Qué relación permite explicar ambos hallazgos?",
     [
-      "Toda producción de ATP termina necesariamente.",
-      "La célula comienza a realizar fotosíntesis.",
-      "Disminuye la contribución mitocondrial al ATP, pero pueden persistir otras vías."
+      "El ATP solo puede formarse en el núcleo.",
+      "El citosol utiliza la luz para formar cloroplastos.",
+      "Procesos de distintos compartimentos pueden contribuir al ATP celular."
     ],
     2,
     [
-      "La glucólisis puede producir ATP fuera de la mitocondria.",
-      "No se deduce la presencia de maquinaria fotosintética.",
-      "Distingue contribución mitocondrial y producción total."
+      "La producción de ATP no es una función exclusiva del núcleo.",
+      "Las células musculares no tienen maquinaria fotosintética; la glucólisis ocurre en el citosol.",
+      "La glucólisis y la respiración mitocondrial son contribuciones diferenciables."
     ],
-    "Respiración mitocondrial → ATP; otras vías pueden contribuir."
+    "Citosol: glucólisis; mitocondria: respiración aerobia."
   ],
   [
     "Soporte vegetal",
@@ -114,19 +114,19 @@ export const CELL_APPLICATIONS=[
   ],
   [
     "Comparación de modelos",
-    "Una célula no presenta cloroplastos, pero posee pared de celulosa y núcleo. ¿Qué conclusión es compatible?",
+    "Una célula de hoja y una célula de músculo poseen núcleo y mitocondrias. ¿Qué uso de estos datos evita una clasificación equivocada?",
     [
-      "Solo puede ser animal.",
-      "Puede corresponder a un tejido vegetal no fotosintético.",
-      "Debe ser procariota por no tener cloroplastos."
+      "Clasificar ambas como animales porque tienen mitocondrias.",
+      "Reconocer que núcleo y mitocondrias son rasgos compartidos y buscar características distintivas adicionales.",
+      "Clasificar ambas como procariotas porque utilizan ATP."
     ],
     1,
     [
-      "La pared de celulosa apoya la posibilidad de organización vegetal.",
-      "Las células vegetales no fotosintéticas no requieren cloroplastos funcionales.",
-      "La envoltura nuclear indica organización eucariota."
+      "Las mitocondrias también están presentes en células vegetales típicas.",
+      "Los rasgos compartidos permiten reconocer organización eucariota, pero no distinguen por sí solos los dos modelos.",
+      "El uso de ATP no indica ausencia de núcleo; ambos modelos presentan núcleo."
     ],
-    "Vegetal no implica fotosíntesis en cada célula."
+    "Rasgos compartidos → organización común; rasgos distintivos → comparación."
   ]
 ] as const;
 // Guided, unscored applications. No transfer prompt is exposed.
