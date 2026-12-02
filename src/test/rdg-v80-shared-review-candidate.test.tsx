@@ -36,6 +36,12 @@ for(const route of [IDEA_REVIEW,CELL_REVIEW]){
  });
 }
 
+it("keeps the answer selectable when a caller provides an invalid option transfer",()=>{
+ const task=IDEA_REVIEW.lessons[0];
+ render(<ReviewActivity task={task} options={[...task.options.slice(1),"Respuesta inválida"]}/>);
+ expect(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:task.answer,exact:true})).toBeInTheDocument();
+});
+
 it("returns focus to the next actionable control after retry",()=>{
  const task=IDEA_REVIEW.lessons[0];
  render(<ReviewActivity task={task}/>);
