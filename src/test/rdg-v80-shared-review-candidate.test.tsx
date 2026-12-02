@@ -36,6 +36,15 @@ for(const route of [IDEA_REVIEW,CELL_REVIEW]){
  });
 }
 
+it("returns focus to the next actionable control after retry",()=>{
+ const task=IDEA_REVIEW.lessons[0];
+ render(<ReviewActivity task={task}/>);
+ const group=screen.getByRole("group",{name:"Respuestas"});
+ fireEvent.click(within(group).getByRole("button",{name:task.options[0],exact:true}));
+ fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));
+ fireEvent.click(screen.getByRole("button",{name:"Intentar de nuevo"}));
+ expect(screen.getByRole("button",{name:"Comprobar"})).toHaveFocus();
+});
 
 it("R42: transfer keys require a new inference rather than repeating the guided examples",()=>{
  const checks=[
