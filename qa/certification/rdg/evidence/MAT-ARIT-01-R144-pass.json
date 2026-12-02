@@ -1,0 +1,2530 @@
+{
+  "scope": "MAT-ARIT-01",
+  "status": "PASS_SEMANTIC",
+  "criteria_revision": "7.10",
+  "policy_version": "8.0",
+  "summary": {
+    "prior_pass": 289,
+    "new_pass": 15,
+    "total_pass": 304,
+    "remaining": 146,
+    "teacher_approved": 0,
+    "empirical_evaluated": 0
+  },
+  "source_paths": [
+    "qa/certification/rdg/continuity-v141.json",
+    "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+    "qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json",
+    "qa/certification/rdg/evidence/MAT-ARIT-01-R81-B-observed.json"
+  ],
+  "publication_evidence": {
+    "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341",
+    "production_ci": 46793930361,
+    "production_ci_status": "SUCCESS",
+    "production_ci_job": 143163146183,
+    "browser_job": 143163145789,
+    "render_deploy": "dep-dc7nvh3rjlhs73bmqirg",
+    "render_status": "LIVE_WHEN_OBSERVED",
+    "review_head": "a19e7a31389838b4cddd116059728c800f5bef38",
+    "pr_ci": 46793156272,
+    "pr_ci_status": "SUCCESS",
+    "observed_at": "2026-12-01"
+  },
+  "records": [
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-2",
+      "content_hash": "9482bb23cc915695d8527ce05d9ab7cb43a300531347669304298457a6a0f63f",
+      "content_identity_sha256": "9482bb23cc915695d8527ce05d9ab7cb43a300531347669304298457a6a0f63f",
+      "live_content_sha256": "9482bb23cc915695d8527ce05d9ab7cb43a300531347669304298457a6a0f63f",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "intermedio",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026, operaciones con números reales; OP-02. Cantidad de cajas y contenido por caja cambian de modo independiente, luego se multiplica; transferencia con dos agrupaciones. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+      "operation": "cambio-contextual-inventario",
+      "family_id": "cambio-contextual-inventario",
+      "stimulus": "Una bodega tiene 24 cajas con 11 piezas cada una. Retira 5 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?\nEl valor correcto del paso «Calcula cuántas cajas quedan» es 19.\nEl resultado correcto es 312.\nEn otro cálculo, la expresión (42−4)×(6+2) vale 304.",
+      "respuesta_esperada": "Verdadero · Falso · Verdadero",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R138 coeficientes afines exactos y subdecisiones verificadas R81",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "claim": "El valor correcto del paso «Calcula cuántas cajas quedan» es 19.",
+            "value": "19",
+            "truth": true,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "El resultado correcto es 312.",
+            "value": "247",
+            "truth": false,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "En otro cálculo, la expresión (42−4)×(6+2) vale 304.",
+            "value": "304",
+            "truth": true,
+            "prior_verified_subdecision": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-r138-adjudication.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "El paso correcto da 19. Primero cambia la cantidad de cajas: 24−5=19. Cada caja restante contiene 11+2=13 piezas. Multiplica las cantidades nuevas: 247.\n312=24×13: se mantuvieron las 24 cajas iniciales y se omitió retirar cinco. Quedan 24−5=19 cajas de 11+2=13 piezas; 19×13=247.\nPrimero se calculan los grupos de cantidad y contenido. (42−4)×(6+2) = 304. La afirmación coincide.",
+      "distractors": {
+        "El resultado correcto es 312.": "312=24×13: se mantuvieron las 24 cajas iniciales y se omitió retirar cinco. Quedan 24−5=19 cajas de 11+2=13 piezas; 19×13=247."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026, operaciones con números reales; OP-02. Cantidad de cajas y contenido por caja cambian de modo independiente, luego se multiplica; transferencia con dos agrupaciones. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Tres decisiones independientes: [{\"claim\":\"El valor correcto del paso «Calcula cuántas cajas quedan» es 19.\",\"value\":\"19\",\"truth\":true,\"prior_verified_subdecision\":true},{\"claim\":\"El resultado correcto es 312.\",\"value\":\"247\",\"truth\":false,\"prior_verified_subdecision\":true},{\"claim\":\"En otro cálculo, la expresión (42−4)×(6+2) vale 304.\",\"value\":\"304\",\"truth\":true,\"prior_verified_subdecision\":true}]; verificación algebraica exacta y subdecisiones R81 sin cambio."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres blancos independientes: paso, resultado y otro cálculo. El resultado correcto es 312. 312=24×13: se mantuvieron las 24 cajas iniciales y se omitió retirar cinco. Quedan 24−5=19 cajas de 11+2=13 piezas; 19×13=247."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Datos y agrupaciones explícitos en «Una bodega tiene 24 cajas con 11 piezas cada una. Retira 5 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero."
+        },
+        "E": {
+          "score": 3,
+          "reason": "El valor correcto del paso «Calcula cuántas cajas quedan» es 19. El paso correcto da 19. Primero cambia la cantidad de cajas: 24−5=19. Cada caja restante contiene 11+2=13 piezas. Multiplica las cantidades nuevas: 247. | El resultado correcto es 312. 312=24×13: se mantuvieron las 24 cajas iniciales y se omitió retirar cinco. Quedan 24−5=19 cajas de 11+2=13 piezas; 19×13=247. | En otro cálculo, la expresión (42−4)×(6+2) vale 304. Primero se calculan los grupos de cantidad y contenido. (42−4)×(6+2) = 304. La afirmación coincide."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Cantidad de cajas y contenido por caja cambian de modo independiente, luego se multiplica; transferencia con dos agrupaciones. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Inventario: retira cajas completas antes de modificar contenido por caja; el segundo estímulo exige producto de dos agrupaciones con valores propios. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y ocho trayectorias de clasificación R124: decisión V/F, devolución de todas las causas y continuación. No acredita dispositivo físico ni lector de pantalla."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "variation_signature": "Una bodega tiene # cajas con # piezas cada una. Retira # cajas completas y agrega # piezas a cada caja restante. ¿Cuántas piezas quedan en total?|(#−#)×(#+#)",
+      "variation_justification": "Inventario: retira cajas completas antes de modificar contenido por caja; el segundo estímulo exige producto de dos agrupaciones con valores propios. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R81-B-observed.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json",
+        "src/test/rdg-operations-r141-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46793930361"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-2",
+        "hash": "9482bb23cc915695d8527ce05d9ab7cb43a300531347669304298457a6a0f63f",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R138/R81",
+        "production_ci": 46793930361,
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R134/R138 y publicación R141; sin firma docente",
+      "decision_basis": "CI y Render LIVE del mismo SHA; admisión nativa individual",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341",
+        "production_ci": 46793930361,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143163146183,
+        "browser_job": 143163145789,
+        "render_deploy": "dep-dc7nvh3rjlhs73bmqirg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a19e7a31389838b4cddd116059728c800f5bef38",
+        "pr_ci": 46793156272,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "ccc09d49dfd62b3f795b155689d808a78cfbcf76495eda71b454bdb35559e825"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-0",
+      "content_hash": "b3af88d54a1786934798e9f2e6d05def24d5eab01277fbd35a8c4e1232d6a589",
+      "content_identity_sha256": "b3af88d54a1786934798e9f2e6d05def24d5eab01277fbd35a8c4e1232d6a589",
+      "live_content_sha256": "b3af88d54a1786934798e9f2e6d05def24d5eab01277fbd35a8c4e1232d6a589",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribución de dos productos, signos exteriores y diferencia de coeficientes; contrasta constante 104 frente a 64. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+      "operation": "factor-comun-diferencia-compuesta",
+      "family_id": "factor-comun-diferencia-compuesta",
+      "stimulus": "Simplifica 48 × 5 − (48 − 7) × 5. ¿Cuál es el valor?\nEl resultado solicitado es 35.\nEl valor correcto del paso «Calcula el factor dentro del paréntesis» es 41.\nEn otro cálculo, la expresión (□+12)×7−(□−4)×5 equivale para todo entero □ a 2×□+64.",
+      "respuesta_esperada": "Verdadero · Verdadero · Falso",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R138 coeficientes afines exactos y subdecisiones verificadas R81",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "claim": "El resultado solicitado es 35.",
+            "value": "35",
+            "truth": true,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "El valor correcto del paso «Calcula el factor dentro del paréntesis» es 41.",
+            "value": "41",
+            "truth": true,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "En otro cálculo, la expresión (□+12)×7−(□−4)×5 equivale para todo entero □ a 2×□+64.",
+            "left": [
+              "2",
+              "104"
+            ],
+            "right": [
+              "2",
+              "64"
+            ],
+            "truth": false
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-r138-adjudication.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Extrae el factor común 5. Queda 48−(48−7)=7, pues la resta exterior invierte ambos signos. Por tanto 7×5=35. Comprobación directa: 240−205=35.\nEl paso correcto da 41. Extrae el factor común 5. Queda 48−(48−7)=7, pues la resta exterior invierte ambos signos. Por tanto 7×5=35. Comprobación directa: 240−205=35.\nDistribuye ambos productos: 7×□+84−5×□+20=2×□+104. El signo exterior convierte −20 en +20; conservar −20 da una constante incorrecta. Por tanto, la equivalencia propuesta es falsa.",
+      "distractors": {
+        "En otro cálculo, la expresión (□+12)×7−(□−4)×5 equivale para todo entero □ a 2×□+64.": "Distribuye ambos productos: 7×□+84−5×□+20=2×□+104. El signo exterior convierte −20 en +20; conservar −20 da una constante incorrecta. Por tanto, la equivalencia propuesta es falsa."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribución de dos productos, signos exteriores y diferencia de coeficientes; contrasta constante 104 frente a 64. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Tres decisiones independientes: [{\"claim\":\"El resultado solicitado es 35.\",\"value\":\"35\",\"truth\":true,\"prior_verified_subdecision\":true},{\"claim\":\"El valor correcto del paso «Calcula el factor dentro del paréntesis» es 41.\",\"value\":\"41\",\"truth\":true,\"prior_verified_subdecision\":true},{\"claim\":\"En otro cálculo, la expresión (□+12)×7−(□−4)×5 equivale para todo entero □ a 2×□+64.\",\"left\":[\"2\",\"104\"],\"right\":[\"2\",\"64\"],\"truth\":false}]; verificación algebraica exacta y subdecisiones R81 sin cambio."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres blancos independientes: paso, resultado y otro cálculo. En otro cálculo, la expresión (□+12)×7−(□−4)×5 equivale para todo entero □ a 2×□+64. Distribuye ambos productos: 7×□+84−5×□+20=2×□+104. El signo exterior convierte −20 en +20; conservar −20 da una constante incorrecta. Por tanto, la equivalencia propuesta es falsa."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Datos y agrupaciones explícitos en «Simplifica 48 × 5 − (48 − 7) × 5. ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero."
+        },
+        "E": {
+          "score": 3,
+          "reason": "El resultado solicitado es 35. Extrae el factor común 5. Queda 48−(48−7)=7, pues la resta exterior invierte ambos signos. Por tanto 7×5=35. Comprobación directa: 240−205=35. | El valor correcto del paso «Calcula el factor dentro del paréntesis» es 41. El paso correcto da 41. Extrae el factor común 5. Queda 48−(48−7)=7, pues la resta exterior invierte ambos signos. Por tanto 7×5=35. Comprobación directa: 240−205=35. | En otro cálculo, la expresión (□+12)×7−(□−4)×5 equivale para todo entero □ a 2×□+64. Distribuye ambos productos: 7×□+84−5×□+20=2×□+104. El signo exterior convierte −20 en +20; conservar −20 da una constante incorrecta. Por tanto, la equivalencia propuesta es falsa."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Distribución de dos productos, signos exteriores y diferencia de coeficientes; contrasta constante 104 frente a 64. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Factor común numérico; la transferencia diferencia dos productos con coeficientes 7 y 5 y exige conservar la constante positiva al restar un grupo. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y ocho trayectorias de clasificación R124: decisión V/F, devolución de todas las causas y continuación. No acredita dispositivo físico ni lector de pantalla."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "variation_signature": "Simplifica # × # − (# − #) × #. ¿Cuál es el valor?|(□+#)×#−(□−#)×# = #×□+#",
+      "variation_justification": "Factor común numérico; la transferencia diferencia dos productos con coeficientes 7 y 5 y exige conservar la constante positiva al restar un grupo. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R81-B-observed.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json",
+        "src/test/rdg-operations-r141-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46793930361"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-0",
+        "hash": "b3af88d54a1786934798e9f2e6d05def24d5eab01277fbd35a8c4e1232d6a589",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R138/R81",
+        "production_ci": 46793930361,
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R134/R138 y publicación R141; sin firma docente",
+      "decision_basis": "CI y Render LIVE del mismo SHA; admisión nativa individual",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341",
+        "production_ci": 46793930361,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143163146183,
+        "browser_job": 143163145789,
+        "render_deploy": "dep-dc7nvh3rjlhs73bmqirg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a19e7a31389838b4cddd116059728c800f5bef38",
+        "pr_ci": 46793156272,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "9904eaca509ea00ff59e7e97e92733c454ed2230a2c8b14bf588c8ed0568232a"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-1",
+      "content_hash": "d9cca374d95eae3ecef9bf7b0566bc76b56865acc3781f7d4ed177a182c9bbe7",
+      "content_identity_sha256": "d9cca374d95eae3ecef9bf7b0566bc76b56865acc3781f7d4ed177a182c9bbe7",
+      "live_content_sha256": "d9cca374d95eae3ecef9bf7b0566bc76b56865acc3781f7d4ed177a182c9bbe7",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribución de dos factores, agrupación de coeficientes y suma de constantes con distinto signo. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+      "operation": "factor-comun-diferencia-compuesta",
+      "family_id": "factor-comun-diferencia-compuesta",
+      "stimulus": "Simplifica 53 × 6 − (53 − 8) × 6. ¿Cuál es el valor?\nEl valor correcto del paso «Calcula el factor dentro del paréntesis» es 61.\nEl resultado solicitado es 273.\nEn otro cálculo, la expresión 6×(□−9)+3×(□+4) equivale para todo entero □ a 9×□−42.",
+      "respuesta_esperada": "Falso · Falso · Verdadero",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R138 coeficientes afines exactos y subdecisiones verificadas R81",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "claim": "El valor correcto del paso «Calcula el factor dentro del paréntesis» es 61.",
+            "value": "45",
+            "truth": false,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "El resultado solicitado es 273.",
+            "value": "48",
+            "truth": false,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "En otro cálculo, la expresión 6×(□−9)+3×(□+4) equivale para todo entero □ a 9×□−42.",
+            "left": [
+              "9",
+              "-42"
+            ],
+            "right": [
+              "9",
+              "-42"
+            ],
+            "truth": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-r138-adjudication.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Se sumó dentro del paréntesis. El paso correcto da 45.\nSe omitió el factor del segundo producto. El resultado correcto es 48.\nDistribuye: 6×□−54+3×□+12=9×□−42. La equivalencia se mantiene para cualquier entero.",
+      "distractors": {
+        "El valor correcto del paso «Calcula el factor dentro del paréntesis» es 61.": "Se sumó dentro del paréntesis. El paso correcto da 45.",
+        "El resultado solicitado es 273.": "Se omitió el factor del segundo producto. El resultado correcto es 48."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribución de dos factores, agrupación de coeficientes y suma de constantes con distinto signo. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Tres decisiones independientes: [{\"claim\":\"El valor correcto del paso «Calcula el factor dentro del paréntesis» es 61.\",\"value\":\"45\",\"truth\":false,\"prior_verified_subdecision\":true},{\"claim\":\"El resultado solicitado es 273.\",\"value\":\"48\",\"truth\":false,\"prior_verified_subdecision\":true},{\"claim\":\"En otro cálculo, la expresión 6×(□−9)+3×(□+4) equivale para todo entero □ a 9×□−42.\",\"left\":[\"9\",\"-42\"],\"right\":[\"9\",\"-42\"],\"truth\":true}]; verificación algebraica exacta y subdecisiones R81 sin cambio."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres blancos independientes: paso, resultado y otro cálculo. El valor correcto del paso «Calcula el factor dentro del paréntesis» es 61. Se sumó dentro del paréntesis. El paso correcto da 45. | El resultado solicitado es 273. Se omitió el factor del segundo producto. El resultado correcto es 48."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Datos y agrupaciones explícitos en «Simplifica 53 × 6 − (53 − 8) × 6. ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero."
+        },
+        "E": {
+          "score": 3,
+          "reason": "El valor correcto del paso «Calcula el factor dentro del paréntesis» es 61. Se sumó dentro del paréntesis. El paso correcto da 45. | El resultado solicitado es 273. Se omitió el factor del segundo producto. El resultado correcto es 48. | En otro cálculo, la expresión 6×(□−9)+3×(□+4) equivale para todo entero □ a 9×□−42. Distribuye: 6×□−54+3×□+12=9×□−42. La equivalencia se mantiene para cualquier entero."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Distribución de dos factores, agrupación de coeficientes y suma de constantes con distinto signo. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Factor común numérico; la transferencia suma productos con coeficientes 6 y 3, contrasta las constantes de signos opuestos. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y ocho trayectorias de clasificación R124: decisión V/F, devolución de todas las causas y continuación. No acredita dispositivo físico ni lector de pantalla."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "variation_signature": "Simplifica # × # − (# − #) × #. ¿Cuál es el valor?|#×(□−#)+#×(□+#) = #×□−#",
+      "variation_justification": "Factor común numérico; la transferencia suma productos con coeficientes 6 y 3, contrasta las constantes de signos opuestos. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R81-B-observed.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json",
+        "src/test/rdg-operations-r141-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46793930361"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-1",
+        "hash": "d9cca374d95eae3ecef9bf7b0566bc76b56865acc3781f7d4ed177a182c9bbe7",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R138/R81",
+        "production_ci": 46793930361,
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R134/R138 y publicación R141; sin firma docente",
+      "decision_basis": "CI y Render LIVE del mismo SHA; admisión nativa individual",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341",
+        "production_ci": 46793930361,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143163146183,
+        "browser_job": 143163145789,
+        "render_deploy": "dep-dc7nvh3rjlhs73bmqirg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a19e7a31389838b4cddd116059728c800f5bef38",
+        "pr_ci": 46793156272,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "e3b06c4ae9d50948fa24f991a0e146fad04f56eccce8b370837a635bc9c9d98d"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-2",
+      "content_hash": "3c1e4170c31dcfa9053dded0474bcb53c44d61b52a28cadc256eb117bc38d93d",
+      "content_identity_sha256": "3c1e4170c31dcfa9053dded0474bcb53c44d61b52a28cadc256eb117bc38d93d",
+      "live_content_sha256": "3c1e4170c31dcfa9053dded0474bcb53c44d61b52a28cadc256eb117bc38d93d",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribución sobre producto anidado y cancelación completa de términos variables; la constante se conserva. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+      "operation": "factor-comun-diferencia-compuesta",
+      "family_id": "factor-comun-diferencia-compuesta",
+      "stimulus": "Simplifica 58 × 7 − (58 − 9) × 7. ¿Cuál es el valor?\nEl resultado solicitado es 357.\nEn otro cálculo, la expresión 8×(□+15)−2×(4×□+9) equivale para todo entero □ a 102.\nEl valor correcto del paso «Calcula el factor dentro del paréntesis» es 49.",
+      "respuesta_esperada": "Falso · Verdadero · Verdadero",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R138 coeficientes afines exactos y subdecisiones verificadas R81",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "claim": "El resultado solicitado es 357.",
+            "value": "63",
+            "truth": false,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "En otro cálculo, la expresión 8×(□+15)−2×(4×□+9) equivale para todo entero □ a 102.",
+            "left": [
+              "0",
+              "102"
+            ],
+            "right": [
+              "0",
+              "102"
+            ],
+            "truth": true
+          },
+          {
+            "claim": "El valor correcto del paso «Calcula el factor dentro del paréntesis» es 49.",
+            "value": "49",
+            "truth": true,
+            "prior_verified_subdecision": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-r138-adjudication.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Se omitió el factor del segundo producto. El resultado correcto es 63.\nDistribuye: 8×□+120−8×□−18=102; los términos variables se cancelan. La equivalencia se mantiene para cualquier entero.\nEl paso correcto da 49. Extrae el factor común 7. Queda 58−(58−9)=9, pues la resta exterior invierte ambos signos. Por tanto 9×7=63. Comprobación directa: 406−343=63.",
+      "distractors": {
+        "El resultado solicitado es 357.": "Se omitió el factor del segundo producto. El resultado correcto es 63."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribución sobre producto anidado y cancelación completa de términos variables; la constante se conserva. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Tres decisiones independientes: [{\"claim\":\"El resultado solicitado es 357.\",\"value\":\"63\",\"truth\":false,\"prior_verified_subdecision\":true},{\"claim\":\"En otro cálculo, la expresión 8×(□+15)−2×(4×□+9) equivale para todo entero □ a 102.\",\"left\":[\"0\",\"102\"],\"right\":[\"0\",\"102\"],\"truth\":true},{\"claim\":\"El valor correcto del paso «Calcula el factor dentro del paréntesis» es 49.\",\"value\":\"49\",\"truth\":true,\"prior_verified_subdecision\":true}]; verificación algebraica exacta y subdecisiones R81 sin cambio."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres blancos independientes: paso, resultado y otro cálculo. El resultado solicitado es 357. Se omitió el factor del segundo producto. El resultado correcto es 63."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Datos y agrupaciones explícitos en «Simplifica 58 × 7 − (58 − 9) × 7. ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero."
+        },
+        "E": {
+          "score": 3,
+          "reason": "El resultado solicitado es 357. Se omitió el factor del segundo producto. El resultado correcto es 63. | En otro cálculo, la expresión 8×(□+15)−2×(4×□+9) equivale para todo entero □ a 102. Distribuye: 8×□+120−8×□−18=102; los términos variables se cancelan. La equivalencia se mantiene para cualquier entero. | El valor correcto del paso «Calcula el factor dentro del paréntesis» es 49. El paso correcto da 49. Extrae el factor común 7. Queda 58−(58−9)=9, pues la resta exterior invierte ambos signos. Por tanto 9×7=63. Comprobación directa: 406−343=63."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Distribución sobre producto anidado y cancelación completa de términos variables; la constante se conserva. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Factor común numérico; la transferencia cancela términos de coeficiente igual tras distribuir un factor 2 sobre un grupo compuesto. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y ocho trayectorias de clasificación R124: decisión V/F, devolución de todas las causas y continuación. No acredita dispositivo físico ni lector de pantalla."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "variation_signature": "Simplifica # × # − (# − #) × #. ¿Cuál es el valor?|#×(□+#)−#×(#×□+#) = #",
+      "variation_justification": "Factor común numérico; la transferencia cancela términos de coeficiente igual tras distribuir un factor 2 sobre un grupo compuesto. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R81-B-observed.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json",
+        "src/test/rdg-operations-r141-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46793930361"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-2",
+        "hash": "3c1e4170c31dcfa9053dded0474bcb53c44d61b52a28cadc256eb117bc38d93d",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R138/R81",
+        "production_ci": 46793930361,
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R134/R138 y publicación R141; sin firma docente",
+      "decision_basis": "CI y Render LIVE del mismo SHA; admisión nativa individual",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341",
+        "production_ci": 46793930361,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143163146183,
+        "browser_job": 143163145789,
+        "render_deploy": "dep-dc7nvh3rjlhs73bmqirg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a19e7a31389838b4cddd116059728c800f5bef38",
+        "pr_ci": 46793156272,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "f5f7bcf6cad3bf9819e5504a9fd1b35eb99232667a41c12a176ba9e3b9fd67c3"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-3",
+      "content_hash": "2bfbbf545b21f441f194f34248cee8e13fe9540593bf8522590d032a7136391c",
+      "content_identity_sha256": "2bfbbf545b21f441f194f34248cee8e13fe9540593bf8522590d032a7136391c",
+      "live_content_sha256": "2bfbbf545b21f441f194f34248cee8e13fe9540593bf8522590d032a7136391c",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026, operaciones con números reales; OP-03. Evaluación de resta anidada con producto negativo y transferencia numérica de signo distinto. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+      "operation": "resta-anidada-distributiva",
+      "family_id": "resta-anidada-distributiva",
+      "stimulus": "Calcula 57 − [17 − 4 × (13 − 3)]. ¿Cuál es el resultado?\nEl resultado solicitado es 80.\nEl valor correcto del paso «Resuelve el paréntesis interior» es 16.\nEn otro cálculo, la expresión 75−[4−5×(6−8)] vale 81.",
+      "respuesta_esperada": "Verdadero · Falso · Falso",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R138 coeficientes afines exactos y subdecisiones verificadas R81",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "claim": "El resultado solicitado es 80.",
+            "value": "80",
+            "truth": true,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "El valor correcto del paso «Resuelve el paréntesis interior» es 16.",
+            "value": "10",
+            "truth": false,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "En otro cálculo, la expresión 75−[4−5×(6−8)] vale 81.",
+            "value": "61",
+            "truth": false,
+            "prior_verified_subdecision": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-r138-adjudication.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "El paréntesis vale 10 y el producto 40. El corchete vale -23. Restar el corchete equivale a restar 17 y sumar 40: 57−17+4×10=80.\n16=13+3: se sustituyó la resta por suma. El paréntesis 13−3 vale 10; el producto posterior es 4×10=40.\nEl grupo interior vale −2; se resta el corchete completo. 75−[4−5×(6−8)] = 61. Se perdió el signo del producto al abrir el corchete. La afirmación no coincide.",
+      "distractors": {
+        "El valor correcto del paso «Resuelve el paréntesis interior» es 16.": "16=13+3: se sustituyó la resta por suma. El paréntesis 13−3 vale 10; el producto posterior es 4×10=40.",
+        "En otro cálculo, la expresión 75−[4−5×(6−8)] vale 81.": "El grupo interior vale −2; se resta el corchete completo. 75−[4−5×(6−8)] = 61. Se perdió el signo del producto al abrir el corchete. La afirmación no coincide."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026, operaciones con números reales; OP-03. Evaluación de resta anidada con producto negativo y transferencia numérica de signo distinto. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Tres decisiones independientes: [{\"claim\":\"El resultado solicitado es 80.\",\"value\":\"80\",\"truth\":true,\"prior_verified_subdecision\":true},{\"claim\":\"El valor correcto del paso «Resuelve el paréntesis interior» es 16.\",\"value\":\"10\",\"truth\":false,\"prior_verified_subdecision\":true},{\"claim\":\"En otro cálculo, la expresión 75−[4−5×(6−8)] vale 81.\",\"value\":\"61\",\"truth\":false,\"prior_verified_subdecision\":true}]; verificación algebraica exacta y subdecisiones R81 sin cambio."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres blancos independientes: paso, resultado y otro cálculo. El valor correcto del paso «Resuelve el paréntesis interior» es 16. 16=13+3: se sustituyó la resta por suma. El paréntesis 13−3 vale 10; el producto posterior es 4×10=40. | En otro cálculo, la expresión 75−[4−5×(6−8)] vale 81. El grupo interior vale −2; se resta el corchete completo. 75−[4−5×(6−8)] = 61. Se perdió el signo del producto al abrir el corchete. La afirmación no coincide."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Datos y agrupaciones explícitos en «Calcula 57 − [17 − 4 × (13 − 3)]. ¿Cuál es el resultado?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero."
+        },
+        "E": {
+          "score": 3,
+          "reason": "El resultado solicitado es 80. El paréntesis vale 10 y el producto 40. El corchete vale -23. Restar el corchete equivale a restar 17 y sumar 40: 57−17+4×10=80. | El valor correcto del paso «Resuelve el paréntesis interior» es 16. 16=13+3: se sustituyó la resta por suma. El paréntesis 13−3 vale 10; el producto posterior es 4×10=40. | En otro cálculo, la expresión 75−[4−5×(6−8)] vale 81. El grupo interior vale −2; se resta el corchete completo. 75−[4−5×(6−8)] = 61. Se perdió el signo del producto al abrir el corchete. La afirmación no coincide."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Evaluación de resta anidada con producto negativo y transferencia numérica de signo distinto. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Resta anidada: el cálculo independiente cambia el signo del paréntesis interno, obligando a reconsiderar el producto y la resta exterior. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y ocho trayectorias de clasificación R124: decisión V/F, devolución de todas las causas y continuación. No acredita dispositivo físico ni lector de pantalla."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "variation_signature": "Calcula # − [# − # × (# − #)]. ¿Cuál es el resultado?|#−[#−#×(#−#)]",
+      "variation_justification": "Resta anidada: el cálculo independiente cambia el signo del paréntesis interno, obligando a reconsiderar el producto y la resta exterior. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R81-B-observed.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json",
+        "src/test/rdg-operations-r141-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46793930361"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-3",
+        "hash": "2bfbbf545b21f441f194f34248cee8e13fe9540593bf8522590d032a7136391c",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R138/R81",
+        "production_ci": 46793930361,
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R134/R138 y publicación R141; sin firma docente",
+      "decision_basis": "CI y Render LIVE del mismo SHA; admisión nativa individual",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341",
+        "production_ci": 46793930361,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143163146183,
+        "browser_job": 143163145789,
+        "render_deploy": "dep-dc7nvh3rjlhs73bmqirg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a19e7a31389838b4cddd116059728c800f5bef38",
+        "pr_ci": 46793156272,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "a4095a447f96d906bbc35c51d0770585ae6564fc59578b0343c05f8f815eea53"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-0",
+      "content_hash": "d03f2c6258286873b03985e7b120ba052c3affdcc798364d65ffe3cbee12a53e",
+      "content_identity_sha256": "d03f2c6258286873b03985e7b120ba052c3affdcc798364d65ffe3cbee12a53e",
+      "live_content_sha256": "d03f2c6258286873b03985e7b120ba052c3affdcc798364d65ffe3cbee12a53e",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribuir factor sobre una diferencia orientada y reunir coeficientes de signo opuesto. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+      "operation": "distributiva-signo-negativo",
+      "family_id": "distributiva-signo-negativo",
+      "stimulus": "Simplifica 3×(18−4)−3×18. ¿Qué valor se obtiene?\nEl resultado correcto es 12.\nEn otro cálculo, la expresión 11×(5−□)+7×□ equivale para todo entero □ a 55−4×□.\nEl valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 4.",
+      "respuesta_esperada": "Falso · Verdadero · Verdadero",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R138 coeficientes afines exactos y subdecisiones verificadas R81",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "claim": "El resultado correcto es 12.",
+            "value": "-12",
+            "truth": false,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "En otro cálculo, la expresión 11×(5−□)+7×□ equivale para todo entero □ a 55−4×□.",
+            "left": [
+              "-4",
+              "55"
+            ],
+            "right": [
+              "-4",
+              "55"
+            ],
+            "truth": true
+          },
+          {
+            "claim": "El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 4.",
+            "value": "4",
+            "truth": true,
+            "prior_verified_subdecision": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-r138-adjudication.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Se perdió el signo negativo del término restante. El resultado correcto es -12.\nEl primer producto es 55−11×□; al añadir 7×□ queda 55−4×□. La equivalencia se mantiene para cualquier entero.\nEl paso correcto da 4. Distribuye el factor sobre ambos términos: 3×18−3×4−3×18. Los productos iguales con signo opuesto se cancelan, por lo que queda −3×4=-12. Comprueba mediante cálculo directo.",
+      "distractors": {
+        "El resultado correcto es 12.": "Se perdió el signo negativo del término restante. El resultado correcto es -12."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribuir factor sobre una diferencia orientada y reunir coeficientes de signo opuesto. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Tres decisiones independientes: [{\"claim\":\"El resultado correcto es 12.\",\"value\":\"-12\",\"truth\":false,\"prior_verified_subdecision\":true},{\"claim\":\"En otro cálculo, la expresión 11×(5−□)+7×□ equivale para todo entero □ a 55−4×□.\",\"left\":[\"-4\",\"55\"],\"right\":[\"-4\",\"55\"],\"truth\":true},{\"claim\":\"El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 4.\",\"value\":\"4\",\"truth\":true,\"prior_verified_subdecision\":true}]; verificación algebraica exacta y subdecisiones R81 sin cambio."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres blancos independientes: paso, resultado y otro cálculo. El resultado correcto es 12. Se perdió el signo negativo del término restante. El resultado correcto es -12."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Datos y agrupaciones explícitos en «Simplifica 3×(18−4)−3×18. ¿Qué valor se obtiene?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero."
+        },
+        "E": {
+          "score": 3,
+          "reason": "El resultado correcto es 12. Se perdió el signo negativo del término restante. El resultado correcto es -12. | En otro cálculo, la expresión 11×(5−□)+7×□ equivale para todo entero □ a 55−4×□. El primer producto es 55−11×□; al añadir 7×□ queda 55−4×□. La equivalencia se mantiene para cualquier entero. | El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 4. El paso correcto da 4. Distribuye el factor sobre ambos términos: 3×18−3×4−3×18. Los productos iguales con signo opuesto se cancelan, por lo que queda −3×4=-12. Comprueba mediante cálculo directo."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Distribuir factor sobre una diferencia orientada y reunir coeficientes de signo opuesto. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Distributividad con signo negativo; la transferencia invierte el orden del grupo 5−□ y combina coeficientes opuestos. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y ocho trayectorias de clasificación R124: decisión V/F, devolución de todas las causas y continuación. No acredita dispositivo físico ni lector de pantalla."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "variation_signature": "Simplifica #×(#−#)−#×#. ¿Qué valor se obtiene?|#×(#−□)+#×□ = #−#×□",
+      "variation_justification": "Distributividad con signo negativo; la transferencia invierte el orden del grupo 5−□ y combina coeficientes opuestos. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R81-B-observed.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json",
+        "src/test/rdg-operations-r141-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46793930361"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-0",
+        "hash": "d03f2c6258286873b03985e7b120ba052c3affdcc798364d65ffe3cbee12a53e",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R138/R81",
+        "production_ci": 46793930361,
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R134/R138 y publicación R141; sin firma docente",
+      "decision_basis": "CI y Render LIVE del mismo SHA; admisión nativa individual",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341",
+        "production_ci": 46793930361,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143163146183,
+        "browser_job": 143163145789,
+        "render_deploy": "dep-dc7nvh3rjlhs73bmqirg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a19e7a31389838b4cddd116059728c800f5bef38",
+        "pr_ci": 46793156272,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "abd323e83f63bb44ffa45631fe4f33ce2dc7d49dbce244466b191966c0d168fa"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-1",
+      "content_hash": "e2b7ae50123ed4f270febe6e6eab1ad929b836bba835b7ff810dbc0a83d3960c",
+      "content_identity_sha256": "e2b7ae50123ed4f270febe6e6eab1ad929b836bba835b7ff810dbc0a83d3960c",
+      "live_content_sha256": "e2b7ae50123ed4f270febe6e6eab1ad929b836bba835b7ff810dbc0a83d3960c",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026, operaciones con números reales; OP-03. Eliminar una resta de grupo con constante negativa y reunir los términos. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+      "operation": "distributiva-signo-negativo",
+      "family_id": "distributiva-signo-negativo",
+      "stimulus": "Simplifica 4×(21−5)−4×21. ¿Qué valor se obtiene?\nEl valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 21.\nEl resultado correcto es 20.\nEn otro cálculo, la expresión 13×(□−6)−[5×□−18] equivale para todo entero □ a 8×□−60.",
+      "respuesta_esperada": "Falso · Falso · Verdadero",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R138 coeficientes afines exactos y subdecisiones verificadas R81",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "claim": "El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 21.",
+            "value": "5",
+            "truth": false,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "El resultado correcto es 20.",
+            "value": "-20",
+            "truth": false,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "En otro cálculo, la expresión 13×(□−6)−[5×□−18] equivale para todo entero □ a 8×□−60.",
+            "left": [
+              "8",
+              "-60"
+            ],
+            "right": [
+              "8",
+              "-60"
+            ],
+            "truth": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-r138-adjudication.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Se conservó el sumando que se cancela. El paso correcto da 5.\nSe perdió el signo negativo del término restante. El resultado correcto es -20.\nQuitar el corchete exige restar 5×□ y sumar 18; −78+18=−60. La equivalencia se mantiene para cualquier entero.",
+      "distractors": {
+        "El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 21.": "Se conservó el sumando que se cancela. El paso correcto da 5.",
+        "El resultado correcto es 20.": "Se perdió el signo negativo del término restante. El resultado correcto es -20."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026, operaciones con números reales; OP-03. Eliminar una resta de grupo con constante negativa y reunir los términos. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Tres decisiones independientes: [{\"claim\":\"El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 21.\",\"value\":\"5\",\"truth\":false,\"prior_verified_subdecision\":true},{\"claim\":\"El resultado correcto es 20.\",\"value\":\"-20\",\"truth\":false,\"prior_verified_subdecision\":true},{\"claim\":\"En otro cálculo, la expresión 13×(□−6)−[5×□−18] equivale para todo entero □ a 8×□−60.\",\"left\":[\"8\",\"-60\"],\"right\":[\"8\",\"-60\"],\"truth\":true}]; verificación algebraica exacta y subdecisiones R81 sin cambio."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres blancos independientes: paso, resultado y otro cálculo. El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 21. Se conservó el sumando que se cancela. El paso correcto da 5. | El resultado correcto es 20. Se perdió el signo negativo del término restante. El resultado correcto es -20."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Datos y agrupaciones explícitos en «Simplifica 4×(21−5)−4×21. ¿Qué valor se obtiene?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero."
+        },
+        "E": {
+          "score": 3,
+          "reason": "El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 21. Se conservó el sumando que se cancela. El paso correcto da 5. | El resultado correcto es 20. Se perdió el signo negativo del término restante. El resultado correcto es -20. | En otro cálculo, la expresión 13×(□−6)−[5×□−18] equivale para todo entero □ a 8×□−60. Quitar el corchete exige restar 5×□ y sumar 18; −78+18=−60. La equivalencia se mantiene para cualquier entero."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Eliminar una resta de grupo con constante negativa y reunir los términos. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Distributividad con signo negativo; la transferencia retira un corchete con término constante negativo y exige cambiar su signo. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y ocho trayectorias de clasificación R124: decisión V/F, devolución de todas las causas y continuación. No acredita dispositivo físico ni lector de pantalla."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "variation_signature": "Simplifica #×(#−#)−#×#. ¿Qué valor se obtiene?|#×(□−#)−[#×□−#] = #×□−#",
+      "variation_justification": "Distributividad con signo negativo; la transferencia retira un corchete con término constante negativo y exige cambiar su signo. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R81-B-observed.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json",
+        "src/test/rdg-operations-r141-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46793930361"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-1",
+        "hash": "e2b7ae50123ed4f270febe6e6eab1ad929b836bba835b7ff810dbc0a83d3960c",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R138/R81",
+        "production_ci": 46793930361,
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R134/R138 y publicación R141; sin firma docente",
+      "decision_basis": "CI y Render LIVE del mismo SHA; admisión nativa individual",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341",
+        "production_ci": 46793930361,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143163146183,
+        "browser_job": 143163145789,
+        "render_deploy": "dep-dc7nvh3rjlhs73bmqirg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a19e7a31389838b4cddd116059728c800f5bef38",
+        "pr_ci": 46793156272,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "319c1df8cf116b7335ca6ddc3004fa81c3f2a58f62ba25a0adf4487f349c30ef"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-2",
+      "content_hash": "3e4e0b31fd9af5beda0bc971f143adacfe9df226dad24b8a03290c52afbecdc2",
+      "content_identity_sha256": "3e4e0b31fd9af5beda0bc971f143adacfe9df226dad24b8a03290c52afbecdc2",
+      "live_content_sha256": "3e4e0b31fd9af5beda0bc971f143adacfe9df226dad24b8a03290c52afbecdc2",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribuir un cociente por divisor constante y agregar el término final. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+      "operation": "distributiva-signo-negativo",
+      "family_id": "distributiva-signo-negativo",
+      "stimulus": "Simplifica 5×(24−6)−5×24. ¿Qué valor se obtiene?\nEl resultado de la situación o expresión es -30.\nEl valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 6.\nEn otro cálculo, la expresión (18×□−54)÷6+7 equivale para todo entero □ a 3×□−9.",
+      "respuesta_esperada": "Verdadero · Verdadero · Falso",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R138 coeficientes afines exactos y subdecisiones verificadas R81",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "claim": "El resultado de la situación o expresión es -30.",
+            "value": "-30",
+            "truth": true,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 6.",
+            "value": "6",
+            "truth": true,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "En otro cálculo, la expresión (18×□−54)÷6+7 equivale para todo entero □ a 3×□−9.",
+            "left": [
+              "3",
+              "-2"
+            ],
+            "right": [
+              "3",
+              "-9"
+            ],
+            "truth": false
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-r138-adjudication.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Distribuye el factor sobre ambos términos: 5×24−5×6−5×24. Los productos iguales con signo opuesto se cancelan, por lo que queda −5×6=-30. Comprueba mediante cálculo directo.\nEl paso correcto da 6. Distribuye el factor sobre ambos términos: 5×24−5×6−5×24. Los productos iguales con signo opuesto se cancelan, por lo que queda −5×6=-30. Comprueba mediante cálculo directo.\nDivide ambos términos del numerador entre 6: 3×□−9. Añade 7 y queda 3×□−2. Se omitió sumar 7 después de dividir. Por tanto, la equivalencia propuesta es falsa.",
+      "distractors": {
+        "En otro cálculo, la expresión (18×□−54)÷6+7 equivale para todo entero □ a 3×□−9.": "Divide ambos términos del numerador entre 6: 3×□−9. Añade 7 y queda 3×□−2. Se omitió sumar 7 después de dividir. Por tanto, la equivalencia propuesta es falsa."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribuir un cociente por divisor constante y agregar el término final. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Tres decisiones independientes: [{\"claim\":\"El resultado de la situación o expresión es -30.\",\"value\":\"-30\",\"truth\":true,\"prior_verified_subdecision\":true},{\"claim\":\"El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 6.\",\"value\":\"6\",\"truth\":true,\"prior_verified_subdecision\":true},{\"claim\":\"En otro cálculo, la expresión (18×□−54)÷6+7 equivale para todo entero □ a 3×□−9.\",\"left\":[\"3\",\"-2\"],\"right\":[\"3\",\"-9\"],\"truth\":false}]; verificación algebraica exacta y subdecisiones R81 sin cambio."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres blancos independientes: paso, resultado y otro cálculo. En otro cálculo, la expresión (18×□−54)÷6+7 equivale para todo entero □ a 3×□−9. Divide ambos términos del numerador entre 6: 3×□−9. Añade 7 y queda 3×□−2. Se omitió sumar 7 después de dividir. Por tanto, la equivalencia propuesta es falsa."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Datos y agrupaciones explícitos en «Simplifica 5×(24−6)−5×24. ¿Qué valor se obtiene?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero."
+        },
+        "E": {
+          "score": 3,
+          "reason": "El resultado de la situación o expresión es -30. Distribuye el factor sobre ambos términos: 5×24−5×6−5×24. Los productos iguales con signo opuesto se cancelan, por lo que queda −5×6=-30. Comprueba mediante cálculo directo. | El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 6. El paso correcto da 6. Distribuye el factor sobre ambos términos: 5×24−5×6−5×24. Los productos iguales con signo opuesto se cancelan, por lo que queda −5×6=-30. Comprueba mediante cálculo directo. | En otro cálculo, la expresión (18×□−54)÷6+7 equivale para todo entero □ a 3×□−9. Divide ambos términos del numerador entre 6: 3×□−9. Añade 7 y queda 3×□−2. Se omitió sumar 7 después de dividir. Por tanto, la equivalencia propuesta es falsa."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Distribuir un cociente por divisor constante y agregar el término final. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Distributividad numérica; la transferencia divide ambos términos de un numerador y agrega una constante después del cociente. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y ocho trayectorias de clasificación R124: decisión V/F, devolución de todas las causas y continuación. No acredita dispositivo físico ni lector de pantalla."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "variation_signature": "Simplifica #×(#−#)−#×#. ¿Qué valor se obtiene?|(#×□−#)÷#+# = #×□−#",
+      "variation_justification": "Distributividad numérica; la transferencia divide ambos términos de un numerador y agrega una constante después del cociente. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R81-B-observed.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json",
+        "src/test/rdg-operations-r141-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46793930361"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-2",
+        "hash": "3e4e0b31fd9af5beda0bc971f143adacfe9df226dad24b8a03290c52afbecdc2",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R138/R81",
+        "production_ci": 46793930361,
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R134/R138 y publicación R141; sin firma docente",
+      "decision_basis": "CI y Render LIVE del mismo SHA; admisión nativa individual",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341",
+        "production_ci": 46793930361,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143163146183,
+        "browser_job": 143163145789,
+        "render_deploy": "dep-dc7nvh3rjlhs73bmqirg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a19e7a31389838b4cddd116059728c800f5bef38",
+        "pr_ci": 46793156272,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "715a77e6be8626c2377fc3190a8e305d690cf8c5c23c28837edccb26206eb0b1"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-3",
+      "content_hash": "bbfa09b7f6d0fe33c161ab9743e68cd181e500db31946fa4de2b9894182629f9",
+      "content_identity_sha256": "bbfa09b7f6d0fe33c161ab9743e68cd181e500db31946fa4de2b9894182629f9",
+      "live_content_sha256": "bbfa09b7f6d0fe33c161ab9743e68cd181e500db31946fa4de2b9894182629f9",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026, operaciones con números reales; OP-03. Combinar coeficientes y constantes de signo distinto sin extraer un factor común inexistente. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+      "operation": "factor-comun-dos-grupos",
+      "family_id": "factor-comun-dos-grupos",
+      "stimulus": "Simplifica 24×11−24×2+4×11−4×2. ¿Cuál es el valor?\nEl resultado solicitado es 180.\nEn otro cálculo, la expresión 19×□−76+7×□+28 equivale para todo entero □ a 26×□−48.\nEl valor correcto del paso «Identifica la diferencia común de los dos grupos» es 13.",
+      "respuesta_esperada": "Falso · Verdadero · Falso",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R138 coeficientes afines exactos y subdecisiones verificadas R81",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "claim": "El resultado solicitado es 180.",
+            "value": "252",
+            "truth": false,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "En otro cálculo, la expresión 19×□−76+7×□+28 equivale para todo entero □ a 26×□−48.",
+            "left": [
+              "26",
+              "-48"
+            ],
+            "right": [
+              "26",
+              "-48"
+            ],
+            "truth": true
+          },
+          {
+            "claim": "El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 13.",
+            "value": "9",
+            "truth": false,
+            "prior_verified_subdecision": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-r138-adjudication.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Se restaron los factores de los grupos que se suman. El resultado correcto es 252.\nReúne coeficientes 19+7 y constantes −76+28; queda 26×□−48. La equivalencia se mantiene para cualquier entero.\nSe sumaron los términos de la diferencia. El paso correcto da 9.",
+      "distractors": {
+        "El resultado solicitado es 180.": "Se restaron los factores de los grupos que se suman. El resultado correcto es 252.",
+        "El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 13.": "Se sumaron los términos de la diferencia. El paso correcto da 9."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026, operaciones con números reales; OP-03. Combinar coeficientes y constantes de signo distinto sin extraer un factor común inexistente. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Tres decisiones independientes: [{\"claim\":\"El resultado solicitado es 180.\",\"value\":\"252\",\"truth\":false,\"prior_verified_subdecision\":true},{\"claim\":\"En otro cálculo, la expresión 19×□−76+7×□+28 equivale para todo entero □ a 26×□−48.\",\"left\":[\"26\",\"-48\"],\"right\":[\"26\",\"-48\"],\"truth\":true},{\"claim\":\"El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 13.\",\"value\":\"9\",\"truth\":false,\"prior_verified_subdecision\":true}]; verificación algebraica exacta y subdecisiones R81 sin cambio."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres blancos independientes: paso, resultado y otro cálculo. El resultado solicitado es 180. Se restaron los factores de los grupos que se suman. El resultado correcto es 252. | El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 13. Se sumaron los términos de la diferencia. El paso correcto da 9."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Datos y agrupaciones explícitos en «Simplifica 24×11−24×2+4×11−4×2. ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero."
+        },
+        "E": {
+          "score": 3,
+          "reason": "El resultado solicitado es 180. Se restaron los factores de los grupos que se suman. El resultado correcto es 252. | En otro cálculo, la expresión 19×□−76+7×□+28 equivale para todo entero □ a 26×□−48. Reúne coeficientes 19+7 y constantes −76+28; queda 26×□−48. La equivalencia se mantiene para cualquier entero. | El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 13. Se sumaron los términos de la diferencia. El paso correcto da 9."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Combinar coeficientes y constantes de signo distinto sin extraer un factor común inexistente. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Dos grupos con factor común; la transferencia usa constantes de signo opuesto y exige reunir términos en lugar de asumir un factor común inexistente. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y ocho trayectorias de clasificación R124: decisión V/F, devolución de todas las causas y continuación. No acredita dispositivo físico ni lector de pantalla."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "variation_signature": "Simplifica #×#−#×#+#×#−#×#. ¿Cuál es el valor?|#×□−#+#×□+# = #×□−#",
+      "variation_justification": "Dos grupos con factor común; la transferencia usa constantes de signo opuesto y exige reunir términos en lugar de asumir un factor común inexistente. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R81-B-observed.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json",
+        "src/test/rdg-operations-r141-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46793930361"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-3",
+        "hash": "bbfa09b7f6d0fe33c161ab9743e68cd181e500db31946fa4de2b9894182629f9",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R138/R81",
+        "production_ci": 46793930361,
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R134/R138 y publicación R141; sin firma docente",
+      "decision_basis": "CI y Render LIVE del mismo SHA; admisión nativa individual",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341",
+        "production_ci": 46793930361,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143163146183,
+        "browser_job": 143163145789,
+        "render_deploy": "dep-dc7nvh3rjlhs73bmqirg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a19e7a31389838b4cddd116059728c800f5bef38",
+        "pr_ci": 46793156272,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "9678c8ad901135f4eea835c73653d69258592d13d38d5d297d13fc9ea9d70818"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-4",
+      "content_hash": "da93af2735060f6b7f779677dce42296cbbe1767e65b17a5a0a9b549008480de",
+      "content_identity_sha256": "da93af2735060f6b7f779677dce42296cbbe1767e65b17a5a0a9b549008480de",
+      "live_content_sha256": "da93af2735060f6b7f779677dce42296cbbe1767e65b17a5a0a9b549008480de",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026, operaciones con números reales; OP-03. Invertir diferencia en el segundo grupo y combinar factores exteriores. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+      "operation": "factor-comun-dos-grupos",
+      "family_id": "factor-comun-dos-grupos",
+      "stimulus": "Simplifica 27×12−27×3+5×12−5×3. ¿Cuál es el valor?\nEl valor correcto del paso «Identifica la diferencia común de los dos grupos» es 9.\nEl resultado solicitado es 198.\nEn otro cálculo, la expresión 23×(□−5)+9×(5−□) equivale para todo entero □ a 14×(□−5).",
+      "respuesta_esperada": "Verdadero · Falso · Verdadero",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R138 coeficientes afines exactos y subdecisiones verificadas R81",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "claim": "El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 9.",
+            "value": "9",
+            "truth": true,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "El resultado solicitado es 198.",
+            "value": "288",
+            "truth": false,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "En otro cálculo, la expresión 23×(□−5)+9×(5−□) equivale para todo entero □ a 14×(□−5).",
+            "left": [
+              "14",
+              "-70"
+            ],
+            "right": [
+              "14",
+              "-70"
+            ],
+            "truth": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-r138-adjudication.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "El paso correcto da 9. Agrupa cada par: 27×(12−3)+5×(12−3). Extrae la diferencia común 9: (27+5)×9=288. La expansión directa verifica el resultado.\nSe restaron los factores de los grupos que se suman. El resultado correcto es 288.\nComo 5−□=−(□−5), los factores exteriores se restan: 23−9=14. La equivalencia se mantiene para cualquier entero.",
+      "distractors": {
+        "El resultado solicitado es 198.": "Se restaron los factores de los grupos que se suman. El resultado correcto es 288."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026, operaciones con números reales; OP-03. Invertir diferencia en el segundo grupo y combinar factores exteriores. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Tres decisiones independientes: [{\"claim\":\"El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 9.\",\"value\":\"9\",\"truth\":true,\"prior_verified_subdecision\":true},{\"claim\":\"El resultado solicitado es 198.\",\"value\":\"288\",\"truth\":false,\"prior_verified_subdecision\":true},{\"claim\":\"En otro cálculo, la expresión 23×(□−5)+9×(5−□) equivale para todo entero □ a 14×(□−5).\",\"left\":[\"14\",\"-70\"],\"right\":[\"14\",\"-70\"],\"truth\":true}]; verificación algebraica exacta y subdecisiones R81 sin cambio."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres blancos independientes: paso, resultado y otro cálculo. El resultado solicitado es 198. Se restaron los factores de los grupos que se suman. El resultado correcto es 288."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Datos y agrupaciones explícitos en «Simplifica 27×12−27×3+5×12−5×3. ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero."
+        },
+        "E": {
+          "score": 3,
+          "reason": "El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 9. El paso correcto da 9. Agrupa cada par: 27×(12−3)+5×(12−3). Extrae la diferencia común 9: (27+5)×9=288. La expansión directa verifica el resultado. | El resultado solicitado es 198. Se restaron los factores de los grupos que se suman. El resultado correcto es 288. | En otro cálculo, la expresión 23×(□−5)+9×(5−□) equivale para todo entero □ a 14×(□−5). Como 5−□=−(□−5), los factores exteriores se restan: 23−9=14. La equivalencia se mantiene para cualquier entero."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Invertir diferencia en el segundo grupo y combinar factores exteriores. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Dos grupos con factor común; la transferencia invierte 5−□ y combina dos factores exteriores restándolos. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y ocho trayectorias de clasificación R124: decisión V/F, devolución de todas las causas y continuación. No acredita dispositivo físico ni lector de pantalla."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "variation_signature": "Simplifica #×#−#×#+#×#−#×#. ¿Cuál es el valor?|#×(□−#)+#×(#−□) = #×(□−#)",
+      "variation_justification": "Dos grupos con factor común; la transferencia invierte 5−□ y combina dos factores exteriores restándolos. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R81-B-observed.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json",
+        "src/test/rdg-operations-r141-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46793930361"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-4",
+        "hash": "da93af2735060f6b7f779677dce42296cbbe1767e65b17a5a0a9b549008480de",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R138/R81",
+        "production_ci": 46793930361,
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R134/R138 y publicación R141; sin firma docente",
+      "decision_basis": "CI y Render LIVE del mismo SHA; admisión nativa individual",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341",
+        "production_ci": 46793930361,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143163146183,
+        "browser_job": 143163145789,
+        "render_deploy": "dep-dc7nvh3rjlhs73bmqirg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a19e7a31389838b4cddd116059728c800f5bef38",
+        "pr_ci": 46793156272,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "16b7e5907650c66807faa78844e534cd9b0f9f39d2b196a578322da06ab2f7d0"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-5",
+      "content_hash": "e7410b1da5e3be73839db5ade7a8ef135e5f02e5292b72d88dc12a3d707cef06",
+      "content_identity_sha256": "e7410b1da5e3be73839db5ade7a8ef135e5f02e5292b72d88dc12a3d707cef06",
+      "live_content_sha256": "e7410b1da5e3be73839db5ade7a8ef135e5f02e5292b72d88dc12a3d707cef06",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026, operaciones con números reales; OP-03. Dividir una suma y restar una agrupación con constante. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+      "operation": "factor-comun-dos-grupos",
+      "family_id": "factor-comun-dos-grupos",
+      "stimulus": "Simplifica 30×13−30×4+6×13−6×4. ¿Cuál es el valor?\nEl resultado solicitado es 324.\nEl valor correcto del paso «Identifica la diferencia común de los dos grupos» es 17.\nEn otro cálculo, la expresión (12×□+36)÷3−(2×□+5) equivale para todo entero □ a 2×□+17.",
+      "respuesta_esperada": "Verdadero · Falso · Falso",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R138 coeficientes afines exactos y subdecisiones verificadas R81",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "claim": "El resultado solicitado es 324.",
+            "value": "324",
+            "truth": true,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 17.",
+            "value": "9",
+            "truth": false,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "En otro cálculo, la expresión (12×□+36)÷3−(2×□+5) equivale para todo entero □ a 2×□+17.",
+            "left": [
+              "2",
+              "7"
+            ],
+            "right": [
+              "2",
+              "17"
+            ],
+            "truth": false
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-r138-adjudication.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Agrupa cada par: 30×(13−4)+6×(13−4). Extrae la diferencia común 9: (30+6)×9=324. La expansión directa verifica el resultado.\nSe sumaron los términos de la diferencia. El paso correcto da 9.\nDivide el primer grupo: 4×□+12. Resta ambos términos del segundo: −2×□−5. Queda 2×□+7. Se sumó 5 en vez de restarlo al retirar el paréntesis. Por tanto, la equivalencia propuesta es falsa.",
+      "distractors": {
+        "El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 17.": "Se sumaron los términos de la diferencia. El paso correcto da 9.",
+        "En otro cálculo, la expresión (12×□+36)÷3−(2×□+5) equivale para todo entero □ a 2×□+17.": "Divide el primer grupo: 4×□+12. Resta ambos términos del segundo: −2×□−5. Queda 2×□+7. Se sumó 5 en vez de restarlo al retirar el paréntesis. Por tanto, la equivalencia propuesta es falsa."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026, operaciones con números reales; OP-03. Dividir una suma y restar una agrupación con constante. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Tres decisiones independientes: [{\"claim\":\"El resultado solicitado es 324.\",\"value\":\"324\",\"truth\":true,\"prior_verified_subdecision\":true},{\"claim\":\"El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 17.\",\"value\":\"9\",\"truth\":false,\"prior_verified_subdecision\":true},{\"claim\":\"En otro cálculo, la expresión (12×□+36)÷3−(2×□+5) equivale para todo entero □ a 2×□+17.\",\"left\":[\"2\",\"7\"],\"right\":[\"2\",\"17\"],\"truth\":false}]; verificación algebraica exacta y subdecisiones R81 sin cambio."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres blancos independientes: paso, resultado y otro cálculo. El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 17. Se sumaron los términos de la diferencia. El paso correcto da 9. | En otro cálculo, la expresión (12×□+36)÷3−(2×□+5) equivale para todo entero □ a 2×□+17. Divide el primer grupo: 4×□+12. Resta ambos términos del segundo: −2×□−5. Queda 2×□+7. Se sumó 5 en vez de restarlo al retirar el paréntesis. Por tanto, la equivalencia propuesta es falsa."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Datos y agrupaciones explícitos en «Simplifica 30×13−30×4+6×13−6×4. ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero."
+        },
+        "E": {
+          "score": 3,
+          "reason": "El resultado solicitado es 324. Agrupa cada par: 30×(13−4)+6×(13−4). Extrae la diferencia común 9: (30+6)×9=324. La expansión directa verifica el resultado. | El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 17. Se sumaron los términos de la diferencia. El paso correcto da 9. | En otro cálculo, la expresión (12×□+36)÷3−(2×□+5) equivale para todo entero □ a 2×□+17. Divide el primer grupo: 4×□+12. Resta ambos términos del segundo: −2×□−5. Queda 2×□+7. Se sumó 5 en vez de restarlo al retirar el paréntesis. Por tanto, la equivalencia propuesta es falsa."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Dividir una suma y restar una agrupación con constante. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Dos grupos con factor común; la transferencia combina división de un grupo y resta de otro, incluida su constante. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y ocho trayectorias de clasificación R124: decisión V/F, devolución de todas las causas y continuación. No acredita dispositivo físico ni lector de pantalla."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "variation_signature": "Simplifica #×#−#×#+#×#−#×#. ¿Cuál es el valor?|(#×□+#)÷#−(#×□+#) = #×□+#",
+      "variation_justification": "Dos grupos con factor común; la transferencia combina división de un grupo y resta de otro, incluida su constante. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R81-B-observed.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json",
+        "src/test/rdg-operations-r141-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46793930361"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-5",
+        "hash": "e7410b1da5e3be73839db5ade7a8ef135e5f02e5292b72d88dc12a3d707cef06",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R138/R81",
+        "production_ci": 46793930361,
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R134/R138 y publicación R141; sin firma docente",
+      "decision_basis": "CI y Render LIVE del mismo SHA; admisión nativa individual",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341",
+        "production_ci": 46793930361,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143163146183,
+        "browser_job": 143163145789,
+        "render_deploy": "dep-dc7nvh3rjlhs73bmqirg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a19e7a31389838b4cddd116059728c800f5bef38",
+        "pr_ci": 46793156272,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "c18c2bc3d7dd1594a3c0351eb92d3ba6cb7c35352b3fddead0b4c71007e9c42f"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-6",
+      "content_hash": "3975fb767c3d2ba8f5ad32ea707346b0828e00203a94c531106187de9c8b5c6f",
+      "content_identity_sha256": "3975fb767c3d2ba8f5ad32ea707346b0828e00203a94c531106187de9c8b5c6f",
+      "live_content_sha256": "3975fb767c3d2ba8f5ad32ea707346b0828e00203a94c531106187de9c8b5c6f",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribuir factor negativo sobre una agrupación anidada; recuperar constante positiva. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+      "operation": "diferencia-productos-no-identicos",
+      "family_id": "diferencia-productos-no-identicos",
+      "stimulus": "Calcula 24×(13−2)−4×(13+2). ¿Cuál es el valor?\nEl resultado solicitado es 324.\nEn otro cálculo, la expresión −3×[2×(□−4)+5] equivale para todo entero □ a −6×□+9.\nEl valor correcto del paso «Calcula el primer producto completo» es 264.",
+      "respuesta_esperada": "Falso · Verdadero · Verdadero",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R138 coeficientes afines exactos y subdecisiones verificadas R81",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "claim": "El resultado solicitado es 324.",
+            "value": "204",
+            "truth": false,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "En otro cálculo, la expresión −3×[2×(□−4)+5] equivale para todo entero □ a −6×□+9.",
+            "left": [
+              "-6",
+              "9"
+            ],
+            "right": [
+              "-6",
+              "9"
+            ],
+            "truth": true
+          },
+          {
+            "claim": "El valor correcto del paso «Calcula el primer producto completo» es 264.",
+            "value": "264",
+            "truth": true,
+            "prior_verified_subdecision": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-r138-adjudication.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Se cambió la resta exterior por suma. El resultado correcto es 204.\nEl corchete es 2×□−8+5=2×□−3. Multiplicar por −3 deja −6×□+9. La equivalencia se mantiene para cualquier entero.\nEl paso correcto da 264. Los grupos no son idénticos y no se pueden cancelar. El primero vale 264; el segundo vale 60. Resta el segundo producto completo: 204.",
+      "distractors": {
+        "El resultado solicitado es 324.": "Se cambió la resta exterior por suma. El resultado correcto es 204."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribuir factor negativo sobre una agrupación anidada; recuperar constante positiva. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Tres decisiones independientes: [{\"claim\":\"El resultado solicitado es 324.\",\"value\":\"204\",\"truth\":false,\"prior_verified_subdecision\":true},{\"claim\":\"En otro cálculo, la expresión −3×[2×(□−4)+5] equivale para todo entero □ a −6×□+9.\",\"left\":[\"-6\",\"9\"],\"right\":[\"-6\",\"9\"],\"truth\":true},{\"claim\":\"El valor correcto del paso «Calcula el primer producto completo» es 264.\",\"value\":\"264\",\"truth\":true,\"prior_verified_subdecision\":true}]; verificación algebraica exacta y subdecisiones R81 sin cambio."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres blancos independientes: paso, resultado y otro cálculo. El resultado solicitado es 324. Se cambió la resta exterior por suma. El resultado correcto es 204."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Datos y agrupaciones explícitos en «Calcula 24×(13−2)−4×(13+2). ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero."
+        },
+        "E": {
+          "score": 3,
+          "reason": "El resultado solicitado es 324. Se cambió la resta exterior por suma. El resultado correcto es 204. | En otro cálculo, la expresión −3×[2×(□−4)+5] equivale para todo entero □ a −6×□+9. El corchete es 2×□−8+5=2×□−3. Multiplicar por −3 deja −6×□+9. La equivalencia se mantiene para cualquier entero. | El valor correcto del paso «Calcula el primer producto completo» es 264. El paso correcto da 264. Los grupos no son idénticos y no se pueden cancelar. El primero vale 264; el segundo vale 60. Resta el segundo producto completo: 204."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Distribuir factor negativo sobre una agrupación anidada; recuperar constante positiva. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Diferencia de productos no idénticos; la transferencia aplica un factor negativo a un corchete con producto interior y constante. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y ocho trayectorias de clasificación R124: decisión V/F, devolución de todas las causas y continuación. No acredita dispositivo físico ni lector de pantalla."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "variation_signature": "Calcula #×(#−#)−#×(#+#). ¿Cuál es el valor?|−#×[#×(□−#)+#] = −#×□+#",
+      "variation_justification": "Diferencia de productos no idénticos; la transferencia aplica un factor negativo a un corchete con producto interior y constante. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R81-B-observed.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json",
+        "src/test/rdg-operations-r141-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46793930361"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-6",
+        "hash": "3975fb767c3d2ba8f5ad32ea707346b0828e00203a94c531106187de9c8b5c6f",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R138/R81",
+        "production_ci": 46793930361,
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R134/R138 y publicación R141; sin firma docente",
+      "decision_basis": "CI y Render LIVE del mismo SHA; admisión nativa individual",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341",
+        "production_ci": 46793930361,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143163146183,
+        "browser_job": 143163145789,
+        "render_deploy": "dep-dc7nvh3rjlhs73bmqirg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a19e7a31389838b4cddd116059728c800f5bef38",
+        "pr_ci": 46793156272,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "174c48e9741da424cb21c8f49fb9b726767ad39d8e8869d9fa0bbe2c0239f0e7"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-7",
+      "content_hash": "46cd20a55d7e1630aae70f0a4b1e56b2ed41497ca7d3dd9ec178b728cde0524d",
+      "content_identity_sha256": "46cd20a55d7e1630aae70f0a4b1e56b2ed41497ca7d3dd9ec178b728cde0524d",
+      "live_content_sha256": "46cd20a55d7e1630aae70f0a4b1e56b2ed41497ca7d3dd9ec178b728cde0524d",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026, operaciones con números reales; OP-03. Extraer factor común de dos grupos y añadir término variable independiente. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+      "operation": "diferencia-productos-no-identicos",
+      "family_id": "diferencia-productos-no-identicos",
+      "stimulus": "Calcula 27×(14−3)−5×(14+3). ¿Cuál es el valor?\nEl valor correcto del paso «Calcula el primer producto completo» es 375.\nEl resultado solicitado es 382.\nEn otro cálculo, la expresión (□+4)×9−(□+4)×3+2×□ equivale para todo entero □ a 8×□+24.",
+      "respuesta_esperada": "Falso · Falso · Verdadero",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R138 coeficientes afines exactos y subdecisiones verificadas R81",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "claim": "El valor correcto del paso «Calcula el primer producto completo» es 375.",
+            "value": "297",
+            "truth": false,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "El resultado solicitado es 382.",
+            "value": "212",
+            "truth": false,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "En otro cálculo, la expresión (□+4)×9−(□+4)×3+2×□ equivale para todo entero □ a 8×□+24.",
+            "left": [
+              "8",
+              "24"
+            ],
+            "right": [
+              "8",
+              "24"
+            ],
+            "truth": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-r138-adjudication.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Se multiplicó únicamente el primer término. El paso correcto da 297.\nSe cambió la resta exterior por suma. El resultado correcto es 212.\nExtrae 6×(□+4) de los dos productos y agrega 2×□; queda 8×□+24. La equivalencia se mantiene para cualquier entero.",
+      "distractors": {
+        "El valor correcto del paso «Calcula el primer producto completo» es 375.": "Se multiplicó únicamente el primer término. El paso correcto da 297.",
+        "El resultado solicitado es 382.": "Se cambió la resta exterior por suma. El resultado correcto es 212."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026, operaciones con números reales; OP-03. Extraer factor común de dos grupos y añadir término variable independiente. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Tres decisiones independientes: [{\"claim\":\"El valor correcto del paso «Calcula el primer producto completo» es 375.\",\"value\":\"297\",\"truth\":false,\"prior_verified_subdecision\":true},{\"claim\":\"El resultado solicitado es 382.\",\"value\":\"212\",\"truth\":false,\"prior_verified_subdecision\":true},{\"claim\":\"En otro cálculo, la expresión (□+4)×9−(□+4)×3+2×□ equivale para todo entero □ a 8×□+24.\",\"left\":[\"8\",\"24\"],\"right\":[\"8\",\"24\"],\"truth\":true}]; verificación algebraica exacta y subdecisiones R81 sin cambio."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres blancos independientes: paso, resultado y otro cálculo. El valor correcto del paso «Calcula el primer producto completo» es 375. Se multiplicó únicamente el primer término. El paso correcto da 297. | El resultado solicitado es 382. Se cambió la resta exterior por suma. El resultado correcto es 212."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Datos y agrupaciones explícitos en «Calcula 27×(14−3)−5×(14+3). ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero."
+        },
+        "E": {
+          "score": 3,
+          "reason": "El valor correcto del paso «Calcula el primer producto completo» es 375. Se multiplicó únicamente el primer término. El paso correcto da 297. | El resultado solicitado es 382. Se cambió la resta exterior por suma. El resultado correcto es 212. | En otro cálculo, la expresión (□+4)×9−(□+4)×3+2×□ equivale para todo entero □ a 8×□+24. Extrae 6×(□+4) de los dos productos y agrega 2×□; queda 8×□+24. La equivalencia se mantiene para cualquier entero."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Extraer factor común de dos grupos y añadir término variable independiente. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Diferencia de productos no idénticos; la transferencia resta dos factores exteriores sobre el mismo grupo y añade otro término variable. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y ocho trayectorias de clasificación R124: decisión V/F, devolución de todas las causas y continuación. No acredita dispositivo físico ni lector de pantalla."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "variation_signature": "Calcula #×(#−#)−#×(#+#). ¿Cuál es el valor?|(□+#)×#−(□+#)×#+#×□ = #×□+#",
+      "variation_justification": "Diferencia de productos no idénticos; la transferencia resta dos factores exteriores sobre el mismo grupo y añade otro término variable. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R81-B-observed.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json",
+        "src/test/rdg-operations-r141-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46793930361"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-7",
+        "hash": "46cd20a55d7e1630aae70f0a4b1e56b2ed41497ca7d3dd9ec178b728cde0524d",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R138/R81",
+        "production_ci": 46793930361,
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R134/R138 y publicación R141; sin firma docente",
+      "decision_basis": "CI y Render LIVE del mismo SHA; admisión nativa individual",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341",
+        "production_ci": 46793930361,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143163146183,
+        "browser_job": 143163145789,
+        "render_deploy": "dep-dc7nvh3rjlhs73bmqirg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a19e7a31389838b4cddd116059728c800f5bef38",
+        "pr_ci": 46793156272,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "0327165b411578b66742843f190b283848faee46d904dffea85d16cdc793736c"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-8",
+      "content_hash": "6600f69b9fa55f213c00373e6c3e44b2631554363d070fca55a9da72288563ca",
+      "content_identity_sha256": "6600f69b9fa55f213c00373e6c3e44b2631554363d070fca55a9da72288563ca",
+      "live_content_sha256": "6600f69b9fa55f213c00373e6c3e44b2631554363d070fca55a9da72288563ca",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribuir dos productos anidados y conservar los signos de una resta exterior. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+      "operation": "diferencia-productos-no-identicos",
+      "family_id": "diferencia-productos-no-identicos",
+      "stimulus": "Calcula 30×(15−4)−6×(15+4). ¿Cuál es el valor?\nEl resultado solicitado es 216.\nEl valor correcto del paso «Calcula el primer producto completo» es 330.\nEn otro cálculo, la expresión 5×(3×□−2)−[4×(□+7)−6] equivale para todo entero □ a 11×□−44.",
+      "respuesta_esperada": "Verdadero · Verdadero · Falso",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R138 coeficientes afines exactos y subdecisiones verificadas R81",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "claim": "El resultado solicitado es 216.",
+            "value": "216",
+            "truth": true,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "El valor correcto del paso «Calcula el primer producto completo» es 330.",
+            "value": "330",
+            "truth": true,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "En otro cálculo, la expresión 5×(3×□−2)−[4×(□+7)−6] equivale para todo entero □ a 11×□−44.",
+            "left": [
+              "11",
+              "-32"
+            ],
+            "right": [
+              "11",
+              "-44"
+            ],
+            "truth": false
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-r138-adjudication.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Los grupos no son idénticos y no se pueden cancelar. El primero vale 330; el segundo vale 114. Resta el segundo producto completo: 216.\nEl paso correcto da 330. Los grupos no son idénticos y no se pueden cancelar. El primero vale 330; el segundo vale 114. Resta el segundo producto completo: 216.\nExpande 15×□−10−4×□−28+6; quedan 11×□−32. La resta del corchete cambia −6 a +6, no a −6. Por tanto, la equivalencia propuesta es falsa.",
+      "distractors": {
+        "En otro cálculo, la expresión 5×(3×□−2)−[4×(□+7)−6] equivale para todo entero □ a 11×□−44.": "Expande 15×□−10−4×□−28+6; quedan 11×□−32. La resta del corchete cambia −6 a +6, no a −6. Por tanto, la equivalencia propuesta es falsa."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribuir dos productos anidados y conservar los signos de una resta exterior. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Tres decisiones independientes: [{\"claim\":\"El resultado solicitado es 216.\",\"value\":\"216\",\"truth\":true,\"prior_verified_subdecision\":true},{\"claim\":\"El valor correcto del paso «Calcula el primer producto completo» es 330.\",\"value\":\"330\",\"truth\":true,\"prior_verified_subdecision\":true},{\"claim\":\"En otro cálculo, la expresión 5×(3×□−2)−[4×(□+7)−6] equivale para todo entero □ a 11×□−44.\",\"left\":[\"11\",\"-32\"],\"right\":[\"11\",\"-44\"],\"truth\":false}]; verificación algebraica exacta y subdecisiones R81 sin cambio."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres blancos independientes: paso, resultado y otro cálculo. En otro cálculo, la expresión 5×(3×□−2)−[4×(□+7)−6] equivale para todo entero □ a 11×□−44. Expande 15×□−10−4×□−28+6; quedan 11×□−32. La resta del corchete cambia −6 a +6, no a −6. Por tanto, la equivalencia propuesta es falsa."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Datos y agrupaciones explícitos en «Calcula 30×(15−4)−6×(15+4). ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero."
+        },
+        "E": {
+          "score": 3,
+          "reason": "El resultado solicitado es 216. Los grupos no son idénticos y no se pueden cancelar. El primero vale 330; el segundo vale 114. Resta el segundo producto completo: 216. | El valor correcto del paso «Calcula el primer producto completo» es 330. El paso correcto da 330. Los grupos no son idénticos y no se pueden cancelar. El primero vale 330; el segundo vale 114. Resta el segundo producto completo: 216. | En otro cálculo, la expresión 5×(3×□−2)−[4×(□+7)−6] equivale para todo entero □ a 11×□−44. Expande 15×□−10−4×□−28+6; quedan 11×□−32. La resta del corchete cambia −6 a +6, no a −6. Por tanto, la equivalencia propuesta es falsa."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Distribuir dos productos anidados y conservar los signos de una resta exterior. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Diferencia de productos no idénticos; la transferencia distribuye dos factores y conserva el signo de la constante restada del corchete. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y ocho trayectorias de clasificación R124: decisión V/F, devolución de todas las causas y continuación. No acredita dispositivo físico ni lector de pantalla."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "variation_signature": "Calcula #×(#−#)−#×(#+#). ¿Cuál es el valor?|#×(#×□−#)−[#×(□+#)−#] = #×□−#",
+      "variation_justification": "Diferencia de productos no idénticos; la transferencia distribuye dos factores y conserva el signo de la constante restada del corchete. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R81-B-observed.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json",
+        "src/test/rdg-operations-r141-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46793930361"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-8",
+        "hash": "6600f69b9fa55f213c00373e6c3e44b2631554363d070fca55a9da72288563ca",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R138/R81",
+        "production_ci": 46793930361,
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R134/R138 y publicación R141; sin firma docente",
+      "decision_basis": "CI y Render LIVE del mismo SHA; admisión nativa individual",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341",
+        "production_ci": 46793930361,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143163146183,
+        "browser_job": 143163145789,
+        "render_deploy": "dep-dc7nvh3rjlhs73bmqirg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a19e7a31389838b4cddd116059728c800f5bef38",
+        "pr_ci": 46793156272,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "c819cf7588cceb675a8f3e8f91f325d46266bce4f4e7ed1756989d949509eb41"
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-9",
+      "content_hash": "fba07f839fccbce379edb9fa40c91db187ba9393e39539edd11f9be14b409084",
+      "content_identity_sha256": "fba07f839fccbce379edb9fa40c91db187ba9393e39539edd11f9be14b409084",
+      "live_content_sha256": "fba07f839fccbce379edb9fa40c91db187ba9393e39539edd11f9be14b409084",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01",
+        "OP-04"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026, operaciones con números reales; OP-01/OP-04. Raíz principal, producto, cociente de diferencia y suma/resta orientada; el producto solicitado no incluye la resta exterior. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+      "operation": "raiz-producto-cociente-agrupado",
+      "family_id": "raiz-producto-cociente-agrupado",
+      "stimulus": "Calcula 10 − √49 × 3 + (12 − 3) ÷ 3. ¿Cuál es el resultado?\nEl resultado solicitado es 34.\nEn otro cálculo, la expresión 28−√16×2+(16−6)÷2 vale 25.\nEl valor correcto del paso «Calcula el producto de la raíz principal por el factor» es -21.",
+      "respuesta_esperada": "Falso · Verdadero · Falso",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R138 coeficientes afines exactos y subdecisiones verificadas R81",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "claim": "El resultado solicitado es 34.",
+            "value": "-8",
+            "truth": false,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "En otro cálculo, la expresión 28−√16×2+(16−6)÷2 vale 25.",
+            "value": "25",
+            "truth": true,
+            "prior_verified_subdecision": true
+          },
+          {
+            "claim": "El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es -21.",
+            "value": "21",
+            "truth": false,
+            "prior_verified_subdecision": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-r138-adjudication.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "34=10+21+3: se sumó √49×3 en lugar de restarlo. √49=7, 7×3=21, (12−3)÷3=3; 10−21+3=−8.\nRaíz principal y producto primero; el cociente se aplica al grupo completo. 28−√16×2+(16−6)÷2 = 25. La afirmación coincide.\nEl producto pedido es √49×3=7×3=21. −21 es el término con la resta exterior incorporada; el paso solicita solo el producto, no su signo en la expresión completa.",
+      "distractors": {
+        "El resultado solicitado es 34.": "34=10+21+3: se sumó √49×3 en lugar de restarlo. √49=7, 7×3=21, (12−3)÷3=3; 10−21+3=−8.",
+        "El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es -21.": "El producto pedido es √49×3=7×3=21. −21 es el término con la resta exterior incorporada; el paso solicita solo el producto, no su signo en la expresión completa."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026, operaciones con números reales; OP-01/OP-04. Raíz principal, producto, cociente de diferencia y suma/resta orientada; el producto solicitado no incluye la resta exterior. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Tres decisiones independientes: [{\"claim\":\"El resultado solicitado es 34.\",\"value\":\"-8\",\"truth\":false,\"prior_verified_subdecision\":true},{\"claim\":\"En otro cálculo, la expresión 28−√16×2+(16−6)÷2 vale 25.\",\"value\":\"25\",\"truth\":true,\"prior_verified_subdecision\":true},{\"claim\":\"El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es -21.\",\"value\":\"21\",\"truth\":false,\"prior_verified_subdecision\":true}]; verificación algebraica exacta y subdecisiones R81 sin cambio."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres blancos independientes: paso, resultado y otro cálculo. El resultado solicitado es 34. 34=10+21+3: se sumó √49×3 en lugar de restarlo. √49=7, 7×3=21, (12−3)÷3=3; 10−21+3=−8. | El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es -21. El producto pedido es √49×3=7×3=21. −21 es el término con la resta exterior incorporada; el paso solicita solo el producto, no su signo en la expresión completa."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Datos y agrupaciones explícitos en «Calcula 10 − √49 × 3 + (12 − 3) ÷ 3. ¿Cuál es el resultado?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero."
+        },
+        "E": {
+          "score": 3,
+          "reason": "El resultado solicitado es 34. 34=10+21+3: se sumó √49×3 en lugar de restarlo. √49=7, 7×3=21, (12−3)÷3=3; 10−21+3=−8. | En otro cálculo, la expresión 28−√16×2+(16−6)÷2 vale 25. Raíz principal y producto primero; el cociente se aplica al grupo completo. 28−√16×2+(16−6)÷2 = 25. La afirmación coincide. | El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es -21. El producto pedido es √49×3=7×3=21. −21 es el término con la resta exterior incorporada; el paso solicita solo el producto, no su signo en la expresión completa."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Raíz principal, producto, cociente de diferencia y suma/resta orientada; el producto solicitado no incluye la resta exterior. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Raíz y cociente agrupado: el segundo estímulo modifica radicando, factor y cociente; requiere volver a evaluar el orden de operaciones. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y ocho trayectorias de clasificación R124: decisión V/F, devolución de todas las causas y continuación. No acredita dispositivo físico ni lector de pantalla."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "VARIANTE_PEDAGOGICA_CONTROLADA",
+      "variation_signature": "Calcula # − √# × # + (# − #) ÷ #. ¿Cuál es el resultado?|#−√#×#+(#−#)÷#",
+      "variation_justification": "Raíz y cociente agrupado: el segundo estímulo modifica radicando, factor y cociente; requiere volver a evaluar el orden de operaciones. Consolidación/variante controlada 7.10; estructura compartida no es duplicado material; ambas decisiones se contrastaron sin coincidencia exacta y con rotación observada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R138-R123-ABCDEF.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R81-B-observed.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json",
+        "src/test/rdg-operations-r141-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46793930361"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-9",
+        "hash": "fba07f839fccbce379edb9fa40c91db187ba9393e39539edd11f9be14b409084",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R138/R81",
+        "production_ci": 46793930361,
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R134/R138 y publicación R141; sin firma docente",
+      "decision_basis": "CI y Render LIVE del mismo SHA; admisión nativa individual",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d46cb8ceef5f6638765b94580f288aef3058b341",
+        "production_ci": 46793930361,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143163146183,
+        "browser_job": 143163145789,
+        "render_deploy": "dep-dc7nvh3rjlhs73bmqirg",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a19e7a31389838b4cddd116059728c800f5bef38",
+        "pr_ci": 46793156272,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "3f8d2c20783acce3fd8f895edbb7d5bf88371cffb57007bdb6fe28b24bd542b7"
+    }
+  ]
+}

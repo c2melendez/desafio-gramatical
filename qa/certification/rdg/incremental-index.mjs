@@ -275,7 +275,7 @@ export function macroProjection(rows,fronts,indexes,liveCells,globalInventory){
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  try{
-  const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v141.json','utf8'));
+  const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v144.json','utf8'));
   const [{coverageRows},{inventoryItems}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
   const liveCells=new Map();
   const executed=await runFronts(checkpoint.fronts.filter(f=>f.phase==='P2'),async f=>{
