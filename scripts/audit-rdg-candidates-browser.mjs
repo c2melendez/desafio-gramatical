@@ -30,14 +30,17 @@ try{for(const [engine,browserType] of [['chromium',chromium],['firefox',firefox]
  for(const [i,answer] of spec.answers.entries()){
  const group=page.getByRole('group',{name:'Alternativas'}),right=group.getByRole('button',{name:answer,exact:true});await right.waitFor();
  if(i<spec.guided){assert.ok(await right.isDisabled());const reveal=page.getByRole('button',{name:'Revelar siguiente relación'});while(await reveal.isEnabled())await reveal.click();const concepts=page.getByRole('group',{name:'Relaciones conceptuales'}).getByRole('button'),key=spec.decisions[i];await concepts.nth((key+1)%3).click();assert.ok(await right.isDisabled());await concepts.nth(key).click();assert.ok(await right.isEnabled());}
- else{assert.equal(await page.getByRole('region',{name:'Organizador de razonamiento'}).count(),0);assert.equal(await page.getByRole('region',{name:'Decisión conceptual'}).count(),0);assert.equal(await page.getByRole('region',{name:/Fundamentos de la idea principal|Laboratorio de relaciones celulares/}).count(),0);}
+ else{assert.equal(await page.getByRole('region',{name:'Organizador de razonamiento'}).count(),0);assert.equal(await page.getByRole('region',{name:'Decisión conceptual'}).count(),0);assert.equal(await page.getByRole('region',{name:/Fundamentos de la idea principal|Laboratorio de relaciones celulares|Fundamentos de la célula/}).count(),0);}
  const chooseRight=(i+(profile==='mobile'?1:0))%2===0;
  if(chooseRight){await right.focus();await page.keyboard.press('Enter');correct++;if(i>=spec.guided)transferCorrect++;}
  else{const opts=group.getByRole('button');let chosen=false;for(let j=0;j<await opts.count();j++)if((await opts.nth(j).innerText())!==answer){await opts.nth(j).click();chosen=true;break;}assert.ok(chosen);wrong++;}
  const feedback=page.getByRole('status');await feedback.getByText(chooseRight?'Correcto':'Revisa tu decisión',{exact:true}).waitFor();assert.ok((await feedback.innerText()).length>40);assert.equal(await page.evaluate(()=>document.activeElement?.getAttribute('role')),'status');await feedback.getByRole('button',{name:'Continuar'}).click();
+ const expectedHeading=i+1===spec.answers.length?'H2':'H3';
+ await page.waitForFunction(tag=>document.activeElement?.tagName===tag&&document.activeElement?.getAttribute('tabindex')==='-1',expectedHeading);
+ assert.equal(await page.evaluate(()=>document.activeElement?.tagName),expectedHeading,'focus after Continue');
  }
  await page.getByRole('status').getByText('Aciertos de transferencia: '+transferCorrect+' de '+(spec.answers.length-spec.guided),{exact:true}).waitFor();
- await page.getByRole('button',{name:'Reiniciar repaso'}).click();await page.getByText('Actividad 1 de '+spec.answers.length,{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Reiniciar repaso'}).click();await page.getByText('Actividad 1 de '+spec.answers.length,{exact:true}).waitFor();await page.waitForFunction(()=>document.activeElement?.tagName==='H3'&&document.activeElement?.getAttribute('tabindex')==='-1');
  await page.setViewportSize({width:360,height:800});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow');
  await page.screenshot({path:out+'/'+engine+'-'+profile+'-'+spec.key+'.png',fullPage:true});
  const back=page.getByRole('link',{name:'Volver a los juegos'}).first();await back.focus();await page.keyboard.press('Enter');if(production){
