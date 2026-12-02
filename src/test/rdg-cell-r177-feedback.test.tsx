@@ -3,6 +3,7 @@ import {cleanup,fireEvent,render,screen,within} from "@testing-library/react";
 import {SCIENCE_LEVELS} from "@/lib/science-m1";
 import {cellR148Quiz} from "@/lib/science-cell-r148-quiz-candidate";
 import {cellR149Construction} from "@/lib/science-cell-r149-construction-candidate";
+import {assessCellQuiz,assessCellConstruction} from "@/lib/science-cell-r175-oracles";
 import {cellR177Quiz,cellR177Construction} from "@/lib/science-cell-r177-feedback";
 import {ScienceExerciseCard} from "@/components/games/ScienceExerciseCard";
 import {createHash} from "node:crypto";
@@ -43,3 +44,58 @@ it("R177 renders the selected causal feedback in the actual game card without di
   }
  }
 });
+
+it("R179 reconstructs B on every exact R177 successor and exercises every alternative in the real game card",()=>{
+ const ids=new Set<string>();let quizPaths=0,constructionPaths=0,decisions=0;
+ for(const level of SCIENCE_LEVELS){
+  const quiz=cellR177Quiz(level),construction=cellR177Construction(level);
+  const oldQuiz=cellR148Quiz(level),oldConstruction=cellR149Construction(level);
+  expect(quiz.length).toBe(oldQuiz.length);expect(construction.length).toBe(oldConstruction.length);
+  for(const [i,q] of quiz.entries()){
+   expect(ids.has(q.id)).toBe(false);ids.add(q.id);
+   expect(q.id).toBe(oldQuiz[i].id);expect(hash(q)).not.toBe(hash(oldQuiz[i]));
+   const reconstructed=assessCellQuiz(q);
+   expect(reconstructed).toEqual(assessCellQuiz(oldQuiz[i]));
+   expect(reconstructed).toHaveLength(2);decisions+=2;
+   for(let choice=0;choice<4;choice++){
+    const view=render(<ScienceExerciseCard item={q} onResult={()=>{}} onNext={()=>{}} isLast={false}/>);
+    try{
+     expect(screen.queryByTestId("learning-feedback")).toBeNull();
+     fireEvent.click(screen.getByRole("button",{name:q.options[choice],exact:true}));
+     expect(screen.getByTestId("learning-feedback").textContent).toContain(q.causalFeedback!.optionExplanations![choice]);
+     quizPaths++;
+    }finally{view.unmount();}
+   }
+   console.log("ADM_R179_CELL_ID "+JSON.stringify({id:q.id,predecessor_hash:hash(oldQuiz[i]),candidate_hash:hash(q),B:{status:"VERIFIED",decisions:reconstructed},option_paths:4,semantic_status:"REVIEW",limits:"DOM, not complete H or RDG"}));
+  }
+  for(const [i,q] of construction.entries()){
+   expect(ids.has(q.id)).toBe(false);ids.add(q.id);
+   expect(q.id).toBe(oldConstruction[i].id);expect(hash(q)).not.toBe(hash(oldConstruction[i]));
+   const reconstructed=assessCellConstruction(q);
+   expect(reconstructed).toEqual(assessCellConstruction(oldConstruction[i]));
+   expect(reconstructed.keys).toHaveLength(2);decisions+=2;
+   // Rotate pairings so every option of both steps is exercised, including the
+   // fully correct pair. Existing R177 test retains the full Cartesian check
+   // for one witness per level, including mixed correct/incorrect states.
+   const offset=(q.steps[1].answerIndex-q.steps[0].answerIndex+4)%4;
+   for(let a=0;a<4;a++){
+    const b=(a+offset)%4;
+    const view=render(<ScienceExerciseCard item={q} onResult={()=>{}} onNext={()=>{}} isLast={false}/>);
+    try{
+     expect(screen.queryByTestId("learning-feedback")).toBeNull();
+     fireEvent.click(screen.getByRole("button",{name:q.steps[0].choices[a],exact:true}));
+     expect(screen.queryByTestId("learning-feedback")).toBeNull();
+     fireEvent.click(screen.getByRole("button",{name:q.steps[1].choices[b],exact:true}));
+     const feedback=screen.getByTestId("learning-feedback").textContent;
+     expect(feedback).toContain(q.causalFeedback!.stepOptionExplanations![0][a]);
+     expect(feedback).toContain(q.causalFeedback!.stepOptionExplanations![1][b]);
+     constructionPaths++;
+    }finally{view.unmount();}
+   }
+   console.log("ADM_R179_CELL_ID "+JSON.stringify({id:q.id,predecessor_hash:hash(oldConstruction[i]),candidate_hash:hash(q),B:{status:"VERIFIED",decisions:reconstructed},step_option_paths:8,paired_ui_paths:4,semantic_status:"REVIEW",limits:"DOM, not complete H or RDG"}));
+  }
+ }
+ expect(ids.size).toBe(300);expect(decisions).toBe(600);
+ expect(quizPaths).toBe(600);expect(constructionPaths).toBe(600);
+ console.log("ADM_R179_CELL "+JSON.stringify({ids:ids.size,B_verified:ids.size,decisions,ui_paths:quizPaths+constructionPaths,alternative_decisions:quizPaths+2*constructionPaths,new_pass:0}));
+},180000);
