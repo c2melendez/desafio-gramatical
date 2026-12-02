@@ -241,3 +241,15 @@ export function operationsR130Receipts(context,read=path=>readFileSync(path)){
  need(context.criteria_revision==='7.10','R130 requires current policy');
  return operationsR126Receipts(context,read).filter(r=>['F','G'].includes(r.criterion)).map(r=>({...r,receipt_id:r.id+':r130:'+r.criterion,criteria_revision:'7.10',reason:r.reason+(r.criterion==='F'?' Revisión 7.10: carga relativa pertinente, sin exigir novedad cognitiva.':' Revisión 7.10: estímulo y decisión propios contrastados, no duplicado material; no se exige novedad ilimitada.')}));
 }
+
+ // R134 consumes individual G/H decisions from exact R124 and R129 logs.
+ // The predecessor hash never inherits these decisions.
+ export function operationsR134Receipts(context,read=path=>readFileSync(path)){
+  need(context.scope==='MAT-ARIT-01'&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.10','wrong R134 scope');
+  const path='qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json',bytes=read(path),e=JSON.parse(bytes),dependencies=JSON.parse(read('qa/certification/rdg/contracts/MAT-ARIT-01-R4.json')).dependency_hashes;
+  need(e.authority==='INDIVIDUAL_R123_GH_REVIEW_NO_PASS'&&e.criteria_revision==='7.10'&&e.scope===context.scope&&e.local.head==='594767a9f965be5fb4398450ecb728f628a4d9d7'&&e.local.run===46764986914&&e.local.job===143063190024&&e.local.conclusion==='success'&&e.bilateral.head==='f707043fba5c3f7019148ec2f1b8426b88cc9606'&&e.bilateral.run===46783607058&&e.bilateral.job===143127827599&&e.bilateral.conclusion==='success'&&e.records.length===15&&new Set(e.records.map(x=>x.id)).size===15&&e.new_pass===0,'invalid R134 evidence');
+  return e.records.flatMap(r=>{
+   need(hex(r.content_sha256)&&r.local.id===r.id&&r.local.hash===r.content_sha256&&r.local.mode==='clasificar'&&r.local.fields.length===2&&r.local.exact.length===0&&r.local.appearances>0&&r.local.max_same_operation>0&&r.local.max_same_operation<=3&&r.ui_paths===8&&r.semantic_status==='REVIEW'&&r.bilateral.length===2&&new Set(r.bilateral.map(x=>x.scope)).size===2&&r.bilateral.every(x=>x.id===r.id&&x.hash===r.content_sha256&&x.exact.length===0&&x.structural.length===0&&JSON.stringify(x.fields)===JSON.stringify(r.local.fields))&&Object.keys(r.rubric).sort().join('')==='GH','invalid R134 identity '+r.id);
+   return Object.entries(r.rubric).map(([criterion,v])=>{need(v.score===3&&text(v.reason),'invalid R134 assessment');return {receipt_id:r.id+':r134:'+criterion,id:r.id,content_sha256:r.content_sha256,repository:context.repository,scope:context.scope,criteria_revision:'7.10',dependencies,criterion,kind:'INDIVIDUAL_CRITERION',reason:v.reason,score:3,source_ref:path,source_sha256:sha(bytes)};});
+  });
+ }
