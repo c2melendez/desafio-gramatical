@@ -49,9 +49,9 @@ export function ReviewActivity({task,transfer=false,options=task.options}:{task:
   if(transfer)setHint(false);
  },[transfer]);
  useEffect(()=>{
-  if(checked)feedback.current?.focus();
+  if(feedbackVisible)feedback.current?.focus();
   else if(retried.current){checkButton.current?.focus();retried.current=false;}
- },[checked]);
+ },[feedbackVisible]);
  return <section aria-labelledby={"task-"+task.id} className="card-ink bg-card p-4 sm:p-6 space-y-4">
   <h2 id={"task-"+task.id} className="text-2xl font-black">{task.title}</h2>
   {!transfer&&task.bridge&&<Bridge steps={task.bridge}/>}
