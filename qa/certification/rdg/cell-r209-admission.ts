@@ -3,11 +3,11 @@
 // Production E1 must be recovered and independently verified before admission.
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
-import {SCIENCE_LEVELS,SCIENCE_MODES} from "@/lib/science-m1";
-import {scienceR205LivePool} from "@/lib/science-cell-r205-activation";
+import {SCIENCE_LEVELS,SCIENCE_MODES} from "../../../src/lib/science-m1";
+import {scienceR205LivePool} from "../../../src/lib/science-cell-r205-activation";
 import {buildCellCandidateDossiers} from "./cell-r185-adjudication";
-import {assessCellR147} from "@/lib/science-cell-r147-oracle";
-import {assessCellQuiz,assessCellConstruction} from "@/lib/science-cell-r175-oracles";
+import {assessCellR147} from "../../../src/lib/science-cell-r147-oracle";
+import {assessCellQuiz,assessCellConstruction} from "../../../src/lib/science-cell-r175-oracles";
 // @ts-expect-error native JS
 import {loadFront} from "./incremental-index.mjs";
 const root="qa/certification/rdg/";
