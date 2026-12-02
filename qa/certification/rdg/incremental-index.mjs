@@ -79,7 +79,7 @@ export async function readNativeLedger(path,read=path=>readFileSync(path)){
  need(Object.keys(data.source_blob_pins??{}).length===required.length,'incomplete dossier source pins');
  for(const p of required){const bytes=read(p);need(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===data.source_blob_pins[p],'stale dossier source '+p);}
  const {prepareCellAdmission}=await import('./cell-r209-admission.ts');
- const prepared=await prepareCellAdmission();
+ const prepared=await prepareCellAdmission(loadFront);
  need(prepared.authority==='NATIVE_ADMISSION_PROPOSAL_NO_PASS'&&prepared.records.length===375&&prepared.holds.length===75&&prepared.new_pass===0,'inconsistent dossier authority');
  need(data.decisions.length===375&&data.summary.remaining===75,'incomplete individual decisions');
  return {...data,records:materializeNativeDecisions(prepared,data.decisions,proof,data.summary).records};
