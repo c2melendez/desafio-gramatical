@@ -1,0 +1,505 @@
+{
+  "scope": "MAT-ARIT-01",
+  "status": "PASS_SEMANTIC",
+  "criteria_revision": "7.10",
+  "policy_version": "8.0",
+  "summary": {
+    "prior_pass": 286,
+    "new_pass": 3,
+    "total_pass": 289,
+    "remaining": 161,
+    "teacher_approved": 0,
+    "empirical_evaluated": 0
+  },
+  "source_paths": [
+    "qa/certification/rdg/evidence/MAT-ARIT-01-R126-R119-individual.json",
+    "qa/certification/rdg/evidence/MAT-ARIT-01-R130-activation.json",
+    "qa/certification/rdg/continuity-v130.json"
+  ],
+  "publication_evidence": {
+    "published_sha": "4d7b206dbf89cb3091696b7b72cafa5f852f4f9d",
+    "production_ci": 46785401710,
+    "production_ci_status": "SUCCESS",
+    "production_ci_job": 143133936073,
+    "browser_job": 143133935678,
+    "render_deploy": "dep-dc7n15uc6qcc739epi9g",
+    "render_status": "LIVE_WHEN_OBSERVED",
+    "review_head": "a64a17ad80a1cc20531d858170af940e99cc66ec",
+    "pr_ci": 46783892443,
+    "pr_ci_status": "SUCCESS",
+    "observed_at": "2026-12-01"
+  },
+  "records": [
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-0",
+      "content_hash": "c815838ef4c8d16cd50c3675f92c3d25b00eec5db8defc896c942401cb93d49a",
+      "content_identity_sha256": "c815838ef4c8d16cd50c3675f92c3d25b00eec5db8defc896c942401cb93d49a",
+      "live_content_sha256": "c815838ef4c8d16cd50c3675f92c3d25b00eec5db8defc896c942401cb93d49a",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "quiz",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026 p.6; OP-01/03, A8/A16.",
+      "operation": "r119-diferencia-productos-misma-incognita",
+      "family_id": "r119-diferencia-productos-misma-incognita",
+      "stimulus": "Completa (□+7)×6−(□−2)×4 = 80. El mismo entero sustituye ambos cuadros. ¿Cuál es?",
+      "respuesta_esperada": "15",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R119 reconstrucción independiente de clave, paso y seis alternativas; R126/R130 revisión y activación",
+        "checked": 8,
+        "mismatches": 0,
+        "computed": [
+          {
+            "target": "FINAL",
+            "value": "15"
+          },
+          {
+            "target": "STEP",
+            "value": "50"
+          }
+        ],
+        "source_script": "qa/certification/rdg/visible-operation-oracle.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Distribuye ambos productos: 6×□+42−4×□+8=80. Agrupa: 2×□+50=80. Resta 50 y divide por 2: □=15. Comprueba 22×6−13×4=80.",
+      "distractors": {
+        "final:23": "Se trató −(□−2)×4 como −4×□−8, obteniendo constante 34.",
+        "final:5": "Se dividió 80−50 entre 6, sin reunir los términos con □.",
+        "final:30": "Se omitió dividir la diferencia 80−50 entre 2.",
+        "mid:34": "Se aplicó mal el signo exterior al −2 del segundo grupo.",
+        "mid:42": "Se omitió el término constante del segundo producto.",
+        "mid:8": "Se omitió el término constante del primer producto."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026 p.6, OP-01/03; Distribuir productos de distinta pendiente y restar un grupo con constante negativa; reunir 2×□+50=80, obtener 15 y verificar 132−52=80."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Distribuir productos de distinta pendiente y restar un grupo con constante negativa; reunir 2×□+50=80, obtener 15 y verificar 132−52=80. Oráculo visible R119 aprobado."
+        },
+        "C": {
+          "score": 3,
+          "reason": "23 conserva −8 en vez de +8; 5 divide 30 entre el coeficiente original 6; 30 omite dividir por 2."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad explícita, agrupación visible y mismo entero en ambos cuadros; respuesta única."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Distribuir productos de distinta pendiente y restar un grupo con constante negativa; reunir 2×□+50=80, obtener 15 y verificar 132−52=80. 23 conserva −8 en vez de +8; 5 divide 30 entre el coeficiente original 6; 30 omite dividir por 2. Feedback de decisiones visibles verificado en R124."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Resuelve una igualdad con dos apariciones de incógnita en productos distintos, no tres inversas consecutivas. Revisión 7.10: carga relativa pertinente, sin exigir novedad cognitiva."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Resuelve una igualdad con dos apariciones de incógnita en productos distintos, no tres inversas consecutivas. Sin coincidencias exactas ni estructurales locales y bilaterales observadas; máximo por sesión 1. Revisión 7.10: estímulo y decisión propios contrastados, no duplicado material; no se exige novedad ilimitada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y 4 trayectorias de interfaz con feedback y continuación; no acredita lector de pantalla físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.9",
+        "B": "7.9",
+        "C": "7.9",
+        "D": "7.9",
+        "E": "7.9",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.9"
+      },
+      "policy_version": "8.0",
+      "variation_class": "TRANSFERENCIA",
+      "variation_signature": "Completa (□+#)×#−(□−#)×# = #. El mismo entero sustituye ambos cuadros. ¿Cuál es?",
+      "variation_justification": "Resuelve una igualdad con dos apariciones de incógnita en productos distintos, no tres inversas consecutivas. Sin coincidencias exactas ni estructurales locales y bilaterales observadas; máximo por sesión 1. Revisión 7.10: estímulo y decisión propios contrastados, no duplicado material; no se exige novedad ilimitada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R126-R119-individual.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R126-R119-individual.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R130-activation.json",
+        "src/test/rdg-operations-r119-repairs.test.ts",
+        "src/test/rdg-operations-r124-full-successor.test.tsx",
+        "src/test/rdg-operations-r130-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46785401710"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m1-aritmetica-operaciones-quiz-avanzado-0",
+        "hash": "c815838ef4c8d16cd50c3675f92c3d25b00eec5db8defc896c942401cb93d49a",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R119/R124/R126/R130",
+        "production_ci": 46785401710,
+        "published_sha": "4d7b206dbf89cb3091696b7b72cafa5f852f4f9d"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R126 y R130; admisión nativa R135; sin firma docente",
+      "decision_basis": "CI y Render LIVE del SHA R130 observados; identidad exacta; criterios A–H y oráculo independiente",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "4d7b206dbf89cb3091696b7b72cafa5f852f4f9d",
+        "production_ci": 46785401710,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143133936073,
+        "browser_job": 143133935678,
+        "render_deploy": "dep-dc7n15uc6qcc739epi9g",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a64a17ad80a1cc20531d858170af940e99cc66ec",
+        "pr_ci": 46783892443,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "ed283d9fd83af11fdb57c0bc14d2e6bfd1ed6e3b0b68ff5e832f983ee26caeb0"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-8",
+      "content_hash": "2f1e02fb7bbaf73509ef75aebf1e9edd4856f19f4a4d0a6e7ee0bb98bfd0c9dd",
+      "content_identity_sha256": "2f1e02fb7bbaf73509ef75aebf1e9edd4856f19f4a4d0a6e7ee0bb98bfd0c9dd",
+      "live_content_sha256": "2f1e02fb7bbaf73509ef75aebf1e9edd4856f19f4a4d0a6e7ee0bb98bfd0c9dd",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "quiz",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026 p.6; OP-01/03, A8/A16.",
+      "operation": "r119-sustraendo-frente-producto-dos-miembros",
+      "family_id": "r119-sustraendo-frente-producto-dos-miembros",
+      "stimulus": "Completa 84−4×(□+3) = 2×(□−6)+18. El mismo entero sustituye ambos cuadros. ¿Cuál es?",
+      "respuesta_esperada": "11",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R119 reconstrucción independiente de clave, paso y seis alternativas; R126/R130 revisión y activación",
+        "checked": 8,
+        "mismatches": 0,
+        "computed": [
+          {
+            "target": "FINAL",
+            "value": "11"
+          },
+          {
+            "target": "STEP",
+            "value": "6"
+          }
+        ],
+        "source_script": "qa/certification/rdg/visible-operation-oracle.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "El izquierdo es 72−4×□ y el derecho es 2×□+6. Reúne los términos con □: 66=6×□. Divide entre 6: □=11. Comprueba 84−4×14=28 y 2×5+18=28.",
+      "distractors": {
+        "final:7": "Se convirtió −6 en +6 al distribuir el lado derecho: queda constante 30 y □=7.",
+        "final:33": "Se usó 4−2 en vez de 4+2 al reunir los términos con □.",
+        "final:66": "Se omitió dividir la diferencia de constantes entre 6.",
+        "mid:30": "Se sumó 2×6 a 18 en vez de restarlo.",
+        "mid:-12": "Se omitió el sumando 18.",
+        "mid:18": "Se omitió el término constante −12 del producto."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026 p.6, OP-01/03; Restar 4×(□+3) y distribuir 2×(□−6); 72−4×□=2×□+6 implica 66=6×□; comprobar 28 en ambos miembros."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Restar 4×(□+3) y distribuir 2×(□−6); 72−4×□=2×□+6 implica 66=6×□; comprobar 28 en ambos miembros. Oráculo visible R119 aprobado."
+        },
+        "C": {
+          "score": 3,
+          "reason": "7 conserva +12 en el producto derecho; 33 resta coeficientes en vez de sumarlos; 66 omite división."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad explícita, agrupación visible y mismo entero en ambos cuadros; respuesta única."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Restar 4×(□+3) y distribuir 2×(□−6); 72−4×□=2×□+6 implica 66=6×□; comprobar 28 en ambos miembros. 7 conserva +12 en el producto derecho; 33 resta coeficientes en vez de sumarlos; 66 omite división. Feedback de decisiones visibles verificado en R124."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Reúne términos desconocidos en lados opuestos con signo exterior negativo y contrasta constantes. Revisión 7.10: carga relativa pertinente, sin exigir novedad cognitiva."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Reúne términos desconocidos en lados opuestos con signo exterior negativo y contrasta constantes. Sin coincidencias exactas ni estructurales locales y bilaterales observadas; máximo por sesión 1. Revisión 7.10: estímulo y decisión propios contrastados, no duplicado material; no se exige novedad ilimitada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y 4 trayectorias de interfaz con feedback y continuación; no acredita lector de pantalla físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.9",
+        "B": "7.9",
+        "C": "7.9",
+        "D": "7.9",
+        "E": "7.9",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.9"
+      },
+      "policy_version": "8.0",
+      "variation_class": "TRANSFERENCIA",
+      "variation_signature": "Completa #−#×(□+#) = #×(□−#)+#. El mismo entero sustituye ambos cuadros. ¿Cuál es?",
+      "variation_justification": "Reúne términos desconocidos en lados opuestos con signo exterior negativo y contrasta constantes. Sin coincidencias exactas ni estructurales locales y bilaterales observadas; máximo por sesión 1. Revisión 7.10: estímulo y decisión propios contrastados, no duplicado material; no se exige novedad ilimitada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R126-R119-individual.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R126-R119-individual.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R130-activation.json",
+        "src/test/rdg-operations-r119-repairs.test.ts",
+        "src/test/rdg-operations-r124-full-successor.test.tsx",
+        "src/test/rdg-operations-r130-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46785401710"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m1-aritmetica-operaciones-quiz-avanzado-8",
+        "hash": "2f1e02fb7bbaf73509ef75aebf1e9edd4856f19f4a4d0a6e7ee0bb98bfd0c9dd",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R119/R124/R126/R130",
+        "production_ci": 46785401710,
+        "published_sha": "4d7b206dbf89cb3091696b7b72cafa5f852f4f9d"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R126 y R130; admisión nativa R135; sin firma docente",
+      "decision_basis": "CI y Render LIVE del SHA R130 observados; identidad exacta; criterios A–H y oráculo independiente",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "4d7b206dbf89cb3091696b7b72cafa5f852f4f9d",
+        "production_ci": 46785401710,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143133936073,
+        "browser_job": 143133935678,
+        "render_deploy": "dep-dc7n15uc6qcc739epi9g",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a64a17ad80a1cc20531d858170af940e99cc66ec",
+        "pr_ci": 46783892443,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "77004329aa5afc0f8734e16f7e815dc5f456eff22e8bc10bf7542e9660cd9e0d"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-1",
+      "content_hash": "f3b04dfd6bea71b2a23f9770a73565184becaebe04fc3ef127c5081cb172272e",
+      "content_identity_sha256": "f3b04dfd6bea71b2a23f9770a73565184becaebe04fc3ef127c5081cb172272e",
+      "live_content_sha256": "f3b04dfd6bea71b2a23f9770a73565184becaebe04fc3ef127c5081cb172272e",
+      "activation_required": true,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "construir",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "Guía UNAH 2026 p.6; OP-01/03, A8/A16.",
+      "operation": "r119-factor-agrupado-y-comparar-coeficientes",
+      "family_id": "r119-factor-agrupado-y-comparar-coeficientes",
+      "stimulus": "Completa (□−9)×(14−8) = 4×(□+2)+22. El mismo entero sustituye ambos cuadros. ¿Cuál es?",
+      "respuesta_esperada": "42",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "R119 reconstrucción independiente de clave, paso y seis alternativas; R126/R130 revisión y activación",
+        "checked": 8,
+        "mismatches": 0,
+        "computed": [
+          {
+            "target": "FINAL",
+            "value": "42"
+          },
+          {
+            "target": "STEP",
+            "value": "2"
+          }
+        ],
+        "source_script": "qa/certification/rdg/visible-operation-oracle.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "14−8=6. Distribuye: 6×□−54=4×□+8+22. Resta 4×□ a ambos miembros y suma 54: 2×□=84. Divide entre 2: □=42. Comprueba 33×6=198 y 4×44+22=198.",
+      "distractors": {
+        "final:-12": "Se restó 54 al lado derecho en vez de recuperarlo: (30−54)÷2.",
+        "final:84": "Se omitió dividir por el coeficiente 2.",
+        "final:14": "Se dividió 84 entre 6 sin descontar el coeficiente 4 del otro miembro.",
+        "mid:10": "Se sumaron los coeficientes 6 y 4 en vez de restarlos.",
+        "mid:-2": "Se invirtió el orden 6−4.",
+        "mid:6": "Se omitió trasladar el término 4×□."
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026 p.6, OP-01/03; Evaluar 14−8=6; 6×□−54=4×□+30; reunir 2×□=84, obtener 42; comprobar 198 en ambos miembros."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Evaluar 14−8=6; 6×□−54=4×□+30; reunir 2×□=84, obtener 42; comprobar 198 en ambos miembros. Oráculo visible R119 aprobado."
+        },
+        "C": {
+          "score": 3,
+          "reason": "−12 resta 54 en vez de sumarlo; 84 omite división; 14 divide entre 6 sin trasladar 4×□. Paso: 10 suma coeficientes, −2 invierte resta y 6 omite trasladar 4."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad explícita, agrupación visible y mismo entero en ambos cuadros; respuesta única."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Evaluar 14−8=6; 6×□−54=4×□+30; reunir 2×□=84, obtener 42; comprobar 198 en ambos miembros. −12 resta 54 en vez de sumarlo; 84 omite división; 14 divide entre 6 sin trasladar 4×□. Paso: 10 suma coeficientes, −2 invierte resta y 6 omite trasladar 4. Feedback de decisiones visibles verificado en R124."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Evalúa factor agrupado y compara coeficientes en ambos miembros, con decisión intermedia y final. Revisión 7.10: carga relativa pertinente, sin exigir novedad cognitiva."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Evalúa factor agrupado y compara coeficientes en ambos miembros, con decisión intermedia y final. Sin coincidencias exactas ni estructurales locales y bilaterales observadas; máximo por sesión 1. Revisión 7.10: estímulo y decisión propios contrastados, no duplicado material; no se exige novedad ilimitada."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y 16 trayectorias de interfaz con feedback y continuación; no acredita lector de pantalla físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.9",
+        "B": "7.9",
+        "C": "7.9",
+        "D": "7.9",
+        "E": "7.9",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.9"
+      },
+      "policy_version": "8.0",
+      "variation_class": "TRANSFERENCIA",
+      "variation_signature": "Completa (□−#)×(#−#) = #×(□+#)+#. El mismo entero sustituye ambos cuadros. ¿Cuál es?",
+      "variation_justification": "Evalúa factor agrupado y compara coeficientes en ambos miembros, con decisión intermedia y final. Sin coincidencias exactas ni estructurales locales y bilaterales observadas; máximo por sesión 1. Revisión 7.10: estímulo y decisión propios contrastados, no duplicado material; no se exige novedad ilimitada.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/desafio-gramatical/actions/runs/46764986914/job/143063190024",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R126-R119-individual.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R126-R119-individual.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R130-activation.json",
+        "src/test/rdg-operations-r119-repairs.test.ts",
+        "src/test/rdg-operations-r124-full-successor.test.tsx",
+        "src/test/rdg-operations-r130-activation.test.ts",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/46785401710"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m1-aritmetica-operaciones-construir-avanzado-1",
+        "hash": "f3b04dfd6bea71b2a23f9770a73565184becaebe04fc3ef127c5081cb172272e",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R119/R124/R126/R130",
+        "production_ci": 46785401710,
+        "published_sha": "4d7b206dbf89cb3091696b7b72cafa5f852f4f9d"
+      },
+      "reviewed_at": "2026-12-01",
+      "modelo_revisor": "Adjudicación individual R126 y R130; admisión nativa R135; sin firma docente",
+      "decision_basis": "CI y Render LIVE del SHA R130 observados; identidad exacta; criterios A–H y oráculo independiente",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "4d7b206dbf89cb3091696b7b72cafa5f852f4f9d",
+        "production_ci": 46785401710,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143133936073,
+        "browser_job": 143133935678,
+        "render_deploy": "dep-dc7n15uc6qcc739epi9g",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "a64a17ad80a1cc20531d858170af940e99cc66ec",
+        "pr_ci": 46783892443,
+        "pr_ci_status": "SUCCESS",
+        "observed_at": "2026-12-01"
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ],
+      "predecessor_sha256": "bfaf027ab7aff6f4164b5d027a5298da44450bdf6ad54f9a8230e290368f7505"
+    }
+  ]
+}
