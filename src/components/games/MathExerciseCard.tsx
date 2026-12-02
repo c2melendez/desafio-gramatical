@@ -18,7 +18,6 @@ export function MathExerciseCard({item,onResult,onNext,isLast}:{
 }){
  const independentClaims=item.mode==="clasificar"&&["contrastar-expresiones-independientes-r36-candidate","contrastar-expresiones-independientes-r37-candidate"].includes(item.modeOperation??"");
  const transferClaim=item.subtopic==="Operaciones"&&item.mode==="clasificar"&&item.assertions.some(a=>a.text.startsWith("En otro cálculo, la expresión "));
- const r173Claims=transferClaim&&item.modeOperation==="contrastar-tres-decisiones-distintas";
  const [choices,setChoices]=useState<number[]>([]);
  // New order for each mounted round; separate permutations for each construction step.
  const [orders]=useState(()=>item.subtopic==="Operaciones"?(item.mode==="construir"?item.steps.map(s=>operationChoiceOrder(s.choices.length)):item.mode==="quiz"?[operationChoiceOrder(item.options.length)]:[]):[]);
@@ -89,7 +88,7 @@ export function MathExerciseCard({item,onResult,onNext,isLast}:{
   <h2 className="text-xl font-black leading-relaxed">{independentClaims?"Clasifica las tres afirmaciones independientes.":item.prompt}</h2>
   {item.visual&&<MathVisualStimulus visual={item.visual}/> }
   {item.mode==="clasificar"&&!complete&&<div className="space-y-4">
-   <p className="text-sm text-muted-foreground">{independentClaims?"Evalúa cada expresión por separado. Las tres decisiones forman una sola ronda.":r173Claims?"Usa los datos del ejercicio para la afirmación sobre el resultado solicitado; resuelve por separado los otros dos cálculos. Las tres decisiones forman una sola ronda.":transferClaim?"Usa los datos del ejercicio para las dos afirmaciones relacionadas; la expresión de otro cálculo se resuelve por separado. Las tres decisiones forman una sola ronda.":"Evalúa cada afirmación con los datos del ejercicio. Las tres decisiones forman una sola ronda."}</p>
+   <p className="text-sm text-muted-foreground">{independentClaims?"Evalúa cada expresión por separado. Las tres decisiones forman una sola ronda.":transferClaim?"Usa los datos del ejercicio para las dos afirmaciones relacionadas; la expresión de otro cálculo se resuelve por separado. Las tres decisiones forman una sola ronda.":"Evalúa cada afirmación con los datos del ejercicio. Las tres decisiones forman una sola ronda."}</p>
    <div className="card-ink bg-background p-4"><p className="text-sm font-bold">Afirmación {choices.length+1} de 3</p>
     <p className="mt-2">{item.assertions[choices.length].text}</p></div>
    <div className="grid grid-cols-2 gap-2">
