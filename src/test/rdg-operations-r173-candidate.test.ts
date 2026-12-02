@@ -1,6 +1,6 @@
 import {expect,it} from "vitest";
 import {createHash} from "node:crypto";
-import {mathM3LivePool} from "@/lib/math-m3";
+import {mathM3LivePool,mathM3R197CandidatePool} from "@/lib/math-m3";
 import {MATH_LEVELS,MATH_MODES} from "@/lib/math-m1";
 import {repairOperationR173Candidate,R173_PREDECESSORS} from "@/lib/math-operations-r173-candidate";
 // @ts-expect-error native JS
@@ -10,7 +10,7 @@ import {evaluateVisibleB,solveConstructionStep} from "../../qa/certification/rdg
 const hash=(q:unknown)=>createHash("sha256").update(JSON.stringify(q)).digest("hex");
 it("R173 repairs only eleven exact predecessors and checks independent claims and step alternatives",()=>{
  const bank=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3LivePool("Aritmética","Operaciones",l,m)));
- const candidates=bank.map(repairOperationR173Candidate),changed=bank.filter((q,i)=>hash(q)!==hash(candidates[i]));
+ const candidates=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3R197CandidatePool("Aritmética","Operaciones",l,m)));expect(candidates).toEqual(bank.map(repairOperationR173Candidate));const changed=bank.filter((q,i)=>hash(q)!==hash(candidates[i]));
  expect(changed).toHaveLength(11);expect(new Set(candidates.map(q=>q.id)).size).toBe(450);
  const independent=new Set<string>();
  for(const old of changed){
@@ -42,3 +42,13 @@ it("R173 repairs only eleven exact predecessors and checks independent claims an
  expect(independent.size).toBe(16);
  console.log("ADM_R173 "+JSON.stringify({changed:changed.length,untouched:439,independent_claims:16,new_pass:0}));
 });
+ it("R197 protects every certified predecessor and changes exactly the native review queue",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const front=JSON.parse(readFileSync("qa/certification/rdg/continuity-v190.json","utf8")).fronts[0];
+ const pass=new Map<string,string>();
+ for(const path of front.ledger_paths)for(const row of JSON.parse(readFileSync(path,"utf8")).records)if(row.semantic_status==="PASS_SEMANTIC"){expect(pass.has(row.id)).toBe(false);pass.set(row.id,row.content_hash);}
+ expect(pass.size).toBe(439);
+ const prior=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3LivePool("Aritmética","Operaciones",l,m)));
+ const next=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3R197CandidatePool("Aritmética","Operaciones",l,m)));
+ for(const [i,q] of prior.entries())if(pass.has(q.id)){expect(hash(q)).toBe(pass.get(q.id));expect(hash(next[i])).toBe(hash(q));}else{expect(hash(q)).toBe(R173_PREDECESSORS[q.id]);expect(hash(next[i])).not.toBe(hash(q));expect(evaluateVisibleB(next[i]).status).toBe("VERIFIED");}
+ });
