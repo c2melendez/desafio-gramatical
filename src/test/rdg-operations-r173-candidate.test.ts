@@ -25,6 +25,8 @@ it("R173 repairs only eleven exact predecessors and checks independent claims an
     else{const v=/^El resultado solicitado es ([-−]?\d+)\.$/.exec(a.text);expect(v).not.toBeNull();result=solveVisiblePrompt(q.prompt).value;declared=canonicalValue(v![1]);primary++;}
     expect(result===declared).toBe(a.truth);expect(q.assertionExplanations?.[a.text]?.length).toBeGreaterThan(20);
    }
+   expect(evaluateVisibleB(q).status).toBe("VERIFIED");
+   for(let i=0;i<3;i++)expect(evaluateVisibleB({...q,assertions:q.assertions.map((a,j)=>i===j?{...a,truth:!a.truth}:a)}).status).toBe("REVIEW");
    expect(primary).toBe(1);expect(q.assertions.some(a=>a.truth)).toBe(true);expect(q.assertions.some(a=>!a.truth)).toBe(true);
   }else{
    expect(evaluateVisibleB(q).status).toBe("VERIFIED");
