@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
-import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts,operationsR126Receipts,operationsR127Receipts,operationsR130Receipts,operationsR134Receipts,operationsR155Receipts,validCriterionRevisions} from './adjudication.mjs';
+import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts,operationsR126Receipts,operationsR127Receipts,operationsR130Receipts,operationsR134Receipts,operationsR155Receipts,operationsR157Receipts,validCriterionRevisions} from './adjudication.mjs';
 import {playBatches,runFronts} from './production-batches.mjs';
 import {executeOperationsB} from './operations-b-executor.mjs';
 import {operationsR138Receipts} from './operations-r138-adjudication.mjs';
@@ -285,7 +285,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(context),...operationsR99Receipts(context),...operationsR113Receipts(context),...operationsR126Receipts(context),...operationsR127Receipts(context),...operationsR130Receipts(context),...operationsR134Receipts(context),...operationsR138Receipts(context,models),...operationsR155Receipts(index,models,context)]:[];
    const initial=assembleDossiers(index,prior,context);
    const b_execution=f.block_id==='MAT-ARIT-01'?executeOperationsB(index,models,initial,context):null;
-   const adjudication=b_execution?assembleDossiers(index,[...prior,...b_execution.receipts],context):initial;
+   const h=f.block_id==='MAT-ARIT-01'?operationsR157Receipts(index,models,context,initial):[];
+   const adjudication=b_execution?assembleDossiers(index,[...prior,...b_execution.receipts,...h],context):initial;
    const work_queue=prioritizePending(index,loadRepairGroups(f));
    return {block_id:f.block_id,...index,work_queue,adjudication,b_execution,production_batches:playBatches(index,work_queue,adjudication,models)};
   });

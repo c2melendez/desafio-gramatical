@@ -1,0 +1,1570 @@
+{
+  "authority": "R157_REVIEWED_UI_RECEIPTS_NO_PASS",
+  "scope": "MAT-ARIT-01",
+  "repository": "c2melendez/desafio-gramatical",
+  "source": {
+    "head": "cc31361632f0ff2e090ae7ffb67f47b379accbed",
+    "run": 46808614150,
+    "job": 143212840162,
+    "conclusion": "success",
+    "browser_job": 143212840497,
+    "browser_artifact": 15570067698,
+    "accessibility_artifact": 15569263273,
+    "marker": "R75_LIVE_UI_ID"
+  },
+  "git_blob_dependencies": {
+    "src/components/games/MathExerciseCard.tsx": "5ef7c0f3cb6fed2f4558552d1fbf329101967e85",
+    "src/components/games/LearningFeedback.tsx": "259bbe3134bc95b91bc6059b08bb73a71b0883af",
+    "src/lib/math-operations-distractors.ts": "9dbcc9d2505ca402aa9c55e4e48c7d34ab9f7bfc",
+    "src/lib/math-operations-classification.ts": "7e860fe7d15e385b9f3465e90bb29e832c0834d0",
+    "src/lib/math-operations-r20-error-cause.ts": "30455abda837eff30e176c85a68896465d2233a4",
+    "src/lib/study-context.ts": "668628e0a595e6b9339dc5445b74b6b673694e0b",
+    "src/test/rdg-operations-r62-pending-ui.test.tsx": "2e564e2f33a91fa57e546f46a5b2172279a3a7ed",
+    "scripts/audit-m4-browser.mjs": "a6918dc385dd34b4d9e60323cc0ee19073a6e70c"
+  },
+  "records": [
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-0",
+      "content_sha256": "8eebd0eca550de2176b051188e21d2a36e1eb390c66bcc7667348fbefd0e0b16",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-1",
+      "content_sha256": "cf49f1e8de6e911e951138eb7ba1d4ced496598071180dc8badb2acb74281fcc",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-2",
+      "content_sha256": "4b991963d8f9efb4efc1059d849f2c273e507392f81be509b35e133f2bdc8959",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-3",
+      "content_sha256": "a9f1981eca8683acf63943c2d3d0d3c53666febf4c28bd7a09cc253a04272e79",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-4",
+      "content_sha256": "b52390cf34e58b1f38f667764219041a150eafed56bbca1ad6c0d13e17bf10ff",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-5",
+      "content_sha256": "25711e58d3cb96ec1972aeaa51b821f07bca08f7579bee9c1839325361c768f3",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-6",
+      "content_sha256": "c8250f3e80f4f9a3953bbb6c50afc2daebd405638ff019398a55387b8070a029",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-7",
+      "content_sha256": "c3312ffef2873f48d4fc3f7108327cbac94ebe21135463add77e3bb1e7c72e74",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-8",
+      "content_sha256": "c236127d5c702a0afd13813858ce08295fae4d6d14db1d475cd7393f92aa40c0",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-9",
+      "content_sha256": "f9bc7537242ea8a0cb69cca712233c051b7127d12d72c4aeb95aa06d63f7ab34",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-0",
+      "content_sha256": "5743b852c41a3152c028ba778c0c75d3a1d63e442988c055c26f09a3ccba072e",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-1",
+      "content_sha256": "5bed0a83d8e235201ff9cb1d3c4ab4f44a77dd3e3da4da2fa93e2c6a78477f20",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-2",
+      "content_sha256": "ee033ecf01681b5373e62c764b506de13b2cb66e673909c07f24038c1ae4b3e7",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-3",
+      "content_sha256": "dc67d7c6924393ef09cbb74a03201d3d6a438d96ab989b59eb80c30dc9ae4865",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-4",
+      "content_sha256": "d66a73a0c8fea9f61580ef6073ea63390bde2eecbb225fbdb440cc5554c155e3",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-5",
+      "content_sha256": "c5eb75714172f354a032bb80b174d8c12dac280be38263d7411ee5bac05d5b4e",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-6",
+      "content_sha256": "283e1385f39e7628acad7f4d86cb9a9a87e6483e8a6ac56aeb33c0f19c9f3f48",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-7",
+      "content_sha256": "273ac85accb0f4a54249e0bf007e54ff90cf23d46d6e297262b2a2815a70f0c1",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-principiante-8",
+      "content_sha256": "fd71bb9cbf54f161fdaf88c56dd7d5603133d4c7e8a3465f9ccd457044803d44",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-principiante-0",
+      "content_sha256": "7abede7bbf37de7085342e4503fb6ba278f551fdd86adb8c01553ed0e940f401",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-principiante-1",
+      "content_sha256": "f3db99b75d7cad86eba690a4c35fc0181d912cb0b3b7f4e438011c7de466e8d1",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-principiante-2",
+      "content_sha256": "b5776315b75c70679be4735b6c5538e54f63fd9332b191a108c37a5828596333",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-principiante-3",
+      "content_sha256": "7cdfc1586fdbd0cf6b72a69a154b3ea51f6eecb9896a454c6eac4d696991ed8e",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-principiante-4",
+      "content_sha256": "2d29141bf19a1bb521bd7522fae1f38b7408b1c5a80ea5cbf8620d974dab6435",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-principiante-5",
+      "content_sha256": "9eb083b00fac528a8ccf82f0c05ac09e95a932c93ffe5e132e3fa0b4c8d93bb4",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-principiante-6",
+      "content_sha256": "acd2e55b007ea50f3ea323612028dddd51766f2b71b930931b370f3fbe80c586",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-principiante-7",
+      "content_sha256": "cd4e0613d73d8fccc5453575b2fb315fc83c109db10b1364e32c21c62bf52b91",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-principiante-8",
+      "content_sha256": "de2e90fbdc97075027b88cb60643bd70abd9f01c2558b271eeadce3d4be172d9",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-principiante-9",
+      "content_sha256": "cc38be71ea1ecad8ffda41a644138a610f201dbd002efe404ce81284fa1ee906",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-principiante-3",
+      "content_sha256": "fe521cfe0bf16ba03e0a0c54c17a798cd46c479b489c6fffd82e1622e9278aa3",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-principiante-4",
+      "content_sha256": "57ac95ec179f05bd6aeadd2fcddb439d84e9181509fa10d027b6cb1f6701bdeb",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-principiante-5",
+      "content_sha256": "d6b973e1bd7af7c8c8fa4a35ee74d133e8f8564e9d737e3e91c520c79f3adab6",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-principiante-6",
+      "content_sha256": "bd409db05c5dbf339686e935f342304d441352cfbdfd3f1b1aeb30a0f8bb79da",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-principiante-7",
+      "content_sha256": "007003d05a2ab204d8f0d550933f6372f6a395154db6107085445690f25c5d9f",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-principiante-8",
+      "content_sha256": "04421c9c588c1f4281437e0dea0f2d5ff9f2d29a384c979839bb1a7f39132755",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-principiante-9",
+      "content_sha256": "f5c7693c56e1b02cb177cb4912ff53f7106328644fb80369a6271b171073efc6",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-0",
+      "content_sha256": "d29ca193cafef6faf98d834893687f253cd4d9f1441ebc9fe1864f8a26bc96e2",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-1",
+      "content_sha256": "5828a99b7d49c91cf5d669f5a4ae46d59c4e474229dddfd32798537c56a94eb0",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-2",
+      "content_sha256": "0e08068ec3edc3da85073bc48bfd10f3b926fd4baee036d507811112abed8a27",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-3",
+      "content_sha256": "35ea214952abd01bba37d00959fb4c6c266e6c6fc9bfde63a71660b5dae2c71b",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-4",
+      "content_sha256": "0f432497f6710cc4f34893d82fb39485b3e43b722ec90e2ee6b99d9eb055f5bc",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-5",
+      "content_sha256": "17ee3f9afa09094fa2ae34f4120cadbfb7c14035a77262db25e76c7a732545d7",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-6",
+      "content_sha256": "6766449809cdcf50df755e1a324d985ecbbe55d7303f1f11a46e96ff443ac2bb",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-7",
+      "content_sha256": "8aaec2cfda09e24ade0d42279dd5c7bd4af3aecd2597a7f12e7124a3a0226ab1",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-8",
+      "content_sha256": "13308e9a1e16e4343bbf149835855313b868173260948c307995adea28993b03",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-9",
+      "content_sha256": "efb51b96c03843760ec9852260eb15bacf37b60c7a8039cc227e4f18aedf0894",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-principiante-0",
+      "content_sha256": "893fe1630340aef3efd4e463d4b06f6092e6b56528ff28958ea61791243b8715",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-principiante-1",
+      "content_sha256": "fccbaea2da4c60b333d28e167f6ab4ed6bf17030b42785775fa3327c2e7ff33e",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-principiante-2",
+      "content_sha256": "d36764aa377adcbc6eae024e1adb9017d5295daacd82f9d4f16be84deb38ec70",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-principiante-3",
+      "content_sha256": "d9592f6200ab838fd92a0148feb67aa88f37f3da057f64551506aa0cf7183162",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-principiante-4",
+      "content_sha256": "0cdf83db554ea0e1b03449b89f8d0d9de286b25e53a77905fdbacfb076a0081f",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-principiante-5",
+      "content_sha256": "a23e77ca9c36e581348853d57036a16bc3ff6bc60f4dbd575661b55dee9f5ca9",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-principiante-6",
+      "content_sha256": "a342632e6928e79666001903520701cd8b9bab25cda37384dd7fcfafcb7e40ea",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-principiante-7",
+      "content_sha256": "1a42ecebb2ab10c8bc0c02cd6039d5b217e88a54117bf52b5a076ab1b9e50b5b",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-principiante-8",
+      "content_sha256": "3d78c7e13994c447ae8a1b6ddad9fba61e73e5e31dc3271aa34abaa4e6eccc3a",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-principiante-9",
+      "content_sha256": "06a44b41c0893ae5f0446a9e6ca87cbc4c38fa83de37b8bc749f737d277052eb",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-0",
+      "content_sha256": "2bd28e15a6dca2b25eff4a56b0915297eeec7d14e0edb7ed165e35d44277d35e",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-1",
+      "content_sha256": "4bc9440216cc6a5c7d8758137b14ee9ab2ee71308931e5552f0e8a41ad91e7d1",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-2",
+      "content_sha256": "5995dc1aa19948a7cc92d04ab9b0b47dec0a92a155fb90abe2c5dc5d1cd1c9bb",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-3",
+      "content_sha256": "8ded3aa11ae3eedadb8e60983a73a32461c1b9f88ecbbdff59b4c048fe6d41b2",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-4",
+      "content_sha256": "8c2dca4095591cde1c91133b302132dadaad6a94d15491af420e247395451233",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-5",
+      "content_sha256": "25977688403b9a7b4a614c1937b59b94b29112b414e99cc8dcc4e7f5b3849548",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-6",
+      "content_sha256": "04bba67ebe7720bf5f1d5ead18fb3c57356434cbdb79a7a58bed7c067c13d5c4",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-7",
+      "content_sha256": "c19eac08b4c0ba3565ff96c5a24adb5972f15b67ff1ecd0993c689a10feb8ff5",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-8",
+      "content_sha256": "990bd687ec4ce41b2dd89a2c5123fde9ab8db3cf6020606a57d2be38ccf81e69",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-9",
+      "content_sha256": "52f29089acf528359b50dd00b37305b33b1f6ad48c2513dbccb9dca8bf6241dd",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-10",
+      "content_sha256": "c1148fd3c54d07f84aaa44e40402bdb9b5543665ba3d5feec0cedb6729addb75",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-11",
+      "content_sha256": "fb7405927b6822a97e3d583be066e768f8b402924acb4de54d445f33eb485c27",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-0",
+      "content_sha256": "085c51a2c3daaca3fca042fbee834d6201a540459efa75edb9f0e8b3e0843fec",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-1",
+      "content_sha256": "d11eae9d2b101727e570734d5543aee84764fe4f04ec3be60274b13dc287d16c",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-2",
+      "content_sha256": "ccc09d49dfd62b3f795b155689d808a78cfbcf76495eda71b454bdb35559e825",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-3",
+      "content_sha256": "99d6eebfa654fff6b4e5f79c1a9fef6f14b5c29996f61314f5dff4fbcdd9da87",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-4",
+      "content_sha256": "cac6fdd94c2d4a3cfb600ba9001e9eb180055d11bd11f589bdacd6ae47030ea7",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-5",
+      "content_sha256": "84f263810f845a0e3663f2b0b306a366085c862747591ca774e426770c77669b",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-6",
+      "content_sha256": "935ccc7d122f58106b9df15174ba00e5a5add9e49513f459b011555dff59bc1f",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-7",
+      "content_sha256": "b09cba0357f84b93b398ceaa636053f0b59114f8310ef992b9802ca89038c6ea",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-8",
+      "content_sha256": "3258bb902d1efc9ea794a9ad1d0775efa6e4ae96fcb1582fbcb08a57af9e56d0",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-9",
+      "content_sha256": "a752d59d2f6adb2011ba553851b80a4443a8dd00000742a9cd5c7193434087d0",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-10",
+      "content_sha256": "37b83ea24e3addf78d08204dea2609820b3ea1907d3f6dc9e1886979d72a4c80",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-11",
+      "content_sha256": "598edd359f4ce1c836479650c91d626a91e27c6df2af51af4ff6ec6aa6f1218d",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-0",
+      "content_sha256": "798aa01ca2f8909887c6dd4fc9305a4dea1f573c0fc32b9a052c578e6de90c85",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-1",
+      "content_sha256": "7362a6b3b3ad9691e0a0b2d3e0ce8d14ece16a50bdc69a3bfc68e0106fe7044e",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-2",
+      "content_sha256": "262e439a8d045716383f8c6c8eb98a244a2922a4060eb5bcf57c17fc533126bb",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-3",
+      "content_sha256": "4f203858c5b210eeada5812a563a55d42e334eea4f4a08ba6d7648a10eb83c31",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-4",
+      "content_sha256": "e5dffa270ff6d59754c50097af232d79509f8449150df832e21bbd5eebf52955",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-5",
+      "content_sha256": "1e3872f6c502dd4e502896667d45ff4a2d5d42c9ce29768283d072095f0faa04",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-6",
+      "content_sha256": "70b70116bf3f60fd3c78c1e86dd5b4e9c414d2c2265aff0831321d169d1f738e",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-7",
+      "content_sha256": "a31d177beef6097a16222cb7a7053432076a0da8fff0ab6c93c1ea7cfd1731a4",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-8",
+      "content_sha256": "68ac357a4eef6effa912e56b0730897dfd9392760c1ece5d31cbc56e10ccbabc",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-9",
+      "content_sha256": "137e939c33699e7dbbfdfcc16e0fa3a5a50ffb0028e5c54742c4a7d91a33b103",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-10",
+      "content_sha256": "f3a6aa9cd9b3987438d4d610a02bb1e3c52b4ab5b39e25f9028a8a2b4be719f1",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-11",
+      "content_sha256": "1aa8327c73790f9ce9938cacc24df442a4d9839f575a7040eff90081714b5e11",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-12",
+      "content_sha256": "8ab4c1ad758823b939914bbe6c97eae53ff57a95f9e09f07abbdc05d76cb4878",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-13",
+      "content_sha256": "b4782169f4b89f1809068b61a8a4ff7f4cf90c9d17c8b0b5919f4a56e0846ec0",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-14",
+      "content_sha256": "1de4d89b2bbd3345fdb0a771da3aae753efdc58daa82c96e89fb9d261271a29b",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-quiz-intermedio-18",
+      "content_sha256": "50f35d09634470140fda627a05c365691e65645020f5a12ebc1018ef43a035c6",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-quiz-intermedio-19",
+      "content_sha256": "3fdda5fea6f9beaeb7603b183ce7d3df5e52b350fc7dafbb3d0bb49484cc872a",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-intermedio-3",
+      "content_sha256": "03ff84c08981874d66f9929d637864f754c9fc46098e591ec35557430c2251e2",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-intermedio-4",
+      "content_sha256": "17da74ddef79f6f9a184b794d787f0db26ba7400536eca2d2f5e18d24a4b180c",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-intermedio-5",
+      "content_sha256": "bf2f9d53e5bfd3d5d6468419bc2febb2da52c4172bc1a3b925309809606c5b3f",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-intermedio-6",
+      "content_sha256": "63cd4f4036f3d3a34b01bba0e334870169fdcbb5dcd704dc3452923752e48976",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-intermedio-7",
+      "content_sha256": "c52c0cf057a852eae42907905d35ed2847c59353922cdf7074118335908e4ace",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-intermedio-8",
+      "content_sha256": "767b1e352746d97887ab2934615483422959370c5138fb9b3060ab912e730ea9",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-intermedio-9",
+      "content_sha256": "94caf05c6fd9f1c32241877f8d6c3a9366d951d9b7797971b41d0446f9bb59de",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-intermedio-10",
+      "content_sha256": "2bd91d08c6669da084f9dae5764a046ac8670ef8d9a73434dd4c5ccf4aae5141",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-intermedio-11",
+      "content_sha256": "1cb8559cf71b6d5aaaf48a33e468656a695debcc1dadd57566341d690db921aa",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-0",
+      "content_sha256": "ad692bd7435629d5fa43e03f35234d78d590b9cfcf00262bdb2cdd941bb33e61",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-1",
+      "content_sha256": "d58f37e15dd537df532de46726d8f87e29df62cd10167dbf2d89a45ff2175595",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-2",
+      "content_sha256": "b9274137ebbb5d9765fe645928b8ec1dcdf3c1442149b955a91040467454fcfb",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-3",
+      "content_sha256": "a535140f3798b40d47119dfde8402adc6a114ca512b239092e3086c753e1c3b9",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-4",
+      "content_sha256": "1dea88ab3259b34e7a5a435cb08213729eba89acac339eeaecfcc7faf016002c",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-5",
+      "content_sha256": "a175b724b89217f9b44aaf13211c3470a5058cf979a5f016f0df2e3b5b001551",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-6",
+      "content_sha256": "d7bba6231d590764478f79d6753bbf5ba867cb60f56798e3d9c17909a7f9a272",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-7",
+      "content_sha256": "67569ff1cb2a74d149bcf510840058446372c5d5a72dc81d43b9021d84a2ce4d",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-8",
+      "content_sha256": "544cbff323de815342b0177466cbaaa905afced3ac7f7ccef6d32f38a39290e4",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-9",
+      "content_sha256": "07b89c48712b6fa39dbd4e7995464cb1f96f4314e8f18f965b7091b7ce74e8b1",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-10",
+      "content_sha256": "c51c2e212de58d6722f2fff773344e4c106fe1e2f6700dea44e0f0ac0dbeb246",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-11",
+      "content_sha256": "710832be872b488d76635277e89ec532d9fbefcf0a36bc163bbf29fd1db13a71",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-12",
+      "content_sha256": "26a6a0fcb5d4000c0fb50930af9eebf7efc7b8db82c97b0d212b4265cd6a269e",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-13",
+      "content_sha256": "0c17f3e897c0de27e2d8fdab42a20df9537a58eb65ea77855ba79df2ecbaf485",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-14",
+      "content_sha256": "196d256bfbe21d10efe8a1f021fd99cd2922243f46ff6ef9731720305da4fd45",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-construir-intermedio-18",
+      "content_sha256": "bad9bb8274ec123c0f639f3c9119031bae3f38d6e60af8d61d27138c51dd0a88",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-construir-intermedio-19",
+      "content_sha256": "3d90e62dc2f923a019fffca15dc75f58b903afca84476580f4bbdf3bc697f870",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-intermedio-0",
+      "content_sha256": "86c7bd68a5c01e20af7ab5f185798f922f2a8a0bb3983f605b07287d67c68da3",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-intermedio-1",
+      "content_sha256": "a9bef1d91dcd62ea3ab9bc7f50b5b3c838587fe42f31bd30c8eeb8700847acf2",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-intermedio-2",
+      "content_sha256": "188e096d99b50425e132de880f49d5f39e8f4f7fed377e2efc7ca8ae39c94598",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-intermedio-3",
+      "content_sha256": "933bb8c884a8f751320871ef1a3eef8baba100d481a23c99102e742663c369e6",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-intermedio-4",
+      "content_sha256": "ef5e048332b9381123b74a9c43d84a93146b0322870ac73521a3ca6e8973e6e4",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-intermedio-5",
+      "content_sha256": "8984246c420e51f11bc45d2bbc686bad52dd737a42a4a1807e7d13cb8ca7f7e3",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-intermedio-6",
+      "content_sha256": "c48537cecc2f3924c92a04219cdd3cd3a993556890b00403ce1c82a1991f899d",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-intermedio-7",
+      "content_sha256": "5319540bf79ec7de14b65d660e14c5a45491ce34dc6f9b44c1e3f1519a3ddd9d",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-intermedio-8",
+      "content_sha256": "d26faacda6049002a52b74a24c1e42fb1c666ae598860aaa0349f4940f27264f",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-intermedio-9",
+      "content_sha256": "e52029e9e04ae3fbe7bcbde5e26f5c7baafdca036fd2a8c789dab63472a8351d",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-intermedio-10",
+      "content_sha256": "0bcf6e011629f6561e507ddaaa891dbb99127db59468f0ffb2c3e194c4565bb7",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-intermedio-11",
+      "content_sha256": "fc86c24a8fb25911776d28d375f274a8afe896a029c90ca5e7e35b8903c10b39",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-0",
+      "content_sha256": "9904eaca509ea00ff59e7e97e92733c454ed2230a2c8b14bf588c8ed0568232a",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-1",
+      "content_sha256": "e3b06c4ae9d50948fa24f991a0e146fad04f56eccce8b370837a635bc9c9d98d",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-2",
+      "content_sha256": "f5f7bcf6cad3bf9819e5504a9fd1b35eb99232667a41c12a176ba9e3b9fd67c3",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-3",
+      "content_sha256": "a4095a447f96d906bbc35c51d0770585ae6564fc59578b0343c05f8f815eea53",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-4",
+      "content_sha256": "8c72ac2049cb85b4c209764196c06d1903e5ec0a9769b8c2dc5162055e207316",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-5",
+      "content_sha256": "c50f92a289f2fc73b38e83ae93e68dee6dbc09d994d7da73e28bcb815dd2a3e1",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-6",
+      "content_sha256": "8aeca044114afad4b1f575bf2574ccc9ca0a2b3372bed46f7f85816ff7e46344",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-7",
+      "content_sha256": "88738ead7e06184a36f040b8fefabbe7d77aa8f0750d77c6fca1eccc9540ac64",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-8",
+      "content_sha256": "1b067bdd11404effb8b7e6beda3db05c8094432291bb4af44499728ce6c633d4",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-9",
+      "content_sha256": "035d386b35a3f6736b8bcc0c0cd591f4d702aca4cd6b165a6195a3f87db9ab0a",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-10",
+      "content_sha256": "0367c3653870e0e130c27e055e2f2dea76b71734275008e5ecb6045c5d55a83a",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-11",
+      "content_sha256": "d6b443f5c558d3075c4fcd1cce9f33fa7e101dfdd9841f5260085e8f2d640395",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-12",
+      "content_sha256": "1d92348dd8008328205a864ff1c53f42bc1775fd3455abefd8b6d989473bd66c",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-13",
+      "content_sha256": "6e1a976486e5c377f58ebaad72e8c7c98a6c477a72a9b514a986e16319e1202c",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-14",
+      "content_sha256": "5abaa6bcf28766bfd0ede20eb68f4eee39dedda93a467fbcc290a0af5d51f535",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-15",
+      "content_sha256": "f79bef2af9bcd7b25d1170da227b1f41532d4b0f5ac60a5fa3b59d77a5345f22",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-16",
+      "content_sha256": "4511556f8b24a1c977edf0d95d9f5bc7469d23fc75d1297ed7cb6e62676db7e4",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-17",
+      "content_sha256": "66d01b85387c7a2aacbbb4caaffcf2eddb8743a7e9656a73967efb8f685019c6",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-18",
+      "content_sha256": "bba036b839840704a414162300992323fa318ec47a28353e9943d7fcdd030f11",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-19",
+      "content_sha256": "d8833ee5890c24b9cc17f831a2712d6e1995f3683f83da565b0a53bd84c8bab2",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-20",
+      "content_sha256": "a9e23c89ed2f8a5690a5dd10aaa659c56ac8bc0c8b525e81e3cdc4a655b3511e",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-21",
+      "content_sha256": "2dd9705c49ae8c85f4aea4e85ba37952304f2c8204d3abf106246927b83d678e",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-22",
+      "content_sha256": "e19fea8918d4b2ac8387ea62febcb3085b79d21f92397fe57a9dc4043bc70067",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-23",
+      "content_sha256": "a6f9945ca6e7c26da6281ca5e2a64d8db32e976af6c199657972ee9df9983459",
+      "routes": 2,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-0",
+      "content_sha256": "abd323e83f63bb44ffa45631fe4f33ce2dc7d49dbce244466b191966c0d168fa",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-1",
+      "content_sha256": "319c1df8cf116b7335ca6ddc3004fa81c3f2a58f62ba25a0adf4487f349c30ef",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-2",
+      "content_sha256": "715a77e6be8626c2377fc3190a8e305d690cf8c5c23c28837edccb26206eb0b1",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-3",
+      "content_sha256": "9678c8ad901135f4eea835c73653d69258592d13d38d5d297d13fc9ea9d70818",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-4",
+      "content_sha256": "16b7e5907650c66807faa78844e534cd9b0f9f39d2b196a578322da06ab2f7d0",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-5",
+      "content_sha256": "c18c2bc3d7dd1594a3c0351eb92d3ba6cb7c35352b3fddead0b4c71007e9c42f",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-6",
+      "content_sha256": "174c48e9741da424cb21c8f49fb9b726767ad39d8e8869d9fa0bbe2c0239f0e7",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-7",
+      "content_sha256": "0327165b411578b66742843f190b283848faee46d904dffea85d16cdc793736c",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-8",
+      "content_sha256": "c819cf7588cceb675a8f3e8f91f325d46266bce4f4e7ed1756989d949509eb41",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-9",
+      "content_sha256": "3f8d2c20783acce3fd8f895edbb7d5bf88371cffb57007bdb6fe28b24bd542b7",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-10",
+      "content_sha256": "29a8fa4ff84ee2f69ce91e1cb82d145efa04a60c46c26f12173bf00552d605fd",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-11",
+      "content_sha256": "70f932921476f37d4df0c88aeb635d25fe8243e894eb5e34fe74dfcb6ccdca76",
+      "routes": 8,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-0",
+      "content_sha256": "ed283d9fd83af11fdb57c0bc14d2e6bfd1ed6e3b0b68ff5e832f983ee26caeb0",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-1",
+      "content_sha256": "1614ac913a5d5a637577fe7d0a919f45854b78008fe01e97966f0ffb8b3dbd4d",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-2",
+      "content_sha256": "83787f7fa6b58395158b222925c285a76d68b5585d6ba0affad2d592d4ccd490",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-3",
+      "content_sha256": "7ec99f82d46dcfe2bbb390e0429191ff26b3e73f5a0568ad20ac1976192b83e9",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-4",
+      "content_sha256": "31b3edeb5f7d82724342fe5c4c27e44acdec13ccec5fc58b06ba01ba345ddedb",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-5",
+      "content_sha256": "1fb45d8473ff9ebd22f587d892a45ae515b8cef13c70ca563fa8f990484a2357",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-6",
+      "content_sha256": "7caf6b86fcc27d8099503e7968551e90db10e7ea08b077bfa78cca96426bb55d",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-7",
+      "content_sha256": "2eeb7e6526d536116e09c3270fedd735044b6f4ffebcebeef46334f59fe94ecf",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-8",
+      "content_sha256": "77004329aa5afc0f8734e16f7e815dc5f456eff22e8bc10bf7542e9660cd9e0d",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-9",
+      "content_sha256": "ef51f1c972de4436db215e33e9b5d2b2a6a88f2f8c0fdeaef6124dafb96e7ae8",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-10",
+      "content_sha256": "fce290ee08156f144121ccb6d2e0b0d1c57d39127ffce86acf14aa11fd796ace",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-11",
+      "content_sha256": "30e57049f7b2f623e8dcfa9f26909ccd9dabb9a99e33c675326bc639d5c7c12a",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-12",
+      "content_sha256": "0fc75c8c08e3aa26cd45d1de9506b8de9c3e5b5735ddde3bb8c3785da5a02f20",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-13",
+      "content_sha256": "6fefd28f706a1a55f3481779ea68e5b8b6458bbd9879543b7d9988394531a345",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-14",
+      "content_sha256": "a2f8ec72310465028353904fd411d6c5fde34265ae4e5c36c5ecee6c2fd16578",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-15",
+      "content_sha256": "6ee55f84cf66d7f044c9185cbfa938f8b2f3f30c0f24a3742bce2893895a633e",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-16",
+      "content_sha256": "7152c5e29a41902f4b488278185720dc93c6ecc178a6c1bf94345466349165d4",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-17",
+      "content_sha256": "6611283d4fd79176a0dd154386c4ef44ef56f9be7b215c3a01582c3fb2097a8c",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-18",
+      "content_sha256": "4197276271c1fa7e51983fa1b6588ed35f59a6b1234ab841ddd96c176f916933",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-19",
+      "content_sha256": "937ec10ed3568fc47bc5a8ca85858f42e2b92a555535a649d57a1f413459c9b9",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-quiz-avanzado-24",
+      "content_sha256": "0584f755035ca7c7c672416f557566f892145c2d00183e3793437289e13e899d",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-0",
+      "content_sha256": "96789485279beaac201f7081a2b01b23b55f0003f06dca4bcb5cb85f53882cd5",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-1",
+      "content_sha256": "b2fd40d8b064ac54fa34584c6d1f3e4f88186eae04428a095d56bc7713fd47cc",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-2",
+      "content_sha256": "e96ce72af51f3fb33ed5964003a886053bcf66b92246da0c4092f5232d9edfc8",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-3",
+      "content_sha256": "c4f8f76ea71d62bdcc7c971b5c75edc1a666fd76826b82b33e89e6eb96028be1",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-4",
+      "content_sha256": "038d6bdfd354f5bb849260d20c3e74c53a7ed93b9c05e2ff915a489cd924d421",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-5",
+      "content_sha256": "923cdc282759099686fd27a7feba32c81bba6c6d3a7419313aa2e664da0e049c",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-6",
+      "content_sha256": "60187a684127c2332467e708660f1b68fdf22a0975d87c37771aeb220103928e",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-7",
+      "content_sha256": "834fd738b960573f24a8d260511c219c3d76c22c89f76664117e0cc1e01eb8df",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-8",
+      "content_sha256": "9a3b0520c23232ca2f3285ac51b9de64ec63c69b659f89d3496d2f6cd384f515",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-9",
+      "content_sha256": "cb627420eb94af6c54e9265615a9e68590b1974c82b573e911e2102ebccbe38c",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-10",
+      "content_sha256": "bf91d632a65ac50d8b8459bcad6fabce986919c53cc1585e3f8a19b7e359f14f",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-11",
+      "content_sha256": "f9fabcf5a364e65fbd0fa276c88ff3f5ee6060b7443936a7e279c2cc7f84c2cf",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-12",
+      "content_sha256": "83035882c41536f4df2419dbd431a34ccdd29760996d933356d8b8f908a40f5c",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-13",
+      "content_sha256": "81131664658c9f928c9ea7babbbe4602babc3e5445b7ead33ce693964c5dcc9f",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-14",
+      "content_sha256": "135dd8ebb6a6e611d1052003b0243db19983156f9c88d14d5cd406e43aaed75e",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-15",
+      "content_sha256": "0e863b5df98cae9a10b99e5d3c271a71e8c9f3e1ec1f11fdca5de37b01d8ddfd",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-16",
+      "content_sha256": "569fe86e41f8ee51e71557e648fa37012eb16911a6f033cf8438015c62afa2e1",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-17",
+      "content_sha256": "23114013c44ad981b03b7812a3ef02532dbd286d7ff0dcf868bb397df023275d",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-18",
+      "content_sha256": "8457931f404dece2d733d469e86182484f2d7a4440387ddb7366dff1c881f039",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-19",
+      "content_sha256": "8014e7f12d2dc5fa6a4413b87fa2b02abe516e9307da00057931b275be0ef248",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-20",
+      "content_sha256": "405182492219c2fafd30fc0347c6ba70cde101e9c560e5d65af0b40a712fb857",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-quiz-avanzado-21",
+      "content_sha256": "e82a572faa7158f9c7442f680820194a98f629235f5a65e3b21c9921438f9fd9",
+      "routes": 4,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-0",
+      "content_sha256": "587b47dbe6bda5aeb44f948bfb06bdc2430d022caf35cdc95fbf566bc5713a93",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-1",
+      "content_sha256": "bfaf027ab7aff6f4164b5d027a5298da44450bdf6ad54f9a8230e290368f7505",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-2",
+      "content_sha256": "db9a53253246378173ec6163e623b29531a954ca1ba0d8d10fbd064faba2e396",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-3",
+      "content_sha256": "6089811eb8e07e2bf013e46a5f83fb6ca3497ff80a681c12f91ac847769f98ac",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-4",
+      "content_sha256": "31d3aba56dc7d37c878cf4517982e8277804bdcd54fab258eeef5b77d65ef735",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-5",
+      "content_sha256": "97e273d9daedb05a89529aaea9e7fca302cf35dfc79e4388c879a0aa41e3a59c",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-6",
+      "content_sha256": "ee2470371f8526bec232291407faffe321e9c1755b5678c699554267a2a11307",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-7",
+      "content_sha256": "639d9177f347ba7d166da603347d206a2691db77540d625686370001f2f97bc9",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-8",
+      "content_sha256": "b620132ffe50547078fc12241f128a5c2bd335628485df65ef0d4f37944fad47",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-9",
+      "content_sha256": "dc315cabdcc417fab352b1d75c301c34aa359f5460745647ec312afb35868a2e",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-10",
+      "content_sha256": "9c72022788079a06d769ced9ee41c01a9fa5aac19d79325ab7b5770e6f49d1e9",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-11",
+      "content_sha256": "54907cd3882d3266a9c67aa9e375c1a72afc48a21b7f4b8408dbb2e5fb8bf68b",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-12",
+      "content_sha256": "318c730423bfd82ac2d5f891a8ca8a09c7332f15d6c31c8dd31b1c563f25c16b",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-13",
+      "content_sha256": "2124795627d093180a2ed4e93ec97705616ff3111765d5beeb720542d8ff5d0d",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-14",
+      "content_sha256": "686aeeba41b2258a16ec2289a69bccaadd41291a60658fd209f7ff89410ca624",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-15",
+      "content_sha256": "b7b9504580020781ddc24926b04e003f2348510528a4413f67c69fd84eb7e479",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-16",
+      "content_sha256": "bf34425a7e22e9afa3cd41ab3a3a33649c2e31344df3290cc2826700e5800719",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-17",
+      "content_sha256": "669398a2becaaefacbf6b0c9aedcc5255d42bed4cf19d4e470f2c4d6bdadb7ac",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-18",
+      "content_sha256": "c1f80b09a38f23eb71969f8dfabe82a40f7545a2744a1b927ec8c698c49e97e1",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-19",
+      "content_sha256": "3f2e2045ba7d9e529c8a66e819d2f451594db0c5e474bc32917026c5a0124935",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-construir-avanzado-24",
+      "content_sha256": "e741671374761252d9fb2b57aa74c71a9f32848ebf9ec20190d09a199ef09cee",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-0",
+      "content_sha256": "109a0c3c3d650967af7659962accc6e8fffd82233aa19528daa0de206c73c31b",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-1",
+      "content_sha256": "af7f8d647d34a5b5066f0668d91ee15010152304002ccfe76712ffa302a61299",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-2",
+      "content_sha256": "f131ad69814e0d304629e555fb8011a496f38be9f592406328fa59322089c397",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-3",
+      "content_sha256": "60cd2e76c4f77eafb2af5c2745011be5982634160454eec6196b7de3b5d498d2",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-4",
+      "content_sha256": "1c7d8cd95b63642cee18273736d47d119c1a5aed4f51f41c866a2b927edcccfe",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-5",
+      "content_sha256": "357bcdf18c33588c307805aa0afeaff8d147861834b2640433d50a5fe27309fa",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-6",
+      "content_sha256": "b27af3b164d9a38a43db4f317c18146d7ee307d6b9437560cbe3462562ebf2fa",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-7",
+      "content_sha256": "60b599896f68146512e57111f861b569d260b0d8bf92651bf4204fd01e4fd3f5",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-8",
+      "content_sha256": "d12159c53a9ab3b05258be4099b12d392ca8ea8d6e30fd2ead443b1fd3ab4941",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-9",
+      "content_sha256": "a5cb5795c5724a6a0627b38c12d30daab9dd267f8e8d20e0fe55674f4568ce3d",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-10",
+      "content_sha256": "a8ab24c25d5318f2e4d6e3bb65a73fcc98f54d8f69fd56664b67ba10a6122261",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-11",
+      "content_sha256": "485f2d4d3e780a463a44afe3a72f7f83b35051478eddba12fadb13339b301a4d",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-12",
+      "content_sha256": "ca5af24d4e2b556378d46c6a5420292e8aa43464fbd1d14c255fe50232b65794",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-13",
+      "content_sha256": "a2e1b7a5575034bed57822c2c9436fe6a44db0270d9bf360031226c5760ac1e9",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-14",
+      "content_sha256": "b672090ebe6e2ca91595c159b200d01178987c494b2f7d4b70f7d39d45f4005a",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-15",
+      "content_sha256": "7e2af034f8947ada9d4df2ffd05f3bd66f080982c5f573b3dca823e89fbafc3e",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-16",
+      "content_sha256": "eaaa02a5a58c76cf3ab18c5a2465c2278ba66a7cc5ecc6df6f57f1095780a908",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-17",
+      "content_sha256": "40ea8f2be28550b22fdc55053e7d8c9582a7dbdac6c60289000c693203c6e017",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-18",
+      "content_sha256": "bda57c5caf377ccc3949bd0ccd3c598911e35531f37857cbe2793f06a243730a",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-19",
+      "content_sha256": "06fdc0b2879b76e072c465625cb73908717fdb9ba1d4289fda60613b5d02033e",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-20",
+      "content_sha256": "a71923756455bf56a72a7f399f524f9872ebea866878dbcdccedca15a7fb04d7",
+      "routes": 7,
+      "semantic_pass": 0
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-construir-avanzado-21",
+      "content_sha256": "624718fbfffafe8e3d32daf763c3bc6ba2360793cd2af51094121f5422bbdd11",
+      "routes": 7,
+      "semantic_pass": 0
+    }
+  ],
+  "limits": "R75 JSDOM: numeric correct plus every isolated wrong choice, classification all-correct/all-wrong or eight combinations; M4 real browser is shared technical context, not each ID in every browser. Native buttons and textual result/aria-live inspected. No physical device or screen reader claim."
+}
