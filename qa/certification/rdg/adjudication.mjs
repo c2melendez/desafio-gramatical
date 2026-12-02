@@ -253,3 +253,63 @@ export function operationsR130Receipts(context,read=path=>readFileSync(path)){
    return Object.entries(r.rubric).map(([criterion,v])=>{need(v.score===3&&text(v.reason),'invalid R134 assessment');return {receipt_id:r.id+':r134:'+criterion,id:r.id,content_sha256:r.content_sha256,repository:context.repository,scope:context.scope,criteria_revision:'7.10',dependencies,criterion,kind:'INDIVIDUAL_CRITERION',reason:v.reason,score:3,source_ref:path,source_sha256:sha(bytes)};});
   });
  }
+
+// R155: assisted disciplinary review of the exact 146 outstanding R144 IDs.
+// Source R153 CI 46806842940, job 143206884196, artifacts 15568518184
+// (native queue) and 15568996954 (R57 full models). 144 current models match
+// R57; the other two match the exact R82 reviewed successor payloads.
+// The reviewed cohort fingerprint is independent of current live models.
+// A/F/D are independent decisions; B/C/E/G/H and admission remain separate.
+const R155_DESIGNS={
+ 'prioridad-de-operaciones':[['OP-01'],'principiante','A2','Suma agrupada antes del producto; dos operaciones dependientes, alcance básico.'],
+ 'modificar-parentesis-y-factor':[['OP-02'],'intermedio','A4','Actualiza sumando y factor por separado, luego suma y multiplica; interpretación de dos condiciones, no mera magnitud.'],
+ 'division-producto-izquierda-derecha':[['OP-01'],'principiante','A3','División y producto de igual prioridad de izquierda a derecha, después resta.'],
+ 'enteros-desplazamiento-signos':[['OP-01'],'principiante','A1/A11','Interpreta posición negativa y dos desplazamientos orientados, distingue posición de distancia.'],
+ 'precedencia-sin-parentesis':[['OP-01'],'principiante','A2','Producto antes de suma, sin agrupación implícita.'],
+ 'cambio-contextual-inventario':[['OP-02'],'intermedio','A4/A18','Retiro de cajas y cambio de contenido independientes, multiplica las cantidades actualizadas.'],
+ 'inventario-flujos-independientes':[['OP-02'],'intermedio','A18/A19','Dos productos de cantidades y diferencia neta, distingue paquetes de unidades.'],
+ 'reparto-neto-exacto':[['OP-02'],'intermedio','A19','Total, retiro y reparto: combina dos productos, resta y divide el resto.'],
+ 'raiz-producto-suma-resta':[['OP-01','OP-04'],'intermedio','A3/A6','Raíz principal y producto antes de combinar suma y resta; dos precedencias coordinadas.'],
+ 'distributiva-signo-negativo':[['OP-03'],'avanzado','A5','Distribuye, cancela productos iguales con signo opuesto y conserva signo negativo del término restante.'],
+ 'factor-comun-dos-grupos':[['OP-03'],'avanzado','A14','Agrupa cuatro productos, identifica diferencia común y combina factores.'],
+ 'diferencia-productos-no-identicos':[['OP-03'],'avanzado','A5/A15','Contrasta agrupaciones diferentes y resta el segundo producto completo; no cancela sin identidad.'],
+ 'raiz-producto-cociente-agrupado':[['OP-01','OP-04'],'avanzado','A2/A3/A6/A9','Coordina raíz, paréntesis, producto y cociente antes de combinar signos.'],
+ 'producto-negativo-y-suma':[['OP-01'],'principiante','A12','Aplica signo del producto y suma; tercer blanco distingue magnitud de signo.'],
+ 'cero-dividido-por-no-cero':[['OP-01'],'principiante','A2/A3','Reconoce diferencia nula, división por no cero y suma; C/G deben examinar por separado el atajo de clave visible y decisiones correlacionadas.'],
+ 'comparar-cambios-compensados':[['OP-02'],'intermedio','A17','Compara estados original y modificado con diferencia orientada; evalúa también factor y suma originales.'],
+ 'reconstruir-cantidad-por-grupo':[['OP-02'],'intermedio','A7','Invierte retiro y reparte el total inicial; distingue la cantidad que debe agregarse.'],
+ 'cancelacion-cruzada-de-productos':[['OP-03'],'avanzado','A15','Distribuye ambos grupos, aplica signo exterior y reconoce productos cruzados opuestos.'],
+ 'dos-raices-en-producto-agrupado':[['OP-01','OP-04'],'avanzado','A20','Dos raíces principales y grupos, producto y resta final; evalúa cada grupo.'],
+ 'completar-igualdad-distributiva':[['OP-03'],'avanzado','A8','Evalúa lados conocidos, resta para completar igualdad; incógnita acotada a operaciones aritméticas.'],
+ 'factor-desconocido-tras-cancelar':[['OP-03'],'avanzado','A16','Cancela producto común y divide por factor no nulo para completar igualdad.'],
+ 'raiz-racional-resta-agrupada':[['OP-04'],'avanzado','A6/A9','Raíz racional exacta, unidad común y resta de grupo con signos.'],
+ 'distribuir-sobre-raiz-racional':[['OP-04'],'avanzado','A6/A9','Raíz racional, diferencia agrupada, multiplicación exterior y suma fraccionaria.'],
+ 'resta-anidada-distributiva':[['OP-01'],'avanzado','A13','Agrupación anidada, producto y signo de resta exterior; transferencia con diferencia interior negativa. No acredita por sí sola justificar equivalencia OP-03.']
+};
+export function operationsR155Receipts(index,models,context,read=path=>readFileSync(path)){
+ need(context.scope==='MAT-ARIT-01'&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.10','R155 scope');
+ const root='qa/certification/rdg/',front=JSON.parse(read(root+'continuity-v144.json')).fronts[0],contract=JSON.parse(read(front.contract_path));
+ need(contract.status==='RDG_READY'&&JSON.stringify(context.dependencies)===JSON.stringify(contract.dependency_hashes),'R155 contract');
+ for(const [path,h] of Object.entries(contract.dependency_hashes))need(sha(read(path))===h,'R155 changed dependency '+path);
+ const selected=front.selection_paths.flatMap(p=>JSON.parse(read(p)).items),passed=new Set(front.ledger_paths.flatMap(p=>JSON.parse(read(p)).records.filter(r=>r.semantic_status==='PASS_SEMANTIC').map(r=>r.id)));
+ const reviewed=selected.filter(r=>!passed.has(r.id)).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+ need(selected.length===450&&passed.size===304&&reviewed.length===146&&sha(JSON.stringify(reviewed.map(r=>[r.id,r.content_sha256])))==='7e6dc626fce5ef3fe39b9508ee471cf6d3387084d0e0c5f5105c1f863fa9dbba','R155 frozen reviewed cohort mismatch');
+ const source_ref=root+'adjudication.mjs',source_sha256=sha(read(source_ref)),current=new Map(index.entries.map(e=>[e.id,e])),receipts=[];
+ for(const r of reviewed){
+  const e=current.get(r.id),q=models.get(r.id);
+  if(!e||e.queue!=='REVISION_SEMANTICA'||e.content_sha256!==r.content_sha256||e.live_content_sha256!==r.content_sha256||!q||sha(JSON.stringify(q))!==r.content_sha256)continue;
+  const design=R155_DESIGNS[q.operation];need(design&&q.level===design[1]&&q.topic==='Aritmética'&&q.subtopic==='Operaciones'&&q.source==='GUIA-PRE-U-UNAH-2026:p6','R155 reviewed design mismatch '+r.id);
+  const [objectives,level,sections,rationale]=design,old=JSON.stringify([...r.objective_ids].sort()),mapped=JSON.stringify([...objectives].sort());
+  const add=(criterion,reason)=>receipts.push({receipt_id:r.id+':r155:'+criterion,id:r.id,content_sha256:r.content_sha256,repository:context.repository,scope:context.scope,criteria_revision:'7.10',dependencies:contract.dependency_hashes,criterion,kind:'INDIVIDUAL_CRITERION',reason,score:3,source_ref,source_sha256});
+  // No overwrite of the disputed A for the two nested-subtraction IDs;
+  // first reconcile their frozen OP-03 selection with the observed OP-01.
+  if(old===mapped)add('A',objectives.join('/')+'; Repaso R4 '+sections+'. Guía UNAH 2026 p. física 7 y anclas cualitativas 54/56/58/61. '+rationale+' Estímulo exacto: '+q.prompt);
+  add('F',level+'; carga relativa 7.10: '+rationale+' Estímulo exacto: '+q.prompt+' Modalidad '+q.mode+'. No supone equivalencia psicométrica ni concede G por variación de parámetros.');
+  if(q.operation==='resta-anidada-distributiva')continue; // D already assessed in R82
+  need(typeof q.prompt==='string'&&q.prompt.trim().length>15&&!q.visual,'R155 textual scope');
+  const visible=q.mode==='clasificar'?q.assertions.map(a=>a.text):q.mode==='construir'?q.steps.map(s=>s.label):q.mode==='quiz'?q.options:[];
+  need(visible.length===(q.mode==='clasificar'?3:q.mode==='construir'?2:4)&&new Set(visible).size===visible.length&&visible.every(text),'R155 visible decision shape '+r.id);
+  add('D','Datos explícitos, agrupación y condiciones delimitadas en «'+q.prompt+'». Decisiones visibles: '+visible.join(' | ')+'. Sin información gráfica imprescindible omitida. C/E y originalidad se revisan por separado.');
+ }
+ return receipts;
+}
