@@ -33,6 +33,9 @@ export function ReviewActivity({task,transfer=false,options=task.options}:{task:
  const retried=useRef(false);
  const correct=choice===task.answer;
  useEffect(()=>{
+  if(choice&&!visibleOptions.includes(choice))setChoice("");
+ },[choice,visibleOptions]);
+ useEffect(()=>{
   if(checked)feedback.current?.focus();
   else if(retried.current){checkButton.current?.focus();retried.current=false;}
  },[checked]);
