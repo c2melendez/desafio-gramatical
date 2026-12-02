@@ -313,3 +313,25 @@ export function operationsR155Receipts(index,models,context,read=path=>readFileS
  }
  return receipts;
 }
+
+ // R157: review UI accessibility and actual response paths with exact live
+ // payload and shared UI dependency pins. No cross-product receipt or PASS.
+ export function operationsR157Receipts(index,models,context,prior,read=path=>readFileSync(path)){
+  need(context.scope==='MAT-ARIT-01'&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.10','R157 scope');
+  const path='qa/certification/rdg/evidence/MAT-ARIT-01-R157-ui-receipts.json',bytes=read(path),e=JSON.parse(bytes);
+  need(e.authority==='R157_REVIEWED_UI_RECEIPTS_NO_PASS'&&e.repository===context.repository&&e.scope===context.scope&&e.source.head==='cc31361632f0ff2e090ae7ffb67f47b379accbed'&&e.source.run===46808614150&&e.source.job===143212840162&&e.source.browser_job===143212840497&&e.source.conclusion==='success'&&e.records.length===257&&new Set(e.records.map(r=>r.id)).size===257,'R157 provenance');
+  for(const [p,h] of Object.entries(e.git_blob_dependencies))need(blob(read(p))===h,'R157 stale UI dependency '+p);
+  const byId=new Map(e.records.map(r=>[r.id,r])),current=new Map(prior.records.map(r=>[r.id,r])),out=[];
+  for(const x of index.entries){
+   if(x.queue!=='REVISION_SEMANTICA'||x.live_content_sha256!==x.content_sha256||current.get(x.id)?.criteria.H.status!=='MISSING')continue;
+   const q=models.get(x.id),r=byId.get(x.id);
+   if(!q||!r||r.content_sha256!==x.content_sha256||sha(JSON.stringify(q))!==r.content_sha256||q.visual||r.semantic_pass!==0)continue;
+   const expected=q.mode==='quiz'?4:q.mode==='construir'?7:q.mode==='clasificar'?(r.routes===8?8:2):0;
+   need(expected>0&&r.routes===expected,'R157 UI path mismatch '+x.id);
+   const visible=q.mode==='clasificar'?q.assertions.map(a=>a.text):q.mode==='construir'?q.steps.map(s=>s.label):q.options;
+   need(visible.every(text),'R157 empty visible choice '+x.id);
+   const reason='R75 '+r.routes+' trayectorias exactas por hash: '+(q.mode==='clasificar'?'todas correctas y todas invertidas (cada decisión y su devolución textual); no se afirma exhaustividad combinatoria.':'trayectoria correcta y cada alternativa incorrecta aislada; devolución textual y continuación.')+' Componente revisado: botones nativos nombrados, encabezado de ejercicio, resultado textual, aria-live polite y botón Continuar. Estímulo sin figura imprescindible: '+q.prompt+'; decisiones '+visible.join(' | ')+'. M4 compartido, no lector de pantalla ni dispositivo físico.';
+   out.push({receipt_id:x.id+':r157:H',id:x.id,content_sha256:x.content_sha256,repository:context.repository,scope:context.scope,criteria_revision:'7.10',dependencies:context.dependencies,criterion:'H',kind:'INDIVIDUAL_CRITERION',reason,score:3,source_ref:path,source_sha256:sha(bytes)});
+  }
+  return out;
+ }
