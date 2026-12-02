@@ -41,7 +41,7 @@ export function playBatches(index,queue,dossiers,models=new Map()){
   let stage=r.decision,missing=r.pending;
   if(q.action==='REVALIDAR'){stage='REVALIDATE';missing=[];}
   else if(q.action==='RECONCILIAR_CANDIDATO'){stage='RECONCILE_CANDIDATE';missing=[];}
-  else if(q.action==='RESOLVER_BLOQUEO'&&stage!=='REPAIR'){stage='RESOLVE_BLOCKERS';missing=[];}
+  else if(q.action==='RESOLVER_BLOQUEO'&&stage!=='REPAIR'&&stage!=='SUBMIT_NATIVE_ADJUDICATION'){stage='RESOLVE_BLOCKERS';missing=[];}
   else if(stage==='REPAIR')missing=r.insufficient;
   else if(stage==='RESOLVE_CONFLICT')missing=r.conflicts;
   else if(stage==='SUBMIT_NATIVE_ADJUDICATION'){

@@ -383,3 +383,29 @@ test('ADM 7.11: historical full-contract receipts cannot silently shed dependenc
  const row=assembleDossiers(indexEvidence(fixture()),[receipt('B')],context).records.find(r=>r.id==='y');
  assert.equal(row.criteria.B.status,'MISSING');
 });
+
+import {currentAdjudicationContexts} from './incremental-index.mjs';
+test('ADM 7.11 current decisions cover every front and historical adapters retain their revision',()=>{
+ for(const scope of ['MAT-ARIT-01','NATURALES-01','LECTURA-01','OTHER']){
+  const {current,historical}=currentAdjudicationContexts(scope,{p:h});
+  assert.equal(current.criteria_revision,'7.11');assert.equal(historical.criteria_revision,'7.10');
+  assert.equal(current.scope,historical.scope);assert.equal(current.dependencies,historical.dependencies);
+ }
+ const {current}=currentAdjudicationContexts(adjContext.scope,{p:h});
+ const ctx={...current,repository:adjContext.repository};
+ const i=indexEvidence(fixture()),rs=[...'ABCDEFGH'].map(k=>receipt(k,{criteria_revision:'7.10'}));
+ const projected=assembleDossiers(i,rs,ctx);
+ assert.equal(projected.counts.SUBMIT_NATIVE_ADJUDICATION,1);
+ assert.equal(projected.counts.PRESERVE_NATIVE_LEDGER,1);
+ assert.equal(projected.records.find(x=>x.id==='y').criteria.G.criteria_revision,'7.10');
+});
+test('historic blocker cannot override complete native individual adjudication',()=>{
+ const i=indexEvidence(fixture()),d=assembleDossiers(i,[...'ABCDEFGH'].map(c=>receipt(c)),adjContext);
+ const old=prioritizePending(i,[{kind:'KNOWN_REVIEW_BLOCKER',source:'legacy F/G review',records:[{id:'y',previous_sha256:other,reason_codes:['OLD_G']}]}]);
+ assert.equal(old.entries.find(x=>x.id==='y').action,'RESOLVER_BLOQUEO');
+ assert.equal(playBatches(i,old,d).batches[0].stage,'SUBMIT_NATIVE_ADJUDICATION');
+ const incomplete=assembleDossiers(i,[receipt('B')],adjContext);
+ assert.equal(playBatches(i,old,incomplete).batches[0].stage,'RESOLVE_BLOCKERS');
+ const successor=prioritizePending(i,[{kind:'CANDIDATE_REPAIR',source:'actual changed content',records:[{id:'y',previous_sha256:other,candidate_sha256:h}]}]);
+ assert.equal(playBatches(i,successor,d).batches[0].stage,'RECONCILE_CANDIDATE');
+});

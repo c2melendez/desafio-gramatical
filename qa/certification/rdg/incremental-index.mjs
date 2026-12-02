@@ -101,6 +101,11 @@ export function materializeNativeDecisions(prepared,decisions,proof,summary){
  return admission;
 }
 
+// ADM 7.11 governs all new decisions; immutable receipts retain original revisions.
+export function currentAdjudicationContexts(scope,dependencies){
+ const current={scope,repository:'c2melendez/desafio-gramatical',criteria_revision:'7.11',dependencies};
+ return {current,historical:{...current,criteria_revision:'7.10'}};
+}
 export function currentCheckpoint(read=path=>readFileSync(path)){
  const state=JSON.parse(read('qa/certification/batch-state.json'));
  const path=state.rdg_continuity?.current_checkpoint;
@@ -326,17 +331,17 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const executed=await runFronts(checkpoint.fronts.filter(f=>f.phase==='P2'),async f=>{
    const locations=new Map(),models=new Map();liveCells.set(f.block_id,locations);
    const index=await loadFront(f,undefined,scope=>liveInventory(scope,locations,models,false,f.r205_selection_path?'R205':f.r141_selection_path?'R141':'current'));
-   const context={scope:f.block_id,repository:'c2melendez/desafio-gramatical',criteria_revision:f.block_id==='NATURALES-01'?'7.11':'7.10',dependencies:JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes};
-   const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(context),...operationsR99Receipts(context),...operationsR113Receipts(context),...operationsR126Receipts(context),...operationsR127Receipts(context),...operationsR130Receipts(context),...operationsR134Receipts(context),...operationsR138Receipts(context,models),...operationsR155Receipts(index,models,context)]:[];
+   const {current:context,historical}=currentAdjudicationContexts(f.block_id,JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes);
+   const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(historical),...operationsR99Receipts(historical),...operationsR113Receipts(historical),...operationsR126Receipts(historical),...operationsR127Receipts(historical),...operationsR130Receipts(historical),...operationsR134Receipts(historical),...operationsR138Receipts(historical,models),...operationsR155Receipts(index,models,historical)]:[];
    const initial=assembleDossiers(index,prior,context);
    const b_execution=f.block_id==='MAT-ARIT-01'?executeOperationsB(index,models,initial,context):null;
-   const h=f.block_id==='MAT-ARIT-01'?operationsR157Receipts(index,models,context,initial):[];
+   const h=f.block_id==='MAT-ARIT-01'?operationsR157Receipts(index,models,historical,initial):[];
    const verified=b_execution?assembleDossiers(index,[...prior,...b_execution.receipts,...h],context):initial;
-   const ce=f.block_id==='MAT-ARIT-01'?operationsR159Receipts(index,models,context,verified):[];
-   const g=f.block_id==='MAT-ARIT-01'?[...operationsR161Receipts(index,models,context),...operationsR166Receipts(index,models,context)]:[];
+   const ce=f.block_id==='MAT-ARIT-01'?operationsR159Receipts(index,models,historical,verified):[];
+   const g=f.block_id==='MAT-ARIT-01'?[...operationsR161Receipts(index,models,historical),...operationsR166Receipts(index,models,historical)]:[];
    const combined=b_execution?[...prior,...b_execution.receipts,...h,...ce,...g]:prior;
    const beforeCE=b_execution?assembleDossiers(index,combined,context):initial;
-   const classificationCE=f.block_id==='MAT-ARIT-01'?operationsR167Receipts(index,models,context,beforeCE):[];
+   const classificationCE=f.block_id==='MAT-ARIT-01'?operationsR167Receipts(index,models,historical,beforeCE):[];
    const adjudication=b_execution?assembleDossiers(index,[...combined,...classificationCE],context):initial;
    // R161 admitted receipts are now persisted; no repeated generation or log flood.
    need(index.counts.registered_pass===(f.registered_pass??0),'registered ledger and canonical checkpoint disagree');
