@@ -126,3 +126,23 @@ it("R192 checks every mixed construction outcome and independent correctness aga
  expect(ids).toBe(150);expect(paths).toBe(2400);
  console.log("ADM_R192_CELL "+JSON.stringify({ids,paths,new_pass:0,limits:"DOM causal correctness; not full E/H/RDG"}));
 },240000);
+
+it("R193 verifies the repaired respiration/fotosynthesis distinction for each affected quiz successor",()=>{
+ let affected=0;
+ for(const level of SCIENCE_LEVELS)for(const q of cellR177Quiz(level)){
+  if(q.mode!=="quiz")throw Error("quiz scope");
+  const decisions=assessCellQuiz(q);
+  for(const [i,d] of decisions.entries())if(d.answer==="mitocondria"){
+   affected++;
+   for(const [j,option] of q.options.entries()){
+    const chosen=option.split(" | ")[i].slice(3);
+    const reason=q.causalFeedback!.optionExplanations![j];
+    expect(reason).toContain("el cloroplasto realiza fotosíntesis");
+    expect(reason).toContain("la glucólisis puede continuar en el citosol");
+    if(chosen==="cloroplasto")expect(reason).toContain("Elegiste «cloroplasto»");
+   }
+  }
+ }
+ expect(affected).toBeGreaterThan(0);
+ console.log("ADM_R193_CELL "+JSON.stringify({affected,new_pass:0}));
+});
