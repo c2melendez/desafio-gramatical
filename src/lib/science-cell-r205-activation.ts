@@ -4,7 +4,8 @@ import type {ScienceItem} from "./science-m1";
 import {scienceM3Pool} from "./science-m3";
 import {cellR147Classification} from "./science-cell-r147-candidate";
 import {cellR177Quiz,cellR177Construction} from "./science-cell-r177-feedback";
-import selection from "../../qa/certification/rdg/selections/NATURALES-01-R205.json";
+// Explicit JSON import attribute keeps the browser bundle and native Node ESM inventory compatible.
+import selection from "../../qa/certification/rdg/selections/NATURALES-01-R205.json" with { type: "json" };
 const eligible=new Set(selection.items.map(q=>q.id));
 export function scienceR205LivePool(topic:string,subtopic:string,level:Level,mode:Mode):ScienceItem[]{
  const original=scienceM3Pool(topic,subtopic,level,mode);
