@@ -81,18 +81,26 @@ export async function readNativeLedger(path,read=path=>readFileSync(path)){
  const {prepareCellAdmission}=await import('./cell-r209-admission.ts');
  const prepared=await prepareCellAdmission();
  need(prepared.authority==='NATIVE_ADMISSION_PROPOSAL_NO_PASS'&&prepared.records.length===375&&prepared.holds.length===75&&prepared.new_pass===0,'inconsistent dossier authority');
+ need(data.decisions.length===375&&data.summary.remaining===75,'incomplete individual decisions');
+ return {...data,records:materializeNativeDecisions(prepared,data.decisions,proof,data.summary).records};
+}
+// Reusable materializer: scope adapters verify immutable source provenance,
+// then the same existing native admission authority decides each explicit ID.
+export function materializeNativeDecisions(prepared,decisions,proof,summary){
  const byId=new Map(prepared.records.map(r=>[r.id,r])),seen=new Set();
- need(Array.isArray(data.decisions)&&data.decisions.length===375&&data.summary.new_pass===375&&data.summary.registered_pass===375&&data.summary.remaining===75,'incomplete individual decisions');
- const records=data.decisions.map(d=>{
+ const revision=prepared.native_context.criteria_revision;
+ need(byId.size===prepared.records.length&&Array.isArray(decisions)&&decisions.length>0&&decisions.length===summary.new_pass&&summary.prior_pass===prepared.native_index.counts.registered_pass&&summary.registered_pass===summary.prior_pass+summary.new_pass,'incomplete individual decisions');
+ const records=decisions.map(d=>{
   const r=byId.get(d.id);
-  need(r&&!seen.has(d.id)&&d.decision==='PASS_SEMANTIC'&&d.criteria_revision==='7.11'&&d.content_hash===r.content_hash&&JSON.stringify(d.objective_ids)===JSON.stringify(r.objective_ids)&&r.oracle_status==='VERIFIED'&&r.semantic_status==='REVIEW'&&validCriterionRevisions(r),'invalid individual admission '+d.id);
+  need(r&&!seen.has(d.id)&&d.decision==='PASS_SEMANTIC'&&d.criteria_revision===revision&&d.content_hash===r.content_hash&&JSON.stringify(d.objective_ids)===JSON.stringify(r.objective_ids)&&r.oracle_status==='VERIFIED'&&r.semantic_status==='REVIEW'&&validCriterionRevisions(r),'invalid individual admission '+d.id);
   seen.add(d.id);
-  return {...r,semantic_status:d.decision,technical_status:'PASS',activation_status:'PUBLISHED',activation_required:false,reason_codes:[],publication_evidence:proof,evidence_fingerprint:{...r.evidence_fingerprint,production_ci:proof.production_ci,published_sha:proof.published_sha},decision_basis:'Individual A-H dossier recovered exactly; explicit R210 decision after matching production CI and Render.',evidence_level:'E1',reviewed_at:proof.observed_at,teacher_status:'PENDING',empirical_status:'NOT_RUN'};
+  return {...r,semantic_status:d.decision,technical_status:'PASS',activation_status:'PUBLISHED',activation_required:false,reason_codes:[],publication_evidence:proof,evidence_fingerprint:{...r.evidence_fingerprint,production_ci:proof.production_ci,published_sha:proof.published_sha},decision_basis:'Individual A-H dossier recovered exactly; explicit decision after matching production CI and Render.',evidence_level:'E1',reviewed_at:proof.observed_at,teacher_status:'PENDING',empirical_status:'NOT_RUN'};
  });
  const admission=admitReviewedRecords(prepared.native_index,prepared.native_dossiers,records,proof,prepared.native_context);
- need(admission.new_pass===data.summary.new_pass&&admission.total_pass===data.summary.registered_pass,'native admission totals disagree');
- return {...data,records:admission.records};
+ need(admission.new_pass===summary.new_pass&&admission.total_pass===summary.registered_pass,'native admission totals disagree');
+ return admission;
 }
+
 export function currentCheckpoint(read=path=>readFileSync(path)){
  const state=JSON.parse(read('qa/certification/batch-state.json'));
  const path=state.rdg_continuity?.current_checkpoint;
