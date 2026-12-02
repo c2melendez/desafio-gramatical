@@ -43,6 +43,7 @@ export function solveConstructionStep(prompt,label){
 // all three decisions (including the exact affine equality), never read
 // generator inputs, stored expected value or steps to derive the answers.
 export function classificationTargets(prompt){
+ if(typeof prompt!=='string')return null; // standalone assertion-only models use the existing exact oracle
  const p=prompt.replace(/[−–—]/g,'-').replace(/\s+/g,' ').trim(),c=p.replace(/\s+/g,'');
  let m;const v=canonicalValue;
  const out=(value,step,label,aux,auxLabel)=>({value:v(value),step:v(step),label,aux:v(aux),auxLabel});
