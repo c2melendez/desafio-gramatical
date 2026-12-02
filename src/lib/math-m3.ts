@@ -1,3 +1,4 @@
+import {repairOperationR119Candidate} from "./math-operations-r119-candidate";
 import {projectR114Activation} from "./math-operations-r114-activation";
 import {projectR99Activation} from "./math-operations-r99-activation";
 import {repairOperationR61Candidate} from "./math-operations-r61-candidate";
@@ -162,3 +163,6 @@ export function mathM3CurrentPool(topic:string,subtopic:string,level:Level,mode:
  const bank=mathM3PublishedPool(topic,subtopic,level,mode);
  return topic==="Aritmética"&&subtopic==="Operaciones"?bank.map(projectR114Activation):bank;
 }
+
+/** R130 student-facing bank. R114 current-pool name remains an immutable legacy evidence API. */
+export function mathM3RuntimePool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{const bank=mathM3CurrentPool(topic,subtopic,level,mode);return topic==="Aritmética"&&subtopic==="Operaciones"?bank.map(repairOperationR119Candidate):bank;}

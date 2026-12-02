@@ -5,7 +5,7 @@ import {useEffect,useState,useRef} from "react";
 import {emptyLedger,recordRound,roundResult} from "@/lib/round-ledger";
 import {LEVELS,LEVEL_LABEL,saveHistory,type Level,type Mode,type Mistake} from "@/lib/grammar";
 import {mathTopic,MATH_SUBTOPICS,MATH_MODES,type MathModel} from "@/lib/math-m1";
-import {mathM3CurrentPool} from "@/lib/math-m3";
+import {mathM3RuntimePool} from "@/lib/math-m3";
 import {gameNames} from "@/lib/phuma-catalog";
 import {studyReturn} from "@/lib/study-context";
 import {GameSessionHeader,ROUNDS_PER_GAME} from "@/components/games/GameSessionHeader";
@@ -38,7 +38,7 @@ function MathPlay(){
  const advanced=useRef(-1);
  const attemptId=useRef("");
  useEffect(()=>{
-  const bank=mathM3CurrentPool(topic,subtema,nivel,modo),key=rotationKey("matematicas",topic,subtema,modo,nivel);
+  const bank=mathM3RuntimePool(topic,subtema,nivel,modo),key=rotationKey("matematicas",topic,subtema,modo,nivel);
   const rotation=readRotation(key,bank.map(x=>x.id));
   const chosen=(subtema==="Operaciones"?selectOperationsRotation:selectRotation)(bank,rotation,ROUNDS_PER_GAME);
   ledger.current=emptyLedger();advanced.current=-1;attemptId.current=newAttemptId();
@@ -46,7 +46,7 @@ function MathPlay(){
  },[topic,subtema,nivel,modo,run]);
  const report=(ok:boolean,given:string)=>{
   if(!items||total>index)return;
-  const item=items[index],bank=mathM3CurrentPool(topic,subtema,nivel,modo),key=rotationKey("matematicas",topic,subtema,modo,nivel);
+  const item=items[index],bank=mathM3RuntimePool(topic,subtema,nivel,modo),key=rotationKey("matematicas",topic,subtema,modo,nivel);
   const updated=recordRound(ledger.current,{id:item.id,correct:ok});
   if(updated===ledger.current)return;
   ledger.current=updated;

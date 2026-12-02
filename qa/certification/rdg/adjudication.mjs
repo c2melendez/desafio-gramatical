@@ -234,3 +234,10 @@ export function operationsR127Receipts(context,read=path=>readFileSync(path)){
  need(e.authority==='INDIVIDUAL_F710_REVIEW_NO_PASS'&&e.criteria_revision==='7.10'&&e.scope===context.scope&&e.source_blob==='97f0fb3cac623a0d3c08d24dfa90f574d580401f'&&blob(src)===e.source_blob&&e.records.length===12&&new Set(e.records.map(x=>x.id)).size===12&&e.new_pass===0,'invalid R127 review');
  return e.records.map(r=>{const p=prior.records.find(x=>x.id===r.id);need(p&&p.hash===r.content_sha256&&p.prompt===r.prompt&&p.F.score===2&&r.score===3&&text(r.reason)&&p.level===r.level&&p.operation===r.operation,'invalid R127 identity');return {receipt_id:r.id+':r127:F',id:r.id,content_sha256:r.content_sha256,repository:context.repository,scope:context.scope,criteria_revision:'7.10',dependencies:deps,criterion:'F',kind:'INDIVIDUAL_CRITERION',reason:r.reason,score:3,source_ref:path,source_sha256:sha(bytes)};});
 }
+
+// Explicit F/G re-review of the three R126 exact individual decisions under v1.4.
+// They already met the stricter rule; the new decisions retain their substantive evidence.
+export function operationsR130Receipts(context,read=path=>readFileSync(path)){
+ need(context.criteria_revision==='7.10','R130 requires current policy');
+ return operationsR126Receipts(context,read).filter(r=>['F','G'].includes(r.criterion)).map(r=>({...r,receipt_id:r.id+':r130:'+r.criterion,criteria_revision:'7.10',reason:r.reason+(r.criterion==='F'?' Revisión 7.10: carga relativa pertinente, sin exigir novedad cognitiva.':' Revisión 7.10: estímulo y decisión propios contrastados, no duplicado material; no se exige novedad ilimitada.')}));
+}
