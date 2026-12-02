@@ -1,0 +1,3764 @@
+{
+  "scope": "NATURALES-01",
+  "status": "NATIVE_PUBLISHED_SEMANTIC_ADMISSION",
+  "encoding": "INDIVIDUAL_DECISIONS_WITH_PINNED_DOSSIERS",
+  "criteria_revision": "7.11",
+  "policy_version": "8.0",
+  "summary": {
+    "prior_pass": 0,
+    "new_pass": 375,
+    "registered_pass": 375,
+    "remaining": 75
+  },
+  "source_blob_pins": {
+    "qa/certification/rdg/cell-r185-adjudication.ts": "646a87d77f5bb86394607cf58ba8baed51cb2bfe",
+    "qa/certification/rdg/cell-r209-admission.ts": "d1fcb9147b109d7c336541cdb22299b113942835",
+    "qa/certification/rdg/adjudication.mjs": "b3f71ec18b2299094229e87221bb2a2013380262",
+    "qa/certification/rdg/selections/NATURALES-01-R205.json": "8f560f89e19a8cf180efdc6357cd9888c452e869",
+    "qa/certification/rdg/continuity-v205.json": "f69663abf3c16b8264ac6406eda462f7d252c8b1",
+    "qa/certification/rdg/evidence/R142-reading-cell-publication-candidate.json": "79fcce0970e878901a513d9dba96a6c3e46e2b56",
+    "src/lib/science-cell-r205-activation.ts": "529b0d67d6c0f295e72ca9c76479dadeb3961e01",
+    "qa/certification/rdg/contracts/NATURALES-01-R205.json": "0d26fe09890bda3a3b280ed1913058beefe5a799"
+  },
+  "publication_evidence": {
+    "published_sha": "f64a28a7e06efc74c81b68042ce15b5041b6a7f3",
+    "production_ci": 46949309396,
+    "production_ci_status": "SUCCESS",
+    "production_ci_job": 143705923253,
+    "browser_job": 143705922496,
+    "render_deploy": "dep-dc86ismk1f9s739sg9u0",
+    "render_status": "LIVE_WHEN_OBSERVED",
+    "review_head": "00f1e69184be77e5bcb889beafb64870fd39517f",
+    "pr_ci": 46948788000,
+    "pr_ci_status": "SUCCESS",
+    "review_job": 143704166979,
+    "review_browser_job": 143704167727,
+    "review_merge": "8d56142df2fb38c0c4d8ab8134277ea085f20ca0",
+    "observed_at": "2026-12-02",
+    "bilateral_run": 46874155375,
+    "bilateral_job": 143435828586
+  },
+  "c09": "OPEN",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "decisions": [
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-0",
+      "content_hash": "3a4b4f9c0c0959f2bfd35887d852ee84b733c6fb1bb22479200ca828ba9298a5",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-1",
+      "content_hash": "199b63203e6b88c659e23790add7a8c042876ea6df0987cd8aa0c585e0c752ec",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-2",
+      "content_hash": "18bb2c5065da75b761ee7cc1ba4117f551903e4a75c13808ac4d1f0b505f3769",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-3",
+      "content_hash": "af1daef8f5390d043f6aba1e2554a5c849750970d6085dae6e82c3bf879b7827",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-4",
+      "content_hash": "59dc3de6377b8cb888d9d6e3f1b2576dc01996401c78ff7ae8391a62a1d591c6",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-5",
+      "content_hash": "2bd1582ea31840300811e02eb8c76c7511b2920311c3e1996ad80d991f08dd83",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-6",
+      "content_hash": "91f1c230f7aea7b04c5d1fa70d07f9fec96d91a18a3814c835c3f6b19aee66ef",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-7",
+      "content_hash": "b822be8dc35badc8d3122157c923baa68c8cb9e97a373bd4f3a62b8a0a98a3d8",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-8",
+      "content_hash": "9d918e5826ad52543a615c8a2c557fb3da8b90525fe3278014e2ac4423c50349",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-9",
+      "content_hash": "9c435b832891b303e51e824eaeabf977d813510f74c7b465ae423661aefcdef4",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-principiante-0",
+      "content_hash": "0109ea3a9e233b30d0a89e2335fc262cf956ca772f77e7505268675de2be6570",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-principiante-1",
+      "content_hash": "4ff6b52c44e4d300d219d314e025e336f0f0aeaf494684e893c7cba55e5362cc",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-principiante-2",
+      "content_hash": "e55c58ad5c69eac50dec8af8180c2bcabf8c1c6e03292a8f5ec0f1ceb05647ed",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-principiante-3",
+      "content_hash": "463be75ae7d8b455b5a90f000ea6e81ae63f9588ab7c952e88d7e86fee9dfa12",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-principiante-4",
+      "content_hash": "e116d0841b4071be0e296a7f0c40a6f34ddb38996900c1d6400b990c0750cee3",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-principiante-5",
+      "content_hash": "f60268b7d4d317de03255d7b6fa06344bdb6a39ba7da9ef1414c9ef1a0ac853e",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-principiante-6",
+      "content_hash": "3a159a9f66a91e2ce7f06a01fe7046d74c3a8f73f04ce81ae4433be0d303a6a9",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-principiante-7",
+      "content_hash": "eb1a3c6264bd682a21924b1e129d42a531999b69b9c56e5104c00d5a7516c11f",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-principiante-8",
+      "content_hash": "d625011d3ffab6262038491ab05af3846c38905c001bb970134b7419fdaa79e2",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-principiante-9",
+      "content_hash": "7efe36087cb0c0a98c9ab59a5e7d14fd1a57e3f101066c97c20814214f05be47",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-principiante-0",
+      "content_hash": "ce16f4326a516c6110a563e0a17e048d3db6b7b315ca1dc4d3b70b8ed85f28f2",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-principiante-1",
+      "content_hash": "7b4bf772bd71e2c71b587c2abc634fad06a47421e1a8150652fa427747c1ca37",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-principiante-2",
+      "content_hash": "53c1d8d7ab2fc64dac3446453d0787465a855d11cc0b5ca9df5694a501c72d24",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-principiante-3",
+      "content_hash": "b7f285e0cddf25019fab6b12f930fdc875982efe0aa34c36faa2608343d99110",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-principiante-4",
+      "content_hash": "cf2485cad3a5842f14b10587cff03808f500be39b07d9ad991d69be0493396ef",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-principiante-5",
+      "content_hash": "bc34a22689e9eec706913f0b86845e31155b0950134ee0d8475ed649d6396be7",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-principiante-6",
+      "content_hash": "64f6e3750d50ed14d7910f604f6aeecae8dae0da0276059c470fca82b10b72d2",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-principiante-7",
+      "content_hash": "b893a6e60402663bdb785fdb90ee1e3a22d222c46179ffdbf81f4accb36c56da",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-principiante-8",
+      "content_hash": "5a271e7e777c958d22701ccf32beb85eea109bda9a54d9beaaa99ac6b5be2594",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-principiante-9",
+      "content_hash": "4a453a900bc0efe4e20072f7ac36febcf558c7c82ef7e1899eed431663046ca7",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-principiante-0",
+      "content_hash": "971e82d79de8cf264e5a5b4b74a5d86a5b7a4110a9a0ac1c41606442fa924993",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-principiante-1",
+      "content_hash": "5c1a882146386fb731e20ef3c5510050bec5354c266381fc0d388e1197a189cf",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-principiante-2",
+      "content_hash": "f949e74235709bfbabb0dd710bea089ef6d8a8f4d8f015eb68ae1606e7547a77",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-principiante-3",
+      "content_hash": "6ffd4e4d486603932845010c6f14a5c8767ba18d7a1dd50bd93959c7b13a7a06",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-principiante-4",
+      "content_hash": "24240f7bc4e059e7a1535b60e49b785b957c7a534e584945eecdb2f48dfb9573",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-principiante-5",
+      "content_hash": "62a3595e959ccb77bf347ca2a8bd0bec02e735684a0f449575d7f8e318eb6110",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-principiante-6",
+      "content_hash": "19522d6da764181a5ab0a35d89b95dbf1ee02239d528d6d4b40e27f0bd3c4b9a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-principiante-7",
+      "content_hash": "c7c9f6d8e8737f0e63fd4ad254d5e2518c6db349eb309b94be6b0944eae26b4a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-principiante-8",
+      "content_hash": "bb1b15c2fdf913b710a257cc39538a2f8be2e712de1799230dd154898a16c8a1",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-principiante-9",
+      "content_hash": "0455f0d16833a872a992551941bd8af1f178e268e52884a819dc37e9b4512644",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-principiante-0",
+      "content_hash": "1747c17832ad0835554c7e24a41954513024a10ac718b666518a25e199b3ab2d",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-principiante-1",
+      "content_hash": "c78e66e87145e7d4e7384bac563b9f3cf0d2e25b99cf6d43034052a451e5e335",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-principiante-2",
+      "content_hash": "fdd9fc81457892c5200332be85f91bb1ce34bb3fc625173d2184b5ab7730604b",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-principiante-3",
+      "content_hash": "ae8e7f3ab1e18085b3fcd5dce2d463a00e6e4175c298c00167eec8847b574f79",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-principiante-4",
+      "content_hash": "8739d5be07bc592ce09380069856b603a24bec522cbac31d85571f0cf86a0ca5",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-principiante-5",
+      "content_hash": "87580d7e42834809ce57797761574d878ebf1aede32dc92eee1d1891fa47238e",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-principiante-6",
+      "content_hash": "2c860891f23a55c511d28c995e3cd16a700a5947e53ded56862c7983fe5436d7",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-principiante-7",
+      "content_hash": "9477a0a5d8a54e2e98b90ec68577f5bdf748853a02250120f2c66df7634254c3",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-principiante-8",
+      "content_hash": "9aa4146f7fd85030d71bb6e5173d1a89c3b7141a98147baf94598889c3290be8",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-principiante-9",
+      "content_hash": "b31aafcb4df4a84def5da304304714f9c003bfe0683f69dbbeb0d0ed4a067fb7",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-principiante-0",
+      "content_hash": "d873dc2006d9851486b5f9b28749e663a16e324a2bca8b82e24bc719b5626c87",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-principiante-1",
+      "content_hash": "ce1dc68f86fb6cb91e5335fb6faff0cf6a0389fa7a35bfc013f674287f802ee5",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-principiante-2",
+      "content_hash": "b53ed417abafc86b66ca9e6d2ce6369d3d254fb9583cbc14aea0445f83d242b8",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-principiante-3",
+      "content_hash": "51645f5161f8578f47a6d2f5eeebf8216e214a74ee8d46f08065df1bb3d8330a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-principiante-4",
+      "content_hash": "dbe5d2e82979bce5030f4e074f93c703f30afe24009ad7f551939238cdb213d0",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-principiante-5",
+      "content_hash": "603d9fcb00496c33a63f9b7695ccc4ed0606f15e64ef032b58cbf25ca932e5ee",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-principiante-6",
+      "content_hash": "6898235d7fbcd9c9b52bc4f87224d31db1035e262715fdabc68c347a8d6141c6",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-principiante-7",
+      "content_hash": "69bcee88a01a18b9e8f37417f9b862afca1a430ed0ab6ba53b35dd9e4aa7437c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-principiante-8",
+      "content_hash": "68ad700f3025e47025e7b842b72c5b2d8e8563ad63831e91efb99e691d5eaacc",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-principiante-9",
+      "content_hash": "24816bc22a957d8400a837951a1df5daed9551129ef9c04663667a0eb4588051",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-principiante-0",
+      "content_hash": "04ab76fb02d31c307c162c2c09a9c0f8513ae81bd350d9beb247d698f7b947d0",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-principiante-1",
+      "content_hash": "6e1ec1fbfa98d0d3158cf90d333391964a95b5d12cab9715175afe4f6829bd25",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-principiante-2",
+      "content_hash": "121cce168183600a953b88fc2e332a470c414d95784238b700ef660f51d15293",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-principiante-5",
+      "content_hash": "0c968126a130d02dbcef1a8b7d9d5f556bb41abe5a1f20ac361f6ea17bd2807b",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-principiante-6",
+      "content_hash": "18b47b2f201cac14db3c5257eeee1a9f8c8b0bcd7b98dfd9a79374f4f97f7394",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-principiante-8",
+      "content_hash": "ba8b6fa116434d8490676f5cfa4b54652318c5bffb8b437919dd80474ec29de8",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-principiante-9",
+      "content_hash": "310cb87c5d6e53195b3ef901b4ececd4665a14feb6655f86d287650b4ddfd3d5",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-principiante-0",
+      "content_hash": "ae79b6d09b9c19b783b31d2e93c844624e29f9ee21338346df85b0aab074135d",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-principiante-1",
+      "content_hash": "d57e34ee68cdcddf694b57180dbec6a090b2237263db48e238150c15788b4145",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-principiante-2",
+      "content_hash": "809d1ece00016e96f73e935e5665fd30af23332bbc3415593f8b1f0394a4fa68",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-principiante-4",
+      "content_hash": "3b3817cbdb75c0660a4200cbeb216944b18801ab28a338a67f45796ae81e745f",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-principiante-5",
+      "content_hash": "2321ce5536379ef91dfbdc95cf8f30cf25f56d722aadfb2d9efed59e8067534e",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-principiante-8",
+      "content_hash": "64c96c43e033f5adbfcc8606fb9d83f7ac3bd812a350656c20166cc31f251a34",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-principiante-9",
+      "content_hash": "1efe096c1f4ca56b4d409152d462deaf78f96bc0fdfd3bf6f7912fc68f81649b",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-principiante-0",
+      "content_hash": "759b4d9bb520a6de8862a67718990b9d5de910c021e2d97e50a422c662f91f4a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-principiante-1",
+      "content_hash": "1accdc2ad112f92845e4840742942988cf3e549599e1ed1bd2fb794c6d80bd87",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-principiante-3",
+      "content_hash": "fbb724d9e718f8fd70eab997f442a0be78277a9be5f6f8a37dc506abc72bf180",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-principiante-4",
+      "content_hash": "cff63c3e1ce5a1101dbdd7816f8ca485836a39b57e1e63f4f3d34017472d8646",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-principiante-7",
+      "content_hash": "9dbd5f29f292c8d32c78c5e445879d7b426459d3139f46107fcba935a5cf74bc",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-principiante-8",
+      "content_hash": "54fe8a74b3e59f929b22eed0a6f189be446122ef079fdd0617f543c8388bd114",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-principiante-9",
+      "content_hash": "943b5bfd57c73be52bb5aa508116ea819f8ec295efcdf7610253afd2f5268886",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-0",
+      "content_hash": "34c9c650ef8f5a175117d37c9cf9d244f1b625e07c221fa16155b85213dfe0d4",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-1",
+      "content_hash": "4b390bc9ba9ac99ccd27728de20020418ea1f1acf48d00fa88c430e82204a297",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-2",
+      "content_hash": "fc92c3428464e86c4daa20d0a0f3657d9bfc6107d8e3f8cf2eac2fc2ebc856b7",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-3",
+      "content_hash": "15beaff3b2a61331b83ebec4b87d21398f4c62d61af18312a1d924dd258b3e59",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-4",
+      "content_hash": "5d8b884da084d1bd0acc6f38f6a561da5e4e9d2a6827473c32f1a359021026ca",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-5",
+      "content_hash": "1aae1f5bfd1d58931330ae7324651df13bbac1de98f283ce3c1be33f7ca571a5",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-6",
+      "content_hash": "1363000429b8755c15d1db428849f3ad3bc72544d4efc1f2de39cd669afa1786",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-7",
+      "content_hash": "ab01ffd893fa12ea1f7de77d0a6813132e2905c6ff5e9b86fd017b4418d0dffc",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-8",
+      "content_hash": "49a5748fa55a0f261732dd544bf7b8b658095c1c0810ec84d6562119de91db69",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-9",
+      "content_hash": "e68a582e1d52d72e9aa10eadce0f4c6af83b70bbd4c8711d5893d5b9db5afd08",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-10",
+      "content_hash": "e3431c1637ef280aa74cdb4d4db8d0ec38631efb8713a4aba9053a3b9569d9a2",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-11",
+      "content_hash": "a11a9521bfa7c5a3cedecf0364ccf078914b28066bdec2b1530f23a5307d4ca7",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-12",
+      "content_hash": "d7b87aa4b94f2f856bb79ad4e56b1df02321210ffed300845aeb7b6590ad4d7e",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-13",
+      "content_hash": "1ec3ce6e47f9533eae151d29013f3114514bed66b3648ba5a67411227ca4035d",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-14",
+      "content_hash": "0eeb61a6fafd77ac18d267721d3682c52d52d8f61b87c59f6681d5f3d977f38f",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-0",
+      "content_hash": "5f8bec1536dc5a6916777df1408da9d0b16765f07cd9be0cd6312e4dcaaa4445",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-1",
+      "content_hash": "2e786fbe8b4609a70f953d5fc02aefa1999c29cf75ac2be5dd8a15c07d2989de",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-2",
+      "content_hash": "e4f9367383d55c02c2abf646f423b2398ab4080b3ab86f7ae820ea9bacb97148",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-3",
+      "content_hash": "a2001964582836f27157f5ee3f891e4f133ca7b212efd8f38e35325fa7a59401",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-4",
+      "content_hash": "778f7ec1e13c16b92a54cef1f71a011ed37629392afd993095319e183d9b2318",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-5",
+      "content_hash": "c277d06251eac2ccfb7ee34f206072ca2528125a4c916b610c32baf2d783c73c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-6",
+      "content_hash": "70973c6317316a47a24e4a97f392f00997d2f45289db707cade4dc5c1dbeb414",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-7",
+      "content_hash": "c2f49fd0002f8fafc13bf021de9144858153ec0bc03b91de99ec33d9ed2f48f1",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-8",
+      "content_hash": "134fe33bb4102b97539e4a0e409fee9dd33c66ecb078b152ba67890d1d766ab6",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-9",
+      "content_hash": "529f10d540d622d6da2a2230a2019e16c1d33b626692d9bfd006d73616805433",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-10",
+      "content_hash": "3b5a758f67ab05d9d1f4dea7a89d9bfbc981bff26867eafbf5612bd6eafb452d",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-11",
+      "content_hash": "369c64fc9201d9d6bc3f23847a8e2bb910f1c667d2922a287113149a0e49b80c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-12",
+      "content_hash": "f1ab0ff74a4206a7aa7f660c0d6f04ea881439ca046f31cbac47b20b41d06dec",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-13",
+      "content_hash": "3871cdea9538157de46197298e02fe29f5144b67ab8bc7407e14e389fca9c7c1",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-14",
+      "content_hash": "ac2d33148e2f2ae3465f64cd5f599fbef5cbce17f99cb69354ef654a7b5ad1ac",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-15",
+      "content_hash": "5df634a5697b2538cbfab073cd9e84783d358a01036f3767615051e3c08f9979",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-16",
+      "content_hash": "8a67ef1ad03530fbcf0cb5c5d8c784ba82100ed51717cc2b56a9ae2a403a4b24",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-17",
+      "content_hash": "aeeee2effc8ee9a7caaaba6f3c54749ddf69f79f067b1ce156f495230022f22f",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-18",
+      "content_hash": "790eb8d007a4de844438b05df9f5ed8b1711415d7aa046eeb3fb579031211cd0",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-intermedio-19",
+      "content_hash": "d223f6f91acee96309bc9355e392babdeb82c0f169c215ab21a8aa4acfe5ce80",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-intermedio-0",
+      "content_hash": "b7f4715e7b5a58514dad0edca198d84e95db98ff56f81010fefbb16a16d98b4f",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-intermedio-1",
+      "content_hash": "011111a1266d417060fdc18e3c7c6aadaf28b2d2d5a80fda7c9f76de580f4ace",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-intermedio-2",
+      "content_hash": "8b1a79b55ac184018339bf6fdc82c70afd45d62725f3fd05e68b447d56523907",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-intermedio-3",
+      "content_hash": "4a9e42f037fb9f03a9376de0156528240e1c6a88a1edb28ebfe65bb567467193",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-intermedio-4",
+      "content_hash": "523b3cf16247e0c9a54b3b66cf5f57c53df092d065c23d355bc78356c1238cab",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-intermedio-5",
+      "content_hash": "48df6370dee1f990ce4125e5b4639bc16f9ac14885055f2ad7d256e1d0477fb6",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-intermedio-6",
+      "content_hash": "3ec4b77d3b893aa4a0253cf7b8d7d6ee9099f11c091376fb55d8d8f8ff07211a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-intermedio-7",
+      "content_hash": "e9dc2d45bc45d1a636fd08a3a52651f3f31f2f7cdf2fe2e861edcfbb47dd0349",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-intermedio-8",
+      "content_hash": "9d19c7014bb4d6bde5718665945362a83f8c02d0babfb0f69b5f2eb12ff996a8",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-intermedio-9",
+      "content_hash": "5b531d75a6cfa9372375071286a4aac63c615f61eee5c013ee3bb4a354052ae0",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-intermedio-10",
+      "content_hash": "b8aa168d9cec5f6db731d80378e660a5d259b25881bfc5beb455bb400e5c61c8",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-intermedio-11",
+      "content_hash": "6950c46eeb6bf6462b502da87b2a36f21a6bd89a93ffd0eff60f6f3b8cfe4a74",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-intermedio-12",
+      "content_hash": "c4928a8b9023c1cdb012ba7290837a648d014ff62d3b5ffb21aba4f9b61647a8",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-intermedio-13",
+      "content_hash": "42790ac72f3ce89689ffa8c5d66a0142dd013b656c6f6b1bab7a8e66aab7b300",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-intermedio-14",
+      "content_hash": "0f584f62adf4ce3fa105ea2ab70374d4f2bc95bc7ffe2cab32919b96bf08d87a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-intermedio-0",
+      "content_hash": "a9f209fdc6febe58c1b18fb87b49903c6c7c676ca0c964a333eb3b9e3a4e28e9",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-intermedio-1",
+      "content_hash": "799c92495d937aef0a62c3b13c153e4fa6f21dd56fd1fd5a06551f1f87d48f28",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-intermedio-2",
+      "content_hash": "d8663cef47005a1a669d57a2300d5c552196b45026ea2e5b6af2eba8d0a39c0e",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-intermedio-3",
+      "content_hash": "19caf04d2c32dfdfb1aefcac4b0a41738e7eefdd3fc843d8b80bdcfbe4be7973",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-intermedio-4",
+      "content_hash": "fa79ca9470108b3a72053ea119e1d8272b96932f2f27ad8327e168b96462a040",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-intermedio-5",
+      "content_hash": "84546a3d57b7bce1469e2a035c9227430c3ed505658a08deda9c209d15851234",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-intermedio-6",
+      "content_hash": "b6b943c503b1b50513dbdbea1eea18fe68f6c948c7a73f9ee5d0848abc92b812",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-intermedio-7",
+      "content_hash": "1034fbe584cf9a3452204436d095a18707cc7f3ca292825e700d0ec7ca0cb917",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-intermedio-8",
+      "content_hash": "1ff244b49d3705292158ab11d63f9c0d49fb3aa388140a1bb838617c7c6bb1aa",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-intermedio-9",
+      "content_hash": "76cccffe3350a2f8f415efc3b8d5e613f81073960820bea4cc3d701fba4101c1",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-intermedio-10",
+      "content_hash": "668d825c7d619f1e7e94dbae1727e90131bd3f5137003b82a79e80075062e127",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-intermedio-11",
+      "content_hash": "a059e6518d7366a7acdd7dafd0edd1f14cd20c1b8a586735050469635a0f8579",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-intermedio-12",
+      "content_hash": "6b76b98a6bfb957f1380c37bc35db18dea672d8a6c2e3f9d9a6ea6361ca77d6f",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-intermedio-13",
+      "content_hash": "ef61f1beed18191ecd19eab64bcad826dca1004a4771769a2c67806f04ebe828",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-intermedio-14",
+      "content_hash": "ed46f58458420b25a60098669b52e79db10103ed4be4c87169c24b9ba51497af",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-0",
+      "content_hash": "1824eebbbf13557818bb8b8d7c52e723e0fd0b879a8d622c8f1a191208cafac0",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-1",
+      "content_hash": "da2f08973f09682ce11b9def70a07cf2b781c24b812045f747e4c31f98354a9e",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-2",
+      "content_hash": "8bfcf71a2dde3a0ef79bd24ce02526840f67937587bc3d6b5c08e5fc952e79ad",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-3",
+      "content_hash": "4babb900f0650b55215ff2caa5879b3eda8850f8d527cac09a72146c3abd624f",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-4",
+      "content_hash": "fe27293f2df998fdd40b90add6b06112de76d2d0b871a3a2ba5043909e21f727",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-5",
+      "content_hash": "73566ce3de0bd0b0e1beebe8f0579a0ffe330843cd35cae3b945fb568f665635",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-6",
+      "content_hash": "4a99d995baf88d3f618c4837f736a8409b975c099e533d666fab4839f06a78a3",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-7",
+      "content_hash": "5ec71362a6ac4bb277118230eb9938d21f545fa7f87f0c82c6e76d0ae1e1b0ee",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-8",
+      "content_hash": "1235d7884042f7823157c79240aec2f0bfa750f0128901119938ac19eba20b3d",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-9",
+      "content_hash": "584accdaa8f636790112f82d66eae2e421d57ae4d5b4c6415b20e0269ad13270",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-10",
+      "content_hash": "811461f41476febad249e5b1911b8ba4cbb167367d5c7bb1aef5986f0ab51f6d",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-11",
+      "content_hash": "bf2c490fb1a78966909ff958fd66c9cac7af81df73c51c78111df59aee779012",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-12",
+      "content_hash": "ee65b17d0fc1a1be89e74b87deffaafd3e294809874de9506e1295d5cb403817",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-13",
+      "content_hash": "e83dc8df0a0451a4eaf775b482453433257b61eb0dc48c3e3edc24abcdde77b7",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-14",
+      "content_hash": "f650f9a7cba2871b6500fb5529227eb17e54b38972333d3ea4da070b04332008",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-15",
+      "content_hash": "69d54e344966ab04eff8577fa59c7f40ea30ad24e55e371a0cbba393da8f93a7",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-16",
+      "content_hash": "c619549b7939c7d3e8e1a69341840126e298e335c8a4b720b76394c4f0ae9031",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-17",
+      "content_hash": "b670d0cf7c5fd39b1575fe1d7377a522ef526516ebc87f513b02324aa7a4182c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-18",
+      "content_hash": "62e239f20f79d758cba5f300d43ed76e3916ce0fc9abe68b538c13e5c61ed2ec",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-intermedio-19",
+      "content_hash": "1e5cca8f0996f41fef8df8351d84b62697e795a7dc1b1654e8260bb5d605d4c8",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-intermedio-0",
+      "content_hash": "2493bf7d51cc5cdc1a3be6bcae98984537dcf9b702c505eee0eeb3495e2bf12a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-intermedio-1",
+      "content_hash": "39da8fedaf81dec9a6316a9b697443d04d5ee3bf6cdcf7bd4856a22178fb8d7a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-intermedio-2",
+      "content_hash": "329e8a9be1dbbb5e0782bc2014fe23646e587990249a1a7c5b805399359b1404",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-intermedio-3",
+      "content_hash": "e260eb9a7339917ce86ff9bc84edec2723f030923c1fa9114c68c7220cc42a30",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-intermedio-4",
+      "content_hash": "007bbb94848bd5591922b9109503eef710cea1b6e424e15d44def9de7961e6e4",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-intermedio-5",
+      "content_hash": "ab204c58bbb1e390437878d0eabd1783eb9400ad7ed4217c344fa2c2427634af",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-intermedio-6",
+      "content_hash": "298fd745ab658641533b165ac93bded5533182a29657d4e43b0dbd9d9561bff6",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-intermedio-7",
+      "content_hash": "0ae4808e81fb1e6dcc6801932332fa9c3d12a130e5779071ac5ba893bd463afa",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-intermedio-8",
+      "content_hash": "fde6832405db424f3d30d53927d30185148db3f29eec66db243cf8190520c866",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-intermedio-9",
+      "content_hash": "10476f51f2a671bb3aee4dd402a1cc080771d849ed80ecf61d3ce1f36e801de9",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-intermedio-10",
+      "content_hash": "16ce55b1bed19b437330fc0bebbc77eb97facedee0a92fd8ef025d6123feb39a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-intermedio-11",
+      "content_hash": "0bea29fa22ed7d69e3fab07a854f2fb741d2fcc44b5fb05ab96caef38dee3772",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-intermedio-12",
+      "content_hash": "410be27276691fcff3a099cd6b08351e8fb6b14911ffe66c71866cde6187f9e9",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-intermedio-13",
+      "content_hash": "ac2f98197f4b010392e41cffe9c24e03c04f9d8eacd753c13f7d86e69f3c5660",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-intermedio-14",
+      "content_hash": "3de1128161d08f220b26b72887c6eda6f50de5e3ed3b705d88d410beefac2b7e",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-intermedio-0",
+      "content_hash": "55615a8a45e3ebd1ff638707100dc9e302f62428b4b2c15ff3b5503d9a98d092",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-intermedio-1",
+      "content_hash": "de963745c019acc2d724d6919a81549ce3b680045fb8d887d224018b0407762d",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-intermedio-3",
+      "content_hash": "cee649fede64a838efbf668470e89bbe75aa6ed69814343a3331d8befb9284d1",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-intermedio-4",
+      "content_hash": "aa0adf91c3d0c256688abee553d0a8e6a9508f91766c09118ae13654dac7a11a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-intermedio-6",
+      "content_hash": "ae1c24bf203273b5da945610f5833738b5fc6aeed4cdb1b08a5affde40aadf54",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-intermedio-12",
+      "content_hash": "552a62f4c19c6ce7a8ed6d00f62a6ecb6b6971e97e1370685a00d5e1d78d8a03",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-intermedio-0",
+      "content_hash": "058341e13923ce731f4259b51bbd0451c9be268906a1bcfcb3d0c0dc0057893d",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-intermedio-2",
+      "content_hash": "57017bb45482df594b5fdbbd35b22a291d6111ba33a1f86ce9854c7e83b13207",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-intermedio-3",
+      "content_hash": "dcb9bb3b3bd1bd28ebfd50f55d5d6fe8d82a60238ed84d7cf7872b0f466dee1c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-intermedio-4",
+      "content_hash": "4125184bfc33d05c6061ae03efc7c66181d3a9362611784cf7a144c3ea6154f8",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-intermedio-5",
+      "content_hash": "e5416e4a1bf43ddf0f975cd9d30b2f2ff0277acaa32480e70f6efb15ebe0f16d",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-intermedio-7",
+      "content_hash": "ee8d0f54204b75a280ca2c6fcd4b48be709918c3e79702c1bd24926536a7682b",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-intermedio-9",
+      "content_hash": "65f24808bd60d85756ead755481f6cf56fce5055ca2f64c1f00de74a4eed269c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-intermedio-12",
+      "content_hash": "69f0657afd7dfdd5093b6e00d10fd6df344fcf6868ad8fc5c6b5acde6890cac1",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-intermedio-13",
+      "content_hash": "0b2a55922e2a3656cb5ae8371b4b17172defd64213f0566f681562cb7fb2e084",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-intermedio-14",
+      "content_hash": "e09224aec5635a7d75c896b6955436c9061819300b720c761f006abda533f679",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-intermedio-19",
+      "content_hash": "73e6036015faa83f797ed6ce4e42f0414e2af74d6fac1ba184f339f8c126065d",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-intermedio-0",
+      "content_hash": "0ec574b057fda6f643591c57a0dc86ad85651d2b19dd3ade8946d2a13fa29062",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-intermedio-2",
+      "content_hash": "1a4883c72ad77fcd2d2dc2f2d12ca728861c5f5b9019c5b3024297a93a3f206b",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-intermedio-3",
+      "content_hash": "ea364427ed46f2289f27568df7b1b1e421aab836b9f16597e366e86f3b4864f3",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-intermedio-5",
+      "content_hash": "466ae63e0e820b76ac51ce64248c7bfbae8cfe22d42812b510f2acceff0d1d14",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-intermedio-6",
+      "content_hash": "9ebd75f320153a288aa3a7c85eb4a074e0086056cfeab344929c1cc06d136b0a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-intermedio-7",
+      "content_hash": "fd7fc7a26ad679e68fe76f8dce827a933848ea772dfdab66e55a93f410ae8704",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-intermedio-11",
+      "content_hash": "04ddcf7364ce182e2af045b648903e2df252e4fcd4c60e7fb449fff1e389e816",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-intermedio-12",
+      "content_hash": "a2036e58682dc7517ad6c057eb6ed1ab4bc514ec437b4067c14b0657e1e1f364",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-intermedio-14",
+      "content_hash": "98019bdaefe35819db481c22a52bce3dda2a3168a1472ea324c7659f251f972a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-0",
+      "content_hash": "1a53d3a876bc08b89e13d2496e179b4fb11e327efbb31e7a4f81a44fcae0facd",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-1",
+      "content_hash": "deef3903159c0050f05410fde13585775c4444f877e333cbc383ae0f57bff6b2",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-2",
+      "content_hash": "c640a10c129b86d5bcb85f8a542091eec5b985b02475bf3c877321ab521979b2",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-3",
+      "content_hash": "bdb5e80644ee7621178f8bdcb20540de88b6d4a3d709c8077e7e4364096eb21d",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-4",
+      "content_hash": "e67e9ab8b36c3c1f861ef187b51e83bcc678e69add7578224246a8a2a857c60f",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-5",
+      "content_hash": "f18d034bcebeb3295b017323a22c235b8ed8b817879bf95f73ce1ecda277f4b3",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-6",
+      "content_hash": "29ac2a4fc612421b2876d7fc75b4fc9b88bf17deb0168bdd3a89771572ef198c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-7",
+      "content_hash": "3ad66d41a8174baa4e5bccc1e0151b2e8690df48f147bc4439f1a9c9620fa704",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-8",
+      "content_hash": "1270affcf1fdf4a64fb22f75107b7d2b4a942ad8fd62ac4300afbde4aedf7364",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-9",
+      "content_hash": "0ed947bc0916325f9194c56ed7eb2e1c7cff51800cbf1fadd2efd5a92319b666",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-10",
+      "content_hash": "cfa2f1bb4ea7594ac078fb56b1fe4de6ad02ce7a3f42f6a217aeba5afe35be55",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-11",
+      "content_hash": "82e2ae3a1664cf7551ff89b67e90c3838890d12b94198404a1a507217a0dacae",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-12",
+      "content_hash": "d1b825b7763c0cc0c31f86b38a08b1d9fb96c4e29ee575e678b30eb5c3087706",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-13",
+      "content_hash": "cb1ee2fe730cd321d2a6cc61bdc772207b97e6080f9bf8d2a3922202c253cf4c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-14",
+      "content_hash": "c0da670ace8f69664d799e752a3e8dcef4f5fc300894f7b471d5ffd848f6832a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-15",
+      "content_hash": "d6bee63a1abbba8ce8d720316565b91fb90ccb152d2be928ade128fa478f54fd",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-16",
+      "content_hash": "0932d1adbed7dbc12bceaf562e5db1501c5300b9c4c082fdd57ecf7f3ab8c16c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-17",
+      "content_hash": "c0dc2d7f93d38b41546135ba712beabd1e183b0e109e1f8a8cf465525ed3bf0e",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-18",
+      "content_hash": "7074e4334c6949528e8c73e55fcf7bc281cacff39127d273091ce53a5194d9f1",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-19",
+      "content_hash": "f4480e27f32ba2b426de60fe372d0b09548f2361f768a79155b13fa3dc6769a6",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-0",
+      "content_hash": "e1956b5bdf03791274d02766a5ead0468c69f285c8387c290b11d34cbc28f882",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-1",
+      "content_hash": "c364035650b23a3a92e8e727166f38938865895f5fe81f4e5ca2466dad5b9346",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-2",
+      "content_hash": "ad8f0aca46e86326bf4a9c65afbbef06569b9ca6cc8e5ddab61dd668c5e7be49",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-3",
+      "content_hash": "19446cbddc978d2294598d15085a36d8fa9c1ab3db98e4b57156881d4a938d46",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-4",
+      "content_hash": "4898ab165626d41626755a3cedef1b741aa18ea5a64a5b876f2157cddec24ec9",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-5",
+      "content_hash": "d34ed7d6b106faa4a85dd8b0235cb88220a53a948a3b398541c994206ce6d2a9",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-6",
+      "content_hash": "f31cbde5baed1329a2b064b3b4f5a7b8073c6b99fdd29f4009d251c85f2f33e8",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-7",
+      "content_hash": "5a766b20160b052300e16b3841be754804089ffc7ec1e45cf0ee662b42174fcd",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-8",
+      "content_hash": "f89be48ef0e0c940152b26a5cf0218247b11985b4be01a28d6d6969f921369db",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-9",
+      "content_hash": "2e2a311bb835150bea302075c47aa16237a8dc43c7cb51db65a29e1c239d7ec6",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-10",
+      "content_hash": "7922dcbca8061e55650eb2cbb49be623b89171358133f7cd626f39688a4e9d1a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-11",
+      "content_hash": "5e11d083eec95aa49c8c6e30b6a88be5de015439cfdd79a205b6a8d876e9338a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-12",
+      "content_hash": "96d49a44d4c64c493873e18ba7c0d014ed7636b5decc13da4a6fc7c3688f37c5",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-13",
+      "content_hash": "90ab38f5b62a0e1024f8a8124e8ccc2ce6509acae88d9bb30f826449ade12d8c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-14",
+      "content_hash": "0490053fee24682cce895d2af6f66510a733d9be06cf724c8930fd43a82e90f3",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-15",
+      "content_hash": "df3fbb333122d776e4fdbb0f59219cce02a93d9c2d8bd37b7c30cc15055f2d0e",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-16",
+      "content_hash": "3b3a0ff06a531617336c836a4ab82c4d5d531f5364c35b8469526ad26356e8c1",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-17",
+      "content_hash": "ae4bba24be7c2db81a27faa8b5ec665f907c172de9d41469cdd962744f3ca5a3",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-18",
+      "content_hash": "c274ad18945732df30d11afefe55424c6195c52207dbfd0317f97d461270d752",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-19",
+      "content_hash": "a373cf758f014990c3d7f8018e8cc92b1385a6803c5e4e4e258c7d092a7d2f58",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-20",
+      "content_hash": "cd981056fe731e561b500a2cf6f6d309341475b1d8414d740b1522462ef49a0a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-21",
+      "content_hash": "ecbf0c55833c340fc43928a2abe3a997c4a5fad75e029622c272b48c8a213ef0",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-22",
+      "content_hash": "b6437ce2fcd557e0db924e3dd0280698e638b6758b6e424238041e3c0f90c8db",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-23",
+      "content_hash": "589b5c1359a1e8fcdb96220f8dcc2fb815c29660aa557d38f3a666739a751b46",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-clasificar-avanzado-24",
+      "content_hash": "220ff8b655c2a4c60586a1feae0a0fbb1fc60df9b1c6eb3ffb0bd4331e8371ee",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-0",
+      "content_hash": "32f6f952271cbdf5cee2f7b048fcfce567da190c02b6f3d001aa1f844979a056",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-1",
+      "content_hash": "12182a6cab5801f4443f99ada0faa1bb1369b8745f52e37af69f7b980ed2cf6d",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-2",
+      "content_hash": "2cb75e72db3549d170be8a3e4a47f835d50c4e12875316d1ba8ec519a08b539c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-3",
+      "content_hash": "8a407a86b10a304c753fc488c9e073f1400a8f8229767b395bccc0fa7681dde0",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-4",
+      "content_hash": "923e3280acbf8a5f6f9db98aae6ee8a3d5d7318d2b0d0911f915b27d7a8144aa",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-5",
+      "content_hash": "3f08dc4048302fdc82bcb77cf4771b6f2138555f72bad56648947089364d6e87",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-6",
+      "content_hash": "308690dd1771762f9f4152e9bcac3b0bf70d67b57984497d98cee0e0db2c84d0",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-7",
+      "content_hash": "667f4f1ded1d0e5d292d7407e652871311e558bc5378460614407dc89ce6b455",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-8",
+      "content_hash": "a54928e265f1ac43baa2bd0a48cfd7e2794301a04debe47a6b25af119f4cf97b",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-9",
+      "content_hash": "81eece03318e0aa4d4ce518bc9335bd8c2562defff84d831003cb23e8084a6ba",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-10",
+      "content_hash": "fcac828c146c016274f73710fcb56634d70f8b2a54286887c9202d5bf432b28a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-11",
+      "content_hash": "149dedb2f1f8ae1fabe9df18bbc4e72355d28afe0c91366aeae37f29a6d6bd4a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-12",
+      "content_hash": "f34c55084a4118e6418df217a842e0e7ed854036c32c0483262d621d2e48514e",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-13",
+      "content_hash": "db2ca5b3a789e31e657bdff346cdd6daae6a8ab7e8cfb7778e859990895063a0",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-14",
+      "content_hash": "c2c67ef64d25783d7d7a631c15622a125eb1ab59feae9526793f744a22233301",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-15",
+      "content_hash": "f70ad02d679bb5e110eff89b3102fb0a5fd036c034d39c6df97a9d4299906a97",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-16",
+      "content_hash": "1a17a9b0af573b0fec77d5e5bc5b01d9ba17b0ff462409ae0b8d05514689063a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-17",
+      "content_hash": "2f08ea9a46dc38ac5422869b8cf55023f7b606ba500d8f5cffeb74bebb5ed908",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-18",
+      "content_hash": "f8df2670d795f80a9d6ed9cbffbddfbe61149d7534201262d0746811bfcb0b86",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-19",
+      "content_hash": "13d7e0089b0353ab5c37a0dcc8c50ace1ea497764879b63caa3df563eb85fc77",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-20",
+      "content_hash": "29d416c9c187a1ed8c39e9bc2eab5de69d060e9b732e1d1aa5d467c1cb780ab7",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-21",
+      "content_hash": "9f34ee804b4a45e2c1df8fae5c0a16337d9f617258865b5372887071c0631a01",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-22",
+      "content_hash": "3ecde8653f7db3e019631bfaafc1d3f133b05ea91a812638620d0cbb6b3b7539",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-23",
+      "content_hash": "c7ba3090634bbfed0c663f42b4d330886f9f48c2ff67749dbc60e50456f9d077",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-clasificar-avanzado-24",
+      "content_hash": "364e665e04732b90f181bf8957f60d11c577e17b4a8b69395e922101d9e816f0",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-0",
+      "content_hash": "9d0af774ceb6c6ec8532d296a1c04add07dd7f53741f1b6cd796d0d74e0089ba",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-1",
+      "content_hash": "e5393a03122323065076b10f1dea4febf9ce1f628a3f522be7fd66347cecd960",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-2",
+      "content_hash": "3f337c3ad69c1513973cfa238641be9dd2f5b72cc4ac41bd7b37c8fe62d3e782",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-3",
+      "content_hash": "12965ed26ff5ff60fa056970b0ba086265cc0b54c3cad2a4bb5d27fa867c1ee3",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-4",
+      "content_hash": "8fc0a07a1daee63332559e3a725d8e9ebcfb969d059e5c9c5333d2557a564a32",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-5",
+      "content_hash": "777ead8541fb4b8f87acc2ee4fb248e2e6d9c482625708e7a034b9ee46c366cc",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-6",
+      "content_hash": "6a31b5e0cb1c7292d777b442fdc894d8c5355007f0f834c46257cfa5308ebda6",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-7",
+      "content_hash": "db4404172398ce5f629e5064d2ee2f760bf198b2491dfe323d46bea02a5b234c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-8",
+      "content_hash": "4605419894ccbfaedf6a3ac770b8c73c54269e95a5af20978ef52c2ca07560b4",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-9",
+      "content_hash": "331b177473ebf1a3ca5d269134e951879dcf1913c3e3639cd400267d2e66af1d",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-10",
+      "content_hash": "ea4798852c6064695f70cb32152d022804f29645010ab430e744b2b838b9429c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-11",
+      "content_hash": "84b95e85472f3f535b0bcd95c29ca6d66d81acf4cb60c04617e6eabba63d7fd6",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-12",
+      "content_hash": "e4d6f1875234017f6c0033ebee51017c0c7f6c7de11e14b5de59742bde68e772",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-13",
+      "content_hash": "dd46e6ca735d175a08ca7f0d41895e059bf32b0d31e463301cbcff8a9fc7b69c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-14",
+      "content_hash": "3d7c74cd6e1f881cbf99318fb30d63d755b2a3f3720f2da1b54cedc1f8a2284f",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-15",
+      "content_hash": "87117990a984d5f00ee3cd6dde0781d13fcaa9b926da2c50203cc76addb2cea2",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-16",
+      "content_hash": "6393251124cbaec9dc34df13b082cc132ba1e7e2e5733e0a6420d10b4f267c4c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-17",
+      "content_hash": "61c90ba65a32b7f04573e5d5c2dadd9eb9256b631420c8bac35b6e2a6a9fcf3b",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-18",
+      "content_hash": "1ed70e83c2215c2f6450f32e648dd04f669f3bb0c3a9531ee2743a8552fe53bc",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-quiz-avanzado-19",
+      "content_hash": "613c60fd4243d6ea136f3bee86270dd4936305ebc7f86fe6e622d742ccbffe05",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-0",
+      "content_hash": "a7c95fcb73bc6b81a3b783e19c27ff7a5efb4c523e90af6f839ddda76cf9857f",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-1",
+      "content_hash": "422f8e7cf2560a879243fb3a59b323ba13d29c5647e08f493c2fdeed5a1f886e",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-2",
+      "content_hash": "47560b3882d2d1f7f77fbf50762098db1d95e72065d434c4a05b96abc22bb9f8",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-3",
+      "content_hash": "a49e69af5045607dd963479e66b34e391779eefc2c156818e5a1ad7de8929736",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-4",
+      "content_hash": "20ba2df13b13c9225f4138c6a652a234379c0a78b686ac44ad955ccf3fb2cc61",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-5",
+      "content_hash": "e9a159a27d53f2ac73180ad6893e7b8fc3b5a8f55eeca0c5093be44d31600745",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-6",
+      "content_hash": "2a5a085a18dfa720ee206cc6d810515f74bca27d09f69e629c5eec1431482f44",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-7",
+      "content_hash": "54ccb188f3d5e341675914bc67a88a306096885defdf22e649619bbab935e933",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-8",
+      "content_hash": "7e5120de990a8304137dbb7b3cc51c53c99fd882affb23e4d9b98f83f6c36c70",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-9",
+      "content_hash": "232ea95298a8550d15f5ac39d0dd6ff34fd365447b28e297c70a4fdfe04c3d2a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-10",
+      "content_hash": "9e0faad0943cb36a0d9dc6e8d02bf0e1812b31f07795e2b34735e0d15a931070",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-11",
+      "content_hash": "fac3e0e8e2e33479118b655da8bea8f381c0cde5527fad9ab7f516fcb590ed77",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-12",
+      "content_hash": "3a1a1b11e61793c6a1938bbf9cd6dce3cb122a94b96afbdf1286038c549af7d5",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-13",
+      "content_hash": "f32fc7338c62fac165408eef3e2e1f4961a52114c18c24bf36809d98066434f6",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-14",
+      "content_hash": "4718d57a3523bb90d20107fd5d79b2b77d5f89aa6f410f4a96e7be2951e698eb",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-15",
+      "content_hash": "45b5551966c4465f71dcb397de2e85abdeb1c725bf2056afbdff3263b0841dc3",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-16",
+      "content_hash": "53b378f8b16c9548ca2036d87d6563af29f1189be3cccb07bf8c7307a4d226af",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-17",
+      "content_hash": "eed097236b2b1887adfaa47691e82cbbe2a9603919422dca12561cdacf6c32b2",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-18",
+      "content_hash": "c4a0e2b32c3085da9f9189e89eb1d5dc780502714661e863019c6d9ca5c93650",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-19",
+      "content_hash": "8ff95016ab3a283772993b7c3d31e08dc9325bfdf42912d32e46f621fb972a25",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-20",
+      "content_hash": "c83be79bbfd63b439362a5e4cd8460fff72f8feb4f9458532dacc734cc512db7",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-21",
+      "content_hash": "a06c2e883f82b944956c0e45981a6ed7dcd8436a5c6690667147d9469eccde89",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-22",
+      "content_hash": "1c0aa44d1b34ce1d2711333ba707a3c7417f096d6504f2fb1d553cfdb83db496",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-23",
+      "content_hash": "2dd7be290b49b59b7c93fe2ecbe9abdca943b37a1a5c2b511e0c51d3f6f722c4",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-quiz-avanzado-24",
+      "content_hash": "9bbec78b27b4e20b042de1b18ecace6e34fa1881fd45b5b1f6b75e45d531b820",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-0",
+      "content_hash": "0c1e01e0bbc0fbdb2bdffe96165c1e1e1fc109238e10f3c796111372ce778fbd",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-1",
+      "content_hash": "1f240959427c748713679d3350854af026abc63798f0a92779e963d86f010515",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-2",
+      "content_hash": "04630d210bbe1706ac42958d2184b42c6c929eca344dc7656cf27d1a5ed96744",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-3",
+      "content_hash": "3dfd462befa20ec1ef8f784c66734fc548e76b5cea16425b88778b8f724f9566",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-4",
+      "content_hash": "8bd7a8f62f39e8db3f3be3590e6a570e23aeb3b0126ff286283bf3776ded2c3a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-5",
+      "content_hash": "af213ad932bd297fe4201b6cfa442edd346ba752f97d4f42f542364917aa7e90",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-6",
+      "content_hash": "e90022414c00b0b999f601d40b97cb0a31409b5fd6c72bd9bfb1a83955a6d20c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-7",
+      "content_hash": "9955176b9ea08656c0c3e69fdb911afe313e38dbebd7cd1eb701bed0dd4cc421",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-8",
+      "content_hash": "3eab2936a8d0e7cd433b7bf47a904baddc89e8f16c79baa91045d7afb99ee110",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-9",
+      "content_hash": "57d41b8ccc5cf8a7670a84901a6716734bda1b37a0ca62420bf590ca4ba4da3d",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-10",
+      "content_hash": "56eaf09606bf15586d33c9d53957218fc70cd18d6b68504872da678a58fd9e24",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-11",
+      "content_hash": "5f7a09f3f157122d415d21b7c603e9e08ef86c1f3fd63d7878fa4624d6c97a75",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-12",
+      "content_hash": "dc96bda05286f364aeea66df23b42b8ff9927d4d626dd5788f2a06c2eeefef5f",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-13",
+      "content_hash": "18b3994b2117964867542a546fe8b5735e85c61bd8c5b1c219a75f50db5e7b49",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-14",
+      "content_hash": "116c90a0a163880fcff800bb5797046acd5c9da410205861908586d6a5ec6044",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-15",
+      "content_hash": "fefb9b61586dd48c685a56f1db6da931c2d83d856559fd895d8ebe64d2297b12",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-16",
+      "content_hash": "78fc41d89d01e6badd716a7f82b365180f7079fbbdd36f0552e051f7522e1b9c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-17",
+      "content_hash": "54bc1f7c84cd88de74402b707b3cdc15731fef7d72d22ceb19fa54f966284737",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-18",
+      "content_hash": "621f1d94540f6430e769f240e43b59799e9d893557302b1d2d2edca97837a672",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-19",
+      "content_hash": "0fb91457d53681d39ce12d8daed36439dd3bc5e6dcdd074864a3f02b06b74683",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-20",
+      "content_hash": "c6c6c476f337679270849c12aecf0aed0a9eee3dc765335580c3eeee96c98350",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-21",
+      "content_hash": "aff51a613c3ea0d9630f5061e3208a571c680e2f1382fa56bdd2b60eee36b0bd",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-22",
+      "content_hash": "4f8068faf9d6a51d424ba1679e9d3d7bd28978ada25b8282ed3864ebe87570bb",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-23",
+      "content_hash": "dadd1e8dd7d5df7cbe4ea1828858d174a50308baf91477bdd8862b8a7160c835",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-quiz-avanzado-24",
+      "content_hash": "1a0ab0f8d5f1f43b8800920f1b7faa6c3906ac1c67f3d3a7199b87ebba89ac4b",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-avanzado-0",
+      "content_hash": "d538dc4e84a3f5b2e90924d0aa9195eb5165c2d7f146be8e0c6cc44baa720440",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-avanzado-1",
+      "content_hash": "8fe672bdf5e63fac00d57a672c44c963bd424b90292b5398c263aa87c751eb11",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-avanzado-5",
+      "content_hash": "97cfde21470b61e0fd127b32dbf4ecac45c100ae7814e10f0872d777e8a10004",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-avanzado-6",
+      "content_hash": "e7e80d6678eea19cfa1d2f69f725619776831c302768c9db9d59a814bf153ded",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-avanzado-8",
+      "content_hash": "c3d287be1906d87564f3ec250b1ad273a438de964af134f41cf91935d2a0132a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-avanzado-9",
+      "content_hash": "1ead876bfba124f6f7431a045bc4cae56fc8abe477f1f4887d2f702ea992f283",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-avanzado-12",
+      "content_hash": "79c8eef85b481e61b743bf2ce9b7b630519c9094e34c05201b1f580014d49cb7",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-avanzado-14",
+      "content_hash": "c530342a01391fe079d0d31c027a0eb4189d2c1d8aca4fc7fec772429eb5ad0c",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-construir-avanzado-19",
+      "content_hash": "e358332b497630ff532d25eeb33ff695d48eb3e2f103cc2d423c1a9a79ad0c66",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-avanzado-0",
+      "content_hash": "1bb585bcaed3c6ef9f060ff1d557183c23f050c65dade17884f7464c6bca0767",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-avanzado-1",
+      "content_hash": "2f92bdf5814d64fced0e8b5b0aabd1e95316ee46af018c3cca5809d01098e88a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-avanzado-7",
+      "content_hash": "963071515aa6c9312a73da56231c7720667e0a6ebd566a66979c6d531cee1341",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-avanzado-8",
+      "content_hash": "53dbf24acbfa29d809c3ff83b747f3104219e1f83839e0e0d2c696104196acd2",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-avanzado-10",
+      "content_hash": "5b3643b2d214c5ecc9d5e96180f32b595176e44cc31bb29dd4012313ad29f038",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-avanzado-11",
+      "content_hash": "0acad04ac357e03c56ec0d0c124d5db54643a36c3e20400d8d7d22e3afd74faf",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-avanzado-14",
+      "content_hash": "3cb03cc0bf1eb0524c036bcd098598b2f55313387ea8e3e720656c5dba54deb1",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-avanzado-16",
+      "content_hash": "f1ac1fe892e26dc31c47a488a7626221a34a7a0c26779436ed6c4182cb1b6403",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-avanzado-17",
+      "content_hash": "d9ea6cbe70897cdba014a5d0b2663ca6439515b72c2516d9cbba8ceed4e8685b",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-avanzado-18",
+      "content_hash": "846db66b62595d03b151b21fce4a5697ed2d435843f88e3cd15263739089477f",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m2-biologia-celula-construir-avanzado-20",
+      "content_hash": "7c71b9b8ba0181001cbf25ea040a0d6faaf06e2265a841ecf6ac3c43fad6e5a0",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-avanzado-5",
+      "content_hash": "076753ae9d97af1cdfd95f22eff2b9c72c36c118dadf97be833c589858be1bf1",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-avanzado-6",
+      "content_hash": "0ee2a8f9b3eba41ac5234023ff1caf585071188584e777703f9d3ff801e40129",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-avanzado-10",
+      "content_hash": "b332895e82dfa2833774b7ddf8c24b7b5ccf9fe048b4803de4fbe21c3446a8aa",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-avanzado-16",
+      "content_hash": "1c9de8c85c2a96d9a3933b8458cefb1dc980d558fac2451d182e948dbdd17c1d",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-avanzado-18",
+      "content_hash": "da95adc9e5b011958686c0e287f910d8a4e7b4042607cc5773a300218138c98f",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-avanzado-19",
+      "content_hash": "2ad8ba71994ebaec07729866a64216f979619c38bc1043be935af3798d690ebc",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-avanzado-21",
+      "content_hash": "4a9f04b3e4ac67cd971935b7f75b5acdf8540061906861b5293cda649aa7f2c9",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-03",
+        "CE-02"
+      ]
+    },
+    {
+      "id": "science-m3-biologia-celula-construir-avanzado-24",
+      "content_hash": "12352411b91f2b7a5f663b76fcdc0c0095db03109fcabd588417f9bee7bbba0a",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-03"
+      ]
+    }
+  ]
+}

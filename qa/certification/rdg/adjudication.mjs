@@ -25,6 +25,14 @@ export function assembleDossiers(index,receipts,context){
    live_current:e.content_sha256===e.live_content_sha256,
    criteria:Object.fromEntries(criteria.map(c=>[c,criterionState()])),stale_receipts:[],conflicts:[],blockers:[...(e.reasons??[]).filter(r=>r!=='NO_PASS_RECORD')]});
  }
+ // A trusted scope configuration may declare the exact dependencies of each
+ // criterion. Legacy receipts keep their complete dependency contract. Never
+ // infer a smaller dependency set from a receipt supplied by the producer.
+ const scoped=context.criterion_dependencies;
+ if(scoped!==undefined){
+  need(context.criteria_revision==='7.11'&&Object.keys(scoped).sort().join('')==='ABCDEFGH','invalid criterion dependency policy');
+  for(const k of criteria)need(Array.isArray(scoped[k])&&scoped[k].length>0&&new Set(scoped[k]).size===scoped[k].length&&scoped[k].every(p=>Object.hasOwn(context.dependencies,p)),'invalid criterion dependency scope '+k);
+ }
  const seen=new Set();
  for(const r of receipts){
   need(text(r.receipt_id)&&!seen.has(r.receipt_id)&&rows.has(r.id)&&hex(r.content_sha256)&&criteria.includes(r.criterion),'invalid or duplicate receipt');
@@ -32,8 +40,13 @@ export function assembleDossiers(index,receipts,context){
   need(r.repository===context.repository&&r.scope===context.scope&&(['7.9','7.10','7.11'].indexOf(r.criteria_revision)>=0&&['7.9','7.10','7.11'].indexOf(r.criteria_revision)<=['7.9','7.10','7.11'].indexOf(context.criteria_revision)),'cross-product/scope/revision receipt');
   need(['SUBCHECK','INDIVIDUAL_CRITERION'].includes(r.kind)&&text(r.source_ref)&&hex(r.source_sha256)&&text(r.reason),'invalid receipt authority');
   const row=rows.get(r.id),c=row.criteria[r.criterion];
-  const validDeps=r.dependencies&&Object.keys(r.dependencies).length===Object.keys(context.dependencies).length&&Object.entries(context.dependencies).every(([k,v])=>r.dependencies[k]===v);
-  if(row.native_queue==='REVALIDACION'||!row.live_current||r.content_sha256!==row.content_sha256||!validDeps){
+  const required=scoped&&r.criteria_revision==='7.11'?scoped[r.criterion]:Object.keys(context.dependencies);
+  const supplied=r.dependencies&&Object.keys(r.dependencies);
+  // Additional declared dependencies are checked too; a producer cannot
+  // silently discard a dependency or substitute an unknown path.
+  const validDeps=supplied&&required.every(k=>r.dependencies[k]===context.dependencies[k])&&supplied.every(k=>Object.hasOwn(context.dependencies,k)&&r.dependencies[k]===context.dependencies[k])&&((scoped&&r.criteria_revision==='7.11')||supplied.length===required.length);
+  const dependencyOnly=row.native_queue==='REVALIDACION'&&scoped&&row.live_current&&row.blockers.length>0&&row.blockers.every(x=>x==='DEPENDENCY_CHANGED');
+  if((row.native_queue==='REVALIDACION'&&!dependencyOnly)||!row.live_current||r.content_sha256!==row.content_sha256||!validDeps){
    row.stale_receipts.push({receipt_id:r.receipt_id,criterion:r.criterion});continue;
   }
   // Under 7.10, F/G require an explicit revised decision; legacy A-E/H remain eligible by exact hash and dependencies.

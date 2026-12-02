@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
-import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts,operationsR126Receipts,operationsR127Receipts,operationsR130Receipts,operationsR134Receipts,operationsR155Receipts,operationsR157Receipts,operationsR159Receipts,validCriterionRevisions} from './adjudication.mjs';
+import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts,operationsR126Receipts,operationsR127Receipts,operationsR130Receipts,operationsR134Receipts,operationsR155Receipts,operationsR157Receipts,operationsR159Receipts,validCriterionRevisions,admitReviewedRecords} from './adjudication.mjs';
 import {playBatches,runFronts} from './production-batches.mjs';
 import {executeOperationsB} from './operations-b-executor.mjs';
 import {operationsR138Receipts} from './operations-r138-adjudication.mjs';
@@ -66,6 +66,49 @@ export function indexEvidence({scope,manifests,ledgers,dependencies,currentDepen
  const counts={selected:entries.length,registered_pass:pass.size,reusable:entries.filter(x=>x.queue==='EVIDENCIA_VIGENTE').length,revalidation:entries.filter(x=>x.queue==='REVALIDACION').length,review:entries.filter(x=>x.queue==='REVISION_SEMANTICA').length,new_pass:0};
  return {counts,stale_dependencies:staleDeps,entries};
 }
+// Native compressed ledger encoding: decisions are explicit per ID; only the
+// previously adjudicated, pinned individual dossier is reconstructed, never
+// promoted from a family, CI result, or a REVIEW record without a decision.
+export async function readNativeLedger(path,read=path=>readFileSync(path)){
+ const data=JSON.parse(read(path));
+ if(data.encoding!=='INDIVIDUAL_DECISIONS_WITH_PINNED_DOSSIERS')return data;
+ need(path==='qa/certification/rdg/evidence/NATURALES-01-R210-pass.json'&&data.scope==='NATURALES-01'&&data.status==='NATIVE_PUBLISHED_SEMANTIC_ADMISSION'&&data.criteria_revision==='7.11','unsupported native ledger encoding');
+ const proof=data.publication_evidence;
+ need(proof.published_sha==='f64a28a7e06efc74c81b68042ce15b5041b6a7f3'&&proof.production_ci===46949309396&&proof.production_ci_status==='SUCCESS'&&proof.production_ci_job===143705923253&&proof.browser_job===143705922496&&proof.render_deploy==='dep-dc86ismk1f9s739sg9u0'&&proof.render_status==='LIVE_WHEN_OBSERVED'&&proof.pr_ci===46948788000&&proof.pr_ci_status==='SUCCESS'&&proof.review_head==='00f1e69184be77e5bcb889beafb64870fd39517f'&&proof.bilateral_run===46874155375,'unverified publication evidence');
+ const required=['qa/certification/rdg/cell-r185-adjudication.ts','qa/certification/rdg/cell-r209-admission.ts','qa/certification/rdg/adjudication.mjs','qa/certification/rdg/selections/NATURALES-01-R205.json','qa/certification/rdg/continuity-v205.json','qa/certification/rdg/evidence/R142-reading-cell-publication-candidate.json','src/lib/science-cell-r205-activation.ts','qa/certification/rdg/contracts/NATURALES-01-R205.json'];
+ need(Object.keys(data.source_blob_pins??{}).length===required.length,'incomplete dossier source pins');
+ for(const p of required){const bytes=read(p);need(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===data.source_blob_pins[p],'stale dossier source '+p);}
+ const {prepareCellAdmission}=await import('./cell-r209-admission.ts');
+ const prepared=await prepareCellAdmission(loadFront);
+ need(prepared.authority==='NATIVE_ADMISSION_PROPOSAL_NO_PASS'&&prepared.records.length===375&&prepared.holds.length===75&&prepared.new_pass===0,'inconsistent dossier authority');
+ need(data.decisions.length===375&&data.summary.remaining===75,'incomplete individual decisions');
+ return {...data,records:materializeNativeDecisions(prepared,data.decisions,proof,data.summary).records};
+}
+// Reusable materializer: scope adapters verify immutable source provenance,
+// then the same existing native admission authority decides each explicit ID.
+export function materializeNativeDecisions(prepared,decisions,proof,summary){
+ const byId=new Map(prepared.records.map(r=>[r.id,r])),seen=new Set();
+ const revision=prepared.native_context.criteria_revision;
+ need(byId.size===prepared.records.length&&Array.isArray(decisions)&&decisions.length>0&&decisions.length===summary.new_pass&&summary.prior_pass===prepared.native_index.counts.registered_pass&&summary.registered_pass===summary.prior_pass+summary.new_pass,'incomplete individual decisions');
+ const records=decisions.map(d=>{
+  const r=byId.get(d.id);
+  need(r&&!seen.has(d.id)&&d.decision==='PASS_SEMANTIC'&&d.criteria_revision===revision&&d.content_hash===r.content_hash&&JSON.stringify(d.objective_ids)===JSON.stringify(r.objective_ids)&&r.oracle_status==='VERIFIED'&&r.semantic_status==='REVIEW'&&validCriterionRevisions(r),'invalid individual admission '+d.id);
+  seen.add(d.id);
+  return {...r,semantic_status:d.decision,technical_status:'PASS',activation_status:'PUBLISHED',activation_required:false,reason_codes:[],publication_evidence:proof,evidence_fingerprint:{...r.evidence_fingerprint,production_ci:proof.production_ci,published_sha:proof.published_sha},decision_basis:'Individual A-H dossier recovered exactly; explicit decision after matching production CI and Render.',evidence_level:'E1',reviewed_at:proof.observed_at,teacher_status:'PENDING',empirical_status:'NOT_RUN'};
+ });
+ const admission=admitReviewedRecords(prepared.native_index,prepared.native_dossiers,records,proof,prepared.native_context);
+ need(admission.new_pass===summary.new_pass&&admission.total_pass===summary.registered_pass,'native admission totals disagree');
+ return admission;
+}
+
+export function currentCheckpoint(read=path=>readFileSync(path)){
+ const state=JSON.parse(read('qa/certification/batch-state.json'));
+ const path=state.rdg_continuity?.current_checkpoint;
+ need(typeof path==='string'&&/^qa\/certification\/rdg\/continuity-v\d+\.json$/.test(path),'missing canonical RDG checkpoint pointer');
+ const checkpoint=JSON.parse(read(path));
+ need(Array.isArray(checkpoint.fronts)&&checkpoint.fronts.length>0,'invalid canonical checkpoint');
+ return checkpoint;
+}
 export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>liveInventory(scope,null,null,!front.r99_selection_path&&!front.r205_selection_path,front.r205_selection_path?'R205':front.r141_selection_path?'R141':front.r130_selection_path?'current':front.r114_selection_path?'R114':'R103')){
  const load=path=>JSON.parse(read(path));
  need(front.rdg_status==='RDG_READY','route is not RDG_READY');
@@ -76,7 +119,7 @@ export async function loadFront(front,read=path=>readFileSync(path),inventory=sc
  const currentDependencies=Object.fromEntries(Object.keys(dependencies).map(path=>[path,hash(read(path))]));
  const manifests=front.selection_paths.map(path=>({path,data:load(path)}));
  for(const {data} of manifests){const embedded=assertRdgContract(data);need(data.block_id===front.block_id&&embedded.block_id===contract.block_id&&embedded.revision===contract.revision,'selection/contract revision mismatch');for(const [path,digest] of Object.entries(dependencies))need(embedded.dependency_hashes?.[path]===digest,'selection/contract dependency mismatch');}
- return indexEvidence({scope:front.scope,manifests,ledgers:front.ledger_paths.map(path=>({path,data:load(path)})),dependencies,currentDependencies,currentItems:await inventory(front.scope)});
+ return indexEvidence({scope:front.scope,manifests,ledgers:await Promise.all(front.ledger_paths.map(async path=>({path,data:await readNativeLedger(path,read)}))),dependencies,currentDependencies,currentItems:await inventory(front.scope)});
 }
 // Operational queue, not an adjudicator. Existing repair evidence takes priority
 // over ordinary review; an old predecessor must never authorize a new hash.
@@ -265,7 +308,7 @@ export function macroProjection(rows,fronts,indexes,liveCells,globalInventory){
  }
  const subtopics=[...groups.values()].map(g=>{
   const cells=[...g.cells.values()],minimum=cells.reduce((n,c)=>n+c.confirmed_minimum,0),known=cells.every(c=>c.status==='OBSERVED');
-  return {...g.scope,block_id:g.front?.block_id??null,phase:g.front?.phase??'UNKNOWN',rdg_status:g.front?.rdg_status??'UNKNOWN',c09:'UNKNOWN',target:450,status:known?'OBSERVED':'UNKNOWN',confirmed_minimum:minimum,certified:known?minimum:null,cells};
+  return {...g.scope,block_id:g.front?.block_id??null,phase:g.front?.phase??'UNKNOWN',rdg_status:g.front?.rdg_status??'UNKNOWN',c09:g.front?.c09??'UNKNOWN',target:450,status:known?'OBSERVED':'UNKNOWN',confirmed_minimum:minimum,certified:known?minimum:null,cells};
  });
  const minimum=subtopics.reduce((n,s)=>n+s.confirmed_minimum,0),known=subtopics.every(s=>s.status==='OBSERVED');
  return {schema:1,authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',denominator:40500,subtopic_target:90,subtopics_observed:subtopics.filter(s=>s.status==='OBSERVED').length,
@@ -277,13 +320,13 @@ export function macroProjection(rows,fronts,indexes,liveCells,globalInventory){
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  try{
-  const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v171.json','utf8'));
+  const checkpoint=currentCheckpoint();
   const [{coverageRows},{inventoryItems}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
   const liveCells=new Map();
   const executed=await runFronts(checkpoint.fronts.filter(f=>f.phase==='P2'),async f=>{
    const locations=new Map(),models=new Map();liveCells.set(f.block_id,locations);
-   const index=await loadFront(f,undefined,scope=>liveInventory(scope,locations,models,false,f.r141_selection_path?'R141':'current'));
-   const context={scope:f.block_id,repository:'c2melendez/desafio-gramatical',criteria_revision:'7.10',dependencies:JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes};
+   const index=await loadFront(f,undefined,scope=>liveInventory(scope,locations,models,false,f.r205_selection_path?'R205':f.r141_selection_path?'R141':'current'));
+   const context={scope:f.block_id,repository:'c2melendez/desafio-gramatical',criteria_revision:f.block_id==='NATURALES-01'?'7.11':'7.10',dependencies:JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes};
    const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(context),...operationsR99Receipts(context),...operationsR113Receipts(context),...operationsR126Receipts(context),...operationsR127Receipts(context),...operationsR130Receipts(context),...operationsR134Receipts(context),...operationsR138Receipts(context,models),...operationsR155Receipts(index,models,context)]:[];
    const initial=assembleDossiers(index,prior,context);
    const b_execution=f.block_id==='MAT-ARIT-01'?executeOperationsB(index,models,initial,context):null;
@@ -296,7 +339,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    const classificationCE=f.block_id==='MAT-ARIT-01'?operationsR167Receipts(index,models,context,beforeCE):[];
    const adjudication=b_execution?assembleDossiers(index,[...combined,...classificationCE],context):initial;
    // R161 admitted receipts are now persisted; no repeated generation or log flood.
-   if(f.block_id==='MAT-ARIT-01')need(index.counts.registered_pass>=437,'R171 persisted ledger missing');
+   need(index.counts.registered_pass===(f.registered_pass??0),'registered ledger and canonical checkpoint disagree');
    const work_queue=prioritizePending(index,loadRepairGroups(f));
    return {block_id:f.block_id,...index,work_queue,adjudication,b_execution,production_batches:playBatches(index,work_queue,adjudication,models)};
   });

@@ -1060,6 +1060,7 @@
         "bilateral_scope": "989 activos y 90 candidatos Sim; 34 estímulos Play R85",
         "observed_at": "2026-12-01"
       }
-    }
+    },
+    "current_checkpoint": "qa/certification/rdg/continuity-v210.json"
   }
 }
