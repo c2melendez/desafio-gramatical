@@ -62,7 +62,7 @@ export function buildCellCandidateDossiers(){
  for(const [path,pin] of Object.entries(hProof.pins)){
   // R205 changes only the provider import/calls; historical H proof binds route mechanics.
   const current=readFileSync(path);
-  const bytes=path==="src/routes/naturales.tsx"?Buffer.from(current.toString("utf8").replace('import {scienceR205LivePool} from "../../../src/lib/science-cell-r205-activation";','import {scienceM3Pool} from "../../../src/lib/science-m3";').replaceAll("scienceR205LivePool(topic,subtema,nivel,modo)","scienceM3Pool(topic,subtema,nivel,modo)")):current;
+  const bytes=path==="src/routes/naturales.tsx"?Buffer.from(current.toString("utf8").replace('import {scienceR205LivePool} from "@/lib/science-cell-r205-activation";','import {scienceM3Pool} from "@/lib/science-m3";').replaceAll("scienceR205LivePool(topic,subtema,nivel,modo)","scienceM3Pool(topic,subtema,nivel,modo)")):current;
   need(createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex")===pin,"H dependency changed "+path);
  }
  type HRow={id:string;hash:string;paths:number;focus:boolean;one_score:boolean;no_early_feedback:boolean;continuation:boolean;authority:string};
