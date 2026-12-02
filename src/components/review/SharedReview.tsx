@@ -34,7 +34,10 @@ export function ReviewActivity({task,transfer=false,options=task.options}:{task:
  const effectiveChoice=visibleOptions.includes(choice)?choice:"";
  const correct=effectiveChoice===task.answer;
  useEffect(()=>{
-  if(choice&&!visibleOptions.includes(choice))setChoice("");
+  if(choice&&!visibleOptions.includes(choice)){
+   setChoice("");
+   setChecked(false);
+  }
  },[choice,visibleOptions]);
  useEffect(()=>{
   setChoice("");
