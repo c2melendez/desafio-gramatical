@@ -15,7 +15,7 @@ const criterionState=()=>({status:'MISSING',score:null,reason:null,evidence:[]})
 // individual, version-bound and from an authorized review input; authenticity
 // and review authority must be established externally before ledger admission.
 export function assembleDossiers(index,receipts,context){
- need(Array.isArray(index.entries)&&Array.isArray(receipts)&&text(context.scope)&&text(context.repository)&&context.criteria_revision==='7.9','invalid adjudication context');
+ need(Array.isArray(index.entries)&&Array.isArray(receipts)&&text(context.scope)&&text(context.repository)&&['7.9','7.10'].includes(context.criteria_revision),'invalid adjudication context');
  need(context.dependencies&&Object.keys(context.dependencies).length>0&&Object.values(context.dependencies).every(hex),'missing dependencies');
  const rows=new Map();
  for(const e of index.entries){
@@ -28,14 +28,16 @@ export function assembleDossiers(index,receipts,context){
  for(const r of receipts){
   need(text(r.receipt_id)&&!seen.has(r.receipt_id)&&rows.has(r.id)&&hex(r.content_sha256)&&criteria.includes(r.criterion),'invalid or duplicate receipt');
   seen.add(r.receipt_id);
-  need(r.repository===context.repository&&r.scope===context.scope&&r.criteria_revision===context.criteria_revision,'cross-product/scope/revision receipt');
+  need(r.repository===context.repository&&r.scope===context.scope&&(r.criteria_revision===context.criteria_revision||context.criteria_revision==='7.10'&&r.criteria_revision==='7.9'),'cross-product/scope/revision receipt');
   need(['SUBCHECK','INDIVIDUAL_CRITERION'].includes(r.kind)&&text(r.source_ref)&&hex(r.source_sha256)&&text(r.reason),'invalid receipt authority');
   const row=rows.get(r.id),c=row.criteria[r.criterion];
   const validDeps=r.dependencies&&Object.keys(r.dependencies).length===Object.keys(context.dependencies).length&&Object.entries(context.dependencies).every(([k,v])=>r.dependencies[k]===v);
   if(row.native_queue==='REVALIDACION'||!row.live_current||r.content_sha256!==row.content_sha256||!validDeps){
    row.stale_receipts.push({receipt_id:r.receipt_id,criterion:r.criterion});continue;
   }
-  c.evidence.push({receipt_id:r.receipt_id,kind:r.kind,source_ref:r.source_ref,source_sha256:r.source_sha256,reason:r.reason});
+  // Under 7.10, F/G require an explicit revised decision; legacy A-E/H remain eligible by exact hash and dependencies.
+  if(context.criteria_revision==='7.10'&&r.criteria_revision==='7.9'&&['F','G'].includes(r.criterion)){row.stale_receipts.push({receipt_id:r.receipt_id,criterion:r.criterion,reason:'FG_POLICY_REVIEW_REQUIRED'});continue;}
+  c.evidence.push({criteria_revision:r.criteria_revision,receipt_id:r.receipt_id,kind:r.kind,source_ref:r.source_ref,source_sha256:r.source_sha256,reason:r.reason});
   if(r.kind==='SUBCHECK'){
    need(r.score===undefined&&r.oracle_status===undefined,'subcheck cannot carry a complete score/oracle');
    if(c.status==='MISSING')c.status='PARTIAL';
@@ -47,6 +49,7 @@ export function assembleDossiers(index,receipts,context){
   if(c.score!==null&&(c.score!==r.score||c.reason!==r.reason||(r.criterion==='B'&&c.oracle_status!==r.oracle_status))){
    c.status='CONFLICT';c.score=null;c.reason=null;delete c.oracle_status;row.conflicts.push(r.criterion);continue;
   }
+  c.criteria_revision=r.criteria_revision;
   c.status=r.score>=3?'ASSESSED_SUFFICIENT':'ASSESSED_INSUFFICIENT';c.score=r.score;c.reason=r.reason;
   if(r.criterion==='B')c.oracle_status=r.oracle_status;
  }
@@ -155,7 +158,7 @@ export function operationsReceipts(context,read=path=>readFileSync(path)){
 /** Native admission against the PRE-admission index. Provider evidence must be
  * independently established; the local function cannot authenticate remote CI. */
 export function admitReviewedRecords(index,dossiers,records,publication,context){
- need(context.criteria_revision==='7.9'&&dossiers.scope===context.scope&&dossiers.repository===context.repository&&Array.isArray(records)&&records.length>0,'invalid native admission scope');
+ need(['7.9','7.10'].includes(context.criteria_revision)&&dossiers.criteria_revision===context.criteria_revision&&dossiers.scope===context.scope&&dossiers.repository===context.repository&&Array.isArray(records)&&records.length>0,'invalid native admission scope');
  need(publication.production_ci_status==='SUCCESS'&&publication.render_status==='LIVE_WHEN_OBSERVED'&&/^[a-f0-9]{40}$/.test(publication.published_sha)&&Number.isSafeInteger(publication.production_ci)&&publication.production_ci>0&&text(publication.render_deploy)&&publication.pr_ci_status==='SUCCESS'&&/^[a-f0-9]{40}$/.test(publication.review_head)&&Number.isSafeInteger(publication.pr_ci)&&publication.pr_ci>0,'publication proof required');
  const indexed=new Map(index.entries.map(e=>[e.id,e])),assessed=new Map(dossiers.records.map(r=>[r.id,r])),seen=new Set();
  need(indexed.size===index.entries.length&&assessed.size===dossiers.records.length,'duplicate native admission input');
@@ -166,6 +169,7 @@ export function admitReviewedRecords(index,dossiers,records,publication,context)
   need(d.decision==='SUBMIT_NATIVE_ADJUDICATION'&&d.pending.length===0&&d.insufficient.length===0&&d.conflicts.length===0&&d.blockers.length===0&&d.live_current,'incomplete native adjudication '+r.id);
   need(r.semantic_status==='PASS_SEMANTIC'&&r.technical_status==='PASS'&&r.teacher_status==='PENDING'&&r.empirical_status==='NOT_RUN'&&r.criteria_revision===context.criteria_revision&&r.oracle_status==='VERIFIED'&&Array.isArray(r.reason_codes)&&r.reason_codes.length===0,'invalid native decision '+r.id);
   need(Object.keys(r.rubric).sort().join('')==='ABCDEFGH'&&criteria.every(k=>d.criteria[k].status==='ASSESSED_SUFFICIENT'&&d.criteria[k].score===r.rubric[k].score&&d.criteria[k].reason===r.rubric[k].reason&&r.rubric[k].score>=3&&r.rubric[k].score<=4&&text(r.rubric[k].reason))&&d.criteria.B.oracle_status==='VERIFIED','rubric differs from individual adjudication '+r.id);
+  if(context.criteria_revision==='7.10')need(validCriterionRevisions(r)&&criteria.every(k=>r.criterion_revisions[k]===d.criteria[k].criteria_revision),'missing or mismatched per-criterion migration');
   need(Object.keys(r.dependency_hashes).length===Object.keys(context.dependencies).length&&Object.entries(context.dependencies).every(([k,v])=>r.dependency_hashes[k]===v),'stale native dependencies '+r.id);
   need(r.evidence_fingerprint.id===r.id&&r.evidence_fingerprint.hash===r.content_hash&&r.evidence_fingerprint.published_sha===publication.published_sha&&r.evidence_fingerprint.production_ci===publication.production_ci&&JSON.stringify(r.publication_evidence)===JSON.stringify(publication),'unbound publication or fingerprint '+r.id);
   need(text(r.stimulus)&&text(r.respuesta_esperada)&&text(r.explicacion_verificada)&&text(r.variation_justification)&&Array.isArray(r.objective_ids)&&r.objective_ids.length>0&&Array.isArray(r.evidence_refs)&&r.evidence_refs.length>0&&r.oraculo_independiente.status==='VERIFIED'&&r.oraculo_independiente.mismatches===0,'incomplete native ledger record '+r.id);
@@ -220,4 +224,13 @@ export function operationsR126Receipts(context,read=path=>readFileSync(path)){
   need(r.semantic_status==='REVIEW'&&r.oracle_status==='VERIFIED'&&hex(r.content_sha256)&&r.local.hash===r.content_sha256&&r.bilateral.hash===r.content_sha256&&r.local.exact.length===0&&r.local.structural.length===0&&r.bilateral.exact.length===0&&r.bilateral.structural.length===0&&r.local.appearances>0&&r.local.max_same_operation<=3&&r.ui_paths===(r.mode==='quiz'?4:16)&&Object.keys(r.rubric).sort().join('')==='ABCDEFGH'&&r.activation_decision==='ELIGIBLE_PENDING_ACTIVATION','invalid R126 record '+r.id);
   return Object.entries(r.rubric).map(([criterion,v])=>{need(Number.isInteger(v.score)&&v.score>=3&&v.score<=4&&text(v.reason),'invalid R126 criterion '+r.id);return {receipt_id:r.id+':r126:'+criterion,id:r.id,content_sha256:r.content_sha256,repository:context.repository,scope:context.scope,criteria_revision:'7.9',dependencies,criterion,kind:'INDIVIDUAL_CRITERION',reason:v.reason,score:v.score,source_ref:path,source_sha256:sha(bytes),...(criterion==='B'?{oracle_status:'VERIFIED'}:{})};});
  });
+}
+
+// ADM v1.4: two explicitly versioned criterion histories, no blanket PASS migration.
+export function validCriterionRevisions(record){return record.criteria_revision==='7.9'||record.criteria_revision==='7.10'&&record.criterion_revisions&&Object.keys(record.criterion_revisions).sort().join('')==='ABCDEFGH'&&criteria.every(k=>['F','G'].includes(k)?record.criterion_revisions[k]==='7.10':['7.9','7.10'].includes(record.criterion_revisions[k]));}
+export function operationsR127Receipts(context,read=path=>readFileSync(path)){
+ need(context.scope==='MAT-ARIT-01'&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.10','wrong R127 scope');
+ const path='qa/certification/rdg/evidence/MAT-ARIT-01-R127-F710.json',bytes=read(path),e=JSON.parse(bytes),src=read(e.source_path),prior=JSON.parse(src),deps=JSON.parse(read('qa/certification/rdg/contracts/MAT-ARIT-01-R4.json')).dependency_hashes;
+ need(e.authority==='INDIVIDUAL_F710_REVIEW_NO_PASS'&&e.criteria_revision==='7.10'&&e.scope===context.scope&&e.source_blob==='97f0fb3cac623a0d3c08d24dfa90f574d580401f'&&blob(src)===e.source_blob&&e.records.length===12&&new Set(e.records.map(x=>x.id)).size===12&&e.new_pass===0,'invalid R127 review');
+ return e.records.map(r=>{const p=prior.records.find(x=>x.id===r.id);need(p&&p.hash===r.content_sha256&&p.prompt===r.prompt&&p.F.score===2&&r.score===3&&text(r.reason)&&p.level===r.level&&p.operation===r.operation,'invalid R127 identity');return {receipt_id:r.id+':r127:F',id:r.id,content_sha256:r.content_sha256,repository:context.repository,scope:context.scope,criteria_revision:'7.10',dependencies:deps,criterion:'F',kind:'INDIVIDUAL_CRITERION',reason:r.reason,score:3,source_ref:path,source_sha256:sha(bytes)};});
 }

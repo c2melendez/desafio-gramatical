@@ -1,0 +1,166 @@
+{
+  "authority": "INDIVIDUAL_F710_REVIEW_NO_PASS",
+  "scope": "MAT-ARIT-01",
+  "criteria_revision": "7.10",
+  "source_blob": "97f0fb3cac623a0d3c08d24dfa90f574d580401f",
+  "source_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R78-f-observed.json",
+  "records": [
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-0",
+      "content_sha256": "9904eaca509ea00ff59e7e97e92733c454ed2230a2c8b14bf588c8ed0568232a",
+      "prompt": "Simplifica 48 × 5 − (48 − 7) × 5. ¿Cuál es el valor?",
+      "level": "avanzado",
+      "operation": "factor-comun-diferencia-compuesta",
+      "prior_F": {
+        "score": 2,
+        "reason": "El resultado puede obtenerse calculando ambos productos. La afirmación no exige justificar factor común ni equivalencia; falta evidencia de estrategia avanzada."
+      },
+      "score": 3,
+      "reason": "Calcula dos productos de magnitud mayor, una diferencia interna y la resta exterior; la tercera decisión exige otro cálculo con factor agrupado. La estrategia de factor común es útil, pero no es requisito de dificultad F para esta evaluación numérica. Estímulo: Simplifica 48 × 5 − (48 − 7) × 5. ¿Cuál es el valor? Decisión adicional: En otro cálculo, la expresión 66×(4+7)−(66−5)×(4+7) vale 1397.; calibración cualitativa F 7.10, G/A/C/E independientes."
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-1",
+      "content_sha256": "e3b06c4ae9d50948fa24f991a0e146fad04f56eccce8b370837a635bc9c9d98d",
+      "prompt": "Simplifica 53 × 6 − (53 − 8) × 6. ¿Cuál es el valor?",
+      "level": "avanzado",
+      "operation": "factor-comun-diferencia-compuesta",
+      "prior_F": {
+        "score": 2,
+        "reason": "El resultado puede obtenerse calculando ambos productos. La afirmación no exige justificar factor común ni equivalencia; falta evidencia de estrategia avanzada."
+      },
+      "score": 3,
+      "reason": "Calcula dos productos de magnitud mayor, una diferencia interna y la resta exterior; la tercera decisión exige otro cálculo con factor agrupado. La estrategia de factor común es útil, pero no es requisito de dificultad F para esta evaluación numérica. Estímulo: Simplifica 53 × 6 − (53 − 8) × 6. ¿Cuál es el valor? Decisión adicional: En otro cálculo, la expresión 71×(4+8)−(71−5)×(4+8) vale 60.; calibración cualitativa F 7.10, G/A/C/E independientes."
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-2",
+      "content_sha256": "f5f7bcf6cad3bf9819e5504a9fd1b35eb99232667a41c12a176ba9e3b9fd67c3",
+      "prompt": "Simplifica 58 × 7 − (58 − 9) × 7. ¿Cuál es el valor?",
+      "level": "avanzado",
+      "operation": "factor-comun-diferencia-compuesta",
+      "prior_F": {
+        "score": 2,
+        "reason": "El resultado puede obtenerse calculando ambos productos. La afirmación no exige justificar factor común ni equivalencia; falta evidencia de estrategia avanzada."
+      },
+      "score": 3,
+      "reason": "Calcula dos productos de magnitud mayor, una diferencia interna y la resta exterior; la tercera decisión exige otro cálculo con factor agrupado. La estrategia de factor común es útil, pero no es requisito de dificultad F para esta evaluación numérica. Estímulo: Simplifica 58 × 7 − (58 − 9) × 7. ¿Cuál es el valor? Decisión adicional: En otro cálculo, la expresión 76×(4+2)−(76−5)×(4+2) vale 30.; calibración cualitativa F 7.10, G/A/C/E independientes."
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-0",
+      "content_sha256": "abd323e83f63bb44ffa45631fe4f33ce2dc7d49dbce244466b191966c0d168fa",
+      "prompt": "Simplifica 3×(18−4)−3×18. ¿Qué valor se obtiene?",
+      "level": "avanzado",
+      "operation": "distributiva-signo-negativo",
+      "prior_F": {
+        "score": 2,
+        "reason": "El paso del estímulo apunta al término negativo, pero el nuevo cálculo permite evaluar productos sin justificar la transformación; el nivel avanzado completo queda pendiente."
+      },
+      "score": 3,
+      "reason": "Combina resta interna, dos productos y diferencia orientada que puede producir valor negativo; la tercera decisión evalúa productos con factor negativo. La carga de signos y dos cálculos es pertinente al nivel avanzado relativo. Estímulo: Simplifica 3×(18−4)−3×18. ¿Qué valor se obtiene? Decisión adicional: En otro cálculo, la expresión 21×(4−10)−6×(4−10) vale -90.; calibración cualitativa F 7.10, G/A/C/E independientes."
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-1",
+      "content_sha256": "319c1df8cf116b7335ca6ddc3004fa81c3f2a58f62ba25a0adf4487f349c30ef",
+      "prompt": "Simplifica 4×(21−5)−4×21. ¿Qué valor se obtiene?",
+      "level": "avanzado",
+      "operation": "distributiva-signo-negativo",
+      "prior_F": {
+        "score": 2,
+        "reason": "El paso del estímulo apunta al término negativo, pero el nuevo cálculo permite evaluar productos sin justificar la transformación; el nivel avanzado completo queda pendiente."
+      },
+      "score": 3,
+      "reason": "Combina resta interna, dos productos y diferencia orientada que puede producir valor negativo; la tercera decisión evalúa productos con factor negativo. La carga de signos y dos cálculos es pertinente al nivel avanzado relativo. Estímulo: Simplifica 4×(21−5)−4×21. ¿Qué valor se obtiene? Decisión adicional: En otro cálculo, la expresión 22×(4−6)−2×(4−6) vale -40.; calibración cualitativa F 7.10, G/A/C/E independientes."
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-2",
+      "content_sha256": "715a77e6be8626c2377fc3190a8e305d690cf8c5c23c28837edccb26206eb0b1",
+      "prompt": "Simplifica 5×(24−6)−5×24. ¿Qué valor se obtiene?",
+      "level": "avanzado",
+      "operation": "distributiva-signo-negativo",
+      "prior_F": {
+        "score": 2,
+        "reason": "El paso del estímulo apunta al término negativo, pero el nuevo cálculo permite evaluar productos sin justificar la transformación; el nivel avanzado completo queda pendiente."
+      },
+      "score": 3,
+      "reason": "Combina resta interna, dos productos y diferencia orientada que puede producir valor negativo; la tercera decisión evalúa productos con factor negativo. La carga de signos y dos cálculos es pertinente al nivel avanzado relativo. Estímulo: Simplifica 5×(24−6)−5×24. ¿Qué valor se obtiene? Decisión adicional: En otro cálculo, la expresión 23×(4−9)−3×(4−9) vale -130.; calibración cualitativa F 7.10, G/A/C/E independientes."
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-3",
+      "content_sha256": "9678c8ad901135f4eea835c73653d69258592d13d38d5d297d13fc9ea9d70818",
+      "prompt": "Simplifica 24×11−24×2+4×11−4×2. ¿Cuál es el valor?",
+      "level": "avanzado",
+      "operation": "factor-comun-dos-grupos",
+      "prior_F": {
+        "score": 2,
+        "reason": "Reconocer diferencia común es útil, pero comprobar valores no obliga a explicar por qué se conserva la equivalencia ni a elegir una estrategia."
+      },
+      "score": 3,
+      "reason": "Coordina cuatro productos y tres sumas/restas, más una tercera decisión con diferencia interna negativa; aumenta cantidad de operaciones y control de signos sin exigir una nueva estrategia. Estímulo: Simplifica 24×11−24×2+4×11−4×2. ¿Cuál es el valor? Decisión adicional: En otro cálculo, la expresión 42×4−42×6+6×4−6×6 vale -96.; calibración cualitativa F 7.10, G/A/C/E independientes."
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-4",
+      "content_sha256": "16b7e5907650c66807faa78844e534cd9b0f9f39d2b196a578322da06ab2f7d0",
+      "prompt": "Simplifica 27×12−27×3+5×12−5×3. ¿Cuál es el valor?",
+      "level": "avanzado",
+      "operation": "factor-comun-dos-grupos",
+      "prior_F": {
+        "score": 2,
+        "reason": "Reconocer diferencia común es útil, pero comprobar valores no obliga a explicar por qué se conserva la equivalencia ni a elegir una estrategia."
+      },
+      "score": 3,
+      "reason": "Coordina cuatro productos y tres sumas/restas, más una tercera decisión con diferencia interna negativa; aumenta cantidad de operaciones y control de signos sin exigir una nueva estrategia. Estímulo: Simplifica 27×12−27×3+5×12−5×3. ¿Cuál es el valor? Decisión adicional: En otro cálculo, la expresión 45×4−45×7+4×4−4×7 vale -147.; calibración cualitativa F 7.10, G/A/C/E independientes."
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-5",
+      "content_sha256": "c18c2bc3d7dd1594a3c0351eb92d3ba6cb7c35352b3fddead0b4c71007e9c42f",
+      "prompt": "Simplifica 30×13−30×4+6×13−6×4. ¿Cuál es el valor?",
+      "level": "avanzado",
+      "operation": "factor-comun-dos-grupos",
+      "prior_F": {
+        "score": 2,
+        "reason": "Reconocer diferencia común es útil, pero comprobar valores no obliga a explicar por qué se conserva la equivalencia ni a elegir una estrategia."
+      },
+      "score": 3,
+      "reason": "Coordina cuatro productos y tres sumas/restas, más una tercera decisión con diferencia interna negativa; aumenta cantidad de operaciones y control de signos sin exigir una nueva estrategia. Estímulo: Simplifica 30×13−30×4+6×13−6×4. ¿Cuál es el valor? Decisión adicional: En otro cálculo, la expresión 48×4−48×8+2×4−2×8 vale -184.; calibración cualitativa F 7.10, G/A/C/E independientes."
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-6",
+      "content_sha256": "174c48e9741da424cb21c8f49fb9b726767ad39d8e8869d9fa0bbe2c0239f0e7",
+      "prompt": "Calcula 24×(13−2)−4×(13+2). ¿Cuál es el valor?",
+      "level": "avanzado",
+      "operation": "diferencia-productos-no-identicos",
+      "prior_F": {
+        "score": 2,
+        "reason": "Se evalúan dos productos con grupos distintos; no se solicita reconocer una cancelación inválida ni justificar una equivalencia. Reforzar decisión estratégica antes de certificar como avanzado."
+      },
+      "score": 3,
+      "reason": "Evalúa dos agrupaciones distintas, productos y resta orientada; el segundo cálculo cambia condiciones y signos. El nivel avanzado admite mayor carga de cálculo y no exige justificar equivalencia algebraica. Estímulo: Calcula 24×(13−2)−4×(13+2). ¿Cuál es el valor? Decisión adicional: En otro cálculo, la expresión 42×(4−8)−4×(4+8) vale -216.; calibración cualitativa F 7.10, G/A/C/E independientes."
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-7",
+      "content_sha256": "0327165b411578b66742843f190b283848faee46d904dffea85d16cdc793736c",
+      "prompt": "Calcula 27×(14−3)−5×(14+3). ¿Cuál es el valor?",
+      "level": "avanzado",
+      "operation": "diferencia-productos-no-identicos",
+      "prior_F": {
+        "score": 2,
+        "reason": "Se evalúan dos productos con grupos distintos; no se solicita reconocer una cancelación inválida ni justificar una equivalencia. Reforzar decisión estratégica antes de certificar como avanzado."
+      },
+      "score": 3,
+      "reason": "Evalúa dos agrupaciones distintas, productos y resta orientada; el segundo cálculo cambia condiciones y signos. El nivel avanzado admite mayor carga de cálculo y no exige justificar equivalencia algebraica. Estímulo: Calcula 27×(14−3)−5×(14+3). ¿Cuál es el valor? Decisión adicional: En otro cálculo, la expresión 45×(4−2)−5×(4+2) vale 60.; calibración cualitativa F 7.10, G/A/C/E independientes."
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-8",
+      "content_sha256": "c819cf7588cceb675a8f3e8f91f325d46266bce4f4e7ed1756989d949509eb41",
+      "prompt": "Calcula 30×(15−4)−6×(15+4). ¿Cuál es el valor?",
+      "level": "avanzado",
+      "operation": "diferencia-productos-no-identicos",
+      "prior_F": {
+        "score": 2,
+        "reason": "Se evalúan dos productos con grupos distintos; no se solicita reconocer una cancelación inválida ni justificar una equivalencia. Reforzar decisión estratégica antes de certificar como avanzado."
+      },
+      "score": 3,
+      "reason": "Evalúa dos agrupaciones distintas, productos y resta orientada; el segundo cálculo cambia condiciones y signos. El nivel avanzado admite mayor carga de cálculo y no exige justificar equivalencia algebraica. Estímulo: Calcula 30×(15−4)−6×(15+4). ¿Cuál es el valor? Decisión adicional: En otro cálculo, la expresión 48×(4−3)−6×(4+3) vale 90.; calibración cualitativa F 7.10, G/A/C/E independientes."
+    }
+  ],
+  "new_pass": 0
+}
