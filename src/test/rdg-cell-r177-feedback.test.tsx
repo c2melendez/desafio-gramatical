@@ -99,3 +99,30 @@ it("R179 reconstructs B on every exact R177 successor and exercises every altern
  expect(quizPaths).toBe(600);expect(constructionPaths).toBe(600);
  console.log("ADM_R179_CELL "+JSON.stringify({ids:ids.size,B_verified:ids.size,decisions,ui_paths:quizPaths+constructionPaths,alternative_decisions:quizPaths+2*constructionPaths,new_pass:0}));
 },180000);
+
+it("R192 checks every mixed construction outcome and independent correctness against the visible-case oracle",()=>{
+ let ids=0,paths=0;
+ for(const level of SCIENCE_LEVELS)for(const q of cellR177Construction(level)){
+  if(q.mode!=="construir")throw Error("construction scope");
+  const truth=assessCellConstruction(q).keys;
+  for(let a=0;a<4;a++)for(let b=0;b<4;b++){
+   const view=render(<ScienceExerciseCard item={q} onResult={()=>{}} onNext={()=>{}} isLast={false}/>);
+   try{
+    fireEvent.click(screen.getByRole("button",{name:q.steps[0].choices[a],exact:true}));
+    expect(screen.queryByTestId("learning-feedback")).toBeNull();
+    fireEvent.click(screen.getByRole("button",{name:q.steps[1].choices[b],exact:true}));
+    const feedback=screen.getByTestId("learning-feedback").textContent;
+    for(const [s,j] of [a,b].entries()){
+     const reason=q.causalFeedback!.stepOptionExplanations![s][j];
+     expect(feedback).toContain(reason);
+     expect(reason.includes("Correcto.")).toBe(q.steps[s].choices[j]===truth[s]);
+     if(q.steps[s].choices[j]!==truth[s])expect(reason).toContain(truth[s]);
+    }
+    paths++;
+   }finally{view.unmount();}
+  }
+  ids++;
+ }
+ expect(ids).toBe(150);expect(paths).toBe(2400);
+ console.log("ADM_R192_CELL "+JSON.stringify({ids,paths,new_pass:0,limits:"DOM causal correctness; not full E/H/RDG"}));
+},240000);
