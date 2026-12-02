@@ -24,7 +24,7 @@ function Bridge({steps}:{steps:NonNullable<SharedTask["bridge"]>}){
  return <section aria-label="Organizador de razonamiento" className="space-y-2"><p>Conecta los pasos del procedimiento.</p><ol className="space-y-2">{steps.map((s,i)=><li key={s.label} className="rounded-lg border border-foreground p-3"><strong>{i+1}. {s.label}</strong>{i<visible?<p className="mt-1">{s.text}</p>:<p className="text-sm text-muted-foreground">Paso por explorar</p>}</li>)}</ol><button className={tile} disabled={visible>=steps.length} onClick={()=>setVisible(n=>Math.min(steps.length,n+1))}>Revelar siguiente paso</button><p aria-live="polite" className="text-sm">{visible} de {steps.length} pasos visibles</p></section>;
 }
 export function ReviewActivity({task,transfer=false,options=task.options}:{task:SharedTask;transfer?:boolean;options?:readonly string[]}){
- const visibleOptions=options.length===task.options.length&&new Set(options).size===options.length&&options.every(option=>task.options.includes(option))?options:task.options;
+ const visibleOptions=options.length===task.options.length&&new Set(options).size===options.length&&options.every(option=>task.options.includes(option))&&task.options.every(option=>options.includes(option))?options:task.options;
  const [choice,setChoice]=useState("");
  const [checked,setChecked]=useState(false);
  const [hint,setHint]=useState(false);
