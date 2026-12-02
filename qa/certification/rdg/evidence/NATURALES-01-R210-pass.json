@@ -11,7 +11,7 @@
     "remaining": 75
   },
   "source_blob_pins": {
-    "qa/certification/rdg/cell-r185-adjudication.ts": "f1a9327985a4f072d0a77d96d23ca5d6ad2ea2b0",
+    "qa/certification/rdg/cell-r185-adjudication.ts": "646a87d77f5bb86394607cf58ba8baed51cb2bfe",
     "qa/certification/rdg/cell-r209-admission.ts": "5d9b641dd7cfae1ce92db79dab6773f099cfa8fb",
     "qa/certification/rdg/adjudication.mjs": "204bd47fbb5b45306030a2ae45096fbc94ec37f4",
     "qa/certification/rdg/selections/NATURALES-01-R205.json": "8f560f89e19a8cf180efdc6357cd9888c452e869",
