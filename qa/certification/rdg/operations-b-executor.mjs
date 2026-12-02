@@ -38,6 +38,38 @@ export function solveConstructionStep(prompt,label){
  if((m=/^Calcula(\d+)-√(\d+)×(\d+)\+\((\d+)-(\d+)\)÷(\d+)\.¿Cuáleselresultado\?$/.exec(compact)))return pair(v('√'+m[2]+'×'+m[3]),'Calcula el producto de la raíz principal por el factor');
  throw Error('unsupported construction stimulus');
 }
+
+// R154: ten explicitly bounded visible classification designs. Reconstruct
+// all three decisions (including the exact affine equality), never read
+// generator inputs, stored expected value or steps to derive the answers.
+export function classificationTargets(prompt){
+ const p=prompt.replace(/[−–—]/g,'-').replace(/\s+/g,' ').trim(),c=p.replace(/\s+/g,'');
+ let m;const v=canonicalValue;
+ const out=(value,step,label,aux,auxLabel)=>({value:v(value),step:v(step),label,aux:v(aux),auxLabel});
+ if((m=/^Calcula-(\d+)×(\d+)\+(\d+)\.¿Cuáleselresultado\?$/.exec(c)))return out('-'+m[1]+'×'+m[2]+'+'+m[3],'-'+m[1]+'×'+m[2],'Calcula el producto con signo',m[1]+'×'+m[2],'El producto de los valores absolutos de los factores es');
+ if((m=/^Calcula\((\d+)-\1\)÷(\d+)\+(\d+)\.¿Cuáleselresultado\?$/.exec(c)))return out('('+m[1]+'-'+m[1]+')÷'+m[2]+'+'+m[3],m[1]+'-'+m[1],'Calcula el numerador agrupado','0÷'+m[2],'El cociente antes de sumar el último término vale');
+ if((m=/^Una expresión vale \((\d+) \+ (\d+)\) × (\d+)\. Se aumenta el primer sumando en (\d+) y se reduce el factor en (\d+)\. ¿Cuál es la diferencia \(valor nuevo menos valor original\)\?$/.exec(p)))return out('('+m[1]+'+'+m[2]+'+'+m[4]+')×('+m[3]+'-'+m[5]+')-('+m[1]+'+'+m[2]+')×'+m[3],m[1]+'+'+m[2],'Calcula la suma de los operandos originales',m[3]+'-'+m[5],'El factor después del cambio es');
+ if((m=/^Se vaciaron (\d+) cajas con igual cantidad de piezas\. Después de retirar (\d+) piezas del total, quedan (\d+)\. ¿Cuántas piezas tenía cada caja\?$/.exec(p)))return out('('+m[2]+'+'+m[3]+')÷'+m[1],m[2]+'+'+m[3],'Reconstruye el total anterior al retiro',m[2],'Para deshacer el retiro se debe agregar al total la cantidad');
+ if((m=/^Simplifica(\d+)×\((\d+)-(\d+)\)-\2×\(\1-(\d+)\)\.¿Cuáleselvalor\?$/.exec(c)))return out(m[1]+'×('+m[2]+'-'+m[3]+')-'+m[2]+'×('+m[1]+'-'+m[4]+')',m[2]+'×'+m[4],'Calcula el producto del segundo factor exterior por el último sustraendo',m[1]+'×'+m[2],'El producto común que se cancela tiene valor');
+ if((m=/^Calcula\(√(\d+)-(\d+)\)×\((\d+)\+√(\d+)\)-(\d+)\.¿Cuáleselresultado\?$/.exec(c)))return out('(√'+m[1]+'-'+m[2]+')×('+m[3]+'+√'+m[4]+')-'+m[5],'√'+m[1]+'-'+m[2],'Resuelve el primer paréntesis con su raíz principal',m[3]+'+√'+m[4],'El segundo paréntesis vale');
+ if((m=/^Completalaigualdad(\d+)×\((\d+)-(\d+)\)\+□=\1×\(\2\+(\d+)\)\.¿Quénúmerosustituye□\?$/.exec(c)))return out(m[1]+'×('+m[2]+'+'+m[4]+')-'+m[1]+'×('+m[2]+'-'+m[3]+')',m[1]+'×('+m[2]+'-'+m[3]+')','Calcula el producto conocido del lado izquierdo',m[1]+'×('+m[2]+'+'+m[4]+')','El valor completo del lado derecho es');
+ if((m=/^Completalaigualdad(\d+)×\((\d+)\+(\d+)\)-\1×\2=(\d+)×□\.¿Quénúmerosustituye□\?$/.exec(c)))return out('('+m[1]+'×('+m[2]+'+'+m[3]+')-'+m[1]+'×'+m[2]+')÷'+m[4],m[1]+'×('+m[2]+'+'+m[3]+')-'+m[1]+'×'+m[2],'Simplifica el lado izquierdo',m[1]+'×'+m[2],'El producto que aparece con signos opuestos y se cancela vale');
+ if((m=/^Calcula√\((\d+\/\d+)\)-\((\d+\/\d+)-(\d+\/\d+)\)\.Expresaunafracciónsimplificada\.$/.exec(c)))return out('√('+m[1]+')-('+m[2]+'-'+m[3]+')',m[2]+'-'+m[3],'Resuelve la diferencia dentro del paréntesis','√('+m[1]+')','La raíz cuadrada principal del radical es');
+ if((m=/^Calcula2×\(√\((\d+\/\d+)\)-(\d+\/\d+)\)\+(\d+\/\d+)\.Expresaunafracciónsimplificada\.$/.exec(c)))return out('2×(√('+m[1]+')-'+m[2]+')+'+m[3],'√('+m[1]+')-'+m[2],'Resuelve el paréntesis antes de multiplicar','√('+m[1]+')','La raíz cuadrada principal del radical es');
+ return null;
+}
+function classifyVisible(q){
+ const t=classificationTargets(q.prompt);if(!t)return null;
+ const targets=new Set(),decisions=q.assertions.map(a=>{
+  const m=/^(.*) ([-−]?\d+(?:\/\d+)?)\.$/.exec(a.text);need(m,'unsupported classification assertion');
+  const target=m[1]==='El resultado solicitado es'?'value':m[1]==='El valor correcto del paso «'+t.label+'» es'?'step':m[1]===t.auxLabel?'aux':null;
+  need(target&&!targets.has(target),'unknown or repeated classification decision');targets.add(target);
+  const declared=canonicalValue(m[2]),value=t[target],truth=declared===value;need(truth===a.truth,'assertion key differs from independent result');
+  return {stimulus:a.text,target,value,declared,truth};
+ });
+ need(targets.size===3,'incomplete classification decisions');
+ return {status:'VERIFIED',method:'three exact visible decisions; bounded algebra and rational arithmetic',decisions};
+}
 export function evaluateVisibleB(q){
  try{
   if(q.mode==='quiz'){
@@ -50,6 +82,7 @@ export function evaluateVisibleB(q){
   }
   if(q.mode==='clasificar'){
    need(Array.isArray(q.assertions)&&q.assertions.length===3&&new Set(q.assertions.map(a=>a.text)).size===3,'invalid visible classification');
+   const complete=classifyVisible(q);if(complete)return complete;
    const decisions=q.assertions.map(a=>{
     need(typeof a.text==='string'&&typeof a.truth==='boolean','invalid visible assertion');
     const m=/^(?:La expresión |En otro cálculo, la expresión )(.+) vale ([-−]?\d+(?:\/\d+)?)\.$/.exec(a.text);
