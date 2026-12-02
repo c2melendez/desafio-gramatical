@@ -15,7 +15,8 @@ const hash=(q:ScienceItem)=>sha(JSON.stringify(q));
 const norm=(s:string)=>s.normalize("NFKC").toLocaleLowerCase("es").replace(/[.,;:¿?¡!]/g,"").replace(/\s+/g," ").trim();
 const need=(v:unknown,m:string)=>{if(!v)throw Error(m)};
 const planPath="qa/certification/rdg/plans/NATURALES-01-Celula.json",oracleClass="src/lib/science-cell-r147-oracle.ts",oracleOther="src/lib/science-cell-r175-oracles.ts";
-const paths=[planPath,"docs/fuentes_certificacion_paa_phuma_v6.json","src/lib/rdg/reading-cell-candidates.ts","src/lib/science-cell-r147-candidate.ts","src/lib/science-cell-r148-quiz-candidate.ts","src/lib/science-cell-r149-construction-candidate.ts","src/lib/science-cell-r177-feedback.ts",oracleClass,oracleOther,"src/components/games/ScienceExerciseCard.tsx","src/components/games/LearningFeedback.tsx"];
+const bilateralPath="qa/certification/rdg/evidence/NATURALES-01-R200-bilateral-observed.json";
+const paths=[bilateralPath,planPath,"docs/fuentes_certificacion_paa_phuma_v6.json","src/lib/rdg/reading-cell-candidates.ts","src/lib/science-cell-r147-candidate.ts","src/lib/science-cell-r148-quiz-candidate.ts","src/lib/science-cell-r149-construction-candidate.ts","src/lib/science-cell-r177-feedback.ts",oracleClass,oracleOther,"src/components/games/ScienceExerciseCard.tsx","src/components/games/LearningFeedback.tsx"];
 type CandidateEntry={id:string;content_sha256:string;live_content_sha256:string;queue:string;reasons:string[]};
 type Receipt={receipt_id:string;id:string;content_sha256:string;repository:string;scope:string;criteria_revision:string;dependencies:Record<string,string>;criterion:string;kind:string;reason:string;source_ref:string;source_sha256:string;score?:number;oracle_status?:string;adaptive?:Record<string,unknown>};
 type CandidateMetadata={id:string;predecessor_sha256:string;candidate_sha256:string;mode:string;level:string;objectives:string[];literal_cues:number[];decision_count:number;activation_status:string};
@@ -35,6 +36,15 @@ export function buildCellCandidateDossiers(){
  const plan=JSON.parse(readFileSync(planPath,"utf8")),objectives=new Set<string>(plan.route_specs[0].objectives.map((o:{id:string})=>o.id));
  need(objectives.size===4&&["CE-01","CE-02","CE-03","CE-04"].every(x=>objectives.has(x)),"Cell plan coverage");
  const context={scope:"NATURALES-01",repository:"c2melendez/desafio-gramatical",criteria_revision:"7.11",dependencies};
+ // R200: preserve actual R187 observations, never infer a new screen.
+ const bilateralBytes=readFileSync(bilateralPath);
+ need(createHash("sha1").update("blob "+bilateralBytes.length+"\0").update(bilateralBytes).digest("hex")==="63e13604af7ce26fffdbc185b79884974514dcdd","R200 bilateral evidence changed");
+ const bilateral=JSON.parse(bilateralBytes.toString("utf8"));
+ need(bilateral.authority==="OBSERVED_BILATERAL_SUBCHECK_NO_PASS"&&bilateral.repository==="c2melendez/academia-paa-phuma"&&bilateral.run===46838569698&&bilateral.job===143313026128&&bilateral.artifact===15583333427&&bilateral.conclusion==="success"&&bilateral.records.length===450,"R200 provenance");
+ type Signal={exact:string[];compound:string[];near:unknown[]};
+ type BilateralRow={id:string;hash:string;local_exact_count:number;local_compound_count:number;reserved:Signal;bilateral:Signal};
+ const bilateralById=new Map<string,BilateralRow>(bilateral.records.map((v:BilateralRow)=>[v.id,v]));
+ need(bilateralById.size===450,"duplicate bilateral evidence");
  const entries:CandidateEntry[]=[],receipts:Receipt[]=[],metadata=new Map<string,CandidateMetadata>(),identities=new Set<string>();
  for(const level of SCIENCE_LEVELS)for(const mode of SCIENCE_MODES){
   const old=scienceM3Pool("Biología","Célula",level,mode),rows=mode==="clasificar"?cellR147Classification(level):mode==="quiz"?cellR177Quiz(level):cellR177Construction(level);
@@ -113,7 +123,17 @@ export function buildCellCandidateDossiers(){
     preserved_controls:"B independiente y C separado; no confundir recurrencia o techo curricular con error conceptual ni con validación empírica.",attempt:2,
     difficulty_research:calibration,exam_comparison:"PHUMA p. 27 evalúa explicación causal con una decisión; PAA lectura distingue interpretación e inferencia, sin certificar dificultad de biología.",relative_ceiling:"La operación puede repetirse al cambiar el contexto; no exigir un proceso nuevo por ID ni incorporar contenido ajeno."
    });
-   add("G","Firma de registros completa única en proyección de 450; contrastar con bancos activos, transferencias, familias y similitudes bilaterales antes de puntuar.",source);
+   const prior=bilateralById.get(q.id);
+   need(prior,"missing historical screen "+q.id);
+   const noConflicts=(v:Signal)=>!v.exact.length&&!v.compound.length&&!v.near.length;
+   if(prior!.hash===h&&prior!.local_compound_count===0&&noConflicts(prior!.reserved)&&noConflicts(prior!.bilateral)){
+    add("G","Consolidación pedagógica controlada de "+visible.join(" | ")+". Firma completa no repetida en el banco proyectado. R187 observó "+prior!.local_exact_count+" coincidencias de registros individuales; repetir un registro dentro de otra combinación de decisiones no equivale a duplicar el ejercicio completo. Sin señales exactas, compuestas ni próximas en reserva/Sim en la ejecución histórica; hash individual idéntico. Comparación bilateral actual al cierre sigue obligatoria.",bilateralPath,3,undefined,{
+      criterion:"G",breadth:"limitada",source:"NATURALES-01 CE-01–04 y observación bilateral R187, job 143313026128, artefacto 15583333427.",family:q.family,
+      exhaustion_reason:"Diseños previos de observación, interpretación y construcción exploran los cuatro objetivos; se permiten combinaciones distintas de decisiones sin exigir conceptos nuevos.",
+      alternatives:["clasificar tres atribuciones","interpretar dos casos","construir dos conclusiones"],
+      application:visible.join(" | "),preserved_controls:"Identidad completa única, B independiente, ausencia de señales de reserva/bilateral en R187; actualizar bilateral antes del cierre; no transferencia de PASS.",attempt:2
+    });
+   }else add("G","Evidencia bilateral anterior no reutilizable para este hash o señal pendiente; actualizar solo los registros afectados.",bilateralPath);
    metadata.set(q.id,{id:q.id,predecessor_sha256:hash(old[i]),candidate_sha256:h,mode,level,objectives:[...new Set(mapped)],literal_cues:cues,decision_count:decisions.length,activation_status:"CANDIDATE_ONLY"});
   }
  }
