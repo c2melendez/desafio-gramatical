@@ -17,7 +17,7 @@ const need=(v:unknown,m:string)=>{if(!v)throw Error(m)};
 const planPath="qa/certification/rdg/plans/NATURALES-01-Celula.json",oracleClass="src/lib/science-cell-r147-oracle.ts",oracleOther="src/lib/science-cell-r175-oracles.ts";
 const paths=[planPath,"docs/fuentes_certificacion_paa_phuma_v6.json","src/lib/rdg/reading-cell-candidates.ts","src/lib/science-cell-r147-candidate.ts","src/lib/science-cell-r148-quiz-candidate.ts","src/lib/science-cell-r149-construction-candidate.ts","src/lib/science-cell-r177-feedback.ts",oracleClass,oracleOther,"src/components/games/ScienceExerciseCard.tsx","src/components/games/LearningFeedback.tsx"];
 type CandidateEntry={id:string;content_sha256:string;live_content_sha256:string;queue:string;reasons:string[]};
-type Receipt={receipt_id:string;id:string;content_sha256:string;repository:string;scope:string;criteria_revision:string;dependencies:Record<string,string>;criterion:string;kind:string;reason:string;source_ref:string;source_sha256:string;score?:number;oracle_status?:string};
+type Receipt={receipt_id:string;id:string;content_sha256:string;repository:string;scope:string;criteria_revision:string;dependencies:Record<string,string>;criterion:string;kind:string;reason:string;source_ref:string;source_sha256:string;score?:number;oracle_status?:string;adaptive?:Record<string,unknown>};
 type CandidateMetadata={id:string;predecessor_sha256:string;candidate_sha256:string;mode:string;level:string;objectives:string[];literal_cues:number[];decision_count:number;activation_status:string};
 type Criterion={status:string;score:number|null;reason:string|null;oracle_status?:string};
 type Dossier={id:string;criteria:Record<string,Criterion>;pending:string[];decision:string;semantic_status:string};
@@ -25,24 +25,24 @@ export function buildCellCandidateDossiers(){
  const dependencies=Object.fromEntries(paths.map(p=>[p,sha(readFileSync(p))]));
  const plan=JSON.parse(readFileSync(planPath,"utf8")),objectives=new Set<string>(plan.route_specs[0].objectives.map((o:{id:string})=>o.id));
  need(objectives.size===4&&["CE-01","CE-02","CE-03","CE-04"].every(x=>objectives.has(x)),"Cell plan coverage");
- const context={scope:"NATURALES-01",repository:"c2melendez/desafio-gramatical",criteria_revision:"7.10",dependencies};
+ const context={scope:"NATURALES-01",repository:"c2melendez/desafio-gramatical",criteria_revision:"7.11",dependencies};
  const entries:CandidateEntry[]=[],receipts:Receipt[]=[],metadata=new Map<string,CandidateMetadata>(),identities=new Set<string>();
  for(const level of SCIENCE_LEVELS)for(const mode of SCIENCE_MODES){
   const old=scienceM3Pool("Biología","Célula",level,mode),rows=mode==="clasificar"?cellR147Classification(level):mode==="quiz"?cellR177Quiz(level):cellR177Construction(level);
   need(old.length===rows.length&&rows.length===({principiante:30,intermedio:50,avanzado:70})[level],"cell quota");
   for(const [i,q] of rows.entries()){
    need(q.id===old[i].id&&hash(q)!==hash(old[i])&&!metadata.has(q.id)&&q.source==="GUIA-PRE-U-UNAH-2026:p7","candidate identity "+q.id);
-   let visible:string[],answers:string[],mapped:string[],decisions:unknown[],classFeedback:string[]=[];
-   if(mode==="clasificar"){const a=assessCellR147(q);visible=a.decisions.map(d=>d.visible);answers=a.decisions.map(d=>d.attribution);mapped=a.objectives;decisions=a.decisions;classFeedback=a.decisions.map(d=>d.feedback);}
-   else if(mode==="quiz"){const a=assessCellQuiz(q);visible=a.map(d=>d.visible);answers=a.map(d=>d.answer);mapped=a.map(d=>d.objective);decisions=a;}
-   else{const a=assessCellConstruction(q);visible=a.stimuli;answers=a.keys;mapped=a.objectives;decisions=a.stimuli.map((v,j)=>({visible:v,answer:a.keys[j],objective:a.objectives[j]}));}
+   let visible:string[],answers:string[],mapped:string[],decisions:unknown[],classFeedback:string[]=[],stages:number[]=[];
+   if(mode==="clasificar"){const a=assessCellR147(q);visible=a.decisions.map(d=>d.visible);answers=a.decisions.map(d=>d.attribution);mapped=a.objectives;decisions=a.decisions;classFeedback=a.decisions.map(d=>d.feedback);stages=a.decisions.map(()=>a.stage);}
+   else if(mode==="quiz"){const a=assessCellQuiz(q);visible=a.map(d=>d.visible);answers=a.map(d=>d.answer);mapped=a.map(d=>d.objective);decisions=a;stages=a.map(d=>d.stage);}
+   else{const a=assessCellConstruction(q);visible=a.stimuli;answers=a.keys;mapped=a.objectives;stages=a.stages;decisions=a.stimuli.map((v,j)=>({visible:v,answer:a.keys[j],objective:a.objectives[j]}));}
    need(mapped.length>0&&mapped.every(x=>objectives.has(x))&&visible.every(x=>x.length>10),"objective/evidence "+q.id);
    const identity=JSON.stringify([mode,...visible.map(norm).sort()]);
    need(!identities.has(identity),"duplicate projected stimulus "+q.id);identities.add(identity);
    const h=hash(q),source=mode==="clasificar"?oracleClass:oracleOther;
    // Exact projected candidate index: no active bank hash or prior PASS is copied.
    entries.push({id:q.id,content_sha256:h,live_content_sha256:h,queue:"REVISION_SEMANTICA",reasons:["NO_PASS_RECORD"]});
-   const add=(criterion:string,reason:string,source_ref:string,score?:number,oracle_status?:string)=>receipts.push({receipt_id:q.id+":r185:"+criterion,id:q.id,content_sha256:h,repository:context.repository,scope:context.scope,criteria_revision:"7.10",dependencies,criterion,kind:score===undefined?"SUBCHECK":"INDIVIDUAL_CRITERION",reason,source_ref,source_sha256:dependencies[source_ref],...(score===undefined?{}:{score}),...(oracle_status?{oracle_status}:{})});
+   const add=(criterion:string,reason:string,source_ref:string,score?:number,oracle_status?:string,adaptive?:Record<string,unknown>)=>receipts.push({receipt_id:q.id+":r185:"+criterion,id:q.id,content_sha256:h,repository:context.repository,scope:context.scope,criteria_revision:"7.11",dependencies,criterion,kind:score===undefined?"SUBCHECK":"INDIVIDUAL_CRITERION",reason,source_ref,source_sha256:dependencies[source_ref],...(score===undefined?{}:{score}),...(oracle_status?{oracle_status}:{}),...(adaptive?{adaptive}:{})});
    add("A","Guía PRE-U UNAH 2026 p. impresa 7, objetivos "+[...new Set(mapped)].join("/")+". La evidencia disciplinar reconstruida corresponde a teoría celular, organización, estructura/función o comparación de tipos: "+visible.join(" | "),planPath,3);
    add("B","Reconstrucción independiente de "+decisions.length+" decisiones visibles: "+JSON.stringify(decisions),source,3,"VERIFIED");
    add("D","Registros individualizados, información textual autosuficiente para el oráculo; decisiones "+visible.join(" | ")+". Las pistas directas se examinan en C/F.",source,3);
@@ -79,7 +79,21 @@ export function buildCellCandidateDossiers(){
     need(observed.length===8,"incomplete feedback decisions "+q.id);
     add("E","Ocho decisiones de retroalimentación cotejadas con la clave independiente; queda valorar suficiencia causal disciplinar: "+observed.join(" | "),source);
    }
-   add("F","Nivel "+level+"; decisiones "+decisions.length+" sobre "+visible.join(" | ")+". Verificar progresión relativa de estos registros, no inferirla de la etiqueta.",source);
+   // ADM v1.5: the source bounds the four objectives; PAA is a reasoning
+   // comparator, not a biology syllabus. Visible-case stages come from the
+   // independently authored dictionaries, never from the generator's label.
+   const stage=SCIENCE_LEVELS.indexOf(level);
+   need(stages.length===visible.length&&stages.every(v=>v===stage),"visible difficulty stage mismatch "+q.id);
+   const operation=stage===0?"Reconocer estructuras, rasgos o funciones por observación directa":stage===1?"Relacionar una observación o cambio con un rasgo, estructura o función, separando alternativas": "Interpretar registros con condiciones, contrastes o consecuencias; cuando la identificación sigue siendo directa, aceptar el techo relativo del concepto";
+   const calibration="GUIA-PRE-U-UNAH-2026.pdf SHA256 cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0, p. física 8/impresa 7 (teoría, tipos, estructura y funciones); p. física 28/impresa 27 (explicación causal en genética, no calibración celular directa). Guía PAA College Board 2021, índice y lectura pp. 5–7: interpretación e inferencia como contraste de operación, no fuente de biología. OpenStax Biology 2e 4.2/4.3, recuperado del plan: organización y relaciones estructura-función. No hay medida psicométrica ni niveles oficiales.";
+   add("F",operation+". Registros independientes de etapa "+stage+": "+visible.join(" | ")+". La etiqueta por sí sola no puntúa; la decisión se cotejó con los casos visibles del oráculo. Progresión cualitativa limitada a CE-01–04.",source,3,undefined,{
+    criterion:"F",breadth:"limitada",source:calibration,family:q.family,
+    exhaustion_reason:"Se recuperaron tres diseños de clasificación, pares de interpretaciones y dos conclusiones independientes del intento R147–R194. Los cuatro objetivos admiten reconocimiento, contraste y consecuencia sin invadir división celular, tejidos o bioquímica como temas independientes.",
+    alternatives:["reconocimiento de observación","relación estructura-función","comparación de modelos y consecuencias con condiciones"],
+    application:operation+" | "+visible.join(" | "),
+    preserved_controls:"B independiente y C separado; no confundir recurrencia o techo curricular con error conceptual ni con validación empírica.",attempt:2,
+    difficulty_research:calibration,exam_comparison:"PHUMA p. 27 evalúa explicación causal con una decisión; PAA lectura distingue interpretación e inferencia, sin certificar dificultad de biología.",relative_ceiling:"La operación puede repetirse al cambiar el contexto; no exigir un proceso nuevo por ID ni incorporar contenido ajeno."
+   });
    add("G","Firma de registros completa única en proyección de 450; contrastar con bancos activos, transferencias, familias y similitudes bilaterales antes de puntuar.",source);
    metadata.set(q.id,{id:q.id,predecessor_sha256:hash(old[i]),candidate_sha256:h,mode,level,objectives:[...new Set(mapped)],literal_cues:cues,decision_count:decisions.length,activation_status:"CANDIDATE_ONLY"});
   }
