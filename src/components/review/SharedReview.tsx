@@ -31,7 +31,8 @@ export function ReviewActivity({task,transfer=false,options=task.options}:{task:
  const feedback=useRef<HTMLElement>(null);
  const checkButton=useRef<HTMLButtonElement>(null);
  const retried=useRef(false);
- const correct=choice===task.answer;
+ const effectiveChoice=visibleOptions.includes(choice)?choice:"";
+ const correct=effectiveChoice===task.answer;
  useEffect(()=>{
   if(choice&&!visibleOptions.includes(choice))setChoice("");
  },[choice,visibleOptions]);
@@ -44,8 +45,8 @@ export function ReviewActivity({task,transfer=false,options=task.options}:{task:
   {!transfer&&task.bridge&&<Bridge steps={task.bridge}/>}
   <p className="font-bold text-lg">{task.prompt}</p>
   {!transfer&&task.hint&&<><button className={tile} onClick={()=>setHint(v=>!v)} aria-expanded={hint}>{hint?"Ocultar pista":"Necesito una pista"}</button>{hint&&<p className="bg-accent/40 rounded p-3">{task.hint}</p>}</>}
-  <div role="group" aria-label="Respuestas" className="grid grid-cols-1 sm:grid-cols-2 gap-2">{visibleOptions.map(x=><button key={x} className={tile+(choice===x?" ring-2 ring-primary":"")} disabled={checked} aria-pressed={choice===x} onClick={()=>setChoice(x)}>{choice===x?"✓ ":""}{x}</button>)}</div>
-  {!checked?<button ref={checkButton} className="tile w-full bg-primary text-primary-foreground" disabled={!choice} onClick={()=>setChecked(true)}>Comprobar</button>:<><section ref={feedback} tabIndex={-1} role="status" aria-atomic="true" data-testid="review-feedback" className={"rounded-lg border-2 border-foreground p-3 space-y-2 "+(correct?"bg-success-soft":"bg-destructive-soft")}><p className="font-bold">{correct?"¡Bien razonado!":"Revisa este paso"}</p><p>{!correct&&task.errors[choice]}</p><p>{task.explanation}</p></section>{!transfer&&<button className={tile} onClick={()=>{retried.current=true;setChecked(false);setChoice("");}}>Intentar de nuevo</button>}</>}
+  <div role="group" aria-label="Respuestas" className="grid grid-cols-1 sm:grid-cols-2 gap-2">{visibleOptions.map(x=><button key={x} className={tile+(effectiveChoice===x?" ring-2 ring-primary":"")} disabled={checked} aria-pressed={effectiveChoice===x} onClick={()=>setChoice(x)}>{effectiveChoice===x?"✓ ":""}{x}</button>)}</div>
+  {!checked?<button ref={checkButton} className="tile w-full bg-primary text-primary-foreground" disabled={!effectiveChoice} onClick={()=>setChecked(true)}>Comprobar</button>:<><section ref={feedback} tabIndex={-1} role="status" aria-atomic="true" data-testid="review-feedback" className={"rounded-lg border-2 border-foreground p-3 space-y-2 "+(correct?"bg-success-soft":"bg-destructive-soft")}><p className="font-bold">{correct?"¡Bien razonado!":"Revisa este paso"}</p><p>{!correct&&task.errors[choice]}</p><p>{task.explanation}</p></section>{!transfer&&<button className={tile} onClick={()=>{retried.current=true;setChecked(false);setChoice("");}}>Intentar de nuevo</button>}</>}
  </section>;
 }
 export type ReviewRoute={context:string;title:string;intro:string;lessons:readonly SharedTask[];transfer:readonly SharedTask[];summary:readonly {label:string;text:string}[]};
