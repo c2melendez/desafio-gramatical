@@ -1,0 +1,64 @@
+// R185: the existing native assembler, applied to the *projected* Cell cohort.
+// These are candidate receipts, never evidence that the live bank was activated.
+import {createHash} from "node:crypto";
+import {readFileSync} from "node:fs";
+import {SCIENCE_LEVELS,SCIENCE_MODES,type ScienceItem} from "@/lib/science-m1";
+import {scienceM3Pool} from "@/lib/science-m3";
+import {cellR147Classification} from "@/lib/science-cell-r147-candidate";
+import {cellR177Quiz,cellR177Construction} from "@/lib/science-cell-r177-feedback";
+import {assessCellR147} from "@/lib/science-cell-r147-oracle";
+import {assessCellQuiz,assessCellConstruction} from "@/lib/science-cell-r175-oracles";
+// @ts-expect-error native JS
+import {assembleDossiers} from "./adjudication.mjs";
+const sha=(b:string|Buffer)=>createHash("sha256").update(b).digest("hex");
+const hash=(q:ScienceItem)=>sha(JSON.stringify(q));
+const norm=(s:string)=>s.normalize("NFKC").toLocaleLowerCase("es").replace(/[.,;:¿?¡!]/g,"").replace(/\s+/g," ").trim();
+const need=(v:unknown,m:string)=>{if(!v)throw Error(m)};
+const planPath="qa/certification/rdg/plans/NATURALES-01-Celula.json",oracleClass="src/lib/science-cell-r147-oracle.ts",oracleOther="src/lib/science-cell-r175-oracles.ts";
+const paths=[planPath,"docs/fuentes_certificacion_paa_phuma_v6.json","src/lib/rdg/reading-cell-candidates.ts","src/lib/science-cell-r147-candidate.ts","src/lib/science-cell-r148-quiz-candidate.ts","src/lib/science-cell-r149-construction-candidate.ts","src/lib/science-cell-r177-feedback.ts",oracleClass,oracleOther,"src/components/games/ScienceExerciseCard.tsx","src/components/games/LearningFeedback.tsx"];
+export function buildCellCandidateDossiers(){
+ const dependencies=Object.fromEntries(paths.map(p=>[p,sha(readFileSync(p))]));
+ const plan=JSON.parse(readFileSync(planPath,"utf8")),objectives=new Set<string>(plan.route_specs[0].objectives.map((o:{id:string})=>o.id));
+ need(objectives.size===4&&["CE-01","CE-02","CE-03","CE-04"].every(x=>objectives.has(x)),"Cell plan coverage");
+ const context={scope:"NATURALES-01",repository:"c2melendez/desafio-gramatical",criteria_revision:"7.10",dependencies};
+ const entries:any[]=[],receipts:any[]=[],metadata=new Map<string,any>(),identities=new Set<string>();
+ for(const level of SCIENCE_LEVELS)for(const mode of SCIENCE_MODES){
+  const old=scienceM3Pool("Biología","Célula",level,mode),rows=mode==="clasificar"?cellR147Classification(level):mode==="quiz"?cellR177Quiz(level):cellR177Construction(level);
+  need(old.length===rows.length&&rows.length===({principiante:30,intermedio:50,avanzado:70})[level],"cell quota");
+  for(const [i,q] of rows.entries()){
+   need(q.id===old[i].id&&hash(q)!==hash(old[i])&&!metadata.has(q.id)&&q.source==="GUIA-PRE-U-UNAH-2026:p7","candidate identity "+q.id);
+   let visible:string[],answers:string[],mapped:string[],decisions:unknown[],classFeedback:string[]=[];
+   if(mode==="clasificar"){const a=assessCellR147(q);visible=a.decisions.map(d=>d.visible);answers=a.decisions.map(d=>d.attribution);mapped=a.objectives;decisions=a.decisions;classFeedback=a.decisions.map(d=>d.feedback);}
+   else if(mode==="quiz"){const a=assessCellQuiz(q);visible=a.map(d=>d.visible);answers=a.map(d=>d.answer);mapped=a.map(d=>d.objective);decisions=a;}
+   else{const a=assessCellConstruction(q);visible=a.stimuli;answers=a.keys;mapped=a.objectives;decisions=a.stimuli.map((v,j)=>({visible:v,answer:a.keys[j],objective:a.objectives[j]}));}
+   need(mapped.length>0&&mapped.every(x=>objectives.has(x))&&visible.every(x=>x.length>10),"objective/evidence "+q.id);
+   const identity=JSON.stringify([mode,...visible.map(norm).sort()]);
+   need(!identities.has(identity),"duplicate projected stimulus "+q.id);identities.add(identity);
+   const h=hash(q),source=mode==="clasificar"?oracleClass:oracleOther;
+   // Exact projected candidate index: no active bank hash or prior PASS is copied.
+   entries.push({id:q.id,content_sha256:h,live_content_sha256:h,queue:"REVISION_SEMANTICA",reasons:["NO_PASS_RECORD"]});
+   const add=(criterion:string,reason:string,source_ref:string,score?:number,oracle_status?:string)=>receipts.push({receipt_id:q.id+":r185:"+criterion,id:q.id,content_sha256:h,repository:context.repository,scope:context.scope,criteria_revision:"7.10",dependencies,criterion,kind:score===undefined?"SUBCHECK":"INDIVIDUAL_CRITERION",reason,source_ref,source_sha256:dependencies[source_ref],...(score===undefined?{}:{score}),...(oracle_status?{oracle_status}:{})});
+   add("A","Guía PRE-U UNAH 2026 p. impresa 7, objetivos "+[...new Set(mapped)].join("/")+". La evidencia disciplinar reconstruida corresponde a teoría celular, organización, estructura/función o comparación de tipos: "+visible.join(" | "),planPath,3);
+   add("B","Reconstrucción independiente de "+decisions.length+" decisiones visibles: "+JSON.stringify(decisions),source,3,"VERIFIED");
+   add("D","Registros individualizados, información textual autosuficiente para el oráculo; decisiones "+visible.join(" | ")+". Las pistas directas se examinan en C/F.",source,3);
+   const cues=visible.flatMap((v,j)=>norm(v).includes(norm(answers[j]))?[j]:[]);
+   if(mode==="clasificar"){
+    need(classFeedback.join(" ")===q.explanation,"classification feedback "+q.id);
+    add("E","Atribuciones verdaderas y falsas contrastadas por el oráculo; causas individuales: "+classFeedback.join(" | "),source,3);
+    if(!cues.length)add("C","Tres observaciones y atribuciones independientes, mezcla de verdaderas y falsas y contraste conceptual comprobado: "+JSON.stringify(decisions),source,3);
+    else add("C","Atribuciones reconstruidas; coincidencia literal entre observación y atribución en registros "+cues.join(",")+" requiere revisión de pistas.",source);
+   }else{
+    add("C","Clave única y alternativas distintas reconstruidas; revisar plausibilidad y pistas literales"+(cues.length?": "+cues.join(","):".") ,source);
+    add("E","Retroalimentación causal por alternativa presente; R179 verifica su presentación, pero queda adjudicar independientemente la suficiencia de cada explicación.", "src/lib/science-cell-r177-feedback.ts");
+   }
+   add("F","Nivel "+level+"; decisiones "+decisions.length+" sobre "+visible.join(" | ")+". Verificar progresión relativa de estos registros, no inferirla de la etiqueta.",source);
+   add("G","Firma de registros completa única en proyección de 450; contrastar con bancos activos, transferencias, familias y similitudes bilaterales antes de puntuar.",source);
+   metadata.set(q.id,{id:q.id,predecessor_sha256:hash(old[i]),candidate_sha256:h,mode,level,objectives:[...new Set(mapped)],literal_cues:cues,decision_count:decisions.length,activation_status:"CANDIDATE_ONLY"});
+  }
+ }
+ need(entries.length===450&&identities.size===450,"incomplete cohort");
+ const assembled=assembleDossiers({entries},receipts,context);
+ need(assembled.new_pass===0&&assembled.publication_authorized===false,"unexpected promotion");
+ const records=assembled.records.map((d:any)=>({...d,...metadata.get(d.id),decision:d.decision,semantic_status:"REVIEW",publication_authorized:false}));
+ return {...assembled,authority:"PROJECTED_NATIVE_CELL_DOSSIERS_NO_ACTIVATION",records,activation_authorized:false,new_pass:0};
+}
