@@ -10,6 +10,7 @@ it("R112 builds four distinct relations, explains all errors, and supports volun
  render(<ReadingFoundationMap/>);
  expect(screen.queryByRole("group",{name:"Decisiones del mapa de lectura"})).not.toBeInTheDocument();
  fireEvent.click(screen.getByRole("button",{name:"Explorar mapa de tema, idea y evidencias"}));
+ const routine=screen.getByRole("complementary",{name:"Rutina de comprobación de la idea principal"});expect(within(routine).getAllByRole("listitem")).toHaveLength(3);expect(routine).toHaveTextContent("elimina afirmaciones no sustentadas");
  const keys=[0,1,2,0];let paths=0;
  for(const [step,key] of keys.entries()){
   const opts=within(screen.getByRole("group",{name:"Decisiones del mapa de lectura"})).getAllByRole("button");

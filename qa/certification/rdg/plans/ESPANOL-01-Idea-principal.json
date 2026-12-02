@@ -294,6 +294,13 @@
             "channel": "web",
             "results_reviewed": 4,
             "finding": "Texto fp-507 consultado; CNB 403, Andalucía 503 y RutaU cache miss."
+          },
+          {
+            "query": "IES grades 4–9 gist routine comprehension; IES graphical verbal representations",
+            "date": "2026-12-01",
+            "channel": "web",
+            "results_reviewed": 2,
+            "finding": "Páginas oficiales consultadas; decisión: integrar una rutina explícita de síntesis y contraste de evidencias."
           }
         ],
         "resources": [
@@ -356,11 +363,41 @@
             "quality": "No evaluado",
             "limitations": "No sostiene calibración.",
             "decision": "DESCARTA"
+          },
+          {
+            "id": "wwc-reading-2022",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/29",
+            "title": "Providing Reading Interventions for Students in Grades 4–9 (2022)",
+            "producer": "Institute of Education Sciences / What Works Clearinghouse",
+            "lineage": "wwc-reading-2022",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Página HTML oficial, recomendación 3, partes B–D",
+            "finding": "Enseñar una rutina de síntesis breve, apoyar preguntas sobre el texto y supervisar comprensión; evidencia fuerte para recomendación 3.",
+            "quality": "Síntesis de evidencia y panel experto.",
+            "limitations": "Grados 4–9, aplicación razonada a aspirantes; no guía PHUMA, no ensayo de esta app.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "wwc-2007",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "title": "Organizing Instruction and Study to Improve Student Learning (2007)",
+            "producer": "Institute of Education Sciences / What Works Clearinghouse",
+            "lineage": "wwc-2007",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Página HTML oficial, recomendaciones 2, 3, 4 y 7",
+            "finding": "Combinar representación gráfica con explicación verbal, conectar representaciones y alternar ejemplos y problemas; preguntas explicativas.",
+            "quality": "Guía de práctica basada en revisión de evidencia; recomendaciones 2–4 moderadas y 7 fuerte.",
+            "limitations": "Página de recomendaciones consultada; no se revisó el PDF íntegro ni demuestra eficacia de esta app, ni dificultad PHUMA.",
+            "decision": "REFUERZA"
           }
         ],
-        "coverage_note": "Guía oficial p. 68 y PAA p. 11 inspeccionadas; un linaje externo accesible. R70: contraste complementario actualizado con recursos accesibles y límites explícitos.",
-        "stop_reason": "Persisten brechas de contraste específico PHUMA y audiovisual; no promover P0 por conteo de linajes.",
-        "limitations": "No equivalencia psicométrica, no videos reproducidos, no verificación de banco por ID.",
+        "coverage_note": "Guía oficial p. 68 y PAA p. 11 inspeccionadas; un linaje externo accesible. R70: contraste complementario actualizado con recursos accesibles y límites explícitos. R151 incorpora contraste didáctico de evidencia publicada, complementario al ancla oficial.",
+        "stop_reason": "R151: documentación didáctica ampliada; se conserva LIMITADA por ausencia de evidencia PHUMA específica y evaluación empírica de la ruta.",
+        "limitations": "No equivalencia psicométrica, no videos reproducidos, no verificación de banco por ID. Las síntesis y estudios externos no acreditan eficacia propia, equivalencia psicométrica ni dificultad PHUMA.",
         "profiles": [
           {
             "level": "principiante",
@@ -459,6 +496,36 @@
             ],
             "action": "REFUERZA",
             "rationale": "Comprobar cobertura de evidencias y fidelidad de la síntesis, no memorizar ubicación de oración."
+          },
+          {
+            "objective_ids": [
+              "IP-01",
+              "IP-02",
+              "IP-03"
+            ],
+            "resource_ids": [
+              "wwc-reading-2022"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Rutina visible: asunto, proposición, contraste con evidencias; la ayuda sigue ausente durante transferencia."
+          },
+          {
+            "objective_ids": [
+              "IP-01",
+              "IP-02",
+              "IP-03"
+            ],
+            "resource_ids": [
+              "wwc-2007"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Conservar organizador progresivo con etiquetas y explicación verbal próxima; ejemplos separados de transferencia."
           }
         ]
       }

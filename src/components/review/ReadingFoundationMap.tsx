@@ -12,7 +12,7 @@ export function ReadingFoundationMap(){
  const node=nodes[step],done=choice===node.key;
  return <section aria-label="Fundamentos de la idea principal" className="rounded-lg border border-foreground p-3 space-y-3">
  <button className="tile bg-card w-full text-left" aria-expanded={open} onClick={()=>setOpen(x=>!x)}>{open?"Cerrar mapa de lectura":"Explorar mapa de tema, idea y evidencias"}</button>
- {open&&<><p>{example}</p><ol aria-label="Mapa construido" className="grid gap-2 sm:grid-cols-2">{nodes.map((n,i)=><li key={n.id} className="rounded border p-2"><strong>{n.label}</strong><p>{i<step||(i===step&&done)?n.relation:"Por descubrir"}</p></li>)}</ol>
+ {open&&<><p>{example}</p><aside aria-label="Rutina de comprobación de la idea principal" className="rounded border p-2"><h4 className="font-bold">Comprueba tu síntesis</h4><ol className="list-decimal pl-5"><li>Identifica de quién o de qué habla el fragmento.</li><li>Formula en una oración lo más importante que afirma.</li><li>Contrasta esa oración con los datos y elimina afirmaciones no sustentadas.</li></ol></aside><ol aria-label="Mapa construido" className="grid gap-2 sm:grid-cols-2">{nodes.map((n,i)=><li key={n.id} className="rounded border p-2"><strong>{n.label}</strong><p>{i<step||(i===step&&done)?n.relation:"Por descubrir"}</p></li>)}</ol>
  <p aria-live="polite">Relaciones construidas: {step+(done?1:0)} de {nodes.length}</p>
  <h4 className="font-bold">{node.question}</h4><div role="group" aria-label="Decisiones del mapa de lectura" className="grid gap-2">{node.options.map((o,i)=><button key={o} className="tile bg-card text-left" aria-pressed={choice===i} disabled={done} onClick={()=>setChoice(i)}>{o}</button>)}</div>
  {choice!==null&&<p aria-live="polite">{node.why[choice]}</p>}
