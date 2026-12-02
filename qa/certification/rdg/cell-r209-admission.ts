@@ -8,8 +8,7 @@ import {scienceR205LivePool} from "../../../src/lib/science-cell-r205-activation
 import {buildCellCandidateDossiers} from "./cell-r185-adjudication";
 import {assessCellR147} from "../../../src/lib/science-cell-r147-oracle";
 import {assessCellQuiz,assessCellConstruction} from "../../../src/lib/science-cell-r175-oracles";
-// @ts-expect-error native JS
-import {loadFront} from "./incremental-index.mjs";
+
 const root="qa/certification/rdg/";
 const statePath=root+"continuity-v205.json";
 const bilateralPath=root+"evidence/R142-reading-cell-publication-candidate.json";
@@ -26,7 +25,10 @@ export function assertCellAdmissionIdentity(row:{id:string;candidate_sha256:stri
  const clean=(s:Screen)=>s.exact.length===0&&s.compound.length===0&&s.near.length===0;
  need(screen.local_compound_count===0&&clean(screen.reserved)&&clean(screen.bilateral),"R209 unresolved bilateral identity "+row.id);
 }
-export async function prepareCellAdmission(){
+export async function prepareCellAdmission(loader?: (front:any)=>Promise<any>){
+ // Dependency injection keeps the CLI index out of the adapter module graph.
+ // Direct callers may recover the same native reader after module evaluation.
+ const loadFront=loader??(await import("./incremental-index.mjs")).loadFront;
  const state=read(statePath),front=state.fronts.find((v:{block_id:string})=>v.block_id==="NATURALES-01");
  need(front.rdg_status==="RDG_READY"&&front.c09==="OPEN"&&front.ledger_paths.length===0,"unexpected R205 continuity");
  const contract=read(front.contract_path),manifest=read(front.selection_paths[0]);
