@@ -7,7 +7,7 @@ import {SCIENCE_LEVELS,type ScienceItem} from "@/lib/science-m1";
 // A lookup checks exact supported stimuli only; it does not prove all A-H criteria.
 const cases:[string,string,string,string,number][]=[
   [
-    "La bicapa delimita el medio interno y regula el paso de solutos",
+    "La bicapa delimita el medio interno y regula el paso de solutos; se bloquea uno de sus canales de transporte",
     "membrana plasmática",
     "cambia el intercambio selectivo",
     "CE-03",
@@ -28,7 +28,7 @@ const cases:[string,string,string,string,number][]=[
     2
   ],
   [
-    "Una cubierta externa rígida contiene celulosa",
+    "Una cubierta externa rígida contiene celulosa; una enzima degrada esa cubierta sin romper la membrana",
     "pared celular vegetal",
     "disminuye el soporte mecánico",
     "CE-04",
@@ -49,7 +49,7 @@ const cases:[string,string,string,string,number][]=[
     2
   ],
   [
-    "Un complejo une aminoácidos según una secuencia de ARN",
+    "Un complejo une aminoácidos según una secuencia de ARN; un inhibidor detiene su actividad",
     "ribosoma",
     "disminuye el ensamblaje de polipéptidos",
     "CE-03",
@@ -70,7 +70,7 @@ const cases:[string,string,string,string,number][]=[
     2
   ],
   [
-    "Sacos membranosos reciben productos del retículo para clasificarlos",
+    "Sacos membranosos reciben productos del retículo; se inhibe su capacidad de clasificarlos",
     "aparato de Golgi",
     "se altera la clasificación de proteínas hacia sus destinos",
     "CE-03",
@@ -91,7 +91,7 @@ const cases:[string,string,string,string,number][]=[
     2
   ],
   [
-    "Membranas con ribosomas reciben proteínas durante su fabricación",
+    "Membranas con ribosomas reciben proteínas secretoras durante su fabricación; se bloquea su entrada al lumen",
     "retículo endoplasmático rugoso",
     "se altera la entrada inicial de proteínas secretoras al lumen",
     "CE-03",
@@ -112,7 +112,7 @@ const cases:[string,string,string,string,number][]=[
     2
   ],
   [
-    "Un organelo con membrana interna plegada participa en respiración aerobia",
+    "Un organelo con membrana interna plegada participa en respiración aerobia; se inhibe su producción oxidativa de ATP",
     "mitocondria",
     "disminuye el aporte de ATP de la respiración aerobia",
     "CE-03",
@@ -133,7 +133,7 @@ const cases:[string,string,string,string,number][]=[
     2
   ],
   [
-    "Un organelo contiene tilacoides con pigmentos fotosintéticos",
+    "Un organelo de una hoja iluminada contiene tilacoides con pigmentos; se inhibe su maquinaria fotosintética",
     "cloroplasto",
     "disminuye la fotosíntesis del tejido iluminado",
     "CE-04",
@@ -154,7 +154,7 @@ const cases:[string,string,string,string,number][]=[
     2
   ],
   [
-    "Un compartimento central acuoso ocupa gran parte de una célula vegetal",
+    "Un compartimento central acuoso ocupa gran parte de una célula vegetal; pierde agua mientras la pared permanece intacta",
     "vacuola central vegetal",
     "disminuye la presión de turgencia",
     "CE-04",
@@ -175,7 +175,7 @@ const cases:[string,string,string,string,number][]=[
     2
   ],
   [
-    "Una doble envoltura delimita cromosomas nucleares",
+    "Una doble envoltura delimita cromosomas nucleares; se rompe esa envoltura mientras la membrana plasmática permanece intacta",
     "núcleo eucariota",
     "se pierde la delimitación del genoma nuclear",
     "CE-02",
@@ -238,7 +238,7 @@ const cases:[string,string,string,string,number][]=[
     2
   ],
   [
-    "Una partícula viral posee genoma y cápside pero carece de organización celular",
+    "Una partícula viral posee genoma y cápside pero carece de organización celular; solo genera nuevas partículas dentro de células susceptibles",
     "entidad acelular",
     "depende de una célula hospedera para replicarse",
     "CE-01",
