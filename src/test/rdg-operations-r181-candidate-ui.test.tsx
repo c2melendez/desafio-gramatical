@@ -4,7 +4,7 @@ import {createHash} from "node:crypto";
 import {mathM3LivePool} from "@/lib/math-m3";
 import {MATH_LEVELS,MATH_MODES} from "@/lib/math-m1";
 import {repairOperationR173Candidate,R173_PREDECESSORS} from "@/lib/math-operations-r173-candidate";
-import {MathExerciseCard} from "@/components/games/MathExerciseCard";
+import {MathExerciseCardR181 as MathExerciseCard} from "@/components/games/MathExerciseCardR181";
 // @ts-expect-error native JS
 import {evaluateVisibleB} from "../../qa/certification/rdg/operations-b-executor.mjs";
 const hash=(q:unknown)=>createHash("sha256").update(JSON.stringify(q)).digest("hex");
