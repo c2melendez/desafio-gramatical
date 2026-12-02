@@ -71,6 +71,33 @@ function classifyVisible(q){
  need(targets.size===3,'incomplete classification decisions');
  return {status:'VERIFIED',method:'three exact visible decisions; bounded algebra and rational arithmetic',decisions};
 }
+// R168: mixed classification (two contextual claims and one independent
+// expression). Separate grammar from R154 historical 28-case cohort.
+function classifyNestedVisible(q){
+ const p=typeof q.prompt==='string'?q.prompt.replace(/[−–—]/g,'-').replace(/\s+/g,''):'';
+ const m=/^Calcula(\d+)-\[(\d+)-(\d+)×\((\d+)-(\d+)\)\]\.¿Cuáleselresultado\?$/.exec(p);
+ if(!m)return null;
+ const values={value:canonicalValue(m[1]+'-('+m[2]+'-'+m[3]+'×('+m[4]+'-'+m[5]+'))'),step:canonicalValue(m[4]+'-'+m[5])};
+ const seen=new Set(),decisions=q.assertions.map(a=>{
+  const t=/^(.*) ([-−]?\d+(?:\/\d+)?)\.$/.exec(a.text);need(t&&typeof a.truth==='boolean','invalid nested assertion');
+  let target,value;
+  if(t[1]==='El resultado solicitado es'){target='value';value=values.value;}
+  else if(t[1]==='El valor correcto del paso «Resuelve el paréntesis interior» es'){target='step';value=values.step;}
+  else {
+   const expr=/^En otro cálculo, la expresión (.+) vale$/.exec(t[1]);need(expr,'unsupported nested assertion');
+   target='independent-expression';
+   const normalized=expr[1].replace(/[−–—]/g,'-').replace(/\s+/g,'');
+   need(/^\d+-\[\d+-\d+×\(\d+-\d+\)\]$/.test(normalized)&&normalized!==p.slice(7,p.indexOf('.')),'independent expression not distinct');
+   value=canonicalValue(normalized);
+  }
+  need(!seen.has(target),'repeated nested target');seen.add(target);
+  const declared=canonicalValue(t[2]),truth=declared===value;need(truth===a.truth,'nested assertion key differs from independent result');
+  return {stimulus:a.text,target,value,declared,truth};
+ });
+ need(seen.size===3,'incomplete nested classification');
+ return {status:'VERIFIED',method:'exact visible nested subtraction and independent expression',decisions};
+}
+
 export function evaluateVisibleB(q){
  try{
   if(q.mode==='quiz'){
@@ -84,6 +111,7 @@ export function evaluateVisibleB(q){
   if(q.mode==='clasificar'){
    need(Array.isArray(q.assertions)&&q.assertions.length===3&&new Set(q.assertions.map(a=>a.text)).size===3,'invalid visible classification');
    const complete=classifyVisible(q);if(complete)return complete;
+   if(q.assertions.some(a=>typeof a.text==='string'&&a.text.startsWith('En otro cálculo, la expresión '))){const mixed=classifyNestedVisible(q);if(mixed)return mixed;}
    const decisions=q.assertions.map(a=>{
     need(typeof a.text==='string'&&typeof a.truth==='boolean','invalid visible assertion');
     const m=/^(?:La expresión |En otro cálculo, la expresión )(.+) vale ([-−]?\d+(?:\/\d+)?)\.$/.exec(a.text);
