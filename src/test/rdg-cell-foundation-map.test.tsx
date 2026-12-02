@@ -10,6 +10,8 @@ it("R71 cell: discover all eleven relationships, no hidden function before selec
  expect(screen.queryByRole("region",{name:"Relación descubierta"})).not.toBeInTheDocument();
  fireEvent.click(screen.getByRole("button",{name:"Explorar mapa de estructuras y funciones"}));
  expect(screen.getByText("0 de 11 estructuras o modelos explorados")).toBeInTheDocument();
+ expect(screen.getByRole("note")).toHaveTextContent("no está dibujado a escala");
+ expect(screen.getByRole("note")).toHaveTextContent("no identifica el tipo celular");
  for(const [i,row] of CELL_FOUNDATIONS.entries()){
   expect(screen.queryByText(row.function)).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button",{name:row.name,exact:true}));

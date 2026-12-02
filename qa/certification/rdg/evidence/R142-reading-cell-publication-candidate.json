@@ -84,5 +84,17 @@
     "ESPANOL_01": "Objetivos IP-01/02/03: diferenciar tema/proposición, integrar indicios y controlar alcance. Transferencias de huerto, horarios de talleres y conservación de fotos son contextos distintos de vivero, mercado y biblioteca; las pistas se ocultan en transferencia. Anclas oficiales y PAA ya registradas; calibración LIMITADA no equivale a dificultad medida.",
     "NATURALES_01": "Objetivos CE-01/02/03/04: teoría celular, organización, función y comparación vegetal/animal. Transferencias de levadura, envoltura nuclear, respiración aerobia y raíz no fotosintética contrastan postulados y consecuencias sin copiar los modelos guiados. No se afirma universalidad de cloroplastos ni pérdida de todo ATP. Calibración LIMITADA; no reactivo oficial específico de célula demostrado."
   },
-  "limits": "Cotejo exacto y léxico acotado, no garantía de no paráfrasis. CI de ruta real y Render por mismo SHA pendientes; no PASS_SEMANTIC, C09 ni firma docente/empírica."
+  "limits": "Cotejo exacto y léxico acotado, no garantía de no paráfrasis. CI de ruta real y Render por mismo SHA pendientes; no PASS_SEMANTIC, C09 ni firma docente/empírica.",
+  "research_revision_r151": {
+    "authority": "DIDACTIC_PLAN_REVISION_NO_RDG_READY",
+    "prior_plan_blobs": {
+      "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "ba9e98b535217d387fafe6820f18cd373a98bd02",
+      "qa/certification/rdg/plans/NATURALES-01-Celula.json": "d6ebd2ae7a2d35d940e8ec7f6f775d5cc6fe19e1"
+    },
+    "current_plan_blobs": {
+      "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "0f1405eccde141ff4383ec12ea335c2168ac6e9c",
+      "qa/certification/rdg/plans/NATURALES-01-Celula.json": "37840c8f9b1a3ce9317c487acdbdab7684d1cf80"
+    },
+    "scope": "Solo ampliación de external_research; conserva objetivos, actividades, transferencias y sus hashes R140/R142. No reescribe la evidencia histórica ni concede READY."
+  }
 }
