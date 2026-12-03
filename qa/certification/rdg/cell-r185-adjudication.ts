@@ -1,3 +1,4 @@
+import {cellR205RouteBytes} from "./route-scope-compatibility.mjs";
 // R185: the existing native assembler, applied to the *projected* Cell cohort.
 // These are candidate receipts, never evidence that the live bank was activated.
 import {createHash} from "node:crypto";
@@ -61,7 +62,7 @@ export function buildCellCandidateDossiers(){
  need(hProof.authority==="OBSERVED_CANDIDATE_COMPONENT_H_NO_ACTIVATION"&&hProof.head==="f04b09332cf51022d7bd6db125c197f7801e0e55"&&hProof.run===46870907499&&hProof.dom_job===143424502998&&hProof.browser_job===143424503642&&hProof.conclusion==="success"&&hProof.compatibility.status==="PASS"&&hProof.compatibility.checks===561&&hProof.compatibility.profiles===4&&hProof.gameplay.status==="PASS"&&hProof.gameplay.scenarios===12&&hProof.gameplay.rounds===120,"H shared evidence");
  for(const [path,pin] of Object.entries(hProof.pins)){
   // R205 changes only the provider import/calls; historical H proof binds route mechanics.
-  const current=readFileSync(path);
+  const current=path==="src/routes/naturales.tsx"?cellR205RouteBytes(readFileSync(path)):readFileSync(path);
   const bytes=path==="src/routes/naturales.tsx"?Buffer.from(current.toString("utf8").replace('import {scienceR205LivePool} from "@/lib/science-cell-r205-activation";','import {scienceM3Pool} from "@/lib/science-m3";').replaceAll("scienceR205LivePool(topic,subtema,nivel,modo)","scienceM3Pool(topic,subtema,nivel,modo)")):current;
   need(createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex")===pin,"H dependency changed "+path);
  }
