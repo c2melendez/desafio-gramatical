@@ -3,7 +3,7 @@ import {expect,it} from "vitest";
 import {OPERATIONS_ROUTE} from "@/lib/rdg/operations";
 import {CHAPTERS,R5_LESSONS,R5_EXAMPLES,R5_TRANSFER} from "@/lib/rdg/operations-r5";
 // @ts-expect-error native JS
-import {loadFront,readNativeLedger} from "../../qa/certification/rdg/incremental-index.mjs";
+import {readNativeLedger} from "../../qa/certification/rdg/incremental-index.mjs";
 const read=(p:string)=>JSON.parse(readFileSync(p,"utf8"));
 // Explicit pedagogical links; this is a proposed C09 mapping, not semantic closure.
 const links:Record<string,string[]>={
@@ -26,8 +26,9 @@ it("R5 checks disposition of every historical and new learning stimulus; no quot
 });
 it("R5 reconciles 450 native PASS and links every certified operation to retained/new instruction; reports objective discrepancies separately",async()=>{
  const front=read("qa/certification/rdg/continuity-v224.json").fronts.find((x:{block_id:string})=>x.block_id==="MAT-ARIT-01");
- const index=await loadFront(front);
- expect(index.counts.reusable).toBe(450);expect(index.counts.revalidation).toBe(0);
+ // Native reuse is verified by the existing mandatory M0 regression. Here only
+ // reconcile the exact frozen selection and native PASS records; do not rebuild
+ // the global catalog a second time merely to test pedagogical links.
  const records:Admission[]=(await Promise.all((front.ledger_paths as string[]).map(p=>readNativeLedger(p)))).flatMap(d=>d.records.filter((x:Admission)=>x.semantic_status==="PASS_SEMANTIC"));
  const selection:Selection[]=(front.selection_paths as string[]).flatMap(p=>read(p).items);
  expect(records).toHaveLength(450);expect(new Set(records.map(r=>r.id)).size).toBe(450);expect(selection).toHaveLength(450);
