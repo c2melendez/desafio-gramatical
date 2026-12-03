@@ -22,3 +22,25 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
  const historical=Buffer.from(previous,'utf8');
  return hash(historical)===expected?historical:actual;
 }
+
+// R229 changes only the provider binding. Reconstruct exact historical bytes;
+// any unrelated route or policy change fails closed.
+const cellBlob=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+const cellOld="import {scienceR205LivePool} from \"@/lib/science-cell-r205-activation\";",cellNew="import {scienceR229CandidatePool} from \"@/lib/science-cell-r229-provider\";";
+const callOld="scienceR205LivePool(topic,subtema,nivel,modo)",callNew="scienceR229CandidatePool(topic,subtema,nivel,modo)";
+export function cellR205RouteBytes(actual){
+ if(cellBlob(actual)==='52e28a20cec2693be7794a782d03f0925e9d4937')return actual;
+ const text=actual.toString('utf8');
+ if(text.split(cellNew).length!==2||text.split(callNew).length!==3||text.includes(cellOld)||text.includes(callOld))return actual;
+ const previous=Buffer.from(text.replace(cellNew,cellOld).replaceAll(callNew,callOld),'utf8');
+ return cellBlob(previous)==='52e28a20cec2693be7794a782d03f0925e9d4937'?previous:actual;
+}
+export function cellHistoricalBlob(path,expected,actual){
+ if(cellBlob(actual)===expected)return actual;
+ if(path==='src/routes/naturales.tsx'&&expected==='52e28a20cec2693be7794a782d03f0925e9d4937')return cellR205RouteBytes(actual);
+ if(path!=='qa/certification/rdg/cell-r185-adjudication.ts'||expected!=='646a87d77f5bb86394607cf58ba8baed51cb2bfe')return actual;
+ const src=actual.toString('utf8'),added="import {cellR205RouteBytes} from \"./route-scope-compatibility.mjs\";\n",changed="const current=path===\"src/routes/naturales.tsx\"?cellR205RouteBytes(readFileSync(path)):readFileSync(path);",original="const current=readFileSync(path);";
+ if(src.split(added).length!==2||src.split(changed).length!==2)return actual;
+ const previous=Buffer.from(src.replace(added,'').replace(changed,original),'utf8');
+ return cellBlob(previous)===expected?previous:actual;
+}

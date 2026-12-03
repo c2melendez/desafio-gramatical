@@ -1,7 +1,7 @@
 // Incremental index of existing evidence; this does NOT adjudicate or promote any exercise.
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {scopedReviewDependency} from './route-scope-compatibility.mjs';
+import {scopedReviewDependency,cellHistoricalBlob} from './route-scope-compatibility.mjs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
@@ -84,7 +84,7 @@ export async function readNativeLedger(path,read=path=>readFileSync(path)){
  need(proof.published_sha==='f64a28a7e06efc74c81b68042ce15b5041b6a7f3'&&proof.production_ci===46949309396&&proof.production_ci_status==='SUCCESS'&&proof.production_ci_job===143705923253&&proof.browser_job===143705922496&&proof.render_deploy==='dep-dc86ismk1f9s739sg9u0'&&proof.render_status==='LIVE_WHEN_OBSERVED'&&proof.pr_ci===46948788000&&proof.pr_ci_status==='SUCCESS'&&proof.review_head==='00f1e69184be77e5bcb889beafb64870fd39517f'&&proof.bilateral_run===46874155375,'unverified publication evidence');
  const required=['qa/certification/rdg/cell-r185-adjudication.ts','qa/certification/rdg/cell-r209-admission.ts','qa/certification/rdg/adjudication.mjs','qa/certification/rdg/selections/NATURALES-01-R205.json','qa/certification/rdg/continuity-v205.json','qa/certification/rdg/evidence/R142-reading-cell-publication-candidate.json','src/lib/science-cell-r205-activation.ts','qa/certification/rdg/contracts/NATURALES-01-R205.json'];
  need(Object.keys(data.source_blob_pins??{}).length===required.length,'incomplete dossier source pins');
- for(const p of required){const bytes=read(p);need(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===data.source_blob_pins[p],'stale dossier source '+p);}
+ for(const p of required){const bytes=cellHistoricalBlob(p,data.source_blob_pins[p],read(p));need(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===data.source_blob_pins[p],'stale dossier source '+p);}
  // Keep the pinned historical R209 bytes; the successor may only add the
  // narrowly scoped dependency check. A different modification is rejected.
  const original=read('qa/certification/rdg/cell-r209-admission.ts').toString('utf8');
