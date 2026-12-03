@@ -1,0 +1,1248 @@
+{
+  "schema_version": "7.8",
+  "block_id": "NATURALES-01",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "naturales",
+    "topic": "Biología",
+    "subtopic": "Célula"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "naturales",
+        "topic": "Biología",
+        "subtopic": "Célula"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            8,
+            28,
+            73
+          ],
+          "finding": "P. física 8: teoría celular, estructura y función, procariota/eucariota, animal/vegetal y virus. P. 28 y 73 ilustran explicación causal y clasificación en biología, no reactivo de estructura celular; calibración limitada. División, tejidos y fotosíntesis se abordan en rutas correspondientes según catálogo."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells",
+          "accessed_at": "2026-11-27",
+          "finding": "Sección 4.2: estructuras comunes y organización procariota, contraste de núcleo.",
+          "limitations": "Consulta del extracto indexado; no examen PHUMA."
+        },
+        {
+          "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells",
+          "accessed_at": "2026-11-27",
+          "finding": "Sección 4.3: funciones de organelos, comparación animal/vegetal.",
+          "limitations": "Consulta del extracto indexado; no calibración psicométrica."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "CE-01",
+          "statement": "Explicar teoría celular y distinguir células de entidades acelulares.",
+          "operation": "Reconocer unidad estructural y funcional y límites del modelo.",
+          "depth": "Conceptual y clasificación.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "CE-02",
+          "statement": "Comparar organización procariota/eucariota.",
+          "operation": "Clasificar a partir de membrana, ADN, ribosomas y núcleo delimitado.",
+          "depth": "Interpretar evidencia estructural sin depender del tamaño.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "CE-03",
+          "statement": "Relacionar estructuras celulares con su función.",
+          "operation": "Inferir consecuencias de una alteración específica bajo condiciones explícitas.",
+          "depth": "Relaciones estructura-función.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "CE-04",
+          "statement": "Comparar células animales y vegetales típicas.",
+          "operation": "Justificar por rasgos diagnósticos y compartidos.",
+          "depth": "Comparar diagramas, reconocer excepciones.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "La célula es unidad estructural y funcional de los seres vivos; células provienen de células preexistentes. Virus son acelulares y requieren hospedero para replicarse.",
+        "Modelos típicos comparten membrana, citoplasma, material genético y ribosomas; procariotas no tienen núcleo delimitado por membrana.",
+        "Núcleo, ribosomas, mitocondrias, retículo, Golgi, membrana, pared, cloroplastos y vacuolas: estructura y función; no atribuir todos los organelos a toda célula.",
+        "Célula vegetal típica fotosintética: pared de celulosa y cloroplastos; células animales carecen de ambos; no toda célula vegetal tiene cloroplastos.",
+        "Mapa funcional de apoyo CE-02/03/04: membrana, pared, vacuola, citoplasma, núcleo, ribosoma, retículo rugoso, Golgi, mitocondria, cloroplasto y organización procariota; distinguir estructura, función, ejemplo y modelo sin universalizaciones."
+      ],
+      "bridges": [
+        "Organizador de teoría → componentes → tipos → función, con descripción textual equivalente.",
+        "Comparar modelos típicos con etiquetas seleccionables, no solo color.",
+        "Enlazar organelo → proceso → consecuencia; distinguir ATP, proteína y material genético.",
+        "Explorar agrupaciones de intercambio y soporte, información y fabricación, transformación de energía y organización procariota; reconstruir mapa voluntario y ocultarlo en transferencia."
+      ],
+      "common_errors": [
+        "Confundir virus con célula procariota.",
+        "Afirmar que ausencia de núcleo significa ausencia de ADN.",
+        "Confundir ribosoma con mitocondria o Golgi.",
+        "Asumir que toda célula vegetal fotosintetiza o que mitocondrias son exclusivas de animales."
+      ],
+      "activities": [
+        {
+          "id": "CE-A1",
+          "objective_ids": [
+            "CE-01"
+          ],
+          "function": "Fundamentos",
+          "interaction": "Task + mapa revelable",
+          "representation": "Mapa célula/virus",
+          "prompt": "Una partícula acelular necesita entrar en una célula para multiplicarse. ¿Por qué no se clasifica como célula?",
+          "expected_reasoning": "Carece de organización celular y de replicación autónoma.",
+          "feedback": "No basta tener material genético; tampoco el tamaño define célula.",
+          "help": "Identifica organización y dependencia del hospedero.",
+          "acceptance": "Cuatro opciones sin equivalencias; explicar diferencias de cada elección."
+        },
+        {
+          "id": "CE-A2",
+          "objective_ids": [
+            "CE-02"
+          ],
+          "function": "Comparación",
+          "interaction": "Bridge + Task",
+          "representation": "Dos esquemas accesibles, A con ADN sin envoltura, B con ADN en núcleo",
+          "prompt": "A tiene ribosomas, membrana y ADN en región no delimitada; B tiene núcleo y organelos membranosos. ¿Cómo clasificas los modelos típicos?",
+          "expected_reasoning": "A procariota; B eucariota por envoltura nuclear.",
+          "feedback": "Ambas tienen ADN y ribosomas; invertir tipos confunde núcleo.",
+          "help": "Busca la envoltura del material genético.",
+          "acceptance": "Mostrar equivalente textual íntegro, no inferir por tamaño o color."
+        },
+        {
+          "id": "CE-A3",
+          "objective_ids": [
+            "CE-03"
+          ],
+          "function": "Causa y efecto",
+          "interaction": "Bridge de proceso + Task",
+          "representation": "Diagrama ribosoma → síntesis proteica",
+          "prompt": "En una célula se inhibe específicamente la actividad de sus ribosomas. ¿Qué proceso directo disminuye?",
+          "expected_reasoning": "Síntesis de proteínas, con otras condiciones constantes.",
+          "feedback": "ATP, replicación de ADN y transporte vesicular no son la función directa de ribosomas.",
+          "help": "Identifica estructura que traduce información a proteína.",
+          "acceptance": "Diferenciar efecto directo y efectos secundarios; no atribuir exclusividad de síntesis a retículo."
+        },
+        {
+          "id": "CE-A4",
+          "objective_ids": [
+            "CE-04"
+          ],
+          "function": "Síntesis",
+          "interaction": "Comparación y decisión guiada",
+          "representation": "Tabla animal/vegetal con marcas textuales",
+          "prompt": "Un modelo de célula de hoja presenta pared de celulosa, cloroplastos y núcleo. Otro modelo tiene núcleo y mitocondrias sin pared. ¿Cuál rasgo distingue el primero?",
+          "expected_reasoning": "Pared de celulosa y cloroplastos del modelo de hoja; ambos pueden tener mitocondrias.",
+          "feedback": "No usar núcleo como diferencia; no generalizar a todas las células vegetales.",
+          "help": "Busca rasgos del modelo fotosintético, no compartidos.",
+          "acceptance": "Comparar modelos típicos y aclarar excepciones."
+        }
+      ],
+      "worked_examples": [
+        "Célula glandular que sintetiza proteínas: ribosomas → retículo rugoso → Golgi → vesículas; no confundir producción con modificación y distribución. Diagrama con texto alternativo."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "En un cultivo estéril se introducen células de levadura. Después de observar varias divisiones aumenta el número de células. ¿Qué postulado de la teoría celular explica directamente esta observación?",
+          "solution": "Las células nuevas provienen de células preexistentes.",
+          "oracle": "La observación de divisiones de células iniciales sustenta el postulado de que las células proceden de otras células.",
+          "objective_ids": [
+            "CE-01"
+          ]
+        },
+        {
+          "prompt": "Dos microorganismos tienen membrana, ADN y ribosomas. Una técnica permite observar que en uno el ADN está dentro de una envoltura membranosa. ¿Qué conclusión está sustentada por ese hallazgo?",
+          "solution": "El microorganismo con envoltura nuclear presenta organización eucariota.",
+          "oracle": "La envoltura que delimita el núcleo es evidencia diagnóstica de organización eucariota; no permite distinguir por sí sola animal, vegetal u otros eucariotas.",
+          "objective_ids": [
+            "CE-02"
+          ]
+        },
+        {
+          "prompt": "Una célula aerobia disminuye específicamente la actividad mitocondrial mientras mantiene oxígeno y sustratos disponibles. ¿Qué función directa se afecta?",
+          "solution": "Producción de ATP por respiración aerobia mitocondrial.",
+          "oracle": "Relacionar función mitocondrial con síntesis de ATP; no afirmar que desaparece todo ATP.",
+          "objective_ids": [
+            "CE-03"
+          ]
+        },
+        {
+          "prompt": "Una célula de raíz de una planta presenta núcleo, pared de celulosa y mitocondrias, pero no cloroplastos visibles. ¿Qué interpretación concuerda con estas observaciones?",
+          "solution": "Puede ser una célula vegetal no fotosintética.",
+          "oracle": "No todas las células vegetales poseen cloroplastos. Una célula de raíz puede tener pared de celulosa, núcleo y mitocondrias sin fotosintetizar.",
+          "objective_ids": [
+            "CE-04"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "CE-01",
+            "CE-02",
+            "CE-03",
+            "CE-04"
+          ],
+          "operation": "Evaluar afirmaciones y distinguir evidencias válidas. Reconocer rasgos y funciones fundamentales. Mapeo previsto, cotejar IDs reales en P2."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "CE-01",
+            "CE-02",
+            "CE-03",
+            "CE-04"
+          ],
+          "operation": "Seleccionar una respuesta justificada entre alternativas. Reconocer rasgos y funciones fundamentales. Mapeo previsto, cotejar IDs reales en P2."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "CE-01",
+            "CE-02",
+            "CE-03",
+            "CE-04"
+          ],
+          "operation": "Construir o seleccionar pasos y relaciones que sostienen una conclusión. Reconocer rasgos y funciones fundamentales. Mapeo previsto, cotejar IDs reales en P2."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "CE-01",
+            "CE-02",
+            "CE-03",
+            "CE-04"
+          ],
+          "operation": "Evaluar afirmaciones y distinguir evidencias válidas. Comparar modelos y relacionar organelo con proceso. Mapeo previsto, cotejar IDs reales en P2."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "CE-01",
+            "CE-02",
+            "CE-03",
+            "CE-04"
+          ],
+          "operation": "Seleccionar una respuesta justificada entre alternativas. Comparar modelos y relacionar organelo con proceso. Mapeo previsto, cotejar IDs reales en P2."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "CE-01",
+            "CE-02",
+            "CE-03",
+            "CE-04"
+          ],
+          "operation": "Construir o seleccionar pasos y relaciones que sostienen una conclusión. Comparar modelos y relacionar organelo con proceso. Mapeo previsto, cotejar IDs reales en P2."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "CE-01",
+            "CE-02",
+            "CE-03",
+            "CE-04"
+          ],
+          "operation": "Evaluar afirmaciones y distinguir evidencias válidas. Inferir consecuencias bajo condiciones y justificar excepciones. Mapeo previsto, cotejar IDs reales en P2."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "CE-01",
+            "CE-02",
+            "CE-03",
+            "CE-04"
+          ],
+          "operation": "Seleccionar una respuesta justificada entre alternativas. Inferir consecuencias bajo condiciones y justificar excepciones. Mapeo previsto, cotejar IDs reales en P2."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "CE-01",
+            "CE-02",
+            "CE-03",
+            "CE-04"
+          ],
+          "operation": "Construir o seleccionar pasos y relaciones que sostienen una conclusión. Inferir consecuencias bajo condiciones y justificar excepciones. Mapeo previsto, cotejar IDs reales en P2."
+        }
+      ],
+      "acceptance": [
+        "Acceso voluntario, retorno contextual y sin alteración del historial; sin puntaje ni racha del Repaso.",
+        "Reutilizar navegación y Task/Bridge del piloto solo mediante extracción con regresión y dependencias reconciliadas.",
+        "Comprobar cada decisión desde estímulo, opciones no equivalentes, feedback causal por error, foco y teclado; alternativa textual de organizadores.",
+        "Verificar transferencia nueva frente a banco real, Repaso y simulacro; C09 permanece abierto hasta P2."
+      ],
+      "external_research": {
+        "status": "LIMITADA",
+        "searches": [
+          {
+            "query": "célula procariota eucariota organelos funciones ejercicios Khan Academy OpenStax español",
+            "date": "2026-11-27",
+            "channel": "web",
+            "results_reviewed": 2,
+            "finding": "Khan indexado; apertura sin líneas legibles. OpenStax localizado."
+          },
+          {
+            "query": "OpenStax Biology 2e 4.2 prokaryotic cells 4.3 eukaryotic cells cell structure",
+            "date": "2026-11-27",
+            "channel": "web",
+            "results_reviewed": 2,
+            "finding": "Extractos 4.2 y 4.3 corroboran estructuras y comparación."
+          },
+          {
+            "query": "PHUMA UNAH idea principal comprensión lectora biología célula simulacro guía ejercicios preparación video",
+            "date": "2026-11-27",
+            "channel": "web",
+            "results_reviewed": 0,
+            "finding": "Sin muestra específica de célula PHUMA inspeccionada."
+          },
+          {
+            "query": "UNAM CCH estructuras organelos y OpenStax 4.2/4.3",
+            "date": "2026-11-27",
+            "channel": "web",
+            "results_reviewed": 4,
+            "finding": "Dos linajes disciplinarios contrastados; guía docente CCH propone comparaciones y modelos."
+          },
+          {
+            "query": "célula procariota eucariota organelos bachillerato ejercicios y simulacro PHUMA",
+            "date": "2026-12-01",
+            "channel": "web",
+            "results_reviewed": 4,
+            "finding": "Guía docente y ejercicio UNAM CCH consultados; Studocu cache miss; sin ejecución del interactivo."
+          },
+          {
+            "query": "Evidence-based visual learning guide; cellular models bacterial size diffusion misconceptions",
+            "date": "2026-12-01",
+            "channel": "web",
+            "results_reviewed": 2,
+            "finding": "Guía oficial y artículo PMC consultados; se excluyen páginas inaccesibles y se advierte que el mapa no representa tamaño ni escala."
+          }
+        ],
+        "resources": [
+          {
+            "id": "os42",
+            "url": "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells",
+            "title": "Biology 2e 4.2 Prokaryotic Cells",
+            "producer": "OpenStax",
+            "lineage": "openstax",
+            "kind": "GUIA",
+            "scope": "DISCIPLINAR",
+            "access": "CONSULTADO",
+            "locator": "Texto de sección y descripciones de figuras consultados",
+            "finding": "Rasgos compartidos y organización procariota.",
+            "quality": "Contraste complementario; no sustituye guía oficial",
+            "limitations": "No inspección gráfica completa ni calibración de examen.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "os43",
+            "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells",
+            "title": "Biology 2e 4.3 Eukaryotic Cells",
+            "producer": "OpenStax",
+            "lineage": "openstax",
+            "kind": "GUIA",
+            "scope": "DISCIPLINAR",
+            "access": "CONSULTADO",
+            "locator": "Texto de sección y descripciones de figuras consultados",
+            "finding": "Contraste eucariota y diferencias animal/vegetal.",
+            "quality": "Contraste complementario; no sustituye guía oficial",
+            "limitations": "No inspección gráfica completa ni calibración de examen.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "khan",
+            "url": "https://es.khanacademy.org/science/biology/structure-of-a-cell/prokaryotic-and-eukaryotic-cells/a/intro-to-eukaryotic-cells",
+            "title": "Introducción a las células eucariontes",
+            "producer": "Khan Academy",
+            "lineage": "khan",
+            "kind": "GUIA",
+            "scope": "DISCIPLINAR",
+            "access": "SIN_ACCESO",
+            "locator": "Apertura con cero líneas legibles",
+            "finding": "No se pudo inspeccionar artículo.",
+            "quality": "Contraste complementario; no sustituye guía oficial",
+            "limitations": "No sostiene decisiones.",
+            "decision": "DESCARTA"
+          },
+          {
+            "id": "unam-cch",
+            "url": "https://e1.portalacademico.cch.unam.mx/alumno/biologia1/unidad1/estructuraseucariotas/estructurasorganelos",
+            "title": "Estructuras y organelos",
+            "producer": "UNAM CCH",
+            "lineage": "unam-cch",
+            "kind": "GUIA",
+            "scope": "DISCIPLINAR",
+            "access": "CONSULTADO",
+            "locator": "Membrana, núcleo, RER, ribosomas, Golgi y mitocondrias",
+            "finding": "Contraste de estructuras y funciones; distinguir síntesis, modificación y ATP.",
+            "quality": "Recurso académico disciplinar",
+            "limitations": "No prueba dificultad PHUMA ni eficacia de una ruta digital.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "unam-models",
+            "url": "https://portalacademico.cch.unam.mx/materiales/prof/matdidac/sitpro/exp/bio/guia-biologia1/estructuras_de_las_clulas_procariota_y_eucariota.html",
+            "title": "Estructuras de las células procariota y eucariota",
+            "producer": "UNAM CCH",
+            "lineage": "unam-cch",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Apertura, desarrollo y evaluación, texto visible",
+            "finding": "Organización por esquemas, comparación de estructuras y modelos, diagnóstico separado de evaluación.",
+            "quality": "Guía docente de bachillerato",
+            "limitations": "No se abrieron anexos ni ejecutaron actividades externas.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "unam-drag",
+            "url": "https://e1.portalacademico.cch.unam.mx/alumno/biologia2/endosimbiosis/ejercicio1",
+            "title": "Ejercicio 1: diferencias entre procariotas y eucariotas",
+            "producer": "UNAM CCH",
+            "lineage": "unam-cch",
+            "kind": "EJERCICIOS_RESUELTOS",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Instrucciones y listado visible de estructuras",
+            "finding": "Contraste de estructuras comunes y distintivas con retroalimentación por decisión.",
+            "quality": "Recurso didáctico de bachillerato",
+            "limitations": "Texto consultado; no se ejecutó arrastre ni se inspeccionaron imágenes enlazadas.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "studocu-cell",
+            "url": "https://www.studocu.com/latam/document/universidad-nacional-autonoma-de-honduras/examen-de-admision/simulacro-phuma-prueba-de-practica-con-60-preguntas-de-seleccion-multiple/169715982",
+            "title": "Simulacro PHUMA de 60 preguntas",
+            "producer": "Usuario Studocu no verificado",
+            "lineage": "studocu-169715982",
+            "kind": "SIMULACRO",
+            "scope": "DIDACTICO",
+            "access": "SIN_ACCESO",
+            "locator": "Apertura cache miss",
+            "finding": "No se pudo inspeccionar documento.",
+            "quality": "No evaluado",
+            "limitations": "No sostiene calibración.",
+            "decision": "DESCARTA"
+          },
+          {
+            "id": "wwc-2007",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "title": "Organizing Instruction and Study to Improve Student Learning (2007)",
+            "producer": "Institute of Education Sciences / What Works Clearinghouse",
+            "lineage": "wwc-2007",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Página HTML oficial, recomendaciones 2, 3, 4 y 7",
+            "finding": "Combinar representación gráfica con explicación verbal, conectar representaciones y alternar ejemplos y problemas; preguntas explicativas.",
+            "quality": "Guía de práctica basada en revisión de evidencia; recomendaciones 2–4 moderadas y 7 fuerte.",
+            "limitations": "Página de recomendaciones consultada; no se revisó el PDF íntegro ni demuestra eficacia de esta app, ni dificultad PHUMA.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "jmbe-cell-2023",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10720526/",
+            "title": "Helping students see bacteria in 3D: cellular models increase student learning about cell size and diffusion (2023)",
+            "producer": "Journal of Microbiology & Biology Education / Cornell University",
+            "lineage": "jmbe-00089-23",
+            "kind": "OTRO",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Texto HTML, introducción, audiencia y discusión; DOI 10.1128/jmbe.00089-23",
+            "finding": "Comparaciones sin escala pueden inducir confusión de tamaño; el estudio utilizó modelos físicos a escala y observó mejoras pre/post en objetivos acotados.",
+            "quality": "Artículo original con evaluación de aula y limitaciones explícitas.",
+            "limitations": "Microbiología universitaria; no extrapolar eficacia de modelos físicos a mapas digitales, ni asumir efecto sostenido; no se copiaron figuras ni preguntas.",
+            "decision": "REFUERZA"
+          }
+        ],
+        "coverage_note": "Guía oficial p. 8 inspeccionada; un linaje externo parcial. P. 28 y 73 anclan tipo de operación, no dificultad de Célula. Contraste ampliado a OpenStax y UNAM CCH, sin ancla específica de dificultad PHUMA. R70: contraste complementario actualizado con recursos accesibles y límites explícitos. R151 incorpora contraste didáctico de evidencia publicada, complementario al ancla oficial.",
+        "stop_reason": "R151: documentación didáctica ampliada; se conserva LIMITADA por ausencia de evidencia PHUMA específica y evaluación empírica de la ruta.",
+        "limitations": "Sin reactivo oficial específico de célula observado, ni equivalencia psicométrica ni reproducción audiovisual. Comparabilidad de operación es provisional. Las síntesis y estudios externos no acreditan eficacia propia, equivalencia psicométrica ni dificultad PHUMA.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "os42",
+              "unam-models",
+              "unam-drag"
+            ],
+            "operation": "Identificar estructuras y tipos",
+            "reasoning_steps": "Reconocer rasgos comunes",
+            "prerequisites": "Concepto de célula",
+            "representations": "Esquema rotulado",
+            "reading_load": "Breve",
+            "distractors": "Confundir ADN y núcleo",
+            "format": "Cuatro opciones en transferencia; juegos mantienen modalidad.",
+            "autonomy": "Ayudas graduadas en aprendizaje",
+            "time_basis": "Sin medición, calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Clasificar modelo sin envoltura nuclear",
+            "decision": "Fundamentos"
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "os42",
+              "os43",
+              "unam-models",
+              "unam-drag"
+            ],
+            "operation": "Clasificar y relacionar estructura-función",
+            "reasoning_steps": "Contrastar rasgos y función directa",
+            "prerequisites": "Tipos y organelos",
+            "representations": "Tabla comparativa",
+            "reading_load": "Contexto breve",
+            "distractors": "Confusión organelo/proceso",
+            "format": "Cuatro opciones en transferencia; juegos mantienen modalidad.",
+            "autonomy": "Sin pista reveladora en transferencia",
+            "time_basis": "Sin medición, calibración cualitativa.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "Inhibir ribosomas y prever función",
+            "decision": "Comparabilidad provisional solo de operación de clasificación/causalidad con ejemplos de biología oficiales p. 28/73, no dificultad de célula."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "os43",
+              "unam-models",
+              "unam-drag"
+            ],
+            "operation": "Inferir consecuencias y excepciones",
+            "reasoning_steps": "Relacionar causa específica y función, excluir inferencias absolutas",
+            "prerequisites": "Estructura-función",
+            "representations": "Mapa de proceso",
+            "reading_load": "Condiciones múltiples",
+            "distractors": "Efecto indirecto y generalización",
+            "format": "Cuatro opciones en transferencia; juegos mantienen modalidad.",
+            "autonomy": "Sin pista reveladora en transferencia",
+            "time_basis": "Sin medición, calibración cualitativa.",
+            "phuma_relation": "AMPLIACION",
+            "original_example": "Mitocondria alterada: ATP por respiración aerobia",
+            "decision": "Profundización, no dificultad medida"
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "CE-01",
+              "CE-02",
+              "CE-03",
+              "CE-04"
+            ],
+            "resource_ids": [
+              "os42",
+              "os43"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Organizadores de comparación y estructura-función; ampliar fuentes antes de congelación."
+          },
+          {
+            "objective_ids": [
+              "CE-02",
+              "CE-03",
+              "CE-04"
+            ],
+            "resource_ids": [
+              "os42",
+              "os43",
+              "unam-cch"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Contrastar estructura-función y evitar generalizaciones sobre tipos celulares."
+          },
+          {
+            "objective_ids": [
+              "CE-02",
+              "CE-03",
+              "CE-04"
+            ],
+            "resource_ids": [
+              "unam-models",
+              "unam-drag"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Comparar estructuras comunes y distintivas y vincularlas con función, con modelos propios y texto alternativo."
+          },
+          {
+            "objective_ids": [
+              "CE-01",
+              "CE-02",
+              "CE-03",
+              "CE-04"
+            ],
+            "resource_ids": [
+              "wwc-2007"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Conservar organizador progresivo con etiquetas y explicación verbal próxima; ejemplos separados de transferencia."
+          },
+          {
+            "objective_ids": [
+              "CE-01",
+              "CE-02",
+              "CE-03",
+              "CE-04"
+            ],
+            "resource_ids": [
+              "jmbe-cell-2023"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Advertencia explícita de mapa funcional no a escala y clasificación por rasgos, no tamaño."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "didactica-pendiente",
+            "status": "NOT_VERIFIED",
+            "topic": "Aprendizaje con representaciones, ejemplo guiado, retirada de ayudas y transferencia en biología preuniversitaria.",
+            "decision": "Diseño candidato basado en criterios UNI y revisión del propietario; contrastar literatura educativa antes de cierre.",
+            "limitations": "No se han consultado estudios de eficacia específicos en esta intervención; los anclajes disciplinares se conservan del plan histórico."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "CE-01-family",
+            "objective_ids": [
+              "CE-01"
+            ],
+            "observable": "Explicar la unidad funcional y distinguir procedencia celular de replicación viral usando evidencia.",
+            "depth": "Alcance PHUMA del plan Célula, sin ampliar a profundidad universitaria.",
+            "diagnosis": "Preguntar qué puede realizar una célula aislada; mostrar fundamentos si falta vocabulario.",
+            "recovery": "Ejemplo de organismo unicelular y contraste de descendencia.",
+            "return_path": "Volver a la misma competencia y actividad sin penalización ni pérdida de posición.",
+            "clarity": "Mostrar situación y pregunta por separado; explicar términos nuevos antes de pedir inferencia.",
+            "feedback": "Explicar regla y causa probable por alternativa; permitir revisar el modelo y reintentar.",
+            "worked_example": "Distinguir una unidad que crece de dos descendientes observados.",
+            "fading": "Primero explicación y ejemplo, después actividad guiada y finalmente caso nuevo sin pistas.",
+            "independent_oracle": "Conservar el oráculo del plan para CE-T1; postulado a partir de divisiones observadas.; revisar estímulos nuevos independientemente.",
+            "transfer": "CE-T1; postulado a partir de divisiones observadas.",
+            "review": "Proponer recuperación posterior con una situación distinta; eficacia no medida.",
+            "progress": "Guardar posición, no declarar dominio por visita ni una sola respuesta.",
+            "hypothesis": "En comparación con R2, fundamentos visibles y la representación pertinente reducirán errores de interpretación de CE-01 sin reducir exigencia.",
+            "indicator": "Medir explicación correcta sin ayuda y transferencia nueva; comparar errores de interpretación y retención con estudiantes, sin afirmar resultados previos.",
+            "representation": "Secuencia de división y comparación célula/virus con etiquetas.",
+            "representation_limit": "No representar tamaño como criterio ni equiparar virus con organismo celular.",
+            "sequence_rationale": "Fundamentos y exploración accesibles antes de responder; diagnóstico voluntario, predicción contextualizada y transferencia sin ayudas.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir organismo, parte y unidad; reconocer reproducción.",
+                "depth": "Reconocimiento",
+                "provenance": "PENDING_VALIDATION: requisito didáctico propuesto",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "La célula es unidad estructural y funcional; toda célula procede de otra; virus acelulares.",
+                "depth": "Explicación cualitativa",
+                "provenance": "Plan histórico NATURALES-01-Celula; PHUMA-UNAH-2026 p. física 8"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Comparar una levadura que se divide con una partícula viral que depende de hospedero; distinguir observación temporal de recuento.",
+                "depth": "Relación",
+                "provenance": "Plan histórico y PENDING_VALIDATION del diseño R3"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Explicar la unidad funcional y distinguir procedencia celular de replicación viral usando evidencia.",
+                "depth": "Aplicación PHUMA",
+                "provenance": "Objetivo CE-01 del plan histórico"
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "CE-T1; postulado a partir de divisiones observadas.",
+                "depth": "Autónoma",
+                "provenance": "Transferencia histórica CELULA_ROUTE"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Construir la relación requerida antes de aplicar sin apoyo.",
+                "provenance": "PENDING_VALIDATION: secuencia didáctica propuesta"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Construir la relación requerida antes de aplicar sin apoyo.",
+                "provenance": "PENDING_VALIDATION: secuencia didáctica propuesta"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Construir la relación requerida antes de aplicar sin apoyo.",
+                "provenance": "PENDING_VALIDATION: secuencia didáctica propuesta"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Construir la relación requerida antes de aplicar sin apoyo.",
+                "provenance": "PENDING_VALIDATION: secuencia didáctica propuesta"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Secuencia ilustrada y comparación de casos",
+                "simulation": false,
+                "learning": "Explicar la unidad funcional y distinguir procedencia celular de replicación viral usando evidencia.",
+                "cognitive_load": "Etiquetas progresivas, no mostrar todas las relaciones a la vez.",
+                "evidence": "Hipótesis de diseño; investigación específica NOT_VERIFIED.",
+                "accessibility": "Etiquetas seleccionables y lista equivalente.",
+                "cost": "Extender explorador R3 y recursos existentes.",
+                "verifiability": "Prueba independiente de claridad, respuesta, feedback y transferencia."
+              },
+              {
+                "id": "D2",
+                "design": "Modelo manipulable de linaje con estados",
+                "simulation": true,
+                "learning": "Explorar contraste de estados y causalidad.",
+                "cognitive_load": "Controlar una variable conceptual por vez.",
+                "evidence": "Hipótesis de diseño; investigación específica NOT_VERIFIED.",
+                "accessibility": "Controles de teclado y estados textuales.",
+                "cost": "Requiere modelar y verificar estados.",
+                "verifiability": "Prueba independiente de claridad, respuesta, feedback y transferencia."
+              },
+              {
+                "id": "D3",
+                "design": "Explicación guiada con dos registros escritos",
+                "simulation": false,
+                "learning": "Explicar la relación con evidencia textual.",
+                "cognitive_load": "Poca carga gráfica, mayor demanda lectora.",
+                "evidence": "Hipótesis de diseño; investigación específica NOT_VERIFIED.",
+                "accessibility": "Texto estructurado accesible.",
+                "cost": "Reutiliza explicación y componentes RDG.",
+                "verifiability": "Prueba independiente de claridad, respuesta, feedback y transferencia."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Preferencia del propietario por representación clara; elección candidata por localización y comprensión, no eficacia demostrada.",
+            "research_ids": [
+              "didactica-pendiente"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Navegar y seleccionar estructuras sin puntero.",
+              "screen_reader": "Nombre, descripción, función y estado textual equivalentes.",
+              "mobile": "Controles visibles y dibujo adaptable, verificar en navegador real.",
+              "low_bandwidth": "SVG local y texto; sin recursos remotos requeridos."
+            }
+          },
+          {
+            "id": "CE-02-family",
+            "objective_ids": [
+              "CE-02"
+            ],
+            "observable": "Clasificar modelos típicos mediante envoltura nuclear sin usar tamaño ni color.",
+            "depth": "Alcance PHUMA del plan Célula, sin ampliar a profundidad universitaria.",
+            "diagnosis": "Identificar en el esquema dónde se encuentra el ADN.",
+            "recovery": "Explicar ADN, nucleoide y envoltura antes de comparar.",
+            "return_path": "Volver a la misma competencia y actividad sin penalización ni pérdida de posición.",
+            "clarity": "Mostrar situación y pregunta por separado; explicar términos nuevos antes de pedir inferencia.",
+            "feedback": "Explicar regla y causa probable por alternativa; permitir revisar el modelo y reintentar.",
+            "worked_example": "Mostrar por qué ADN y ribosomas no distinguen ambos modelos.",
+            "fading": "Primero explicación y ejemplo, después actividad guiada y finalmente caso nuevo sin pistas.",
+            "independent_oracle": "Conservar el oráculo del plan para CE-T2; concluir organización eucariota sin atribuir reino.; revisar estímulos nuevos independientemente.",
+            "transfer": "CE-T2; concluir organización eucariota sin atribuir reino.",
+            "review": "Proponer recuperación posterior con una situación distinta; eficacia no medida.",
+            "progress": "Guardar posición, no declarar dominio por visita ni una sola respuesta.",
+            "hypothesis": "En comparación con R2, fundamentos visibles y la representación pertinente reducirán errores de interpretación de CE-02 sin reducir exigencia.",
+            "indicator": "Medir explicación correcta sin ayuda y transferencia nueva; comparar errores de interpretación y retención con estudiantes, sin afirmar resultados previos.",
+            "representation": "Explorador bacteriano y animal, contraste nuclear con etiquetas.",
+            "representation_limit": "No a escala; células especializadas pueden perder núcleo.",
+            "sequence_rationale": "Fundamentos y exploración accesibles antes de responder; diagnóstico voluntario, predicción contextualizada y transferencia sin ayudas.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir membrana, ADN y compartimento.",
+                "depth": "Reconocimiento",
+                "provenance": "PENDING_VALIDATION: requisito didáctico propuesto",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "ADN, membrana y ribosomas compartidos; núcleo delimitado en modelos eucariotas típicos.",
+                "depth": "Explicación cualitativa",
+                "provenance": "Plan histórico NATURALES-01-Celula; PHUMA-UNAH-2026 p. física 8"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Localizar ADN y envoltura en esquemas; separar ausencia de evidencia y evidencia de ausencia.",
+                "depth": "Relación",
+                "provenance": "Plan histórico y PENDING_VALIDATION del diseño R3"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Clasificar modelos típicos mediante envoltura nuclear sin usar tamaño ni color.",
+                "depth": "Aplicación PHUMA",
+                "provenance": "Objetivo CE-02 del plan histórico"
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "CE-T2; concluir organización eucariota sin atribuir reino.",
+                "depth": "Autónoma",
+                "provenance": "Transferencia histórica CELULA_ROUTE"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Construir la relación requerida antes de aplicar sin apoyo.",
+                "provenance": "PENDING_VALIDATION: secuencia didáctica propuesta"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Construir la relación requerida antes de aplicar sin apoyo.",
+                "provenance": "PENDING_VALIDATION: secuencia didáctica propuesta"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Construir la relación requerida antes de aplicar sin apoyo.",
+                "provenance": "PENDING_VALIDATION: secuencia didáctica propuesta"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Construir la relación requerida antes de aplicar sin apoyo.",
+                "provenance": "PENDING_VALIDATION: secuencia didáctica propuesta"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Modelos anatómicos seleccionables",
+                "simulation": false,
+                "learning": "Clasificar modelos típicos mediante envoltura nuclear sin usar tamaño ni color.",
+                "cognitive_load": "Etiquetas progresivas, no mostrar todas las relaciones a la vez.",
+                "evidence": "Hipótesis de diseño; investigación específica NOT_VERIFIED.",
+                "accessibility": "Etiquetas seleccionables y lista equivalente.",
+                "cost": "Extender explorador R3 y recursos existentes.",
+                "verifiability": "Prueba independiente de claridad, respuesta, feedback y transferencia."
+              },
+              {
+                "id": "D2",
+                "design": "Cambio de condición nuclear con predicción",
+                "simulation": true,
+                "learning": "Explorar contraste de estados y causalidad.",
+                "cognitive_load": "Controlar una variable conceptual por vez.",
+                "evidence": "Hipótesis de diseño; investigación específica NOT_VERIFIED.",
+                "accessibility": "Controles de teclado y estados textuales.",
+                "cost": "Requiere modelar y verificar estados.",
+                "verifiability": "Prueba independiente de claridad, respuesta, feedback y transferencia."
+              },
+              {
+                "id": "D3",
+                "design": "Tabla comparativa y explicación textual",
+                "simulation": false,
+                "learning": "Explicar la relación con evidencia textual.",
+                "cognitive_load": "Poca carga gráfica, mayor demanda lectora.",
+                "evidence": "Hipótesis de diseño; investigación específica NOT_VERIFIED.",
+                "accessibility": "Texto estructurado accesible.",
+                "cost": "Reutiliza explicación y componentes RDG.",
+                "verifiability": "Prueba independiente de claridad, respuesta, feedback y transferencia."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Preferencia del propietario por representación clara; elección candidata por localización y comprensión, no eficacia demostrada.",
+            "research_ids": [
+              "didactica-pendiente"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Navegar y seleccionar estructuras sin puntero.",
+              "screen_reader": "Nombre, descripción, función y estado textual equivalentes.",
+              "mobile": "Controles visibles y dibujo adaptable, verificar en navegador real.",
+              "low_bandwidth": "SVG local y texto; sin recursos remotos requeridos."
+            }
+          },
+          {
+            "id": "CE-03-family",
+            "objective_ids": [
+              "CE-03"
+            ],
+            "observable": "Localizar estructuras y predecir efectos directos sin generalizar efectos secundarios.",
+            "depth": "Alcance PHUMA del plan Célula, sin ampliar a profundidad universitaria.",
+            "diagnosis": "Localizar ribosoma y reconocer qué producto fabrica, después de consultar modelo.",
+            "recovery": "Mostrar ARN, proteína, ATP y secuencia secretora con ejemplo paso a paso.",
+            "return_path": "Volver a la misma competencia y actividad sin penalización ni pérdida de posición.",
+            "clarity": "Mostrar situación y pregunta por separado; explicar términos nuevos antes de pedir inferencia.",
+            "feedback": "Explicar regla y causa probable por alternativa; permitir revisar el modelo y reintentar.",
+            "worked_example": "Una proteína secretada pasa de síntesis a procesamiento y destino.",
+            "fading": "Primero explicación y ejemplo, después actividad guiada y finalmente caso nuevo sin pistas.",
+            "independent_oracle": "Conservar el oráculo del plan para CE-T3; inferir aporte mitocondrial afectado sin negar otras vías.; revisar estímulos nuevos independientemente.",
+            "transfer": "CE-T3; inferir aporte mitocondrial afectado sin negar otras vías.",
+            "review": "Proponer recuperación posterior con una situación distinta; eficacia no medida.",
+            "progress": "Guardar posición, no declarar dominio por visita ni una sola respuesta.",
+            "hypothesis": "En comparación con R2, fundamentos visibles y la representación pertinente reducirán errores de interpretación de CE-03 sin reducir exigencia.",
+            "indicator": "Medir explicación correcta sin ayuda y transferencia nueva; comparar errores de interpretación y retención con estudiantes, sin afirmar resultados previos.",
+            "representation": "Anatomía seleccionable y recorrido de proteína; contraste de aportes energéticos.",
+            "representation_limit": "Esquema cualitativo; no atribuir todo ATP a mitocondria ni toda síntesis al retículo.",
+            "sequence_rationale": "Fundamentos y exploración accesibles antes de responder; diagnóstico voluntario, predicción contextualizada y transferencia sin ayudas.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer parte, función, proteína y ATP como conceptos distintos.",
+                "depth": "Reconocimiento",
+                "provenance": "PENDING_VALIDATION: requisito didáctico propuesto",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Funciones de membrana, citoplasma, núcleo, ribosomas, RER, Golgi, vesículas y mitocondrias.",
+                "depth": "Explicación cualitativa",
+                "provenance": "Plan histórico NATURALES-01-Celula; PHUMA-UNAH-2026 p. física 8"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Relacionar estructura → proceso → producto/consecuencia, con condiciones constantes.",
+                "depth": "Relación",
+                "provenance": "Plan histórico y PENDING_VALIDATION del diseño R3"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Localizar estructuras y predecir efectos directos sin generalizar efectos secundarios.",
+                "depth": "Aplicación PHUMA",
+                "provenance": "Objetivo CE-03 del plan histórico"
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "CE-T3; inferir aporte mitocondrial afectado sin negar otras vías.",
+                "depth": "Autónoma",
+                "provenance": "Transferencia histórica CELULA_ROUTE"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Construir la relación requerida antes de aplicar sin apoyo.",
+                "provenance": "PENDING_VALIDATION: secuencia didáctica propuesta"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Construir la relación requerida antes de aplicar sin apoyo.",
+                "provenance": "PENDING_VALIDATION: secuencia didáctica propuesta"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Construir la relación requerida antes de aplicar sin apoyo.",
+                "provenance": "PENDING_VALIDATION: secuencia didáctica propuesta"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Construir la relación requerida antes de aplicar sin apoyo.",
+                "provenance": "PENDING_VALIDATION: secuencia didáctica propuesta"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Explorador anatómico y secuencia de proceso",
+                "simulation": false,
+                "learning": "Localizar estructuras y predecir efectos directos sin generalizar efectos secundarios.",
+                "cognitive_load": "Etiquetas progresivas, no mostrar todas las relaciones a la vez.",
+                "evidence": "Hipótesis de diseño; investigación específica NOT_VERIFIED.",
+                "accessibility": "Etiquetas seleccionables y lista equivalente.",
+                "cost": "Extender explorador R3 y recursos existentes.",
+                "verifiability": "Prueba independiente de claridad, respuesta, feedback y transferencia."
+              },
+              {
+                "id": "D2",
+                "design": "Manipulación de etapa de secreción con predicción",
+                "simulation": true,
+                "learning": "Explorar contraste de estados y causalidad.",
+                "cognitive_load": "Controlar una variable conceptual por vez.",
+                "evidence": "Hipótesis de diseño; investigación específica NOT_VERIFIED.",
+                "accessibility": "Controles de teclado y estados textuales.",
+                "cost": "Requiere modelar y verificar estados.",
+                "verifiability": "Prueba independiente de claridad, respuesta, feedback y transferencia."
+              },
+              {
+                "id": "D3",
+                "design": "Ejemplo resuelto textual y tabla estructura-función",
+                "simulation": false,
+                "learning": "Explicar la relación con evidencia textual.",
+                "cognitive_load": "Poca carga gráfica, mayor demanda lectora.",
+                "evidence": "Hipótesis de diseño; investigación específica NOT_VERIFIED.",
+                "accessibility": "Texto estructurado accesible.",
+                "cost": "Reutiliza explicación y componentes RDG.",
+                "verifiability": "Prueba independiente de claridad, respuesta, feedback y transferencia."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Preferencia del propietario por representación clara; elección candidata por localización y comprensión, no eficacia demostrada.",
+            "research_ids": [
+              "didactica-pendiente"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Navegar y seleccionar estructuras sin puntero.",
+              "screen_reader": "Nombre, descripción, función y estado textual equivalentes.",
+              "mobile": "Controles visibles y dibujo adaptable, verificar en navegador real.",
+              "low_bandwidth": "SVG local y texto; sin recursos remotos requeridos."
+            }
+          },
+          {
+            "id": "CE-04-family",
+            "objective_ids": [
+              "CE-04"
+            ],
+            "observable": "Justificar diferencias y rasgos comunes y reconocer excepciones sin inferir por un rasgo compartido.",
+            "depth": "Alcance PHUMA del plan Célula, sin ampliar a profundidad universitaria.",
+            "diagnosis": "Elegir qué estructura es propia del modelo de hoja y explicar su función.",
+            "recovery": "Contrastar pared/membrana y fotosíntesis/respiración.",
+            "return_path": "Volver a la misma competencia y actividad sin penalización ni pérdida de posición.",
+            "clarity": "Mostrar situación y pregunta por separado; explicar términos nuevos antes de pedir inferencia.",
+            "feedback": "Explicar regla y causa probable por alternativa; permitir revisar el modelo y reintentar.",
+            "worked_example": "Una célula vegetal pierde agua pero conserva pared; explicar menor firmeza.",
+            "fading": "Primero explicación y ejemplo, después actividad guiada y finalmente caso nuevo sin pistas.",
+            "independent_oracle": "Conservar el oráculo del plan para CE-T4; interpretar célula de raíz sin cloroplastos.; revisar estímulos nuevos independientemente.",
+            "transfer": "CE-T4; interpretar célula de raíz sin cloroplastos.",
+            "review": "Proponer recuperación posterior con una situación distinta; eficacia no medida.",
+            "progress": "Guardar posición, no declarar dominio por visita ni una sola respuesta.",
+            "hypothesis": "En comparación con R2, fundamentos visibles y la representación pertinente reducirán errores de interpretación de CE-04 sin reducir exigencia.",
+            "indicator": "Medir explicación correcta sin ayuda y transferencia nueva; comparar errores de interpretación y retención con estudiantes, sin afirmar resultados previos.",
+            "representation": "Explorador animal/vegetal y modelo cualitativo del estado hídrico.",
+            "representation_limit": "No universalizar cloroplastos; turgencia no equivale a integridad de pared.",
+            "sequence_rationale": "Fundamentos y exploración accesibles antes de responder; diagnóstico voluntario, predicción contextualizada y transferencia sin ayudas.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir soporte, intercambio, agua y fotosíntesis.",
+                "depth": "Reconocimiento",
+                "provenance": "PENDING_VALIDATION: requisito didáctico propuesto",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Modelos típicos comparten núcleo y mitocondrias; pared, vacuola y cloroplastos tienen funciones distintas.",
+                "depth": "Explicación cualitativa",
+                "provenance": "Plan histórico NATURALES-01-Celula; PHUMA-UNAH-2026 p. física 8"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Comparar célula de hoja, animal y excepción de raíz; relacionar agua con turgencia.",
+                "depth": "Relación",
+                "provenance": "Plan histórico y PENDING_VALIDATION del diseño R3"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Justificar diferencias y rasgos comunes y reconocer excepciones sin inferir por un rasgo compartido.",
+                "depth": "Aplicación PHUMA",
+                "provenance": "Objetivo CE-04 del plan histórico"
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "CE-T4; interpretar célula de raíz sin cloroplastos.",
+                "depth": "Autónoma",
+                "provenance": "Transferencia histórica CELULA_ROUTE"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Construir la relación requerida antes de aplicar sin apoyo.",
+                "provenance": "PENDING_VALIDATION: secuencia didáctica propuesta"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Construir la relación requerida antes de aplicar sin apoyo.",
+                "provenance": "PENDING_VALIDATION: secuencia didáctica propuesta"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Construir la relación requerida antes de aplicar sin apoyo.",
+                "provenance": "PENDING_VALIDATION: secuencia didáctica propuesta"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Construir la relación requerida antes de aplicar sin apoyo.",
+                "provenance": "PENDING_VALIDATION: secuencia didáctica propuesta"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Comparación de anatomías y etiquetas",
+                "simulation": false,
+                "learning": "Justificar diferencias y rasgos comunes y reconocer excepciones sin inferir por un rasgo compartido.",
+                "cognitive_load": "Etiquetas progresivas, no mostrar todas las relaciones a la vez.",
+                "evidence": "Hipótesis de diseño; investigación específica NOT_VERIFIED.",
+                "accessibility": "Etiquetas seleccionables y lista equivalente.",
+                "cost": "Extender explorador R3 y recursos existentes.",
+                "verifiability": "Prueba independiente de claridad, respuesta, feedback y transferencia."
+              },
+              {
+                "id": "D2",
+                "design": "Modelo de pérdida de agua con predicción",
+                "simulation": true,
+                "learning": "Explorar contraste de estados y causalidad.",
+                "cognitive_load": "Controlar una variable conceptual por vez.",
+                "evidence": "Hipótesis de diseño; investigación específica NOT_VERIFIED.",
+                "accessibility": "Controles de teclado y estados textuales.",
+                "cost": "Requiere modelar y verificar estados.",
+                "verifiability": "Prueba independiente de claridad, respuesta, feedback y transferencia."
+              },
+              {
+                "id": "D3",
+                "design": "Matriz de rasgos y casos escritos",
+                "simulation": false,
+                "learning": "Explicar la relación con evidencia textual.",
+                "cognitive_load": "Poca carga gráfica, mayor demanda lectora.",
+                "evidence": "Hipótesis de diseño; investigación específica NOT_VERIFIED.",
+                "accessibility": "Texto estructurado accesible.",
+                "cost": "Reutiliza explicación y componentes RDG.",
+                "verifiability": "Prueba independiente de claridad, respuesta, feedback y transferencia."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Preferencia del propietario por representación clara; elección candidata por localización y comprensión, no eficacia demostrada.",
+            "research_ids": [
+              "didactica-pendiente"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Navegar y seleccionar estructuras sin puntero.",
+              "screen_reader": "Nombre, descripción, función y estado textual equivalentes.",
+              "mobile": "Controles visibles y dibujo adaptable, verificar en navegador real.",
+              "low_bandwidth": "SVG local y texto; sin recursos remotos requeridos."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
