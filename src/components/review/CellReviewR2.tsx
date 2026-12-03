@@ -17,6 +17,23 @@ export const CELL_R2_STAGES:Stage[]=[...CELL_CHAPTERS.flatMap<Stage>(chapter=>[{
 const STORE="adm-rdg-celula-uni-r2-position";
 const firstTransfer=CELL_R2_STAGES.findIndex(s=>s.kind==="transfer");
 function restore(){try{const raw=localStorage.getItem(STORE);if(raw===null)return 0;const n=Number(raw);return Number.isInteger(n)&&n>=0&&n<CELL_R2_STAGES.length?n:0;}catch{return 0;}}
+// Controlled conceptual model, not a quantitative simulation. Change one
+// observation while holding the other traits constant, then infer its meaning.
+function CellComparison({objective}:{objective:string}){
+ const [changed,setChanged]=useState(false),[prediction,setPrediction]=useState<string|null>(null);
+ const nuclear=objective==="CE-02";
+ const names=nuclear?["Procariota típica","Eucariota típica"]:["Menor turgencia","Mayor turgencia"];
+ const expected=changed?names[1]:names[0];
+ const description=nuclear?(changed?"ADN dentro de envoltura nuclear; membrana y ribosomas presentes.":"ADN en nucleoide sin envoltura; membrana y ribosomas presentes."):(changed?"Mayor volumen vacuolar; pared intacta.":"Menor volumen vacuolar; pared intacta.");
+ return <section aria-label="Modelo de contraste" className="border rounded p-3 space-y-2">
+ <h3 className="font-bold">{nuclear?"Contrasta la envoltura nuclear":"Contrasta el estado hídrico"}</h3>
+ <p>Modelo conceptual, no a escala ni simulación cuantitativa. Cambia solo la condición indicada y predice su efecto.</p>
+ <svg role="img" aria-label={description} viewBox="0 0 300 120" className="w-full max-w-sm"><rect x="35" y="12" width="230" height="96" rx={nuclear?44:10} fill="none" stroke="currentColor" strokeWidth="3"/>{nuclear?<><path d="M105 60 Q120 30 142 55 T180 60 T145 82" fill="none" stroke="currentColor" strokeWidth="3"/>{changed&&<ellipse cx="145" cy="60" rx="55" ry="34" fill="none" stroke="currentColor" strokeWidth="2"/>}{[65,85,215,235].map(x=><circle key={x} cx={x} cy="52" r="3" fill="currentColor"/>)}</>:<><rect x="43" y="20" width="214" height="80" rx="8" fill="none" stroke="currentColor" strokeDasharray="4 3"/><rect x={changed?65:120} y={changed?30:44} width={changed?170:60} height={changed?60:32} rx="8" fill="#dbeafe" stroke="#2563eb" strokeWidth="2"/></>}</svg>
+ <p role="status">{description}</p><button className={tile} aria-pressed={changed} onClick={()=>{setChanged(x=>!x);setPrediction(null)}}>{nuclear?"Cambiar condición de envoltura":"Cambiar estado hídrico"}</button>
+ <div role="group" aria-label="Predicción del modelo" className="flex flex-wrap gap-2">{names.map(n=><button key={n} className={tile} aria-pressed={prediction===n} onClick={()=>setPrediction(n)}>{n}</button>)}</div>
+ {prediction!==null&&<p role="status">{prediction===expected?"Correcto: ":"Reconsidera: "}{nuclear?"la envoltura del genoma distingue estos dos modelos; los rasgos compartidos permanecen.":"el estado del agua vacuolar afecta la presión interna sin exigir pérdida de pared."}</p>}
+ </section>;
+}
 function ChapterIntro({chapter}:{chapter:Chapter}){
  const [prediction,setPrediction]=useState<number|null>(null),[help,setHelp]=useState(false);
  const task=CELL_R2_LESSONS.find(t=>t.objectiveIds.includes(chapter.id))!,d=DISCOVERY[task.id];
@@ -27,7 +44,7 @@ function ChapterIntro({chapter}:{chapter:Chapter}){
  {prediction!==null&&<p role="status">{d[3][prediction]} {prediction===d[2]?"Puedes continuar o revisar los fundamentos.":"Revisa los fundamentos si necesitas apoyo; puedes volver cuando quieras."}</p>}
  <button className={tile} aria-expanded={help} onClick={()=>setHelp(x=>!x)}>{help?"Ocultar fundamentos":"Consultar fundamentos y reglas"}</button>
  {help&&<div className="space-y-2"><p>{chapter.foundation}</p><ol className="list-decimal pl-5 space-y-1">{chapter.rules.map(rule=><li key={rule}>{rule}</li>)}</ol></div>}
- {(chapter.id==="CE-02"||chapter.id==="CE-03"||chapter.id==="CE-04")&&<CellFoundationMap/>}
+ {chapter.id==="CE-03"&&<CellFoundationMap/>}{(chapter.id==="CE-02"||chapter.id==="CE-04")&&prediction!==null&&<CellComparison objective={chapter.id}/>}
  <p className="text-sm">Criterio de salida: explica la decisión usando evidencia del caso y aplica la relación sin ayuda en transferencia. Visitar una actividad no demuestra dominio.</p>
  </section>;
 }
