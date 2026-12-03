@@ -18,6 +18,16 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: STEM-08 — detectar restricciones heredadas sin alterar gates
+        continue-on-error: true
+        run: python3 scripts/policy_sentinel.py --github-warnings --output stem-policy-drift.json
+      - name: Conservar alertas de restricciones heredadas
+        if: ${{ always() && hashFiles('stem-policy-drift.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: stem-policy-drift
+          path: stem-policy-drift.json
+          retention-days: 30
       - name: Preparar Node 24
         uses: actions/setup-node@v4
         with:
