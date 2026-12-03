@@ -259,7 +259,7 @@ export function macroProjection(rows,fronts,indexes,liveCells,globalInventory){
   need(Number.isInteger(r.available)&&r.available>=0,'invalid technical count');
   if(!groups.has(k))groups.set(k,{scope:{area:r.area,topic:r.topic,subtopic:r.subtopic},cells:new Map(),front:null,index:null});
   const g=groups.get(k);need(!g.cells.has(cell),'duplicate macro cell');
-  g.cells.set(cell,{mode:r.mode,level:r.level,target:r.target,technical_records:r.available,selected:0,confirmed_minimum:0,status:'UNKNOWN'});
+  g.cells.set(cell,{mode:r.mode,level:r.level,target:r.target,technical_records:r.available,selected:0,current_positions:0,confirmed_minimum:0,status:'UNKNOWN'});
  }
  need(groups.size===90&&rows.length===810&&[...groups.values()].every(g=>g.cells.size===9),'macro catalog must contain 90 subtopics and 810 cells');
  // Check the full technical inventory before accepting any local ID as unique.
@@ -295,16 +295,20 @@ export function macroProjection(rows,fronts,indexes,liveCells,globalInventory){
    const cell=g.cells.get(locations.get(e.id));
    if(!cell){need(e.queue==='REVALIDACION','unmapped current evidence');continue;}
    cell.selected++;need(cell.selected<=cell.target,'selected IDs exceed cell quota');
+   const expectedOwner=JSON.stringify([g.scope.area,g.scope.topic,g.scope.subtopic,cell.mode,cell.level]);
+   const owners=globalOwners.get(e.id);
+   const current=hex(e.live_content_sha256)&&owners?.length===1&&owners[0]===expectedOwner;
+   need(['EVIDENCIA_VIGENTE','REVALIDACION','REVISION_SEMANTICA'].includes(e.queue),'invalid macro evidence queue');
+   if(current)cell.current_positions++;
    if(e.queue==='EVIDENCIA_VIGENTE'){
     need(hex(e.content_sha256)&&e.content_sha256===e.live_content_sha256&&Array.isArray(e.reasons)&&e.reasons.length===0&&e.ledger,'invalid current macro evidence');
-    const expectedOwner=JSON.stringify([g.scope.area,g.scope.topic,g.scope.subtopic,cell.mode,cell.level]);
-    const owners=globalOwners.get(e.id);
-    need(owners?.length===1&&owners[0]===expectedOwner,'current evidence has ambiguous global ID ownership');
+    need(current,'current evidence has ambiguous global ID ownership');
     cell.confirmed_minimum++;counted++;
    }
   }
   need(i.counts.selected===i.entries.length&&i.counts.reusable===counted&&i.counts.new_pass===0,'macro index counts disagree');
-  for(const c of g.cells.values())if(c.selected===c.target)c.status='OBSERVED';
+  // A full frozen selection is not proof of complete current bank coverage.
+  for(const c of g.cells.values())if(c.selected===c.target&&c.current_positions===c.target&&c.technical_records===c.target)c.status='OBSERVED';
  }
  const subtopics=[...groups.values()].map(g=>{
   const cells=[...g.cells.values()],minimum=cells.reduce((n,c)=>n+c.confirmed_minimum,0),known=cells.every(c=>c.status==='OBSERVED');
@@ -316,6 +320,22 @@ export function macroProjection(rows,fronts,indexes,liveCells,globalInventory){
   status:known?'OBSERVED':'UNKNOWN',certified:known?minimum:null,confirmed_minimum:minimum,percentage:known?minimum/40500*100:null,minimum_percentage:minimum/40500*100,
   remaining:known?40500-minimum:null,remaining_upper_bound:40500-minimum,subtopics,
   limitations:'Technical record counts are not certified IDs. Unobserved cells are not zero. C09, teacher, empirical and publication closure are not established by this projection.'};
+}
+
+// Compact metadata-only log receipt derived from the existing projection;
+// never emit stimuli, keys, ID lists or a separate PASS ledger.
+export function macroSummary(m){
+ need(m.denominator===40500&&m.subtopics.length===90&&typeof m.checkout==='string'&&/^[a-f0-9]{40}$/.test(m.checkout),'invalid macro summary identity');
+ const areas=new Map();
+ for(const sub of m.subtopics){
+  const a=areas.get(sub.area)??{area:sub.area,target:0,confirmed_minimum:0,subtopics:0,observed:0};
+  a.target+=sub.target;a.confirmed_minimum+=sub.confirmed_minimum;a.subtopics++;
+  if(sub.status==='OBSERVED')a.observed++;
+  areas.set(sub.area,a);
+ }
+ const list=[...areas.values()].sort((a,b)=>a.area.localeCompare(b.area));
+ need(list.reduce((n,a)=>n+a.target,0)===m.denominator&&list.reduce((n,a)=>n+a.confirmed_minimum,0)===m.confirmed_minimum&&list.reduce((n,a)=>n+a.observed,0)===m.subtopics_observed,'macro summary totals disagree');
+ return {authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',checkout:m.checkout,denominator:m.denominator,status:m.status,certified:m.certified,confirmed_minimum:m.confirmed_minimum,subtopics_observed:m.subtopics_observed,subtopic_target:m.subtopic_target,inventory_positions:m.inventory_positions,unique_inventory_ids:m.unique_inventory_ids,shared_inventory_ids:m.shared_inventory_ids,areas:list};
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
@@ -349,6 +369,9 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    throw Error('Independent front validation failed; successful observations retained');
   }
   const inventory=inventoryItems();
-  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch:productionDispatch(checkpoint.fronts,result),macro:{...macroProjection(coverageRows(),checkpoint.fronts,result,liveCells,inventory.groups),checkout:inventory.sha}},null,2));
+  const macro={...macroProjection(coverageRows(),checkpoint.fronts,result,liveCells,inventory.groups),checkout:inventory.sha};
+  const dispatch=productionDispatch(checkpoint.fronts,result);
+  console.error('STEM_PLAY_MACRO '+JSON.stringify(macroSummary(macro)));
+  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro},null,2));
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
