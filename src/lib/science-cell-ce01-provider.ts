@@ -111,3 +111,21 @@ export function cellCE01HeldRepair(){
  if(r.successor.explanation.split(previous).length!==2)throw Error("held causal clause drift");
  return {id:r.id,previous:r.successor,successor:{...r.successor,explanation:r.successor.explanation.replace(previous,corrected)},semantic_status:"REVIEW"} as const;
 }
+
+// The E-only correction retains the screened visible decision and all fields
+// other than explanation. Still a candidate until the successor's A-H,
+// current bilateral screen, native selection and exact publication close.
+export function scienceCE01FullCandidatePool(topic:string,subtopic:string,level:Level,mode:Mode):ScienceItem[]{
+ const base=scienceCE01CandidatePool(topic,subtopic,level,mode);
+ if(topic!=="Biología"||subtopic!=="Célula"||level!=="intermedio"||mode!=="clasificar")return base;
+ const held=cellCE01HeldRepair();
+ const predecessor=cellCE01ClassificationCandidates(level).find(r=>r.id===held.id)?.predecessor;
+ let matches=0;
+ const next=base.map(q=>{
+  if(q.id!==held.id)return q;
+  if(!predecessor||JSON.stringify(q)!==JSON.stringify(predecessor))throw Error("held predecessor mismatch");
+  matches++;return held.successor;
+ });
+ if(matches!==1)throw Error("held successor missing");
+ return next;
+}
