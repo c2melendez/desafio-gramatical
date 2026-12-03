@@ -50,3 +50,13 @@ it("worked examples and contextual supports cover all guided decisions and never
  fireEvent.click(button("Necesito una pista"));expect(screen.getByText(CELL_R3_GUIDES["CE-A1"][2])).toBeTruthy();
  fireEvent.click(button("Transferencia"));expect(screen.queryByRole("region",{name:"Comprender la consigna"})).toBeNull();expect(screen.queryByRole("region",{name:"Ejemplo resuelto"})).toBeNull();
 });
+
+it("R3 provides actual stimulus for the two-drawings activity and explains nuclear contrast without implying conversion",()=>{
+ render(<CellReviewR3 back={<span>Regresar</span>}/>);
+ for(let i=0;i<3;i++){fireEvent.click(button("Siguiente"));if(i>0)fireEvent.click(button("Continuar sin comprobar"));}
+ expect(screen.getByRole("img",{name:/Tejido A: cuatro células/})).toBeTruthy();
+ fireEvent.click(button("Organización procariota y eucariota"));
+ expect(screen.getByText(/Alternar el dibujo no convierte/)).toBeTruthy();
+ fireEvent.click(button("Comparar el otro modelo"));
+ expect(screen.getByText(/ADN dentro de envoltura nuclear/)).toBeTruthy();
+});
