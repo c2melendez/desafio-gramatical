@@ -8,6 +8,7 @@ import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
+import {cellBrowserReceipt} from './cell-browser-receipt.mjs';
 const {chromium,firefox}=await import(pathToFileURL(resolve(process.env.M4_PLAYWRIGHT_ROOT??'/tmp/m4-playwright','node_modules/playwright/index.mjs')).href);
 const production=process.env.RDG_PRODUCTION_ROUTE==='1',r3=process.env.RDG_CELL_REVISION==='3';
 assert.ok(!production||r3,'Public route now targets R3; R2 historical fixture remains isolated');
@@ -103,5 +104,6 @@ try{
   }}finally{await browser.close()}
  }
  const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
- writeFileSync(join(out,'report.json'),JSON.stringify({results,component_sha:sha('src/components/review/CellReviewR2.tsx'),data_sha:sha('src/lib/rdg/cell-review-r2.ts')},null,2));console.log((r3?'ADM_CELL_R3_BROWSER ':'ADM_CELL_R2_BROWSER ')+JSON.stringify(results));
+ const receipt=cellBrowserReceipt({r3,production,results,sha,checkout:()=>{const git=spawnSync('git',['rev-parse','HEAD'],{encoding:'utf8'});assert.equal(git.status,0,'Cannot establish executed checkout');return git.stdout.trim();}});
+ writeFileSync(join(out,'report.json'),JSON.stringify(receipt,null,2));console.log((r3?'ADM_CELL_R3_BROWSER ':'ADM_CELL_R2_BROWSER ')+JSON.stringify(results));
 }finally{if(server)await new Promise(r=>server.close(r));rmSync(temp,{recursive:true,force:true})}
