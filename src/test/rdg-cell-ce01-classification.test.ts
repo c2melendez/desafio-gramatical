@@ -277,3 +277,35 @@ it("CE01 held case repairs E only; the eight approved hashes remain intact and t
  expect(CE01_APPROVED_PROJECTION.some(x=>String(x.id)===r.id)).toBe(false);
  console.log("ADM_CE01_E_REPAIR "+JSON.stringify({id:r.id,previous:digest(r.previous),successor:digest(r.successor),changed:["explanation"],semantic_status:"REVIEW",new_pass:0}));
 });
+
+it("CE01 corrected ninth identity preserves the prior B/G visible decisions and verifies E/H on all eight new-hash paths",async()=>{
+ const {cellCE01HeldRepair,scienceCE01FullCandidatePool}=await import("@/lib/science-cell-ce01-provider");
+ const r=cellCE01HeldRepair(),q=r.successor;
+ expect(digest(q)).toBe("49df716c97fffd6a8fdcbcf58357a17878fce7f25b0ea0f77dcfc7b80e0d73aa");
+ const old=cellCE01ClassificationCandidates("intermedio").find(x=>x.id===r.id)!;
+ const proven=assess(r.previous,old.predecessor,1,1),retained=assessCellR147(old.predecessor).decisions.slice(1);
+ const truths=[proven.truth,...retained.map(x=>x.truth)];
+ expect(q.prompt).toBe(r.previous.prompt);expect(q.assertions).toEqual(r.previous.assertions);expect(q.expected).toBe(r.previous.expected);
+ const cause="La conservación de las señales permite relacionar los descendientes observados con sus progenitoras; la marca por sí sola no describe el mecanismo de división.";
+ expect(q.explanation).toBe("Registro A: Verdadero. "+cause+" La atribución coincide. "+retained.map(x=>x.feedback).join(" "));
+ expect(q.explanation).not.toContain("seguimiento de las divisiones");
+ let paths=0;
+ for(let mask=0;mask<8;mask++){
+  const selected=truths.map((_,j)=>Boolean(mask&(1<<j))),events:boolean[]=[];let next=0;
+  const view=render(createElement(ScienceExerciseCard,{item:q,onResult:(ok:boolean)=>events.push(ok),onNext:()=>{next++},isLast:false}));
+  try{
+   expect(screen.getByRole("heading",{name:q.prompt})).toHaveFocus();
+   for(const [j,value] of selected.entries()){
+    expect(screen.queryByTestId("learning-feedback")).toBeNull();
+    fireEvent.click(screen.getByRole("button",{name:value?"Verdadero":"Falso",exact:true}));
+    if(j<2){expect(events).toEqual([]);expect(screen.getByRole("group",{name:"Afirmación "+(j+2)+" de 3"})).toHaveFocus();}
+   }
+   expect(events).toEqual([selected.every((v,j)=>v===truths[j])]);expect(screen.getByTestId("learning-feedback").textContent).toContain(q.explanation);
+   expect(screen.getByRole("group",{name:"Resultado y continuación"})).toHaveFocus();
+   fireEvent.click(screen.getByRole("button",{name:"Continuar",exact:true}));expect(next).toBe(1);paths++;
+  }finally{view.unmount();cleanup();}
+ }
+ const pool=scienceCE01FullCandidatePool("Biología","Célula","intermedio","clasificar");
+ expect(pool.find(x=>x.id===q.id)).toEqual(q);expect(paths).toBe(8);
+ console.log("ADM_CE01_HELD_REVIEW "+JSON.stringify({id:q.id,previous:digest(r.previous),successor:digest(q),B:{status:"VERIFIED",decisions:truths,scope:"unchanged visible decisions"},E:{score:3,reason:cause},H:{paths,focus:true,one_score:true,no_early_feedback:true,continuation:true},G:{scope:"visible prompt/decision unchanged; final R2 bilateral comparison required"},semantic_status:"REVIEW",new_pass:0}));
+});
