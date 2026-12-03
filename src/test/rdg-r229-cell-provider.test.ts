@@ -37,3 +37,16 @@ it("R229 does not change unrelated subtopics",()=>{
   expect(scienceR229CandidatePool("Biología","Genética",level,mode)).toEqual(scienceR205LivePool("Biología","Genética",level,mode));
  }
 });
+
+it("R229 connects both real Ciencias route reads and preserves exact historical route evidence",async()=>{
+ const {cellR205RouteBytes,cellHistoricalBlob}=await import("../../qa/certification/rdg/route-scope-compatibility.mjs");
+ const route=readFileSync("src/routes/naturales.tsx"),src=route.toString("utf8");
+ expect(src).toContain('import {scienceR229CandidatePool} from "@/lib/science-cell-r229-provider";');
+ expect(src.split("scienceR229CandidatePool(topic,subtema,nivel,modo)")).toHaveLength(3);
+ const blob=(b:Buffer)=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+ expect(blob(cellR205RouteBytes(route))).toBe("52e28a20cec2693be7794a782d03f0925e9d4937");
+ expect(blob(cellR205RouteBytes(Buffer.concat([route,Buffer.from("\n")])))).not.toBe("52e28a20cec2693be7794a782d03f0925e9d4937");
+ const path="qa/certification/rdg/cell-r185-adjudication.ts",policy=readFileSync(path),pin="646a87d77f5bb86394607cf58ba8baed51cb2bfe";
+ expect(blob(cellHistoricalBlob(path,pin,policy))).toBe(pin);
+ expect(blob(cellHistoricalBlob(path,pin,Buffer.concat([policy,Buffer.from("\n")])))).not.toBe(pin);
+});

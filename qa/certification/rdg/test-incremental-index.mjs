@@ -431,3 +431,45 @@ test('R225 closes scoped C09 while preserving historical selection, native ledge
  assert.deepEqual(next.fronts.filter(f=>f.block_id!==n.block_id),old.fronts.filter(f=>f.block_id!==o.block_id));
  assert.equal(r.decision,'PASS');assert.equal(r.bilateral.signals,0);assert.deepEqual(r.bilateral.counts,{games:450,study:150,simulacro:24,repaso_stimuli:46});assert.equal(r.study.retained+r.study.successors,r.study.pass);assert.equal(r.new_pass,0);assert.equal(r.teacher_status,'PENDING');assert.equal(r.empirical_status,'NOT_RUN');assert.equal(r.simulacro.global_exam_enabled,false);
 });
+
+test('DEP-04: dependency-only block identifies exact drift even without a prior PASS',()=>{
+ const x=fixture();x.dependencies.ui=h;x.currentDependencies.ui=other;x.ledgers[0].data.records[0].dependency_hashes.ui=h;
+ const index=indexEvidence(x),row=index.entries.find(e=>e.id==='y');
+ assert.deepEqual(row.changed_dependencies,['ui']);
+ assert.deepEqual(row.reasons,['NO_PASS_RECORD','DEPENDENCY_CHANGED']);
+ assert.equal(index.counts.reusable,0);assert.equal(index.counts.revalidation,2);
+ const context={...adjContext,criteria_revision:'7.11',dependencies:{p:h,ui:other},criterion_dependencies:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,k==='H'?['p','ui']:['p']]))};
+ const receipts=[...'ABCDEFGH'].map(k=>receipt(k,{criteria_revision:'7.11',dependencies:k==='H'?{p:h,ui:h}:{p:h}}));
+ const dossier=assembleDossiers(index,receipts,context).records.find(e=>e.id==='y');
+ assert.deepEqual(dossier.pending,['H']);assert.equal(dossier.criteria.B.oracle_status,'VERIFIED');
+ assert.equal(dossier.decision,'REVALIDATE');assert.equal(dossier.new_pass,false);
+ const dispatch=productionDispatch([dispatchFront],[dispatchIndex([],x)]);
+ assert.deepEqual(dispatch.lanes[0].groups[0].items.map(i=>i.changed_dependencies),[['ui'],['ui']]);
+ x.currentItems.set('y',h);
+ const invalid=assembleDossiers(indexEvidence(x),receipts,context).records.find(e=>e.id==='y');
+ assert.equal(invalid.criteria.B.status,'MISSING');
+});
+test('DEP-04: per-ID ledger dependency drift remains distinct from live contract drift',()=>{
+ const x=fixture();x.ledgers[0].data.records[0].dependency_hashes.p=other;
+ const index=indexEvidence(x);
+ assert.deepEqual(index.stale_dependencies,[]);
+ assert.deepEqual(index.entries[0].changed_dependencies,['p']);
+ assert.equal(index.entries[0].queue,'REVALIDACION');
+ assert.equal(index.entries[1].queue,'REVISION_SEMANTICA');
+ assert.equal(index.counts.new_pass,0);
+});
+
+test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without promoting any item',async()=>{
+ const {planCriterionImpact}=await import('./criterion-impact.mjs');
+ const x=fixture();x.dependencies.ui=h;x.currentDependencies.ui=other;x.ledgers[0].data.records[0].dependency_hashes.ui=h;
+ const index=indexEvidence(x);
+ const context={...adjContext,criteria_revision:'7.11',dependencies:{p:h,ui:other},criterion_dependencies:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,k==='H'?['p','ui']:['p']]))};
+ const receipts=[...'ABCDEFGH'].map(k=>receipt(k,{criteria_revision:'7.11',dependencies:k==='H'?{p:h,ui:h}:{p:h},source_ref:k==='H'?'ui':'p',source_sha256:h}));
+ const result=planCriterionImpact(index,receipts,context),row=result.records.find(e=>e.id==='y');
+ assert.deepEqual(row.compatible_review_candidates,[...'ABCDEFG']);assert.deepEqual(row.revalidation_candidates,['H']);
+ assert.equal(row.native_decision,'REVALIDATE');assert.equal(result.new_pass,0);assert.equal(result.publication_authorized,false);
+ const legacy=receipts.map(r=>({...r,criteria_revision:'7.10',dependencies:{p:h,ui:h}}));
+ assert.equal(planCriterionImpact(index,legacy,context).compatible_review_candidates,0);
+ const bad=receipts.map(r=>r.criterion==='B'?{...r,source_sha256:other}:r);
+ assert.throws(()=>planCriterionImpact(index,bad,context),/source not bound/);
+});

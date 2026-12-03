@@ -39,9 +39,15 @@ describe("STEM pilot: frozen PHUMA stimulus and native bank",()=>{
     expect(item).toBeDefined();
     expect(item?.prompt).toBe(c.stimulus);
     expect(item?.expected).toBe(c.expected);
-    expect(independent(c.stimulus)).toBe(c.expected);
-    expect(independent(c.stimulus)).toBe(item?.expected);
-    expect(createHash("sha256").update(JSON.stringify(item)).digest("hex")).toBe(c.content_hash);
+    const result=independent(c.stimulus);
+    expect(result).toBe(c.expected);
+    expect(result).toBe(item?.expected);
+    const contentHash=createHash("sha256").update(JSON.stringify(item)).digest("hex");
+    expect(contentHash).toBe(c.content_hash);
+    expect(()=>independent(c.stimulus.replace(" − "," + "))).toThrow();
+    const stimulusHash=createHash("sha256").update(c.stimulus,"utf8").digest("hex");
+    // No answer, stimulus or key in the observable receipt.
+    console.log("STEM_PILOT_ID "+JSON.stringify({schema:1,id:c.id,content_hash:contentHash,stimulus_sha256:stimulusHash,oracle:"PLAY_BIGINT_RATIONAL_V1",checks:["bank_identity","exact_oracle","wrong_operator_rejected"],certification_transfer:false}));
   });
 });
 

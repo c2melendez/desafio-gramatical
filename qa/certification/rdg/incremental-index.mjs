@@ -1,7 +1,7 @@
 // Incremental index of existing evidence; this does NOT adjudicate or promote any exercise.
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {scopedReviewDependency} from './route-scope-compatibility.mjs';
+import {scopedReviewDependency,cellHistoricalBlob} from './route-scope-compatibility.mjs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
@@ -56,14 +56,19 @@ export function indexEvidence({scope,manifests,ledgers,dependencies,currentDepen
   if(!f.rubric||Object.keys(f.rubric).sort().join('')!=='ABCDEFGH'||Object.values(f.rubric).some(v=>!Number.isInteger(v.score)||v.score<3||v.score>4||typeof v.reason!=='string'||!v.reason.trim()))reasons.push('RUBRIC_INCOMPLETE');
   if(!Array.isArray(f.reason_codes)||f.reason_codes.length)reasons.push('BLOCKING_REASON');
   if(!f.evidence_fingerprint||f.evidence_fingerprint.id!==f.id||(f.evidence_fingerprint.hash??f.evidence_fingerprint.content_hash)!==f.content_hash)reasons.push('FINGERPRINT_MISMATCH');
-  if(staleDeps.length||Object.entries(dependencies).some(([k,v])=>f.dependency_hashes?.[k]!==v))reasons.push('DEPENDENCY_CHANGED');
-  pass.set(f.id,{ledger:path,reasons});
+  const ledgerDrift=Object.entries(dependencies).filter(([k,v])=>f.dependency_hashes?.[k]!==v).map(([k])=>k);
+  if(staleDeps.length||ledgerDrift.length)reasons.push('DEPENDENCY_CHANGED');
+  pass.set(f.id,{ledger:path,reasons,ledgerDrift});
  }
  const entries=[...selected].map(([id,item])=>{
   const f=pass.get(id),live=currentItems.get(id),reasons=[...(f?.reasons??['NO_PASS_RECORD'])];
   if(live===undefined)reasons.push('LIVE_ID_MISSING');else if(live!==item.content_sha256)reasons.push('LIVE_CONTENT_CHANGED');
+  // A dependency-only block must be explicit even for unadmitted IDs so the
+  // 7.11 assembler can retain exact criterion receipts under trusted policy.
+  const changed_dependencies=[...new Set([...staleDeps,...(f?.ledgerDrift??[])])].sort();
+  if(changed_dependencies.length&&!reasons.includes('DEPENDENCY_CHANGED'))reasons.push('DEPENDENCY_CHANGED');
   const blocked=live!==item.content_sha256||staleDeps.length>0;
-  return {id,content_sha256:item.content_sha256,live_content_sha256:live??null,manifest:item.manifest,ledger:f?.ledger??null,queue:blocked||f?.reasons.length?'REVALIDACION':!f?'REVISION_SEMANTICA':'EVIDENCIA_VIGENTE',reasons};
+  return {id,content_sha256:item.content_sha256,live_content_sha256:live??null,manifest:item.manifest,ledger:f?.ledger??null,queue:blocked||f?.reasons.length?'REVALIDACION':!f?'REVISION_SEMANTICA':'EVIDENCIA_VIGENTE',reasons,...(changed_dependencies.length?{changed_dependencies}: {})};
  });
  const counts={selected:entries.length,registered_pass:pass.size,reusable:entries.filter(x=>x.queue==='EVIDENCIA_VIGENTE').length,revalidation:entries.filter(x=>x.queue==='REVALIDACION').length,review:entries.filter(x=>x.queue==='REVISION_SEMANTICA').length,new_pass:0};
  return {counts,stale_dependencies:staleDeps,entries};
@@ -79,7 +84,7 @@ export async function readNativeLedger(path,read=path=>readFileSync(path)){
  need(proof.published_sha==='f64a28a7e06efc74c81b68042ce15b5041b6a7f3'&&proof.production_ci===46949309396&&proof.production_ci_status==='SUCCESS'&&proof.production_ci_job===143705923253&&proof.browser_job===143705922496&&proof.render_deploy==='dep-dc86ismk1f9s739sg9u0'&&proof.render_status==='LIVE_WHEN_OBSERVED'&&proof.pr_ci===46948788000&&proof.pr_ci_status==='SUCCESS'&&proof.review_head==='00f1e69184be77e5bcb889beafb64870fd39517f'&&proof.bilateral_run===46874155375,'unverified publication evidence');
  const required=['qa/certification/rdg/cell-r185-adjudication.ts','qa/certification/rdg/cell-r209-admission.ts','qa/certification/rdg/adjudication.mjs','qa/certification/rdg/selections/NATURALES-01-R205.json','qa/certification/rdg/continuity-v205.json','qa/certification/rdg/evidence/R142-reading-cell-publication-candidate.json','src/lib/science-cell-r205-activation.ts','qa/certification/rdg/contracts/NATURALES-01-R205.json'];
  need(Object.keys(data.source_blob_pins??{}).length===required.length,'incomplete dossier source pins');
- for(const p of required){const bytes=read(p);need(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===data.source_blob_pins[p],'stale dossier source '+p);}
+ for(const p of required){const bytes=cellHistoricalBlob(p,data.source_blob_pins[p],read(p));need(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===data.source_blob_pins[p],'stale dossier source '+p);}
  // Keep the pinned historical R209 bytes; the successor may only add the
  // narrowly scoped dependency check. A different modification is rejected.
  const original=read('qa/certification/rdg/cell-r209-admission.ts').toString('utf8');
@@ -189,7 +194,7 @@ export function productionDispatch(fronts,indexes){
    need((e.action==='PRESERVAR_EVIDENCIA')===(row.queue==='EVIDENCIA_VIGENTE'),'dispatch preservation mismatch');
    if(e.action==='ADJUDICAR_SUCESOR'||e.action==='REVISION_ORDINARIA')
     need(row.queue==='REVISION_SEMANTICA'&&row.live_content_sha256===row.content_sha256,'dispatch stale review');
-   groups.get(e.action).push({id:e.id,content_sha256:e.content_sha256});
+   groups.get(e.action).push({id:e.id,content_sha256:e.content_sha256,...(e.action==='REVALIDAR'?{reasons:row.reasons??[],changed_dependencies:row.changed_dependencies??[]}: {})});
   }
   for(const a of actions)need(q.counts[a]===groups.get(a).length,'dispatch action count mismatch');
   const review=groups.get('ADJUDICAR_SUCESOR').length+groups.get('REVISION_ORDINARIA').length;

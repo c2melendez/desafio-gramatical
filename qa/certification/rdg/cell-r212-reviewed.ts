@@ -1,3 +1,4 @@
+import {cellHistoricalBlob} from "./route-scope-compatibility.mjs";
 // Successor-specific review, using the historical R185 criterion policy,
  // independently reconstructed decisions and current exact-content H evidence.
  // G may consume the observed symmetric screen and an individual pair/distribution review. No promotion.
@@ -439,7 +440,7 @@ export function assembleCellR212Reviewed(read=readFileSync,includeG=false){
  const dependencies:Record<string,string>={};
  const fixed:Record<string,string>={[policyPath]:"646a87d77f5bb86394607cf58ba8baed51cb2bfe",[feedbackPath]:"26db44bba5ff1f77f4b3cbbcc00ada28a0ff4398"};
  for(const [path,pin] of Object.entries({...fixed,...h.source_blob_pins,...JSON.parse(read(bPath).toString("utf8")).source_blob_pins})){
-  const bytes=read(path);need(blob(bytes)===pin,"stale review dependency "+path);dependencies[path]=sha(bytes);
+  const bytes=cellHistoricalBlob(path,pin,read(path));need(blob(bytes)===pin,"stale review dependency "+path);dependencies[path]=sha(bytes);
  }
  for(const path of [bPath,hPath,planPath])dependencies[path]=sha(read(path));
  const plan=JSON.parse(read(planPath).toString("utf8")),objectives=new Set<string>(plan.route_specs[0].objectives.map((o:{id:string})=>o.id));

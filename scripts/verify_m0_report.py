@@ -40,14 +40,17 @@ def inspect(report, sha):
         if stage.get('status')=='NOT_APPLICABLE' and not stage.get('reason'):
             problems.append('N/A sin justificación: '+str(name))
     shared = [s for s in by.values() if 'shared_execution_from' in s]
+    allowed = {'regresion_y_funcional': ('regresion_suite_existente', ['bun','run','test'])}
+    if report.get('version') == 3:
+        allowed['mutacion_critica'] = ('mutaciones_m0_integracion_y_progreso', ['node','--import','./scripts/ts-resolve.mjs','scripts/test-m0-critical-mutations.mjs'])
     for stage in shared:
         name = stage.get('name')
         origin = by.get(stage.get('shared_execution_from'), {})
-        # One allowed same-report pair, not a generic trust mechanism.
-        valid = (report.get('version') == 2
-                 and name == 'regresion_y_funcional'
-                 and stage.get('shared_execution_from') == 'regresion_suite_existente'
-                 and stage.get('command') == origin.get('command') == ['bun','run','test']
+        # Explicit versioned allowlist; never accept generic command aliases.
+        expected = allowed.get(name)
+        valid = (report.get('version') in (2,3) and expected is not None
+                 and stage.get('shared_execution_from') == expected[0]
+                 and stage.get('command') == origin.get('command') == expected[1]
                  and stage.get('required') is True and origin.get('required') is True
                  and 'shared_execution_from' not in origin
                  and stage.get('status') == origin.get('status') in ('PASS', 'FAIL')
@@ -62,8 +65,8 @@ def inspect(report, sha):
                      and isinstance(origin.get('stdout'), str) and isinstance(origin.get('stderr'), str))
         if not valid:
             problems.append('ejecución compartida inválida: '+str(name))
-    if report.get('version') == 2 and len(shared) != 1:
-        problems.append('informe v2 requiere una referencia de regresión explícita')
+    if report.get('version') in (2,3) and {s.get('name') for s in shared} != set(allowed):
+        problems.append('referencias compartidas requeridas ausentes o alteradas')
     missing=REQUIRED-set(by)
     if missing:problems.append('etapas ausentes: '+', '.join(sorted(missing)))
     if report.get('module')!='M0':problems.append('módulo incorrecto')
