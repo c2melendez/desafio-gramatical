@@ -680,6 +680,7 @@ jobs:
           M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-spanish-navigation.mjs
           RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-rdg-candidates-browser.mjs
           RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-operations-r5-browser.mjs
+          M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-cell-r2-browser.mjs
       - name: Conservar capturas y solicitudes de red
         if: always()
         uses: actions/upload-artifact@v4
@@ -691,5 +692,6 @@ jobs:
             m4-spanish-evidence/
             m4-rdg-production-evidence/
             m4-rdg-operations-r5-evidence/
+            m4-rdg-cell-r2-evidence/
           if-no-files-found: warn
           retention-days: 30
