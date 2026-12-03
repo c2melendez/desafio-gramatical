@@ -42,13 +42,15 @@ def inspect(report, sha):
         shared_from = stage.get('shared_execution_from')
         if shared_from is not None:
             origin = by_name.get(shared_from, {})
-            if (report.get('version') != 2 or name != 'regresion_y_funcional'
-                    or shared_from != 'regresion_suite_existente'
+            permitted = ((report.get('version') in (2,3) and name == 'regresion_y_funcional' and shared_from == 'regresion_suite_existente')
+                         or (report.get('version') == 3 and name == 'mutacion_critica' and shared_from == 'mutaciones_m0_integracion_y_progreso'))
+            if (not permitted
                     or origin.get('command') != command
                     or 'shared_execution_from' in origin
                     or stage.get('status') != origin.get('status')
                     or stage.get('exit_code') != origin.get('exit_code')
-                    or seconds != 0 or 'stdout' in stage or 'stderr' in stage):
+                    or seconds != 0 or 'stdout' in stage or 'stderr' in stage
+                    or stages.index(origin) + 1 != stages.index(stage)):
                 raise ValueError('referencia compartida inválida')
             shared_count += 1
             executed = False
