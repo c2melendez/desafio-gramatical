@@ -2,7 +2,7 @@ import sys
 import subprocess
 import unittest
 from unittest.mock import patch
-from qa_m0 import acceptable, run_stage, run_regression_pair
+from qa_m0 import acceptable, run_stage, run_regression_pair, run_mutation_pair
 
 class RunnerTests(unittest.TestCase):
     def test_detects_failure(self):
@@ -46,6 +46,18 @@ class RunnerTests(unittest.TestCase):
                 self.assertEqual(pair[1]['status'], status)
                 self.assertNotIn('stdout', pair[1])
                 self.assertEqual(acceptable(pair), status=='PASS')
+
+    def test_mutation_pair_executes_once_and_propagates_failure(self):
+        cmd=['node','--import','./scripts/ts-resolve.mjs','scripts/test-m0-critical-mutations.mjs']
+        for status, code in [('PASS',0),('FAIL',7),('FAIL',None)]:
+            origin={'name':'mutaciones_m0_integracion_y_progreso','required':True,'status':status,'command':cmd}
+            if code is not None: origin['exit_code']=code
+            with self.subTest(status=status,code=code),patch('qa_m0.run_stage',return_value=origin) as call:
+                pair=run_mutation_pair()
+                call.assert_called_once_with('mutaciones_m0_integracion_y_progreso',cmd)
+                self.assertEqual(pair[1]['shared_execution_from'],origin['name'])
+                self.assertEqual(pair[1]['status'],status)
+                self.assertEqual(acceptable(pair),status=='PASS')
 
     def test_ci_uses_native_runner_once_and_retains_required_controls(self):
         import ast
