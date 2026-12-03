@@ -153,8 +153,10 @@ it("CE-01 rejects causal-feedback substitution, contradiction and missing correc
  * these exact candidate hashes; the same checks run in this candidate suite.
  * No ledger mutation, activation or publication authorization is emitted.
  */
-it("CE-01 native successor dossiers: adjudicate nine frozen identities without transferring predecessor PASS",async()=>{
+it("CE-01 native successor dossiers: adjudicate nine repaired frozen identities without transferring predecessor PASS",async()=>{
  const {readFileSync}=await import("node:fs");
+ const {cellCE01HeldRepair,scienceCE01FullCandidatePool}=await import("@/lib/science-cell-ce01-provider");
+ const repaired=cellCE01HeldRepair();
  const {assembleDossiers}=await import("../../qa/certification/rdg/adjudication.mjs");
  const sha=(b:Buffer)=>createHash("sha256").update(b).digest("hex");
  const blob=(b:Buffer)=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
@@ -185,7 +187,7 @@ it("CE-01 native successor dossiers: adjudicate nine frozen identities without t
  const prior=JSON.parse(readFileSync(oldPath,"utf8"));
  expect(prior.status).toBe("NATIVE_PUBLISHED_SEMANTIC_ADMISSION");
  const predecessors=new Map<string,{content_hash:string;decision:string}>(prior.decisions.map((x:{id:string;content_hash:string;decision:string})=>[x.id,x]));
- const observed=new Map<string,{hash:string;near:number}>(observedCE01.map(([id,hash,near])=>[id,{hash,near}]));
+ const observed=new Map(currentCE01Pairs.map(q=>[q.id,{hash:q.hash,near:q.peers.length}]));
  // Independent case-specific disciplinary judgments, not difficulty labels.
  const rationale=[
   ["Reconoce en un ciliado actividad vital sin órganos ni tejidos.","Reconoce relación progenitora-descendientes observada en una bacteria.","Reconoce ausencia de citoplasma y dependencia de hospedero como límite acelular."],
@@ -198,13 +200,13 @@ it("CE-01 native successor dossiers: adjudicate nine frozen identities without t
  const lineage:{id:string;previous:string;successor:string;objective_ids:string[]}[]=[];
  for(const [stage,level] of SCIENCE_LEVELS.entries()){
   const baseline=cellR147Classification(level),candidates=cellCE01ClassificationCandidates(level);
-  const replace=new Map(candidates.map(x=>[x.id,x.successor]));
-  const projected=baseline.map(x=>replace.get(x.id)??x);
+  const projected=scienceCE01FullCandidatePool("Biología","Célula",level,"clasificar");
   expect(projected.map(x=>x.expected)).toEqual(baseline.map(x=>x.expected));
   expect(new Set(projected.map(x=>JSON.stringify(parse(x)!.slice(2).sort()))).size).toBe(baseline.length);
   for(const [i,r] of candidates.entries()){
-   const q=r.successor,pred=predecessors.get(r.id)!,proof=observed.get(r.id)!;
-   const check=assess(q,r.predecessor,stage,i),hash=digest(q);
+   const q=r.id===repaired.id?repaired.successor:r.successor,pred=predecessors.get(r.id)!,proof=observed.get(r.id)!;
+   const check=assess(r.successor,r.predecessor,stage,i),hash=digest(q);
+   if(r.id===repaired.id){const {explanation:before,...old}=r.successor,{explanation:after,...fixed}=q;expect(fixed).toEqual(old);expect(after).toContain("la marca por sí sola no describe el mecanismo de división");expect(after).not.toContain("seguimiento de las divisiones");}
    expect(pred.decision).toBe("PASS_SEMANTIC");
    expect(pred.content_hash).toBe(digest(r.predecessor));
    expect(proof.hash).toBe(hash);expect(hash).not.toBe(pred.content_hash);
@@ -215,31 +217,27 @@ it("CE-01 native successor dossiers: adjudicate nine frozen identities without t
    const retained=assessCellR147(r.predecessor).decisions.slice(1);
    const reasons:Record<string,string>={
     A:"Guía PHUMA 2026 p. física 8, plan R205 CE-01 y "+retained.map(x=>x.objective).join("/")+". "+rationale[stage][i],
-    B:"Testigo visible CE-01 independiente y reconstrucción R147 de B/C: "+[check.truth,...retained.map(x=>x.truth)].join(", ")+". CI 47122975612, job 144311611535.",
+    B:"Testigo visible CE-01 independiente y reconstrucción R147 de B/C: "+[check.truth,...retained.map(x=>x.truth)].join(", ")+". CI 47135406006, job 144356015345.",
     C:"Atribución contrastada "+witness[stage][i][1]+" frente a "+witness[stage][i][2]+"; B/C conservan contraste disciplinar "+retained.map(x=>x.concept).join("/")+"; secuencia V/F y distribución anterior intactas.",
     D:"Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: "+witness[stage][i][0]+".",
-    E:causalWitness[stage][i]+" La explicación explícita de B/C se coteja con R147. CI 47122975612: negativos de sustitución, contradicción y omisión.",
+    E:(r.id===repaired.id?"La conservación de las señales permite relacionar los descendientes observados con sus progenitoras; la marca por sí sola no describe el mecanismo de división.":causalWitness[stage][i])+" La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión.",
     F:rationale[stage][i]+" Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica.",
-    G:"Consolidación controlada: "+proof.near+" señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47102496294/job 144239579380 sin colisión con Repaso ni Estudio/Simulacro.",
-    H:"Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47122975612; sin pretensión de aval docente ni prueba física."
+    G:"Consolidación controlada: "+proof.near+" señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro.",
+    H:"Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física."
    };
    entries.push({id:q.id,content_sha256:hash,live_content_sha256:hash,queue:"REVISION_SEMANTICA",reasons:["NO_PASS_RECORD"]});
-   // The intermediate lineage statement reports separation of descendants,
-   // not the division event explicitly. Do not elevate an overclaim in E.
    for(const k of "ABCDEFGH"){
-    const exception=k==="E"&&stage===1&&i===1;
-    receipts.push({receipt_id:q.id+":CE01:"+k,id:q.id,content_sha256:hash,repository:context.repository,scope:context.scope,criteria_revision:context.criteria_revision,dependencies,criterion:k,kind:"INDIVIDUAL_CRITERION",reason:exception?"REVIEW: el estímulo observa separación y marca de descendientes, no registra explícitamente las divisiones que afirma la explicación. Reparar precisión de E y repetir controles afectados.":reasons[k],source_ref:sourcePath,source_sha256:dependencies[sourcePath],score:exception?2:3,...(k==="B"?{oracle_status:"VERIFIED"}:{})});
+    receipts.push({receipt_id:q.id+":CE01-current:"+k,id:q.id,content_sha256:hash,repository:context.repository,scope:context.scope,criteria_revision:context.criteria_revision,dependencies,criterion:k,kind:"INDIVIDUAL_CRITERION",reason:reasons[k],source_ref:sourcePath,source_sha256:dependencies[sourcePath],score:3,...(k==="B"?{oracle_status:"VERIFIED"}:{})});
    }
    lineage.push({id:q.id,previous:pred.content_hash,successor:hash,objective_ids:check.objective_ids});
   }
  }
  const dossier=assembleDossiers({entries},receipts,context);
  expect(dossier.records).toHaveLength(9);
- expect(dossier.counts.SUBMIT_NATIVE_ADJUDICATION).toBe(8);
- expect(dossier.counts.REPAIR).toBe(1);
- expect(dossier.records.find((x:{decision:string})=>x.decision==="REPAIR")?.id).toBe("science-m1-biologia-celula-clasificar-intermedio-1");
+ expect(dossier.counts.SUBMIT_NATIVE_ADJUDICATION).toBe(9);
+ expect(dossier.records.every((x:{decision:string})=>x.decision==="SUBMIT_NATIVE_ADJUDICATION")).toBe(true);
  expect(dossier.new_pass).toBe(0);expect(dossier.publication_authorized).toBe(false);
- console.log("ADM_CE01_NATIVE_DOSSIER "+JSON.stringify({source_run:47122975612,source_job:144311611535,lineage,dossier}));
+ console.log("ADM_CE01_NATIVE_DOSSIER "+JSON.stringify({source_run:47135406006,source_job:144356015345,bilateral_run:47137906755,bilateral_job:144364984627,lineage,dossier}));
 });
 
 it("CE01 projects only the eight observed complete successors into the exact current 450-item R229 inventory",async()=>{
