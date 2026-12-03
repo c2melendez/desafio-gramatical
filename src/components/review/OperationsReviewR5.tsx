@@ -54,10 +54,11 @@ function Guided({task,transfer,options,onChecked}:{task:ReviewTask;transfer:bool
  </section>;
 }
 export function OperationsReviewR5({back}:{back:ReactNode}){
- const [stage,setStage]=useState(initial),[attempted,setAttempted]=useState(false),[confirmSkip,setConfirmSkip]=useState(false);
+ const [stage,setStage]=useState(0),[restored,setRestored]=useState(false),[attempted,setAttempted]=useState(false),[confirmSkip,setConfirmSkip]=useState(false);
  const [transferOptions]=useState(()=>balanceTransferOptions(R5_TRANSFER));
  const heading=useRef<HTMLHeadingElement>(null),current=R5_STAGES[stage];
- useEffect(()=>{heading.current?.focus();try{localStorage.setItem(STORE,String(stage));}catch{/* optional storage */}},[stage]);
+ useEffect(()=>{setStage(initial());setRestored(true);},[]);
+ useEffect(()=>{if(!restored)return;heading.current?.focus();try{localStorage.setItem(STORE,String(stage));}catch{/* optional storage */}},[stage,restored]);
  const go=(n:number)=>{setStage(Math.max(0,Math.min(R5_STAGES.length-1,n)));setAttempted(false);setConfirmSkip(false);};
  const next=()=>{if(current.kind!=="chapter"&&!attempted&&!confirmSkip){setConfirmSkip(true);return;}go(stage+1);};
  return <main id="contenido-principal" className="mx-auto max-w-3xl px-4 py-6 space-y-4">

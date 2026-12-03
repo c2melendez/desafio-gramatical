@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import {OperationsReview} from "@/components/review/OperationsReview";
+import {OperationsReviewR5} from "@/components/review/OperationsReviewR5";
 import {ReadingCellCandidateShell,resolveReviewCandidate} from "@/components/review/ReadingCellCandidateShell";
 import {supportsReview} from "@/lib/rdg/operations";
 import {achievementKey,loadAchievements} from "@/lib/perfect-achievements";
@@ -71,7 +71,7 @@ function Home() {
  };
  if(selected.repaso){
   const back=<Link to="/" search={{area:selected.area,tema:selected.tema,subtema:selected.subtema,modo:selected.modo,nivel:selected.nivel}} className="tile inline-block bg-card">← Volver a los juegos</Link>;
-  if(supportsReview(selected.area,selected.tema,selected.subtema))return <OperationsReview back={back}/>;
+  if(supportsReview(selected.area,selected.tema,selected.subtema))return <OperationsReviewR5 back={back}/>;
   if(resolveReviewCandidate(selected))return <ReadingCellCandidateShell selection={selected} back={back}/>;
  }
  return (

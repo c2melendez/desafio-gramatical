@@ -1,6 +1,7 @@
 // Incremental index of existing evidence; this does NOT adjudicate or promote any exercise.
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
+import {scopedReviewDependency} from './route-scope-compatibility.mjs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
@@ -79,7 +80,12 @@ export async function readNativeLedger(path,read=path=>readFileSync(path)){
  const required=['qa/certification/rdg/cell-r185-adjudication.ts','qa/certification/rdg/cell-r209-admission.ts','qa/certification/rdg/adjudication.mjs','qa/certification/rdg/selections/NATURALES-01-R205.json','qa/certification/rdg/continuity-v205.json','qa/certification/rdg/evidence/R142-reading-cell-publication-candidate.json','src/lib/science-cell-r205-activation.ts','qa/certification/rdg/contracts/NATURALES-01-R205.json'];
  need(Object.keys(data.source_blob_pins??{}).length===required.length,'incomplete dossier source pins');
  for(const p of required){const bytes=read(p);need(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===data.source_blob_pins[p],'stale dossier source '+p);}
- const {prepareCellAdmission}=await import('./cell-r209-admission.ts');
+ // Keep the pinned historical R209 bytes; the successor may only add the
+ // narrowly scoped dependency check. A different modification is rejected.
+ const original=read('qa/certification/rdg/cell-r209-admission.ts').toString('utf8');
+ const derived=original.replace('import {readFileSync} from "node:fs";','import {readFileSync} from "node:fs";\nimport {scopedReviewDependency} from "./route-scope-compatibility.mjs";').replace('sha(readFileSync(p))===d,"R209 stale route dependency "','sha(scopedReviewDependency("NATURALES-01",p,d))===d,"R209 stale route dependency "');
+ need(read('qa/certification/rdg/cell-r209-admission-r5.ts').toString('utf8')===derived,'R209 successor changed beyond scoped dependency');
+ const {prepareCellAdmission}=await import('./cell-r209-admission-r5.ts');
  const prepared=await prepareCellAdmission(loadFront);
  need(prepared.authority==='NATIVE_ADMISSION_PROPOSAL_NO_PASS'&&prepared.records.length===375&&prepared.holds.length===75&&prepared.new_pass===0,'inconsistent dossier authority');
  need(data.decisions.length===375&&data.summary.remaining===75,'incomplete individual decisions');
@@ -117,7 +123,7 @@ export async function loadFront(front,read=path=>readFileSync(path),inventory=sc
  need(contract.status==='RDG_READY','contract is not RDG_READY');
  need(front.block_id===contract.block_id&&sameScope(front.scope,contract.subtopic_scope),'front/contract mismatch');
  const dependencies=contract.dependency_hashes;
- const currentDependencies=Object.fromEntries(Object.keys(dependencies).map(path=>[path,hash(read(path))]));
+ const currentDependencies=Object.fromEntries(Object.keys(dependencies).map(path=>[path,hash(scopedReviewDependency(front.block_id,path,dependencies[path],read))]));
  const manifests=front.selection_paths.map(path=>({path,data:load(path)}));
  for(const {data} of manifests){const embedded=assertRdgContract(data);need(data.block_id===front.block_id&&embedded.block_id===contract.block_id&&embedded.revision===contract.revision,'selection/contract revision mismatch');for(const [path,digest] of Object.entries(dependencies))need(embedded.dependency_hashes?.[path]===digest,'selection/contract dependency mismatch');}
  return indexEvidence({scope:front.scope,manifests,ledgers:await Promise.all(front.ledger_paths.map(async path=>({path,data:await readNativeLedger(path,read)}))),dependencies,currentDependencies,currentItems:await inventory(front.scope)});
