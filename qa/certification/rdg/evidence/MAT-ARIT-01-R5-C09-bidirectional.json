@@ -1,0 +1,248 @@
+{
+  "authority": "R5_C09_LOCAL_MAPPING_CANDIDATE_NO_NEW_PASS",
+  "scope": "MAT-ARIT-01",
+  "revision": "5",
+  "historical_mapping": {
+    "path": "src/test/rdg-operations-r5-coverage.test.ts",
+    "git_blob": "81fd3f9babde3acbf8a36d4c1eadfe1334999eab"
+  },
+  "additions": {
+    "resta-anidada-distributiva": {
+      "nodes": [
+        "A15",
+        "OP-03"
+      ],
+      "reason": "A13 enseña el alcance de la resta; A15 y OP-03 enseñan explícitamente el signo exterior al distribuir, de modo que se cubren los dos objetivos históricos según la decisión real del reactivo."
+    },
+    "raiz-racionales-signos": {
+      "nodes": [
+        "OP-04"
+      ],
+      "reason": "OP-04 formaliza raíz principal y unidades fraccionarias; A6/A9 aplican esas reglas. Se explicita la correspondencia inversa del capítulo, sin convertirlo en un ejercicio."
+    },
+    "cociente-de-diferencia-racional-con-raiz": {
+      "nodes": [
+        "OP-04"
+      ],
+      "reason": "OP-04 formaliza raíz principal y unidades fraccionarias; A6/A9 aplican esas reglas. Se explicita la correspondencia inversa del capítulo, sin convertirlo en un ejercicio."
+    },
+    "cancelacion-cruzada-de-productos": {
+      "nodes": [
+        "T32-R5"
+      ],
+      "reason": "El diagnóstico de cancelación inválida T32-R5 exige distinguir factor y término aditivo. Los reactivos clasificar-avanzado-6, -7 y -8 (MAT-ARIT-01-R171-pass) presentan la afirmación falsa sobre el valor del producto común cancelado (72, 100 y 130 respectivamente); sus explicaciones identifican el término correcto (168, 200 y 234). Es una aplicación real de la misma regla, no una mera coincidencia de OP-03."
+    }
+  },
+  "links": {
+    "prioridad-de-operaciones": [
+      "A2",
+      "A3",
+      "T5"
+    ],
+    "resta-de-entero-negativo": [
+      "A11",
+      "T10"
+    ],
+    "cociente-con-agrupacion": [
+      "A3",
+      "Divisor agrupado"
+    ],
+    "producto-negativo-y-suma": [
+      "A12"
+    ],
+    "cero-dividido-por-no-cero": [
+      "OP-01",
+      "T17",
+      "T30-R5"
+    ],
+    "division-producto-izquierda-derecha": [
+      "A3",
+      "T5"
+    ],
+    "enteros-desplazamiento-signos": [
+      "A1"
+    ],
+    "precedencia-sin-parentesis": [
+      "A2",
+      "A3"
+    ],
+    "modificar-parentesis-y-factor": [
+      "A4"
+    ],
+    "presupuesto-dos-compras": [
+      "Saldo con dos compras"
+    ],
+    "reconstruir-inventario-inicial": [
+      "A18"
+    ],
+    "comparar-cambios-compensados": [
+      "A17"
+    ],
+    "reconstruir-cantidad-por-grupo": [
+      "A7"
+    ],
+    "comparar-ofertas-con-cargos-fijos": [
+      "A10"
+    ],
+    "cociente-de-diferencia-racional-con-raiz": [
+      "A9",
+      "OP-04"
+    ],
+    "cambio-contextual-inventario": [
+      "A4",
+      "Cajas restantes y cambio por caja",
+      "T26"
+    ],
+    "inventario-flujos-independientes": [
+      "Dos flujos independientes",
+      "A18"
+    ],
+    "reparto-neto-exacto": [
+      "A19",
+      "T31-R5"
+    ],
+    "raiz-producto-suma-resta": [
+      "A20",
+      "T5"
+    ],
+    "raiz-racionales-signos": [
+      "A6",
+      "T29",
+      "OP-04"
+    ],
+    "distributiva-y-cancelacion": [
+      "A5",
+      "T32-R5"
+    ],
+    "factor-comun-diferencia-compuesta": [
+      "Diferencia con factor común",
+      "A25-R5"
+    ],
+    "resta-anidada-distributiva": [
+      "A13",
+      "T12",
+      "A15",
+      "OP-03"
+    ],
+    "cancelacion-cruzada-de-productos": [
+      "A15",
+      "T32-R5"
+    ],
+    "dos-raices-en-producto-agrupado": [
+      "A20"
+    ],
+    "completar-igualdad-distributiva": [
+      "A8"
+    ],
+    "factor-desconocido-tras-cancelar": [
+      "A16"
+    ],
+    "raiz-racional-resta-agrupada": [
+      "Raíz racional y diferencia agrupada",
+      "T19"
+    ],
+    "distribuir-sobre-raiz-racional": [
+      "Factor y raíz racional",
+      "A9"
+    ],
+    "distributiva-signo-negativo": [
+      "A5",
+      "A15"
+    ],
+    "factor-comun-dos-grupos": [
+      "A14"
+    ],
+    "diferencia-productos-no-identicos": [
+      "Productos distintos",
+      "T27"
+    ],
+    "raiz-producto-cociente-agrupado": [
+      "A3",
+      "A20",
+      "T5"
+    ],
+    "raiz-producto-racionales-combinados": [
+      "A6",
+      "A9",
+      "T29"
+    ],
+    "jerarquía de operaciones": [
+      "OP-01",
+      "A2",
+      "A3"
+    ],
+    "interpretación y modificación de operandos": [
+      "OP-02",
+      "A4"
+    ],
+    "distributividad, signos y agrupación": [
+      "OP-03",
+      "A5",
+      "A13"
+    ],
+    "r63-inversa-corchete": [
+      "A21-R5",
+      "A22-R5"
+    ],
+    "r93-grupos-distintos-y-factor-faltante": [
+      "T27",
+      "A16"
+    ],
+    "r63-no-cancelacion-grupos-distintos": [
+      "Productos distintos",
+      "T27"
+    ],
+    "r63-inversa-dos-raices": [
+      "A24-R5",
+      "T34-R5"
+    ],
+    "r93-cancelacion-y-equilibrio": [
+      "A5",
+      "A16",
+      "A21-R5"
+    ],
+    "r63-raiz-corchete-dos-productos": [
+      "A13",
+      "A20",
+      "T5"
+    ],
+    "r63-factor-comun-cociente-traslado": [
+      "A25-R5"
+    ],
+    "r101-aislar-producto-tras-otro-producto": [
+      "A21-R5",
+      "T34-R5"
+    ],
+    "r101-incognita-como-sustraendo-interior": [
+      "A22-R5"
+    ],
+    "r101-cociente-agrupado-y-factor": [
+      "A16",
+      "Divisor agrupado",
+      "T34-R5"
+    ],
+    "r101-recuperar-cociente-y-desagrupar": [
+      "A21-R5",
+      "Divisor agrupado"
+    ],
+    "r101-invertir-factor-y-corchete": [
+      "A21-R5",
+      "A22-R5"
+    ],
+    "r119-diferencia-productos-misma-incognita": [
+      "A23-R5",
+      "A15"
+    ],
+    "r119-sustraendo-frente-producto-dos-miembros": [
+      "A23-R5",
+      "A22-R5"
+    ],
+    "r119-factor-agrupado-y-comparar-coeficientes": [
+      "A23-R5",
+      "A14",
+      "T33-R5"
+    ]
+  },
+  "c09": "OPEN_PENDING_EXECUTION",
+  "new_pass": 0
+}
