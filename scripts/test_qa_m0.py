@@ -12,14 +12,14 @@ class RunnerTests(unittest.TestCase):
         self.assertFalse(acceptable([stage]))
 
     def test_only_full_regression_gets_extended_budget(self):
-        for command, expected in [(['bun','run','test'],240), (['bun','run','build'],120)]:
+        for command, expected in [(['bun','run','test'],420), (['bun','run','build'],120)]:
             with self.subTest(command=command), patch('qa_m0.subprocess.run', return_value=subprocess.CompletedProcess(command,0,'ok','')) as call:
                 self.assertEqual(run_stage('stage', command)['status'], 'PASS')
                 self.assertEqual(call.call_args.kwargs['timeout'], expected)
 
     def test_timeout_still_blocks(self):
         command = ['bun','run','test']
-        with patch('qa_m0.subprocess.run', side_effect=subprocess.TimeoutExpired(command,240)):
+        with patch('qa_m0.subprocess.run', side_effect=subprocess.TimeoutExpired(command,420)):
             stage=run_stage('regresion_suite_existente',command)
             self.assertEqual(stage['status'],'FAIL')
             self.assertFalse(acceptable([stage]))
