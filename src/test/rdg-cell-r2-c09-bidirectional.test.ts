@@ -17,6 +17,8 @@ type Row={id:string;content_hash:string;decision:string;objective_ids:string[]};
 type Selected={id:string;content_sha256:string;objective_ids:string[]};
 // Each specific family maps to pedagogical nodes, not just broad objective.
 const links:Record<string,{objective:string;nodes:string[]}>={
+ "unidad estructural y funcional":{objective:"CE-01",nodes:["CE-01","CE-R2-APP-1"]},
+ "células a partir de células preexistentes":{objective:"CE-01",nodes:["CE-01","CE-R2-LINAGE","CE-R2-APP-0","CE-T1"]},
  "unidad funcional":{objective:"CE-01",nodes:["CE-01","CE-R2-APP-1"]},
  "entidad acelular":{objective:"CE-01",nodes:["CE-01","CE-A1","CE-R2-APP-2"]},
  "límite acelular":{objective:"CE-01",nodes:["CE-01","CE-A1","CE-R2-APP-2"]},
