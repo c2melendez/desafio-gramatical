@@ -309,3 +309,197 @@ it("CE01 corrected ninth identity preserves the prior B/G visible decisions and 
  expect(pool.find(x=>x.id===q.id)).toEqual(q);expect(paths).toBe(8);
  console.log("ADM_CE01_HELD_REVIEW "+JSON.stringify({id:q.id,previous:digest(r.previous),successor:digest(q),B:{status:"VERIFIED",decisions:truths,scope:"unchanged visible decisions"},E:{score:3,reason:cause},H:{paths,focus:true,one_score:true,no_early_feedback:true,continuation:true},G:{scope:"visible prompt/decision unchanged; final R2 bilateral comparison required"},semantic_status:"REVIEW",new_pass:0}));
 });
+
+ // Exact combined-candidate comparison: 47137906755/job 144364984627.
+ // Play R2 dcfeee5 + successor bed9a52; 37 reserved stimuli, 1420 references
+ // plus 168 proposed Study/Sim items. A local near signal is never itself PASS.
+ const currentCE01Pairs=[
+  {
+    "id": "science-m1-biologia-celula-clasificar-principiante-0",
+    "hash": "1e159b335a558ce3739d8668e73e3b3758d4fa5c45719b494024ed17a2a4e7bd",
+    "peers": [
+      {
+        "id": "science-m1-biologia-celula-clasificar-principiante-7",
+        "near": 0.4655
+      },
+      {
+        "id": "science-m3-biologia-celula-clasificar-principiante-7",
+        "near": 0.5
+      }
+    ]
+  },
+  {
+    "id": "science-m1-biologia-celula-clasificar-principiante-1",
+    "hash": "1620d9da4f56a58a315e8a4838f5db8615039b6536570164be25fb28b99fb25e",
+    "peers": [
+      {
+        "id": "science-m1-biologia-celula-clasificar-principiante-8",
+        "near": 0.5238
+      },
+      {
+        "id": "science-m2-biologia-celula-clasificar-principiante-1",
+        "near": 0.6102
+      },
+      {
+        "id": "science-m2-biologia-celula-clasificar-principiante-8",
+        "near": 0.5484
+      }
+    ]
+  },
+  {
+    "id": "science-m1-biologia-celula-clasificar-principiante-2",
+    "hash": "7d13a627f680da1e55948a7c8c92e96d03711d5ddaf761246e2c63f841987db9",
+    "peers": [
+      {
+        "id": "science-m1-biologia-celula-clasificar-principiante-9",
+        "near": 0.5
+      },
+      {
+        "id": "science-m3-biologia-celula-clasificar-principiante-2",
+        "near": 0.5692
+      },
+      {
+        "id": "science-m3-biologia-celula-clasificar-principiante-9",
+        "near": 0.5692
+      }
+    ]
+  },
+  {
+    "id": "science-m1-biologia-celula-clasificar-intermedio-0",
+    "hash": "49fdac8583872d3a6eb7223b90af85651f6c025fe14a8dbd5f8059d798b15e97",
+    "peers": [
+      {
+        "id": "science-m1-biologia-celula-clasificar-intermedio-7",
+        "near": 0.4521
+      }
+    ]
+  },
+  {
+    "id": "science-m1-biologia-celula-clasificar-intermedio-1",
+    "hash": "49df716c97fffd6a8fdcbcf58357a17878fce7f25b0ea0f77dcfc7b80e0d73aa",
+    "peers": [
+      {
+        "id": "science-m1-biologia-celula-clasificar-intermedio-8",
+        "near": 0.4865
+      },
+      {
+        "id": "science-m1-biologia-celula-clasificar-intermedio-11",
+        "near": 0.5714
+      },
+      {
+        "id": "science-m2-biologia-celula-clasificar-intermedio-3",
+        "near": 0.4667
+      },
+      {
+        "id": "science-m3-biologia-celula-clasificar-intermedio-10",
+        "near": 0.48
+      }
+    ]
+  },
+  {
+    "id": "science-m1-biologia-celula-clasificar-intermedio-2",
+    "hash": "0bb735a274978912fa26b21cfe52c26f8b734aae3151c3f1811ed41e815993dc",
+    "peers": [
+      {
+        "id": "science-m2-biologia-celula-clasificar-intermedio-7",
+        "near": 0.4795
+      },
+      {
+        "id": "science-m2-biologia-celula-clasificar-intermedio-14",
+        "near": 0.4861
+      }
+    ]
+  },
+  {
+    "id": "science-m1-biologia-celula-clasificar-avanzado-0",
+    "hash": "85cd626b3fc71db5437c273a511aebc95a33a275afef4c017900dbbab28bc4d1",
+    "peers": [
+      {
+        "id": "science-m3-biologia-celula-clasificar-avanzado-9",
+        "near": 0.45
+      }
+    ]
+  },
+  {
+    "id": "science-m1-biologia-celula-clasificar-avanzado-1",
+    "hash": "9f4a2b72c57b5db217129666c79750b8ba10ebc335e0aba19f221d8b261ca96b",
+    "peers": [
+      {
+        "id": "science-m1-biologia-celula-clasificar-avanzado-8",
+        "near": 0.4943
+      },
+      {
+        "id": "science-m1-biologia-celula-clasificar-avanzado-11",
+        "near": 0.5172
+      },
+      {
+        "id": "science-m1-biologia-celula-clasificar-avanzado-18",
+        "near": 0.4674
+      },
+      {
+        "id": "science-m3-biologia-celula-clasificar-avanzado-0",
+        "near": 0.4725
+      },
+      {
+        "id": "science-m3-biologia-celula-clasificar-avanzado-10",
+        "near": 0.4674
+      }
+    ]
+  },
+  {
+    "id": "science-m1-biologia-celula-clasificar-avanzado-2",
+    "hash": "c1c20dd843fb8e8f0ef2583b0fb153dccbe287138114816e3362872239ba2fde",
+    "peers": [
+      {
+        "id": "science-m1-biologia-celula-clasificar-avanzado-9",
+        "near": 0.4783
+      },
+      {
+        "id": "science-m2-biologia-celula-clasificar-avanzado-2",
+        "near": 0.5517
+      },
+      {
+        "id": "science-m2-biologia-celula-clasificar-avanzado-9",
+        "near": 0.5647
+      },
+      {
+        "id": "science-m3-biologia-celula-clasificar-avanzado-11",
+        "near": 0.5783
+      },
+      {
+        "id": "science-m3-biologia-celula-clasificar-avanzado-20",
+        "near": 0.5647
+      }
+    ]
+  }
+] as const;
+ it("CE01 adjudicates all 26 current local pairs at exact successor hash, preserving the third independent decision",async()=>{
+  const {scienceCE01FullCandidatePool,cellCE01HeldRepair}=await import("@/lib/science-cell-ce01-provider");
+  let comparisons=0;
+  for(const level of SCIENCE_LEVELS){
+   const pool=scienceCE01FullCandidatePool("Biología","Célula",level,"clasificar");
+   const byId=new Map(pool.map(q=>[q.id,q]));
+   const triples=pool.map(q=>JSON.stringify(parse(q)!.slice(2).sort()));
+   expect(new Set(triples).size).toBe(pool.length);
+   for(const row of currentCE01Pairs.filter(q=>q.id.includes("-"+level+"-"))){
+    const q=byId.get(row.id)!;expect(digest(q)).toBe(row.hash);
+    const visible=parse(q)!.slice(2),newCase=visible[0];
+    const stage=SCIENCE_LEVELS.indexOf(level),i=Number(row.id.split("-").at(-1));
+    expect(newCase).toBe(witness[stage][i][0]);
+    for(const peer of row.peers){
+     const other=byId.get(peer.id)!;expect(other,peer.id).toBeDefined();
+     const parts=parse(other)!.slice(2);
+     expect(parts.filter(v=>visible.includes(v))).toHaveLength(2);
+     expect(parts).not.toContain(newCase);
+     expect(assessCellR147(other).objectives).not.toContain("CE-01");
+     expect(peer.near).toBeGreaterThanOrEqual(.45);comparisons++;
+    }
+    const old=cellCE01ClassificationCandidates(level)[i];
+    const result=assess(old.successor,old.predecessor,stage,i);
+    if(row.id===cellCE01HeldRepair().id)expect(q.explanation).toContain("la marca por sí sola no describe el mecanismo de división");
+    else expect(q).toEqual(old.successor);
+    console.log("ADM_CE01_CURRENT_G "+JSON.stringify({id:row.id,hash:row.hash,objectives:result.objective_ids,controlled:row.peers.length,reserved:0,bilateral:0,source_run:47137906755,source_job:144364984627,decision:"CONTROLLED_LOCAL_TRIPLE",semantic_status:"REVIEW",new_pass:0}));
+   }
+  }
+  expect(comparisons).toBe(26);
+ });
