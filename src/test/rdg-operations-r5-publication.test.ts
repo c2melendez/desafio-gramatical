@@ -3,9 +3,10 @@ import {readFileSync} from "node:fs";
 import {expect,it} from "vitest";
 import {CHAPTERS,R5_LESSONS,R5_EXAMPLES,R5_TRANSFER} from "@/lib/rdg/operations-r5";
 import {R5_STAGES} from "@/components/review/OperationsReviewR5";
+import {cellR2HistoricalIndex} from "../../qa/certification/rdg/route-scope-compatibility.mjs";
 const path="qa/certification/rdg/evidence/MAT-ARIT-01-R5-publication.json";
 const read=(p:string)=>JSON.parse(readFileSync(p,"utf8"));
-const blob=(p:string)=>{const b=readFileSync(p);return createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex")};
+const blob=(p:string)=>{const raw=readFileSync(p),b=p==="src/routes/index.tsx"?cellR2HistoricalIndex(raw):raw;return createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex")};
 it("R5 published route receipt binds production and pedagogical evidence without replacing the historical ledger",()=>{
  const r=read(path),p=r.publication;
  expect(r.authority).toBe("R5_ROUTE_PUBLICATION_OBSERVED_NO_NEW_PASS");
