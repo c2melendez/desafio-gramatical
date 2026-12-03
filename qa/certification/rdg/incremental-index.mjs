@@ -10,6 +10,7 @@ import {executeOperationsB} from './operations-b-executor.mjs';
 import {operationsR138Receipts} from './operations-r138-adjudication.mjs';
 import {operationsR161Receipts,operationsR166Receipts} from './operations-r161-admission.mjs';
 import {operationsR167Receipts} from './operations-r167-classification-ce.mjs';
+import {operationsR223Receipts} from './operations-r223-adjudication.mjs';
 const need=(condition,message)=>{if(!condition)throw Error(message)};
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
@@ -357,7 +358,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    const combined=b_execution?[...prior,...b_execution.receipts,...h,...ce,...g]:prior;
    const beforeCE=b_execution?assembleDossiers(index,combined,context):initial;
    const classificationCE=f.block_id==='MAT-ARIT-01'?operationsR167Receipts(index,models,context,beforeCE):[];
-   const adjudication=b_execution?assembleDossiers(index,[...combined,...classificationCE],context):initial;
+   const r223=f.r222_selection_path?operationsR223Receipts(index,models,context):[];
+   const adjudication=b_execution?assembleDossiers(index,[...combined,...classificationCE,...r223],context):initial;
    // R161 admitted receipts are now persisted; no repeated generation or log flood.
    need(index.counts.registered_pass===(f.registered_pass??0),'registered ledger and canonical checkpoint disagree');
    const work_queue=prioritizePending(index,loadRepairGroups(f));
