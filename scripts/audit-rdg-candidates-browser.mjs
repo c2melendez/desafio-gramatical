@@ -14,7 +14,7 @@ if(server)await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin=prod
 const specs=[
  {key:'reading',name:'Idea principal',guided:3,answers:['Conservar semillas locales para la próxima siembra','Clientes y puestos ayudan a reducir los desechables','Horario sabatino ampliado para facilitar el acceso estudiantil','El grupo aprovecha agua de lluvia para regar el huerto','Los grupos ajustan y revisan horarios para reducir conflictos por ruido','Cómo conservar y organizar fotografías familiares'],decisions:[0,1,2]},
  {key:'cell',name:'Célula',guided:4,answers:['Porque carece de organización celular y replicación autónoma','A procariota; B eucariota','Síntesis de proteínas','Pared de celulosa y cloroplastos','Las células nuevas provienen de células preexistentes','El microorganismo con envoltura nuclear presenta organización eucariota','Producción de ATP por respiración aerobia mitocondrial','Puede ser una célula vegetal no fotosintética'],decisions:[0,1,2,0]}
-];
+].filter(spec=>!production||spec.key!=="cell");
 const results=[];
 try{for(const [engine,browserType] of [['chromium',chromium],['firefox',firefox]]){const browser=await browserType.launch({headless:true});try{
  for(const [profile,viewport] of [['desktop',{width:1365,height:768}],['mobile',{width:390,height:844}]])for(const spec of specs){
@@ -53,5 +53,5 @@ try{for(const [engine,browserType] of [['chromium',chromium],['firefox',firefox]
  const record={route:spec.key,engine,profile,activities:spec.answers.length,correct,wrong,lab,transfer:spec.answers.length-spec.guided,scope:production?'PRODUCTION_ROUTE_CANDIDATE':'ISOLATED_CANDIDATE_SHELL',status:'PASS'};results.push(record);console.log((production?'ADM_R142_RDG ':'ADM_R131_RDG ')+JSON.stringify(record));
  }finally{await context.close();}}
  }finally{await browser.close();}}
- assert.equal(results.length,8);writeFileSync(out+'/report.json',JSON.stringify({authority:production?'PRODUCTION_ROUTE_CANDIDATE_NO_RDG_READY':'CANDIDATE_BROWSER_ONLY_NO_RDG_READY',results,stylesheet_sha256:sha(css),entry_sha256:sha(readFileSync(production?'src/routes/index.tsx':'scripts/rdg-candidate-browser-entry.tsx')),physical_device:false,screen_reader:false},null,2)+'\n');
+ assert.equal(results.length,production?4:8);writeFileSync(out+'/report.json',JSON.stringify({authority:production?'PRODUCTION_ROUTE_CANDIDATE_NO_RDG_READY':'CANDIDATE_BROWSER_ONLY_NO_RDG_READY',results,stylesheet_sha256:sha(css),entry_sha256:sha(readFileSync(production?'src/routes/index.tsx':'scripts/rdg-candidate-browser-entry.tsx')),physical_device:false,screen_reader:false},null,2)+'\n');
 }finally{if(server)await new Promise(r=>server.close(r));rmSync(temp,{recursive:true,force:true});}
