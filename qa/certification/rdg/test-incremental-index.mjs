@@ -473,3 +473,15 @@ test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without p
  const bad=receipts.map(r=>r.criterion==='B'?{...r,source_sha256:other}:r);
  assert.throws(()=>planCriterionImpact(index,bad,context),/source not bound/);
 });
+
+test('ADM v1.8 prioritizes exact complete dossiers before new content and retains independent route preparation',()=>{
+ const x=dispatchIndex();
+ x.adjudication=assembleDossiers(x,[...'ABCDEFGH'].map(k=>receipt(k)),adjContext);
+ const d=productionDispatch([dispatchFront,preflight],[x]);
+ assert.equal(d.adm_operational.admission_candidates,1);assert.equal(d.adm_operational.proposal_allowed_in_observed_scope,false);
+ assert.equal(d.adm_operational.eligible_fronts,2);assert.equal(d.adm_operational.front_gap,3);
+ assert.equal(d.first_wave[0].action,'ADMITIR_NATIVO');assert.equal(d.first_wave[0].items[0].id,'y');
+ assert.equal(d.first_wave[1].block_id,'reading');assert.equal(d.new_pass,0);assert.equal(d.publication_authorized,false);
+ x.adjudication.records.find(r=>r.id==='y').criteria.B.oracle_status='INCONCLUSIVE';
+ assert.throws(()=>productionDispatch([dispatchFront,preflight],[x]),/invalid ADM admission candidate/);
+});
