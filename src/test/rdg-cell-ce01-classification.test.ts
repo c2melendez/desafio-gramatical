@@ -832,6 +832,8 @@ it("R3 bilateral receipts match all nine exact successors and all 26 previously 
 });
 
 it("actual route and technical inventory select all nine reviewed successors, with exact historical reconstruction",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const {createHash}=await import("node:crypto");
  const {cellR229ProviderBytes}=await import("../../qa/certification/rdg/route-scope-compatibility.mjs");
  const {scienceCE01FullCandidatePool}=await import("@/lib/science-cell-ce01-provider");
  const {scienceR229CandidatePool}=await import("@/lib/science-cell-r229-provider");
