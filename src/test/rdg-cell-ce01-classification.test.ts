@@ -241,3 +241,39 @@ it("CE-01 native successor dossiers: adjudicate nine frozen identities without t
  expect(dossier.new_pass).toBe(0);expect(dossier.publication_authorized).toBe(false);
  console.log("ADM_CE01_NATIVE_DOSSIER "+JSON.stringify({source_run:47122975612,source_job:144311611535,lineage,dossier}));
 });
+
+it("CE01 projects only the eight observed complete successors into the exact current 450-item R229 inventory",async()=>{
+ const {SCIENCE_MODES}=await import("@/lib/science-m1");
+ const {scienceR229CandidatePool}=await import("@/lib/science-cell-r229-provider");
+ const {scienceCE01CandidatePool,CE01_APPROVED_PROJECTION,CE01_HELD_ID,CE01_REVIEW_RECEIPT}=await import("@/lib/science-cell-ce01-provider");
+ const by=new Map<string,{previous:string;successor:string}>(CE01_APPROVED_PROJECTION.map(x=>[x.id,x]));
+ const ids=new Set<string>();let changed=0,retained=0;
+ for(const level of SCIENCE_LEVELS)for(const mode of SCIENCE_MODES){
+  const base=scienceR229CandidatePool("Biología","Célula",level,mode),projected=scienceCE01CandidatePool("Biología","Célula",level,mode);
+  expect(projected.map(q=>q.id)).toEqual(base.map(q=>q.id));
+  for(const [i,q] of projected.entries()){
+   expect(ids.has(q.id)).toBe(false);ids.add(q.id);
+   const receipt=by.get(q.id);
+   if(receipt){expect(digest(base[i])).toBe(receipt.previous);expect(digest(q)).toBe(receipt.successor);expect(mode).toBe("clasificar");changed++;}
+   else {expect(digest(q)).toBe(digest(base[i]));retained++;}
+   if(q.id===CE01_HELD_ID)expect(q).toEqual(base[i]);
+  }
+  expect(scienceCE01CandidatePool("Biología","Genética",level,mode)).toEqual(scienceR229CandidatePool("Biología","Genética",level,mode));
+ }
+ expect(ids.size).toBe(450);expect(changed).toBe(8);expect(retained).toBe(442);expect(CE01_REVIEW_RECEIPT.new_pass).toBe(0);
+ console.log("ADM_CE01_PROJECTED_SELECTION "+JSON.stringify({positions:ids.size,changed,retained,held:CE01_HELD_ID,activated:0,new_pass:0}));
+});
+it("CE01 held case repairs E only; the eight approved hashes remain intact and the exception is not selected",async()=>{
+ const {cellCE01HeldRepair,CE01_APPROVED_PROJECTION}=await import("@/lib/science-cell-ce01-provider");
+ const r=cellCE01HeldRepair();
+ const {explanation:old,...before}=r.previous,{explanation:fixed,...after}=r.successor;
+ expect(after).toEqual(before);
+ expect(old).toContain("seguimiento de las divisiones");
+ expect(fixed).not.toContain("seguimiento de las divisiones");
+ expect(fixed).toContain("la marca por sí sola no describe el mecanismo de división");
+ expect(fixed).toContain("Registro B:");expect(fixed).toContain("Registro C:");
+ expect(digest(r.previous)).toBe("eb5c5b7ed4f7ba20d9bc0b0ae9b8b31acfaed8ff8c6c2d63e2a2081bf1968648");
+ expect(digest(r.successor)).not.toBe(digest(r.previous));
+ expect(CE01_APPROVED_PROJECTION.some(x=>String(x.id)===r.id)).toBe(false);
+ console.log("ADM_CE01_E_REPAIR "+JSON.stringify({id:r.id,previous:digest(r.previous),successor:digest(r.successor),changed:["explanation"],semantic_status:"REVIEW",new_pass:0}));
+});
