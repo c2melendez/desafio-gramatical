@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {indexEvidence,loadFront,prioritizePending,loadRepairGroups,macroProjection,productionDispatch} from './incremental-index.mjs';
+import {indexEvidence,loadFront,prioritizePending,loadRepairGroups,macroProjection,macroSummary,productionDispatch} from './incremental-index.mjs';
 const h='a'.repeat(64),other='b'.repeat(64),scope={area:'fixture',topic:'fixture',subtopic:'fixture'};
 const fixture=()=>({scope,manifests:[{path:'s',data:{subtopic_scope:scope,items:[{id:'x',content_sha256:h},{id:'y',content_sha256:other}]}}],ledgers:[{path:'l',data:{records:[{id:'x',area:'fixture',tema:'fixture',subtema:'fixture',content_hash:h,semantic_status:'PASS_SEMANTIC',criteria_revision:'7.9',oracle_status:'VERIFIED',rubric:Object.fromEntries([... 'ABCDEFGH'].map(k=>[k,{score:3,reason:'fixture'}])),reason_codes:[],dependency_hashes:{p:h},evidence_fingerprint:{id:'x',hash:h}}]}}],dependencies:{p:h},currentDependencies:{p:h},currentItems:new Map([['x',h],['y',other]])});
 test('existing PASS reused; no new PASS from index',()=>assert.deepEqual(indexEvidence(fixture()).counts,{selected:2,registered_pass:1,reusable:1,revalidation:0,review:1,new_pass:0}));
@@ -130,6 +130,44 @@ test('macro validates complete technical inventory and reports unique counts',()
  const x=macroFixture(),r=macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory);
  assert.equal(r.inventory_positions,40500);assert.equal(r.unique_inventory_ids,40500);assert.equal(r.shared_inventory_ids,0);
  x.inventory.pop();assert.throws(()=>macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory),/missing global ID inventory/);
+});
+
+test('macro full selection does not hide missing or ambiguous live positions',()=>{
+ const x=macroFixture(),f=x.inventory.find(g=>g.subtema==='s0'&&g.juego==='quiz'&&g.nivel==='principiante');
+ for(const id of f.ids.slice(1)){
+  x.indexes[0].entries.push({id,queue:'REVISION_SEMANTICA',content_sha256:h,live_content_sha256:h,reasons:['NO_PASS_RECORD']});
+  x.cells.get('one').set(id,JSON.stringify(['quiz','principiante']));
+ }
+ x.indexes[0].counts.selected=30;
+ const cell=r=>r.subtopics[0].cells.find(c=>c.mode==='quiz'&&c.level==='principiante');
+ assert.equal(cell(macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory)).status,'OBSERVED');
+ const stale=x.indexes[0].entries[1];stale.queue='REVALIDACION';stale.live_content_sha256=null;
+ assert.equal(cell(macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory)).status,'UNKNOWN');
+ stale.live_content_sha256=h;
+ x.inventory.find(g=>g.subtema==='s1').ids[0]=stale.id;
+ assert.equal(cell(macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory)).status,'UNKNOWN');
+});
+
+test('macro full selection does not hide surplus technical positions',()=>{
+ const x=macroFixture(),f=x.inventory.find(g=>g.subtema==='s0'&&g.juego==='quiz'&&g.nivel==='principiante');
+ for(const id of f.ids.slice(1)){
+  x.indexes[0].entries.push({id,queue:'REVISION_SEMANTICA',content_sha256:h,live_content_sha256:h,reasons:['NO_PASS_RECORD']});
+  x.cells.get('one').set(id,JSON.stringify(['quiz','principiante']));
+ }
+ x.indexes[0].counts.selected=30;
+ f.ids.push('extra-unobserved');x.rows.find(r=>r.subtopic==='s0'&&r.mode==='quiz'&&r.level==='principiante').available++;
+ const cell=macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory).subtopics[0].cells.find(c=>c.mode==='quiz'&&c.level==='principiante');
+ assert.equal(cell.current_positions,30);assert.equal(cell.technical_records,31);assert.equal(cell.status,'UNKNOWN');
+});
+
+test('macro summary reports only aggregate metadata and checks totals',()=>{
+ const x=macroFixture(),m={...macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory),checkout:'a'.repeat(40)};
+ const r=macroSummary(m);
+ assert.equal(r.confirmed_minimum,1);assert.equal(r.certified,null);assert.equal(r.areas[0].target,40500);
+ assert.equal(r.areas[0].subtopics,90);assert.equal(r.authority,'OBSERVATION_ONLY_NO_PASS_NO_REUSE');
+ assert.equal(Object.hasOwn(r,'subtopics'),false);assert.equal(Object.hasOwn(r,'entries'),false);
+ assert.throws(()=>macroSummary({...m,confirmed_minimum:2}),/totals disagree/);
+ assert.throws(()=>macroSummary({...m,checkout:'a'.repeat(39)}),/identity/);
 });
 
 const dispatchFront={block_id:'one',scope,phase:'P2',rdg_status:'RDG_READY'};
