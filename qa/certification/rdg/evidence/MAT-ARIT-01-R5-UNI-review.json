@@ -38,7 +38,12 @@
     "A16": "Solve multiplicative missing term after cancellation",
     "A6": "Nonnegative radical with fractional visual unit",
     "A9": "Common denominator and division by reciprocal",
-    "A20": "Two independent radical groups combined with product"
+    "A20": "Two independent radical groups combined with product",
+    "A21-R5": "Nested inverse operations with exterior negative; R63 gap",
+    "A22-R5": "Unknown as subtrahend; reverse difference; R101 gap",
+    "A23-R5": "Same unknown on both sides, combine coefficients and preserve equality; R119 gap",
+    "A24-R5": "Inverse problem with two roots, R63 gap",
+    "A25-R5": "Factor common nested difference, then quotient and translation; R63 gap"
   },
   "examples": {
     "Agrupación": [
@@ -230,14 +235,32 @@
     "T32-R5": [
       "NEW",
       "Diagnose flawed cancellation argument rather than merely compute"
+    ],
+    "T33-R5": [
+      "NEW",
+      "Equalize two rates with unknown on both sides; transfer to context"
+    ],
+    "T34-R5": [
+      "NEW",
+      "Isolate unknown after root and independent product"
     ]
   },
   "limits": [
     "R4 frozen dependency bytes preserved; R5 not yet production RDG_READY.",
-    "20 guided decisions retained because each has distinct contribution; 8 optional examples and 11 transfers are a design hypothesis, not a universal quota.",
+    "20 guided decisions retained, 5 added for verified advanced-family gaps; 8 optional examples and 13 transfers are a design hypothesis, not a universal quota.",
     "A transfer selected from R4 is not automatically novel relative to all assessment banks; bilateral review required.",
     "C09 remains OPEN pending semantic mapping and R5 publication; no new PASS.",
     "Independent teacher, empirical, screen-reader and physical-device validation not claimed.",
     "Research supports principles, not number of activities; validate fatigue, transfer and error recurrence with learners."
-  ]
+  ],
+  "advanced_gap": {
+    "ledger_paths": [
+      "MAT-ARIT-01-R107-pass.json",
+      "MAT-ARIT-01-R117-pass.json",
+      "MAT-ARIT-01-R135-pass.json"
+    ],
+    "records": 62,
+    "distinct_families": 15,
+    "note": "Existing A8/A16 were insufficient for nested inverse and equality of two members. New bridges cover constituent procedures; complete C09 verification remains pending."
+  }
 }
