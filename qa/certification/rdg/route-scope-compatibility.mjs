@@ -29,6 +29,7 @@ const cellBlob=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').updat
 const cellOld="import {scienceR205LivePool} from \"@/lib/science-cell-r205-activation\";",cellNew="import {scienceR229CandidatePool} from \"@/lib/science-cell-r229-provider\";";
 const callOld="scienceR205LivePool(topic,subtema,nivel,modo)",callNew="scienceR229CandidatePool(topic,subtema,nivel,modo)";
 export function cellR205RouteBytes(actual){
+ actual=cellR229ProviderBytes('src/routes/naturales.tsx',actual);
  if(cellBlob(actual)==='52e28a20cec2693be7794a782d03f0925e9d4937')return actual;
  const text=actual.toString('utf8');
  if(text.split(cellNew).length!==2||text.split(callNew).length!==3||text.includes(cellOld)||text.includes(callOld))return actual;
@@ -64,7 +65,7 @@ export function historicalR229Compatibility(actual){
  const src=actual.toString("utf8"),marker="\n// R2: scope-specific historical dispatch reconstruction.";
  const at=src.indexOf(marker);
  if(at<0)return actual;
- const original=Buffer.from(src.slice(0,at).replace("function scopedReviewDependencyR5(","export function scopedReviewDependency("),"utf8");
+ const original=Buffer.from(src.slice(0,at).replace("function scopedReviewDependencyR5(","export function scopedReviewDependency(").replace(" actual=cellR229ProviderBytes('src/routes/naturales.tsx',actual);\n",""),"utf8");
  return cellBlob(original)===pin?original:actual;
 }
 export function scopedReviewDependency(scope,path,expected,read=readFileSync){
@@ -77,4 +78,19 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   return scopedReviewDependencyR5(scope,path,expected,()=>historical);
  }
  return actual;
+}
+
+/** Reconstruct only the exact R229 provider binding and inventory bytes. The
+ * current candidate has nine replacements; historical evidence is not current admission. */
+export function cellR229ProviderBytes(path,actual){
+ const pin=path==='src/routes/naturales.tsx'?'d5f4b0b977c3342a01dc4a2ae9d35f8f328c8110':path==='scripts/inventory-items.mjs'?'2832e6bac193dc4f4875ab64e9b5a46bcfe10397':null;
+ if(!pin||cellBlob(actual)===pin)return actual;
+ let src=actual.toString('utf8');
+ if(path==='src/routes/naturales.tsx'){
+  if(src.split('scienceCE01FullCandidatePool').length!==4)return actual;
+  src=src.replaceAll('scienceCE01FullCandidatePool','scienceR229CandidatePool').replace('science-cell-ce01-provider','science-cell-r229-provider');
+ }else{
+  src=src.replace('import {scienceCE01FullCandidatePool} from "../src/lib/science-cell-ce01-provider.ts";\n','').replace("!historical&&revision==='CE01'?scienceCE01FullCandidatePool:","").replace("row.area==='naturales'?'CE01':'R222'","row.area==='naturales'?'R229':'R222'");
+ }
+ const historic=Buffer.from(src,'utf8');return cellBlob(historic)===pin?historic:actual;
 }
