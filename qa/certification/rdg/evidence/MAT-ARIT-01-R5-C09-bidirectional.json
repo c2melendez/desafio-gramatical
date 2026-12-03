@@ -25,6 +25,12 @@
         "OP-04"
       ],
       "reason": "OP-04 formaliza raíz principal y unidades fraccionarias; A6/A9 aplican esas reglas. Se explicita la correspondencia inversa del capítulo, sin convertirlo en un ejercicio."
+    },
+    "cancelacion-cruzada-de-productos": {
+      "nodes": [
+        "T32-R5"
+      ],
+      "reason": "El diagnóstico de cancelación inválida T32-R5 exige distinguir factor y término aditivo. Los reactivos clasificar-avanzado-6, -7 y -8 (MAT-ARIT-01-R171-pass) presentan la afirmación falsa sobre el valor del producto común cancelado (72, 100 y 130 respectivamente); sus explicaciones identifican el término correcto (168, 200 y 234). Es una aplicación real de la misma regla, no una mera coincidencia de OP-03."
     }
   },
   "links": {
@@ -119,7 +125,8 @@
       "OP-03"
     ],
     "cancelacion-cruzada-de-productos": [
-      "A15"
+      "A15",
+      "T32-R5"
     ],
     "dos-raices-en-producto-agrupado": [
       "A20"
