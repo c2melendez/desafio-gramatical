@@ -4,35 +4,41 @@ import {afterEach,expect,it} from "vitest";
 import {cleanup,fireEvent,render,screen,waitFor,within} from "@testing-library/react";
 import {routeTree} from "@/routeTree.gen";
 import {OPERATIONS_ROUTE} from "@/lib/rdg/operations";
-import {balanceTransferOptions,SYNTHESIS_DECISIONS} from "@/components/review/OperationsReview";
+import {OperationsReview,balanceTransferOptions,SYNTHESIS_DECISIONS} from "@/components/review/OperationsReview";
 import {mathM3Pool} from "@/lib/math-m3";
 import {MATH_LEVELS,MATH_MODES} from "@/lib/math-m1";
 afterEach(cleanup);
 const path="/?area=matematicas&tema=Aritm%C3%A9tica&subtema=Operaciones&modo=construir&nivel=avanzado";
 async function mount(url=path){const router=createRouter({routeTree,history:createMemoryHistory({initialEntries:[url]}),context:{queryClient:new QueryClient()}});await router.load();render(<RouterProvider router={router}/>);return router;}
-it("offers voluntary review before games, supports errors and contextual return",async()=>{
- const router=await mount();
- const link=await screen.findByRole("link",{name:/Modo Repaso/});
- const game=screen.getByRole("heading",{name:/Elige un juego/});
- expect(link.compareDocumentPosition(game)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+it("R5 offers voluntary review before games and contextual return on the actual router",async()=>{
+ localStorage.removeItem("adm-rdg-operations-r5-position");
+ const router=await mount(),link=await screen.findByRole("link",{name:/Modo Repaso/});
+ expect(link.compareDocumentPosition(screen.getByRole("heading",{name:/Elige un juego/}))&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
  fireEvent.click(link);await screen.findByRole("heading",{name:"Modo Repaso: Operaciones"});
- fireEvent.click(screen.getByRole("button",{name:"+6"}));expect(screen.getByText("Posición actual: 2")).toBeInTheDocument();
- fireEvent.click(screen.getByRole("button",{name:"−3"}));expect(screen.getByText("Posición actual: -1")).toBeInTheDocument();
- fireEvent.click(screen.getByRole("button",{name:"5",exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));
- expect(screen.getByRole("status")).toHaveTextContent("La segunda acción es restar");
- fireEvent.click(screen.getByRole("button",{name:"Intentar de nuevo"}));fireEvent.click(screen.getByRole("button",{name:"−1",exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));expect(screen.getByRole("status")).toHaveTextContent("¡Bien razonado!");
+ expect(await screen.findByRole("heading",{name:"Reglas y condiciones indispensables"})).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Siguiente",exact:true}));
+ fireEvent.click(within(screen.getByRole("group",{name:"Decisión de razonamiento"})).getByRole("button",{name:"Derecha y luego izquierda",exact:true}));
+ fireEvent.click(screen.getByRole("button",{name:"Explorar representación"}));
+ fireEvent.click(screen.getByRole("button",{name:"+6"}));expect(screen.getByText(/Posición actual: 2/)).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"−3"}));expect(screen.getByText(/Posición actual: -1/)).toBeInTheDocument();
+ fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:"5",exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));
+ expect(screen.getByText(/La segunda acción es restar/)).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Intentar de nuevo"}));fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:"−1",exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));expect(screen.getByText("Correcto",{exact:true})).toBeInTheDocument();
  fireEvent.click(screen.getByRole("link",{name:/Volver a los juegos/}));await screen.findByRole("heading",{name:/Elige un juego/});
  expect(screen.getByRole("combobox",{name:"Subtema de estudio"})).toHaveValue("Operaciones");
  expect(router.state.location.search).toMatchObject({area:"matematicas",subtema:"Operaciones",modo:"construir",nivel:"avanzado"});
 });
-it("direct review supports transfer without hints and does not expose it for other subtopics",async()=>{
+it("R5 direct review keeps transfer free of revealing assistance",async()=>{
+ localStorage.removeItem("adm-rdg-operations-r5-position");
  await mount(path+"&repaso=true");await screen.findByRole("heading",{name:"Modo Repaso: Operaciones"});
  fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
  expect(screen.queryByRole("button",{name:/pista/i})).not.toBeInTheDocument();
+ expect(screen.queryByRole("group",{name:"Decisión de razonamiento"})).not.toBeInTheDocument();
  expect(screen.getByRole("button",{name:"Comprobar"})).toBeDisabled();
- fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:"60"}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));
- expect(screen.getByRole("status")).toHaveTextContent("60");
+ fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:"20",exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));
+ expect(screen.getByText("Correcto",{exact:true})).toBeInTheDocument();
 });
+function mountHistoricalR4(){render(<OperationsReview back={<a href="/">Volver a los juegos</a>}/>);}
 it("does not publish a false review for a different subtopic",async()=>{
  await mount(path.replace("subtema=Operaciones","subtema=Fracciones")+"&repaso=true");
  expect(await screen.findByRole("heading",{name:/Elige un juego/})).toBeInTheDocument();expect(screen.queryByRole("link",{name:/Modo Repaso/})).not.toBeInTheDocument();
@@ -67,7 +73,7 @@ it("R06: all 450 actual game IDs are checked against review expressions, includi
  console.log("RDG_BANK_CONTRAST "+JSON.stringify({ids:bank.length,grouped_expressions:groups.size,corrected_collisions:2,remaining_grouped_collisions:0,families:counts,op04_gap:bank.filter(x=>/√|raíz/i.test(x.prompt)).length===0}));
 });
 it("checks distinct error mechanisms and manipulation for changed examples",async()=>{
- await mount(path+"&repaso=true");await screen.findByRole("heading",{name:"Modo Repaso: Operaciones"});
+ mountHistoricalR4();await screen.findByRole("heading",{name:"Modo Repaso: Operaciones"});
  fireEvent.click(screen.getByRole("button",{name:"Procedimientos",exact:true}));
  fireEvent.click(screen.getByRole("button",{name:"Siguiente",exact:true}));
  fireEvent.click(screen.getByRole("button",{name:"−3",exact:true}));
@@ -90,7 +96,7 @@ it("R02/R07: distractors correspond to distinct reproducible error operations",(
  expect(0/9).toBe(0);expect(Number.isFinite(9/0)).toBe(false);expect(Math.sqrt(0)).toBe(0);expect(Number.isNaN(Math.sqrt(-9))).toBe(true);expect(Math.sqrt(9)).toBe(3);
 });
 it("R02: summary explicitly explains real-domain counterexamples",async()=>{
- await mount(path+"&repaso=true");
+ mountHistoricalR4();
  await screen.findByRole("heading",{name:"Modo Repaso: Operaciones"});
  fireEvent.click(screen.getByRole("button",{name:"Síntesis",exact:true}));
  const section=screen.getByRole("region",{name:"Condiciones y contraejemplos"});
@@ -104,7 +110,7 @@ it("R4 candidate: progressive bridges, independent transfer and preserved R3 tas
  const bank=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3Pool("Aritmética","Operaciones",l,m)));
  const norm=(s:string)=>s.normalize("NFKC").replace(/\s/g,"").replace(/[−–]/g,"-").toLowerCase();
  for(const task of [...added,...transfer.slice(5)])expect(bank.some(x=>norm(x.prompt)===norm(task.prompt))).toBe(false);
- await mount(path+"&repaso=true");await screen.findByRole("heading",{name:"Modo Repaso: Operaciones"});
+ mountHistoricalR4();await screen.findByRole("heading",{name:"Modo Repaso: Operaciones"});
  for(let i=0;i<6;i++)fireEvent.click(screen.getByRole("button",{name:"Siguiente",exact:true}));
  const organizer=screen.getByRole("region",{name:"Organizador de razonamiento"});expect(organizer).toHaveTextContent("1 de 3 pasos visibles");
  fireEvent.click(within(organizer).getByRole("button",{name:"Revelar siguiente paso"}));expect(organizer).toHaveTextContent("2 de 3 pasos visibles");
@@ -124,7 +130,7 @@ it("R4 contrasts visible numeric data of all lessons and transfers against the 4
 });
 
 it("teaches signed subtraction and product, and keeps the new transfers free of hints",async()=>{
- await mount(path+"&repaso=true");await screen.findByRole("heading",{name:"Modo Repaso: Operaciones"});
+ mountHistoricalR4();await screen.findByRole("heading",{name:"Modo Repaso: Operaciones"});
  for(let i=0;i<10;i++)fireEvent.click(screen.getByRole("button",{name:"Siguiente",exact:true}));
  expect(screen.getByRole("heading",{name:"Restar un número negativo"})).toBeInTheDocument();
  fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:"3",exact:true}));
@@ -184,7 +190,7 @@ it("R07 synthesis offers optional active reasoning on every previously added wor
   "Raíz y productos racionales": "4/18 + 4/18 − 5/18"
 };
  expect(SYNTHESIS_DECISIONS).toHaveLength(11);
- await mount(path+"&repaso=true");await screen.findByRole("heading",{name:"Modo Repaso: Operaciones"});
+ mountHistoricalR4();await screen.findByRole("heading",{name:"Modo Repaso: Operaciones"});
  fireEvent.click(screen.getByRole("button",{name:"Síntesis",exact:true}));
  for(const decision of SYNTHESIS_DECISIONS){
   const region=screen.getByRole("region",{name:"Decisión guiada: "+decision.title});
