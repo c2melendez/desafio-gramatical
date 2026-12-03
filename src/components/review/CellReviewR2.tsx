@@ -5,7 +5,7 @@ import {DISCOVERY} from "@/lib/rdg/reading-cell-discovery";
 import {CELL_APPLICATIONS} from "./CellApplicationLab";
 import {CellFoundationMap} from "./CellFoundationMap";
 import {CellAnatomyExplorer} from "./CellAnatomyExplorer";
-import {CELL_R3_DISCOVERY} from "@/lib/rdg/cell-review-r3";
+import {CELL_R3_DISCOVERY,CELL_R3_WORKED,CELL_R3_GUIDES} from "@/lib/rdg/cell-review-r3";
 import {ReviewConceptDiagram} from "./ReviewConceptDiagram";
 import {balanceTransferOptions} from "./OperationsReview";
 const tile="tile bg-card text-left p-3 min-h-11";
@@ -36,6 +36,19 @@ function CellComparison({objective}:{objective:string}){
  {prediction!==null&&<p role="status">{prediction===expected?"Correcto: ":"Reconsidera: "}{nuclear?"la envoltura del genoma distingue estos dos modelos; los rasgos compartidos permanecen.":"el estado del agua vacuolar afecta la presión interna sin exigir pérdida de pared."}</p>}
  </section>;
 }
+function CellWorkedExample({objective}:{objective:Chapter["id"]}){
+ const ex=CELL_R3_WORKED[objective],[step,setStep]=useState(0);
+ return <section aria-label="Ejemplo resuelto" className="rounded-xl border p-3 space-y-3">
+ <h3 className="font-bold">Ejemplo resuelto: {ex.title}</h3>
+ {objective==="CE-01"&&<svg role="img" aria-label={["Una célula madre","Célula en división","Dos células descendientes"][step]} viewBox="0 0 300 100" className="w-full max-w-sm bg-white rounded">
+ {step===0?<circle cx="150" cy="50" r="32" fill="#fef3c7" stroke="#92400e" strokeWidth="3"/>:step===1?<path d="M150 30 C92 -12 65 76 122 84 Q150 85 150 70 Q150 85 178 84 C235 76 208 -12 150 30Z" fill="#fef3c7" stroke="#92400e" strokeWidth="3"/>:<g>{[105,195].map(x=><circle key={x} cx={x} cy="50" r="30" fill="#fef3c7" stroke="#92400e" strokeWidth="3"/>)}</g>}
+ {(step===0?[150]:step===1?[124,176]:[105,195]).map(x=><circle key={x} cx={x} cy="50" r="9" fill="#a78bfa"/>)}</svg>}
+ <ol aria-label="Secuencia del ejemplo" className="grid gap-2 sm:grid-cols-2">{ex.steps.map(([label,detail],i)=><li key={label} className={"rounded border p-3 "+(i===step?"border-primary border-2":"")}><strong>{label}</strong><p>{i<=step?detail:"Siguiente paso"}</p></li>)}</ol>
+ <p aria-live="polite">Paso {step+1} de {ex.steps.length}.</p>
+ {step===ex.steps.length-1&&<p><strong>Regla:</strong> {ex.rule}</p>}
+ <div className="flex flex-wrap gap-2"><button className={tile} disabled={step===0} onClick={()=>setStep(s=>s-1)}>Paso anterior del ejemplo</button><button className={tile} disabled={step===ex.steps.length-1} onClick={()=>setStep(s=>s+1)}>Siguiente paso del ejemplo</button></div>
+ </section>;
+}
 function ChapterIntro({chapter,visual=false}:{chapter:Chapter;visual?:boolean}){
  const [prediction,setPrediction]=useState<number|null>(null),[help,setHelp]=useState(false);
  const task=CELL_R2_LESSONS.find(t=>t.objectiveIds.includes(chapter.id))!,d=DISCOVERY[task.id];
@@ -46,6 +59,7 @@ function ChapterIntro({chapter,visual=false}:{chapter:Chapter;visual?:boolean}){
   <h3 className="font-bold">Primero comprende</h3><p>{chapter.foundation}</p>
   <ul className="list-disc pl-5 space-y-1">{chapter.rules.map(rule=><li key={rule}>{rule}</li>)}</ul>
   <CellAnatomyExplorer initialModel={chapter.id==="CE-02"?"bacteria":chapter.id==="CE-04"?"vegetal":"animal"}/>
+  <CellWorkedExample objective={chapter.id}/>
   <h3 className="font-bold">Ahora descubre</h3><p>{q.context}</p><p className="font-semibold">{q.question}</p>
   <div role="group" aria-label="Descubrimiento guiado" className="grid gap-2">{q.options.map((o,i)=><button key={o} className={tile} aria-pressed={prediction===i} onClick={()=>setPrediction(i)}>{o}</button>)}</div>
   {prediction!==null&&<p role="status">{prediction===q.answer?"Correcto. ":"Revisa el modelo. "}{q.feedback[prediction]}</p>}
@@ -68,10 +82,11 @@ function Guided({task,transfer,options,onChecked,onRetry,visual=false}:{task:Rev
  const [choice,setChoice]=useState(""),[checked,setChecked]=useState(false),[step,setStep]=useState(0),[hint,setHint]=useState(false),[predicted,setPredicted]=useState(false);
  const feedback=useRef<HTMLDivElement>(null);
  useEffect(()=>{if(checked)feedback.current?.focus()},[checked]);
- const bridge=task.bridge??[],d=DISCOVERY[task.id];
+ const bridge=task.bridge??[],d=DISCOVERY[task.id],guide=visual&&!transfer?CELL_R3_GUIDES[task.id]:undefined;
  return <section className="card-ink bg-card p-4 space-y-3" aria-label={transfer?"Transferencia autónoma":"Actividad guiada"}>
  <h2 className="text-xl font-black">{task.title}</h2>{visual&&!transfer&&task.prompt.includes("¿")?<><p><strong>Situación:</strong> {task.prompt.slice(0,task.prompt.indexOf("¿")).trim()}</p><p className="font-semibold">{task.prompt.slice(task.prompt.indexOf("¿"))}</p></>:<p>{task.prompt}</p>}
  <p>{transfer?"Resuelve sin ayuda. La explicación se muestra después de comprobar.":visual?"Explora los apoyos si lo necesitas. Después elige y comprueba tu respuesta.":"1. Predice una respuesta antes de consultar apoyos."}</p>
+ {guide&&<section aria-label="Comprender la consigna" className="rounded border p-3"><p><strong>Qué observar:</strong> {guide[0]}</p><details><summary className="cursor-pointer min-h-11">Aclarar vocabulario</summary><p>{guide[1]}</p></details></section>}
  {visual&&!transfer&&<details className="rounded border p-2"><summary className="cursor-pointer min-h-11">Consultar el modelo celular</summary><CellAnatomyExplorer initialModel={task.objectiveIds.includes("CE-04")?"vegetal":"animal"}/></details>}
  <div role="group" aria-label="Respuestas" className="grid gap-2">{options.map(o=><button key={o} className={tile} aria-pressed={choice===o} disabled={checked} onClick={()=>{setChoice(o);setPredicted(true)}}>{o}</button>)}</div>
  {!transfer&&(visual||predicted)&&!checked&&<section aria-label="Exploración voluntaria" className="space-y-2">
@@ -79,7 +94,7 @@ function Guided({task,transfer,options,onChecked,onRetry,visual=false}:{task:Rev
  {bridge.length>0&&<><button className={tile} disabled={step===bridge.length} onClick={()=>setStep(n=>n+1)}>Revelar siguiente relación</button>
  {step>0&&<><ReviewConceptDiagram taskId={task.id} shown={step}/><ol className="space-y-1">{bridge.slice(0,step).map(s=><li key={s.label}><strong>{s.label}:</strong> {s.text}</li>)}</ol></>}</>}
  <button className={tile} aria-expanded={hint} onClick={()=>setHint(v=>!v)}>{hint?"Ocultar pista":"Necesito una pista"}</button>
- {hint&&<p>{task.hint??d?.[0]??"Relaciona la estructura con el proceso observado y descarta las inferencias que exceden la evidencia."}</p>}
+ {hint&&<p>{guide?.[2]??task.hint??d?.[0]??"Relaciona la estructura con el proceso observado y descarta las inferencias que exceden la evidencia."}</p>}
  </section>}
  {!checked?<button className="tile bg-primary text-primary-foreground" disabled={!choice} onClick={()=>{setChecked(true);onChecked()}}>Comprobar</button>:<>
  <div ref={feedback} tabIndex={-1} role="status" className="rounded border border-foreground p-3"><strong>{choice===task.answer?"Correcto":"Reconsidera la evidencia"}</strong>{choice!==task.answer&&<p>{task.errors[choice]}</p>}<p>{task.explanation}</p></div>

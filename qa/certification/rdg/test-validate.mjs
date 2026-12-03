@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {validateArchitecture,validatePlan} from './validate.mjs';
+import {validateArchitecture,validatePlan,validateUniReview} from './validate.mjs';
 const schema=n=>JSON.parse(readFileSync(new URL(n+'.schema.json',import.meta.url),'utf8'));
 const schemas={arch:schema('architecture'),plan:schema('plan')},h='a'.repeat(64);
 const scope={area:'fixture',topic:'fixture',subtopic:'fixture'},ctx={catalogHash:h,sourceHash:h,archHash:h,rows:[{...scope,mode:'quiz',level:'principiante'}],documents:[{id:'s',sha256:h,pages:2,role:'official-primary'}]};
@@ -57,4 +57,29 @@ test('P0 actual independent subtopic candidates; no block completion claim',()=>
   assert.equal(result.status,'PASS_STRUCTURAL');assert.equal(result.subtopics,1);
   assert.match(result.scope,/block not certified/);console.log(JSON.stringify(result));
  }
+});
+
+test('UNI candidate covers four actual Cell objectives; historical plan is not modified or promoted',()=>{
+ const p=JSON.parse(readFileSync('qa/certification/rdg/plans/NATURALES-01-Celula-R3-UNI-candidate.json','utf8')),r=p.route_specs[0];
+ assert.equal(validateUniReview(r).profiles,4);
+ const historical=JSON.parse(readFileSync('qa/certification/rdg/plans/NATURALES-01-Celula.json','utf8'));
+ const {uni_review,...original}=r;assert.deepEqual(original,historical.route_specs[0]);
+ assert.equal(uni_review.research[0].status,'NOT_VERIFIED');
+ for(const mutate of [
+  r=>delete r.uni_review,
+  r=>r.uni_review.profiles.pop(),
+  r=>r.uni_review.profiles[0].alternatives.pop(),
+  r=>r.uni_review.profiles[0].links=[],
+  r=>r.uni_review.profiles[0].sequence.pop(),
+  r=>r.uni_review.profiles[0].accessibility.keyboard='',
+  r=>r.uni_review.research[0].status='CONSULTED'
+ ]){const q=structuredClone(r);mutate(q);assert.throws(()=>validateUniReview(q),/UNI/);}
+ const out=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','qa/certification/rdg/validate.mjs','qa/certification/rdg/plans/NATURALES-01-Celula-R3-UNI-candidate.json','--uni'],{encoding:'utf8'}));
+ assert.equal(out.uni[0].profiles,4);assert.match(out.uni[0].scope,/no learning/);
+});
+test('UNI normative scope remains the entire existing 90-route catalog',()=>{
+ const a=JSON.parse(readFileSync('qa/certification/rdg/architecture.json','utf8'));
+ const rows=a.blocks.flatMap(b=>b.subtopics);
+ assert.equal(rows.length,90);assert.equal(new Set(rows.map(r=>JSON.stringify([r.area,r.topic,r.subtopic]))).size,90);
+ assert.deepEqual(Object.fromEntries([...new Set(rows.map(r=>r.area))].map(area=>[area,rows.filter(r=>r.area===area).length])),{matematicas:22,espanol:21,naturales:19,sociales:20,blandas:8});
 });

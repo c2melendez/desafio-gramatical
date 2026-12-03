@@ -2,7 +2,7 @@ import {afterEach,beforeEach,expect,it} from "vitest";
 import {cleanup,fireEvent,render,screen,within} from "@testing-library/react";
 import {CellAnatomyExplorer} from "@/components/review/CellAnatomyExplorer";
 import {CellReviewR3,CELL_R2_STAGES} from "@/components/review/CellReviewR2";
-import {CELL_R3_DISCOVERY} from "@/lib/rdg/cell-review-r3";
+import {CELL_R3_DISCOVERY,CELL_R3_WORKED,CELL_R3_GUIDES} from "@/lib/rdg/cell-review-r3";
 import {CELULA_ROUTE} from "@/lib/rdg/reading-cell-candidates";
 beforeEach(()=>localStorage.clear());afterEach(cleanup);
 const button=(name:string)=>screen.getByRole("button",{name,exact:true});
@@ -31,4 +31,22 @@ it("R3 teaches before asking, supports exploration before a response, and isolat
 it("four discovery questions are individually scoped and explain every choice",()=>{
  const expected=[["CE-01","La levadura"],["CE-02","La envoltura nuclear"],["CE-03","La síntesis de proteínas"],["CE-04","El cloroplasto"]] as const;
  for(const [id,answer] of expected){const q=CELL_R3_DISCOVERY[id];expect(q.options[q.answer]).toBe(answer);expect(q.feedback).toHaveLength(q.options.length);expect(q.feedback.every(f=>f.length>20)).toBe(true);expect(q.context.length).toBeGreaterThan(35);}
+});
+
+it("worked examples and contextual supports cover all guided decisions and never appear in autonomous transfer",()=>{
+ const guided=CELL_R2_STAGES.filter(s=>s.kind==="guided");
+ expect(guided).toHaveLength(14);
+ expect(Object.keys(CELL_R3_GUIDES).sort()).toEqual(guided.map(s=>s.task.id).sort());
+ expect(Object.keys(CELL_R3_WORKED)).toHaveLength(4);
+ render(<CellReviewR3 back={<span>Regresar</span>}/>);
+ const ex=screen.getByRole("region",{name:"Ejemplo resuelto"});
+ expect(within(ex).getByRole("img",{name:"Una célula madre"})).toBeTruthy();
+ fireEvent.click(within(ex).getByRole("button",{name:"Siguiente paso del ejemplo"}));
+ expect(within(ex).getByRole("img",{name:"Célula en división"})).toBeTruthy();
+ fireEvent.click(within(ex).getByRole("button",{name:"Siguiente paso del ejemplo"}));
+ expect(within(ex).getByRole("img",{name:"Dos células descendientes"})).toBeTruthy();
+ expect(within(ex).getByText(/Crecer no equivale/)).toBeTruthy();
+ fireEvent.click(button("Siguiente"));expect(screen.getByRole("region",{name:"Comprender la consigna"})).toBeTruthy();
+ fireEvent.click(button("Necesito una pista"));expect(screen.getByText(CELL_R3_GUIDES["CE-A1"][2])).toBeTruthy();
+ fireEvent.click(button("Transferencia"));expect(screen.queryByRole("region",{name:"Comprender la consigna"})).toBeNull();expect(screen.queryByRole("region",{name:"Ejemplo resuelto"})).toBeNull();
 });
