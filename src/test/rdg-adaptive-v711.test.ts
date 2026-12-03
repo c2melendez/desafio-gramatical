@@ -45,3 +45,39 @@ it("R196 admits only matching 7.11 dossiers with complete publication evidence a
  expect(()=>admitReviewedRecords(nativeIndex,dossier,[record],{...publication,render_status:"PENDING"},context)).toThrow();
  expect(validCriterionRevisions({...record,criterion_revisions:{...revisions,G:"7.9"}})).toBe(false);
 });
+
+// DEP-04: exercise the actual native assembler via the prospective shadow planner.
+// @ts-expect-error native JS
+import {planCriterionImpact} from "../../qa/certification/rdg/criterion-impact.mjs";
+const scopedHashes={curriculum:"a".repeat(64),oracle:"b".repeat(64),feedback:"c".repeat(64),ui:"d".repeat(64)};
+const scopedPolicy={A:["curriculum"],B:["curriculum","oracle"],C:["curriculum","oracle"],D:["curriculum"],E:["curriculum","feedback"],F:["curriculum"],G:["curriculum"],H:["curriculum","ui"]};
+const scopedReceipts=[..."ABCDEFGH"].map(k=>{
+ const keys=scopedPolicy[k as keyof typeof scopedPolicy];
+ const source=keys.at(-1) as keyof typeof scopedHashes;
+ return {...receipt(k),dependencies:Object.fromEntries(keys.map(p=>[p,scopedHashes[p as keyof typeof scopedHashes]])),source_ref:source,source_sha256:scopedHashes[source]};
+});
+const staleIndex={entries:[{...index.entries[0],queue:"REVALIDACION",reasons:["DEPENDENCY_CHANGED"]}]};
+const scopedContext={...context,dependencies:{...scopedHashes,feedback:"e".repeat(64)},criterion_dependencies:scopedPolicy};
+it("DEP-04 isolates an exact feedback dependency change without replacing native admission",()=>{
+ const r=planCriterionImpact(staleIndex,scopedReceipts,scopedContext);
+ expect(r.records[0].compatible_review_candidates).toEqual([..."ABCDFGH"]);
+ expect(r.records[0].revalidation_candidates).toEqual(["E"]);
+ expect(r.records[0].native_decision).toBe("REVALIDATE");
+ expect(r.compatible_review_candidates).toBe(7);expect(r.criterion_revalidation_candidates).toBe(1);
+ expect(r.new_pass).toBe(0);expect(r.publication_authorized).toBe(false);
+ console.log("STEM_DEP04_SHADOW "+JSON.stringify({scope:r.scope,compatible:r.compatible_review_candidates,revalidate:r.criterion_revalidation_candidates,new_pass:r.new_pass,fixture:true}));
+});
+it("DEP-04 follows dependencies shared by multiple criteria and rejects unsafe reuse",()=>{
+ const changed={...scopedContext,dependencies:{...scopedHashes,oracle:"f".repeat(64)}};
+ expect(planCriterionImpact(staleIndex,scopedReceipts,changed).records[0].revalidation_candidates).toEqual(["B","C"]);
+ const staleContent={entries:[{...staleIndex.entries[0],live_content_sha256:"9".repeat(64),reasons:["LIVE_CONTENT_CHANGED","DEPENDENCY_CHANGED"]}]};
+ expect(planCriterionImpact(staleContent,scopedReceipts,scopedContext).compatible_review_candidates).toBe(0);
+ const unrelatedBlock={entries:[{...staleIndex.entries[0],reasons:["DEPENDENCY_CHANGED","ORACLE_NOT_VERIFIED"]}]};
+ expect(planCriterionImpact(unrelatedBlock,scopedReceipts,scopedContext).compatible_review_candidates).toBe(0);
+ const legacy=scopedReceipts.map(r=>({...r,criteria_revision:"7.10",dependencies:scopedHashes}));
+ expect(planCriterionImpact(staleIndex,legacy,scopedContext).compatible_review_candidates).toBe(0);
+ expect(()=>planCriterionImpact(staleIndex,scopedReceipts,{...scopedContext,criterion_dependencies:undefined})).toThrow(/policy/);
+ expect(()=>planCriterionImpact(staleIndex,[{...scopedReceipts[0],source_sha256:"0".repeat(64)}],scopedContext)).toThrow(/source/);
+ const incomplete=scopedReceipts.map(r=>r.criterion==="B"?{...r,dependencies:{oracle:scopedHashes.oracle}}:r);
+ expect(planCriterionImpact(staleIndex,incomplete,scopedContext).records[0].revalidation_candidates).toEqual(["B","E"]);
+});
