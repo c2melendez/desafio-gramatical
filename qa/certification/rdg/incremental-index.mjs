@@ -56,14 +56,19 @@ export function indexEvidence({scope,manifests,ledgers,dependencies,currentDepen
   if(!f.rubric||Object.keys(f.rubric).sort().join('')!=='ABCDEFGH'||Object.values(f.rubric).some(v=>!Number.isInteger(v.score)||v.score<3||v.score>4||typeof v.reason!=='string'||!v.reason.trim()))reasons.push('RUBRIC_INCOMPLETE');
   if(!Array.isArray(f.reason_codes)||f.reason_codes.length)reasons.push('BLOCKING_REASON');
   if(!f.evidence_fingerprint||f.evidence_fingerprint.id!==f.id||(f.evidence_fingerprint.hash??f.evidence_fingerprint.content_hash)!==f.content_hash)reasons.push('FINGERPRINT_MISMATCH');
-  if(staleDeps.length||Object.entries(dependencies).some(([k,v])=>f.dependency_hashes?.[k]!==v))reasons.push('DEPENDENCY_CHANGED');
-  pass.set(f.id,{ledger:path,reasons});
+  const ledgerDrift=Object.entries(dependencies).filter(([k,v])=>f.dependency_hashes?.[k]!==v).map(([k])=>k);
+  if(staleDeps.length||ledgerDrift.length)reasons.push('DEPENDENCY_CHANGED');
+  pass.set(f.id,{ledger:path,reasons,ledgerDrift});
  }
  const entries=[...selected].map(([id,item])=>{
   const f=pass.get(id),live=currentItems.get(id),reasons=[...(f?.reasons??['NO_PASS_RECORD'])];
   if(live===undefined)reasons.push('LIVE_ID_MISSING');else if(live!==item.content_sha256)reasons.push('LIVE_CONTENT_CHANGED');
+  // A dependency-only block must be explicit even for unadmitted IDs so the
+  // 7.11 assembler can retain exact criterion receipts under trusted policy.
+  const changed_dependencies=[...new Set([...staleDeps,...(f?.ledgerDrift??[])])].sort();
+  if(changed_dependencies.length&&!reasons.includes('DEPENDENCY_CHANGED'))reasons.push('DEPENDENCY_CHANGED');
   const blocked=live!==item.content_sha256||staleDeps.length>0;
-  return {id,content_sha256:item.content_sha256,live_content_sha256:live??null,manifest:item.manifest,ledger:f?.ledger??null,queue:blocked||f?.reasons.length?'REVALIDACION':!f?'REVISION_SEMANTICA':'EVIDENCIA_VIGENTE',reasons};
+  return {id,content_sha256:item.content_sha256,live_content_sha256:live??null,manifest:item.manifest,ledger:f?.ledger??null,queue:blocked||f?.reasons.length?'REVALIDACION':!f?'REVISION_SEMANTICA':'EVIDENCIA_VIGENTE',reasons,...(changed_dependencies.length?{changed_dependencies}: {})};
  });
  const counts={selected:entries.length,registered_pass:pass.size,reusable:entries.filter(x=>x.queue==='EVIDENCIA_VIGENTE').length,revalidation:entries.filter(x=>x.queue==='REVALIDACION').length,review:entries.filter(x=>x.queue==='REVISION_SEMANTICA').length,new_pass:0};
  return {counts,stale_dependencies:staleDeps,entries};
@@ -189,7 +194,7 @@ export function productionDispatch(fronts,indexes){
    need((e.action==='PRESERVAR_EVIDENCIA')===(row.queue==='EVIDENCIA_VIGENTE'),'dispatch preservation mismatch');
    if(e.action==='ADJUDICAR_SUCESOR'||e.action==='REVISION_ORDINARIA')
     need(row.queue==='REVISION_SEMANTICA'&&row.live_content_sha256===row.content_sha256,'dispatch stale review');
-   groups.get(e.action).push({id:e.id,content_sha256:e.content_sha256});
+   groups.get(e.action).push({id:e.id,content_sha256:e.content_sha256,...(e.action==='REVALIDAR'?{reasons:row.reasons??[],changed_dependencies:row.changed_dependencies??[]}: {})});
   }
   for(const a of actions)need(q.counts[a]===groups.get(a).length,'dispatch action count mismatch');
   const review=groups.get('ADJUDICAR_SUCESOR').length+groups.get('REVISION_ORDINARIA').length;
