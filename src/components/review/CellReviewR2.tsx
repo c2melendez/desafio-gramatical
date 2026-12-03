@@ -1,0 +1,89 @@
+import {useEffect,useRef,useState,type ReactNode} from "react";
+import type {ReviewTask} from "@/lib/rdg/operations";
+import {CELL_CHAPTERS,CELL_R2_LESSONS,CELL_R2_TRANSFER} from "@/lib/rdg/cell-review-r2";
+import {DISCOVERY} from "@/lib/rdg/reading-cell-discovery";
+import {CELL_APPLICATIONS} from "./CellApplicationLab";
+import {CellFoundationMap} from "./CellFoundationMap";
+import {ReviewConceptDiagram} from "./ReviewConceptDiagram";
+import {balanceTransferOptions} from "./OperationsReview";
+const tile="tile bg-card text-left p-3 min-h-11";
+type Chapter=typeof CELL_CHAPTERS[number];
+type Stage={kind:"chapter";chapter:Chapter}|{kind:"guided";chapter:Chapter;task:ReviewTask}|{kind:"transfer";task:ReviewTask};
+function application(i:number,chapter:Chapter):ReviewTask{
+ const [title,prompt,options,answer,reasons,relation]=CELL_APPLICATIONS[i];
+ return {id:"CE-R2-APP-"+i,objectiveIds:[chapter.id],title,prompt,options,answer:options[answer],explanation:reasons[answer]+" "+relation,errors:Object.fromEntries(options.map((o,j)=>[o,reasons[j]]).filter(([o])=>o!==options[answer])),hint:"Identifica la relación entre estructura, proceso y evidencia observada antes de elegir."};
+}
+export const CELL_R2_STAGES:Stage[]=[...CELL_CHAPTERS.flatMap<Stage>(chapter=>[{kind:"chapter",chapter},...CELL_R2_LESSONS.filter(t=>t.objectiveIds.includes(chapter.id)).map(task=>({kind:"guided" as const,chapter,task})),...chapter.applications.map(i=>({kind:"guided" as const,chapter,task:application(i,chapter)}))]),...CELL_R2_TRANSFER.map(task=>({kind:"transfer" as const,task}))];
+const STORE="adm-rdg-celula-uni-r2-position";
+const firstTransfer=CELL_R2_STAGES.findIndex(s=>s.kind==="transfer");
+function restore(){try{const raw=localStorage.getItem(STORE);if(raw===null)return 0;const n=Number(raw);return Number.isInteger(n)&&n>=0&&n<CELL_R2_STAGES.length?n:0;}catch{return 0;}}
+// Controlled conceptual model, not a quantitative simulation. Change one
+// observation while holding the other traits constant, then infer its meaning.
+function CellComparison({objective}:{objective:string}){
+ const [changed,setChanged]=useState(false),[prediction,setPrediction]=useState<string|null>(null);
+ const nuclear=objective==="CE-02";
+ const names=nuclear?["Procariota típica","Eucariota típica"]:["Menor turgencia","Mayor turgencia"];
+ const expected=changed?names[1]:names[0];
+ const description=nuclear?(changed?"ADN dentro de envoltura nuclear; membrana y ribosomas presentes.":"ADN en nucleoide sin envoltura; membrana y ribosomas presentes."):(changed?"Mayor volumen vacuolar; pared intacta.":"Menor volumen vacuolar; pared intacta.");
+ return <section aria-label="Modelo de contraste" className="border rounded p-3 space-y-2">
+ <h3 className="font-bold">{nuclear?"Contrasta la envoltura nuclear":"Contrasta el estado hídrico"}</h3>
+ <p>Modelo conceptual, no a escala ni simulación cuantitativa. Cambia solo la condición indicada y predice su efecto.</p>
+ <svg role="img" aria-label={description} viewBox="0 0 300 120" className="w-full max-w-sm"><rect x="35" y="12" width="230" height="96" rx={nuclear?44:10} fill="none" stroke="currentColor" strokeWidth="3"/>{nuclear?<><path d="M105 60 Q120 30 142 55 T180 60 T145 82" fill="none" stroke="currentColor" strokeWidth="3"/>{changed&&<ellipse cx="145" cy="60" rx="55" ry="34" fill="none" stroke="currentColor" strokeWidth="2"/>}{[65,85,215,235].map(x=><circle key={x} cx={x} cy="52" r="3" fill="currentColor"/>)}</>:<><rect x="43" y="20" width="214" height="80" rx="8" fill="none" stroke="currentColor" strokeDasharray="4 3"/><rect x={changed?65:120} y={changed?30:44} width={changed?170:60} height={changed?60:32} rx="8" fill="#dbeafe" stroke="#2563eb" strokeWidth="2"/></>}</svg>
+ <p role="status">{description}</p><button className={tile} aria-pressed={changed} onClick={()=>{setChanged(x=>!x);setPrediction(null)}}>{nuclear?"Cambiar condición de envoltura":"Cambiar estado hídrico"}</button>
+ <div role="group" aria-label="Predicción del modelo" className="flex flex-wrap gap-2">{names.map(n=><button key={n} className={tile} aria-pressed={prediction===n} onClick={()=>setPrediction(n)}>{n}</button>)}</div>
+ {prediction!==null&&<p role="status">{prediction===expected?"Correcto: ":"Reconsidera: "}{nuclear?"la envoltura del genoma distingue estos dos modelos; los rasgos compartidos permanecen.":"el estado del agua vacuolar afecta la presión interna sin exigir pérdida de pared."}</p>}
+ </section>;
+}
+function ChapterIntro({chapter}:{chapter:Chapter}){
+ const [prediction,setPrediction]=useState<number|null>(null),[help,setHelp]=useState(false);
+ const task=CELL_R2_LESSONS.find(t=>t.objectiveIds.includes(chapter.id))!,d=DISCOVERY[task.id];
+ return <section className="card-ink bg-card p-4 space-y-3" aria-label="Objetivo y fundamentos">
+ <h2 className="text-xl font-black">{chapter.title}</h2><p><strong>Meta:</strong> {chapter.goal}</p>
+ <h3 className="font-bold">Comprueba lo que ya sabes</h3><p>{d[0]}</p>
+ <div role="group" aria-label="Diagnóstico no punitivo" className="grid gap-2">{d[1].map((o,i)=><button key={o} className={tile} aria-pressed={prediction===i} onClick={()=>setPrediction(i)}>{o}</button>)}</div>
+ {prediction!==null&&<p role="status">{d[3][prediction]} {prediction===d[2]?"Puedes continuar o revisar los fundamentos.":"Revisa los fundamentos si necesitas apoyo; puedes volver cuando quieras."}</p>}
+ <button className={tile} aria-expanded={help} onClick={()=>setHelp(x=>!x)}>{help?"Ocultar fundamentos":"Consultar fundamentos y reglas"}</button>
+ {help&&<div className="space-y-2"><p>{chapter.foundation}</p><ol className="list-decimal pl-5 space-y-1">{chapter.rules.map(rule=><li key={rule}>{rule}</li>)}</ol></div>}
+ {chapter.id==="CE-03"&&<CellFoundationMap/>}{(chapter.id==="CE-02"||chapter.id==="CE-04")&&prediction!==null&&<CellComparison objective={chapter.id}/>}
+ <p className="text-sm">Criterio de salida: explica la decisión usando evidencia del caso y aplica la relación sin ayuda en transferencia. Visitar una actividad no demuestra dominio.</p>
+ </section>;
+}
+function Guided({task,transfer,options,onChecked,onRetry}:{task:ReviewTask;transfer:boolean;options:readonly string[];onChecked:()=>void;onRetry:()=>void}){
+ const [choice,setChoice]=useState(""),[checked,setChecked]=useState(false),[step,setStep]=useState(0),[hint,setHint]=useState(false),[predicted,setPredicted]=useState(false);
+ const feedback=useRef<HTMLDivElement>(null);
+ useEffect(()=>{if(checked)feedback.current?.focus()},[checked]);
+ const bridge=task.bridge??[],d=DISCOVERY[task.id];
+ return <section className="card-ink bg-card p-4 space-y-3" aria-label={transfer?"Transferencia autónoma":"Actividad guiada"}>
+ <h2 className="text-xl font-black">{task.title}</h2><p>{task.prompt}</p>
+ <p>{transfer?"Resuelve sin ayuda. La explicación se muestra después de comprobar.":"1. Predice una respuesta antes de consultar apoyos."}</p>
+ <div role="group" aria-label="Respuestas" className="grid gap-2">{options.map(o=><button key={o} className={tile} aria-pressed={choice===o} disabled={checked} onClick={()=>{setChoice(o);setPredicted(true)}}>{o}</button>)}</div>
+ {!transfer&&predicted&&!checked&&<section aria-label="Exploración voluntaria" className="space-y-2">
+ <h3 className="font-bold">2. Explora si necesitas apoyo</h3>
+ {bridge.length>0&&<><button className={tile} disabled={step===bridge.length} onClick={()=>setStep(n=>n+1)}>Revelar siguiente relación</button>
+ {step>0&&<><ReviewConceptDiagram taskId={task.id} shown={step}/><ol className="space-y-1">{bridge.slice(0,step).map(s=><li key={s.label}><strong>{s.label}:</strong> {s.text}</li>)}</ol></>}</>}
+ <button className={tile} aria-expanded={hint} onClick={()=>setHint(v=>!v)}>{hint?"Ocultar pista":"Necesito una pista"}</button>
+ {hint&&<p>{task.hint??d?.[0]??"Relaciona la estructura con el proceso observado y descarta las inferencias que exceden la evidencia."}</p>}
+ </section>}
+ {!checked?<button className="tile bg-primary text-primary-foreground" disabled={!choice} onClick={()=>{setChecked(true);onChecked()}}>Comprobar</button>:<>
+ <div ref={feedback} tabIndex={-1} role="status" className="rounded border border-foreground p-3"><strong>{choice===task.answer?"Correcto":"Reconsidera la evidencia"}</strong>{choice!==task.answer&&<p>{task.errors[choice]}</p>}<p>{task.explanation}</p></div>
+ {!transfer&&<button className={tile} onClick={()=>{setChecked(false);setChoice("");setPredicted(false);setHint(false);setStep(0);onRetry()}}>Intentar de nuevo</button>}
+ </>}
+ </section>;
+}
+export function CellReviewR2({back}:{back:ReactNode}){
+ const [stage,setStage]=useState(0),[restored,setRestored]=useState(false),[attempted,setAttempted]=useState(false),[skip,setSkip]=useState(false);
+ const [options]=useState(()=>balanceTransferOptions(CELL_R2_TRANSFER));
+ const heading=useRef<HTMLHeadingElement>(null),current=CELL_R2_STAGES[stage];
+ useEffect(()=>{setStage(restore());setRestored(true)},[]);
+ useEffect(()=>{if(!restored)return;heading.current?.focus();try{localStorage.setItem(STORE,String(stage))}catch{/* storage optional */}},[stage,restored]);
+ const go=(n:number)=>{setStage(Math.max(0,Math.min(CELL_R2_STAGES.length-1,n)));setAttempted(false);setSkip(false)};
+ const next=()=>{if(current.kind!=="chapter"&&!attempted&&!skip){setSkip(true);return}go(stage+1)};
+ return <main id="contenido-principal" className="mx-auto max-w-3xl px-4 py-6 space-y-4">
+ {back}<header><h1 ref={heading} tabIndex={-1} className="text-3xl font-black">Modo Repaso: Célula</h1><p>Comprende, predice, explora si necesitas apoyo y aplica. No hay puntaje ni límite de tiempo. Se guarda tu posición en este dispositivo, no una estimación de dominio.</p></header>
+ <nav aria-label="Competencias" className="flex flex-wrap gap-2">{CELL_CHAPTERS.map(c=><button key={c.id} className={tile} aria-current={current.kind!=="transfer"&&current.chapter.id===c.id?"step":undefined} onClick={()=>go(CELL_R2_STAGES.findIndex(s=>s.kind==="chapter"&&s.chapter.id===c.id))}>{c.title}</button>)}<button className={tile} aria-current={current.kind==="transfer"?"step":undefined} onClick={()=>go(firstTransfer)}>Transferencia</button></nav>
+ <p role="status">Paso {stage+1} de {CELL_R2_STAGES.length}. {current.kind==="transfer"?"Transferencia autónoma":current.chapter.title}</p>
+ {current.kind==="chapter"?<ChapterIntro key={current.chapter.id} chapter={current.chapter}/>:<Guided key={current.task.id} task={current.task} transfer={current.kind==="transfer"} options={current.kind==="transfer"?options[current.task.id]:current.task.options} onChecked={()=>setAttempted(true)} onRetry={()=>setAttempted(false)}/>}
+ {skip&&<p role="status">Todavía no has comprobado esta actividad. Puedes resolverla o elegir continuar sin registrar dominio.</p>}
+ <div className="flex flex-wrap gap-2"><button className={tile} disabled={stage===0} onClick={()=>go(stage-1)}>Anterior</button>{stage<CELL_R2_STAGES.length-1?<button className={tile} onClick={next}>{skip?"Continuar sin comprobar":"Siguiente"}</button>:<p>Fin de la ruta. Puedes regresar a cualquier competencia para recuperar lo aprendido.</p>}<button className={tile} onClick={()=>go(0)}>Volver al inicio</button></div>
+ {back}</main>;
+}
