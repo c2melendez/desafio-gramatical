@@ -30,6 +30,58 @@ export function validateArchitecture(a,ctx,schemas){
  for(const b of a.blocks){need(!seen.has(b.block_id),'duplicate block');need(b.depends_on.every(d=>seen.has(d)),'dependency must precede block');seen.add(b.block_id);}
  return true;
 }
+
+const UNI_PHASES=['DIAGNOSTICAR','PREDECIR','EXPLORAR_RAZONAR','EXPLICAR_FORMALIZAR','PRACTICAR_CON_APOYOS','RETIRAR_APOYOS','TRANSFERIR','REPASAR'];
+const UNI_CRITERIA=['learning','cognitive_load','evidence','accessibility','cost','verifiability'];
+const meaningful=(x,label)=>need(typeof x==='string'&&x.trim().length>0,label+' required');
+export function validateUniReview(r){
+ const u=r.uni_review;need(u&&u.policy==='REPASO-UNI-1.0','UNI profile required');
+ need(u.source?.repository==='c2melendez/Academia_Play'&&u.source.path==='sistema-maestro/PROMPT_MAESTRO.md'&&/^[a-f0-9]{40}$/.test(u.source.blob),'UNI source provenance');
+ need(Array.isArray(u.research)&&u.research.length>0,'UNI research required');
+ const research=unique(u.research.map(x=>x.id),'UNI research ID');
+ for(const x of u.research){
+  need(['CONSULTED','NOT_VERIFIED'].includes(x.status),'UNI research status');
+  for(const f of ['id','topic','decision','limitations'])meaningful(x[f],'UNI research '+f);
+  if(x.status==='CONSULTED'){
+   need(/^https?:\/\//.test(x.url??''),'UNI consulted URL');
+   for(const f of ['date','study_type','population','context','findings','contradictions','confidence'])meaningful(x[f],'UNI research '+f);
+  }
+ }
+ const objectives=new Set(r.objectives.map(x=>x.id));
+ need(Array.isArray(u.profiles)&&u.profiles.length>0,'UNI profiles required');
+ const mapped=new Set();
+ unique(u.profiles.map(x=>x.id),'UNI family');
+ for(const p of u.profiles){
+  meaningful(p.id,'UNI family');need(Array.isArray(p.objective_ids)&&p.objective_ids.length&&p.objective_ids.every(x=>objectives.has(x)),'UNI unknown objective');
+  p.objective_ids.forEach(x=>mapped.add(x));
+  for(const f of ['observable','depth','diagnosis','recovery','return_path','clarity','feedback','worked_example','fading','independent_oracle','transfer','review','progress','hypothesis','indicator','representation','representation_limit','sequence_rationale'])meaningful(p[f],'UNI '+f);
+  need(Array.isArray(p.nodes),'UNI nodes');
+  const nodes=unique(p.nodes.map(x=>x.id),'UNI node');
+  for(const n of p.nodes){
+   need(['PREREQUISITO','FUNDAMENTO','PUENTE_CONCEPTUAL','COMPETENCIA_CURRICULAR','TRANSFERENCIA'].includes(n.type),'UNI node type');
+   for(const f of ['id','description','depth','provenance'])meaningful(n[f],'UNI node '+f);
+   if(n.type==='PREREQUISITO')need(['ESSENTIAL','CONVENIENT'].includes(n.necessity),'UNI prerequisite necessity');
+  }
+  for(const t of ['PREREQUISITO','FUNDAMENTO','PUENTE_CONCEPTUAL','COMPETENCIA_CURRICULAR','TRANSFERENCIA'])need(p.nodes.some(n=>n.type===t),'UNI missing node '+t);
+  need(Array.isArray(p.links)&&p.links.length>0,'UNI links');
+  for(const l of p.links){need(nodes.has(l.from)&&nodes.has(l.to)&&l.from!==l.to,'UNI link endpoints');meaningful(l.reason,'UNI link reason');meaningful(l.provenance,'UNI link provenance');}
+  const reachable=new Set(p.nodes.filter(n=>n.type==='PREREQUISITO').map(n=>n.id));
+  for(let i=0;i<p.nodes.length;i++)for(const l of p.links)if(reachable.has(l.from))reachable.add(l.to);
+  need(p.nodes.every(n=>reachable.has(n.id)),'UNI disconnected foundation map');
+  need(Array.isArray(p.alternatives)&&p.alternatives.length>=3,'UNI three alternatives');
+  const alternatives=unique(p.alternatives.map(x=>x.id),'UNI alternative');
+  need(p.alternatives.some(x=>x.simulation===false),'UNI non-simulation alternative');
+  for(const a of p.alternatives){need(typeof a.simulation==='boolean','UNI simulation flag');meaningful(a.design,'UNI alternative design');for(const f of UNI_CRITERIA)meaningful(a[f],'UNI alternative '+f);}
+  need(alternatives.has(p.selected),'UNI selected alternative');meaningful(p.selection_reason,'UNI design rationale');
+  need(Array.isArray(p.research_ids)&&p.research_ids.length&&p.research_ids.every(x=>research.has(x)),'UNI research mapping');
+  need(Array.isArray(p.sequence)&&equalSets(unique(p.sequence,'UNI phase'),new Set(UNI_PHASES)),'UNI phase coverage');
+  need(p.sequence.indexOf('RETIRAR_APOYOS')<p.sequence.indexOf('TRANSFERIR'),'UNI unaided transfer order');
+  for(const f of ['keyboard','screen_reader','mobile','low_bandwidth'])meaningful(p.accessibility?.[f],'UNI accessibility '+f);
+ }
+ need(equalSets(mapped,objectives),'UNI missing objective profile');
+ return {status:'PASS_STRUCTURAL',scope:'UNI profile only; no learning, RDG_READY, or publication decision',profiles:u.profiles.length};
+}
+
 export function validatePlan(p,a,ctx,schemas){
  validateArchitecture(a,ctx,schemas);shape(p,schemas.plan);
  need(p.architecture_sha256===ctx.archHash&&p.catalog_sha256===ctx.catalogHash&&p.source_manifest_sha256===ctx.sourceHash,'stale plan inputs');
@@ -71,6 +123,7 @@ export function validatePlan(p,a,ctx,schemas){
   }
   unique(r.activities.map(x=>x.id),'activity');
   for(const x of [...r.activities,...r.transfer_tasks,...r.games])need(x.objective_ids.every(id=>objectives.has(id)),'unknown objective');
+  if(r.uni_review)validateUniReview(r);
   const taught=new Set(r.activities.flatMap(x=>x.objective_ids));
   need(equalSets(taught,objectives),'objective without activity');
   const evaluable=r.objectives.filter(o=>['PHUMA','PAA_COMPLEMENT'].includes(o.classification)).map(o=>o.id);
@@ -95,6 +148,7 @@ async function main(){
  const archBytes=readFileSync(dir+'architecture.json'),a=JSON.parse(archBytes),ctx={rows,documents,catalogHash,sourceHash,archHash:sha(archBytes)};
  if(path==='--architecture'){validateArchitecture(a,ctx,schemas);console.log(JSON.stringify({status:'PASS_STRUCTURAL',path:dir+'architecture.json',sha256:ctx.archHash,scope:'architecture only; no route implemented'}));return;}
  const bytes=readFileSync(path),p=JSON.parse(bytes);validatePlan(p,a,ctx,schemas);
- console.log(JSON.stringify({status:'PASS_STRUCTURAL',path,sha256:sha(bytes),block_id:p.block_id,subtopics:p.route_specs.length,scope:p.route_scope?'independent subtopic design only; block not certified':'design only; no route or academic certification'}));
+ const uni=process.argv.includes('--uni')?p.route_specs.map(validateUniReview):undefined;
+ console.log(JSON.stringify({status:'PASS_STRUCTURAL',path,sha256:sha(bytes),block_id:p.block_id,subtopics:p.route_specs.length,...(uni?{uni}:{}),scope:p.route_scope?'independent subtopic design only; block not certified':'design only; no route or academic certification'}));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)main().catch(e=>{console.error(e.message);process.exitCode=1;});

@@ -501,3 +501,356 @@ it("CE01 corrected ninth identity preserves the prior B/G visible decisions and 
   }
   expect(comparisons).toBe(26);
  });
+
+// R3 exact observed bilateral receipts; match the prior individually reviewed local triples, not merely their counts.
+const ce01R3Observation={
+  "authority": "OBSERVED_CURRENT_SCOPE_G_SCREEN_NO_PASS",
+  "run": 47163617032,
+  "job": 144457558757,
+  "checkout": "cad6b7a0c39a96eb8918e817008a9bdd4675ade9",
+  "play_checkout": "fdc30ac267e24924de5e67f35840509b388c8ebf",
+  "successor_checkout": "a15ed8b84d79424fbae9be9e66ad263245395c81",
+  "repaso": 58,
+  "reference_rows": 1588,
+  "records": [
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-0",
+      "hash": "1e159b335a558ce3739d8668e73e3b3758d4fa5c45719b494024ed17a2a4e7bd",
+      "local": [
+        {
+          "id": "science-m1-biologia-celula-clasificar-principiante-7",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.4655,
+          "disposition": "REVIEW"
+        },
+        {
+          "id": "science-m3-biologia-celula-clasificar-principiante-7",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.5,
+          "disposition": "REVIEW"
+        }
+      ],
+      "reserved": [],
+      "bilateral": []
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-1",
+      "hash": "1620d9da4f56a58a315e8a4838f5db8615039b6536570164be25fb28b99fb25e",
+      "local": [
+        {
+          "id": "science-m1-biologia-celula-clasificar-principiante-8",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.5238,
+          "disposition": "REVIEW"
+        },
+        {
+          "id": "science-m2-biologia-celula-clasificar-principiante-1",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.6102,
+          "disposition": "REVIEW"
+        },
+        {
+          "id": "science-m2-biologia-celula-clasificar-principiante-8",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.5484,
+          "disposition": "REVIEW"
+        }
+      ],
+      "reserved": [],
+      "bilateral": []
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-2",
+      "hash": "7d13a627f680da1e55948a7c8c92e96d03711d5ddaf761246e2c63f841987db9",
+      "local": [
+        {
+          "id": "science-m1-biologia-celula-clasificar-principiante-9",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.5,
+          "disposition": "REVIEW"
+        },
+        {
+          "id": "science-m3-biologia-celula-clasificar-principiante-2",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.5692,
+          "disposition": "REVIEW"
+        },
+        {
+          "id": "science-m3-biologia-celula-clasificar-principiante-9",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.5692,
+          "disposition": "REVIEW"
+        }
+      ],
+      "reserved": [],
+      "bilateral": []
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-0",
+      "hash": "49fdac8583872d3a6eb7223b90af85651f6c025fe14a8dbd5f8059d798b15e97",
+      "local": [
+        {
+          "id": "science-m1-biologia-celula-clasificar-intermedio-7",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.4521,
+          "disposition": "REVIEW"
+        }
+      ],
+      "reserved": [],
+      "bilateral": []
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-1",
+      "hash": "49df716c97fffd6a8fdcbcf58357a17878fce7f25b0ea0f77dcfc7b80e0d73aa",
+      "local": [
+        {
+          "id": "science-m1-biologia-celula-clasificar-intermedio-8",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.4865,
+          "disposition": "REVIEW"
+        },
+        {
+          "id": "science-m1-biologia-celula-clasificar-intermedio-11",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.5714,
+          "disposition": "REVIEW"
+        },
+        {
+          "id": "science-m2-biologia-celula-clasificar-intermedio-3",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.4667,
+          "disposition": "REVIEW"
+        },
+        {
+          "id": "science-m3-biologia-celula-clasificar-intermedio-10",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.48,
+          "disposition": "REVIEW"
+        }
+      ],
+      "reserved": [],
+      "bilateral": []
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-2",
+      "hash": "0bb735a274978912fa26b21cfe52c26f8b734aae3151c3f1811ed41e815993dc",
+      "local": [
+        {
+          "id": "science-m2-biologia-celula-clasificar-intermedio-7",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.4795,
+          "disposition": "REVIEW"
+        },
+        {
+          "id": "science-m2-biologia-celula-clasificar-intermedio-14",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.4861,
+          "disposition": "REVIEW"
+        }
+      ],
+      "reserved": [],
+      "bilateral": []
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-0",
+      "hash": "85cd626b3fc71db5437c273a511aebc95a33a275afef4c017900dbbab28bc4d1",
+      "local": [
+        {
+          "id": "science-m3-biologia-celula-clasificar-avanzado-9",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.45,
+          "disposition": "REVIEW"
+        }
+      ],
+      "reserved": [],
+      "bilateral": []
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-1",
+      "hash": "9f4a2b72c57b5db217129666c79750b8ba10ebc335e0aba19f221d8b261ca96b",
+      "local": [
+        {
+          "id": "science-m1-biologia-celula-clasificar-avanzado-8",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.4943,
+          "disposition": "REVIEW"
+        },
+        {
+          "id": "science-m1-biologia-celula-clasificar-avanzado-11",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.5172,
+          "disposition": "REVIEW"
+        },
+        {
+          "id": "science-m1-biologia-celula-clasificar-avanzado-18",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.4674,
+          "disposition": "REVIEW"
+        },
+        {
+          "id": "science-m3-biologia-celula-clasificar-avanzado-0",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.4725,
+          "disposition": "REVIEW"
+        },
+        {
+          "id": "science-m3-biologia-celula-clasificar-avanzado-10",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.4674,
+          "disposition": "REVIEW"
+        }
+      ],
+      "reserved": [],
+      "bilateral": []
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-2",
+      "hash": "c1c20dd843fb8e8f0ef2583b0fb153dccbe287138114816e3362872239ba2fde",
+      "local": [
+        {
+          "id": "science-m1-biologia-celula-clasificar-avanzado-9",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.4783,
+          "disposition": "REVIEW"
+        },
+        {
+          "id": "science-m2-biologia-celula-clasificar-avanzado-2",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.5517,
+          "disposition": "REVIEW"
+        },
+        {
+          "id": "science-m2-biologia-celula-clasificar-avanzado-9",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.5647,
+          "disposition": "REVIEW"
+        },
+        {
+          "id": "science-m3-biologia-celula-clasificar-avanzado-11",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.5783,
+          "disposition": "REVIEW"
+        },
+        {
+          "id": "science-m3-biologia-celula-clasificar-avanzado-20",
+          "shared": 2,
+          "identical": false,
+          "exact": false,
+          "compound": false,
+          "near": 0.5647,
+          "disposition": "REVIEW"
+        }
+      ],
+      "reserved": [],
+      "bilateral": []
+    }
+  ]
+} as const;
+it("R3 bilateral receipts match all nine exact successors and all 26 previously adjudicated local triples",()=>{
+ expect(ce01R3Observation.repaso).toBe(58);expect(ce01R3Observation.reference_rows).toBe(1588);
+ for(const current of currentCE01Pairs){const observed=ce01R3Observation.records.find(q=>q.id===current.id)!;
+  expect(observed.hash).toBe(current.hash);expect(observed.reserved).toHaveLength(0);expect(observed.bilateral).toHaveLength(0);
+  expect(observed.local.map(q=>({id:q.id,near:q.near}))).toEqual(current.peers);
+  expect(observed.local.every(q=>q.shared===2&&!q.identical&&!q.exact&&!q.compound)).toBe(true);
+ }
+ console.log("ADM_CE01_R3_G_RESOLVED "+JSON.stringify({run:ce01R3Observation.run,job:ce01R3Observation.job,ids:9,local_pairs:26,external:0,reserved:0,authority:"INDIVIDUAL_G_REVIEW_NO_PASS"}));
+});
+
+it("actual route and technical inventory select all nine reviewed successors, with exact historical reconstruction",async()=>{
+ const {cellR229ProviderBytes}=await import("../../qa/certification/rdg/route-scope-compatibility.mjs");
+ const {scienceCE01FullCandidatePool}=await import("@/lib/science-cell-ce01-provider");
+ const {scienceR229CandidatePool}=await import("@/lib/science-cell-r229-provider");
+ const {SCIENCE_MODES}=await import("@/lib/science-m1");
+ const {pool}=await import("../../scripts/inventory-items.mjs");
+ const route=readFileSync("src/routes/naturales.tsx"),src=route.toString("utf8");
+ expect(src.split("scienceCE01FullCandidatePool(topic,subtema,nivel,modo)")).toHaveLength(3);
+ const rows=new Map(ce01R3Observation.records.map(q=>[q.id,q.hash]));let changed=0,retained=0;
+ for(const level of SCIENCE_LEVELS)for(const mode of SCIENCE_MODES){
+  const old=scienceR229CandidatePool("Biología","Célula",level,mode),next=scienceCE01FullCandidatePool("Biología","Célula",level,mode);
+  expect(pool({area:"naturales",topic:"Biología",subtopic:"Célula",level,mode},false,"CE01")).toEqual(next);
+  expect(pool({area:"naturales",topic:"Biología",subtopic:"Célula",level,mode},false,"R229")).toEqual(old);
+  for(const [i,q] of next.entries()){expect(q.id).toBe(old[i].id);if(rows.has(q.id)){expect(digest(q)).toBe(rows.get(q.id));expect(digest(q)).not.toBe(digest(old[i]));changed++;}else{expect(digest(q)).toBe(digest(old[i]));retained++;}}
+ }
+ expect([changed,retained]).toEqual([9,441]);
+ const blob=(b:Buffer)=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+ for(const [path,pin] of [["src/routes/naturales.tsx","d5f4b0b977c3342a01dc4a2ae9d35f8f328c8110"],["scripts/inventory-items.mjs","2832e6bac193dc4f4875ab64e9b5a46bcfe10397"]]){
+  const actual=readFileSync(path);expect(blob(cellR229ProviderBytes(path,actual))).toBe(pin);
+  expect(blob(cellR229ProviderBytes(path,Buffer.concat([actual,Buffer.from("\n")])))).not.toBe(pin);
+ }
+ console.log("ADM_CE01_ACTIVATION "+JSON.stringify({changed,retained,positions:450,authority:"PRODUCTION_BINDING_CANDIDATE_NO_PASS"}));
+});

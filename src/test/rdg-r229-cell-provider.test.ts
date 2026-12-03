@@ -39,8 +39,8 @@ it("R229 does not change unrelated subtopics",()=>{
 });
 
 it("R229 connects both real Ciencias route reads and preserves exact historical route evidence",async()=>{
- const {cellR205RouteBytes,cellHistoricalBlob}=await import("../../qa/certification/rdg/route-scope-compatibility.mjs");
- const route=readFileSync("src/routes/naturales.tsx"),src=route.toString("utf8");
+ const {cellR205RouteBytes,cellHistoricalBlob,cellR229ProviderBytes}=await import("../../qa/certification/rdg/route-scope-compatibility.mjs");
+ const route=readFileSync("src/routes/naturales.tsx"),src=cellR229ProviderBytes("src/routes/naturales.tsx",route).toString("utf8");
  expect(src).toContain('import {scienceR229CandidatePool} from "@/lib/science-cell-r229-provider";');
  expect(src.split("scienceR229CandidatePool(topic,subtema,nivel,modo)")).toHaveLength(3);
  const blob=(b:Buffer)=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
