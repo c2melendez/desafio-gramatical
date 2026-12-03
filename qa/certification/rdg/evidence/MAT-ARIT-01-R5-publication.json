@@ -1,0 +1,69 @@
+{
+  "authority": "R5_ROUTE_PUBLICATION_OBSERVED_NO_NEW_PASS",
+  "scope": "MAT-ARIT-01",
+  "revision": "5",
+  "status": "PUBLIC_ROUTE_VERIFIED",
+  "predecessor_contract": "qa/certification/rdg/contracts/MAT-ARIT-01-R4.json",
+  "git_blob_dependencies": {
+    "src/components/review/OperationsReviewR5.tsx": "2126c5c5aec8293eb44c1bfaacc3b9fdbce9d259",
+    "src/routes/index.tsx": "af069890762adabe2dede742df7dc243c9c662d6",
+    "src/lib/rdg/operations-r5.ts": "e106ae22425cb23ec5185a1f41bfcc2cf5fa0b0a",
+    "src/lib/rdg/operations.ts": "57d7a6b8ebbf337650c73fb409a8c1ac7ae9b1c3",
+    "scripts/audit-operations-r5-browser.mjs": "41912791d3849d1271c41ff2cac919fac0271dbe",
+    "src/test/rdg-operations-r5-coverage.test.ts": "81fd3f9babde3acbf8a36d4c1eadfe1334999eab",
+    "src/test/rdg-operations-r5-uni.test.tsx": "5e33653ed65ee5fc1d50b84ae9317a3a9a8ee7e9",
+    "qa/certification/rdg/evidence/MAT-ARIT-01-R5-UNI-review.json": "89abe7710db7febd7876757cf7fe016ae4a88520"
+  },
+  "publication": {
+    "checkout": "8e5cf6f469b4cd2fb0e0564f79f7ed5bf14062de",
+    "ci": {
+      "checkout": "8e5cf6f469b4cd2fb0e0564f79f7ed5bf14062de",
+      "run": 47045736902,
+      "verificar_job": 144044928077,
+      "browser_job": 144044928323,
+      "conclusion": "success"
+    },
+    "render": {
+      "checkout": "8e5cf6f469b4cd2fb0e0564f79f7ed5bf14062de",
+      "id": "dep-dc8g73gm7kps73fl9qig",
+      "status": "live"
+    }
+  },
+  "route": {
+    "chapters": 4,
+    "guided": 25,
+    "optional_examples": 8,
+    "transfers": 13,
+    "stages": 42,
+    "profiles": [
+      "chromium/desktop",
+      "chromium/mobile",
+      "firefox/desktop",
+      "firefox/mobile"
+    ],
+    "wrong_decisions_per_profile": 25,
+    "visuals_per_profile": 6,
+    "bridges_per_profile": 19,
+    "resume": true
+  },
+  "game_links": {
+    "authority": "PROPOSED_LINKS_NOT_C09_PASS",
+    "ids": 450,
+    "families": 51,
+    "advanced": 62,
+    "unmapped": [],
+    "objectiveDisagreements": [],
+    "unused_nodes": [
+      "OP-04"
+    ]
+  },
+  "c09": "OPEN",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "new_pass": 0,
+  "limits": [
+    "Technical publication and proposed pedagogical mapping only; no C09 closure or new RDG_READY selection authority.",
+    "OP-04 chapter reverse link and Study/Sim pedagogical correspondence require explicit verification.",
+    "R4 historical certification contract is retained; no evidence transfer."
+  ]
+}
