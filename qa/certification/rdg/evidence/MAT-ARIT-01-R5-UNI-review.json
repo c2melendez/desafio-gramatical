@@ -1,0 +1,266 @@
+{
+  "authority": "PEDAGOGICAL_REVIEW_CANDIDATE_NO_PASS",
+  "scope": "MAT-ARIT-01",
+  "revision": "5",
+  "sourceRevision": "4",
+  "uniSources": [
+    {
+      "path": "sistema-maestro/docs/ARQUITECTURA_PEDAGOGICA_FUNDACIONAL_v4_2.md",
+      "blob": "2bee2758bce642cb16d6d817c1feba56c077ad3a"
+    },
+    {
+      "path": "sistema-maestro/docs/PEDAGOGIA_Y_ERRORES.md",
+      "blob": "a667170133577e295e7468c6b855522b2217cdb4"
+    }
+  ],
+  "research": {
+    "url": "https://ies.ed.gov/ncee/WWC/PracticeGuide/1/Published",
+    "title": "Organizing Instruction and Study to Improve Student Learning (IES, 2007)",
+    "decision": "Interleave worked examples and problem solving, integrate concrete/abstract representations, retrieval and explanatory questions. This supports design principles, not a fixed number of activities or evidence of effectiveness of this route."
+  },
+  "guided": {
+    "A1": "Signed displacement with constrained visual sequence",
+    "A11": "Inverse of subtracting a negative",
+    "A12": "Sign of a product before addition",
+    "A2": "Contrast grouping with precedence",
+    "A3": "Equal precedence left-to-right",
+    "A13": "Nested grouping and negative outer subtraction",
+    "A4": "Change independent operands",
+    "A7": "Reverse a withdrawal before equal grouping",
+    "A10": "Compare unit rate plus fixed charge",
+    "A17": "Compare oriented difference between two states, not merely recalculate",
+    "A18": "Reverse two flows in reverse order",
+    "A19": "Distinguish total, withdrawal, remaining and distribution",
+    "A5": "Distribute and cancel additive opposites",
+    "A14": "Extract shared compound factor",
+    "A15": "Outer negative on distributed second product and commutative cancellation",
+    "A8": "Solve additive missing term preserving equality",
+    "A16": "Solve multiplicative missing term after cancellation",
+    "A6": "Nonnegative radical with fractional visual unit",
+    "A9": "Common denominator and division by reciprocal",
+    "A20": "Two independent radical groups combined with product",
+    "A21-R5": "Nested inverse operations with exterior negative; R63 gap",
+    "A22-R5": "Unknown as subtrahend; reverse difference; R101 gap",
+    "A23-R5": "Same unknown on both sides, combine coefficients and preserve equality; R119 gap",
+    "A24-R5": "Inverse problem with two roots, R63 gap",
+    "A25-R5": "Factor common nested difference, then quotient and translation; R63 gap"
+  },
+  "examples": {
+    "Agrupación": [
+      "REMOVE",
+      "A2 and A13 already teach grouping; no new decision"
+    ],
+    "Comparación": [
+      "REMOVE",
+      "A2 contrasts these exact procedures"
+    ],
+    "Distributividad": [
+      "REMOVE",
+      "A5 already demonstrates this cancellation"
+    ],
+    "Racionales": [
+      "REMOVE",
+      "A6 and A9 cover denominator equivalence and principal root"
+    ],
+    "Divisor agrupado": [
+      "KEEP",
+      "Grouped divisor is a distinct scope boundary"
+    ],
+    "Saldo con dos compras": [
+      "KEEP",
+      "Budget model with two purchases; distinct from comparing tariffs"
+    ],
+    "Cajas restantes y cambio por caja": [
+      "KEEP",
+      "Changes number of groups and amount per remaining group"
+    ],
+    "Dos flujos independientes": [
+      "KEEP",
+      "Separate products for inflow and outflow; replacement for T1 family"
+    ],
+    "Raíz, producto y resta": [
+      "REMOVE",
+      "A20 and T5 require integrated precedence"
+    ],
+    "Diferencia con factor común": [
+      "KEEP",
+      "Extract common factor across a nested subtraction"
+    ],
+    "Raíz racional y diferencia agrupada": [
+      "KEEP",
+      "Outer subtraction of a rational difference"
+    ],
+    "Factor y raíz racional": [
+      "KEEP",
+      "Multiply a grouped rational difference by an external factor"
+    ],
+    "Productos distintos": [
+      "KEEP",
+      "Counterexample to invalid cancellation"
+    ],
+    "Raíz, producto y cociente agrupado": [
+      "REMOVE",
+      "T5 and A3 plus grouped divisor support the same dependency"
+    ],
+    "Raíz y productos racionales": [
+      "REMOVE",
+      "A6/A9 and retained T29 cover fraction unit and product"
+    ]
+  },
+  "transfer": {
+    "T1": [
+      "REMOVE",
+      "Two independent flows retained as worked example; A18 inverses flows"
+    ],
+    "T2": [
+      "REMOVE",
+      "Same operand modification as A4"
+    ],
+    "T3": [
+      "REMOVE",
+      "Same cancellation as A5; new T32-R5 diagnoses invalid reasoning"
+    ],
+    "T4": [
+      "REMOVE",
+      "Same root and common denominator family; T29 combines multiplication"
+    ],
+    "T5": [
+      "KEEP",
+      "Integrated root, product, quotient and addition/subtraction without grouping cues"
+    ],
+    "T6": [
+      "REMOVE",
+      "Same reverse withdrawal and equal grouping as A7"
+    ],
+    "T7": [
+      "REMOVE",
+      "Same additive unknown as A8"
+    ],
+    "T8": [
+      "REMOVE",
+      "Same radical difference then quotient as A9"
+    ],
+    "T9": [
+      "REMOVE",
+      "Same tariff comparison as A10"
+    ],
+    "T10": [
+      "KEEP",
+      "Transfer signed subtraction to temperature and oriented difference"
+    ],
+    "T11": [
+      "REMOVE",
+      "Same signed product and addition as A12"
+    ],
+    "T12": [
+      "KEEP",
+      "Interpret negative charge in monetary context; nested signs"
+    ],
+    "T13": [
+      "REMOVE",
+      "Same four-product factorization as A14"
+    ],
+    "T14": [
+      "REMOVE",
+      "Same cross cancellation as A15"
+    ],
+    "T15": [
+      "REMOVE",
+      "Same multiplicative unknown as A16"
+    ],
+    "T16": [
+      "REMOVE",
+      "Grouped divisor retained as worked example"
+    ],
+    "T17": [
+      "KEEP",
+      "Contrast zero dividend with new zero-divisor item"
+    ],
+    "T18": [
+      "REMOVE",
+      "Same common factor as retained worked example"
+    ],
+    "T19": [
+      "KEEP",
+      "Independent check of outer rational subtraction and denominator conversion; intentional near transfer, no numerical cue"
+    ],
+    "T20": [
+      "REMOVE",
+      "Same exterior factor and rational difference as retained worked example"
+    ],
+    "T21": [
+      "REMOVE",
+      "Same oriented state difference as A17"
+    ],
+    "T22": [
+      "REMOVE",
+      "Same reverse flow as A18"
+    ],
+    "T23": [
+      "REMOVE",
+      "Same net distribution as A19; new T31-R5 tests model selection"
+    ],
+    "T24": [
+      "REMOVE",
+      "Same two radical groups as A20"
+    ],
+    "T25": [
+      "REMOVE",
+      "Same budget procedure as retained worked example"
+    ],
+    "T26": [
+      "KEEP",
+      "Intentional near transfer: simultaneous group and per-group changes in different context; error options discriminate units"
+    ],
+    "T27": [
+      "KEEP",
+      "Counterexample to cancellation of unequal products"
+    ],
+    "T28": [
+      "REMOVE",
+      "Same integrated precedence as T5 with grouped divisor; grouping retained in worked example"
+    ],
+    "T29": [
+      "KEEP",
+      "Fractional product combined with independent root and subtraction"
+    ],
+    "T30-R5": [
+      "NEW",
+      "Distinguish undefined divisor from zero dividend; domain boundary"
+    ],
+    "T31-R5": [
+      "NEW",
+      "Choose model from unit relationships rather than merely compute"
+    ],
+    "T32-R5": [
+      "NEW",
+      "Diagnose flawed cancellation argument rather than merely compute"
+    ],
+    "T33-R5": [
+      "NEW",
+      "Equalize two rates with unknown on both sides; transfer to context"
+    ],
+    "T34-R5": [
+      "NEW",
+      "Isolate unknown after root and independent product"
+    ]
+  },
+  "limits": [
+    "R4 frozen dependency bytes preserved; R5 not yet production RDG_READY.",
+    "20 guided decisions retained, 5 added for verified advanced-family gaps; 8 optional examples and 13 transfers are a design hypothesis, not a universal quota.",
+    "A transfer selected from R4 is not automatically novel relative to all assessment banks; bilateral review required.",
+    "C09 remains OPEN pending semantic mapping and R5 publication; no new PASS.",
+    "Independent teacher, empirical, screen-reader and physical-device validation not claimed.",
+    "Research supports principles, not number of activities; validate fatigue, transfer and error recurrence with learners."
+  ],
+  "advanced_gap": {
+    "ledger_paths": [
+      "MAT-ARIT-01-R107-pass.json",
+      "MAT-ARIT-01-R117-pass.json",
+      "MAT-ARIT-01-R135-pass.json"
+    ],
+    "records": 62,
+    "distinct_families": 15,
+    "note": "Existing A8/A16 were insufficient for nested inverse and equality of two members. New bridges cover constituent procedures; complete C09 verification remains pending."
+  }
+}
