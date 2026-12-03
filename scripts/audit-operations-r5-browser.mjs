@@ -24,10 +24,10 @@ try{
     await page.goto(origin);await page.getByRole('heading',{name:'Modo Repaso: Operaciones'}).waitFor();
     const next=page.getByRole('button',{name:'Siguiente',exact:true});
     let guided=0,transfers=0,chapters=0,wrong=0,visuals=0,bridges=0;
-    const decisions=[0,1,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2];
-    const answers=['−1','9','−16','5 y 16','13','23','741','12','10','−32','85','10','−35','75','3','42','16','−1/7','1/8','33'];
-    const transferAnswers=['20','−2','29','12','−1/8','323','29','4/7','No está definida','(48 − 5 × 6) ÷ 3','El resultado es 4 × 2'];
-    for(let i=0;i<35;i++){
+    const decisions=[0,1,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,1,0,1,2,0,1,2,0];
+    const answers=['−1','9','−16','5 y 16','13','23','741','12','10','−32','85','10','−35','75','3','42','16','11','5','11','12','−1/7','1/8','33','8'];
+    const transferAnswers=['20','−2','29','12','−1/8','323','29','4/7','No está definida','(48 − 5 × 6) ÷ 3','El resultado es 4 × 2','7','10'];
+    for(let i=0;i<42;i++){
      const chapter=page.getByRole('heading',{name:'Reglas y condiciones indispensables'});
      if(await chapter.count()){chapters++;assert.ok(await page.getByText('Meta:',{exact:true}).isVisible());}
      else{
@@ -40,6 +40,11 @@ try{
        const representation=page.getByRole('button',{name:'Explorar representación'});
        if(await representation.count()){await representation.click();visuals++;
         if(guided===0){const plus=page.getByRole('button',{name:'+6',exact:true}),minus=page.getByRole('button',{name:'−3',exact:true});assert.ok(await minus.isDisabled());await plus.click();assert.ok(await plus.isDisabled());await minus.click();await page.getByText(/Recorrido completo/).waitFor();}
+        if(guided===3){await page.getByRole('button',{name:'11 − 3',exact:true}).nth(0).click();await page.getByText(/Revisa: el paréntesis/).waitFor();await page.getByRole('button',{name:'3 × 2',exact:true}).nth(0).click();await page.getByRole('button',{name:'11 − 3',exact:true}).nth(1).click();}
+        if(guided===4){await page.getByRole('button',{name:'Subir 42 ÷ 7'}).click();await page.getByRole('button',{name:'Subir 6 × 3'}).click();await page.getByText(/Secuencia válida/).waitFor();}
+        if(guided===6){await page.getByRole('button',{name:'−3',exact:true}).click();await page.getByRole('button',{name:'+2',exact:true}).click();await page.getByText('(28 + 29) × 13',{exact:true}).waitFor();}
+        if(guided===12){await page.getByRole('button',{name:'Ver las dos ramas'}).click();await page.getByRole('button',{name:'7 × 12',exact:true}).click();await page.getByRole('button',{name:'−7 × 12',exact:true}).click();await page.getByText(/los productos opuestos se cancelan/).waitFor();}
+        if(guided===21){await page.getByRole('button',{name:'−3/7',exact:true}).click();await page.getByText(/Comprueba el cuadrado y el signo/).waitFor();await page.getByRole('button',{name:'3/7',exact:true}).click();await page.getByRole('button',{name:'5/7 − 6/7',exact:true}).click();await page.getByText(/conserva las unidades de séptimo/).waitFor();}
        }
        const reveal=page.getByRole('button',{name:'Revelar siguiente paso'});
        if(await reveal.count()){while(await reveal.isEnabled())await reveal.click();bridges++;}
@@ -53,10 +58,10 @@ try{
       await page.getByRole('button',{name:'Comprobar',exact:true}).click();await page.getByText('Correcto',{exact:true}).waitFor();
      }
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+i);
-     if(i<34)await next.click();
+     if(i<41)await next.click();
     }
-    assert.deepEqual([chapters,guided,transfers,wrong,visuals,bridges],[4,20,11,20,6,14]);assert.deepEqual(errors,[]);assert.deepEqual(third,[]);
-    await page.reload();await page.getByRole('heading',{name:'Reconocer una cancelación inválida'}).waitFor();
+    assert.deepEqual([chapters,guided,transfers,wrong,visuals,bridges],[4,25,13,25,6,19]);assert.deepEqual(errors,[]);assert.deepEqual(third,[]);
+    await page.reload();await page.getByRole('heading',{name:'Recuperar un valor en una igualdad mixta'}).waitFor();
     await page.getByRole('button',{name:'Volver al inicio'}).click();await page.getByRole('heading',{name:'Reglas y condiciones indispensables'}).waitFor();
     results.push({engine,profile,chapters,guided,transfers,wrong,visuals,bridges,resume:true,authority:'CANDIDATE_BROWSER_NO_PASS'});
    }finally{await context.close();}
