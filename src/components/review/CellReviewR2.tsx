@@ -4,6 +4,8 @@ import {CELL_CHAPTERS,CELL_R2_LESSONS,CELL_R2_TRANSFER} from "@/lib/rdg/cell-rev
 import {DISCOVERY} from "@/lib/rdg/reading-cell-discovery";
 import {CELL_APPLICATIONS} from "./CellApplicationLab";
 import {CellFoundationMap} from "./CellFoundationMap";
+import {CellAnatomyExplorer} from "./CellAnatomyExplorer";
+import {CELL_R3_DISCOVERY} from "@/lib/rdg/cell-review-r3";
 import {ReviewConceptDiagram} from "./ReviewConceptDiagram";
 import {balanceTransferOptions} from "./OperationsReview";
 const tile="tile bg-card text-left p-3 min-h-11";
@@ -16,7 +18,7 @@ function application(i:number,chapter:Chapter):ReviewTask{
 export const CELL_R2_STAGES:Stage[]=[...CELL_CHAPTERS.flatMap<Stage>(chapter=>[{kind:"chapter",chapter},...CELL_R2_LESSONS.filter(t=>t.objectiveIds.includes(chapter.id)).map(task=>({kind:"guided" as const,chapter,task})),...chapter.applications.map(i=>({kind:"guided" as const,chapter,task:application(i,chapter)}))]),...CELL_R2_TRANSFER.map(task=>({kind:"transfer" as const,task}))];
 const STORE="adm-rdg-celula-uni-r2-position";
 const firstTransfer=CELL_R2_STAGES.findIndex(s=>s.kind==="transfer");
-function restore(){try{const raw=localStorage.getItem(STORE);if(raw===null)return 0;const n=Number(raw);return Number.isInteger(n)&&n>=0&&n<CELL_R2_STAGES.length?n:0;}catch{return 0;}}
+function restore(store=STORE){try{const raw=localStorage.getItem(store);if(raw===null)return 0;const n=Number(raw);return Number.isInteger(n)&&n>=0&&n<CELL_R2_STAGES.length?n:0;}catch{return 0;}}
 // Controlled conceptual model, not a quantitative simulation. Change one
 // observation while holding the other traits constant, then infer its meaning.
 function CellComparison({objective}:{objective:string}){
@@ -34,9 +36,23 @@ function CellComparison({objective}:{objective:string}){
  {prediction!==null&&<p role="status">{prediction===expected?"Correcto: ":"Reconsidera: "}{nuclear?"la envoltura del genoma distingue estos dos modelos; los rasgos compartidos permanecen.":"el estado del agua vacuolar afecta la presión interna sin exigir pérdida de pared."}</p>}
  </section>;
 }
-function ChapterIntro({chapter}:{chapter:Chapter}){
+function ChapterIntro({chapter,visual=false}:{chapter:Chapter;visual?:boolean}){
  const [prediction,setPrediction]=useState<number|null>(null),[help,setHelp]=useState(false);
  const task=CELL_R2_LESSONS.find(t=>t.objectiveIds.includes(chapter.id))!,d=DISCOVERY[task.id];
+ if(visual){
+  const q=CELL_R3_DISCOVERY[chapter.id];
+  return <section className="card-ink bg-card p-4 space-y-3" aria-label="Objetivo y fundamentos">
+  <h2 className="text-xl font-black">{chapter.title}</h2><p><strong>Meta:</strong> {chapter.goal}</p>
+  <h3 className="font-bold">Primero comprende</h3><p>{chapter.foundation}</p>
+  <ul className="list-disc pl-5 space-y-1">{chapter.rules.map(rule=><li key={rule}>{rule}</li>)}</ul>
+  <CellAnatomyExplorer initialModel={chapter.id==="CE-02"?"bacteria":chapter.id==="CE-04"?"vegetal":"animal"}/>
+  <h3 className="font-bold">Ahora descubre</h3><p>{q.context}</p><p className="font-semibold">{q.question}</p>
+  <div role="group" aria-label="Descubrimiento guiado" className="grid gap-2">{q.options.map((o,i)=><button key={o} className={tile} aria-pressed={prediction===i} onClick={()=>setPrediction(i)}>{o}</button>)}</div>
+  {prediction!==null&&<p role="status">{prediction===q.answer?"Correcto. ":"Revisa el modelo. "}{q.feedback[prediction]}</p>}
+  {(chapter.id==="CE-02"||chapter.id==="CE-04")&&<CellComparison objective={chapter.id}/>}
+  <p>Cuando comprendas la relación, continúa a las actividades. Puedes volver al dibujo en cualquier momento.</p>
+  </section>;
+ }
  return <section className="card-ink bg-card p-4 space-y-3" aria-label="Objetivo y fundamentos">
  <h2 className="text-xl font-black">{chapter.title}</h2><p><strong>Meta:</strong> {chapter.goal}</p>
  <h3 className="font-bold">Comprueba lo que ya sabes</h3><p>{d[0]}</p>
@@ -48,17 +64,18 @@ function ChapterIntro({chapter}:{chapter:Chapter}){
  <p className="text-sm">Criterio de salida: explica la decisión usando evidencia del caso y aplica la relación sin ayuda en transferencia. Visitar una actividad no demuestra dominio.</p>
  </section>;
 }
-function Guided({task,transfer,options,onChecked,onRetry}:{task:ReviewTask;transfer:boolean;options:readonly string[];onChecked:()=>void;onRetry:()=>void}){
+function Guided({task,transfer,options,onChecked,onRetry,visual=false}:{task:ReviewTask;transfer:boolean;options:readonly string[];onChecked:()=>void;onRetry:()=>void;visual?:boolean}){
  const [choice,setChoice]=useState(""),[checked,setChecked]=useState(false),[step,setStep]=useState(0),[hint,setHint]=useState(false),[predicted,setPredicted]=useState(false);
  const feedback=useRef<HTMLDivElement>(null);
  useEffect(()=>{if(checked)feedback.current?.focus()},[checked]);
  const bridge=task.bridge??[],d=DISCOVERY[task.id];
  return <section className="card-ink bg-card p-4 space-y-3" aria-label={transfer?"Transferencia autónoma":"Actividad guiada"}>
- <h2 className="text-xl font-black">{task.title}</h2><p>{task.prompt}</p>
- <p>{transfer?"Resuelve sin ayuda. La explicación se muestra después de comprobar.":"1. Predice una respuesta antes de consultar apoyos."}</p>
+ <h2 className="text-xl font-black">{task.title}</h2>{visual&&!transfer&&task.prompt.includes("¿")?<><p><strong>Situación:</strong> {task.prompt.slice(0,task.prompt.indexOf("¿")).trim()}</p><p className="font-semibold">{task.prompt.slice(task.prompt.indexOf("¿"))}</p></>:<p>{task.prompt}</p>}
+ <p>{transfer?"Resuelve sin ayuda. La explicación se muestra después de comprobar.":visual?"Explora los apoyos si lo necesitas. Después elige y comprueba tu respuesta.":"1. Predice una respuesta antes de consultar apoyos."}</p>
+ {visual&&!transfer&&<details className="rounded border p-2"><summary className="cursor-pointer min-h-11">Consultar el modelo celular</summary><CellAnatomyExplorer initialModel={task.objectiveIds.includes("CE-04")?"vegetal":"animal"}/></details>}
  <div role="group" aria-label="Respuestas" className="grid gap-2">{options.map(o=><button key={o} className={tile} aria-pressed={choice===o} disabled={checked} onClick={()=>{setChoice(o);setPredicted(true)}}>{o}</button>)}</div>
- {!transfer&&predicted&&!checked&&<section aria-label="Exploración voluntaria" className="space-y-2">
- <h3 className="font-bold">2. Explora si necesitas apoyo</h3>
+ {!transfer&&(visual||predicted)&&!checked&&<section aria-label="Exploración voluntaria" className="space-y-2">
+ <h3 className="font-bold">{visual?"Apoyos para comprender":"2. Explora si necesitas apoyo"}</h3>
  {bridge.length>0&&<><button className={tile} disabled={step===bridge.length} onClick={()=>setStep(n=>n+1)}>Revelar siguiente relación</button>
  {step>0&&<><ReviewConceptDiagram taskId={task.id} shown={step}/><ol className="space-y-1">{bridge.slice(0,step).map(s=><li key={s.label}><strong>{s.label}:</strong> {s.text}</li>)}</ol></>}</>}
  <button className={tile} aria-expanded={hint} onClick={()=>setHint(v=>!v)}>{hint?"Ocultar pista":"Necesito una pista"}</button>
@@ -70,20 +87,24 @@ function Guided({task,transfer,options,onChecked,onRetry}:{task:ReviewTask;trans
  </>}
  </section>;
 }
-export function CellReviewR2({back}:{back:ReactNode}){
+export function CellReviewR2({back,visual=false}:{back:ReactNode;visual?:boolean}){
+ const store=visual?"adm-rdg-celula-uni-r3-position":STORE;
  const [stage,setStage]=useState(0),[restored,setRestored]=useState(false),[attempted,setAttempted]=useState(false),[skip,setSkip]=useState(false);
  const [options]=useState(()=>balanceTransferOptions(CELL_R2_TRANSFER));
  const heading=useRef<HTMLHeadingElement>(null),current=CELL_R2_STAGES[stage];
- useEffect(()=>{setStage(restore());setRestored(true)},[]);
- useEffect(()=>{if(!restored)return;heading.current?.focus();try{localStorage.setItem(STORE,String(stage))}catch{/* storage optional */}},[stage,restored]);
+ useEffect(()=>{setStage(restore(store));setRestored(true)},[]);
+ useEffect(()=>{if(!restored)return;heading.current?.focus();try{localStorage.setItem(store,String(stage))}catch{/* storage optional */}},[stage,restored]);
  const go=(n:number)=>{setStage(Math.max(0,Math.min(CELL_R2_STAGES.length-1,n)));setAttempted(false);setSkip(false)};
  const next=()=>{if(current.kind!=="chapter"&&!attempted&&!skip){setSkip(true);return}go(stage+1)};
  return <main id="contenido-principal" className="mx-auto max-w-3xl px-4 py-6 space-y-4">
- {back}<header><h1 ref={heading} tabIndex={-1} className="text-3xl font-black">Modo Repaso: Célula</h1><p>Comprende, predice, explora si necesitas apoyo y aplica. No hay puntaje ni límite de tiempo. Se guarda tu posición en este dispositivo, no una estimación de dominio.</p></header>
+ {back}<header><h1 ref={heading} tabIndex={-1} className="text-3xl font-black">Modo Repaso: Célula</h1><p>{visual?"Observa, explora, comprende y aplica.":"Comprende, predice, explora si necesitas apoyo y aplica."} No hay puntaje ni límite de tiempo. Se guarda tu posición en este dispositivo, no una estimación de dominio.</p></header>
  <nav aria-label="Competencias" className="flex flex-wrap gap-2">{CELL_CHAPTERS.map(c=><button key={c.id} className={tile} aria-current={current.kind!=="transfer"&&current.chapter.id===c.id?"step":undefined} onClick={()=>go(CELL_R2_STAGES.findIndex(s=>s.kind==="chapter"&&s.chapter.id===c.id))}>{c.title}</button>)}<button className={tile} aria-current={current.kind==="transfer"?"step":undefined} onClick={()=>go(firstTransfer)}>Transferencia</button></nav>
  <p role="status">Paso {stage+1} de {CELL_R2_STAGES.length}. {current.kind==="transfer"?"Transferencia autónoma":current.chapter.title}</p>
- {current.kind==="chapter"?<ChapterIntro key={current.chapter.id} chapter={current.chapter}/>:<Guided key={current.task.id} task={current.task} transfer={current.kind==="transfer"} options={current.kind==="transfer"?options[current.task.id]:current.task.options} onChecked={()=>setAttempted(true)} onRetry={()=>setAttempted(false)}/>}
+ {current.kind==="chapter"?<ChapterIntro key={current.chapter.id} chapter={current.chapter} visual={visual}/>:<Guided key={current.task.id} task={current.task} transfer={current.kind==="transfer"} visual={visual} options={current.kind==="transfer"?options[current.task.id]:current.task.options} onChecked={()=>setAttempted(true)} onRetry={()=>setAttempted(false)}/>}
  {skip&&<p role="status">Todavía no has comprobado esta actividad. Puedes resolverla o elegir continuar sin registrar dominio.</p>}
  <div className="flex flex-wrap gap-2"><button className={tile} disabled={stage===0} onClick={()=>go(stage-1)}>Anterior</button>{stage<CELL_R2_STAGES.length-1?<button className={tile} onClick={next}>{skip?"Continuar sin comprobar":"Siguiente"}</button>:<p>Fin de la ruta. Puedes regresar a cualquier competencia para recuperar lo aprendido.</p>}<button className={tile} onClick={()=>go(0)}>Volver al inicio</button></div>
  {back}</main>;
 }
+
+// Isolated R3 candidate; public dispatcher keeps R2 until native gates close.
+export function CellReviewR3({back}:{back:ReactNode}){return <CellReviewR2 back={back} visual/>;}
