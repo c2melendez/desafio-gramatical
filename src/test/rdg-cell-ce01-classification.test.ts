@@ -6,17 +6,19 @@ import {assessCellR147} from "@/lib/science-cell-r147-oracle";
 import {cellCE01ClassificationCandidates} from "@/lib/science-cell-ce01-classification";
 import selection from "../../qa/certification/rdg/selections/NATURALES-01-R205.json";
 const digest=(q:unknown)=>createHash("sha256").update(JSON.stringify(q)).digest("hex");
+// Reviewed, complete visible observations; a substring match cannot establish B.
 const witness=[
- [["ciliado aislado","unidad estructural y funcional","necesidad de tejidos para toda función vital"],["cámara se sigue una bacteria","procedencia de células nuevas a partir de otras células","formación de células sin progenitor"],["partícula con cubierta proteica","entidad acelular dependiente de hospedero","organismo celular con metabolismo propio"]],
- [["cultivo de protistas individuales","unidad estructural y funcional","dependencia obligatoria de órganos diferenciados"],["marcan dos células iniciales","procedencia de células nuevas a partir de otras células","aparición de células independientes de las unidades iniciales"],["preparación sin células conserva partículas","entidad acelular dependiente de hospedero","multiplicación por división de unidades celulares propias"]],
- [["medio adecuado un protista aislado","unidad estructural y funcional","suficiencia de componentes aislados para toda actividad coordinada"],["dos cámaras cerradas","procedencia de células nuevas a partir de otras células","prueba de origen espontáneo por el aumento de recuento"],["fracción conserva partículas con cápside","entidad acelular dependiente de hospedero","organización celular con traducción propia"]]
+ [["un ciliado aislado ingiere alimento y expulsa residuos sin órganos","unidad estructural y funcional","necesidad de tejidos para toda función vital"],["en una cámara se sigue una bacteria individual hasta que aparecen dos descendientes","procedencia de células nuevas a partir de otras células","formación de células sin progenitor"],["una partícula con cubierta proteica se multiplica solamente en células susceptibles y no tiene citoplasma propio","entidad acelular dependiente de hospedero","organismo celular con metabolismo propio"]],
+ [["un cultivo de protistas individuales mantiene intercambio de sustancias y cada unidad responde al medio aunque no haya tejidos","unidad estructural y funcional","dependencia obligatoria de órganos diferenciados"],["se marcan dos células iniciales con señales distintas y se observa la separación de sus descendientes conservando la señal correspondiente","procedencia de células nuevas a partir de otras células","aparición de células independientes de las unidades iniciales"],["una preparación sin células conserva partículas con genoma pero no aumenta su número; al añadir células susceptibles se producen partículas nuevas sin ribosomas propios","entidad acelular dependiente de hospedero","multiplicación por división de unidades celulares propias"]],
+ [["en un medio adecuado un protista aislado conserva movimiento dirigido e intercambio; un extracto sin unidades intactas no mantiene ambas funciones coordinadas","unidad estructural y funcional","suficiencia de componentes aislados para toda actividad coordinada"],["dos cámaras cerradas contienen igual número inicial de células; solo en una se registran sucesivas divisiones y se puede asociar cada unidad final a una inicial","procedencia de células nuevas a partir de otras células","prueba de origen espontáneo por el aumento de recuento"],["una fracción conserva partículas con cápside y genoma sin ribosomas; produce descendencia solo en cultivos susceptibles con maquinaria de traducción funcional","entidad acelular dependiente de hospedero","organización celular con traducción propia"]]
 ];
 const parse=(q:ScienceItem)=>/^Tres registros independientes de (observación celular|cambios experimentales|comparación experimental): A\) (.+); B\) (.+); C\) (.+)\. Clasifica cada atribución como verdadera o falsa\.$/.exec(q.prompt);
 function assess(q:ScienceItem,old:ScienceItem,stage:number,caseIndex:number){
  const p=parse(q),prior=parse(old);expect(p&&prior).toBeTruthy();
  expect(p![1]).toBe(prior![1]);expect(p![3]).toBe(prior![3]);expect(p![4]).toBe(prior![4]);
  expect(q.level).toBe(SCIENCE_LEVELS[stage]);expect(q.mode).toBe("clasificar");expect(q.subtopic).toBe("Célula");
- const [fragment,valid,invalid]=witness[stage][caseIndex];expect(p![2]).toContain(fragment);
+ const [observation,valid,invalid]=witness[stage][caseIndex];expect(p![2]).toBe(observation);
+ expect(q.assertions).toHaveLength(3);
  const m=/^Registro A: la función o rasgo indicado corresponde a (.+)\.$/.exec(q.assertions[0].text);expect(m).toBeTruthy();
  expect([valid,invalid]).toContain(m![1]);const truth=m![1]===valid;
  expect(q.assertions[0].truth).toBe(truth);
@@ -53,4 +55,17 @@ it("CE-01 rejects altered visible case, key, retained attribution and level",()=
  expect(()=>assess({...q,assertions:q.assertions.map((a,i)=>i===0?{...a,truth:!a.truth}:a)},r.predecessor,0,0)).toThrow();
  expect(()=>assess({...q,assertions:q.assertions.map((a,i)=>i===1?{...a,text:"Registro B: alterado."}:a)},r.predecessor,0,0)).toThrow();
  expect(()=>assess({...q,level:SCIENCE_LEVELS[1]},r.predecessor,0,0)).toThrow();
+});
+
+it("CE-01 fails closed on every contradicted observation even when its original fragment remains",()=>{
+ for(const [stage,level] of SCIENCE_LEVELS.entries()){
+  for(const [caseIndex,r] of cellCE01ClassificationCandidates(level).entries()){
+   const q=r.successor,visible=witness[stage][caseIndex][0];
+   for(const changed of ["no se observó que "+visible,visible+" (registro desmentido por control independiente)"]){
+    const altered={...q,prompt:q.prompt.replace(visible,changed)};
+    expect(altered.prompt).not.toBe(q.prompt);
+    expect(()=>assess(altered,r.predecessor,stage,caseIndex)).toThrow();
+   }
+  }
+ }
 });
