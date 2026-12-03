@@ -421,3 +421,13 @@ test('ADM 7.11: historical full-contract receipts cannot silently shed dependenc
  const row=assembleDossiers(indexEvidence(fixture()),[receipt('B')],context).records.find(r=>r.id==='y');
  assert.equal(row.criteria.B.status,'MISSING');
 });
+
+test('R225 closes scoped C09 while preserving historical selection, native ledger and macro indexing',()=>{
+ const old=JSON.parse(readFileSync(new URL('./continuity-v224.json',import.meta.url),'utf8'));
+ const next=JSON.parse(readFileSync(new URL('./continuity-v225.json',import.meta.url),'utf8'));
+ const o=old.fronts.find(f=>f.block_id==='MAT-ARIT-01'),n=next.fronts.find(f=>f.block_id==='MAT-ARIT-01'),r=n.c09_integral_receipt;
+ assert.equal(o.c09,'OPEN');assert.equal(n.c09,'PASS');assert.equal(n.phase,'P2');assert.equal(n.registered_pass,450);assert.equal(n.remaining,0);
+ assert.deepEqual(n.selection_paths,o.selection_paths);assert.deepEqual(n.ledger_paths,o.ledger_paths);assert.equal(n.contract_path,o.contract_path);
+ assert.deepEqual(next.fronts.filter(f=>f.block_id!==n.block_id),old.fronts.filter(f=>f.block_id!==o.block_id));
+ assert.equal(r.decision,'PASS');assert.equal(r.bilateral.signals,0);assert.deepEqual(r.bilateral.counts,{games:450,study:150,simulacro:24,repaso_stimuli:46});assert.equal(r.study.retained+r.study.successors,r.study.pass);assert.equal(r.new_pass,0);assert.equal(r.teacher_status,'PENDING');assert.equal(r.empirical_status,'NOT_RUN');assert.equal(r.simulacro.global_exam_enabled,false);
+});
