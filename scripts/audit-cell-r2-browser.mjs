@@ -9,12 +9,13 @@ import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 const {chromium,firefox}=await import(pathToFileURL(resolve(process.env.M4_PLAYWRIGHT_ROOT??'/tmp/m4-playwright','node_modules/playwright/index.mjs')).href);
+const production=process.env.RDG_PRODUCTION_ROUTE==='1';
 const temp=mkdtempSync(join(tmpdir(),'rdg-cell-r2-')),bundle=join(temp,'fixture.js');
 const out='m4-rdg-cell-r2-evidence';mkdirSync(out,{recursive:true});
-const compile=spawnSync('bun',['build','scripts/rdg-cell-r2-browser-entry.tsx','--target=browser','--outfile='+bundle],{stdio:'inherit'});assert.equal(compile.status,0);
+if(!production){const compile=spawnSync('bun',['build','scripts/rdg-cell-r2-browser-entry.tsx','--target=browser','--outfile='+bundle],{stdio:'inherit'});assert.equal(compile.status,0);}
 const css=readdirSync('.output/public',{recursive:true}).filter(p=>typeof p==='string'&&p.endsWith('.css')).map(p=>readFileSync(join('.output/public',p),'utf8')).join('\n');assert.ok(css.length);
-const server=createServer((req,res)=>{if(req.url==='/fixture.js'){res.setHeader('Content-Type','text/javascript');res.end(readFileSync(bundle))}else if(req.url==='/style.css'){res.setHeader('Content-Type','text/css');res.end(css)}else if(req.url==='/'){res.setHeader('Content-Type','text/html; charset=utf-8');res.end('<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><div id="app"></div><script type="module" src="/fixture.js"></script></html>')}else{res.statusCode=404;res.end()}});
-await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+const server=production?null:createServer((req,res)=>{if(req.url==='/fixture.js'){res.setHeader('Content-Type','text/javascript');res.end(readFileSync(bundle))}else if(req.url==='/style.css'){res.setHeader('Content-Type','text/css');res.end(css)}else if(req.url==='/'){res.setHeader('Content-Type','text/html; charset=utf-8');res.end('<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><div id="app"></div><script type="module" src="/fixture.js"></script></html>')}else{res.statusCode=404;res.end()}});
+if(server)await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin=production?(process.env.M4_BASE_URL??'http://127.0.0.1:4173'):'http://127.0.0.1:'+server.address().port;
 const guidedKeys=['Porque carece de organización celular y replicación autónoma','El registro de separación de la célula inicial','Las células existentes aumentaron de tamaño; no se demuestra aumento de su número.','La célula es unidad estructural y funcional de los seres vivos.','La organización celular y la maquinaria propia para traducir proteínas.','A procariota; B eucariota','Si el ADN está dentro de una envoltura nuclear','Síntesis de proteínas','Puede disminuir el intercambio de esa sustancia sin detener todo transporte.','Los ribosomas sintetizan; el retículo y el Golgi participan en procesamiento y destino.','Procesos de distintos compartimentos pueden contribuir al ATP celular.','Pared de celulosa y cloroplastos','Menor turgencia por pérdida de agua, aun con pared intacta.','Reconocer que núcleo y mitocondrias son rasgos compartidos y buscar características distintivas adicionales.'];
 const transferKeys=['Las células nuevas provienen de células preexistentes','El microorganismo con envoltura nuclear presenta organización eucariota','Producción de ATP por respiración aerobia mitocondrial','Puede ser una célula vegetal no fotosintética'];
 const results=[];
@@ -26,7 +27,7 @@ try{
    try{
     const page=await context.newPage(),errors=[],third=[];
     page.on('pageerror',e=>errors.push(e.message));page.on('request',q=>{if(/^https?:/.test(q.url())&&!q.url().startsWith(origin+'/'))third.push(q.url())});
-    await page.goto(origin);await page.getByRole('heading',{name:'Modo Repaso: Célula'}).waitFor();
+    await page.goto(origin+(production?'/?area=naturales&tema=Biolog%C3%ADa&subtema=C%C3%A9lula&modo=construir&nivel=intermedio':''));if(production){const entry=page.getByRole('link',{name:/Modo Repaso/});await entry.focus();await page.keyboard.press('Enter');}await page.getByRole('heading',{name:'Modo Repaso: Célula'}).waitFor();
     const button=name=>page.getByRole('button',{name,exact:true});
     let chapters=0,guided=0,transfers=0,wrong=0,models=0;
     for(let i=0;i<22;i++){
@@ -70,10 +71,11 @@ try{
     assert.deepEqual([chapters,guided,transfers,wrong,models],[4,14,4,14,2]);assert.deepEqual(errors,[]);assert.deepEqual(third,[]);
     await page.reload();await page.getByRole('heading',{name:'Una excepción vegetal'}).waitFor();
     await button('Volver al inicio').click();await page.getByRole('heading',{name:'Teoría celular y límite acelular'}).waitFor();
-    results.push({engine,profile,chapters,guided,transfers,wrong,models,resume:true,authority:'CANDIDATE_BROWSER_NO_PASS'});
+    if(production){await page.getByRole('link',{name:/Volver a los juegos/}).first().click();await page.getByRole('heading',{name:/Elige un juego/}).waitFor();assert.equal(new URL(page.url()).searchParams.get('subtema'),'Célula');assert.equal(new URL(page.url()).searchParams.get('modo'),'construir');assert.equal(new URL(page.url()).searchParams.get('nivel'),'intermedio');assert.equal(new URL(page.url()).searchParams.has('repaso'),false);}
+    results.push({engine,profile,chapters,guided,transfers,wrong,models,resume:true,authority:production?'PUBLIC_ROUTE_BROWSER_NO_PASS':'CANDIDATE_BROWSER_NO_PASS'});
    }finally{await context.close()}
   }}finally{await browser.close()}
  }
  const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
  writeFileSync(join(out,'report.json'),JSON.stringify({results,component_sha:sha('src/components/review/CellReviewR2.tsx'),data_sha:sha('src/lib/rdg/cell-review-r2.ts')},null,2));console.log('ADM_CELL_R2_BROWSER '+JSON.stringify(results));
-}finally{await new Promise(r=>server.close(r));rmSync(temp,{recursive:true,force:true})}
+}finally{if(server)await new Promise(r=>server.close(r));rmSync(temp,{recursive:true,force:true})}
