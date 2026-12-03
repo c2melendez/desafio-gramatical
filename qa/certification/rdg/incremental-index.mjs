@@ -206,9 +206,25 @@ export function productionDispatch(fronts,indexes){
  need([...byBlock.keys()].every(k=>seen.has(k)),'dispatch index outside registered fronts');
  // Emit the next task per independent front, not a global serial barrier.
  // Remaining groups are still present; this is not a cap or a promotion.
+ // ADM-01/03: derive admission priority from the existing dossier, never from a PR or count.
+ const ready=[];
+ for(const i of indexes){
+  if(!i.adjudication)continue;
+  const d=i.adjudication;
+  need(d.authority==='DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE'&&d.new_pass===0&&d.publication_authorized===false,'invalid ADM dossier authority');
+  const native=new Map(i.entries.map(e=>[e.id,e]));
+  for(const r of d.records.filter(x=>x.decision==='SUBMIT_NATIVE_ADJUDICATION')){
+   const row=native.get(r.id);
+   need(row&&row.queue==='REVISION_SEMANTICA'&&row.content_sha256===r.content_sha256&&row.live_content_sha256===r.content_sha256&&r.pending.length===0&&r.insufficient.length===0&&[...'ABCDEFGH'].every(k=>r.criteria[k]?.status==='ASSESSED_SUFFICIENT'&&r.criteria[k].score>=3)&&r.criteria.B.oracle_status==='VERIFIED','invalid ADM admission candidate');
+   ready.push({block_id:i.block_id,id:r.id,content_sha256:r.content_sha256});
+  }
+ }
  const first_wave=lanes.flatMap(l=>l.state==='PREPARAR_O_VERIFICAR_RUTA'?[{block_id:l.block_id,action:l.state}]:
    l.groups.length?[{block_id:l.block_id,action:l.groups[0].action,count:l.groups[0].count}]:[]);
- return {authority:'DISPATCH_ONLY_NO_PASS_NO_REUSE',lanes,first_wave,
+ const admission=lanes.flatMap(l=>{const items=ready.filter(r=>r.block_id===l.block_id);return items.length?[{block_id:l.block_id,action:'ADMITIR_NATIVO',count:items.length,items}]:[]});
+ const eligible=lanes.filter(l=>l.state==='PREPARAR_O_VERIFICAR_RUTA'||l.semantic_eligible);
+ return {authority:'DISPATCH_ONLY_NO_PASS_NO_REUSE',lanes,first_wave:admission.length?[...admission,...first_wave.filter(x=>!admission.some(a=>a.block_id===x.block_id))]:first_wave,
+  adm_operational:{revision:'1.8',ordinary_moments:2,admission_candidates:ready.length,proposal_allowed_in_observed_scope:ready.length===0,eligible_fronts:eligible.length,front_target:5,front_gap:Math.max(0,5-eligible.length),scope_limit:'Native selected fronts only; reconcile open PR candidates and sibling before proposing. No global proposal permission.',new_pass:0},
   new_pass:0,publication_authorized:false,limitations:'Routing only. Candidate eligibility is not A–H acceptance; no inferred P0/P1 gate, no claimed concurrency or time savings.'};
 }
 
