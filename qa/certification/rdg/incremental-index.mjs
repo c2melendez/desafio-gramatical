@@ -1,7 +1,7 @@
 // Incremental index of existing evidence; this does NOT adjudicate or promote any exercise.
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {scopedReviewDependency,cellHistoricalBlob,historicalR229Compatibility} from './route-scope-compatibility.mjs';
+import {scopedReviewDependency,cellHistoricalBlob,historicalR229Compatibility,cellR229ProviderBytes} from './route-scope-compatibility.mjs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
@@ -104,7 +104,7 @@ async function materializeCellR230(data,read){
  need(data.scope==='NATURALES-01'&&data.status==='NATIVE_PUBLISHED_SEMANTIC_ADMISSION'&&data.criteria_revision==='7.11'&&data.c09==='OPEN'&&data.summary.prior_pass===375&&data.summary.new_pass===75&&data.summary.registered_pass===450&&data.summary.remaining===0,'invalid R230 admission scope');
  need(Object.keys(data.publication_evidence??{}).length===Object.keys(expectedProof).length&&Object.entries(expectedProof).every(([k,v])=>data.publication_evidence[k]===v),'unverified R230 production publication');
  need(Object.keys(data.source_blob_pins??{}).length===Object.keys(expectedPins).length,'incomplete R230 pins');
- for(const [path,pin] of Object.entries(expectedPins)){const raw=read(path),bytes=path==='qa/certification/rdg/route-scope-compatibility.mjs'?historicalR229Compatibility(raw):raw;need(data.source_blob_pins[path]===pin&&createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===pin,'stale R230 source '+path);}
+ for(const [path,pin] of Object.entries(expectedPins)){const raw=read(path),bytes=path==='qa/certification/rdg/route-scope-compatibility.mjs'?historicalR229Compatibility(raw):cellR229ProviderBytes(path,raw);need(data.source_blob_pins[path]===pin&&createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===pin,'stale R230 source '+path);}
  const manifestPath="qa/certification/rdg/selections/NATURALES-01-R230.json",manifest=JSON.parse(read(manifestPath));
  const front=JSON.parse(read('qa/certification/rdg/continuity-v225.json')).fronts.find(f=>f.block_id==='NATURALES-01');
  need(front.registered_pass===375&&front.ledger_paths.length===1&&manifest.items.length===75,'R230 selection/base');

@@ -10,7 +10,7 @@ import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 const {chromium,firefox}=await import(pathToFileURL(resolve(process.env.M4_PLAYWRIGHT_ROOT??'/tmp/m4-playwright','node_modules/playwright/index.mjs')).href);
 const production=process.env.RDG_PRODUCTION_ROUTE==='1',r3=process.env.RDG_CELL_REVISION==='3';
-assert.ok(!(r3&&production),'R3 candidate not yet public');
+assert.ok(!production||r3,'Public route now targets R3; R2 historical fixture remains isolated');
 const temp=mkdtempSync(join(tmpdir(),'rdg-cell-r2-')),bundle=join(temp,'fixture.js');
 const out=r3?'m4-rdg-cell-r3-evidence':'m4-rdg-cell-r2-evidence';mkdirSync(out,{recursive:true});
 if(!production){const compile=spawnSync('bun',['build','scripts/rdg-cell-r2-browser-entry.tsx','--target=browser','--outfile='+bundle,'--define','RDG_CELL_R3='+String(r3)],{stdio:'inherit'});assert.equal(compile.status,0);}
