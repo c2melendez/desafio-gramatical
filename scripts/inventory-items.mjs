@@ -16,7 +16,7 @@ import {M1_NEXT_ACTIVITIES} from '../src/lib/grammar-m1-next-activities.ts';
 import {M1_LITERATURE_ACTIVITIES} from '../src/lib/grammar-m1-literature.ts';
 import { readingPool } from '../src/lib/reading.ts';
 import { writingPool } from '../src/lib/writing.ts';
-import {mathM3ActivePool,mathM3PublishedPool,mathM3CurrentPool,mathM3RuntimePool,mathM3LivePool} from '../src/lib/math-m3.ts';
+import {mathM3ActivePool,mathM3PublishedPool,mathM3CurrentPool,mathM3RuntimePool,mathM3LivePool,mathM3R197CandidatePool} from '../src/lib/math-m3.ts';
 import {scienceR205LivePool} from "../src/lib/science-cell-r205-activation.ts";
 import {scienceM3Pool} from '../src/lib/science-m3.ts';
 import {socialM3Pool} from '../src/lib/social-m3.ts';
@@ -24,8 +24,8 @@ import {softM3Pool} from '../src/lib/soft-m3.ts';
 
 export function pool(row,historical=false,revision='current') {
   const {area,topic,subtopic,mode,level}=row;
-  if(area==='matematicas')return (historical?mathM3ActivePool:revision==='R103'?mathM3PublishedPool:revision==='R114'?mathM3CurrentPool:['R141','R205'].includes(revision)?mathM3LivePool:mathM3RuntimePool)(topic,subtopic,level,mode);
-  if(area==='naturales')return (revision==='R205'&&!historical?scienceR205LivePool:scienceM3Pool)(topic,subtopic,level,mode);
+  if(area==='matematicas')return (historical?mathM3ActivePool:revision==='R103'?mathM3PublishedPool:revision==='R114'?mathM3CurrentPool:revision==='R222'?mathM3R197CandidatePool:['R141','R205'].includes(revision)?mathM3LivePool:mathM3RuntimePool)(topic,subtopic,level,mode);
+  if(area==='naturales')return (['R205','R222'].includes(revision)&&!historical?scienceR205LivePool:scienceM3Pool)(topic,subtopic,level,mode);
   if(area==='sociales')return socialM3Pool(topic,subtopic,level,mode);
   if(area==='blandas')return softM3Pool(topic,subtopic,level,mode);
   if(area!=='espanol')return [];
@@ -56,7 +56,7 @@ export function auditIds(items,expected){
 export function inventoryItems(){
  const rows=coverageRows();
  const groups=rows.map(row=>{
-  const result=auditIds(pool(row,false,'R205'),row.available);
+  const result=auditIds(pool(row,false,'R222'),row.available);
   return {area:row.area,tema:row.topic,subtema:row.subtopic,juego:row.mode,nivel:row.level,...result};
  });
  const failures=groups.filter(g=>!g.matches);
