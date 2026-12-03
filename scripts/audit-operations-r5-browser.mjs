@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';import {createServer} from 'node:http';import {mkdtempSync,readFileSync,readdirSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';import {join,resolve} from 'node:path';import {tmpdir} from 'node:os';import {spawnSync} from 'node:child_process';import {pathToFileURL} from 'node:url';import {createHash} from 'node:crypto';
 const {chromium,firefox}=await import(pathToFileURL(resolve(process.env.M4_PLAYWRIGHT_ROOT??'/tmp/m4-playwright','node_modules/playwright/index.mjs')).href);
 const sha=x=>createHash('sha256').update(x).digest('hex');
-const production=false;
+const production=process.env.RDG_PRODUCTION_ROUTE==='1';
 const temp=mkdtempSync(join(tmpdir(),'rdg-r5-')),bundle=join(temp,'fixture.js'),out='m4-rdg-operations-r5-evidence';mkdirSync(out,{recursive:true});
 if(!production){const compile=spawnSync('bun',['build','scripts/rdg-operations-r5-browser-entry.tsx','--target=browser','--outfile='+bundle],{stdio:'inherit'});assert.equal(compile.status,0,'isolated bundle build');}
 const cssPaths=readdirSync('.output/public',{recursive:true}).filter(p=>typeof p==='string'&&p.endsWith('.css')).sort();assert.ok(cssPaths.length,'actual compiled stylesheet unavailable');
@@ -21,7 +21,7 @@ try{
    try{
     const page=await context.newPage(),errors=[],third=[];
     page.on('pageerror',e=>errors.push(e.message));page.on('request',req=>{if(/^https?:/.test(req.url())&&!req.url().startsWith(origin+'/'))third.push(req.url());});
-    await page.goto(origin);await page.getByRole('heading',{name:'Modo Repaso: Operaciones'}).waitFor();
+    await page.goto(origin+(production?'/?area=matematicas&tema=Aritm%C3%A9tica&subtema=Operaciones&modo=construir&nivel=avanzado&repaso=true':''));await page.getByRole('heading',{name:'Modo Repaso: Operaciones'}).waitFor();
     const next=page.getByRole('button',{name:'Siguiente',exact:true});
     let guided=0,transfers=0,chapters=0,wrong=0,visuals=0,bridges=0;
     const decisions=[0,1,0,1,2,0,1,2,0,1,2,0,1,2,0,1,2,1,0,1,2,0,1,2,0];
@@ -63,7 +63,8 @@ try{
     assert.deepEqual([chapters,guided,transfers,wrong,visuals,bridges],[4,25,13,25,6,19]);assert.deepEqual(errors,[]);assert.deepEqual(third,[]);
     await page.reload();await page.getByRole('heading',{name:'Recuperar un valor en una igualdad mixta'}).waitFor();
     await page.getByRole('button',{name:'Volver al inicio'}).click();await page.getByRole('heading',{name:'Reglas y condiciones indispensables'}).waitFor();
-    results.push({engine,profile,chapters,guided,transfers,wrong,visuals,bridges,resume:true,authority:'CANDIDATE_BROWSER_NO_PASS'});
+    if(production){await page.getByRole('link',{name:/Volver a los juegos/}).first().click();await page.getByRole('heading',{name:/Elige un juego/}).waitFor();assert.equal(new URL(page.url()).searchParams.get('subtema'),'Operaciones');}
+    results.push({engine,profile,chapters,guided,transfers,wrong,visuals,bridges,resume:true,authority:production?'PUBLIC_ROUTE_BROWSER_NO_PASS':'CANDIDATE_BROWSER_NO_PASS'});
    }finally{await context.close();}
   }}finally{await browser.close();}
  }
