@@ -1,3 +1,6 @@
+import {createElement} from "react";
+import {cleanup,fireEvent,render,screen} from "@testing-library/react";
+import {ScienceExerciseCard} from "@/components/games/ScienceExerciseCard";
 import {expect,it} from "vitest";
 import {createHash} from "node:crypto";
 import {SCIENCE_LEVELS,type ScienceItem} from "@/lib/science-m1";
@@ -68,4 +71,51 @@ it("CE-01 fails closed on every contradicted observation even when its original 
    }
   }
  }
+});
+
+// Exact observed nine-row excerpt from CI 47102496294/job 144239579380,
+// artifact 15717030904: zero reserved/bilateral matches; all 26 local
+// comparisons share two observations, with no identical triple/exact/compound.
+const observedCE01=[["science-m1-biologia-celula-clasificar-principiante-0","1e159b335a558ce3739d8668e73e3b3758d4fa5c45719b494024ed17a2a4e7bd",2],["science-m1-biologia-celula-clasificar-principiante-1","1620d9da4f56a58a315e8a4838f5db8615039b6536570164be25fb28b99fb25e",3],["science-m1-biologia-celula-clasificar-principiante-2","7d13a627f680da1e55948a7c8c92e96d03711d5ddaf761246e2c63f841987db9",3],["science-m1-biologia-celula-clasificar-intermedio-0","49fdac8583872d3a6eb7223b90af85651f6c025fe14a8dbd5f8059d798b15e97",1],["science-m1-biologia-celula-clasificar-intermedio-1","eb5c5b7ed4f7ba20d9bc0b0ae9b8b31acfaed8ff8c6c2d63e2a2081bf1968648",4],["science-m1-biologia-celula-clasificar-intermedio-2","0bb735a274978912fa26b21cfe52c26f8b734aae3151c3f1811ed41e815993dc",2],["science-m1-biologia-celula-clasificar-avanzado-0","85cd626b3fc71db5437c273a511aebc95a33a275afef4c017900dbbab28bc4d1",1],["science-m1-biologia-celula-clasificar-avanzado-1","9f4a2b72c57b5db217129666c79750b8ba10ebc335e0aba19f221d8b261ca96b",5],["science-m1-biologia-celula-clasificar-avanzado-2","c1c20dd843fb8e8f0ef2583b0fb153dccbe287138114816e3362872239ba2fde",5]] as const;
+it("CE-01 adjudicates the controlled three-observation variation and exercises all eight response paths per exact successor",()=>{
+ const byId=new Map<string,{hash:string;near:number}>(observedCE01.map(([id,hash,near])=>[id,{hash,near}]));
+ const unique=new Set<string>(),firsts=new Set<string>();let paths=0,near=0;
+ for(const [stage,level] of SCIENCE_LEVELS.entries()){
+  const old=cellR147Classification(level),rows=cellCE01ClassificationCandidates(level);
+  const successors=new Map(rows.map(r=>[r.id,r.successor]));
+  const projected=old.map(q=>successors.get(q.id)??q);
+  const triples=projected.map(q=>JSON.stringify(parse(q)!.slice(2).sort()));
+  expect(new Set(triples).size).toBe(projected.length);
+  for(const [i,r] of rows.entries()){
+   const q=r.successor,receipt=byId.get(q.id)!;
+   expect(receipt.hash).toBe(digest(q));
+   const witness=assess(q,r.predecessor,stage,i),retained=assessCellR147(r.predecessor).decisions.slice(1);
+   const first=parse(q)![2];
+   // CE-01 is a distinct substantive decision, not a new cosmetic label.
+   expect(firsts.has(first)).toBe(false);firsts.add(first);
+   expect(projected.filter(peer=>peer.id!==q.id).every(peer=>!parse(peer)!.slice(2).includes(first))).toBe(true);
+   expect(witness.objective_ids).toContain("CE-01");
+   const truth=[witness.truth,...retained.map(d=>d.truth)];
+   for(let mask=0;mask<8;mask++){
+    const chosen=truth.map((_,j)=>Boolean(mask&(1<<j))),events:boolean[]=[];let continued=0;
+    const view=render(createElement(ScienceExerciseCard,{item:q,onResult:(ok:boolean)=>events.push(ok),onNext:()=>{continued++},isLast:false}));
+    try{
+     expect(screen.getByRole("heading",{name:q.prompt})).toHaveFocus();
+     for(const [j,value] of chosen.entries()){
+      expect(screen.queryByTestId("learning-feedback")).toBeNull();
+      fireEvent.click(screen.getByRole("button",{name:value?"Verdadero":"Falso",exact:true}));
+      if(j<2){expect(events).toEqual([]);expect(screen.getByRole("group",{name:"Afirmación "+(j+2)+" de 3"})).toHaveFocus();}
+     }
+     const correct=chosen.every((x,j)=>x===truth[j]);
+     expect(events).toEqual([correct]);expect(screen.getByRole("group",{name:"Resultado y continuación"})).toHaveFocus();
+     expect(screen.getByTestId("learning-feedback").textContent).toContain(q.explanation);
+     fireEvent.click(screen.getByRole("button",{name:"Continuar",exact:true}));expect(continued).toBe(1);
+     expect(events).toEqual([correct]);paths++;
+    }finally{view.unmount();cleanup();}
+   }
+   unique.add(q.id);near+=receipt.near;
+   console.log("ADM_CE01_INDIVIDUAL "+JSON.stringify({id:q.id,hash:digest(q),objective_ids:witness.objective_ids,B:{status:"VERIFIED",decisions:truth},G:{local_controlled:receipt.near,distinct_third:true,bilateral:0,reserved:0,source_run:47102496294},H:{paths:8,focus:true,one_score:true,no_early_feedback:true,continuation:true},semantic_status:"REVIEW",new_pass:0}));
+  }
+ }
+ expect(unique.size).toBe(9);expect(paths).toBe(72);expect(near).toBe(26);
 });
