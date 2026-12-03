@@ -14,3 +14,17 @@ it("rejects stale H, policy or causal source bytes",()=>{
   expect(()=>assembleCellR212Reviewed(((p:string)=>{const b=readFileSync(p);return p===path?Buffer.concat([b,Buffer.from("\n")]):b;}) as typeof readFileSync)).toThrow(/changed|stale/);
  }
 });
+
+it("R212 completes A-H individually for 75 construction successors, ready for native admission but not published",()=>{
+ const result=assembleCellR212Reviewed(readFileSync,true);
+ expect(result.records).toHaveLength(75);
+ expect(result.counts.SUBMIT_NATIVE_ADJUDICATION).toBe(75);
+ expect(result.records.every((r:ReviewedRow)=>[..."ABCDEFGH"].every(k=>r.criteria[k].status==="ASSESSED_SUFFICIENT"&&r.criteria[k].score===3)&&r.criteria.B.oracle_status==="VERIFIED"&&r.pending.length===0&&r.decision==="SUBMIT_NATIVE_ADJUDICATION"&&r.semantic_status==="REVIEW")).toBe(true);
+ expect(result.new_pass).toBe(0);expect(result.publication_authorized).toBe(false);
+ for(const r of result.records)console.log("ADM_R212_READY "+JSON.stringify({id:r.id,hash:r.content_sha256,criteria:Object.fromEntries(Object.entries(r.criteria as Record<string,{score:number|null}>).map(([k,v])=>[k,v.score])),decision:r.decision,semantic_status:r.semantic_status}));
+});
+it("rejects changed reserved stimulus sources before G is adjudicated",()=>{
+ for(const path of ["src/lib/rdg/reading-cell-discovery.ts","src/components/review/CellApplicationLab.tsx"]){
+  expect(()=>assembleCellR212Reviewed(((p:string)=>{const b=readFileSync(p);return p===path?Buffer.concat([b,Buffer.from("\n")]):b;}) as typeof readFileSync,true)).toThrow(/stale G dependency/);
+ }
+});
