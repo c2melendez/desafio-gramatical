@@ -13,9 +13,10 @@ ROOT = Path(__file__).resolve().parent.parent
 def run_stage(name, command):
     if command is None:
         return {"name": name, "required": True, "status": "NOT_RUN", "reason": "Control obligatorio aún no implementado o sin evidencia reproducible."}
-    # Full Vitest suite measured at 124.34 s in CI 46629203880; nested M0
-    # timed out at 120 s. Give only that unchanged command a finite 240 s budget.
-    timeout = 240 if command == ["bun", "run", "test"] else 120
+    # R5: the unchanged complete suite passed PR CI 47031038525, but hit
+    # the 240 s limit on main CI 47034069886. Allow a bounded 420 s budget
+    # for runner variance; all tests remain mandatory and timeout still FAIL.
+    timeout = 420 if command == ["bun", "run", "test"] else 120
     start = time.monotonic()
     try:
         result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, timeout=timeout)
