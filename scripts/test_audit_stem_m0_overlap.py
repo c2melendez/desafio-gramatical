@@ -62,5 +62,18 @@ class StemOverlapTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             inspect(r, SHA)
 
+    def test_v3_both_shared_pairs(self):
+        r=fixture();r['version']=3
+        for origin,alias in ((r['stages'][0],r['stages'][1]),(r['stages'][2],r['stages'][3])):
+            alias.update(shared_execution_from=origin['name'],seconds=0)
+            del alias['stdout'],alias['stderr']
+        x=inspect(r,SHA)
+        self.assertEqual(x['shared_obligations'],2)
+        self.assertEqual([g['actual_successful_executions'] for g in x['groups']],[1,1])
+        self.assertEqual(x['saved_seconds'],0)
+        self.assertTrue(all(g['decision']=='CONSOLIDATED' for g in x['groups']))
+        r['version']=2
+        with self.assertRaises(ValueError):inspect(r,SHA)
+
 if __name__ == '__main__':
     unittest.main()

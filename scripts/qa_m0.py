@@ -43,6 +43,17 @@ def run_regression_pair():
         alias["exit_code"] = origin["exit_code"]
     return [origin, alias]
 
+def run_mutation_pair():
+    # The two obligations call the same read-only fixture mutation script.
+    # Run both at the later checkpoint after build/regression, not across jobs.
+    origin = run_stage('mutaciones_m0_integracion_y_progreso', ['node','--import','./scripts/ts-resolve.mjs','scripts/test-m0-critical-mutations.mjs'])
+    alias = {"name": "mutacion_critica", "required": True,
+             "status": origin["status"], "command": list(origin["command"]),
+             "shared_execution_from": origin["name"], "seconds": 0}
+    if "exit_code" in origin:
+        alias["exit_code"] = origin["exit_code"]
+    return [origin, alias]
+
 def acceptable(stages):
     return bool(stages) and all(s.get("status") == "PASS" for s in stages if s.get("required")) and any(s.get("required") for s in stages)
 
@@ -64,7 +75,6 @@ def main():
         run_stage('negativos_verificador_estado', ['python3','-m','unittest','discover','-s','scripts','-p','test_verify_state.py']),
         run_stage('evidencia_baseline_estado', ['python3','scripts/verify_state.py','--baseline']),
         run_stage('contratos_y_mutaciones_fixtures', ['node','scripts/test-content-contracts.mjs']),
-        run_stage('mutaciones_m0_integracion_y_progreso', ['node','--import','./scripts/ts-resolve.mjs','scripts/test-m0-critical-mutations.mjs']),
         run_stage('trazabilidad_editorial', ['python3','scripts/validate_editorial_review.py']),
         run_stage('negativos_editoriales', ['python3','-m','unittest','discover','-s','scripts','-p','test_editorial_review.py']),
         run_stage('familias', ['node','scripts/check-family-evidence.mjs']),
@@ -76,7 +86,7 @@ def main():
         run_stage('estado_y_contratos', ['python3','scripts/check_m0_contract_lock.py']),
         run_stage('inventario_por_item_y_calidad', ['node','--import','./scripts/ts-resolve.mjs','scripts/test-audit-m0-baseline-quality.mjs']),
         *run_regression_pair(),
-        run_stage('mutacion_critica', ['node','--import','./scripts/ts-resolve.mjs','scripts/test-m0-critical-mutations.mjs']),
+        *run_mutation_pair(),
         run_stage('seguridad_estatica_cliente', ['node','scripts/security-client-audit.mjs']),
         run_stage('privacidad_estatica_negativos', ['node','scripts/privacy-m0-static.mjs','--test']),
         run_stage('dependencias_produccion', ['bun','audit','--production']),
@@ -92,7 +102,7 @@ def main():
     try:
         revision = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
         changed = bool(subprocess.check_output(['git','status','--porcelain','--untracked-files=all'],cwd=ROOT,text=True).strip())
-        report = {"version":2, "module":args.module, "area":args.area, "phase":args.phase, "revision":revision, "arbol_modificado":changed,
+        report = {"version":3, "module":args.module, "area":args.area, "phase":args.phase, "revision":revision, "arbol_modificado":changed,
                   "fecha_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
                   "status":"PASS" if acceptable(stages) else "FAIL", "stages":stages}
         with open(args.output,'x',encoding='utf-8') as out:
