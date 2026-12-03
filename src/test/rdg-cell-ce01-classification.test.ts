@@ -15,6 +15,14 @@ const witness=[
  [["un cultivo de protistas individuales mantiene intercambio de sustancias y cada unidad responde al medio aunque no haya tejidos","unidad estructural y funcional","dependencia obligatoria de órganos diferenciados"],["se marcan dos células iniciales con señales distintas y se observa la separación de sus descendientes conservando la señal correspondiente","procedencia de células nuevas a partir de otras células","aparición de células independientes de las unidades iniciales"],["una preparación sin células conserva partículas con genoma pero no aumenta su número; al añadir células susceptibles se producen partículas nuevas sin ribosomas propios","entidad acelular dependiente de hospedero","multiplicación por división de unidades celulares propias"]],
  [["en un medio adecuado un protista aislado conserva movimiento dirigido e intercambio; un extracto sin unidades intactas no mantiene ambas funciones coordinadas","unidad estructural y funcional","suficiencia de componentes aislados para toda actividad coordinada"],["dos cámaras cerradas contienen igual número inicial de células; solo en una se registran sucesivas divisiones y se puede asociar cada unidad final a una inicial","procedencia de células nuevas a partir de otras células","prueba de origen espontáneo por el aumento de recuento"],["una fracción conserva partículas con cápside y genoma sin ribosomas; produce descendencia solo en cultivos susceptibles con maquinaria de traducción funcional","entidad acelular dependiente de hospedero","organización celular con traducción propia"]]
 ];
+// CE-01 causal explanation adjudication: exact reviewed clauses, scoped to the
+// nine frozen observations. A change must be reviewed, not inferred from the key.
+// Anchor: RDG NATURALES-01-R205 CE-01; UNAH PRE-U 2026 p.7 (printed).
+const causalWitness=[
+ ["La actividad del organismo se realiza en una sola célula, sin tejidos.","El seguimiento registra la célula inicial y sus descendientes por división.","La ausencia de citoplasma y la dependencia de hospedero son incompatibles con organización celular propia."],
+ ["Las funciones observadas pertenecen a cada unidad celular; no requieren órganos.","La señal y el seguimiento de las divisiones permiten relacionar descendientes y progenitoras.","La producción de partículas requiere maquinaria de las células susceptibles; no es división celular."],
+ ["El contraste apoya que la unidad celular organizada integra funciones, sin afirmar que toda función requiera células intactas.","La observación del linaje, no el recuento aislado, sustenta la procedencia celular.","La falta de ribosomas y la necesidad de traducción hospedera sustentan organización acelular dependiente."]
+];
 const parse=(q:ScienceItem)=>/^Tres registros independientes de (observación celular|cambios experimentales|comparación experimental): A\) (.+); B\) (.+); C\) (.+)\. Clasifica cada atribución como verdadera o falsa\.$/.exec(q.prompt);
 function assess(q:ScienceItem,old:ScienceItem,stage:number,caseIndex:number){
  const p=parse(q),prior=parse(old);expect(p&&prior).toBeTruthy();
@@ -29,8 +37,9 @@ function assess(q:ScienceItem,old:ScienceItem,stage:number,caseIndex:number){
  expect(q.assertions.slice(1)).toEqual(old.assertions.slice(1));
  const truths=[truth,...retained.map(x=>x.truth)];expect(truths.some(Boolean)&&truths.some(x=>!x)).toBe(true);
  expect(q.expected).toBe(truths.map(x=>x?"Verdadero":"Falso").join(" · "));
- expect(q.explanation).toContain("Registro A: "+(truth?"Verdadero. ":"Falso. "));
- expect(q.explanation.endsWith(retained.map(x=>x.feedback).join(" "))).toBe(true);
+ const expectedFeedback="Registro A: "+(truth?"Verdadero. ":"Falso. ")+causalWitness[stage][caseIndex]+" "+(truth?"La atribución coincide.":"La atribución propuesta no explica la evidencia; corresponde a "+valid+".")+" "+retained.map(x=>x.feedback).join(" ");
+ expect(q.explanation).toBe(expectedFeedback);
+
  return {id:q.id,content_hash:digest(q),objective_ids:["CE-01",...new Set(retained.map(x=>x.objective))],truth};
 }
 it("CE-01: nine isolated successors cover functional unit, lineage and acellular limit at every level",()=>{
@@ -118,4 +127,22 @@ it("CE-01 adjudicates the controlled three-observation variation and exercises a
   }
  }
  expect(unique.size).toBe(9);expect(paths).toBe(72);expect(near).toBe(26);
+});
+
+it("CE-01 rejects causal-feedback substitution, contradiction and missing correction for every successor",()=>{
+ for(const [stage,level] of SCIENCE_LEVELS.entries()){
+  for(const [i,r] of cellCE01ClassificationCandidates(level).entries()){
+   const q=r.successor,clause=causalWitness[stage][i];
+   expect(q.explanation).toContain(clause);
+   for(const alteredClause of ["La respuesta se obtiene por descarte.", "No es cierto que "+clause, causalWitness[stage][(i+1)%3]]){
+    const altered={...q,explanation:q.explanation.replace(clause,alteredClause)};
+    expect(altered.explanation).not.toBe(q.explanation);
+    expect(()=>assess(altered,r.predecessor,stage,i)).toThrow();
+   }
+   const correction=q.assertions[0].truth?"La atribución coincide.":"La atribución propuesta no explica la evidencia; corresponde a "+witness[stage][i][1]+".";
+   expect(q.explanation).toContain(correction);
+   const omitted={...q,explanation:q.explanation.replace(correction,"")};
+   expect(()=>assess(omitted,r.predecessor,stage,i)).toThrow();
+  }
+ }
 });
