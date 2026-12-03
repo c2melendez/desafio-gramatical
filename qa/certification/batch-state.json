@@ -1061,6 +1061,6 @@
         "observed_at": "2026-12-01"
       }
     },
-    "current_checkpoint": "qa/certification/rdg/continuity-v210.json"
+    "current_checkpoint": "qa/certification/rdg/continuity-v222.json"
   }
 }

@@ -109,7 +109,7 @@ export function currentCheckpoint(read=path=>readFileSync(path)){
  need(Array.isArray(checkpoint.fronts)&&checkpoint.fronts.length>0,'invalid canonical checkpoint');
  return checkpoint;
 }
-export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>liveInventory(scope,null,null,!front.r99_selection_path&&!front.r205_selection_path,front.r205_selection_path?'R205':front.r141_selection_path?'R141':front.r130_selection_path?'current':front.r114_selection_path?'R114':'R103')){
+export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>liveInventory(scope,null,null,!front.r99_selection_path&&!front.r205_selection_path,front.r222_selection_path?'R222':front.r205_selection_path?'R205':front.r141_selection_path?'R141':front.r130_selection_path?'current':front.r114_selection_path?'R114':'R103')){
  const load=path=>JSON.parse(read(path));
  need(front.rdg_status==='RDG_READY','route is not RDG_READY');
  const contract=load(front.contract_path);
@@ -345,7 +345,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const liveCells=new Map();
   const executed=await runFronts(checkpoint.fronts.filter(f=>f.phase==='P2'),async f=>{
    const locations=new Map(),models=new Map();liveCells.set(f.block_id,locations);
-   const index=await loadFront(f,undefined,scope=>liveInventory(scope,locations,models,false,f.r205_selection_path?'R205':f.r141_selection_path?'R141':'current'));
+   const index=await loadFront(f,undefined,scope=>liveInventory(scope,locations,models,false,f.r222_selection_path?'R222':f.r205_selection_path?'R205':f.r141_selection_path?'R141':'current'));
    const context={scope:f.block_id,repository:'c2melendez/desafio-gramatical',criteria_revision:f.block_id==='NATURALES-01'?'7.11':'7.10',dependencies:JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes};
    const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(context),...operationsR99Receipts(context),...operationsR113Receipts(context),...operationsR126Receipts(context),...operationsR127Receipts(context),...operationsR130Receipts(context),...operationsR134Receipts(context),...operationsR138Receipts(context,models),...operationsR155Receipts(index,models,context)]:[];
    const initial=assembleDossiers(index,prior,context);
