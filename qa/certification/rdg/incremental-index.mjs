@@ -151,7 +151,7 @@ export function currentCheckpoint(read=path=>readFileSync(path)){
  need(Array.isArray(checkpoint.fronts)&&checkpoint.fronts.length>0,'invalid canonical checkpoint');
  return checkpoint;
 }
-export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>liveInventory(scope,null,null,!front.r99_selection_path&&!front.r205_selection_path,front.r229_selection_path?'R229':front.r222_selection_path?'R222':front.r205_selection_path?'R205':front.r141_selection_path?'R141':front.r130_selection_path?'current':front.r114_selection_path?'R114':'R103')){
+export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>liveInventory(scope,null,null,!front.r99_selection_path&&!front.r205_selection_path,front.ce01_admission_path?'CE01':front.r229_selection_path?'R229':front.r222_selection_path?'R222':front.r205_selection_path?'R205':front.r141_selection_path?'R141':front.r130_selection_path?'current':front.r114_selection_path?'R114':'R103')){
  const load=path=>JSON.parse(read(path));
  need(front.rdg_status==='RDG_READY','route is not RDG_READY');
  const contract=load(front.contract_path);
@@ -161,8 +161,57 @@ export async function loadFront(front,read=path=>readFileSync(path),inventory=sc
  const currentDependencies=Object.fromEntries(Object.keys(dependencies).map(path=>[path,hash(scopedReviewDependency(front.block_id,path,dependencies[path],read))]));
  const manifests=front.selection_paths.map(path=>({path,data:load(path)}));
  for(const {data} of manifests){const embedded=assertRdgContract(data);need(data.block_id===front.block_id&&embedded.block_id===contract.block_id&&embedded.revision===contract.revision,'selection/contract revision mismatch');for(const [path,digest] of Object.entries(dependencies))need(embedded.dependency_hashes?.[path]===digest,'selection/contract dependency mismatch');}
- return indexEvidence({scope:front.scope,manifests,ledgers:await Promise.all(front.ledger_paths.map(async path=>({path,data:await readNativeLedger(path,read)}))),dependencies,currentDependencies,currentItems:await inventory(front.scope)});
+ const ledgers=await Promise.all(front.ledger_paths.filter(p=>p!==front.ce01_admission_path).map(async path=>({path,data:await readNativeLedger(path,read)})));
+ const currentItems=await inventory(front.scope);
+ if(front.ce01_admission_path)return reconcileCellCE01(front,read,manifests,ledgers,dependencies,currentDependencies,currentItems);
+ return indexEvidence({scope:front.scope,manifests,ledgers,dependencies,currentDependencies,currentItems});
 }
+// R231: a material successor must replace, never inherit, its predecessor's PASS.
+// Keep R205/R210/R230 immutable; only this exact native checkpoint consumes the new receipt.
+async function reconcileCellCE01(front,read,manifests,ledgers,dependencies,currentDependencies,currentItems){
+ const path='qa/certification/rdg/evidence/NATURALES-01-CE01-pass.json',oldPath='qa/certification/rdg/selections/NATURALES-01-R205.json',newPath='qa/certification/rdg/selections/NATURALES-01-CE01.json',priorPath='qa/certification/rdg/evidence/NATURALES-01-R210-pass.json';
+ need(front.block_id==='NATURALES-01'&&front.ce01_admission_path===path&&front.ledger_paths.includes(path),'invalid CE01 admission scope');
+ const bytes=read(path),data=JSON.parse(bytes);
+ const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+ need(blob(bytes)==='47c29de2361dfd30a6a6de295fdfe2b5e17dae18','changed CE01 receipt');
+ need(data.scope===front.block_id&&data.status==='NATIVE_PUBLISHED_SEMANTIC_ADMISSION'&&data.criteria_revision==='7.11'&&data.c09==='OPEN'&&data.summary.prior_pass===441&&data.summary.new_pass===9&&data.summary.registered_pass===450&&data.summary.net_positions===0,'invalid CE01 decision scope');
+ for(const [p,pin] of Object.entries(data.source_blob_pins))need(blob(read(p))===pin,'stale CE01 source '+p);
+ need(data.bilateral.ids===9&&data.bilateral.local_pairs===26&&data.bilateral.external===0&&data.bilateral.reserved===0&&data.activation.changed===9&&data.activation.retained===441,'invalid CE01 observed coverage');
+ const byId=new Map(data.lineage.map(x=>[x.id,x])),dossiers=data.dossier,byDossier=new Map(dossiers.records.map(x=>[x.id,x]));
+ need(byId.size===9&&byDossier.size===9&&dossiers.counts.SUBMIT_NATIVE_ADJUDICATION===9&&dossiers.new_pass===0,'incomplete CE01 dossiers');
+ const old=JSON.parse(read(oldPath)),replacement=manifests.find(x=>x.path===newPath);
+ need(replacement&&old.items.length===375&&replacement.data.items.length===375&&manifests.length===2,'invalid CE01 manifest coverage');
+ let count=0;
+ const expected=old.items.map(x=>{
+  const v=byId.get(x.id);if(!v)return x;
+  need(x.content_sha256===v.previous&&hex(v.successor)&&v.previous!==v.successor,'CE01 predecessor identity '+x.id);count++;
+  return {...x,content_sha256:v.successor,objective_ids:v.objective_ids};
+ });
+ need(count===9&&JSON.stringify(expected)===JSON.stringify(replacement.data.items),'CE01 successor selection drift');
+ let removed=0;
+ const retained=ledgers.map(({path,data})=>({path,data:{...data,records:data.records.filter(x=>{
+  const v=byId.get(x.id);if(!v)return true;
+  need(path===priorPath&&x.semantic_status==='PASS_SEMANTIC'&&x.content_hash===v.previous,'CE01 predecessor ledger mismatch '+x.id);removed++;return false;
+ })}}));
+ need(removed===9,'CE01 predecessor partition');
+ const staged=indexEvidence({scope:front.scope,manifests,ledgers:retained,dependencies,currentDependencies,currentItems});
+ need(staged.counts.selected===450&&staged.counts.registered_pass===441&&staged.counts.reusable===441&&staged.counts.review===9&&staged.counts.revalidation===0,'CE01 staged partition');
+ const [{scienceCE01FullCandidatePool},{SCIENCE_LEVELS}]=await Promise.all([import('../../../src/lib/science-cell-ce01-provider.ts'),import('../../../src/lib/science-m1.ts')]);
+ const live=new Map(SCIENCE_LEVELS.flatMap(l=>scienceCE01FullCandidatePool('Biología','Célula',l,'clasificar')).map(q=>[q.id,q]));
+ const source='src/test/rdg-cell-ce01-classification.test.ts',sourceHash=hash(read(source));
+ const records=data.lineage.map(v=>{
+  const d=byDossier.get(v.id),q=live.get(v.id);
+  need(q&&d&&hash(JSON.stringify(q))===v.successor&&d.content_sha256===v.successor&&d.criteria.B.oracle_status==='VERIFIED'&&d.decision==='SUBMIT_NATIVE_ADJUDICATION','CE01 exact successor '+v.id);
+  need(Object.keys(d.criteria).sort().join('')==='ABCDEFGH'&&Object.values(d.criteria).every(c=>c.evidence.length===1&&c.evidence[0].source_ref===source&&c.evidence[0].source_sha256===sourceHash),'CE01 review source mismatch '+v.id);
+  return {id:v.id,content_hash:v.successor,content_identity_sha256:v.successor,live_content_sha256:v.successor,area:'naturales',tema:'Biología',subtema:'Célula',modalidad:q.mode,nivel:q.level,exam:['PHUMA'],objective_ids:v.objective_ids,fuente_id:'PHUMA-UNAH-2026',pagina_seccion:'p. impresa 7, CE-01–04',stimulus:q.prompt,respuesta_esperada:q.expected,explicacion_verificada:q.explanation,variation_justification:d.criteria.G.reason,evidence_refs:[source,path],oraculo_independiente:{status:'VERIFIED',mismatches:0,review:d.criteria.B.reason},oracle_status:'VERIFIED',rubric:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{score:d.criteria[k].score,reason:d.criteria[k].reason}])),criteria_revision:'7.11',criterion_revisions:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,d.criteria[k].criteria_revision])),policy_version:'8.0',dependency_hashes:dependencies,evidence_fingerprint:{id:v.id,hash:v.successor,criteria:'7.11',previous_hash:v.previous,bilateral_run:data.bilateral.run},family_evidence_ref:source,distribution_evidence_ref:source,semantic_status:'REVIEW',technical_status:'PENDING_NATIVE_ADMISSION',teacher_status:'PENDING',empirical_status:'NOT_RUN',reason_codes:[],promotion_candidate:true,criteria_evidence:d.criteria};
+ });
+ const prepared={records,native_index:staged,native_dossiers:dossiers,native_context:{scope:front.block_id,repository:'c2melendez/desafio-gramatical',criteria_revision:'7.11',dependencies}};
+ const admission=materializeNativeDecisions(prepared,data.decisions,data.publication_evidence,data.summary);
+ const indexed=indexEvidence({scope:front.scope,manifests,ledgers:[...retained,{path,data:{records:admission.records}}],dependencies,currentDependencies,currentItems});
+ need(indexed.counts.registered_pass===450&&indexed.counts.reusable===450&&indexed.counts.selected===450&&indexed.counts.review===0&&indexed.counts.revalidation===0,'CE01 final native partition');
+ return indexed;
+}
+
 // Operational observation must use the actual CE01 provider after #302.
 // Preserve loadFront's historical R229 default for immutable receipt reconstruction.
 export function loadOperationalFront(front,locations=null,models=null){
