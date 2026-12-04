@@ -105,5 +105,7 @@ try{
  }
  const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
  const receipt=cellBrowserReceipt({r3,production,results,sha,checkout:()=>{const git=spawnSync('git',['rev-parse','HEAD'],{encoding:'utf8'});assert.equal(git.status,0,'Cannot establish executed checkout');return git.stdout.trim();}});
- writeFileSync(join(out,'report.json'),JSON.stringify(receipt,null,2));console.log((r3?'ADM_CELL_R3_BROWSER ':'ADM_CELL_R2_BROWSER ')+JSON.stringify(results));
+ const reportBytes=JSON.stringify(receipt,null,2);
+ writeFileSync(join(out,'report.json'),reportBytes);
+ console.log('ADM_CELL_BROWSER_RECEIPT '+JSON.stringify({checkout_sha:receipt.checkout_sha,revision:receipt.revision,authority:receipt.authority,report_sha256:createHash('sha256').update(reportBytes).digest('hex'),dependencies_sha256:receipt.dependencies_sha256}));console.log((r3?'ADM_CELL_R3_BROWSER ':'ADM_CELL_R2_BROWSER ')+JSON.stringify(results));
 }finally{if(server)await new Promise(r=>server.close(r));rmSync(temp,{recursive:true,force:true})}

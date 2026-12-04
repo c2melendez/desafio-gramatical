@@ -89,4 +89,46 @@ class RunnerTests(unittest.TestCase):
         self.assertIn('test_audit_stem_m0_overlap.py', outer)
         self.assertIn('test-review-draft.mjs', outer)
 
+    def test_preflight_changed_files_and_failure_propagation(self):
+        import os
+        import tempfile
+        from pathlib import Path
+        script = Path(__file__).resolve().parent / 'preflight-changed-lint.sh'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(['git', *args], cwd=root, text=True).strip()
+            git('init', '-q')
+            git('config', 'user.email', 'fixture@example.invalid')
+            git('config', 'user.name', 'fixture')
+            (root/'prior.ts').write_text('const old = 1;')
+            git('add', '.')
+            git('commit', '-qm', 'base')
+            base = git('rev-parse', 'HEAD')
+            (root/'new file.ts').write_text('const value: any = 1;')
+            git('add', '.')
+            git('commit', '-qm', 'change')
+            bin_dir = root/'bin'
+            bin_dir.mkdir()
+            fake = bin_dir/'bunx'
+            fake.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\nexit "$LINT_RESULT"\n')
+            fake.chmod(0o755)
+            env = dict(os.environ, PATH=str(bin_dir)+os.pathsep+os.environ['PATH'], LINT_RESULT='7')
+            bad = subprocess.run(['bash', str(script), base], cwd=root, env=env, text=True, capture_output=True)
+            self.assertEqual(bad.returncode, 7)
+            self.assertIn('new file.ts', bad.stdout.splitlines())
+            self.assertNotIn('prior.ts', bad.stdout.splitlines())
+            fallback = subprocess.run(['bash', str(script), 'missing'], cwd=root, env=env, text=True, capture_output=True)
+            self.assertEqual(fallback.returncode, 7)
+            self.assertIn('.', fallback.stdout.splitlines())
+            env['LINT_RESULT'] = '0'
+            good = subprocess.run(['bash', str(script), base], cwd=root, env=env, text=True, capture_output=True)
+            self.assertEqual(good.returncode, 0)
+
+    def test_preflight_gates_both_expensive_jobs(self):
+        from pathlib import Path
+        workflow = (Path(__file__).resolve().parent.parent/'.github/workflows/ci.yml').read_text()
+        self.assertEqual(workflow.count('needs: preflight'), 2)
+        self.assertIn('bash scripts/preflight-changed-lint.sh "$BASE_SHA"', workflow)
+
 if __name__ == '__main__': unittest.main()
