@@ -163,6 +163,12 @@ export async function loadFront(front,read=path=>readFileSync(path),inventory=sc
  for(const {data} of manifests){const embedded=assertRdgContract(data);need(data.block_id===front.block_id&&embedded.block_id===contract.block_id&&embedded.revision===contract.revision,'selection/contract revision mismatch');for(const [path,digest] of Object.entries(dependencies))need(embedded.dependency_hashes?.[path]===digest,'selection/contract dependency mismatch');}
  return indexEvidence({scope:front.scope,manifests,ledgers:await Promise.all(front.ledger_paths.map(async path=>({path,data:await readNativeLedger(path,read)}))),dependencies,currentDependencies,currentItems:await inventory(front.scope)});
 }
+// Operational observation must use the actual CE01 provider after #302.
+// Preserve loadFront's historical R229 default for immutable receipt reconstruction.
+export function loadOperationalFront(front,locations=null,models=null){
+ const revision=front.r229_selection_path?'CE01':front.r222_selection_path?'R222':front.r205_selection_path?'R205':front.r141_selection_path?'R141':'current';
+ return loadFront(front,undefined,scope=>liveInventory(scope,locations,models,false,revision));
+}
 // Operational queue, not an adjudicator. Existing repair evidence takes priority
 // over ordinary review; an old predecessor must never authorize a new hash.
 export function prioritizePending(index, repairGroups){
@@ -403,7 +409,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const liveCells=new Map();
   const executed=await runFronts(checkpoint.fronts.filter(f=>f.phase==='P2'),async f=>{
    const locations=new Map(),models=new Map();liveCells.set(f.block_id,locations);
-   const index=await loadFront(f,undefined,scope=>liveInventory(scope,locations,models,false,f.r229_selection_path?'R229':f.r222_selection_path?'R222':f.r205_selection_path?'R205':f.r141_selection_path?'R141':'current'));
+   const index=await loadOperationalFront(f,locations,models);
    const context={scope:f.block_id,repository:'c2melendez/desafio-gramatical',criteria_revision:f.block_id==='NATURALES-01'?'7.11':'7.10',dependencies:JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes};
    const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(context),...operationsR99Receipts(context),...operationsR113Receipts(context),...operationsR126Receipts(context),...operationsR127Receipts(context),...operationsR130Receipts(context),...operationsR134Receipts(context),...operationsR138Receipts(context,models),...operationsR155Receipts(index,models,context)]:[];
    const initial=assembleDossiers(index,prior,context);
