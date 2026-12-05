@@ -57,3 +57,31 @@ test('Blandas uses the same scoped structural contract, rechecking any changed l
  assert.equal(shared.receipt().shared_calls,1);
  assert.equal(shared.receipt().secondary_executions,1);
 });
+
+import {captureSoftInventory,softM3InventoryIssues} from './audit-soft-m3.mjs';
+import {softCutInventoryIssues} from './audit-soft-cut.mjs';
+test('paired global inventory executes once, preserves distinct consumer gates and rejects stale checkout',()=>{
+ const sha='a'.repeat(40),valid={cells:810,declared:40500,observed:40500,failed_cells:0,ids_reused_between_cells:0};
+ let calls=0,checkout=sha;
+ const data={sha,summary:{...valid}};
+ const captured=captureSoftInventory(()=>{calls++;return data},()=>checkout);
+ const m3=captured.read('M3');
+ assert.throws(()=>captured.receipt(),/Incomplete/);
+ data.summary.observed=0;
+ assert.throws(()=>{m3.summary.observed=1},TypeError);
+ const cut=captured.read('CORTE');
+ assert.equal(m3,cut);assert.equal(calls,1);
+ assert.deepEqual(softM3InventoryIssues(m3),[]);assert.deepEqual(softCutInventoryIssues(cut),[]);
+ assert.equal(captured.receipt().executions,1);assert.deepEqual(captured.receipt().consumers,['M3','CORTE']);
+ assert.throws(()=>captured.read('CORTE'),/Invalid/);
+ for(const patch of [{observed:40499},{declared:40499},{failed_cells:1},{ids_reused_between_cells:1}]){
+  const bad=captureSoftInventory(()=>({sha,summary:{...valid,...patch}}),()=>sha);
+  assert.equal(softM3InventoryIssues(bad.read('M3')).length,1);
+  assert.equal(softCutInventoryIssues(bad.read('CORTE')).length,1);
+ }
+ const cells={summary:{...valid,cells:809}};
+ assert.equal(softM3InventoryIssues(cells).length,0);
+ assert.equal(softCutInventoryIssues(cells).length,1);
+ assert.throws(()=>captureSoftInventory(()=>({sha:'b'.repeat(40),summary:valid}),()=>sha),/checkout/);
+ checkout='b'.repeat(40);assert.throws(()=>captured.receipt(),/Incomplete/);
+});
