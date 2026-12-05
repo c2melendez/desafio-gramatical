@@ -459,11 +459,20 @@ test('DEP-04: dependency-only block identifies exact drift even without a prior 
  const dossier=assembleDossiers(index,receipts,context).records.find(e=>e.id==='y');
  assert.deepEqual(dossier.pending,['H']);assert.equal(dossier.criteria.B.oracle_status,'VERIFIED');
  assert.equal(dossier.decision,'REVALIDATE');assert.equal(dossier.new_pass,false);
+ const batches=playBatches(index,prioritizePending(index,[]),assembleDossiers(index,receipts,context));
+ const affected=batches.batches.find(b=>b.items.some(i=>i.id==='y'));
+ assert.equal(affected.stage,'REVALIDATE');assert.deepEqual(affected.criteria,['H']);assert.equal(batches.new_pass,0);
  const dispatch=productionDispatch([dispatchFront],[dispatchIndex([],x)]);
  assert.deepEqual(dispatch.lanes[0].groups[0].items.map(i=>i.changed_dependencies),[['ui'],['ui']]);
  x.currentItems.set('y',h);
- const invalid=assembleDossiers(indexEvidence(x),receipts,context).records.find(e=>e.id==='y');
+ const changed=indexEvidence(x),changedDossiers=assembleDossiers(changed,receipts,context);
+ const invalid=changedDossiers.records.find(e=>e.id==='y');
  assert.equal(invalid.criteria.B.status,'MISSING');
+ const broad=playBatches(changed,prioritizePending(changed,[]),changedDossiers).batches.find(b=>b.items.some(i=>i.id==='y'));
+ assert.equal(broad.stage,'REVALIDATE');assert.deepEqual(broad.criteria,[]);
+ const legacyContext={...adjContext,criteria_revision:'7.10',dependencies:{p:h,ui:other}};
+ const legacyDossiers=assembleDossiers(index,[],legacyContext);
+ assert.ok(playBatches(index,prioritizePending(index,[]),legacyDossiers).batches.every(b=>b.criteria.length===0));
 });
 test('DEP-04: per-ID ledger dependency drift remains distinct from live contract drift',()=>{
  const x=fixture();x.ledgers[0].data.records[0].dependency_hashes.p=other;
