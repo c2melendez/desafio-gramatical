@@ -260,7 +260,7 @@ export function productionDispatch(fronts,indexes){
   need(typeof f.block_id==='string'&&f.block_id&&!seen.has(f.block_id),'duplicate dispatch front');
   seen.add(f.block_id);
   const i=byBlock.get(f.block_id);
-  const lane={block_id:f.block_id,scope:f.scope,phase:f.phase,rdg_status:f.rdg_status};
+  const lane={block_id:f.block_id,scope:f.scope,phase:f.phase,rdg_status:f.rdg_status,c09_status:f.c09??'UNKNOWN'};
   if(f.phase!=='P2'){
    need(!i,'index outside P2');
    // P0/P1 work remains visible even when no frozen exercise selection exists.
@@ -284,7 +284,10 @@ export function productionDispatch(fronts,indexes){
   for(const a of actions)need(q.counts[a]===groups.get(a).length,'dispatch action count mismatch');
   const review=groups.get('ADJUDICAR_SUCESOR').length+groups.get('REVISION_ORDINARIA').length;
   const exceptions=priority.slice(2).reduce((n,a)=>n+groups.get(a).length,0);
-  return {...lane,state:review?'REVISION_DISPONIBLE':exceptions?'EXCEPCIONES_PENDIENTES':'SIN_TRABAJO_PENDIENTE',
+  // C09 is independent of semantic acceptance: an exhausted selection is not a closed subtopic.
+  const verifyC09=lane.c09_status!=='PASS';
+  return {...lane,state:review?'REVISION_DISPONIBLE':exceptions?'EXCEPCIONES_PENDIENTES':verifyC09?'VERIFICACION_C09_PENDIENTE':'SIN_TRABAJO_PENDIENTE',
+   c09_verification_pending:verifyC09,next_action:f.next_action??null,
    semantic_eligible:review>0,review_candidates:review,exceptions,preserved:groups.get('PRESERVAR_EVIDENCIA').length,
    groups:priority.filter(a=>groups.get(a).length).map(action=>({action,count:groups.get(action).length,items:groups.get(action)}))};
  });
@@ -305,7 +308,8 @@ export function productionDispatch(fronts,indexes){
   }
  }
  const first_wave=lanes.flatMap(l=>l.state==='PREPARAR_O_VERIFICAR_RUTA'?[{block_id:l.block_id,action:l.state}]:
-   l.groups.length?[{block_id:l.block_id,action:l.groups[0].action,count:l.groups[0].count}]:[]);
+   l.groups.length?[{block_id:l.block_id,action:l.groups[0].action,count:l.groups[0].count}]:
+   l.state==='VERIFICACION_C09_PENDIENTE'?[{block_id:l.block_id,action:'VERIFICAR_C09',status:l.c09_status}]:[]);
  const admission=lanes.flatMap(l=>{const items=ready.filter(r=>r.block_id===l.block_id);return items.length?[{block_id:l.block_id,action:'ADMITIR_NATIVO',count:items.length,items}]:[]});
  const eligible=lanes.filter(l=>l.state==='PREPARAR_O_VERIFICAR_RUTA'||l.semantic_eligible);
  return {authority:'DISPATCH_ONLY_NO_PASS_NO_REUSE',lanes,first_wave:admission.length?[...admission,...first_wave.filter(x=>!admission.some(a=>a.block_id===x.block_id))]:first_wave,
