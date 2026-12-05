@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
 import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts,operationsR126Receipts,operationsR127Receipts,operationsR130Receipts,operationsR134Receipts,operationsR155Receipts,operationsR157Receipts,operationsR159Receipts,validCriterionRevisions,admitReviewedRecords} from './adjudication.mjs';
-import {playBatches,runFronts} from './production-batches.mjs';
+import {playBatches,runFronts,nativeAdmissionCandidate} from './production-batches.mjs';
 import {executeOperationsB} from './operations-b-executor.mjs';
 import {operationsR138Receipts} from './operations-r138-adjudication.mjs';
 import {operationsR161Receipts,operationsR166Receipts} from './operations-r161-admission.mjs';
@@ -300,10 +300,15 @@ export function productionDispatch(fronts,indexes){
   if(!i.adjudication)continue;
   const d=i.adjudication;
   need(d.authority==='DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE'&&d.new_pass===0&&d.publication_authorized===false,'invalid ADM dossier authority');
-  const native=new Map(i.entries.map(e=>[e.id,e]));
+  const native=new Map(i.entries.map(e=>[e.id,e])),work=new Map(i.work_queue.entries.map(e=>[e.id,e])),candidateIds=new Set();
   for(const r of d.records.filter(x=>x.decision==='SUBMIT_NATIVE_ADJUDICATION')){
-   const row=native.get(r.id);
-   need(row&&row.queue==='REVISION_SEMANTICA'&&row.content_sha256===r.content_sha256&&row.live_content_sha256===r.content_sha256&&r.pending.length===0&&r.insufficient.length===0&&[...'ABCDEFGH'].every(k=>r.criteria[k]?.status==='ASSESSED_SUFFICIENT'&&r.criteria[k].score>=3)&&r.criteria.B.oracle_status==='VERIFIED','invalid ADM admission candidate');
+   const row=native.get(r.id),q=work.get(r.id);
+   need(row&&q&&!candidateIds.has(r.id)&&q.content_sha256===r.content_sha256,'invalid ADM admission candidate identity');
+   candidateIds.add(r.id);
+   // A native reconciliation/blocker/revalidation action takes precedence,
+   // just as in playBatches; do not silently admit it through another route.
+   if(!['ADJUDICAR_SUCESOR','REVISION_ORDINARIA'].includes(q.action))continue;
+   need(nativeAdmissionCandidate(row,r),'invalid ADM admission candidate');
    ready.push({block_id:i.block_id,id:r.id,content_sha256:r.content_sha256});
   }
  }
