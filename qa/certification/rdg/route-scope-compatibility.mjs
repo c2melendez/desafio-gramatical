@@ -53,6 +53,7 @@ const CELL_R2_IMPORT='import {CellReviewR2} from "@/components/review/CellReview
 const CELL_R2_DISPATCH='  if(selected.area==="naturales"&&selected.tema==="Biología"&&selected.subtema==="Célula")return <CellReviewR2 back={back}/>;\n';
 export const OPERATIONS_R5_INDEX_SHA="782b14fa487ff464d19ad37f9024694f5dde4b046ea603e1c9e66654e9fbbc42";
 export function cellR2HistoricalIndex(actual){
+ actual=cellR3HistoricalIndex(actual);
  if(cellBlob(actual)==="af069890762adabe2dede742df7dc243c9c662d6")return actual;
  const src=actual.toString("utf8");
  if(src.split(CELL_R2_IMPORT).length!==2||src.split(CELL_R2_DISPATCH).length!==2)return actual;
@@ -93,4 +94,14 @@ export function cellR229ProviderBytes(path,actual){
   src=src.replace('import {scienceCE01FullCandidatePool} from "../src/lib/science-cell-ce01-provider.ts";\n','').replace("!historical&&revision==='CE01'?scienceCE01FullCandidatePool:","").replace("row.area==='naturales'?'CE01':'R222'","row.area==='naturales'?'R229':'R222'");
  }
  const historic=Buffer.from(src,'utf8');return cellBlob(historic)===pin?historic:actual;
+}
+
+/** R3 changes exactly the Cell review binding. Never reconstruct arbitrary drift. */
+export function cellR3HistoricalIndex(actual){
+ const pin='83c7ffd19607eeafff7547ebba99cd82b5433d1d';
+ if(cellBlob(actual)===pin)return actual;
+ const src=actual.toString('utf8'),imp='import {CellReviewR3} from "@/components/review/CellReviewR2";\n',dispatch='  if(selected.area==="naturales"&&selected.tema==="Biología"&&selected.subtema==="Célula")return <CellReviewR3 back={back}/>;\n';
+ if(src.split(imp).length!==2||src.split(dispatch).length!==2)return actual;
+ const previous=Buffer.from(src.replace(imp,CELL_R2_IMPORT).replace(dispatch,CELL_R2_DISPATCH),'utf8');
+ return cellBlob(previous)===pin?previous:actual;
 }

@@ -662,6 +662,36 @@
             "topic": "Aprendizaje con representaciones, ejemplo guiado, retirada de ayudas y transferencia en biología preuniversitaria.",
             "decision": "Diseño candidato basado en criterios UNI y revisión del propietario; contrastar literatura educativa antes de cierre.",
             "limitations": "No se han consultado estudios de eficacia específicos en esta intervención; los anclajes disciplinares se conservan del plan histórico."
+          },
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-03",
+            "study_type": "Guía práctica WWC; página de recomendaciones consultada.",
+            "population": "K–12 y postsecundaria; tamaños individuales no verificados.",
+            "context": "Ciencias y otras áreas de alto contenido.",
+            "findings": "Evidencia moderada para ejemplos alternados y gráficos con explicaciones; mínima para preguntas previas; fuerte para recuperación y preguntas explicativas.",
+            "contradictions": "No se verificaron estudios individuales ni contradicciones; recomendaciones de fuerza distinta.",
+            "confidence": "Moderada para decisión general, no eficacia ADM.",
+            "topic": "Ejemplos y representaciones.",
+            "decision": "Añadir ejemplos resueltos y apoyos contextualizados antes de preguntar; transferencia sin ayuda.",
+            "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+          },
+          {
+            "id": "yorek-2010",
+            "status": "CONSULTED",
+            "url": "https://academicjournals.org/journal/IJPS/article-abstract/042074A40224",
+            "date": "2026-12-03",
+            "study_type": "Estudio descriptivo; resumen consultado, DOI 10.5897/IJPS.9000529.",
+            "population": "Grados 6, 9 y 11; n no verificado.",
+            "context": "Dibujos y prueba conceptual de células.",
+            "findings": "Confusión de posición de membrana y pared y representación incongruente de organelos.",
+            "contradictions": "No se revisó texto completo ni estudios contradictorios.",
+            "confidence": "Limitada como señal de error posible.",
+            "topic": "Ubicación de estructuras celulares.",
+            "decision": "Explicitar pared frente a membrana y ubicación/función, sin inferir clasificación por color.",
+            "limitations": "Estudio descriptivo; no demuestra eficacia del SVG."
           }
         ],
         "profiles": [
@@ -790,7 +820,9 @@
             "selected": "D1",
             "selection_reason": "Preferencia del propietario por representación clara; elección candidata por localización y comprensión, no eficacia demostrada.",
             "research_ids": [
-              "didactica-pendiente"
+              "didactica-pendiente",
+              "wwc-2007",
+              "yorek-2010"
             ],
             "sequence": [
               "DIAGNOSTICAR",
@@ -934,7 +966,9 @@
             "selected": "D1",
             "selection_reason": "Preferencia del propietario por representación clara; elección candidata por localización y comprensión, no eficacia demostrada.",
             "research_ids": [
-              "didactica-pendiente"
+              "didactica-pendiente",
+              "wwc-2007",
+              "yorek-2010"
             ],
             "sequence": [
               "DIAGNOSTICAR",
@@ -1078,7 +1112,9 @@
             "selected": "D1",
             "selection_reason": "Preferencia del propietario por representación clara; elección candidata por localización y comprensión, no eficacia demostrada.",
             "research_ids": [
-              "didactica-pendiente"
+              "didactica-pendiente",
+              "wwc-2007",
+              "yorek-2010"
             ],
             "sequence": [
               "DIAGNOSTICAR",
@@ -1222,7 +1258,9 @@
             "selected": "D1",
             "selection_reason": "Preferencia del propietario por representación clara; elección candidata por localización y comprensión, no eficacia demostrada.",
             "research_ids": [
-              "didactica-pendiente"
+              "didactica-pendiente",
+              "wwc-2007",
+              "yorek-2010"
             ],
             "sequence": [
               "DIAGNOSTICAR",
