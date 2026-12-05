@@ -19,7 +19,23 @@ it("R210 preserves exact historical admissions while the canonical checkpoint ad
  expect(oldOp.registered_pass).toBe(439);expect(oldCell.registered_pass).toBe(375);
  const [a,b]=await Promise.all([loadFront(op),loadFront(cell)]);
  await preserved(oldOp.ledger_paths,a.entries,439);
- await preserved(oldCell.ledger_paths,b.entries,375);
+ // Historical R210 stays reproducible on its own frozen checkout projection.
+ const historicCell=await loadFront(oldCell);
+ await preserved(oldCell.ledger_paths,historicCell.entries,375);
+ // Canonical R231 supersedes exactly nine identities; assert the original
+ // ledger remains intact and every other R210 decision is still current.
+ const receipt=JSON.parse(readFileSync(cell.ce01_admission_path,"utf8"));
+ const replaced=new Map<string,{id:string;previous:string;successor:string}>(receipt.lineage.map((x:{id:string;previous:string;successor:string})=>[x.id,x]));
+ expect(replaced.size).toBe(9);
+ const oldRecords:Decision[]=(await readNativeLedger(ledger)).records;
+ const current=new Map<string,IndexedEntry>(b.entries.map((x:IndexedEntry)=>[x.id,x]));
+ expect(oldRecords).toHaveLength(375);
+ for(const row of oldRecords){
+  const v=replaced.get(row.id);
+  if(v){expect(v.previous).toBe(row.content_hash);expect(v.successor).not.toBe(row.content_hash);}
+  const digest=v?.successor??row.content_hash;
+  expect(current.get(row.id),row.id).toMatchObject({queue:"EVIDENCIA_VIGENTE",reasons:[],content_sha256:digest,live_content_sha256:digest});
+ }
  for(const [front,index] of [[op,a],[cell,b]]){
   expect(index.counts.registered_pass).toBe(front.registered_pass);
   expect(index.counts.reusable).toBe(front.registered_pass);
