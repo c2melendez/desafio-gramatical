@@ -7,7 +7,7 @@ export function auditItem(item,row){
  // En corrección ortográfica, las mayúsculas pueden ser la habilidad evaluada:
  // no normalizar la caja y convertir un distractor en supuesto duplicado.
  const optNorm=x=>row.topic==='Redacción'&&row.subtopic==='Corrección'
-   ?String(x??'').normalize('NFKC').replace(/\\s+/g,' ').trim()
+   ?String(x??'').normalize('NFKC').replace(/\s+/g,' ').trim()
    :norm(x);
  const problems=[];
  if(!item||typeof item!=='object'||!norm(item.id))return ['ID vacío'];
