@@ -77,6 +77,7 @@ jobs:
           python3 -m unittest discover -s scripts -p 'test_verify_m0_report.py'
           python3 -m unittest discover -s scripts -p 'test_audit_stem_m0_overlap.py'
           node scripts/test-review-draft.mjs
+          node --import ./scripts/ts-resolve.mjs --test scripts/test-shared-social-cells.mjs
       - name: v7.8.1 - verificar integridad de PDF originales y guard G-ACTION
         run: |
           python3 qa/certification/verify_sources.py
@@ -394,8 +395,8 @@ jobs:
           path: sociales-m2-integral.json
           if-no-files-found: error
           retention-days: 30
-      - name: Auditar Ciencias Sociales M3 — 9000 registros, 180 celdas y preservación M1/M2
-        run: node --import ./scripts/ts-resolve.mjs scripts/audit-social-m3.mjs > sociales-m3-corte.json
+      - name: Auditar Ciencias Sociales M3 y CORTE — subcontrol estructural compartido, mutaciones independientes
+        run: node --import ./scripts/ts-resolve.mjs scripts/audit-social-m3.mjs --paired
       - name: Conservar corte completo de Ciencias Sociales M3
         if: always()
         uses: actions/upload-artifact@v4
@@ -404,8 +405,6 @@ jobs:
           path: sociales-m3-corte.json
           if-no-files-found: error
           retention-days: 30
-      - name: Auditar corte integral Ciencias Sociales — 9000 IDs, 180 celdas, 1800 mutaciones
-        run: node --import ./scripts/ts-resolve.mjs scripts/audit-social-cut.mjs > sociales-corte-integral.json
       - name: Conservar manifiesto de 9000 hashes y matriz del corte de Sociales
         if: always()
         uses: actions/upload-artifact@v4
