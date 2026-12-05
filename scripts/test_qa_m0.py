@@ -131,4 +131,46 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(workflow.count('needs: preflight'), 2)
         self.assertIn('bash scripts/preflight-changed-lint.sh "$BASE_SHA"', workflow)
 
+
+    def test_policy_sentinel_identifies_observed_bytes_not_just_head(self):
+        import tempfile
+        from pathlib import Path
+        from policy_sentinel import scan
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(['git', *args], cwd=root, text=True).strip()
+            git('init', '-q')
+            git('config', 'user.email', 'fixture@example.invalid')
+            git('config', 'user.name', 'fixture')
+            (root/'scripts').mkdir()
+            source = root/'scripts'/'probe.js'
+            source.write_text('const count = 1;\\n')
+            git('add', '.')
+            git('commit', '-qm', 'base')
+            clean = scan(root)
+            self.assertTrue(clean['checkout_matches_head'])
+            self.assertTrue(clean['scope_complete'])
+            self.assertEqual(clean['source_changes'], [])
+            source.write_text('const count = 2;\\n')
+            dirty = scan(root)
+            self.assertEqual(dirty['head'], clean['head'])
+            self.assertFalse(dirty['checkout_matches_head'])
+            self.assertEqual(dirty['source_changes'], ['scripts/probe.js'])
+            self.assertNotEqual(dirty['source_digest'], clean['source_digest'])
+            git('add', '.')
+            self.assertFalse(scan(root)['checkout_matches_head'])
+            git('reset', '--hard', 'HEAD')
+            self.assertTrue(scan(root)['checkout_matches_head'])
+            added = root/'scripts'/'new.js'
+            added.write_text('const count = 3;\\n')
+            git('add', '.')
+            self.assertEqual(scan(root)['source_changes'], ['scripts/new.js'])
+            git('reset', '--hard', 'HEAD')
+            git('rm', 'scripts/probe.js')
+            removed = scan(root)
+            self.assertFalse(removed['checkout_matches_head'])
+            self.assertFalse(removed['scope_complete'])
+            self.assertEqual(removed['source_changes'], ['scripts/probe.js'])
+
 if __name__ == '__main__': unittest.main()
