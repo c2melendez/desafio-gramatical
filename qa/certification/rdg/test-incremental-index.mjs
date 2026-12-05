@@ -182,6 +182,22 @@ test('dispatch keeps independent route preparation visible and prioritizes curre
  assert.equal(d.lanes[0].preserved,1);assert.equal(d.lanes[1].semantic_eligible,false);
  assert.deepEqual(d.lanes[0].groups[0].items,[{id:'y',content_sha256:other}]);
 });
+test('dispatch exposes pending C09 after all selected IDs are preserved without awarding PASS or hiding independent work',()=>{
+ const input=fixture();input.manifests[0].data.items.pop();input.currentItems.delete('y');
+ for(const c09 of ['OPEN',undefined,'PASS']){
+  const d=productionDispatch([{...dispatchFront,c09,next_action:'verify bilateral transfer'},preflight],[dispatchIndex([],input)]);
+  const lane=d.lanes[0],pending=c09!=='PASS';
+  assert.equal(lane.c09_status,c09??'UNKNOWN');assert.equal(lane.c09_verification_pending,pending);
+  assert.equal(lane.state,pending?'VERIFICACION_C09_PENDIENTE':'SIN_TRABAJO_PENDIENTE');
+  assert.equal(lane.semantic_eligible,false);assert.equal(lane.preserved,1);
+  assert.equal(d.first_wave.some(x=>x.block_id==='one'&&x.action==='VERIFICAR_C09'),pending);
+  assert.equal(d.first_wave.some(x=>x.block_id==='reading'&&x.action==='PREPARAR_O_VERIFICAR_RUTA'),true);
+  assert.equal(d.new_pass,0);assert.equal(d.publication_authorized,false);
+ }
+ const pending=productionDispatch([{...dispatchFront,c09:'OPEN'}],[dispatchIndex()]);
+ assert.equal(pending.lanes[0].c09_verification_pending,true);
+ assert.equal(pending.first_wave[0].action,'REVISION_ORDINARIA');
+});
 test('exception in one front does not remove independent preparation',()=>{
  const d=productionDispatch([dispatchFront,preflight],[dispatchIndex(repair([{id:'y',previous_sha256:other,candidate_sha256:h}]))]);
  assert.equal(d.lanes[0].state,'EXCEPCIONES_PENDIENTES');assert.equal(d.lanes[0].review_candidates,0);assert.equal(d.lanes[0].exceptions,1);
