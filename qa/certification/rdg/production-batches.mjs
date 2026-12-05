@@ -39,7 +39,13 @@ export function playBatches(index,queue,dossiers,models=new Map()){
   seen.add(r.id);
   if(e.queue==='EVIDENCIA_VIGENTE'){need(r.decision==='PRESERVE_NATIVE_LEDGER','preservation mismatch');continue;}
   let stage=r.decision,missing=r.pending;
-  if(q.action==='REVALIDAR'){stage='REVALIDATE';missing=[];}
+  if(q.action==='REVALIDAR'){
+   stage='REVALIDATE';
+   // Only a current stimulus with dependency-only drift may retain a scoped
+   // 7.11 assessment. Full/uncertain invalidation remains an unscoped task.
+   const dependencyOnly=dossiers.criteria_revision==='7.11'&&e.queue==='REVALIDACION'&&e.live_content_sha256===e.content_sha256&&r.live_current===true&&Array.isArray(r.blockers)&&r.blockers.length>0&&r.blockers.every(x=>x==='DEPENDENCY_CHANGED')&&Array.isArray(e.changed_dependencies)&&e.changed_dependencies.length>0;
+   missing=dependencyOnly?r.pending:[];
+  }
   else if(q.action==='RECONCILIAR_CANDIDATO'){stage='RECONCILE_CANDIDATE';missing=[];}
   else if(q.action==='RESOLVER_BLOQUEO'&&stage!=='REPAIR'){stage='RESOLVE_BLOCKERS';missing=[];}
   else if(stage==='REPAIR')missing=r.insufficient;
