@@ -510,3 +510,31 @@ test('ADM v1.8 prioritizes exact complete dossiers before new content and retain
  x.adjudication.records.find(r=>r.id==='y').criteria.B.oracle_status='INCONCLUSIVE';
  assert.throws(()=>productionDispatch([dispatchFront,preflight],[x]),/invalid ADM admission candidate/);
 });
+
+
+test('STEM-01/06 admission dispatch and work batching share the exact native eligibility predicate',()=>{
+ const fresh=()=>{const x=dispatchIndex();x.adjudication=assembleDossiers(x,[...'ABCDEFGH'].map(k=>receipt(k)),adjContext);return x};
+ const run=x=>productionDispatch([dispatchFront,preflight],[x]);
+ const d=fresh();
+ assert.equal(run(d).adm_operational.admission_candidates,1);
+ assert.equal(playBatches(d,d.work_queue,d.adjudication).batches.find(b=>b.items.some(j=>j.id==='y')).stage,'SUBMIT_NATIVE_ADJUDICATION');
+ for(const change of [
+  r=>{r.blockers=['UNRESOLVED']},r=>{r.conflicts=['G']},
+  r=>{r.live_current=false},r=>{r.criteria.H.score=5},
+  r=>{r.criteria.H.score=3.5},r=>{r.criteria.B.oracle_status='INCONCLUSIVE'}
+ ]){
+  const x=fresh(),record=x.adjudication.records.find(r=>r.id==='y');change(record);
+  assert.throws(()=>run(x),/invalid ADM admission candidate/);
+  assert.throws(()=>playBatches(x,x.work_queue,x.adjudication),/submission not complete/);
+ }
+ const duplicate=fresh();duplicate.adjudication.records.push(duplicate.adjudication.records.find(r=>r.id==='y'));
+ assert.throws(()=>run(duplicate),/invalid ADM admission candidate identity/);
+ const held=fresh(),q=held.work_queue.entries.find(e=>e.id==='y');
+ held.work_queue.counts[q.action]--;q.action='RECONCILIAR_CANDIDATO';held.work_queue.counts[q.action]++;
+ const result=run(held);
+ assert.equal(result.adm_operational.admission_candidates,0);
+ assert.equal(result.first_wave[0].action,'RECONCILIAR_CANDIDATO');
+ assert.equal(result.first_wave[1].block_id,'reading');
+ assert.equal(playBatches(held,held.work_queue,held.adjudication).batches.find(b=>b.items.some(j=>j.id==='y')).stage,'RECONCILE_CANDIDATE');
+ assert.equal(result.new_pass,0);
+});
