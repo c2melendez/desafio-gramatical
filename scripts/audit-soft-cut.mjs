@@ -14,7 +14,12 @@ import {learningDescription,studyReturn} from "../src/lib/study-context.ts";
 import {emptyRotation,recordRotation,parseRotation,rotationKey,selectRotation} from "../src/lib/rotation.ts";
 import {inventoryItems} from "./inventory-items.mjs";
 
-export function auditSoftCut(verifyCell=verifyScienceCell){
+export function softCutInventoryIssues(inventory){
+ const s=inventory.summary;
+ return s.cells!==810||s.observed!==40500||s.declared!==40500||s.failed_cells!==0||s.ids_reused_between_cells!==0
+  ?["Inventario global incoherente "+JSON.stringify(s)]:[];
+}
+export function auditSoftCut(verifyCell=verifyScienceCell,readInventory=inventoryItems){
 const began=performance.now(),issues=[],matrix=[],ids=new Set(),families=new Map(),anchors=new Set(),individualHashes=[];
 const sha256=x=>createHash("sha256").update(typeof x==="string"?x:JSON.stringify(x)).digest("hex");
 const clean=x=>String(x).normalize("NFKC").toLocaleLowerCase("es").replace(/\s+/g," ").trim();
@@ -95,10 +100,8 @@ for(const t of SOFT_TOPICS)for(const sub of t.subtopics)
    issues.push("Ruta inalcanzable "+sub+"/"+mode+"/"+level);
   if(studyReturn(t.name,sub,mode,level,"blandas").subtema!==sub)issues.push("Retorno no contextual "+sub);
  }
-const inventory=inventoryItems(),rows=coverageRows().filter(x=>x.area==="blandas");
-if(inventory.summary.cells!==810||inventory.summary.observed!==40500||inventory.summary.declared!==40500||
- inventory.summary.failed_cells!==0||inventory.summary.ids_reused_between_cells!==0)
- issues.push("Inventario global incoherente "+JSON.stringify(inventory.summary));
+const inventory=readInventory(),rows=coverageRows().filter(x=>x.area==="blandas");
+issues.push(...softCutInventoryIssues(inventory));
 if(rows.length!==72||rows.some(x=>!x.complete||x.available!==SOFT_M3_LEVEL_COUNT[x.level]))
  issues.push("Cobertura global de Blandas diferente al objetivo");
 const summary={topics:SOFT_TOPICS.length,subtopics:SOFT_SUBTOPICS.length,modes:SOFT_MODES.length,
