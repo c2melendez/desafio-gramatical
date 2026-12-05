@@ -4,6 +4,8 @@ import {sharedSocialCells} from './shared-social-cells.mjs';
 import {SOCIAL_TOPICS,SOCIAL_MODES,SOCIAL_LEVELS,socialFacts} from '../src/lib/social-m1.ts';
 import {socialM3Pool} from '../src/lib/social-m3.ts';
 import {verifyScienceCell} from '../src/lib/science-m1-verifier.ts';
+import {SOFT_TOPICS,SOFT_MODES,SOFT_LEVELS,softFacts} from '../src/lib/soft-m1.ts';
+import {softM3Pool} from '../src/lib/soft-m3.ts';
 
 test('same complete live cell shares the exact result, without sharing independent mutations',()=>{
  const topic=SOCIAL_TOPICS[0],sub=topic.subtopics[0],mode=SOCIAL_MODES[0],level=SOCIAL_LEVELS[0],facts=socialFacts(sub);
@@ -36,4 +38,22 @@ test('unobserved cells execute, and failed structural results stay failed',()=>{
  assert.deepEqual(s.secondary([], 'level','mode',[],'a'),['failure']);
  assert.deepEqual(s.secondary([], 'level','mode',[],'b'),['failure']);
  assert.equal(s.receipt().shared_calls,1);assert.equal(s.receipt().secondary_executions,1);
+});
+
+
+test('Blandas uses the same scoped structural contract, rechecking any changed live input',()=>{
+ const topic=SOFT_TOPICS[0],sub=topic.subtopics[0],mode=SOFT_MODES[0],level=SOFT_LEVELS[0],facts=softFacts(sub);
+ const bank=()=>softM3Pool(topic.name,sub,level,mode);
+ const shared=sharedSocialCells(verifyScienceCell);
+ const expected=verifyScienceCell(bank(),level,mode,facts);
+ assert.deepEqual(shared.primary(bank(),level,mode,facts,'soft/a'),expected);
+ assert.deepEqual(shared.secondary(bank(),level,mode,facts,'soft/a'),expected);
+ assert.equal(shared.receipt().shared_items,bank().length);
+ shared.primary(bank(),level,mode,facts,'soft/b');
+ const changed=bank().map((item,i)=>i===0?{...item,expected:'incorrect'}:item);
+ const actual=verifyScienceCell(changed,level,mode,facts);
+ assert.ok(actual.length>0);
+ assert.deepEqual(shared.secondary(changed,level,mode,facts,'soft/b'),actual);
+ assert.equal(shared.receipt().shared_calls,1);
+ assert.equal(shared.receipt().secondary_executions,1);
 });
