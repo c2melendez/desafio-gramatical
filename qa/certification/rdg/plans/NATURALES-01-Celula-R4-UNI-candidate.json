@@ -112,13 +112,69 @@
             "CE-01"
           ],
           "function": "Fundamentos",
-          "interaction": "Task + mapa revelable",
+          "interaction": "Consultar el modelo, fundamentos y ejemplo; responder y reintentar.",
           "representation": "Mapa célula/virus",
           "prompt": "Una partícula acelular necesita entrar en una célula para multiplicarse. ¿Por qué no se clasifica como célula?",
-          "expected_reasoning": "Carece de organización celular y de replicación autónoma.",
-          "feedback": "No basta tener material genético; tampoco el tamaño define célula.",
-          "help": "Identifica organización y dependencia del hospedero.",
-          "acceptance": "Cuatro opciones sin equivalencias; explicar diferencias de cada elección."
+          "expected_reasoning": "La partícula viral depende de una célula hospedera para replicarse y no presenta organización celular.",
+          "feedback": "La partícula viral depende de una célula hospedera para replicarse y no presenta organización celular.",
+          "help": "Consultar fundamento, regla y ejemplo contextual. Disponible antes de responder.",
+          "acceptance": "Comprobar clave por oráculo independiente y feedback por alternativa; retirar apoyos en transferencia."
+        },
+        {
+          "id": "CE-R2-LINAGE",
+          "objective_ids": [
+            "CE-01"
+          ],
+          "function": "APLICAR Y EXPLICAR",
+          "interaction": "Consultar el modelo, fundamentos y ejemplo; responder y reintentar.",
+          "representation": "Relación estructural o funcional y modelo contextual",
+          "prompt": "Un observador dibuja una célula al inicio y registra cómo se separa en dos unidades celulares. Otro solo anota que un recipiente contiene más células al final. ¿Cuál observación permite rastrear directamente el origen de células nuevas?",
+          "expected_reasoning": "Seguir una unidad inicial hasta sus descendientes aporta evidencia directa de procedencia celular. El recuento aislado no identifica cómo llegaron las células.",
+          "feedback": "Seguir una unidad inicial hasta sus descendientes aporta evidencia directa de procedencia celular. El recuento aislado no identifica cómo llegaron las células.",
+          "help": "Distingue observar un proceso de medir solo su resultado. Disponible antes de responder.",
+          "acceptance": "Comprobar clave por oráculo independiente y feedback por alternativa; retirar apoyos en transferencia."
+        },
+        {
+          "id": "CE-R2-APP-0",
+          "objective_ids": [
+            "CE-01"
+          ],
+          "function": "APLICAR Y EXPLICAR",
+          "interaction": "Consultar el modelo, fundamentos y ejemplo; responder y reintentar.",
+          "representation": "Relación estructural o funcional y modelo contextual",
+          "prompt": "Dos dibujos de un tejido muestran el mismo número de células, pero en el segundo cada célula ocupa más espacio. ¿Qué conclusión distingue crecimiento y aumento del número de células?",
+          "expected_reasoning": "Comparar número y tamaño permite distinguir crecimiento celular de proliferación. Tamaño de la célula y número de células: dos variables diferentes.",
+          "feedback": "Comparar número y tamaño permite distinguir crecimiento celular de proliferación. Tamaño de la célula y número de células: dos variables diferentes.",
+          "help": "Consultar fundamento, regla y ejemplo contextual. Disponible antes de responder.",
+          "acceptance": "Comprobar clave por oráculo independiente y feedback por alternativa; retirar apoyos en transferencia."
+        },
+        {
+          "id": "CE-R2-APP-1",
+          "objective_ids": [
+            "CE-01"
+          ],
+          "function": "APLICAR Y EXPLICAR",
+          "interaction": "Consultar el modelo, fundamentos y ejemplo; responder y reintentar.",
+          "representation": "Relación estructural o funcional y modelo contextual",
+          "prompt": "Un tejido conserva su forma, pero muchas de sus células pierden la capacidad de transportar sustancias. ¿Qué postulado ayuda a interpretar la pérdida funcional?",
+          "expected_reasoning": "La función de las células contribuye a la función del tejido. Células organizadas → tejido → función.",
+          "feedback": "La función de las células contribuye a la función del tejido. Células organizadas → tejido → función.",
+          "help": "Consultar fundamento, regla y ejemplo contextual. Disponible antes de responder.",
+          "acceptance": "Comprobar clave por oráculo independiente y feedback por alternativa; retirar apoyos en transferencia."
+        },
+        {
+          "id": "CE-R2-APP-2",
+          "objective_ids": [
+            "CE-01"
+          ],
+          "function": "APLICAR Y EXPLICAR",
+          "interaction": "Consultar el modelo, fundamentos y ejemplo; responder y reintentar.",
+          "representation": "Relación estructural o funcional y modelo contextual",
+          "prompt": "Una estructura tiene membrana, ADN y ribosomas; otra solo material genético rodeado de proteínas y depende de una célula para multiplicarse. ¿Cuál distingue a la primera?",
+          "expected_reasoning": "La maquinaria celular, incluidos ribosomas, distingue estos modelos. Organización celular ≠ partícula acelular.",
+          "feedback": "La maquinaria celular, incluidos ribosomas, distingue estos modelos. Organización celular ≠ partícula acelular.",
+          "help": "Consultar fundamento, regla y ejemplo contextual. Disponible antes de responder.",
+          "acceptance": "Comprobar clave por oráculo independiente y feedback por alternativa; retirar apoyos en transferencia."
         },
         {
           "id": "CE-A2",
@@ -126,13 +182,27 @@
             "CE-02"
           ],
           "function": "Comparación",
-          "interaction": "Bridge + Task",
+          "interaction": "Consultar el modelo, fundamentos y ejemplo; responder y reintentar.",
           "representation": "Dos esquemas accesibles, A con ADN sin envoltura, B con ADN en núcleo",
           "prompt": "A tiene ribosomas, membrana y ADN en región no delimitada; B tiene núcleo y organelos membranosos. ¿Cómo clasificas los modelos típicos?",
-          "expected_reasoning": "A procariota; B eucariota por envoltura nuclear.",
-          "feedback": "Ambas tienen ADN y ribosomas; invertir tipos confunde núcleo.",
-          "help": "Busca la envoltura del material genético.",
-          "acceptance": "Mostrar equivalente textual íntegro, no inferir por tamaño o color."
+          "expected_reasoning": "La envoltura nuclear diferencia los modelos; ambos tienen ADN y ribosomas.",
+          "feedback": "La envoltura nuclear diferencia los modelos; ambos tienen ADN y ribosomas.",
+          "help": "Consultar fundamento, regla y ejemplo contextual. Disponible antes de responder.",
+          "acceptance": "Comprobar clave por oráculo independiente y feedback por alternativa; retirar apoyos en transferencia."
+        },
+        {
+          "id": "CE-R2-EVIDENCE",
+          "objective_ids": [
+            "CE-02"
+          ],
+          "function": "APLICAR Y EXPLICAR",
+          "interaction": "Consultar el modelo, fundamentos y ejemplo; responder y reintentar.",
+          "representation": "Relación estructural o funcional y modelo contextual",
+          "prompt": "Un esquema de un microorganismo muestra membrana y ribosomas, pero omite la localización del ADN. ¿Qué información falta para decidir entre los modelos típicos?",
+          "expected_reasoning": "Membrana y ribosomas son compartidos. La localización del genoma con o sin envoltura nuclear permite distinguir los modelos típicos.",
+          "feedback": "Membrana y ribosomas son compartidos. La localización del genoma con o sin envoltura nuclear permite distinguir los modelos típicos.",
+          "help": "Busca un rasgo estructural que no compartan los dos modelos. Disponible antes de responder.",
+          "acceptance": "Comprobar clave por oráculo independiente y feedback por alternativa; retirar apoyos en transferencia."
         },
         {
           "id": "CE-A3",
@@ -140,13 +210,55 @@
             "CE-03"
           ],
           "function": "Causa y efecto",
-          "interaction": "Bridge de proceso + Task",
+          "interaction": "Consultar el modelo, fundamentos y ejemplo; responder y reintentar.",
           "representation": "Diagrama ribosoma → síntesis proteica",
           "prompt": "En una célula se inhibe específicamente la actividad de sus ribosomas. ¿Qué proceso directo disminuye?",
-          "expected_reasoning": "Síntesis de proteínas, con otras condiciones constantes.",
-          "feedback": "ATP, replicación de ADN y transporte vesicular no son la función directa de ribosomas.",
-          "help": "Identifica estructura que traduce información a proteína.",
-          "acceptance": "Diferenciar efecto directo y efectos secundarios; no atribuir exclusividad de síntesis a retículo."
+          "expected_reasoning": "Los ribosomas traducen la información del ARN mensajero para formar proteínas.",
+          "feedback": "Los ribosomas traducen la información del ARN mensajero para formar proteínas.",
+          "help": "Consultar fundamento, regla y ejemplo contextual. Disponible antes de responder.",
+          "acceptance": "Comprobar clave por oráculo independiente y feedback por alternativa; retirar apoyos en transferencia."
+        },
+        {
+          "id": "CE-R2-APP-3",
+          "objective_ids": [
+            "CE-03"
+          ],
+          "function": "APLICAR Y EXPLICAR",
+          "interaction": "Consultar el modelo, fundamentos y ejemplo; responder y reintentar.",
+          "representation": "Relación estructural o funcional y modelo contextual",
+          "prompt": "Se altera un canal de membrana que permite el paso de una sustancia; otros canales funcionan. ¿Qué predicción está justificada?",
+          "expected_reasoning": "La selectividad depende de rutas específicas de intercambio. Membrana → transporte selectivo → equilibrio.",
+          "feedback": "La selectividad depende de rutas específicas de intercambio. Membrana → transporte selectivo → equilibrio.",
+          "help": "Consultar fundamento, regla y ejemplo contextual. Disponible antes de responder.",
+          "acceptance": "Comprobar clave por oráculo independiente y feedback por alternativa; retirar apoyos en transferencia."
+        },
+        {
+          "id": "CE-R2-APP-4",
+          "objective_ids": [
+            "CE-03"
+          ],
+          "function": "APLICAR Y EXPLICAR",
+          "interaction": "Consultar el modelo, fundamentos y ejemplo; responder y reintentar.",
+          "representation": "Relación estructural o funcional y modelo contextual",
+          "prompt": "Una célula fabrica una proteína de secreción, pero la clasificación posterior falla. ¿Qué relación distingue ambos procesos?",
+          "expected_reasoning": "La traducción y el procesamiento posterior son etapas diferenciables. Ribosoma asociado al RER → procesamiento → Golgi → destino.",
+          "feedback": "La traducción y el procesamiento posterior son etapas diferenciables. Ribosoma asociado al RER → procesamiento → Golgi → destino.",
+          "help": "Consultar fundamento, regla y ejemplo contextual. Disponible antes de responder.",
+          "acceptance": "Comprobar clave por oráculo independiente y feedback por alternativa; retirar apoyos en transferencia."
+        },
+        {
+          "id": "CE-R2-APP-5",
+          "objective_ids": [
+            "CE-03"
+          ],
+          "function": "APLICAR Y EXPLICAR",
+          "interaction": "Consultar el modelo, fundamentos y ejemplo; responder y reintentar.",
+          "representation": "Relación estructural o funcional y modelo contextual",
+          "prompt": "En una preparación de células musculares se detecta producción de ATP en una fracción citosólica y también en una fracción con mitocondrias intactas. ¿Qué relación permite explicar ambos hallazgos?",
+          "expected_reasoning": "La glucólisis y la respiración mitocondrial son contribuciones diferenciables. Citosol: glucólisis; mitocondria: respiración aerobia.",
+          "feedback": "La glucólisis y la respiración mitocondrial son contribuciones diferenciables. Citosol: glucólisis; mitocondria: respiración aerobia.",
+          "help": "Consultar fundamento, regla y ejemplo contextual. Disponible antes de responder.",
+          "acceptance": "Comprobar clave por oráculo independiente y feedback por alternativa; retirar apoyos en transferencia."
         },
         {
           "id": "CE-A4",
@@ -154,13 +266,41 @@
             "CE-04"
           ],
           "function": "Síntesis",
-          "interaction": "Comparación y decisión guiada",
+          "interaction": "Consultar el modelo, fundamentos y ejemplo; responder y reintentar.",
           "representation": "Tabla animal/vegetal con marcas textuales",
           "prompt": "Un modelo de célula de hoja presenta pared de celulosa, cloroplastos y núcleo. Otro modelo tiene núcleo y mitocondrias sin pared. ¿Cuál rasgo distingue el primero?",
-          "expected_reasoning": "Pared de celulosa y cloroplastos del modelo de hoja; ambos pueden tener mitocondrias.",
-          "feedback": "No usar núcleo como diferencia; no generalizar a todas las células vegetales.",
-          "help": "Busca rasgos del modelo fotosintético, no compartidos.",
-          "acceptance": "Comparar modelos típicos y aclarar excepciones."
+          "expected_reasoning": "Son rasgos del modelo vegetal fotosintético presentado; no todas las células vegetales tienen cloroplastos.",
+          "feedback": "Son rasgos del modelo vegetal fotosintético presentado; no todas las células vegetales tienen cloroplastos.",
+          "help": "Consultar fundamento, regla y ejemplo contextual. Disponible antes de responder.",
+          "acceptance": "Comprobar clave por oráculo independiente y feedback por alternativa; retirar apoyos en transferencia."
+        },
+        {
+          "id": "CE-R2-APP-6",
+          "objective_ids": [
+            "CE-04"
+          ],
+          "function": "APLICAR Y EXPLICAR",
+          "interaction": "Consultar el modelo, fundamentos y ejemplo; responder y reintentar.",
+          "representation": "Relación estructural o funcional y modelo contextual",
+          "prompt": "Dos células vegetales tienen pared intacta. Una pierde agua de su vacuola. ¿Qué relación explica su menor firmeza?",
+          "expected_reasoning": "La presión interna depende del estado hídrico; la pared aporta soporte. Vacuola + agua → presión interna; pared → resistencia.",
+          "feedback": "La presión interna depende del estado hídrico; la pared aporta soporte. Vacuola + agua → presión interna; pared → resistencia.",
+          "help": "Consultar fundamento, regla y ejemplo contextual. Disponible antes de responder.",
+          "acceptance": "Comprobar clave por oráculo independiente y feedback por alternativa; retirar apoyos en transferencia."
+        },
+        {
+          "id": "CE-R2-APP-7",
+          "objective_ids": [
+            "CE-04"
+          ],
+          "function": "APLICAR Y EXPLICAR",
+          "interaction": "Consultar el modelo, fundamentos y ejemplo; responder y reintentar.",
+          "representation": "Relación estructural o funcional y modelo contextual",
+          "prompt": "Una célula de hoja y una célula de músculo poseen núcleo y mitocondrias. ¿Qué uso de estos datos evita una clasificación equivocada?",
+          "expected_reasoning": "Los rasgos compartidos permiten reconocer organización eucariota, pero no distinguen por sí solos los dos modelos. Rasgos compartidos → organización común; rasgos distintivos → comparación.",
+          "feedback": "Los rasgos compartidos permiten reconocer organización eucariota, pero no distinguen por sí solos los dos modelos. Rasgos compartidos → organización común; rasgos distintivos → comparación.",
+          "help": "Consultar fundamento, regla y ejemplo contextual. Disponible antes de responder.",
+          "acceptance": "Comprobar clave por oráculo independiente y feedback por alternativa; retirar apoyos en transferencia."
         }
       ],
       "worked_examples": [
