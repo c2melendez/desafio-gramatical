@@ -62,6 +62,24 @@ class StemOverlapTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             inspect(r, SHA)
 
+    def test_shared_receipt_rejects_malformed_types(self):
+        r = fixture()
+        r['version'] = 3
+        alias = r['stages'][1]
+        alias.update(shared_execution_from='regresion_suite_existente', seconds=0)
+        del alias['stdout'], alias['stderr']
+        self.assertEqual(inspect(r, SHA)['groups'][0]['decision'], 'CONSOLIDATED')
+        for update in ({'seconds': False}, {'exit_code': False}, {'exit_code': 0.0},
+                       {'shared_execution_from': None}, {'shared_execution_from': []},
+                       {'shared_execution_from': ''}):
+            mutant = copy.deepcopy(r)
+            mutant['stages'][1].update(update)
+            with self.subTest(update=update), self.assertRaises(ValueError):
+                inspect(mutant, SHA)
+        r['version'] = 3.0
+        with self.assertRaises(ValueError):
+            inspect(r, SHA)
+
     def test_v3_both_shared_pairs(self):
         r=fixture();r['version']=3
         for origin,alias in ((r['stages'][0],r['stages'][1]),(r['stages'][2],r['stages'][3])):

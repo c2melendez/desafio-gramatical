@@ -40,16 +40,19 @@ def inspect(report, sha):
                     and stage['exit_code'] == 0 and valid_seconds
                     and isinstance(stage.get('stdout'), str) and isinstance(stage.get('stderr'), str))
         shared_from = stage.get('shared_execution_from')
-        if shared_from is not None:
+        if 'shared_execution_from' in stage:
+            if not isinstance(shared_from, str) or not shared_from:
+                raise ValueError('referencia compartida inválida')
             origin = by_name.get(shared_from, {})
-            permitted = ((report.get('version') in (2,3) and name == 'regresion_y_funcional' and shared_from == 'regresion_suite_existente')
+            permitted = type(report.get('version')) is int and ((report.get('version') in (2,3) and name == 'regresion_y_funcional' and shared_from == 'regresion_suite_existente')
                          or (report.get('version') == 3 and name == 'mutacion_critica' and shared_from == 'mutaciones_m0_integracion_y_progreso'))
             if (not permitted
                     or origin.get('command') != command
                     or 'shared_execution_from' in origin
                     or stage.get('status') != origin.get('status')
+                    or type(stage.get('exit_code')) is not int
                     or stage.get('exit_code') != origin.get('exit_code')
-                    or seconds != 0 or 'stdout' in stage or 'stderr' in stage
+                    or not valid_seconds or seconds != 0 or 'stdout' in stage or 'stderr' in stage
                     or stages.index(origin) + 1 != stages.index(stage)):
                 raise ValueError('referencia compartida inválida')
             shared_count += 1
