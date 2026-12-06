@@ -11,13 +11,57 @@ import {ReviewConceptDiagram} from "./ReviewConceptDiagram";
 import {balanceTransferOptions} from "./OperationsReview";
 import {LearningBridge,MODE_CONNECTIONS} from "./LearningBridge";
 const tile="tile bg-card text-left p-3 min-h-11";
+export const CELL_R4_TRANSFER:readonly ReviewTask[]=[...CELL_R2_TRANSFER,...[
+  {
+    "id": "CE-T5-R4",
+    "objectiveIds": [
+      "CE-01"
+    ],
+    "title": "Elegir un control que permita interpretar el resultado",
+    "prompt": "Se desea estudiar cómo la disponibilidad de nutrientes afecta la proliferación de células de levadura. ¿Qué comparación permite investigar ese factor con mayor rigor?",
+    "options": [
+      "Cultivos con distinta nutrición, distinta temperatura y el mismo tiempo",
+      "Cultivos equivalentes al inicio, con distinta nutrición y las demás condiciones controladas",
+      "Un solo cultivo observado al final, sin recuento inicial",
+      "Dos cultivos con igual nutrición y diferente duración"
+    ],
+    "answer": "Cultivos equivalentes al inicio, con distinta nutrición y las demás condiciones controladas",
+    "explanation": "La variable que se compara es la disponibilidad de nutrientes. Igualar las demás condiciones y registrar el estado inicial permite evaluar su efecto sobre la proliferación, sin atribuirlo a temperatura o tiempo.",
+    "errors": {
+      "Cultivos con distinta nutrición, distinta temperatura y el mismo tiempo": "La temperatura también cambia; no se aísla la nutrición.",
+      "Un solo cultivo observado al final, sin recuento inicial": "No existe una comparación ni un estado inicial para estimar el cambio.",
+      "Dos cultivos con igual nutrición y diferente duración": "La nutrición no cambia; se compara la duración."
+    }
+  },
+  {
+    "id": "CE-T6-R4",
+    "objectiveIds": [
+      "CE-03"
+    ],
+    "title": "Reconstruir contribuciones de ATP",
+    "prompt": "Un ensayo mide dos contribuciones de ATP. Antes de intervenir, el total es 54 unidades, de las cuales 16 corresponden a otras vías no mitocondriales. Después, el total es 42 unidades y la contribución mitocondrial es 26. ¿Qué reconstrucción es compatible con los datos?",
+    "options": [
+      "La contribución mitocondrial inicial era 38 y las otras vías después aportan 16",
+      "La contribución mitocondrial inicial era 16 y las otras vías después aportan 26",
+      "Las otras vías aportan 12 unidades después y la mitocondria no cambia",
+      "La contribución mitocondrial inicial era 54 y las otras vías después aportan 42"
+    ],
+    "answer": "La contribución mitocondrial inicial era 38 y las otras vías después aportan 16",
+    "explanation": "Antes: 54 − 16 = 38 de aporte mitocondrial. Después: 42 − 26 = 16 de otras vías. Las otras vías medidas permanecen constantes y la contribución mitocondrial disminuye 12 unidades.",
+    "errors": {
+      "La contribución mitocondrial inicial era 16 y las otras vías después aportan 26": "Confunde la contribución no mitocondrial inicial con la mitocondrial y el aporte mitocondrial posterior con las otras vías.",
+      "Las otras vías aportan 12 unidades después y la mitocondria no cambia": "12 es la disminución total y mitocondrial, no el aporte posterior de otras vías.",
+      "La contribución mitocondrial inicial era 54 y las otras vías después aportan 42": "Confunde cada total con una de sus contribuciones."
+    }
+  }
+]];
 type Chapter=typeof CELL_CHAPTERS[number];
 type Stage={kind:"chapter";chapter:Chapter}|{kind:"guided";chapter:Chapter;task:ReviewTask}|{kind:"transfer";task:ReviewTask};
 function application(i:number,chapter:Chapter):ReviewTask{
  const [title,prompt,options,answer,reasons,relation]=CELL_APPLICATIONS[i];
  return {id:"CE-R2-APP-"+i,objectiveIds:[chapter.id],title,prompt,options,answer:options[answer],explanation:reasons[answer]+" "+relation,errors:Object.fromEntries(options.map((o,j)=>[o,reasons[j]]).filter(([o])=>o!==options[answer])),hint:"Identifica la relación entre estructura, proceso y evidencia observada antes de elegir."};
 }
-export const CELL_R4_STAGES:Stage[]=[...CELL_CHAPTERS.flatMap<Stage>(chapter=>[{kind:"chapter",chapter},...CELL_R2_LESSONS.filter(t=>t.objectiveIds.includes(chapter.id)).map(task=>({kind:"guided" as const,chapter,task})),...chapter.applications.map(i=>({kind:"guided" as const,chapter,task:application(i,chapter)}))]),...CELL_R2_TRANSFER.map(task=>({kind:"transfer" as const,task}))];
+export const CELL_R4_STAGES:Stage[]=[...CELL_CHAPTERS.flatMap<Stage>(chapter=>[{kind:"chapter",chapter},...CELL_R2_LESSONS.filter(t=>t.objectiveIds.includes(chapter.id)).map(task=>({kind:"guided" as const,chapter,task})),...chapter.applications.map(i=>({kind:"guided" as const,chapter,task:application(i,chapter)}))]),...CELL_R4_TRANSFER.map(task=>({kind:"transfer" as const,task}))];
 const STORE="adm-rdg-celula-uni-r2-position";
 const firstTransfer=CELL_R4_STAGES.findIndex(s=>s.kind==="transfer");
 function restore(store=STORE){try{const raw=localStorage.getItem(store);if(raw===null)return 0;const n=Number(raw);return Number.isInteger(n)&&n>=0&&n<CELL_R4_STAGES.length?n:0;}catch{return 0;}}
@@ -131,7 +175,7 @@ function Guided({task,transfer,options,onChecked,onRetry,visual=false}:{task:Rev
 function CellReviewR4Core({back,visual=false}:{back:ReactNode;visual?:boolean}){
  const store=visual?"adm-rdg-celula-uni-r3-position":STORE;
  const [stage,setStage]=useState(0),[restored,setRestored]=useState(false),[attempted,setAttempted]=useState(false),[skip,setSkip]=useState(false);
- const [options]=useState(()=>balanceTransferOptions(CELL_R2_TRANSFER));
+ const [options]=useState(()=>balanceTransferOptions(CELL_R4_TRANSFER));
  const heading=useRef<HTMLHeadingElement>(null),current=CELL_R4_STAGES[stage];
  useEffect(()=>{setStage(restore(store));setRestored(true)},[]);
  useEffect(()=>{if(!restored)return;heading.current?.focus();try{localStorage.setItem(store,String(stage))}catch{/* storage optional */}},[stage,restored]);
