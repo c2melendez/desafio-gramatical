@@ -42,3 +42,25 @@ it("R74 independent cross enumeration and hidden matrix in transfer",()=>{
  const task=GENETICS_REVIEW.lessons.find(x=>x.id==="GE-A2")!;
  render(<ReviewActivity task={task} transfer/>);expect(screen.queryByRole("table")).not.toBeInTheDocument();expect(screen.queryByRole("region",{name:"Organizador de razonamiento"})).not.toBeInTheDocument();
 });
+
+// Reuse the existing Bridge. No new renderer, answer requirement or transfer aid.
+it("Genética: eight visible foundations before response and optional worked examples; transfer remains isolated",()=>{
+ expect(GENETICS_REVIEW.lessons).toHaveLength(8);expect(GENETICS_REVIEW.transfer).toHaveLength(8);
+ for(const task of GENETICS_REVIEW.lessons){
+  expect(task.bridge!.length).toBeGreaterThanOrEqual(5);
+  render(<ReviewActivity task={task}/>);
+  const region=screen.getByRole("region",{name:"Organizador de razonamiento"});
+  expect(region).toHaveTextContent(task.bridge![0].text);
+  expect(screen.getByRole("button",{name:"Comprobar"})).toBeDisabled();
+  for(let i=1;i<task.bridge!.length;i++)fireEvent.click(screen.getByRole("button",{name:"Revelar siguiente paso"}));
+  expect(region).toHaveTextContent(task.bridge!.at(-1)!.text);
+  expect(screen.getByRole("button",{name:"Revelar siguiente paso"})).toBeDisabled();cleanup();
+  render(<ReviewActivity task={task} transfer/>);expect(screen.queryByRole("region",{name:"Organizador de razonamiento"})).not.toBeInTheDocument();expect(screen.queryByRole("table")).not.toBeInTheDocument();cleanup();
+ }
+ // Independent enumeration of the extra worked examples, not a new bank key.
+ const outcomes=(a:string[],b:string[])=>a.flatMap(x=>b.map(y=>x+y));
+ expect(outcomes(["M","m"],["m","m"]).filter(x=>x==="mm").length*outcomes(["N","n"],["N","n"]).filter(x=>x==="nn").length/16).toBe(1/8);
+ const births=["R","d"].flatMap(a=>["R","d"].flatMap(b=>["R","d"].map(c=>a+b+c)));
+ expect(births.filter(x=>[...x].filter(y=>y==="R").length===2).length/births.length).toBe(3/8);
+ console.log("ADM_GENETICS_REPASO_FOUNDATIONS "+JSON.stringify({foundations:8,worked_examples:10,transfer_preserved:8,renderer:"SharedReview",rdg_ready:false,new_pass:0}));
+});

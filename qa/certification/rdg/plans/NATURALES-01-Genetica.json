@@ -157,17 +157,25 @@
         "Segregación, dominancia completa y codominancia ABO en modelos explícitos; probabilidad esperada no garantía.",
         "Fenotipo puede depender del ambiente y de la composición genética.",
         "ABO y Rh son sistemas distintos; el antígeno D permite interpretar Rh habitual.",
-        "Los cromosomas sexuales permiten rastrear transmisiones ligadas a X en un modelo simplificado; las variantes somáticas no implican transmisión germinal."
+        "Los cromosomas sexuales permiten rastrear transmisiones ligadas a X en un modelo simplificado; las variantes somáticas no implican transmisión germinal.",
+        "Información, no sustancia: El ADN conserva información en una secuencia de bases. Un gen es una región funcional de ADN; los cromosomas organizan ese ADN. ARN y ADN son moléculas distintas.",
+        "Un alelo por gameto: Un individuo diploide tiene dos copias de cada gen autosómico del modelo. Un homocigoto tiene dos alelos iguales; un heterocigoto, distintos. Cada gameto recibe uno. Dominancia describe el fenotipo del heterocigoto, no qué alelo se transmite.",
+        "Una comparación controlada: Genotipo es la composición genética; fenotipo, el rasgo observado. Para evaluar el ambiente mantén el genotipo y cambia la condición; para evaluar una variante genética mantén las condiciones.",
+        "Tres alelos, cuatro grupos: En el modelo ABO, IᴬIᴬ e Iᴬi producen A; IᴮIᴮ e Iᴮi producen B; IᴬIᴮ produce AB e ii produce O. Iᴬ e Iᴮ son codominantes; i es recesivo. Cada progenitor aporta un alelo.",
+        "Tres escalas de cambio: Una sustitución, inserción o pérdida pequeña cambia la secuencia de ADN. Una inversión o pérdida de segmento cambia la estructura de un cromosoma. Una copia completa extra o ausente cambia el número.",
+        "Dos sistemas independientes en el modelo: ABO identifica A, B, AB u O; Rh habitual informa presencia (+) o ausencia (−) de D. Para los cruces escolares, Dd y DD se modelan como positivos y dd como negativo; no es un modelo clínico completo.",
+        "Rastrea el cromosoma, luego el alelo: En el modelo XX/XY, el progenitor XX aporta un X y el XY aporta X o Y. Distingue recibir una variante de manifestarla; la probabilidad depende de los genotipos y las hipótesis del modelo.",
+        "Observación, variante y transmisión: Un fenotipo diferente no prueba un cambio de ADN. Una variante somática se observa en tejidos corporales; una variante germinal puede transmitirse. Para demostrar transmisión, sigue la variante hasta la descendencia."
       ],
       "bridges": [
-        "ADN, gen y ARN: Cromosoma → Gen → Expresión",
-        "Segregación y cuadro de Punnett: Progenitor 1 → Progenitor 2 → Combinar",
-        "Genotipo y ambiente: Genotipo → Ambiente → Fenotipo",
-        "Grupo ABO: Alelos → Gametos → Resultado",
-        "Alteraciones cromosómicas: Nivel molecular → Nivel cromosómico → Límite",
-        "ABO y factor Rh: Sistema ABO → Sistema Rh → Integración",
-        "Herencia ligada al cromosoma X: Genoma → Modelo cromosómico → Límite",
-        "Ambiente y variantes: Exposición → Muestra → Conclusión"
+        "ADN, gen y ARN: Información, no sustancia → Cromosoma → Gen → Expresión → Ejemplo de comparación",
+        "Segregación y cuadro de Punnett: Un alelo por gameto → Progenitor 1 → Progenitor 2 → Combinar → Contar copias y personas → Dos genes independientes → Repetir nacimientos independientes",
+        "Genotipo y ambiente: Una comparación controlada → Genotipo → Ambiente → Fenotipo → Contraste de respuestas",
+        "Grupo ABO: Tres alelos, cuatro grupos → Alelos → Gametos → Resultado → Ejemplo de codominancia",
+        "Alteraciones cromosómicas: Tres escalas de cambio → Nivel molecular → Nivel cromosómico → Límite → Comparar escala y evidencia",
+        "ABO y factor Rh: Dos sistemas independientes en el modelo → Sistema ABO → Sistema Rh → Integración → Cruce Rh y combinación ABO/Rh",
+        "Herencia ligada al cromosoma X: Rastrea el cromosoma, luego el alelo → Genoma → Modelo cromosómico → Límite → Probabilidad conjunta y condicionada",
+        "Ambiente y variantes: Observación, variante y transmisión → Exposición → Muestra → Conclusión → Límite de una inferencia"
       ],
       "common_errors": [
         "Confundir genotipo con fenotipo",
@@ -182,7 +190,7 @@
             "GE-01"
           ],
           "function": "Aprendizaje guiado",
-          "interaction": "Revelación de relaciones y decisión con feedback",
+          "interaction": "Fundamento visible antes de responder; revelación voluntaria de relaciones y ejemplos resueltos; decisión con feedback",
           "representation": "Secuencia de tarjetas",
           "prompt": "Una célula produce una molécula de ARN mensajero a partir de una región de su ADN. ¿Qué relación describe el proceso?",
           "expected_reasoning": "La transcripción genera ARN a partir de una plantilla de ADN; el ARN mensajero puede utilizarse en la traducción.",
@@ -196,8 +204,8 @@
             "GE-02"
           ],
           "function": "Aprendizaje guiado",
-          "interaction": "Revelación de relaciones y decisión con feedback",
-          "representation": "Matriz de contraste",
+          "interaction": "Fundamento visible antes de responder; revelación voluntaria de relaciones y ejemplos resueltos; decisión con feedback",
+          "representation": "Matriz y secuencia de tarjetas",
           "prompt": "En una especie vegetal hipotética, R domina completamente sobre r. Se cruzan Rr × rr; los gametos son equiprobables. ¿Qué proporción esperada de descendientes es rr?",
           "expected_reasoning": "El primer progenitor aporta r en la mitad de sus gametos; el segundo siempre aporta r. Dos de las cuatro combinaciones equiprobables son rr.",
           "feedback": "El progenitor Rr también aporta R. No es el cruce Rr × Rr. Los dos progenitores pueden aportar r.",
@@ -210,7 +218,7 @@
             "GE-03"
           ],
           "function": "Aprendizaje guiado",
-          "interaction": "Revelación de relaciones y decisión con feedback",
+          "interaction": "Fundamento visible antes de responder; revelación voluntaria de relaciones y ejemplos resueltos; decisión con feedback",
           "representation": "Secuencia de tarjetas",
           "prompt": "Dos plantas del mismo clon crecen con diferente disponibilidad de agua; una alcanza mayor altura. ¿Qué conclusión es compatible con lo observado?",
           "expected_reasoning": "La disponibilidad de agua puede modificar el crecimiento sin que sea necesario un cambio de secuencia hereditaria.",
@@ -224,8 +232,8 @@
             "GE-04"
           ],
           "function": "Aprendizaje guiado",
-          "interaction": "Revelación de relaciones y decisión con feedback",
-          "representation": "Matriz de contraste",
+          "interaction": "Fundamento visible antes de responder; revelación voluntaria de relaciones y ejemplos resueltos; decisión con feedback",
+          "representation": "Matriz y secuencia de tarjetas",
           "prompt": "En el modelo ABO habitual, una persona tiene genotipo Iᴬi y otra ii. ¿Qué grupos sanguíneos pueden resultar en su descendencia?",
           "expected_reasoning": "Los gametos Iᴬ o i se combinan con i: los genotipos Iᴬi e ii corresponden a grupos A y O.",
           "feedback": "No aparece el alelo Iᴮ. No existe alelo Iᴮ para producir AB. Iᴬ también puede transmitirse.",
@@ -238,7 +246,7 @@
             "GE-05"
           ],
           "function": "Aprendizaje guiado",
-          "interaction": "Revelación de relaciones y decisión con feedback",
+          "interaction": "Fundamento visible antes de responder; revelación voluntaria de relaciones y ejemplos resueltos; decisión con feedback",
           "representation": "Secuencia de tarjetas",
           "prompt": "En un modelo de cariotipo, aparece una copia adicional completa de un cromosoma. ¿Qué clase de alteración describe?",
           "expected_reasoning": "Una copia cromosómica adicional cambia el número de cromosomas; no se trata de una mera sustitución de un nucleótido.",
@@ -252,7 +260,7 @@
             "GE-06"
           ],
           "function": "Aprendizaje guiado",
-          "interaction": "Tarjetas de relaciones revelables y decisión con feedback",
+          "interaction": "Fundamento visible antes de responder; revelación voluntaria de relaciones y ejemplos resueltos; decisión con feedback",
           "representation": "Secuencia de tarjetas",
           "prompt": "Un modelo de tipificación informa grupo B y presencia del antígeno D del sistema Rh en los eritrocitos. ¿Cómo se expresa ese resultado?",
           "expected_reasoning": "El grupo ABO es B y la presencia del antígeno D corresponde al Rh positivo en la tipificación habitual.",
@@ -266,7 +274,7 @@
             "GE-07"
           ],
           "function": "Aprendizaje guiado",
-          "interaction": "Tarjetas de relaciones revelables y decisión con feedback",
+          "interaction": "Fundamento visible antes de responder; revelación voluntaria de relaciones y ejemplos resueltos; decisión con feedback",
           "representation": "Secuencia de tarjetas",
           "prompt": "En un modelo simplificado, un padre XY presenta una variante en su cromosoma X y una madre XX no la porta. ¿Qué descendencia recibe necesariamente el X paterno en el modelo?",
           "expected_reasoning": "Las hijas XX reciben un X de cada progenitor; los hijos XY reciben el Y paterno. Recibir la variante no garantiza por sí solo manifestar un trastorno.",
@@ -280,7 +288,7 @@
             "GE-08"
           ],
           "function": "Aprendizaje guiado",
-          "interaction": "Tarjetas de relaciones revelables y decisión con feedback",
+          "interaction": "Fundamento visible antes de responder; revelación voluntaria de relaciones y ejemplos resueltos; decisión con feedback",
           "representation": "Secuencia de tarjetas",
           "prompt": "En células de piel expuestas a radiación ultravioleta se detecta una sustitución de ADN ausente en una muestra de células germinales del mismo individuo. ¿Qué interpretación está apoyada?",
           "expected_reasoning": "La radiación UV puede contribuir a variantes adquiridas; el dato muestra una sustitución en piel, no una transmisión hereditaria ni causalidad exclusiva.",
@@ -290,7 +298,17 @@
         }
       ],
       "worked_examples": [
-        "La transcripción genera ARN a partir de una plantilla de ADN; el ARN mensajero puede utilizarse en la traducción."
+        "La transcripción genera ARN a partir de una plantilla de ADN; el ARN mensajero puede utilizarse en la traducción.",
+        "Ejemplo de comparación: En los fragmentos alineados AGCTGA y AGTTCA cambian las posiciones 3 y 5. Cuenta posiciones diferentes; no cuentes toda la longitud ni confundas una diferencia con una pérdida cromosómica.",
+        "Contar copias y personas: Si un grupo contiene 4 MM, 3 Mm y 2 mm, hay 11 copias M (2×4+3) entre 9 individuos. Son portadores 7 individuos, no 11.",
+        "Dos genes independientes: MmNn × mmNn: en M, la probabilidad de mm es 1/2; en N, nn es 1/4. Si segregan independientemente, ambos recesivos tienen probabilidad 1/8. No sumes probabilidades cuando se exigen las dos condiciones.",
+        "Repetir nacimientos independientes: En un cruce de prueba con probabilidad 1/2 de recesivo, exactamente dos recesivos en tres nacimientos pueden aparecer en tres órdenes (RRd, RdR, dRR, con R = recesivo y d = no recesivo). Cada orden tiene probabilidad (1/2)^3; total 3/8.",
+        "Contraste de respuestas: En un ensayo controlado P crece 2 cm con poca luz y 6 cm con más luz; Q crece 3 y 9 cm. El efecto de luz es +4 frente a +6: la respuesta depende del genotipo. Si ambas variedades se probaran con una sola luz diferente, no podría separarse la causa.",
+        "Ejemplo de codominancia: Una persona Iᴮi puede aportar Iᴮ o i. Si se cruza con IᴬIᴬ, los descendientes previstos son IᴬIᴮ (AB) o Iᴬi (A), con igual probabilidad.",
+        "Comparar escala y evidencia: Si un cariotipo conserva el número total pero muestra un segmento invertido, hay alteración estructural; si únicamente se observa una diferencia de color, todavía no se demuestra una alteración genética.",
+        "Cruce Rh y combinación ABO/Rh: En el modelo IᴬIᴮ Dd × ii dd, ABO da A o B con probabilidad 1/2; Rh da positivo o negativo con probabilidad 1/2. Con segregación independiente, cada etiqueta (A+, A−, B+, B−) tiene probabilidad 1/4.",
+        "Probabilidad conjunta y condicionada: En un modelo con madre portadora XᴺXⁿ y padre XᴺY, cuatro combinaciones tienen igual probabilidad: XᴺXᴺ, XᴺXⁿ, XᴺY, XⁿY. Entre todos los nacimientos, XY con la variante n es 1/4; entre los XY solamente, 1/2.",
+        "Límite de una inferencia: Si se encuentra una variante en un gameto pero todavía no se ha estudiado progenie, se documenta su presencia germinal, no una transmisión ya ocurrida. Un marcador que identifica su origen parental en un descendiente sí aporta evidencia de transmisión."
       ],
       "transfer_tasks": [
         {
@@ -499,7 +517,8 @@
         "Acceso voluntario, retorno contextual y sin alteración del historial; sin puntaje ni racha del Repaso.",
         "Reutilizar navegación y Task/Bridge del piloto solo mediante extracción con regresión y dependencias reconciliadas.",
         "Comprobar cada decisión desde estímulo, opciones no equivalentes, feedback causal por error, foco y teclado; alternativa textual de organizadores.",
-        "Verificar transferencia nueva frente a banco real, Repaso y simulacro; C09 permanece abierto hasta P2."
+        "Verificar transferencia nueva frente a banco real, Repaso y simulacro; C09 permanece abierto hasta P2.",
+        "Los ocho fundamentos se muestran antes de responder, los ejemplos resueltos se revelan voluntariamente reutilizando SharedReview; conservar las ocho transferencias sin ayudas. Extensiones de probabilidad conjunta/repetida son apoyo didáctico, no calibración oficial."
       ],
       "external_research": {
         "status": "LIMITADA",
