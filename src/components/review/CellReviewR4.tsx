@@ -18,19 +18,19 @@ export const CELL_R4_TRANSFER:readonly ReviewTask[]=[...CELL_R2_TRANSFER,...[
       "CE-01"
     ],
     "title": "Elegir un control que permita interpretar el resultado",
-    "prompt": "Se desea estudiar cómo la disponibilidad de nutrientes afecta la proliferación de células de levadura. ¿Qué comparación permite investigar ese factor con mayor rigor?",
+    "prompt": "Se desea estudiar si la salinidad del medio afecta la proliferación de un alga unicelular. ¿Qué comparación permite investigar ese factor con mayor rigor?",
     "options": [
-      "Cultivos con distinta nutrición, distinta temperatura y el mismo tiempo",
-      "Cultivos equivalentes al inicio, con distinta nutrición y las demás condiciones controladas",
+      "Cultivos con distinta salinidad, distinta iluminación y el mismo tiempo",
+      "Cultivos equivalentes al inicio, con distinta salinidad y las demás condiciones controladas",
       "Un solo cultivo observado al final, sin recuento inicial",
-      "Dos cultivos con igual nutrición y diferente duración"
+      "Dos cultivos con igual salinidad y diferente duración"
     ],
-    "answer": "Cultivos equivalentes al inicio, con distinta nutrición y las demás condiciones controladas",
-    "explanation": "La variable que se compara es la disponibilidad de nutrientes. Igualar las demás condiciones y registrar el estado inicial permite evaluar su efecto sobre la proliferación, sin atribuirlo a temperatura o tiempo.",
+    "answer": "Cultivos equivalentes al inicio, con distinta salinidad y las demás condiciones controladas",
+    "explanation": "La variable que se compara es la salinidad. Igualar las demás condiciones y registrar el estado inicial permite evaluar su efecto sobre la proliferación, sin atribuirlo a iluminación o tiempo.",
     "errors": {
-      "Cultivos con distinta nutrición, distinta temperatura y el mismo tiempo": "La temperatura también cambia; no se aísla la nutrición.",
+      "Cultivos con distinta salinidad, distinta iluminación y el mismo tiempo": "La iluminación también cambia; no se aísla la salinidad.",
       "Un solo cultivo observado al final, sin recuento inicial": "No existe una comparación ni un estado inicial para estimar el cambio.",
-      "Dos cultivos con igual nutrición y diferente duración": "La nutrición no cambia; se compara la duración."
+      "Dos cultivos con igual salinidad y diferente duración": "La salinidad no cambia; se compara la duración."
     }
   },
   {

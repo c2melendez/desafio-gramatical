@@ -202,9 +202,9 @@
           ]
         },
         {
-          "prompt": "Se desea estudiar cómo la disponibilidad de nutrientes afecta la proliferación de células de levadura. ¿Qué comparación permite investigar ese factor con mayor rigor?",
-          "solution": "La variable que se compara es la disponibilidad de nutrientes. Igualar las demás condiciones y registrar el estado inicial permite evaluar su efecto sobre la proliferación, sin atribuirlo a temperatura o tiempo.",
-          "oracle": "Aislar variable nutrición manteniendo condiciones equivalentes y recuento inicial.",
+          "prompt": "Se desea estudiar si la salinidad del medio afecta la proliferación de un alga unicelular. ¿Qué comparación permite investigar ese factor con mayor rigor?",
+          "solution": "La variable que se compara es la salinidad. Igualar las demás condiciones y registrar el estado inicial permite evaluar su efecto sobre la proliferación, sin atribuirlo a iluminación o tiempo.",
+          "oracle": "Aislar variable salinidad manteniendo condiciones equivalentes y recuento inicial.",
           "objective_ids": [
             "CE-01"
           ]

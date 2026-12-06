@@ -60,7 +60,7 @@ it("all eight objectives supply voluntary recovery and distinct purposes across 
 
 it("new Cell transfer independently reconstructs controls and component balances; no hints or shared examples",()=>{
  const [control,balance]=CELL_R4_TRANSFER.slice(-2);
- const expectedControl=control.options.filter(x=>x.includes("distinta nutrición")&&x.includes("demás condiciones controladas"));
+ const expectedControl=control.options.filter(x=>x.includes("distinta salinidad")&&x.includes("demás condiciones controladas"));
  expect(expectedControl).toEqual([control.answer]);
  const before=54-16,after=42-26;
  expect(balance.answer).toBe("La contribución mitocondrial inicial era "+before+" y las otras vías después aportan "+after);
@@ -79,7 +79,8 @@ it("new Cell transfer independently reconstructs controls and component balances
 
 it("native UNI structural profiles cover all four objectives in both successor plans",async()=>{
  const {readFileSync}=await import("node:fs");
+ const {execFileSync}=await import("node:child_process");
  // @ts-expect-error native JS validator
  const {validateUniReview}=await import("../../qa/certification/rdg/validate.mjs");
- for(const path of ["qa/certification/rdg/plans/MAT-ARIT-01-R6-UNI-candidate.json","qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json"]){const p=JSON.parse(readFileSync(path,"utf8"));expect(validateUniReview(p.route_specs[0])).toMatchObject({status:"PASS_STRUCTURAL",profiles:4});}
-});
+ for(const path of ["qa/certification/rdg/plans/MAT-ARIT-01-R6-UNI-candidate.json","qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json"]){const p=JSON.parse(readFileSync(path,"utf8"));expect(validateUniReview(p.route_specs[0])).toMatchObject({status:"PASS_STRUCTURAL",profiles:4});const report=JSON.parse(execFileSync(process.execPath,["--import","./scripts/ts-resolve.mjs","qa/certification/rdg/validate.mjs",path,"--uni"],{encoding:"utf8"}));expect(report.status).toBe("PASS_STRUCTURAL");expect(report.uni).toEqual([expect.objectContaining({profiles:4,status:"PASS_STRUCTURAL"})]);}
+},120000);
