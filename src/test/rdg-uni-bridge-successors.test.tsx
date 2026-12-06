@@ -1,0 +1,86 @@
+import {afterEach,beforeEach,expect,it} from "vitest";
+import {cleanup,fireEvent,render,screen,within} from "@testing-library/react";
+import {OperationsReviewR6,R6_STAGES} from "@/components/review/OperationsReviewR6";
+import {CellReviewR4,CELL_R4_STAGES,CELL_R4_TRANSFER} from "@/components/review/CellReviewR4";
+import {R5_STAGES} from "@/components/review/OperationsReviewR5";
+import {CELL_R2_STAGES} from "@/components/review/CellReviewR2";
+import {LearningBridge,LEARNING_BRIDGES} from "@/components/review/LearningBridge";
+beforeEach(()=>localStorage.clear());afterEach(cleanup);
+it("retains all historical learning and transfer stimuli and positions, not just counts",()=>{
+ expect(R6_STAGES).toEqual(R5_STAGES);expect(CELL_R4_STAGES.slice(0,CELL_R2_STAGES.length)).toEqual(CELL_R2_STAGES);expect(CELL_R4_STAGES.length).toBe(CELL_R2_STAGES.length+2);
+ expect(Object.keys(LEARNING_BRIDGES).sort()).toEqual(["CE-01","CE-02","CE-03","CE-04","OP-01","OP-02","OP-03","OP-04"]);
+ for(const b of Object.values(LEARNING_BRIDGES))for(const field of [b.foundation,b.rule,b.example,b.play,b.study,b.exam])expect(field.length).toBeGreaterThan(20);
+});
+it("Operaciones: voluntary support and direct solving before any prediction; transfer stays unaided",()=>{
+ render(<OperationsReviewR6 back={<span>Regresar</span>}/>);
+ fireEvent.click(screen.getByRole("button",{name:"Siguiente",exact:true}));
+ const bridge=screen.getByRole("region",{name:"Fundamentos y puente a otros modos"});
+ expect(bridge).toHaveTextContent("Un signo indica dirección");
+ expect(screen.getByRole("button",{name:"Explorar representación"})).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Explorar representación"}));
+ expect(screen.getByRole("img",{name:/Recta numérica/})).toBeInTheDocument();
+ expect(screen.getByRole("button",{name:"Necesito una pista"})).toBeInTheDocument();
+ const group=screen.getByRole("group",{name:"Respuestas"});
+ fireEvent.click(within(group).getByRole("button",{name:"−1",exact:true}));
+ fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));
+ expect(screen.getByText("Correcto",{exact:true})).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Intentar de nuevo"}));
+ fireEvent.click(screen.getByRole("button",{name:"Siguiente",exact:true}));
+ expect(screen.getByRole("alert")).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
+ expect(screen.queryByRole("region",{name:"Fundamentos y puente a otros modos"})).toBeNull();
+ expect(screen.queryByRole("button",{name:"Explorar representación"})).toBeNull();
+ expect(screen.queryByRole("group",{name:"Decisión de razonamiento"})).toBeNull();
+});
+it("Célula: interactive comparisons and independent arithmetic before responding, without exam stimulus",()=>{
+ render(<CellReviewR4 back={<span>Regresar</span>}/>);
+ const details=screen.getByText("Consultar regla y ejemplo: Observaciones y controles").closest("details")!;details.open=true;
+ const comparison=screen.getByRole("region",{name:"Comparación de variables"});
+ expect(comparison).toHaveTextContent("Solo cambia la nutrición");
+ fireEvent.click(within(comparison).getByRole("button",{name:"Cambiar también temperatura"}));
+ expect(comparison).toHaveTextContent("no permite atribuir el efecto a una sola variable");
+ fireEvent.click(screen.getByRole("button",{name:"Estructuras, procesos y consecuencias"}));
+ screen.getByText("Consultar regla y ejemplo: Separar procesos, fuentes y efectos").closest("details")!.open=true;
+ const balance=screen.getByRole("region",{name:"Balance de ATP"});
+ const slider=within(balance).getByRole("slider");
+ for(let x=0;x<=40;x+=5){fireEvent.change(slider,{target:{value:String(x)}});expect(within(balance).getByRole("status")).toHaveTextContent("ATP total medido: "+(x+10)+" unidades");}
+ fireEvent.click(within(balance).getByRole("button",{name:"Reiniciar balance"}));
+ expect(within(balance).getByRole("status")).toHaveTextContent("ATP total medido: 50 unidades");
+ fireEvent.click(screen.getByRole("button",{name:"Siguiente",exact:true}));
+ expect(screen.getByRole("region",{name:"Fundamentos y puente a otros modos"})).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
+ expect(screen.queryByRole("region",{name:"Fundamentos y puente a otros modos"})).toBeNull();
+ expect(screen.queryByRole("slider")).toBeNull();
+ expect(screen.queryByRole("region",{name:"Comparación de variables"})).toBeNull();
+});
+it("all eight objectives supply voluntary recovery and distinct purposes across modes",()=>{
+ for(const id of Object.keys(LEARNING_BRIDGES)){render(<LearningBridge objectiveIds={[id]}/>);const b=LEARNING_BRIDGES[id];expect(screen.getByText(b.foundation)).toBeInTheDocument();expect(screen.getByText(b.play)).toBeInTheDocument();expect(screen.getByText(b.study)).toBeInTheDocument();expect(screen.getByText(b.exam)).toBeInTheDocument();cleanup();}
+ console.log("ADM_UNI_BRIDGE "+JSON.stringify({objectives:8,operations_stages:R6_STAGES.length,cell_stages:CELL_R4_STAGES.length,historical_stimuli_preserved:true,rdg_ready:false,new_pass:0}));
+});
+
+it("new Cell transfer independently reconstructs controls and component balances; no hints or shared examples",()=>{
+ const [control,balance]=CELL_R4_TRANSFER.slice(-2);
+ const expectedControl=control.options.filter(x=>x.includes("distinta salinidad")&&x.includes("demás condiciones controladas"));
+ expect(expectedControl).toEqual([control.answer]);
+ const before=54-16,after=42-26;
+ expect(balance.answer).toBe("La contribución mitocondrial inicial era "+before+" y las otras vías después aportan "+after);
+ expect(before-26).toBe(12);expect(after).toBe(16);
+ for(const q of [control,balance]){expect(new Set(q.options).size).toBe(4);expect(Object.keys(q.errors).sort()).toEqual(q.options.filter(x=>x!==q.answer).sort());expect(q.hint).toBeUndefined();expect(q.bridge).toBeUndefined();}
+ localStorage.setItem("adm-rdg-celula-uni-r3-position",String(CELL_R4_STAGES.length-2));
+ render(<CellReviewR4 back={<span>Regresar</span>}/>);
+ expect(screen.getByText(control.prompt)).toBeInTheDocument();
+ expect(screen.queryByRole("region",{name:"Fundamentos y puente a otros modos"})).toBeNull();
+ fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:control.answer,exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));
+ fireEvent.click(screen.getByRole("button",{name:"Siguiente",exact:true}));
+ expect(screen.getByText(balance.prompt)).toBeInTheDocument();expect(screen.queryByRole("slider")).toBeNull();
+ fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:balance.answer,exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));
+ expect(screen.getByText(balance.explanation)).toBeInTheDocument();
+});
+
+it("native UNI structural profiles cover all four objectives in both successor plans",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const {execFileSync}=await import("node:child_process");
+ // @ts-expect-error native JS validator
+ const {validateUniReview}=await import("../../qa/certification/rdg/validate.mjs");
+ for(const path of ["qa/certification/rdg/plans/MAT-ARIT-01-R6-UNI-candidate.json","qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json"]){const p=JSON.parse(readFileSync(path,"utf8"));const spec=p.route_specs[0];const stages=path.includes("MAT-ARIT")?R6_STAGES:CELL_R4_STAGES;const guided=stages.flatMap(x=>x.kind==="lesson"||x.kind==="guided"?[x.task]:[]);const transfers=stages.flatMap(x=>x.kind==="transfer"?[x.task]:[]);expect(spec.activities.map((x:{id:string;prompt:string})=>[x.id,x.prompt])).toEqual(guided.map(q=>[q.id,q.prompt]));expect(spec.transfer_tasks.map((x:{prompt:string})=>x.prompt)).toEqual(transfers.map(q=>q.prompt));expect(validateUniReview(spec)).toMatchObject({status:"PASS_STRUCTURAL",profiles:4});const report=JSON.parse(execFileSync(process.execPath,["--import","./scripts/ts-resolve.mjs","qa/certification/rdg/validate.mjs",path,"--uni"],{encoding:"utf8"}));expect(report.status).toBe("PASS_STRUCTURAL");expect(report.uni).toEqual([expect.objectContaining({profiles:4,status:"PASS_STRUCTURAL"})]);}
+},120000);
