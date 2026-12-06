@@ -311,15 +311,15 @@
       "transfer_tasks": [
         {
           "prompt": "En un cultivo estéril se introducen células de levadura. Después de observar varias divisiones aumenta el número de células. ¿Qué postulado de la teoría celular explica directamente esta observación?",
-          "solution": "Las células nuevas provienen de células preexistentes.",
+          "solution": "Se observó que las células iniciales se dividieron.",
           "oracle": "La observación de divisiones de células iniciales sustenta el postulado de que las células proceden de otras células.",
           "objective_ids": [
             "CE-01"
           ]
         },
         {
-          "prompt": "Dos microorganismos tienen membrana, ADN y ribosomas. Una técnica permite observar que en uno el ADN está dentro de una envoltura membranosa. ¿Qué conclusión está sustentada por ese hallazgo?",
-          "solution": "El microorganismo con envoltura nuclear presenta organización eucariota.",
+          "prompt": "Dos microorganismos tienen membrana, ADN y ribosomas. Una técnica permite observar que en uno el ADN está dentro de una envoltura membranosa nuclear. ¿Qué conclusión está sustentada?",
+          "solution": "La envoltura nuclear permite distinguir organización eucariota; no determina un reino.",
           "oracle": "La envoltura que delimita el núcleo es evidencia diagnóstica de organización eucariota; no permite distinguir por sí sola animal, vegetal u otros eucariotas.",
           "objective_ids": [
             "CE-02"
@@ -327,7 +327,7 @@
         },
         {
           "prompt": "Una célula aerobia disminuye específicamente la actividad mitocondrial mientras mantiene oxígeno y sustratos disponibles. ¿Qué función directa se afecta?",
-          "solution": "Producción de ATP por respiración aerobia mitocondrial.",
+          "solution": "Disminuye la contribución mitocondrial a la síntesis de ATP; no necesariamente todo el ATP celular.",
           "oracle": "Relacionar función mitocondrial con síntesis de ATP; no afirmar que desaparece todo ATP.",
           "objective_ids": [
             "CE-03"
@@ -335,7 +335,7 @@
         },
         {
           "prompt": "Una célula de raíz de una planta presenta núcleo, pared de celulosa y mitocondrias, pero no cloroplastos visibles. ¿Qué interpretación concuerda con estas observaciones?",
-          "solution": "Puede ser una célula vegetal no fotosintética.",
+          "solution": "Una célula de raíz puede tener pared de celulosa y mitocondrias sin cloroplastos.",
           "oracle": "No todas las células vegetales poseen cloroplastos. Una célula de raíz puede tener pared de celulosa, núcleo y mitocondrias sin fotosintetizar.",
           "objective_ids": [
             "CE-04"
