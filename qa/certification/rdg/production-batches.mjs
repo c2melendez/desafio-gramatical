@@ -28,6 +28,15 @@ export function buildBatches(tasks,limit=450){
  return {authority:'WORK_BATCHES_ONLY_NO_PASS_NO_REUSE',unique_ids:seen.size,batch_limit:limit,batches,new_pass:0};
 }
 
+// One eligibility predicate for batching and operational admission dispatch.
+// Reuse the existing native submission contract, never infer semantic PASS.
+export function nativeAdmissionCandidate(e,r){
+ return !!(e&&r&&r.decision==='SUBMIT_NATIVE_ADJUDICATION'&&e.id===r.id&&
+  e.queue==='REVISION_SEMANTICA'&&e.content_sha256===r.content_sha256&&e.live_content_sha256===r.content_sha256&&r.live_current===true&&
+  [r.blockers,r.conflicts,r.insufficient,r.pending].every(x=>Array.isArray(x)&&x.length===0)&&
+  criteria.every(c=>r.criteria?.[c]?.status==='ASSESSED_SUFFICIENT'&&Number.isInteger(r.criteria[c].score)&&r.criteria[c].score>=3&&r.criteria[c].score<=4)&&
+  r.criteria.B.oracle_status==='VERIFIED');
+}
 export function playBatches(index,queue,dossiers,models=new Map()){
  need(dossiers.authority==='DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE'&&dossiers.new_pass===0&&queue.new_pass===0,'invalid native authority');
  const work=new Map(queue.entries.map(e=>[e.id,e])),rows=new Map(index.entries.map(e=>[e.id,e]));
@@ -39,13 +48,19 @@ export function playBatches(index,queue,dossiers,models=new Map()){
   seen.add(r.id);
   if(e.queue==='EVIDENCIA_VIGENTE'){need(r.decision==='PRESERVE_NATIVE_LEDGER','preservation mismatch');continue;}
   let stage=r.decision,missing=r.pending;
-  if(q.action==='REVALIDAR'){stage='REVALIDATE';missing=[];}
+  if(q.action==='REVALIDAR'){
+   stage='REVALIDATE';
+   // Only a current stimulus with dependency-only drift may retain a scoped
+   // 7.11 assessment. Full/uncertain invalidation remains an unscoped task.
+   const dependencyOnly=dossiers.criteria_revision==='7.11'&&e.queue==='REVALIDACION'&&e.live_content_sha256===e.content_sha256&&r.live_current===true&&Array.isArray(r.blockers)&&r.blockers.length>0&&r.blockers.every(x=>x==='DEPENDENCY_CHANGED')&&Array.isArray(e.changed_dependencies)&&e.changed_dependencies.length>0;
+   missing=dependencyOnly?r.pending:[];
+  }
   else if(q.action==='RECONCILIAR_CANDIDATO'){stage='RECONCILE_CANDIDATE';missing=[];}
-  else if(q.action==='RESOLVER_BLOQUEO'&&stage!=='REPAIR'&&stage!=='SUBMIT_NATIVE_ADJUDICATION'){stage='RESOLVE_BLOCKERS';missing=[];}
+  else if(q.action==='RESOLVER_BLOQUEO'&&stage!=='REPAIR'){stage='RESOLVE_BLOCKERS';missing=[];}
   else if(stage==='REPAIR')missing=r.insufficient;
   else if(stage==='RESOLVE_CONFLICT')missing=r.conflicts;
   else if(stage==='SUBMIT_NATIVE_ADJUDICATION'){
-   need(e.queue==='REVISION_SEMANTICA'&&e.live_content_sha256===e.content_sha256&&r.live_current&&r.blockers.length===0&&r.conflicts.length===0&&r.insufficient.length===0&&r.pending.length===0&&criteria.every(c=>r.criteria[c].status==='ASSESSED_SUFFICIENT'&&r.criteria[c].score>=3&&r.criteria[c].score<=4)&&r.criteria.B.oracle_status==='VERIFIED','submission not complete');
+   need(nativeAdmissionCandidate(e,r),'submission not complete');
    missing=[];
   }
   tasks.push({id:r.id,hash:r.content_sha256,scope:dossiers.scope,stage,criteria:missing,family:models.get(r.id)?.operation});

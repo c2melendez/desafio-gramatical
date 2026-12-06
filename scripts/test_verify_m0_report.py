@@ -71,6 +71,28 @@ class IndependentReportTests(unittest.TestCase):
             with self.subTest(variant=variant):
                 self.assertFalse(inspect(r,SHA)['closure_ready'])
 
+    def test_v3_two_pairs_cover_all_31_obligations(self):
+        r=self.shared_report();r['version']=3
+        names=('mutaciones_m0_integracion_y_progreso','mutacion_critica')
+        r['stages']=[s for s in r['stages'] if s['name'] not in names]
+        cmd=['node','--import','./scripts/ts-resolve.mjs','scripts/test-m0-critical-mutations.mjs']
+        r['stages'] += [
+            {'name':names[0],'required':True,'status':'PASS','command':cmd,'exit_code':0,'seconds':1,'stdout':'mutations','stderr':''},
+            {'name':names[1],'required':True,'status':'PASS','command':cmd,'exit_code':0,'seconds':0,'shared_execution_from':names[0]}]
+        result=inspect(r,SHA)
+        self.assertTrue(result['closure_ready'],result)
+        self.assertEqual((result['pass'],result['executed_pass'],result['shared_obligations']),(31,29,2))
+        for variant in ('v2','missing_alias','wrong_origin','nonadjacent','fake_output','failure'):
+            x=copy.deepcopy(r);origin,alias=x['stages'][-2:]
+            if variant=='v2': x['version']=2
+            elif variant=='missing_alias': del alias['shared_execution_from']
+            elif variant=='wrong_origin': alias['shared_execution_from']='regresion_suite_existente'
+            elif variant=='nonadjacent': x['stages'].insert(0,x['stages'].pop())
+            elif variant=='fake_output': alias['stdout']='fake'
+            elif variant=='failure':
+                origin.update(status='FAIL',exit_code=7);alias.update(status='FAIL',exit_code=7);x['status']='FAIL'
+            with self.subTest(variant=variant):self.assertFalse(inspect(x,SHA)['closure_ready'])
+
     def test_shared_failure_never_closes(self):
         r=self.shared_report()
         for s in r['stages'][-2:]: s.update(status='FAIL',exit_code=7)

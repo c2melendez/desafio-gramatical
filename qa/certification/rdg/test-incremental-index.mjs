@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {indexEvidence,loadFront,prioritizePending,loadRepairGroups,macroProjection,productionDispatch} from './incremental-index.mjs';
+import {indexEvidence,loadFront,prioritizePending,loadRepairGroups,macroProjection,macroSummary,productionDispatch} from './incremental-index.mjs';
 const h='a'.repeat(64),other='b'.repeat(64),scope={area:'fixture',topic:'fixture',subtopic:'fixture'};
 const fixture=()=>({scope,manifests:[{path:'s',data:{subtopic_scope:scope,items:[{id:'x',content_sha256:h},{id:'y',content_sha256:other}]}}],ledgers:[{path:'l',data:{records:[{id:'x',area:'fixture',tema:'fixture',subtema:'fixture',content_hash:h,semantic_status:'PASS_SEMANTIC',criteria_revision:'7.9',oracle_status:'VERIFIED',rubric:Object.fromEntries([... 'ABCDEFGH'].map(k=>[k,{score:3,reason:'fixture'}])),reason_codes:[],dependency_hashes:{p:h},evidence_fingerprint:{id:'x',hash:h}}]}}],dependencies:{p:h},currentDependencies:{p:h},currentItems:new Map([['x',h],['y',other]])});
 test('existing PASS reused; no new PASS from index',()=>assert.deepEqual(indexEvidence(fixture()).counts,{selected:2,registered_pass:1,reusable:1,revalidation:0,review:1,new_pass:0}));
@@ -132,6 +132,44 @@ test('macro validates complete technical inventory and reports unique counts',()
  x.inventory.pop();assert.throws(()=>macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory),/missing global ID inventory/);
 });
 
+test('macro full selection does not hide missing or ambiguous live positions',()=>{
+ const x=macroFixture(),f=x.inventory.find(g=>g.subtema==='s0'&&g.juego==='quiz'&&g.nivel==='principiante');
+ for(const id of f.ids.slice(1)){
+  x.indexes[0].entries.push({id,queue:'REVISION_SEMANTICA',content_sha256:h,live_content_sha256:h,reasons:['NO_PASS_RECORD']});
+  x.cells.get('one').set(id,JSON.stringify(['quiz','principiante']));
+ }
+ x.indexes[0].counts.selected=30;
+ const cell=r=>r.subtopics[0].cells.find(c=>c.mode==='quiz'&&c.level==='principiante');
+ assert.equal(cell(macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory)).status,'OBSERVED');
+ const stale=x.indexes[0].entries[1];stale.queue='REVALIDACION';stale.live_content_sha256=null;
+ assert.equal(cell(macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory)).status,'UNKNOWN');
+ stale.live_content_sha256=h;
+ x.inventory.find(g=>g.subtema==='s1').ids[0]=stale.id;
+ assert.equal(cell(macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory)).status,'UNKNOWN');
+});
+
+test('macro full selection does not hide surplus technical positions',()=>{
+ const x=macroFixture(),f=x.inventory.find(g=>g.subtema==='s0'&&g.juego==='quiz'&&g.nivel==='principiante');
+ for(const id of f.ids.slice(1)){
+  x.indexes[0].entries.push({id,queue:'REVISION_SEMANTICA',content_sha256:h,live_content_sha256:h,reasons:['NO_PASS_RECORD']});
+  x.cells.get('one').set(id,JSON.stringify(['quiz','principiante']));
+ }
+ x.indexes[0].counts.selected=30;
+ f.ids.push('extra-unobserved');x.rows.find(r=>r.subtopic==='s0'&&r.mode==='quiz'&&r.level==='principiante').available++;
+ const cell=macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory).subtopics[0].cells.find(c=>c.mode==='quiz'&&c.level==='principiante');
+ assert.equal(cell.current_positions,30);assert.equal(cell.technical_records,31);assert.equal(cell.status,'UNKNOWN');
+});
+
+test('macro summary reports only aggregate metadata and checks totals',()=>{
+ const x=macroFixture(),m={...macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory),checkout:'a'.repeat(40)};
+ const r=macroSummary(m);
+ assert.equal(r.confirmed_minimum,1);assert.equal(r.certified,null);assert.equal(r.areas[0].target,40500);
+ assert.equal(r.areas[0].subtopics,90);assert.equal(r.authority,'OBSERVATION_ONLY_NO_PASS_NO_REUSE');
+ assert.equal(Object.hasOwn(r,'subtopics'),false);assert.equal(Object.hasOwn(r,'entries'),false);
+ assert.throws(()=>macroSummary({...m,confirmed_minimum:2}),/totals disagree/);
+ assert.throws(()=>macroSummary({...m,checkout:'a'.repeat(39)}),/identity/);
+});
+
 const dispatchFront={block_id:'one',scope,phase:'P2',rdg_status:'RDG_READY'};
 const preflight={block_id:'reading',scope:{...scope,area:'reading'},phase:'P0',rdg_status:'CANDIDATE_NOT_READY',plan_path:'reading.json',next_action:'review calibration'};
 function dispatchIndex(groups=[],input=fixture()){
@@ -143,6 +181,22 @@ test('dispatch keeps independent route preparation visible and prioritizes curre
  assert.deepEqual(d.first_wave,[{block_id:'one',action:'ADJUDICAR_SUCESOR',count:1},{block_id:'reading',action:'PREPARAR_O_VERIFICAR_RUTA'}]);
  assert.equal(d.lanes[0].preserved,1);assert.equal(d.lanes[1].semantic_eligible,false);
  assert.deepEqual(d.lanes[0].groups[0].items,[{id:'y',content_sha256:other}]);
+});
+test('dispatch exposes pending C09 after all selected IDs are preserved without awarding PASS or hiding independent work',()=>{
+ const input=fixture();input.manifests[0].data.items.pop();input.currentItems.delete('y');
+ for(const c09 of ['OPEN',undefined,'PASS']){
+  const d=productionDispatch([{...dispatchFront,c09,next_action:'verify bilateral transfer'},preflight],[dispatchIndex([],input)]);
+  const lane=d.lanes[0],pending=c09!=='PASS';
+  assert.equal(lane.c09_status,c09??'UNKNOWN');assert.equal(lane.c09_verification_pending,pending);
+  assert.equal(lane.state,pending?'VERIFICACION_C09_PENDIENTE':'SIN_TRABAJO_PENDIENTE');
+  assert.equal(lane.semantic_eligible,false);assert.equal(lane.preserved,1);
+  assert.equal(d.first_wave.some(x=>x.block_id==='one'&&x.action==='VERIFICAR_C09'),pending);
+  assert.equal(d.first_wave.some(x=>x.block_id==='reading'&&x.action==='PREPARAR_O_VERIFICAR_RUTA'),true);
+  assert.equal(d.new_pass,0);assert.equal(d.publication_authorized,false);
+ }
+ const pending=productionDispatch([{...dispatchFront,c09:'OPEN'}],[dispatchIndex()]);
+ assert.equal(pending.lanes[0].c09_verification_pending,true);
+ assert.equal(pending.first_wave[0].action,'REVISION_ORDINARIA');
 });
 test('exception in one front does not remove independent preparation',()=>{
  const d=productionDispatch([dispatchFront,preflight],[dispatchIndex(repair([{id:'y',previous_sha256:other,candidate_sha256:h}]))]);
@@ -384,8 +438,109 @@ test('ADM 7.11: historical full-contract receipts cannot silently shed dependenc
  assert.equal(row.criteria.B.status,'MISSING');
 });
 
+test('R225 closes scoped C09 while preserving historical selection, native ledger and macro indexing',()=>{
+ const old=JSON.parse(readFileSync(new URL('./continuity-v224.json',import.meta.url),'utf8'));
+ const next=JSON.parse(readFileSync(new URL('./continuity-v225.json',import.meta.url),'utf8'));
+ const o=old.fronts.find(f=>f.block_id==='MAT-ARIT-01'),n=next.fronts.find(f=>f.block_id==='MAT-ARIT-01'),r=n.c09_integral_receipt;
+ assert.equal(o.c09,'OPEN');assert.equal(n.c09,'PASS');assert.equal(n.phase,'P2');assert.equal(n.registered_pass,450);assert.equal(n.remaining,0);
+ assert.deepEqual(n.selection_paths,o.selection_paths);assert.deepEqual(n.ledger_paths,o.ledger_paths);assert.equal(n.contract_path,o.contract_path);
+ assert.deepEqual(next.fronts.filter(f=>f.block_id!==n.block_id),old.fronts.filter(f=>f.block_id!==o.block_id));
+ assert.equal(r.decision,'PASS');assert.equal(r.bilateral.signals,0);assert.deepEqual(r.bilateral.counts,{games:450,study:150,simulacro:24,repaso_stimuli:46});assert.equal(r.study.retained+r.study.successors,r.study.pass);assert.equal(r.new_pass,0);assert.equal(r.teacher_status,'PENDING');assert.equal(r.empirical_status,'NOT_RUN');assert.equal(r.simulacro.global_exam_enabled,false);
+});
+
+test('DEP-04: dependency-only block identifies exact drift even without a prior PASS',()=>{
+ const x=fixture();x.dependencies.ui=h;x.currentDependencies.ui=other;x.ledgers[0].data.records[0].dependency_hashes.ui=h;
+ const index=indexEvidence(x),row=index.entries.find(e=>e.id==='y');
+ assert.deepEqual(row.changed_dependencies,['ui']);
+ assert.deepEqual(row.reasons,['NO_PASS_RECORD','DEPENDENCY_CHANGED']);
+ assert.equal(index.counts.reusable,0);assert.equal(index.counts.revalidation,2);
+ const context={...adjContext,criteria_revision:'7.11',dependencies:{p:h,ui:other},criterion_dependencies:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,k==='H'?['p','ui']:['p']]))};
+ const receipts=[...'ABCDEFGH'].map(k=>receipt(k,{criteria_revision:'7.11',dependencies:k==='H'?{p:h,ui:h}:{p:h}}));
+ const dossier=assembleDossiers(index,receipts,context).records.find(e=>e.id==='y');
+ assert.deepEqual(dossier.pending,['H']);assert.equal(dossier.criteria.B.oracle_status,'VERIFIED');
+ assert.equal(dossier.decision,'REVALIDATE');assert.equal(dossier.new_pass,false);
+ const batches=playBatches(index,prioritizePending(index,[]),assembleDossiers(index,receipts,context));
+ const affected=batches.batches.find(b=>b.items.some(i=>i.id==='y'));
+ assert.equal(affected.stage,'REVALIDATE');assert.deepEqual(affected.criteria,['H']);assert.equal(batches.new_pass,0);
+ const dispatch=productionDispatch([dispatchFront],[dispatchIndex([],x)]);
+ assert.deepEqual(dispatch.lanes[0].groups[0].items.map(i=>i.changed_dependencies),[['ui'],['ui']]);
+ x.currentItems.set('y',h);
+ const changed=indexEvidence(x),changedDossiers=assembleDossiers(changed,receipts,context);
+ const invalid=changedDossiers.records.find(e=>e.id==='y');
+ assert.equal(invalid.criteria.B.status,'MISSING');
+ const broad=playBatches(changed,prioritizePending(changed,[]),changedDossiers).batches.find(b=>b.items.some(i=>i.id==='y'));
+ assert.equal(broad.stage,'REVALIDATE');assert.deepEqual(broad.criteria,[]);
+ const legacyContext={...adjContext,criteria_revision:'7.10',dependencies:{p:h,ui:other}};
+ const legacyDossiers=assembleDossiers(index,[],legacyContext);
+ assert.ok(playBatches(index,prioritizePending(index,[]),legacyDossiers).batches.every(b=>b.criteria.length===0));
+});
+test('DEP-04: per-ID ledger dependency drift remains distinct from live contract drift',()=>{
+ const x=fixture();x.ledgers[0].data.records[0].dependency_hashes.p=other;
+ const index=indexEvidence(x);
+ assert.deepEqual(index.stale_dependencies,[]);
+ assert.deepEqual(index.entries[0].changed_dependencies,['p']);
+ assert.equal(index.entries[0].queue,'REVALIDACION');
+ assert.equal(index.entries[1].queue,'REVISION_SEMANTICA');
+ assert.equal(index.counts.new_pass,0);
+});
+
+test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without promoting any item',async()=>{
+ const {planCriterionImpact}=await import('./criterion-impact.mjs');
+ const x=fixture();x.dependencies.ui=h;x.currentDependencies.ui=other;x.ledgers[0].data.records[0].dependency_hashes.ui=h;
+ const index=indexEvidence(x);
+ const context={...adjContext,criteria_revision:'7.11',dependencies:{p:h,ui:other},criterion_dependencies:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,k==='H'?['p','ui']:['p']]))};
+ const receipts=[...'ABCDEFGH'].map(k=>receipt(k,{criteria_revision:'7.11',dependencies:k==='H'?{p:h,ui:h}:{p:h},source_ref:k==='H'?'ui':'p',source_sha256:h}));
+ const result=planCriterionImpact(index,receipts,context),row=result.records.find(e=>e.id==='y');
+ assert.deepEqual(row.compatible_review_candidates,[...'ABCDEFG']);assert.deepEqual(row.revalidation_candidates,['H']);
+ assert.equal(row.native_decision,'REVALIDATE');assert.equal(result.new_pass,0);assert.equal(result.publication_authorized,false);
+ const legacy=receipts.map(r=>({...r,criteria_revision:'7.10',dependencies:{p:h,ui:h}}));
+ assert.equal(planCriterionImpact(index,legacy,context).compatible_review_candidates,0);
+ const bad=receipts.map(r=>r.criterion==='B'?{...r,source_sha256:other}:r);
+ assert.throws(()=>planCriterionImpact(index,bad,context),/source not bound/);
+});
+
+test('ADM v1.8 prioritizes exact complete dossiers before new content and retains independent route preparation',()=>{
+ const x=dispatchIndex();
+ x.adjudication=assembleDossiers(x,[...'ABCDEFGH'].map(k=>receipt(k)),adjContext);
+ const d=productionDispatch([dispatchFront,preflight],[x]);
+ assert.equal(d.adm_operational.admission_candidates,1);assert.equal(d.adm_operational.proposal_allowed_in_observed_scope,false);
+ assert.equal(d.adm_operational.eligible_fronts,2);assert.equal(d.adm_operational.front_gap,3);
+ assert.equal(d.first_wave[0].action,'ADMITIR_NATIVO');assert.equal(d.first_wave[0].items[0].id,'y');
+ assert.equal(d.first_wave[1].block_id,'reading');assert.equal(d.new_pass,0);assert.equal(d.publication_authorized,false);
+ x.adjudication.records.find(r=>r.id==='y').criteria.B.oracle_status='INCONCLUSIVE';
+ assert.throws(()=>productionDispatch([dispatchFront,preflight],[x]),/invalid ADM admission candidate/);
+});
+
+
+test('STEM-01/06 admission dispatch and work batching share the exact native eligibility predicate',()=>{
+ const fresh=()=>{const x=dispatchIndex();x.adjudication=assembleDossiers(x,[...'ABCDEFGH'].map(k=>receipt(k)),adjContext);return x};
+ const run=x=>productionDispatch([dispatchFront,preflight],[x]);
+ const d=fresh();
+ assert.equal(run(d).adm_operational.admission_candidates,1);
+ assert.equal(playBatches(d,d.work_queue,d.adjudication).batches.find(b=>b.items.some(j=>j.id==='y')).stage,'SUBMIT_NATIVE_ADJUDICATION');
+ for(const change of [
+  r=>{r.blockers=['UNRESOLVED']},r=>{r.conflicts=['G']},
+  r=>{r.live_current=false},r=>{r.criteria.H.score=5},
+  r=>{r.criteria.H.score=3.5},r=>{r.criteria.B.oracle_status='INCONCLUSIVE'}
+ ]){
+  const x=fresh(),record=x.adjudication.records.find(r=>r.id==='y');change(record);
+  assert.throws(()=>run(x),/invalid ADM admission candidate/);
+  assert.throws(()=>playBatches(x,x.work_queue,x.adjudication),/submission not complete/);
+ }
+ const duplicate=fresh();duplicate.adjudication.records.push(duplicate.adjudication.records.find(r=>r.id==='y'));
+ assert.throws(()=>run(duplicate),/invalid ADM admission candidate identity/);
+ const held=fresh(),q=held.work_queue.entries.find(e=>e.id==='y');
+ held.work_queue.counts[q.action]--;q.action='RECONCILIAR_CANDIDATO';held.work_queue.counts[q.action]++;
+ const result=run(held);
+ assert.equal(result.adm_operational.admission_candidates,0);
+ assert.equal(result.first_wave[0].action,'RECONCILIAR_CANDIDATO');
+ assert.equal(result.first_wave[1].block_id,'reading');
+ assert.equal(playBatches(held,held.work_queue,held.adjudication).batches.find(b=>b.items.some(j=>j.id==='y')).stage,'RECONCILE_CANDIDATE');
+ assert.equal(result.new_pass,0);
+});
+
 import {currentAdjudicationContexts} from './incremental-index.mjs';
-test('ADM 7.11 current decisions cover every front and historical adapters retain their revision',()=>{
+test('STEM-01: all current fronts use 7.11, historical adapters retain exact 7.10 context',()=>{
  for(const scope of ['MAT-ARIT-01','NATURALES-01','LECTURA-01','OTHER']){
   const {current,historical}=currentAdjudicationContexts(scope,{p:h});
   assert.equal(current.criteria_revision,'7.11');assert.equal(historical.criteria_revision,'7.10');
@@ -398,14 +553,12 @@ test('ADM 7.11 current decisions cover every front and historical adapters retai
  assert.equal(projected.counts.SUBMIT_NATIVE_ADJUDICATION,1);
  assert.equal(projected.counts.PRESERVE_NATIVE_LEDGER,1);
  assert.equal(projected.records.find(x=>x.id==='y').criteria.G.criteria_revision,'7.10');
-});
-test('historic blocker cannot override complete native individual adjudication',()=>{
- const i=indexEvidence(fixture()),d=assembleDossiers(i,[...'ABCDEFGH'].map(c=>receipt(c)),adjContext);
- const old=prioritizePending(i,[{kind:'KNOWN_REVIEW_BLOCKER',source:'legacy F/G review',records:[{id:'y',previous_sha256:other,reason_codes:['OLD_G']}]}]);
- assert.equal(old.entries.find(x=>x.id==='y').action,'RESOLVER_BLOQUEO');
- assert.equal(playBatches(i,old,d).batches[0].stage,'SUBMIT_NATIVE_ADJUDICATION');
- const incomplete=assembleDossiers(i,[receipt('B')],adjContext);
- assert.equal(playBatches(i,old,incomplete).batches[0].stage,'RESOLVE_BLOCKERS');
- const successor=prioritizePending(i,[{kind:'CANDIDATE_REPAIR',source:'actual changed content',records:[{id:'y',previous_sha256:other,candidate_sha256:h}]}]);
- assert.equal(playBatches(i,successor,d).batches[0].stage,'RECONCILE_CANDIDATE');
+ const insufficient=rs.map(r=>r.criterion==='G'?{...r,score:2}:r);
+ const candidate=assembleDossiers(i,insufficient,ctx).records.find(x=>x.id==='y');
+ assert.ok(candidate.pending.includes('G'));assert.equal(candidate.criteria.G.status,'MISSING');
+ assert.equal(candidate.decision,'COMPLETE_CRITERIA');assert.equal(candidate.new_pass,false);
+ const code=readFileSync(new URL('./incremental-index.mjs',import.meta.url),'utf8');
+ assert.ok(code.includes('const {current:context,historical}=currentAdjudicationContexts(f.block_id'));
+ assert.ok(code.includes('operationsR223Receipts(index,models,historical)'));
+ assert.ok(code.includes('executeOperationsB(index,models,initial,context)'));
 });

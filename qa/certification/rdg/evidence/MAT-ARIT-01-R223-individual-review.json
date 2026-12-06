@@ -1,0 +1,184 @@
+{
+  "authority": "INDIVIDUAL_REVIEW_EXACT_SUCCESSOR_NO_PASS",
+  "scope": "MAT-ARIT-01",
+  "criteria_revision": "7.10",
+  "pr": 285,
+  "head": "3e0935feed1185951fe14873a1c619f9ca81cb63",
+  "run": 47019306140,
+  "job": 143956686279,
+  "conclusion": "success",
+  "bilateral": {
+    "run": 47019513407,
+    "job": 143957388793,
+    "conclusion": "success",
+    "scope": "24 nuevos candidatos Sim contra Play R197 y Repaso"
+  },
+  "records": [
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-6",
+      "hash": "04839188548af79c35c0454fab9617b0a5360588651822eac6bb181dc26f9b08",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "family": "producto-negativo-y-suma",
+      "level": "principiante",
+      "mode": "clasificar",
+      "section": "A12",
+      "depth": "Signo de un producto negativo seguido de suma; dos cálculos de contraste independientes.",
+      "causal_review": "−11×4+9=−35; −9×6+7=−47, no 61; distinguir perder el signo.",
+      "ui_paths": 8,
+      "review": "REVIEW_PENDING_NATIVE_ADMISSION"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-7",
+      "hash": "5a1da120fd2c96c07c3c0e2f2d17694804f2f2383513600b72f9b41c0fa921c1",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "family": "producto-negativo-y-suma",
+      "level": "principiante",
+      "mode": "clasificar",
+      "section": "A12",
+      "depth": "Producto y suma de igual contenido con agrupación implícita errónea; tres decisiones distintas.",
+      "causal_review": "−13×5+8=−57, no 73; −12×7+10=−74.",
+      "ui_paths": 8,
+      "review": "REVIEW_PENDING_NATIVE_ADMISSION"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-8",
+      "hash": "ea6174ef7a2f9cbee0efcad96285457e0ef38439e391f8f45e21c01b4bdcae49",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "family": "cero-dividido-por-no-cero",
+      "level": "principiante",
+      "mode": "clasificar",
+      "section": "A2/A3",
+      "depth": "Diferencia nula, divisor distinto de cero y suma; resolución elemental.",
+      "causal_review": "(37−37)÷5+6=6; (42−42)÷7+3=3, no 9.",
+      "ui_paths": 8,
+      "review": "REVIEW_PENDING_NATIVE_ADMISSION"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-9",
+      "hash": "6ccaa22c2e00892a4cfd310fc60b0ac42bb2152e8918cd750e5c990de27aa9ed",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "family": "cero-dividido-por-no-cero",
+      "level": "principiante",
+      "mode": "clasificar",
+      "section": "A2/A3",
+      "depth": "Cero como dividendo, divisor no nulo y suma, con números propios.",
+      "causal_review": "(45−45)÷9+11=11, no 16; (56−56)÷8+13=13.",
+      "ui_paths": 8,
+      "review": "REVIEW_PENDING_NATIVE_ADMISSION"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-1",
+      "hash": "2d00b0ac835354a06dbdf20fa257a3978a0dc5dc9adbbe426f854b3ab1d347ef",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "family": "prioridad-de-operaciones",
+      "level": "principiante",
+      "mode": "construir",
+      "section": "A2",
+      "depth": "Seleccionar la suma dentro de paréntesis antes del producto; se rechaza copiar el factor.",
+      "causal_review": "8+4=12; errores: omitir sumando 8, sumar factor 16, multiplicar sumandos 32.",
+      "ui_paths": 16,
+      "review": "REVIEW_PENDING_NATIVE_ADMISSION"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-3",
+      "hash": "5c3a0803c2c3b251723733e39bae61742a93c72fdbf5a1f59038546bf557f207",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "family": "prioridad-de-operaciones",
+      "level": "principiante",
+      "mode": "construir",
+      "section": "A2",
+      "depth": "Agrupación elemental de sumandos iguales seguida de producto.",
+      "causal_review": "10+10=20; errores: resta 0, incorporar factor 27, multiplicar 100.",
+      "ui_paths": 16,
+      "review": "REVIEW_PENDING_NATIVE_ADMISSION"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-2",
+      "hash": "4080d51d2b153a2f406e1d5384f2850cc879e15ed07749d4d6015b46613e0e8e",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "family": "modificar-parentesis-y-factor",
+      "level": "intermedio",
+      "mode": "construir",
+      "section": "A4",
+      "depth": "Actualizar segundo sumando y factor antes del producto; distingue dos cambios.",
+      "causal_review": "20+10=30; errores: omitir sumando 20, incorporar factor 36, multiplicar 200.",
+      "ui_paths": 16,
+      "review": "REVIEW_PENDING_NATIVE_ADMISSION"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-10",
+      "hash": "376a14d731c42cbf465ae56816894f81c0925f18eef280f91410f9e64e315ae6",
+      "objective_ids": [
+        "OP-01",
+        "OP-04"
+      ],
+      "family": "dos-raices-en-producto-agrupado",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "section": "A20",
+      "depth": "Dos raíces principales, dos grupos y producto con resta final; contraste de raíz negativa.",
+      "causal_review": "(13−4)×(7+8)−6=129; (14−5)×(9+7)−2=142, no 16; con −7 da 16.",
+      "ui_paths": 8,
+      "review": "REVIEW_PENDING_NATIVE_ADMISSION"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-14",
+      "hash": "89d9e7132f0bf27aa438e427c9cfd2adf281d756aa6f68862750db151d43564c",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "family": "completar-igualdad-distributiva",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "section": "A8",
+      "depth": "Completar una igualdad usando diferencia de lados y distributividad.",
+      "causal_review": "13×(15+3)−13×(15−6)=117; 17×(5+3)=136; 19×(4+7)=209, no −57.",
+      "ui_paths": 8,
+      "review": "REVIEW_PENDING_NATIVE_ADMISSION"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-15",
+      "hash": "c36b1efb3f5302e870488dfd6d495bc3f224fa19e2e97a9b67c6d64633d8ecde",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "family": "factor-desconocido-tras-cancelar",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "section": "A16",
+      "depth": "Cancelar productos idénticos y despejar factor faltante por división.",
+      "causal_review": "13×16÷4=52; 23×8=184; 21×12÷7=36, no 609.",
+      "ui_paths": 8,
+      "review": "REVIEW_PENDING_NATIVE_ADMISSION"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-17",
+      "hash": "d2a71e51053c7fa543227c778edf9f17c9738bf482c920f2a803a5712b58f4c6",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "family": "factor-desconocido-tras-cancelar",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "section": "A16",
+      "depth": "Cancelar producto repetido, conservar factor y efectuar división.",
+      "causal_review": "15×24÷4=90; 25×18÷5=90; 27×16÷9=48, no 87.",
+      "ui_paths": 8,
+      "review": "REVIEW_PENDING_NATIVE_ADMISSION"
+    }
+  ]
+}

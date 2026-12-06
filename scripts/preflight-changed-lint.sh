@@ -8,7 +8,7 @@ if ! git rev-parse --verify --quiet "$base^{commit}" >/dev/null; then
   exit
 fi
 # Changes to lint/dependency configuration can affect unchanged files.
-if ! git diff --quiet "$base" HEAD -- eslint.config.js package.json bun.lock tsconfig.json; then
+if ! git diff --quiet "$base" HEAD -- eslint.config.js package.json bun.lock tsconfig.json scripts/preflight-changed-lint.sh; then
   echo "PRECHECK: configuration changed; lint full repository"
   bunx eslint . --rule 'prettier/prettier: off'
   exit

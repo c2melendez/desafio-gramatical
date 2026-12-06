@@ -2,7 +2,7 @@ import sys
 import subprocess
 import unittest
 from unittest.mock import patch
-from qa_m0 import acceptable, run_stage, run_regression_pair
+from qa_m0 import acceptable, run_stage, run_regression_pair, run_mutation_pair
 
 class RunnerTests(unittest.TestCase):
     def test_detects_failure(self):
@@ -12,14 +12,14 @@ class RunnerTests(unittest.TestCase):
         self.assertFalse(acceptable([stage]))
 
     def test_only_full_regression_gets_extended_budget(self):
-        for command, expected in [(['bun','run','test'],240), (['bun','run','build'],120)]:
+        for command, expected in [(['bun','run','test'],420), (['bun','run','build'],120)]:
             with self.subTest(command=command), patch('qa_m0.subprocess.run', return_value=subprocess.CompletedProcess(command,0,'ok','')) as call:
                 self.assertEqual(run_stage('stage', command)['status'], 'PASS')
                 self.assertEqual(call.call_args.kwargs['timeout'], expected)
 
     def test_timeout_still_blocks(self):
         command = ['bun','run','test']
-        with patch('qa_m0.subprocess.run', side_effect=subprocess.TimeoutExpired(command,240)):
+        with patch('qa_m0.subprocess.run', side_effect=subprocess.TimeoutExpired(command,420)):
             stage=run_stage('regresion_suite_existente',command)
             self.assertEqual(stage['status'],'FAIL')
             self.assertFalse(acceptable([stage]))
@@ -46,6 +46,18 @@ class RunnerTests(unittest.TestCase):
                 self.assertEqual(pair[1]['status'], status)
                 self.assertNotIn('stdout', pair[1])
                 self.assertEqual(acceptable(pair), status=='PASS')
+
+    def test_mutation_pair_executes_once_and_propagates_failure(self):
+        cmd=['node','--import','./scripts/ts-resolve.mjs','scripts/test-m0-critical-mutations.mjs']
+        for status, code in [('PASS',0),('FAIL',7),('FAIL',None)]:
+            origin={'name':'mutaciones_m0_integracion_y_progreso','required':True,'status':status,'command':cmd}
+            if code is not None: origin['exit_code']=code
+            with self.subTest(status=status,code=code),patch('qa_m0.run_stage',return_value=origin) as call:
+                pair=run_mutation_pair()
+                call.assert_called_once_with('mutaciones_m0_integracion_y_progreso',cmd)
+                self.assertEqual(pair[1]['shared_execution_from'],origin['name'])
+                self.assertEqual(pair[1]['status'],status)
+                self.assertEqual(acceptable(pair),status=='PASS')
 
     def test_ci_uses_native_runner_once_and_retains_required_controls(self):
         import ast
@@ -118,5 +130,47 @@ class RunnerTests(unittest.TestCase):
         workflow = (Path(__file__).resolve().parent.parent/'.github/workflows/ci.yml').read_text()
         self.assertEqual(workflow.count('needs: preflight'), 2)
         self.assertIn('bash scripts/preflight-changed-lint.sh "$BASE_SHA"', workflow)
+
+
+    def test_policy_sentinel_identifies_observed_bytes_not_just_head(self):
+        import tempfile
+        from pathlib import Path
+        from policy_sentinel import scan
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(['git', *args], cwd=root, text=True).strip()
+            git('init', '-q')
+            git('config', 'user.email', 'fixture@example.invalid')
+            git('config', 'user.name', 'fixture')
+            (root/'scripts').mkdir()
+            source = root/'scripts'/'probe.js'
+            source.write_text('const count = 1;\\n')
+            git('add', '.')
+            git('commit', '-qm', 'base')
+            clean = scan(root)
+            self.assertTrue(clean['checkout_matches_head'])
+            self.assertTrue(clean['scope_complete'])
+            self.assertEqual(clean['source_changes'], [])
+            source.write_text('const count = 2;\\n')
+            dirty = scan(root)
+            self.assertEqual(dirty['head'], clean['head'])
+            self.assertFalse(dirty['checkout_matches_head'])
+            self.assertEqual(dirty['source_changes'], ['scripts/probe.js'])
+            self.assertNotEqual(dirty['source_digest'], clean['source_digest'])
+            git('add', '.')
+            self.assertFalse(scan(root)['checkout_matches_head'])
+            git('reset', '--hard', 'HEAD')
+            self.assertTrue(scan(root)['checkout_matches_head'])
+            added = root/'scripts'/'new.js'
+            added.write_text('const count = 3;\\n')
+            git('add', '.')
+            self.assertEqual(scan(root)['source_changes'], ['scripts/new.js'])
+            git('reset', '--hard', 'HEAD')
+            git('rm', 'scripts/probe.js')
+            removed = scan(root)
+            self.assertFalse(removed['checkout_matches_head'])
+            self.assertFalse(removed['scope_complete'])
+            self.assertEqual(removed['source_changes'], ['scripts/probe.js'])
 
 if __name__ == '__main__': unittest.main()

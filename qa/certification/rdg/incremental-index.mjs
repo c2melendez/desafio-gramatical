@@ -1,15 +1,17 @@
 // Incremental index of existing evidence; this does NOT adjudicate or promote any exercise.
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
+import {scopedReviewDependency,cellHistoricalBlob,historicalR229Compatibility,cellR229ProviderBytes} from './route-scope-compatibility.mjs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
 import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts,operationsR126Receipts,operationsR127Receipts,operationsR130Receipts,operationsR134Receipts,operationsR155Receipts,operationsR157Receipts,operationsR159Receipts,validCriterionRevisions,admitReviewedRecords} from './adjudication.mjs';
-import {playBatches,runFronts} from './production-batches.mjs';
+import {playBatches,runFronts,nativeAdmissionCandidate} from './production-batches.mjs';
 import {executeOperationsB} from './operations-b-executor.mjs';
 import {operationsR138Receipts} from './operations-r138-adjudication.mjs';
 import {operationsR161Receipts,operationsR166Receipts} from './operations-r161-admission.mjs';
 import {operationsR167Receipts} from './operations-r167-classification-ce.mjs';
+import {operationsR223Receipts} from './operations-r223-adjudication.mjs';
 const need=(condition,message)=>{if(!condition)throw Error(message)};
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
@@ -54,14 +56,19 @@ export function indexEvidence({scope,manifests,ledgers,dependencies,currentDepen
   if(!f.rubric||Object.keys(f.rubric).sort().join('')!=='ABCDEFGH'||Object.values(f.rubric).some(v=>!Number.isInteger(v.score)||v.score<3||v.score>4||typeof v.reason!=='string'||!v.reason.trim()))reasons.push('RUBRIC_INCOMPLETE');
   if(!Array.isArray(f.reason_codes)||f.reason_codes.length)reasons.push('BLOCKING_REASON');
   if(!f.evidence_fingerprint||f.evidence_fingerprint.id!==f.id||(f.evidence_fingerprint.hash??f.evidence_fingerprint.content_hash)!==f.content_hash)reasons.push('FINGERPRINT_MISMATCH');
-  if(staleDeps.length||Object.entries(dependencies).some(([k,v])=>f.dependency_hashes?.[k]!==v))reasons.push('DEPENDENCY_CHANGED');
-  pass.set(f.id,{ledger:path,reasons});
+  const ledgerDrift=Object.entries(dependencies).filter(([k,v])=>f.dependency_hashes?.[k]!==v).map(([k])=>k);
+  if(staleDeps.length||ledgerDrift.length)reasons.push('DEPENDENCY_CHANGED');
+  pass.set(f.id,{ledger:path,reasons,ledgerDrift});
  }
  const entries=[...selected].map(([id,item])=>{
   const f=pass.get(id),live=currentItems.get(id),reasons=[...(f?.reasons??['NO_PASS_RECORD'])];
   if(live===undefined)reasons.push('LIVE_ID_MISSING');else if(live!==item.content_sha256)reasons.push('LIVE_CONTENT_CHANGED');
+  // A dependency-only block must be explicit even for unadmitted IDs so the
+  // 7.11 assembler can retain exact criterion receipts under trusted policy.
+  const changed_dependencies=[...new Set([...staleDeps,...(f?.ledgerDrift??[])])].sort();
+  if(changed_dependencies.length&&!reasons.includes('DEPENDENCY_CHANGED'))reasons.push('DEPENDENCY_CHANGED');
   const blocked=live!==item.content_sha256||staleDeps.length>0;
-  return {id,content_sha256:item.content_sha256,live_content_sha256:live??null,manifest:item.manifest,ledger:f?.ledger??null,queue:blocked||f?.reasons.length?'REVALIDACION':!f?'REVISION_SEMANTICA':'EVIDENCIA_VIGENTE',reasons};
+  return {id,content_sha256:item.content_sha256,live_content_sha256:live??null,manifest:item.manifest,ledger:f?.ledger??null,queue:blocked||f?.reasons.length?'REVALIDACION':!f?'REVISION_SEMANTICA':'EVIDENCIA_VIGENTE',reasons,...(changed_dependencies.length?{changed_dependencies}: {})};
  });
  const counts={selected:entries.length,registered_pass:pass.size,reusable:entries.filter(x=>x.queue==='EVIDENCIA_VIGENTE').length,revalidation:entries.filter(x=>x.queue==='REVALIDACION').length,review:entries.filter(x=>x.queue==='REVISION_SEMANTICA').length,new_pass:0};
  return {counts,stale_dependencies:staleDeps,entries};
@@ -72,18 +79,53 @@ export function indexEvidence({scope,manifests,ledgers,dependencies,currentDepen
 export async function readNativeLedger(path,read=path=>readFileSync(path)){
  const data=JSON.parse(read(path));
  if(data.encoding!=='INDIVIDUAL_DECISIONS_WITH_PINNED_DOSSIERS')return data;
+ if(path==="qa/certification/rdg/evidence/NATURALES-01-R230-pass.json")return materializeCellR230(data,read);
  need(path==='qa/certification/rdg/evidence/NATURALES-01-R210-pass.json'&&data.scope==='NATURALES-01'&&data.status==='NATIVE_PUBLISHED_SEMANTIC_ADMISSION'&&data.criteria_revision==='7.11','unsupported native ledger encoding');
  const proof=data.publication_evidence;
  need(proof.published_sha==='f64a28a7e06efc74c81b68042ce15b5041b6a7f3'&&proof.production_ci===46949309396&&proof.production_ci_status==='SUCCESS'&&proof.production_ci_job===143705923253&&proof.browser_job===143705922496&&proof.render_deploy==='dep-dc86ismk1f9s739sg9u0'&&proof.render_status==='LIVE_WHEN_OBSERVED'&&proof.pr_ci===46948788000&&proof.pr_ci_status==='SUCCESS'&&proof.review_head==='00f1e69184be77e5bcb889beafb64870fd39517f'&&proof.bilateral_run===46874155375,'unverified publication evidence');
  const required=['qa/certification/rdg/cell-r185-adjudication.ts','qa/certification/rdg/cell-r209-admission.ts','qa/certification/rdg/adjudication.mjs','qa/certification/rdg/selections/NATURALES-01-R205.json','qa/certification/rdg/continuity-v205.json','qa/certification/rdg/evidence/R142-reading-cell-publication-candidate.json','src/lib/science-cell-r205-activation.ts','qa/certification/rdg/contracts/NATURALES-01-R205.json'];
  need(Object.keys(data.source_blob_pins??{}).length===required.length,'incomplete dossier source pins');
- for(const p of required){const bytes=read(p);need(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===data.source_blob_pins[p],'stale dossier source '+p);}
- const {prepareCellAdmission}=await import('./cell-r209-admission.ts');
+ for(const p of required){const bytes=cellHistoricalBlob(p,data.source_blob_pins[p],read(p));need(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===data.source_blob_pins[p],'stale dossier source '+p);}
+ // Keep the pinned historical R209 bytes; the successor may only add the
+ // narrowly scoped dependency check. A different modification is rejected.
+ const original=read('qa/certification/rdg/cell-r209-admission.ts').toString('utf8');
+ const derived=original.replace('import {readFileSync} from "node:fs";','import {readFileSync} from "node:fs";\nimport {scopedReviewDependency} from "./route-scope-compatibility.mjs";').replace('sha(readFileSync(p))===d,"R209 stale route dependency "','sha(scopedReviewDependency("NATURALES-01",p,d))===d,"R209 stale route dependency "');
+ need(read('qa/certification/rdg/cell-r209-admission-r5.ts').toString('utf8')===derived,'R209 successor changed beyond scoped dependency');
+ const {prepareCellAdmission}=await import('./cell-r209-admission-r5.ts');
  const prepared=await prepareCellAdmission(loadFront);
  need(prepared.authority==='NATIVE_ADMISSION_PROPOSAL_NO_PASS'&&prepared.records.length===375&&prepared.holds.length===75&&prepared.new_pass===0,'inconsistent dossier authority');
  need(data.decisions.length===375&&data.summary.remaining===75,'incomplete individual decisions');
  return {...data,records:materializeNativeDecisions(prepared,data.decisions,proof,data.summary).records};
 }
+// R230 extends the existing native admission reader with the published, individually adjudicated 75 successors.
+async function materializeCellR230(data,read){
+ const expectedProof={"published_sha":"14ece4c77f1634f5fc248b96552416a673746b49","production_ci":47110972178,"production_ci_status":"SUCCESS","production_ci_job":144269346359,"browser_job":144269347121,"render_deploy":"dep-dc8mf397lnhs73et71dg","render_status":"LIVE_WHEN_OBSERVED","review_head":"0f57955d6881be2a359d5a08c26782e1dd46818f","pr_ci":47110209441,"pr_ci_status":"SUCCESS","review_job":144266656994,"review_browser_job":144266657423,"observed_at":"2026-12-03","bilateral_run":47102496294,"bilateral_job":144239579380};
+ const expectedPins={"qa/certification/rdg/adjudication.mjs":"b3f71ec18b2299094229e87221bb2a2013380262","qa/certification/rdg/cell-r185-adjudication.ts":"a67af74bec0505f2420203f21166bfc0030bb799","qa/certification/rdg/cell-r212-b-admission.ts":"387989a0900f3ec180b7a33b809f8aca53afb1ae","qa/certification/rdg/cell-r212-reviewed.ts":"7f716bc32875415d936774127f91234add03ab4f","qa/certification/rdg/continuity-v225.json":"253c4c3c34debee627c04123ac3bc13c851e66f7","qa/certification/rdg/contracts/NATURALES-01-R205.json":"0d26fe09890bda3a3b280ed1913058beefe5a799","qa/certification/rdg/evidence/NATURALES-01-R212-B-observed.json":"5c281e21d4410176733af8e3e15ec2faa42b4027","qa/certification/rdg/evidence/NATURALES-01-R212-H-current.json":"4579c140c0e9700c8d3a6ea755d6629e127b7019","qa/certification/rdg/route-scope-compatibility.mjs":"460f932b0091b5f349d5a4eac73f27542f267705","qa/certification/rdg/selections/NATURALES-01-R205.json":"8f560f89e19a8cf180efdc6357cd9888c452e869","scripts/inventory-items.mjs":"2832e6bac193dc4f4875ab64e9b5a46bcfe10397","src/lib/science-cell-r212-c-repair.ts":"c1d1202da7f31ec311b7960059eae05622dc62e8","src/lib/science-cell-r212-oracle.ts":"adb44f050b116c280c152b63d70b2550ac25ed1a","src/lib/science-cell-r229-provider.ts":"b31702c3e445ab13558c6c4586ffacd084be93a8","src/routes/naturales.tsx":"d5f4b0b977c3342a01dc4a2ae9d35f8f328c8110"};
+ need(data.scope==='NATURALES-01'&&data.status==='NATIVE_PUBLISHED_SEMANTIC_ADMISSION'&&data.criteria_revision==='7.11'&&data.c09==='OPEN'&&data.summary.prior_pass===375&&data.summary.new_pass===75&&data.summary.registered_pass===450&&data.summary.remaining===0,'invalid R230 admission scope');
+ need(Object.keys(data.publication_evidence??{}).length===Object.keys(expectedProof).length&&Object.entries(expectedProof).every(([k,v])=>data.publication_evidence[k]===v),'unverified R230 production publication');
+ need(Object.keys(data.source_blob_pins??{}).length===Object.keys(expectedPins).length,'incomplete R230 pins');
+ for(const [path,pin] of Object.entries(expectedPins)){const raw=read(path),bytes=path==='qa/certification/rdg/route-scope-compatibility.mjs'?historicalR229Compatibility(raw):cellR229ProviderBytes(path,raw);need(data.source_blob_pins[path]===pin&&createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===pin,'stale R230 source '+path);}
+ const manifestPath="qa/certification/rdg/selections/NATURALES-01-R230.json",manifest=JSON.parse(read(manifestPath));
+ const front=JSON.parse(read('qa/certification/rdg/continuity-v225.json')).fronts.find(f=>f.block_id==='NATURALES-01');
+ need(front.registered_pass===375&&front.ledger_paths.length===1&&manifest.items.length===75,'R230 selection/base');
+ const indexed=await loadFront({...front,selection_paths:[...front.selection_paths,manifestPath],r229_selection_path:manifestPath},read);
+ need(indexed.counts.selected===450&&indexed.counts.registered_pass===375&&indexed.counts.reusable===375&&indexed.counts.review===75&&indexed.counts.revalidation===0,'R230 native live partition');
+ const [{assembleCellR212Reviewed},{scienceR229CandidatePool},{SCIENCE_LEVELS},{assessCellR212Successor}]=await Promise.all([import('./cell-r212-reviewed.ts'),import('../../../src/lib/science-cell-r229-provider.ts'),import('../../../src/lib/science-m1.ts'),import('../../../src/lib/science-cell-r212-oracle.ts')]);
+ const dossiers=assembleCellR212Reviewed(read,true),byId=new Map(dossiers.records.map(r=>[r.id,r]));
+ const live=new Map(SCIENCE_LEVELS.flatMap(l=>scienceR229CandidatePool('Biología','Célula',l,'construir')).map(q=>[q.id,q]));
+ const contract=JSON.parse(read(front.contract_path)),dependencies=contract.dependency_hashes;
+ need(byId.size===75&&dossiers.counts.SUBMIT_NATIVE_ADJUDICATION===75&&dossiers.new_pass===0,'incomplete R230 dossiers');
+ const records=manifest.items.map(m=>{
+  const d=byId.get(m.id),q=live.get(m.id);
+  need(d&&q&&hash(JSON.stringify(q))===m.content_sha256&&d.content_sha256===m.content_sha256&&d.criteria.B.oracle_status==='VERIFIED','R230 exact live identity '+m.id);
+  const oracle=assessCellR212Successor(q);
+  need(JSON.stringify(oracle.objectives)===JSON.stringify(m.objective_ids),'R230 objective identity '+m.id);
+  return {id:m.id,content_hash:m.content_sha256,content_identity_sha256:m.content_sha256,live_content_sha256:m.content_sha256,area:'naturales',tema:'Biología',subtema:'Célula',modalidad:q.mode,nivel:q.level,exam:['PHUMA'],objective_ids:m.objective_ids,fuente_id:'PHUMA-UNAH-2026',pagina_seccion:'p. impresa 7, CE-01–04',stimulus:q.prompt,respuesta_esperada:q.expected,explicacion_verificada:q.explanation,variation_justification:d.criteria.G.reason,evidence_refs:['qa/certification/rdg/cell-r212-reviewed.ts','qa/certification/rdg/evidence/NATURALES-01-R212-B-observed.json','qa/certification/rdg/evidence/NATURALES-01-R212-H-current.json'],oraculo_independiente:{status:'VERIFIED',mismatches:0,decisions:oracle},oracle_status:'VERIFIED',rubric:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{score:d.criteria[k].score,reason:d.criteria[k].reason}])),criteria_revision:'7.11',criterion_revisions:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,d.criteria[k].criteria_revision])),policy_version:'8.0',dependency_hashes:dependencies,evidence_fingerprint:{id:m.id,hash:m.content_sha256,criteria:'7.11',bilateral_run:47102496294},family_evidence_ref:'qa/certification/rdg/cell-r212-reviewed.ts',distribution_evidence_ref:'qa/certification/rdg/cell-r212-reviewed.ts',semantic_status:'REVIEW',technical_status:'PENDING_NATIVE_ADMISSION',teacher_status:'PENDING',empirical_status:'NOT_RUN',reason_codes:[],promotion_candidate:true,criteria_evidence:d.criteria};
+ });
+ const prepared={records,native_index:indexed,native_dossiers:dossiers,native_context:{scope:'NATURALES-01',repository:'c2melendez/desafio-gramatical',criteria_revision:'7.11',dependencies}};
+ return {...data,records:materializeNativeDecisions(prepared,data.decisions,data.publication_evidence,data.summary).records};
+}
+
 // Reusable materializer: scope adapters verify immutable source provenance,
 // then the same existing native admission authority decides each explicit ID.
 export function materializeNativeDecisions(prepared,decisions,proof,summary){
@@ -101,7 +143,7 @@ export function materializeNativeDecisions(prepared,decisions,proof,summary){
  return admission;
 }
 
-// ADM 7.11 governs all new decisions; immutable receipts retain original revisions.
+// Current adjudication uses ADM 7.11; pinned historical producers retain 7.10.
 export function currentAdjudicationContexts(scope,dependencies){
  const current={scope,repository:'c2melendez/desafio-gramatical',criteria_revision:'7.11',dependencies};
  return {current,historical:{...current,criteria_revision:'7.10'}};
@@ -114,17 +156,72 @@ export function currentCheckpoint(read=path=>readFileSync(path)){
  need(Array.isArray(checkpoint.fronts)&&checkpoint.fronts.length>0,'invalid canonical checkpoint');
  return checkpoint;
 }
-export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>liveInventory(scope,null,null,!front.r99_selection_path&&!front.r205_selection_path,front.r205_selection_path?'R205':front.r141_selection_path?'R141':front.r130_selection_path?'current':front.r114_selection_path?'R114':'R103')){
+export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>liveInventory(scope,null,null,!front.r99_selection_path&&!front.r205_selection_path,front.ce01_admission_path?'CE01':front.r229_selection_path?'R229':front.r222_selection_path?'R222':front.r205_selection_path?'R205':front.r141_selection_path?'R141':front.r130_selection_path?'current':front.r114_selection_path?'R114':'R103')){
  const load=path=>JSON.parse(read(path));
  need(front.rdg_status==='RDG_READY','route is not RDG_READY');
  const contract=load(front.contract_path);
  need(contract.status==='RDG_READY','contract is not RDG_READY');
  need(front.block_id===contract.block_id&&sameScope(front.scope,contract.subtopic_scope),'front/contract mismatch');
  const dependencies=contract.dependency_hashes;
- const currentDependencies=Object.fromEntries(Object.keys(dependencies).map(path=>[path,hash(read(path))]));
+ const currentDependencies=Object.fromEntries(Object.keys(dependencies).map(path=>[path,hash(scopedReviewDependency(front.block_id,path,dependencies[path],read))]));
  const manifests=front.selection_paths.map(path=>({path,data:load(path)}));
  for(const {data} of manifests){const embedded=assertRdgContract(data);need(data.block_id===front.block_id&&embedded.block_id===contract.block_id&&embedded.revision===contract.revision,'selection/contract revision mismatch');for(const [path,digest] of Object.entries(dependencies))need(embedded.dependency_hashes?.[path]===digest,'selection/contract dependency mismatch');}
- return indexEvidence({scope:front.scope,manifests,ledgers:await Promise.all(front.ledger_paths.map(async path=>({path,data:await readNativeLedger(path,read)}))),dependencies,currentDependencies,currentItems:await inventory(front.scope)});
+ const ledgers=await Promise.all(front.ledger_paths.filter(p=>p!==front.ce01_admission_path).map(async path=>({path,data:await readNativeLedger(path,read)})));
+ const currentItems=await inventory(front.scope);
+ if(front.ce01_admission_path)return reconcileCellCE01(front,read,manifests,ledgers,dependencies,currentDependencies,currentItems);
+ return indexEvidence({scope:front.scope,manifests,ledgers,dependencies,currentDependencies,currentItems});
+}
+// R231: a material successor must replace, never inherit, its predecessor's PASS.
+// Keep R205/R210/R230 immutable; only this exact native checkpoint consumes the new receipt.
+async function reconcileCellCE01(front,read,manifests,ledgers,dependencies,currentDependencies,currentItems){
+ const path='qa/certification/rdg/evidence/NATURALES-01-CE01-pass.json',oldPath='qa/certification/rdg/selections/NATURALES-01-R205.json',newPath='qa/certification/rdg/selections/NATURALES-01-CE01.json',priorPath='qa/certification/rdg/evidence/NATURALES-01-R210-pass.json';
+ need(front.block_id==='NATURALES-01'&&front.ce01_admission_path===path&&front.ledger_paths.includes(path),'invalid CE01 admission scope');
+ const bytes=read(path),data=JSON.parse(bytes);
+ const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+ need(blob(bytes)==='47c29de2361dfd30a6a6de295fdfe2b5e17dae18','changed CE01 receipt');
+ need(data.scope===front.block_id&&data.status==='NATIVE_PUBLISHED_SEMANTIC_ADMISSION'&&data.criteria_revision==='7.11'&&data.c09==='OPEN'&&data.summary.prior_pass===441&&data.summary.new_pass===9&&data.summary.registered_pass===450&&data.summary.net_positions===0,'invalid CE01 decision scope');
+ for(const [p,pin] of Object.entries(data.source_blob_pins))need(blob(read(p))===pin,'stale CE01 source '+p);
+ need(data.bilateral.ids===9&&data.bilateral.local_pairs===26&&data.bilateral.external===0&&data.bilateral.reserved===0&&data.activation.changed===9&&data.activation.retained===441,'invalid CE01 observed coverage');
+ const byId=new Map(data.lineage.map(x=>[x.id,x])),dossiers=data.dossier,byDossier=new Map(dossiers.records.map(x=>[x.id,x]));
+ need(byId.size===9&&byDossier.size===9&&dossiers.counts.SUBMIT_NATIVE_ADJUDICATION===9&&dossiers.new_pass===0,'incomplete CE01 dossiers');
+ const old=JSON.parse(read(oldPath)),replacement=manifests.find(x=>x.path===newPath);
+ need(replacement&&old.items.length===375&&replacement.data.items.length===375&&manifests.length===2,'invalid CE01 manifest coverage');
+ let count=0;
+ const expected=old.items.map(x=>{
+  const v=byId.get(x.id);if(!v)return x;
+  need(x.content_sha256===v.previous&&hex(v.successor)&&v.previous!==v.successor,'CE01 predecessor identity '+x.id);count++;
+  return {...x,content_sha256:v.successor,objective_ids:v.objective_ids};
+ });
+ need(count===9&&JSON.stringify(expected)===JSON.stringify(replacement.data.items),'CE01 successor selection drift');
+ let removed=0;
+ const retained=ledgers.map(({path,data})=>({path,data:{...data,records:data.records.filter(x=>{
+  const v=byId.get(x.id);if(!v)return true;
+  need(path===priorPath&&x.semantic_status==='PASS_SEMANTIC'&&x.content_hash===v.previous,'CE01 predecessor ledger mismatch '+x.id);removed++;return false;
+ })}}));
+ need(removed===9,'CE01 predecessor partition');
+ const staged=indexEvidence({scope:front.scope,manifests,ledgers:retained,dependencies,currentDependencies,currentItems});
+ need(staged.counts.selected===450&&staged.counts.registered_pass===441&&staged.counts.reusable===441&&staged.counts.review===9&&staged.counts.revalidation===0,'CE01 staged partition');
+ const [{scienceCE01FullCandidatePool},{SCIENCE_LEVELS}]=await Promise.all([import('../../../src/lib/science-cell-ce01-provider.ts'),import('../../../src/lib/science-m1.ts')]);
+ const live=new Map(SCIENCE_LEVELS.flatMap(l=>scienceCE01FullCandidatePool('Biología','Célula',l,'clasificar')).map(q=>[q.id,q]));
+ const source='src/test/rdg-cell-ce01-classification.test.ts',sourceHash=hash(read(source));
+ const records=data.lineage.map(v=>{
+  const d=byDossier.get(v.id),q=live.get(v.id);
+  need(q&&d&&hash(JSON.stringify(q))===v.successor&&d.content_sha256===v.successor&&d.criteria.B.oracle_status==='VERIFIED'&&d.decision==='SUBMIT_NATIVE_ADJUDICATION','CE01 exact successor '+v.id);
+  need(Object.keys(d.criteria).sort().join('')==='ABCDEFGH'&&Object.values(d.criteria).every(c=>c.evidence.length===1&&c.evidence[0].source_ref===source&&c.evidence[0].source_sha256===sourceHash),'CE01 review source mismatch '+v.id);
+  return {id:v.id,content_hash:v.successor,content_identity_sha256:v.successor,live_content_sha256:v.successor,area:'naturales',tema:'Biología',subtema:'Célula',modalidad:q.mode,nivel:q.level,exam:['PHUMA'],objective_ids:v.objective_ids,fuente_id:'PHUMA-UNAH-2026',pagina_seccion:'p. impresa 7, CE-01–04',stimulus:q.prompt,respuesta_esperada:q.expected,explicacion_verificada:q.explanation,variation_justification:d.criteria.G.reason,evidence_refs:[source,path],oraculo_independiente:{status:'VERIFIED',mismatches:0,review:d.criteria.B.reason},oracle_status:'VERIFIED',rubric:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,{score:d.criteria[k].score,reason:d.criteria[k].reason}])),criteria_revision:'7.11',criterion_revisions:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,d.criteria[k].criteria_revision])),policy_version:'8.0',dependency_hashes:dependencies,evidence_fingerprint:{id:v.id,hash:v.successor,criteria:'7.11',previous_hash:v.previous,bilateral_run:data.bilateral.run},family_evidence_ref:source,distribution_evidence_ref:source,semantic_status:'REVIEW',technical_status:'PENDING_NATIVE_ADMISSION',teacher_status:'PENDING',empirical_status:'NOT_RUN',reason_codes:[],promotion_candidate:true,criteria_evidence:d.criteria};
+ });
+ const prepared={records,native_index:staged,native_dossiers:dossiers,native_context:{scope:front.block_id,repository:'c2melendez/desafio-gramatical',criteria_revision:'7.11',dependencies}};
+ const admission=materializeNativeDecisions(prepared,data.decisions,data.publication_evidence,data.summary);
+ const indexed=indexEvidence({scope:front.scope,manifests,ledgers:[...retained,{path,data:{records:admission.records}}],dependencies,currentDependencies,currentItems});
+ need(indexed.counts.registered_pass===450&&indexed.counts.reusable===450&&indexed.counts.selected===450&&indexed.counts.review===0&&indexed.counts.revalidation===0,'CE01 final native partition');
+ return indexed;
+}
+
+// Operational observation must use the actual CE01 provider after #302.
+// Preserve loadFront's historical R229 default for immutable receipt reconstruction.
+export function loadOperationalFront(front,locations=null,models=null){
+ const revision=front.r229_selection_path?'CE01':front.r222_selection_path?'R222':front.r205_selection_path?'R205':front.r141_selection_path?'R141':'current';
+ return loadFront(front,undefined,scope=>liveInventory(scope,locations,models,false,revision));
 }
 // Operational queue, not an adjudicator. Existing repair evidence takes priority
 // over ordinary review; an old predecessor must never authorize a new hash.
@@ -168,7 +265,7 @@ export function productionDispatch(fronts,indexes){
   need(typeof f.block_id==='string'&&f.block_id&&!seen.has(f.block_id),'duplicate dispatch front');
   seen.add(f.block_id);
   const i=byBlock.get(f.block_id);
-  const lane={block_id:f.block_id,scope:f.scope,phase:f.phase,rdg_status:f.rdg_status};
+  const lane={block_id:f.block_id,scope:f.scope,phase:f.phase,rdg_status:f.rdg_status,c09_status:f.c09??'UNKNOWN'};
   if(f.phase!=='P2'){
    need(!i,'index outside P2');
    // P0/P1 work remains visible even when no frozen exercise selection exists.
@@ -187,21 +284,46 @@ export function productionDispatch(fronts,indexes){
    need((e.action==='PRESERVAR_EVIDENCIA')===(row.queue==='EVIDENCIA_VIGENTE'),'dispatch preservation mismatch');
    if(e.action==='ADJUDICAR_SUCESOR'||e.action==='REVISION_ORDINARIA')
     need(row.queue==='REVISION_SEMANTICA'&&row.live_content_sha256===row.content_sha256,'dispatch stale review');
-   groups.get(e.action).push({id:e.id,content_sha256:e.content_sha256});
+   groups.get(e.action).push({id:e.id,content_sha256:e.content_sha256,...(e.action==='REVALIDAR'?{reasons:row.reasons??[],changed_dependencies:row.changed_dependencies??[]}: {})});
   }
   for(const a of actions)need(q.counts[a]===groups.get(a).length,'dispatch action count mismatch');
   const review=groups.get('ADJUDICAR_SUCESOR').length+groups.get('REVISION_ORDINARIA').length;
   const exceptions=priority.slice(2).reduce((n,a)=>n+groups.get(a).length,0);
-  return {...lane,state:review?'REVISION_DISPONIBLE':exceptions?'EXCEPCIONES_PENDIENTES':'SIN_TRABAJO_PENDIENTE',
+  // C09 is independent of semantic acceptance: an exhausted selection is not a closed subtopic.
+  const verifyC09=lane.c09_status!=='PASS';
+  return {...lane,state:review?'REVISION_DISPONIBLE':exceptions?'EXCEPCIONES_PENDIENTES':verifyC09?'VERIFICACION_C09_PENDIENTE':'SIN_TRABAJO_PENDIENTE',
+   c09_verification_pending:verifyC09,next_action:f.next_action??null,
    semantic_eligible:review>0,review_candidates:review,exceptions,preserved:groups.get('PRESERVAR_EVIDENCIA').length,
    groups:priority.filter(a=>groups.get(a).length).map(action=>({action,count:groups.get(action).length,items:groups.get(action)}))};
  });
  need([...byBlock.keys()].every(k=>seen.has(k)),'dispatch index outside registered fronts');
  // Emit the next task per independent front, not a global serial barrier.
  // Remaining groups are still present; this is not a cap or a promotion.
+ // ADM-01/03: derive admission priority from the existing dossier, never from a PR or count.
+ const ready=[];
+ for(const i of indexes){
+  if(!i.adjudication)continue;
+  const d=i.adjudication;
+  need(d.authority==='DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE'&&d.new_pass===0&&d.publication_authorized===false,'invalid ADM dossier authority');
+  const native=new Map(i.entries.map(e=>[e.id,e])),work=new Map(i.work_queue.entries.map(e=>[e.id,e])),candidateIds=new Set();
+  for(const r of d.records.filter(x=>x.decision==='SUBMIT_NATIVE_ADJUDICATION')){
+   const row=native.get(r.id),q=work.get(r.id);
+   need(row&&q&&!candidateIds.has(r.id)&&q.content_sha256===r.content_sha256,'invalid ADM admission candidate identity');
+   candidateIds.add(r.id);
+   // A native reconciliation/blocker/revalidation action takes precedence,
+   // just as in playBatches; do not silently admit it through another route.
+   if(!['ADJUDICAR_SUCESOR','REVISION_ORDINARIA'].includes(q.action))continue;
+   need(nativeAdmissionCandidate(row,r),'invalid ADM admission candidate');
+   ready.push({block_id:i.block_id,id:r.id,content_sha256:r.content_sha256});
+  }
+ }
  const first_wave=lanes.flatMap(l=>l.state==='PREPARAR_O_VERIFICAR_RUTA'?[{block_id:l.block_id,action:l.state}]:
-   l.groups.length?[{block_id:l.block_id,action:l.groups[0].action,count:l.groups[0].count}]:[]);
- return {authority:'DISPATCH_ONLY_NO_PASS_NO_REUSE',lanes,first_wave,
+   l.groups.length?[{block_id:l.block_id,action:l.groups[0].action,count:l.groups[0].count}]:
+   l.state==='VERIFICACION_C09_PENDIENTE'?[{block_id:l.block_id,action:'VERIFICAR_C09',status:l.c09_status}]:[]);
+ const admission=lanes.flatMap(l=>{const items=ready.filter(r=>r.block_id===l.block_id);return items.length?[{block_id:l.block_id,action:'ADMITIR_NATIVO',count:items.length,items}]:[]});
+ const eligible=lanes.filter(l=>l.state==='PREPARAR_O_VERIFICAR_RUTA'||l.semantic_eligible);
+ return {authority:'DISPATCH_ONLY_NO_PASS_NO_REUSE',lanes,first_wave:admission.length?[...admission,...first_wave.filter(x=>!admission.some(a=>a.block_id===x.block_id))]:first_wave,
+  adm_operational:{revision:'1.8',ordinary_moments:2,admission_candidates:ready.length,proposal_allowed_in_observed_scope:ready.length===0,eligible_fronts:eligible.length,front_target:5,front_gap:Math.max(0,5-eligible.length),scope_limit:'Native selected fronts only; reconcile open PR candidates and sibling before proposing. No global proposal permission.',new_pass:0},
   new_pass:0,publication_authorized:false,limitations:'Routing only. Candidate eligibility is not A–H acceptance; no inferred P0/P1 gate, no claimed concurrency or time savings.'};
 }
 
@@ -264,7 +386,7 @@ export function macroProjection(rows,fronts,indexes,liveCells,globalInventory){
   need(Number.isInteger(r.available)&&r.available>=0,'invalid technical count');
   if(!groups.has(k))groups.set(k,{scope:{area:r.area,topic:r.topic,subtopic:r.subtopic},cells:new Map(),front:null,index:null});
   const g=groups.get(k);need(!g.cells.has(cell),'duplicate macro cell');
-  g.cells.set(cell,{mode:r.mode,level:r.level,target:r.target,technical_records:r.available,selected:0,confirmed_minimum:0,status:'UNKNOWN'});
+  g.cells.set(cell,{mode:r.mode,level:r.level,target:r.target,technical_records:r.available,selected:0,current_positions:0,confirmed_minimum:0,status:'UNKNOWN'});
  }
  need(groups.size===90&&rows.length===810&&[...groups.values()].every(g=>g.cells.size===9),'macro catalog must contain 90 subtopics and 810 cells');
  // Check the full technical inventory before accepting any local ID as unique.
@@ -300,16 +422,20 @@ export function macroProjection(rows,fronts,indexes,liveCells,globalInventory){
    const cell=g.cells.get(locations.get(e.id));
    if(!cell){need(e.queue==='REVALIDACION','unmapped current evidence');continue;}
    cell.selected++;need(cell.selected<=cell.target,'selected IDs exceed cell quota');
+   const expectedOwner=JSON.stringify([g.scope.area,g.scope.topic,g.scope.subtopic,cell.mode,cell.level]);
+   const owners=globalOwners.get(e.id);
+   const current=hex(e.live_content_sha256)&&owners?.length===1&&owners[0]===expectedOwner;
+   need(['EVIDENCIA_VIGENTE','REVALIDACION','REVISION_SEMANTICA'].includes(e.queue),'invalid macro evidence queue');
+   if(current)cell.current_positions++;
    if(e.queue==='EVIDENCIA_VIGENTE'){
     need(hex(e.content_sha256)&&e.content_sha256===e.live_content_sha256&&Array.isArray(e.reasons)&&e.reasons.length===0&&e.ledger,'invalid current macro evidence');
-    const expectedOwner=JSON.stringify([g.scope.area,g.scope.topic,g.scope.subtopic,cell.mode,cell.level]);
-    const owners=globalOwners.get(e.id);
-    need(owners?.length===1&&owners[0]===expectedOwner,'current evidence has ambiguous global ID ownership');
+    need(current,'current evidence has ambiguous global ID ownership');
     cell.confirmed_minimum++;counted++;
    }
   }
   need(i.counts.selected===i.entries.length&&i.counts.reusable===counted&&i.counts.new_pass===0,'macro index counts disagree');
-  for(const c of g.cells.values())if(c.selected===c.target)c.status='OBSERVED';
+  // A full frozen selection is not proof of complete current bank coverage.
+  for(const c of g.cells.values())if(c.selected===c.target&&c.current_positions===c.target&&c.technical_records===c.target)c.status='OBSERVED';
  }
  const subtopics=[...groups.values()].map(g=>{
   const cells=[...g.cells.values()],minimum=cells.reduce((n,c)=>n+c.confirmed_minimum,0),known=cells.every(c=>c.status==='OBSERVED');
@@ -323,6 +449,22 @@ export function macroProjection(rows,fronts,indexes,liveCells,globalInventory){
   limitations:'Technical record counts are not certified IDs. Unobserved cells are not zero. C09, teacher, empirical and publication closure are not established by this projection.'};
 }
 
+// Compact metadata-only log receipt derived from the existing projection;
+// never emit stimuli, keys, ID lists or a separate PASS ledger.
+export function macroSummary(m){
+ need(m.denominator===40500&&m.subtopics.length===90&&typeof m.checkout==='string'&&/^[a-f0-9]{40}$/.test(m.checkout),'invalid macro summary identity');
+ const areas=new Map();
+ for(const sub of m.subtopics){
+  const a=areas.get(sub.area)??{area:sub.area,target:0,confirmed_minimum:0,subtopics:0,observed:0};
+  a.target+=sub.target;a.confirmed_minimum+=sub.confirmed_minimum;a.subtopics++;
+  if(sub.status==='OBSERVED')a.observed++;
+  areas.set(sub.area,a);
+ }
+ const list=[...areas.values()].sort((a,b)=>a.area.localeCompare(b.area));
+ need(list.reduce((n,a)=>n+a.target,0)===m.denominator&&list.reduce((n,a)=>n+a.confirmed_minimum,0)===m.confirmed_minimum&&list.reduce((n,a)=>n+a.observed,0)===m.subtopics_observed,'macro summary totals disagree');
+ return {authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',checkout:m.checkout,denominator:m.denominator,status:m.status,certified:m.certified,confirmed_minimum:m.confirmed_minimum,subtopics_observed:m.subtopics_observed,subtopic_target:m.subtopic_target,inventory_positions:m.inventory_positions,unique_inventory_ids:m.unique_inventory_ids,shared_inventory_ids:m.shared_inventory_ids,areas:list};
+}
+
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  try{
   const checkpoint=currentCheckpoint();
@@ -330,7 +472,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const liveCells=new Map();
   const executed=await runFronts(checkpoint.fronts.filter(f=>f.phase==='P2'),async f=>{
    const locations=new Map(),models=new Map();liveCells.set(f.block_id,locations);
-   const index=await loadFront(f,undefined,scope=>liveInventory(scope,locations,models,false,f.r205_selection_path?'R205':f.r141_selection_path?'R141':'current'));
+   const index=await loadOperationalFront(f,locations,models);
    const {current:context,historical}=currentAdjudicationContexts(f.block_id,JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes);
    const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(historical),...operationsR99Receipts(historical),...operationsR113Receipts(historical),...operationsR126Receipts(historical),...operationsR127Receipts(historical),...operationsR130Receipts(historical),...operationsR134Receipts(historical),...operationsR138Receipts(historical,models),...operationsR155Receipts(index,models,historical)]:[];
    const initial=assembleDossiers(index,prior,context);
@@ -342,7 +484,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    const combined=b_execution?[...prior,...b_execution.receipts,...h,...ce,...g]:prior;
    const beforeCE=b_execution?assembleDossiers(index,combined,context):initial;
    const classificationCE=f.block_id==='MAT-ARIT-01'?operationsR167Receipts(index,models,historical,beforeCE):[];
-   const adjudication=b_execution?assembleDossiers(index,[...combined,...classificationCE],context):initial;
+   const r223=f.r222_selection_path?operationsR223Receipts(index,models,historical):[];
+   const adjudication=b_execution?assembleDossiers(index,[...combined,...classificationCE,...r223],context):initial;
    // R161 admitted receipts are now persisted; no repeated generation or log flood.
    need(index.counts.registered_pass===(f.registered_pass??0),'registered ledger and canonical checkpoint disagree');
    const work_queue=prioritizePending(index,loadRepairGroups(f));
@@ -354,6 +497,9 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    throw Error('Independent front validation failed; successful observations retained');
   }
   const inventory=inventoryItems();
-  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch:productionDispatch(checkpoint.fronts,result),macro:{...macroProjection(coverageRows(),checkpoint.fronts,result,liveCells,inventory.groups),checkout:inventory.sha}},null,2));
+  const macro={...macroProjection(coverageRows(),checkpoint.fronts,result,liveCells,inventory.groups),checkout:inventory.sha};
+  const dispatch=productionDispatch(checkpoint.fronts,result);
+  console.error('STEM_PLAY_MACRO '+JSON.stringify(macroSummary(macro)));
+  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro},null,2));
  }catch(e){console.error(e.message);process.exitCode=1;}
 }

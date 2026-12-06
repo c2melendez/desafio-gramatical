@@ -1,0 +1,49 @@
+// DEP-04: advisory planning with the existing 7.11 assembler.
+// The caller supplies the locally reviewed policy and authentic native receipts.
+// No ledger write, PASS, automatic REUSE, or authorization to omit required CI.
+import {assembleDossiers} from './adjudication.mjs';
+const criteria=[...'ABCDEFGH'];
+const need=(ok,message)=>{if(!ok)throw Error(message)};
+const hex=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
+const own=(x,k)=>Object.hasOwn(x,k);
+
+export function planCriterionImpact(index,receipts,context){
+ const policy=context.criterion_dependencies;
+ need(context.criteria_revision==='7.11'&&policy&&Object.keys(policy).sort().join('')==='ABCDEFGH',
+   'trusted criterion dependency policy required');
+ need(context.dependencies&&Object.values(context.dependencies).every(hex),'invalid dependency hashes');
+ // Do not narrow historical receipts or infer scope from their own declarations.
+ // Require exact source binding for new scoped receipts; evidence without it
+ // is not eligible for this optimization. Preserve the native legacy path.
+ for(const r of receipts){
+  if(r.criteria_revision!=='7.11')continue;
+  need(r.dependencies&&own(r.dependencies,r.source_ref)&&
+       r.dependencies[r.source_ref]===r.source_sha256,
+       'scoped receipt source not bound to its own dependency hash');
+ }
+ const assembled=assembleDossiers(index,receipts,context);
+ need(assembled.new_pass===0&&assembled.publication_authorized===false,'unexpected promotion');
+ const records=assembled.records.map(row=>{
+  const dependencyOnly=row.native_queue==='REVALIDACION'&&row.live_current&&
+    row.blockers.length>0&&row.blockers.every(x=>x==='DEPENDENCY_CHANGED');
+  // Restrict the optimization to dependency-only invalidation. A changed
+  // stimulus, missing live ID, conflict or other blocker is not a safe reuse.
+  const compatible=dependencyOnly?criteria.filter(k=>
+    row.criteria[k].status==='ASSESSED_SUFFICIENT'&&
+    (k!=='B'||row.criteria[k].oracle_status==='VERIFIED')):[];
+  return {id:row.id,content_sha256:row.content_sha256,
+    scope:context.scope,dependency_only:dependencyOnly,
+    compatible_review_candidates:compatible,
+    revalidation_candidates:criteria.filter(k=>!compatible.includes(k)),
+    native_decision:row.decision,stale_receipt_count:row.stale_receipts.length,
+    authority:'ADVISORY_ONLY_NO_PASS_NO_REUSE'};
+ });
+ const candidates=records.reduce((n,r)=>n+r.compatible_review_candidates.length,0);
+ return {authority:'CRITERION_IMPACT_SHADOW_NO_PASS_NO_REUSE',scope:context.scope,
+  repository:context.repository,criteria_revision:context.criteria_revision,
+  records,observed_ids:records.length,
+  compatible_review_candidates:candidates,
+  criterion_revalidation_candidates:records.length*8-candidates,
+  new_pass:0,publication_authorized:false,
+  limitations:'Compatible receipt candidates require local review and all native admission/publication gates. Counts are not measured time savings.'};
+}

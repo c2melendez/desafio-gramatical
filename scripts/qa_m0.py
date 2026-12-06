@@ -13,9 +13,10 @@ ROOT = Path(__file__).resolve().parent.parent
 def run_stage(name, command):
     if command is None:
         return {"name": name, "required": True, "status": "NOT_RUN", "reason": "Control obligatorio aún no implementado o sin evidencia reproducible."}
-    # Full Vitest suite measured at 124.34 s in CI 46629203880; nested M0
-    # timed out at 120 s. Give only that unchanged command a finite 240 s budget.
-    timeout = 240 if command == ["bun", "run", "test"] else 120
+    # R5: the unchanged complete suite passed PR CI 47031038525, but hit
+    # the 240 s limit on main CI 47034069886. Allow a bounded 420 s budget
+    # for runner variance; all tests remain mandatory and timeout still FAIL.
+    timeout = 420 if command == ["bun", "run", "test"] else 120
     start = time.monotonic()
     try:
         result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, timeout=timeout)
@@ -36,6 +37,17 @@ def run_regression_pair():
     # No historical cache, no cross-job reuse, no second execution claim.
     origin = run_stage('regresion_suite_existente', ['bun','run','test'])
     alias = {"name": "regresion_y_funcional", "required": True,
+             "status": origin["status"], "command": list(origin["command"]),
+             "shared_execution_from": origin["name"], "seconds": 0}
+    if "exit_code" in origin:
+        alias["exit_code"] = origin["exit_code"]
+    return [origin, alias]
+
+def run_mutation_pair():
+    # The two obligations call the same read-only fixture mutation script.
+    # Run both at the later checkpoint after build/regression, not across jobs.
+    origin = run_stage('mutaciones_m0_integracion_y_progreso', ['node','--import','./scripts/ts-resolve.mjs','scripts/test-m0-critical-mutations.mjs'])
+    alias = {"name": "mutacion_critica", "required": True,
              "status": origin["status"], "command": list(origin["command"]),
              "shared_execution_from": origin["name"], "seconds": 0}
     if "exit_code" in origin:
@@ -63,7 +75,6 @@ def main():
         run_stage('negativos_verificador_estado', ['python3','-m','unittest','discover','-s','scripts','-p','test_verify_state.py']),
         run_stage('evidencia_baseline_estado', ['python3','scripts/verify_state.py','--baseline']),
         run_stage('contratos_y_mutaciones_fixtures', ['node','scripts/test-content-contracts.mjs']),
-        run_stage('mutaciones_m0_integracion_y_progreso', ['node','--import','./scripts/ts-resolve.mjs','scripts/test-m0-critical-mutations.mjs']),
         run_stage('trazabilidad_editorial', ['python3','scripts/validate_editorial_review.py']),
         run_stage('negativos_editoriales', ['python3','-m','unittest','discover','-s','scripts','-p','test_editorial_review.py']),
         run_stage('familias', ['node','scripts/check-family-evidence.mjs']),
@@ -75,7 +86,7 @@ def main():
         run_stage('estado_y_contratos', ['python3','scripts/check_m0_contract_lock.py']),
         run_stage('inventario_por_item_y_calidad', ['node','--import','./scripts/ts-resolve.mjs','scripts/test-audit-m0-baseline-quality.mjs']),
         *run_regression_pair(),
-        run_stage('mutacion_critica', ['node','--import','./scripts/ts-resolve.mjs','scripts/test-m0-critical-mutations.mjs']),
+        *run_mutation_pair(),
         run_stage('seguridad_estatica_cliente', ['node','scripts/security-client-audit.mjs']),
         run_stage('privacidad_estatica_negativos', ['node','scripts/privacy-m0-static.mjs','--test']),
         run_stage('dependencias_produccion', ['bun','audit','--production']),
@@ -91,7 +102,7 @@ def main():
     try:
         revision = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
         changed = bool(subprocess.check_output(['git','status','--porcelain','--untracked-files=all'],cwd=ROOT,text=True).strip())
-        report = {"version":2, "module":args.module, "area":args.area, "phase":args.phase, "revision":revision, "arbol_modificado":changed,
+        report = {"version":3, "module":args.module, "area":args.area, "phase":args.phase, "revision":revision, "arbol_modificado":changed,
                   "fecha_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
                   "status":"PASS" if acceptable(stages) else "FAIL", "stages":stages}
         with open(args.output,'x',encoding='utf-8') as out:

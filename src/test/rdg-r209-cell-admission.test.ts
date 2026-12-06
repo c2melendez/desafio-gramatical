@@ -1,6 +1,6 @@
 import {expect,it} from "vitest";
 import {createHash} from "node:crypto";
-import {assertCellAdmissionIdentity,prepareCellAdmission} from "../../qa/certification/rdg/cell-r209-admission";
+import {assertCellAdmissionIdentity,prepareCellAdmission} from "../../qa/certification/rdg/cell-r209-admission-r5";
 it("R209 prepares exact native admission records for the published Cell projection without granting PASS",async()=>{
  const r=await prepareCellAdmission();
  expect(r.authority).toBe("NATIVE_ADMISSION_PROPOSAL_NO_PASS");

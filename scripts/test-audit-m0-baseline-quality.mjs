@@ -10,6 +10,12 @@ assert.ok(auditItem({...good,level:'avanzado'},row).length);
 const correction={...row,topic:'Redacción',subtopic:'Corrección'};
 const writing={...good,subtopic:'Corrección',options:['Estos','estos','demás','otro'],answer:1};
 assert.deepEqual(auditItem(writing,correction),[],'capitalización es contenido cognitivo válido en Corrección');
+assert.deepEqual(auditItem({...writing,options:['Estos datos','estos datos','demás','otro']},correction),[],'preservar distinción real de mayúsculas');
+for(const variant of ['Estos  datos','Estos\tdatos','Estos\u00a0datos','Estos\ndatos']){
+ assert.ok(auditItem({...writing,options:['Estos datos',variant,'demás','otro']},correction).includes('opciones duplicadas o inválidas'),'espacio de presentación no crea opción distinta');
+}
+assert.deepEqual(auditItem({...writing,options:['Texto\\s','Texto','demás','otro']},correction),[],'no confundir caracteres literales con espacio');
+
 assert.ok(auditItem({...good,subtopic:'Otro'},row).length);
 const result=auditBaseline();
 assert.equal(result.cells,810);

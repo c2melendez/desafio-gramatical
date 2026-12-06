@@ -40,6 +40,16 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: STEM-08 — detectar restricciones heredadas sin alterar gates
+        continue-on-error: true
+        run: python3 scripts/policy_sentinel.py --github-warnings --output stem-policy-drift.json
+      - name: Conservar alertas de restricciones heredadas
+        if: ${{ always() && hashFiles('stem-policy-drift.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: stem-policy-drift
+          path: stem-policy-drift.json
+          retention-days: 30
       - name: Preparar Node 24
         uses: actions/setup-node@v4
         with:
@@ -67,6 +77,7 @@ jobs:
           python3 -m unittest discover -s scripts -p 'test_verify_m0_report.py'
           python3 -m unittest discover -s scripts -p 'test_audit_stem_m0_overlap.py'
           node scripts/test-review-draft.mjs
+          node --import ./scripts/ts-resolve.mjs --test scripts/test-shared-social-cells.mjs
       - name: v7.8.1 - verificar integridad de PDF originales y guard G-ACTION
         run: |
           python3 qa/certification/verify_sources.py
@@ -384,8 +395,8 @@ jobs:
           path: sociales-m2-integral.json
           if-no-files-found: error
           retention-days: 30
-      - name: Auditar Ciencias Sociales M3 — 9000 registros, 180 celdas y preservación M1/M2
-        run: node --import ./scripts/ts-resolve.mjs scripts/audit-social-m3.mjs > sociales-m3-corte.json
+      - name: Auditar Ciencias Sociales M3 y CORTE — subcontrol estructural compartido, mutaciones independientes
+        run: node --import ./scripts/ts-resolve.mjs scripts/audit-social-m3.mjs --paired
       - name: Conservar corte completo de Ciencias Sociales M3
         if: always()
         uses: actions/upload-artifact@v4
@@ -394,8 +405,6 @@ jobs:
           path: sociales-m3-corte.json
           if-no-files-found: error
           retention-days: 30
-      - name: Auditar corte integral Ciencias Sociales — 9000 IDs, 180 celdas, 1800 mutaciones
-        run: node --import ./scripts/ts-resolve.mjs scripts/audit-social-cut.mjs > sociales-corte-integral.json
       - name: Conservar manifiesto de 9000 hashes y matriz del corte de Sociales
         if: always()
         uses: actions/upload-artifact@v4
@@ -424,8 +433,8 @@ jobs:
           path: blandas-m2-integral.json
           if-no-files-found: error
           retention-days: 30
-      - name: Auditar Habilidades Blandas M3 — 3600 registros, 72 celdas, 720 mutaciones
-        run: node --import ./scripts/ts-resolve.mjs scripts/audit-soft-m3.mjs > blandas-m3-integral.json
+      - name: Auditar Habilidades Blandas M3 y CORTE — subcontrol estructural compartido, mutaciones independientes
+        run: node --import ./scripts/ts-resolve.mjs scripts/audit-soft-m3.mjs --paired
       - name: Conservar auditoría acumulativa Habilidades Blandas M3
         if: always()
         uses: actions/upload-artifact@v4
@@ -434,8 +443,6 @@ jobs:
           path: blandas-m3-integral.json
           if-no-files-found: error
           retention-days: 30
-      - name: Auditar CORTE integral Habilidades Blandas — 3600 registros, 72 celdas, 720 mutaciones y hashes
-        run: node --import ./scripts/ts-resolve.mjs scripts/audit-soft-cut.mjs > blandas-corte-integral.json
       - name: Conservar manifiesto integral de 3600 hashes y matriz de Blandas
         if: always()
         uses: actions/upload-artifact@v4
@@ -688,10 +695,13 @@ jobs:
             sleep 2
           done
           if [ "$ready" -ne 1 ]; then cat /tmp/m4-preview.log; exit 1; fi
-          M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-m4-browser.mjs
+          M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-m4-browser-r5.mjs
           M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-game-progression.mjs
           M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-spanish-navigation.mjs
           RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-rdg-candidates-browser.mjs
+          RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-operations-r5-browser.mjs
+          M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-cell-r2-browser.mjs
+          RDG_PRODUCTION_ROUTE=1 RDG_CELL_REVISION=3 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-cell-r2-browser.mjs
       - name: Conservar capturas y solicitudes de red
         if: always()
         uses: actions/upload-artifact@v4
@@ -702,5 +712,8 @@ jobs:
             m4-gameplay-evidence/
             m4-spanish-evidence/
             m4-rdg-production-evidence/
+            m4-rdg-operations-r5-evidence/
+            m4-rdg-cell-r2-evidence/
+            m4-rdg-cell-r3-evidence/
           if-no-files-found: warn
           retention-days: 30

@@ -1,0 +1,1578 @@
+{
+  "scope": "NATURALES-01",
+  "status": "NATIVE_PUBLISHED_SEMANTIC_ADMISSION",
+  "encoding": "INDIVIDUAL_SUCCESSOR_DECISIONS_WITH_PINNED_DOSSIERS",
+  "criteria_revision": "7.11",
+  "policy_version": "8.0",
+  "summary": {
+    "prior_pass": 441,
+    "new_pass": 9,
+    "registered_pass": 450,
+    "remaining": 0,
+    "replaced_predecessors": 9,
+    "net_positions": 0
+  },
+  "source_blob_pins": {
+    "qa/certification/rdg/plans/NATURALES-01-Celula.json": "37840c8f9b1a3ce9317c487acdbdab7684d1cf80",
+    "qa/certification/rdg/evidence/NATURALES-01-R210-pass.json": "81e2826a8a5d24d0660753e5b8b83d47d1b3e16c",
+    "qa/certification/rdg/selections/NATURALES-01-R205.json": "8f560f89e19a8cf180efdc6357cd9888c452e869",
+    "qa/certification/rdg/contracts/NATURALES-01-R205.json": "0d26fe09890bda3a3b280ed1913058beefe5a799",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "4f0553ab30025b3ca958340eea5caa9d7a74dc01",
+    "src/lib/science-cell-ce01-classification.ts": "4a6d605d0fb8003267b1e1c47c84668da063872d",
+    "src/lib/science-cell-r147-oracle.ts": "2a68330e9bab8115ab9bd2ff040bfb2e2c238e66",
+    "src/lib/science-cell-r147-candidate.ts": "925fa8b2db4deb8540986a24cec1e70f3b2eac47",
+    "src/components/games/ScienceExerciseCard.tsx": "a2c4a4cc96b506185f741df957b446b66a0324fc",
+    "src/components/games/LearningFeedback.tsx": "259bbe3134bc95b91bc6059b08bb73a71b0883af",
+    "qa/certification/rdg/adjudication.mjs": "b3f71ec18b2299094229e87221bb2a2013380262",
+    "src/test/rdg-cell-ce01-classification.test.ts": "6e7e3a6b6de60dd5be189eeca9e605dd59389e26",
+    "src/lib/science-cell-ce01-provider.ts": "38c9af2da62f8bb883494a5900445483899eed66",
+    "src/routes/naturales.tsx": "691d3f9d437134efb33448d919178fb0186bd1d7",
+    "scripts/inventory-items.mjs": "583847e63091ed1c7dcf140ddf83829b8592477a"
+  },
+  "publication_evidence": {
+    "published_sha": "a645884157cf27dfc50549b2516f95aad1094aba",
+    "production_ci": 47230269166,
+    "production_ci_status": "SUCCESS",
+    "production_ci_job": 144695350204,
+    "browser_job": 144695350274,
+    "render_deploy": "dep-dc8vu86q1p3s73b81nq0",
+    "render_status": "LIVE_WHEN_OBSERVED",
+    "review_head": "8ebf173286915da19e337cb73fa3177e1c671d5d",
+    "pr_ci": 47320589444,
+    "pr_ci_status": "SUCCESS",
+    "review_job": 144998876416,
+    "review_browser_job": 144998876458,
+    "observed_at": "2026-12-04",
+    "bilateral_run": 47163617032,
+    "bilateral_job": 144457558757
+  },
+  "bilateral": {
+    "run": 47163617032,
+    "job": 144457558757,
+    "ids": 9,
+    "local_pairs": 26,
+    "external": 0,
+    "reserved": 0,
+    "authority": "INDIVIDUAL_G_REVIEW_NO_PASS"
+  },
+  "activation": {
+    "changed": 9,
+    "retained": 441,
+    "positions": 450,
+    "authority": "PRODUCTION_BINDING_CANDIDATE_NO_PASS"
+  },
+  "lineage": [
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-0",
+      "previous": "3a4b4f9c0c0959f2bfd35887d852ee84b733c6fb1bb22479200ca828ba9298a5",
+      "successor": "1e159b335a558ce3739d8668e73e3b3758d4fa5c45719b494024ed17a2a4e7bd",
+      "objective_ids": [
+        "CE-01",
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-1",
+      "previous": "199b63203e6b88c659e23790add7a8c042876ea6df0987cd8aa0c585e0c752ec",
+      "successor": "1620d9da4f56a58a315e8a4838f5db8615039b6536570164be25fb28b99fb25e",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-2",
+      "previous": "18bb2c5065da75b761ee7cc1ba4117f551903e4a75c13808ac4d1f0b505f3769",
+      "successor": "7d13a627f680da1e55948a7c8c92e96d03711d5ddaf761246e2c63f841987db9",
+      "objective_ids": [
+        "CE-01",
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-0",
+      "previous": "34c9c650ef8f5a175117d37c9cf9d244f1b625e07c221fa16155b85213dfe0d4",
+      "successor": "49fdac8583872d3a6eb7223b90af85651f6c025fe14a8dbd5f8059d798b15e97",
+      "objective_ids": [
+        "CE-01",
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-1",
+      "previous": "4b390bc9ba9ac99ccd27728de20020418ea1f1acf48d00fa88c430e82204a297",
+      "successor": "49df716c97fffd6a8fdcbcf58357a17878fce7f25b0ea0f77dcfc7b80e0d73aa",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-2",
+      "previous": "fc92c3428464e86c4daa20d0a0f3657d9bfc6107d8e3f8cf2eac2fc2ebc856b7",
+      "successor": "0bb735a274978912fa26b21cfe52c26f8b734aae3151c3f1811ed41e815993dc",
+      "objective_ids": [
+        "CE-01",
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-0",
+      "previous": "1a53d3a876bc08b89e13d2496e179b4fb11e327efbb31e7a4f81a44fcae0facd",
+      "successor": "85cd626b3fc71db5437c273a511aebc95a33a275afef4c017900dbbab28bc4d1",
+      "objective_ids": [
+        "CE-01",
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-1",
+      "previous": "deef3903159c0050f05410fde13585775c4444f877e333cbc383ae0f57bff6b2",
+      "successor": "9f4a2b72c57b5db217129666c79750b8ba10ebc335e0aba19f221d8b261ca96b",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-2",
+      "previous": "c640a10c129b86d5bcb85f8a542091eec5b985b02475bf3c877321ab521979b2",
+      "successor": "c1c20dd843fb8e8f0ef2583b0fb153dccbe287138114816e3362872239ba2fde",
+      "objective_ids": [
+        "CE-01",
+        "CE-02",
+        "CE-04"
+      ]
+    }
+  ],
+  "dossier": {
+    "authority": "DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE",
+    "scope": "NATURALES-01",
+    "repository": "c2melendez/desafio-gramatical",
+    "criteria_revision": "7.11",
+    "counts": {
+      "PRESERVE_NATIVE_LEDGER": 0,
+      "REVALIDATE": 0,
+      "RESOLVE_CONFLICT": 0,
+      "REPAIR": 0,
+      "RESOLVE_BLOCKERS": 0,
+      "COMPLETE_CRITERIA": 0,
+      "SUBMIT_NATIVE_ADJUDICATION": 9
+    },
+    "records": [
+      {
+        "id": "science-m1-biologia-celula-clasificar-principiante-0",
+        "content_sha256": "1e159b335a558ce3739d8668e73e3b3758d4fa5c45719b494024ed17a2a4e7bd",
+        "native_queue": "REVISION_SEMANTICA",
+        "live_current": true,
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-02/CE-03. Reconoce en un ciliado actividad vital sin órganos ni tejidos.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-0:CE01-current:A",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-02/CE-03. Reconoce en un ciliado actividad vital sin órganos ni tejidos."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: false, true, true. CI 47135406006, job 144356015345.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-0:CE01-current:B",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: false, true, true. CI 47135406006, job 144356015345."
+              }
+            ],
+            "criteria_revision": "7.11",
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Atribución contrastada unidad estructural y funcional frente a necesidad de tejidos para toda función vital; B/C conservan contraste disciplinar núcleo eucariota/ribosoma; secuencia V/F y distribución anterior intactas.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-0:CE01-current:C",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Atribución contrastada unidad estructural y funcional frente a necesidad de tejidos para toda función vital; B/C conservan contraste disciplinar núcleo eucariota/ribosoma; secuencia V/F y distribución anterior intactas."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: un ciliado aislado ingiere alimento y expulsa residuos sin órganos.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-0:CE01-current:D",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: un ciliado aislado ingiere alimento y expulsa residuos sin órganos."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "La actividad del organismo se realiza en una sola célula, sin tejidos. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-0:CE01-current:E",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "La actividad del organismo se realiza en una sola célula, sin tejidos. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Reconoce en un ciliado actividad vital sin órganos ni tejidos. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-0:CE01-current:F",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Reconoce en un ciliado actividad vital sin órganos ni tejidos. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Consolidación controlada: 2 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-0:CE01-current:G",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Consolidación controlada: 2 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-0:CE01-current:H",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física."
+              }
+            ],
+            "criteria_revision": "7.11"
+          }
+        },
+        "stale_receipts": [],
+        "conflicts": [],
+        "blockers": [],
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": false
+      },
+      {
+        "id": "science-m1-biologia-celula-clasificar-principiante-1",
+        "content_sha256": "1620d9da4f56a58a315e8a4838f5db8615039b6536570164be25fb28b99fb25e",
+        "native_queue": "REVISION_SEMANTICA",
+        "live_current": true,
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-04/CE-04. Reconoce relación progenitora-descendientes observada en una bacteria.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-1:CE01-current:A",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-04/CE-04. Reconoce relación progenitora-descendientes observada en una bacteria."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: true, false, true. CI 47135406006, job 144356015345.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-1:CE01-current:B",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: true, false, true. CI 47135406006, job 144356015345."
+              }
+            ],
+            "criteria_revision": "7.11",
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Atribución contrastada procedencia de células nuevas a partir de otras células frente a formación de células sin progenitor; B/C conservan contraste disciplinar cloroplasto/pared celular vegetal; secuencia V/F y distribución anterior intactas.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-1:CE01-current:C",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Atribución contrastada procedencia de células nuevas a partir de otras células frente a formación de células sin progenitor; B/C conservan contraste disciplinar cloroplasto/pared celular vegetal; secuencia V/F y distribución anterior intactas."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: en una cámara se sigue una bacteria individual hasta que aparecen dos descendientes.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-1:CE01-current:D",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: en una cámara se sigue una bacteria individual hasta que aparecen dos descendientes."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "El seguimiento registra la célula inicial y sus descendientes por división. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-1:CE01-current:E",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "El seguimiento registra la célula inicial y sus descendientes por división. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Reconoce relación progenitora-descendientes observada en una bacteria. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-1:CE01-current:F",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Reconoce relación progenitora-descendientes observada en una bacteria. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Consolidación controlada: 3 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-1:CE01-current:G",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Consolidación controlada: 3 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-1:CE01-current:H",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física."
+              }
+            ],
+            "criteria_revision": "7.11"
+          }
+        },
+        "stale_receipts": [],
+        "conflicts": [],
+        "blockers": [],
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": false
+      },
+      {
+        "id": "science-m1-biologia-celula-clasificar-principiante-2",
+        "content_sha256": "7d13a627f680da1e55948a7c8c92e96d03711d5ddaf761246e2c63f841987db9",
+        "native_queue": "REVISION_SEMANTICA",
+        "live_current": true,
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-02/CE-04. Reconoce ausencia de citoplasma y dependencia de hospedero como límite acelular.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-2:CE01-current:A",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-02/CE-04. Reconoce ausencia de citoplasma y dependencia de hospedero como límite acelular."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: true, true, false. CI 47135406006, job 144356015345.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-2:CE01-current:B",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: true, true, false. CI 47135406006, job 144356015345."
+              }
+            ],
+            "criteria_revision": "7.11",
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Atribución contrastada entidad acelular dependiente de hospedero frente a organismo celular con metabolismo propio; B/C conservan contraste disciplinar organización procariota/vacuola central vegetal; secuencia V/F y distribución anterior intactas.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-2:CE01-current:C",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Atribución contrastada entidad acelular dependiente de hospedero frente a organismo celular con metabolismo propio; B/C conservan contraste disciplinar organización procariota/vacuola central vegetal; secuencia V/F y distribución anterior intactas."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: una partícula con cubierta proteica se multiplica solamente en células susceptibles y no tiene citoplasma propio.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-2:CE01-current:D",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: una partícula con cubierta proteica se multiplica solamente en células susceptibles y no tiene citoplasma propio."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "La ausencia de citoplasma y la dependencia de hospedero son incompatibles con organización celular propia. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-2:CE01-current:E",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "La ausencia de citoplasma y la dependencia de hospedero son incompatibles con organización celular propia. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Reconoce ausencia de citoplasma y dependencia de hospedero como límite acelular. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-2:CE01-current:F",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Reconoce ausencia de citoplasma y dependencia de hospedero como límite acelular. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Consolidación controlada: 3 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-2:CE01-current:G",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Consolidación controlada: 3 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-principiante-2:CE01-current:H",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física."
+              }
+            ],
+            "criteria_revision": "7.11"
+          }
+        },
+        "stale_receipts": [],
+        "conflicts": [],
+        "blockers": [],
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": false
+      },
+      {
+        "id": "science-m1-biologia-celula-clasificar-intermedio-0",
+        "content_sha256": "49fdac8583872d3a6eb7223b90af85651f6c025fe14a8dbd5f8059d798b15e97",
+        "native_queue": "REVISION_SEMANTICA",
+        "live_current": true,
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-02/CE-03. Relaciona dos funciones simultáneas de cada protista con ausencia de tejidos.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-0:CE01-current:A",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-02/CE-03. Relaciona dos funciones simultáneas de cada protista con ausencia de tejidos."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: true, false, true. CI 47135406006, job 144356015345.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-0:CE01-current:B",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: true, false, true. CI 47135406006, job 144356015345."
+              }
+            ],
+            "criteria_revision": "7.11",
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Atribución contrastada unidad estructural y funcional frente a dependencia obligatoria de órganos diferenciados; B/C conservan contraste disciplinar núcleo eucariota/ribosoma; secuencia V/F y distribución anterior intactas.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-0:CE01-current:C",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Atribución contrastada unidad estructural y funcional frente a dependencia obligatoria de órganos diferenciados; B/C conservan contraste disciplinar núcleo eucariota/ribosoma; secuencia V/F y distribución anterior intactas."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: un cultivo de protistas individuales mantiene intercambio de sustancias y cada unidad responde al medio aunque no haya tejidos.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-0:CE01-current:D",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: un cultivo de protistas individuales mantiene intercambio de sustancias y cada unidad responde al medio aunque no haya tejidos."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Las funciones observadas pertenecen a cada unidad celular; no requieren órganos. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-0:CE01-current:E",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Las funciones observadas pertenecen a cada unidad celular; no requieren órganos. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Relaciona dos funciones simultáneas de cada protista con ausencia de tejidos. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-0:CE01-current:F",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Relaciona dos funciones simultáneas de cada protista con ausencia de tejidos. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Consolidación controlada: 1 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-0:CE01-current:G",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Consolidación controlada: 1 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-0:CE01-current:H",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física."
+              }
+            ],
+            "criteria_revision": "7.11"
+          }
+        },
+        "stale_receipts": [],
+        "conflicts": [],
+        "blockers": [],
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": false
+      },
+      {
+        "id": "science-m1-biologia-celula-clasificar-intermedio-1",
+        "content_sha256": "49df716c97fffd6a8fdcbcf58357a17878fce7f25b0ea0f77dcfc7b80e0d73aa",
+        "native_queue": "REVISION_SEMANTICA",
+        "live_current": true,
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-04/CE-04. Distingue linajes por dos marcas y continuidad de descendientes; no exige técnica molecular adicional.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-1:CE01-current:A",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-04/CE-04. Distingue linajes por dos marcas y continuidad de descendientes; no exige técnica molecular adicional."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: true, true, false. CI 47135406006, job 144356015345.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-1:CE01-current:B",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: true, true, false. CI 47135406006, job 144356015345."
+              }
+            ],
+            "criteria_revision": "7.11",
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Atribución contrastada procedencia de células nuevas a partir de otras células frente a aparición de células independientes de las unidades iniciales; B/C conservan contraste disciplinar cloroplasto/pared celular vegetal; secuencia V/F y distribución anterior intactas.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-1:CE01-current:C",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Atribución contrastada procedencia de células nuevas a partir de otras células frente a aparición de células independientes de las unidades iniciales; B/C conservan contraste disciplinar cloroplasto/pared celular vegetal; secuencia V/F y distribución anterior intactas."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: se marcan dos células iniciales con señales distintas y se observa la separación de sus descendientes conservando la señal correspondiente.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-1:CE01-current:D",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: se marcan dos células iniciales con señales distintas y se observa la separación de sus descendientes conservando la señal correspondiente."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "La conservación de las señales permite relacionar los descendientes observados con sus progenitoras; la marca por sí sola no describe el mecanismo de división. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-1:CE01-current:E",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "La conservación de las señales permite relacionar los descendientes observados con sus progenitoras; la marca por sí sola no describe el mecanismo de división. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Distingue linajes por dos marcas y continuidad de descendientes; no exige técnica molecular adicional. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-1:CE01-current:F",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Distingue linajes por dos marcas y continuidad de descendientes; no exige técnica molecular adicional. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Consolidación controlada: 4 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-1:CE01-current:G",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Consolidación controlada: 4 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-1:CE01-current:H",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física."
+              }
+            ],
+            "criteria_revision": "7.11"
+          }
+        },
+        "stale_receipts": [],
+        "conflicts": [],
+        "blockers": [],
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": false
+      },
+      {
+        "id": "science-m1-biologia-celula-clasificar-intermedio-2",
+        "content_sha256": "0bb735a274978912fa26b21cfe52c26f8b734aae3151c3f1811ed41e815993dc",
+        "native_queue": "REVISION_SEMANTICA",
+        "live_current": true,
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-02/CE-04. Contrasta ausencia de producción sin células con producción al añadir hospedero y falta de ribosomas.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-2:CE01-current:A",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-02/CE-04. Contrasta ausencia de producción sin células con producción al añadir hospedero y falta de ribosomas."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: false, true, true. CI 47135406006, job 144356015345.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-2:CE01-current:B",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: false, true, true. CI 47135406006, job 144356015345."
+              }
+            ],
+            "criteria_revision": "7.11",
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Atribución contrastada entidad acelular dependiente de hospedero frente a multiplicación por división de unidades celulares propias; B/C conservan contraste disciplinar organización procariota/vacuola central vegetal; secuencia V/F y distribución anterior intactas.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-2:CE01-current:C",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Atribución contrastada entidad acelular dependiente de hospedero frente a multiplicación por división de unidades celulares propias; B/C conservan contraste disciplinar organización procariota/vacuola central vegetal; secuencia V/F y distribución anterior intactas."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: una preparación sin células conserva partículas con genoma pero no aumenta su número; al añadir células susceptibles se producen partículas nuevas sin ribosomas propios.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-2:CE01-current:D",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: una preparación sin células conserva partículas con genoma pero no aumenta su número; al añadir células susceptibles se producen partículas nuevas sin ribosomas propios."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "La producción de partículas requiere maquinaria de las células susceptibles; no es división celular. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-2:CE01-current:E",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "La producción de partículas requiere maquinaria de las células susceptibles; no es división celular. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Contrasta ausencia de producción sin células con producción al añadir hospedero y falta de ribosomas. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-2:CE01-current:F",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Contrasta ausencia de producción sin células con producción al añadir hospedero y falta de ribosomas. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Consolidación controlada: 2 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-2:CE01-current:G",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Consolidación controlada: 2 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-intermedio-2:CE01-current:H",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física."
+              }
+            ],
+            "criteria_revision": "7.11"
+          }
+        },
+        "stale_receipts": [],
+        "conflicts": [],
+        "blockers": [],
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": false
+      },
+      {
+        "id": "science-m1-biologia-celula-clasificar-avanzado-0",
+        "content_sha256": "85cd626b3fc71db5437c273a511aebc95a33a275afef4c017900dbbab28bc4d1",
+        "native_queue": "REVISION_SEMANTICA",
+        "live_current": true,
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-02/CE-03. Compara protista intacto y extracto, discrimina actividad coordinada de capacidad de componentes aislados.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-0:CE01-current:A",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-02/CE-03. Compara protista intacto y extracto, discrimina actividad coordinada de capacidad de componentes aislados."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: true, true, false. CI 47135406006, job 144356015345.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-0:CE01-current:B",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: true, true, false. CI 47135406006, job 144356015345."
+              }
+            ],
+            "criteria_revision": "7.11",
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Atribución contrastada unidad estructural y funcional frente a suficiencia de componentes aislados para toda actividad coordinada; B/C conservan contraste disciplinar núcleo eucariota/ribosoma; secuencia V/F y distribución anterior intactas.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-0:CE01-current:C",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Atribución contrastada unidad estructural y funcional frente a suficiencia de componentes aislados para toda actividad coordinada; B/C conservan contraste disciplinar núcleo eucariota/ribosoma; secuencia V/F y distribución anterior intactas."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: en un medio adecuado un protista aislado conserva movimiento dirigido e intercambio; un extracto sin unidades intactas no mantiene ambas funciones coordinadas.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-0:CE01-current:D",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: en un medio adecuado un protista aislado conserva movimiento dirigido e intercambio; un extracto sin unidades intactas no mantiene ambas funciones coordinadas."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "El contraste apoya que la unidad celular organizada integra funciones, sin afirmar que toda función requiera células intactas. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-0:CE01-current:E",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "El contraste apoya que la unidad celular organizada integra funciones, sin afirmar que toda función requiera células intactas. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Compara protista intacto y extracto, discrimina actividad coordinada de capacidad de componentes aislados. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-0:CE01-current:F",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Compara protista intacto y extracto, discrimina actividad coordinada de capacidad de componentes aislados. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Consolidación controlada: 1 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-0:CE01-current:G",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Consolidación controlada: 1 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-0:CE01-current:H",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física."
+              }
+            ],
+            "criteria_revision": "7.11"
+          }
+        },
+        "stale_receipts": [],
+        "conflicts": [],
+        "blockers": [],
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": false
+      },
+      {
+        "id": "science-m1-biologia-celula-clasificar-avanzado-1",
+        "content_sha256": "9f4a2b72c57b5db217129666c79750b8ba10ebc335e0aba19f221d8b261ca96b",
+        "native_queue": "REVISION_SEMANTICA",
+        "live_current": true,
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-04/CE-04. Distingue recuento de evidencia de linaje al comparar cámaras con igual cantidad inicial.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-1:CE01-current:A",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-04/CE-04. Distingue recuento de evidencia de linaje al comparar cámaras con igual cantidad inicial."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: false, true, true. CI 47135406006, job 144356015345.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-1:CE01-current:B",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: false, true, true. CI 47135406006, job 144356015345."
+              }
+            ],
+            "criteria_revision": "7.11",
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Atribución contrastada procedencia de células nuevas a partir de otras células frente a prueba de origen espontáneo por el aumento de recuento; B/C conservan contraste disciplinar cloroplasto/pared celular vegetal; secuencia V/F y distribución anterior intactas.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-1:CE01-current:C",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Atribución contrastada procedencia de células nuevas a partir de otras células frente a prueba de origen espontáneo por el aumento de recuento; B/C conservan contraste disciplinar cloroplasto/pared celular vegetal; secuencia V/F y distribución anterior intactas."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: dos cámaras cerradas contienen igual número inicial de células; solo en una se registran sucesivas divisiones y se puede asociar cada unidad final a una inicial.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-1:CE01-current:D",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: dos cámaras cerradas contienen igual número inicial de células; solo en una se registran sucesivas divisiones y se puede asociar cada unidad final a una inicial."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "La observación del linaje, no el recuento aislado, sustenta la procedencia celular. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-1:CE01-current:E",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "La observación del linaje, no el recuento aislado, sustenta la procedencia celular. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Distingue recuento de evidencia de linaje al comparar cámaras con igual cantidad inicial. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-1:CE01-current:F",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Distingue recuento de evidencia de linaje al comparar cámaras con igual cantidad inicial. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Consolidación controlada: 5 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-1:CE01-current:G",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Consolidación controlada: 5 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-1:CE01-current:H",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física."
+              }
+            ],
+            "criteria_revision": "7.11"
+          }
+        },
+        "stale_receipts": [],
+        "conflicts": [],
+        "blockers": [],
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": false
+      },
+      {
+        "id": "science-m1-biologia-celula-clasificar-avanzado-2",
+        "content_sha256": "c1c20dd843fb8e8f0ef2583b0fb153dccbe287138114816e3362872239ba2fde",
+        "native_queue": "REVISION_SEMANTICA",
+        "live_current": true,
+        "criteria": {
+          "A": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-02/CE-04. Relaciona cápside/genoma, ausencia de ribosomas y traducción hospedera funcional para discriminar reproducción celular.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-2:CE01-current:A",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Guía PHUMA 2026 p. física 8, plan R205 CE-01 y CE-02/CE-04. Relaciona cápside/genoma, ausencia de ribosomas y traducción hospedera funcional para discriminar reproducción celular."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "B": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: true, false, true. CI 47135406006, job 144356015345.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-2:CE01-current:B",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Testigo visible CE-01 independiente y reconstrucción R147 de B/C: true, false, true. CI 47135406006, job 144356015345."
+              }
+            ],
+            "criteria_revision": "7.11",
+            "oracle_status": "VERIFIED"
+          },
+          "C": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Atribución contrastada entidad acelular dependiente de hospedero frente a organización celular con traducción propia; B/C conservan contraste disciplinar organización procariota/vacuola central vegetal; secuencia V/F y distribución anterior intactas.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-2:CE01-current:C",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Atribución contrastada entidad acelular dependiente de hospedero frente a organización celular con traducción propia; B/C conservan contraste disciplinar organización procariota/vacuola central vegetal; secuencia V/F y distribución anterior intactas."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "D": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: una fracción conserva partículas con cápside y genoma sin ribosomas; produce descendencia solo en cultivos susceptibles con maquinaria de traducción funcional.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-2:CE01-current:D",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres registros separados A/B/C, enunciado completo y atribuciones inequívocas; evidencia A: una fracción conserva partículas con cápside y genoma sin ribosomas; produce descendencia solo en cultivos susceptibles con maquinaria de traducción funcional."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "E": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "La falta de ribosomas y la necesidad de traducción hospedera sustentan organización acelular dependiente. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-2:CE01-current:E",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "La falta de ribosomas y la necesidad de traducción hospedera sustentan organización acelular dependiente. La explicación explícita de B/C se coteja con R147. CI 47135406006: negativos de sustitución, contradicción y omisión."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "F": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Relaciona cápside/genoma, ausencia de ribosomas y traducción hospedera funcional para discriminar reproducción celular. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-2:CE01-current:F",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Relaciona cápside/genoma, ausencia de ribosomas y traducción hospedera funcional para discriminar reproducción celular. Conserva las dos decisiones R147 del nivel. Perfil cualitativo del plan; no equivalencia psicométrica."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "G": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Consolidación controlada: 5 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-2:CE01-current:G",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Consolidación controlada: 5 señales locales de dos registros compartidos, no triple idéntico; nueva decisión CE-01 y cuota/rotación preservadas. CI bilateral 47137906755/job 144364984627 (37 estímulos R2) sin colisión con Repaso ni Estudio/Simulacro."
+              }
+            ],
+            "criteria_revision": "7.11"
+          },
+          "H": {
+            "status": "ASSESSED_SUFFICIENT",
+            "score": 3,
+            "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física.",
+            "evidence": [
+              {
+                "criteria_revision": "7.11",
+                "receipt_id": "science-m1-biologia-celula-clasificar-avanzado-2:CE01-current:H",
+                "kind": "INDIVIDUAL_CRITERION",
+                "source_ref": "src/test/rdg-cell-ce01-classification.test.ts",
+                "source_sha256": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+                "reason": "Tres atribuciones textuales, controles V/F, ocho trayectorias por ID, foco, una puntuación, feedback diferido y continuación observados en CI 47135406006; sin pretensión de aval docente ni prueba física."
+              }
+            ],
+            "criteria_revision": "7.11"
+          }
+        },
+        "stale_receipts": [],
+        "conflicts": [],
+        "blockers": [],
+        "pending": [],
+        "insufficient": [],
+        "decision": "SUBMIT_NATIVE_ADJUDICATION",
+        "semantic_status": "REVIEW",
+        "new_pass": false
+      }
+    ],
+    "new_pass": 0,
+    "publication_authorized": false
+  },
+  "decisions": [
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-0",
+      "content_hash": "1e159b335a558ce3739d8668e73e3b3758d4fa5c45719b494024ed17a2a4e7bd",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-1",
+      "content_hash": "1620d9da4f56a58a315e8a4838f5db8615039b6536570164be25fb28b99fb25e",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-2",
+      "content_hash": "7d13a627f680da1e55948a7c8c92e96d03711d5ddaf761246e2c63f841987db9",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-0",
+      "content_hash": "49fdac8583872d3a6eb7223b90af85651f6c025fe14a8dbd5f8059d798b15e97",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-1",
+      "content_hash": "49df716c97fffd6a8fdcbcf58357a17878fce7f25b0ea0f77dcfc7b80e0d73aa",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-2",
+      "content_hash": "0bb735a274978912fa26b21cfe52c26f8b734aae3151c3f1811ed41e815993dc",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-0",
+      "content_hash": "85cd626b3fc71db5437c273a511aebc95a33a275afef4c017900dbbab28bc4d1",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02",
+        "CE-03"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-1",
+      "content_hash": "9f4a2b72c57b5db217129666c79750b8ba10ebc335e0aba19f221d8b261ca96b",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-04"
+      ]
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-2",
+      "content_hash": "c1c20dd843fb8e8f0ef2583b0fb153dccbe287138114816e3362872239ba2fde",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "objective_ids": [
+        "CE-01",
+        "CE-02",
+        "CE-04"
+      ]
+    }
+  ],
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "c09": "OPEN"
+}
