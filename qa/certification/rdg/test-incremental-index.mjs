@@ -538,3 +538,27 @@ test('STEM-01/06 admission dispatch and work batching share the exact native eli
  assert.equal(playBatches(held,held.work_queue,held.adjudication).batches.find(b=>b.items.some(j=>j.id==='y')).stage,'RECONCILE_CANDIDATE');
  assert.equal(result.new_pass,0);
 });
+
+import {currentAdjudicationContexts} from './incremental-index.mjs';
+test('STEM-01: all current fronts use 7.11, historical adapters retain exact 7.10 context',()=>{
+ for(const scope of ['MAT-ARIT-01','NATURALES-01','LECTURA-01','OTHER']){
+  const {current,historical}=currentAdjudicationContexts(scope,{p:h});
+  assert.equal(current.criteria_revision,'7.11');assert.equal(historical.criteria_revision,'7.10');
+  assert.equal(current.scope,historical.scope);assert.equal(current.dependencies,historical.dependencies);
+ }
+ const {current}=currentAdjudicationContexts(adjContext.scope,{p:h});
+ const ctx={...current,repository:adjContext.repository};
+ const i=indexEvidence(fixture()),rs=[...'ABCDEFGH'].map(k=>receipt(k,{criteria_revision:'7.10'}));
+ const projected=assembleDossiers(i,rs,ctx);
+ assert.equal(projected.counts.SUBMIT_NATIVE_ADJUDICATION,1);
+ assert.equal(projected.counts.PRESERVE_NATIVE_LEDGER,1);
+ assert.equal(projected.records.find(x=>x.id==='y').criteria.G.criteria_revision,'7.10');
+ const insufficient=rs.map(r=>r.criterion==='G'?{...r,score:2}:r);
+ const candidate=assembleDossiers(i,insufficient,ctx).records.find(x=>x.id==='y');
+ assert.ok(candidate.pending.includes('G'));assert.equal(candidate.criteria.G.status,'MISSING');
+ assert.equal(candidate.decision,'COMPLETE_CRITERIA');assert.equal(candidate.new_pass,false);
+ const code=readFileSync(new URL('./incremental-index.mjs',import.meta.url),'utf8');
+ assert.ok(code.includes('const {current:context,historical}=currentAdjudicationContexts(f.block_id'));
+ assert.ok(code.includes('operationsR223Receipts(index,models,historical)'));
+ assert.ok(code.includes('executeOperationsB(index,models,initial,context)'));
+});
