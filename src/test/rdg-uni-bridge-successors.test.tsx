@@ -37,15 +37,21 @@ it("Célula: interactive comparisons and independent arithmetic before respondin
  const details=screen.getByText("Consultar regla y ejemplo: Observaciones y controles").closest("details")!;details.open=true;
  const comparison=screen.getByRole("region",{name:"Comparación de variables"});
  expect(comparison).toHaveTextContent("Solo cambia la nutrición");
+ expect(comparison).toHaveTextContent("A, 21 − 12 = 9; B, 15 − 12 = 3");
+ expect(comparison).toHaveTextContent("Para generalizar hacen falta mediciones repetidas");
  fireEvent.click(within(comparison).getByRole("button",{name:"Cambiar también temperatura"}));
  expect(comparison).toHaveTextContent("no permite atribuir el efecto a una sola variable");
+ expect(comparison).toHaveTextContent("A, 21 − 12 = 9; B, 15 − 12 = 3");
+ expect(comparison).toHaveTextContent("no predicciones del efecto de la temperatura");
  fireEvent.click(screen.getByRole("button",{name:"Estructuras, procesos y consecuencias"}));
  screen.getByText("Consultar regla y ejemplo: Separar procesos, fuentes y efectos").closest("details")!.open=true;
  const balance=screen.getByRole("region",{name:"Balance de ATP"});
  const slider=within(balance).getByRole("slider");
- for(let x=0;x<=40;x+=5){fireEvent.change(slider,{target:{value:String(x)}});expect(within(balance).getByRole("status")).toHaveTextContent("ATP total medido: "+(x+10)+" unidades");}
+ for(let x=0;x<=40;x+=5){fireEvent.change(slider,{target:{value:String(x)}});const status=within(balance).getByRole("status");expect(status).toHaveTextContent("ATP total medido: "+(x+10)+" unidades");expect(status).toHaveTextContent("Reducción del total inicial: "+(40-x)+" ÷ 50 × 100 = "+((40-x)*2)+" %");}
+ fireEvent.change(slider,{target:{value:"20"}});expect(within(balance).getByRole("status")).toHaveTextContent("20 ÷ 50 × 100 = 40 %");
  fireEvent.click(within(balance).getByRole("button",{name:"Reiniciar balance"}));
  expect(within(balance).getByRole("status")).toHaveTextContent("ATP total medido: 50 unidades");
+ expect(within(balance).getByRole("status")).toHaveTextContent("No hay disminución respecto al inicio.");
  fireEvent.click(screen.getByRole("button",{name:"Siguiente",exact:true}));
  expect(screen.getByRole("region",{name:"Fundamentos y puente a otros modos"})).toBeInTheDocument();
  fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
@@ -84,3 +90,11 @@ it("native UNI structural profiles cover all four objectives in both successor p
  const {validateUniReview}=await import("../../qa/certification/rdg/validate.mjs");
  for(const path of ["qa/certification/rdg/plans/MAT-ARIT-01-R6-UNI-candidate.json","qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json"]){const p=JSON.parse(readFileSync(path,"utf8"));const spec=p.route_specs[0];const stages=path.includes("MAT-ARIT")?R6_STAGES:CELL_R4_STAGES;const guided=stages.flatMap(x=>x.kind==="lesson"||x.kind==="guided"?[x.task]:[]);const transfers=stages.flatMap(x=>x.kind==="transfer"?[x.task]:[]);expect(spec.activities.map((x:{id:string;prompt:string})=>[x.id,x.prompt])).toEqual(guided.map(q=>[q.id,q.prompt]));expect(spec.transfer_tasks.map((x:{prompt:string})=>x.prompt)).toEqual(transfers.map(q=>q.prompt));expect(validateUniReview(spec)).toMatchObject({status:"PASS_STRUCTURAL",profiles:4});const report=JSON.parse(execFileSync(process.execPath,["--import","./scripts/ts-resolve.mjs","qa/certification/rdg/validate.mjs",path,"--uni"],{encoding:"utf8"}));expect(report.status).toBe("PASS_STRUCTURAL");expect(report.uni).toEqual([expect.objectContaining({profiles:4,status:"PASS_STRUCTURAL"})]);}
 },120000);
+
+it("Cell R4 explains nutrition and both tissue examples, without adding a reserved stimulus",()=>{
+ render(<LearningBridge objectiveIds={["CE-03","CE-04"]}/>);
+ expect(screen.getByText(/La nutrición aporta materia y energía/)).toHaveTextContent("heterótrofa obtiene materia orgánica del entorno");
+ expect(screen.getByText(/Un tejido es un conjunto organizado/)).toHaveTextContent("el xilema vegetal conduce agua y minerales");
+ expect(screen.getByText(/Un tejido es un conjunto organizado/)).toHaveTextContent("tejido muscular animal");
+ expect(screen.getByText(/Para expresar una reducción como porcentaje/)).toHaveTextContent("divide la disminución entre el total inicial");
+});

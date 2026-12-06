@@ -25,7 +25,7 @@
             28,
             73
           ],
-          "finding": "P. física 8: teoría celular, estructura y función, procariota/eucariota, animal/vegetal y virus. P. 28 y 73 ilustran explicación causal y clasificación en biología, no reactivo de estructura celular; calibración limitada. División, tejidos y fotosíntesis se abordan en rutas correspondientes según catálogo."
+          "finding": "P. física 8: teoría celular, estructura y función, procariota/eucariota, animal/vegetal y virus. P. 28 y 73 ilustran explicación causal y clasificación en biología, no reactivo de estructura celular; calibración limitada. La guía incluye también tejidos animal/vegetal, división celular (mitosis/meiosis), nutrición, fotosíntesis, fase luminosa, ciclo de Calvin y fase oscura. El bloque NATURALES-01 del architecture.json vigente contiene División celular y Fotosíntesis como subtemas propios; no contiene Tejidos ni Nutrición como rutas independientes. Asignación de alcance: CE-01/CE-04 introducen tejidos y relación célula-función; CE-03 introduce nutrición y transformación energética, con enlace conceptual a Fotosíntesis y Biomoléculas. División celular debe profundizar mitosis/meiosis; Fotosíntesis debe profundizar fases y ciclo de Calvin. Esta distribución identifica responsables curriculares, no acredita rutas RDG_READY ni cobertura de todos los tipos de tejidos y formas de nutrición; verificar profundidad en las rutas reales antes del cierre."
         }
       ],
       "didactic_evidence": [
@@ -90,14 +90,16 @@
         "Núcleo, ribosomas, mitocondrias, retículo, Golgi, membrana, pared, cloroplastos y vacuolas: estructura y función; no atribuir todos los organelos a toda célula.",
         "Célula vegetal típica fotosintética: pared de celulosa y cloroplastos; células animales carecen de ambos; no toda célula vegetal tiene cloroplastos.",
         "Mapa funcional de apoyo CE-02/03/04: membrana, pared, vacuola, citoplasma, núcleo, ribosoma, retículo rugoso, Golgi, mitocondria, cloroplasto y organización procariota; distinguir estructura, función, ejemplo y modelo sin universalizaciones.",
-        "Observación, inferencia, control de variables y límites de un resultado agregado; balance de contribuciones medidas de ATP."
+        "Observación, inferencia, control de variables y límites de un resultado agregado; balance de contribuciones medidas de ATP.",
+        "Tejidos animal y vegetal: cooperación de células organizadas; ejemplos de tejido muscular y xilema. Nutrición autótrofa y heterótrofa: obtención y transformación de materia y energía. Introducción en Célula, sin duplicar reactivos de División celular ni Fotosíntesis."
       ],
       "bridges": [
         "Organizador de teoría → componentes → tipos → función, con descripción textual equivalente.",
         "Comparar modelos típicos con etiquetas seleccionables, no solo color.",
         "Enlazar organelo → proceso → consecuencia; distinguir ATP, proteína y material genético.",
         "Explorar agrupaciones de intercambio y soporte, información y fabricación, transformación de energía y organización procariota; reconstruir mapa voluntario y ocultarlo en transferencia.",
-        "Comparación manipulable de nutrición y temperatura; balance de aportes de ATP con otras vías constantes; recuperación contextual de los cuatro objetivos."
+        "Comparación manipulable de nutrición y temperatura; balance de aportes de ATP con otras vías constantes; recuperación contextual de los cuatro objetivos.",
+        "CE-01: contrastar recuentos iniciales/finales en dos cultivos hipotéticos con una variable modificada o dos confundidas; calcular cambios y limitar inferencia, sin tratar cifras como datos observados. CE-03: reconstruir aporte y reducción absoluta/relativa de ATP; denominador total inicial fijo; no rendimiento universal."
       ],
       "common_errors": [
         "Confundir virus con célula procariota.",
@@ -464,7 +466,8 @@
         "Reutilizar navegación y Task/Bridge del piloto solo mediante extracción con regresión y dependencias reconciliadas.",
         "Comprobar cada decisión desde estímulo, opciones no equivalentes, feedback causal por error, foco y teclado; alternativa textual de organizadores.",
         "Verificar transferencia nueva frente a banco real, Repaso y simulacro; C09 permanece abierto hasta P2.",
-        "R4 conserva las 22 etapas R3 y añade dos transferencias independientes al final; comprobar interacciones de control y ATP, exclusividad y correspondencia por ID antes de activación."
+        "R4 conserva las 22 etapas R3 y añade dos transferencias independientes al final; comprobar interacciones de control y ATP, exclusividad y correspondencia por ID antes de activación.",
+        "Verificar cada estado del modelo ATP (0–40 unidades, paso 5), incluida reducción 20/50=40 %, y ausencia de reducción en el estado inicial; comparar recuentos con variables controladas y confundidas. Verificar alcance curricular explícito y dependencias sin afirmar cobertura completa de tejidos/nutrición."
       ],
       "external_research": {
         "status": "LIMITADA",
@@ -868,7 +871,7 @@
             "return_path": "Consulta contextual en la misma actividad; mantener posición y respuesta.",
             "clarity": "Mostrar situación y pregunta por separado; explicar términos nuevos antes de pedir inferencia.",
             "feedback": "Explicar regla y causa probable por alternativa; permitir revisar el modelo y reintentar.",
-            "worked_example": "Distinguir una unidad que crece de dos descendientes observados. Comparación manipulable de nutrición y temperatura.",
+            "worked_example": "Distinguir una unidad que crece de dos descendientes observados. Comparación manipulable de nutrición y temperatura. Calcular cambios de recuento con datos hipotéticos y distinguir una variable controlada de dos confundidas.",
             "fading": "Primero explicación y ejemplo, después actividad guiada y finalmente caso nuevo sin pistas.",
             "independent_oracle": "Conservar el oráculo del plan para CE-T1; postulado a partir de divisiones observadas.; revisar estímulos nuevos independientemente.",
             "transfer": "CE-T1; postulado a partir de divisiones observadas.; CE-T5-R4, seleccionar control experimental.",
@@ -1160,7 +1163,7 @@
             "return_path": "Consulta contextual en la misma actividad; mantener posición y respuesta.",
             "clarity": "Mostrar situación y pregunta por separado; explicar términos nuevos antes de pedir inferencia.",
             "feedback": "Explicar regla y causa probable por alternativa; permitir revisar el modelo y reintentar.",
-            "worked_example": "Una proteína secretada pasa de síntesis a procesamiento y destino. Balance hipotético de contribuciones medidas de ATP con barra interactiva.",
+            "worked_example": "Una proteína secretada pasa de síntesis a procesamiento y destino. Balance hipotético de contribuciones medidas de ATP con barra interactiva. Reconstruir aportes y calcular reducción relativa sobre el total inicial; separar nutrición y fijación de carbono.",
             "fading": "Primero explicación y ejemplo, después actividad guiada y finalmente caso nuevo sin pistas.",
             "independent_oracle": "Conservar el oráculo del plan para CE-T3; inferir aporte mitocondrial afectado sin negar otras vías.; revisar estímulos nuevos independientemente.",
             "transfer": "CE-T3; inferir aporte mitocondrial afectado sin negar otras vías.; CE-T6-R4, reconstrucción de contribuciones.",
@@ -1306,7 +1309,7 @@
             "return_path": "Consulta contextual en la misma actividad; mantener posición y respuesta.",
             "clarity": "Mostrar situación y pregunta por separado; explicar términos nuevos antes de pedir inferencia.",
             "feedback": "Explicar regla y causa probable por alternativa; permitir revisar el modelo y reintentar.",
-            "worked_example": "Una célula vegetal pierde agua pero conserva pared; explicar menor firmeza.",
+            "worked_example": "Una célula vegetal pierde agua pero conserva pared; explicar menor firmeza. Comparar función de tejido muscular y xilema como ejemplos introductorios.",
             "fading": "Primero explicación y ejemplo, después actividad guiada y finalmente caso nuevo sin pistas.",
             "independent_oracle": "Conservar el oráculo del plan para CE-T4; interpretar célula de raíz sin cloroplastos.; revisar estímulos nuevos independientemente.",
             "transfer": "CE-T4; interpretar célula de raíz sin cloroplastos.",
