@@ -32,9 +32,15 @@ export function buildBatches(tasks,limit=450){
 // Reuse the existing native submission contract, never infer semantic PASS.
 export function nativeAdmissionCandidate(e,r){
  return !!(e&&r&&r.decision==='SUBMIT_NATIVE_ADJUDICATION'&&e.id===r.id&&
-  e.queue==='REVISION_SEMANTICA'&&e.content_sha256===r.content_sha256&&e.live_content_sha256===r.content_sha256&&r.live_current===true&&
+  e.queue==='REVISION_SEMANTICA'&&hex(r.content_sha256)&&e.content_sha256===r.content_sha256&&e.live_content_sha256===r.content_sha256&&r.live_current===true&&
   [r.blockers,r.conflicts,r.insufficient,r.pending].every(x=>Array.isArray(x)&&x.length===0)&&
-  criteria.every(c=>r.criteria?.[c]?.status==='ASSESSED_SUFFICIENT'&&Number.isInteger(r.criteria[c].score)&&r.criteria[c].score>=3&&r.criteria[c].score<=4)&&
+  criteria.every(k=>{
+   const c=r.criteria?.[k];
+   return c?.status==='ASSESSED_SUFFICIENT'&&Number.isInteger(c.score)&&c.score>=3&&c.score<=4&&
+    typeof c.reason==='string'&&c.reason.trim().length>0&&Array.isArray(c.evidence)&&
+    c.evidence.some(v=>v?.kind==='INDIVIDUAL_CRITERION'&&v.reason===c.reason&&
+     typeof v.receipt_id==='string'&&v.receipt_id.trim()&&typeof v.source_ref==='string'&&v.source_ref.trim()&&hex(v.source_sha256));
+  })&&
   r.criteria.B.oracle_status==='VERIFIED');
 }
 export function playBatches(index,queue,dossiers,models=new Map()){

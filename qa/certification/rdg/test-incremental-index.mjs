@@ -521,7 +521,11 @@ test('STEM-01/06 admission dispatch and work batching share the exact native eli
  for(const change of [
   r=>{r.blockers=['UNRESOLVED']},r=>{r.conflicts=['G']},
   r=>{r.live_current=false},r=>{r.criteria.H.score=5},
-  r=>{r.criteria.H.score=3.5},r=>{r.criteria.B.oracle_status='INCONCLUSIVE'}
+  r=>{r.criteria.H.score=3.5},r=>{r.criteria.B.oracle_status='INCONCLUSIVE'},
+  r=>{r.criteria.H.reason=' '},r=>{r.criteria.H.evidence=[]},
+  r=>{r.criteria.H.evidence=r.criteria.H.evidence.map(e=>({...e,kind:'SUBCHECK'}))},
+  r=>{r.criteria.H.evidence=r.criteria.H.evidence.map(e=>({...e,source_sha256:'invalid'}))},
+  r=>{r.criteria.H.evidence=r.criteria.H.evidence.map(e=>({...e,reason:'different decision'}))}
  ]){
   const x=fresh(),record=x.adjudication.records.find(r=>r.id==='y');change(record);
   assert.throws(()=>run(x),/invalid ADM admission candidate/);
