@@ -1,13 +1,13 @@
 import {afterEach,beforeEach,expect,it} from "vitest";
 import {cleanup,fireEvent,render,screen,within} from "@testing-library/react";
-import {OperationsReviewR6,R6_STAGES} from "@/components/review/OperationsReviewR6";
+import {OperationsReviewR6,R6_STAGES,R6_TRANSFER} from "@/components/review/OperationsReviewR6";
 import {CellReviewR4,CELL_R4_STAGES,CELL_R4_TRANSFER} from "@/components/review/CellReviewR4";
 import {R5_STAGES} from "@/components/review/OperationsReviewR5";
 import {CELL_R2_STAGES} from "@/components/review/CellReviewR2";
 import {LearningBridge,LEARNING_BRIDGES} from "@/components/review/LearningBridge";
 beforeEach(()=>localStorage.clear());afterEach(cleanup);
 it("retains all historical learning and transfer stimuli and positions, not just counts",()=>{
- expect(R6_STAGES).toEqual(R5_STAGES);expect(CELL_R4_STAGES.slice(0,CELL_R2_STAGES.length)).toEqual(CELL_R2_STAGES);expect(CELL_R4_STAGES.length).toBe(CELL_R2_STAGES.length+2);
+ expect(R6_STAGES.slice(0,R5_STAGES.length)).toEqual(R5_STAGES);expect(R6_STAGES.length).toBe(R5_STAGES.length+1);expect(CELL_R4_STAGES.slice(0,CELL_R2_STAGES.length)).toEqual(CELL_R2_STAGES);expect(CELL_R4_STAGES.length).toBe(CELL_R2_STAGES.length+2);
  expect(Object.keys(LEARNING_BRIDGES).sort()).toEqual(["CE-01","CE-02","CE-03","CE-04","OP-01","OP-02","OP-03","OP-04"]);
  for(const b of Object.values(LEARNING_BRIDGES))for(const field of [b.foundation,b.rule,b.example,b.play,b.study,b.exam])expect(field.length).toBeGreaterThan(20);
 });
@@ -88,7 +88,7 @@ it("native UNI structural profiles cover all four objectives in both successor p
  const {execFileSync}=await import("node:child_process");
  // @ts-expect-error native JS validator
  const {validateUniReview}=await import("../../qa/certification/rdg/validate.mjs");
- for(const path of ["qa/certification/rdg/plans/MAT-ARIT-01-R6-UNI-candidate.json","qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json"]){const p=JSON.parse(readFileSync(path,"utf8"));const spec=p.route_specs[0];const stages=path.includes("MAT-ARIT")?R6_STAGES:CELL_R4_STAGES;const guided=stages.flatMap(x=>x.kind==="lesson"||x.kind==="guided"?[x.task]:[]);const transfers=stages.flatMap(x=>x.kind==="transfer"?[x.task]:[]);expect(spec.activities.map((x:{id:string;prompt:string})=>[x.id,x.prompt])).toEqual(guided.map(q=>[q.id,q.prompt]));expect(spec.transfer_tasks.map((x:{prompt:string})=>x.prompt)).toEqual(transfers.map(q=>q.prompt));expect(validateUniReview(spec)).toMatchObject({status:"PASS_STRUCTURAL",profiles:4});const report=JSON.parse(execFileSync(process.execPath,["--import","./scripts/ts-resolve.mjs","qa/certification/rdg/validate.mjs",path,"--uni"],{encoding:"utf8"}));expect(report.status).toBe("PASS_STRUCTURAL");expect(report.uni).toEqual([expect.objectContaining({profiles:4,status:"PASS_STRUCTURAL"})]);}
+ for(const path of ["qa/certification/rdg/plans/MAT-ARIT-01-R6-UNI-candidate.json","qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json"]){const p=JSON.parse(readFileSync(path,"utf8"));const spec=p.route_specs[0];const stages=path.includes("MAT-ARIT")?R6_STAGES:CELL_R4_STAGES;const guided=stages.flatMap(x=>x.kind==="lesson"||x.kind==="guided"?[x.task]:[]);const transfers=stages.flatMap(x=>x.kind==="transfer"?[x.task]:[]);expect(spec.activities.map((x:{id:string;prompt:string})=>[x.id,x.prompt])).toEqual(guided.map(q=>[q.id,q.prompt]));expect(spec.transfer_tasks.map((x:{prompt:string})=>x.prompt)).toEqual(transfers.map(q=>q.prompt));expect(validateUniReview(spec)).toMatchObject({status:"PASS_STRUCTURAL",profiles:path.includes("MAT-ARIT")?8:4});const report=JSON.parse(execFileSync(process.execPath,["--import","./scripts/ts-resolve.mjs","qa/certification/rdg/validate.mjs",path,"--uni"],{encoding:"utf8"}));expect(report.status).toBe("PASS_STRUCTURAL");expect(report.uni).toEqual([expect.objectContaining({profiles:path.includes("MAT-ARIT")?8:4,status:"PASS_STRUCTURAL"})]);}
 },120000);
 
 it("Cell R4 explains nutrition and both tissue examples, without adding a reserved stimulus",()=>{
@@ -97,4 +97,9 @@ it("Cell R4 explains nutrition and both tissue examples, without adding a reserv
  expect(screen.getByText(/Un tejido es un conjunto organizado/)).toHaveTextContent("el xilema vegetal conduce agua y minerales");
  expect(screen.getByText(/Un tejido es un conjunto organizado/)).toHaveTextContent("tejido muscular animal");
  expect(screen.getByText(/Para expresar una reducción como porcentaje/)).toHaveTextContent("divide la disminución entre el total inicial");
+});
+
+it("R6 T35: recover initial inventory with independent forward oracle, no help or answer before checking",()=>{
+ const q=R6_TRANSFER.at(-1)!;expect(q.id).toBe("T35-R6");const initial=94-(-5*8+3*12+6);expect(initial).toBe(92);expect(initial-40+36+6).toBe(94);expect(q.answer).toBe("94 + 5 × 8 − 3 × 12 − 6");expect(new Set(q.options).size).toBe(4);expect(Object.keys(q.errors).sort()).toEqual(q.options.filter(x=>x!==q.answer).sort());expect(q.hint).toBeUndefined();expect(q.bridge).toBeUndefined();
+ localStorage.setItem("adm-rdg-operations-r5-position",String(R6_STAGES.length-1));render(<OperationsReviewR6 back={<span>Regresar</span>}/>);expect(screen.getByText(q.prompt)).toBeInTheDocument();expect(screen.queryByRole("region",{name:"Fundamentos y puente a otros modos"})).toBeNull();expect(screen.queryByRole("group",{name:"Decisión de razonamiento"})).toBeNull();expect(screen.queryByText(q.explanation)).toBeNull();fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:q.answer,exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));expect(screen.getByText(q.explanation)).toBeInTheDocument();
 });
