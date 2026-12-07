@@ -29,3 +29,39 @@ export function reconstructOperationsGameBasicIntermediate(text:string):Support|
  for(const [re,objective,nodes,procedure,solve] of cases){const x=matched(s,re,objective,nodes,procedure,solve);if(x)return x;}
  return null;
 }
+
+// Reuse the taught procedures for equivalent calculations across games.
+// Read visible data only; do not use oracle.inputs, expected, family or seed.
+// For construction the first step must also match the exact visible question.
+type Calculation={objective:string;node:string;procedure:string;value:number;intermediate:number;stepLabel:string};
+type CalculationRule=[RegExp,string,string,string,string,(n:number[])=>[number,number]];
+const calculationRules:CalculationRule[]=[
+ [/^Resuelve \((\d+)\+(\d+)\)×(\d+)\. ¿Cuál es el resultado\?$/,"OP-01","A2","Agrupar antes de multiplicar.","Calcula la suma que queda dentro del paréntesis",([a,b,c])=>[(a+b)*c,a+b]],
+ [/^La expresión original es \((\d+)\+(\d+)\)×(\d+)\. Si el segundo sumando aumenta 2 y el factor exterior disminuye 1, ¿cuánto vale la expresión modificada\?$/,"OP-02","A4","Modificar los operandos antes de calcular.","Calcula la suma que queda dentro del paréntesis",([a,b,c])=>[(a+b+2)*(c-1),a+b+2]],
+ [/^Calcula (\d+)\s*-\s*\(-(\d+)\)\s*-\s*(\d+)\. ¿Cuál es el resultado\?$/,"OP-01","A11","Restar un negativo como suma de su opuesto.","Calcula la resta del entero negativo",([a,b,c])=>[a+b-c,a+b]],
+ [/^Calcula (\d+)\s*÷\s*\((\d+)\s*\+\s*(\d+)\)\. ¿Cuál es el resultado\?$/,"OP-01","A3","Evaluar el divisor completo y no nulo.","Suma los términos del divisor",([a,b,c])=>[a/(b+c),b+c]],
+ [/^Calcula -(\d+)\s*×\s*(\d+)\s*\+\s*(\d+)\. ¿Cuál es el resultado\?$/,"OP-01","A12","Producto de signos distintos antes de sumar.","Calcula el producto con signo",([a,b,c])=>[-a*b+c,-a*b]],
+ [/^Calcula \((\d+)\s*-\s*(\d+)\)\s*÷\s*(\d+)\s*\+\s*(\d+)\. ¿Cuál es el resultado\?$/,"OP-01","A3","Resolver numerador y distinguir cero dividido por no cero de divisor cero.","Calcula el numerador agrupado",([a,b,c,d])=>[(a-b)/c+d,a-b]],
+ [/^Calcula \((\d+)\s*-\s*(\d+)\)\s*÷\s*(\d+)\s*\+\s*\((\d+)\s*-\s*(\d+)\)\. ¿Cuál es el resultado\?$/,"OP-01","A3","Evaluar ambas agrupaciones y el cociente no nulo en el divisor.","Calcula el numerador agrupado",([a,b,c,d,e])=>[(a-b)/c+d-e,a-b]],
+ [/^Calcula (\d+)÷(\d+)×(\d+)-(\d+)\. ¿Cuál es el resultado\?$/,"OP-01","A3","Dividir y multiplicar de izquierda a derecha antes de restar.","Resuelve primero la división",([a,b,c,d])=>[a/b*c-d,a/b]],
+ [/^Calcula (\d+)\+(\d+)×(\d+)\. ¿Cuál es el resultado\?$/,"OP-01","A2","Multiplicar antes de sumar.","Calcula el producto antes de sumar",([a,b,c])=>[a+b*c,b*c]],
+ [/^Un ascensor parte del nivel -(\d+), sube (\d+) niveles y baja (\d+)\. ¿En qué nivel termina\?$/,"OP-01","A1","Interpretar posición inicial con signo y cambios orientados.","Determina el nivel después de subir",([a,b,c])=>[-a+b-c,-a+b]],
+ [/^Una persona tiene L (\d+)\. Compra (\d+) artículos a L (\d+) cada uno y otro artículo por L (\d+)\. ¿Cuánto dinero le queda, en lempiras\?$/,"OP-02","A10","Multiplicar precio unitario y descontar dos gastos.","Calcula el costo de los artículos de igual precio",([a,b,c,d])=>[a-b*c-d,b*c]],
+ [/^Un depósito termina con (\d+) unidades tras recibir (\d+) cajas de (\d+) unidades y retirar (\d+) unidades\. ¿Cuántas unidades tenía antes de esos movimientos\?$/,"OP-02","A18","Invertir los flujos para recuperar el total inicial.","Calcula las unidades recibidas",([a,b,c,d])=>[a-b*c+d,b*c]],
+ [/^Una expresión vale \((\d+) \+ (\d+)\) × (\d+)\. Se aumenta el primer sumando en (\d+) y se reduce el factor en (\d+)\. ¿Cuál es la diferencia \(valor nuevo menos valor original\)\?$/,"OP-02","A17","Comparar expresión modificada menos original.","Calcula la suma de los operandos originales",([a,b,c,d,e])=>[(a+b+d)*(c-e)-(a+b)*c,a+b]],
+ [/^Se vaciaron (\d+) cajas con igual cantidad de piezas\. Después de retirar (\d+) piezas del total, quedan (\d+)\. ¿Cuántas piezas tenía cada caja\?$/,"OP-02","A7","Deshacer retiro antes de repartir.","Reconstruye el total anterior al retiro",([a,b,c])=>[(c+b)/a,c+b]],
+ [/^Una bodega tiene (\d+) cajas con (\d+) piezas cada una\. Retira (\d+) cajas completas y agrega (\d+) piezas a cada caja restante\. ¿Cuántas piezas quedan en total\?$/,"OP-02","A19","Cambiar cantidad de grupos y contenido de cada grupo.","Calcula cuántas cajas quedan",([a,b,c,d])=>[(a-c)*(b+d),a-c]],
+ [/^Entran (\d+) paquetes de (\d+) unidades y salen (\d+) paquetes de (\d+) unidades\. ¿Cuál es el aumento neto de unidades\?$/,"OP-02","A18","Calcular ambos flujos en unidades y restarlos.","Calcula las unidades que entran",([a,b,c,d])=>[a*b-c*d,a*b]],
+ [/^Hay (\d+) cajas con (\d+) piezas cada una\. Se retiran (\d+) grupos de (\d+) piezas y se reparte el resto entre (\d+) personas por igual\. ¿Cuántas piezas recibe cada persona\?$/,"OP-02","A19","Calcular disponibilidad antes de repartir.","Calcula el total de piezas después de retirar los grupos",([a,b,c,d,e])=>[(a*b-c*d)/e,a*b-c*d]],
+ [/^Para comprar (\d+) cuadernos, la tienda A cobra L (\d+) por cuaderno más L (\d+) por el pedido; la B cobra L (\d+) por cuaderno más L (\d+) por el pedido\. ¿Cuál es el costo de B menos el costo de A, en lempiras\?$/,"OP-02","A10","Comparar costos completos incluyendo un cargo fijo por pedido.","Calcula el costo completo en la tienda A",([n,p,f,v,h])=>[n*v+h-(n*p+f),n*p+f]]
+];
+export function reconstructOperationsGameCalculation(prompt:string):Calculation|null{
+ const s=prompt.replace(/−/g,"-");
+ for(const [re,objective,node,procedure,stepLabel,solve] of calculationRules){
+  const m=re.exec(s);if(!m)continue;
+  const [value,intermediate]=solve(m.slice(1).map(Number));
+  if(!Number.isSafeInteger(value)||!Number.isSafeInteger(intermediate))throw Error("noninteger calculation "+prompt);
+  return {objective,node,procedure,value,intermediate,stepLabel};
+ }
+ return null;
+}
