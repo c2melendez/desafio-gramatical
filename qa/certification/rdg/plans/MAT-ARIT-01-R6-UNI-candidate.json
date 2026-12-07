@@ -1574,6 +1574,590 @@
               "mobile": "Representaciones adaptables, verificar recorrido real.",
               "low_bandwidth": "Código y SVG local sin dependencias remotas."
             }
+          },
+          {
+            "id": "division-producto-izquierda-derecha",
+            "objective_ids": [
+              "OP-01"
+            ],
+            "observable": "Seleccionar y justificar el primer paso de una cadena de cociente y producto.",
+            "depth": "Contrastar a ÷ b × c con a ÷ (b × c), conservando el alcance del divisor.",
+            "diagnosis": "A3: detectar Multiplicar antes de dividir por creer que el producto tiene mayor prioridad.",
+            "recovery": "Multiplicación y división tienen igual prioridad: evaluar de izquierda a derecha salvo agrupación; divisor distinto de cero. 36 ÷ 6 × 4 = 24; 36 ÷ (6 × 4) = 3/2.",
+            "return_path": "Fundamentos y puente en la misma actividad; abrir o cerrar consulta sin perder selección ni posición.",
+            "clarity": "Enunciado, predicción opcional, apoyo voluntario y respuesta claramente diferenciados.",
+            "feedback": "Conservar explicación causal por opción, reintento, foco en resultado y recuperación no punitiva.",
+            "worked_example": "36 ÷ 6 × 4 = 24; 36 ÷ (6 × 4) = 3/2.",
+            "fading": "Ejemplo consultable; resolver voluntariamente con o sin apoyo; transferencia independiente sin puente ni pista.",
+            "independent_oracle": "Comprobar por evaluación independiente o sustitución; verificación específica pendiente.",
+            "transfer": "T5: aplicación mixta; verificar transferencia específica de la cadena división-producto.",
+            "review": "Retornar a cualquier competencia y recuperar reglas desde la actividad.",
+            "progress": "Guardar posición local de la ruta, no inferir dominio.",
+            "hypothesis": "La recuperación previa de division-producto-izquierda-derecha reducirá el error: Multiplicar antes de dividir por creer que el producto tiene mayor prioridad.",
+            "indicator": "Registrar primer paso, explicación y acierto de transferencia inédita sin ayuda por nivel. No medido.",
+            "representation": "Secuencia simbólica ordenable con divisor destacado",
+            "representation_limit": "Representación discreta de operaciones; no acredita dominio por interacción.",
+            "sequence_rationale": "Diagnóstico no obligatorio, fundamento, Contrastar a ÷ b × c con a ÷ (b × c), conservando el alcance del divisor. Práctica en A3 y retirada de ayudas antes de transferencia.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer cociente, producto y alcance del divisor.",
+                "depth": "Reconocimiento",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Multiplicación y división tienen igual prioridad: evaluar de izquierda a derecha salvo agrupación; divisor distinto de cero.",
+                "depth": "Comprensión",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Contrastar a ÷ b × c con a ÷ (b × c), conservando el alcance del divisor.",
+                "depth": "Aplicación",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Seleccionar y justificar el primer paso de una cadena de cociente y producto.",
+                "depth": "PHUMA",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "T5: aplicación mixta; verificar transferencia específica de la cadena división-producto.",
+                "depth": "Autónoma",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Contrastar a ÷ b × c con a ÷ (b × c), conservando el alcance del divisor.",
+                "provenance": "Hipótesis específica pendiente de validación"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Contrastar a ÷ b × c con a ÷ (b × c), conservando el alcance del divisor.",
+                "provenance": "Hipótesis específica pendiente de validación"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Contrastar a ÷ b × c con a ÷ (b × c), conservando el alcance del divisor.",
+                "provenance": "Hipótesis específica pendiente de validación"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Contrastar a ÷ b × c con a ÷ (b × c), conservando el alcance del divisor.",
+                "provenance": "Hipótesis específica pendiente de validación"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Secuencia simbólica ordenable con divisor destacado",
+                "simulation": false,
+                "learning": "Seleccionar y justificar el primer paso de una cadena de cociente y producto.",
+                "cognitive_load": "Representación focalizada y texto visible",
+                "evidence": "Recursos WWC, EEF y REL ya registrados: principio general, no eficacia específica medida.",
+                "accessibility": "Texto y controles nativos; comprobar paridad",
+                "cost": "Reutilizar recursos de R6",
+                "verifiability": "Contrastar a ÷ b × c con a ÷ (b × c), conservando el alcance del divisor. Verificar clave independiente y retirada de ayudas."
+              },
+              {
+                "id": "D2",
+                "design": "Árbol editable de operadores y agrupaciones",
+                "simulation": true,
+                "learning": "Seleccionar y justificar el primer paso de una cadena de cociente y producto.",
+                "cognitive_load": "Control de estados y riesgo de carga adicional",
+                "evidence": "Recursos WWC, EEF y REL ya registrados: principio general, no eficacia específica medida.",
+                "accessibility": "Requiere controles de teclado y alternativa textual",
+                "cost": "Implementación y verificación adicional",
+                "verifiability": "Contrastar a ÷ b × c con a ÷ (b × c), conservando el alcance del divisor. Verificar clave independiente y retirada de ayudas."
+              },
+              {
+                "id": "D3",
+                "design": "Comparar dos soluciones escritas y justificar el error",
+                "simulation": false,
+                "learning": "Seleccionar y justificar el primer paso de una cadena de cociente y producto.",
+                "cognitive_load": "Comparación escrita sin animación",
+                "evidence": "Recursos WWC, EEF y REL ya registrados: principio general, no eficacia específica medida.",
+                "accessibility": "Texto y controles nativos; comprobar paridad",
+                "cost": "Reutilizar recursos de R6",
+                "verifiability": "Contrastar a ÷ b × c con a ÷ (b × c), conservando el alcance del divisor. Verificar clave independiente y retirada de ayudas."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Reutiliza A3 y recuperación voluntaria con una representación pertinente al procedimiento. No requiere simulación. La transferencia específica se verifica por separado.",
+            "research_ids": [
+              "wwc-2007",
+              "ops-existing-0",
+              "ops-existing-1"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones y detalles nativos, foco de retroalimentación.",
+              "screen_reader": "Fundamento y estado textual de cada representación.",
+              "mobile": "Representaciones adaptables, verificar recorrido real.",
+              "low_bandwidth": "Código y SVG local sin dependencias remotas."
+            }
+          },
+          {
+            "id": "reconstruir-inventario-inicial",
+            "objective_ids": [
+              "OP-02"
+            ],
+            "observable": "Recuperar inventario inicial desconocido y comprobarlo hacia adelante.",
+            "depth": "Convertir a unidades comunes, invertir cambios y comprobar con el modelo directo.",
+            "diagnosis": "A18: detectar Sumar entradas al estado final o tratar paquetes como piezas.",
+            "recovery": "Final = inicial + entradas − salidas; recuperar inicial invirtiendo el efecto neto. Final 73 piezas, entrada 3×8 y salida 5: inicial 73+5−24=54; 54+24−5=73.",
+            "return_path": "Fundamentos y puente en la misma actividad; abrir o cerrar consulta sin perder selección ni posición.",
+            "clarity": "Enunciado, predicción opcional, apoyo voluntario y respuesta claramente diferenciados.",
+            "feedback": "Conservar explicación causal por opción, reintento, foco en resultado y recuperación no punitiva.",
+            "worked_example": "Final 73 piezas, entrada 3×8 y salida 5: inicial 73+5−24=54; 54+24−5=73.",
+            "fading": "Ejemplo consultable; resolver voluntariamente con o sin apoyo; transferencia independiente sin puente ni pista.",
+            "independent_oracle": "Comprobar por evaluación independiente o sustitución; verificación específica pendiente.",
+            "transfer": "REQUIERE_TRANSFERENCIA_ESPECIFICA: T26/T31-R5 son aplicaciones directas, no acreditan reconstrucción inversa.",
+            "review": "Retornar a cualquier competencia y recuperar reglas desde la actividad.",
+            "progress": "Guardar posición local de la ruta, no inferir dominio.",
+            "hypothesis": "La recuperación previa de reconstruir-inventario-inicial reducirá el error: Sumar entradas al estado final o tratar paquetes como piezas.",
+            "indicator": "Registrar primer paso, explicación y acierto de transferencia inédita sin ayuda por nivel. No medido.",
+            "representation": "Tabla de estados y cambios con unidades explícitas",
+            "representation_limit": "Representación discreta de operaciones; no acredita dominio por interacción.",
+            "sequence_rationale": "Diagnóstico no obligatorio, fundamento, Convertir a unidades comunes, invertir cambios y comprobar con el modelo directo. Práctica en A18 y retirada de ayudas antes de transferencia.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir piezas, cajas, piezas por caja, entradas y salidas.",
+                "depth": "Reconocimiento",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Final = inicial + entradas − salidas; recuperar inicial invirtiendo el efecto neto.",
+                "depth": "Comprensión",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Convertir a unidades comunes, invertir cambios y comprobar con el modelo directo.",
+                "depth": "Aplicación",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Recuperar inventario inicial desconocido y comprobarlo hacia adelante.",
+                "depth": "PHUMA",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "REQUIERE_TRANSFERENCIA_ESPECIFICA: T26/T31-R5 son aplicaciones directas, no acreditan reconstrucción inversa.",
+                "depth": "Autónoma",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Convertir a unidades comunes, invertir cambios y comprobar con el modelo directo.",
+                "provenance": "Hipótesis específica pendiente de validación"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Convertir a unidades comunes, invertir cambios y comprobar con el modelo directo.",
+                "provenance": "Hipótesis específica pendiente de validación"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Convertir a unidades comunes, invertir cambios y comprobar con el modelo directo.",
+                "provenance": "Hipótesis específica pendiente de validación"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Convertir a unidades comunes, invertir cambios y comprobar con el modelo directo.",
+                "provenance": "Hipótesis específica pendiente de validación"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Tabla de estados y cambios con unidades explícitas",
+                "simulation": false,
+                "learning": "Recuperar inventario inicial desconocido y comprobarlo hacia adelante.",
+                "cognitive_load": "Representación focalizada y texto visible",
+                "evidence": "Recursos WWC, EEF y REL ya registrados: principio general, no eficacia específica medida.",
+                "accessibility": "Texto y controles nativos; comprobar paridad",
+                "cost": "Reutilizar recursos de R6",
+                "verifiability": "Convertir a unidades comunes, invertir cambios y comprobar con el modelo directo. Verificar clave independiente y retirada de ayudas."
+              },
+              {
+                "id": "D2",
+                "design": "Inventario manipulable con entradas y salidas reversibles",
+                "simulation": true,
+                "learning": "Recuperar inventario inicial desconocido y comprobarlo hacia adelante.",
+                "cognitive_load": "Control de estados y riesgo de carga adicional",
+                "evidence": "Recursos WWC, EEF y REL ya registrados: principio general, no eficacia específica medida.",
+                "accessibility": "Requiere controles de teclado y alternativa textual",
+                "cost": "Implementación y verificación adicional",
+                "verifiability": "Convertir a unidades comunes, invertir cambios y comprobar con el modelo directo. Verificar clave independiente y retirada de ayudas."
+              },
+              {
+                "id": "D3",
+                "design": "Flechas inversas y ecuación textual",
+                "simulation": false,
+                "learning": "Recuperar inventario inicial desconocido y comprobarlo hacia adelante.",
+                "cognitive_load": "Comparación escrita sin animación",
+                "evidence": "Recursos WWC, EEF y REL ya registrados: principio general, no eficacia específica medida.",
+                "accessibility": "Texto y controles nativos; comprobar paridad",
+                "cost": "Reutilizar recursos de R6",
+                "verifiability": "Convertir a unidades comunes, invertir cambios y comprobar con el modelo directo. Verificar clave independiente y retirada de ayudas."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Reutiliza A18 y recuperación voluntaria con una representación pertinente al procedimiento. No requiere simulación. La transferencia específica se verifica por separado.",
+            "research_ids": [
+              "wwc-2007",
+              "ops-existing-0",
+              "ops-existing-1"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones y detalles nativos, foco de retroalimentación.",
+              "screen_reader": "Fundamento y estado textual de cada representación.",
+              "mobile": "Representaciones adaptables, verificar recorrido real.",
+              "low_bandwidth": "Código y SVG local sin dependencias remotas."
+            }
+          },
+          {
+            "id": "factor-comun-diferencia-compuesta",
+            "objective_ids": [
+              "OP-03"
+            ],
+            "observable": "Justificar extracción del factor común y conservación del alcance del cociente.",
+            "depth": "Identificar factor idéntico, agrupar diferencia, dividir el grupo y comprobar expandiendo.",
+            "diagnosis": "A25-R5: detectar Cancelar sumandos o dividir solo uno de los productos.",
+            "recovery": "ab−ac=a(b−c); el divisor afecta todo el numerador agrupado. [(18−8)×7−(18−8)×3]÷4+1=11; comprobar (70−30)÷4+1.",
+            "return_path": "Fundamentos y puente en la misma actividad; abrir o cerrar consulta sin perder selección ni posición.",
+            "clarity": "Enunciado, predicción opcional, apoyo voluntario y respuesta claramente diferenciados.",
+            "feedback": "Conservar explicación causal por opción, reintento, foco en resultado y recuperación no punitiva.",
+            "worked_example": "[(18−8)×7−(18−8)×3]÷4+1=11; comprobar (70−30)÷4+1.",
+            "fading": "Ejemplo consultable; resolver voluntariamente con o sin apoyo; transferencia independiente sin puente ni pista.",
+            "independent_oracle": "Comprobar por evaluación independiente o sustitución; verificación específica pendiente.",
+            "transfer": "T32-R5: cancelación de productos; pendiente transferencia específica de factor común con cociente y traslado.",
+            "review": "Retornar a cualquier competencia y recuperar reglas desde la actividad.",
+            "progress": "Guardar posición local de la ruta, no inferir dominio.",
+            "hypothesis": "La recuperación previa de factor-comun-diferencia-compuesta reducirá el error: Cancelar sumandos o dividir solo uno de los productos.",
+            "indicator": "Registrar primer paso, explicación y acierto de transferencia inédita sin ayuda por nivel. No medido.",
+            "representation": "Ramas de productos y factor idéntico destacado",
+            "representation_limit": "Representación discreta de operaciones; no acredita dominio por interacción.",
+            "sequence_rationale": "Diagnóstico no obligatorio, fundamento, Identificar factor idéntico, agrupar diferencia, dividir el grupo y comprobar expandiendo. Práctica en A25-R5 y retirada de ayudas antes de transferencia.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer factores, resta de grupos y cociente de un grupo completo.",
+                "depth": "Reconocimiento",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "ab−ac=a(b−c); el divisor afecta todo el numerador agrupado.",
+                "depth": "Comprensión",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Identificar factor idéntico, agrupar diferencia, dividir el grupo y comprobar expandiendo.",
+                "depth": "Aplicación",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Justificar extracción del factor común y conservación del alcance del cociente.",
+                "depth": "PHUMA",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "T32-R5: cancelación de productos; pendiente transferencia específica de factor común con cociente y traslado.",
+                "depth": "Autónoma",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Identificar factor idéntico, agrupar diferencia, dividir el grupo y comprobar expandiendo.",
+                "provenance": "Hipótesis específica pendiente de validación"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Identificar factor idéntico, agrupar diferencia, dividir el grupo y comprobar expandiendo.",
+                "provenance": "Hipótesis específica pendiente de validación"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Identificar factor idéntico, agrupar diferencia, dividir el grupo y comprobar expandiendo.",
+                "provenance": "Hipótesis específica pendiente de validación"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Identificar factor idéntico, agrupar diferencia, dividir el grupo y comprobar expandiendo.",
+                "provenance": "Hipótesis específica pendiente de validación"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Ramas de productos y factor idéntico destacado",
+                "simulation": false,
+                "learning": "Justificar extracción del factor común y conservación del alcance del cociente.",
+                "cognitive_load": "Representación focalizada y texto visible",
+                "evidence": "Recursos WWC, EEF y REL ya registrados: principio general, no eficacia específica medida.",
+                "accessibility": "Texto y controles nativos; comprobar paridad",
+                "cost": "Reutilizar recursos de R6",
+                "verifiability": "Identificar factor idéntico, agrupar diferencia, dividir el grupo y comprobar expandiendo. Verificar clave independiente y retirada de ayudas."
+              },
+              {
+                "id": "D2",
+                "design": "Balanza manipulable de expresiones equivalentes",
+                "simulation": true,
+                "learning": "Justificar extracción del factor común y conservación del alcance del cociente.",
+                "cognitive_load": "Control de estados y riesgo de carga adicional",
+                "evidence": "Recursos WWC, EEF y REL ya registrados: principio general, no eficacia específica medida.",
+                "accessibility": "Requiere controles de teclado y alternativa textual",
+                "cost": "Implementación y verificación adicional",
+                "verifiability": "Identificar factor idéntico, agrupar diferencia, dividir el grupo y comprobar expandiendo. Verificar clave independiente y retirada de ayudas."
+              },
+              {
+                "id": "D3",
+                "design": "Comparar solución directa y factorizada",
+                "simulation": false,
+                "learning": "Justificar extracción del factor común y conservación del alcance del cociente.",
+                "cognitive_load": "Comparación escrita sin animación",
+                "evidence": "Recursos WWC, EEF y REL ya registrados: principio general, no eficacia específica medida.",
+                "accessibility": "Texto y controles nativos; comprobar paridad",
+                "cost": "Reutilizar recursos de R6",
+                "verifiability": "Identificar factor idéntico, agrupar diferencia, dividir el grupo y comprobar expandiendo. Verificar clave independiente y retirada de ayudas."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Reutiliza A25-R5 y recuperación voluntaria con una representación pertinente al procedimiento. No requiere simulación. La transferencia específica se verifica por separado.",
+            "research_ids": [
+              "wwc-2007",
+              "ops-existing-0",
+              "ops-existing-1"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones y detalles nativos, foco de retroalimentación.",
+              "screen_reader": "Fundamento y estado textual de cada representación.",
+              "mobile": "Representaciones adaptables, verificar recorrido real.",
+              "low_bandwidth": "Código y SVG local sin dependencias remotas."
+            }
+          },
+          {
+            "id": "r63-inversa-dos-raices",
+            "objective_ids": [
+              "OP-04"
+            ],
+            "observable": "Resolver igualdad con dos raíces exactas y una incógnita dentro de un producto.",
+            "depth": "Separar raíces conocidas y término desconocido; verificar factor no nulo antes de dividir.",
+            "diagnosis": "A24-R5: detectar Elegir raíz negativa, invertir mal el signo o dividir por un factor cero.",
+            "recovery": "Evaluar raíces exactas, aislar el grupo, invertir operaciones y comprobar sustitución. (√49−2)(x+√9)=40; 5(x+3)=40; x=5; comprobación 5×8=40.",
+            "return_path": "Fundamentos y puente en la misma actividad; abrir o cerrar consulta sin perder selección ni posición.",
+            "clarity": "Enunciado, predicción opcional, apoyo voluntario y respuesta claramente diferenciados.",
+            "feedback": "Conservar explicación causal por opción, reintento, foco en resultado y recuperación no punitiva.",
+            "worked_example": "(√49−2)(x+√9)=40; 5(x+3)=40; x=5; comprobación 5×8=40.",
+            "fading": "Ejemplo consultable; resolver voluntariamente con o sin apoyo; transferencia independiente sin puente ni pista.",
+            "independent_oracle": "Comprobar por evaluación independiente o sustitución; verificación específica pendiente.",
+            "transfer": "T34-R5: igualdad mixta con raíz; verificar transferencia de dos raíces cuando la demanda nativa las exige.",
+            "review": "Retornar a cualquier competencia y recuperar reglas desde la actividad.",
+            "progress": "Guardar posición local de la ruta, no inferir dominio.",
+            "hypothesis": "La recuperación previa de r63-inversa-dos-raices reducirá el error: Elegir raíz negativa, invertir mal el signo o dividir por un factor cero.",
+            "indicator": "Registrar primer paso, explicación y acierto de transferencia inédita sin ayuda por nivel. No medido.",
+            "representation": "Secuencia de aislamiento con raíces resaltadas",
+            "representation_limit": "Representación discreta de operaciones; no acredita dominio por interacción.",
+            "sequence_rationale": "Diagnóstico no obligatorio, fundamento, Separar raíces conocidas y término desconocido; verificar factor no nulo antes de dividir. Práctica en A24-R5 y retirada de ayudas antes de transferencia.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Raíz principal no negativa, igualdad, operaciones inversas y factor no nulo.",
+                "depth": "Reconocimiento",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Evaluar raíces exactas, aislar el grupo, invertir operaciones y comprobar sustitución.",
+                "depth": "Comprensión",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Separar raíces conocidas y término desconocido; verificar factor no nulo antes de dividir.",
+                "depth": "Aplicación",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Resolver igualdad con dos raíces exactas y una incógnita dentro de un producto.",
+                "depth": "PHUMA",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "T34-R5: igualdad mixta con raíz; verificar transferencia de dos raíces cuando la demanda nativa las exige.",
+                "depth": "Autónoma",
+                "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Separar raíces conocidas y término desconocido; verificar factor no nulo antes de dividir.",
+                "provenance": "Hipótesis específica pendiente de validación"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Separar raíces conocidas y término desconocido; verificar factor no nulo antes de dividir.",
+                "provenance": "Hipótesis específica pendiente de validación"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Separar raíces conocidas y término desconocido; verificar factor no nulo antes de dividir.",
+                "provenance": "Hipótesis específica pendiente de validación"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Separar raíces conocidas y término desconocido; verificar factor no nulo antes de dividir.",
+                "provenance": "Hipótesis específica pendiente de validación"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Secuencia de aislamiento con raíces resaltadas",
+                "simulation": false,
+                "learning": "Resolver igualdad con dos raíces exactas y una incógnita dentro de un producto.",
+                "cognitive_load": "Representación focalizada y texto visible",
+                "evidence": "Recursos WWC, EEF y REL ya registrados: principio general, no eficacia específica medida.",
+                "accessibility": "Texto y controles nativos; comprobar paridad",
+                "cost": "Reutilizar recursos de R6",
+                "verifiability": "Separar raíces conocidas y término desconocido; verificar factor no nulo antes de dividir. Verificar clave independiente y retirada de ayudas."
+              },
+              {
+                "id": "D2",
+                "design": "Balanza manipulable con dos radicales y grupo",
+                "simulation": true,
+                "learning": "Resolver igualdad con dos raíces exactas y una incógnita dentro de un producto.",
+                "cognitive_load": "Control de estados y riesgo de carga adicional",
+                "evidence": "Recursos WWC, EEF y REL ya registrados: principio general, no eficacia específica medida.",
+                "accessibility": "Requiere controles de teclado y alternativa textual",
+                "cost": "Implementación y verificación adicional",
+                "verifiability": "Separar raíces conocidas y término desconocido; verificar factor no nulo antes de dividir. Verificar clave independiente y retirada de ayudas."
+              },
+              {
+                "id": "D3",
+                "design": "Contrastar un factor válido con factor nulo",
+                "simulation": false,
+                "learning": "Resolver igualdad con dos raíces exactas y una incógnita dentro de un producto.",
+                "cognitive_load": "Comparación escrita sin animación",
+                "evidence": "Recursos WWC, EEF y REL ya registrados: principio general, no eficacia específica medida.",
+                "accessibility": "Texto y controles nativos; comprobar paridad",
+                "cost": "Reutilizar recursos de R6",
+                "verifiability": "Separar raíces conocidas y término desconocido; verificar factor no nulo antes de dividir. Verificar clave independiente y retirada de ayudas."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Reutiliza A24-R5 y recuperación voluntaria con una representación pertinente al procedimiento. No requiere simulación. La transferencia específica se verifica por separado.",
+            "research_ids": [
+              "wwc-2007",
+              "ops-existing-0",
+              "ops-existing-1"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones y detalles nativos, foco de retroalimentación.",
+              "screen_reader": "Fundamento y estado textual de cada representación.",
+              "mobile": "Representaciones adaptables, verificar recorrido real.",
+              "low_bandwidth": "Código y SVG local sin dependencias remotas."
+            }
           }
         ]
       }
