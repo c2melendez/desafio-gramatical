@@ -5,6 +5,10 @@ import {CellReviewR4,CELL_R4_STAGES,CELL_R4_TRANSFER} from "@/components/review/
 import {R5_STAGES} from "@/components/review/OperationsReviewR5";
 import {CELL_R2_STAGES} from "@/components/review/CellReviewR2";
 import {LearningBridge,LEARNING_BRIDGES} from "@/components/review/LearningBridge";
+import {mathM3R197CandidatePool} from "@/lib/math-m3";
+import {MATH_LEVELS,MATH_MODES} from "@/lib/math-m1";
+import {R123_IDS} from "@/lib/math-operations-r123-candidate";
+import {R119_IDS} from "@/lib/math-operations-r119-candidate";
 beforeEach(()=>localStorage.clear());afterEach(cleanup);
 it("retains all historical learning and transfer stimuli and positions, not just counts",()=>{
  expect(R6_STAGES.slice(0,R5_STAGES.length)).toEqual(R5_STAGES);expect(R6_STAGES.length).toBe(R5_STAGES.length+4);expect(CELL_R4_STAGES.slice(0,CELL_R2_STAGES.length)).toEqual(CELL_R2_STAGES);expect(CELL_R4_STAGES.length).toBe(CELL_R2_STAGES.length+2);
@@ -146,4 +150,72 @@ it("ADM v1.11: teach inverse division and domain before guided evaluation; keep 
  render(<OperationsReviewR6 back={<span>Regresar</span>}/>);
  fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
  expect(screen.queryByText(/En 56 ÷/)).toBeNull();
+});
+
+// Independent affine reconstruction from the visible expression, not provider keys.
+// Exact integer coefficients in this reviewed cohort; reject nonlinear inputs.
+function visibleAffine(source:string):[number,number] {
+ const s=source.replace(/\s/g,"").replace(/−/g,"-").replace(/\[/g,"(").replace(/\]/g,")");
+ const tokens=s.match(/\d+|[□()+×÷-]/g)??[];
+ if(tokens.join("")!==s)throw Error("unsupported affine stimulus");
+ let i=0;
+ const atom=():[number,number]=>{
+  const x=tokens[i++];
+  if(x==="("){const v=sum();if(tokens[i++]!==")")throw Error("missing close");return v;}
+  if(x==="-"){const [a,b]=atom();return [-a,-b];}
+  if(x==="□")return [1,0];
+  if(!/^\d+$/.test(x??""))throw Error("expected visible integer");
+  return [0,Number(x)];
+ };
+ const product=():[number,number]=>{
+  let [a,b]=atom();
+  while(tokens[i]==="×"||tokens[i]==="÷"){
+   const op=tokens[i++],[c,d]=atom();
+   if(op==="×"){if(a&&c)throw Error("nonlinear");[a,b]=[a*d+b*c,b*d];}
+   else {if(c||!d)throw Error("invalid divisor");[a,b]=[a/d,b/d];}
+  }
+  return [a,b];
+ };
+ const sum=():[number,number]=>{
+  let [a,b]=product();
+  while(tokens[i]==="+"||tokens[i]==="-"){const sign=tokens[i++]==="+"?1:-1,[c,d]=product();a+=sign*c;b+=sign*d;}
+  return [a,b];
+ };
+ const value=sum();
+ if(i!==tokens.length||!value.every(Number.isSafeInteger))throw Error("incomplete or noninteger affine result");
+ return value;
+}
+it("ADM v1.11: actual Operations games, identity versus equation, no exam-form requirement",()=>{
+ const pool=MATH_LEVELS.flatMap(level=>MATH_MODES.flatMap(mode=>mathM3R197CandidatePool("Aritmética","Operaciones",level,mode)));
+ expect(pool).toHaveLength(450);expect(new Set(pool.map(q=>q.id)).size).toBe(450);
+ for(const level of MATH_LEVELS)for(const mode of MATH_MODES)expect(pool.filter(q=>q.level===level&&q.mode===mode)).toHaveLength({principiante:30,intermedio:50,avanzado:70}[level]);
+ const identityIds=new Set<string>(),equationIds=new Set<string>();
+ for(const q of pool.filter(q=>R123_IDS.includes(q.id))){
+  const claims=q.assertions.filter(a=>a.text.includes(" equivale para todo entero □ a "));
+  if(!claims.length)continue;
+  expect(q.level).toBe("avanzado");expect(q.mode).toBe("clasificar");expect(claims).toHaveLength(1);
+  const a=claims[0],m=/^En otro cálculo, la expresión (.+) equivale para todo entero □ a (.+)\.$/.exec(a.text);
+  expect(m).not.toBeNull();
+  const left=visibleAffine(m![1]),right=visibleAffine(m![2]);
+  expect(left[0]===right[0]&&left[1]===right[1]).toBe(a.truth);
+  expect(q.assertionExplanations?.[a.text]).toBeTruthy();identityIds.add(q.id);
+ }
+ expect(identityIds.size).toBe(12);
+ for(const q of pool.filter(q=>R119_IDS.includes(q.id))){
+  const m=/^Completa (.+)\. El mismo entero sustituye ambos cuadros\. ¿Cuál es\?$/.exec(q.prompt);
+  expect(m).not.toBeNull();const [l,r]=m![1].split(" = "),[a,b]=visibleAffine(l),[c,d]=visibleAffine(r);
+  expect(a-c).not.toBe(0);const x=(d-b)/(a-c);expect(Number.isSafeInteger(x)).toBe(true);
+  expect(q.options[q.answerIndex]).toBe(String(x));expect(a*x+b).toBe(c*x+d);equationIds.add(q.id);
+ }
+ expect(equationIds.size).toBe(3);
+ expect(visibleAffine("4×(□+3)−□")).toEqual(visibleAffine("3×□+12"));
+ expect(visibleAffine("3×□−12")).not.toEqual(visibleAffine("3×□+12"));
+ expect(()=>visibleAffine("□×□")).toThrow("nonlinear");
+ expect(()=>visibleAffine("3÷□")).toThrow("invalid divisor");
+ render(<LearningBridge objectiveIds={["OP-03"]}/>);
+ const details=screen.getByText("Consultar regla y ejemplo: Equivalencia y operaciones inversas").closest("details")!;details.open=true;
+ expect(screen.getByText(/Una identidad conserva/)).toHaveTextContent("una ecuación puede cumplirse solo para algunos valores");
+ expect(screen.getByText(/Probar un solo número/)).toHaveTextContent("compara el coeficiente y el término constante");
+ expect(screen.getByText(/es una identidad/)).toHaveTextContent("basta probar □ = 0");
+ console.log("ADM_OPERATIONS_GAME_PC_FOCAL "+JSON.stringify({inventory:pool.length,identity_claims:identityIds.size,equation_items:equationIds.size,ids:[...identityIds,...equationIds],pf:"NOT_APPLICABLE_GAMES",authority:"FOCAL_PROCEDURE_REVIEW_NO_PASS",new_pass:0}));
 });
