@@ -17,15 +17,29 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Test early lint planning without dependencies
+        run: bash scripts/test-preflight-changed-lint.sh
+      - name: Determine early lint scope before installing dependencies
+        id: lint_scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          scope=$(bash scripts/preflight-changed-lint.sh "$BASE_SHA" --plan)
+          case "$scope" in full|changed|none) ;; *) exit 1 ;; esac
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
+        if: steps.lint_scope.outputs.scope != 'none'
         with:
           node-version: 24
       - uses: oven-sh/setup-bun@v2
+        if: steps.lint_scope.outputs.scope != 'none'
         with:
           bun-version: latest
       - name: Install locked dependencies for early lint
+        if: steps.lint_scope.outputs.scope != 'none'
         run: bun install --frozen-lockfile
       - name: Reject source errors before expensive certification and browser jobs
+        if: steps.lint_scope.outputs.scope != 'none'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: bash scripts/preflight-changed-lint.sh "$BASE_SHA"
