@@ -117,3 +117,20 @@ it("R6 T36–T38: independent oracles, exact choices and unaided feedback",()=>{
   fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:q.answer,exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));expect(screen.getByText(q.explanation)).toBeInTheDocument();cleanup();
  }
 });
+
+it("ADM v1.11: Cell foundations teach the actual procedures before guided decisions, not only the objective label",()=>{
+ render(<LearningBridge objectiveIds={["CE-01","CE-03"]}/>);
+ expect(screen.getByText(/Distingue linaje, recuento/)).toHaveTextContent("proliferación es aumento del número de células");
+ expect(screen.getByText(/Distingue linaje, recuento/)).toHaveTextContent("función de un tejido depende de la actividad");
+ expect(screen.getByText(/Una cadena proteica puede/)).toHaveTextContent("incorporar azúcares");
+ expect(screen.getByText(/Una cadena proteica puede/)).toHaveTextContent("la glucólisis ocurre allí");
+ const details=screen.getByText("Consultar regla y ejemplo: Separar procesos, fuentes y efectos").closest("details")!;details.open=true;
+ const table=screen.getByRole("region",{name:"Interpretar fracciones celulares"});
+ expect(within(table).getByRole("table",{name:"Observaciones de una preparación separada"})).toBeInTheDocument();
+ expect(table).toHaveTextContent("No conocemos cuánto aporta cada una en la célula intacta");
+ expect(table).toHaveTextContent("mediciones separadas en condiciones comparables");
+ cleanup();
+ render(<CellReviewR4 back={<span>Regresar</span>}/>);
+ fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
+ expect(screen.queryByRole("region",{name:"Interpretar fracciones celulares"})).toBeNull();
+});
