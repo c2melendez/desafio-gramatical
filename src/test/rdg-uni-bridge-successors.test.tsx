@@ -1,13 +1,13 @@
 import {afterEach,beforeEach,expect,it} from "vitest";
 import {cleanup,fireEvent,render,screen,within} from "@testing-library/react";
-import {OperationsReviewR6,R6_STAGES} from "@/components/review/OperationsReviewR6";
+import {OperationsReviewR6,R6_STAGES,R6_TRANSFER} from "@/components/review/OperationsReviewR6";
 import {CellReviewR4,CELL_R4_STAGES,CELL_R4_TRANSFER} from "@/components/review/CellReviewR4";
 import {R5_STAGES} from "@/components/review/OperationsReviewR5";
 import {CELL_R2_STAGES} from "@/components/review/CellReviewR2";
 import {LearningBridge,LEARNING_BRIDGES} from "@/components/review/LearningBridge";
 beforeEach(()=>localStorage.clear());afterEach(cleanup);
 it("retains all historical learning and transfer stimuli and positions, not just counts",()=>{
- expect(R6_STAGES).toEqual(R5_STAGES);expect(CELL_R4_STAGES.slice(0,CELL_R2_STAGES.length)).toEqual(CELL_R2_STAGES);expect(CELL_R4_STAGES.length).toBe(CELL_R2_STAGES.length+2);
+ expect(R6_STAGES.slice(0,R5_STAGES.length)).toEqual(R5_STAGES);expect(R6_STAGES.length).toBe(R5_STAGES.length+1);expect(CELL_R4_STAGES.slice(0,CELL_R2_STAGES.length)).toEqual(CELL_R2_STAGES);expect(CELL_R4_STAGES.length).toBe(CELL_R2_STAGES.length+2);
  expect(Object.keys(LEARNING_BRIDGES).sort()).toEqual(["CE-01","CE-02","CE-03","CE-04","OP-01","OP-02","OP-03","OP-04"]);
  for(const b of Object.values(LEARNING_BRIDGES))for(const field of [b.foundation,b.rule,b.example,b.play,b.study,b.exam])expect(field.length).toBeGreaterThan(20);
 });
@@ -97,4 +97,9 @@ it("Cell R4 explains nutrition and both tissue examples, without adding a reserv
  expect(screen.getByText(/Un tejido es un conjunto organizado/)).toHaveTextContent("el xilema vegetal conduce agua y minerales");
  expect(screen.getByText(/Un tejido es un conjunto organizado/)).toHaveTextContent("tejido muscular animal");
  expect(screen.getByText(/Para expresar una reducción como porcentaje/)).toHaveTextContent("divide la disminución entre el total inicial");
+});
+
+it("R6 T35: recover initial inventory with independent forward oracle, no help or answer before checking",()=>{
+ const q=R6_TRANSFER.at(-1)!;expect(q.id).toBe("T35-R6");const initial=94-(-5*8+3*12+6);expect(initial).toBe(92);expect(initial-40+36+6).toBe(94);expect(q.answer).toBe("94 + 5 × 8 − 3 × 12 − 6");expect(new Set(q.options).size).toBe(4);expect(Object.keys(q.errors).sort()).toEqual(q.options.filter(x=>x!==q.answer).sort());expect(q.hint).toBeUndefined();expect(q.bridge).toBeUndefined();
+ localStorage.setItem("adm-rdg-operations-r5-position",String(R6_STAGES.length-1));render(<OperationsReviewR6 back={<span>Regresar</span>}/>);expect(screen.getByText(q.prompt)).toBeInTheDocument();expect(screen.queryByRole("region",{name:"Fundamentos y puente a otros modos"})).toBeNull();expect(screen.queryByRole("group",{name:"Decisión de razonamiento"})).toBeNull();expect(screen.queryByText(q.explanation)).toBeNull();fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:q.answer,exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));expect(screen.getByText(q.explanation)).toBeInTheDocument();
 });

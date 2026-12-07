@@ -10,5 +10,5 @@ describe("UNI native operations family profiles",()=>{it("binds specific profile
  const route=plan.route_specs[0];expect(route.uni_review.profiles).toHaveLength(8);
  for(const s of specs){const p=route.uni_review.profiles.find(q=>q.id===s.id)!;const members=rows.filter(q=>q.family===s.id);console.log('ADM_UNI_FAMILY_IDENTITY '+JSON.stringify({family:s.id,members:members.map(q=>({id:q.id,level:q.level,mode:q.mode})),status:members.length?'NATIVE_FAMILY_REVIEW':'HISTORICAL_ONLY_REVIEW',new_pass:0}));expect((map.links as Record<string,string[]>)[s.id]).toContain(s.activity);expect(route.activities.some(a=>a.id===s.activity&&a.objective_ids.includes(s.obj))).toBe(true);expect(p.objective_ids).toEqual([s.obj]);expect(p.alternatives).toHaveLength(3);expect(p.alternatives.some(a=>!a.simulation)).toBe(true);expect(p.independent_oracle).toContain("pendiente");expect(p.indicator).toContain("No medido");}
  expect(specs.filter(s=>rows.some(q=>q.family===s.id)).length).toBeGreaterThan(0);
- expect(route.uni_review.profiles.find(q=>q.id==="reconstruir-inventario-inicial")?.transfer).toContain("REQUIERE_TRANSFERENCIA_ESPECIFICA");
+ expect(route.uni_review.profiles.find(q=>q.id==="reconstruir-inventario-inicial")?.transfer).toContain("T35-R6");
 });});

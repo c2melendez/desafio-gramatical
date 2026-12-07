@@ -598,6 +598,14 @@
             "OP-03",
             "OP-04"
           ]
+        },
+        {
+          "prompt": "Un almacén termina el día con 94 cuadernos. Durante el día entregó 5 paquetes de 8 cuadernos, recibió 3 cajas de 12 y recuperó 6 cuadernos de los entregados. ¿Qué expresión permite recuperar la cantidad inicial?",
+          "solution": "Para reconstruir el estado inicial, invierte los movimientos: suma los 40 cuadernos entregados y resta los 36 recibidos y los 6 recuperados. Inicial = 94 + 40 − 36 − 6 = 92. Comprueba hacia adelante: 92 − 40 + 36 + 6 = 94.",
+          "oracle": "Comprobar por reconstrucción independiente: estado final = inicial − 40 + 36 + 6; resolver para inicial y sustituir. Cotejo bilateral pendiente.",
+          "objective_ids": [
+            "OP-02"
+          ]
         }
       ],
       "games": [
@@ -694,7 +702,8 @@
         "Revisar once ejemplos integrados de síntesis contra oráculos independientes, como apoyo complementario a la ruta interactiva y transferencia.",
         "Verificar estímulos de lecciones y transferencia contra los datos visibles del banco y revisar candidatos coincidentes, no solo coincidencia literal.",
         "R4: cinco transferencias inéditas T25–T29 para brechas de familias de presupuesto, inventario, diferencia de productos no idénticos y dos combinaciones radicales; comprobar oráculos, distractores y separación frente a los 450 IDs.",
-        "R6: apoyos consultables y resolución directa sin predicción; recuperar fundamentos en la actividad; preservar 25 guiadas, 13 transferencias y 8 ejemplos R5. Mantener revisión exacta de selección histórica; G-REPASO y C09 del sucesor pendientes de evidencia."
+        "R6: apoyos consultables y resolución directa sin predicción; recuperar fundamentos en la actividad; preservar 25 guiadas, 13 transferencias y 8 ejemplos R5. Mantener revisión exacta de selección histórica; G-REPASO y C09 del sucesor pendientes de evidencia.",
+        "R6 T35: transferencia autónoma específica de reconstrucción de inventario; preservar las 13 transferencias y posiciones históricas, comprobar identidad y materialidad con bancos vigentes antes de publicar."
       ],
       "external_research": {
         "status": "CALIBRACION_CUALITATIVA",
@@ -1736,7 +1745,7 @@
             "worked_example": "Final 73 piezas, entrada 3×8 y salida 5: inicial 73+5−24=54; 54+24−5=73.",
             "fading": "Ejemplo consultable; resolver voluntariamente con o sin apoyo; transferencia independiente sin puente ni pista.",
             "independent_oracle": "Comprobar por evaluación independiente o sustitución; verificación específica pendiente.",
-            "transfer": "REQUIERE_TRANSFERENCIA_ESPECIFICA: T26/T31-R5 son aplicaciones directas, no acreditan reconstrucción inversa.",
+            "transfer": "T35-R6: nueva transferencia inversa con tres movimientos y unidades mixtas; candidata, requiere comprobación bilateral material y validación de nivel.",
             "review": "Retornar a cualquier competencia y recuperar reglas desde la actividad.",
             "progress": "Guardar posición local de la ruta, no inferir dominio.",
             "hypothesis": "La recuperación previa de reconstruir-inventario-inicial reducirá el error: Sumar entradas al estado final o tratar paquetes como piezas.",
@@ -1777,7 +1786,7 @@
               {
                 "id": "t",
                 "type": "TRANSFERENCIA",
-                "description": "REQUIERE_TRANSFERENCIA_ESPECIFICA: T26/T31-R5 son aplicaciones directas, no acreditan reconstrucción inversa.",
+                "description": "T35-R6: nueva transferencia inversa con tres movimientos y unidades mixtas; candidata, requiere comprobación bilateral material y validación de nivel.",
                 "depth": "Autónoma",
                 "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
               }
