@@ -9,6 +9,8 @@ import {mathM3R197CandidatePool} from "@/lib/math-m3";
 import {MATH_LEVELS,MATH_MODES} from "@/lib/math-m1";
 import {R123_IDS} from "@/lib/math-operations-r123-candidate";
 import {R119_IDS} from "@/lib/math-operations-r119-candidate";
+import {R37_IDS} from "@/lib/math-operations-r37-candidate";
+import {reconstructOperationsGameBasicIntermediate} from "@/lib/rdg/operations-game-pc";
 beforeEach(()=>localStorage.clear());afterEach(cleanup);
 it("retains all historical learning and transfer stimuli and positions, not just counts",()=>{
  expect(R6_STAGES.slice(0,R5_STAGES.length)).toEqual(R5_STAGES);expect(R6_STAGES.length).toBe(R5_STAGES.length+4);expect(CELL_R4_STAGES.slice(0,CELL_R2_STAGES.length)).toEqual(CELL_R2_STAGES);expect(CELL_R4_STAGES.length).toBe(CELL_R2_STAGES.length+2);
@@ -218,4 +220,32 @@ it("ADM v1.11: actual Operations games, identity versus equation, no exam-form r
  expect(screen.getByText(/Probar un solo número/)).toHaveTextContent("compara el coeficiente y el término constante");
  expect(screen.getByText(/es una identidad/)).toHaveTextContent("basta probar □ = 0");
  console.log("ADM_OPERATIONS_GAME_PC_FOCAL "+JSON.stringify({inventory:pool.length,identity_claims:identityIds.size,equation_items:equationIds.size,ids:[...identityIds,...equationIds],pf:"NOT_APPLICABLE_GAMES",authority:"FOCAL_PROCEDURE_REVIEW_NO_PASS",new_pass:0}));
+});
+
+it("ADM v1.11: validate all three visible R37/R41 decisions per game against taught procedures",()=>{
+ const pool=MATH_LEVELS.flatMap(level=>mathM3R197CandidatePool("Aritmética","Operaciones",level,"clasificar"));
+ const scope=pool.filter(q=>R37_IDS.includes(q.id));expect(scope).toHaveLength(15);
+ const records=scope.map(q=>{
+  expect(q.assertions).toHaveLength(3);
+  const decisions=q.assertions.map(a=>{
+   const x=reconstructOperationsGameBasicIntermediate(a.text);
+   expect(x,a.text).not.toBeNull();
+   expect(x!.value===x!.claimed,a.text).toBe(a.truth);
+   expect(x!.objective).toBe(q.level==="principiante"?"OP-01":"OP-02");
+   expect(q.assertionExplanations?.[a.text]).toBeTruthy();
+   return x!.procedure;
+  });
+  return {id:q.id,level:q.level,decisions};
+ });
+ expect(records.filter(q=>q.level==="principiante")).toHaveLength(4);
+ expect(records.filter(q=>q.level==="intermedio")).toHaveLength(11);
+ expect(reconstructOperationsGameBasicIntermediate("La expresión (8+3)×2 vale 22.")?.value).toBe(22);
+ expect(reconstructOperationsGameBasicIntermediate("En (16−5)×3, aumenta el sustraendo en 2 y aumenta el factor en 1. El resultado es 52.")?.value).toBe(36);
+ expect(reconstructOperationsGameBasicIntermediate("Hay 4 cajas de 9 fichas. Se retiran 2 fichas de cada caja y se agregan 1 fichas sueltas al total. El resultado es 35.")?.value).toBe(29);
+ expect(reconstructOperationsGameBasicIntermediate("La expresión no tiene datos suficientes.")).toBeNull();
+ render(<LearningBridge objectiveIds={["OP-02"]}/>);
+ const details=screen.getByText("Consultar regla y ejemplo: Cantidades, unidades y cambios").closest("details")!;details.open=true;
+ expect(screen.getByText(/si aumenta el sustraendo/)).toHaveTextContent("disminuye la diferencia");
+ expect(screen.getByText(/retirar 2 de cada caja/)).toHaveTextContent("retirar solo 2 del total");
+ console.log("ADM_OPERATIONS_GAME_R37_R41_PC "+JSON.stringify({ids:records.length,decisions:records.reduce((n,q)=>n+q.decisions.length,0),basic:4,intermediate:11,pf:"NOT_APPLICABLE_GAMES",authority:"PROCEDURE_REVIEW_NO_PASS",new_pass:0}));
 });
