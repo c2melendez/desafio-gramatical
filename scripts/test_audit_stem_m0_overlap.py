@@ -80,6 +80,32 @@ class StemOverlapTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             inspect(r, SHA)
 
+    def test_native_failed_shared_execution_remains_diagnostic(self):
+        from unittest.mock import patch
+        from qa_m0 import run_regression_pair, run_mutation_pair
+        for pair,offset in ((run_regression_pair,0),(run_mutation_pair,2)):
+            for error in ('launch failed','timed out'):
+                r=fixture();r['version']=3
+                origin=r['stages'][offset].copy()
+                for field in ('exit_code','seconds','stdout','stderr'):
+                    del origin[field]
+                origin.update(status='FAIL',error=error)
+                with patch('qa_m0.run_stage',return_value=origin):
+                    r['stages'][offset:offset+2]=pair()
+                result=inspect(r,SHA)
+                group=result['groups'][offset//2]
+                self.assertEqual(group['decision'],'DIAGNOSE')
+                self.assertEqual(group['actual_successful_executions'],0)
+                self.assertEqual(result['saved_seconds'],0)
+                self.assertFalse(group['reuse_authorized'])
+                for update in ({'exit_code':0},{'exit_code':None},{'status':'PASS'}):
+                    mutant=copy.deepcopy(r)
+                    mutant['stages'][offset+1].update(update)
+                    with self.assertRaises(ValueError):inspect(mutant,SHA)
+                mutant=copy.deepcopy(r)
+                del mutant['stages'][offset]['error']
+                with self.assertRaises(ValueError):inspect(mutant,SHA)
+
     def test_v3_both_shared_pairs(self):
         r=fixture();r['version']=3
         for origin,alias in ((r['stages'][0],r['stages'][1]),(r['stages'][2],r['stages'][3])):

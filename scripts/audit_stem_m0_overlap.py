@@ -46,12 +46,23 @@ def inspect(report, sha):
             origin = by_name.get(shared_from, {})
             permitted = type(report.get('version')) is int and ((report.get('version') in (2,3) and name == 'regresion_y_funcional' and shared_from == 'regresion_suite_existente')
                          or (report.get('version') == 3 and name == 'mutacion_critica' and shared_from == 'mutaciones_m0_integracion_y_progreso'))
+            # The native runner omits exit_code on launch failure or timeout.
+            # Such a shared receipt is diagnostic, never a successful reuse.
+            origin_exit = origin.get('exit_code')
+            if 'exit_code' in origin:
+                exit_matches = (type(origin_exit) is int
+                                and type(stage.get('exit_code')) is int
+                                and stage['exit_code'] == origin_exit)
+            else:
+                exit_matches = (origin.get('status') == 'FAIL'
+                                and isinstance(origin.get('error'), str)
+                                and bool(origin['error'].strip())
+                                and 'exit_code' not in stage)
             if (not permitted
                     or origin.get('command') != command
                     or 'shared_execution_from' in origin
                     or stage.get('status') != origin.get('status')
-                    or type(stage.get('exit_code')) is not int
-                    or stage.get('exit_code') != origin.get('exit_code')
+                    or not exit_matches
                     or not valid_seconds or seconds != 0 or 'stdout' in stage or 'stderr' in stage
                     or stages.index(origin) + 1 != stages.index(stage)):
                 raise ValueError('referencia compartida inválida')
