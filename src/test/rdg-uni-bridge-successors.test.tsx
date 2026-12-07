@@ -134,3 +134,16 @@ it("ADM v1.11: Cell foundations teach the actual procedures before guided decisi
  fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
  expect(screen.queryByRole("region",{name:"Interpretar fracciones celulares"})).toBeNull();
 });
+
+it("ADM v1.11: teach inverse division and domain before guided evaluation; keep transfer unaided",()=>{
+ const divisor=56/7;const unknown=divisor-2;expect(divisor).toBe(8);expect(unknown).toBe(6);expect(56/(unknown+2)).toBe(7);
+ render(<LearningBridge objectiveIds={["OP-03"]}/>);
+ const details=screen.getByText("Consultar regla y ejemplo: Equivalencia y operaciones inversas").closest("details")!;details.open=true;
+ expect(screen.getByText(/Si el divisor es desconocido/)).toHaveTextContent("verifica que el divisor obtenido no sea cero");
+ expect(screen.getByText(/En 56 ÷/)).toHaveTextContent("56 ÷ (6 + 2) = 7");
+ expect(screen.getByText(/En 56 ÷/)).toHaveTextContent("Si el cociente es cero, no uses esa división inversa");
+ cleanup();
+ render(<OperationsReviewR6 back={<span>Regresar</span>}/>);
+ fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
+ expect(screen.queryByText(/En 56 ÷/)).toBeNull();
+});
