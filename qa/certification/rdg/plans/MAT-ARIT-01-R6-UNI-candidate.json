@@ -1179,11 +1179,11 @@
             "observable": "Traducir condiciones modificadas y problemas breves a expresiones equivalentes antes de calcular.",
             "depth": "Modificar términos y factores, distinguir cambios independientes, resolver contextualización sin pistas.",
             "diagnosis": "A4, A18: identificar datos modificados y operación inversa.",
-            "recovery": "Producto de grupos, total, diferencia orientada, operaciones inversas. 35 − 3 × 4 + 2 = 25; invertir ambos cambios.",
+            "recovery": "Producto de grupos, total, diferencia orientada, operaciones inversas. 35 − 3 × 4 + 2 = 25; invertir ambos cambios. Cambiar sustraendo y factor antes de evaluar; distinguir retiro por cada grupo del retiro único del total.",
             "return_path": "Fundamentos y puente en la misma actividad; abrir o cerrar consulta sin perder selección ni posición.",
             "clarity": "Enunciado, predicción opcional, apoyo voluntario y respuesta claramente diferenciados.",
             "feedback": "Conservar explicación causal por opción, reintento, foco en resultado y recuperación no punitiva.",
-            "worked_example": "35 − 3 × 4 + 2 = 25; invertir ambos cambios.",
+            "worked_example": "35 − 3 × 4 + 2 = 25; invertir ambos cambios. (16 − 5) × 3: aumenta sustraendo en 2 y factor en 1, queda (16 − 7) × 4 = 36. Retiro de 2 en cada una de 4 cajas de 9 deja 28; retiro único de 2 deja 34.",
             "fading": "Ejemplo consultable; resolver voluntariamente con o sin apoyo; transferencia independiente sin puente ni pista.",
             "independent_oracle": "Conservar reconstrucción numérica independiente R5 de todos los estímulos; no transferir PASS a la nueva implementación.",
             "transfer": "T26, T31-R5, T33-R5",
@@ -1213,7 +1213,7 @@
               {
                 "id": "b",
                 "type": "PUENTE_CONCEPTUAL",
-                "description": "Modificar un operando sin alterar otros; reconstruir cambios en orden inverso.",
+                "description": "Modificar un operando sin alterar otros; reconstruir cambios en orden inverso. Distinguir cambios de operandos, dirección del sustraendo y retiro por grupo frente al retiro total.",
                 "depth": "Aplicación guiada",
                 "provenance": "Plan Operaciones histórico y ruta R5; revisión R6 candidata."
               },
