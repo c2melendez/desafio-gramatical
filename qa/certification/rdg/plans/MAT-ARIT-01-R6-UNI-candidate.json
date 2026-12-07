@@ -606,6 +606,30 @@
           "objective_ids": [
             "OP-02"
           ]
+        },
+        {
+          "prompt": "Sin agregar paréntesis, calcula 72 ÷ 8 × 3. ¿Qué primer paso y resultado son correctos?",
+          "solution": "División y multiplicación tienen igual prioridad. De izquierda a derecha: 72 ÷ 8 = 9 y 9 × 3 = 27. Multiplicar 8 × 3 primero cambiaría el alcance del divisor.",
+          "oracle": "Evaluar 72÷8×3 de izquierda a derecha y contrastar 72÷(8×3); cotejo bilateral pendiente.",
+          "objective_ids": [
+            "OP-01"
+          ]
+        },
+        {
+          "prompt": "Se quiere simplificar [(23 − 11) × 9 − (23 − 11) × 4] ÷ 6 − 2. ¿Qué expresión equivalente conserva el factor común y el alcance de la división?",
+          "solution": "El factor común es 23 − 11 = 12. Por distributividad, 12 × 9 − 12 × 4 = 12 × (9 − 4) = 60. Se divide toda la diferencia entre 6 y después se resta 2: 60 ÷ 6 − 2 = 8.",
+          "oracle": "Evaluar ambas expresiones por separado: (108−48)÷6−2=8 y 12×5÷6−2=8; cotejo bilateral pendiente.",
+          "objective_ids": [
+            "OP-03"
+          ]
+        },
+        {
+          "prompt": "Completa (√81 − 4) × (□ + √16) = 45. ¿Qué número real debe ocupar la casilla?",
+          "solution": "Las raíces principales son 9 y 4. La igualdad es 5 × (□ + 4) = 45. Divide por 5 y resta 4: □ = 9 − 4 = 5. Comprueba (9 − 4) × (5 + 4) = 45.",
+          "oracle": "Resolver por inversión y comprobar sustitución: (9−4)(5+4)=45; cotejo bilateral pendiente.",
+          "objective_ids": [
+            "OP-04"
+          ]
         }
       ],
       "games": [
@@ -703,7 +727,8 @@
         "Verificar estímulos de lecciones y transferencia contra los datos visibles del banco y revisar candidatos coincidentes, no solo coincidencia literal.",
         "R4: cinco transferencias inéditas T25–T29 para brechas de familias de presupuesto, inventario, diferencia de productos no idénticos y dos combinaciones radicales; comprobar oráculos, distractores y separación frente a los 450 IDs.",
         "R6: apoyos consultables y resolución directa sin predicción; recuperar fundamentos en la actividad; preservar 25 guiadas, 13 transferencias y 8 ejemplos R5. Mantener revisión exacta de selección histórica; G-REPASO y C09 del sucesor pendientes de evidencia.",
-        "R6 T35: transferencia autónoma específica de reconstrucción de inventario; preservar las 13 transferencias y posiciones históricas, comprobar identidad y materialidad con bancos vigentes antes de publicar."
+        "R6 T35: transferencia autónoma específica de reconstrucción de inventario; preservar las 13 transferencias y posiciones históricas, comprobar identidad y materialidad con bancos vigentes antes de publicar.",
+        "R6 T36–T38: transferencias autónomas específicas de división-producto, factor común y dos raíces; conservar T35 y anteriores, validar oráculos, distractores, retirada de ayudas y cotejo bilateral antes de publicar."
       ],
       "external_research": {
         "status": "CALIBRACION_CUALITATIVA",
@@ -1599,7 +1624,7 @@
             "worked_example": "36 ÷ 6 × 4 = 24; 36 ÷ (6 × 4) = 3/2.",
             "fading": "Ejemplo consultable; resolver voluntariamente con o sin apoyo; transferencia independiente sin puente ni pista.",
             "independent_oracle": "Comprobar por evaluación independiente o sustitución; verificación específica pendiente.",
-            "transfer": "T5: aplicación mixta; verificar transferencia específica de la cadena división-producto.",
+            "transfer": "T36-R6: transferencia autónoma específica de cociente y producto de igual prioridad; candidata, cotejo bilateral material y nivel pendientes.",
             "review": "Retornar a cualquier competencia y recuperar reglas desde la actividad.",
             "progress": "Guardar posición local de la ruta, no inferir dominio.",
             "hypothesis": "La recuperación previa de division-producto-izquierda-derecha reducirá el error: Multiplicar antes de dividir por creer que el producto tiene mayor prioridad.",
@@ -1640,7 +1665,7 @@
               {
                 "id": "t",
                 "type": "TRANSFERENCIA",
-                "description": "T5: aplicación mixta; verificar transferencia específica de la cadena división-producto.",
+                "description": "T36-R6: transferencia autónoma específica de cociente y producto de igual prioridad; candidata, cotejo bilateral material y nivel pendientes.",
                 "depth": "Autónoma",
                 "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
               }
@@ -1891,7 +1916,7 @@
             "worked_example": "[(18−8)×7−(18−8)×3]÷4+1=11; comprobar (70−30)÷4+1.",
             "fading": "Ejemplo consultable; resolver voluntariamente con o sin apoyo; transferencia independiente sin puente ni pista.",
             "independent_oracle": "Comprobar por evaluación independiente o sustitución; verificación específica pendiente.",
-            "transfer": "T32-R5: cancelación de productos; pendiente transferencia específica de factor común con cociente y traslado.",
+            "transfer": "T37-R6: transferencia autónoma específica de conservar el factor común y el cociente; candidata, cotejo bilateral material y nivel pendientes.",
             "review": "Retornar a cualquier competencia y recuperar reglas desde la actividad.",
             "progress": "Guardar posición local de la ruta, no inferir dominio.",
             "hypothesis": "La recuperación previa de factor-comun-diferencia-compuesta reducirá el error: Cancelar sumandos o dividir solo uno de los productos.",
@@ -1932,7 +1957,7 @@
               {
                 "id": "t",
                 "type": "TRANSFERENCIA",
-                "description": "T32-R5: cancelación de productos; pendiente transferencia específica de factor común con cociente y traslado.",
+                "description": "T37-R6: transferencia autónoma específica de conservar el factor común y el cociente; candidata, cotejo bilateral material y nivel pendientes.",
                 "depth": "Autónoma",
                 "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
               }
@@ -2037,7 +2062,7 @@
             "worked_example": "(√49−2)(x+√9)=40; 5(x+3)=40; x=5; comprobación 5×8=40.",
             "fading": "Ejemplo consultable; resolver voluntariamente con o sin apoyo; transferencia independiente sin puente ni pista.",
             "independent_oracle": "Comprobar por evaluación independiente o sustitución; verificación específica pendiente.",
-            "transfer": "T34-R5: igualdad mixta con raíz; verificar transferencia de dos raíces cuando la demanda nativa las exige.",
+            "transfer": "T38-R6: transferencia autónoma específica de reconstruir una igualdad con dos raíces; candidata, cotejo bilateral material y nivel pendientes.",
             "review": "Retornar a cualquier competencia y recuperar reglas desde la actividad.",
             "progress": "Guardar posición local de la ruta, no inferir dominio.",
             "hypothesis": "La recuperación previa de r63-inversa-dos-raices reducirá el error: Elegir raíz negativa, invertir mal el signo o dividir por un factor cero.",
@@ -2078,7 +2103,7 @@
               {
                 "id": "t",
                 "type": "TRANSFERENCIA",
-                "description": "T34-R5: igualdad mixta con raíz; verificar transferencia de dos raíces cuando la demanda nativa las exige.",
+                "description": "T38-R6: transferencia autónoma específica de reconstruir una igualdad con dos raíces; candidata, cotejo bilateral material y nivel pendientes.",
                 "depth": "Autónoma",
                 "provenance": "Plan R6 y mapa histórico de familia; revisión específica pendiente"
               }

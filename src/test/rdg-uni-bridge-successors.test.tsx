@@ -7,7 +7,7 @@ import {CELL_R2_STAGES} from "@/components/review/CellReviewR2";
 import {LearningBridge,LEARNING_BRIDGES} from "@/components/review/LearningBridge";
 beforeEach(()=>localStorage.clear());afterEach(cleanup);
 it("retains all historical learning and transfer stimuli and positions, not just counts",()=>{
- expect(R6_STAGES.slice(0,R5_STAGES.length)).toEqual(R5_STAGES);expect(R6_STAGES.length).toBe(R5_STAGES.length+1);expect(CELL_R4_STAGES.slice(0,CELL_R2_STAGES.length)).toEqual(CELL_R2_STAGES);expect(CELL_R4_STAGES.length).toBe(CELL_R2_STAGES.length+2);
+ expect(R6_STAGES.slice(0,R5_STAGES.length)).toEqual(R5_STAGES);expect(R6_STAGES.length).toBe(R5_STAGES.length+4);expect(CELL_R4_STAGES.slice(0,CELL_R2_STAGES.length)).toEqual(CELL_R2_STAGES);expect(CELL_R4_STAGES.length).toBe(CELL_R2_STAGES.length+2);
  expect(Object.keys(LEARNING_BRIDGES).sort()).toEqual(["CE-01","CE-02","CE-03","CE-04","OP-01","OP-02","OP-03","OP-04"]);
  for(const b of Object.values(LEARNING_BRIDGES))for(const field of [b.foundation,b.rule,b.example,b.play,b.study,b.exam])expect(field.length).toBeGreaterThan(20);
 });
@@ -100,6 +100,20 @@ it("Cell R4 explains nutrition and both tissue examples, without adding a reserv
 });
 
 it("R6 T35: recover initial inventory with independent forward oracle, no help or answer before checking",()=>{
- const q=R6_TRANSFER.at(-1)!;expect(q.id).toBe("T35-R6");const initial=94-(-5*8+3*12+6);expect(initial).toBe(92);expect(initial-40+36+6).toBe(94);expect(q.answer).toBe("94 + 5 × 8 − 3 × 12 − 6");expect(new Set(q.options).size).toBe(4);expect(Object.keys(q.errors).sort()).toEqual(q.options.filter(x=>x!==q.answer).sort());expect(q.hint).toBeUndefined();expect(q.bridge).toBeUndefined();
- localStorage.setItem("adm-rdg-operations-r5-position",String(R6_STAGES.length-1));render(<OperationsReviewR6 back={<span>Regresar</span>}/>);expect(screen.getByText(q.prompt)).toBeInTheDocument();expect(screen.queryByRole("region",{name:"Fundamentos y puente a otros modos"})).toBeNull();expect(screen.queryByRole("group",{name:"Decisión de razonamiento"})).toBeNull();expect(screen.queryByText(q.explanation)).toBeNull();fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:q.answer,exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));expect(screen.getByText(q.explanation)).toBeInTheDocument();
+ const q=R6_TRANSFER.find(x=>x.id==="T35-R6")!;expect(q.id).toBe("T35-R6");const initial=94-(-5*8+3*12+6);expect(initial).toBe(92);expect(initial-40+36+6).toBe(94);expect(q.answer).toBe("94 + 5 × 8 − 3 × 12 − 6");expect(new Set(q.options).size).toBe(4);expect(Object.keys(q.errors).sort()).toEqual(q.options.filter(x=>x!==q.answer).sort());expect(q.hint).toBeUndefined();expect(q.bridge).toBeUndefined();
+ localStorage.setItem("adm-rdg-operations-r5-position",String(R6_STAGES.findIndex(s=>s.kind==="transfer"&&s.task.id===q.id)));render(<OperationsReviewR6 back={<span>Regresar</span>}/>);expect(screen.getByText(q.prompt)).toBeInTheDocument();expect(screen.queryByRole("region",{name:"Fundamentos y puente a otros modos"})).toBeNull();expect(screen.queryByRole("group",{name:"Decisión de razonamiento"})).toBeNull();expect(screen.queryByText(q.explanation)).toBeNull();fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:q.answer,exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));expect(screen.getByText(q.explanation)).toBeInTheDocument();
+});
+
+it("R6 T36–T38: independent oracles, exact choices and unaided feedback",()=>{
+ const left=(72/8)*3;expect(left).toBe(27);expect(72/(8*3)).toBe(3);
+ const direct=((23-11)*9-(23-11)*4)/6-2,distributed=12*(9-4)/6-2;expect(direct).toBe(8);expect(distributed).toBe(direct);
+ const unknown=45/(Math.sqrt(81)-4)-Math.sqrt(16);expect(unknown).toBe(5);expect((Math.sqrt(81)-4)*(unknown+Math.sqrt(16))).toBe(45);
+ const expected=["72 ÷ 8 primero; "+left,"12 × (9 − 4) ÷ 6 − 2",String(unknown)];
+ for(const [i,q] of R6_TRANSFER.slice(-3).entries()){
+  expect(q.id).toBe("T"+(36+i)+"-R6");expect(q.answer).toBe(expected[i]);expect(new Set(q.options).size).toBe(4);
+  expect(Object.keys(q.errors).sort()).toEqual(q.options.filter(x=>x!==q.answer).sort());expect(q.hint).toBeUndefined();expect(q.bridge).toBeUndefined();
+  localStorage.setItem("adm-rdg-operations-r5-position",String(R6_STAGES.findIndex(s=>s.kind==="transfer"&&s.task.id===q.id)));render(<OperationsReviewR6 back={<span>Regresar</span>}/>);
+  expect(screen.getByText(q.prompt)).toBeInTheDocument();expect(screen.queryByRole("region",{name:"Fundamentos y puente a otros modos"})).toBeNull();expect(screen.queryByRole("group",{name:"Decisión de razonamiento"})).toBeNull();expect(screen.queryByText(q.explanation)).toBeNull();
+  fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:q.answer,exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));expect(screen.getByText(q.explanation)).toBeInTheDocument();cleanup();
+ }
 });
