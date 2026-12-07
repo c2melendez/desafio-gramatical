@@ -1325,11 +1325,11 @@
             "observable": "Justificar equivalencia mediante distributividad y cancelación de términos iguales.",
             "depth": "Distribuir sobre todos los sumandos, incluyendo signo negativo; no cancelar sumandos que no son idénticos.",
             "diagnosis": "A5 y A23-R5: localizar cancelación y operación que conserva igualdad.",
-            "recovery": "Distributividad, signo exterior, factor común, equilibrio de ambos miembros. 2(x + 3) = x + 11; x = 5 y ambos miembros valen 16. Recuperar divisor desconocido a partir de dividendo y cociente no nulo, comprobar divisor no nulo, recuperar el valor dentro de una agrupación.",
+            "recovery": "Distributividad, signo exterior, factor común, equilibrio de ambos miembros. 2(x + 3) = x + 11; x = 5 y ambos miembros valen 16. Recuperar divisor desconocido a partir de dividendo y cociente no nulo, comprobar divisor no nulo, recuperar el valor dentro de una agrupación. Distinguir identidad de ecuación, comparar coeficientes y constantes tras distribuir; una sola sustitución no demuestra identidad.",
             "return_path": "Fundamentos y puente en la misma actividad; abrir o cerrar consulta sin perder selección ni posición.",
             "clarity": "Enunciado, predicción opcional, apoyo voluntario y respuesta claramente diferenciados.",
             "feedback": "Conservar explicación causal por opción, reintento, foco en resultado y recuperación no punitiva.",
-            "worked_example": "2(x + 3) = x + 11; x = 5 y ambos miembros valen 16. También 56 ÷ (□ + 2) = 7; recuperar divisor 8, luego □ = 6 y comprobar. No dividir por un cociente cero.",
+            "worked_example": "2(x + 3) = x + 11; x = 5 y ambos miembros valen 16. También 56 ÷ (□ + 2) = 7; recuperar divisor 8, luego □ = 6 y comprobar. No dividir por un cociente cero. Identidad 4(□ + 3) − □ = 3□ + 12 para cualquier entero; contraejemplo □ = 0 para la variante 3□ − 12.",
             "fading": "Ejemplo consultable; resolver voluntariamente con o sin apoyo; transferencia independiente sin puente ni pista.",
             "independent_oracle": "Conservar reconstrucción numérica independiente R5 de todos los estímulos; no transferir PASS a la nueva implementación.",
             "transfer": "T27, T32-R5, T33-R5, T34-R5",
@@ -1359,7 +1359,7 @@
               {
                 "id": "b",
                 "type": "PUENTE_CONCEPTUAL",
-                "description": "Transformar preservando valor; separar coeficientes y constantes, comprobar sustitución. Distinguir incógnita como factor y como divisor; invertir la división solo con condiciones válidas.",
+                "description": "Transformar preservando valor; separar coeficientes y constantes, comprobar sustitución. Distinguir incógnita como factor y como divisor; invertir la división solo con condiciones válidas. Comprobar equivalencia para cualquier entero mediante coeficientes y constantes; no confundir con resolver una ecuación.",
                 "depth": "Aplicación guiada",
                 "provenance": "Plan Operaciones histórico y ruta R5; revisión R6 candidata."
               },
