@@ -726,7 +726,7 @@ jobs:
           audit reading env RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-rdg-candidates-browser.mjs
           audit operations env RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-operations-r5-browser.mjs
           audit cell_fixture env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-cell-r2-browser.mjs
-          audit cell_public env RDG_PRODUCTION_ROUTE=1 RDG_CELL_REVISION=3 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-cell-r2-browser.mjs
+          audit cell_public env RDG_CELL_R4_PUBLIC=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-uni-successors-browser.mjs
           audit uni_successors env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-uni-successors-browser.mjs
           if [ "$failures" -ne 0 ]; then
             echo "M4 audits failed: $failures"
@@ -747,5 +747,6 @@ jobs:
             m4-rdg-cell-r2-evidence/
             m4-rdg-cell-r3-evidence/
             m4-rdg-uni-successor-evidence/
+            m4-rdg-cell-r4-public-evidence/
           if-no-files-found: warn
           retention-days: 30

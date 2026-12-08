@@ -98,10 +98,21 @@ export function cellR229ProviderBytes(path,actual){
 
 /** R3 changes exactly the Cell review binding. Never reconstruct arbitrary drift. */
 export function cellR3HistoricalIndex(actual){
+ actual=cellR4HistoricalIndex(actual);
  const pin='83c7ffd19607eeafff7547ebba99cd82b5433d1d';
  if(cellBlob(actual)===pin)return actual;
  const src=actual.toString('utf8'),imp='import {CellReviewR3} from "@/components/review/CellReviewR2";\n',dispatch='  if(selected.area==="naturales"&&selected.tema==="Biología"&&selected.subtema==="Célula")return <CellReviewR3 back={back}/>;\n';
  if(src.split(imp).length!==2||src.split(dispatch).length!==2)return actual;
  const previous=Buffer.from(src.replace(imp,CELL_R2_IMPORT).replace(dispatch,CELL_R2_DISPATCH),'utf8');
+ return cellBlob(previous)===pin?previous:actual;
+}
+
+// R4: reconstruct only the previous R3 dispatch, never its acceptance for R4.
+export function cellR4HistoricalIndex(actual){
+ const pin='57f1054e6cfc10a332c250d185cee7110c11ecb7';
+ if(cellBlob(actual)===pin)return actual;
+ const src=actual.toString('utf8'),imp='import {CellReviewR4} from "@/components/review/CellReviewR4";\n',dispatch='  if(selected.area==="naturales"&&selected.tema==="Biología"&&selected.subtema==="Célula")return <CellReviewR4 back={back}/>;\n';
+ if(src.split(imp).length!==2||src.split(dispatch).length!==2)return actual;
+ const previous=Buffer.from(src.replace(imp,'import {CellReviewR3} from "@/components/review/CellReviewR2";\n').replace(dispatch,dispatch.replace('CellReviewR4','CellReviewR3')),'utf8');
  return cellBlob(previous)===pin?previous:actual;
 }
