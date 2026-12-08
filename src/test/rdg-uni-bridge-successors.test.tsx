@@ -10,7 +10,7 @@ import {MATH_LEVELS,MATH_MODES} from "@/lib/math-m1";
 import {R123_IDS} from "@/lib/math-operations-r123-candidate";
 import {R119_IDS} from "@/lib/math-operations-r119-candidate";
 import {R37_IDS} from "@/lib/math-operations-r37-candidate";
-import {reconstructOperationsGameBasicIntermediate,reconstructOperationsGameCalculation} from "@/lib/rdg/operations-game-pc";
+import {reconstructOperationsGameBasicIntermediate,reconstructOperationsGameCalculation,reconstructOperationsGameRational,reconstructOperationsGameRationalAssertion} from "@/lib/rdg/operations-game-pc";
 beforeEach(()=>localStorage.clear());afterEach(cleanup);
 it("retains all historical learning and transfer stimuli and positions, not just counts",()=>{
  expect(R6_STAGES.slice(0,R5_STAGES.length)).toEqual(R5_STAGES);expect(R6_STAGES.length).toBe(R5_STAGES.length+4);expect(CELL_R4_STAGES.slice(0,CELL_R2_STAGES.length)).toEqual(CELL_R2_STAGES);expect(CELL_R4_STAGES.length).toBe(CELL_R2_STAGES.length+2);
@@ -272,4 +272,35 @@ it("ADM v1.11: consolidate existing basic/intermediate Quiz and Construir proced
  expect(()=>reconstructOperationsGameCalculation("Calcula (12 − 12) ÷ 0 + 8. ¿Cuál es el resultado?")).toThrow("noninteger calculation");
  expect(reconstructOperationsGameCalculation("Calcula un valor sin datos.")).toBeNull();
  console.log("ADM_OPERATIONS_GAME_CALC_PC "+JSON.stringify({inventory:pool.length,linked:rows.length,construction_first_steps:rows.filter(q=>q.first_step_linked).length,by_level_mode:Object.fromEntries([...new Set(rows.map(q=>q.level+"/"+q.mode))].map(k=>[k,rows.filter(q=>q.level+"/"+q.mode===k).length])),unlinked:pool.length-rows.length,authority:"VISIBLE_CALCULATION_REVIEW_NO_PASS",new_pass:0}));
+});
+
+it("ADM v1.11: exact rational reconstruction covers remaining intermediate calculations and R17/R23 classifications",()=>{
+ const pool=MATH_LEVELS.flatMap(level=>MATH_MODES.flatMap(mode=>mathM3R197CandidatePool("Aritmética","Operaciones",level,mode)));
+ const middle=pool.filter(q=>q.level==="intermedio"&&q.mode!=="clasificar");
+ const rational=middle.filter(q=>!reconstructOperationsGameCalculation(q.prompt));
+ expect(rational).toHaveLength(18);
+ for(const q of rational){
+  const x=reconstructOperationsGameRational(q.prompt);expect(x,q.id).not.toBeNull();
+  expect(q.options[q.answerIndex],q.id).toBe(x!.value);
+  if(q.mode==="construir"){
+   expect(q.steps[0].label).toBe(x!.stepLabel);expect(q.steps[0].choices[q.steps[0].answerIndex]).toBe(x!.intermediate);
+   expect(q.steps[1].label).toBe(x!.finalLabel);expect(q.steps[1].choices[q.steps[1].answerIndex]).toBe(x!.value);
+  }
+ }
+ const classification=pool.filter(q=>q.mode==="clasificar"&&(q.modeOperation==="evaluar-tres-decisiones-racionales-r17"||(q.level==="intermedio"&&q.operation==="cociente-de-diferencia-racional-con-raiz")));
+ expect(classification).toHaveLength(9);
+ for(const q of classification){
+  expect(q.assertions).toHaveLength(3);
+  for(const a of q.assertions){
+   const x=reconstructOperationsGameRationalAssertion(q.prompt,a.text);expect(x,a.text).not.toBeNull();expect(x!.truth,a.text).toBe(a.truth);
+  }
+ }
+ const sample="Calcula (√(16/81) − 1/6) ÷ 2. Expresa una fracción simplificada.";
+ expect(reconstructOperationsGameRational(sample)?.value).toBe("5/36");
+ expect(reconstructOperationsGameRational(sample)?.intermediate).toBe("5/18");
+ expect(reconstructOperationsGameRationalAssertion(sample,"La raíz cuadrada principal es -4/9.")?.truth).toBe(false);
+ expect(()=>reconstructOperationsGameRational(sample.replace("÷ 2","÷ 0"))).toThrow("invalid rational");
+ expect(()=>reconstructOperationsGameRational(sample.replace("16/81","15/81"))).toThrow("nonexact radical");
+ expect(reconstructOperationsGameRational("Calcula √(16/81) + 1/3) − 2/9.")).toBeNull();
+ console.log("ADM_OPERATIONS_RATIONAL_PC "+JSON.stringify({calculation_ids:rational.length,construction_steps:rational.filter(q=>q.mode==="construir").length,classification_ids:classification.length,classification_decisions:classification.length*3,authority:"EXACT_VISIBLE_RATIONAL_REVIEW_NO_PASS",new_pass:0}));
 });

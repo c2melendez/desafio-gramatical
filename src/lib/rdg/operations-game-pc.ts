@@ -65,3 +65,68 @@ export function reconstructOperationsGameCalculation(prompt:string):Calculation|
  }
  return null;
 }
+
+// Exact rational reconstruction for the remaining root/fraction families.
+// Fractions are reduced by integer arithmetic, never by floating approximation.
+type Fraction=[number,number];
+function reduced(n:number,d=1):Fraction{
+ if(!Number.isSafeInteger(n)||!Number.isSafeInteger(d)||d===0)throw Error("invalid rational");
+ if(d<0){n=-n;d=-d;}
+ let a=Math.abs(n),b=d;while(b){const t=a%b;a=b;b=t;}
+ return [n/a,d/a];
+}
+const rationalText=([n,d]:Fraction)=>d===1?String(n):n+"/"+d;
+const sumFraction=(a:Fraction,b:Fraction)=>reduced(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+const negFraction=([n,d]:Fraction):Fraction=>[-n,d];
+const multiplyFraction=(a:Fraction,b:Fraction)=>reduced(a[0]*b[0],a[1]*b[1]);
+function exactRoot(n:number,d=1):Fraction{
+ if(n<0||d<=0)throw Error("invalid radical");
+ const a=Math.sqrt(n),b=Math.sqrt(d);
+ if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b))throw Error("nonexact radical");
+ return reduced(a,b);
+}
+function parseRational(text:string):Fraction{
+ const m=/^(-?\d+)(?:\/(\d+))?$/.exec(text.replace(/−/g,"-"));
+ if(!m)throw Error("invalid visible fraction");
+ return reduced(Number(m[1]),m[2]===undefined?1:Number(m[2]));
+}
+type RationalCalculation={objective:"OP-04";nodes:string[];procedure:string;value:string;intermediate:string;stepLabel:string;finalLabel:string;root:string;central?:Fraction;kind:string};
+export function reconstructOperationsGameRational(prompt:string):RationalCalculation|null{
+ const p=prompt.replace(/−/g,"-");
+ const out=(kind:string,nodes:string[],procedure:string,value:Fraction,intermediate:Fraction,stepLabel:string,root:Fraction,central?:Fraction,finalLabel="Resultado final"):RationalCalculation=>({objective:"OP-04",nodes,procedure,value:rationalText(value),intermediate:rationalText(intermediate),stepLabel,finalLabel,root:rationalText(root),central,kind});
+ let m=/^Calcula √(\d+) \+ (\d+) × (\d+) - (\d+)\. ¿Cuál es el resultado\?$/.exec(p);
+ if(m){const [a,b,c,d]=m.slice(1).map(Number),root=exactRoot(a);return out("MIXED_INTEGER",["A6","A20"],"Raíz principal y producto antes de sumas y restas.",sumFraction(root,reduced(b*c-d)),root,"Determina la raíz cuadrada principal",root);}
+ m=/^Calcula (\d+) - √(\d+) × (\d+) \+ \((\d+) - (\d+)\) ÷ (\d+)\. ¿Cuál es el resultado\?$/.exec(p);
+ if(m){const [a,b,c,d,e,f]=m.slice(1).map(Number),root=exactRoot(b),product=multiplyFraction(root,reduced(c));return out("MIXED_INTEGER",["A6","A20"],"Resolver raíz, producto y cociente agrupado antes de combinar signos.",sumFraction(sumFraction(reduced(a),negFraction(product)),reduced(d-e,f)),product,"Calcula el producto de la raíz principal por el factor",root);}
+ m=/^Calcula √\((\d+)\/(\d+)\) \+ (?:(\d+) × \()?(\d+)\/(\d+)(?:\))? - (\d+)\/(\d+)\.$/.exec(p);
+ if(m){
+  // Match the exact parenthesized factor form or the unparenthesized sum form.
+  const multiplied=/^Calcula √\(\d+\/\d+\) \+ \d+ × \(\d+\/\d+\) - \d+\/\d+\.$/.test(p);
+  const simple=/^Calcula √\(\d+\/\d+\) \+ \d+\/\d+ - \d+\/\d+\.$/.test(p);
+  if(!multiplied&&!simple)return null;
+  const a=Number(m[1]),b=Number(m[2]),k=m[3]===undefined?1:Number(m[3]),n=Number(m[4]),d=Number(m[5]),s=Number(m[6]),t=Number(m[7]);
+  const root=exactRoot(a,b),central=multiplyFraction(reduced(k),reduced(n,d));
+  return out("RATIONAL_SUM",["A6","A20"],"Raíz principal, producto si existe y denominador común.",sumFraction(sumFraction(root,central),negFraction(reduced(s,t))),root,"Determina el valor exacto de la raíz principal",root,central,"Combina las operaciones respetando precedencia y denominadores");
+ }
+ m=/^Calcula \(√\((\d+)\/(\d+)\) - (\d+)\/(\d+)\) ÷ (\d+)\. Expresa una fracción simplificada\.$/.exec(p);
+ if(m){const [a,b,c,d,e]=m.slice(1).map(Number),root=exactRoot(a,b),difference=sumFraction(root,negFraction(reduced(c,d)));return out("RATIONAL_QUOTIENT",["A6","A9"],"Obtener raíz, unificar denominadores y dividir el grupo por entero no nulo.",multiplyFraction(difference,reduced(1,e)),difference,"Resuelve la diferencia dentro del paréntesis",root);}
+ m=/^Calcula √\((\d+)\/(\d+)\) - \((\d+)\/(\d+) - (\d+)\/(\d+)\)\. Expresa una fracción simplificada\.$/.exec(p);
+ if(m){const [a,b,c,d,e,f]=m.slice(1).map(Number),root=exactRoot(a,b),difference=sumFraction(reduced(c,d),negFraction(reduced(e,f)));return out("RATIONAL_GROUP",["A6","A20"],"Restar el valor completo de la agrupación racional.",sumFraction(root,negFraction(difference)),difference,"Resuelve la diferencia dentro del paréntesis",root);}
+ m=/^Calcula 2 × \(√\((\d+)\/(\d+)\) - (\d+)\/(\d+)\) \+ (\d+)\/(\d+)\. Expresa una fracción simplificada\.$/.exec(p);
+ if(m){const [a,b,c,d,e,f]=m.slice(1).map(Number),root=exactRoot(a,b),difference=sumFraction(root,negFraction(reduced(c,d)));return out("RATIONAL_GROUP",["A6","A20"],"Calcular diferencia agrupada, multiplicar y sumar fracción.",sumFraction(multiplyFraction(reduced(2),difference),reduced(e,f)),difference,"Resuelve el paréntesis antes de multiplicar",root);}
+ return null;
+}
+export function reconstructOperationsGameRationalAssertion(prompt:string,claim:string):{objective:"OP-04";nodes:string[];procedure:string;truth:boolean}|null{
+ const x=reconstructOperationsGameRational(prompt);if(!x||!["RATIONAL_SUM","RATIONAL_QUOTIENT"].includes(x.kind))return null;
+ let expected:string,claimed:string;
+ const root=/^La raíz (?:cuadrada )?principal (?:del radical )?es (-?\d+(?:\/\d+)?)\.$/.exec(claim.replace(/−/g,"-"));
+ const final=/^El resultado (?:de la expresión completa|solicitado) es (-?\d+(?:\/\d+)?)\.$/.exec(claim.replace(/−/g,"-"));
+ const center=/^El término central, expresado en unidades de 1\/(\d+), tiene numerador (-?\d+)\.$/.exec(claim.replace(/−/g,"-"));
+ const step=/^El valor correcto del paso «(.+)» es (-?\d+(?:\/\d+)?)\.$/.exec(claim.replace(/−/g,"-"));
+ if(root){expected=x.root;claimed=root[1];}
+ else if(final){expected=x.value;claimed=final[1];}
+ else if(center&&x.central){const n=multiplyFraction(x.central,reduced(Number(center[1])));if(n[1]!==1)throw Error("invalid central unit");expected=rationalText(n);claimed=center[2];}
+ else if(step&&step[1]===x.stepLabel){expected=x.intermediate;claimed=step[2];}
+ else return null;
+ return {objective:x.objective,nodes:x.nodes,procedure:x.procedure,truth:rationalText(parseRational(expected))===rationalText(parseRational(claimed))};
+}
