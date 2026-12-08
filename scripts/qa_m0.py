@@ -64,6 +64,12 @@ def main():
     parser.add_argument('--area', default='espanol', choices=['espanol'], help='Área activa en el catálogo')
     parser.add_argument('--phase', default='cierre', choices=['cierre'], help='Fase de verificación')
     args = parser.parse_args()
+    # Reject an already occupied destination before spending a full suite.
+    # Keep exclusive creation at the end: this is not a concurrency lock.
+    output = Path(args.output)
+    if output.exists() or output.is_symlink() or not output.parent.is_dir():
+        print(f'No se pudo guardar evidencia: destino ocupado o directorio inexistente: {output}',file=sys.stderr)
+        return 2
     stages = [
         run_stage('grafo', ['python3','scripts/validate_modules.py']),
         run_stage('negativos_grafo', ['python3','-m','unittest','discover','-s','scripts','-p','test_validate_modules.py']),
