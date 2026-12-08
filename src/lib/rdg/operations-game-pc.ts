@@ -194,7 +194,7 @@ export function reconstructOperationsGameAdvanced(prompt:string,stepLabel:string
 // Do not interpret symbolic identities as numerical expressions.
 function visibleArithmetic(source:string):Fraction{
  const s=source.replace(/−/g,"-").replace(/\s/g,"");
- const tokens=s.match(/\d+|[()+×÷/\-√\[\]]/g)??[];
+ const tokens=s.match(/\d+|[()+×÷/\-√[\]]/g)??[];
  if(tokens.join("")!==s||tokens.length>160)throw Error("unsupported visible arithmetic");
  let i=0;
  const atom=():Fraction=>{
@@ -220,7 +220,7 @@ function visibleArithmetic(source:string):Fraction{
 type NumericClaim={objective:string;nodes:string[];procedure:string;truth:boolean};
 export function reconstructOperationsGameNumericClaim(claim:string):NumericClaim|null{
  const m=/^(?:En otro cálculo, la expresión |La expresión )(.+) vale (-?\d+(?:\/\d+)?)\.$/.exec(claim.replace(/−/g,"-"));
- if(!m||!/^[\d\s()+×÷/\-√\[\]]+$/.test(m[1]))return null;
+ if(!m||!/^[\d\s()+×÷/\-√[\]]+$/.test(m[1]))return null;
  const value=visibleArithmetic(m[1]),actual=parseRational(m[2]);
  const root=m[1].includes("√"),fraction=m[1].includes("/"),group=m[1].includes("(")||m[1].includes("[");
  const objective=root||fraction?"OP-04":"OP-01",nodes=root||fraction?["A6","A9","A20"]:group?["A2","A3","A13"]:["A11","A12","A3"];
