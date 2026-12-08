@@ -137,6 +137,10 @@ export function reconstructOperationsGameRationalAssertion(prompt:string,claim:s
 type AdvancedCalculation={objective:string;nodes:string[];procedure:string;value:string;intermediate:string;stepLabel:string;finalLabel:string};
 type AdvancedRule=[RegExp,string,string[],string,string,(n:number[])=>[number,number]];
 const advancedRules:AdvancedRule[]=[
+ [/^(\d+)×□-\((\d+)-(\d+)\)×□=(-?\d+)$/,"OP-03",["A14","A23-R5"],"Extraer el factor desconocido y dividir por el coeficiente restante.", "Determina el coeficiente que queda al extraer el factor desconocido",([a,b,c,t])=>[t/(a-b+c),a-b+c]],
+ [/^(\d+)-\[(\d+)-□×\((\d+)-(\d+)\)\]=(-?\d+)$/,"OP-03",["A21-R5","A16"],"Invertir la resta exterior y dividir por la diferencia del grupo.", "Determina el valor que debe tener el producto dentro del corchete",([a,b,d,e,t])=>[(t-a+b)/(d-e),t-a+b]],
+ [/^\(√(\d+)-(\d+)\)×\(□\+√(\d+)\)-(\d+)=(-?\d+)$/,"OP-04",["A20","A24-R5"],"Recuperar la agrupación completa y restar la raíz principal conocida.", "Determina el valor completo del segundo paréntesis",([a,b,d,e,t])=>[(t+e)/(exactRoot(a)[0]-b)-exactRoot(d)[0],(t+e)/(exactRoot(a)[0]-b)]],
+
  [/^(\d+)×\(□\+(\d+)\)-(\d+)×\(□-(\d+)\)=(-?\d+)$/,"OP-03",["A23-R5"],"Distribuir y reunir términos semejantes.", "Determina el coeficiente de □ al distribuir ambos productos",([a,b,c,d,t])=>[(t-a*b-c*d)/(a-c),a-c]],
  [/^(\d+)-\[(\d+)-(\d+)×\(□-(\d+)\)\]=(-?\d+)$/,"OP-03",["A21-R5","A16"],"Invertir la resta exterior y recuperar el producto.", "Determina el valor necesario del producto dentro del corchete",([a,b,c,d,t])=>[(t-a+b)/c+d,t-a+b]],
  [/^\((\d+)×\((\d+)-(\d+)\)-(\d+)×\((\d+)\+(\d+)\)\)÷(\d+)$/,"OP-03",["A15","A25-R5"],"Restar ambos productos completos y dividir todo el numerador.", "Calcula el numerador completo antes de dividir",([a,b,c,d,e,f,k])=>[(a*(b-c)-d*(e+f))/k,a*(b-c)-d*(e+f)]],
@@ -183,4 +187,42 @@ export function reconstructOperationsGameAdvanced(prompt:string,stepLabel:string
   return {objective,nodes,procedure,value:String(value),intermediate:String(intermediate),stepLabel,finalLabel:"Resultado final"};
  }
  return null;
+}
+
+// Self-contained numerical claims, e.g. R36/R61/R173. Evaluate with the
+// exact fraction primitives above, strict token consumption and no eval.
+// Do not interpret symbolic identities as numerical expressions.
+function visibleArithmetic(source:string):Fraction{
+ const s=source.replace(/−/g,"-").replace(/\s/g,"");
+ const tokens=s.match(/\d+|[()+×÷/\-√[\]]/g)??[];
+ if(tokens.join("")!==s||tokens.length>160)throw Error("unsupported visible arithmetic");
+ let i=0;
+ const atom=():Fraction=>{
+  const token=tokens[i++];
+  if(token==="("||token==="["){const v=sum();if(tokens[i++]!==(token==="("?")":"]"))throw Error("unclosed visible group");return v;}
+  if(token==="-")return negFraction(atom());
+  if(token==="√"){const [n,d]=atom();return exactRoot(n,d);}
+  if(!/^\d+$/.test(token??""))throw Error("expected visible number");
+  return reduced(Number(token));
+ };
+ const product=():Fraction=>{
+  let v=atom();
+  while(["×","÷","/"].includes(tokens[i])){const op=tokens[i++],x=atom();v=multiplyFraction(v,op==="×"?x:reduced(x[1],x[0]));}
+  return v;
+ };
+ const sum=():Fraction=>{
+  let v=product();
+  while(tokens[i]==="+"||tokens[i]==="-"){const op=tokens[i++],x=product();v=sumFraction(v,op==="+"?x:negFraction(x));}
+  return v;
+ };
+ const v=sum();if(i!==tokens.length)throw Error("unconsumed visible arithmetic");return v;
+}
+type NumericClaim={objective:string;nodes:string[];procedure:string;truth:boolean};
+export function reconstructOperationsGameNumericClaim(claim:string):NumericClaim|null{
+ const m=/^(?:En otro cálculo, la expresión |La expresión )(.+) vale (-?\d+(?:\/\d+)?)\.$/.exec(claim.replace(/−/g,"-"));
+ if(!m||!/^[\d\s()+×÷/\-√[\]]+$/.test(m[1]))return null;
+ const value=visibleArithmetic(m[1]),actual=parseRational(m[2]);
+ const root=m[1].includes("√"),fraction=m[1].includes("/"),group=m[1].includes("(")||m[1].includes("[");
+ const objective=root||fraction?"OP-04":"OP-01",nodes=root||fraction?["A6","A9","A20"]:group?["A2","A3","A13"]:["A11","A12","A3"];
+ return {objective,nodes,procedure:root||fraction?"Calcular raíz principal, fracciones y operaciones respetando agrupación y precedencia.":"Evaluar agrupaciones, signos y jerarquía; producto y división de izquierda a derecha.",truth:value[0]===actual[0]&&value[1]===actual[1]};
 }

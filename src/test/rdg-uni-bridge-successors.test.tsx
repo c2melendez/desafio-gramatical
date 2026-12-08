@@ -10,7 +10,7 @@ import {MATH_LEVELS,MATH_MODES} from "@/lib/math-m1";
 import {R123_IDS} from "@/lib/math-operations-r123-candidate";
 import {R119_IDS} from "@/lib/math-operations-r119-candidate";
 import {R37_IDS} from "@/lib/math-operations-r37-candidate";
-import {reconstructOperationsGameBasicIntermediate,reconstructOperationsGameCalculation,reconstructOperationsGameRational,reconstructOperationsGameRationalAssertion,reconstructOperationsGameAdvanced} from "@/lib/rdg/operations-game-pc";
+import {reconstructOperationsGameBasicIntermediate,reconstructOperationsGameCalculation,reconstructOperationsGameRational,reconstructOperationsGameRationalAssertion,reconstructOperationsGameAdvanced,reconstructOperationsGameNumericClaim} from "@/lib/rdg/operations-game-pc";
 beforeEach(()=>localStorage.clear());afterEach(cleanup);
 it("retains all historical learning and transfer stimuli and positions, not just counts",()=>{
  expect(R6_STAGES.slice(0,R5_STAGES.length)).toEqual(R5_STAGES);expect(R6_STAGES.length).toBe(R5_STAGES.length+4);expect(CELL_R4_STAGES.slice(0,CELL_R2_STAGES.length)).toEqual(CELL_R2_STAGES);expect(CELL_R4_STAGES.length).toBe(CELL_R2_STAGES.length+2);
@@ -317,10 +317,33 @@ it("ADM v1.11: advanced Quiz and Construir reuse exact visible procedures; prese
   expect(q.steps[1].choices[q.steps[1].answerIndex],q.id).toBe(x.value);
   return [{id:q.id,mode:q.mode,objective:x.objective}];
  });
- expect(rows.length).toBeGreaterThanOrEqual(100);
+ expect(rows).toHaveLength(140);expect(unmatched).toEqual([]);
  expect(R119_IDS.every(id=>rows.some(q=>q.id===id))).toBe(true);
  expect(reconstructOperationsGameAdvanced("Completa 12×(5+3)−12×5 = 4×□. ¿Qué entero sustituye □?","Determina el valor del miembro izquierdo después de cancelar los productos iguales")?.value).toBe("9");
  expect(reconstructOperationsGameAdvanced("Completa 12×(5+3)−12×5 = 4×□. ¿Qué entero sustituye □?","Pregunta no enseñada")).toBeNull();
  expect(()=>reconstructOperationsGameAdvanced("Completa 12×(5+3)−12×5 = 0×□. ¿Qué entero sustituye □?","Determina el valor del miembro izquierdo después de cancelar los productos iguales")).toThrow("invalid advanced calculation");
  console.log("ADM_OPERATIONS_ADVANCED_CALC_PC "+JSON.stringify({inventory:pool.length,linked:rows.length,quiz:rows.filter(q=>q.mode==="quiz").length,construction:rows.filter(q=>q.mode==="construir").length,unmatched,authority:"VISIBLE_ADVANCED_PROCEDURE_REVIEW_NO_PASS",new_pass:0}));
+});
+
+it("ADM v1.11: self-contained classification claims have independent visible numerical evidence",()=>{
+ const pool=MATH_LEVELS.flatMap(level=>mathM3R197CandidatePool("Aritmética","Operaciones",level,"clasificar"));
+ expect(pool).toHaveLength(150);
+ const records=pool.flatMap(q=>{
+  // These are the independent numerical assertions, not the full game.
+  const decisions=q.assertions.flatMap((a,index)=>{
+   const x=reconstructOperationsGameNumericClaim(a.text);if(!x)return [];
+   expect(x.truth,a.text).toBe(a.truth);
+   return [{index,objective:x.objective}];
+  });
+  return decisions.length?[{id:q.id,level:q.level,decisions}]:[];
+ });
+ expect(records.length).toBeGreaterThanOrEqual(40);
+ expect(reconstructOperationsGameNumericClaim("La expresión (18−7)×3 vale 33.")?.truth).toBe(true);
+ expect(reconstructOperationsGameNumericClaim("En otro cálculo, la expresión (√169 − 4) × (7 + √64) − 6 vale 129.")?.truth).toBe(true);
+ expect(reconstructOperationsGameNumericClaim("La expresión 2÷3 vale 2/3.")?.truth).toBe(true);
+ expect(reconstructOperationsGameNumericClaim("La expresión 1÷3 vale 1/2.")?.truth).toBe(false);
+ expect(reconstructOperationsGameNumericClaim("La expresión □+2 vale 5.")).toBeNull();
+ expect(()=>reconstructOperationsGameNumericClaim("La expresión 2÷0 vale 0.")).toThrow("invalid rational");
+ expect(()=>reconstructOperationsGameNumericClaim("La expresión (2+3] vale 5.")).toThrow("unclosed visible group");
+ console.log("ADM_OPERATIONS_NUMERIC_CLAIMS_PC "+JSON.stringify({inventory:pool.length,linked_ids:records.length,decisions:records.reduce((n,q)=>n+q.decisions.length,0),all_three:records.filter(q=>q.decisions.length===3).length,authority:"VISIBLE_NUMERIC_ASSERTION_REVIEW_NO_PASS",new_pass:0}));
 });
