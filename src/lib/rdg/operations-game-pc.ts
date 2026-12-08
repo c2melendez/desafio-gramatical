@@ -130,3 +130,57 @@ export function reconstructOperationsGameRationalAssertion(prompt:string,claim:s
  else return null;
  return {objective:x.objective,nodes:x.nodes,procedure:x.procedure,truth:rationalText(parseRational(expected))===rationalText(parseRational(claimed))};
 }
+
+// Advanced calculations: only explicit visible expression families. Each
+// rule reconstructs the requested intermediate decision as well as the key.
+// No item IDs, generator seeds, oracle inputs or keys are arguments.
+type AdvancedCalculation={objective:string;nodes:string[];procedure:string;value:string;intermediate:string;stepLabel:string;finalLabel:string};
+type AdvancedRule=[RegExp,string,string[],string,string,(n:number[])=>[number,number]];
+const advancedRules:AdvancedRule[]=[
+ [/^(\d+)×\(□\+(\d+)\)-(\d+)×\(□-(\d+)\)=(-?\d+)$/,"OP-03",["A23-R5"],"Distribuir y reunir términos semejantes.", "Determina el coeficiente de □ al distribuir ambos productos",([a,b,c,d,t])=>[(t-a*b-c*d)/(a-c),a-c]],
+ [/^(\d+)-\[(\d+)-(\d+)×\(□-(\d+)\)\]=(-?\d+)$/,"OP-03",["A21-R5","A16"],"Invertir la resta exterior y recuperar el producto.", "Determina el valor necesario del producto dentro del corchete",([a,b,c,d,t])=>[(t-a+b)/c+d,t-a+b]],
+ [/^\((\d+)×\((\d+)-(\d+)\)-(\d+)×\((\d+)\+(\d+)\)\)÷(\d+)$/,"OP-03",["A15","A25-R5"],"Restar ambos productos completos y dividir todo el numerador.", "Calcula el numerador completo antes de dividir",([a,b,c,d,e,f,k])=>[(a*(b-c)-d*(e+f))/k,a*(b-c)-d*(e+f)]],
+ [/^(\d+)×\((\d+)-(\d+)\)-\((\d+)-(\d+)\)×\((\d+)-(\d+)-1\)$/,"OP-03",["A14","A15"],"No extraer un factor común de grupos distintos.", "Resuelve el segundo paréntesis antes de multiplicar",([a,b,c,d,e,f,g])=>[a*(b-c)-(d-e)*(f-g-1),f-g-1]],
+ [/^\(√(\d+)-(\d+)\)×\(□-√(\d+)\)\+(\d+)=(-?\d+)$/,"OP-04",["A20","A24-R5"],"Evaluar raíces principales y recuperar la incógnita mediante operaciones inversas.", "Evalúa el primer paréntesis y su raíz principal",([a,b,c,d,t])=>[(t-d)/(exactRoot(a)[0]-b)+exactRoot(c)[0],exactRoot(a)[0]-b]],
+ [/^(\d+)×\((\d+)-□\)=(\d+)×\(□\+(\d+)\)\+(-?\d+)$/,"OP-03",["A23-R5"],"Distribuir ambos miembros y reunir los coeficientes.", "Determina el coeficiente positivo de □ al reunir las incógnitas",([a,b,c,d,t])=>[(a*b-c*d-t)/(a+c),a+c]],
+ [/^(\d+)-\[(\d+)-√(\d+)×\((\d+)-(\d+)\)\]\+2×(\d+)$/,"OP-04",["A20"],"Resolver raíz y agrupaciones antes de restar el corchete completo.", "Evalúa el corchete completo antes de la resta exterior",([a,b,c,d,e,f])=>[a-b+exactRoot(c)[0]*(d-e)+2*f,b-exactRoot(c)[0]*(d-e)]],
+ [/^\[\((\d+)-(\d+)\)×(\d+)-\((\d+)-(\d+)\)×(\d+)\]÷(\d+)\+(\d+)$/,"OP-03",["A14","A25-R5"],"Extraer el grupo común, restar factores y dividir el numerador.", "Determina la diferencia entre los factores exteriores tras extraer el grupo común",([a,b,c,d,e,f,k,g])=>{if(a!==d||b!==e)throw Error("different groups");return [((a-b)*c-(d-e)*f)/k+g,c-f];}],
+ [/^(\d+)×\((\d+)\+(\d+)\)-(\d+)×(\d+)=(\d+)×□$/,"OP-03",["A5","A16"],"Cancelar productos opuestos y recuperar factor desconocido.", "Determina el valor del miembro izquierdo después de cancelar los productos iguales",([a,b,c,d,e,k])=>{if(a!==d||b!==e)throw Error("nonopposite products");return [(a*(b+c)-d*e)/k,a*(b+c)-d*e];}],
+ [/^(\d+)×\((\d+)-(\d+)\)-(\d+)×\((\d+)\+(\d+)\)=(\d+)×□$/,"OP-03",["A15","A16"],"Calcular diferencia de productos distintos y despejar.", "Determina la diferencia de los productos completos; los paréntesis no son iguales",([a,b,c,d,e,f,k])=>[(a*(b-c)-d*(e+f))/k,a*(b-c)-d*(e+f)]],
+ [/^(\d+)×\((\d+)-(\d+)\)-(\d+)×(\d+)\+(\d+)×□=(-?\d+)$/,"OP-03",["A5","A16"],"Simplificar los términos constantes antes de aislar el factor.", "Determina el término constante después de distribuir y cancelar",([a,b,c,d,e,k,t])=>[(t-(a*(b-c)-d*e))/k,a*(b-c)-d*e]],
+ [/^(\d+)×\((\d+)-(\d+)\)\+□=(\d+)×\((\d+)\+(\d+)\)$/,"OP-03",["A8"],"Recuperar el sumando faltante restando el producto conocido.", "Calcula el producto conocido del lado izquierdo",([a,b,c,d,e,f])=>[d*(e+f)-a*(b-c),a*(b-c)]],
+ [/^\(□\+(\d+)\)×(\d+)-(\d+)=(-?\d+)$/,"OP-03",["A16","A22-R5"],"Recuperar el producto y luego el sumando desconocido.", "¿Qué valor debe tener el producto antes de restar 18?",([a,b,c,t])=>{if(c!==18)throw Error("step constant mismatch");return [(t+c)/b-a,t+c];}],
+ [/^(\d+)×\(□-(\d+)\)\+(\d+)×(\d+)=(-?\d+)$/,"OP-03",["A16","A22-R5"],"Aislar producto desconocido después de calcular el conocido.", "¿Qué valor tiene el producto que contiene el cuadro?",([a,b,c,d,t])=>[(t-c*d)/a+b,t-c*d]],
+ [/^(\d+)×\((\d+)-□\)\+(\d+)=(-?\d+)$/,"OP-03",["A16","A22-R5"],"Aislar el grupo y recuperar el sustraendo.", "¿Cuál es el valor del producto sin el sumando 8?",([a,b,c,t])=>{if(c!==8)throw Error("step constant mismatch");return [b-(t-c)/a,t-c];}],
+ [/^(\d+)×□\+(\d+)÷\((\d+)-(\d+)\)=(-?\d+)$/,"OP-03",["A16","A22-R5"],"Resolver el cociente agrupado y despejar el factor.", "Calcula el cociente que no contiene el cuadro.",([a,b,c,d,t])=>[(t-b/(c-d))/a,b/(c-d)]],
+ [/^(\d+)×\(□\+(\d+)\)-\((\d+)÷(\d+)\)=(-?\d+)$/,"OP-03",["A16","A22-R5"],"Recuperar el cociente restado y deshacer el grupo.", "Calcula el cociente que se resta del producto.",([a,b,c,d,t])=>[(t+c/d)/a-b,c/d]],
+ [/^(\d+)×\[(\d+)-\(□\+(\d+)\)\]=(-?\d+)$/,"OP-03",["A16","A22-R5"],"Invertir el factor y recuperar el sustraendo del corchete.", "¿Qué valor debe tener todo el corchete?",([a,b,c,t])=>[b-t/a-c,t/a]],
+ [/^\(□\+(\d+)\)×(\d+)-\(□-(\d+)\)×(\d+)=(-?\d+)$/,"OP-03",["A23-R5"],"Distribuir ambos productos y reunir las incógnitas.", "Después de distribuir, ¿cuánto vale el término constante del lado izquierdo?",([a,b,c,d,t])=>[(t-b*a-d*c)/(b-d),b*a+d*c]],
+ [/^(\d+)-(\d+)×\(□\+(\d+)\)=(\d+)×\(□-(\d+)\)\+(\d+)$/,"OP-03",["A23-R5"],"Distribuir ambos miembros y despejar el mismo entero.", "Después de distribuir, ¿cuánto vale el término constante del lado derecho?",([a,b,c,d,e,f])=>[(a-b*c+d*e-f)/(b+d),f-d*e]],
+ [/^\(□-(\d+)\)×\((\d+)-(\d+)\)=(\d+)×\(□\+(\d+)\)\+(\d+)$/,"OP-03",["A23-R5"],"Resolver factor agrupado, reunir incógnitas y verificar igualdad.", "Al llevar los términos con □ al lado izquierdo, ¿qué coeficiente los multiplica?",([a,b,c,d,e,f])=>[(d*e+f+a*(b-c))/(b-c-d),b-c-d]],
+ [/^\((\d+)\+(\d+)\)×(\d+)-(\d+)×(\d+)$/,"OP-03",["A5","A14"],"Distribuir y cancelar únicamente productos opuestos.", "Tras distribuir y cancelar el primer producto, ¿qué sumando queda multiplicado por el factor común?",([a,b,c,d,e])=>{if(a!==d||c!==e)throw Error("nonopposite products");return [(a+b)*c-d*e,b];}],
+ [/^(\d+)×\((\d+)-(\d+)\)-(\d+)×(\d+)$/,"OP-03",["A5"],"Distribuir y conservar el producto restante con signo negativo.", "Identifica el sumando cuyo producto permanece con signo negativo",([a,b,c,d,e])=>{if(a!==d||b!==e)throw Error("nonopposite products");return [a*(b-c)-d*e,c];}],
+ [/^(\d+)×(\d+)-(\d+)×(\d+)\+(\d+)×(\d+)-(\d+)×(\d+)$/,"OP-03",["A14"],"Agrupar pares de productos y extraer la diferencia común.", "Identifica la diferencia común de los dos grupos",([a,b,c,d,e,f,g,h])=>{if(a!==c||e!==g||b!==f||d!==h)throw Error("different groups");return [a*b-c*d+e*f-g*h,b-d];}],
+ [/^(\d+)×\((\d+)-(\d+)\)-(\d+)×\((\d+)\+(\d+)\)$/,"OP-03",["A15"],"Evaluar grupos distintos y restar productos completos.", "Calcula el primer producto completo",([a,b,c,d,e,f])=>[a*(b-c)-d*(e+f),a*(b-c)]],
+ [/^(\d+)×(\d+)-\((\d+)-(\d+)\)×(\d+)$/,"OP-03",["A14","A15"],"Extraer factor común e invertir el signo exterior.", "Calcula el factor dentro del paréntesis",([a,b,c,d,e])=>[a*b-(c-d)*e,c-d]],
+ [/^(\d+)-\[(\d+)-(\d+)×\((\d+)-(\d+)\)\]$/,"OP-03",["A21-R5"],"Evaluar grupo interno y restar el corchete completo.", "Resuelve el paréntesis interior",([a,b,c,d,e])=>[a-b+c*(d-e),d-e]],
+ [/^(\d+)×\((\d+)-(\d+)\)-(\d+)×\((\d+)-(\d+)\)$/,"OP-03",["A5","A15"],"Distribuir, invertir signos y comprobar productos opuestos.", "Calcula el producto del segundo factor exterior por el último sustraendo",([a,b,c,d,e,f])=>[a*(b-c)-d*(e-f),d*f]],
+ [/^\(√(\d+)-(\d+)\)×\((\d+)\+√(\d+)\)-(\d+)$/,"OP-04",["A20"],"Evaluar ambas raíces principales y agrupaciones antes del producto.", "Resuelve el primer paréntesis con su raíz principal",([a,b,c,d,e])=>[(exactRoot(a)[0]-b)*(c+exactRoot(d)[0])-e,exactRoot(a)[0]-b]]
+];
+export function reconstructOperationsGameAdvanced(prompt:string,stepLabel:string):AdvancedCalculation|null{
+ const rational=reconstructOperationsGameRational(prompt);
+ if(rational&&rational.stepLabel===stepLabel)return rational;
+ const m=/^(?:Calcula |Simplifica |Sin calcular por separado los dos productos, usa la propiedad distributiva para simplificar |Completa (?:la igualdad )?)(.+)\. (?:¿Cuál es el resultado\?|¿Cuál es su valor\?|¿Cuál es el valor\?|¿Qué valor se obtiene\?|¿Qué entero sustituye □\?|¿Qué número sustituye □\?|El mismo entero sustituye ambos cuadros\. ¿Cuál es\?)$/.exec(prompt);
+ if(!m)return null;
+ const s=m[1].replace(/−/g,"-").replace(/\s/g,"");
+ for(const [re,objective,nodes,procedure,label,solve] of advancedRules){
+  const match=re.exec(s);if(!match)continue;
+  // The R14 and R93 forms have the same mathematics but different questions.
+  const alias=label==="Determina el valor del miembro izquierdo después de cancelar los productos iguales"&&stepLabel==="Simplifica el lado izquierdo";
+  if(label!==stepLabel&&!alias)continue;
+  const [value,intermediate]=solve(match.slice(1).map(Number));
+  if(!Number.isSafeInteger(value)||!Number.isSafeInteger(intermediate))throw Error("invalid advanced calculation "+prompt);
+  return {objective,nodes,procedure,value:String(value),intermediate:String(intermediate),stepLabel,finalLabel:"Resultado final"};
+ }
+ return null;
+}
