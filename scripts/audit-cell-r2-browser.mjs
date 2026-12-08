@@ -99,6 +99,9 @@ try{
     await page.reload();await page.getByRole('heading',{name:'Una excepción vegetal'}).waitFor();
     await button('Volver al inicio').click();await page.getByRole('heading',{name:'Teoría celular y límite acelular'}).waitFor();
     if(production){await page.getByRole('link',{name:/Volver a los juegos/}).first().click();await page.getByRole('heading',{name:/Elige un juego/}).waitFor();assert.equal(new URL(page.url()).searchParams.get('subtema'),'Célula');assert.equal(new URL(page.url()).searchParams.get('modo'),'construir');assert.equal(new URL(page.url()).searchParams.get('nivel'),'intermedio');assert.equal(new URL(page.url()).searchParams.has('repaso'),false);}
+    // Recheck after reload, reset and return navigation: early checks alone cannot certify these steps.
+    assert.deepEqual(errors,[],engine+'/'+profile+' final page errors');
+    assert.deepEqual(third,[],engine+'/'+profile+' final external requests');
     results.push({engine,profile,chapters,guided,transfers,wrong,models,worked,anatomy,contextual,resume:true,authority:production?'PUBLIC_ROUTE_BROWSER_NO_PASS':'CANDIDATE_BROWSER_NO_PASS'});
    }finally{await context.close()}
   }}finally{await browser.close()}
