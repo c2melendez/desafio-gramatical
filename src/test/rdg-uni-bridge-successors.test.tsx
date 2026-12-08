@@ -10,7 +10,7 @@ import {MATH_LEVELS,MATH_MODES} from "@/lib/math-m1";
 import {R123_IDS} from "@/lib/math-operations-r123-candidate";
 import {R119_IDS} from "@/lib/math-operations-r119-candidate";
 import {R37_IDS} from "@/lib/math-operations-r37-candidate";
-import {reconstructOperationsGameBasicIntermediate} from "@/lib/rdg/operations-game-pc";
+import {reconstructOperationsGameBasicIntermediate,reconstructOperationsGameCalculation} from "@/lib/rdg/operations-game-pc";
 beforeEach(()=>localStorage.clear());afterEach(cleanup);
 it("retains all historical learning and transfer stimuli and positions, not just counts",()=>{
  expect(R6_STAGES.slice(0,R5_STAGES.length)).toEqual(R5_STAGES);expect(R6_STAGES.length).toBe(R5_STAGES.length+4);expect(CELL_R4_STAGES.slice(0,CELL_R2_STAGES.length)).toEqual(CELL_R2_STAGES);expect(CELL_R4_STAGES.length).toBe(CELL_R2_STAGES.length+2);
@@ -248,4 +248,28 @@ it("ADM v1.11: validate all three visible R37/R41 decisions per game against tau
  expect(screen.getByText(/si aumenta el sustraendo/)).toHaveTextContent("disminuye la diferencia");
  expect(screen.getByText(/retirar 2 de cada caja/)).toHaveTextContent("retirar solo 2 del total");
  console.log("ADM_OPERATIONS_GAME_R37_R41_PC "+JSON.stringify({ids:records.length,decisions:records.reduce((n,q)=>n+q.decisions.length,0),basic:4,intermediate:11,pf:"NOT_APPLICABLE_GAMES",authority:"PROCEDURE_REVIEW_NO_PASS",new_pass:0}));
+});
+
+it("ADM v1.11: consolidate existing basic/intermediate Quiz and Construir procedures with independent visible calculations",()=>{
+ const pool=MATH_LEVELS.filter(l=>l!=="avanzado").flatMap(level=>MATH_MODES.filter(m=>m!=="clasificar").flatMap(mode=>mathM3R197CandidatePool("Aritmética","Operaciones",level,mode)));
+ expect(pool).toHaveLength(160);
+ const rows=pool.flatMap(q=>{
+  const x=reconstructOperationsGameCalculation(q.prompt);if(!x)return [];
+  expect(q.options[q.answerIndex],q.id).toBe(String(x.value));
+  if(q.mode==="construir"){
+   expect(q.steps).toHaveLength(2);
+   // Unknown step wording is not silently certified; retain only the final decision.
+   if(q.steps[0].label===x.stepLabel)expect(q.steps[0].choices[q.steps[0].answerIndex],q.id).toBe(String(x.intermediate));
+   expect(q.steps[1].label,q.id).toBe("Resultado final");
+   expect(q.steps[1].choices[q.steps[1].answerIndex],q.id).toBe(String(x.value));
+  }
+  return [{id:q.id,level:q.level,mode:q.mode,objective:x.objective,first_step_linked:q.mode==="construir"&&q.steps[0].label===x.stepLabel}];
+ });
+ expect(rows.length).toBeGreaterThanOrEqual(30);
+ expect(new Set(rows.map(q=>q.level+"/"+q.mode)).size).toBe(4);
+ expect(reconstructOperationsGameCalculation("Calcula 18 − (−7) − 4. ¿Cuál es el resultado?")?.value).toBe(21);
+ expect(reconstructOperationsGameCalculation("Calcula (12 − 12) ÷ 3 + 8. ¿Cuál es el resultado?")?.value).toBe(8);
+ expect(()=>reconstructOperationsGameCalculation("Calcula (12 − 12) ÷ 0 + 8. ¿Cuál es el resultado?")).toThrow("noninteger calculation");
+ expect(reconstructOperationsGameCalculation("Calcula un valor sin datos.")).toBeNull();
+ console.log("ADM_OPERATIONS_GAME_CALC_PC "+JSON.stringify({inventory:pool.length,linked:rows.length,construction_first_steps:rows.filter(q=>q.first_step_linked).length,by_level_mode:Object.fromEntries([...new Set(rows.map(q=>q.level+"/"+q.mode))].map(k=>[k,rows.filter(q=>q.level+"/"+q.mode===k).length])),unlinked:pool.length-rows.length,authority:"VISIBLE_CALCULATION_REVIEW_NO_PASS",new_pass:0}));
 });
