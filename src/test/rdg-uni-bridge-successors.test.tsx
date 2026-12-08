@@ -347,3 +347,20 @@ it("ADM v1.11: self-contained classification claims have independent visible num
  expect(()=>reconstructOperationsGameNumericClaim("La expresión (2+3] vale 5.")).toThrow("unclosed visible group");
  console.log("ADM_OPERATIONS_NUMERIC_CLAIMS_PC "+JSON.stringify({inventory:pool.length,linked_ids:records.length,decisions:records.reduce((n,q)=>n+q.decisions.length,0),all_three:records.filter(q=>q.decisions.length===3).length,authority:"VISIBLE_NUMERIC_ASSERTION_REVIEW_NO_PASS",new_pass:0}));
 });
+
+it("ADM v1.11 CE-01 teaches the complete organization hierarchy before answering without revealing reserved items",()=>{
+ render(<CellReviewR4 back={<span>Regresar</span>}/>);
+ const map=screen.getByRole("region",{name:"Niveles de organización biológica"});
+ expect(within(map).getAllByRole("button").map(x=>x.textContent)).toEqual(["Célula","Tejido","Órgano","Organismo"]);
+ expect(within(map).getByRole("status")).toHaveTextContent("unidad estructural y funcional");
+ fireEvent.click(within(map).getByRole("button",{name:"Tejido"}));
+ expect(within(map).getByRole("status")).toHaveTextContent("Células organizadas");
+ fireEvent.click(within(map).getByRole("button",{name:"Órgano"}));
+ expect(within(map).getByRole("status")).toHaveTextContent("muscular y epitelial");
+ expect(within(map).getByRole("button",{name:"Órgano"})).toHaveAttribute("aria-pressed","true");
+ fireEvent.click(within(map).getByRole("button",{name:"Organismo"}));
+ expect(within(map).getByRole("status")).toHaveTextContent("levadura unicelular");
+ expect(map).toHaveTextContent("no requiere tejidos ni órganos");
+ fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
+ expect(screen.queryByRole("region",{name:"Niveles de organización biológica"})).toBeNull();
+});

@@ -43,6 +43,13 @@ try{
       if(publicCell){
        const intro=page.getByRole('region',{name:'Objetivo y fundamentos'});
        await intro.getByRole('heading',{name:'Primero comprende'}).waitFor();
+       if(chapters===1){
+        const scale=intro.getByRole('region',{name:'Niveles de organización biológica'});
+        for(const [label,expected] of [['Célula','unidad estructural y funcional'],['Tejido','Células organizadas'],['Órgano','muscular y epitelial'],['Organismo','levadura unicelular']]){
+         const b=scale.getByRole('button',{name:label,exact:true});await b.focus();await page.keyboard.press('Enter');
+         assert.equal(await b.getAttribute('aria-pressed'),'true');assert.ok((await scale.getByRole('status').innerText()).includes(expected));
+        }
+       }
        const explorer=intro.getByRole('region',{name:'Explorador anatómico de células'});
        for(const [model,part] of [['Célula animal','Núcleo'],['Célula vegetal de hoja','Cloroplasto'],['Bacteria (procariota)','Nucleoide']]){
         await explorer.getByRole('button',{name:model,exact:true}).click();

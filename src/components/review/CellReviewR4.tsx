@@ -116,6 +116,27 @@ function CellWorkedExample({objective}:{objective:Chapter["id"]}){
  <div className="flex flex-wrap gap-2"><button className={tile} disabled={step===0} onClick={()=>setStep(s=>s-1)}>Paso anterior del ejemplo</button><button className={tile} disabled={step===ex.steps.length-1} onClick={()=>setStep(s=>s+1)}>Siguiente paso del ejemplo</button></div>
  </section>;
 }
+// PC CE-01: teach biological organization explicitly before the learner
+// encounters a new assessment. This example is not a reserved question.
+const CELL_SCALE_LEVELS=[
+ {name:"Célula",example:"Una célula muscular del estómago",detail:"Es una unidad estructural y funcional: tiene organización celular y realiza actividades como la contracción."},
+ {name:"Tejido",example:"Tejido muscular de la pared del estómago",detail:"Células organizadas y sus componentes cooperan en una función, como la contracción del tejido."},
+ {name:"Órgano",example:"Estómago",detail:"Distintos tejidos, entre ellos muscular y epitelial, cooperan para que el órgano cumpla sus funciones."},
+ {name:"Organismo",example:"Persona",detail:"Los órganos y sistemas cooperan en un organismo pluricelular. Una levadura unicelular, en cambio, realiza sus funciones vitales en una sola célula."}
+] as const;
+function CellOrganizationScale(){
+ const [selected,setSelected]=useState(0);
+ const level=CELL_SCALE_LEVELS[selected];
+ return <section aria-label="Niveles de organización biológica" className="rounded-lg border p-3 space-y-2">
+  <h3 className="font-bold">De una célula a un organismo</h3>
+  <p>Explora la organización de un ser humano. Las flechas representan relaciones entre niveles, no tamaños ni una transformación de una célula en un órgano.</p>
+  <ol aria-label="Escala biológica" className="grid gap-2 sm:grid-cols-2">
+   {CELL_SCALE_LEVELS.map((item,i)=><li key={item.name}><button className={tile+" w-full"} aria-pressed={selected===i} onClick={()=>setSelected(i)}>{item.name}</button>{i<CELL_SCALE_LEVELS.length-1&&<span aria-hidden="true"> ↓</span>}</li>)}
+  </ol>
+  <div role="status" className="border rounded p-3"><strong>{level.example}</strong><p>{level.detail}</p></div>
+  <p>La organización de un ser unicelular no requiere tejidos ni órganos. El mapa muestra una jerarquía propia de organismos pluricelulares con esos niveles.</p>
+ </section>;
+}
 function ChapterIntro({chapter,visual=false}:{chapter:Chapter;visual?:boolean}){
  const [prediction,setPrediction]=useState<number|null>(null),[help,setHelp]=useState(false);
  const task=CELL_R2_LESSONS.find(t=>t.objectiveIds.includes(chapter.id))!,d=DISCOVERY[task.id];
@@ -125,6 +146,7 @@ function ChapterIntro({chapter,visual=false}:{chapter:Chapter;visual?:boolean}){
   <h2 className="text-xl font-black">{chapter.title}</h2><p><strong>Meta:</strong> {chapter.goal}</p>
   <h3 className="font-bold">Primero comprende</h3><p>{chapter.foundation}</p>
   <ul className="list-disc pl-5 space-y-1">{chapter.rules.map(rule=><li key={rule}>{rule}</li>)}</ul>
+  {chapter.id==="CE-01"&&<CellOrganizationScale/>}
   <CellAnatomyExplorer initialModel={chapter.id==="CE-02"?"bacteria":chapter.id==="CE-04"?"vegetal":"animal"}/>
   <CellWorkedExample objective={chapter.id}/>
   <LearningBridge objectiveIds={[chapter.id]}/>
