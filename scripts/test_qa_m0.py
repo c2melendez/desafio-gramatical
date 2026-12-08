@@ -160,6 +160,12 @@ class RunnerTests(unittest.TestCase):
             self.assertNotEqual(dirty['source_digest'], clean['source_digest'])
             git('add', '.')
             self.assertFalse(scan(root)['checkout_matches_head'])
+            # Restore only worktree bytes: staged content must remain detectable.
+            source.write_bytes(subprocess.check_output(['git','show','HEAD:scripts/probe.js'],cwd=root))
+            staged=scan(root)
+            self.assertEqual(staged['source_digest'],clean['source_digest'])
+            self.assertFalse(staged['checkout_matches_head'])
+            self.assertEqual(staged['source_changes'],['scripts/probe.js'])
             git('reset', '--hard', 'HEAD')
             self.assertTrue(scan(root)['checkout_matches_head'])
             added = root/'scripts'/'new.js'
