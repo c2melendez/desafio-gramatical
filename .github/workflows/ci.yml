@@ -709,14 +709,30 @@ jobs:
             sleep 2
           done
           if [ "$ready" -ne 1 ]; then cat /tmp/m4-preview.log; exit 1; fi
-          M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-m4-browser-r5.mjs
-          M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-game-progression.mjs
-          M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-spanish-navigation.mjs
-          RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-rdg-candidates-browser.mjs
-          RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-operations-r5-browser.mjs
-          M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-cell-r2-browser.mjs
-          RDG_PRODUCTION_ROUTE=1 RDG_CELL_REVISION=3 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-cell-r2-browser.mjs
-          M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-uni-successors-browser.mjs
+          # Independent audits retain their original commands and evidence.
+          # Do not discard sibling results after one failure; the job still fails.
+          failures=0
+          audit() {
+            local label=$1
+            shift
+            local code=0
+            "$@" || code=$?
+            printf 'M4_AUDIT_RESULT %s exit=%s\n' "$label" "$code"
+            if [ "$code" -ne 0 ]; then failures=$((failures + 1)); fi
+          }
+          audit privacy env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-m4-browser-r5.mjs
+          audit gameplay env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-game-progression.mjs
+          audit spanish env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-spanish-navigation.mjs
+          audit reading env RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-rdg-candidates-browser.mjs
+          audit operations env RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-operations-r5-browser.mjs
+          audit cell_fixture env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-cell-r2-browser.mjs
+          audit cell_public env RDG_PRODUCTION_ROUTE=1 RDG_CELL_REVISION=3 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-cell-r2-browser.mjs
+          audit uni_successors env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-uni-successors-browser.mjs
+          if [ "$failures" -ne 0 ]; then
+            echo "M4 audits failed: $failures"
+            cat /tmp/m4-preview.log
+            exit 1
+          fi
       - name: Conservar capturas y solicitudes de red
         if: always()
         uses: actions/upload-artifact@v4

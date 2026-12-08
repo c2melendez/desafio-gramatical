@@ -173,4 +173,23 @@ class RunnerTests(unittest.TestCase):
             self.assertFalse(removed['scope_complete'])
             self.assertEqual(removed['source_changes'], ['scripts/probe.js'])
 
+
+    def test_browser_audit_failure_preserves_independent_results_and_fails_job(self):
+        import tempfile
+        from pathlib import Path
+        workflow=(Path(__file__).resolve().parent.parent/'.github/workflows/ci.yml').read_text()
+        block=workflow.split('          failures=0\n',1)[1].split('      - name: Conservar capturas',1)[0]
+        body='failures=0\n'+'\n'.join(line[10:] for line in block.splitlines())
+        definition=body.split('audit privacy env',1)[0]
+        with tempfile.TemporaryDirectory() as tmp:
+            # Execute the real workflow aggregation function with controlled failures.
+            for fail in (False,True):
+                calls="audit first sh -c 'exit "+('7' if fail else '0')+"'\naudit second sh -c 'exit 0'\n"
+                tail="if [ \"$failures\" -ne 0 ]; then exit 1; fi\n"
+                result=subprocess.run(['bash','-e','-c',definition+calls+tail],cwd=tmp,text=True,capture_output=True)
+                self.assertEqual(result.returncode,int(fail))
+                self.assertIn('M4_AUDIT_RESULT second exit=0',result.stdout)
+        self.assertEqual(sum(line.startswith('audit ') for line in body.splitlines()),8)
+        self.assertIn('exit 1',body)
+
 if __name__ == '__main__': unittest.main()
