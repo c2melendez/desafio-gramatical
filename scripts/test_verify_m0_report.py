@@ -101,5 +101,43 @@ class IndependentReportTests(unittest.TestCase):
         self.assertEqual(result['integrity'],'PASS')
         self.assertFalse(result['closure_ready'])
 
+
+    def test_malformed_receipts_never_close_or_raise_type_error(self):
+        for mutate in (
+            lambda r:r.update(version=3.0),
+            lambda r:r.update(version=True),
+            lambda r:r['stages'][0].update(exit_code=False),
+            lambda r:r['stages'][0].update(exit_code=0.0),
+            lambda r:r['stages'][0].update(name=[]),
+            lambda r:r['stages'][0].update(status=[]),
+            lambda r:r['stages'][0].update(required=False),
+            lambda r:r['stages'][0].update(command=None),
+            lambda r:r['stages'][0].update(status='NOT_APPLICABLE',reason='   '),
+            lambda r:r['stages'][0].update(status='NOT_APPLICABLE',reason=True),
+        ):
+            r=report();mutate(r)
+            self.assertEqual(inspect(r,SHA)['integrity'],'FAIL')
+        r=report();r['revision']='z'*40
+        self.assertFalse(inspect(r,'z'*40)['closure_ready'])
+
+    def test_shared_receipt_strict_types_and_native_launch_failure(self):
+        for mutate in (
+            lambda r:r['stages'][-1].update(seconds=False),
+            lambda r:r['stages'][-1].update(exit_code=False),
+            lambda r:r['stages'][-1].update(shared_execution_from=[]),
+            lambda r:r['stages'][-1].update(shared_execution_from=None),
+            lambda r:r.update(version=2.0),
+        ):
+            r=self.shared_report();mutate(r)
+            self.assertEqual(inspect(r,SHA)['integrity'],'FAIL')
+        r=self.shared_report();origin,alias=r['stages'][-2:]
+        origin.update(status='FAIL',error='timeout');alias.update(status='FAIL')
+        for x in (origin,alias):del x['exit_code']
+        r['status']='FAIL'
+        self.assertEqual(inspect(r,SHA)['integrity'],'PASS')
+        self.assertFalse(inspect(r,SHA)['closure_ready'])
+        del origin['error']
+        self.assertEqual(inspect(r,SHA)['integrity'],'FAIL')
+
 if __name__=='__main__':
     unittest.main()

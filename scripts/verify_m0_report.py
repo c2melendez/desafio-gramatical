@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import re
 import subprocess
 from pathlib import Path
 
@@ -22,6 +23,10 @@ VALID = {'PASS','FAIL','SKIP','NOT_RUN','NOT_APPLICABLE'}
 
 def inspect(report, sha):
     problems=[]
+    if not isinstance(report,dict):
+        return {'integrity':'FAIL','closure_ready':False,'problems':['informe inválido']}
+    if 'version' in report and (type(report['version']) is not int or report['version'] not in (1,2,3)):
+        problems.append('versión inválida')
     stages=report.get('stages', [])
     if not isinstance(stages,list):
         return {'integrity':'FAIL','closure_ready':False,'problems':['stages no es lista']}
@@ -30,14 +35,18 @@ def inspect(report, sha):
         if not isinstance(stage,dict):
             problems.append('etapa inválida');continue
         name=stage.get('name')
+        if not isinstance(name,str) or not name.strip():
+            problems.append('nombre de etapa inválido');continue
+        if name in REQUIRED and stage.get('required') is not True:
+            problems.append('obligación no marcada como requerida: '+name)
         if name in by:problems.append('etapa duplicada: '+str(name))
         by[name]=stage
-        if stage.get('status') not in VALID:problems.append('estado inválido: '+str(name))
-        if stage.get('status')=='PASS' and stage.get('command') is not None and stage.get('exit_code')!=0:
+        if not isinstance(stage.get('status'),str) or stage.get('status') not in VALID:problems.append('estado inválido: '+str(name))
+        if stage.get('status')=='PASS' and (not isinstance(stage.get('command'),list) or not stage['command'] or not all(isinstance(v,str) and v for v in stage['command']) or type(stage.get('exit_code')) is not int or stage['exit_code']!=0):
             problems.append('PASS sin código cero: '+str(name))
-        if stage.get('status')=='FAIL' and stage.get('command') is not None and stage.get('exit_code')==0:
+        if stage.get('status')=='FAIL' and stage.get('command') is not None and ('exit_code' in stage and (type(stage['exit_code']) is not int or stage['exit_code']==0) or 'exit_code' not in stage and 'shared_execution_from' not in stage and (not isinstance(stage.get('error'),str) or not stage['error'].strip())):
             problems.append('FAIL con código cero: '+str(name))
-        if stage.get('status')=='NOT_APPLICABLE' and not stage.get('reason'):
+        if stage.get('status')=='NOT_APPLICABLE' and (not isinstance(stage.get('reason'),str) or not stage['reason'].strip()):
             problems.append('N/A sin justificación: '+str(name))
     shared = [s for s in by.values() if 'shared_execution_from' in s]
     allowed = {'regresion_y_funcional': ('regresion_suite_existente', ['bun','run','test'])}
@@ -45,17 +54,22 @@ def inspect(report, sha):
         allowed['mutacion_critica'] = ('mutaciones_m0_integracion_y_progreso', ['node','--import','./scripts/ts-resolve.mjs','scripts/test-m0-critical-mutations.mjs'])
     for stage in shared:
         name = stage.get('name')
-        origin = by.get(stage.get('shared_execution_from'), {})
+        ref = stage.get('shared_execution_from')
+        origin = by.get(ref, {}) if isinstance(ref,str) else {}
+        if 'exit_code' in origin:
+            exit_matches = type(origin['exit_code']) is int and type(stage.get('exit_code')) is int and stage['exit_code']==origin['exit_code']
+        else:
+            exit_matches = origin.get('status')=='FAIL' and isinstance(origin.get('error'),str) and bool(origin['error'].strip()) and 'exit_code' not in stage
         # Explicit versioned allowlist; never accept generic command aliases.
         expected = allowed.get(name)
-        valid = (report.get('version') in (2,3) and expected is not None
+        valid = (type(report.get('version')) is int and report.get('version') in (2,3) and expected is not None
                  and stage.get('shared_execution_from') == expected[0]
                  and stage.get('command') == origin.get('command') == expected[1]
                  and stage.get('required') is True and origin.get('required') is True
                  and 'shared_execution_from' not in origin
                  and stage.get('status') == origin.get('status') in ('PASS', 'FAIL')
-                 and stage.get('exit_code') == origin.get('exit_code')
-                 and stage.get('seconds') == 0
+                 and exit_matches
+                 and type(stage.get('seconds')) in (int,float) and stage['seconds'] == 0
                  and 'stdout' not in stage and 'stderr' not in stage
                  and stages.index(origin) + 1 == stages.index(stage))
         if valid and stage['status'] == 'PASS':
@@ -71,7 +85,7 @@ def inspect(report, sha):
     if missing:problems.append('etapas ausentes: '+', '.join(sorted(missing)))
     if report.get('module')!='M0':problems.append('módulo incorrecto')
     if report.get('revision')!=sha:problems.append('SHA de ejecución no coincide con checkout')
-    if len(str(sha))!=40:problems.append('SHA inválido')
+    if not isinstance(sha,str) or not re.fullmatch(r'[0-9a-f]{40}',sha):problems.append('SHA inválido')
     closure_ready=not problems and all(
         by[name].get('status')=='PASS' or
         (by[name].get('status')=='NOT_APPLICABLE' and by[name].get('reason'))
