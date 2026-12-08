@@ -5,6 +5,8 @@ on:
       - '.github/workflows/pages-docente.yml'
       - 'vite.pages.config.ts'
       - 'src/routes/__root.tsx'
+      - 'src/pages-client.tsx'
+      - 'pages.html'
   workflow_dispatch:
 
 permissions:
@@ -38,11 +40,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -s dist/client/_shell.html
-          mkdir -p pages-dist
-          cp -a dist/client/. pages-dist/
-          cp pages-dist/_shell.html pages-dist/index.html
-          cp pages-dist/_shell.html pages-dist/404.html
+          test -s pages-dist/pages.html
+          mv pages-dist/pages.html pages-dist/index.html
+          cp pages-dist/index.html pages-dist/404.html
           python3 - <<'PY'
           import re
           from pathlib import Path
@@ -57,7 +57,7 @@ jobs:
                   raise SystemExit(f"Ruta no estática: {route}")
               target = Path("pages-dist") / route.strip("/") / "index.html"
               target.parent.mkdir(parents=True, exist_ok=True)
-              target.write_bytes(Path("pages-dist/_shell.html").read_bytes())
+              target.write_bytes(Path("pages-dist/index.html").read_bytes())
           print("Rutas estáticas:", sorted(routes))
           PY
           python3 - <<'PY'
