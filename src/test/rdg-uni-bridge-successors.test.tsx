@@ -364,3 +364,27 @@ it("ADM v1.11 CE-01 teaches the complete organization hierarchy before answering
  fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
  expect(screen.queryByRole("region",{name:"Niveles de organización biológica"})).toBeNull();
 });
+
+it("ADM v1.11 teaches only the four concrete game prerequisites with voluntary condition changes",()=>{
+ render(<CellReviewR4 back={<span>Regresar</span>}/>);
+ for(const [chapter,examples] of [
+  ["Estructuras, procesos y consecuencias",[["Gradiente de protones","ATP sintasa","puede disminuir el aporte mitocondrial"],["Lumen del retículo","Espacio interior delimitado","aunque otras proteínas"]]],
+  ["Modelos animal y vegetal",[["Tilacoides","Membranas internas del cloroplasto","puede disminuir la fotosíntesis"],["Ósmosis y turgencia","medio hipertónico","presión de turgencia"]]]
+ ] as const){
+  fireEvent.click(screen.getByRole("button",{name:chapter,exact:true}));
+  const summary=screen.getByText("Aclarar términos de las aplicaciones");const details=summary.closest("details")!;
+  expect(details.open).toBe(false);details.open=true;
+  const panel=screen.getByRole("region",{name:"Puentes de estructura y función"});
+  for(const [name,normal,changed] of examples){
+   fireEvent.click(within(panel).getByRole("button",{name,exact:true}));
+   expect(panel).toHaveTextContent(normal);
+   expect(within(panel).getByRole("status")).toHaveTextContent("Explora el cambio");
+   fireEvent.click(within(panel).getByRole("button",{name:"Explorar cambio"}));
+   expect(within(panel).getByRole("status")).toHaveTextContent(changed);
+   fireEvent.click(within(panel).getByRole("button",{name:"Restaurar condición"}));
+   expect(within(panel).getByRole("status")).toHaveTextContent("Explora el cambio");
+  }
+ }
+ fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
+ expect(screen.queryByText("Aclarar términos de las aplicaciones")).toBeNull();
+});

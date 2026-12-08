@@ -137,6 +137,33 @@ function CellOrganizationScale(){
   <p>La organización de un ser unicelular no requiere tejidos ni órganos. El mapa muestra una jerarquía propia de organismos pluricelulares con esos niveles.</p>
  </section>;
 }
+// Minimal prerequisite bridges required by the existing game oracles.
+// Qualitative, original examples; no reserved stimuli or new assessed steps.
+const CELL_MICRO_BRIDGES={
+ "CE-03":[
+  {label:"Gradiente de protones",structure:"Membrana interna de la mitocondria",normal:"Una diferencia de concentración de protones a ambos lados de la membrana almacena energía. Su flujo por la ATP sintasa contribuye a formar ATP.",change:"Si disminuye esa diferencia, puede disminuir el aporte mitocondrial de ATP. No se deduce que la glucólisis se detenga.",limit:"Se representa la relación, no las cantidades ni las reacciones moleculares."},
+  {label:"Lumen del retículo",structure:"Espacio interior delimitado por la membrana del retículo rugoso",normal:"Una cadena destinada a secreción puede entrar en ese espacio mientras se sintetiza. Allí comienza parte de su procesamiento.",change:"Un problema de entrada al lumen altera la vía secretora aunque otras proteínas todavía se fabriquen en el citosol.",limit:"No todas las proteínas entran al retículo."}
+ ],
+ "CE-04":[
+  {label:"Tilacoides",structure:"Membranas internas del cloroplasto",normal:"Contienen pigmentos y maquinaria que captan energía luminosa para la fotosíntesis.",change:"Si se altera la captación útil de luz en los tilacoides, puede disminuir la fotosíntesis sin que se detenga directamente la respiración mitocondrial.",limit:"No se estudian aquí todas las reacciones de la fotosíntesis."},
+  {label:"Ósmosis y turgencia",structure:"Membrana selectiva, vacuola y pared vegetal",normal:"En la ósmosis el agua se desplaza a través de una membrana selectiva según la diferencia de potencial hídrico. Si el exterior tiene más solutos no permeables (medio hipertónico), puede salir agua.",change:"Al salir agua puede reducirse el volumen vacuolar y la presión de turgencia aunque la pared permanezca intacta.",limit:"La dirección descrita supone solutos no permeables y condiciones comparables; no predice cantidades ni velocidad."}
+ ]
+} as const;
+function CellMicroBridges({objective}:{objective:"CE-03"|"CE-04"}){
+ const [active,setActive]=useState(0),[changed,setChanged]=useState(false);
+ const cases=CELL_MICRO_BRIDGES[objective],item=cases[active];
+ return <details className="rounded-lg border p-3 space-y-2">
+  <summary className="cursor-pointer min-h-11 font-bold">Aclarar términos de las aplicaciones</summary>
+  <section aria-label="Puentes de estructura y función" className="space-y-2">
+   <p>Elige un término para explorar qué relación permite interpretar una observación.</p>
+   <div className="flex flex-wrap gap-2">{cases.map((v,i)=><button key={v.label} className={tile} aria-pressed={active===i} onClick={()=>{setActive(i);setChanged(false)}}>{v.label}</button>)}</div>
+   <p><strong>Estructura:</strong> {item.structure}</p>
+   <div className="grid gap-2 sm:grid-cols-2"><div className="rounded border p-2"><strong>Relación normal</strong><p>{item.normal}</p></div><div className="rounded border p-2"><strong>Si cambia la condición</strong><p role="status">{changed?item.change:"Explora el cambio para descubrir su consecuencia."}</p></div></div>
+   <button className={tile} aria-pressed={changed} onClick={()=>setChanged(v=>!v)}>{changed?"Restaurar condición":"Explorar cambio"}</button>
+   <p className="text-sm">{item.limit}</p>
+  </section>
+ </details>;
+}
 function ChapterIntro({chapter,visual=false}:{chapter:Chapter;visual?:boolean}){
  const [prediction,setPrediction]=useState<number|null>(null),[help,setHelp]=useState(false);
  const task=CELL_R2_LESSONS.find(t=>t.objectiveIds.includes(chapter.id))!,d=DISCOVERY[task.id];
@@ -147,6 +174,7 @@ function ChapterIntro({chapter,visual=false}:{chapter:Chapter;visual?:boolean}){
   <h3 className="font-bold">Primero comprende</h3><p>{chapter.foundation}</p>
   <ul className="list-disc pl-5 space-y-1">{chapter.rules.map(rule=><li key={rule}>{rule}</li>)}</ul>
   {chapter.id==="CE-01"&&<CellOrganizationScale/>}
+  {(chapter.id==="CE-03"||chapter.id==="CE-04")&&<CellMicroBridges objective={chapter.id}/> }
   <CellAnatomyExplorer initialModel={chapter.id==="CE-02"?"bacteria":chapter.id==="CE-04"?"vegetal":"animal"}/>
   <CellWorkedExample objective={chapter.id}/>
   <LearningBridge objectiveIds={[chapter.id]}/>
@@ -178,6 +206,7 @@ function Guided({task,transfer,options,onChecked,onRetry,visual=false}:{task:Rev
  <p>{transfer?"Resuelve sin ayuda. La explicación se muestra después de comprobar.":visual?"Explora los apoyos si lo necesitas. Después elige y comprueba tu respuesta.":"1. Predice una respuesta antes de consultar apoyos."}</p>
  {visual&&!transfer&&task.id==="CE-R2-APP-0"&&<TissueComparison/>}
  {visual&&!transfer&&<LearningBridge objectiveIds={task.objectiveIds}/>}
+ {visual&&!transfer&&(task.objectiveIds.includes("CE-03")||task.objectiveIds.includes("CE-04"))&&<CellMicroBridges objective={task.objectiveIds.includes("CE-03")?"CE-03":"CE-04"}/>}
  {guide&&<section aria-label="Comprender la consigna" className="rounded border p-3"><p><strong>Qué observar:</strong> {guide[0]}</p><details><summary className="cursor-pointer min-h-11">Aclarar vocabulario</summary><p>{guide[1]}</p></details></section>}
  {visual&&!transfer&&<details className="rounded border p-2"><summary className="cursor-pointer min-h-11">Consultar el modelo celular</summary><CellAnatomyExplorer initialModel={task.objectiveIds.includes("CE-04")?"vegetal":"animal"}/></details>}
  <div role="group" aria-label="Respuestas" className="grid gap-2">{options.map(o=><button key={o} className={tile} aria-pressed={choice===o} disabled={checked} onClick={()=>{setChoice(o);setPredicted(true)}}>{o}</button>)}</div>

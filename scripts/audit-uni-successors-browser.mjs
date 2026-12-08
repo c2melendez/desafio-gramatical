@@ -50,6 +50,16 @@ try{
          assert.equal(await b.getAttribute('aria-pressed'),'true');assert.ok((await scale.getByRole('status').innerText()).includes(expected));
         }
        }
+       if(chapters===3||chapters===4){
+        await intro.getByText('Aclarar términos de las aplicaciones',{exact:true}).click();
+        const panel=intro.getByRole('region',{name:'Puentes de estructura y función'});
+        for(const [label,normal,changed] of chapters===3?[['Gradiente de protones','ATP sintasa','puede disminuir el aporte mitocondrial'],['Lumen del retículo','Espacio interior delimitado','aunque otras proteínas']]:[['Tilacoides','Membranas internas del cloroplasto','puede disminuir la fotosíntesis'],['Ósmosis y turgencia','medio hipertónico','presión de turgencia']]){
+         const target=panel.getByRole('button',{name:label,exact:true});await target.focus();await page.keyboard.press('Enter');
+         assert.ok((await panel.innerText()).includes(normal));
+         await panel.getByRole('button',{name:'Explorar cambio'}).click();assert.ok((await panel.getByRole('status').innerText()).includes(changed));
+         await panel.getByRole('button',{name:'Restaurar condición'}).click();assert.match(await panel.getByRole('status').innerText(),/Explora el cambio/);
+        }
+       }
        const explorer=intro.getByRole('region',{name:'Explorador anatómico de células'});
        for(const [model,part] of [['Célula animal','Núcleo'],['Célula vegetal de hoja','Cloroplasto'],['Bacteria (procariota)','Nucleoide']]){
         await explorer.getByRole('button',{name:model,exact:true}).click();
