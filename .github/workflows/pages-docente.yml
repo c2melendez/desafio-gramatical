@@ -26,7 +26,10 @@ jobs:
           node-version: '24'
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
-      - run: bun run test
+      - name: Compilación nativa previa (regenera todas las rutas)
+        run: bun run build
+      - name: Pruebas nativas con rutas generadas
+        run: bun run test
       - name: Compilación estática aislada
         run: |
           node scripts/generate-pwa-icons.mjs
@@ -40,10 +43,23 @@ jobs:
           cp -a dist/client/. pages-dist/
           cp pages-dist/_shell.html pages-dist/index.html
           cp pages-dist/_shell.html pages-dist/404.html
-          for route in jugar historial; do
-            mkdir -p "pages-dist/$route"
-            cp pages-dist/_shell.html "pages-dist/$route/index.html"
-          done
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          tree = Path("src/routeTree.gen.ts").read_text()
+          routes = set(re.findall(r"^    fullPath: ['\"](/[^'\"]*)['\"]", tree, re.M))
+          if not {"/jugar", "/historial", "/blandas", "/sociales"} <= routes:
+              raise SystemExit(f"Rutas generadas incompletas: {sorted(routes)}")
+          for route in routes:
+              if route == "/":
+                  continue
+              if not re.fullmatch(r"/[a-zA-Z0-9_/-]+", route) or ".." in route:
+                  raise SystemExit(f"Ruta no estática: {route}")
+              target = Path("pages-dist") / route.strip("/") / "index.html"
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(Path("pages-dist/_shell.html").read_bytes())
+          print("Rutas estáticas:", sorted(routes))
+          PY
           python3 - <<'PY'
           import json
           from pathlib import Path
