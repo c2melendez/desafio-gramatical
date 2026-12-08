@@ -107,6 +107,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // Only the independent Pages build mounts into an existing HTML document.
+  if (import.meta.env.VITE_PAGES_REVIEW === "true") return <>{children}</>;
   return (
     <html lang="es">
       <head>
