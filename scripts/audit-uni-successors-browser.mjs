@@ -56,6 +56,8 @@ try{
         for(const [label,normal,changed] of chapters===3?[['Gradiente de protones','ATP sintasa','puede disminuir el aporte mitocondrial'],['Lumen del retículo','Espacio interior delimitado','aunque otras proteínas']]:[['Tilacoides','Membranas internas del cloroplasto','puede disminuir la fotosíntesis'],['Ósmosis y turgencia','medio hipertónico','presión de turgencia']]){
          const target=panel.getByRole('button',{name:label,exact:true});await target.focus();await page.keyboard.press('Enter');
          assert.ok((await panel.innerText()).includes(normal));
+         if(label==='Gradiente de protones')assert.match(await panel.innerText(),/cadena respiratoria ayuda a mantener/);
+         if(label==='Ósmosis y turgencia')assert.match(await panel.innerText(),/medio isotónico no hay una tendencia neta/);
          await panel.getByRole('button',{name:'Explorar cambio'}).click();assert.ok((await panel.getByRole('status').innerText()).includes(changed));
          await panel.getByRole('button',{name:'Restaurar condición'}).click();assert.match(await panel.getByRole('status').innerText(),/Explora el cambio/);
         }

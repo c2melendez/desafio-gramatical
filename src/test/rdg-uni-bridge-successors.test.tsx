@@ -448,8 +448,10 @@ it("ADM v1.11 R4 local PC: bind all 450 native game identities to independently 
   fireEvent.click(screen.getByRole("button",{name:chapter.title,exact:true}));
   screen.getByText("Aclarar términos de las aplicaciones").closest("details")!.open=true;
   const panel=screen.getByRole("region",{name:"Puentes de estructura y función"});
+  if(objective==="CE-03")expect(panel).toHaveTextContent("La cadena respiratoria ayuda a mantener");
   for(const x of pcNeeds.filter(x=>x.objective===objective)){
    fireEvent.click(within(panel).getByRole("button",{name:x.label,exact:true}));expect(panel).toHaveTextContent(x.normal);
+   if(x.id==="osmosis")expect(panel).toHaveTextContent("medio isotónico no hay una tendencia neta");
    fireEvent.click(within(panel).getByRole("button",{name:"Explorar cambio"}));expect(within(panel).getByRole("status")).toHaveTextContent(x.effect);
   }
  }

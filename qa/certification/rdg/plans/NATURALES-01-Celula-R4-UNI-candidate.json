@@ -1193,7 +1193,7 @@
               {
                 "id": "b",
                 "type": "PUENTE_CONCEPTUAL",
-                "description": "Relacionar estructura → proceso → producto/consecuencia, con condiciones constantes. Distinguir modificación química de proteína, glucólisis citosólica y aporte mitocondrial; interpretar fracciones separadas sin extrapolar cantidades a la célula intacta; medir contribuciones por separado en condiciones comparables. Relacionar gradiente con aporte mitocondrial y entrada al lumen con procesamiento inicial; distinguir efectos de otras vías.",
+                "description": "Relacionar estructura → proceso → producto/consecuencia, con condiciones constantes. Distinguir modificación química de proteína, glucólisis citosólica y aporte mitocondrial; interpretar fracciones separadas sin extrapolar cantidades a la célula intacta; medir contribuciones por separado en condiciones comparables. Relacionar gradiente con aporte mitocondrial y entrada al lumen con procesamiento inicial; distinguir efectos de otras vías. Distinguir inhibición de cadena respiratoria o disipación del gradiente del bloqueo directo de glucólisis.",
                 "depth": "Relación",
                 "provenance": "Plan histórico y PENDING_VALIDATION del diseño R3"
               },
@@ -1305,7 +1305,7 @@
             "observable": "Justificar diferencias y rasgos comunes y reconocer excepciones sin inferir por un rasgo compartido.",
             "depth": "Alcance PHUMA del plan Célula, sin ampliar a profundidad universitaria.",
             "diagnosis": "Elegir qué estructura es propia del modelo de hoja y explicar su función.",
-            "recovery": "Contrastar pared/membrana y fotosíntesis/respiración. Recuperar los fundamentos y el ejemplo voluntario sin salir de la actividad. Tilacoides como membranas internas del cloroplasto; ósmosis y medio hipertónico con solutos no permeables.",
+            "recovery": "Contrastar pared/membrana y fotosíntesis/respiración. Recuperar los fundamentos y el ejemplo voluntario sin salir de la actividad. Tilacoides como membranas internas del cloroplasto; ósmosis y medio hipertónico con solutos no permeables. Contrastar medio isotónico e hipertónico sin deducir automáticamente pérdida de pared.",
             "return_path": "Consulta contextual en la misma actividad; mantener posición y respuesta.",
             "clarity": "Mostrar situación y pregunta por separado; explicar términos nuevos antes de pedir inferencia.",
             "feedback": "Explicar regla y causa probable por alternativa; permitir revisar el modelo y reintentar.",
@@ -1332,7 +1332,7 @@
               {
                 "id": "f",
                 "type": "FUNDAMENTO",
-                "description": "Modelos típicos comparten núcleo y mitocondrias; pared, vacuola y cloroplastos tienen funciones distintas. Tilacoides como membranas internas del cloroplasto; ósmosis y medio hipertónico con solutos no permeables.",
+                "description": "Modelos típicos comparten núcleo y mitocondrias; pared, vacuola y cloroplastos tienen funciones distintas. Tilacoides como membranas internas del cloroplasto; ósmosis y medio hipertónico con solutos no permeables. Medio isotónico: no hay tendencia neta por diferencia de concentración de solutos efectivos; medio hipertónico: salida de agua bajo condiciones comparables.",
                 "depth": "Explicación cualitativa",
                 "provenance": "Plan histórico NATURALES-01-Celula; PHUMA-UNAH-2026 p. física 8"
               },
