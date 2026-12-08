@@ -10,7 +10,7 @@ import {MATH_LEVELS,MATH_MODES} from "@/lib/math-m1";
 import {R123_IDS} from "@/lib/math-operations-r123-candidate";
 import {R119_IDS} from "@/lib/math-operations-r119-candidate";
 import {R37_IDS} from "@/lib/math-operations-r37-candidate";
-import {reconstructOperationsGameBasicIntermediate,reconstructOperationsGameCalculation,reconstructOperationsGameRational,reconstructOperationsGameRationalAssertion} from "@/lib/rdg/operations-game-pc";
+import {reconstructOperationsGameBasicIntermediate,reconstructOperationsGameCalculation,reconstructOperationsGameRational,reconstructOperationsGameRationalAssertion,reconstructOperationsGameAdvanced} from "@/lib/rdg/operations-game-pc";
 beforeEach(()=>localStorage.clear());afterEach(cleanup);
 it("retains all historical learning and transfer stimuli and positions, not just counts",()=>{
  expect(R6_STAGES.slice(0,R5_STAGES.length)).toEqual(R5_STAGES);expect(R6_STAGES.length).toBe(R5_STAGES.length+4);expect(CELL_R4_STAGES.slice(0,CELL_R2_STAGES.length)).toEqual(CELL_R2_STAGES);expect(CELL_R4_STAGES.length).toBe(CELL_R2_STAGES.length+2);
@@ -303,4 +303,24 @@ it("ADM v1.11: exact rational reconstruction covers remaining intermediate calcu
  expect(()=>reconstructOperationsGameRational(sample.replace("16/81","15/81"))).toThrow("nonexact radical");
  expect(reconstructOperationsGameRational("Calcula √(16/81) + 1/3) − 2/9.")).toBeNull();
  console.log("ADM_OPERATIONS_RATIONAL_PC "+JSON.stringify({calculation_ids:rational.length,construction_steps:rational.filter(q=>q.mode==="construir").length,classification_ids:classification.length,classification_decisions:classification.length*3,authority:"EXACT_VISIBLE_RATIONAL_REVIEW_NO_PASS",new_pass:0}));
+});
+
+it("ADM v1.11: advanced Quiz and Construir reuse exact visible procedures; preserve unknowns as REVIEW",()=>{
+ const pool=MATH_MODES.filter(m=>m!=="clasificar").flatMap(mode=>mathM3R197CandidatePool("Aritmética","Operaciones","avanzado",mode));
+ expect(pool).toHaveLength(140);
+ const unmatched:string[]=[],rows=pool.flatMap(q=>{
+  const x=reconstructOperationsGameAdvanced(q.prompt,q.steps[0].label);
+  if(!x){unmatched.push(q.id);return [];}
+  expect(q.options[q.answerIndex],q.id).toBe(x.value);
+  expect(q.steps[0].choices[q.steps[0].answerIndex],q.id).toBe(x.intermediate);
+  expect(q.steps[1].label,q.id).toBe(x.finalLabel);
+  expect(q.steps[1].choices[q.steps[1].answerIndex],q.id).toBe(x.value);
+  return [{id:q.id,mode:q.mode,objective:x.objective}];
+ });
+ expect(rows.length).toBeGreaterThanOrEqual(100);
+ expect(R119_IDS.every(id=>rows.some(q=>q.id===id))).toBe(true);
+ expect(reconstructOperationsGameAdvanced("Completa 12×(5+3)−12×5 = 4×□. ¿Qué entero sustituye □?","Determina el valor del miembro izquierdo después de cancelar los productos iguales")?.value).toBe("9");
+ expect(reconstructOperationsGameAdvanced("Completa 12×(5+3)−12×5 = 4×□. ¿Qué entero sustituye □?","Pregunta no enseñada")).toBeNull();
+ expect(()=>reconstructOperationsGameAdvanced("Completa 12×(5+3)−12×5 = 0×□. ¿Qué entero sustituye □?","Determina el valor del miembro izquierdo después de cancelar los productos iguales")).toThrow("invalid advanced calculation");
+ console.log("ADM_OPERATIONS_ADVANCED_CALC_PC "+JSON.stringify({inventory:pool.length,linked:rows.length,quiz:rows.filter(q=>q.mode==="quiz").length,construction:rows.filter(q=>q.mode==="construir").length,unmatched,authority:"VISIBLE_ADVANCED_PROCEDURE_REVIEW_NO_PASS",new_pass:0}));
 });
