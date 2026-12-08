@@ -47,7 +47,7 @@ jobs:
           import re
           from pathlib import Path
           tree = Path("src/routeTree.gen.ts").read_text()
-          routes = set(re.findall(r"^    fullPath: ['\"](/[^'\"]*)['\"]", tree, re.M))
+          routes = set(re.findall(r"^\s+fullPath:\s*['\"](/[^'\"]*)['\"]", tree, re.M))
           if not {"/jugar", "/historial", "/blandas", "/sociales"} <= routes:
               raise SystemExit(f"Rutas generadas incompletas: {sorted(routes)}")
           for route in routes:
