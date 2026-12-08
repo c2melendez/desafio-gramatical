@@ -423,7 +423,7 @@ const pcRules:Record<string,readonly [string,string,number,string,RegExp]>={
 };
 const pcNeeds=[
  {id:"gradiente",objective:"CE-03",label:"Gradiente de protones",pattern:/gradiente (?:de protones|mitocondrial)|cadena respiratoria/i,normal:"ATP sintasa",effect:"puede disminuir el aporte mitocondrial"},
- {id:"lumen",objective:"CE-03",label:"Lumen del retículo",pattern:/lumen|entrada de proteínas de secreción|entrada de cadenas secretoras/i,normal:"Espacio interior delimitado",effect:"aunque otras proteínas"},
+ {id:"lumen",objective:"CE-03",label:"Lumen del retículo",pattern:/\blumen\b|entrada de proteínas de secreción|entrada de cadenas secretoras/i,normal:"Espacio interior delimitado",effect:"aunque otras proteínas"},
  {id:"tilacoides",objective:"CE-04",label:"Tilacoides",pattern:/tilacoi/i,normal:"Membranas internas del cloroplasto",effect:"puede disminuir la fotosíntesis"},
  {id:"osmosis",objective:"CE-04",label:"Ósmosis y turgencia",pattern:/hipertónic|isotónic|cambio osmótico|concentración de solutos externos/i,normal:"medio hipertónico",effect:"presión de turgencia"}
 ] as const;
@@ -515,4 +515,11 @@ it("switching prerequisite chapters resets the voluntary condition",()=>{
  panel=screen.getByRole("region",{name:"Puentes de estructura y función"});
  expect(within(panel).getByRole("button",{name:"Tilacoides"})).toHaveAttribute("aria-pressed","true");
  expect(within(panel).getByRole("status")).toHaveTextContent("Explora el cambio");
+});
+
+it("ADM v1.11: the reticulum lumen prerequisite is not triggered by vacuolar volume",()=>{
+ const lumen=pcNeeds.find(x=>x.id==="lumen")!;
+ expect(lumen.pattern.test("disminuye el volumen vacuolar")).toBe(false);
+ expect(lumen.pattern.test("la proteína entra al lumen del retículo")).toBe(true);
+ expect(lumen.pattern.test("se bloquea la entrada de cadenas secretoras")).toBe(true);
 });
