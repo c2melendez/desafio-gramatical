@@ -174,7 +174,7 @@ function ChapterIntro({chapter,visual=false}:{chapter:Chapter;visual?:boolean}){
   <h3 className="font-bold">Primero comprende</h3><p>{chapter.foundation}</p>
   <ul className="list-disc pl-5 space-y-1">{chapter.rules.map(rule=><li key={rule}>{rule}</li>)}</ul>
   {chapter.id==="CE-01"&&<CellOrganizationScale/>}
-  {(chapter.id==="CE-03"||chapter.id==="CE-04")&&<CellMicroBridges objective={chapter.id}/> }
+  {(chapter.id==="CE-03"||chapter.id==="CE-04")&&<CellMicroBridges key={chapter.id} objective={chapter.id}/> }
   <CellAnatomyExplorer initialModel={chapter.id==="CE-02"?"bacteria":chapter.id==="CE-04"?"vegetal":"animal"}/>
   <CellWorkedExample objective={chapter.id}/>
   <LearningBridge objectiveIds={[chapter.id]}/>
@@ -206,7 +206,7 @@ function Guided({task,transfer,options,onChecked,onRetry,visual=false}:{task:Rev
  <p>{transfer?"Resuelve sin ayuda. La explicación se muestra después de comprobar.":visual?"Explora los apoyos si lo necesitas. Después elige y comprueba tu respuesta.":"1. Predice una respuesta antes de consultar apoyos."}</p>
  {visual&&!transfer&&task.id==="CE-R2-APP-0"&&<TissueComparison/>}
  {visual&&!transfer&&<LearningBridge objectiveIds={task.objectiveIds}/>}
- {visual&&!transfer&&(task.objectiveIds.includes("CE-03")||task.objectiveIds.includes("CE-04"))&&<CellMicroBridges objective={task.objectiveIds.includes("CE-03")?"CE-03":"CE-04"}/>}
+ {visual&&!transfer&&(task.objectiveIds.includes("CE-03")||task.objectiveIds.includes("CE-04"))&&<CellMicroBridges key={task.objectiveIds.includes("CE-03")?"CE-03":"CE-04"} objective={task.objectiveIds.includes("CE-03")?"CE-03":"CE-04"}/>}
  {guide&&<section aria-label="Comprender la consigna" className="rounded border p-3"><p><strong>Qué observar:</strong> {guide[0]}</p><details><summary className="cursor-pointer min-h-11">Aclarar vocabulario</summary><p>{guide[1]}</p></details></section>}
  {visual&&!transfer&&<details className="rounded border p-2"><summary className="cursor-pointer min-h-11">Consultar el modelo celular</summary><CellAnatomyExplorer initialModel={task.objectiveIds.includes("CE-04")?"vegetal":"animal"}/></details>}
  <div role="group" aria-label="Respuestas" className="grid gap-2">{options.map(o=><button key={o} className={tile} aria-pressed={choice===o} disabled={checked} onClick={()=>{setChoice(o);setPredicted(true)}}>{o}</button>)}</div>
