@@ -76,11 +76,13 @@ jobs:
         id: install_cert_deps
         run: bun install --frozen-lockfile
       - name: Ejecutar pruebas y evidencia M0 (una ejecución nativa)
+        env:
+          M0_EXPORT_CHECKED_REPORTS: '1'
         shell: bash
         run: |
           set -euo pipefail
           # An old receipt or a dangling symlink is never evidence of this run.
-          for destination in m0-evidence.json m0-exit-code.txt; do
+          for destination in m0-evidence.json m0-exit-code.txt m0-inventory-items.json.checked m0-triaje-calidad.json.checked; do
             if [ -e "$destination" ] || [ -L "$destination" ]; then
               echo "Destino de evidencia ocupado: $destination" >&2
               exit 2
@@ -230,7 +232,17 @@ jobs:
           node --import ./scripts/ts-resolve.mjs scripts/inventory-coverage.mjs > m0-inventory.json
           node -e "const i=require('./m0-inventory.json'); console.log(JSON.stringify(i.resumen)); if (!i.resumen || i.rows.length !== 810 || i.resumen.celdas !== 810) process.exit(1); if (i.arbol_modificado) console.warn('Checkout con archivos generados modificados; revisar antes del cierre, no equivale a diferencias de contenido')"
       - name: Congelar inventario individual y detectar colisiones de ID
-        run: node --import ./scripts/ts-resolve.mjs scripts/inventory-items.mjs > m0-inventory-items.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Consume the already checked report only at a clean, matching checkout.
+          if [ -f m0-inventory-items.json.checked ] && [ ! -L m0-inventory-items.json.checked ] && [ -z "$(git status --porcelain --untracked-files=all -- src scripts package.json bun.lock bun.lockb tsconfig.json)" ] && python3 -c 'import hashlib,json,sys,subprocess; from pathlib import Path; p=Path(sys.argv[1]); r=json.loads(Path("m0-evidence.json").read_text()); rows=[s for s in r["stages"] if s["name"]==sys.argv[2]]; assert r["revision"]==subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() and len(rows)==1 and rows[0]["status"]=="PASS" and rows[0]["exit_code"]==0; assert "M0_CHECKED_REPORT "+sys.argv[3]+" "+hashlib.sha256(p.read_bytes()).hexdigest() in rows[0]["stdout"].splitlines()' m0-inventory-items.json.checked inventario_individual m0-inventory-items.json; then
+            cp m0-inventory-items.json.checked m0-inventory-items.json
+            echo "M0_REPORT_REUSE m0-inventory-items.json: same-run checked object"
+          else
+            node --import ./scripts/ts-resolve.mjs scripts/inventory-items.mjs > m0-inventory-items.json
+            echo "M0_REPORT_FALLBACK m0-inventory-items.json: fresh full diagnostic"
+          fi
       - name: STEM PHUMA Pair - exportar huellas MAT-ARIT-01
         run: node --import ./scripts/ts-resolve.mjs scripts/phuma-pair-operations-index.mjs > phuma-pair-operations-index.json
       - name: Conservar índice PHUMA Pair sin claves
@@ -240,7 +252,17 @@ jobs:
           path: phuma-pair-operations-index.json
           if-no-files-found: error
       - name: Congelar triaje estructural y estado editorial M0
-        run: node --import ./scripts/ts-resolve.mjs scripts/audit-m0-baseline-quality.mjs > m0-triaje-calidad.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Consume the already checked report only at a clean, matching checkout.
+          if [ -f m0-triaje-calidad.json.checked ] && [ ! -L m0-triaje-calidad.json.checked ] && [ -z "$(git status --porcelain --untracked-files=all -- src scripts package.json bun.lock bun.lockb tsconfig.json)" ] && python3 -c 'import hashlib,json,sys,subprocess; from pathlib import Path; p=Path(sys.argv[1]); r=json.loads(Path("m0-evidence.json").read_text()); rows=[s for s in r["stages"] if s["name"]==sys.argv[2]]; assert r["revision"]==subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() and len(rows)==1 and rows[0]["status"]=="PASS" and rows[0]["exit_code"]==0; assert "M0_CHECKED_REPORT "+sys.argv[3]+" "+hashlib.sha256(p.read_bytes()).hexdigest() in rows[0]["stdout"].splitlines()' m0-triaje-calidad.json.checked inventario_por_item_y_calidad m0-triaje-calidad.json; then
+            cp m0-triaje-calidad.json.checked m0-triaje-calidad.json
+            echo "M0_REPORT_REUSE m0-triaje-calidad.json: same-run checked object"
+          else
+            node --import ./scripts/ts-resolve.mjs scripts/audit-m0-baseline-quality.mjs > m0-triaje-calidad.json
+            echo "M0_REPORT_FALLBACK m0-triaje-calidad.json: fresh full diagnostic"
+          fi
       - name: Guardar triaje M0
         uses: actions/upload-artifact@v4
         with:

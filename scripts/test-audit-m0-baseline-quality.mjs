@@ -24,3 +24,18 @@ assert.equal(result.accepted_independent,0);
 assert.equal(result.editorial_pending,40500);
 assert.equal(result.status,'PASS',JSON.stringify(result.errors.slice(0,8)));
 console.log('PASS M0: 40500 registros inspeccionados, 0 aceptados sin oráculo; mutaciones negativas y distractores preservados.');
+
+// Same-process export of the exact object already checked above. No cache or
+// cross-revision reuse. If tracked or untracked inputs are dirty, defer to
+// the original full diagnostic at its workflow checkpoint.
+if(process.env.M0_EXPORT_CHECKED_REPORTS==='1'){
+ const {execFileSync}=await import('node:child_process');
+ const {writeFileSync}=await import('node:fs');
+ const {createHash}=await import('node:crypto');
+ const dirty=execFileSync('git',['status','--porcelain','--untracked-files=all','--','src','scripts','package.json','bun.lock','bun.lockb','tsconfig.json'],{encoding:'utf8'});
+ if(!dirty){
+  const bytes=JSON.stringify(result,null,2)+'\n';
+  writeFileSync('m0-triaje-calidad.json.checked',bytes,{flag:'wx'});
+  console.log('M0_CHECKED_REPORT m0-triaje-calidad.json '+createHash('sha256').update(bytes).digest('hex'));
+ }
+}

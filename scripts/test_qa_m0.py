@@ -254,4 +254,39 @@ class RunnerTests(unittest.TestCase):
                 if kind=='stale': self.assertEqual(report.read_text(),'original')
                 if kind=='dangling': self.assertTrue(report.is_symlink())
 
+
+    def test_checked_inventory_report_consumers_preserve_fallback_and_reject_bad_receipts(self):
+        import hashlib
+        import json
+        import os
+        import tempfile
+        from pathlib import Path
+        workflow=(Path(__file__).resolve().parent.parent/'.github/workflows/ci.yml').read_text()
+        for title,file,stage in (
+            ('Congelar inventario individual y detectar colisiones de ID','m0-inventory-items.json','inventario_individual'),
+            ('Congelar triaje estructural y estado editorial M0','m0-triaje-calidad.json','inventario_por_item_y_calidad'),
+        ):
+            block=workflow.split('      - name: '+title+'\n',1)[1].split('      - name:',1)[0]
+            shell='\n'.join(line[10:] for line in block.split('        run: |\n',1)[1].splitlines())
+            for variant in ('valid','tampered','dirty','missing','failed','wrong_sha'):
+                with self.subTest(file=file,variant=variant), tempfile.TemporaryDirectory() as tmp:
+                    root=Path(tmp)
+                    subprocess.run(['git','init','-q'],cwd=root,check=True)
+                    subprocess.run(['git','-c','user.name=fixture','-c','user.email=fixture@example.invalid','commit','--allow-empty','-qm','base'],cwd=root,check=True)
+                    sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+                    data=b'{"checked":true}\n'
+                    marker='M0_CHECKED_REPORT '+file+' '+hashlib.sha256(data).hexdigest()
+                    receipt={'revision':sha if variant!='wrong_sha' else 'a'*40,'stages':[{'name':stage,'status':'FAIL' if variant=='failed' else 'PASS','exit_code':1 if variant=='failed' else 0,'stdout':marker}]}
+                    (root/'m0-evidence.json').write_text(json.dumps(receipt))
+                    if variant!='missing': (root/(file+'.checked')).write_bytes(b'changed' if variant=='tampered' else data)
+                    if variant=='dirty':
+                        (root/'src').mkdir();(root/'src'/'changed.ts').write_text('changed')
+                    fake=root/'node'
+                    fake.write_text('#!/bin/sh\nprintf fallback\n')
+                    fake.chmod(0o755)
+                    result=subprocess.run(['bash','-c',shell],cwd=root,env=dict(os.environ,PATH=tmp+os.pathsep+os.environ['PATH']),text=True,capture_output=True)
+                    self.assertEqual(result.returncode,0,result.stderr)
+                    self.assertEqual((root/file).read_bytes(),data if variant=='valid' else b'fallback')
+                    self.assertIn('M0_REPORT_REUSE' if variant=='valid' else 'M0_REPORT_FALLBACK',result.stdout)
+
 if __name__ == '__main__': unittest.main()
