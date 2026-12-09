@@ -533,8 +533,8 @@ test('STEM-01/06 admission dispatch and work batching share the exact native eli
  }
  const duplicate=fresh();duplicate.adjudication.records.push(duplicate.adjudication.records.find(r=>r.id==='y'));
  assert.throws(()=>run(duplicate),/invalid ADM admission candidate identity/);
- const held=fresh(),q=held.work_queue.entries.find(e=>e.id==='y');
- held.work_queue.counts[q.action]--;q.action='RECONCILIAR_CANDIDATO';held.work_queue.counts[q.action]++;
+ const held=fresh();
+ held.work_queue=prioritizePending(held,repair([{id:'y',previous_sha256:other,candidate_sha256:h}]));
  const result=run(held);
  assert.equal(result.adm_operational.admission_candidates,0);
  assert.equal(result.first_wave[0].action,'RECONCILIAR_CANDIDATO');
@@ -565,4 +565,44 @@ test('STEM-01: all current fronts use 7.11, historical adapters retain exact 7.1
  assert.ok(code.includes('const {current:context,historical}=currentAdjudicationContexts(f.block_id'));
  assert.ok(code.includes('operationsR223Receipts(index,models,historical)'));
  assert.ok(code.includes('executeOperationsB(index,models,initial,context)'));
+});
+
+test('STEM-05 native evidence work consumers reject changed actions, repairs and partition counts',()=>{
+ const make=()=>dispatchIndex(repair([{id:'y',previous_sha256:other,candidate_sha256:h}]));
+ const run=x=>productionDispatch([dispatchFront],[x]);
+ const batches=x=>playBatches(x,x.work_queue,assembleDossiers(x,[],adjContext));
+ const good=make();
+ assert.equal(run(good).first_wave[0].action,'RECONCILIAR_CANDIDATO');
+ assert.equal(batches(good).batches[0].stage,'RECONCILE_CANDIDATE');
+ for(const mutate of [
+  x=>{const q=x.work_queue.entries[1];q.action='REVISION_ORDINARIA';x.work_queue.counts.RECONCILIAR_CANDIDATO--;x.work_queue.counts.REVISION_ORDINARIA++},
+  x=>{x.work_queue.entries[1].repair.id='x'},
+  x=>{x.work_queue.entries[1].repair.previous_sha256=h},
+  x=>{x.work_queue.entries[1].manifest='another'},
+  x=>{x.work_queue.counts.RECONCILIAR_CANDIDATO=0},
+  x=>{x.entries[0].ledger=null},
+  x=>{x.entries[0].live_content_sha256=other},
+  x=>{x.entries[0].reasons=['DEPENDENCY_CHANGED']},
+  x=>{x.entries[1].queue='UNKNOWN'}
+ ]){
+  const x=make();mutate(x);assert.throws(()=>run(x));assert.throws(()=>batches(x));
+ }
+ const index=indexEvidence(fixture());
+ const q=prioritizePending(index,repair([{id:'y',previous_sha256:other,candidate_sha256:h,kind:'KNOWN_REVIEW_BLOCKER',source:'spoofed'}]));
+ assert.equal(q.entries[1].repair.kind,'CANDIDATE_REPAIR');assert.equal(q.entries[1].repair.source,'candidate.json');
+ assert.equal(q.entries[1].action,'RECONCILIAR_CANDIDATO');
+});
+test('STEM-05 dependency-only batching retains insufficient and conflicting criteria in the complete repair lot',()=>{
+ const x=fixture();x.dependencies.ui=h;x.currentDependencies.ui=other;x.ledgers[0].data.records[0].dependency_hashes.ui=h;
+ const index=indexEvidence(x),context={...adjContext,criteria_revision:'7.11',dependencies:{p:h,ui:other},criterion_dependencies:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,k==='H'?['p','ui']:['p']]))};
+ const receipts=[...'ABCDEFGH'].map(k=>receipt(k,{criteria_revision:'7.11',dependencies:k==='H'?{p:h,ui:h}:{p:h},...(k==='F'?{score:2}:{})}));
+ receipts.push(receipt('G',{criteria_revision:'7.11',receipt_id:'y:G:conflict',reason:'different individual decision',dependencies:{p:h}}));
+ const d=assembleDossiers(index,receipts,context);
+ const batch=playBatches(index,prioritizePending(index,[]),d).batches.find(b=>b.items.some(i=>i.id==='y'));
+ assert.equal(batch.stage,'REVALIDATE');assert.deepEqual(batch.criteria,['F','G','H']);
+ assert.equal(d.new_pass,0);
+ // A dossier cannot narrow an actual content or scope blocker to a dependency-only task.
+ const row=index.entries.find(e=>e.id==='y');row.reasons.push('LIVE_CONTENT_CHANGED');
+ const full=playBatches(index,prioritizePending(index,[]),d).batches.find(b=>b.items.some(i=>i.id==='y'));
+ assert.deepEqual(full.criteria,[]);
 });

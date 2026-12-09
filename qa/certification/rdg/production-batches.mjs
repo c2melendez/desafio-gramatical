@@ -43,9 +43,46 @@ export function nativeAdmissionCandidate(e,r){
   })&&
   r.criteria.B.oracle_status==='VERIFIED');
 }
+// The producer, batch planner and dispatch consumer share one exact routing
+// rule. This is not a new adjudicator; it cannot turn stale evidence into work
+// ready for native admission or silently remove an invalidation obligation.
+const queueActions=['PRESERVAR_EVIDENCIA','REVALIDAR','RECONCILIAR_CANDIDATO','RESOLVER_BLOQUEO','ADJUDICAR_SUCESOR','REVISION_ORDINARIA'];
+export function nativeWorkAction(entry,repair=null){
+ need(entry&&typeof entry.id==='string'&&entry.id&&hex(entry.content_sha256)&&
+      ['EVIDENCIA_VIGENTE','REVISION_SEMANTICA','REVALIDACION'].includes(entry.queue),'invalid native work entry');
+ if(repair!==null){
+  need(repair.id===entry.id&&typeof repair.source==='string'&&repair.source.trim()&&hex(repair.previous_sha256)&&
+       ['CANDIDATE_REPAIR','KNOWN_REVIEW_BLOCKER'].includes(repair.kind),'invalid work repair identity');
+  if(repair.kind==='CANDIDATE_REPAIR')need(hex(repair.candidate_sha256)&&repair.previous_sha256!==repair.candidate_sha256,'invalid work successor');
+ }
+ if(entry.queue==='EVIDENCIA_VIGENTE'){
+  need(entry.live_content_sha256===entry.content_sha256&&typeof entry.ledger==='string'&&entry.ledger.trim()&&
+       Array.isArray(entry.reasons)&&entry.reasons.length===0,'invalid preserved native evidence');
+  return 'PRESERVAR_EVIDENCIA';
+ }
+ if(entry.queue==='REVALIDACION')return 'REVALIDAR';
+ need(entry.live_content_sha256===entry.content_sha256,'stale native review');
+ if(!repair)return 'REVISION_ORDINARIA';
+ if(repair.kind==='CANDIDATE_REPAIR'&&entry.content_sha256===repair.candidate_sha256)return 'ADJUDICAR_SUCESOR';
+ if(entry.content_sha256===repair.previous_sha256)return repair.kind==='CANDIDATE_REPAIR'?'RECONCILIAR_CANDIDATO':'RESOLVER_BLOQUEO';
+ return 'REVALIDAR';
+}
+export function validateWorkQueue(index,queue){
+ need(queue&&queue.new_pass===0&&queue.publication_authorized===false&&Array.isArray(queue.entries)&&Array.isArray(index.entries),'invalid native work queue authority');
+ const rows=new Map(index.entries.map(e=>[e.id,e])),work=new Map(),counts=Object.fromEntries(queueActions.map(a=>[a,0]));
+ need(rows.size===index.entries.length&&queue.entries.length===rows.size,'native work cohort mismatch');
+ for(const q of queue.entries){
+  const row=rows.get(q.id);
+  need(row&&!work.has(q.id)&&q.content_sha256===row.content_sha256&&q.manifest===row.manifest,'native work identity mismatch');
+  need(Object.hasOwn(q,'repair')&&q.action===nativeWorkAction(row,q.repair),'native work action mismatch');
+  work.set(q.id,q);counts[q.action]++;
+ }
+ need(queue.counts&&queueActions.every(a=>queue.counts[a]===counts[a]),'native work count mismatch');
+ return work;
+}
 export function playBatches(index,queue,dossiers,models=new Map()){
  need(dossiers.authority==='DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE'&&dossiers.new_pass===0&&queue.new_pass===0,'invalid native authority');
- const work=new Map(queue.entries.map(e=>[e.id,e])),rows=new Map(index.entries.map(e=>[e.id,e]));
+ const work=validateWorkQueue(index,queue),rows=new Map(index.entries.map(e=>[e.id,e]));
  need(work.size===queue.entries.length&&rows.size===index.entries.length&&work.size===rows.size&&dossiers.records.length===rows.size,'cohort mismatch');
  const seen=new Set(),tasks=[];
  for(const r of dossiers.records){
@@ -58,8 +95,18 @@ export function playBatches(index,queue,dossiers,models=new Map()){
    stage='REVALIDATE';
    // Only a current stimulus with dependency-only drift may retain a scoped
    // 7.11 assessment. Full/uncertain invalidation remains an unscoped task.
-   const dependencyOnly=dossiers.criteria_revision==='7.11'&&e.queue==='REVALIDACION'&&e.live_content_sha256===e.content_sha256&&r.live_current===true&&Array.isArray(r.blockers)&&r.blockers.length>0&&r.blockers.every(x=>x==='DEPENDENCY_CHANGED')&&Array.isArray(e.changed_dependencies)&&e.changed_dependencies.length>0;
-   missing=dependencyOnly?r.pending:[];
+   const nativeBlockers=(e.reasons??[]).filter(x=>x!=='NO_PASS_RECORD');
+   const dependencyOnly=dossiers.criteria_revision==='7.11'&&e.queue==='REVALIDACION'&&r.native_queue===e.queue&&e.live_content_sha256===e.content_sha256&&r.live_current===true&&nativeBlockers.length>0&&nativeBlockers.every(x=>x==='DEPENDENCY_CHANGED')&&Array.isArray(r.blockers)&&r.blockers.length>0&&r.blockers.every(x=>x==='DEPENDENCY_CHANGED')&&Array.isArray(e.changed_dependencies)&&e.changed_dependencies.length>0;
+   // Insufficient or conflicting criteria are obligations too. Pending alone
+   // omits an explicitly insufficient assessment. Only sufficient compatible
+   // individual evidence can be retained as an advisory review candidate.
+   missing=dependencyOnly?criteria.filter(k=>{
+    const v=r.criteria?.[k];
+    return !(v?.status==='ASSESSED_SUFFICIENT'&&Number.isInteger(v.score)&&v.score>=3&&v.score<=4&&
+      typeof v.reason==='string'&&v.reason.trim()&&(k!=='B'||v.oracle_status==='VERIFIED')&&
+      Array.isArray(v.evidence)&&v.evidence.some(p=>p?.kind==='INDIVIDUAL_CRITERION'&&p.reason===v.reason&&
+        typeof p.receipt_id==='string'&&p.receipt_id.trim()&&typeof p.source_ref==='string'&&p.source_ref.trim()&&hex(p.source_sha256)));
+   }):[];
   }
   else if(q.action==='RECONCILIAR_CANDIDATO'){stage='RECONCILE_CANDIDATE';missing=[];}
   else if(q.action==='RESOLVER_BLOQUEO'&&stage!=='REPAIR'){stage='RESOLVE_BLOCKERS';missing=[];}

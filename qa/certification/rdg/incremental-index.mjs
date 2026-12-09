@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
 import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts,operationsR126Receipts,operationsR127Receipts,operationsR130Receipts,operationsR134Receipts,operationsR155Receipts,operationsR157Receipts,operationsR159Receipts,validCriterionRevisions,admitReviewedRecords} from './adjudication.mjs';
-import {playBatches,runFronts,nativeAdmissionCandidate} from './production-batches.mjs';
+import {playBatches,runFronts,nativeAdmissionCandidate,nativeWorkAction,validateWorkQueue} from './production-batches.mjs';
 import {executeOperationsB} from './operations-b-executor.mjs';
 import {operationsR138Receipts} from './operations-r138-adjudication.mjs';
 import {operationsR161Receipts,operationsR166Receipts} from './operations-r161-admission.mjs';
@@ -235,18 +235,12 @@ export function prioritizePending(index, repairGroups){
    need(byId.has(record.id)&&hex(record.previous_sha256),'unknown repair ID or invalid predecessor');
    need(!repairs.has(record.id),'duplicate repair ID: '+record.id);
    if(group.kind==='CANDIDATE_REPAIR')need(hex(record.candidate_sha256)&&record.candidate_sha256!==record.previous_sha256,'invalid candidate successor');
-   repairs.set(record.id,{kind:group.kind,source:group.source,...record});
+   repairs.set(record.id,{...record,kind:group.kind,source:group.source});
   }
  }
  const entries=index.entries.map(entry=>{
   const repair=repairs.get(entry.id);
-  let action=entry.queue==='EVIDENCIA_VIGENTE'?'PRESERVAR_EVIDENCIA':entry.queue==='REVALIDACION'?'REVALIDAR':'REVISION_ORDINARIA';
-  if(repair&&entry.queue!=='EVIDENCIA_VIGENTE'){
-   if(repair.kind==='CANDIDATE_REPAIR'&&entry.queue==='REVISION_SEMANTICA'&&entry.content_sha256===repair.candidate_sha256&&entry.live_content_sha256===repair.candidate_sha256)action='ADJUDICAR_SUCESOR';
-   else action=entry.queue==='REVISION_SEMANTICA'&&entry.content_sha256===repair.previous_sha256&&entry.live_content_sha256===repair.previous_sha256
-      ?repair.kind==='CANDIDATE_REPAIR'?'RECONCILIAR_CANDIDATO':'RESOLVER_BLOQUEO'
-      :'REVALIDAR';
-  }
+  const action=nativeWorkAction(entry,repair??null);
   return {id:entry.id,content_sha256:entry.content_sha256,manifest:entry.manifest,action,repair:repair??null};
  });
  const counts=Object.fromEntries(['PRESERVAR_EVIDENCIA','REVALIDAR','RECONCILIAR_CANDIDATO','RESOLVER_BLOQUEO','ADJUDICAR_SUCESOR','REVISION_ORDINARIA'].map(action=>[action,entries.filter(e=>e.action===action).length]));
@@ -273,7 +267,7 @@ export function productionDispatch(fronts,indexes){
   }
   need(f.rdg_status==='RDG_READY'&&i,'missing eligible P2 index');
   const q=i.work_queue;
-  need(q&&q.new_pass===0&&q.publication_authorized===false&&Array.isArray(q.entries),'invalid dispatch authority');
+  validateWorkQueue(i,q);
   const source=new Map(i.entries.map(e=>[e.id,e]));
   need(source.size===i.entries.length&&source.size===q.entries.length,'dispatch cohort mismatch');
   const groups=new Map(actions.map(a=>[a,[]]));
