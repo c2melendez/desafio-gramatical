@@ -71,6 +71,8 @@ def main():
         print(f'No se pudo guardar evidencia: destino ocupado o directorio inexistente: {output}',file=sys.stderr)
         return 2
     stages = [
+        # Generate icons and routes before any dependent control, once per native run.
+        run_stage('build', ['bun','run','build']),
         run_stage('grafo', ['python3','scripts/validate_modules.py']),
         run_stage('negativos_grafo', ['python3','-m','unittest','discover','-s','scripts','-p','test_validate_modules.py']),
         run_stage('inventario_tecnico', ['node','scripts/test-inventory.mjs']),
@@ -85,7 +87,6 @@ def main():
         run_stage('negativos_editoriales', ['python3','-m','unittest','discover','-s','scripts','-p','test_editorial_review.py']),
         run_stage('familias', ['node','scripts/check-family-evidence.mjs']),
         run_stage('cuarentena', ['node','scripts/test-quarantine.mjs']),
-        run_stage('build', ['bun','run','build']),
         run_stage('lint', ['bunx','eslint','.','--rule','prettier/prettier: off']),
         run_stage('auditoria_contenido_existente', ['bun','run','audit:content']),
         run_stage('contratos_lock_negativos', ['python3','-m','unittest','discover','-s','scripts','-p','test_check_m0_contract_lock.py']),
