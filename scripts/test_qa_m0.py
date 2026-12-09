@@ -270,7 +270,7 @@ class RunnerTests(unittest.TestCase):
         ):
             block=workflow.split('      - name: '+title+'\n',1)[1].split('      - name:',1)[0]
             shell='\n'.join(line[10:] for line in block.split('        run: |\n',1)[1].splitlines())
-            for variant in ('valid','tampered','dirty','missing','failed','wrong_sha','optimized_valid','optimized_tampered','optimized_failed','optimized_wrong_sha','duplicate_stage','malformed','receipt_symlink','occupied','dangling_output'):
+            for variant in ('valid','tampered','dirty','missing','failed','wrong_sha','optimized_valid','optimized_tampered','optimized_failed','optimized_wrong_sha','duplicate_stage','malformed','receipt_symlink','occupied','dangling_output','late_read_tamper'):
                 with self.subTest(file=file,variant=variant), tempfile.TemporaryDirectory() as tmp:
                     root=Path(tmp)
                     subprocess.run(['git','init','-q'],cwd=root,check=True)
@@ -303,6 +303,12 @@ class RunnerTests(unittest.TestCase):
                     real_node=shutil.which('node')
                     fake.write_text('#!/bin/sh\nif [ "$1" = scripts/m0-checked-inputs.mjs ]; then exec '+real_node+' "$@"; fi\nprintf fallback\n')
                     fake.chmod(0o755)
+                    if variant=='late_read_tamper':
+                        # An external copy after validation can read different bytes.
+                        # The checked consumer must publish only its verified buffer.
+                        cat=root/'cat'
+                        cat.write_text('#!/bin/sh\nprintf changed > "$1"\nprintf changed\n')
+                        cat.chmod(0o755)
                     result=subprocess.run(['bash','-c',shell],cwd=root,env=dict(os.environ,PATH=tmp+os.pathsep+os.environ['PATH'],PYTHONOPTIMIZE='1' if variant.startswith('optimized_') else ''),text=True,capture_output=True)
                     if variant in ('occupied','dangling_output'):
                         self.assertEqual(result.returncode,2,result.stderr)
@@ -311,7 +317,7 @@ class RunnerTests(unittest.TestCase):
                             self.assertTrue((root/file).is_symlink())
                             self.assertFalse((root/'not-created').exists())
                         continue
-                    valid=variant in ('valid','optimized_valid')
+                    valid=variant in ('valid','optimized_valid','late_read_tamper')
                     self.assertEqual(result.returncode,0,result.stderr)
                     self.assertEqual((root/file).read_bytes(),data if valid else b'fallback')
                     self.assertIn('M0_REPORT_REUSE' if valid else 'M0_REPORT_FALLBACK',result.stdout)
