@@ -21,8 +21,9 @@ it("Proporciones: every real candidate decision, voluntary examples, feedback an
  expect(plan.activities.map((x:{id:string})=>x.id)).toEqual(route.lessons.map(t=>t.id));
  expect(plan.transfer_tasks.map((x:{prompt:string})=>x.prompt)).toEqual(route.transfer.map(t=>t.prompt));
  for(const [transfer,tasks] of [[false,route.lessons],[true,route.transfer]] as const)for(const task of tasks){
-  const n=Array.from(task.prompt.matchAll(/\\d+/g),m=>Number(m[0]));
-  const expected=solve[task.id](n);expect(Number(task.answer)).toBeCloseTo(expected);expect(task.options.filter(x=>Number(x)===expected)).toHaveLength(1);expect(new Set(task.options).size).toBe(4);
+  const n=Array.from(task.prompt.matchAll(/\d+/g),m=>Number(m[0]));
+  expect(n.length,task.id+' visible quantities').toBeGreaterThan(0);
+  const expected=solve[task.id](n);expect(Number.isFinite(expected),task.id+' independent calculation').toBe(true);expect(Number(task.answer)).toBeCloseTo(expected);expect(task.options.filter(x=>Number(x)===expected)).toHaveLength(1);expect(new Set(task.options).size).toBe(4);
   for(const option of task.options){render(<ReviewActivity task={task} transfer={transfer}/>);
    if(transfer){expect(screen.queryByRole("region",{name:"Organizador de razonamiento"})).not.toBeInTheDocument();expect(screen.queryByRole("button",{name:"Necesito una pista"})).not.toBeInTheDocument();}
    else {const bridge=screen.getByRole("region",{name:"Organizador de razonamiento"});expect(bridge).toHaveTextContent(task.bridge![0].text);expect(bridge).not.toHaveTextContent(task.bridge![2].text);for(let i=1;i<task.bridge!.length;i++)fireEvent.click(screen.getByRole("button",{name:"Revelar siguiente paso"}));expect(bridge).toHaveTextContent(task.bridge![2].text);}
@@ -32,7 +33,7 @@ it("Proporciones: every real candidate decision, voluntary examples, feedback an
 });
 it("Proporciones: no exact local transfer prompt in real 450-game pool, voluntary exit",()=>{
  const modes:Mode[]=["clasificar","quiz","construir"];const bank=LEVELS.flatMap(level=>modes.flatMap(mode=>mathM3R197CandidatePool("Aritmética","Proporciones",level,mode)));expect(bank.length).toBe(450);
- const norm=(s:string)=>s.normalize("NFKC").toLocaleLowerCase("es").replace(/\\s+/g," ").trim();const visible=new Set(bank.map(q=>norm(q.prompt)));
+ const norm=(s:string)=>s.normalize("NFKC").toLocaleLowerCase("es").replace(/\s+/g," ").trim();const visible=new Set(bank.map(q=>norm(q.prompt)));
  for(const task of [...route.lessons,...route.transfer])expect(visible.has(norm(task.prompt))).toBe(false);
  render(<SharedReview route={route} back={<a href="/?subtema=Proporciones">Volver a los juegos</a>}/>);fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));expect(screen.queryByRole("region",{name:"Organizador de razonamiento"})).not.toBeInTheDocument();expect(screen.getByRole("link",{name:"Volver a los juegos"})).toHaveAttribute("href","/?subtema=Proporciones");
 });
