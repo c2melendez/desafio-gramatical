@@ -80,12 +80,22 @@ jobs:
       - name: Ejecutar pruebas y evidencia M0 (una ejecución nativa)
         shell: bash
         run: |
-          set +e
-          python3 scripts/qa_m0.py --output m0-evidence.json
-          code=$?
+          set -euo pipefail
+          # An old receipt or a dangling symlink is never evidence of this run.
+          for destination in m0-evidence.json m0-exit-code.txt; do
+            if [ -e "$destination" ] || [ -L "$destination" ]; then
+              echo "Destino de evidencia ocupado: $destination" >&2
+              exit 2
+            fi
+          done
+          code=0
+          python3 scripts/qa_m0.py --output m0-evidence.json || code=$?
           echo "Runner de M0: salida $code; cero significa cierre de todas las etapas, uno significa bloqueo documentado." >> "$GITHUB_STEP_SUMMARY"
+          test "$code" -eq 0 || test "$code" -eq 1
           test -f m0-evidence.json
-          echo "$code" > m0-exit-code.txt
+          test ! -L m0-evidence.json
+          test -s m0-evidence.json
+          (set -o noclobber; printf '%s\n' "$code" > m0-exit-code.txt)
       - name: Validaciones adicionales no incluidas en runner M0
         run: |
           python3 -m unittest discover -s scripts -p 'test_verify_m0_report.py'

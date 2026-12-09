@@ -6,7 +6,26 @@ import {R5_STAGES} from "@/components/review/OperationsReviewR5";
 import {cellR2HistoricalIndex} from "../../qa/certification/rdg/route-scope-compatibility.mjs";
 const path="qa/certification/rdg/evidence/MAT-ARIT-01-R5-publication.json";
 const read=(p:string)=>JSON.parse(readFileSync(p,"utf8"));
-const blob=(p:string)=>{const raw=readFileSync(p),b=p==="src/routes/index.tsx"?cellR2HistoricalIndex(raw):raw;return createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex")};
+const digest=(b:Buffer)=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+const historicAuditPin="41912791d3849d1271c41ff2cac919fac0271dbe";
+const finalAssertions="    // Recheck after reload, reset and return navigation: early checks alone cannot certify these steps.\n    assert.deepEqual(errors,[],engine+'/'+profile+' final page errors');\n    assert.deepEqual(third,[],engine+'/'+profile+' final external requests');\n";
+// Historical receipt only: allow precisely the later extra final-navigation
+// assertions. A changed check, duplicate insertion or unrelated drift fails closed.
+function historicalAudit(raw:Buffer){
+ if(digest(raw)===historicAuditPin)return raw;
+ const src=raw.toString("utf8");
+ if(src.split(finalAssertions).length!==2)return raw;
+ const previous=Buffer.from(src.replace(finalAssertions,""),"utf8");
+ return digest(previous)===historicAuditPin?previous:raw;
+}
+const blob=(p:string)=>{const raw=readFileSync(p),b=p==="src/routes/index.tsx"?cellR2HistoricalIndex(raw):p==="scripts/audit-operations-r5-browser.mjs"?historicalAudit(raw):raw;return digest(b)};
+it("preserves the exact historical R5 audit and rejects unrelated or weakened current assertions",()=>{
+ const raw=readFileSync("scripts/audit-operations-r5-browser.mjs");
+ expect(raw.toString("utf8").split(finalAssertions)).toHaveLength(2);
+ expect(digest(historicalAudit(raw))).toBe(historicAuditPin);
+ const mutations=[Buffer.concat([raw,Buffer.from("\n")]),Buffer.from(raw.toString("utf8").replace("final page errors","changed page errors")),Buffer.concat([raw,Buffer.from(finalAssertions)])];
+ for(const changed of mutations)expect(digest(historicalAudit(changed))).not.toBe(historicAuditPin);
+});
 it("R5 published route receipt binds production and pedagogical evidence without replacing the historical ledger",()=>{
  const r=read(path),p=r.publication;
  expect(r.authority).toBe("R5_ROUTE_PUBLICATION_OBSERVED_NO_NEW_PASS");

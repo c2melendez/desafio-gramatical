@@ -1,0 +1,127 @@
+name: Revisión docente - GitHub Pages
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/pages-docente.yml'
+      - 'vite.pages.config.ts'
+      - 'src/routes/__root.tsx'
+      - 'src/pages-client.tsx'
+      - 'pages.html'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: pages-docente-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Compilación nativa previa (regenera todas las rutas)
+        run: bun run build
+      - name: Pruebas nativas con rutas generadas
+        run: bun run test
+      - name: Compilación estática aislada
+        run: |
+          node scripts/generate-pwa-icons.mjs
+          bun run vite build --config vite.pages.config.ts
+      - name: Preparar únicamente salida cliente
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s pages-dist/pages.html
+          mv pages-dist/pages.html pages-dist/index.html
+          cp pages-dist/index.html pages-dist/404.html
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          tree = Path("src/routeTree.gen.ts").read_text()
+          routes = set(re.findall(r"^\s+fullPath:\s*['\"](/[^'\"]*)['\"]", tree, re.M))
+          if not {"/jugar", "/historial", "/blandas", "/sociales"} <= routes:
+              raise SystemExit(f"Rutas generadas incompletas: {sorted(routes)}")
+          for route in routes:
+              if route == "/":
+                  continue
+              if not re.fullmatch(r"/[a-zA-Z0-9_/-]+", route) or ".." in route:
+                  raise SystemExit(f"Ruta no estática: {route}")
+              target = Path("pages-dist") / route.strip("/") / "index.html"
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(Path("pages-dist/index.html").read_bytes())
+          print("Rutas estáticas:", sorted(routes))
+          PY
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('pages-dist/manifest.webmanifest')
+          manifest = json.loads(p.read_text())
+          manifest['start_url'] = '/desafio-gramatical/'
+          manifest['scope'] = '/desafio-gramatical/'
+          for icon in manifest['icons']:
+              icon['src'] = '/desafio-gramatical/' + icon['src'].lstrip('/')
+          p.write_text(json.dumps(manifest), encoding='utf-8')
+          PY
+          printf '%s\n' "$GITHUB_SHA" > pages-dist/revision-docente.txt
+          printf 'User-agent: *\nDisallow: /\n' > pages-dist/robots.txt
+          touch pages-dist/.nojekyll
+          test ! -d pages-dist/server
+          test ! -d pages-dist/qa
+      - name: Prueba navegador sin servidor de aplicación
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/pages-root/desafio-gramatical"
+          cp -a pages-dist/. "$RUNNER_TEMP/pages-root/desafio-gramatical/"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/pages-root" &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do curl --fail --silent http://127.0.0.1:8765/desafio-gramatical/ >/dev/null && break; sleep 1; done
+          python3 - <<'PY'
+          from playwright.sync_api import sync_playwright, expect
+          base = 'http://127.0.0.1:8765/desafio-gramatical/'
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page()
+              errors = []
+              page.on('pageerror', lambda error: errors.append(str(error)))
+              page.on('response', lambda response: errors.append(str(response.status) + ' ' + response.url) if response.status >= 400 and response.request.resource_type in ('script','stylesheet') else None)
+              page.goto(base)
+              expect(page.get_by_role('heading', name='Academia PHUMA Play', exact=True)).to_be_visible(timeout=20000)
+              page.get_by_role('link', name='Ver historial de partidas', exact=False).click()
+              expect(page.get_by_role('heading', name='Historial', exact=True)).to_be_visible()
+              assert '/desafio-gramatical/historial' in page.url
+              page.reload()
+              expect(page.get_by_role('heading', name='Historial', exact=True)).to_be_visible()
+              page.goto(base + 'jugar/?modo=quiz&nivel=basico')
+              expect(page.get_by_text('Ronda', exact=False).first).to_be_visible(timeout=20000)
+              assert not errors, errors
+              browser.close()
+          PY
+      - name: Preparar artefacto Pages
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-dist
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

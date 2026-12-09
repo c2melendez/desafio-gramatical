@@ -2,6 +2,9 @@
 import assert from 'node:assert/strict';
 
 export function cellBrowserReceipt({r3,production,results,sha,checkout}){
+ assert.equal(typeof r3,'boolean','Explicit revision required');
+ assert.equal(typeof production,'boolean','Explicit route authority required');
+ assert.ok(!production||r3,'Public route requires R3');
  const executed=checkout();
  assert.match(executed,/^[0-9a-f]{40}$/,'Exact executed checkout required');
  const paths=[
@@ -29,5 +32,8 @@ export function cellBrowserReceipt({r3,production,results,sha,checkout}){
  const expected=['chromium:desktop','chromium:mobile','firefox:desktop','firefox:mobile'];
  assert.deepEqual(results.map(row=>row.engine+':'+row.profile).sort(),expected);
  assert.ok(results.every(row=>row.authority===authority),'Mixed evidence authority');
+ const expectedCounts={chapters:4,guided:14,transfers:4,wrong:14,models:2,worked:r3?4:0,anatomy:r3?12:0,contextual:r3?14:0};
+ assert.ok(results.every(row=>row.resume===true&&Object.entries(expectedCounts).every(([key,count])=>Number.isInteger(row[key])&&row[key]===count)),'Incomplete browser obligations');
+
  return {results,component_sha:dependencies_sha256['src/components/review/CellReviewR2.tsx'],data_sha:dependencies_sha256['src/lib/rdg/cell-review-r2.ts'],checkout_sha:executed,revision:r3?3:2,authority,dependencies_sha256};
 }

@@ -160,6 +160,12 @@ class RunnerTests(unittest.TestCase):
             self.assertNotEqual(dirty['source_digest'], clean['source_digest'])
             git('add', '.')
             self.assertFalse(scan(root)['checkout_matches_head'])
+            # Restore only worktree bytes: staged content must remain detectable.
+            source.write_bytes(subprocess.check_output(['git','show','HEAD:scripts/probe.js'],cwd=root))
+            staged=scan(root)
+            self.assertEqual(staged['source_digest'],clean['source_digest'])
+            self.assertFalse(staged['checkout_matches_head'])
+            self.assertEqual(staged['source_changes'],['scripts/probe.js'])
             git('reset', '--hard', 'HEAD')
             self.assertTrue(scan(root)['checkout_matches_head'])
             added = root/'scripts'/'new.js'
@@ -191,5 +197,56 @@ class RunnerTests(unittest.TestCase):
                 self.assertIn('M4_AUDIT_RESULT second exit=0',result.stdout)
         self.assertEqual(sum(line.startswith('audit ') for line in body.splitlines()),8)
         self.assertIn('exit 1',body)
+
+
+    def test_occupied_or_missing_report_destination_refused_before_any_stage(self):
+        import tempfile
+        from pathlib import Path
+        from qa_m0 import main
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            occupied=root/'existing.json'
+            occupied.write_text('original receipt')
+            dangling=root/'dangling.json'
+            dangling.symlink_to(root/'absent.json')
+            for destination in (occupied,dangling,root,root/'missing'/'report.json'):
+                with self.subTest(destination=destination), patch('sys.argv',['qa_m0.py','--output',str(destination)]), patch('qa_m0.run_stage') as run:
+                    self.assertEqual(main(),2)
+                    run.assert_not_called()
+            self.assertEqual(occupied.read_text(),'original receipt')
+            self.assertTrue(dangling.is_symlink())
+
+    def test_ci_receipt_step_requires_fresh_nonempty_evidence_and_preserves_native_failure(self):
+        import os
+        import tempfile
+        from pathlib import Path
+        workflow=(Path(__file__).resolve().parent.parent/'.github/workflows/ci.yml').read_text()
+        block=workflow.split('      - name: Ejecutar pruebas y evidencia M0 (una ejecución nativa)',1)[1]
+        body=block.split('        run: |\n',1)[1].split('      - name:',1)[0]
+        shell='\n'.join(line[10:] for line in body.splitlines())
+        for kind,code,expected in [('valid',0,0),('valid',1,0),('absent',0,1),('empty',0,1),('valid',2,1),('stale',0,2),('dangling',0,2),('stale-exit',0,2)]:
+            with self.subTest(kind=kind,code=code), tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp)
+                fake=root/'python3'
+                fake.write_text('#!/bin/sh\nprintf called > invocation\ncase "$KIND" in\nvalid) printf "{}" > m0-evidence.json ;;\nempty) : > m0-evidence.json ;;\nesac\nexit "$CODE"\n')
+                fake.chmod(0o755)
+                report=root/'m0-evidence.json'
+                receipt=root/'m0-exit-code.txt'
+                if kind=='stale': report.write_text('original')
+                if kind=='dangling': report.symlink_to(root/'absent')
+                if kind=='stale-exit': receipt.write_text('original')
+                env=dict(os.environ,PATH=tmp+os.pathsep+os.environ['PATH'],GITHUB_STEP_SUMMARY=str(root/'summary'),KIND=kind,CODE=str(code))
+                result=subprocess.run(['bash','-e','-c',shell],cwd=root,env=env,text=True,capture_output=True)
+                self.assertEqual(result.returncode,expected,result.stderr)
+                if expected==0:
+                    self.assertEqual(receipt.read_text(),str(code)+'\n')
+                elif kind=='stale-exit':
+                    self.assertEqual(receipt.read_text(),'original')
+                else:
+                    self.assertFalse(receipt.exists())
+                if expected==2:
+                    self.assertFalse((root/'invocation').exists())
+                if kind=='stale': self.assertEqual(report.read_text(),'original')
+                if kind=='dangling': self.assertTrue(report.is_symlink())
 
 if __name__ == '__main__': unittest.main()

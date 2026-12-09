@@ -43,4 +43,33 @@ mkdir -p nested
 printf '{}\n' > nested/tsconfig.test.json
 commit nested/tsconfig.test.json
 [[ $(plan "$base") == full ]]
+base=$(git rev-parse HEAD)
+git rm 'file with spaces.ts'
+git commit -qm deletion
+[[ $(plan "$base") == full ]]
+bash "$script" "$base"
+grep -Fx -- '.' "$QA_ARGS"
+base=$(git rev-parse HEAD)
+printf 'export const x = 1;\n' > old.mjs
+commit old.mjs
+base=$(git rev-parse HEAD)
+git mv old.mjs renamed.mjs
+git commit -qm rename
+[[ $(plan "$base") == full ]]
+base=$(git rev-parse HEAD)
+printf 'export default [];\n' > eslint.config.mjs
+commit eslint.config.mjs
+[[ $(plan "$base") == full ]]
+base=$(git rev-parse HEAD)
+printf 'registry=https://registry.npmjs.org/\n' > nested/.npmrc
+commit nested/.npmrc
+[[ $(plan "$base") == full ]]
+base=$(git rev-parse HEAD)
+printf 'lock fixture\n' > nested/bun.lock
+commit nested/bun.lock
+[[ $(plan "$base") == full ]]
+base=$(git rev-parse HEAD)
+printf 'docs only\n' >> README.md
+commit README.md
+[[ $(plan "$base") == none ]]
 echo 'PASS preflight planning: docs, source, config, missing base and nested config'

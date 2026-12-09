@@ -15,8 +15,15 @@ if ! git rev-parse --verify --quiet "$base^{commit}" >/dev/null; then
   full_lint
   exit
 fi
+# A deleted or renamed source may change imports or lint configuration of
+# unchanged consumers. Preserve fail-closed early validation for these cases.
+# Compare exact committed trees; no result caching or historical PASS.
+if ! git diff --quiet --no-renames --diff-filter=D "$base" HEAD -- '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs'; then
+  full_lint
+  exit
+fi
 # Changes to lint/dependency configuration can affect unchanged files.
-if ! git diff --quiet "$base" HEAD -- eslint.config.js package.json bun.lock tsconfig.json bunfig.toml .prettierrc .prettierignore .npmrc scripts/preflight-changed-lint.sh .github/workflows/ci.yml ':(glob)**/tsconfig*.json' ':(glob)**/eslint.config.*' ':(glob)**/package.json'; then
+if ! git diff --quiet "$base" HEAD -- eslint.config.js eslint.config.mjs eslint.config.cjs eslint.config.ts eslint.config.mts eslint.config.cts .eslintignore .eslintrc .eslintrc.js .eslintrc.cjs .eslintrc.json .eslintrc.yml .eslintrc.yaml package.json bun.lock tsconfig.json bunfig.toml .prettierrc .prettierignore .npmrc scripts/preflight-changed-lint.sh .github/workflows/ci.yml ':(glob)**/tsconfig*.json' ':(glob)**/eslint.config.*' ':(glob)**/package.json' ':(glob)**/bun.lock' ':(glob)**/bun.lockb' ':(glob)**/bunfig.toml' ':(glob)**/.npmrc' ':(glob)**/.eslintignore' ':(glob)**/.eslintrc*' ':(glob)**/.prettier*' bun.lockb; then
   full_lint
   exit
 fi
