@@ -28,7 +28,7 @@ export const CRITICAL_REVIEW:ReviewRoute={
       "bridge": [
         {
           "label": "Registro",
-          "text": "Hora y número son comprobables."
+          "text": "Un hecho comprobable puede contrastarse con registros u observaciones; no es necesariamente un hecho ya verificado. Aquí, la hora y el número de visitas son comprobables."
         },
         {
           "label": "Valoración",
@@ -36,7 +36,7 @@ export const CRITICAL_REVIEW:ReviewRoute={
         },
         {
           "label": "Control",
-          "text": "Distingue una afirmación comprobable de una comprobada."
+          "text": "Distingue una afirmación comprobable de una comprobada. Ejemplo resuelto: «se prestaron 20 libros» se puede contrastar con el registro; «fue el mejor servicio» exige definir un criterio de calidad."
         }
       ],
       "hint": "Relaciona las condiciones del caso antes de elegir.",
@@ -81,7 +81,7 @@ export const CRITICAL_REVIEW:ReviewRoute={
       "bridge": [
         {
           "label": "Tesis",
-          "text": "Instalar sombra."
+          "text": "Una tesis es la afirmación o propuesta que se defiende; un argumento ofrece una razón y la evidencia permite contrastarla. Aquí, la propuesta es instalar sombra."
         },
         {
           "label": "Evidencia inicial",
@@ -89,7 +89,7 @@ export const CRITICAL_REVIEW:ReviewRoute={
         },
         {
           "label": "Contraste",
-          "text": "Comparar con cubierta bajo condiciones similares."
+          "text": "Comparar con cubierta bajo condiciones similares. Ejemplo resuelto: para evaluar si una lámpara reduce consumo, compara energía usada con igual tiempo de encendido e iluminación equivalente; su color no mide consumo."
         }
       ],
       "hint": "Relaciona las condiciones del caso antes de elegir."
@@ -117,7 +117,7 @@ export const CRITICAL_REVIEW:ReviewRoute={
       "bridge": [
         {
           "label": "Emisor",
-          "text": "Empresa que ofrece un producto."
+          "text": "El propósito comunicativo puede ser informar, explicar o persuadir. Una muestra es un conjunto de casos observados; su selección limita a quiénes se puede generalizar. Aquí, el emisor es una empresa que ofrece un producto."
         },
         {
           "label": "Propósito",
@@ -125,7 +125,7 @@ export const CRITICAL_REVIEW:ReviewRoute={
         },
         {
           "label": "Límite",
-          "text": "No se explica cómo se seleccionaron los entrevistados."
+          "text": "No se explica cómo se seleccionaron los entrevistados. Ejemplo resuelto: si un club encuesta solo a sus socios más activos, las respuestas pueden ser verdaderas, pero no representan necesariamente a todos los socios."
         }
       ],
       "hint": "Relaciona las condiciones del caso antes de elegir."
