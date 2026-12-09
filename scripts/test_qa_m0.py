@@ -298,4 +298,17 @@ class RunnerTests(unittest.TestCase):
                     self.assertEqual((root/file).read_bytes(),data if variant=='valid' else b'fallback')
                     self.assertIn('M0_REPORT_REUSE' if variant=='valid' else 'M0_REPORT_FALLBACK',result.stdout)
 
+    def test_checked_inventory_consumers_precede_unrelated_report_writers(self):
+        # Test the real workflow ordering; not a new gate or an authority.
+        from pathlib import Path
+        workflow=(Path(__file__).resolve().parent.parent/'.github/workflows/ci.yml').read_text()
+        m0=workflow.index('      - name: Ejecutar pruebas y evidencia M0 (una ejecución nativa)')
+        inventory=workflow.index('      - name: Congelar inventario individual y detectar colisiones de ID')
+        quality=workflow.index('      - name: Congelar triaje estructural y estado editorial M0')
+        generated=workflow.index('      - name: Validaciones adicionales no incluidas en runner M0')
+        self.assertTrue(m0 < inventory < quality < generated)
+        self.assertIn("PYTHONDONTWRITEBYTECODE: '1'",workflow.split('  verificar:',1)[1].split('    steps:',1)[0])
+        self.assertGreater(workflow.index('          path: m0-triaje-calidad.json'),quality)
+        self.assertGreater(workflow.index('          path: m0-inventory-items.json'),inventory)
+
 if __name__ == '__main__': unittest.main()
