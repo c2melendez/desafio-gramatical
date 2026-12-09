@@ -20,7 +20,12 @@ export function inputDigest(){
 }
 export function exportChecked(file,data,before){
  if(process.env.M0_EXPORT_CHECKED_REPORTS!=='1')return;
- if(!before||before!==inputDigest())return;
+ if(!before)return;
+ // Reuse is optional: an unavailable post-scan fingerprint must not turn
+ // a successful native audit into FAIL. The downstream consumer runs fresh.
+ let after;
+ try{after=inputDigest()}catch{return;}
+ if(before!==after)return;
  const bytes=JSON.stringify(data,null,2)+'\n';
  writeFileSync(file+'.checked',bytes,{flag:'wx'});
  console.log('M0_CHECKED_REPORT '+file+' '+createHash('sha256').update(bytes).digest('hex')+' '+before);

@@ -229,7 +229,7 @@ class RunnerTests(unittest.TestCase):
         block=workflow.split('      - name: Ejecutar pruebas y evidencia M0 (una ejecución nativa)',1)[1]
         body=block.split('        run: |\n',1)[1].split('      - name:',1)[0]
         shell='\n'.join(line[10:] for line in body.splitlines())
-        for kind,code,expected in [('valid',0,0),('valid',1,0),('absent',0,1),('empty',0,1),('valid',2,1),('stale',0,2),('dangling',0,2),('stale-exit',0,2)]:
+        for kind,code,expected in [('valid',0,0),('valid',1,0),('absent',0,1),('empty',0,1),('valid',2,1),('stale',0,2),('dangling',0,2),('stale-exit',0,2),('stale-final',0,2)]:
             with self.subTest(kind=kind,code=code), tempfile.TemporaryDirectory() as tmp:
                 root=Path(tmp)
                 fake=root/'python3'
@@ -240,6 +240,7 @@ class RunnerTests(unittest.TestCase):
                 if kind=='stale': report.write_text('original')
                 if kind=='dangling': report.symlink_to(root/'absent')
                 if kind=='stale-exit': receipt.write_text('original')
+                if kind=='stale-final': (root/'m0-inventory-items.json').write_text('original')
                 env=dict(os.environ,PATH=tmp+os.pathsep+os.environ['PATH'],GITHUB_STEP_SUMMARY=str(root/'summary'),KIND=kind,CODE=str(code))
                 result=subprocess.run(['bash','-e','-c',shell],cwd=root,env=env,text=True,capture_output=True)
                 self.assertEqual(result.returncode,expected,result.stderr)
@@ -253,6 +254,7 @@ class RunnerTests(unittest.TestCase):
                     self.assertFalse((root/'invocation').exists())
                 if kind=='stale': self.assertEqual(report.read_text(),'original')
                 if kind=='dangling': self.assertTrue(report.is_symlink())
+                if kind=='stale-final': self.assertEqual((root/'m0-inventory-items.json').read_text(),'original')
 
 
     def test_checked_inventory_report_consumers_preserve_fallback_and_reject_bad_receipts(self):
@@ -268,7 +270,7 @@ class RunnerTests(unittest.TestCase):
         ):
             block=workflow.split('      - name: '+title+'\n',1)[1].split('      - name:',1)[0]
             shell='\n'.join(line[10:] for line in block.split('        run: |\n',1)[1].splitlines())
-            for variant in ('valid','tampered','dirty','missing','failed','wrong_sha'):
+            for variant in ('valid','tampered','dirty','missing','failed','wrong_sha','optimized_valid','optimized_tampered','optimized_failed','optimized_wrong_sha','duplicate_stage','malformed','receipt_symlink','occupied','dangling_output'):
                 with self.subTest(file=file,variant=variant), tempfile.TemporaryDirectory() as tmp:
                     root=Path(tmp)
                     subprocess.run(['git','init','-q'],cwd=root,check=True)
@@ -283,9 +285,17 @@ class RunnerTests(unittest.TestCase):
                     generated.write_text('generated after build')
                     inputs=subprocess.check_output(['node','scripts/m0-checked-inputs.mjs'],cwd=root,text=True).strip()
                     marker='M0_CHECKED_REPORT '+file+' '+hashlib.sha256(data).hexdigest()+' '+inputs
-                    receipt={'revision':sha if variant!='wrong_sha' else 'a'*40,'stages':[{'name':stage,'status':'FAIL' if variant=='failed' else 'PASS','exit_code':1 if variant=='failed' else 0,'stdout':marker}]}
-                    (root/'m0-evidence.json').write_text(json.dumps(receipt))
-                    if variant!='missing': (root/(file+'.checked')).write_bytes(b'changed' if variant=='tampered' else data)
+                    bad_stage=variant in ('failed','optimized_failed')
+                    receipt={'revision':sha if variant not in ('wrong_sha','optimized_wrong_sha') else 'a'*40,'stages':[{'name':stage,'status':'FAIL' if bad_stage else 'PASS','exit_code':1 if bad_stage else 0,'stdout':marker}]}
+                    if variant=='duplicate_stage': receipt['stages']*=2
+                    evidence=root/'m0-evidence.json'
+                    evidence.write_text('invalid JSON' if variant=='malformed' else json.dumps(receipt))
+                    if variant=='receipt_symlink':
+                        evidence.rename(root/'receipt-target.json')
+                        evidence.symlink_to(root/'receipt-target.json')
+                    if variant!='missing': (root/(file+'.checked')).write_bytes(b'changed' if variant in ('tampered','optimized_tampered') else data)
+                    if variant=='occupied': (root/file).write_bytes(b'original')
+                    if variant=='dangling_output': (root/file).symlink_to(root/'not-created')
                     if variant=='dirty':
                         generated.write_text('changed after observation')
                     fake=root/'node'
@@ -293,10 +303,18 @@ class RunnerTests(unittest.TestCase):
                     real_node=shutil.which('node')
                     fake.write_text('#!/bin/sh\nif [ "$1" = scripts/m0-checked-inputs.mjs ]; then exec '+real_node+' "$@"; fi\nprintf fallback\n')
                     fake.chmod(0o755)
-                    result=subprocess.run(['bash','-c',shell],cwd=root,env=dict(os.environ,PATH=tmp+os.pathsep+os.environ['PATH']),text=True,capture_output=True)
+                    result=subprocess.run(['bash','-c',shell],cwd=root,env=dict(os.environ,PATH=tmp+os.pathsep+os.environ['PATH'],PYTHONOPTIMIZE='1' if variant.startswith('optimized_') else ''),text=True,capture_output=True)
+                    if variant in ('occupied','dangling_output'):
+                        self.assertEqual(result.returncode,2,result.stderr)
+                        if variant=='occupied': self.assertEqual((root/file).read_bytes(),b'original')
+                        else:
+                            self.assertTrue((root/file).is_symlink())
+                            self.assertFalse((root/'not-created').exists())
+                        continue
+                    valid=variant in ('valid','optimized_valid')
                     self.assertEqual(result.returncode,0,result.stderr)
-                    self.assertEqual((root/file).read_bytes(),data if variant=='valid' else b'fallback')
-                    self.assertIn('M0_REPORT_REUSE' if variant=='valid' else 'M0_REPORT_FALLBACK',result.stdout)
+                    self.assertEqual((root/file).read_bytes(),data if valid else b'fallback')
+                    self.assertIn('M0_REPORT_REUSE' if valid else 'M0_REPORT_FALLBACK',result.stdout)
 
     def test_checked_inventory_consumers_precede_unrelated_report_writers(self):
         # Test the real workflow ordering; not a new gate or an authority.
@@ -310,5 +328,34 @@ class RunnerTests(unittest.TestCase):
         self.assertIn("PYTHONDONTWRITEBYTECODE: '1'",workflow.split('  verificar:',1)[1].split('    steps:',1)[0])
         self.assertGreater(workflow.index('          path: m0-triaje-calidad.json'),quality)
         self.assertGreater(workflow.index('          path: m0-inventory-items.json'),inventory)
+        for title,step in [('Guardar inventario por ID y nivel','m0_inventory'),('Guardar triaje M0','m0_quality')]:
+            start=workflow.index('      - name: '+title+'\n')
+            end=workflow.index('      - name:',start+1)
+            self.assertTrue(quality < start < generated)
+            self.assertIn("!cancelled() && steps."+step+".outcome == 'success'",workflow[start:end])
+            self.assertIn('if-no-files-found: error',workflow[start:end])
+        for title in ['Congelar inventario individual y detectar colisiones de ID','Congelar triaje estructural y estado editorial M0']:
+            start=workflow.index('      - name: '+title+'\n')
+            end=workflow.index('      - name:',start+1)
+            self.assertIn("!cancelled() && steps.m0_runner.outcome == 'success'",workflow[start:end])
+
+    def test_post_scan_unavailable_digest_does_not_invalidate_native_audit(self):
+        import os
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            subprocess.run(['git','init','-q'],cwd=root,check=True)
+            subprocess.run(['git','-c','user.name=fixture','-c','user.email=fixture@example.invalid','commit','--allow-empty','-qm','base'],cwd=root,check=True)
+            (root/'scripts').mkdir()
+            source=Path(__file__).resolve().parent/'m0-checked-inputs.mjs'
+            (root/'scripts'/'m0-checked-inputs.mjs').write_bytes(source.read_bytes())
+            (root/'src').mkdir()
+            (root/'src'/'input.ts').write_text('const x=1;')
+            script="import {captureInputs,exportChecked} from './scripts/m0-checked-inputs.mjs'; import {symlinkSync} from 'node:fs'; const before=captureInputs(); if(!before)throw Error('missing initial hash'); symlinkSync('input.ts','src/nonregular.ts'); exportChecked('report.json',{checked:true},before); console.log('native audit retained');"
+            result=subprocess.run(['node','--input-type=module','-e',script],cwd=root,env=dict(os.environ,M0_EXPORT_CHECKED_REPORTS='1'),text=True,capture_output=True)
+            self.assertEqual(result.returncode,0,result.stderr)
+            self.assertIn('native audit retained',result.stdout)
+            self.assertFalse((root/'report.json.checked').exists())
 
 if __name__ == '__main__': unittest.main()
