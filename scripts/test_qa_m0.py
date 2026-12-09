@@ -275,14 +275,23 @@ class RunnerTests(unittest.TestCase):
                     subprocess.run(['git','-c','user.name=fixture','-c','user.email=fixture@example.invalid','commit','--allow-empty','-qm','base'],cwd=root,check=True)
                     sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
                     data=b'{"checked":true}\n'
-                    marker='M0_CHECKED_REPORT '+file+' '+hashlib.sha256(data).hexdigest()
+                    (root/'scripts').mkdir()
+                    source=Path(__file__).resolve().parent/'m0-checked-inputs.mjs'
+                    (root/'scripts'/'m0-checked-inputs.mjs').write_bytes(source.read_bytes())
+                    (root/'src').mkdir()
+                    generated=root/'src'/'generated.ts'
+                    generated.write_text('generated after build')
+                    inputs=subprocess.check_output(['node','scripts/m0-checked-inputs.mjs'],cwd=root,text=True).strip()
+                    marker='M0_CHECKED_REPORT '+file+' '+hashlib.sha256(data).hexdigest()+' '+inputs
                     receipt={'revision':sha if variant!='wrong_sha' else 'a'*40,'stages':[{'name':stage,'status':'FAIL' if variant=='failed' else 'PASS','exit_code':1 if variant=='failed' else 0,'stdout':marker}]}
                     (root/'m0-evidence.json').write_text(json.dumps(receipt))
                     if variant!='missing': (root/(file+'.checked')).write_bytes(b'changed' if variant=='tampered' else data)
                     if variant=='dirty':
-                        (root/'src').mkdir();(root/'src'/'changed.ts').write_text('changed')
+                        generated.write_text('changed after observation')
                     fake=root/'node'
-                    fake.write_text('#!/bin/sh\nprintf fallback\n')
+                    import shutil
+                    real_node=shutil.which('node')
+                    fake.write_text('#!/bin/sh\nif [ "$1" = scripts/m0-checked-inputs.mjs ]; then exec '+real_node+' "$@"; fi\nprintf fallback\n')
                     fake.chmod(0o755)
                     result=subprocess.run(['bash','-c',shell],cwd=root,env=dict(os.environ,PATH=tmp+os.pathsep+os.environ['PATH']),text=True,capture_output=True)
                     self.assertEqual(result.returncode,0,result.stderr)
