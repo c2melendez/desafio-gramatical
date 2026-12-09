@@ -28,7 +28,7 @@ export const INFERENCE_REVIEW:ReviewRoute={
       "bridge": [
         {
           "label": "Dato explícito",
-          "text": "La función está cancelada."
+          "text": "Un dato explícito es lo que el texto dice; una inferencia es una conclusión apoyada en indicios, y una suposición no tiene apoyo suficiente. Aquí, el dato explícito es que la función está cancelada."
         },
         {
           "label": "Acción",
@@ -36,7 +36,7 @@ export const INFERENCE_REVIEW:ReviewRoute={
         },
         {
           "label": "Conclusión limitada",
-          "text": "Relaciona ambas pistas sin inventar hechos."
+          "text": "Relaciona ambas pistas sin inventar hechos. Ejemplo resuelto: si un aviso dice que se suspendió una excursión y el grupo devuelve los permisos, es razonable inferir que cambiará el plan; no que la escuela cerró."
         }
       ],
       "hint": "Señala las pistas del texto y distingue lo probable de lo demostrado."
@@ -64,7 +64,7 @@ export const INFERENCE_REVIEW:ReviewRoute={
       "bridge": [
         {
           "label": "Condición",
-          "text": "Las piezas deben secarse antes de cocerse."
+          "text": "Una condición necesaria debe cumplirse para que ocurra un paso; una causa explica un cambio con evidencia pertinente. Aquí, las piezas deben secarse antes de cocerse."
         },
         {
           "label": "Cambio",
@@ -72,7 +72,7 @@ export const INFERENCE_REVIEW:ReviewRoute={
         },
         {
           "label": "Consecuencia observada",
-          "text": "Las piezas aún estaban húmedas."
+          "text": "Las piezas aún estaban húmedas. Ejemplo resuelto: si una impresora necesita papel y el depósito está vacío, la falta de papel explica que no imprima; no demuestra una avería del motor."
         }
       ],
       "hint": "Señala las pistas del texto y distingue lo probable de lo demostrado."
@@ -100,7 +100,7 @@ export const INFERENCE_REVIEW:ReviewRoute={
       "bridge": [
         {
           "label": "Resultado",
-          "text": "Menos retrasos."
+          "text": "Una asociación muestra que dos hechos varían juntos; por sí sola no demuestra causalidad. Aquí se observaron menos retrasos."
         },
         {
           "label": "Factor 1",
@@ -108,7 +108,7 @@ export const INFERENCE_REVIEW:ReviewRoute={
         },
         {
           "label": "Factor 2",
-          "text": "Menos pedidos: otra explicación posible."
+          "text": "Menos pedidos: otra explicación posible. Ejemplo resuelto: si un comedor agrega una caja y al mismo tiempo disminuyen los clientes, una fila más corta no permite aislar el efecto de la nueva caja."
         }
       ],
       "hint": "Señala las pistas del texto y distingue lo probable de lo demostrado."
