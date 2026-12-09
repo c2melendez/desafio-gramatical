@@ -6,6 +6,8 @@ on:
       - 'vite.pages.config.ts'
       - 'src/routes/__root.tsx'
       - 'src/pages-client.tsx'
+      - 'src/components/games/TeacherGameReview.tsx'
+      - 'src/lib/teacher-game-scopes.ts'
       - 'src/components/review/OperationsReviewR6.tsx'
       - 'src/components/review/CellReviewR4.tsx'
       - 'pages.html'
@@ -144,7 +146,7 @@ jobs:
               expect(page.get_by_role('heading', name='Modo Repaso: Célula')).to_be_visible()
               page.goto(base + '?revision-docente=repaso')
               expect(page.get_by_role('link', name='Abrir revisión docente de Estudio y Simulacro')).to_have_attribute('href','https://c2melendez.github.io/academia-paa-phuma/src/revision-docente.html')
-              for scope, route in [('Operaciones','matematicas'),('Célula','naturales')]:
+              for scope, route in [('Operaciones','matematicas'),('Célula','naturales'),('Proporciones','matematicas')]:
                   for level, level_name in [('principiante','Básico'),('intermedio','Intermedio'),('avanzado','Avanzado')]:
                       for mode, mode_name in [('clasificar','Clasificar'),('quiz','Selección única'),('construir','Construir')]:
                           page.goto(base + '?revision-docente=repaso')
@@ -160,7 +162,7 @@ jobs:
               page.get_by_role('link', name='Revisar todos los reactivos de Juegos por ID').click()
               expect(page.get_by_role('heading', name='Revisión integral de Juegos')).to_be_visible(timeout=20000)
               all_ids = set()
-              for scope in ['Operaciones','Célula']:
+              for scope in ['Operaciones','Célula','Proporciones']:
                   page.get_by_label('Subtema', exact=True).select_option(scope)
                   for level, count in [('principiante',30),('intermedio',50),('avanzado',70)]:
                       page.get_by_label('Nivel', exact=True).select_option(level)
@@ -179,8 +181,8 @@ jobs:
                           expect(page.get_by_text(f'Reactivo {count-1} de {count}', exact=True)).to_be_visible()
                           selector.select_option('0')
                           expect(page.get_by_text(f'Reactivo 1 de {count}', exact=True)).to_be_visible()
-              assert len(all_ids) == 900
-              print('ADM_TEACHER_GAME_REVIEW: 900 unique native IDs, 18 strata, direct navigation; no semantic PASS')
+              assert len(all_ids) == 1350
+              print('ADM_TEACHER_GAME_REVIEW: 1350 unique native IDs, 27 strata, direct navigation; no semantic PASS')
               assert not errors, errors
               browser.close()
           PY
