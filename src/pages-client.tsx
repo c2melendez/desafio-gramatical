@@ -16,7 +16,7 @@ function ReviewPortal() {
   const back = <a className="tile inline-block bg-card" href={menu}>← Volver al panel docente</a>;
   return <>
     <aside aria-label="Estado de revisión docente" className="mx-auto max-w-3xl px-4 pt-4">
-      <p className="rounded-lg border border-foreground/40 bg-card p-3 text-sm"><strong>Revisión docente · no certificación final.</strong> Versiones de Repaso en evaluación. El acceso es público y no requiere registro; no introduzcas datos personales. No habilita bancos candidatos ni Simulacro reservado.</p>
+      <p className="rounded-lg border border-foreground/40 bg-card p-3 text-sm"><strong>Revisión docente · no certificación final.</strong> Versiones de Repaso en evaluación. El acceso es público y no requiere registro; no introduzcas datos personales. La revisión docente no equivale a la admisión de nuevos reactivos ni a un examen certificado.</p>
     </aside>
     <Suspense fallback={<p role="status" className="p-4">Cargando Repaso…</p>}>
       {review === "juegos" ? <>{back}<TeacherGameReview/></> : review === "operaciones" ? <OperationsReview back={back}/> : review === "celula" ? <CellReview back={back}/> :
@@ -47,7 +47,7 @@ function ReviewPortal() {
           </section>
           <section aria-labelledby="reactivos-docentes" className="space-y-2">
             <h2 id="reactivos-docentes" className="text-2xl font-black">Estudio y Simulacro</h2>
-            <p>Revisión de 342 reactivos: 150 de Estudio y 24 de Simulacro de Operaciones; 150 de Estudio y 18 de Simulacro de Célula. Abre el paquete cifrado con la clave PEM facilitada por el responsable, o carga el paquete local autorizado. No es un examen contractual de 120 preguntas.</p>
+            <p>Revisión de 342 reactivos: 150 de Estudio y 24 de Simulacro de Operaciones; 150 de Estudio y 18 de Simulacro de Célula. Acceso público temporal sin clave ni registro, según autorización del responsable. Los reactivos y sus soluciones serán consultables durante la revisión docente. No es un examen contractual de 120 preguntas.</p>
             <a className="tile block bg-card p-4" href="https://c2melendez.github.io/academia-paa-phuma/src/revision-docente.html">Abrir revisión docente de Estudio y Simulacro</a>
           </section>
           <a className="underline" href={base}>Abrir aplicación general de Juegos</a>
