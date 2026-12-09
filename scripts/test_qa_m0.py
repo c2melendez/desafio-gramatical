@@ -76,11 +76,16 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(outer.count('python3 scripts/qa_m0.py --output m0-evidence.json'), 1)
         self.assertNotIn('run: bun run test', outer)
         self.assertIn(['bun','run','test'], commands)
+        self.assertEqual(commands.count(['bun','run','build']),1)
+        self.assertNotIn('run: bun run build',outer)
+        main=next(n for n in ast.parse(native).body if isinstance(n,ast.FunctionDef) and n.name=='main')
+        stages=next(n.value for n in main.body if isinstance(n,ast.Assign) and any(isinstance(target,ast.Name) and target.id=='stages' for target in n.targets))
+        self.assertEqual(ast.literal_eval(stages.elts[0].args[0]),'build')
+        self.assertEqual(ast.literal_eval(stages.elts[0].args[1]),['bun','run','build'])
         self.assertIn('python3 scripts/verify_m0_report.py --report m0-evidence.json --require-closure', outer)
         self.assertIn('test -f m0-evidence.json', outer)
         self.assertIn('m0-exit-code.txt', outer)
         for cmd in commands:
-            if cmd == ['bun','run','build']: continue
             # only literal shell lines, not invocations of the independent verifier
             import shlex
             literal = shlex.join(cmd)
