@@ -155,6 +155,32 @@ jobs:
                           expect(page.get_by_text(f'{scope} · {level_name}', exact=True)).to_be_visible(timeout=20000)
                           expect(page.get_by_text('1/10', exact=True)).to_be_visible()
                           expect(page.get_by_role('button', name='Reiniciar', exact=True)).to_be_visible()
+              # Exhaustive native bank inventory, independent of random ten-round sessions.
+              page.goto(base + '?revision-docente=repaso')
+              page.get_by_role('link', name='Revisar todos los reactivos de Juegos por ID').click()
+              expect(page.get_by_role('heading', name='Revisión integral de Juegos')).to_be_visible(timeout=20000)
+              all_ids = set()
+              for scope in ['Operaciones','Célula']:
+                  page.get_by_label('Subtema', exact=True).select_option(scope)
+                  for level, count in [('principiante',30),('intermedio',50),('avanzado',70)]:
+                      page.get_by_label('Nivel', exact=True).select_option(level)
+                      for mode in ['clasificar','quiz','construir']:
+                          page.get_by_label('Modalidad', exact=True).select_option(mode)
+                          selector = page.get_by_label('Reactivo por ID')
+                          expect(selector.locator('option')).to_have_count(count)
+                          expect(page.get_by_text(f'{count} de {count} reactivos previstos · IDs únicos')).to_be_visible()
+                          options = selector.locator('option').all_text_contents()
+                          ids = {x.split('. ',1)[1] for x in options}
+                          assert len(ids) == count and not ids.intersection(all_ids)
+                          all_ids.update(ids)
+                          selector.select_option(str(count-1))
+                          expect(page.get_by_text(f'Reactivo {count} de {count}', exact=True)).to_be_visible()
+                          page.get_by_role('button', name='Anterior reactivo').click()
+                          expect(page.get_by_text(f'Reactivo {count-1} de {count}', exact=True)).to_be_visible()
+                          selector.select_option('0')
+                          expect(page.get_by_text(f'Reactivo 1 de {count}', exact=True)).to_be_visible()
+              assert len(all_ids) == 900
+              print('ADM_TEACHER_GAME_REVIEW: 900 unique native IDs, 18 strata, direct navigation; no semantic PASS')
               assert not errors, errors
               browser.close()
           PY

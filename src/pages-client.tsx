@@ -6,10 +6,11 @@ import "./styles.css";
 
 const OperationsReview = lazy(() => import("./components/review/OperationsReviewR6").then(m => ({default:m.OperationsReviewR6})));
 const CellReview = lazy(() => import("./components/review/CellReviewR4").then(m => ({default:m.CellReviewR4})));
+const TeacherGameReview = lazy(() => import("./components/games/TeacherGameReview").then(m => ({default:m.TeacherGameReview})));
 const base = import.meta.env.BASE_URL;
 const review = new URLSearchParams(window.location.search).get("revision-docente");
 const menu = base + "?revision-docente=repaso";
-const isReview = review === "repaso" || review === "operaciones" || review === "celula";
+const isReview = review === "repaso" || review === "operaciones" || review === "celula" || review === "juegos";
 
 function ReviewPortal() {
   const back = <a className="tile inline-block bg-card" href={menu}>← Volver al panel docente</a>;
@@ -18,7 +19,7 @@ function ReviewPortal() {
       <p className="rounded-lg border border-foreground/40 bg-card p-3 text-sm"><strong>Revisión docente · no certificación final.</strong> Versiones de Repaso en evaluación. El acceso es público y no requiere registro; no introduzcas datos personales. No habilita bancos candidatos ni Simulacro reservado.</p>
     </aside>
     <Suspense fallback={<p role="status" className="p-4">Cargando Repaso…</p>}>
-      {review === "operaciones" ? <OperationsReview back={back}/> : review === "celula" ? <CellReview back={back}/> :
+      {review === "juegos" ? <>{back}<TeacherGameReview/></> : review === "operaciones" ? <OperationsReview back={back}/> : review === "celula" ? <CellReview back={back}/> :
         <main id="contenido-principal" className="mx-auto max-w-3xl px-4 py-6 space-y-5">
           <h1 className="text-3xl font-black">Panel docente ADM</h1>
           <p>Evalúa el recorrido completo: fundamentos y ayudas antes de contestar, ejemplos, práctica con retroalimentación y transferencia sin pistas.</p>
@@ -29,6 +30,8 @@ function ReviewPortal() {
           <p className="text-sm">La posición se guarda en el dispositivo. El recorrido no equivale a dominio ni aprobación docente.</p>
           <section aria-labelledby="juegos-docentes" className="space-y-4">
             <h2 id="juegos-docentes" className="text-2xl font-black">Juegos · los tres niveles</h2>
+            <a className="tile block bg-card p-4" href={base+"?revision-docente=juegos"}>Revisar todos los reactivos de Juegos por ID</a>
+            <p className="text-sm">Usa la revisión integral para recorrer el inventario sin depender de partidas aleatorias; los accesos siguientes conservan partidas reales de diez rondas.</p>
             {([{name:"Operaciones",route:"matematicas"},{name:"Célula",route:"naturales"}] as const).map(scope=>
               <section key={scope.route} aria-label={"Juegos de "+scope.name} className="rounded-lg border border-foreground/40 p-3 space-y-3">
                 <h3 className="text-lg font-bold">{scope.name}</h3>
@@ -44,7 +47,7 @@ function ReviewPortal() {
           </section>
           <section aria-labelledby="reactivos-docentes" className="space-y-2">
             <h2 id="reactivos-docentes" className="text-2xl font-black">Estudio y Simulacro</h2>
-            <p>Revisión de 342 reactivos: 150 de Estudio y 24 de Simulacro de Operaciones; 150 de Estudio y 18 de Simulacro de Célula. Carga el paquete local facilitado por el responsable. No es un examen contractual de 120 preguntas.</p>
+            <p>Revisión de 342 reactivos: 150 de Estudio y 24 de Simulacro de Operaciones; 150 de Estudio y 18 de Simulacro de Célula. Abre el paquete cifrado con la clave PEM facilitada por el responsable, o carga el paquete local autorizado. No es un examen contractual de 120 preguntas.</p>
             <a className="tile block bg-card p-4" href="https://c2melendez.github.io/academia-paa-phuma/src/revision-docente.html">Abrir revisión docente de Estudio y Simulacro</a>
           </section>
           <a className="underline" href={base}>Abrir aplicación general de Juegos</a>
