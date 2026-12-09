@@ -73,6 +73,8 @@ class IndependentReportTests(unittest.TestCase):
 
     def test_v3_two_pairs_cover_all_31_obligations(self):
         r=self.shared_report();r['version']=3
+        for s in r['stages']:
+            if 'shared_execution_from' not in s: s.update(seconds=1,stdout='',stderr='')
         names=('mutaciones_m0_integracion_y_progreso','mutacion_critica')
         r['stages']=[s for s in r['stages'] if s['name'] not in names]
         cmd=['node','--import','./scripts/ts-resolve.mjs','scripts/test-m0-critical-mutations.mjs']
@@ -138,6 +140,27 @@ class IndependentReportTests(unittest.TestCase):
         self.assertFalse(inspect(r,SHA)['closure_ready'])
         del origin['error']
         self.assertEqual(inspect(r,SHA)['integrity'],'FAIL')
+
+
+    def test_v3_rejects_missing_native_execution_trace_and_na(self):
+        r=self.shared_report();r['version']=3
+        names=('mutaciones_m0_integracion_y_progreso','mutacion_critica')
+        r['stages']=[s for s in r['stages'] if s['name'] not in names]
+        for s in r['stages']:
+            if 'shared_execution_from' not in s: s.update(seconds=1,stdout='',stderr='')
+        cmd=['node','--import','./scripts/ts-resolve.mjs','scripts/test-m0-critical-mutations.mjs']
+        r['stages'] += [
+            {'name':names[0],'required':True,'status':'PASS','command':cmd,'exit_code':0,'seconds':1,'stdout':'','stderr':''},
+            {'name':names[1],'required':True,'status':'PASS','command':cmd,'exit_code':0,'seconds':0,'shared_execution_from':names[0]}]
+        self.assertTrue(inspect(r,SHA)['closure_ready'])
+        for change in ({'seconds':None},{'seconds':False},{'seconds':-1},{'seconds':float('inf')},{'stdout':None},{'stderr':[]},{'status':'NOT_APPLICABLE','reason':'invented exemption'}):
+            bad=copy.deepcopy(r);bad['stages'][0].update(change)
+            self.assertEqual(inspect(bad,SHA)['integrity'],'FAIL',change)
+        # Large integers must not crash the independent verifier.
+        r['stages'][-2]['seconds']=10**400
+        self.assertTrue(inspect(r,SHA)['closure_ready'])
+        legacy=report();legacy['stages'][0].update(status='NOT_APPLICABLE',reason='historical exemption')
+        self.assertTrue(inspect(legacy,SHA)['closure_ready'])
 
 if __name__=='__main__':
     unittest.main()

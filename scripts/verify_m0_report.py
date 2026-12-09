@@ -21,6 +21,12 @@ REQUIRED = {
 }
 VALID = {'PASS','FAIL','SKIP','NOT_RUN','NOT_APPLICABLE'}
 
+def valid_seconds(value):
+    # JSON permits arbitrarily large integers; converting them to float can
+    # raise OverflowError. Integer durations need no floating conversion.
+    return (type(value) is int and value >= 0 or
+            type(value) is float and math.isfinite(value) and value >= 0)
+
 def inspect(report, sha):
     problems=[]
     if not isinstance(report,dict):
@@ -46,6 +52,14 @@ def inspect(report, sha):
             problems.append('PASS sin código cero: '+str(name))
         if stage.get('status')=='FAIL' and stage.get('command') is not None and ('exit_code' in stage and (type(stage['exit_code']) is not int or stage['exit_code']==0) or 'exit_code' not in stage and 'shared_execution_from' not in stage and (not isinstance(stage.get('error'),str) or not stage['error'].strip())):
             problems.append('FAIL con código cero: '+str(name))
+        # The current runner always executes every required obligation.
+        # Legacy reports retain their original N/A interpretation.
+        if type(report.get('version')) is int and report['version']==3 and name in REQUIRED:
+            if stage.get('status')=='NOT_APPLICABLE':
+                problems.append('obligación actual no admite N/A: '+name)
+            if stage.get('status')=='PASS' and 'shared_execution_from' not in stage:
+                if not valid_seconds(stage.get('seconds')) or not isinstance(stage.get('stdout'),str) or not isinstance(stage.get('stderr'),str):
+                    problems.append('PASS actual sin evidencia de ejecución: '+name)
         if stage.get('status')=='NOT_APPLICABLE' and (not isinstance(stage.get('reason'),str) or not stage['reason'].strip()):
             problems.append('N/A sin justificación: '+str(name))
     shared = [s for s in by.values() if 'shared_execution_from' in s]
@@ -75,7 +89,7 @@ def inspect(report, sha):
         if valid and stage['status'] == 'PASS':
             seconds = origin.get('seconds')
             valid = (type(origin.get('exit_code')) is int and origin['exit_code'] == 0
-                     and type(seconds) in (int, float) and math.isfinite(seconds) and seconds >= 0
+                     and valid_seconds(seconds)
                      and isinstance(origin.get('stdout'), str) and isinstance(origin.get('stderr'), str))
         if not valid:
             problems.append('ejecución compartida inválida: '+str(name))
