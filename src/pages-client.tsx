@@ -27,8 +27,28 @@ function ReviewPortal() {
             <a className="tile block bg-card p-4" href={base+"?revision-docente=celula"}>Célula · Repaso R4</a>
           </div>
           <p className="text-sm">La posición se guarda en el dispositivo. El recorrido no equivale a dominio ni aprobación docente.</p>
-          <a className="tile block bg-card p-4" href={base}>Abrir Juegos y rutas vigentes</a>
-          <a className="tile block bg-card p-4" href="https://c2melendez.github.io/academia-paa-phuma/">Abrir Estudio y Simulacro disponibles</a>
+          <section aria-labelledby="juegos-docentes" className="space-y-4">
+            <h2 id="juegos-docentes" className="text-2xl font-black">Juegos · los tres niveles</h2>
+            {([{name:"Operaciones",route:"matematicas"},{name:"Célula",route:"naturales"}] as const).map(scope=>
+              <section key={scope.route} aria-label={"Juegos de "+scope.name} className="rounded-lg border border-foreground/40 p-3 space-y-3">
+                <h3 className="text-lg font-bold">{scope.name}</h3>
+                {([{value:"principiante",label:"Básico"},{value:"intermedio",label:"Intermedio"},{value:"avanzado",label:"Avanzado"}] as const).map(level=>
+                  <div key={level.value} className="space-y-1">
+                    <p className="font-bold">{level.label}</p>
+                    <div className="grid gap-2 sm:grid-cols-3">
+                      {([{value:"clasificar",label:"Clasificar"},{value:"quiz",label:"Selección única"},{value:"construir",label:"Construir"}] as const).map(mode=>
+                        <a key={mode.value} className="tile block bg-card p-3 text-center" aria-label={scope.name+" · "+level.label+" · "+mode.label} href={base+scope.route+"/?"+new URLSearchParams({subtema:scope.name,modo:mode.value,nivel:level.value}).toString()}>{mode.label}</a>)}
+                    </div>
+                  </div>)}
+              </section>)}
+          </section>
+          <section aria-labelledby="reactivos-docentes" className="space-y-2">
+            <h2 id="reactivos-docentes" className="text-2xl font-black">Estudio y Simulacro</h2>
+            <p>Revisión de 342 reactivos: 150 de Estudio y 24 de Simulacro de Operaciones; 150 de Estudio y 18 de Simulacro de Célula. Carga el paquete local facilitado por el responsable. No es un examen contractual de 120 preguntas.</p>
+            <a className="tile block bg-card p-4" href="https://c2melendez.github.io/academia-paa-phuma/src/revision-docente.html">Abrir revisión docente de Estudio y Simulacro</a>
+          </section>
+          <a className="underline" href={base}>Abrir aplicación general de Juegos</a>
+          <a className="underline" href="https://c2melendez.github.io/academia-paa-phuma/">Abrir aplicación general de Estudio y Simulacro</a>
           <a className="underline" href={base+"revision-docente.txt"}>Consultar SHA de la versión publicada</a>
         </main>}
     </Suspense>
