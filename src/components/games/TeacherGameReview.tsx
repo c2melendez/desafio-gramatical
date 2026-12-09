@@ -33,14 +33,14 @@ export function TeacherGameReview(){
   <h1 className="text-3xl font-black">Revisión integral de Juegos</h1>
   <p>Recorre cada reactivo del banco de juego utilizado por la aplicación, sin selección aleatoria. Puedes probar sus alternativas y volver a cualquier ID. No es una partida ni modifica el historial del estudiante; tampoco concede certificación.</p>
   <div className="grid gap-3 sm:grid-cols-3">
-   <label className="block">Subtema<select className="tile block w-full bg-card" value={scope} onChange={e=>{setScope(e.target.value as typeof scope);choose(0);}}><option>Operaciones</option><option>Célula</option></select></label>
-   <label className="block">Nivel<select className="tile block w-full bg-card" value={level} onChange={e=>{setLevel(e.target.value as Level);choose(0);}}>{levels.map(l=><option key={l.value} value={l.value}>{l.label}</option>)}</select></label>
-   <label className="block">Modalidad<select className="tile block w-full bg-card" value={mode} onChange={e=>{setMode(e.target.value as Mode);choose(0);}}>{modes.map(m=><option key={m.value} value={m.value}>{m.label}</option>)}</select></label>
+   <label className="block" htmlFor="teacher-scope">Subtema<select id="teacher-scope" aria-label="Subtema" className="tile block w-full bg-card" value={scope} onChange={e=>{setScope(e.target.value as typeof scope);choose(0);}}><option>Operaciones</option><option>Célula</option></select></label>
+   <label className="block" htmlFor="teacher-level">Nivel<select id="teacher-level" aria-label="Nivel" className="tile block w-full bg-card" value={level} onChange={e=>{setLevel(e.target.value as Level);choose(0);}}>{levels.map(l=><option key={l.value} value={l.value}>{l.label}</option>)}</select></label>
+   <label className="block" htmlFor="teacher-mode">Modalidad<select id="teacher-mode" aria-label="Modalidad" className="tile block w-full bg-card" value={mode} onChange={e=>{setMode(e.target.value as Mode);choose(0);}}>{modes.map(m=><option key={m.value} value={m.value}>{m.label}</option>)}</select></label>
   </div>
   <p role="status" aria-live="polite">{pool.rows.length} de {target} reactivos previstos · {unique?"IDs únicos":"IDs duplicados: revisar"}</p>
   {(!unique||pool.rows.length!==target)&&<p role="alert">El inventario no coincide con la meta del estrato. La revisión no sustituye los controles de admisión.</p>}
   {pool.rows.length>0&&<>
-   <label className="block">Reactivo por ID<select className="tile block w-full bg-card" value={index} onChange={e=>choose(Number(e.target.value))}>{ids.map((id,i)=><option key={i+":"+id} value={i}>{i+1}. {id}</option>)}</select></label>
+   <label className="block" htmlFor="teacher-item">Reactivo por ID<select id="teacher-item" aria-label="Reactivo por ID" className="tile block w-full bg-card" value={index} onChange={e=>choose(Number(e.target.value))}>{ids.map((id,i)=><option key={i+":"+id} value={i}>{i+1}. {id}</option>)}</select></label>
    <p aria-live="polite">Reactivo {index+1} de {pool.rows.length}</p>
    <div className="flex flex-wrap gap-2">
     <button className="tile bg-card" disabled={index===0} onClick={()=>choose(index-1)}>Anterior reactivo</button>
