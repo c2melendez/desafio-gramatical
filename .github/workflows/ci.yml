@@ -78,13 +78,14 @@ jobs:
         id: install_cert_deps
         run: bun install --frozen-lockfile
       - name: Ejecutar pruebas y evidencia M0 (una ejecución nativa)
+        id: m0_runner
         env:
           M0_EXPORT_CHECKED_REPORTS: '1'
         shell: bash
         run: |
           set -euo pipefail
           # An old receipt or a dangling symlink is never evidence of this run.
-          for destination in m0-evidence.json m0-exit-code.txt m0-inventory-items.json.checked m0-triaje-calidad.json.checked; do
+          for destination in m0-evidence.json m0-exit-code.txt m0-inventory-items.json.checked m0-triaje-calidad.json.checked m0-inventory-items.json m0-triaje-calidad.json; do
             if [ -e "$destination" ] || [ -L "$destination" ]; then
               echo "Destino de evidencia ocupado: $destination" >&2
               exit 2
@@ -99,29 +100,57 @@ jobs:
           test -s m0-evidence.json
           (set -o noclobber; printf '%s\n' "$code" > m0-exit-code.txt)
       - name: Congelar inventario individual y detectar colisiones de ID
+        id: m0_inventory
+        if: ${{ !cancelled() && steps.m0_runner.outcome == 'success' }}
         shell: bash
         run: |
           set -euo pipefail
           # Consume the already checked report only at a matching native M0 input snapshot.
-          if [ -f m0-inventory-items.json.checked ] && [ ! -L m0-inventory-items.json.checked ] && inputs=$(node scripts/m0-checked-inputs.mjs) && python3 -c 'import hashlib,json,sys,subprocess; from pathlib import Path; p=Path(sys.argv[1]); r=json.loads(Path("m0-evidence.json").read_text()); rows=[s for s in r["stages"] if s["name"]==sys.argv[2]]; assert r["revision"]==subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() and len(rows)==1 and rows[0]["status"]=="PASS" and rows[0]["exit_code"]==0; assert "M0_CHECKED_REPORT "+sys.argv[3]+" "+hashlib.sha256(p.read_bytes()).hexdigest()+" "+sys.argv[4] in rows[0]["stdout"].splitlines()' m0-inventory-items.json.checked inventario_individual m0-inventory-items.json "$inputs"; then
-            cp m0-inventory-items.json.checked m0-inventory-items.json
+          if [ -e m0-inventory-items.json ] || [ -L m0-inventory-items.json ]; then
+            echo "Destino de evidencia ocupado: m0-inventory-items.json" >&2
+            exit 2
+          fi
+          if [ -f m0-evidence.json ] && [ ! -L m0-evidence.json ] && [ -f m0-inventory-items.json.checked ] && [ ! -L m0-inventory-items.json.checked ] && inputs=$(node scripts/m0-checked-inputs.mjs) && python3 -c 'import hashlib,json,sys,subprocess; from pathlib import Path; p=Path(sys.argv[1]); r=json.loads(Path("m0-evidence.json").read_text()); rows=[s for s in r["stages"] if s["name"]==sys.argv[2]]; sys.exit(0 if (r["revision"]==subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() and len(rows)==1 and rows[0]["status"]=="PASS" and type(rows[0]["exit_code"]) is int and rows[0]["exit_code"]==0 and "M0_CHECKED_REPORT "+sys.argv[3]+" "+hashlib.sha256(p.read_bytes()).hexdigest()+" "+sys.argv[4] in rows[0]["stdout"].splitlines()) else 1)' m0-inventory-items.json.checked inventario_individual m0-inventory-items.json "$inputs"; then
+            (set -o noclobber; cat m0-inventory-items.json.checked > m0-inventory-items.json)
             echo "M0_REPORT_REUSE m0-inventory-items.json: same-run checked object"
           else
-            node --import ./scripts/ts-resolve.mjs scripts/inventory-items.mjs > m0-inventory-items.json
+            (set -o noclobber; node --import ./scripts/ts-resolve.mjs scripts/inventory-items.mjs > m0-inventory-items.json)
             echo "M0_REPORT_FALLBACK m0-inventory-items.json: fresh full diagnostic"
           fi
       - name: Congelar triaje estructural y estado editorial M0
+        id: m0_quality
+        if: ${{ !cancelled() && steps.m0_runner.outcome == 'success' }}
         shell: bash
         run: |
           set -euo pipefail
           # Consume the already checked report only at a matching native M0 input snapshot.
-          if [ -f m0-triaje-calidad.json.checked ] && [ ! -L m0-triaje-calidad.json.checked ] && inputs=$(node scripts/m0-checked-inputs.mjs) && python3 -c 'import hashlib,json,sys,subprocess; from pathlib import Path; p=Path(sys.argv[1]); r=json.loads(Path("m0-evidence.json").read_text()); rows=[s for s in r["stages"] if s["name"]==sys.argv[2]]; assert r["revision"]==subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() and len(rows)==1 and rows[0]["status"]=="PASS" and rows[0]["exit_code"]==0; assert "M0_CHECKED_REPORT "+sys.argv[3]+" "+hashlib.sha256(p.read_bytes()).hexdigest()+" "+sys.argv[4] in rows[0]["stdout"].splitlines()' m0-triaje-calidad.json.checked inventario_por_item_y_calidad m0-triaje-calidad.json "$inputs"; then
-            cp m0-triaje-calidad.json.checked m0-triaje-calidad.json
+          if [ -e m0-triaje-calidad.json ] || [ -L m0-triaje-calidad.json ]; then
+            echo "Destino de evidencia ocupado: m0-triaje-calidad.json" >&2
+            exit 2
+          fi
+          if [ -f m0-evidence.json ] && [ ! -L m0-evidence.json ] && [ -f m0-triaje-calidad.json.checked ] && [ ! -L m0-triaje-calidad.json.checked ] && inputs=$(node scripts/m0-checked-inputs.mjs) && python3 -c 'import hashlib,json,sys,subprocess; from pathlib import Path; p=Path(sys.argv[1]); r=json.loads(Path("m0-evidence.json").read_text()); rows=[s for s in r["stages"] if s["name"]==sys.argv[2]]; sys.exit(0 if (r["revision"]==subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() and len(rows)==1 and rows[0]["status"]=="PASS" and type(rows[0]["exit_code"]) is int and rows[0]["exit_code"]==0 and "M0_CHECKED_REPORT "+sys.argv[3]+" "+hashlib.sha256(p.read_bytes()).hexdigest()+" "+sys.argv[4] in rows[0]["stdout"].splitlines()) else 1)' m0-triaje-calidad.json.checked inventario_por_item_y_calidad m0-triaje-calidad.json "$inputs"; then
+            (set -o noclobber; cat m0-triaje-calidad.json.checked > m0-triaje-calidad.json)
             echo "M0_REPORT_REUSE m0-triaje-calidad.json: same-run checked object"
           else
-            node --import ./scripts/ts-resolve.mjs scripts/audit-m0-baseline-quality.mjs > m0-triaje-calidad.json
+            (set -o noclobber; node --import ./scripts/ts-resolve.mjs scripts/audit-m0-baseline-quality.mjs > m0-triaje-calidad.json)
             echo "M0_REPORT_FALLBACK m0-triaje-calidad.json: fresh full diagnostic"
           fi
+      - name: Guardar inventario por ID y nivel
+        if: ${{ !cancelled() && steps.m0_inventory.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: m0-inventario-items
+          path: m0-inventory-items.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Guardar triaje M0
+        if: ${{ !cancelled() && steps.m0_quality.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: m0-triaje-calidad
+          path: m0-triaje-calidad.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Validaciones adicionales no incluidas en runner M0
         run: |
           python3 -m unittest discover -s scripts -p 'test_verify_m0_report.py'
@@ -265,18 +294,6 @@ jobs:
           name: phuma-pair-operations-index
           path: phuma-pair-operations-index.json
           if-no-files-found: error
-      - name: Guardar triaje M0
-        uses: actions/upload-artifact@v4
-        with:
-          name: m0-triaje-calidad
-          path: m0-triaje-calidad.json
-          retention-days: 30
-      - name: Guardar inventario por ID y nivel
-        uses: actions/upload-artifact@v4
-        with:
-          name: m0-inventario-items
-          path: m0-inventory-items.json
-          retention-days: 30
       - name: Guardar matriz de alcance M0
         uses: actions/upload-artifact@v4
         with:
