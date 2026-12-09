@@ -75,8 +75,6 @@ jobs:
       - name: Instalar dependencias
         id: install_cert_deps
         run: bun install --frozen-lockfile
-      - name: Compilar aplicación y generar rutas de TanStack Router
-        run: bun run build
       - name: Ejecutar pruebas y evidencia M0 (una ejecución nativa)
         shell: bash
         run: |
