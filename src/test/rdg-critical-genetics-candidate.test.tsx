@@ -64,3 +64,25 @@ it("Genética: eight visible foundations before response and optional worked exa
  expect(births.filter(x=>[...x].filter(y=>y==="R").length===2).length/births.length).toBe(3/8);
  console.log("ADM_GENETICS_REPASO_FOUNDATIONS "+JSON.stringify({foundations:8,worked_examples:10,transfer_preserved:8,renderer:"SharedReview",rdg_ready:false,new_pass:0}));
 });
+
+it("CRITICAL_REVIEW: foundations before response and optional worked examples without transfer leakage",()=>{
+ const anchors=["Un hecho comprobable puede contrastarse","Una tesis es la afirmación o propuesta que se defiende","El propósito comunicativo puede ser informar"];
+ for(const [index,task] of CRITICAL_REVIEW.lessons.entries()){
+  render(<ReviewActivity task={task}/>);
+  const organizer=screen.getByRole("region",{name:"Organizador de razonamiento"});
+  expect(organizer).toHaveTextContent(anchors[index]);
+  expect(organizer).not.toHaveTextContent("Ejemplo resuelto:");
+  expect(screen.getByRole("button",{name:"Comprobar"})).toBeDisabled();
+  expect(within(screen.getByRole("group",{name:"Respuestas"})).getAllByRole("button").every(b=>!b.hasAttribute("disabled"))).toBe(true);
+  for(let i=1;i<task.bridge!.length;i++)fireEvent.click(screen.getByRole("button",{name:"Revelar siguiente paso"}));
+  expect(organizer).toHaveTextContent("Ejemplo resuelto:");
+  cleanup();
+ }
+ for(const task of CRITICAL_REVIEW.transfer){
+  render(<ReviewActivity task={task} transfer/>);
+  expect(screen.queryByRole("region",{name:"Organizador de razonamiento"})).not.toBeInTheDocument();
+  expect(screen.queryByText(/Ejemplo resuelto:/)).not.toBeInTheDocument();
+  expect(screen.queryByRole("button",{name:"Necesito una pista"})).not.toBeInTheDocument();
+  cleanup();
+ }
+});
