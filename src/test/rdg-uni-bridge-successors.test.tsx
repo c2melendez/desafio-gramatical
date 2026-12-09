@@ -4,6 +4,15 @@ import {OperationsReviewR6,R6_STAGES,R6_TRANSFER} from "@/components/review/Oper
 import {CellReviewR4,CELL_R4_STAGES,CELL_R4_TRANSFER} from "@/components/review/CellReviewR4";
 import {R5_STAGES} from "@/components/review/OperationsReviewR5";
 import {CELL_R2_STAGES} from "@/components/review/CellReviewR2";
+import {CELL_CHAPTERS} from "@/lib/rdg/cell-review-r2";
+import {SCIENCE_LEVELS,SCIENCE_MODES} from "@/lib/science-m1";
+import {scienceCE01FullCandidatePool,CE01_APPROVED_PROJECTION} from "@/lib/science-cell-ce01-provider";
+import {scienceR229CandidatePool} from "@/lib/science-cell-r229-provider";
+import {assessCellR147} from "@/lib/science-cell-r147-oracle";
+import {assessCellQuiz,assessCellConstruction} from "@/lib/science-cell-r175-oracles";
+import {assessCellR212Successor} from "@/lib/science-cell-r212-oracle";
+import {createHash} from "node:crypto";
+import {readFileSync} from "node:fs";
 import {LearningBridge,LEARNING_BRIDGES} from "@/components/review/LearningBridge";
 import {mathM3R197CandidatePool} from "@/lib/math-m3";
 import {MATH_LEVELS,MATH_MODES} from "@/lib/math-m1";
@@ -346,4 +355,171 @@ it("ADM v1.11: self-contained classification claims have independent visible num
  expect(()=>reconstructOperationsGameNumericClaim("La expresión 2÷0 vale 0.")).toThrow("invalid rational");
  expect(()=>reconstructOperationsGameNumericClaim("La expresión (2+3] vale 5.")).toThrow("unclosed visible group");
  console.log("ADM_OPERATIONS_NUMERIC_CLAIMS_PC "+JSON.stringify({inventory:pool.length,linked_ids:records.length,decisions:records.reduce((n,q)=>n+q.decisions.length,0),all_three:records.filter(q=>q.decisions.length===3).length,authority:"VISIBLE_NUMERIC_ASSERTION_REVIEW_NO_PASS",new_pass:0}));
+});
+
+it("ADM v1.11 CE-01 teaches the complete organization hierarchy before answering without revealing reserved items",()=>{
+ render(<CellReviewR4 back={<span>Regresar</span>}/>);
+ const map=screen.getByRole("region",{name:"Niveles de organización biológica"});
+ expect(within(map).getAllByRole("button").map(x=>x.textContent)).toEqual(["Célula","Tejido","Órgano","Organismo"]);
+ expect(within(map).getByRole("status")).toHaveTextContent("unidad estructural y funcional");
+ fireEvent.click(within(map).getByRole("button",{name:"Tejido"}));
+ expect(within(map).getByRole("status")).toHaveTextContent("Células organizadas");
+ fireEvent.click(within(map).getByRole("button",{name:"Órgano"}));
+ expect(within(map).getByRole("status")).toHaveTextContent("muscular y epitelial");
+ expect(within(map).getByRole("button",{name:"Órgano"})).toHaveAttribute("aria-pressed","true");
+ fireEvent.click(within(map).getByRole("button",{name:"Organismo"}));
+ expect(within(map).getByRole("status")).toHaveTextContent("levadura unicelular");
+ expect(map).toHaveTextContent("no requiere tejidos ni órganos");
+ fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
+ expect(screen.queryByRole("region",{name:"Niveles de organización biológica"})).toBeNull();
+});
+
+it("ADM v1.11 teaches only the four concrete game prerequisites with voluntary condition changes",()=>{
+ render(<CellReviewR4 back={<span>Regresar</span>}/>);
+ for(const [chapter,examples] of [
+  ["Estructuras, procesos y consecuencias",[["Gradiente de protones","ATP sintasa","puede disminuir el aporte mitocondrial"],["Lumen del retículo","Espacio interior delimitado","aunque otras proteínas"]]],
+  ["Modelos animal y vegetal",[["Tilacoides","Membranas internas del cloroplasto","puede disminuir la fotosíntesis"],["Ósmosis y turgencia","medio hipertónico","presión de turgencia"]]]
+ ] as const){
+  fireEvent.click(screen.getByRole("button",{name:chapter,exact:true}));
+  const summary=screen.getByText("Aclarar términos de las aplicaciones");const details=summary.closest("details")!;
+  expect(details.open).toBe(false);details.open=true;
+  const panel=screen.getByRole("region",{name:"Puentes de estructura y función"});
+  for(const [name,normal,changed] of examples){
+   fireEvent.click(within(panel).getByRole("button",{name,exact:true}));
+   expect(panel).toHaveTextContent(normal);
+   expect(within(panel).getByRole("status")).toHaveTextContent("Explora el cambio");
+   fireEvent.click(within(panel).getByRole("button",{name:"Explorar cambio"}));
+   expect(within(panel).getByRole("status")).toHaveTextContent(changed);
+   fireEvent.click(within(panel).getByRole("button",{name:"Restaurar condición"}));
+   expect(within(panel).getByRole("status")).toHaveTextContent("Explora el cambio");
+  }
+ }
+ fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
+ expect(screen.queryByText("Aclarar términos de las aplicaciones")).toBeNull();
+});
+
+// PC is about the actual decision, not a family label. Native independent
+// oracles reconstruct the observation/decision; the route supplies the rule.
+const pcRules:Record<string,readonly [string,string,number,string,RegExp]>={
+ "unidad estructural y funcional":["CE-01","CE-01",0,"Reconocer actividad vital de una unidad celular sin órganos.",/unidad estructural y funcional/],
+ "unidad funcional":["CE-01","CE-01",0,"Reconocer actividad vital de una unidad celular sin órganos.",/unidad estructural y funcional/],
+ "células a partir de células preexistentes":["CE-01","CE-R2-LINAGE",1,"Distinguir registro temporal de recuento.",/proceden de células preexistentes/],
+ "división de células preexistentes":["CE-01","CE-R2-LINAGE",1,"Distinguir registro temporal de recuento.",/recuento final aislado no demuestra linaje/],
+ "procedencia celular":["CE-01","CE-R2-LINAGE",1,"Vincular descendientes con unidad inicial.",/proceden de células preexistentes/],
+ "entidad acelular":["CE-01","CE-A1",2,"Distinguir dependencia de hospedero y organización celular.",/dependen de maquinaria hospedera/],
+ "límite acelular":["CE-01","CE-A1",2,"Distinguir genoma de organización celular.",/carecen de organización celular/],
+ "componentes celulares compartidos":["CE-02","CE-R2-EVIDENCE",0,"Separar rasgos comunes de diagnósticos.",/membrana, citoplasma, ADN y ribosomas/],
+ "organización procariota":["CE-02","CE-R2-EVIDENCE",1,"Localizar ADN sin envoltura.",/ADN se organiza sin envoltura nuclear/],
+ "núcleo eucariota":["CE-02","CE-A2",1,"Relacionar envoltura con delimitación nuclear.",/núcleo delimitado/],
+ "membrana plasmática":["CE-03","CE-R2-APP-3",0,"Predecir cambio de intercambio sin atribuirlo a soporte.",/regula intercambio selectivo/],
+ "citoplasma":["CE-03","CE-03",0,"Distinguir citosol y estructuras extranucleares.",/citosol y estructuras extranucleares/],
+ "ribosoma":["CE-03","CE-A3",1,"Distinguir traducción y procesamiento.",/Ribosoma: traducción/],
+ "retículo endoplasmático rugoso":["CE-03","CE-R2-APP-4",1,"Distinguir entrada y procesamiento inicial.",/entrada y procesamiento inicial/],
+ "aparato de Golgi":["CE-03","CE-R2-APP-4",1,"Separar modificación, clasificación y entrega.",/Golgi: modificación, clasificación y distribución/],
+ "mitocondria":["CE-03","CE-R2-APP-5",2,"Inferir disminución de aporte respiratorio sin negar otras vías.",/otras vías, como glucólisis, también aportan ATP/],
+ "cloroplasto":["CE-04","CE-R2-APP-7",1,"Distinguir fotosíntesis de respiración y excepción de raíz.",/una raíz puede no tener cloroplastos/],
+ "pared celular vegetal":["CE-04","CE-A4",1,"Distinguir soporte de intercambio.",/Pared de celulosa y cloroplastos/],
+ "vacuola central vegetal":["CE-04","CE-R2-APP-6",2,"Relacionar agua y turgencia sin inferir ruptura de pared.",/perder firmeza sin perder su pared/]
+};
+const pcNeeds=[
+ {id:"gradiente",objective:"CE-03",label:"Gradiente de protones",pattern:/gradiente (?:de protones|mitocondrial)|cadena respiratoria/i,normal:"ATP sintasa",effect:"puede disminuir el aporte mitocondrial"},
+ {id:"lumen",objective:"CE-03",label:"Lumen del retículo",pattern:/\blumen\b|entrada de proteínas de secreción|entrada de cadenas secretoras/i,normal:"Espacio interior delimitado",effect:"aunque otras proteínas"},
+ {id:"tilacoides",objective:"CE-04",label:"Tilacoides",pattern:/tilacoi/i,normal:"Membranas internas del cloroplasto",effect:"puede disminuir la fotosíntesis"},
+ {id:"osmosis",objective:"CE-04",label:"Ósmosis y turgencia",pattern:/hipertónic|isotónic|cambio osmótico|concentración de solutos externos/i,normal:"medio hipertónico",effect:"presión de turgencia"}
+] as const;
+it("ADM v1.11 R4 local PC: bind all 450 native game identities to independently reconstructed decisions and actual taught rules",()=>{
+ const hash=(q:unknown)=>createHash("sha256").update(JSON.stringify(q)).digest("hex");
+ const bytes=(p:string)=>readFileSync(p);
+ const exact=(p:string,pin:string)=>{const b=bytes(p);expect(createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex")).toBe(pin);return JSON.parse(b.toString("utf8"));};
+ const old=exact("qa/certification/rdg/selections/NATURALES-01-R205.json","8f560f89e19a8cf180efdc6357cd9888c452e869"),added=exact("qa/certification/rdg/selections/NATURALES-01-R230.json","892fb244df80d002aad42c1bba7f86fb910ac867");
+ const selected=new Map<string,string>([...old.items,...added.items].map((q:{id:string;content_sha256:string})=>[q.id,q.content_sha256]));
+ const addedIds=new Set<string>(added.items.map((q:{id:string})=>q.id));
+ const changed=new Map<string,string>(CE01_APPROVED_PROJECTION.map(x=>[x.id,x.successor]));
+ changed.set("science-m1-biologia-celula-clasificar-intermedio-1","49df716c97fffd6a8fdcbcf58357a17878fce7f25b0ea0f77dcfc7b80e0d73aa");
+ expect(selected.size).toBe(450);expect(changed.size).toBe(9);
+ const nodes=new Set(CELL_R4_STAGES.map(s=>s.kind==="chapter"?s.chapter.id:s.task.id));
+ for(const [concept,[objective,node,index,,anchor]] of Object.entries(pcRules)){
+  const chapter=CELL_CHAPTERS.find(c=>c.id===objective)!;
+  expect(chapter.rules[index],concept).toMatch(anchor);expect(nodes.has(node),concept).toBe(true);
+ }
+ render(<CellReviewR4 back={<span>Regresar</span>}/>);
+ for(const objective of ["CE-03","CE-04"]){
+  const chapter=CELL_CHAPTERS.find(c=>c.id===objective)!;
+  fireEvent.click(screen.getByRole("button",{name:chapter.title,exact:true}));
+  screen.getByText("Aclarar términos de las aplicaciones").closest("details")!.open=true;
+  const panel=screen.getByRole("region",{name:"Puentes de estructura y función"});
+  if(objective==="CE-03")expect(panel).toHaveTextContent("La cadena respiratoria ayuda a mantener");
+  for(const x of pcNeeds.filter(x=>x.objective===objective)){
+   fireEvent.click(within(panel).getByRole("button",{name:x.label,exact:true}));expect(panel).toHaveTextContent(x.normal);
+   if(x.id==="osmosis")expect(panel).toHaveTextContent("medio isotónico no hay una tendencia neta");
+   fireEvent.click(within(panel).getByRole("button",{name:"Explorar cambio"}));expect(within(panel).getByRole("status")).toHaveTextContent(x.effect);
+  }
+ }
+ const effects:Record<string,string>={"cambia el intercambio selectivo":"membrana plasmática","disminuye el soporte mecánico":"pared celular vegetal","disminuye el ensamblaje de polipéptidos":"ribosoma","se altera la clasificación de proteínas hacia sus destinos":"aparato de Golgi","se altera la entrada inicial de proteínas secretoras al lumen":"retículo endoplasmático rugoso","disminuye el aporte de ATP de la respiración aerobia":"mitocondria","disminuye la fotosíntesis del tejido iluminado":"cloroplasto","disminuye la presión de turgencia":"vacuola central vegetal","se pierde la delimitación del genoma nuclear":"núcleo eucariota","el ADN no está en un núcleo delimitado":"organización procariota","la fracción contiene citosol y estructuras fuera del núcleo":"citoplasma","depende de una célula hospedera para replicarse":"entidad acelular","la nueva célula procede de otra célula observada":"división de células preexistentes","ambos modelos poseen ADN y ribosomas":"componentes celulares compartidos"};
+ const rows:{id:string;hash:string;mode:string;level:string;status:string;links:{concept:string;objective:string;node:string;procedure:string;rule:number}[];prerequisites:string[]}[]=[];
+ const reverse:Record<string,string[]>=Object.fromEntries(Object.keys(pcRules).map(k=>[k,[]]));
+ const needs:Record<string,string[]>=Object.fromEntries(pcNeeds.map(x=>[x.id,[]]));
+ for(const level of SCIENCE_LEVELS)for(const mode of SCIENCE_MODES){
+  const baseline=scienceR229CandidatePool("Biología","Célula",level,mode),pool=scienceCE01FullCandidatePool("Biología","Célula",level,mode);
+  expect(pool.map(q=>q.id)).toEqual(baseline.map(q=>q.id));
+  for(const [i,q] of pool.entries()){
+   expect(hash(baseline[i]),q.id).toBe(selected.get(q.id));
+   const successor=changed.get(q.id),content=hash(q);expect(content,q.id).toBe(successor??selected.get(q.id));
+   let concepts:string[],objectives:string[];
+   if(mode==="clasificar"){
+    const b=assessCellR147(successor?baseline[i]:q);
+    concepts=b.decisions.map(d=>d.concept);objectives=b.objectives;
+    if(successor){
+     const v=/^Tres registros independientes de .+?: A\) (.+); B\) (.+); C\) (.+)\. Clasifica cada atribución como verdadera o falsa\.$/.exec(q.prompt);
+     expect(v,q.id).not.toBeNull();expect(v!.slice(2)).toEqual(b.decisions.slice(1).map(d=>d.visible));
+     expect(q.assertions.slice(1)).toEqual(baseline[i].assertions.slice(1));
+     const visible=v![1],actual=q.assertions[0].text;
+     let concept:string,correct:string,wrong:string;
+     if(/ciliado aislado|protistas individuales|protista aislado/.test(visible)){
+      concept="unidad funcional";correct="unidad estructural y funcional";wrong=/ciliado/.test(visible)?"necesidad de tejidos para toda función vital":/protistas/.test(visible)?"dependencia obligatoria de órganos diferenciados":"suficiencia de componentes aislados para toda actividad coordinada";
+     }else if(/dos descendientes|señales distintas|sucesivas divisiones/.test(visible)){
+      concept="procedencia celular";correct="procedencia de células nuevas a partir de otras células";wrong=/dos descendientes/.test(visible)?"formación de células sin progenitor":/señales distintas/.test(visible)?"aparición de células independientes de las unidades iniciales":"prueba de origen espontáneo por el aumento de recuento";
+     }else if(/partícula|partículas/.test(visible)&&/susceptibles/.test(visible)){
+      concept="límite acelular";correct="entidad acelular dependiente de hospedero";wrong=/cubierta proteica/.test(visible)?"organismo celular con metabolismo propio":/preparación sin células/.test(visible)?"multiplicación por división de unidades celulares propias":"organización celular con traducción propia";
+     }else throw Error("Unreviewed CE-01 successor "+q.id);
+     expect([correct,wrong].map(x=>"Registro A: la función o rasgo indicado corresponde a "+x+"."),q.id).toContain(actual);
+     expect(q.assertions[0].truth,q.id).toBe(actual==="Registro A: la función o rasgo indicado corresponde a "+correct+".");
+     concepts=[concept,...concepts.slice(1)];objectives=["CE-01",...b.decisions.slice(1).map(x=>x.objective)];
+    }
+   }else if(mode==="quiz"){
+    const b=assessCellQuiz(q);concepts=b.map(d=>d.answer);objectives=b.map(d=>d.objective);
+   }else{
+    const b=addedIds.has(q.id)?assessCellR212Successor(q):assessCellConstruction(q);
+    expect(effects[b.keys[1]],q.id).toBeDefined();concepts=[b.keys[0],effects[b.keys[1]]];objectives=b.objectives;
+   }
+   expect(concepts,q.id).toEqual(q.concept.split(" / "));
+   const links=concepts.map(concept=>{const r=pcRules[concept];expect(r,q.id).toBeDefined();reverse[concept].push(q.id);return {concept,objective:r[0],node:r[1],rule:r[2],procedure:r[3]};});
+   expect([...new Set(links.map(x=>x.objective))].sort(),q.id).toEqual([...new Set(objectives)].sort());
+   const prerequisites=pcNeeds.filter(x=>x.pattern.test(q.prompt)).map(x=>{expect(links.some(k=>k.objective===x.objective),q.id).toBe(true);needs[x.id].push(q.id);return x.id;});
+   rows.push({id:q.id,hash:content,mode,level,status:successor?"SUCCESSOR_PC_CANDIDATE":"HISTORICAL_ID_PC_REVIEW",links,prerequisites});
+  }
+ }
+ expect(rows.length).toBe(450);expect(new Set(rows.map(x=>x.id)).size).toBe(450);
+ expect(rows.filter(x=>x.status==="SUCCESSOR_PC_CANDIDATE")).toHaveLength(9);expect(Object.values(reverse).every(x=>x.length>0)).toBe(true);expect(Object.values(needs).every(x=>x.length>0)).toBe(true);
+ for(const row of rows)console.log("ADM_CELL_R4_GAME_PC_ID "+JSON.stringify(row));
+ console.log("ADM_CELL_R4_GAME_PC "+JSON.stringify({authority:"CURRENT_ROUTE_LOCAL_PC_REVIEW_NO_PASS",route_sha256:createHash("sha256").update(bytes("src/components/review/CellReviewR4.tsx")).digest("hex"),plan_sha256:createHash("sha256").update(bytes("qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json")).digest("hex"),ids:rows.length,historical:441,successors:9,concepts:Object.fromEntries(Object.entries(reverse).map(([k,v])=>[k,new Set(v).size])),prerequisites:Object.fromEntries(Object.entries(needs).map(([k,v])=>[k,v.length])),affected:new Set(Object.values(needs).flat()).size,pf:"NOT_REQUIRED_FOR_GAMES",c09_integral:"OPEN",new_pass:0}));
+});
+it("switching prerequisite chapters resets the voluntary condition",()=>{
+ render(<CellReviewR4 back={<span>Regresar</span>}/>);
+ fireEvent.click(screen.getByRole("button",{name:"Estructuras, procesos y consecuencias"}));
+ screen.getByText("Aclarar términos de las aplicaciones").closest("details")!.open=true;
+ let panel=screen.getByRole("region",{name:"Puentes de estructura y función"});
+ fireEvent.click(within(panel).getByRole("button",{name:"Lumen del retículo"}));fireEvent.click(within(panel).getByRole("button",{name:"Explorar cambio"}));
+ fireEvent.click(screen.getByRole("button",{name:"Modelos animal y vegetal"}));
+ const d=screen.getByText("Aclarar términos de las aplicaciones").closest("details")!;expect(d.open).toBe(false);d.open=true;
+ panel=screen.getByRole("region",{name:"Puentes de estructura y función"});
+ expect(within(panel).getByRole("button",{name:"Tilacoides"})).toHaveAttribute("aria-pressed","true");
+ expect(within(panel).getByRole("status")).toHaveTextContent("Explora el cambio");
+});
+
+it("ADM v1.11: the reticulum lumen prerequisite is not triggered by vacuolar volume",()=>{
+ const lumen=pcNeeds.find(x=>x.id==="lumen")!;
+ expect(lumen.pattern.test("disminuye el volumen vacuolar")).toBe(false);
+ expect(lumen.pattern.test("la proteína entra al lumen del retículo")).toBe(true);
+ expect(lumen.pattern.test("se bloquea la entrada de cadenas secretoras")).toBe(true);
 });

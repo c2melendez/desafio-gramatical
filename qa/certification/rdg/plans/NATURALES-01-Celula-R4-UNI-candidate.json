@@ -867,11 +867,11 @@
             "observable": "Explicar la unidad funcional y distinguir procedencia celular de replicación viral usando evidencia.",
             "depth": "Alcance PHUMA del plan Célula, sin ampliar a profundidad universitaria.",
             "diagnosis": "Preguntar qué puede realizar una célula aislada; mostrar fundamentos si falta vocabulario.",
-            "recovery": "Ejemplo de organismo unicelular y contraste de descendencia. Recuperar los fundamentos y el ejemplo voluntario sin salir de la actividad. Diferenciar crecimiento individual, proliferación y actividad funcional de un tejido con número y organización conservados.",
+            "recovery": "Ejemplo de organismo unicelular y contraste de descendencia. Recuperar los fundamentos y el ejemplo voluntario sin salir de la actividad. Diferenciar crecimiento individual, proliferación y actividad funcional de un tejido con número y organización conservados. Explorar voluntariamente la jerarquía célula → tejido → órgano → organismo pluricelular con contraste unicelular.",
             "return_path": "Consulta contextual en la misma actividad; mantener posición y respuesta.",
             "clarity": "Mostrar situación y pregunta por separado; explicar términos nuevos antes de pedir inferencia.",
             "feedback": "Explicar regla y causa probable por alternativa; permitir revisar el modelo y reintentar.",
-            "worked_example": "Distinguir una unidad que crece de dos descendientes observados. Comparación manipulable de nutrición y temperatura. Calcular cambios de recuento con datos hipotéticos y distinguir una variable controlada de dos confundidas. Diferenciar crecimiento individual, proliferación y actividad funcional de un tejido con número y organización conservados.",
+            "worked_example": "Distinguir una unidad que crece de dos descendientes observados. Comparación manipulable de nutrición y temperatura. Calcular cambios de recuento con datos hipotéticos y distinguir una variable controlada de dos confundidas. Diferenciar crecimiento individual, proliferación y actividad funcional de un tejido con número y organización conservados. Organizador de una célula muscular, tejido muscular, estómago y persona: distintos tejidos cooperan en un órgano; los niveles no se distinguen por tamaño.",
             "fading": "Primero explicación y ejemplo, después actividad guiada y finalmente caso nuevo sin pistas.",
             "independent_oracle": "Conservar el oráculo del plan para CE-T1; postulado a partir de divisiones observadas.; revisar estímulos nuevos independientemente.",
             "transfer": "CE-T1; postulado a partir de divisiones observadas.; CE-T5-R4, seleccionar control experimental.",
@@ -879,8 +879,8 @@
             "progress": "Guardar posición, no declarar dominio por visita ni una sola respuesta.",
             "hypothesis": "En comparación con R2, fundamentos visibles y la representación pertinente reducirán errores de interpretación de CE-01 sin reducir exigencia.",
             "indicator": "Medir explicación correcta sin ayuda y transferencia nueva; comparar errores de interpretación y retención con estudiantes, sin afirmar resultados previos.",
-            "representation": "Secuencia de división y comparación célula/virus con etiquetas.",
-            "representation_limit": "No representar tamaño como criterio ni equiparar virus con organismo celular.",
+            "representation": "Secuencia de división y comparación célula/virus con etiquetas. Organizador interactivo de niveles con selección accesible y explicación textual.",
+            "representation_limit": "No representar tamaño como criterio ni equiparar virus con organismo celular. No generalizar tejidos y órganos a organismos unicelulares.",
             "sequence_rationale": "Fundamentos y exploración accesibles antes de responder; diagnóstico voluntario, predicción contextualizada y transferencia sin ayudas.",
             "nodes": [
               {
@@ -894,14 +894,14 @@
               {
                 "id": "f",
                 "type": "FUNDAMENTO",
-                "description": "La célula es unidad estructural y funcional; toda célula procede de otra; virus acelulares.",
+                "description": "La célula es unidad estructural y funcional; toda célula procede de otra; virus acelulares. En organismos pluricelulares con órganos, células organizadas forman tejidos y distintos tejidos cooperan en un órgano; los órganos y sistemas cooperan en el organismo.",
                 "depth": "Explicación cualitativa",
                 "provenance": "Plan histórico NATURALES-01-Celula; PHUMA-UNAH-2026 p. física 8"
               },
               {
                 "id": "b",
                 "type": "PUENTE_CONCEPTUAL",
-                "description": "Comparar una levadura que se divide con una partícula viral que depende de hospedero; distinguir observación temporal de recuento. Diferenciar crecimiento individual, proliferación y actividad funcional de un tejido con número y organización conservados.",
+                "description": "Comparar una levadura que se divide con una partícula viral que depende de hospedero; distinguir observación temporal de recuento. Diferenciar crecimiento individual, proliferación y actividad funcional de un tejido con número y organización conservados. Diferenciar nivel celular, tisular y de órgano por composición y función, no tamaño.",
                 "depth": "Relación",
                 "provenance": "Plan histórico y PENDING_VALIDATION del diseño R3"
               },
@@ -1159,11 +1159,11 @@
             "observable": "Localizar estructuras y predecir efectos directos sin generalizar efectos secundarios.",
             "depth": "Alcance PHUMA del plan Célula, sin ampliar a profundidad universitaria.",
             "diagnosis": "Localizar ribosoma y reconocer qué producto fabrica, después de consultar modelo.",
-            "recovery": "Mostrar ARN, proteína, ATP y secuencia secretora con ejemplo paso a paso. Recuperar los fundamentos y el ejemplo voluntario sin salir de la actividad. Distinguir modificación química de proteína, glucólisis citosólica y aporte mitocondrial; interpretar fracciones separadas sin extrapolar cantidades a la célula intacta; medir contribuciones por separado en condiciones comparables.",
+            "recovery": "Mostrar ARN, proteína, ATP y secuencia secretora con ejemplo paso a paso. Recuperar los fundamentos y el ejemplo voluntario sin salir de la actividad. Distinguir modificación química de proteína, glucólisis citosólica y aporte mitocondrial; interpretar fracciones separadas sin extrapolar cantidades a la célula intacta; medir contribuciones por separado en condiciones comparables. Diferencia de concentración de protones en membrana interna y significado de lumen del retículo.",
             "return_path": "Consulta contextual en la misma actividad; mantener posición y respuesta.",
             "clarity": "Mostrar situación y pregunta por separado; explicar términos nuevos antes de pedir inferencia.",
             "feedback": "Explicar regla y causa probable por alternativa; permitir revisar el modelo y reintentar.",
-            "worked_example": "Una proteína secretada pasa de síntesis a procesamiento y destino. Balance hipotético de contribuciones medidas de ATP con barra interactiva. Reconstruir aportes y calcular reducción relativa sobre el total inicial; separar nutrición y fijación de carbono. Distinguir modificación química de proteína, glucólisis citosólica y aporte mitocondrial; interpretar fracciones separadas sin extrapolar cantidades a la célula intacta; medir contribuciones por separado en condiciones comparables.",
+            "worked_example": "Una proteína secretada pasa de síntesis a procesamiento y destino. Balance hipotético de contribuciones medidas de ATP con barra interactiva. Reconstruir aportes y calcular reducción relativa sobre el total inicial; separar nutrición y fijación de carbono. Distinguir modificación química de proteína, glucólisis citosólica y aporte mitocondrial; interpretar fracciones separadas sin extrapolar cantidades a la célula intacta; medir contribuciones por separado en condiciones comparables. Organizador voluntario de estructura, relación normal y cambio cualitativo de gradiente y lumen.",
             "fading": "Primero explicación y ejemplo, después actividad guiada y finalmente caso nuevo sin pistas.",
             "independent_oracle": "Conservar el oráculo del plan para CE-T3; inferir aporte mitocondrial afectado sin negar otras vías.; revisar estímulos nuevos independientemente.",
             "transfer": "CE-T3; inferir aporte mitocondrial afectado sin negar otras vías.; CE-T6-R4, reconstrucción de contribuciones.",
@@ -1171,8 +1171,8 @@
             "progress": "Guardar posición, no declarar dominio por visita ni una sola respuesta.",
             "hypothesis": "En comparación con R2, fundamentos visibles y la representación pertinente reducirán errores de interpretación de CE-03 sin reducir exigencia.",
             "indicator": "Medir explicación correcta sin ayuda y transferencia nueva; comparar errores de interpretación y retención con estudiantes, sin afirmar resultados previos.",
-            "representation": "Anatomía seleccionable y recorrido de proteína; contraste de aportes energéticos.",
-            "representation_limit": "Esquema cualitativo; no atribuir todo ATP a mitocondria ni toda síntesis al retículo. Una fracción separada no cuantifica el aporte en célula intacta; ejemplo hipotético, no etapas moleculares.",
+            "representation": "Anatomía seleccionable y recorrido de proteína; contraste de aportes energéticos. Organizador interactivo de condición y consecuencia.",
+            "representation_limit": "Esquema cualitativo; no atribuir todo ATP a mitocondria ni toda síntesis al retículo. Una fracción separada no cuantifica el aporte en célula intacta; ejemplo hipotético, no etapas moleculares. No enseñar cinética, estequiometría ni rutas moleculares completas.",
             "sequence_rationale": "Fundamentos y exploración accesibles antes de responder; diagnóstico voluntario, predicción contextualizada y transferencia sin ayudas.",
             "nodes": [
               {
@@ -1186,14 +1186,14 @@
               {
                 "id": "f",
                 "type": "FUNDAMENTO",
-                "description": "Funciones de membrana, citoplasma, núcleo, ribosomas, RER, Golgi, vesículas y mitocondrias.",
+                "description": "Funciones de membrana, citoplasma, núcleo, ribosomas, RER, Golgi, vesículas y mitocondrias. Diferencia de concentración de protones en membrana interna y significado de lumen del retículo.",
                 "depth": "Explicación cualitativa",
                 "provenance": "Plan histórico NATURALES-01-Celula; PHUMA-UNAH-2026 p. física 8"
               },
               {
                 "id": "b",
                 "type": "PUENTE_CONCEPTUAL",
-                "description": "Relacionar estructura → proceso → producto/consecuencia, con condiciones constantes. Distinguir modificación química de proteína, glucólisis citosólica y aporte mitocondrial; interpretar fracciones separadas sin extrapolar cantidades a la célula intacta; medir contribuciones por separado en condiciones comparables.",
+                "description": "Relacionar estructura → proceso → producto/consecuencia, con condiciones constantes. Distinguir modificación química de proteína, glucólisis citosólica y aporte mitocondrial; interpretar fracciones separadas sin extrapolar cantidades a la célula intacta; medir contribuciones por separado en condiciones comparables. Relacionar gradiente con aporte mitocondrial y entrada al lumen con procesamiento inicial; distinguir efectos de otras vías. Distinguir inhibición de cadena respiratoria o disipación del gradiente del bloqueo directo de glucólisis.",
                 "depth": "Relación",
                 "provenance": "Plan histórico y PENDING_VALIDATION del diseño R3"
               },
@@ -1305,11 +1305,11 @@
             "observable": "Justificar diferencias y rasgos comunes y reconocer excepciones sin inferir por un rasgo compartido.",
             "depth": "Alcance PHUMA del plan Célula, sin ampliar a profundidad universitaria.",
             "diagnosis": "Elegir qué estructura es propia del modelo de hoja y explicar su función.",
-            "recovery": "Contrastar pared/membrana y fotosíntesis/respiración. Recuperar los fundamentos y el ejemplo voluntario sin salir de la actividad.",
+            "recovery": "Contrastar pared/membrana y fotosíntesis/respiración. Recuperar los fundamentos y el ejemplo voluntario sin salir de la actividad. Tilacoides como membranas internas del cloroplasto; ósmosis y medio hipertónico con solutos no permeables. Contrastar medio isotónico e hipertónico sin deducir automáticamente pérdida de pared.",
             "return_path": "Consulta contextual en la misma actividad; mantener posición y respuesta.",
             "clarity": "Mostrar situación y pregunta por separado; explicar términos nuevos antes de pedir inferencia.",
             "feedback": "Explicar regla y causa probable por alternativa; permitir revisar el modelo y reintentar.",
-            "worked_example": "Una célula vegetal pierde agua pero conserva pared; explicar menor firmeza. Comparar función de tejido muscular y xilema como ejemplos introductorios.",
+            "worked_example": "Una célula vegetal pierde agua pero conserva pared; explicar menor firmeza. Comparar función de tejido muscular y xilema como ejemplos introductorios. Organizador voluntario de estructura, relación normal y cambio cualitativo de tilacoides y estado hídrico.",
             "fading": "Primero explicación y ejemplo, después actividad guiada y finalmente caso nuevo sin pistas.",
             "independent_oracle": "Conservar el oráculo del plan para CE-T4; interpretar célula de raíz sin cloroplastos.; revisar estímulos nuevos independientemente.",
             "transfer": "CE-T4; interpretar célula de raíz sin cloroplastos.",
@@ -1317,8 +1317,8 @@
             "progress": "Guardar posición, no declarar dominio por visita ni una sola respuesta.",
             "hypothesis": "En comparación con R2, fundamentos visibles y la representación pertinente reducirán errores de interpretación de CE-04 sin reducir exigencia.",
             "indicator": "Medir explicación correcta sin ayuda y transferencia nueva; comparar errores de interpretación y retención con estudiantes, sin afirmar resultados previos.",
-            "representation": "Explorador animal/vegetal y modelo cualitativo del estado hídrico.",
-            "representation_limit": "No universalizar cloroplastos; turgencia no equivale a integridad de pared.",
+            "representation": "Explorador animal/vegetal y modelo cualitativo del estado hídrico. Organizador interactivo de condición y consecuencia.",
+            "representation_limit": "No universalizar cloroplastos; turgencia no equivale a integridad de pared. No predecir cantidades ni velocidades de ósmosis; no generalizar a todos los medios.",
             "sequence_rationale": "Fundamentos y exploración accesibles antes de responder; diagnóstico voluntario, predicción contextualizada y transferencia sin ayudas.",
             "nodes": [
               {
@@ -1332,14 +1332,14 @@
               {
                 "id": "f",
                 "type": "FUNDAMENTO",
-                "description": "Modelos típicos comparten núcleo y mitocondrias; pared, vacuola y cloroplastos tienen funciones distintas.",
+                "description": "Modelos típicos comparten núcleo y mitocondrias; pared, vacuola y cloroplastos tienen funciones distintas. Tilacoides como membranas internas del cloroplasto; ósmosis y medio hipertónico con solutos no permeables. Medio isotónico: no hay tendencia neta por diferencia de concentración de solutos efectivos; medio hipertónico: salida de agua bajo condiciones comparables.",
                 "depth": "Explicación cualitativa",
                 "provenance": "Plan histórico NATURALES-01-Celula; PHUMA-UNAH-2026 p. física 8"
               },
               {
                 "id": "b",
                 "type": "PUENTE_CONCEPTUAL",
-                "description": "Comparar célula de hoja, animal y excepción de raíz; relacionar agua con turgencia.",
+                "description": "Comparar célula de hoja, animal y excepción de raíz; relacionar agua con turgencia. Relacionar captación luminosa con fotosíntesis y salida de agua con presión de turgencia sin pérdida de pared.",
                 "depth": "Relación",
                 "provenance": "Plan histórico y PENDING_VALIDATION del diseño R3"
               },
