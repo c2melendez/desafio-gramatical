@@ -3,6 +3,7 @@ import { RouterProvider } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 import { getRouter } from "./router";
 import "./styles.css";
+import {teacherGameScopes} from "@/lib/teacher-game-scopes";
 
 const OperationsReview = lazy(() => import("./components/review/OperationsReviewR6").then(m => ({default:m.OperationsReviewR6})));
 const CellReview = lazy(() => import("./components/review/CellReviewR4").then(m => ({default:m.CellReviewR4})));
@@ -31,8 +32,8 @@ function ReviewPortal() {
           <section aria-labelledby="juegos-docentes" className="space-y-4">
             <h2 id="juegos-docentes" className="text-2xl font-black">Juegos · los tres niveles</h2>
             <a className="tile block bg-card p-4" href={base+"?revision-docente=juegos"}>Revisar todos los reactivos de Juegos por ID</a>
-            <p className="text-sm">Usa la revisión integral para recorrer el inventario sin depender de partidas aleatorias; los accesos siguientes conservan partidas reales de diez rondas.</p>
-            {([{name:"Operaciones",route:"matematicas"},{name:"Célula",route:"naturales"}] as const).map(scope=>
+            <p className="text-sm">Proporciones: ampliación de Juegos en revisión docente, no cierre de Repaso ni Simulacro. Usa la revisión integral para recorrer el inventario sin depender de partidas aleatorias; los accesos siguientes conservan partidas reales de diez rondas.</p>
+            {teacherGameScopes.map(scope=>
               <section key={scope.route} aria-label={"Juegos de "+scope.name} className="rounded-lg border border-foreground/40 p-3 space-y-3">
                 <h3 className="text-lg font-bold">{scope.name}</h3>
                 {([{value:"principiante",label:"Básico"},{value:"intermedio",label:"Intermedio"},{value:"avanzado",label:"Avanzado"}] as const).map(level=>

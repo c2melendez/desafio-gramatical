@@ -6,6 +6,7 @@ import {R173_PREDECESSORS} from "@/lib/math-operations-r173-candidate";
 import {MathExerciseCard} from "@/components/games/MathExerciseCard";
 import {MathExerciseCardR181} from "@/components/games/MathExerciseCardR181";
 import {ScienceExerciseCard} from "@/components/games/ScienceExerciseCard";
+import {teacherGameScopes,type TeacherGameScope} from "@/lib/teacher-game-scopes";
 
 const levels=[{value:"principiante",label:"Básico",target:30},{value:"intermedio",label:"Intermedio",target:50},{value:"avanzado",label:"Avanzado",target:70}] as const;
 const modes=[{value:"clasificar",label:"Clasificar"},{value:"quiz",label:"Selección única"},{value:"construir",label:"Construir"}] as const;
@@ -13,15 +14,18 @@ const modes=[{value:"clasificar",label:"Clasificar"},{value:"quiz",label:"Selecc
 // The same providers and card selection as the native game routes. No history,
 // score, rotation, admissions or certification writes from this review view.
 export function TeacherGameReview(){
- const [scope,setScope]=useState<"Operaciones"|"Célula">("Operaciones");
+ const [scope,setScope]=useState<TeacherGameScope>("Operaciones");
  const [level,setLevel]=useState<Level>("principiante");
  const [mode,setMode]=useState<Mode>("clasificar");
  const [index,setIndex]=useState(0);
  const [revision,setRevision]=useState(0);
  const [done,setDone]=useState(false);
- const pool=useMemo(()=>scope==="Operaciones"
-   ? {kind:"math" as const,rows:mathM3R197CandidatePool("Aritmética","Operaciones",level,mode)}
-   : {kind:"science" as const,rows:scienceCE01FullCandidatePool("Biología","Célula",level,mode)},[scope,level,mode]);
+ const pool=useMemo(()=>{
+   const selected=teacherGameScopes.find(s=>s.name===scope)!;
+   return selected.kind==="math"
+    ? {kind:"math" as const,rows:mathM3R197CandidatePool(selected.topic,selected.name,level,mode)}
+    : {kind:"science" as const,rows:scienceCE01FullCandidatePool(selected.topic,selected.name,level,mode)};
+ },[scope,level,mode]);
  const target=levels.find(x=>x.value===level)!.target;
  const ids=pool.rows.map(q=>q.id);
  const unique=new Set(ids).size===ids.length;
@@ -33,7 +37,7 @@ export function TeacherGameReview(){
   <h1 className="text-3xl font-black">Revisión integral de Juegos</h1>
   <p>Recorre cada reactivo del banco de juego utilizado por la aplicación, sin selección aleatoria. Puedes probar sus alternativas y volver a cualquier ID. No es una partida ni modifica el historial del estudiante; tampoco concede certificación.</p>
   <div className="grid gap-3 sm:grid-cols-3">
-   <label className="block" htmlFor="teacher-scope">Subtema<select id="teacher-scope" aria-label="Subtema" className="tile block w-full bg-card" value={scope} onChange={e=>{setScope(e.target.value as typeof scope);choose(0);}}><option>Operaciones</option><option>Célula</option></select></label>
+   <label className="block" htmlFor="teacher-scope">Subtema<select id="teacher-scope" aria-label="Subtema" className="tile block w-full bg-card" value={scope} onChange={e=>{setScope(e.target.value as typeof scope);choose(0);}}>{teacherGameScopes.map(s=><option key={s.name} value={s.name}>{s.name}</option>)}</select></label>
    <label className="block" htmlFor="teacher-level">Nivel<select id="teacher-level" aria-label="Nivel" className="tile block w-full bg-card" value={level} onChange={e=>{setLevel(e.target.value as Level);choose(0);}}>{levels.map(l=><option key={l.value} value={l.value}>{l.label}</option>)}</select></label>
    <label className="block" htmlFor="teacher-mode">Modalidad<select id="teacher-mode" aria-label="Modalidad" className="tile block w-full bg-card" value={mode} onChange={e=>{setMode(e.target.value as Mode);choose(0);}}>{modes.map(m=><option key={m.value} value={m.value}>{m.label}</option>)}</select></label>
   </div>
