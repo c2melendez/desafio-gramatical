@@ -62,7 +62,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             Reintentar
           </button>
           <a
-            href="/"
+            href={import.meta.env.BASE_URL}
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Volver al inicio
@@ -95,9 +95,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
-      { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/icon-192.png" },
+      { rel: "icon", href: import.meta.env.BASE_URL + "favicon.png", type: "image/png" },
+      { rel: "manifest", href: import.meta.env.BASE_URL + "manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: import.meta.env.BASE_URL + "icon-192.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -107,6 +107,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // Only the independent Pages build mounts into an existing HTML document.
+  if (import.meta.env.VITE_PAGES_REVIEW === "true") return <>{children}</>;
   return (
     <html lang="es">
       <head>
