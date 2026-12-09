@@ -142,6 +142,19 @@ jobs:
               expect(page.get_by_role('region', name='Niveles de organización biológica')).to_have_count(0)
               page.reload()
               expect(page.get_by_role('heading', name='Modo Repaso: Célula')).to_be_visible()
+              page.goto(base + '?revision-docente=repaso')
+              expect(page.get_by_role('link', name='Abrir revisión docente de Estudio y Simulacro')).to_have_attribute('href','https://c2melendez.github.io/academia-paa-phuma/src/revision-docente.html')
+              for scope, route in [('Operaciones','matematicas'),('Célula','naturales')]:
+                  for level, level_name in [('principiante','Básico'),('intermedio','Intermedio'),('avanzado','Avanzado')]:
+                      for mode, mode_name in [('clasificar','Clasificar'),('quiz','Selección única'),('construir','Construir')]:
+                          page.goto(base + '?revision-docente=repaso')
+                          link = page.get_by_role('link', name=f'{scope} · {level_name} · {mode_name}', exact=True)
+                          expect(link).to_be_visible()
+                          link.click()
+                          assert f'/{route}/' in page.url
+                          expect(page.get_by_text(f'{scope} · {level_name}', exact=True)).to_be_visible(timeout=20000)
+                          expect(page.get_by_text('1/10', exact=True)).to_be_visible()
+                          expect(page.get_by_role('button', name='Reiniciar', exact=True)).to_be_visible()
               assert not errors, errors
               browser.close()
           PY
