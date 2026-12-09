@@ -27,14 +27,15 @@ function ReviewPortal() {
           <div className="grid gap-3 sm:grid-cols-2">
             <a className="tile block bg-card p-4" href={base+"?revision-docente=operaciones"}>Operaciones · Repaso R6</a>
             <a className="tile block bg-card p-4" href={base+"?revision-docente=celula"}>Célula · Repaso R4</a>
+            <a className="tile block bg-card p-4" href={base+"?"+new URLSearchParams({area:"espanol",tema:"Comprensión lectora",subtema:"Idea principal",modo:"quiz",nivel:"principiante",repaso:"true"}).toString()}>Idea principal · Repaso existente R205</a>
           </div>
-          <p className="text-sm">La posición se guarda en el dispositivo. El recorrido no equivale a dominio ni aprobación docente.</p>
+          <p className="text-sm">En Operaciones y Célula, la posición se guarda en el dispositivo. Idea principal recupera la ruta histórica R205 para revisión; no equivale a un nuevo RDG_READY, C09 ni aprobación docente.</p>
           <section aria-labelledby="juegos-docentes" className="space-y-4">
             <h2 id="juegos-docentes" className="text-2xl font-black">Juegos · los tres niveles</h2>
             <a className="tile block bg-card p-4" href={base+"?revision-docente=juegos"}>Revisar todos los reactivos de Juegos por ID</a>
             <p className="text-sm">Proporciones: ampliación de Juegos en revisión docente, no cierre de Repaso ni Simulacro. Usa la revisión integral para recorrer el inventario sin depender de partidas aleatorias; los accesos siguientes conservan partidas reales de diez rondas.</p>
             {teacherGameScopes.map(scope=>
-              <section key={scope.route} aria-label={"Juegos de "+scope.name} className="rounded-lg border border-foreground/40 p-3 space-y-3">
+              <section key={scope.name} aria-label={"Juegos de "+scope.name} className="rounded-lg border border-foreground/40 p-3 space-y-3">
                 <h3 className="text-lg font-bold">{scope.name}</h3>
                 {([{value:"principiante",label:"Básico"},{value:"intermedio",label:"Intermedio"},{value:"avanzado",label:"Avanzado"}] as const).map(level=>
                   <div key={level.value} className="space-y-1">
@@ -48,7 +49,7 @@ function ReviewPortal() {
           </section>
           <section aria-labelledby="reactivos-docentes" className="space-y-2">
             <h2 id="reactivos-docentes" className="text-2xl font-black">Estudio y Simulacro</h2>
-            <p>Revisión de 342 reactivos: 150 de Estudio y 24 de Simulacro de Operaciones; 150 de Estudio y 18 de Simulacro de Célula. Acceso público temporal sin clave ni registro, según autorización del responsable. Los reactivos y sus soluciones serán consultables durante la revisión docente. No es un examen contractual de 120 preguntas.</p>
+            <p>Revisión prevista de 492 reactivos: 150 de Estudio y 24 de Simulacro de Operaciones; 150 de Estudio y 18 de Simulacro de Célula; 150 de Estudio de Proporciones. El portal de destino informa su inventario publicado. Acceso público temporal sin clave ni registro, según autorización del responsable. Los reactivos y sus soluciones serán consultables durante la revisión docente. No es un examen contractual de 120 preguntas.</p>
             <a className="tile block bg-card p-4" href="https://c2melendez.github.io/academia-paa-phuma/src/revision-docente.html">Abrir revisión docente de Estudio y Simulacro</a>
           </section>
           <a className="underline" href={base}>Abrir aplicación general de Juegos</a>

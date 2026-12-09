@@ -145,6 +145,15 @@ jobs:
               page.reload()
               expect(page.get_by_role('heading', name='Modo Repaso: Célula')).to_be_visible()
               page.goto(base + '?revision-docente=repaso')
+              page.get_by_role('link', name='Idea principal · Repaso existente R205').click()
+              expect(page.get_by_role('heading', name='Modo Repaso: Idea principal')).to_be_visible(timeout=20000)
+              expect(page.get_by_role('region', name='Fundamentos de la idea principal')).to_be_visible()
+              page.get_by_role('button', name='Explorar mapa de tema, idea y evidencias').click()
+              expect(page.get_by_role('heading', name='Comprueba tu síntesis')).to_be_visible()
+              expect(page.get_by_role('link', name='Volver a los juegos', exact=False).first).to_be_visible()
+              page.get_by_role('link', name='Volver a los juegos', exact=False).first.click()
+              expect(page.get_by_role('heading', name='Academia PHUMA Play', exact=True)).to_be_visible()
+              page.goto(base + '?revision-docente=repaso')
               expect(page.get_by_role('link', name='Abrir revisión docente de Estudio y Simulacro')).to_have_attribute('href','https://c2melendez.github.io/academia-paa-phuma/src/revision-docente.html')
               for scope, route in [('Operaciones','matematicas'),('Célula','naturales'),('Proporciones','matematicas')]:
                   for level, level_name in [('principiante','Básico'),('intermedio','Intermedio'),('avanzado','Avanzado')]:
