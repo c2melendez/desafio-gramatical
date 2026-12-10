@@ -656,6 +656,13 @@ test('STEM-05 batches require the dependency snapshot observed by the native ind
  assert.deepEqual(batch(index,context,readDependency).criteria,[]);
  const liveContext={...context,dependencies};
  assert.deepEqual(batch(index,liveContext,path=>changed[path]).criteria,['B','H']);
+ // A review with one extra, previously unobserved dependency must not narrow work.
+ const expandedBytes={...changed,extra:'new runtime dependency'};
+ const expandedContext={...liveContext,dependencies:{...dependencies,extra:digest(expandedBytes.extra)}};
+ assert.deepEqual(batch(index,expandedContext,path=>expandedBytes[path]).criteria,[]);
+ // A narrowed review that omits an indexed dependency must fail closed too.
+ const partialContext={...liveContext,dependencies:Object.fromEntries(Object.entries(dependencies).filter(([path])=>path!=='runtime'))};
+ assert.deepEqual(batch(index,partialContext,path=>changed[path]).criteria,[]);
  const legacy={...index};
  delete legacy.current_dependency_hashes;
  assert.deepEqual(batch(legacy,liveContext,path=>changed[path]).criteria,[]);
