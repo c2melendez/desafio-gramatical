@@ -695,6 +695,31 @@ test('STEM-05 batches require the dependency snapshot observed by the native ind
  assert.deepEqual(batch(legacy,liveContext,path=>changed[path]).criteria,[]);
 });
 
+test('STEM-05 publishes the reviewed Operations graph against the exact checkout and attempt',async()=>{
+ const {observeOperationsDependencyEvidence}=await import('./criterion-impact.mjs');
+ const checkout='a'.repeat(40);
+ const env={GITHUB_ACTIONS:'true',GITHUB_SHA:checkout,GITHUB_REPOSITORY:'c2melendez/desafio-gramatical',
+  GITHUB_JOB:'verificar',GITHUB_RUN_ID:'123',GITHUB_RUN_ATTEMPT:'2'};
+ const index={current_dependency_hashes:{}};
+ const execution={counts:{attempted:0,verified:0,partial:0,review:0}};
+ const check=(readTree=readFileSync,read=readFileSync,producer=env)=>
+  observeOperationsDependencyEvidence(index,execution,checkout,readTree,read,producer);
+ const evidence=check();
+ assert.equal(evidence.graph_status,'REVIEWED');
+ assert.equal(evidence.checkout_status,'CI_CHECKOUT_MATCH');
+ assert.deepEqual(evidence.producer,{repository:env.GITHUB_REPOSITORY,run_id:'123',attempt:'2',job:'verificar'});
+ assert.equal(evidence.imports[evidence.root].length,2);
+ assert.equal(evidence.missing_index_bindings.length,6);
+ assert.equal(evidence.observed_execution_counts.verified,0);
+ assert.deepEqual(check(readFileSync,readFileSync,{...env,GITHUB_SHA:'b'.repeat(40)}).producer,null);
+ assert.equal(check(readFileSync,readFileSync,{...env,GITHUB_RUN_ATTEMPT:''}).checkout_status,'UNBOUND');
+ const changed=path=>path===evidence.imports[evidence.root][0]?Buffer.from('modified oracle'):readFileSync(path);
+ assert.equal(check(readFileSync,changed).graph_status,'CHECKOUT_MISMATCH');
+ assert.equal(check(readFileSync,changed).checkout_status,'UNBOUND');
+ assert.equal(check(changed,changed).graph_status,'REVIEW_REQUIRED');
+ assert.equal(check(readFileSync,readFileSync,{}).checkout_status,'LOCAL_CHECKOUT_MATCH');
+});
+
 test('STEM-05 Operations cannot narrow without the actual B executor and oracle inputs',async()=>{
  const {observedCriterionRuntime}=await import('./criterion-impact.mjs');
  const {x,context,receipts,current,digest}=reviewedCriterionFixture();
