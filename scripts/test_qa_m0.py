@@ -200,7 +200,13 @@ class RunnerTests(unittest.TestCase):
                 result=subprocess.run(['bash','-e','-c',definition+calls+tail],cwd=tmp,text=True,capture_output=True)
                 self.assertEqual(result.returncode,int(fail))
                 self.assertIn('M4_AUDIT_RESULT second exit=0',result.stdout)
-        self.assertEqual(sum(line.startswith('audit ') for line in body.splitlines()),8)
+        # Validate named required audits, not a brittle fixed count. Additional
+        # audits may extend coverage but cannot replace any required audit.
+        labels = [line.split()[1] for line in body.splitlines() if line.startswith('audit ')]
+        required = {'privacy', 'gameplay', 'spanish', 'reading', 'operations',
+                    'cell_fixture', 'cell_public', 'uni_successors', 'shared_review_candidates'}
+        self.assertTrue(required.issubset(set(labels)), required - set(labels))
+        self.assertEqual(len(labels), len(set(labels)), 'duplicate audit label')
         self.assertIn('exit 1',body)
 
 

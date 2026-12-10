@@ -1,7 +1,7 @@
 {
-  "version": 46,
-  "scope": "Reconciliación autorizada C06/C07 de rutas de juego e historial; se preserva el contrato de contenido M0",
-  "baseline_main": "e05c0eb27eae80e324519eaefa1cd0f8644733a2",
+  "version": 47,
+  "scope": "Reconciliación ADM de presentación en Independencia y Pensamiento crítico; sin cambiar bancos ni contrato de contenido",
+  "baseline_main": "ac8f9ad805dd3ad13e4a845b316831df293c7b24",
   "hash_algorithm": "git-blob-sha1",
   "files": {
     "src/lib/phuma-catalog.ts": "059cc139787d59d6342f4a5bd3a9214fc8b338ac",
@@ -16,12 +16,12 @@
     "src/routes/redaccion.tsx": "5cc4bbc2f756563d9c9be66cf7526070178a7580",
     "src/routes/historial.tsx": "7b51170ea20b8c1a7ba104750a665650cd1b2804",
     "src/lib/study-context.ts": "668628e0a595e6b9339dc5445b74b6b673694e0b",
-    "src/routes/sociales.tsx": "fe049054d77c95b5213efc68fda6b6c12da347aa",
+    "src/routes/sociales.tsx": "7dbe0d11fe639533606f6b7647a3be0752555236",
     "src/lib/social-route.ts": "35f1182f565003fb1bce4bbfba7a5ff50ff437a8",
-    "src/routes/blandas.tsx": "a5b8c97ec4b6f09d8315d27dbb8be5b1663c9be3",
+    "src/routes/blandas.tsx": "b443ad1d266b836133717c067ad3259203904391",
     "src/lib/soft-route.ts": "d132088ba75bcddb353b8da840d6a3f00f49aaa5"
   },
   "notes": "Hash de archivo no equivale a comprobación pedagógica ni de compatibilidad de UI. Cambios posteriores exigen actualizar lock tras ejecutar los controles.",
-  "change_note": "Célula R3: candidato de acceso contextual real, un único cambio de despacho y controles M0/M4; preservar R2/R205/R229 y Operaciones R5. No concede RDG_READY ni PASS.",
-  "previous_baseline": "82231d261528d715d5ff0bb1e5b72c2f30114902"
+  "change_note": "PR #372: CI 48479212098 aprobó pruebas de anchor-feedback (5) y auditoría M4; M0 bloqueó exactamente dos rutas por huellas. Actualiza únicamente sus huellas verificadas, mantiene las otras 14. Reejecutar todos los controles en el nuevo SHA antes de fusionar. No concede PASS ni RDG_READY.",
+  "previous_baseline": "e05c0eb27eae80e324519eaefa1cd0f8644733a2"
 }
