@@ -721,3 +721,29 @@ test('STEM-05 Operations cannot narrow without the actual B executor and oracle 
  // A matching self-declared hash is not an authenticated execution receipt.
  assert.deepEqual(run(paths,'B',observedCriterionRuntime()),['B','H']);
 });
+
+test('STEM-05 CE01 witness cohort retains full review without independently established dependency provenance',async()=>{
+ const {planCriterionImpact}=await import('./criterion-impact.mjs');
+ const {x,context,receipts,readDependency}=reviewedCriterionFixture();
+ const index=indexEvidence(x);
+ const real={scope:'NATURALES-01',repository:'c2melendez/desafio-gramatical'};
+ const ctx={...context,...real};
+ for(const level of ['principiante','intermedio','avanzado']){
+  for(let n=0;n<3;n++){
+   const id='science-m1-biologia-celula-clasificar-'+level+'-'+n;
+   const scoped={...index,entries:index.entries.map(e=>e.id==='y'?{...e,id}:e)};
+   const rs=receipts.map(r=>({...r,...real,id:r.id==='y'?id:r.id}));
+   const dossiers=assembleDossiers(scoped,rs,ctx);
+   const row=planCriterionImpact(scoped,rs,ctx,readDependency,dossiers.records).records.find(r=>r.id===id);
+   assert.deepEqual(row.revalidation_candidates,[...'ABCDEFGH']);
+   assert.equal(row.dependency_only,false);
+  }
+ }
+ // Do not transfer the CE01-specific restriction to unrelated IDs.
+ const otherId='science-m1-biologia-celula-clasificar-principiante-3';
+ const scoped={...index,entries:index.entries.map(e=>e.id==='y'?{...e,id:otherId}:e)};
+ const rs=receipts.map(r=>({...r,...real,id:r.id==='y'?otherId:r.id}));
+ const dossiers=assembleDossiers(scoped,rs,ctx);
+ const row=planCriterionImpact(scoped,rs,ctx,readDependency,dossiers.records).records.find(r=>r.id===otherId);
+ assert.deepEqual(row.revalidation_candidates,['H']);
+});
