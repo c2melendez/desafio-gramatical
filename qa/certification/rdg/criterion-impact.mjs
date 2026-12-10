@@ -73,11 +73,9 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
     row.criteria[k].status==='ASSESSED_SUFFICIENT'&&
     row.criteria[k].evidence.some(v=>v.criteria_revision==='7.11'&&v.kind==='INDIVIDUAL_CRITERION')&&
     (!nativeById||isDeepStrictEqual(native?.criteria?.[k],row.criteria[k]))&&
-    (k!=='B'||(row.criteria[k].oracle_status==='VERIFIED'&&
-      (context.scope!=='MAT-ARIT-01'||
-       receipts.some(r=>r.id===row.id&&r.criterion==='B'&&r.criteria_revision==='7.11'&&
-        r.runtime_sha256===observedCriterionRuntime()&&
-        row.criteria.B.evidence.some(v=>v.receipt_id===r.receipt_id&&v.kind==='INDIVIDUAL_CRITERION')))))):[];
+    // Operations B requires independent run provenance, not a self-reported hash.
+    // No authenticated run input is available in this interface yet: fail closed.
+    (k!=='B'||(row.criteria[k].oracle_status==='VERIFIED'&&context.scope!=='MAT-ARIT-01'))):[];
   return {id:row.id,content_sha256:row.content_sha256,
     scope:context.scope,dependency_only:dependencyOnly,
     compatible_review_candidates:compatible,
