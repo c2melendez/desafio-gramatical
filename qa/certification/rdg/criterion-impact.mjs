@@ -41,9 +41,12 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  const operationsOracleInputs=[
   'qa/certification/rdg/operations-b-executor.mjs',
   'qa/certification/rdg/visible-operation-oracle.mjs',
-  'src/lib/math-operations-r41-visible-oracle.ts'
+  'src/lib/math-operations-r41-visible-oracle.ts',
+  'scripts/ts-resolve.mjs',
+  '.github/workflows/ci.yml',
+  'package.json'
  ];
- // Known direct imports of the actual Operations B consumer are a minimum,
+ // Known imports and execution configuration of Operations B are a minimum,
  // not proof of full transitive closure or runtime compatibility.
  const knownOracleCovered=context.scope!=='MAT-ARIT-01'||
   operationsOracleInputs.every(path=>policy.B.includes(path)&&own(snapshot,path));
