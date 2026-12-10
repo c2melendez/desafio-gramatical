@@ -128,7 +128,7 @@ export const CRITICAL_REVIEW:ReviewRoute={
           "text": "No se explica cómo se seleccionaron los entrevistados. Ejemplo resuelto: si un club encuesta solo a sus socios más activos, las respuestas pueden ser verdaderas, pero no representan necesariamente a todos los socios."
         }
       ],
-      "hint": "Examina cómo se eligieron los entrevistados antes de generalizar sus opiniones."
+      "hint": "Busca si el anuncio explica cómo eligió a los entrevistados y limita la conclusión a lo que esos datos permiten."
     }
   ],
   "transfer": [
