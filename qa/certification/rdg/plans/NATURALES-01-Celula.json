@@ -154,7 +154,7 @@
           "function": "Síntesis",
           "interaction": "Comparación y decisión guiada",
           "representation": "Tabla animal/vegetal con marcas textuales",
-          "prompt": "Ambos modelos presentan núcleo, ADN y mitocondrias. El modelo de célula de hoja presenta además pared de celulosa y cloroplastos; el otro modelo carece de ambos. ¿Qué conjunto de estructuras distingue el primero?",
+          "prompt": "Un modelo de célula de hoja presenta pared de celulosa, cloroplastos y núcleo. Otro modelo tiene núcleo y mitocondrias sin pared. ¿Cuál rasgo distingue el primero?",
           "expected_reasoning": "Pared de celulosa y cloroplastos del modelo de hoja; ambos pueden tener mitocondrias.",
           "feedback": "No usar núcleo como diferencia; no generalizar a todas las células vegetales.",
           "help": "Busca rasgos del modelo fotosintético, no compartidos.",

@@ -89,6 +89,41 @@ export const VOCABULARY_REVIEW: ReviewRoute = {
       ],
       hint: "Relaciona el lugar que se cerró con el recorrido que hicieron los visitantes.",
     },
+    {
+      id: "VC-A4",
+      objectiveIds: ["VC-04"],
+      title: "Conservar el alcance de una palabra",
+      prompt:
+        "La restauración del mural es reversible en las zonas que conservan el barniz original: allí se puede retirar la capa añadida sin tocar la pintura. En el borde dañado, la capa nueva ya se mezcló con los pigmentos. ¿Qué interpretación conserva el alcance de «reversible»?",
+      options: [
+        "Toda la restauración se puede deshacer",
+        "La pintura del borde se puede recuperar por completo",
+        "La capa nueva desaparecerá con el tiempo",
+        "La intervención se puede deshacer donde se conserva el barniz original",
+      ],
+      answer: "La intervención se puede deshacer donde se conserva el barniz original",
+      explanation:
+        "«Allí» remite a las zonas con barniz original. Solo en esas zonas se afirma que la capa se puede retirar sin tocar la pintura.",
+      errors: {
+        "Toda la restauración se puede deshacer":
+          "La primera oración limita la afirmación a las zonas con barniz original y el borde presenta una condición distinta.",
+        "La pintura del borde se puede recuperar por completo":
+          "El texto indica que los pigmentos del borde se mezclaron con la capa, sin afirmar que se los pueda recuperar.",
+        "La capa nueva desaparecerá con el tiempo":
+          "El texto describe la posibilidad de retirar la capa, sin atribuir el cambio al paso del tiempo.",
+      },
+      bridge: [
+        {
+          label: "Fundamento",
+          text: "Al sustituir una palabra, conserva las condiciones que delimitan su sentido. Busca a qué lugares, casos o momentos se aplica la afirmación.",
+        },
+        {
+          label: "Ejemplo resuelto",
+          text: "«El espectáculo es gratuito para menores de doce años; las demás personas pagan entrada». La expresión «sin costo» conserva el sentido de «gratuito» si se mantiene el grupo al que se aplica.",
+        },
+      ],
+      hint: "Identifica a qué zonas remite «allí» y compara esas zonas con el borde.",
+    },
   ],
   transfer: [
     {
@@ -159,10 +194,38 @@ export const VOCABULARY_REVIEW: ReviewRoute = {
           "Coordinar linternas y acompañamiento no indica que instalaran un servicio digital.",
       },
     },
+    {
+      id: "VC-T4",
+      objectiveIds: ["VC-04"],
+      title: "Mantener la condición del enunciado",
+      prompt:
+        "El manual describe las correas como intercambiables entre los relojes de la serie L, porque comparten el mismo broche. En la serie M, el broche es más ancho. ¿Qué reformulación conserva el sentido de «intercambiables» en el manual?",
+      options: [
+        "Las correas de los relojes de la serie L pueden sustituirse entre sí",
+        "Cualquier correa sirve para los relojes de ambas series",
+        "Los relojes de la serie L pueden cambiarse por relojes de la serie M",
+        "Los broches de las series L y M tienen el mismo ancho",
+      ],
+      answer: "Las correas de los relojes de la serie L pueden sustituirse entre sí",
+      explanation:
+        "El manual limita la sustitución a las correas de la serie L, que comparten broche. El texto describe un ancho distinto en M y solo afirma la compatibilidad dentro de L.",
+      errors: {
+        "Cualquier correa sirve para los relojes de ambas series":
+          "La compatibilidad se afirma dentro de la serie L; la serie M tiene otro ancho de broche.",
+        "Los relojes de la serie L pueden cambiarse por relojes de la serie M":
+          "El adjetivo describe las correas. El texto no habla de sustituir relojes.",
+        "Los broches de las series L y M tienen el mismo ancho":
+          "El manual señala explícitamente que el broche de la serie M es más ancho.",
+      },
+    },
   ],
   summary: [
     { label: "Reformulación", text: "Busca una explicación cercana de la palabra." },
     { label: "Contraste", text: "Identifica la característica que cambia." },
     { label: "Acepciones", text: "Comprueba qué sustitución conserva el sentido del pasaje." },
+    {
+      label: "Alcance",
+      text: "Mantén las condiciones que delimitan dónde o cuándo se aplica la palabra.",
+    },
   ],
 };

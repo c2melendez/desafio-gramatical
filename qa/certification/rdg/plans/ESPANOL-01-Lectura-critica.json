@@ -583,7 +583,7 @@
             "return_path": "Navegación voluntaria y retorno contextual mediante SharedReview en la auditoría del candidato.",
             "clarity": "Pasaje completo, consigna explícita y explicación vinculada al indicio o criterio evaluado.",
             "feedback": "Causa del distractor elegido y explicación de la decisión en LC-A2 y LC-T2.",
-            "worked_example": "para evaluar si una lámpara reduce consumo, compara energía usada con igual tiempo de encendido e iluminación equivalente; su color no mide consumo.",
+            "worked_example": "para evaluar si una lámpara reduce consumo, compara energía usada con igual tiempo de encendido e iluminación equivalente; su color no mide consumo. En una gráfica, verifica unidad, escala, origen y fuente antes de comparar. Un eje vertical que comienza en 40 puede hacer que 42 y 46 parezcan muy distantes; la diferencia observada sigue siendo de 4 unidades.",
             "fading": "Primer fundamento visible, pasos y pista a demanda en guiado. Transferencia con pasaje completo y sin organizador ni pista.",
             "independent_oracle": "Resolución manual desde el pasaje visible de LC-T2: Para evaluar la espera se necesitan tiempos antes y después con demanda y personal comparables. Preferencias, sillas y autoría no miden el efecto sobre tiempos.",
             "transfer": "LC-T2",

@@ -65,22 +65,35 @@
             "PHUMA-UNAH-2026"
           ],
           "classification": "PHUMA"
+        },
+        {
+          "id": "VC-04",
+          "statement": "Preservar la condición que delimita el sentido de una palabra.",
+          "operation": "Reformular el término sin ampliar lo que el pasaje afirma.",
+          "depth": "Interpretación de un término con una condición explícita y un caso fuera de su alcance.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
         }
       ],
       "foundations": [
         "Una frase cercana puede explicar una palabra con otros términos. Busca el hecho que reformula la palabra y prueba si tu sustitución conserva la idea.",
         "Un contraste puede delimitar el significado. Identifica qué característica cambia: extensión, frecuencia, intensidad u otra.",
-        "Una palabra puede tener varios usos. Combina las pistas cercanas y sustituye la palabra por una acepción que conserve lo que sucede en el pasaje."
+        "Una palabra puede tener varios usos. Combina las pistas cercanas y sustituye la palabra por una acepción que conserve lo que sucede en el pasaje.",
+        "Al sustituir una palabra, conserva las condiciones que delimitan su sentido. Busca a qué lugares, casos o momentos se aplica la afirmación."
       ],
       "bridges": [
         "Vincular la palabra con el hecho que la explica.",
         "Identificar el rasgo que cambia entre dos situaciones.",
-        "Integrar indicios del pasaje y descartar acepciones de otros contextos."
+        "Integrar indicios del pasaje y descartar acepciones de otros contextos.",
+        "Reformular el término sin ampliar lo que el pasaje afirma."
       ],
       "common_errors": [
         "Distractores asociados al inventario o al evento, sin equivalencia de sentido.",
         "Distractores que describen otro rasgo, como precisión, solemnidad o presión.",
-        "Significados habituales de la palabra en contextos diferentes."
+        "Significados habituales de la palabra en contextos diferentes.",
+        "Generalizar a otro caso o trasladar el atributo a un objeto distinto."
       ],
       "activities": [
         {
@@ -124,12 +137,27 @@
           "feedback": "La escalera y el tercer piso sitúan el recorrido dentro del inmueble. Se habla de salas de un museo, sin instalaciones de producción. El texto cuenta por dónde se desplazan los visitantes; no describe un dibujo.",
           "help": "Relaciona el lugar que se cerró con el recorrido que hicieron los visitantes.",
           "acceptance": "Cuatro opciones distintas, una acepción defendible con el texto y devolución específica por alternativa."
+        },
+        {
+          "id": "VC-A4",
+          "objective_ids": [
+            "VC-04"
+          ],
+          "function": "Procedimientos",
+          "interaction": "Organizador textual revelable, elección y retroalimentación por alternativa.",
+          "representation": "Organizador textual de pistas, significado y sustitución.",
+          "prompt": "La restauración del mural es reversible en las zonas que conservan el barniz original: allí se puede retirar la capa añadida sin tocar la pintura. En el borde dañado, la capa nueva ya se mezcló con los pigmentos. ¿Qué interpretación conserva el alcance de «reversible»?",
+          "expected_reasoning": "«Allí» remite a las zonas con barniz original. Solo en esas zonas se afirma que la capa se puede retirar sin tocar la pintura.",
+          "feedback": "La primera oración limita la afirmación a las zonas con barniz original y el borde presenta una condición distinta. El texto indica que los pigmentos del borde se mezclaron con la capa, sin afirmar que se los pueda recuperar. El texto describe la posibilidad de retirar la capa, sin atribuir el cambio al paso del tiempo.",
+          "help": "Identifica a qué zonas remite «allí» y compara esas zonas con el borde.",
+          "acceptance": "Cuatro opciones distintas, una acepción defendible con el texto y devolución específica por alternativa."
         }
       ],
       "worked_examples": [
         "«Hubo un aplazamiento: la reunión se pasó del martes al jueves». El cambio a un día posterior permite sustituir «aplazamiento» por «postergación».",
         "«Antes dejaban pasar a cualquiera, pero hoy el acceso es restringido y solo entran quienes tienen credencial». El contraste indica que el acceso es «limitado».",
-        "«Saca la llave inglesa de la caja de herramientas para ajustar la tuerca». La función y la ubicación permiten leer «llave» como herramienta, no como objeto para abrir una puerta."
+        "«Saca la llave inglesa de la caja de herramientas para ajustar la tuerca». La función y la ubicación permiten leer «llave» como herramienta, no como objeto para abrir una puerta.",
+        "«El espectáculo es gratuito para menores de doce años; las demás personas pagan entrada». La expresión «sin costo» conserva el sentido de «gratuito» si se mantiene el grupo al que se aplica."
       ],
       "transfer_tasks": [
         {
@@ -155,6 +183,14 @@
           "objective_ids": [
             "VC-03"
           ]
+        },
+        {
+          "prompt": "El manual describe las correas como intercambiables entre los relojes de la serie L, porque comparten el mismo broche. En la serie M, el broche es más ancho. ¿Qué reformulación conserva el sentido de «intercambiables» en el manual?",
+          "solution": "Las correas de los relojes de la serie L pueden sustituirse entre sí",
+          "oracle": "El manual limita la sustitución a las correas de la serie L, que comparten broche. El texto describe un ancho distinto en M y solo afirma la compatibilidad dentro de L.",
+          "objective_ids": [
+            "VC-04"
+          ]
         }
       ],
       "games": [
@@ -164,9 +200,10 @@
           "objective_ids": [
             "VC-01",
             "VC-02",
-            "VC-03"
+            "VC-03",
+            "VC-04"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste y acepciones. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
         },
         {
           "mode": "quiz",
@@ -174,9 +211,10 @@
           "objective_ids": [
             "VC-01",
             "VC-02",
-            "VC-03"
+            "VC-03",
+            "VC-04"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste y acepciones. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
         },
         {
           "mode": "construir",
@@ -184,9 +222,10 @@
           "objective_ids": [
             "VC-01",
             "VC-02",
-            "VC-03"
+            "VC-03",
+            "VC-04"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste y acepciones. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
         },
         {
           "mode": "clasificar",
@@ -194,9 +233,10 @@
           "objective_ids": [
             "VC-01",
             "VC-02",
-            "VC-03"
+            "VC-03",
+            "VC-04"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste y acepciones. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
         },
         {
           "mode": "quiz",
@@ -204,9 +244,10 @@
           "objective_ids": [
             "VC-01",
             "VC-02",
-            "VC-03"
+            "VC-03",
+            "VC-04"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste y acepciones. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
         },
         {
           "mode": "construir",
@@ -214,9 +255,10 @@
           "objective_ids": [
             "VC-01",
             "VC-02",
-            "VC-03"
+            "VC-03",
+            "VC-04"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste y acepciones. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
         },
         {
           "mode": "clasificar",
@@ -224,9 +266,10 @@
           "objective_ids": [
             "VC-01",
             "VC-02",
-            "VC-03"
+            "VC-03",
+            "VC-04"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste y acepciones. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
         },
         {
           "mode": "quiz",
@@ -234,9 +277,10 @@
           "objective_ids": [
             "VC-01",
             "VC-02",
-            "VC-03"
+            "VC-03",
+            "VC-04"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste y acepciones. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
         },
         {
           "mode": "construir",
@@ -244,9 +288,10 @@
           "objective_ids": [
             "VC-01",
             "VC-02",
-            "VC-03"
+            "VC-03",
+            "VC-04"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste y acepciones. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
         }
       ],
       "acceptance": [
@@ -285,7 +330,7 @@
         ],
         "coverage_note": "Ancla curricular y ejemplo oficial de sustitución; recurso didáctico previo para el uso de pistas.",
         "stop_reason": "Contraste cualitativo suficiente para el piloto. Pendiente validación de la ruta pública y cierre bilateral.",
-        "limitations": "Sin calibración de dificultad por nivel ni cobertura de otros ejercicios léxicos como matiz, registro y tono.",
+        "limitations": "Sin calibración de dificultad por nivel ni cobertura de otros ejercicios léxicos como registro, tono y matices de certeza.",
         "profiles": [
           {
             "level": "principiante",
@@ -337,8 +382,8 @@
             "external_resource_ids": [
               "intef-inferencia"
             ],
-            "operation": "Integrar indicios del pasaje y descartar acepciones de otros contextos.",
-            "reasoning_steps": "Integrar indicios del pasaje y descartar acepciones de otros contextos.",
+            "operation": "Integrar indicios del pasaje y descartar acepciones de otros contextos. Reformular el término sin ampliar lo que el pasaje afirma.",
+            "reasoning_steps": "Contrastar acepciones y conservar la condición delimitadora del término.",
             "prerequisites": "Reconocer que una palabra puede tener varias acepciones.",
             "representations": "Organizador textual de pistas y sustitución.",
             "reading_load": "Dos oraciones con pistas de una acepción.",
@@ -356,7 +401,8 @@
             "objective_ids": [
               "VC-01",
               "VC-02",
-              "VC-03"
+              "VC-03",
+              "VC-04"
             ],
             "resource_ids": [
               "intef-inferencia"
@@ -403,7 +449,7 @@
             "depth": "Lectura literal y sustitución contextual breve.",
             "diagnosis": "VC-A1 permite observar si el error corresponde a esta familia. Distractores asociados al inventario o al evento, sin equivalencia de sentido.",
             "recovery": "Una frase cercana puede explicar una palabra con otros términos. Busca el hecho que reformula la palabra y prueba si tu sustitución conserva la idea.",
-            "return_path": "Retorno contextual previsto mediante SharedReview al integrar la ruta pública.",
+            "return_path": "En el candidato, el selector y el panel docente ofrecen retorno al contexto de entrada.",
             "clarity": "El pasaje señala el término y la consigna pide su sentido en ese contexto.",
             "feedback": "La actividad y la transferencia explican por qué cada distractor pierde el sentido del pasaje.",
             "worked_example": "«Hubo un aplazamiento: la reunión se pasó del martes al jueves». El cambio a un día posterior permite sustituir «aplazamiento» por «postergación».",
@@ -411,7 +457,7 @@
             "independent_oracle": "Reconstrucción desde el pasaje de VC-T1. El comunicado confirma que el evento tendrá una nueva fecha y que las entradas siguen vigentes.",
             "transfer": "VC-T1",
             "review": "Síntesis consultable a demanda y retorno voluntario a las actividades.",
-            "progress": "SharedReview puede persistir la posición al recibir las claves propias de la ruta durante la integración.",
+            "progress": "SharedReview guarda solamente la posición, con una clave independiente para cada contexto de entrada.",
             "hypothesis": "Un ejemplo que explicita la pista favorece la justificación de una sustitución cuando se retira el apoyo.",
             "indicator": "Observar si en un pasaje nuevo se elige la acepción correcta y se puede señalar el indicio pertinente.",
             "representation": "Organizador textual de pistas, significado y sustitución.",
@@ -547,7 +593,7 @@
             "depth": "Comparación de proposiciones y delimitación semántica.",
             "diagnosis": "VC-A2 permite observar si el error corresponde a esta familia. Distractores que describen otro rasgo, como precisión, solemnidad o presión.",
             "recovery": "Un contraste puede delimitar el significado. Identifica qué característica cambia: extensión, frecuencia, intensidad u otra.",
-            "return_path": "Retorno contextual previsto mediante SharedReview al integrar la ruta pública.",
+            "return_path": "En el candidato, el selector y el panel docente ofrecen retorno al contexto de entrada.",
             "clarity": "El pasaje señala el término y la consigna pide su sentido en ese contexto.",
             "feedback": "La actividad y la transferencia explican por qué cada distractor pierde el sentido del pasaje.",
             "worked_example": "«Antes dejaban pasar a cualquiera, pero hoy el acceso es restringido y solo entran quienes tienen credencial». El contraste indica que el acceso es «limitado».",
@@ -555,7 +601,7 @@
             "independent_oracle": "Reconstrucción desde el pasaje de VC-T2. La alternancia entre salida y pausas contrasta con el suministro continuo de la mañana.",
             "transfer": "VC-T2",
             "review": "Síntesis consultable a demanda y retorno voluntario a las actividades.",
-            "progress": "SharedReview puede persistir la posición al recibir las claves propias de la ruta durante la integración.",
+            "progress": "SharedReview guarda solamente la posición, con una clave independiente para cada contexto de entrada.",
             "hypothesis": "Un ejemplo que explicita la pista favorece la justificación de una sustitución cuando se retira el apoyo.",
             "indicator": "Observar si en un pasaje nuevo se elige la acepción correcta y se puede señalar el indicio pertinente.",
             "representation": "Organizador textual de pistas, significado y sustitución.",
@@ -691,7 +737,7 @@
             "depth": "Integración de pistas distribuidas y comprobación por sustitución.",
             "diagnosis": "VC-A3 permite observar si el error corresponde a esta familia. Significados habituales de la palabra en contextos diferentes.",
             "recovery": "Una palabra puede tener varios usos. Combina las pistas cercanas y sustituye la palabra por una acepción que conserve lo que sucede en el pasaje.",
-            "return_path": "Retorno contextual previsto mediante SharedReview al integrar la ruta pública.",
+            "return_path": "En el candidato, el selector y el panel docente ofrecen retorno al contexto de entrada.",
             "clarity": "El pasaje señala el término y la consigna pide su sentido en ese contexto.",
             "feedback": "La actividad y la transferencia explican por qué cada distractor pierde el sentido del pasaje.",
             "worked_example": "«Saca la llave inglesa de la caja de herramientas para ajustar la tuerca». La función y la ubicación permiten leer «llave» como herramienta, no como objeto para abrir una puerta.",
@@ -699,7 +745,7 @@
             "independent_oracle": "Reconstrucción desde el pasaje de VC-T3. Prestar objetos y organizar turnos de acompañamiento indica que «red» se refiere a las personas que cooperan.",
             "transfer": "VC-T3",
             "review": "Síntesis consultable a demanda y retorno voluntario a las actividades.",
-            "progress": "SharedReview puede persistir la posición al recibir las claves propias de la ruta durante la integración.",
+            "progress": "SharedReview guarda solamente la posición, con una clave independiente para cada contexto de entrada.",
             "hypothesis": "Un ejemplo que explicita la pista favorece la justificación de una sustitución cuando se retira el apoyo.",
             "indicator": "Observar si en un pasaje nuevo se elige la acepción correcta y se puede señalar el indicio pertinente.",
             "representation": "Organizador textual de pistas, significado y sustitución.",
@@ -780,6 +826,150 @@
                 "accessibility": "Texto, controles nativos y posibilidad de seguir sin pista.",
                 "cost": "Reutiliza SharedReview y el contenido candidato.",
                 "verifiability": "Comprobar selección independiente y que no aparecen ayudas en VC-T3."
+              },
+              {
+                "id": "D2",
+                "design": "Marcar en el pasaje la pista que justifica una acepción.",
+                "simulation": false,
+                "learning": "Distinguir el indicio pertinente del vocabulario circundante.",
+                "cognitive_load": "Aísla la decisión antes de integrarla con el pasaje.",
+                "evidence": "Alternativa de diseño por contrastar.",
+                "accessibility": "Requiere selección por teclado y orden de lectura equivalente.",
+                "cost": "Añade contenido e interacción focal.",
+                "verifiability": "Evaluar la correspondencia entre pista marcada y acepción."
+              },
+              {
+                "id": "D3",
+                "design": "Proponer una sustitución abierta y justificarla con una pista.",
+                "simulation": false,
+                "learning": "Preservar el sentido y la función gramatical con una respuesta propia.",
+                "cognitive_load": "Introduce una segunda lectura; más apropiada una vez comprendido el criterio.",
+                "evidence": "Hipótesis basada en preguntas explicativas de WWC.",
+                "accessibility": "Justificaciones en texto y botones nativos.",
+                "cost": "Extiende contenido y retroalimentación del motor compartido.",
+                "verifiability": "Revisar equivalencia semántica y gramatical con una rúbrica."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El apoyo textual permite mostrar la estrategia con SharedReview y retirarla en transferencia. La marcación y la respuesta abierta requieren mecanismos de validación adicionales.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Controles nativos y foco en encabezado y retroalimentación.",
+              "screen_reader": "Organizador textual y estados anunciados; prueba con lector físico pendiente.",
+              "mobile": "Diseño adaptable de SharedReview, sujeto a prueba de esta ruta en el navegador.",
+              "low_bandwidth": "Texto local y sin activos remotos adicionales."
+            }
+          },
+          {
+            "id": "VC-04-family",
+            "objective_ids": [
+              "VC-04"
+            ],
+            "observable": "Reformular el término sin ampliar lo que el pasaje afirma.",
+            "depth": "Interpretación de un término con una condición explícita y un caso fuera de su alcance.",
+            "diagnosis": "VC-A4 permite observar si el error corresponde a esta familia. Generalizar a otro caso o trasladar el atributo a un objeto distinto.",
+            "recovery": "Al sustituir una palabra, conserva las condiciones que delimitan su sentido. Busca a qué lugares, casos o momentos se aplica la afirmación.",
+            "return_path": "En el candidato, el selector y el panel docente ofrecen retorno al contexto de entrada.",
+            "clarity": "El pasaje señala el término y la consigna pide su sentido en ese contexto.",
+            "feedback": "La actividad y la transferencia explican por qué cada distractor pierde el sentido del pasaje.",
+            "worked_example": "«El espectáculo es gratuito para menores de doce años; las demás personas pagan entrada». La expresión «sin costo» conserva el sentido de «gratuito» si se mantiene el grupo al que se aplica.",
+            "fading": "Fundamento visible, ejemplo resuelto y pista voluntarios. En transferencia queda solo el pasaje y la decisión.",
+            "independent_oracle": "Reconstrucción desde el pasaje de VC-T4. El manual limita la sustitución a las correas de la serie L, que comparten broche. El texto describe un ancho distinto en M y solo afirma la compatibilidad dentro de L.",
+            "transfer": "VC-T4",
+            "review": "Síntesis consultable a demanda y retorno voluntario a las actividades.",
+            "progress": "SharedReview guarda solamente la posición, con una clave independiente para cada contexto de entrada.",
+            "hypothesis": "Un ejemplo que explicita la pista favorece la justificación de una sustitución cuando se retira el apoyo.",
+            "indicator": "Observar si en un pasaje nuevo se elige la acepción correcta y se puede señalar el indicio pertinente.",
+            "representation": "Organizador textual de pistas, significado y sustitución.",
+            "representation_limit": "El organizador nombra la estrategia. El pasaje conserva la información para decidir.",
+            "sequence_rationale": "Ofrecer un fundamento y un ejemplo consultable a demanda, pasar a un pasaje autónomo y conservar el acceso a la síntesis.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir una afirmación general de una afirmación que se aplica a un grupo o lugar.",
+                "depth": "Reconocimiento",
+                "provenance": "Diseño del candidato VC-A4",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Al sustituir una palabra, conserva las condiciones que delimitan su sentido. Busca a qué lugares, casos o momentos se aplica la afirmación.",
+                "depth": "Comprensión",
+                "provenance": "Diseño del candidato VC-A4"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Reformular el término sin ampliar lo que el pasaje afirma.",
+                "depth": "Aplicación guiada",
+                "provenance": "Diseño del candidato VC-A4"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Preservar la condición que delimita el sentido de una palabra.",
+                "depth": "Aplicación",
+                "provenance": "Guía PRE-U UNAH 2026, páginas físicas 6 y 13."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "VC-T4",
+                "depth": "Autónoma",
+                "provenance": "Diseño del candidato VC-A4"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Leer los datos explícitos antes de aplicar el fundamento.",
+                "provenance": "Diseño del candidato VC-A4"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Aplicar el fundamento con los pasos del organizador.",
+                "provenance": "Diseño del candidato VC-A4"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Justificar la decisión frente a las alternativas de la actividad.",
+                "provenance": "Diseño del candidato VC-A4"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Resolver un pasaje nuevo con el mismo criterio y sin pistas.",
+                "provenance": "Diseño del candidato VC-A4"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Organizador textual con ejemplo resuelto y práctica voluntaria.",
+                "simulation": false,
+                "learning": "Reformular el término sin ampliar lo que el pasaje afirma.",
+                "cognitive_load": "Revela un paso a la vez.",
+                "evidence": "Principio de ejemplos y explicaciones reutilizado; efecto local sin medir.",
+                "accessibility": "Texto, controles nativos y posibilidad de seguir sin pista.",
+                "cost": "Reutiliza SharedReview y el contenido candidato.",
+                "verifiability": "Comprobar selección independiente y que no aparecen ayudas en VC-T4."
               },
               {
                 "id": "D2",

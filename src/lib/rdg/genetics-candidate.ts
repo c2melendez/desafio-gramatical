@@ -88,7 +88,7 @@ export const GENETICS_REVIEW:ReviewRoute={
         },
         {
           "label": "Contar copias y personas",
-          "text": "Si un grupo contiene 4 MM, 3 Mm y 2 mm, hay 11 copias M (2×4+3) entre 9 individuos. Son portadores 7 individuos, no 11."
+          "text": "Si un grupo contiene 4 MM, 3 Mm y 2 mm, hay 11 copias M (2×4+3) entre 9 individuos. Son portadores 7 individuos, no 11. Si eliges solo entre los que tienen al menos un alelo M, 3 de esos 7 son Mm. La condición reduce el conjunto de 9 a 7; la fracción de heterocigotos en ese conjunto es 3/7."
         },
         {
           "label": "Dos genes independientes",

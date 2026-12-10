@@ -12,9 +12,17 @@ const oracle = {
   "VC-A1": ["Pérdida", "cinco frascos se rompieron"],
   "VC-A2": ["Breve", "apenas informó la hora"],
   "VC-A3": ["Nivel del edificio", "escalera hasta el tercer piso"],
+  "VC-A4": [
+    "La intervención se puede deshacer donde se conserva el barniz original",
+    "allí se puede retirar la capa añadida",
+  ],
   "VC-T1": ["Cambiar la fecha", "fijó una nueva fecha"],
   "VC-T2": ["A intervalos", "el agua salía unos minutos y luego se detenía"],
   "VC-T3": ["Grupo organizado para colaborar", "Se turnaron para prestar linternas"],
+  "VC-T4": [
+    "Las correas de los relojes de la serie L pueden sustituirse entre sí",
+    "entre los relojes de la serie L",
+  ],
 };
 
 it("checks vocabulary choices against the passage and announces all feedback", () => {
