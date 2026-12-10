@@ -142,7 +142,8 @@
         }
       ],
       "worked_examples": [
-        "La superioridad en acogida es una valoración comparativa sin criterio ni medición; hora y visitas son afirmaciones verificables."
+        "La superioridad en acogida es una valoración comparativa sin criterio ni medición; hora y visitas son afirmaciones verificables.",
+        "En el pictograma de un vivero, cada símbolo representa cuatro bandejas. El huerto norte tiene tres símbolos y el sur tiene dos: son 12 y 8 bandejas, respectivamente. El norte preparó cuatro bandejas más; para decir que trabajó mejor harían falta criterios y datos de calidad."
       ],
       "transfer_tasks": [
         {
@@ -438,7 +439,7 @@
             "return_path": "Navegación voluntaria y retorno contextual mediante SharedReview en la auditoría del candidato.",
             "clarity": "Pasaje completo, consigna explícita y explicación vinculada al indicio o criterio evaluado.",
             "feedback": "Causa del distractor elegido y explicación de la decisión en LC-A1 y LC-T1.",
-            "worked_example": "«se prestaron 20 libros» se puede contrastar con el registro; «fue el mejor servicio» exige definir un criterio de calidad.",
+            "worked_example": "En el pictograma de un vivero, cada símbolo representa cuatro bandejas. El huerto norte tiene tres símbolos y el sur tiene dos: son 12 y 8 bandejas, respectivamente. El norte preparó cuatro bandejas más; para decir que trabajó mejor harían falta criterios y datos de calidad.",
             "fading": "Primer fundamento visible, pasos y pista a demanda en guiado. Transferencia con pasaje completo y sin organizador ni pista.",
             "independent_oracle": "Resolución manual desde el pasaje visible de LC-T1: El inventario puede contrastar cuántos pupitres se repararon. Superioridad, perfección y satisfacción requieren datos o criterios de calidad que esa cantidad no aporta.",
             "transfer": "LC-T1",

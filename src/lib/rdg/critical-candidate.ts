@@ -36,7 +36,7 @@ export const CRITICAL_REVIEW:ReviewRoute={
         },
         {
           "label": "Control",
-          "text": "Distingue una afirmación comprobable de una comprobada. Ejemplo resuelto: «se prestaron 20 libros» se puede contrastar con el registro; «fue el mejor servicio» exige definir un criterio de calidad."
+          "text": "Distingue una afirmación comprobable de una comprobada. Ejemplo resuelto: En el pictograma de un vivero, cada símbolo representa cuatro bandejas. El huerto norte tiene tres símbolos y el sur tiene dos: son 12 y 8 bandejas, respectivamente. El norte preparó cuatro bandejas más; para decir que trabajó mejor harían falta criterios y datos de calidad."
         }
       ],
       "hint": "Distingue los datos que pueden verificarse de una comparación que necesita criterios.",
