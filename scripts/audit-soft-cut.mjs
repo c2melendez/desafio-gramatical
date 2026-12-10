@@ -2,6 +2,7 @@ import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 import {performance} from "node:perf_hooks";
+import {pathToFileURL} from "node:url";
 import {SOFT_TOPICS,SOFT_SUBTOPICS,SOFT_MODES,SOFT_LEVELS,softPool,softFacts} from "../src/lib/soft-m1.ts";
 import {softM2Pool} from "../src/lib/soft-m2.ts";
 import {SOFT_M3_LEVEL_COUNT,SOFT_M3_NEW_TOTAL,softM3Pool} from "../src/lib/soft-m3.ts";
@@ -13,6 +14,12 @@ import {learningDescription,studyReturn} from "../src/lib/study-context.ts";
 import {emptyRotation,recordRotation,parseRotation,rotationKey,selectRotation} from "../src/lib/rotation.ts";
 import {inventoryItems} from "./inventory-items.mjs";
 
+export function softCutInventoryIssues(inventory){
+ const s=inventory.summary;
+ return s.cells!==810||s.observed!==40500||s.declared!==40500||s.failed_cells!==0||s.ids_reused_between_cells!==0
+  ?["Inventario global incoherente "+JSON.stringify(s)]:[];
+}
+export function auditSoftCut(verifyCell=verifyScienceCell,readInventory=inventoryItems){
 const began=performance.now(),issues=[],matrix=[],ids=new Set(),families=new Map(),anchors=new Set(),individualHashes=[];
 const sha256=x=>createHash("sha256").update(typeof x==="string"?x:JSON.stringify(x)).digest("hex");
 const clean=x=>String(x).normalize("NFKC").toLocaleLowerCase("es").replace(/\s+/g," ").trim();
@@ -38,7 +45,7 @@ for(const topic of SOFT_TOPICS)for(const subtopic of topic.subtopics){
    issues.push(cell+": banco no accesible desde selector");
   for(let i=0;i<m1.length;i++)if(JSON.stringify(m1[i])!==JSON.stringify(bank[i]))issues.push(cell+": cambió M1 "+m1[i].id);
   for(let i=0;i<m2.length;i++)if(JSON.stringify(m2[i])!==JSON.stringify(bank[i]))issues.push(cell+": cambió M2 "+m2[i].id);
-  const checker=verifyScienceCell(bank,level,mode,facts);
+  const checker=verifyCell(bank,level,mode,facts,cell);
   for(const error of checker)issues.push(cell+": "+error);
   const cellHashes=[];
   for(const x of bank){
@@ -93,10 +100,8 @@ for(const t of SOFT_TOPICS)for(const sub of t.subtopics)
    issues.push("Ruta inalcanzable "+sub+"/"+mode+"/"+level);
   if(studyReturn(t.name,sub,mode,level,"blandas").subtema!==sub)issues.push("Retorno no contextual "+sub);
  }
-const inventory=inventoryItems(),rows=coverageRows().filter(x=>x.area==="blandas");
-if(inventory.summary.cells!==810||inventory.summary.observed!==40500||inventory.summary.declared!==40500||
- inventory.summary.failed_cells!==0||inventory.summary.ids_reused_between_cells!==0)
- issues.push("Inventario global incoherente "+JSON.stringify(inventory.summary));
+const inventory=readInventory(),rows=coverageRows().filter(x=>x.area==="blandas");
+issues.push(...softCutInventoryIssues(inventory));
 if(rows.length!==72||rows.some(x=>!x.complete||x.available!==SOFT_M3_LEVEL_COUNT[x.level]))
  issues.push("Cobertura global de Blandas diferente al objetivo");
 const summary={topics:SOFT_TOPICS.length,subtopics:SOFT_SUBTOPICS.length,modes:SOFT_MODES.length,
@@ -121,4 +126,10 @@ const corpus={schema_version:1,area:"blandas",module:"blandas-CORTE",status:issu
  timing:{elapsed_ms:Math.round(performance.now()-began),rss_mb:Math.round(process.memoryUsage().rss/1048576)},
  limitations:{academic:"PENDIENTE_AUTORIZADA",semantic_independence:"NO_CERTIFICADA",psychometric:"NO_VERIFICADA",manual_visual:"NO_EJECUTADA",assistive_technology:"NO_EJECUTADA"},
  matrix,individual_hashes:individualHashes,mutation_records:mutationRecords,issues};
-console.log(JSON.stringify(corpus,null,2));if(issues.length){console.error("BLANDAS CORTE FAIL",JSON.stringify({n:issues.length,examples:issues.slice(0,15)}));process.exitCode=1;}
+return corpus;
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ const corpus=auditSoftCut();console.log(JSON.stringify(corpus,null,2));
+ if(corpus.status!=="PASS"){console.error("BLANDAS CORTE FAIL",JSON.stringify({n:corpus.issues.length,examples:corpus.issues.slice(0,15)}));process.exitCode=1;}
+}
+

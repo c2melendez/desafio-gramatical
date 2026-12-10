@@ -342,6 +342,13 @@
             "channel": "web",
             "results_reviewed": 4,
             "finding": "Guía docente y ejercicio UNAM CCH consultados; Studocu cache miss; sin ejecución del interactivo."
+          },
+          {
+            "query": "Evidence-based visual learning guide; cellular models bacterial size diffusion misconceptions",
+            "date": "2026-12-01",
+            "channel": "web",
+            "results_reviewed": 2,
+            "finding": "Guía oficial y artículo PMC consultados; se excluyen páginas inaccesibles y se advierte que el mapa no representa tamaño ni escala."
           }
         ],
         "resources": [
@@ -449,11 +456,41 @@
             "quality": "No evaluado",
             "limitations": "No sostiene calibración.",
             "decision": "DESCARTA"
+          },
+          {
+            "id": "wwc-2007",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "title": "Organizing Instruction and Study to Improve Student Learning (2007)",
+            "producer": "Institute of Education Sciences / What Works Clearinghouse",
+            "lineage": "wwc-2007",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Página HTML oficial, recomendaciones 2, 3, 4 y 7",
+            "finding": "Combinar representación gráfica con explicación verbal, conectar representaciones y alternar ejemplos y problemas; preguntas explicativas.",
+            "quality": "Guía de práctica basada en revisión de evidencia; recomendaciones 2–4 moderadas y 7 fuerte.",
+            "limitations": "Página de recomendaciones consultada; no se revisó el PDF íntegro ni demuestra eficacia de esta app, ni dificultad PHUMA.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "jmbe-cell-2023",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10720526/",
+            "title": "Helping students see bacteria in 3D: cellular models increase student learning about cell size and diffusion (2023)",
+            "producer": "Journal of Microbiology & Biology Education / Cornell University",
+            "lineage": "jmbe-00089-23",
+            "kind": "OTRO",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Texto HTML, introducción, audiencia y discusión; DOI 10.1128/jmbe.00089-23",
+            "finding": "Comparaciones sin escala pueden inducir confusión de tamaño; el estudio utilizó modelos físicos a escala y observó mejoras pre/post en objetivos acotados.",
+            "quality": "Artículo original con evaluación de aula y limitaciones explícitas.",
+            "limitations": "Microbiología universitaria; no extrapolar eficacia de modelos físicos a mapas digitales, ni asumir efecto sostenido; no se copiaron figuras ni preguntas.",
+            "decision": "REFUERZA"
           }
         ],
-        "coverage_note": "Guía oficial p. 8 inspeccionada; un linaje externo parcial. P. 28 y 73 anclan tipo de operación, no dificultad de Célula. Contraste ampliado a OpenStax y UNAM CCH, sin ancla específica de dificultad PHUMA. R70: contraste complementario actualizado con recursos accesibles y límites explícitos.",
-        "stop_reason": "Persisten brechas de contraste específico PHUMA y audiovisual; no promover P0 por conteo de linajes.",
-        "limitations": "Sin reactivo oficial específico de célula observado, ni equivalencia psicométrica ni reproducción audiovisual. Comparabilidad de operación es provisional.",
+        "coverage_note": "Guía oficial p. 8 inspeccionada; un linaje externo parcial. P. 28 y 73 anclan tipo de operación, no dificultad de Célula. Contraste ampliado a OpenStax y UNAM CCH, sin ancla específica de dificultad PHUMA. R70: contraste complementario actualizado con recursos accesibles y límites explícitos. R151 incorpora contraste didáctico de evidencia publicada, complementario al ancla oficial.",
+        "stop_reason": "R151: documentación didáctica ampliada; se conserva LIMITADA por ausencia de evidencia PHUMA específica y evaluación empírica de la ruta.",
+        "limitations": "Sin reactivo oficial específico de célula observado, ni equivalencia psicométrica ni reproducción audiovisual. Comparabilidad de operación es provisional. Las síntesis y estudios externos no acreditan eficacia propia, equivalencia psicométrica ni dificultad PHUMA.",
         "profiles": [
           {
             "level": "principiante",
@@ -576,6 +613,38 @@
             ],
             "action": "REFUERZA",
             "rationale": "Comparar estructuras comunes y distintivas y vincularlas con función, con modelos propios y texto alternativo."
+          },
+          {
+            "objective_ids": [
+              "CE-01",
+              "CE-02",
+              "CE-03",
+              "CE-04"
+            ],
+            "resource_ids": [
+              "wwc-2007"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Conservar organizador progresivo con etiquetas y explicación verbal próxima; ejemplos separados de transferencia."
+          },
+          {
+            "objective_ids": [
+              "CE-01",
+              "CE-02",
+              "CE-03",
+              "CE-04"
+            ],
+            "resource_ids": [
+              "jmbe-cell-2023"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Advertencia explícita de mapa funcional no a escala y clasificación por rasgos, no tamaño."
           }
         ]
       }

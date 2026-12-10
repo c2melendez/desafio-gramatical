@@ -1,3 +1,6 @@
+import {repairOperationR119Candidate} from "./math-operations-r119-candidate";
+import {projectR114Activation} from "./math-operations-r114-activation";
+import {projectR99Activation} from "./math-operations-r99-activation";
 import {repairOperationR61Candidate} from "./math-operations-r61-candidate";
 import {repairOperationR41Candidate} from "./math-operations-r41-candidate";
 import {repairOperationR36Candidate} from "./math-operations-r36-candidate";
@@ -147,4 +150,31 @@ export function mathM3R50ActivationPool(topic:string,subtopic:string,level:Level
 /** Student-facing R56 pool. R30 remains reproducible for historical evidence. */
 export function mathM3ActivePool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{
  return mathM3R50ActivationPool(topic,subtopic,level,mode).map(repairOperationR61Candidate);
+}
+
+/** R103 production version. R64 remains reproducible for historical evidence. */
+export function mathM3PublishedPool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{
+ const bank=mathM3ActivePool(topic,subtopic,level,mode);
+ return topic==="Aritmética"&&subtopic==="Operaciones"?bank.map(projectR99Activation):bank;
+}
+
+/** R114 runtime; R103 pool remains immutable for historical evidence. */
+export function mathM3CurrentPool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{
+ const bank=mathM3PublishedPool(topic,subtopic,level,mode);
+ return topic==="Aritmética"&&subtopic==="Operaciones"?bank.map(projectR114Activation):bank;
+}
+
+/** R130 student-facing bank. R114 current-pool name remains an immutable legacy evidence API. */
+export function mathM3RuntimePool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{const bank=mathM3CurrentPool(topic,subtopic,level,mode);return topic==="Aritmética"&&subtopic==="Operaciones"?bank.map(repairOperationR119Candidate):bank;}
+
+import {repairOperationR123Candidate} from "./math-operations-r123-candidate";
+/** R141 live projection; R130 runtime pool stays frozen for historical tests. */
+export function mathM3LivePool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{const bank=mathM3RuntimePool(topic,subtopic,level,mode);return topic==="Aritmética"&&subtopic==="Operaciones"?bank.map(repairOperationR123Candidate):bank;}
+
+import {repairOperationR173Candidate} from "./math-operations-r173-candidate";
+/** R197 projection of the eleven remaining successors. Keep R141 frozen.
+ * Not connected to student sessions until manifest reconciliation and admission. */
+export function mathM3R197CandidatePool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{
+ const bank=mathM3LivePool(topic,subtopic,level,mode);
+ return topic==="Aritmética"&&subtopic==="Operaciones"?bank.map(repairOperationR173Candidate):bank;
 }

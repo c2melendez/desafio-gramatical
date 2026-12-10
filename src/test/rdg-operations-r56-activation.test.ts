@@ -24,7 +24,20 @@ it("R56 activates exactly 46 replacements, preserves all other math content and 
  expect(selections).toHaveLength(450);
  expect(new Set(selections.map((x:{id:string})=>x.id)).size).toBe(450);
  for(const x of selections)expect(live.get(x.id)).toBe(x.content_sha256);
- const passes=front.ledger_paths.flatMap((p:string)=>load(p).records).filter((x:{semantic_status:string})=>x.semantic_status==="PASS_SEMANTIC");
- expect(passes).toHaveLength(front.registered_pass);
+ // R56 is a historical activation checkpoint, before the R64 successors.
+ // Later certifications must be checked against their actual successor hashes,
+ // not against the earlier R56 bank. Preserve the full pre-R87 union here.
+ const historicalPaths=front.r87_prior_ledger_paths??front.ledger_paths;
+ const passes=historicalPaths.flatMap((p:string)=>load(p).records).filter((x:{semantic_status:string})=>x.semantic_status==="PASS_SEMANTIC");
+ expect(passes).toHaveLength(front.r87_prior_ledger_paths?193:front.registered_pass);
+ expect(new Set(passes.map((x:{id:string})=>x.id)).size).toBe(passes.length);
  for(const x of passes)expect(live.get(x.id)).toBe(x.content_hash);
+ if(front.r87_prior_ledger_paths){
+  const laterPaths=front.ledger_paths.filter((p:string)=>!historicalPaths.includes(p));
+  const later=laterPaths.flatMap((p:string)=>load(p).records).filter((x:{semantic_status:string})=>x.semantic_status==="PASS_SEMANTIC");
+  const successors=new Map<string,{previous_sha256:string;candidate_sha256:string}>(load(front.r64_repair_path).records.map((x:{id:string;previous_sha256:string;candidate_sha256:string})=>[x.id,x]));
+  expect(passes.length+later.length).toBe(front.registered_pass);
+  expect(new Set([...passes,...later].map((x:{id:string})=>x.id)).size).toBe(front.registered_pass);
+  for(const x of later){const successor=successors.get(x.id);expect(successor).toBeDefined();expect(live.get(x.id)).toBe(successor?.previous_sha256);expect(x.content_hash).toBe(successor?.candidate_sha256);expect(x.predecessor_sha256).toBe(successor?.previous_sha256);}
+ }
 },90000);

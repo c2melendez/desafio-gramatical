@@ -1,0 +1,436 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MAT-ARIT-01",
+  "batch_id": "MAT-ARIT-01-R4-03",
+  "subtopic_scope": {
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Operaciones"
+  },
+  "rdg_contract": {
+    "schema_version": "7.8",
+    "block_id": "MAT-ARIT-01",
+    "revision": "4",
+    "status": "RDG_READY",
+    "subtopic_scope": {
+      "area": "matematicas",
+      "topic": "Aritmética",
+      "subtopic": "Operaciones"
+    },
+    "route_path": "src/components/review/OperationsReview.tsx",
+    "route_sha256": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+    "plan_path": "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json",
+    "plan_sha256": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+    "data_path": "src/lib/rdg/operations.ts",
+    "data_sha256": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+    "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+    "dependency_hashes": {
+      "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+      "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+      "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+      "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+    },
+    "objective_ids": [
+      "OP-01",
+      "OP-02",
+      "OP-03",
+      "OP-04"
+    ],
+    "evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R4-publication.json",
+    "readiness_limit": "No evaluación docente, empírica, lector de pantalla o dispositivo físico. R04 bidireccional completa y expediente individual en P2.",
+    "teacher_status": "PENDING",
+    "empirical_status": "NOT_RUN",
+    "gate_evidence": {
+      "ci_run": 45753039032,
+      "ci": "SUCCESS",
+      "tested_sha": "90be30a2c082416883d5485ebc48f9f4d8fda220",
+      "head_sha": "90be30a2c082416883d5485ebc48f9f4d8fda220",
+      "jobs": [
+        139685084203,
+        139685083911
+      ],
+      "browser_artifact": 15086551861,
+      "m4_browser_checks": 561,
+      "vitest_tests": 453,
+      "rdg_tests": 14,
+      "dependency_mutations": "PASS",
+      "render_deploy": "dep-dc3r0agae00c73cqk950",
+      "render": "LIVE",
+      "render_sha": "90be30a2c082416883d5485ebc48f9f4d8fda220",
+      "limits": "No evaluación docente, empírica, lector de pantalla o dispositivo físico. R04 bidireccional completa y expediente individual en P2."
+    },
+    "supersedes_contract": "qa/certification/rdg/contracts/MAT-ARIT-01.json"
+  },
+  "items": [
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-2",
+      "content_sha256": "0e08068ec3edc3da85073bc48bfd10f3b926fd4baee036d507811112abed8a27",
+      "objective_ids": [
+        "OP-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-3",
+      "content_sha256": "35ea214952abd01bba37d00959fb4c6c266e6c6fc9bfde63a71660b5dae2c71b",
+      "objective_ids": [
+        "OP-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-4",
+      "content_sha256": "0f432497f6710cc4f34893d82fb39485b3e43b722ec90e2ee6b99d9eb055f5bc",
+      "objective_ids": [
+        "OP-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-5",
+      "content_sha256": "17ee3f9afa09094fa2ae34f4120cadbfb7c14035a77262db25e76c7a732545d7",
+      "objective_ids": [
+        "OP-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-6",
+      "content_sha256": "6766449809cdcf50df755e1a324d985ecbbe55d7303f1f11a46e96ff443ac2bb",
+      "objective_ids": [
+        "OP-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-7",
+      "content_sha256": "8aaec2cfda09e24ade0d42279dd5c7bd4af3aecd2597a7f12e7124a3a0226ab1",
+      "objective_ids": [
+        "OP-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-8",
+      "content_sha256": "13308e9a1e16e4343bbf149835855313b868173260948c307995adea28993b03",
+      "objective_ids": [
+        "OP-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-9",
+      "content_sha256": "efb51b96c03843760ec9852260eb15bacf37b60c7a8039cc227e4f18aedf0894",
+      "objective_ids": [
+        "OP-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-0",
+      "content_sha256": "c815838ef4c8d16cd50c3675f92c3d25b00eec5db8defc896c942401cb93d49a",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-1",
+      "content_sha256": "681c423bf63ed8300e8fa17a2cc05e73b9ad9de380a768e483c076bb44b4fcb5",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-10",
+      "content_sha256": "2ca2ad3127294c6884011bb1cbb017e7b1b83be6fbe94511300cb63c086a7a56",
+      "objective_ids": [
+        "OP-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-11",
+      "content_sha256": "6434093f81e5c9e6580e87deb4876ce96e3e12136540e5ce63cbdf6d30c22a7e",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-12",
+      "content_sha256": "9220b109750335a0a7f73b0029c65ece1e45e549de98058f4972c656447491b3",
+      "objective_ids": [
+        "OP-01",
+        "OP-03",
+        "OP-04"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-13",
+      "content_sha256": "d371dd858090c324e41ff7736ebdf74e9ff8c1b432f139465f22da30730634ac",
+      "objective_ids": [
+        "OP-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-14",
+      "content_sha256": "affa592937038bbe655aa898aeb3800b897e49c93377d5434a7c4c4d7cd9c699",
+      "objective_ids": [
+        "OP-01",
+        "OP-04"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-15",
+      "content_sha256": "6fd250250dfd76161858606e55a1417b23f5c52e654aa532393200f848b71029",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-16",
+      "content_sha256": "ff865c73239f642e2a80cb0bd5ecfb2f1ade7551edbed0acac02ab0230905df4",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-17",
+      "content_sha256": "365af8533ab706a2cd1b7a83e35964b0b5352dcf18a4b25ff8aef4d33473048f",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-18",
+      "content_sha256": "f04bb63458d558198d37c77752d528a63c66c29cb572ebb8416ecac397b57074",
+      "objective_ids": [
+        "OP-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-19",
+      "content_sha256": "12c1eb0fa0621660455506c13bf91ddfabaaae18298b6614fd0c940bc5cb039c",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-2",
+      "content_sha256": "0c98c6505c7ab4c78da63dfb57a7e49dddfd24d6d403355d0f3aac4c24f0a408",
+      "objective_ids": [
+        "OP-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-3",
+      "content_sha256": "1af37b282ee1e6f0b46920a0e7ced4515960002c4b1d67a8e1efa772bf888233",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-4",
+      "content_sha256": "3addcb8ebc394034dbabdf086a659912aab6f459338260f422b98dc624e7e91c",
+      "objective_ids": [
+        "OP-01",
+        "OP-03",
+        "OP-04"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-5",
+      "content_sha256": "320d6dc33dfbb8fe47005dbf8c5569971bfb63c2d1eed5661bbbf0a8926bcb4d",
+      "objective_ids": [
+        "OP-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-6",
+      "content_sha256": "b1eed83c63b6e95c5d0e61d8f4acbf036b99470b8c407524e5276f82b2d87d50",
+      "objective_ids": [
+        "OP-01",
+        "OP-04"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-7",
+      "content_sha256": "11281403e205dc2fabb5f7b6219dfc727ffb15d072e6f3d87d7abc6926e5fc62",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-8",
+      "content_sha256": "2f1e02fb7bbaf73509ef75aebf1e9edd4856f19f4a4d0a6e7ee0bb98bfd0c9dd",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-9",
+      "content_sha256": "54e811e0710b1ee08a626f3554af1ffa028b3227c66a75cd4c2f7cfced8a7812",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-0",
+      "content_sha256": "798aa01ca2f8909887c6dd4fc9305a4dea1f573c0fc32b9a052c578e6de90c85",
+      "objective_ids": [
+        "OP-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-1",
+      "content_sha256": "7362a6b3b3ad9691e0a0b2d3e0ce8d14ece16a50bdc69a3bfc68e0106fe7044e",
+      "objective_ids": [
+        "OP-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-10",
+      "content_sha256": "f3a6aa9cd9b3987438d4d610a02bb1e3c52b4ab5b39e25f9028a8a2b4be719f1",
+      "objective_ids": [
+        "OP-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-11",
+      "content_sha256": "1aa8327c73790f9ce9938cacc24df442a4d9839f575a7040eff90081714b5e11",
+      "objective_ids": [
+        "OP-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-12",
+      "content_sha256": "8ab4c1ad758823b939914bbe6c97eae53ff57a95f9e09f07abbdc05d76cb4878",
+      "objective_ids": [
+        "OP-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-13",
+      "content_sha256": "b4782169f4b89f1809068b61a8a4ff7f4cf90c9d17c8b0b5919f4a56e0846ec0",
+      "objective_ids": [
+        "OP-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-14",
+      "content_sha256": "1de4d89b2bbd3345fdb0a771da3aae753efdc58daa82c96e89fb9d261271a29b",
+      "objective_ids": [
+        "OP-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-2",
+      "content_sha256": "262e439a8d045716383f8c6c8eb98a244a2922a4060eb5bcf57c17fc533126bb",
+      "objective_ids": [
+        "OP-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-3",
+      "content_sha256": "4f203858c5b210eeada5812a563a55d42e334eea4f4a08ba6d7648a10eb83c31",
+      "objective_ids": [
+        "OP-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-4",
+      "content_sha256": "e5dffa270ff6d59754c50097af232d79509f8449150df832e21bbd5eebf52955",
+      "objective_ids": [
+        "OP-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-5",
+      "content_sha256": "1e3872f6c502dd4e502896667d45ff4a2d5d42c9ce29768283d072095f0faa04",
+      "objective_ids": [
+        "OP-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-6",
+      "content_sha256": "70b70116bf3f60fd3c78c1e86dd5b4e9c414d2c2265aff0831321d169d1f738e",
+      "objective_ids": [
+        "OP-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-7",
+      "content_sha256": "a31d177beef6097a16222cb7a7053432076a0da8fff0ab6c93c1ea7cfd1731a4",
+      "objective_ids": [
+        "OP-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-8",
+      "content_sha256": "68ac357a4eef6effa912e56b0730897dfd9392760c1ece5d31cbc56e10ccbabc",
+      "objective_ids": [
+        "OP-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-intermedio-9",
+      "content_sha256": "137e939c33699e7dbbfdfcc16e0fa3a5a50ffb0028e5c54742c4a7d91a33b103",
+      "objective_ids": [
+        "OP-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-principiante-0",
+      "content_sha256": "7abede7bbf37de7085342e4503fb6ba278f551fdd86adb8c01553ed0e940f401",
+      "objective_ids": [
+        "OP-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-principiante-1",
+      "content_sha256": "f3db99b75d7cad86eba690a4c35fc0181d912cb0b3b7f4e438011c7de466e8d1",
+      "objective_ids": [
+        "OP-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-principiante-2",
+      "content_sha256": "b5776315b75c70679be4735b6c5538e54f63fd9332b191a108c37a5828596333",
+      "objective_ids": [
+        "OP-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-principiante-3",
+      "content_sha256": "7cdfc1586fdbd0cf6b72a69a154b3ea51f6eecb9896a454c6eac4d696991ed8e",
+      "objective_ids": [
+        "OP-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-principiante-4",
+      "content_sha256": "2d29141bf19a1bb521bd7522fae1f38b7408b1c5a80ea5cbf8620d974dab6435",
+      "objective_ids": [
+        "OP-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-principiante-5",
+      "content_sha256": "9eb083b00fac528a8ccf82f0c05ac09e95a932c93ffe5e132e3fa0b4c8d93bb4",
+      "objective_ids": [
+        "OP-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-principiante-6",
+      "content_sha256": "acd2e55b007ea50f3ea323612028dddd51766f2b71b930931b370f3fbe80c586",
+      "objective_ids": [
+        "OP-01"
+      ]
+    }
+  ],
+  "selection_baseline": "90387f3400580676dc5d195c2b76b7d6063b5706",
+  "previous_selection": "qa/certification/rdg/selections/MAT-ARIT-01-R4-03-R56-R64-R99-R114.json"
+}

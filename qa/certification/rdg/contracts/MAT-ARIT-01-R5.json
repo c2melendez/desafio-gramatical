@@ -1,0 +1,65 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MAT-ARIT-01",
+  "revision": "5",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Operaciones"
+  },
+  "route_path": "src/components/review/OperationsReviewR5.tsx",
+  "route_sha256": "f98f49dbbabd2289192e648a21e8bd6d9e24f106d479e0390edfb81cb227f455",
+  "plan_path": "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json",
+  "plan_sha256": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+  "data_path": "src/lib/rdg/operations-r5.ts",
+  "data_sha256": "f5289f8df63fd11e78954cf48bd1923e96846890d650390af0e11937150c114d",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+    "src/components/review/OperationsReviewR5.tsx": "f98f49dbbabd2289192e648a21e8bd6d9e24f106d479e0390edfb81cb227f455",
+    "src/lib/rdg/operations-r5.ts": "f5289f8df63fd11e78954cf48bd1923e96846890d650390af0e11937150c114d",
+    "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+    "src/routes/index.tsx": "782b14fa487ff464d19ad37f9024694f5dde4b046ea603e1c9e66654e9fbbc42",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "qa/certification/rdg/evidence/MAT-ARIT-01-R5-C09-bidirectional.json": "948ae90b74e4e371147d18198404d03ab2b656a2025b222ab8d5295c8bf281b9",
+    "qa/certification/rdg/evidence/MAT-ARIT-01-R5-publication.json": "161613c1146f0b3f831e68eafdfd088612fb519d793a3ffb09b20c2046e0bc82",
+    "src/test/rdg-operations-r5-c09-bidirectional.test.ts": "71cd2ce3041d61b97bff9adb9c5add7674f51eb816bafb3229a5da487084d069"
+  },
+  "objective_ids": [
+    "OP-01",
+    "OP-02",
+    "OP-03",
+    "OP-04"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R5-publication.json",
+  "readiness_limit": "R5 publicado y cobertura local C09 450/450 Juegos, 50/50 nodos, sin brechas. Solo readiness local para futuras selecciones; C09 integral Estudio/Sim y admisión final no se infieren. R4 conserva autoridad histórica de selecciones y ledger; no transferir PASS.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 47055621591,
+    "ci": "SUCCESS",
+    "tested_sha": "5c72493596826ef43acc60d3c76d3f7a19941f33",
+    "head_sha": "5c72493596826ef43acc60d3c76d3f7a19941f33",
+    "jobs": [
+      144078109385,
+      144078109014
+    ],
+    "render_deploy": "dep-dc8hb7s9v7es73dsasug",
+    "render": "LIVE",
+    "render_sha": "5c72493596826ef43acc60d3c76d3f7a19941f33",
+    "local_c09": {
+      "ids": 450,
+      "nodes": 50,
+      "missing": [],
+      "unsupported": [],
+      "source": "qa/certification/rdg/evidence/MAT-ARIT-01-R5-C09-bidirectional.json"
+    },
+    "new_pass": 0
+  },
+  "supersedes_contract": "qa/certification/rdg/contracts/MAT-ARIT-01-R4.json",
+  "historical_selection_contract": "qa/certification/rdg/contracts/MAT-ARIT-01-R4.json",
+  "c09_local": "PASS",
+  "c09_integral": "OPEN"
+}

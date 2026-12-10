@@ -2,6 +2,7 @@ import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 import {performance} from "node:perf_hooks";
+import {pathToFileURL} from "node:url";
 import {SOCIAL_TOPICS,SOCIAL_SUBTOPICS,SOCIAL_LEVELS,SOCIAL_MODES,socialPool,socialFacts} from "../src/lib/social-m1.ts";
 import {socialM2Pool} from "../src/lib/social-m2.ts";
 import {SOCIAL_M3_LEVEL_COUNT,socialM3Pool,SOCIAL_M3_NEW_TOTAL} from "../src/lib/social-m3.ts";
@@ -13,6 +14,7 @@ import {learningDescription,studyReturn} from "../src/lib/study-context.ts";
 import {emptyRotation,recordRotation,parseRotation,rotationKey,selectRotation} from "../src/lib/rotation.ts";
 import {inventoryItems} from "./inventory-items.mjs";
 
+export function auditSocialCut(verifyCell=verifyScienceCell){
 const began=performance.now(),issues=[],matrix=[],items=[],ids=new Set(),families=new Map(),anchorKeys=new Set(),fullHashes=[];
 const sha256=(v)=>createHash("sha256").update(typeof v==="string"?v:JSON.stringify(v)).digest("hex");
 const baselineSha="db347499687a68b4ec405cdf34ad88d15588a915";
@@ -43,7 +45,7 @@ for(const topic of SOCIAL_TOPICS)for(const subtopic of topic.subtopics){
    issues.push(cell+": no integrado en selector");
   for(let i=0;i<old1.length;i++)if(JSON.stringify(all[i])!==JSON.stringify(old1[i]))issues.push(cell+": cambió M1");
   for(let i=0;i<old2.length;i++)if(JSON.stringify(all[i])!==JSON.stringify(old2[i]))issues.push(cell+": cambió M2");
-  for(const error of verifyScienceCell(all,level,mode,facts))issues.push(cell+": "+error);
+  for(const error of verifyCell(all,level,mode,facts,cell))issues.push(cell+": "+error);
   const keys=[];
   for(const x of all){
    if(ids.has(x.id))issues.push(cell+": ID repetido "+x.id);
@@ -114,5 +116,9 @@ const result={schema_version:1,area:"sociales",module:"sociales-CORTE",status:is
  limitations:{academic:"PENDIENTE_AUTORIZADA",semantic_independence:"NO_VERIFICADA",reviewed_independent_items:null,
   psychometric_equivalence:"NO_VERIFICADA",visual_mobile_desktop:"NO_EJECUTADA",browser_a11y:"NO_EJECUTADA"},
  matrix,individual_hashes:fullHashes,issues};
-console.log(JSON.stringify(result,null,2));
-if(issues.length){console.error("SOCIALES CORTE AUDIT FAIL",JSON.stringify({n:issues.length,samples:issues.slice(0,20)}));process.exitCode=1;}
+return result;
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ const result=auditSocialCut();console.log(JSON.stringify(result,null,2));
+ if(result.status!=="PASS"){console.error("SOCIALES CORTE AUDIT FAIL",JSON.stringify({n:result.issues.length,samples:result.issues.slice(0,20)}));process.exitCode=1;}
+}

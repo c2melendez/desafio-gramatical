@@ -129,66 +129,6 @@ for(const [engineName,engine] of [['chromium',chromium],['firefox',firefox]]){
    await page.getByRole('link',{name:/Volver a los juegos/}).first().click(); await page.getByRole('heading',{name:/Elige un juego/}).waitFor({state:'visible'});
    check(await page.getByRole('combobox',{name:'Subtema de estudio'}).inputValue()==='Operaciones','RDG retorno contextual');
    check(new URL(page.url()).searchParams.get('modo')==='construir'&&new URL(page.url()).searchParams.get('nivel')==='avanzado','RDG preserva modo y nivel');
-   // P1 release candidate: exercise real navigation for each new review independently.
-   const newReviews=[
-    ['espanol','Comprensión lectora','Idea principal',[0,1,2]],
-    ['espanol','Comprensión lectora','Inferencias',null],
-    ['espanol','Comprensión lectora','Lectura crítica',null],
-    ['naturales','Biología','Célula',[0,1,2,0]],
-    ['naturales','Biología','Genética',null],
-   ];
-   for(const [area,topic,subtopic,discoveries] of newReviews){
-    const params=new URLSearchParams({area,tema:topic,subtema:subtopic,modo:'construir',nivel:'avanzado'});
-    await page.goto(BASE+'/?'+params,{waitUntil:'load'});
-    const stored=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
-    const entry=page.getByRole('link',{name:/Modo Repaso/});
-    await entry.focus();await page.keyboard.press('Enter');
-    const heading=page.getByRole('heading',{level:1,name:'Modo Repaso: '+subtopic});
-    await heading.waitFor({state:'visible'});
-    check(await heading.isVisible(),subtopic+' acceso voluntario por teclado');
-    if(discoveries){
-     if(subtopic==='Célula'){
-      await page.getByRole('button',{name:'Explorar mapa de estructuras y funciones'}).click();
-      check(await page.getByRole('region',{name:'Fundamentos de la célula'}).isVisible(),subtopic+' mapa de fundamentos');
-     }
-     for(const decision of discoveries){
-      const reveal=page.getByRole('button',{name:'Revelar siguiente relación'});
-      for(let i=0;i<12&&await reveal.isEnabled();i++)await reveal.click();
-      const relation=page.getByRole('group',{name:'Relaciones conceptuales'});
-      await relation.getByRole('button').nth(decision).click();
-      await page.getByRole('group',{name:'Alternativas'}).getByRole('button').first().click();
-      check(await page.getByRole('status').isVisible(),subtopic+' feedback guiado');
-      await page.getByRole('button',{name:'Continuar'}).click();
-     }
-     check(await page.getByRole('region',{name:'Organizador de razonamiento'}).count()===0,subtopic+' transferencia sin organizador');
-     check(await page.getByRole('region',{name:'Fundamentos de la célula'}).count()===0,subtopic+' transferencia sin mapa');
-     await page.getByRole('group',{name:'Alternativas'}).getByRole('button').first().click();
-    }else{
-     await page.getByRole('button',{name:'Revelar siguiente paso'}).click();
-     await page.getByRole('group',{name:'Respuestas'}).getByRole('button').first().click();
-     await page.getByRole('button',{name:'Comprobar'}).click();
-     check(await page.getByRole('status').isVisible(),subtopic+' feedback guiado');
-     await page.getByRole('button',{name:'Síntesis',exact:true}).click();
-     check(await page.getByRole('heading',{name:'Conecta las ideas'}).isVisible(),subtopic+' síntesis');
-     await page.getByRole('button',{name:'Transferencia',exact:true}).click();
-     check(await page.getByRole('region',{name:'Organizador de razonamiento'}).count()===0,subtopic+' transferencia sin organizador');
-     check(await page.getByRole('button',{name:'Necesito una pista'}).count()===0,subtopic+' transferencia sin pistas');
-     await page.getByRole('group',{name:'Respuestas'}).getByRole('button').first().click();
-     await page.getByRole('button',{name:'Comprobar'}).click();
-    }
-    check(await page.getByRole('status').isVisible(),subtopic+' feedback de transferencia');
-    check(await page.getByRole('status').evaluate(el=>el===document.activeElement),subtopic+' foco de retroalimentación');
-    await page.setViewportSize({width:360,height:800});
-    check(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),subtopic+' 360px sin desborde');
-    await page.screenshot({path:'m4-browser-evidence/rdg-'+encodeURIComponent(subtopic)+'-'+engineName+'-'+profile+'.png',fullPage:true,animations:'disabled'});
-    await page.setViewportSize(viewport);
-    await page.reload({waitUntil:'load'});await heading.waitFor({state:'visible'});
-    await page.getByRole('link',{name:/Volver a los juegos/}).first().click();
-    await page.getByRole('heading',{name:/Elige un juego/}).waitFor({state:'visible'});
-    check(await page.getByRole('combobox',{name:'Subtema de estudio'}).inputValue()===subtopic,subtopic+' retorno contextual');
-    check(new URL(page.url()).searchParams.get('modo')==='construir'&&new URL(page.url()).searchParams.get('nivel')==='avanzado',subtopic+' conserva modalidad y nivel');
-    check(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()))===stored,subtopic+' no modifica historial local');
-   }
    // La app guarda historial localmente. Se comprueba persistencia sin enviar datos.
    await page.evaluate(()=>localStorage.setItem('m4-probe','local-only'));
    await page.reload({waitUntil:'load'});

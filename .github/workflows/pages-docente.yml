@@ -1,0 +1,237 @@
+name: Revisión docente - GitHub Pages
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/pages-docente.yml'
+      - 'vite.pages.config.ts'
+      - 'src/routes/__root.tsx'
+      - 'src/pages-client.tsx'
+      - 'src/components/games/TeacherGameReview.tsx'
+      - 'src/lib/teacher-game-scopes.ts'
+      - 'src/components/review/OperationsReviewR6.tsx'
+      - 'src/components/review/CellReviewR4.tsx'
+      - 'pages.html'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Verificar Academia PHUMA Play']
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  RELEASE_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+concurrency:
+  group: pages-docente-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ env.RELEASE_SHA }}
+      - name: Verificar revisión exacta y CI de main
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$RELEASE_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?event=push&head_sha=$RELEASE_SHA&per_page=1" --jq '.workflow_runs[0] | [.head_sha,.status,.conclusion] | join(" ")')" = "$RELEASE_SHA completed success"
+          test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Compilación nativa previa (regenera todas las rutas)
+        run: bun run build
+      # La CI nativa independiente ejecuta la suite completa del mismo SHA.
+      # Pages valida su propio artefacto estático y nunca publica sin CI push SUCCESS.
+      - name: Compilación estática aislada
+        run: |
+          node scripts/generate-pwa-icons.mjs
+          bun run vite build --config vite.pages.config.ts
+      - name: Preparar únicamente salida cliente
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s pages-dist/pages.html
+          mv pages-dist/pages.html pages-dist/index.html
+          cp pages-dist/index.html pages-dist/404.html
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          tree = Path("src/routeTree.gen.ts").read_text()
+          routes = set(re.findall(r"^\s+fullPath:\s*['\"](/[^'\"]*)['\"]", tree, re.M))
+          if not {"/jugar", "/historial", "/blandas", "/sociales"} <= routes:
+              raise SystemExit(f"Rutas generadas incompletas: {sorted(routes)}")
+          for route in routes:
+              if route == "/":
+                  continue
+              if not re.fullmatch(r"/[a-zA-Z0-9_/-]+", route) or ".." in route:
+                  raise SystemExit(f"Ruta no estática: {route}")
+              target = Path("pages-dist") / route.strip("/") / "index.html"
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(Path("pages-dist/index.html").read_bytes())
+          print("Rutas estáticas:", sorted(routes))
+          PY
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('pages-dist/manifest.webmanifest')
+          manifest = json.loads(p.read_text())
+          manifest['start_url'] = '/desafio-gramatical/'
+          manifest['scope'] = '/desafio-gramatical/'
+          for icon in manifest['icons']:
+              icon['src'] = '/desafio-gramatical/' + icon['src'].lstrip('/')
+          p.write_text(json.dumps(manifest), encoding='utf-8')
+          PY
+          printf '%s\n' "$RELEASE_SHA" > pages-dist/revision-docente.txt
+          printf 'User-agent: *\nDisallow: /\n' > pages-dist/robots.txt
+          touch pages-dist/.nojekyll
+          test ! -d pages-dist/server
+          test ! -d pages-dist/qa
+      - name: Prueba navegador sin servidor de aplicación
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/pages-root/desafio-gramatical"
+          cp -a pages-dist/. "$RUNNER_TEMP/pages-root/desafio-gramatical/"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/pages-root" &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do curl --fail --silent http://127.0.0.1:8765/desafio-gramatical/ >/dev/null && break; sleep 1; done
+          python3 - <<'PY'
+          from playwright.sync_api import sync_playwright, expect
+          base = 'http://127.0.0.1:8765/desafio-gramatical/'
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page()
+              errors = []
+              page.on('pageerror', lambda error: errors.append(str(error)))
+              page.on('response', lambda response: errors.append(str(response.status) + ' ' + response.url) if response.status >= 400 and response.request.resource_type in ('script','stylesheet') else None)
+              page.goto(base)
+              expect(page.get_by_role('heading', name='Academia PHUMA Play', exact=True)).to_be_visible(timeout=20000)
+              page.get_by_role('link', name='Ver historial de partidas', exact=False).click()
+              expect(page.get_by_role('heading', name='Historial', exact=True)).to_be_visible()
+              assert '/desafio-gramatical/historial' in page.url
+              page.reload()
+              expect(page.get_by_role('heading', name='Historial', exact=True)).to_be_visible()
+              page.goto(base + 'jugar/?modo=quiz&nivel=basico')
+              expect(page.get_by_text('Ronda', exact=False).first).to_be_visible(timeout=20000)
+              page.goto(base)
+              page.get_by_role('link', name='Evaluación docente · Repaso R6 y R4').click()
+              expect(page.get_by_role('heading', name='Panel docente ADM')).to_be_visible()
+              expect(page.get_by_text('Revisión docente · no certificación final.', exact=True)).to_be_visible()
+              page.get_by_role('link', name='Operaciones · Repaso R6').click()
+              expect(page.get_by_role('heading', name='Modo Repaso: Operaciones')).to_be_visible(timeout=20000)
+              expect(page.get_by_text('Comprende primero, practica después.', exact=False)).to_be_visible()
+              page.get_by_role('link', name='Volver al panel docente', exact=False).first.click()
+              page.get_by_role('link', name='Célula · Repaso R4').click()
+              expect(page.get_by_role('heading', name='Modo Repaso: Célula')).to_be_visible(timeout=20000)
+              expect(page.get_by_role('region', name='Niveles de organización biológica')).to_be_visible()
+              page.get_by_role('region', name='Niveles de organización biológica').get_by_role('button', name='Órgano', exact=True).click()
+              page.get_by_role('button', name='Transferencia', exact=True).click()
+              expect(page.get_by_role('region', name='Niveles de organización biológica')).to_have_count(0)
+              page.reload()
+              expect(page.get_by_role('heading', name='Modo Repaso: Célula')).to_be_visible()
+              page.goto(base + '?revision-docente=repaso')
+              page.get_by_role('link', name='Idea principal · Repaso existente R205').click()
+              expect(page.get_by_role('heading', name='Modo Repaso: Idea principal')).to_be_visible(timeout=20000)
+              expect(page.get_by_role('region', name='Fundamentos de la idea principal')).to_be_visible()
+              page.get_by_role('button', name='Explorar mapa de tema, idea y evidencias').click()
+              expect(page.get_by_role('heading', name='Comprueba tu síntesis')).to_be_visible()
+              expect(page.get_by_role('link', name='Volver a los juegos', exact=False).first).to_be_visible()
+              page.get_by_role('link', name='Volver a los juegos', exact=False).first.click()
+              expect(page.get_by_role('heading', name='Academia PHUMA Play', exact=True)).to_be_visible()
+              page.goto(base + '?revision-docente=repaso')
+              expect(page.get_by_role('link', name='Abrir revisión docente de Estudio y Simulacro')).to_have_attribute('href','https://c2melendez.github.io/academia-paa-phuma/src/revision-docente.html')
+              for candidate in ['Inferencias', 'Lectura crítica', 'Proporciones', 'Genética']:
+                  page.get_by_role('link', name=f'{candidate} · Repaso candidato', exact=True).press('Enter')
+                  expect(page.get_by_role('heading', name=f'Modo Repaso: {candidate}', exact=True)).to_be_visible()
+                  expect(page.get_by_role('region', name='Organizador de razonamiento')).to_be_visible()
+                  page.get_by_role('button', name='Necesito una pista', exact=True).press('Enter')
+                  expect(page.get_by_role('button', name='Ocultar pista', exact=True)).to_have_attribute('aria-expanded', 'true')
+                  page.get_by_role('button', name='Transferencia', exact=True).press('Enter')
+                  expect(page.get_by_role('region', name='Organizador de razonamiento')).to_have_count(0)
+                  expect(page.get_by_role('button', name='Necesito una pista', exact=True)).to_have_count(0)
+                  expect(page.get_by_role('group', name='Respuestas').get_by_role('button')).to_have_count(4)
+                  page.get_by_role('link', name='Volver al panel docente', exact=False).first.press('Enter')
+                  expect(page.get_by_role('heading', name='Panel docente ADM')).to_be_visible()
+              for scope, route in [('Operaciones','matematicas'),('Célula','naturales'),('Proporciones','matematicas')]:
+                  for level, level_name in [('principiante','Básico'),('intermedio','Intermedio'),('avanzado','Avanzado')]:
+                      for mode, mode_name in [('clasificar','Clasificar'),('quiz','Selección única'),('construir','Construir')]:
+                          page.goto(base + '?revision-docente=repaso')
+                          link = page.get_by_role('link', name=f'{scope} · {level_name} · {mode_name}', exact=True)
+                          expect(link).to_be_visible()
+                          link.click()
+                          assert f'/{route}/' in page.url
+                          expect(page.get_by_text(f'{scope} · {level_name}', exact=True)).to_be_visible(timeout=20000)
+                          expect(page.get_by_text('1/10', exact=True)).to_be_visible()
+                          expect(page.get_by_role('button', name='Reiniciar', exact=True)).to_be_visible()
+              # Exhaustive native bank inventory, independent of random ten-round sessions.
+              page.goto(base + '?revision-docente=repaso')
+              page.get_by_role('link', name='Revisar todos los reactivos de Juegos por ID').click()
+              expect(page.get_by_role('heading', name='Revisión integral de Juegos')).to_be_visible(timeout=20000)
+              all_ids = set()
+              for scope in ['Operaciones','Célula','Proporciones']:
+                  page.get_by_label('Subtema', exact=True).select_option(scope)
+                  for level, count in [('principiante',30),('intermedio',50),('avanzado',70)]:
+                      page.get_by_label('Nivel', exact=True).select_option(level)
+                      for mode in ['clasificar','quiz','construir']:
+                          page.get_by_label('Modalidad', exact=True).select_option(mode)
+                          selector = page.get_by_label('Reactivo por ID')
+                          expect(selector.locator('option')).to_have_count(count)
+                          expect(page.get_by_text(f'{count} de {count} reactivos previstos · IDs únicos')).to_be_visible()
+                          options = selector.locator('option').all_text_contents()
+                          ids = {x.split('. ',1)[1] for x in options}
+                          assert len(ids) == count and not ids.intersection(all_ids)
+                          all_ids.update(ids)
+                          selector.select_option(str(count-1))
+                          expect(page.get_by_text(f'Reactivo {count} de {count}', exact=True)).to_be_visible()
+                          page.get_by_role('button', name='Anterior reactivo').click()
+                          expect(page.get_by_text(f'Reactivo {count-1} de {count}', exact=True)).to_be_visible()
+                          selector.select_option('0')
+                          expect(page.get_by_text(f'Reactivo 1 de {count}', exact=True)).to_be_visible()
+              assert len(all_ids) == 1350
+              print('ADM_TEACHER_GAME_REVIEW: 1350 unique native IDs, 27 strata, direct navigation; no semantic PASS')
+              assert not errors, errors
+              browser.close()
+          PY
+      - name: Preparar artefacto Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-dist
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Reconfirmar main y CI antes de publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$RELEASE_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?event=push&head_sha=$RELEASE_SHA&per_page=1" --jq '.workflow_runs[0] | [.head_sha,.status,.conclusion] | join(" ")')" = "$RELEASE_SHA completed success"
+      - id: deployment
+        uses: actions/deploy-pages@v4

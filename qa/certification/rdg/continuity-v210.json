@@ -1,0 +1,136 @@
+{
+  "policy_version": "8.0",
+  "criteria_revision": "7.11",
+  "observed_base_sha": "f64a28a7e06efc74c81b68042ce15b5041b6a7f3",
+  "fronts": [
+    {
+      "block_id": "MAT-ARIT-01",
+      "scope": {
+        "area": "matematicas",
+        "topic": "Aritmética",
+        "subtopic": "Operaciones"
+      },
+      "phase": "P2",
+      "rdg_status": "RDG_READY",
+      "contract_path": "qa/certification/rdg/contracts/MAT-ARIT-01-R4.json",
+      "selection_paths": [
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30-R56-R64-R99.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30-R56-R64-R99-R114-R130.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-03-R56-R64-R99-R114-R130.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R190.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26-R56-R64-R99.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-06-R26-R30-R56-R64-R99.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-07-R26-R30-R56-R64-R99-R141.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-08-R20-R30-R56-R64-R99-R114.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-09-R56-R64-R99-R114.json"
+      ],
+      "ledger_paths": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-OP04-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R15-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R12-R14-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R87-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R107-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R117-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R135-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R144-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R163-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R171-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R190-pass.json"
+      ],
+      "registered_pass": 439,
+      "selected": 450,
+      "remaining": 11,
+      "next_action": "Activar y adjudicar once sucesores R173; C09 abierto. Completar Célula e Idea principal.",
+      "r56_previous_selection_paths": [
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-03.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R26-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-06-R26-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-07-R26-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-08-R20-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-09.json"
+      ],
+      "r60_prior_ledger_paths": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-OP04-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R15-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R12-R14-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json"
+      ],
+      "r64_previous_selection_paths": [
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-03-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R26-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-06-R26-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-07-R26-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-08-R20-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-09-R56.json"
+      ],
+      "r64_repair_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R64-successors.json",
+      "r63_repair_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R63-reconciled.json",
+      "r87_prior_ledger_paths": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-OP04-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R15-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R12-R14-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json"
+      ],
+      "r99_selection_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R99-adjudicated.json",
+      "r114_selection_path": "src/lib/math-operations-r114-activation.ts",
+      "r130_selection_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R130-activation.json",
+      "r141_selection_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json"
+    },
+    {
+      "block_id": "ESPANOL-01",
+      "scope": {
+        "area": "espanol",
+        "topic": "Comprensión lectora",
+        "subtopic": "Idea principal"
+      },
+      "phase": "P1",
+      "rdg_status": "RDG_READY",
+      "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json",
+      "next_action": "Adjudicar banco y congelar selección P2.",
+      "contract_path": "qa/certification/rdg/contracts/ESPANOL-01-R205.json"
+    },
+    {
+      "block_id": "NATURALES-01",
+      "scope": {
+        "area": "naturales",
+        "topic": "Biología",
+        "subtopic": "Célula"
+      },
+      "phase": "P2",
+      "rdg_status": "RDG_READY",
+      "plan_path": "qa/certification/rdg/plans/NATURALES-01-Celula.json",
+      "next_action": "Reparar 75 expedientes C de Construcción y CE-01 de Clasificación; conservar decisiones vigentes. C09 OPEN; no cierre del subtema.",
+      "contract_path": "qa/certification/rdg/contracts/NATURALES-01-R205.json",
+      "selection_paths": [
+        "qa/certification/rdg/selections/NATURALES-01-R205.json"
+      ],
+      "r205_selection_path": "qa/certification/rdg/selections/NATURALES-01-R205.json",
+      "ledger_paths": [
+        "qa/certification/rdg/evidence/NATURALES-01-R210-pass.json"
+      ],
+      "registered_pass": 375,
+      "selected": 375,
+      "remaining": 75,
+      "c09": "OPEN"
+    }
+  ],
+  "notes": "R210: decisiones individuales de Célula con evidencia de producción observada; preserva 439 Operaciones y RDG de Idea principal. No cierre C09 ni validación docente/empírica. Activación del checkpoint condicionada a CI e integración."
+}

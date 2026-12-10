@@ -1,0 +1,631 @@
+{
+  "authority": "R138_INDIVIDUAL_REVIEW_NO_PASS",
+  "scope": "MAT-ARIT-01",
+  "criteria_revision": "7.10",
+  "source_blobs": {
+    "qa/certification/rdg/evidence/MAT-ARIT-01-R82-ACDEH-individual.json": "5b1c29bdc8e0f9a52cc4bdab15efcaa2114ad81f",
+    "qa/certification/rdg/evidence/MAT-ARIT-01-R81-B-observed.json": "e82902c67d4c7679a00894f5854fd157a4de84d9",
+    "qa/certification/rdg/evidence/MAT-ARIT-01-R134-R123-GH.json": "59120cfab7300004ebb4b277cff5ae27608f191b"
+  },
+  "records": [
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-intermedio-2",
+      "hash": "9482bb23cc915695d8527ce05d9ab7cb43a300531347669304298457a6a0f63f",
+      "predecessor_hash": "ccc09d49dfd62b3f795b155689d808a78cfbcf76495eda71b454bdb35559e825",
+      "prompt": "Una bodega tiene 24 cajas con 11 piezas cada una. Retira 5 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Calcula cuántas cajas quedan» es 19.",
+          "target": "step",
+          "computed": "19",
+          "declared": "19",
+          "truth": true,
+          "feedback": "El paso correcto da 19. Primero cambia la cantidad de cajas: 24−5=19. Cada caja restante contiene 11+2=13 piezas. Multiplica las cantidades nuevas: 247."
+        },
+        {
+          "text": "El resultado correcto es 312.",
+          "target": "value",
+          "computed": "247",
+          "declared": "312",
+          "truth": false,
+          "feedback": "312=24×13: se mantuvieron las 24 cajas iniciales y se omitió retirar cinco. Quedan 24−5=19 cajas de 11+2=13 piezas; 19×13=247."
+        },
+        {
+          "text": "En otro cálculo, la expresión (42−4)×(6+2) vale 304.",
+          "target": "independent-expression",
+          "computed": "304",
+          "declared": "304",
+          "truth": true,
+          "feedback": "Primero se calculan los grupos de cantidad y contenido. (42−4)×(6+2) = 304. La afirmación coincide."
+        }
+      ],
+      "review": {
+        "A": "Guía UNAH 2026, operaciones con números reales; OP-02. Cantidad de cajas y contenido por caja cambian de modo independiente, luego se multiplica; transferencia con dos agrupaciones. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+        "C": "Tres blancos independientes: paso, resultado y otro cálculo. El resultado correcto es 312. 312=24×13: se mantuvieron las 24 cajas iniciales y se omitió retirar cinco. Quedan 24−5=19 cajas de 11+2=13 piezas; 19×13=247.",
+        "D": "Datos y agrupaciones explícitos en «Una bodega tiene 24 cajas con 11 piezas cada una. Retira 5 cajas completas y agrega 2 piezas a cada caja restante. ¿Cuántas piezas quedan en total?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero.",
+        "E": "El valor correcto del paso «Calcula cuántas cajas quedan» es 19. El paso correcto da 19. Primero cambia la cantidad de cajas: 24−5=19. Cada caja restante contiene 11+2=13 piezas. Multiplica las cantidades nuevas: 247. | El resultado correcto es 312. 312=24×13: se mantuvieron las 24 cajas iniciales y se omitió retirar cinco. Quedan 24−5=19 cajas de 11+2=13 piezas; 19×13=247. | En otro cálculo, la expresión (42−4)×(6+2) vale 304. Primero se calculan los grupos de cantidad y contenido. (42−4)×(6+2) = 304. La afirmación coincide.",
+        "F": "Cantidad de cajas y contenido por caja cambian de modo independiente, luego se multiplica; transferencia con dos agrupaciones. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+      }
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-0",
+      "hash": "b3af88d54a1786934798e9f2e6d05def24d5eab01277fbd35a8c4e1232d6a589",
+      "predecessor_hash": "9904eaca509ea00ff59e7e97e92733c454ed2230a2c8b14bf588c8ed0568232a",
+      "prompt": "Simplifica 48 × 5 − (48 − 7) × 5. ¿Cuál es el valor?",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "claims": [
+        {
+          "text": "El resultado solicitado es 35.",
+          "target": "value",
+          "computed": "35",
+          "declared": "35",
+          "truth": true,
+          "feedback": "Extrae el factor común 5. Queda 48−(48−7)=7, pues la resta exterior invierte ambos signos. Por tanto 7×5=35. Comprobación directa: 240−205=35."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el factor dentro del paréntesis» es 41.",
+          "target": "step",
+          "computed": "41",
+          "declared": "41",
+          "truth": true,
+          "feedback": "El paso correcto da 41. Extrae el factor común 5. Queda 48−(48−7)=7, pues la resta exterior invierte ambos signos. Por tanto 7×5=35. Comprobación directa: 240−205=35."
+        },
+        {
+          "target": "identity",
+          "text": "En otro cálculo, la expresión (□+12)×7−(□−4)×5 equivale para todo entero □ a 2×□+64.",
+          "truth": false,
+          "feedback": "Distribuye ambos productos: 7×□+84−5×□+20=2×□+104. El signo exterior convierte −20 en +20; conservar −20 da una constante incorrecta. Por tanto, la equivalencia propuesta es falsa.",
+          "correct_expression": "2×□+104"
+        }
+      ],
+      "review": {
+        "A": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribución de dos productos, signos exteriores y diferencia de coeficientes; contrasta constante 104 frente a 64. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+        "C": "Tres blancos independientes: paso, resultado y otro cálculo. En otro cálculo, la expresión (□+12)×7−(□−4)×5 equivale para todo entero □ a 2×□+64. Distribuye ambos productos: 7×□+84−5×□+20=2×□+104. El signo exterior convierte −20 en +20; conservar −20 da una constante incorrecta. Por tanto, la equivalencia propuesta es falsa.",
+        "D": "Datos y agrupaciones explícitos en «Simplifica 48 × 5 − (48 − 7) × 5. ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero.",
+        "E": "El resultado solicitado es 35. Extrae el factor común 5. Queda 48−(48−7)=7, pues la resta exterior invierte ambos signos. Por tanto 7×5=35. Comprobación directa: 240−205=35. | El valor correcto del paso «Calcula el factor dentro del paréntesis» es 41. El paso correcto da 41. Extrae el factor común 5. Queda 48−(48−7)=7, pues la resta exterior invierte ambos signos. Por tanto 7×5=35. Comprobación directa: 240−205=35. | En otro cálculo, la expresión (□+12)×7−(□−4)×5 equivale para todo entero □ a 2×□+64. Distribuye ambos productos: 7×□+84−5×□+20=2×□+104. El signo exterior convierte −20 en +20; conservar −20 da una constante incorrecta. Por tanto, la equivalencia propuesta es falsa.",
+        "F": "Distribución de dos productos, signos exteriores y diferencia de coeficientes; contrasta constante 104 frente a 64. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+      }
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-1",
+      "hash": "d9cca374d95eae3ecef9bf7b0566bc76b56865acc3781f7d4ed177a182c9bbe7",
+      "predecessor_hash": "e3b06c4ae9d50948fa24f991a0e146fad04f56eccce8b370837a635bc9c9d98d",
+      "prompt": "Simplifica 53 × 6 − (53 − 8) × 6. ¿Cuál es el valor?",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Calcula el factor dentro del paréntesis» es 61.",
+          "target": "step",
+          "computed": "45",
+          "declared": "61",
+          "truth": false,
+          "feedback": "Se sumó dentro del paréntesis. El paso correcto da 45."
+        },
+        {
+          "text": "El resultado solicitado es 273.",
+          "target": "value",
+          "computed": "48",
+          "declared": "273",
+          "truth": false,
+          "feedback": "Se omitió el factor del segundo producto. El resultado correcto es 48."
+        },
+        {
+          "target": "identity",
+          "text": "En otro cálculo, la expresión 6×(□−9)+3×(□+4) equivale para todo entero □ a 9×□−42.",
+          "truth": true,
+          "feedback": "Distribuye: 6×□−54+3×□+12=9×□−42. La equivalencia se mantiene para cualquier entero.",
+          "correct_expression": "9×□−42"
+        }
+      ],
+      "review": {
+        "A": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribución de dos factores, agrupación de coeficientes y suma de constantes con distinto signo. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+        "C": "Tres blancos independientes: paso, resultado y otro cálculo. El valor correcto del paso «Calcula el factor dentro del paréntesis» es 61. Se sumó dentro del paréntesis. El paso correcto da 45. | El resultado solicitado es 273. Se omitió el factor del segundo producto. El resultado correcto es 48.",
+        "D": "Datos y agrupaciones explícitos en «Simplifica 53 × 6 − (53 − 8) × 6. ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero.",
+        "E": "El valor correcto del paso «Calcula el factor dentro del paréntesis» es 61. Se sumó dentro del paréntesis. El paso correcto da 45. | El resultado solicitado es 273. Se omitió el factor del segundo producto. El resultado correcto es 48. | En otro cálculo, la expresión 6×(□−9)+3×(□+4) equivale para todo entero □ a 9×□−42. Distribuye: 6×□−54+3×□+12=9×□−42. La equivalencia se mantiene para cualquier entero.",
+        "F": "Distribución de dos factores, agrupación de coeficientes y suma de constantes con distinto signo. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+      }
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-2",
+      "hash": "3c1e4170c31dcfa9053dded0474bcb53c44d61b52a28cadc256eb117bc38d93d",
+      "predecessor_hash": "f5f7bcf6cad3bf9819e5504a9fd1b35eb99232667a41c12a176ba9e3b9fd67c3",
+      "prompt": "Simplifica 58 × 7 − (58 − 9) × 7. ¿Cuál es el valor?",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "claims": [
+        {
+          "text": "El resultado solicitado es 357.",
+          "target": "value",
+          "computed": "63",
+          "declared": "357",
+          "truth": false,
+          "feedback": "Se omitió el factor del segundo producto. El resultado correcto es 63."
+        },
+        {
+          "target": "identity",
+          "text": "En otro cálculo, la expresión 8×(□+15)−2×(4×□+9) equivale para todo entero □ a 102.",
+          "truth": true,
+          "feedback": "Distribuye: 8×□+120−8×□−18=102; los términos variables se cancelan. La equivalencia se mantiene para cualquier entero.",
+          "correct_expression": "102"
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el factor dentro del paréntesis» es 49.",
+          "target": "step",
+          "computed": "49",
+          "declared": "49",
+          "truth": true,
+          "feedback": "El paso correcto da 49. Extrae el factor común 7. Queda 58−(58−9)=9, pues la resta exterior invierte ambos signos. Por tanto 9×7=63. Comprobación directa: 406−343=63."
+        }
+      ],
+      "review": {
+        "A": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribución sobre producto anidado y cancelación completa de términos variables; la constante se conserva. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+        "C": "Tres blancos independientes: paso, resultado y otro cálculo. El resultado solicitado es 357. Se omitió el factor del segundo producto. El resultado correcto es 63.",
+        "D": "Datos y agrupaciones explícitos en «Simplifica 58 × 7 − (58 − 9) × 7. ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero.",
+        "E": "El resultado solicitado es 357. Se omitió el factor del segundo producto. El resultado correcto es 63. | En otro cálculo, la expresión 8×(□+15)−2×(4×□+9) equivale para todo entero □ a 102. Distribuye: 8×□+120−8×□−18=102; los términos variables se cancelan. La equivalencia se mantiene para cualquier entero. | El valor correcto del paso «Calcula el factor dentro del paréntesis» es 49. El paso correcto da 49. Extrae el factor común 7. Queda 58−(58−9)=9, pues la resta exterior invierte ambos signos. Por tanto 9×7=63. Comprobación directa: 406−343=63.",
+        "F": "Distribución sobre producto anidado y cancelación completa de términos variables; la constante se conserva. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+      }
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-3",
+      "hash": "2bfbbf545b21f441f194f34248cee8e13fe9540593bf8522590d032a7136391c",
+      "predecessor_hash": "a4095a447f96d906bbc35c51d0770585ae6564fc59578b0343c05f8f815eea53",
+      "prompt": "Calcula 57 − [17 − 4 × (13 − 3)]. ¿Cuál es el resultado?",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "claims": [
+        {
+          "text": "El resultado solicitado es 80.",
+          "target": "value",
+          "computed": "80",
+          "declared": "80",
+          "truth": true,
+          "feedback": "El paréntesis vale 10 y el producto 40. El corchete vale -23. Restar el corchete equivale a restar 17 y sumar 40: 57−17+4×10=80."
+        },
+        {
+          "text": "El valor correcto del paso «Resuelve el paréntesis interior» es 16.",
+          "target": "step",
+          "computed": "10",
+          "declared": "16",
+          "truth": false,
+          "feedback": "16=13+3: se sustituyó la resta por suma. El paréntesis 13−3 vale 10; el producto posterior es 4×10=40."
+        },
+        {
+          "text": "En otro cálculo, la expresión 75−[4−5×(6−8)] vale 81.",
+          "target": "independent-expression",
+          "computed": "61",
+          "declared": "81",
+          "truth": false,
+          "feedback": "El grupo interior vale −2; se resta el corchete completo. 75−[4−5×(6−8)] = 61. Se perdió el signo del producto al abrir el corchete. La afirmación no coincide."
+        }
+      ],
+      "review": {
+        "A": "Guía UNAH 2026, operaciones con números reales; OP-03. Evaluación de resta anidada con producto negativo y transferencia numérica de signo distinto. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+        "C": "Tres blancos independientes: paso, resultado y otro cálculo. El valor correcto del paso «Resuelve el paréntesis interior» es 16. 16=13+3: se sustituyó la resta por suma. El paréntesis 13−3 vale 10; el producto posterior es 4×10=40. | En otro cálculo, la expresión 75−[4−5×(6−8)] vale 81. El grupo interior vale −2; se resta el corchete completo. 75−[4−5×(6−8)] = 61. Se perdió el signo del producto al abrir el corchete. La afirmación no coincide.",
+        "D": "Datos y agrupaciones explícitos en «Calcula 57 − [17 − 4 × (13 − 3)]. ¿Cuál es el resultado?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero.",
+        "E": "El resultado solicitado es 80. El paréntesis vale 10 y el producto 40. El corchete vale -23. Restar el corchete equivale a restar 17 y sumar 40: 57−17+4×10=80. | El valor correcto del paso «Resuelve el paréntesis interior» es 16. 16=13+3: se sustituyó la resta por suma. El paréntesis 13−3 vale 10; el producto posterior es 4×10=40. | En otro cálculo, la expresión 75−[4−5×(6−8)] vale 81. El grupo interior vale −2; se resta el corchete completo. 75−[4−5×(6−8)] = 61. Se perdió el signo del producto al abrir el corchete. La afirmación no coincide.",
+        "F": "Evaluación de resta anidada con producto negativo y transferencia numérica de signo distinto. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+      }
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-0",
+      "hash": "d03f2c6258286873b03985e7b120ba052c3affdcc798364d65ffe3cbee12a53e",
+      "predecessor_hash": "abd323e83f63bb44ffa45631fe4f33ce2dc7d49dbce244466b191966c0d168fa",
+      "prompt": "Simplifica 3×(18−4)−3×18. ¿Qué valor se obtiene?",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "claims": [
+        {
+          "text": "El resultado correcto es 12.",
+          "target": "value",
+          "computed": "-12",
+          "declared": "12",
+          "truth": false,
+          "feedback": "Se perdió el signo negativo del término restante. El resultado correcto es -12."
+        },
+        {
+          "target": "identity",
+          "text": "En otro cálculo, la expresión 11×(5−□)+7×□ equivale para todo entero □ a 55−4×□.",
+          "truth": true,
+          "feedback": "El primer producto es 55−11×□; al añadir 7×□ queda 55−4×□. La equivalencia se mantiene para cualquier entero.",
+          "correct_expression": "55−4×□"
+        },
+        {
+          "text": "El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 4.",
+          "target": "step",
+          "computed": "4",
+          "declared": "4",
+          "truth": true,
+          "feedback": "El paso correcto da 4. Distribuye el factor sobre ambos términos: 3×18−3×4−3×18. Los productos iguales con signo opuesto se cancelan, por lo que queda −3×4=-12. Comprueba mediante cálculo directo."
+        }
+      ],
+      "review": {
+        "A": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribuir factor sobre una diferencia orientada y reunir coeficientes de signo opuesto. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+        "C": "Tres blancos independientes: paso, resultado y otro cálculo. El resultado correcto es 12. Se perdió el signo negativo del término restante. El resultado correcto es -12.",
+        "D": "Datos y agrupaciones explícitos en «Simplifica 3×(18−4)−3×18. ¿Qué valor se obtiene?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero.",
+        "E": "El resultado correcto es 12. Se perdió el signo negativo del término restante. El resultado correcto es -12. | En otro cálculo, la expresión 11×(5−□)+7×□ equivale para todo entero □ a 55−4×□. El primer producto es 55−11×□; al añadir 7×□ queda 55−4×□. La equivalencia se mantiene para cualquier entero. | El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 4. El paso correcto da 4. Distribuye el factor sobre ambos términos: 3×18−3×4−3×18. Los productos iguales con signo opuesto se cancelan, por lo que queda −3×4=-12. Comprueba mediante cálculo directo.",
+        "F": "Distribuir factor sobre una diferencia orientada y reunir coeficientes de signo opuesto. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+      }
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-1",
+      "hash": "e2b7ae50123ed4f270febe6e6eab1ad929b836bba835b7ff810dbc0a83d3960c",
+      "predecessor_hash": "319c1df8cf116b7335ca6ddc3004fa81c3f2a58f62ba25a0adf4487f349c30ef",
+      "prompt": "Simplifica 4×(21−5)−4×21. ¿Qué valor se obtiene?",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 21.",
+          "target": "step",
+          "computed": "5",
+          "declared": "21",
+          "truth": false,
+          "feedback": "Se conservó el sumando que se cancela. El paso correcto da 5."
+        },
+        {
+          "text": "El resultado correcto es 20.",
+          "target": "value",
+          "computed": "-20",
+          "declared": "20",
+          "truth": false,
+          "feedback": "Se perdió el signo negativo del término restante. El resultado correcto es -20."
+        },
+        {
+          "target": "identity",
+          "text": "En otro cálculo, la expresión 13×(□−6)−[5×□−18] equivale para todo entero □ a 8×□−60.",
+          "truth": true,
+          "feedback": "Quitar el corchete exige restar 5×□ y sumar 18; −78+18=−60. La equivalencia se mantiene para cualquier entero.",
+          "correct_expression": "8×□−60"
+        }
+      ],
+      "review": {
+        "A": "Guía UNAH 2026, operaciones con números reales; OP-03. Eliminar una resta de grupo con constante negativa y reunir los términos. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+        "C": "Tres blancos independientes: paso, resultado y otro cálculo. El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 21. Se conservó el sumando que se cancela. El paso correcto da 5. | El resultado correcto es 20. Se perdió el signo negativo del término restante. El resultado correcto es -20.",
+        "D": "Datos y agrupaciones explícitos en «Simplifica 4×(21−5)−4×21. ¿Qué valor se obtiene?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero.",
+        "E": "El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 21. Se conservó el sumando que se cancela. El paso correcto da 5. | El resultado correcto es 20. Se perdió el signo negativo del término restante. El resultado correcto es -20. | En otro cálculo, la expresión 13×(□−6)−[5×□−18] equivale para todo entero □ a 8×□−60. Quitar el corchete exige restar 5×□ y sumar 18; −78+18=−60. La equivalencia se mantiene para cualquier entero.",
+        "F": "Eliminar una resta de grupo con constante negativa y reunir los términos. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+      }
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-2",
+      "hash": "3e4e0b31fd9af5beda0bc971f143adacfe9df226dad24b8a03290c52afbecdc2",
+      "predecessor_hash": "715a77e6be8626c2377fc3190a8e305d690cf8c5c23c28837edccb26206eb0b1",
+      "prompt": "Simplifica 5×(24−6)−5×24. ¿Qué valor se obtiene?",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "claims": [
+        {
+          "text": "El resultado de la situación o expresión es -30.",
+          "target": "value",
+          "computed": "-30",
+          "declared": "-30",
+          "truth": true,
+          "feedback": "Distribuye el factor sobre ambos términos: 5×24−5×6−5×24. Los productos iguales con signo opuesto se cancelan, por lo que queda −5×6=-30. Comprueba mediante cálculo directo."
+        },
+        {
+          "text": "El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 6.",
+          "target": "step",
+          "computed": "6",
+          "declared": "6",
+          "truth": true,
+          "feedback": "El paso correcto da 6. Distribuye el factor sobre ambos términos: 5×24−5×6−5×24. Los productos iguales con signo opuesto se cancelan, por lo que queda −5×6=-30. Comprueba mediante cálculo directo."
+        },
+        {
+          "target": "identity",
+          "text": "En otro cálculo, la expresión (18×□−54)÷6+7 equivale para todo entero □ a 3×□−9.",
+          "truth": false,
+          "feedback": "Divide ambos términos del numerador entre 6: 3×□−9. Añade 7 y queda 3×□−2. Se omitió sumar 7 después de dividir. Por tanto, la equivalencia propuesta es falsa.",
+          "correct_expression": "3×□−2"
+        }
+      ],
+      "review": {
+        "A": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribuir un cociente por divisor constante y agregar el término final. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+        "C": "Tres blancos independientes: paso, resultado y otro cálculo. En otro cálculo, la expresión (18×□−54)÷6+7 equivale para todo entero □ a 3×□−9. Divide ambos términos del numerador entre 6: 3×□−9. Añade 7 y queda 3×□−2. Se omitió sumar 7 después de dividir. Por tanto, la equivalencia propuesta es falsa.",
+        "D": "Datos y agrupaciones explícitos en «Simplifica 5×(24−6)−5×24. ¿Qué valor se obtiene?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero.",
+        "E": "El resultado de la situación o expresión es -30. Distribuye el factor sobre ambos términos: 5×24−5×6−5×24. Los productos iguales con signo opuesto se cancelan, por lo que queda −5×6=-30. Comprueba mediante cálculo directo. | El valor correcto del paso «Identifica el sumando cuyo producto permanece con signo negativo» es 6. El paso correcto da 6. Distribuye el factor sobre ambos términos: 5×24−5×6−5×24. Los productos iguales con signo opuesto se cancelan, por lo que queda −5×6=-30. Comprueba mediante cálculo directo. | En otro cálculo, la expresión (18×□−54)÷6+7 equivale para todo entero □ a 3×□−9. Divide ambos términos del numerador entre 6: 3×□−9. Añade 7 y queda 3×□−2. Se omitió sumar 7 después de dividir. Por tanto, la equivalencia propuesta es falsa.",
+        "F": "Distribuir un cociente por divisor constante y agregar el término final. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+      }
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-3",
+      "hash": "bbfa09b7f6d0fe33c161ab9743e68cd181e500db31946fa4de2b9894182629f9",
+      "predecessor_hash": "9678c8ad901135f4eea835c73653d69258592d13d38d5d297d13fc9ea9d70818",
+      "prompt": "Simplifica 24×11−24×2+4×11−4×2. ¿Cuál es el valor?",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "claims": [
+        {
+          "text": "El resultado solicitado es 180.",
+          "target": "value",
+          "computed": "252",
+          "declared": "180",
+          "truth": false,
+          "feedback": "Se restaron los factores de los grupos que se suman. El resultado correcto es 252."
+        },
+        {
+          "target": "identity",
+          "text": "En otro cálculo, la expresión 19×□−76+7×□+28 equivale para todo entero □ a 26×□−48.",
+          "truth": true,
+          "feedback": "Reúne coeficientes 19+7 y constantes −76+28; queda 26×□−48. La equivalencia se mantiene para cualquier entero.",
+          "correct_expression": "26×□−48"
+        },
+        {
+          "text": "El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 13.",
+          "target": "step",
+          "computed": "9",
+          "declared": "13",
+          "truth": false,
+          "feedback": "Se sumaron los términos de la diferencia. El paso correcto da 9."
+        }
+      ],
+      "review": {
+        "A": "Guía UNAH 2026, operaciones con números reales; OP-03. Combinar coeficientes y constantes de signo distinto sin extraer un factor común inexistente. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+        "C": "Tres blancos independientes: paso, resultado y otro cálculo. El resultado solicitado es 180. Se restaron los factores de los grupos que se suman. El resultado correcto es 252. | El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 13. Se sumaron los términos de la diferencia. El paso correcto da 9.",
+        "D": "Datos y agrupaciones explícitos en «Simplifica 24×11−24×2+4×11−4×2. ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero.",
+        "E": "El resultado solicitado es 180. Se restaron los factores de los grupos que se suman. El resultado correcto es 252. | En otro cálculo, la expresión 19×□−76+7×□+28 equivale para todo entero □ a 26×□−48. Reúne coeficientes 19+7 y constantes −76+28; queda 26×□−48. La equivalencia se mantiene para cualquier entero. | El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 13. Se sumaron los términos de la diferencia. El paso correcto da 9.",
+        "F": "Combinar coeficientes y constantes de signo distinto sin extraer un factor común inexistente. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+      }
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-4",
+      "hash": "da93af2735060f6b7f779677dce42296cbbe1767e65b17a5a0a9b549008480de",
+      "predecessor_hash": "16b7e5907650c66807faa78844e534cd9b0f9f39d2b196a578322da06ab2f7d0",
+      "prompt": "Simplifica 27×12−27×3+5×12−5×3. ¿Cuál es el valor?",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 9.",
+          "target": "step",
+          "computed": "9",
+          "declared": "9",
+          "truth": true,
+          "feedback": "El paso correcto da 9. Agrupa cada par: 27×(12−3)+5×(12−3). Extrae la diferencia común 9: (27+5)×9=288. La expansión directa verifica el resultado."
+        },
+        {
+          "text": "El resultado solicitado es 198.",
+          "target": "value",
+          "computed": "288",
+          "declared": "198",
+          "truth": false,
+          "feedback": "Se restaron los factores de los grupos que se suman. El resultado correcto es 288."
+        },
+        {
+          "target": "identity",
+          "text": "En otro cálculo, la expresión 23×(□−5)+9×(5−□) equivale para todo entero □ a 14×(□−5).",
+          "truth": true,
+          "feedback": "Como 5−□=−(□−5), los factores exteriores se restan: 23−9=14. La equivalencia se mantiene para cualquier entero.",
+          "correct_expression": "14×(□−5)"
+        }
+      ],
+      "review": {
+        "A": "Guía UNAH 2026, operaciones con números reales; OP-03. Invertir diferencia en el segundo grupo y combinar factores exteriores. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+        "C": "Tres blancos independientes: paso, resultado y otro cálculo. El resultado solicitado es 198. Se restaron los factores de los grupos que se suman. El resultado correcto es 288.",
+        "D": "Datos y agrupaciones explícitos en «Simplifica 27×12−27×3+5×12−5×3. ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero.",
+        "E": "El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 9. El paso correcto da 9. Agrupa cada par: 27×(12−3)+5×(12−3). Extrae la diferencia común 9: (27+5)×9=288. La expansión directa verifica el resultado. | El resultado solicitado es 198. Se restaron los factores de los grupos que se suman. El resultado correcto es 288. | En otro cálculo, la expresión 23×(□−5)+9×(5−□) equivale para todo entero □ a 14×(□−5). Como 5−□=−(□−5), los factores exteriores se restan: 23−9=14. La equivalencia se mantiene para cualquier entero.",
+        "F": "Invertir diferencia en el segundo grupo y combinar factores exteriores. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+      }
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-5",
+      "hash": "e7410b1da5e3be73839db5ade7a8ef135e5f02e5292b72d88dc12a3d707cef06",
+      "predecessor_hash": "c18c2bc3d7dd1594a3c0351eb92d3ba6cb7c35352b3fddead0b4c71007e9c42f",
+      "prompt": "Simplifica 30×13−30×4+6×13−6×4. ¿Cuál es el valor?",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "claims": [
+        {
+          "text": "El resultado solicitado es 324.",
+          "target": "value",
+          "computed": "324",
+          "declared": "324",
+          "truth": true,
+          "feedback": "Agrupa cada par: 30×(13−4)+6×(13−4). Extrae la diferencia común 9: (30+6)×9=324. La expansión directa verifica el resultado."
+        },
+        {
+          "text": "El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 17.",
+          "target": "step",
+          "computed": "9",
+          "declared": "17",
+          "truth": false,
+          "feedback": "Se sumaron los términos de la diferencia. El paso correcto da 9."
+        },
+        {
+          "target": "identity",
+          "text": "En otro cálculo, la expresión (12×□+36)÷3−(2×□+5) equivale para todo entero □ a 2×□+17.",
+          "truth": false,
+          "feedback": "Divide el primer grupo: 4×□+12. Resta ambos términos del segundo: −2×□−5. Queda 2×□+7. Se sumó 5 en vez de restarlo al retirar el paréntesis. Por tanto, la equivalencia propuesta es falsa.",
+          "correct_expression": "2×□+7"
+        }
+      ],
+      "review": {
+        "A": "Guía UNAH 2026, operaciones con números reales; OP-03. Dividir una suma y restar una agrupación con constante. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+        "C": "Tres blancos independientes: paso, resultado y otro cálculo. El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 17. Se sumaron los términos de la diferencia. El paso correcto da 9. | En otro cálculo, la expresión (12×□+36)÷3−(2×□+5) equivale para todo entero □ a 2×□+17. Divide el primer grupo: 4×□+12. Resta ambos términos del segundo: −2×□−5. Queda 2×□+7. Se sumó 5 en vez de restarlo al retirar el paréntesis. Por tanto, la equivalencia propuesta es falsa.",
+        "D": "Datos y agrupaciones explícitos en «Simplifica 30×13−30×4+6×13−6×4. ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero.",
+        "E": "El resultado solicitado es 324. Agrupa cada par: 30×(13−4)+6×(13−4). Extrae la diferencia común 9: (30+6)×9=324. La expansión directa verifica el resultado. | El valor correcto del paso «Identifica la diferencia común de los dos grupos» es 17. Se sumaron los términos de la diferencia. El paso correcto da 9. | En otro cálculo, la expresión (12×□+36)÷3−(2×□+5) equivale para todo entero □ a 2×□+17. Divide el primer grupo: 4×□+12. Resta ambos términos del segundo: −2×□−5. Queda 2×□+7. Se sumó 5 en vez de restarlo al retirar el paréntesis. Por tanto, la equivalencia propuesta es falsa.",
+        "F": "Dividir una suma y restar una agrupación con constante. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+      }
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-6",
+      "hash": "3975fb767c3d2ba8f5ad32ea707346b0828e00203a94c531106187de9c8b5c6f",
+      "predecessor_hash": "174c48e9741da424cb21c8f49fb9b726767ad39d8e8869d9fa0bbe2c0239f0e7",
+      "prompt": "Calcula 24×(13−2)−4×(13+2). ¿Cuál es el valor?",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "claims": [
+        {
+          "text": "El resultado solicitado es 324.",
+          "target": "value",
+          "computed": "204",
+          "declared": "324",
+          "truth": false,
+          "feedback": "Se cambió la resta exterior por suma. El resultado correcto es 204."
+        },
+        {
+          "target": "identity",
+          "text": "En otro cálculo, la expresión −3×[2×(□−4)+5] equivale para todo entero □ a −6×□+9.",
+          "truth": true,
+          "feedback": "El corchete es 2×□−8+5=2×□−3. Multiplicar por −3 deja −6×□+9. La equivalencia se mantiene para cualquier entero.",
+          "correct_expression": "−6×□+9"
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el primer producto completo» es 264.",
+          "target": "step",
+          "computed": "264",
+          "declared": "264",
+          "truth": true,
+          "feedback": "El paso correcto da 264. Los grupos no son idénticos y no se pueden cancelar. El primero vale 264; el segundo vale 60. Resta el segundo producto completo: 204."
+        }
+      ],
+      "review": {
+        "A": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribuir factor negativo sobre una agrupación anidada; recuperar constante positiva. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+        "C": "Tres blancos independientes: paso, resultado y otro cálculo. El resultado solicitado es 324. Se cambió la resta exterior por suma. El resultado correcto es 204.",
+        "D": "Datos y agrupaciones explícitos en «Calcula 24×(13−2)−4×(13+2). ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero.",
+        "E": "El resultado solicitado es 324. Se cambió la resta exterior por suma. El resultado correcto es 204. | En otro cálculo, la expresión −3×[2×(□−4)+5] equivale para todo entero □ a −6×□+9. El corchete es 2×□−8+5=2×□−3. Multiplicar por −3 deja −6×□+9. La equivalencia se mantiene para cualquier entero. | El valor correcto del paso «Calcula el primer producto completo» es 264. El paso correcto da 264. Los grupos no son idénticos y no se pueden cancelar. El primero vale 264; el segundo vale 60. Resta el segundo producto completo: 204.",
+        "F": "Distribuir factor negativo sobre una agrupación anidada; recuperar constante positiva. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+      }
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-7",
+      "hash": "46cd20a55d7e1630aae70f0a4b1e56b2ed41497ca7d3dd9ec178b728cde0524d",
+      "predecessor_hash": "0327165b411578b66742843f190b283848faee46d904dffea85d16cdc793736c",
+      "prompt": "Calcula 27×(14−3)−5×(14+3). ¿Cuál es el valor?",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "claims": [
+        {
+          "text": "El valor correcto del paso «Calcula el primer producto completo» es 375.",
+          "target": "step",
+          "computed": "297",
+          "declared": "375",
+          "truth": false,
+          "feedback": "Se multiplicó únicamente el primer término. El paso correcto da 297."
+        },
+        {
+          "text": "El resultado solicitado es 382.",
+          "target": "value",
+          "computed": "212",
+          "declared": "382",
+          "truth": false,
+          "feedback": "Se cambió la resta exterior por suma. El resultado correcto es 212."
+        },
+        {
+          "target": "identity",
+          "text": "En otro cálculo, la expresión (□+4)×9−(□+4)×3+2×□ equivale para todo entero □ a 8×□+24.",
+          "truth": true,
+          "feedback": "Extrae 6×(□+4) de los dos productos y agrega 2×□; queda 8×□+24. La equivalencia se mantiene para cualquier entero.",
+          "correct_expression": "8×□+24"
+        }
+      ],
+      "review": {
+        "A": "Guía UNAH 2026, operaciones con números reales; OP-03. Extraer factor común de dos grupos y añadir término variable independiente. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+        "C": "Tres blancos independientes: paso, resultado y otro cálculo. El valor correcto del paso «Calcula el primer producto completo» es 375. Se multiplicó únicamente el primer término. El paso correcto da 297. | El resultado solicitado es 382. Se cambió la resta exterior por suma. El resultado correcto es 212.",
+        "D": "Datos y agrupaciones explícitos en «Calcula 27×(14−3)−5×(14+3). ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero.",
+        "E": "El valor correcto del paso «Calcula el primer producto completo» es 375. Se multiplicó únicamente el primer término. El paso correcto da 297. | El resultado solicitado es 382. Se cambió la resta exterior por suma. El resultado correcto es 212. | En otro cálculo, la expresión (□+4)×9−(□+4)×3+2×□ equivale para todo entero □ a 8×□+24. Extrae 6×(□+4) de los dos productos y agrega 2×□; queda 8×□+24. La equivalencia se mantiene para cualquier entero.",
+        "F": "Extraer factor común de dos grupos y añadir término variable independiente. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+      }
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-8",
+      "hash": "6600f69b9fa55f213c00373e6c3e44b2631554363d070fca55a9da72288563ca",
+      "predecessor_hash": "c819cf7588cceb675a8f3e8f91f325d46266bce4f4e7ed1756989d949509eb41",
+      "prompt": "Calcula 30×(15−4)−6×(15+4). ¿Cuál es el valor?",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "claims": [
+        {
+          "text": "El resultado solicitado es 216.",
+          "target": "value",
+          "computed": "216",
+          "declared": "216",
+          "truth": true,
+          "feedback": "Los grupos no son idénticos y no se pueden cancelar. El primero vale 330; el segundo vale 114. Resta el segundo producto completo: 216."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el primer producto completo» es 330.",
+          "target": "step",
+          "computed": "330",
+          "declared": "330",
+          "truth": true,
+          "feedback": "El paso correcto da 330. Los grupos no son idénticos y no se pueden cancelar. El primero vale 330; el segundo vale 114. Resta el segundo producto completo: 216."
+        },
+        {
+          "target": "identity",
+          "text": "En otro cálculo, la expresión 5×(3×□−2)−[4×(□+7)−6] equivale para todo entero □ a 11×□−44.",
+          "truth": false,
+          "feedback": "Expande 15×□−10−4×□−28+6; quedan 11×□−32. La resta del corchete cambia −6 a +6, no a −6. Por tanto, la equivalencia propuesta es falsa.",
+          "correct_expression": "11×□−32"
+        }
+      ],
+      "review": {
+        "A": "Guía UNAH 2026, operaciones con números reales; OP-03. Distribuir dos productos anidados y conservar los signos de una resta exterior. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+        "C": "Tres blancos independientes: paso, resultado y otro cálculo. En otro cálculo, la expresión 5×(3×□−2)−[4×(□+7)−6] equivale para todo entero □ a 11×□−44. Expande 15×□−10−4×□−28+6; quedan 11×□−32. La resta del corchete cambia −6 a +6, no a −6. Por tanto, la equivalencia propuesta es falsa.",
+        "D": "Datos y agrupaciones explícitos en «Calcula 30×(15−4)−6×(15+4). ¿Cuál es el valor?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero.",
+        "E": "El resultado solicitado es 216. Los grupos no son idénticos y no se pueden cancelar. El primero vale 330; el segundo vale 114. Resta el segundo producto completo: 216. | El valor correcto del paso «Calcula el primer producto completo» es 330. El paso correcto da 330. Los grupos no son idénticos y no se pueden cancelar. El primero vale 330; el segundo vale 114. Resta el segundo producto completo: 216. | En otro cálculo, la expresión 5×(3×□−2)−[4×(□+7)−6] equivale para todo entero □ a 11×□−44. Expande 15×□−10−4×□−28+6; quedan 11×□−32. La resta del corchete cambia −6 a +6, no a −6. Por tanto, la equivalencia propuesta es falsa.",
+        "F": "Distribuir dos productos anidados y conservar los signos de una resta exterior. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+      }
+    },
+    {
+      "id": "math-m3-aritmetica-operaciones-clasificar-avanzado-9",
+      "hash": "fba07f839fccbce379edb9fa40c91db187ba9393e39539edd11f9be14b409084",
+      "predecessor_hash": "3f8d2c20783acce3fd8f895edbb7d5bf88371cffb57007bdb6fe28b24bd542b7",
+      "prompt": "Calcula 10 − √49 × 3 + (12 − 3) ÷ 3. ¿Cuál es el resultado?",
+      "objective_ids": [
+        "OP-01",
+        "OP-04"
+      ],
+      "claims": [
+        {
+          "text": "El resultado solicitado es 34.",
+          "target": "value",
+          "computed": "-8",
+          "declared": "34",
+          "truth": false,
+          "feedback": "34=10+21+3: se sumó √49×3 en lugar de restarlo. √49=7, 7×3=21, (12−3)÷3=3; 10−21+3=−8."
+        },
+        {
+          "text": "En otro cálculo, la expresión 28−√16×2+(16−6)÷2 vale 25.",
+          "target": "independent-expression",
+          "computed": "25",
+          "declared": "25",
+          "truth": true,
+          "feedback": "Raíz principal y producto primero; el cociente se aplica al grupo completo. 28−√16×2+(16−6)÷2 = 25. La afirmación coincide."
+        },
+        {
+          "text": "El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es -21.",
+          "target": "step",
+          "computed": "21",
+          "declared": "-21",
+          "truth": false,
+          "feedback": "El producto pedido es √49×3=7×3=21. −21 es el término con la resta exterior incorporada; el paso solicita solo el producto, no su signo en la expresión completa."
+        }
+      ],
+      "review": {
+        "A": "Guía UNAH 2026, operaciones con números reales; OP-01/OP-04. Raíz principal, producto, cociente de diferencia y suma/resta orientada; el producto solicitado no incluye la resta exterior. La equivalencia con □ representa una propiedad de operaciones sobre enteros, no resolución de un tema ajeno.",
+        "C": "Tres blancos independientes: paso, resultado y otro cálculo. El resultado solicitado es 34. 34=10+21+3: se sumó √49×3 en lugar de restarlo. √49=7, 7×3=21, (12−3)÷3=3; 10−21+3=−8. | El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es -21. El producto pedido es √49×3=7×3=21. −21 es el término con la resta exterior incorporada; el paso solicita solo el producto, no su signo en la expresión completa.",
+        "D": "Datos y agrupaciones explícitos en «Calcula 10 − √49 × 3 + (12 − 3) ÷ 3. ¿Cuál es el resultado?»; paso identificado y otro cálculo separado. En equivalencias, □ representa cualquier entero.",
+        "E": "El resultado solicitado es 34. 34=10+21+3: se sumó √49×3 en lugar de restarlo. √49=7, 7×3=21, (12−3)÷3=3; 10−21+3=−8. | En otro cálculo, la expresión 28−√16×2+(16−6)÷2 vale 25. Raíz principal y producto primero; el cociente se aplica al grupo completo. 28−√16×2+(16−6)÷2 = 25. La afirmación coincide. | El valor correcto del paso «Calcula el producto de la raíz principal por el factor» es -21. El producto pedido es √49×3=7×3=21. −21 es el término con la resta exterior incorporada; el paso solicita solo el producto, no su signo en la expresión completa.",
+        "F": "Raíz principal, producto, cociente de diferencia y suma/resta orientada; el producto solicitado no incluye la resta exterior. Carga relativa al nivel del subtema, calibración cualitativa 7.10."
+      }
+    }
+  ]
+}

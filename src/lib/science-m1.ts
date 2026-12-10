@@ -19,6 +19,7 @@ export type ScienceItem={
  reviewStatus:"editorial-draft";cognitiveStage:1|2|3;operation:string;requiredEvidence:string[];
  oracle:{concept:string;property:string;scenario:string};
  options:string[];answerIndex:number;
+ causalFeedback?:{optionExplanations?:string[];stepOptionExplanations?:string[][]};
  assertions:{text:string;truth:boolean}[];
  steps:{label:string;choices:string[];answerIndex:number}[];
 };
@@ -253,6 +254,59 @@ const DATA:Record<string,readonly ScienceFact[]>={
 ]
 };
 const slug=(s:string)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+// R110: distinct visible evidence for the first ten quiz cases at each level; no new IDs.
+const CELL_QUIZ_CONTEXTS:readonly (readonly string[])[]=[
+  [
+    "Una célula permite el paso de agua por canales, pero restringe el de ciertos iones. ¿Qué propiedad de la membrana explica esta diferencia?",
+    "Una proteína transportadora se bloquea y disminuye la entrada de glucosa, mientras el agua sigue atravesando la membrana. ¿Qué función de la membrana se evidencia?",
+    "Dos membranas tienen igual superficie y reciben la misma concentración de soluto. Solo aquella con un transportador específico incorpora el soluto. ¿Qué propiedad explica que la superficie por sí sola no determine el intercambio?"
+  ],
+  [
+    "En una célula eucariota, se observa una región rodeada por una doble membrana con cromosomas. ¿Qué función del núcleo identifica esta evidencia?",
+    "Una tinción del ADN revela cromosomas dentro de un compartimento delimitado. ¿Qué propiedad de ese compartimento distingue su organización de la nucleoide bacteriana?",
+    "Se aísla una fracción celular con envoltura doble y cromatina; otra contiene ribosomas libres. ¿Qué propiedad explica que la primera, y no la segunda, sea el compartimento principal del genoma nuclear?"
+  ],
+  [
+    "Un complejo celular une aminoácidos siguiendo instrucciones del ARN mensajero. ¿Qué función corresponde al ribosoma?",
+    "Se detiene la traducción de ARN mensajero, aunque todavía se detecta ADN y ATP. ¿Cuál función de los ribosomas se ha inhibido directamente?",
+    "Dos tratamientos bloquean procesos diferentes: X impide el ensamblaje de aminoácidos a partir de ARN mensajero, Y impide el empaquetamiento de proteínas ya formadas. ¿Qué propiedad permite atribuir X al ribosoma y no al Golgi?"
+  ],
+  [
+    "En una célula aerobia, un organelo utiliza productos de la degradación de nutrientes para generar ATP. ¿Qué función corresponde a la mitocondria?",
+    "Una célula conserva la glucólisis, pero al inhibirse la cadena respiratoria mitocondrial disminuye la producción de ATP. ¿Qué función se afecta directamente?",
+    "Con oxígeno y nutrientes disponibles, una alteración de la membrana interna mitocondrial reduce el gradiente de protones. ¿Qué función explica la disminución de ATP sin concluir que toda síntesis celular de ATP desaparece?"
+  ],
+  [
+    "En una célula de hoja, un organelo posee pigmentos que captan luz para la fotosíntesis. ¿Qué propiedad corresponde al cloroplasto?",
+    "Una célula de hoja recibe luz y CO₂; una alteración del organelo fotosintético reduce la fijación de carbono. ¿Qué propiedad del cloroplasto explica su participación?",
+    "Se comparan células de raíz y de hoja de la misma planta. Ambas respiran, pero solo las de hoja observadas fijan CO₂ bajo iluminación. ¿Qué propiedad del cloroplasto explica esa diferencia sin atribuir la fotosíntesis a toda célula vegetal?"
+  ],
+  [
+    "En una célula vegetal, una capa de celulosa se encuentra por fuera de la membrana. ¿Qué función corresponde a la pared celular?",
+    "Al retirar experimentalmente la pared de una célula vegetal, la membrana permanece pero la célula pierde rigidez. ¿Qué propiedad de la pared explica el cambio?",
+    "Dos células vegetales conservan membranas funcionales; una tiene pared intacta y otra no. Al entrar agua, la segunda se deforma más. ¿Qué función de la pared explica la diferencia sin confundirla con el transporte selectivo?"
+  ],
+  [
+    "Al observar una célula eucariota se distingue el medio interno y sus estructuras fuera del núcleo. ¿Qué descripción corresponde al citoplasma?",
+    "En una preparación celular se separa el núcleo y queda una fracción con citosol y organelos. ¿Qué descripción identifica la fracción?",
+    "Una fracción contiene enzimas solubles y organelos membranosos, pero no el núcleo intacto. ¿Qué descripción permite distinguir el citoplasma del citosol solo?"
+  ],
+  [
+    "Una bacteria tiene ADN y ribosomas, pero no presenta envoltura nuclear. ¿Qué propiedad corresponde a la organización procariota?",
+    "Dos células tienen membrana y material hereditario; en una, el ADN está en una región sin membrana nuclear. ¿Qué propiedad permite clasificar esa célula como procariota?",
+    "Un microorganismo contiene ADN, ribosomas y membrana plasmática; la microscopía muestra una región de ADN sin envoltura nuclear. ¿Qué propiedad diagnóstica permite distinguirlo de una célula eucariota típica sin usar el tamaño como criterio?"
+  ],
+  [
+    "Una célula vegetal posee un gran compartimento lleno de líquido que contribuye a su firmeza. ¿Qué función corresponde a la vacuola central?",
+    "Una célula de hoja pierde agua y se vuelve flácida sin que se rompa la pared. ¿Qué función de la vacuola central explica su contribución a la firmeza?",
+    "Una célula vegetal con pared intacta pierde agua de su vacuola en una solución hipertónica y disminuye su presión interna. ¿Qué propiedad vincula el almacenamiento de agua con el cambio de turgencia?"
+  ],
+  [
+    "En una célula secretora se observan membranas con ribosomas adheridos. ¿Qué función corresponde al retículo endoplasmático rugoso?",
+    "Una proteína destinada a exportarse comienza a sintetizarse en ribosomas asociados a membranas del retículo. ¿Qué función corresponde a ese retículo?",
+    "Una célula sintetiza proteínas citosólicas normalmente, pero falla la entrada de proteínas de secreción al lumen del retículo. ¿Qué propiedad explica que se afecte selectivamente la vía secretora y no toda traducción?"
+  ]
+];
 function choose<T>(xs:readonly T[],shift:number):{values:T[];answerIndex:number}{
  const p=((shift%xs.length)+xs.length)%xs.length;
  const values=[...xs.slice(p),...xs.slice(0,p)];
@@ -278,7 +332,7 @@ export function scienceModel(topic:string,subtopic:string,level:Level,mode:Mode,
  const intro=level==="principiante"?(variant===0?`Identifica la propiedad científica del concepto «${fact.concept}».`:`Relaciona el caso «${context}» con «${fact.concept}» e identifica su propiedad.`):
   level==="intermedio"?`Situación de estudio: ${context}. Para analizarla se considera «${fact.concept}». ¿Cuál descripción es apropiada?`:
   `Análisis y descarte de hipótesis: ${context}. Se evalúa el papel de «${fact.concept}» frente a otras explicaciones. ¿Qué conclusión es coherente con el conocimiento científico?`;
- const prompt=mode==="clasificar"?`${intro} Evalúa tres afirmaciones sin confundir las funciones de conceptos diferentes. Caso ${variant+1}.`:
+ const prompt=subtopic==="Célula"&&mode==="quiz"&&index<10?CELL_QUIZ_CONTEXTS[index][levelN-1]:mode==="clasificar"?`${intro} Evalúa tres afirmaciones sin confundir las funciones de conceptos diferentes. Caso ${variant+1}.`:
   mode==="quiz"?`${intro} Selecciona una respuesta. Caso ${variant+1}.`:
   `Caso para reconstruir la relación entre observación y explicación: ${context}. Identifica el concepto y después la propiedad que corresponde. Caso ${variant+1}.`;
  const options=choose([fact.property,...distractors.map(x=>x.property)],index+levelN);
@@ -293,7 +347,10 @@ export function scienceModel(topic:string,subtopic:string,level:Level,mode:Mode,
   {label:"Primero identifica el concepto que corresponde al caso descrito",choices:names.values,answerIndex:names.answerIndex},
   {label:"Después selecciona la función o propiedad que explica el caso",choices:options.values,answerIndex:options.answerIndex}
  ];
- const explanation=`En la situación «${fact.scenario}», el concepto «${fact.concept}» se vincula con esta propiedad: ${fact.property}. Esa relación es la que se debe reconocer. «${distractors[0].concept}» se relaciona, en cambio, con «${distractors[0].property}», por lo que no sustituye el criterio solicitado.`;
+ const legacyExplanation=`En la situación «${fact.scenario}», el concepto «${fact.concept}» se vincula con esta propiedad: ${fact.property}. Esa relación es la que se debe reconocer. «${distractors[0].concept}» se relaciona, en cambio, con «${distractors[0].property}», por lo que no sustituye el criterio solicitado.`;
+ const explanation=subtopic==="Célula"&&mode==="quiz"&&index<10?
+  `La evidencia del enunciado se interpreta mediante «${fact.concept}»: ${fact.property}. ${distractors.map(d=>`La alternativa «${d.property}» corresponde a «${d.concept}», no a la función o estructura diagnosticada en este caso.`).join(" ")}`:
+  legacyExplanation;
  const id="science-m1-"+[topic,subtopic,mode,level,index].map(x=>slug(String(x))).join("-");
  return {id,topic,subtopic,level,mode,index,concept:fact.concept,prompt,expected:fact.property,explanation,
   formula:`Observación: ${fact.scenario} → concepto: ${fact.concept} → criterio: ${fact.property}`,

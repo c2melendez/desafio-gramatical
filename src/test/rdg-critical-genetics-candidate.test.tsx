@@ -42,3 +42,66 @@ it("R74 independent cross enumeration and hidden matrix in transfer",()=>{
  const task=GENETICS_REVIEW.lessons.find(x=>x.id==="GE-A2")!;
  render(<ReviewActivity task={task} transfer/>);expect(screen.queryByRole("table")).not.toBeInTheDocument();expect(screen.queryByRole("region",{name:"Organizador de razonamiento"})).not.toBeInTheDocument();
 });
+
+// Reuse the existing Bridge. No new renderer, answer requirement or transfer aid.
+it("Genética: eight visible foundations before response and optional worked examples; transfer remains isolated",()=>{
+ expect(GENETICS_REVIEW.lessons).toHaveLength(8);expect(GENETICS_REVIEW.transfer).toHaveLength(8);
+ for(const task of GENETICS_REVIEW.lessons){
+  expect(task.bridge!.length).toBeGreaterThanOrEqual(5);
+  render(<ReviewActivity task={task}/>);
+  const region=screen.getByRole("region",{name:"Organizador de razonamiento"});
+  expect(region).toHaveTextContent(task.bridge![0].text);
+  expect(screen.getByRole("button",{name:"Comprobar"})).toBeDisabled();
+  for(let i=1;i<task.bridge!.length;i++)fireEvent.click(screen.getByRole("button",{name:"Revelar siguiente paso"}));
+  expect(region).toHaveTextContent(task.bridge!.at(-1)!.text);
+  expect(screen.getByRole("button",{name:"Revelar siguiente paso"})).toBeDisabled();cleanup();
+  render(<ReviewActivity task={task} transfer/>);expect(screen.queryByRole("region",{name:"Organizador de razonamiento"})).not.toBeInTheDocument();expect(screen.queryByRole("table")).not.toBeInTheDocument();cleanup();
+ }
+ // Independent enumeration of the extra worked examples, not a new bank key.
+ const outcomes=(a:string[],b:string[])=>a.flatMap(x=>b.map(y=>x+y));
+ expect(outcomes(["M","m"],["m","m"]).filter(x=>x==="mm").length*outcomes(["N","n"],["N","n"]).filter(x=>x==="nn").length/16).toBe(1/8);
+ const births=["R","d"].flatMap(a=>["R","d"].flatMap(b=>["R","d"].map(c=>a+b+c)));
+ expect(births.filter(x=>[...x].filter(y=>y==="R").length===2).length/births.length).toBe(3/8);
+ console.log("ADM_GENETICS_REPASO_FOUNDATIONS "+JSON.stringify({foundations:8,worked_examples:11,transfer_preserved:8,renderer:"SharedReview",rdg_ready:false,new_pass:0}));
+});
+
+it("Genética: applies codominance beyond ABO through optional guided practice",()=>{
+ const task=GENETICS_REVIEW.lessons.find(lesson=>lesson.id==="GE-A2")!;
+ const gametes=["L","P"];
+ const offspring=gametes.flatMap(first=>gametes.map(second=>first+second));
+ const expectedCount=14*offspring.filter(genotype=>new Set(genotype).size===2).length/offspring.length;
+ render(<ReviewActivity task={task}/>);
+ const organizer=screen.getByRole("region",{name:"Organizador de razonamiento"});
+ expect(organizer).toHaveTextContent("Con codominancia se observan los dos rasgos del heterocigoto");
+ expect(organizer).not.toHaveTextContent("LP × LP");
+ fireEvent.click(screen.getByRole("button",{name:"Revelar siguiente paso"}));
+ fireEvent.click(screen.getByRole("button",{name:"Revelar siguiente paso"}));
+ fireEvent.click(screen.getByRole("button",{name:"Revelar siguiente paso"}));
+ expect(organizer).toHaveTextContent("LP × LP");
+ expect(organizer).toHaveTextContent(`se esperan ${expectedCount} con líneas y puntos`);
+ cleanup();
+ render(<ReviewActivity task={GENETICS_REVIEW.transfer.find(item=>item.id==="GE-T2")!} transfer/>);
+ expect(screen.queryByText(/LP × LP/)).not.toBeInTheDocument();
+});
+
+it("CRITICAL_REVIEW: foundations before response and optional worked examples without transfer leakage",()=>{
+ const anchors=["Un hecho comprobable puede contrastarse","Una tesis es la afirmación o propuesta que se defiende","El propósito comunicativo puede ser informar"];
+ for(const [index,task] of CRITICAL_REVIEW.lessons.entries()){
+  render(<ReviewActivity task={task}/>);
+  const organizer=screen.getByRole("region",{name:"Organizador de razonamiento"});
+  expect(organizer).toHaveTextContent(anchors[index]);
+  expect(organizer).not.toHaveTextContent("Ejemplo resuelto:");
+  expect(screen.getByRole("button",{name:"Comprobar"})).toBeDisabled();
+  expect(within(screen.getByRole("group",{name:"Respuestas"})).getAllByRole("button").every(b=>!b.hasAttribute("disabled"))).toBe(true);
+  for(let i=1;i<task.bridge!.length;i++)fireEvent.click(screen.getByRole("button",{name:"Revelar siguiente paso"}));
+  expect(organizer).toHaveTextContent("Ejemplo resuelto:");
+  cleanup();
+ }
+ for(const task of CRITICAL_REVIEW.transfer){
+  render(<ReviewActivity task={task} transfer/>);
+  expect(screen.queryByRole("region",{name:"Organizador de razonamiento"})).not.toBeInTheDocument();
+  expect(screen.queryByText(/Ejemplo resuelto:/)).not.toBeInTheDocument();
+  expect(screen.queryByRole("button",{name:"Necesito una pista"})).not.toBeInTheDocument();
+  cleanup();
+ }
+});

@@ -5,7 +5,7 @@ import {useEffect,useState,useRef} from "react";
 import {emptyLedger,recordRound,roundResult} from "@/lib/round-ledger";
 import {LEVELS,LEVEL_LABEL,saveHistory,type Level,type Mode,type Mistake} from "@/lib/grammar";
 import {scienceTopic,SCIENCE_SUBTOPICS,SCIENCE_MODES,type ScienceItem} from "@/lib/science-m1";
-import {scienceM3Pool} from "@/lib/science-m3";
+import {scienceCE01FullCandidatePool} from "@/lib/science-cell-ce01-provider";
 import {gameNames} from "@/lib/phuma-catalog";
 import {studyReturn} from "@/lib/study-context";
 import {GameSessionHeader,ROUNDS_PER_GAME} from "@/components/games/GameSessionHeader";
@@ -37,14 +37,14 @@ function MathPlay(){
  const advanced=useRef(-1);
  const attemptId=useRef("");
  useEffect(()=>{
-  const bank=scienceM3Pool(topic,subtema,nivel,modo),key=rotationKey("naturales",topic,subtema,modo,nivel);
+  const bank=scienceCE01FullCandidatePool(topic,subtema,nivel,modo),key=rotationKey("naturales",topic,subtema,modo,nivel);
   const chosen=selectRotation(bank,readRotation(key,bank.map(x=>x.id)),ROUNDS_PER_GAME);
   ledger.current=emptyLedger();advanced.current=-1;attemptId.current=newAttemptId();
   setItems(chosen);setIndex(0);setCorrect(0);setTotal(0);setScore(0);setStreak(0);setBest(0);setMistakes([]);setFinished(false);
  },[topic,subtema,nivel,modo,run]);
  const report=(ok:boolean,given:string)=>{
   if(!items||total>index)return;
-  const item=items[index],bank=scienceM3Pool(topic,subtema,nivel,modo),key=rotationKey("naturales",topic,subtema,modo,nivel);
+  const item=items[index],bank=scienceCE01FullCandidatePool(topic,subtema,nivel,modo),key=rotationKey("naturales",topic,subtema,modo,nivel);
   const updated=recordRound(ledger.current,{id:item.id,correct:ok});
   if(updated===ledger.current)return;
   ledger.current=updated;
@@ -92,6 +92,6 @@ function MathPlay(){
  return <main id="contenido-principal" tabIndex={-1} className="mx-auto max-w-2xl px-4 py-5 space-y-5">
   <GameSessionHeader context={`${subtema} · ${levelName}`} title={title} round={index+1} score={score}
    streak={streak} onRestart={()=>setRun(x=>x+1)} returnTo={returnTo}/>
-  <ScienceExerciseCard key={item.id} item={item} onResult={report} onNext={next} isLast={index===items.length-1}/>
+  <ScienceExerciseCard key={run+":"+item.id} item={item} onResult={report} onNext={next} isLast={index===items.length-1}/>
  </main>;
 }

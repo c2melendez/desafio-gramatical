@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import re
 import subprocess
 from pathlib import Path
 
@@ -20,8 +21,18 @@ REQUIRED = {
 }
 VALID = {'PASS','FAIL','SKIP','NOT_RUN','NOT_APPLICABLE'}
 
+def valid_seconds(value):
+    # JSON permits arbitrarily large integers; converting them to float can
+    # raise OverflowError. Integer durations need no floating conversion.
+    return (type(value) is int and value >= 0 or
+            type(value) is float and math.isfinite(value) and value >= 0)
+
 def inspect(report, sha):
     problems=[]
+    if not isinstance(report,dict):
+        return {'integrity':'FAIL','closure_ready':False,'problems':['informe inválido']}
+    if 'version' in report and (type(report['version']) is not int or report['version'] not in (1,2,3)):
+        problems.append('versión inválida')
     stages=report.get('stages', [])
     if not isinstance(stages,list):
         return {'integrity':'FAIL','closure_ready':False,'problems':['stages no es lista']}
@@ -30,45 +41,65 @@ def inspect(report, sha):
         if not isinstance(stage,dict):
             problems.append('etapa inválida');continue
         name=stage.get('name')
+        if not isinstance(name,str) or not name.strip():
+            problems.append('nombre de etapa inválido');continue
+        if name in REQUIRED and stage.get('required') is not True:
+            problems.append('obligación no marcada como requerida: '+name)
         if name in by:problems.append('etapa duplicada: '+str(name))
         by[name]=stage
-        if stage.get('status') not in VALID:problems.append('estado inválido: '+str(name))
-        if stage.get('status')=='PASS' and stage.get('command') is not None and stage.get('exit_code')!=0:
+        if not isinstance(stage.get('status'),str) or stage.get('status') not in VALID:problems.append('estado inválido: '+str(name))
+        if stage.get('status')=='PASS' and (not isinstance(stage.get('command'),list) or not stage['command'] or not all(isinstance(v,str) and v for v in stage['command']) or type(stage.get('exit_code')) is not int or stage['exit_code']!=0):
             problems.append('PASS sin código cero: '+str(name))
-        if stage.get('status')=='FAIL' and stage.get('command') is not None and stage.get('exit_code')==0:
+        if stage.get('status')=='FAIL' and stage.get('command') is not None and ('exit_code' in stage and (type(stage['exit_code']) is not int or stage['exit_code']==0) or 'exit_code' not in stage and 'shared_execution_from' not in stage and (not isinstance(stage.get('error'),str) or not stage['error'].strip())):
             problems.append('FAIL con código cero: '+str(name))
-        if stage.get('status')=='NOT_APPLICABLE' and not stage.get('reason'):
+        # The current runner always executes every required obligation.
+        # Legacy reports retain their original N/A interpretation.
+        if type(report.get('version')) is int and report['version']==3 and name in REQUIRED:
+            if stage.get('status')=='NOT_APPLICABLE':
+                problems.append('obligación actual no admite N/A: '+name)
+            if stage.get('status')=='PASS' and 'shared_execution_from' not in stage:
+                if not valid_seconds(stage.get('seconds')) or not isinstance(stage.get('stdout'),str) or not isinstance(stage.get('stderr'),str):
+                    problems.append('PASS actual sin evidencia de ejecución: '+name)
+        if stage.get('status')=='NOT_APPLICABLE' and (not isinstance(stage.get('reason'),str) or not stage['reason'].strip()):
             problems.append('N/A sin justificación: '+str(name))
     shared = [s for s in by.values() if 'shared_execution_from' in s]
+    allowed = {'regresion_y_funcional': ('regresion_suite_existente', ['bun','run','test'])}
+    if report.get('version') == 3:
+        allowed['mutacion_critica'] = ('mutaciones_m0_integracion_y_progreso', ['node','--import','./scripts/ts-resolve.mjs','scripts/test-m0-critical-mutations.mjs'])
     for stage in shared:
         name = stage.get('name')
-        origin = by.get(stage.get('shared_execution_from'), {})
-        # One allowed same-report pair, not a generic trust mechanism.
-        valid = (report.get('version') == 2
-                 and name == 'regresion_y_funcional'
-                 and stage.get('shared_execution_from') == 'regresion_suite_existente'
-                 and stage.get('command') == origin.get('command') == ['bun','run','test']
+        ref = stage.get('shared_execution_from')
+        origin = by.get(ref, {}) if isinstance(ref,str) else {}
+        if 'exit_code' in origin:
+            exit_matches = type(origin['exit_code']) is int and type(stage.get('exit_code')) is int and stage['exit_code']==origin['exit_code']
+        else:
+            exit_matches = origin.get('status')=='FAIL' and isinstance(origin.get('error'),str) and bool(origin['error'].strip()) and 'exit_code' not in stage
+        # Explicit versioned allowlist; never accept generic command aliases.
+        expected = allowed.get(name)
+        valid = (type(report.get('version')) is int and report.get('version') in (2,3) and expected is not None
+                 and stage.get('shared_execution_from') == expected[0]
+                 and stage.get('command') == origin.get('command') == expected[1]
                  and stage.get('required') is True and origin.get('required') is True
                  and 'shared_execution_from' not in origin
                  and stage.get('status') == origin.get('status') in ('PASS', 'FAIL')
-                 and stage.get('exit_code') == origin.get('exit_code')
-                 and stage.get('seconds') == 0
+                 and exit_matches
+                 and type(stage.get('seconds')) in (int,float) and stage['seconds'] == 0
                  and 'stdout' not in stage and 'stderr' not in stage
                  and stages.index(origin) + 1 == stages.index(stage))
         if valid and stage['status'] == 'PASS':
             seconds = origin.get('seconds')
             valid = (type(origin.get('exit_code')) is int and origin['exit_code'] == 0
-                     and type(seconds) in (int, float) and math.isfinite(seconds) and seconds >= 0
+                     and valid_seconds(seconds)
                      and isinstance(origin.get('stdout'), str) and isinstance(origin.get('stderr'), str))
         if not valid:
             problems.append('ejecución compartida inválida: '+str(name))
-    if report.get('version') == 2 and len(shared) != 1:
-        problems.append('informe v2 requiere una referencia de regresión explícita')
+    if report.get('version') in (2,3) and {s.get('name') for s in shared} != set(allowed):
+        problems.append('referencias compartidas requeridas ausentes o alteradas')
     missing=REQUIRED-set(by)
     if missing:problems.append('etapas ausentes: '+', '.join(sorted(missing)))
     if report.get('module')!='M0':problems.append('módulo incorrecto')
     if report.get('revision')!=sha:problems.append('SHA de ejecución no coincide con checkout')
-    if len(str(sha))!=40:problems.append('SHA inválido')
+    if not isinstance(sha,str) or not re.fullmatch(r'[0-9a-f]{40}',sha):problems.append('SHA inválido')
     closure_ready=not problems and all(
         by[name].get('status')=='PASS' or
         (by[name].get('status')=='NOT_APPLICABLE' and by[name].get('reason'))

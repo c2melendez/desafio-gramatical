@@ -1,0 +1,306 @@
+{
+  "authority": "INDIVIDUAL_R119_REVIEW_NO_PASS",
+  "scope": "MAT-ARIT-01",
+  "criteria_revision": "7.9",
+  "local": {
+    "head": "594767a9f965be5fb4398450ecb728f628a4d9d7",
+    "run": 46764986914,
+    "job": 143063190024,
+    "conclusion": "success"
+  },
+  "bilateral": {
+    "head": "d462aeffa6644711d9b087a4acb1922da5e5734a",
+    "run": 46757785228,
+    "job": 143037975697,
+    "conclusion": "success"
+  },
+  "records": [
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-0",
+      "content_sha256": "c815838ef4c8d16cd50c3675f92c3d25b00eec5db8defc896c942401cb93d49a",
+      "prompt": "Completa (□+7)×6−(□−2)×4 = 80. El mismo entero sustituye ambos cuadros. ¿Cuál es?",
+      "key": "15",
+      "step": "50",
+      "mode": "quiz",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "anchors": [
+        "A8",
+        "A16"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026 p.6, OP-01/03; Distribuir productos de distinta pendiente y restar un grupo con constante negativa; reunir 2×□+50=80, obtener 15 y verificar 132−52=80."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Distribuir productos de distinta pendiente y restar un grupo con constante negativa; reunir 2×□+50=80, obtener 15 y verificar 132−52=80. Oráculo visible R119 aprobado."
+        },
+        "C": {
+          "score": 3,
+          "reason": "23 conserva −8 en vez de +8; 5 divide 30 entre el coeficiente original 6; 30 omite dividir por 2."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad explícita, agrupación visible y mismo entero en ambos cuadros; respuesta única."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Distribuir productos de distinta pendiente y restar un grupo con constante negativa; reunir 2×□+50=80, obtener 15 y verificar 132−52=80. 23 conserva −8 en vez de +8; 5 divide 30 entre el coeficiente original 6; 30 omite dividir por 2. Feedback de decisiones visibles verificado en R124."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Resuelve una igualdad con dos apariciones de incógnita en productos distintos, no tres inversas consecutivas."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Resuelve una igualdad con dos apariciones de incógnita en productos distintos, no tres inversas consecutivas. Sin coincidencias exactas ni estructurales locales y bilaterales observadas; máximo por sesión 1."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y 4 trayectorias de interfaz con feedback y continuación; no acredita lector de pantalla físico."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "local": {
+        "id": "math-m1-aritmetica-operaciones-quiz-avanzado-0",
+        "hash": "c815838ef4c8d16cd50c3675f92c3d25b00eec5db8defc896c942401cb93d49a",
+        "family": "r119-diferencia-productos-misma-incognita",
+        "mode": "quiz",
+        "prompt": "Completa (□+7)×6−(□−2)×4 = 80. El mismo entero sustituye ambos cuadros. ¿Cuál es?",
+        "fields": [
+          "Completa (□+7)×6−(□−2)×4 = 80. El mismo entero sustituye ambos cuadros. ¿Cuál es?"
+        ],
+        "exact": [],
+        "structural": [],
+        "appearances": 15,
+        "max_same_operation": 1,
+        "semantic_status": "REVIEW"
+      },
+      "bilateral": {
+        "scope": "projected-R116",
+        "id": "math-m1-aritmetica-operaciones-quiz-avanzado-0",
+        "hash": "c815838ef4c8d16cd50c3675f92c3d25b00eec5db8defc896c942401cb93d49a",
+        "exact": [],
+        "structural": [],
+        "near": [
+          {
+            "id": "adm-mat-arit-01-r3-op01-left-to-right",
+            "prompt": "¿Cuál es el valor de 48 ÷ 6 × 2?",
+            "score": 0.29411764705882354
+          },
+          {
+            "id": "matematicas-v2-avanzado-30",
+            "prompt": "¿Cuál es el valor de −3 × [4 − (−2)] + 5?",
+            "score": 0.2777777777777778
+          },
+          {
+            "id": "adm-mat-arit-01-r3-op04-fraction-power-sign",
+            "prompt": "¿Cuál es el valor de −(2/3)^2 + (−2/3)^2?",
+            "score": 0.23529411764705882
+          }
+        ],
+        "semantic_status": "REVIEW"
+      },
+      "ui_paths": 4,
+      "semantic_status": "REVIEW",
+      "activation_decision": "ELIGIBLE_PENDING_ACTIVATION"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-8",
+      "content_sha256": "2f1e02fb7bbaf73509ef75aebf1e9edd4856f19f4a4d0a6e7ee0bb98bfd0c9dd",
+      "prompt": "Completa 84−4×(□+3) = 2×(□−6)+18. El mismo entero sustituye ambos cuadros. ¿Cuál es?",
+      "key": "11",
+      "step": "6",
+      "mode": "quiz",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "anchors": [
+        "A8",
+        "A16"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026 p.6, OP-01/03; Restar 4×(□+3) y distribuir 2×(□−6); 72−4×□=2×□+6 implica 66=6×□; comprobar 28 en ambos miembros."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Restar 4×(□+3) y distribuir 2×(□−6); 72−4×□=2×□+6 implica 66=6×□; comprobar 28 en ambos miembros. Oráculo visible R119 aprobado."
+        },
+        "C": {
+          "score": 3,
+          "reason": "7 conserva +12 en el producto derecho; 33 resta coeficientes en vez de sumarlos; 66 omite división."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad explícita, agrupación visible y mismo entero en ambos cuadros; respuesta única."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Restar 4×(□+3) y distribuir 2×(□−6); 72−4×□=2×□+6 implica 66=6×□; comprobar 28 en ambos miembros. 7 conserva +12 en el producto derecho; 33 resta coeficientes en vez de sumarlos; 66 omite división. Feedback de decisiones visibles verificado en R124."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Reúne términos desconocidos en lados opuestos con signo exterior negativo y contrasta constantes."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Reúne términos desconocidos en lados opuestos con signo exterior negativo y contrasta constantes. Sin coincidencias exactas ni estructurales locales y bilaterales observadas; máximo por sesión 1."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y 4 trayectorias de interfaz con feedback y continuación; no acredita lector de pantalla físico."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "local": {
+        "id": "math-m1-aritmetica-operaciones-quiz-avanzado-8",
+        "hash": "2f1e02fb7bbaf73509ef75aebf1e9edd4856f19f4a4d0a6e7ee0bb98bfd0c9dd",
+        "family": "r119-sustraendo-frente-producto-dos-miembros",
+        "mode": "quiz",
+        "prompt": "Completa 84−4×(□+3) = 2×(□−6)+18. El mismo entero sustituye ambos cuadros. ¿Cuál es?",
+        "fields": [
+          "Completa 84−4×(□+3) = 2×(□−6)+18. El mismo entero sustituye ambos cuadros. ¿Cuál es?"
+        ],
+        "exact": [],
+        "structural": [],
+        "appearances": 12,
+        "max_same_operation": 1,
+        "semantic_status": "REVIEW"
+      },
+      "bilateral": {
+        "scope": "projected-R116",
+        "id": "math-m1-aritmetica-operaciones-quiz-avanzado-8",
+        "hash": "2f1e02fb7bbaf73509ef75aebf1e9edd4856f19f4a4d0a6e7ee0bb98bfd0c9dd",
+        "exact": [],
+        "structural": [],
+        "near": [
+          {
+            "id": "matematicas-v2-avanzado-30",
+            "prompt": "¿Cuál es el valor de −3 × [4 − (−2)] + 5?",
+            "score": 0.3333333333333333
+          },
+          {
+            "id": "adm-mat-arit-01-r3-op04-fraction-power-sign",
+            "prompt": "¿Cuál es el valor de −(2/3)^2 + (−2/3)^2?",
+            "score": 0.29411764705882354
+          },
+          {
+            "id": "adm-mat-arit-01-r3-op01-left-to-right",
+            "prompt": "¿Cuál es el valor de 48 ÷ 6 × 2?",
+            "score": 0.2777777777777778
+          }
+        ],
+        "semantic_status": "REVIEW"
+      },
+      "ui_paths": 4,
+      "semantic_status": "REVIEW",
+      "activation_decision": "ELIGIBLE_PENDING_ACTIVATION"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-1",
+      "content_sha256": "f3b04dfd6bea71b2a23f9770a73565184becaebe04fc3ef127c5081cb172272e",
+      "prompt": "Completa (□−9)×(14−8) = 4×(□+2)+22. El mismo entero sustituye ambos cuadros. ¿Cuál es?",
+      "key": "42",
+      "step": "2",
+      "mode": "construir",
+      "objective_ids": [
+        "OP-01",
+        "OP-03"
+      ],
+      "anchors": [
+        "A8",
+        "A16"
+      ],
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Guía UNAH 2026 p.6, OP-01/03; Evaluar 14−8=6; 6×□−54=4×□+30; reunir 2×□=84, obtener 42; comprobar 198 en ambos miembros."
+        },
+        "B": {
+          "score": 4,
+          "reason": "Evaluar 14−8=6; 6×□−54=4×□+30; reunir 2×□=84, obtener 42; comprobar 198 en ambos miembros. Oráculo visible R119 aprobado."
+        },
+        "C": {
+          "score": 3,
+          "reason": "−12 resta 54 en vez de sumarlo; 84 omite división; 14 divide entre 6 sin trasladar 4×□. Paso: 10 suma coeficientes, −2 invierte resta y 6 omite trasladar 4."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Igualdad explícita, agrupación visible y mismo entero en ambos cuadros; respuesta única."
+        },
+        "E": {
+          "score": 3,
+          "reason": "Evaluar 14−8=6; 6×□−54=4×□+30; reunir 2×□=84, obtener 42; comprobar 198 en ambos miembros. −12 resta 54 en vez de sumarlo; 84 omite división; 14 divide entre 6 sin trasladar 4×□. Paso: 10 suma coeficientes, −2 invierte resta y 6 omite trasladar 4. Feedback de decisiones visibles verificado en R124."
+        },
+        "F": {
+          "score": 3,
+          "reason": "Evalúa factor agrupado y compara coeficientes en ambos miembros, con decisión intermedia y final."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Evalúa factor agrupado y compara coeficientes en ambos miembros, con decisión intermedia y final. Sin coincidencias exactas ni estructurales locales y bilaterales observadas; máximo por sesión 1."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Estímulo textual y 16 trayectorias de interfaz con feedback y continuación; no acredita lector de pantalla físico."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "local": {
+        "id": "math-m1-aritmetica-operaciones-construir-avanzado-1",
+        "hash": "f3b04dfd6bea71b2a23f9770a73565184becaebe04fc3ef127c5081cb172272e",
+        "family": "r119-factor-agrupado-y-comparar-coeficientes",
+        "mode": "construir",
+        "prompt": "Completa (□−9)×(14−8) = 4×(□+2)+22. El mismo entero sustituye ambos cuadros. ¿Cuál es?",
+        "fields": [
+          "Completa (□−9)×(14−8) = 4×(□+2)+22. El mismo entero sustituye ambos cuadros. ¿Cuál es?"
+        ],
+        "exact": [],
+        "structural": [],
+        "appearances": 12,
+        "max_same_operation": 1,
+        "semantic_status": "REVIEW"
+      },
+      "bilateral": {
+        "scope": "projected-R116",
+        "id": "math-m1-aritmetica-operaciones-construir-avanzado-1",
+        "hash": "f3b04dfd6bea71b2a23f9770a73565184becaebe04fc3ef127c5081cb172272e",
+        "exact": [],
+        "structural": [],
+        "near": [
+          {
+            "id": "matematicas-v2-avanzado-30",
+            "prompt": "¿Cuál es el valor de −3 × [4 − (−2)] + 5?",
+            "score": 0.2631578947368421
+          },
+          {
+            "id": "adm-mat-arit-01-r3-op04-fraction-power-sign",
+            "prompt": "¿Cuál es el valor de −(2/3)^2 + (−2/3)^2?",
+            "score": 0.2222222222222222
+          },
+          {
+            "id": "adm-mat-arit-01-r3-op01-left-to-right",
+            "prompt": "¿Cuál es el valor de 48 ÷ 6 × 2?",
+            "score": 0.21052631578947367
+          }
+        ],
+        "semantic_status": "REVIEW"
+      },
+      "ui_paths": 16,
+      "semantic_status": "REVIEW",
+      "activation_decision": "ELIGIBLE_PENDING_ACTIVATION"
+    }
+  ],
+  "summary": {
+    "eligible": 3,
+    "decisions": 24,
+    "new_pass": 0
+  }
+}

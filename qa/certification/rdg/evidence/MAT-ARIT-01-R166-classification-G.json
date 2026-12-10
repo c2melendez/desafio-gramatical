@@ -1,0 +1,1339 @@
+{
+  "authority": "INDIVIDUAL_G_ASSESSMENT_NO_PASS",
+  "scope": "MAT-ARIT-01",
+  "repository": "c2melendez/desafio-gramatical",
+  "criteria_revision": "7.10",
+  "source": {
+    "repository": "c2melendez/academia-paa-phuma",
+    "head": "47eb66bc2f6c02a5873920f3118d09c5febe44c2",
+    "run": 46817704126,
+    "job": 143243375805,
+    "conclusion": "success",
+    "play_checkout": "5b2c194de19528a0ec11686a9a2fcd09fa86405b",
+    "live": 1139,
+    "rotation_sessions": 864
+  },
+  "records": [
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-6",
+      "hash": "c8250f3e80f4f9a3953bbb6c50afc2daebd405638ff019398a55387b8070a029",
+      "mode": "clasificar",
+      "level": "principiante",
+      "family": "producto-negativo-y-suma",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 6
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 39,
+      "max_family": 2,
+      "cell_family": 2,
+      "cell_designs": 8,
+      "decisionEvidence": {
+        "signature": "f32660c1043aeca75646edf163032748e98b5c87267d56340c3ad5a5b4d98d8e",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 55
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 70
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño producto-negativo-y-suma; 2 variantes en la celda, 8 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-7",
+      "hash": "c3312ffef2873f48d4fc3f7108327cbac94ebe21135463add77e3bb1e7c72e74",
+      "mode": "clasificar",
+      "level": "principiante",
+      "family": "producto-negativo-y-suma",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 6
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 40,
+      "max_family": 2,
+      "cell_family": 2,
+      "cell_designs": 8,
+      "decisionEvidence": {
+        "signature": "4d5da4d5964ad88d0b84fb6100b906f5c86e6eae26bb5d7a7667a05c80bbc971",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 55
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 70
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño producto-negativo-y-suma; 2 variantes en la celda, 8 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-8",
+      "hash": "c236127d5c702a0afd13813858ce08295fae4d6d14db1d475cd7393f92aa40c0",
+      "mode": "clasificar",
+      "level": "principiante",
+      "family": "cero-dividido-por-no-cero",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 4
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 39,
+      "max_family": 2,
+      "cell_family": 2,
+      "cell_designs": 8,
+      "decisionEvidence": {
+        "signature": "6294833ecedf6c84054eeb10a0affd09a568ce3cde476026c52307ef22c4b29a",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 4
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 0
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño cero-dividido-por-no-cero; 2 variantes en la celda, 8 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-9",
+      "hash": "f9bc7537242ea8a0cb69cca712233c051b7127d12d72c4aeb95aa06d63f7ab34",
+      "mode": "clasificar",
+      "level": "principiante",
+      "family": "cero-dividido-por-no-cero",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 4
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 38,
+      "max_family": 2,
+      "cell_family": 2,
+      "cell_designs": 8,
+      "decisionEvidence": {
+        "signature": "5051255301af7f515382c252299d648dc78949313b14d1bc218e844db270da47",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 4
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 0
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño cero-dividido-por-no-cero; 2 variantes en la celda, 8 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-6",
+      "hash": "04bba67ebe7720bf5f1d5ead18fb3c57356434cbdb79a7a58bed7c067c13d5c4",
+      "mode": "clasificar",
+      "level": "intermedio",
+      "family": "comparar-cambios-compensados",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 96
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 19,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 12,
+      "decisionEvidence": {
+        "signature": "beeb1df7c9f6b38791c202b3172c7efbd927e023d15629f837df4b4d23f1e7ca",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 96
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 0
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño comparar-cambios-compensados; 3 variantes en la celda, 12 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-7",
+      "hash": "c19eac08b4c0ba3565ff96c5a24adb5972f15b67ff1ecd0993c689a10feb8ff5",
+      "mode": "clasificar",
+      "level": "intermedio",
+      "family": "comparar-cambios-compensados",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 96
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 24,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 12,
+      "decisionEvidence": {
+        "signature": "75932222610e58056ca49103ab0e02d66bef09e6697b2444aadfffbf6267a861",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 96
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 0
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño comparar-cambios-compensados; 3 variantes en la celda, 12 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-8",
+      "hash": "990bd687ec4ce41b2dd89a2c5123fde9ab8db3cf6020606a57d2be38ccf81e69",
+      "mode": "clasificar",
+      "level": "intermedio",
+      "family": "comparar-cambios-compensados",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 96
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 17,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 12,
+      "decisionEvidence": {
+        "signature": "ec4e99fddbb9145f656fbf61d4673d05b6e18d20f7d8183c113b3cd45d575c37",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 145
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 70
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño comparar-cambios-compensados; 3 variantes en la celda, 12 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-9",
+      "hash": "52f29089acf528359b50dd00b37305b33b1f6ad48c2513dbccb9dca8bf6241dd",
+      "mode": "clasificar",
+      "level": "intermedio",
+      "family": "reconstruir-cantidad-por-grupo",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 8
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 23,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 12,
+      "decisionEvidence": {
+        "signature": "7d5bb881770e8f000cbb97aecf9c962913797895462d735484507f388f6f8cd2",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 2
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 0
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño reconstruir-cantidad-por-grupo; 3 variantes en la celda, 12 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-10",
+      "hash": "c1148fd3c54d07f84aaa44e40402bdb9b5543665ba3d5feec0cedb6729addb75",
+      "mode": "clasificar",
+      "level": "intermedio",
+      "family": "reconstruir-cantidad-por-grupo",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 8
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 21,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 12,
+      "decisionEvidence": {
+        "signature": "16171df0f1ce03b4f953c379881c42ab36c57caafe59ccd209a0e9b24ea99144",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 2
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 0
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño reconstruir-cantidad-por-grupo; 3 variantes en la celda, 12 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-intermedio-11",
+      "hash": "fb7405927b6822a97e3d583be066e768f8b402924acb4de54d445f33eb485c27",
+      "mode": "clasificar",
+      "level": "intermedio",
+      "family": "reconstruir-cantidad-por-grupo",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 8
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 18,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 12,
+      "decisionEvidence": {
+        "signature": "118b90d27fdc816463d478bfdef682e078e2dda9358d5827fc1573153d818f4c",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 2
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 0
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño reconstruir-cantidad-por-grupo; 3 variantes en la celda, 12 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-4",
+      "hash": "8c72ac2049cb85b4c209764196c06d1903e5ec0a9769b8c2dc5162055e207316",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "resta-anidada-distributiva",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 18
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 14,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "4ee65628eaa632f7b85daba9d24a9f07395a664cba925779a8da6c156a3dcfa4",
+        "count": 3,
+        "oracle_checked": false,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 18
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 0
+        },
+        "adequate": false
+      },
+      "G": {
+        "status": "REVIEW",
+        "score": null,
+        "reason": "7.10: diseño resta-anidada-distributiva; 3 variantes en la celda, 19 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Clasificación exige contraste de decisiones por separado o resolución de señales. "
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-5",
+      "hash": "c50f92a289f2fc73b38e83ae93e68dee6dbc09d994d7da73e28bcb815dd2a3e1",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "resta-anidada-distributiva",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 18
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 14,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "d5de15b722be85e70c7eb5288e7af72760bcda2d013b30e9d9336c812a1b1515",
+        "count": 3,
+        "oracle_checked": false,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 18
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 0
+        },
+        "adequate": false
+      },
+      "G": {
+        "status": "REVIEW",
+        "score": null,
+        "reason": "7.10: diseño resta-anidada-distributiva; 3 variantes en la celda, 19 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Clasificación exige contraste de decisiones por separado o resolución de señales. "
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-6",
+      "hash": "8aeca044114afad4b1f575bf2574ccc9ca0a2b3372bed46f7f85816ff7e46344",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "cancelacion-cruzada-de-productos",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 36
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 15,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "94dd1274d77e5f88721a0cb8ea4dda5995e869c228d6c102c2b03a437aa58aa1",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 59
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 70
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño cancelacion-cruzada-de-productos; 3 variantes en la celda, 19 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-7",
+      "hash": "88738ead7e06184a36f040b8fefabbe7d77aa8f0750d77c6fca1eccc9540ac64",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "cancelacion-cruzada-de-productos",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 36
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 13,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "2215eca9b7652397373c2e057d559f833a72ae437abe3aa253d870f13d35d7e6",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 59
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 70
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño cancelacion-cruzada-de-productos; 3 variantes en la celda, 19 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-8",
+      "hash": "1b067bdd11404effb8b7e6beda3db05c8094432291bb4af44499728ce6c633d4",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "cancelacion-cruzada-de-productos",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 36
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 13,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "8aab7bdf72b5e0aa1ca4e4edb47abdf1ce02e7dce0516cffb3721d44fc28661f",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 59
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 70
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño cancelacion-cruzada-de-productos; 3 variantes en la celda, 19 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-9",
+      "hash": "035d386b35a3f6736b8bcc0c0cd591f4d702aca4cd6b165a6195a3f87db9ab0a",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "dos-raices-en-producto-agrupado",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 4
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 13,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "5433bc6a63880e4d1dd8d452efc437731f3dace7094b22e54fd559cce263c689",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 4
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 0
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño dos-raices-en-producto-agrupado; 3 variantes en la celda, 19 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-10",
+      "hash": "0367c3653870e0e130c27e055e2f2dea76b71734275008e5ecb6045c5d55a83a",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "dos-raices-en-producto-agrupado",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 4
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 12,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "1ddf9a84651a58b45410ca1bc183656b846f065cad6d028dedf5066b95e3b50e",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 4
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 0
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño dos-raices-en-producto-agrupado; 3 variantes en la celda, 19 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-11",
+      "hash": "d6b443f5c558d3075c4fcd1cce9f33fa7e101dfdd9841f5260085e8f2d640395",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "dos-raices-en-producto-agrupado",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 4
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 12,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "8b97c1b8d1d6f7ed3d183e6d0220787e7d0723a804635b39647fce71359501b1",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 4
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 0
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño dos-raices-en-producto-agrupado; 3 variantes en la celda, 19 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-12",
+      "hash": "1d92348dd8008328205a864ff1c53f42bc1775fd3455abefd8b6d989473bd66c",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "completar-igualdad-distributiva",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 10
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 10
+      },
+      "appearances": 13,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "afafe4d546f87502b13d79babff26645e5625f36cc0b4a07abc16a983339348f",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 10
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 10
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño completar-igualdad-distributiva; 3 variantes en la celda, 19 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-13",
+      "hash": "6e1a976486e5c377f58ebaad72e8c7c98a6c477a72a9b514a986e16319e1202c",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "completar-igualdad-distributiva",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 10
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 10
+      },
+      "appearances": 12,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "64469e4bf8de5b8d456ded496e81864466a8c7c9e983684a2d727c5a3d775dce",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 10
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 10
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño completar-igualdad-distributiva; 3 variantes en la celda, 19 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-14",
+      "hash": "5abaa6bcf28766bfd0ede20eb68f4eee39dedda93a467fbcc290a0af5d51f535",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "completar-igualdad-distributiva",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 10
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 10
+      },
+      "appearances": 15,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "3d909072cf67368811f63b14be9c97e939bb8693abbbe6c7ec83b70ffd7ebd09",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 10
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 10
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño completar-igualdad-distributiva; 3 variantes en la celda, 19 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-15",
+      "hash": "f79bef2af9bcd7b25d1170da227b1f41532d4b0f5ac60a5fa3b59d77a5345f22",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "factor-desconocido-tras-cancelar",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 10
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 10
+      },
+      "appearances": 13,
+      "max_family": 3,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "a3cc98467b545f1fab40b535f81564fbbec38e6b2547940a67b192a77126b52a",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 10
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 10
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño factor-desconocido-tras-cancelar; 3 variantes en la celda, 19 diseños y máximo 3 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-16",
+      "hash": "4511556f8b24a1c977edf0d95d9f5bc7469d23fc75d1297ed7cb6e62676db7e4",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "factor-desconocido-tras-cancelar",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 10
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 10
+      },
+      "appearances": 13,
+      "max_family": 3,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "bc75f1c981b451bb1f0f22418ef14b6c1aaf435bacfadea31557fd04ded18ec6",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 10
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 10
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño factor-desconocido-tras-cancelar; 3 variantes en la celda, 19 diseños y máximo 3 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-17",
+      "hash": "66d01b85387c7a2aacbbb4caaffcf2eddb8743a7e9656a73967efb8f685019c6",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "factor-desconocido-tras-cancelar",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 10
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 10
+      },
+      "appearances": 15,
+      "max_family": 3,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "f00eab43d2479ccc21673e9ed59a018a166a4b2a82c2661a27893d8690c65024",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 10
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 10
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño factor-desconocido-tras-cancelar; 3 variantes en la celda, 19 diseños y máximo 3 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-18",
+      "hash": "bba036b839840704a414162300992323fa318ec47a28353e9943d7fcdd030f11",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "raiz-racional-resta-agrupada",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 9
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 13,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "997f6019f73ebd0311525832c7bcfd377f0aee2e32eba04a9eacfa721c83393a",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 26
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 57
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño raiz-racional-resta-agrupada; 3 variantes en la celda, 19 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-19",
+      "hash": "d8833ee5890c24b9cc17f831a2712d6e1995f3683f83da565b0a53bd84c8bab2",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "raiz-racional-resta-agrupada",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 9
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 14,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "075c71c6e9406b310dad347be29712af04cb04a2ecb179a474a83b423e05475f",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 26
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 57
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño raiz-racional-resta-agrupada; 3 variantes en la celda, 19 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-20",
+      "hash": "a9e23c89ed2f8a5690a5dd10aaa659c56ac8bc0c8b525e81e3cdc4a655b3511e",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "raiz-racional-resta-agrupada",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 9
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 14,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "da575c42f207223c7b2b32b553c669e047dbd1b65f9cfa99b5dfb9689ea684a3",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 26
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 57
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño raiz-racional-resta-agrupada; 3 variantes en la celda, 19 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-21",
+      "hash": "2dd9705c49ae8c85f4aea4e85ba37952304f2c8204d3abf106246927b83d678e",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "distribuir-sobre-raiz-racional",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 9
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 14,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "3b25f740bfedcc848adfa5607613a931ec9106edf8b4546cb506550cb6a6695e",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 26
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 57
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño distribuir-sobre-raiz-racional; 3 variantes en la celda, 19 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-22",
+      "hash": "e19fea8918d4b2ac8387ea62febcb3085b79d21f92397fe57a9dc4043bc70067",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "distribuir-sobre-raiz-racional",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 9
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 13,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "65ac461a99ebf09277d0e7bd00f4ab4cda20b5ffa8841d572a6dfba49013a6d1",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 26
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 57
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño distribuir-sobre-raiz-racional; 3 variantes en la celda, 19 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-23",
+      "hash": "a6f9945ca6e7c26da6281ca5e2a64d8db32e976af6c199657972ee9df9983459",
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "distribuir-sobre-raiz-racional",
+      "local": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 9
+      },
+      "bilateral": {
+        "exact": [],
+        "compound": [],
+        "structural_count": 0
+      },
+      "appearances": 16,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decisionEvidence": {
+        "signature": "bd281094072726b1a75b60d6c3b2151a8f31b2aa46121429ba83b32b9e19729b",
+        "count": 3,
+        "oracle_checked": true,
+        "duplicate": [],
+        "local": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 26
+        },
+        "bilateral": {
+          "exact": [],
+          "compound": [],
+          "structural_count": 57
+        },
+        "adequate": true
+      },
+      "G": {
+        "status": "ASSESSED_SUFFICIENT",
+        "score": 3,
+        "reason": "7.10: diseño distribuir-sobre-raiz-racional; 3 variantes en la celda, 19 diseños y máximo 2 por partida observada; consolidación de la operación y decisiones numéricas distintas. Sin coincidencia exacta de tarea o expresión compuesta en alcances examinados. Tres decisiones visibles verificadas de forma independiente, firma de tarea y afirmaciones sin coincidencia material detectada."
+      },
+      "semantic_status": "REVIEW"
+    }
+  ],
+  "new_pass": 0
+}

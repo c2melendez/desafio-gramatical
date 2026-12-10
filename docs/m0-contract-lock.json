@@ -1,7 +1,7 @@
 {
-  "version": 43,
-  "scope": "Reconciliación autorizada C06/C07 de rutas de juego e historial; se preserva el contrato de contenido M0",
-  "baseline_main": "5cf4a7a9d44095348d225ed70bad364ef001dd43",
+  "version": 47,
+  "scope": "Reconciliación ADM de presentación en Independencia y Pensamiento crítico; sin cambiar bancos ni contrato de contenido",
+  "baseline_main": "ac8f9ad805dd3ad13e4a845b316831df293c7b24",
   "hash_algorithm": "git-blob-sha1",
   "files": {
     "src/lib/phuma-catalog.ts": "059cc139787d59d6342f4a5bd3a9214fc8b338ac",
@@ -10,18 +10,18 @@
     "src/lib/grammar.ts": "767f866b55e6ca7143590511b4ca29172592e63f",
     "src/lib/reading.ts": "08b0bc602fd50a19c0915fa5261be6817bf27449",
     "src/lib/writing.ts": "623c4d4c2429fd340a52359a80a44dcc83425094",
-    "src/routes/index.tsx": "b5112c025028d5054c2bf29a3669fea0bc764cf8",
+    "src/routes/index.tsx": "57f1054e6cfc10a332c250d185cee7110c11ecb7",
     "src/routes/jugar.tsx": "a1e4f4e2fad6cd392c901a145d32743bb38cac04",
     "src/routes/lectura.tsx": "16b9a2be56dc7c91b0450a2c237c741aaecebf2c",
     "src/routes/redaccion.tsx": "5cc4bbc2f756563d9c9be66cf7526070178a7580",
     "src/routes/historial.tsx": "7b51170ea20b8c1a7ba104750a665650cd1b2804",
     "src/lib/study-context.ts": "668628e0a595e6b9339dc5445b74b6b673694e0b",
-    "src/routes/sociales.tsx": "fe049054d77c95b5213efc68fda6b6c12da347aa",
+    "src/routes/sociales.tsx": "7dbe0d11fe639533606f6b7647a3be0752555236",
     "src/lib/social-route.ts": "35f1182f565003fb1bce4bbfba7a5ff50ff437a8",
-    "src/routes/blandas.tsx": "a5b8c97ec4b6f09d8315d27dbb8be5b1663c9be3",
+    "src/routes/blandas.tsx": "b443ad1d266b836133717c067ad3259203904391",
     "src/lib/soft-route.ts": "d132088ba75bcddb353b8da840d6a3f00f49aaa5"
   },
   "notes": "Hash de archivo no equivale a comprobación pedagógica ni de compatibilidad de UI. Cambios posteriores exigen actualizar lock tras ejecutar los controles.",
-  "change_note": "P1 PR #178: acceso voluntario a cinco rutas RDG adicionales; reconciliación exacta de la única huella modificada. CI 46650449712: compilación y pruebas aprobadas, M4 797 controles/4 perfiles sin fallos; contrato anterior detectó el cambio de selector. Conserva los otros 15 hashes y el guard; pendiente CI integral del sucesor, G-REPASO y publicación. No concede RDG_READY ni PASS semántico.",
-  "previous_baseline": "3d7b2675b4a4470be52deca5478d5eee217d9ab5"
+  "change_note": "PR #372: CI 48479212098 aprobó pruebas de anchor-feedback (5) y auditoría M4; M0 bloqueó exactamente dos rutas por huellas. Actualiza únicamente sus huellas verificadas, mantiene las otras 14. Reejecutar todos los controles en el nuevo SHA antes de fusionar. No concede PASS ni RDG_READY.",
+  "previous_baseline": "e05c0eb27eae80e324519eaefa1cd0f8644733a2"
 }

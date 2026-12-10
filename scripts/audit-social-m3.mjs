@@ -4,7 +4,11 @@ import {SOCIAL_M3_LEVEL_COUNT,SOCIAL_M3_NEW_PER_LEVEL,SOCIAL_M3_NEW_TOTAL,SOCIAL
 import {verifyScienceCell,verifyScienceItem,scienceStimulusFingerprint} from "../src/lib/science-m1-verifier.ts";
 import {emptyRotation,selectRotation,recordRotation} from "../src/lib/rotation.ts";
 import {execFileSync} from "node:child_process";
+import {pathToFileURL} from "node:url";
+import {writeFileSync} from "node:fs";
+import {sharedSocialCells} from "./shared-social-cells.mjs";
 
+export function auditSocialM3(verifyCell=verifyScienceCell){
 const errors=[],matrix=[],seen=new Set(),families=new Set();let prior=0,added=0,cumulative=0,mutants=0,detected=0;
 for(const topic of SOCIAL_TOPICS)for(const subtopic of topic.subtopics){
  const facts=socialFacts(subtopic);
@@ -23,7 +27,7 @@ for(const topic of SOCIAL_TOPICS)for(const subtopic of topic.subtopics){
    if(oldStems.has(scienceStimulusFingerprint(x)))errors.push(cell+": estímulo idéntico heredado "+x.id);
    if(x.reviewStatus!=="editorial-draft")errors.push(cell+": revisión académica declarada sin prueba");
   }
-  for(const error of verifyScienceCell(all,level,mode,facts))errors.push(cell+": "+error);
+  for(const error of verifyCell(all,level,mode,facts,cell))errors.push(cell+": "+error);
   for(const item of all){
    if(seen.has(item.id))errors.push(cell+": ID duplicado global "+item.id);
    seen.add(item.id);families.add(item.family);
@@ -53,4 +57,21 @@ const result={module:"sociales-M3",status:errors.length?"FAIL":"PASS",sha:execFi
  mutations:{tested:mutants,detected,surviving:mutants-detected},
  evidence:{curriculum:"GUIA-PRE-U-UNAH-2026:p10; categorías ampliadas identificadas como complementarias",structural_audit:"automated",academic:"PENDIENTE_AUTORIZADA",semantic_independence:"NO_CERTIFICADA",visual_browser:"NO_EJECUTADA"},
  matrix,errors};
-console.log(JSON.stringify(result,null,2));if(errors.length){console.error("SOCIALES M3 AUDIT FAILURE",JSON.stringify({total:errors.length,samples:errors.slice(0,18)}));process.exitCode=1;}
+return result;
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ if(process.argv.includes("--paired")){
+  const shared=sharedSocialCells(verifyScienceCell),m3=auditSocialM3(shared.primary);
+  writeFileSync("sociales-m3-corte.json",JSON.stringify(m3,null,2)+"\n");
+  const {auditSocialCut}=await import("./audit-social-cut.mjs");
+  const cut=auditSocialCut(shared.secondary);
+  const receipt=shared.receipt();
+  cut.shared_cell_verification=receipt;
+  writeFileSync("sociales-corte-integral.json",JSON.stringify(cut,null,2)+"\n");
+  console.log("STEM_SOCIAL_SHARED "+JSON.stringify({checkout:m3.sha,...receipt,m3_status:m3.status,cut_status:cut.status}));
+  if(m3.status!=="PASS"||cut.status!=="PASS")process.exitCode=1;
+ }else{
+  const result=auditSocialM3();console.log(JSON.stringify(result,null,2));
+  if(result.status!=="PASS"){console.error("SOCIALES M3 AUDIT FAILURE",JSON.stringify({total:result.errors.length,samples:result.errors.slice(0,18)}));process.exitCode=1;}
+ }
+}

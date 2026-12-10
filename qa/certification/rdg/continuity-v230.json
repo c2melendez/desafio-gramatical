@@ -1,0 +1,227 @@
+{
+  "policy_version": "8.0",
+  "criteria_revision": "7.11",
+  "observed_base_sha": "14ece4c77f1634f5fc248b96552416a673746b49",
+  "fronts": [
+    {
+      "block_id": "MAT-ARIT-01",
+      "scope": {
+        "area": "matematicas",
+        "topic": "Aritmética",
+        "subtopic": "Operaciones"
+      },
+      "phase": "P2",
+      "rdg_status": "RDG_READY",
+      "contract_path": "qa/certification/rdg/contracts/MAT-ARIT-01-R4.json",
+      "selection_paths": [
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30-R56-R64-R99.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30-R56-R64-R99-R114-R130-R222.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-03-R56-R64-R99-R114-R130-R222.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R190-R222.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26-R56-R64-R99-R222.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-06-R26-R30-R56-R64-R99.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-07-R26-R30-R56-R64-R99-R141.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-08-R20-R30-R56-R64-R99-R114.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-09-R56-R64-R99-R114.json"
+      ],
+      "ledger_paths": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-OP04-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R15-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R12-R14-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R87-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R107-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R117-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R135-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R144-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R163-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R171-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R190-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R224-pass.json"
+      ],
+      "registered_pass": 450,
+      "selected": 450,
+      "remaining": 0,
+      "next_action": "Preservar los 450 PASS y la selección histórica R4; C09 bilateral R5 revisado positivamente. Reabrir solo dependencias afectadas por cambios; validación docente y empírica separadas. Mantener observación macro del banco cerrado.",
+      "r56_previous_selection_paths": [
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-03.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R26-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-06-R26-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-07-R26-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-08-R20-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-09.json"
+      ],
+      "r60_prior_ledger_paths": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-OP04-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R15-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R12-R14-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json"
+      ],
+      "r64_previous_selection_paths": [
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-03-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R26-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-06-R26-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-07-R26-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-08-R20-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-09-R56.json"
+      ],
+      "r64_repair_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R64-successors.json",
+      "r63_repair_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R63-reconciled.json",
+      "r87_prior_ledger_paths": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-OP04-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R15-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R12-R14-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json"
+      ],
+      "r99_selection_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R99-adjudicated.json",
+      "r114_selection_path": "src/lib/math-operations-r114-activation.ts",
+      "r130_selection_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R130-activation.json",
+      "r141_selection_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json",
+      "r222_selection_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R216-successor-selection.json",
+      "c09": "PASS",
+      "c09_integral_receipt": {
+        "authority": "E1_C09_BILATERAL_REVIEW_DECISION",
+        "decision": "PASS",
+        "scope": "MAT-ARIT-01",
+        "route_revision": "5",
+        "route_contract": "qa/certification/rdg/contracts/MAT-ARIT-01-R5.json",
+        "games": {
+          "pass": 450,
+          "checkout": "02d3dce6e4e2be3549010f5063070c8c3f719e37",
+          "ci_run": 47064805265,
+          "render_deploy": "dep-dc8i9ucs728c7386pf40",
+          "historical_selection_contract": "qa/certification/rdg/contracts/MAT-ARIT-01-R4.json"
+        },
+        "study": {
+          "pass": 150,
+          "retained": 105,
+          "successors": 45,
+          "receipt_repository": "c2melendez/academia-paa-phuma",
+          "receipt_path": "qa/certification/evidence/ADM-MAT-ARIT-01-estudio-native-admissions.json",
+          "receipt_commit": "d23ed928051eb512f9914a5d8ed8e6cf80c847ff",
+          "receipt_pr": 125,
+          "content_checkout": "3ea92cbbec02558a7bd6f5e371e8e9df814fb2e5",
+          "content_ci_run": 47061921490,
+          "content_render_deploy": "dep-dc8i0n49v7es73dt4p1g"
+        },
+        "simulacro": {
+          "pass": 24,
+          "receipt_path": "qa/certification/evidence/ADM-MAT-ARIT-01-simulacro-native-admissions.json",
+          "global_exam_enabled": false
+        },
+        "bilateral": {
+          "run": 47065568497,
+          "job": 144111570630,
+          "conclusion": "success",
+          "artifact": 15699182353,
+          "artifact_sha256": "ebd22ca255153ba70f62b43074a83eff382a8d9c101685ecca0b008ff9fe7c2c",
+          "observed_play": "f334c39f01528d94daf690a3e94859cbff90823d",
+          "observed_sim": "aef11a44f0453333745c840b450326ef9142fde5",
+          "play_current_delta": [
+            "src/test/stem-rational-pilot.test.ts"
+          ],
+          "sim_current_delta": [
+            ".github/workflows/r54-bilateral.yml",
+            "scripts/adm-operations-c09-current.mjs",
+            "tests/adm-operations-c09-current.test.js"
+          ],
+          "signals": 0,
+          "counts": {
+            "games": 450,
+            "study": 150,
+            "simulacro": 24,
+            "repaso_stimuli": 46
+          },
+          "coverage_by_level": {
+            "study": [
+              35,
+              5,
+              5,
+              5
+            ],
+            "simulacro": [
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "objectives": [
+            "OP-01",
+            "OP-02",
+            "OP-03",
+            "OP-04"
+          ]
+        },
+        "new_pass": 0,
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN",
+        "limits": "Positive scoped C09 decision from executed complete current pair observation. No new PASS, no transfer, no full exam activation, no claim of student efficacy. Merge only after receipt publication and applicable CI verified; preserve old P2 selection for macro accounting."
+      }
+    },
+    {
+      "block_id": "ESPANOL-01",
+      "scope": {
+        "area": "espanol",
+        "topic": "Comprensión lectora",
+        "subtopic": "Idea principal"
+      },
+      "phase": "P1",
+      "rdg_status": "RDG_READY",
+      "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json",
+      "next_action": "Adjudicar banco y congelar selección P2.",
+      "contract_path": "qa/certification/rdg/contracts/ESPANOL-01-R205.json"
+    },
+    {
+      "block_id": "NATURALES-01",
+      "scope": {
+        "area": "naturales",
+        "topic": "Biología",
+        "subtopic": "Célula"
+      },
+      "phase": "P2",
+      "rdg_status": "RDG_READY",
+      "plan_path": "qa/certification/rdg/plans/NATURALES-01-Celula.json",
+      "next_action": "450 Juegos certificados tras admisión R230. C09 OPEN: resolver nueve sucesores CE-01 y reconciliar Estudio/Simulacro exclusivos. No declarar cierre integral hasta C09.",
+      "contract_path": "qa/certification/rdg/contracts/NATURALES-01-R205.json",
+      "selection_paths": [
+        "qa/certification/rdg/selections/NATURALES-01-R205.json",
+        "qa/certification/rdg/selections/NATURALES-01-R230.json"
+      ],
+      "r205_selection_path": "qa/certification/rdg/selections/NATURALES-01-R205.json",
+      "ledger_paths": [
+        "qa/certification/rdg/evidence/NATURALES-01-R210-pass.json",
+        "qa/certification/rdg/evidence/NATURALES-01-R230-pass.json"
+      ],
+      "registered_pass": 450,
+      "selected": 450,
+      "remaining": 0,
+      "c09": "OPEN",
+      "r229_selection_path": "qa/certification/rdg/selections/NATURALES-01-R230.json",
+      "r230_publication": {
+        "published_sha": "14ece4c77f1634f5fc248b96552416a673746b49",
+        "production_ci": 47110972178,
+        "render_deploy": "dep-dc8mf397lnhs73et71dg",
+        "new_pass": 75
+      }
+    }
+  ],
+  "notes": "R230: admisión individual de 75 sucesores publicados de Construcción; preservar 375 PASS y resto de frentes. C09 de Célula permanece OPEN."
+}

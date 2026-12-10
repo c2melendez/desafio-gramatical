@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import {ReviewEntry,reviewKind} from "@/components/review/ReviewEntry";
+import {OperationsReviewR5} from "@/components/review/OperationsReviewR5";
+import {ReadingCellCandidateShell,resolveReviewCandidate} from "@/components/review/ReadingCellCandidateShell";
+import {CellReviewR3} from "@/components/review/CellReviewR2";
+import {supportsReview} from "@/lib/rdg/operations";
 import {achievementKey,loadAchievements} from "@/lib/perfect-achievements";
 import {PerfectBadge} from "@/components/games/PerfectBadge";
 import { LEVELS, LEVEL_LABEL, type Level, type Mode } from "@/lib/grammar";
@@ -67,8 +70,12 @@ function Home() {
   const target=selectedArea.topics.find(t=>t.name===name)!;
   setSelection(previous=>({...previous,tema:name,subtema:target.subtopics[0],modo:"clasificar"}));
  };
- const selectedReview=reviewKind(selected.area,selected.tema,selected.subtema);
- if(selected.repaso&&selectedReview)return <ReviewEntry key={selectedReview} kind={selectedReview} back={<Link to="/" search={{area:selected.area,tema:selected.tema,subtema:selected.subtema,modo:selected.modo,nivel:selected.nivel}} className="tile inline-block bg-card">← Volver a los juegos</Link>}/>;
+ if(selected.repaso){
+  const back=<Link to="/" search={{area:selected.area,tema:selected.tema,subtema:selected.subtema,modo:selected.modo,nivel:selected.nivel}} className="tile inline-block bg-card">← Volver a los juegos</Link>;
+  if(supportsReview(selected.area,selected.tema,selected.subtema))return <OperationsReviewR5 back={back}/>;
+  if(selected.area==="naturales"&&selected.tema==="Biología"&&selected.subtema==="Célula")return <CellReviewR3 back={back}/>;
+  if(resolveReviewCandidate(selected))return <ReadingCellCandidateShell selection={selected} back={back}/>;
+ }
  return (
   <main id="contenido-principal" tabIndex={-1} className="mx-auto max-w-4xl px-4 py-7 md:py-10 space-y-7">
    <header className="space-y-3">
@@ -115,7 +122,7 @@ function Home() {
    </section>
 
    <section aria-label="Aprende y repasa" className="space-y-2">
-    {reviewKind(areaId,topic,subtopic)?<Link to="/" search={{...selection,repaso:true}} className="tile block w-full bg-secondary text-secondary-foreground text-center font-bold py-4">📘 Modo Repaso · Aprende y repasa</Link>:<p className="text-sm text-muted-foreground">Modo Repaso: en preparación para este subtema. Puedes practicar con los juegos disponibles.</p>}
+    {(supportsReview(areaId,topic,subtopic)||resolveReviewCandidate(selection))?<Link to="/" search={{...selection,repaso:true}} className="tile block w-full bg-secondary text-secondary-foreground text-center font-bold py-4">📘 Modo Repaso · Aprende y repasa</Link>:<p className="text-sm text-muted-foreground">Modo Repaso: en preparación para este subtema. Puedes practicar con los juegos disponibles.</p>}
    </section>
    <section aria-labelledby="select-game" className="space-y-3">
     <h2 id="select-game" className="text-2xl font-black">3. Elige un juego</h2>

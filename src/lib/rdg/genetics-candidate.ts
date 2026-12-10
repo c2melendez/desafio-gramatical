@@ -27,6 +27,10 @@ export const GENETICS_REVIEW:ReviewRoute={
       },
       "bridge": [
         {
+          "label": "Información, no sustancia",
+          "text": "El ADN conserva información en una secuencia de bases. Un gen es una región funcional de ADN; los cromosomas organizan ese ADN. ARN y ADN son moléculas distintas."
+        },
+        {
           "label": "Cromosoma",
           "text": "Organización de ADN y proteínas."
         },
@@ -37,9 +41,13 @@ export const GENETICS_REVIEW:ReviewRoute={
         {
           "label": "Expresión",
           "text": "ADN → ARN; el ARNm puede dirigir la síntesis proteica."
+        },
+        {
+          "label": "Ejemplo de comparación",
+          "text": "En los fragmentos alineados AGCTGA y AGTTCA cambian las posiciones 3 y 5. Cuenta posiciones diferentes; no cuentes toda la longitud ni confundas una diferencia con una pérdida cromosómica."
         }
       ],
-      "hint": "Relaciona las condiciones del caso antes de elegir."
+      "hint": "Distingue la molécula que sirve de plantilla del producto sintetizado."
     },
     {
       "id": "GE-A2",
@@ -63,6 +71,10 @@ export const GENETICS_REVIEW:ReviewRoute={
       },
       "bridge": [
         {
+          "label": "Un alelo por gameto",
+          "text": "Un individuo diploide tiene dos copias de cada gen autosómico del modelo. Un homocigoto tiene dos alelos iguales; un heterocigoto, distintos. Cada gameto recibe uno. Dominancia describe el fenotipo del heterocigoto, no qué alelo se transmite. Con codominancia se observan los dos rasgos del heterocigoto. La segregación de los alelos sigue la misma regla."
+        },
+        {
           "label": "Progenitor 1",
           "text": "Gametos R y r en proporción 1:1."
         },
@@ -72,10 +84,22 @@ export const GENETICS_REVIEW:ReviewRoute={
         },
         {
           "label": "Combinar",
-          "text": "Cada casilla representa una combinación equiprobable."
+          "text": "Cada casilla representa una combinación equiprobable. En una especie hipotética, LL muestra solo líneas, LP muestra líneas y puntos, y PP muestra solo puntos. En LP × LP se obtienen LL, LP, PL y PP con igual probabilidad. Dos de las cuatro combinaciones muestran ambos rasgos, así que entre 14 descendientes se esperan 7 con líneas y puntos."
+        },
+        {
+          "label": "Contar copias y personas",
+          "text": "Si un grupo contiene 4 MM, 3 Mm y 2 mm, hay 11 copias M (2×4+3) entre 9 individuos. Son portadores 7 individuos, no 11."
+        },
+        {
+          "label": "Dos genes independientes",
+          "text": "MmNn × mmNn: en M, la probabilidad de mm es 1/2; en N, nn es 1/4. Si segregan independientemente, ambos recesivos tienen probabilidad 1/8. No sumes probabilidades cuando se exigen las dos condiciones."
+        },
+        {
+          "label": "Repetir nacimientos independientes",
+          "text": "En un cruce de prueba con probabilidad 1/2 de recesivo, exactamente dos recesivos en tres nacimientos pueden aparecer en tres órdenes (RRd, RdR, dRR, con R = recesivo y d = no recesivo). Cada orden tiene probabilidad (1/2)^3; total 3/8."
         }
       ],
-      "hint": "Relaciona las condiciones del caso antes de elegir.",
+      "hint": "Enumera los gametos posibles de cada progenitor y combina sus alelos.",
       "matrix": {
         "caption": "Cuadro de Punnett Rr × rr",
         "columns": [
@@ -119,6 +143,10 @@ export const GENETICS_REVIEW:ReviewRoute={
       },
       "bridge": [
         {
+          "label": "Una comparación controlada",
+          "text": "Genotipo es la composición genética; fenotipo, el rasgo observado. Para evaluar el ambiente mantén el genotipo y cambia la condición; para evaluar una variante genética mantén las condiciones."
+        },
+        {
           "label": "Genotipo",
           "text": "Composición genética."
         },
@@ -129,9 +157,13 @@ export const GENETICS_REVIEW:ReviewRoute={
         {
           "label": "Fenotipo",
           "text": "Rasgos observables resultantes de su interacción."
+        },
+        {
+          "label": "Contraste de respuestas",
+          "text": "En un ensayo controlado P crece 2 cm con poca luz y 6 cm con más luz; Q crece 3 y 9 cm. El efecto de luz es +4 frente a +6: la respuesta depende del genotipo. Si ambas variedades se probaran con una sola luz diferente, no podría separarse la causa."
         }
       ],
-      "hint": "Relaciona las condiciones del caso antes de elegir."
+      "hint": "Identifica qué característica genética se mantiene y qué condición ambiental cambia."
     },
     {
       "id": "GE-A4",
@@ -155,6 +187,10 @@ export const GENETICS_REVIEW:ReviewRoute={
       },
       "bridge": [
         {
+          "label": "Tres alelos, cuatro grupos",
+          "text": "En el modelo ABO, IᴬIᴬ e Iᴬi producen A; IᴮIᴮ e Iᴮi producen B; IᴬIᴮ produce AB e ii produce O. Iᴬ e Iᴮ son codominantes; i es recesivo. Cada progenitor aporta un alelo."
+        },
+        {
           "label": "Alelos",
           "text": "Iᴬ e Iᴮ se expresan conjuntamente; i es recesivo en este modelo."
         },
@@ -165,9 +201,13 @@ export const GENETICS_REVIEW:ReviewRoute={
         {
           "label": "Resultado",
           "text": "Iᴬi → A; ii → O."
+        },
+        {
+          "label": "Ejemplo de codominancia",
+          "text": "Una persona Iᴮi puede aportar Iᴮ o i. Si se cruza con IᴬIᴬ, los descendientes previstos son IᴬIᴮ (AB) o Iᴬi (A), con igual probabilidad."
         }
       ],
-      "hint": "Relaciona las condiciones del caso antes de elegir.",
+      "hint": "Separa los alelos que puede aportar cada progenitor antes de identificar los fenotipos.",
       "matrix": {
         "caption": "Cruce ABO simplificado",
         "columns": [
@@ -211,6 +251,10 @@ export const GENETICS_REVIEW:ReviewRoute={
       },
       "bridge": [
         {
+          "label": "Tres escalas de cambio",
+          "text": "Una sustitución, inserción o pérdida pequeña cambia la secuencia de ADN. Una inversión o pérdida de segmento cambia la estructura de un cromosoma. Una copia completa extra o ausente cambia el número."
+        },
+        {
           "label": "Nivel molecular",
           "text": "Una mutación puede alterar la secuencia de ADN."
         },
@@ -221,9 +265,13 @@ export const GENETICS_REVIEW:ReviewRoute={
         {
           "label": "Límite",
           "text": "No toda variación fenotípica prueba una alteración hereditaria."
+        },
+        {
+          "label": "Comparar escala y evidencia",
+          "text": "Si un cariotipo conserva el número total pero muestra un segmento invertido, hay alteración estructural; si únicamente se observa una diferencia de color, todavía no se demuestra una alteración genética."
         }
       ],
-      "hint": "Relaciona las condiciones del caso antes de elegir."
+      "hint": "Distingue un cambio en el número de cromosomas de un cambio en una secuencia de bases."
     },
     {
       "id": "GE-A6",
@@ -247,6 +295,10 @@ export const GENETICS_REVIEW:ReviewRoute={
       },
       "bridge": [
         {
+          "label": "Dos sistemas independientes en el modelo",
+          "text": "ABO identifica A, B, AB u O; Rh habitual informa presencia (+) o ausencia (−) de D. Para los cruces escolares, Dd y DD se modelan como positivos y dd como negativo; no es un modelo clínico completo."
+        },
+        {
           "label": "Sistema ABO",
           "text": "Determina A, B, AB u O."
         },
@@ -257,9 +309,13 @@ export const GENETICS_REVIEW:ReviewRoute={
         {
           "label": "Integración",
           "text": "Se comunican ambos resultados por separado en una etiqueta."
+        },
+        {
+          "label": "Cruce Rh y combinación ABO/Rh",
+          "text": "En el modelo IᴬIᴮ Dd × ii dd, ABO da A o B con probabilidad 1/2; Rh da positivo o negativo con probabilidad 1/2. Con segregación independiente, cada etiqueta (A+, A−, B+, B−) tiene probabilidad 1/4."
         }
       ],
-      "hint": "Identifica qué evidencia distingue los modelos."
+      "hint": "Interpreta por separado el sistema ABO y la presencia o ausencia del antígeno D."
     },
     {
       "id": "GE-A7",
@@ -283,6 +339,10 @@ export const GENETICS_REVIEW:ReviewRoute={
       },
       "bridge": [
         {
+          "label": "Rastrea el cromosoma, luego el alelo",
+          "text": "En el modelo XX/XY, el progenitor XX aporta un X y el XY aporta X o Y. Distingue recibir una variante de manifestarla; la probabilidad depende de los genotipos y las hipótesis del modelo."
+        },
+        {
           "label": "Genoma",
           "text": "Conjunto de información genética; incluye regiones en cromosomas."
         },
@@ -293,9 +353,13 @@ export const GENETICS_REVIEW:ReviewRoute={
         {
           "label": "Límite",
           "text": "La transmisión de una variante no equivale a su expresión clínica."
+        },
+        {
+          "label": "Probabilidad conjunta y condicionada",
+          "text": "En un modelo con madre portadora XᴺXⁿ y padre XᴺY, cuatro combinaciones tienen igual probabilidad: XᴺXᴺ, XᴺXⁿ, XᴺY, XⁿY. Entre todos los nacimientos, XY con la variante n es 1/4; entre los XY solamente, 1/2."
         }
       ],
-      "hint": "Identifica qué evidencia distingue los modelos."
+      "hint": "Sigue la transmisión de los cromosomas sexuales paternos en el modelo indicado."
     },
     {
       "id": "GE-A8",
@@ -319,6 +383,10 @@ export const GENETICS_REVIEW:ReviewRoute={
       },
       "bridge": [
         {
+          "label": "Observación, variante y transmisión",
+          "text": "Un fenotipo diferente no prueba un cambio de ADN. Una variante somática se observa en tejidos corporales; una variante germinal puede transmitirse. Para demostrar transmisión, sigue la variante hasta la descendencia."
+        },
+        {
           "label": "Exposición",
           "text": "Algunos factores ambientales pueden favorecer alteraciones del ADN."
         },
@@ -329,9 +397,13 @@ export const GENETICS_REVIEW:ReviewRoute={
         {
           "label": "Conclusión",
           "text": "Distingue daño o variante somática de herencia; no atribuyas todos los cambios al ambiente."
+        },
+        {
+          "label": "Límite de una inferencia",
+          "text": "Si se encuentra una variante en un gameto pero todavía no se ha estudiado progenie, se documenta su presencia germinal, no una transmisión ya ocurrida. Un marcador que identifica su origen parental en un descendiente sí aporta evidencia de transmisión."
         }
       ],
-      "hint": "Identifica qué evidencia distingue los modelos."
+      "hint": "Compara el tejido donde se detectó la variante con la muestra germinal antes de inferir herencia."
     }
   ],
   "transfer": [

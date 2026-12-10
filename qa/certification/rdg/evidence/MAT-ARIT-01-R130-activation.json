@@ -1,0 +1,23 @@
+{
+  "authority": "ACTIVATION_PROPOSED_NO_PASS",
+  "scope": "MAT-ARIT-01",
+  "records": [
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-avanzado-1",
+      "previous_sha256": "bfaf027ab7aff6f4164b5d027a5298da44450bdf6ad54f9a8230e290368f7505",
+      "candidate_sha256": "f3b04dfd6bea71b2a23f9770a73565184becaebe04fc3ef127c5081cb172272e"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-0",
+      "previous_sha256": "ed283d9fd83af11fdb57c0bc14d2e6bfd1ed6e3b0b68ff5e832f983ee26caeb0",
+      "candidate_sha256": "c815838ef4c8d16cd50c3675f92c3d25b00eec5db8defc896c942401cb93d49a"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-quiz-avanzado-8",
+      "previous_sha256": "77004329aa5afc0f8734e16f7e815dc5f456eff22e8bc10bf7542e9660cd9e0d",
+      "candidate_sha256": "2f1e02fb7bbaf73509ef75aebf1e9edd4856f19f4a4d0a6e7ee0bb98bfd0c9dd"
+    }
+  ],
+  "review_source": "qa/certification/rdg/evidence/MAT-ARIT-01-R126-R119-individual.json",
+  "new_pass": 0
+}

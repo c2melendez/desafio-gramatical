@@ -1,0 +1,592 @@
+{
+  "authority": "OBSERVED_SUCCESSOR_IDENTITY_AND_DISTRIBUTION_NO_PASS",
+  "scope": "MAT-ARIT-01",
+  "source": {
+    "repository": "c2melendez/academia-paa-phuma",
+    "run": 46874155375,
+    "job": 143435828586,
+    "conclusion": "success",
+    "play_checkout": "02aec82a70136ccc3db6f4ac1bec380759158ba9",
+    "observed_summary": {
+      "candidates": 13,
+      "clean": 13,
+      "transfer_ids": 7,
+      "transfer_holds": 0,
+      "sim_live": 1289,
+      "cell_candidates": 450,
+      "cell_reserved_signals": 0,
+      "cell_bilateral_signals": 0,
+      "counts": {
+        "math": 450,
+        "reading": 450,
+        "cell": 450,
+        "cell_candidates": 450,
+        "sessions": 864
+      },
+      "new_pass": 0
+    }
+  },
+  "prior_pass": 439,
+  "new_pass": 0,
+  "records": [
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-6",
+      "predecessor_sha256": "c8250f3e80f4f9a3953bbb6c50afc2daebd405638ff019398a55387b8070a029",
+      "candidate_sha256": "04839188548af79c35c0454fab9617b0a5360588651822eac6bb181dc26f9b08",
+      "selection_path": "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26-R56-R64-R99.json",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "mode": "clasificar",
+      "level": "principiante",
+      "family": "producto-negativo-y-suma",
+      "local_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [
+          "math-m2-aritmetica-operaciones-clasificar-principiante-7",
+          "math-m2-aritmetica-operaciones-quiz-principiante-6",
+          "math-m2-aritmetica-operaciones-quiz-principiante-7",
+          "math-m2-aritmetica-operaciones-construir-principiante-6",
+          "math-m2-aritmetica-operaciones-construir-principiante-7"
+        ],
+        "near": []
+      },
+      "bilateral_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [],
+        "near": []
+      },
+      "raw_matches": [
+        {
+          "peer_id": "math-m2-aritmetica-operaciones-quiz-principiante-3",
+          "field_sha256": "9a61830a5db743e01a3764a7a8a0ac0dcd06c7a9d555fd9c543fb70d6361025f",
+          "disposition": "SAME_RESULT_REQUIRES_CONTEXT"
+        },
+        {
+          "peer_id": "math-m2-aritmetica-operaciones-clasificar-avanzado-13",
+          "field_sha256": "9a61830a5db743e01a3764a7a8a0ac0dcd06c7a9d555fd9c543fb70d6361025f",
+          "disposition": "SAME_RESULT_REQUIRES_CONTEXT"
+        }
+      ],
+      "unresolved": [],
+      "appearances": 39,
+      "max_family": 2,
+      "cell_family": 2,
+      "cell_designs": 8,
+      "decision": "REVIEW_PENDING_CURRENT_SCOPE_AND_ACTIVATION",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-7",
+      "predecessor_sha256": "c3312ffef2873f48d4fc3f7108327cbac94ebe21135463add77e3bb1e7c72e74",
+      "candidate_sha256": "5a1da120fd2c96c07c3c0e2f2d17694804f2f2383513600b72f9b41c0fa921c1",
+      "selection_path": "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26-R56-R64-R99.json",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "mode": "clasificar",
+      "level": "principiante",
+      "family": "producto-negativo-y-suma",
+      "local_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [
+          "math-m2-aritmetica-operaciones-clasificar-principiante-6",
+          "math-m2-aritmetica-operaciones-quiz-principiante-6",
+          "math-m2-aritmetica-operaciones-quiz-principiante-7",
+          "math-m2-aritmetica-operaciones-construir-principiante-6",
+          "math-m2-aritmetica-operaciones-construir-principiante-7"
+        ],
+        "near": []
+      },
+      "bilateral_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [],
+        "near": []
+      },
+      "raw_matches": [],
+      "unresolved": [],
+      "appearances": 40,
+      "max_family": 2,
+      "cell_family": 2,
+      "cell_designs": 8,
+      "decision": "REVIEW_PENDING_CURRENT_SCOPE_AND_ACTIVATION",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-8",
+      "predecessor_sha256": "c236127d5c702a0afd13813858ce08295fae4d6d14db1d475cd7393f92aa40c0",
+      "candidate_sha256": "ea6174ef7a2f9cbee0efcad96285457e0ef38439e391f8f45e21c01b4bdcae49",
+      "selection_path": "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26-R56-R64-R99.json",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "mode": "clasificar",
+      "level": "principiante",
+      "family": "cero-dividido-por-no-cero",
+      "local_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [
+          "math-m2-aritmetica-operaciones-clasificar-principiante-9",
+          "math-m2-aritmetica-operaciones-quiz-principiante-8",
+          "math-m2-aritmetica-operaciones-construir-principiante-9"
+        ],
+        "near": []
+      },
+      "bilateral_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [],
+        "near": []
+      },
+      "raw_matches": [
+        {
+          "peer_id": "math-m2-aritmetica-operaciones-clasificar-principiante-5",
+          "field_sha256": "48723dfabb9dda8d1703eb9f5611fc122a950a07aecf9cbaec326d6a22e5ab32",
+          "disposition": "SAME_RESULT_REQUIRES_CONTEXT"
+        },
+        {
+          "peer_id": "math-m2-aritmetica-operaciones-quiz-intermedio-11",
+          "field_sha256": "48723dfabb9dda8d1703eb9f5611fc122a950a07aecf9cbaec326d6a22e5ab32",
+          "disposition": "SAME_RESULT_REQUIRES_CONTEXT"
+        }
+      ],
+      "unresolved": [],
+      "appearances": 39,
+      "max_family": 2,
+      "cell_family": 2,
+      "cell_designs": 8,
+      "decision": "REVIEW_PENDING_CURRENT_SCOPE_AND_ACTIVATION",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-9",
+      "predecessor_sha256": "f9bc7537242ea8a0cb69cca712233c051b7127d12d72c4aeb95aa06d63f7ab34",
+      "candidate_sha256": "6ccaa22c2e00892a4cfd310fc60b0ac42bb2152e8918cd750e5c990de27aa9ed",
+      "selection_path": "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26-R56-R64-R99.json",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "mode": "clasificar",
+      "level": "principiante",
+      "family": "cero-dividido-por-no-cero",
+      "local_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [
+          "math-m2-aritmetica-operaciones-clasificar-principiante-8",
+          "math-m2-aritmetica-operaciones-quiz-principiante-8",
+          "math-m2-aritmetica-operaciones-construir-principiante-9"
+        ],
+        "near": []
+      },
+      "bilateral_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [],
+        "near": []
+      },
+      "raw_matches": [
+        {
+          "peer_id": "math-m2-aritmetica-operaciones-quiz-principiante-9",
+          "field_sha256": "ae8bd4d1e72dc23fafb4ccc744d3852443ba4f15262546048bc7202db5a6edfb",
+          "disposition": "SAME_RESULT_REQUIRES_CONTEXT"
+        }
+      ],
+      "unresolved": [],
+      "appearances": 38,
+      "max_family": 2,
+      "cell_family": 2,
+      "cell_designs": 8,
+      "decision": "REVIEW_PENDING_CURRENT_SCOPE_AND_ACTIVATION",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-1",
+      "predecessor_sha256": "5828a99b7d49c91cf5d669f5a4ae46d59c4e474229dddfd32798537c56a94eb0",
+      "candidate_sha256": "2d00b0ac835354a06dbdf20fa257a3978a0dc5dc9adbbe426f854b3ab1d347ef",
+      "selection_path": "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30-R56-R64-R99-R114-R130.json",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "mode": "construir",
+      "level": "principiante",
+      "family": "prioridad-de-operaciones",
+      "local_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [
+          "math-m1-aritmetica-operaciones-clasificar-principiante-0",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-1",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-2",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-3",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-4",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-5",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-6",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-7",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-8",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-9",
+          "math-m3-aritmetica-operaciones-clasificar-principiante-9",
+          "math-m1-aritmetica-operaciones-quiz-principiante-0",
+          "math-m1-aritmetica-operaciones-quiz-principiante-1",
+          "math-m1-aritmetica-operaciones-quiz-principiante-2",
+          "math-m1-aritmetica-operaciones-quiz-principiante-3",
+          "math-m1-aritmetica-operaciones-quiz-principiante-4",
+          "math-m1-aritmetica-operaciones-quiz-principiante-5",
+          "math-m1-aritmetica-operaciones-quiz-principiante-6",
+          "math-m1-aritmetica-operaciones-quiz-principiante-7",
+          "math-m1-aritmetica-operaciones-quiz-principiante-8",
+          "math-m1-aritmetica-operaciones-quiz-principiante-9",
+          "math-m3-aritmetica-operaciones-quiz-principiante-9",
+          "math-m1-aritmetica-operaciones-construir-principiante-0",
+          "math-m1-aritmetica-operaciones-construir-principiante-2",
+          "math-m1-aritmetica-operaciones-construir-principiante-3",
+          "math-m1-aritmetica-operaciones-construir-principiante-4",
+          "math-m1-aritmetica-operaciones-construir-principiante-5",
+          "math-m1-aritmetica-operaciones-construir-principiante-6",
+          "math-m1-aritmetica-operaciones-construir-principiante-7",
+          "math-m1-aritmetica-operaciones-construir-principiante-8",
+          "math-m1-aritmetica-operaciones-construir-principiante-9",
+          "math-m3-aritmetica-operaciones-construir-principiante-9"
+        ],
+        "near": []
+      },
+      "bilateral_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [],
+        "near": []
+      },
+      "raw_matches": [],
+      "unresolved": [],
+      "appearances": 21,
+      "max_family": 3,
+      "cell_family": 11,
+      "cell_designs": 8,
+      "decision": "REVIEW_PENDING_CURRENT_SCOPE_AND_ACTIVATION",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-3",
+      "predecessor_sha256": "35ea214952abd01bba37d00959fb4c6c266e6c6fc9bfde63a71660b5dae2c71b",
+      "candidate_sha256": "5c3a0803c2c3b251723733e39bae61742a93c72fdbf5a1f59038546bf557f207",
+      "selection_path": "qa/certification/rdg/selections/MAT-ARIT-01-R4-03-R56-R64-R99-R114-R130.json",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "mode": "construir",
+      "level": "principiante",
+      "family": "prioridad-de-operaciones",
+      "local_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [
+          "math-m1-aritmetica-operaciones-clasificar-principiante-0",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-1",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-2",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-3",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-4",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-5",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-6",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-7",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-8",
+          "math-m1-aritmetica-operaciones-clasificar-principiante-9",
+          "math-m3-aritmetica-operaciones-clasificar-principiante-9",
+          "math-m1-aritmetica-operaciones-quiz-principiante-0",
+          "math-m1-aritmetica-operaciones-quiz-principiante-1",
+          "math-m1-aritmetica-operaciones-quiz-principiante-2",
+          "math-m1-aritmetica-operaciones-quiz-principiante-3",
+          "math-m1-aritmetica-operaciones-quiz-principiante-4",
+          "math-m1-aritmetica-operaciones-quiz-principiante-5",
+          "math-m1-aritmetica-operaciones-quiz-principiante-6",
+          "math-m1-aritmetica-operaciones-quiz-principiante-7",
+          "math-m1-aritmetica-operaciones-quiz-principiante-8",
+          "math-m1-aritmetica-operaciones-quiz-principiante-9",
+          "math-m3-aritmetica-operaciones-quiz-principiante-9",
+          "math-m1-aritmetica-operaciones-construir-principiante-0",
+          "math-m1-aritmetica-operaciones-construir-principiante-1",
+          "math-m1-aritmetica-operaciones-construir-principiante-2",
+          "math-m1-aritmetica-operaciones-construir-principiante-4",
+          "math-m1-aritmetica-operaciones-construir-principiante-5",
+          "math-m1-aritmetica-operaciones-construir-principiante-6",
+          "math-m1-aritmetica-operaciones-construir-principiante-7",
+          "math-m1-aritmetica-operaciones-construir-principiante-8",
+          "math-m1-aritmetica-operaciones-construir-principiante-9",
+          "math-m3-aritmetica-operaciones-construir-principiante-9"
+        ],
+        "near": []
+      },
+      "bilateral_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [],
+        "near": []
+      },
+      "raw_matches": [],
+      "unresolved": [],
+      "appearances": 22,
+      "max_family": 3,
+      "cell_family": 11,
+      "cell_designs": 8,
+      "decision": "REVIEW_PENDING_CURRENT_SCOPE_AND_ACTIVATION",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-2",
+      "predecessor_sha256": "b9274137ebbb5d9765fe645928b8ec1dcdf3c1442149b955a91040467454fcfb",
+      "candidate_sha256": "4080d51d2b153a2f406e1d5384f2850cc879e15ed07749d4d6015b46613e0e8e",
+      "selection_path": "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30-R56-R64-R99-R114-R130.json",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "mode": "construir",
+      "level": "intermedio",
+      "family": "modificar-parentesis-y-factor",
+      "local_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [
+          "math-m1-aritmetica-operaciones-clasificar-intermedio-0",
+          "math-m1-aritmetica-operaciones-clasificar-intermedio-1",
+          "math-m1-aritmetica-operaciones-clasificar-intermedio-2",
+          "math-m1-aritmetica-operaciones-clasificar-intermedio-3",
+          "math-m1-aritmetica-operaciones-clasificar-intermedio-4",
+          "math-m1-aritmetica-operaciones-clasificar-intermedio-5",
+          "math-m1-aritmetica-operaciones-clasificar-intermedio-6",
+          "math-m1-aritmetica-operaciones-clasificar-intermedio-7",
+          "math-m1-aritmetica-operaciones-clasificar-intermedio-8",
+          "math-m1-aritmetica-operaciones-clasificar-intermedio-9",
+          "math-m1-aritmetica-operaciones-clasificar-intermedio-10",
+          "math-m1-aritmetica-operaciones-clasificar-intermedio-11",
+          "math-m1-aritmetica-operaciones-clasificar-intermedio-12",
+          "math-m1-aritmetica-operaciones-clasificar-intermedio-13",
+          "math-m1-aritmetica-operaciones-clasificar-intermedio-14",
+          "math-m2-aritmetica-operaciones-clasificar-intermedio-18",
+          "math-m2-aritmetica-operaciones-clasificar-intermedio-19",
+          "math-m1-aritmetica-operaciones-quiz-intermedio-0",
+          "math-m1-aritmetica-operaciones-quiz-intermedio-1",
+          "math-m1-aritmetica-operaciones-quiz-intermedio-2",
+          "math-m1-aritmetica-operaciones-quiz-intermedio-3",
+          "math-m1-aritmetica-operaciones-quiz-intermedio-4",
+          "math-m1-aritmetica-operaciones-quiz-intermedio-5",
+          "math-m1-aritmetica-operaciones-quiz-intermedio-6",
+          "math-m1-aritmetica-operaciones-quiz-intermedio-7",
+          "math-m1-aritmetica-operaciones-quiz-intermedio-8",
+          "math-m1-aritmetica-operaciones-quiz-intermedio-9",
+          "math-m1-aritmetica-operaciones-quiz-intermedio-10",
+          "math-m1-aritmetica-operaciones-quiz-intermedio-11",
+          "math-m1-aritmetica-operaciones-quiz-intermedio-12",
+          "math-m1-aritmetica-operaciones-quiz-intermedio-13",
+          "math-m1-aritmetica-operaciones-quiz-intermedio-14",
+          "math-m2-aritmetica-operaciones-quiz-intermedio-18",
+          "math-m2-aritmetica-operaciones-quiz-intermedio-19",
+          "math-m1-aritmetica-operaciones-construir-intermedio-0",
+          "math-m1-aritmetica-operaciones-construir-intermedio-1",
+          "math-m1-aritmetica-operaciones-construir-intermedio-3",
+          "math-m1-aritmetica-operaciones-construir-intermedio-4",
+          "math-m1-aritmetica-operaciones-construir-intermedio-5",
+          "math-m1-aritmetica-operaciones-construir-intermedio-6",
+          "math-m1-aritmetica-operaciones-construir-intermedio-7",
+          "math-m1-aritmetica-operaciones-construir-intermedio-8",
+          "math-m1-aritmetica-operaciones-construir-intermedio-9",
+          "math-m1-aritmetica-operaciones-construir-intermedio-10",
+          "math-m1-aritmetica-operaciones-construir-intermedio-11",
+          "math-m1-aritmetica-operaciones-construir-intermedio-12",
+          "math-m1-aritmetica-operaciones-construir-intermedio-13",
+          "math-m1-aritmetica-operaciones-construir-intermedio-14",
+          "math-m2-aritmetica-operaciones-construir-intermedio-18",
+          "math-m2-aritmetica-operaciones-construir-intermedio-19"
+        ],
+        "near": []
+      },
+      "bilateral_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [],
+        "near": []
+      },
+      "raw_matches": [],
+      "unresolved": [],
+      "appearances": 16,
+      "max_family": 3,
+      "cell_family": 17,
+      "cell_designs": 12,
+      "decision": "REVIEW_PENDING_CURRENT_SCOPE_AND_ACTIVATION",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-10",
+      "predecessor_sha256": "0367c3653870e0e130c27e055e2f2dea76b71734275008e5ecb6045c5d55a83a",
+      "candidate_sha256": "376a14d731c42cbf465ae56816894f81c0925f18eef280f91410f9e64e315ae6",
+      "selection_path": "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R190.json",
+      "objective_ids": [
+        "OP-01",
+        "OP-04"
+      ],
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "dos-raices-en-producto-agrupado",
+      "local_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [
+          "math-m2-aritmetica-operaciones-clasificar-avanzado-9",
+          "math-m2-aritmetica-operaciones-clasificar-avanzado-11"
+        ],
+        "near": []
+      },
+      "bilateral_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [],
+        "near": []
+      },
+      "raw_matches": [],
+      "unresolved": [],
+      "appearances": 12,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decision": "REVIEW_PENDING_CURRENT_SCOPE_AND_ACTIVATION",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-14",
+      "predecessor_sha256": "5abaa6bcf28766bfd0ede20eb68f4eee39dedda93a467fbcc290a0af5d51f535",
+      "candidate_sha256": "89d9e7132f0bf27aa438e427c9cfd2adf281d756aa6f68862750db151d43564c",
+      "selection_path": "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R190.json",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "completar-igualdad-distributiva",
+      "local_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [
+          "math-m2-aritmetica-operaciones-clasificar-avanzado-12",
+          "math-m2-aritmetica-operaciones-clasificar-avanzado-13",
+          "math-m2-aritmetica-operaciones-quiz-avanzado-12",
+          "math-m2-aritmetica-operaciones-quiz-avanzado-13",
+          "math-m2-aritmetica-operaciones-quiz-avanzado-14",
+          "math-m2-aritmetica-operaciones-construir-avanzado-12",
+          "math-m2-aritmetica-operaciones-construir-avanzado-13",
+          "math-m2-aritmetica-operaciones-construir-avanzado-14"
+        ],
+        "near": []
+      },
+      "bilateral_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [],
+        "near": []
+      },
+      "raw_matches": [],
+      "unresolved": [],
+      "appearances": 15,
+      "max_family": 2,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decision": "REVIEW_PENDING_CURRENT_SCOPE_AND_ACTIVATION",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-15",
+      "predecessor_sha256": "f79bef2af9bcd7b25d1170da227b1f41532d4b0f5ac60a5fa3b59d77a5345f22",
+      "candidate_sha256": "c36b1efb3f5302e870488dfd6d495bc3f224fa19e2e97a9b67c6d64633d8ecde",
+      "selection_path": "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R190.json",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "factor-desconocido-tras-cancelar",
+      "local_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [
+          "math-m2-aritmetica-operaciones-clasificar-avanzado-16",
+          "math-m2-aritmetica-operaciones-clasificar-avanzado-17",
+          "math-m2-aritmetica-operaciones-quiz-avanzado-15",
+          "math-m2-aritmetica-operaciones-quiz-avanzado-16",
+          "math-m2-aritmetica-operaciones-quiz-avanzado-17",
+          "math-m2-aritmetica-operaciones-construir-avanzado-15",
+          "math-m2-aritmetica-operaciones-construir-avanzado-16",
+          "math-m2-aritmetica-operaciones-construir-avanzado-17"
+        ],
+        "near": []
+      },
+      "bilateral_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [],
+        "near": []
+      },
+      "raw_matches": [],
+      "unresolved": [],
+      "appearances": 13,
+      "max_family": 3,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decision": "REVIEW_PENDING_CURRENT_SCOPE_AND_ACTIVATION",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-17",
+      "predecessor_sha256": "66d01b85387c7a2aacbbb4caaffcf2eddb8743a7e9656a73967efb8f685019c6",
+      "candidate_sha256": "d2a71e51053c7fa543227c778edf9f17c9738bf482c920f2a803a5712b58f4c6",
+      "selection_path": "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R190.json",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "mode": "clasificar",
+      "level": "avanzado",
+      "family": "factor-desconocido-tras-cancelar",
+      "local_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [
+          "math-m2-aritmetica-operaciones-clasificar-avanzado-15",
+          "math-m2-aritmetica-operaciones-clasificar-avanzado-16",
+          "math-m2-aritmetica-operaciones-quiz-avanzado-15",
+          "math-m2-aritmetica-operaciones-quiz-avanzado-16",
+          "math-m2-aritmetica-operaciones-quiz-avanzado-17",
+          "math-m2-aritmetica-operaciones-construir-avanzado-15",
+          "math-m2-aritmetica-operaciones-construir-avanzado-16",
+          "math-m2-aritmetica-operaciones-construir-avanzado-17"
+        ],
+        "near": []
+      },
+      "bilateral_contextual": {
+        "exact": [],
+        "compound": [],
+        "structural": [],
+        "near": []
+      },
+      "raw_matches": [
+        {
+          "peer_id": "math-m3-aritmetica-operaciones-construir-principiante-6",
+          "field_sha256": "cf90bea63706138034d76e5a47fef73632a76b029acc2e5dab87fb2e925a1590",
+          "disposition": "SAME_RESULT_REQUIRES_CONTEXT"
+        },
+        {
+          "peer_id": "math-m2-aritmetica-operaciones-construir-avanzado-16",
+          "field_sha256": "cf90bea63706138034d76e5a47fef73632a76b029acc2e5dab87fb2e925a1590",
+          "disposition": "SAME_RESULT_REQUIRES_CONTEXT"
+        }
+      ],
+      "unresolved": [],
+      "appearances": 15,
+      "max_family": 3,
+      "cell_family": 3,
+      "cell_designs": 19,
+      "decision": "REVIEW_PENDING_CURRENT_SCOPE_AND_ACTIVATION",
+      "semantic_status": "REVIEW"
+    }
+  ]
+}

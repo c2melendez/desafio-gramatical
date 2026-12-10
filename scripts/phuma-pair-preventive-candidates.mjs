@@ -1,0 +1,13 @@
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {mathM3ActivePool} from '../src/lib/math-m3.ts';
+import {MATH_LEVELS,MATH_MODES} from '../src/lib/math-m1.ts';
+import {R79_IDS,repairOperationR79Candidate} from '../src/lib/math-operations-r79-candidate.ts';
+import {candidateScreen} from '../qa/certification/rdg/preventive-originality.mjs';
+const bank=MATH_LEVELS.flatMap(l=>MATH_MODES.flatMap(m=>mathM3ActivePool('Aritmética','Operaciones',l,m)));
+const front=JSON.parse(readFileSync('qa/certification/rdg/continuity-v80.json','utf8')).fronts.find(f=>f.block_id==='MAT-ARIT-01');
+const selected=new Map(front.selection_paths.flatMap(p=>JSON.parse(readFileSync(p,'utf8')).items).map(x=>[x.id,x.content_sha256]));
+const candidates=bank.filter(q=>R79_IDS.includes(q.id)).map(repairOperationR79Candidate);
+if(bank.length!==450||candidates.length!==12)throw Error('unexpected candidate scope');
+const result=candidateScreen(bank,candidates,selected);
+console.log(JSON.stringify({...result,checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()},null,2));

@@ -32,3 +32,25 @@ it("R72 local transfer screen on actual Inferencias pool, no semantic claim",()=
  for(const t of INFERENCE_REVIEW.transfer)expect(fields.includes(norm(t.prompt))).toBe(false);
  console.log("R72_INFERENCE_CANDIDATE "+JSON.stringify({bank_records:bank.length,activities:3,transfers:3,exact_matches:0,authority:"LOCAL_SCREEN_ONLY",rdg_ready:false}));
 });
+
+it("INFERENCE_REVIEW: foundations before response and optional worked examples without transfer leakage",()=>{
+ const anchors=["Un dato explícito es lo que el texto dice","Una condición necesaria debe cumplirse","Una asociación muestra que dos hechos varían juntos"];
+ for(const [index,task] of INFERENCE_REVIEW.lessons.entries()){
+  render(<ReviewActivity task={task}/>);
+  const organizer=screen.getByRole("region",{name:"Organizador de razonamiento"});
+  expect(organizer).toHaveTextContent(anchors[index]);
+  expect(organizer).not.toHaveTextContent("Ejemplo resuelto:");
+  expect(screen.getByRole("button",{name:"Comprobar"})).toBeDisabled();
+  expect(within(screen.getByRole("group",{name:"Respuestas"})).getAllByRole("button").every(b=>!b.hasAttribute("disabled"))).toBe(true);
+  for(let i=1;i<task.bridge!.length;i++)fireEvent.click(screen.getByRole("button",{name:"Revelar siguiente paso"}));
+  expect(organizer).toHaveTextContent("Ejemplo resuelto:");
+  cleanup();
+ }
+ for(const task of INFERENCE_REVIEW.transfer){
+  render(<ReviewActivity task={task} transfer/>);
+  expect(screen.queryByRole("region",{name:"Organizador de razonamiento"})).not.toBeInTheDocument();
+  expect(screen.queryByText(/Ejemplo resuelto:/)).not.toBeInTheDocument();
+  expect(screen.queryByRole("button",{name:"Necesito una pista"})).not.toBeInTheDocument();
+  cleanup();
+ }
+});

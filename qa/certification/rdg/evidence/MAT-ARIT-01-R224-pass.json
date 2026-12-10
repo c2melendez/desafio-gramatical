@@ -1,0 +1,1931 @@
+{
+  "scope": "MAT-ARIT-01",
+  "status": "NATIVE_PUBLISHED_SEMANTIC_ADMISSION",
+  "criteria_revision": "7.10",
+  "policy_version": "8.0",
+  "summary": {
+    "prior_pass": 439,
+    "new_pass": 11,
+    "registered_pass": 450,
+    "remaining": 0
+  },
+  "source_paths": [
+    "qa/certification/rdg/evidence/MAT-ARIT-01-R216-successor-selection.json",
+    "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+    "qa/certification/rdg/operations-r223-adjudication.mjs"
+  ],
+  "publication_evidence": {
+    "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc",
+    "production_ci": 47022296840,
+    "production_ci_status": "SUCCESS",
+    "production_ci_job": 143966749116,
+    "browser_job": 143966749316,
+    "render_deploy": "dep-dc8dflpsrm7s73cgdqk0",
+    "render_status": "LIVE_WHEN_OBSERVED",
+    "review_head": "ab4881bc6955ff9accee3787c1bee65d6c42ef1c",
+    "pr_ci": 47023011648,
+    "pr_ci_status": "SUCCESS",
+    "review_job": 143969102565,
+    "review_browser_job": 143969102248,
+    "observed_at": "2026-12-02",
+    "bilateral_run": 47019513407,
+    "bilateral_job": 143957388793
+  },
+  "records": [
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-intermedio-2",
+      "content_hash": "4080d51d2b153a2f406e1d5384f2850cc879e15ed07749d4d6015b46613e0e8e",
+      "content_identity_sha256": "4080d51d2b153a2f406e1d5384f2850cc879e15ed07749d4d6015b46613e0e8e",
+      "live_content_sha256": "4080d51d2b153a2f406e1d5384f2850cc879e15ed07749d4d6015b46613e0e8e",
+      "activation_required": false,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "construir",
+      "nivel": "intermedio",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-02"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "OP-02; Repaso R4 A4; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Actualizar segundo sumando y factor antes del producto; distingue dos cambios. La expresión original es (20+8)×7. Si el segundo sumando aumenta 2 y el factor exterior disminuye 1, ¿cuánto vale la expresión modificada?",
+      "operation": "modificar-parentesis-y-factor",
+      "family_id": "math-m1-Operaciones",
+      "stimulus": "La expresión original es (20+8)×7. Si el segundo sumando aumenta 2 y el factor exterior disminuye 1, ¿cuánto vale la expresión modificada?\nCalcula la suma que queda dentro del paréntesis\nResultado final",
+      "respuesta_esperada": "30 → 180",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "exact independent intermediate and final construction decisions",
+        "checked": 2,
+        "mismatches": 0,
+        "computed": [
+          {
+            "stimulus": "La expresión original es (20+8)×7. Si el segundo sumando aumenta 2 y el factor exterior disminuye 1, ¿cuánto vale la expresión modificada?",
+            "label": "Calcula la suma que queda dentro del paréntesis",
+            "value": "30",
+            "choices": [
+              "36",
+              "200",
+              "20",
+              "30"
+            ],
+            "selected": 3
+          },
+          {
+            "stimulus": "La expresión original es (20+8)×7. Si el segundo sumando aumenta 2 y el factor exterior disminuye 1, ¿cuánto vale la expresión modificada?",
+            "label": "Resultado final",
+            "value": "180",
+            "choices": [
+              "180",
+              "130",
+              "36",
+              "120"
+            ],
+            "selected": 0
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-b-executor.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Después de aplicar las condiciones, el paréntesis vale 20+10=30; multiplicar por 6 da 180. Representación y respuesta verificadas: 180.\n20+10=30; errores: omitir sumando 20, incorporar factor 36, multiplicar 200.; resultado final: [{\"value\":\"130\",\"reason\":\"Se multiplicó únicamente el primer sumando; la distributiva exige multiplicar ambos.\",\"computed\":\"130\"},{\"value\":\"36\",\"reason\":\"Se sumó el factor en lugar de multiplicar por él.\",\"computed\":\"36\"},{\"value\":\"120\",\"reason\":\"Se omitió el segundo sumando.\",\"computed\":\"120\"}]; retroalimentación por alternativa y explicación Después de aplicar las condiciones, el paréntesis vale 20+10=30; multiplicar por 6 da 180. Representación y respuesta verificadas: 180.",
+      "distractors": {
+        "steps": {
+          "20": "Se omitió el segundo sumando modificado: 20; la suma vale 30.",
+          "36": "Se incorporó el factor exterior modificado a la suma: 20+10+6=36. La suma modificada correcta es 30.",
+          "200": "Se multiplicaron los sumandos modificados: 20×10=200; su suma vale 30."
+        },
+        "final": {
+          "36": "Se sumó el factor en lugar de multiplicar por él.",
+          "120": "Se omitió el segundo sumando.",
+          "130": "Se multiplicó únicamente el primer sumando; la distributiva exige multiplicar ambos."
+        }
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-02; Repaso R4 A4; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Actualizar segundo sumando y factor antes del producto; distingue dos cambios. La expresión original es (20+8)×7. Si el segundo sumando aumenta 2 y el factor exterior disminuye 1, ¿cuánto vale la expresión modificada?"
+        },
+        "B": {
+          "score": 3,
+          "reason": "exact independent intermediate and final construction decisions: [{\"stimulus\":\"La expresión original es (20+8)×7. Si el segundo sumando aumenta 2 y el factor exterior disminuye 1, ¿cuánto vale la expresión modificada?\",\"label\":\"Calcula la suma que queda dentro del paréntesis\",\"value\":\"30\",\"choices\":[\"36\",\"200\",\"20\",\"30\"],\"selected\":3},{\"stimulus\":\"La expresión original es (20+8)×7. Si el segundo sumando aumenta 2 y el factor exterior disminuye 1, ¿cuánto vale la expresión modificada?\",\"label\":\"Resultado final\",\"value\":\"180\",\"choices\":[\"180\",\"130\",\"36\",\"120\"],\"selected\":0}]; oracle sources {\"./visible-operation-oracle.mjs\":\"af5723c1ad1446c518f03dd4865105f302e773afbf41d27e645d3c9b6fa55e4e\",\"../../../src/lib/math-operations-r41-visible-oracle.ts\":\"b3d5b6df91e62038d22e1f711589a225c15f01973c32eed329b31e67d0b3f3fb\"}"
+        },
+        "C": {
+          "score": 3,
+          "reason": "Dos decisiones, cuatro alternativas distintas por paso. Distractores del primer paso reconstruidos: 36, 200, 20; del resultado: [{\"value\":\"130\",\"reason\":\"Se multiplicó únicamente el primer sumando; la distributiva exige multiplicar ambos.\",\"computed\":\"130\"},{\"value\":\"36\",\"reason\":\"Se sumó el factor en lugar de multiplicar por él.\",\"computed\":\"36\"},{\"value\":\"120\",\"reason\":\"Se omitió el segundo sumando.\",\"computed\":\"120\"}]"
+        },
+        "D": {
+          "score": 3,
+          "reason": "Enunciado delimitado sin figura necesaria: La expresión original es (20+8)×7. Si el segundo sumando aumenta 2 y el factor exterior disminuye 1, ¿cuánto vale la expresión modificada?; decisiones explícitas Calcula la suma que queda dentro del paréntesis | Resultado final"
+        },
+        "E": {
+          "score": 3,
+          "reason": "20+10=30; errores: omitir sumando 20, incorporar factor 36, multiplicar 200.; resultado final: [{\"value\":\"130\",\"reason\":\"Se multiplicó únicamente el primer sumando; la distributiva exige multiplicar ambos.\",\"computed\":\"130\"},{\"value\":\"36\",\"reason\":\"Se sumó el factor en lugar de multiplicar por él.\",\"computed\":\"36\"},{\"value\":\"120\",\"reason\":\"Se omitió el segundo sumando.\",\"computed\":\"120\"}]; retroalimentación por alternativa y explicación Después de aplicar las condiciones, el paréntesis vale 20+10=30; multiplicar por 6 da 180. Representación y respuesta verificadas: 180."
+        },
+        "F": {
+          "score": 3,
+          "reason": "intermedio: Actualizar segundo sumando y factor antes del producto; distingue dos cambios.; progresión relativa a objetivos R4, no magnitudes aisladas ni calibración empírica. La expresión original es (20+8)×7. Si el segundo sumando aumenta 2 y el factor exterior disminuye 1, ¿cuánto vale la expresión modificada?"
+        },
+        "G": {
+          "score": 3,
+          "reason": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 16 apariciones en rotación y máximo 3 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material."
+        },
+        "H": {
+          "score": 3,
+          "reason": "R181/R222: 16 trayectorias exactas para este hash; componente R181 elegido por ID en la ruta real, decisiones y feedback comprobados, sin cambiar 439 modelos ni sus componentes. M4 del PR285 aprobado. No equivale a lector de pantalla/dispositivo físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "La expresión original es (#+#)×#. Si el segundo sumando aumenta # y el factor exterior disminuye #, ¿cuánto vale la expresión modificada?",
+      "variation_justification": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 16 apariciones en rotación y máximo 3 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46874155375/job/143435828586",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R216-successor-selection.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47023011648",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47022296840",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/47019513407"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m1-aritmetica-operaciones-construir-intermedio-2",
+        "hash": "4080d51d2b153a2f406e1d5384f2850cc879e15ed07749d4d6015b46613e0e8e",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R222/R223",
+        "production_ci": 47022296840,
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc"
+      },
+      "reviewed_at": "2026-12-02",
+      "modelo_revisor": "R223 individual, sin firma docente",
+      "decision_basis": "Decisión explícita por ID después de revisión individual A-H, B exacto, CI y Render del mismo SHA de contenido.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc",
+        "production_ci": 47022296840,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143966749116,
+        "browser_job": 143966749316,
+        "render_deploy": "dep-dc8dflpsrm7s73cgdqk0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "ab4881bc6955ff9accee3787c1bee65d6c42ef1c",
+        "pr_ci": 47023011648,
+        "pr_ci_status": "SUCCESS",
+        "review_job": 143969102565,
+        "review_browser_job": 143969102248,
+        "observed_at": "2026-12-02",
+        "bilateral_run": 47019513407,
+        "bilateral_job": 143957388793
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-1",
+      "content_hash": "2d00b0ac835354a06dbdf20fa257a3978a0dc5dc9adbbe426f854b3ab1d347ef",
+      "content_identity_sha256": "2d00b0ac835354a06dbdf20fa257a3978a0dc5dc9adbbe426f854b3ab1d347ef",
+      "live_content_sha256": "2d00b0ac835354a06dbdf20fa257a3978a0dc5dc9adbbe426f854b3ab1d347ef",
+      "activation_required": false,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "construir",
+      "nivel": "principiante",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "OP-01; Repaso R4 A2; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Seleccionar la suma dentro de paréntesis antes del producto; se rechaza copiar el factor. Resuelve (8+4)×4. ¿Cuál es el resultado?",
+      "operation": "prioridad-de-operaciones",
+      "family_id": "math-m1-Operaciones",
+      "stimulus": "Resuelve (8+4)×4. ¿Cuál es el resultado?\nCalcula la suma que queda dentro del paréntesis\nResultado final",
+      "respuesta_esperada": "12 → 48",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "exact independent intermediate and final construction decisions",
+        "checked": 2,
+        "mismatches": 0,
+        "computed": [
+          {
+            "stimulus": "Resuelve (8+4)×4. ¿Cuál es el resultado?",
+            "label": "Calcula la suma que queda dentro del paréntesis",
+            "value": "12",
+            "choices": [
+              "16",
+              "32",
+              "8",
+              "12"
+            ],
+            "selected": 3
+          },
+          {
+            "stimulus": "Resuelve (8+4)×4. ¿Cuál es el resultado?",
+            "label": "Resultado final",
+            "value": "48",
+            "choices": [
+              "48",
+              "36",
+              "16",
+              "32"
+            ],
+            "selected": 0
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-b-executor.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Después de aplicar las condiciones, el paréntesis vale 8+4=12; multiplicar por 4 da 48. Representación y respuesta verificadas: 48.\n8+4=12; errores: omitir sumando 8, sumar factor 16, multiplicar sumandos 32.; resultado final: [{\"value\":\"36\",\"reason\":\"Se multiplicó únicamente el primer sumando; la distributiva exige multiplicar ambos.\",\"computed\":\"36\"},{\"value\":\"16\",\"reason\":\"Se sumó el factor en lugar de multiplicar por él.\",\"computed\":\"16\"},{\"value\":\"32\",\"reason\":\"Se omitió el segundo sumando.\",\"computed\":\"32\"}]; retroalimentación por alternativa y explicación Después de aplicar las condiciones, el paréntesis vale 8+4=12; multiplicar por 4 da 48. Representación y respuesta verificadas: 48.",
+      "distractors": {
+        "steps": {
+          "8": "Se omitió el segundo sumando: 8. La suma correcta es 8+4=12.",
+          "16": "Se incorporó el factor exterior a la suma del paréntesis: 8+4+4=16. Primero debe calcularse 8+4=12.",
+          "32": "Se multiplicaron los sumandos dentro del paréntesis: 8×4=32; la suma pedida es 12."
+        },
+        "final": {
+          "16": "Se sumó el factor en lugar de multiplicar por él.",
+          "32": "Se omitió el segundo sumando.",
+          "36": "Se multiplicó únicamente el primer sumando; la distributiva exige multiplicar ambos."
+        }
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01; Repaso R4 A2; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Seleccionar la suma dentro de paréntesis antes del producto; se rechaza copiar el factor. Resuelve (8+4)×4. ¿Cuál es el resultado?"
+        },
+        "B": {
+          "score": 3,
+          "reason": "exact independent intermediate and final construction decisions: [{\"stimulus\":\"Resuelve (8+4)×4. ¿Cuál es el resultado?\",\"label\":\"Calcula la suma que queda dentro del paréntesis\",\"value\":\"12\",\"choices\":[\"16\",\"32\",\"8\",\"12\"],\"selected\":3},{\"stimulus\":\"Resuelve (8+4)×4. ¿Cuál es el resultado?\",\"label\":\"Resultado final\",\"value\":\"48\",\"choices\":[\"48\",\"36\",\"16\",\"32\"],\"selected\":0}]; oracle sources {\"./visible-operation-oracle.mjs\":\"af5723c1ad1446c518f03dd4865105f302e773afbf41d27e645d3c9b6fa55e4e\",\"../../../src/lib/math-operations-r41-visible-oracle.ts\":\"b3d5b6df91e62038d22e1f711589a225c15f01973c32eed329b31e67d0b3f3fb\"}"
+        },
+        "C": {
+          "score": 3,
+          "reason": "Dos decisiones, cuatro alternativas distintas por paso. Distractores del primer paso reconstruidos: 16, 32, 8; del resultado: [{\"value\":\"36\",\"reason\":\"Se multiplicó únicamente el primer sumando; la distributiva exige multiplicar ambos.\",\"computed\":\"36\"},{\"value\":\"16\",\"reason\":\"Se sumó el factor en lugar de multiplicar por él.\",\"computed\":\"16\"},{\"value\":\"32\",\"reason\":\"Se omitió el segundo sumando.\",\"computed\":\"32\"}]"
+        },
+        "D": {
+          "score": 3,
+          "reason": "Enunciado delimitado sin figura necesaria: Resuelve (8+4)×4. ¿Cuál es el resultado?; decisiones explícitas Calcula la suma que queda dentro del paréntesis | Resultado final"
+        },
+        "E": {
+          "score": 3,
+          "reason": "8+4=12; errores: omitir sumando 8, sumar factor 16, multiplicar sumandos 32.; resultado final: [{\"value\":\"36\",\"reason\":\"Se multiplicó únicamente el primer sumando; la distributiva exige multiplicar ambos.\",\"computed\":\"36\"},{\"value\":\"16\",\"reason\":\"Se sumó el factor en lugar de multiplicar por él.\",\"computed\":\"16\"},{\"value\":\"32\",\"reason\":\"Se omitió el segundo sumando.\",\"computed\":\"32\"}]; retroalimentación por alternativa y explicación Después de aplicar las condiciones, el paréntesis vale 8+4=12; multiplicar por 4 da 48. Representación y respuesta verificadas: 48."
+        },
+        "F": {
+          "score": 3,
+          "reason": "principiante: Seleccionar la suma dentro de paréntesis antes del producto; se rechaza copiar el factor.; progresión relativa a objetivos R4, no magnitudes aisladas ni calibración empírica. Resuelve (8+4)×4. ¿Cuál es el resultado?"
+        },
+        "G": {
+          "score": 3,
+          "reason": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 21 apariciones en rotación y máximo 3 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material."
+        },
+        "H": {
+          "score": 3,
+          "reason": "R181/R222: 16 trayectorias exactas para este hash; componente R181 elegido por ID en la ruta real, decisiones y feedback comprobados, sin cambiar 439 modelos ni sus componentes. M4 del PR285 aprobado. No equivale a lector de pantalla/dispositivo físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "Resuelve (#+#)×#. ¿Cuál es el resultado?",
+      "variation_justification": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 21 apariciones en rotación y máximo 3 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46874155375/job/143435828586",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R216-successor-selection.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47023011648",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47022296840",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/47019513407"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m1-aritmetica-operaciones-construir-principiante-1",
+        "hash": "2d00b0ac835354a06dbdf20fa257a3978a0dc5dc9adbbe426f854b3ab1d347ef",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R222/R223",
+        "production_ci": 47022296840,
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc"
+      },
+      "reviewed_at": "2026-12-02",
+      "modelo_revisor": "R223 individual, sin firma docente",
+      "decision_basis": "Decisión explícita por ID después de revisión individual A-H, B exacto, CI y Render del mismo SHA de contenido.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc",
+        "production_ci": 47022296840,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143966749116,
+        "browser_job": 143966749316,
+        "render_deploy": "dep-dc8dflpsrm7s73cgdqk0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "ab4881bc6955ff9accee3787c1bee65d6c42ef1c",
+        "pr_ci": 47023011648,
+        "pr_ci_status": "SUCCESS",
+        "review_job": 143969102565,
+        "review_browser_job": 143969102248,
+        "observed_at": "2026-12-02",
+        "bilateral_run": 47019513407,
+        "bilateral_job": 143957388793
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-operaciones-construir-principiante-3",
+      "content_hash": "5c3a0803c2c3b251723733e39bae61742a93c72fdbf5a1f59038546bf557f207",
+      "content_identity_sha256": "5c3a0803c2c3b251723733e39bae61742a93c72fdbf5a1f59038546bf557f207",
+      "live_content_sha256": "5c3a0803c2c3b251723733e39bae61742a93c72fdbf5a1f59038546bf557f207",
+      "activation_required": false,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "construir",
+      "nivel": "principiante",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "OP-01; Repaso R4 A2; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Agrupación elemental de sumandos iguales seguida de producto. Resuelve (10+10)×7. ¿Cuál es el resultado?",
+      "operation": "prioridad-de-operaciones",
+      "family_id": "math-m1-Operaciones",
+      "stimulus": "Resuelve (10+10)×7. ¿Cuál es el resultado?\nCalcula la suma que queda dentro del paréntesis\nResultado final",
+      "respuesta_esperada": "20 → 140",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "exact independent intermediate and final construction decisions",
+        "checked": 2,
+        "mismatches": 0,
+        "computed": [
+          {
+            "stimulus": "Resuelve (10+10)×7. ¿Cuál es el resultado?",
+            "label": "Calcula la suma que queda dentro del paréntesis",
+            "value": "20",
+            "choices": [
+              "27",
+              "20",
+              "0",
+              "100"
+            ],
+            "selected": 1
+          },
+          {
+            "stimulus": "Resuelve (10+10)×7. ¿Cuál es el resultado?",
+            "label": "Resultado final",
+            "value": "140",
+            "choices": [
+              "27",
+              "70",
+              "140",
+              "80"
+            ],
+            "selected": 2
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-b-executor.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Después de aplicar las condiciones, el paréntesis vale 10+10=20; multiplicar por 7 da 140. Representación y respuesta verificadas: 140.\n10+10=20; errores: resta 0, incorporar factor 27, multiplicar 100.; resultado final: [{\"value\":\"27\",\"reason\":\"Se sumó el factor en lugar de multiplicar por él.\",\"computed\":\"27\"},{\"value\":\"70\",\"reason\":\"Se omitió el segundo sumando.\",\"computed\":\"70\"},{\"value\":\"80\",\"reason\":\"Se multiplicó únicamente el primer sumando; la distributiva exige multiplicar ambos.\",\"computed\":\"80\"}]; retroalimentación por alternativa y explicación Después de aplicar las condiciones, el paréntesis vale 10+10=20; multiplicar por 7 da 140. Representación y respuesta verificadas: 140.",
+      "distractors": {
+        "steps": {
+          "0": "Se restaron los sumandos: 10−10=0; la suma vale 20.",
+          "27": "Se incorporó el factor exterior a la suma: 10+10+7=27. El paréntesis vale 20.",
+          "100": "Se multiplicaron los sumandos: 10×10=100; la suma vale 20."
+        },
+        "final": {
+          "27": "Se sumó el factor en lugar de multiplicar por él.",
+          "70": "Se omitió el segundo sumando.",
+          "80": "Se multiplicó únicamente el primer sumando; la distributiva exige multiplicar ambos."
+        }
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01; Repaso R4 A2; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Agrupación elemental de sumandos iguales seguida de producto. Resuelve (10+10)×7. ¿Cuál es el resultado?"
+        },
+        "B": {
+          "score": 3,
+          "reason": "exact independent intermediate and final construction decisions: [{\"stimulus\":\"Resuelve (10+10)×7. ¿Cuál es el resultado?\",\"label\":\"Calcula la suma que queda dentro del paréntesis\",\"value\":\"20\",\"choices\":[\"27\",\"20\",\"0\",\"100\"],\"selected\":1},{\"stimulus\":\"Resuelve (10+10)×7. ¿Cuál es el resultado?\",\"label\":\"Resultado final\",\"value\":\"140\",\"choices\":[\"27\",\"70\",\"140\",\"80\"],\"selected\":2}]; oracle sources {\"./visible-operation-oracle.mjs\":\"af5723c1ad1446c518f03dd4865105f302e773afbf41d27e645d3c9b6fa55e4e\",\"../../../src/lib/math-operations-r41-visible-oracle.ts\":\"b3d5b6df91e62038d22e1f711589a225c15f01973c32eed329b31e67d0b3f3fb\"}"
+        },
+        "C": {
+          "score": 3,
+          "reason": "Dos decisiones, cuatro alternativas distintas por paso. Distractores del primer paso reconstruidos: 27, 100, 0; del resultado: [{\"value\":\"27\",\"reason\":\"Se sumó el factor en lugar de multiplicar por él.\",\"computed\":\"27\"},{\"value\":\"70\",\"reason\":\"Se omitió el segundo sumando.\",\"computed\":\"70\"},{\"value\":\"80\",\"reason\":\"Se multiplicó únicamente el primer sumando; la distributiva exige multiplicar ambos.\",\"computed\":\"80\"}]"
+        },
+        "D": {
+          "score": 3,
+          "reason": "Enunciado delimitado sin figura necesaria: Resuelve (10+10)×7. ¿Cuál es el resultado?; decisiones explícitas Calcula la suma que queda dentro del paréntesis | Resultado final"
+        },
+        "E": {
+          "score": 3,
+          "reason": "10+10=20; errores: resta 0, incorporar factor 27, multiplicar 100.; resultado final: [{\"value\":\"27\",\"reason\":\"Se sumó el factor en lugar de multiplicar por él.\",\"computed\":\"27\"},{\"value\":\"70\",\"reason\":\"Se omitió el segundo sumando.\",\"computed\":\"70\"},{\"value\":\"80\",\"reason\":\"Se multiplicó únicamente el primer sumando; la distributiva exige multiplicar ambos.\",\"computed\":\"80\"}]; retroalimentación por alternativa y explicación Después de aplicar las condiciones, el paréntesis vale 10+10=20; multiplicar por 7 da 140. Representación y respuesta verificadas: 140."
+        },
+        "F": {
+          "score": 3,
+          "reason": "principiante: Agrupación elemental de sumandos iguales seguida de producto.; progresión relativa a objetivos R4, no magnitudes aisladas ni calibración empírica. Resuelve (10+10)×7. ¿Cuál es el resultado?"
+        },
+        "G": {
+          "score": 3,
+          "reason": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 22 apariciones en rotación y máximo 3 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material."
+        },
+        "H": {
+          "score": 3,
+          "reason": "R181/R222: 16 trayectorias exactas para este hash; componente R181 elegido por ID en la ruta real, decisiones y feedback comprobados, sin cambiar 439 modelos ni sus componentes. M4 del PR285 aprobado. No equivale a lector de pantalla/dispositivo físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "Resuelve (#+#)×#. ¿Cuál es el resultado?",
+      "variation_justification": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 22 apariciones en rotación y máximo 3 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46874155375/job/143435828586",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R216-successor-selection.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47023011648",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47022296840",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/47019513407"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m1-aritmetica-operaciones-construir-principiante-3",
+        "hash": "5c3a0803c2c3b251723733e39bae61742a93c72fdbf5a1f59038546bf557f207",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R222/R223",
+        "production_ci": 47022296840,
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc"
+      },
+      "reviewed_at": "2026-12-02",
+      "modelo_revisor": "R223 individual, sin firma docente",
+      "decision_basis": "Decisión explícita por ID después de revisión individual A-H, B exacto, CI y Render del mismo SHA de contenido.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc",
+        "production_ci": 47022296840,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143966749116,
+        "browser_job": 143966749316,
+        "render_deploy": "dep-dc8dflpsrm7s73cgdqk0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "ab4881bc6955ff9accee3787c1bee65d6c42ef1c",
+        "pr_ci": 47023011648,
+        "pr_ci_status": "SUCCESS",
+        "review_job": 143969102565,
+        "review_browser_job": 143969102248,
+        "observed_at": "2026-12-02",
+        "bilateral_run": 47019513407,
+        "bilateral_job": 143957388793
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-10",
+      "content_hash": "376a14d731c42cbf465ae56816894f81c0925f18eef280f91410f9e64e315ae6",
+      "content_identity_sha256": "376a14d731c42cbf465ae56816894f81c0925f18eef280f91410f9e64e315ae6",
+      "live_content_sha256": "376a14d731c42cbf465ae56816894f81c0925f18eef280f91410f9e64e315ae6",
+      "activation_required": false,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01",
+        "OP-04"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "OP-01/OP-04; Repaso R4 A20; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Dos raíces principales, dos grupos y producto con resta final; contraste de raíz negativa. Calcula (√121 − 3) × (6 + √36) − 4. ¿Cuál es el resultado?",
+      "operation": "dos-raices-en-producto-agrupado",
+      "family_id": "math-m2-operaciones-dos-raices-en-producto-agrupado",
+      "stimulus": "Calcula (√121 − 3) × (6 + √36) − 4. ¿Cuál es el resultado?\nEn otro cálculo, la expresión (√169 − 4) × (7 + √64) − 6 vale 129.\nEn otro cálculo, la expresión (√196 − 5) × (9 + √49) − 2 vale 16.\nEl resultado solicitado es -4.",
+      "respuesta_esperada": "Verdadero | Falso | Falso",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "primary value and two distinct independently solved expressions",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "stimulus": "En otro cálculo, la expresión (√169 − 4) × (7 + √64) − 6 vale 129.",
+            "target": "independent-expression",
+            "value": "129",
+            "declared": "129",
+            "truth": true
+          },
+          {
+            "stimulus": "En otro cálculo, la expresión (√196 − 5) × (9 + √49) − 2 vale 16.",
+            "target": "independent-expression",
+            "value": "142",
+            "declared": "16",
+            "truth": false
+          },
+          {
+            "stimulus": "El resultado solicitado es -4.",
+            "target": "value",
+            "value": "92",
+            "declared": "-4",
+            "truth": false
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-b-executor.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Las raíces principales son 11 y 6. Los paréntesis valen 8 y 12; el producto vale 96. Después resta 4: 92.\n(13−4)×(7+8)−6=129; (14−5)×(9+7)−2=142, no 16; con −7 da 16.; devolución de cada afirmación: En otro cálculo, la expresión (√169 − 4) × (7 + √64) − 6 vale 129. → Las raíces principales son 13 y 8; los grupos valen 9 y 15; 135−6=129. | En otro cálculo, la expresión (√196 − 5) × (9 + √49) − 2 vale 16. → Las raíces principales son 14 y 7; 9×16−2=142. El 16 correspondería a elegir erróneamente −7 como segunda raíz: 9×2−2. | El resultado solicitado es -4. → Se eligió la raíz negativa del segundo radical. El resultado correcto es 92.",
+      "distractors": {
+        "assertions": {
+          "El resultado solicitado es -4.": "Se eligió la raíz negativa del segundo radical. El resultado correcto es 92.",
+          "En otro cálculo, la expresión (√169 − 4) × (7 + √64) − 6 vale 129.": "Las raíces principales son 13 y 8; los grupos valen 9 y 15; 135−6=129.",
+          "En otro cálculo, la expresión (√196 − 5) × (9 + √49) − 2 vale 16.": "Las raíces principales son 14 y 7; 9×16−2=142. El 16 correspondería a elegir erróneamente −7 como segunda raíz: 9×2−2."
+        }
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01/OP-04; Repaso R4 A20; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Dos raíces principales, dos grupos y producto con resta final; contraste de raíz negativa. Calcula (√121 − 3) × (6 + √36) − 4. ¿Cuál es el resultado?"
+        },
+        "B": {
+          "score": 3,
+          "reason": "primary value and two distinct independently solved expressions: [{\"stimulus\":\"En otro cálculo, la expresión (√169 − 4) × (7 + √64) − 6 vale 129.\",\"target\":\"independent-expression\",\"value\":\"129\",\"declared\":\"129\",\"truth\":true},{\"stimulus\":\"En otro cálculo, la expresión (√196 − 5) × (9 + √49) − 2 vale 16.\",\"target\":\"independent-expression\",\"value\":\"142\",\"declared\":\"16\",\"truth\":false},{\"stimulus\":\"El resultado solicitado es -4.\",\"target\":\"value\",\"value\":\"92\",\"declared\":\"-4\",\"truth\":false}]; oracle sources {\"./visible-operation-oracle.mjs\":\"af5723c1ad1446c518f03dd4865105f302e773afbf41d27e645d3c9b6fa55e4e\",\"../../../src/lib/math-operations-r41-visible-oracle.ts\":\"b3d5b6df91e62038d22e1f711589a225c15f01973c32eed329b31e67d0b3f3fb\"}"
+        },
+        "C": {
+          "score": 3,
+          "reason": "Una afirmación sobre el estímulo y dos expresiones autónomas, no tres copias de la clave; cada verdad comprobada por B: [{\"stimulus\":\"En otro cálculo, la expresión (√169 − 4) × (7 + √64) − 6 vale 129.\",\"target\":\"independent-expression\",\"value\":\"129\",\"declared\":\"129\",\"truth\":true},{\"stimulus\":\"En otro cálculo, la expresión (√196 − 5) × (9 + √49) − 2 vale 16.\",\"target\":\"independent-expression\",\"value\":\"142\",\"declared\":\"16\",\"truth\":false},{\"stimulus\":\"El resultado solicitado es -4.\",\"target\":\"value\",\"value\":\"92\",\"declared\":\"-4\",\"truth\":false}]"
+        },
+        "D": {
+          "score": 3,
+          "reason": "Enunciado delimitado sin figura necesaria: Calcula (√121 − 3) × (6 + √36) − 4. ¿Cuál es el resultado?; decisiones explícitas En otro cálculo, la expresión (√169 − 4) × (7 + √64) − 6 vale 129. | En otro cálculo, la expresión (√196 − 5) × (9 + √49) − 2 vale 16. | El resultado solicitado es -4."
+        },
+        "E": {
+          "score": 3,
+          "reason": "(13−4)×(7+8)−6=129; (14−5)×(9+7)−2=142, no 16; con −7 da 16.; devolución de cada afirmación: En otro cálculo, la expresión (√169 − 4) × (7 + √64) − 6 vale 129. → Las raíces principales son 13 y 8; los grupos valen 9 y 15; 135−6=129. | En otro cálculo, la expresión (√196 − 5) × (9 + √49) − 2 vale 16. → Las raíces principales son 14 y 7; 9×16−2=142. El 16 correspondería a elegir erróneamente −7 como segunda raíz: 9×2−2. | El resultado solicitado es -4. → Se eligió la raíz negativa del segundo radical. El resultado correcto es 92."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado: Dos raíces principales, dos grupos y producto con resta final; contraste de raíz negativa.; progresión relativa a objetivos R4, no magnitudes aisladas ni calibración empírica. Calcula (√121 − 3) × (6 + √36) − 4. ¿Cuál es el resultado?"
+        },
+        "G": {
+          "score": 3,
+          "reason": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 12 apariciones en rotación y máximo 2 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material."
+        },
+        "H": {
+          "score": 3,
+          "reason": "R181/R222: 8 trayectorias exactas para este hash; componente R181 elegido por ID en la ruta real, decisiones y feedback comprobados, sin cambiar 439 modelos ni sus componentes. M4 del PR285 aprobado. No equivale a lector de pantalla/dispositivo físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "Calcula (√# − #) × (# + √#) − #. ¿Cuál es el resultado?",
+      "variation_justification": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 12 apariciones en rotación y máximo 2 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46874155375/job/143435828586",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R216-successor-selection.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47023011648",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47022296840",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/47019513407"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-10",
+        "hash": "376a14d731c42cbf465ae56816894f81c0925f18eef280f91410f9e64e315ae6",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R222/R223",
+        "production_ci": 47022296840,
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc"
+      },
+      "reviewed_at": "2026-12-02",
+      "modelo_revisor": "R223 individual, sin firma docente",
+      "decision_basis": "Decisión explícita por ID después de revisión individual A-H, B exacto, CI y Render del mismo SHA de contenido.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc",
+        "production_ci": 47022296840,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143966749116,
+        "browser_job": 143966749316,
+        "render_deploy": "dep-dc8dflpsrm7s73cgdqk0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "ab4881bc6955ff9accee3787c1bee65d6c42ef1c",
+        "pr_ci": 47023011648,
+        "pr_ci_status": "SUCCESS",
+        "review_job": 143969102565,
+        "review_browser_job": 143969102248,
+        "observed_at": "2026-12-02",
+        "bilateral_run": 47019513407,
+        "bilateral_job": 143957388793
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-14",
+      "content_hash": "89d9e7132f0bf27aa438e427c9cfd2adf281d756aa6f68862750db151d43564c",
+      "content_identity_sha256": "89d9e7132f0bf27aa438e427c9cfd2adf281d756aa6f68862750db151d43564c",
+      "live_content_sha256": "89d9e7132f0bf27aa438e427c9cfd2adf281d756aa6f68862750db151d43564c",
+      "activation_required": false,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "OP-03; Repaso R4 A8; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Completar una igualdad usando diferencia de lados y distributividad. Completa la igualdad 13 × (15 − 6) + □ = 13 × (15 + 3). ¿Qué número sustituye □?",
+      "operation": "completar-igualdad-distributiva",
+      "family_id": "math-m2-operaciones-completar-igualdad-distributiva",
+      "stimulus": "Completa la igualdad 13 × (15 − 6) + □ = 13 × (15 + 3). ¿Qué número sustituye □?\nEn otro cálculo, la expresión 19 × (12 + 4) − 19 × (12 − 7) vale -57.\nEl resultado solicitado es 117.\nEn otro cálculo, la expresión 17 × (14 + 5) − 17 × (14 − 3) vale 136.",
+      "respuesta_esperada": "Falso | Verdadero | Verdadero",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "primary value and two distinct independently solved expressions",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "stimulus": "En otro cálculo, la expresión 19 × (12 + 4) − 19 × (12 − 7) vale -57.",
+            "target": "independent-expression",
+            "value": "209",
+            "declared": "-57",
+            "truth": false
+          },
+          {
+            "stimulus": "El resultado solicitado es 117.",
+            "target": "value",
+            "value": "117",
+            "declared": "117",
+            "truth": true
+          },
+          {
+            "stimulus": "En otro cálculo, la expresión 17 × (14 + 5) − 17 × (14 − 3) vale 136.",
+            "target": "independent-expression",
+            "value": "136",
+            "declared": "136",
+            "truth": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-b-executor.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "El producto izquierdo vale 117 y el derecho 234. Para conservar la igualdad, el número faltante es su diferencia: 13×(15+3)−13×(15−6)=117. Comprueba sumándolo al producto izquierdo.\n13×(15+3)−13×(15−6)=117; 17×(5+3)=136; 19×(4+7)=209, no −57.; devolución de cada afirmación: En otro cálculo, la expresión 19 × (12 + 4) − 19 × (12 − 7) vale -57. → La resta exterior cambia el signo de −7; queda 19×(4+7)=209, no 19×(4−7). | El resultado solicitado es 117. → El producto izquierdo vale 117 y el derecho 234. Para conservar la igualdad, el número faltante es su diferencia: 13×(15+3)−13×(15−6)=117. Comprueba sumándolo al producto izquierdo. | En otro cálculo, la expresión 17 × (14 + 5) − 17 × (14 − 3) vale 136. → Por distributiva, se cancelan los dos productos 17×14; queda 17×(5+3)=136.",
+      "distractors": {
+        "assertions": {
+          "El resultado solicitado es 117.": "El producto izquierdo vale 117 y el derecho 234. Para conservar la igualdad, el número faltante es su diferencia: 13×(15+3)−13×(15−6)=117. Comprueba sumándolo al producto izquierdo.",
+          "En otro cálculo, la expresión 17 × (14 + 5) − 17 × (14 − 3) vale 136.": "Por distributiva, se cancelan los dos productos 17×14; queda 17×(5+3)=136.",
+          "En otro cálculo, la expresión 19 × (12 + 4) − 19 × (12 − 7) vale -57.": "La resta exterior cambia el signo de −7; queda 19×(4+7)=209, no 19×(4−7)."
+        }
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-03; Repaso R4 A8; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Completar una igualdad usando diferencia de lados y distributividad. Completa la igualdad 13 × (15 − 6) + □ = 13 × (15 + 3). ¿Qué número sustituye □?"
+        },
+        "B": {
+          "score": 3,
+          "reason": "primary value and two distinct independently solved expressions: [{\"stimulus\":\"En otro cálculo, la expresión 19 × (12 + 4) − 19 × (12 − 7) vale -57.\",\"target\":\"independent-expression\",\"value\":\"209\",\"declared\":\"-57\",\"truth\":false},{\"stimulus\":\"El resultado solicitado es 117.\",\"target\":\"value\",\"value\":\"117\",\"declared\":\"117\",\"truth\":true},{\"stimulus\":\"En otro cálculo, la expresión 17 × (14 + 5) − 17 × (14 − 3) vale 136.\",\"target\":\"independent-expression\",\"value\":\"136\",\"declared\":\"136\",\"truth\":true}]; oracle sources {\"./visible-operation-oracle.mjs\":\"af5723c1ad1446c518f03dd4865105f302e773afbf41d27e645d3c9b6fa55e4e\",\"../../../src/lib/math-operations-r41-visible-oracle.ts\":\"b3d5b6df91e62038d22e1f711589a225c15f01973c32eed329b31e67d0b3f3fb\"}"
+        },
+        "C": {
+          "score": 3,
+          "reason": "Una afirmación sobre el estímulo y dos expresiones autónomas, no tres copias de la clave; cada verdad comprobada por B: [{\"stimulus\":\"En otro cálculo, la expresión 19 × (12 + 4) − 19 × (12 − 7) vale -57.\",\"target\":\"independent-expression\",\"value\":\"209\",\"declared\":\"-57\",\"truth\":false},{\"stimulus\":\"El resultado solicitado es 117.\",\"target\":\"value\",\"value\":\"117\",\"declared\":\"117\",\"truth\":true},{\"stimulus\":\"En otro cálculo, la expresión 17 × (14 + 5) − 17 × (14 − 3) vale 136.\",\"target\":\"independent-expression\",\"value\":\"136\",\"declared\":\"136\",\"truth\":true}]"
+        },
+        "D": {
+          "score": 3,
+          "reason": "Enunciado delimitado sin figura necesaria: Completa la igualdad 13 × (15 − 6) + □ = 13 × (15 + 3). ¿Qué número sustituye □?; decisiones explícitas En otro cálculo, la expresión 19 × (12 + 4) − 19 × (12 − 7) vale -57. | El resultado solicitado es 117. | En otro cálculo, la expresión 17 × (14 + 5) − 17 × (14 − 3) vale 136."
+        },
+        "E": {
+          "score": 3,
+          "reason": "13×(15+3)−13×(15−6)=117; 17×(5+3)=136; 19×(4+7)=209, no −57.; devolución de cada afirmación: En otro cálculo, la expresión 19 × (12 + 4) − 19 × (12 − 7) vale -57. → La resta exterior cambia el signo de −7; queda 19×(4+7)=209, no 19×(4−7). | El resultado solicitado es 117. → El producto izquierdo vale 117 y el derecho 234. Para conservar la igualdad, el número faltante es su diferencia: 13×(15+3)−13×(15−6)=117. Comprueba sumándolo al producto izquierdo. | En otro cálculo, la expresión 17 × (14 + 5) − 17 × (14 − 3) vale 136. → Por distributiva, se cancelan los dos productos 17×14; queda 17×(5+3)=136."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado: Completar una igualdad usando diferencia de lados y distributividad.; progresión relativa a objetivos R4, no magnitudes aisladas ni calibración empírica. Completa la igualdad 13 × (15 − 6) + □ = 13 × (15 + 3). ¿Qué número sustituye □?"
+        },
+        "G": {
+          "score": 3,
+          "reason": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 15 apariciones en rotación y máximo 2 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material."
+        },
+        "H": {
+          "score": 3,
+          "reason": "R181/R222: 8 trayectorias exactas para este hash; componente R181 elegido por ID en la ruta real, decisiones y feedback comprobados, sin cambiar 439 modelos ni sus componentes. M4 del PR285 aprobado. No equivale a lector de pantalla/dispositivo físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "Completa la igualdad # × (# − #) + □ = # × (# + #). ¿Qué número sustituye □?",
+      "variation_justification": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 15 apariciones en rotación y máximo 2 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46874155375/job/143435828586",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R216-successor-selection.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47023011648",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47022296840",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/47019513407"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-14",
+        "hash": "89d9e7132f0bf27aa438e427c9cfd2adf281d756aa6f68862750db151d43564c",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R222/R223",
+        "production_ci": 47022296840,
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc"
+      },
+      "reviewed_at": "2026-12-02",
+      "modelo_revisor": "R223 individual, sin firma docente",
+      "decision_basis": "Decisión explícita por ID después de revisión individual A-H, B exacto, CI y Render del mismo SHA de contenido.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc",
+        "production_ci": 47022296840,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143966749116,
+        "browser_job": 143966749316,
+        "render_deploy": "dep-dc8dflpsrm7s73cgdqk0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "ab4881bc6955ff9accee3787c1bee65d6c42ef1c",
+        "pr_ci": 47023011648,
+        "pr_ci_status": "SUCCESS",
+        "review_job": 143969102565,
+        "review_browser_job": 143969102248,
+        "observed_at": "2026-12-02",
+        "bilateral_run": 47019513407,
+        "bilateral_job": 143957388793
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-15",
+      "content_hash": "c36b1efb3f5302e870488dfd6d495bc3f224fa19e2e97a9b67c6d64633d8ecde",
+      "content_identity_sha256": "c36b1efb3f5302e870488dfd6d495bc3f224fa19e2e97a9b67c6d64633d8ecde",
+      "live_content_sha256": "c36b1efb3f5302e870488dfd6d495bc3f224fa19e2e97a9b67c6d64633d8ecde",
+      "activation_required": false,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "OP-03; Repaso R4 A16; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Cancelar productos idénticos y despejar factor faltante por división. Completa la igualdad 13 × (16 + 16) − 13 × 16 = 4 × □. ¿Qué número sustituye □?",
+      "operation": "factor-desconocido-tras-cancelar",
+      "family_id": "math-m2-operaciones-factor-desconocido-tras-cancelar",
+      "stimulus": "Completa la igualdad 13 × (16 + 16) − 13 × 16 = 4 × □. ¿Qué número sustituye □?\nEl resultado solicitado es 52.\nEn otro cálculo, la expresión 23 × (11 + 8) − 23 × 11 vale 184.\nEn otro cálculo, la expresión (21 × (17 + 12) − 21 × 17) ÷ 7 vale 609.",
+      "respuesta_esperada": "Verdadero | Verdadero | Falso",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "primary value and two distinct independently solved expressions",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "stimulus": "El resultado solicitado es 52.",
+            "target": "value",
+            "value": "52",
+            "declared": "52",
+            "truth": true
+          },
+          {
+            "stimulus": "En otro cálculo, la expresión 23 × (11 + 8) − 23 × 11 vale 184.",
+            "target": "independent-expression",
+            "value": "184",
+            "declared": "184",
+            "truth": true
+          },
+          {
+            "stimulus": "En otro cálculo, la expresión (21 × (17 + 12) − 21 × 17) ÷ 7 vale 609.",
+            "target": "independent-expression",
+            "value": "36",
+            "declared": "609",
+            "truth": false
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-b-executor.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Al distribuir se cancelan los productos 13×16. Queda 13×16=208. Como 4×□ debe valer 208, divide por 4: 52.\n13×16÷4=52; 23×8=184; 21×12÷7=36, no 609.; devolución de cada afirmación: El resultado solicitado es 52. → Al distribuir se cancelan los productos 13×16. Queda 13×16=208. Como 4×□ debe valer 208, divide por 4: 52. | En otro cálculo, la expresión 23 × (11 + 8) − 23 × 11 vale 184. → Se cancela 23×11 y queda 23×8=184. | En otro cálculo, la expresión (21 × (17 + 12) − 21 × 17) ÷ 7 vale 609. → Se cancela 21×17, queda 252 y se divide entre 7: 36. El 609 es el primer producto antes de cancelar y dividir.",
+      "distractors": {
+        "assertions": {
+          "El resultado solicitado es 52.": "Al distribuir se cancelan los productos 13×16. Queda 13×16=208. Como 4×□ debe valer 208, divide por 4: 52.",
+          "En otro cálculo, la expresión 23 × (11 + 8) − 23 × 11 vale 184.": "Se cancela 23×11 y queda 23×8=184.",
+          "En otro cálculo, la expresión (21 × (17 + 12) − 21 × 17) ÷ 7 vale 609.": "Se cancela 21×17, queda 252 y se divide entre 7: 36. El 609 es el primer producto antes de cancelar y dividir."
+        }
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-03; Repaso R4 A16; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Cancelar productos idénticos y despejar factor faltante por división. Completa la igualdad 13 × (16 + 16) − 13 × 16 = 4 × □. ¿Qué número sustituye □?"
+        },
+        "B": {
+          "score": 3,
+          "reason": "primary value and two distinct independently solved expressions: [{\"stimulus\":\"El resultado solicitado es 52.\",\"target\":\"value\",\"value\":\"52\",\"declared\":\"52\",\"truth\":true},{\"stimulus\":\"En otro cálculo, la expresión 23 × (11 + 8) − 23 × 11 vale 184.\",\"target\":\"independent-expression\",\"value\":\"184\",\"declared\":\"184\",\"truth\":true},{\"stimulus\":\"En otro cálculo, la expresión (21 × (17 + 12) − 21 × 17) ÷ 7 vale 609.\",\"target\":\"independent-expression\",\"value\":\"36\",\"declared\":\"609\",\"truth\":false}]; oracle sources {\"./visible-operation-oracle.mjs\":\"af5723c1ad1446c518f03dd4865105f302e773afbf41d27e645d3c9b6fa55e4e\",\"../../../src/lib/math-operations-r41-visible-oracle.ts\":\"b3d5b6df91e62038d22e1f711589a225c15f01973c32eed329b31e67d0b3f3fb\"}"
+        },
+        "C": {
+          "score": 3,
+          "reason": "Una afirmación sobre el estímulo y dos expresiones autónomas, no tres copias de la clave; cada verdad comprobada por B: [{\"stimulus\":\"El resultado solicitado es 52.\",\"target\":\"value\",\"value\":\"52\",\"declared\":\"52\",\"truth\":true},{\"stimulus\":\"En otro cálculo, la expresión 23 × (11 + 8) − 23 × 11 vale 184.\",\"target\":\"independent-expression\",\"value\":\"184\",\"declared\":\"184\",\"truth\":true},{\"stimulus\":\"En otro cálculo, la expresión (21 × (17 + 12) − 21 × 17) ÷ 7 vale 609.\",\"target\":\"independent-expression\",\"value\":\"36\",\"declared\":\"609\",\"truth\":false}]"
+        },
+        "D": {
+          "score": 3,
+          "reason": "Enunciado delimitado sin figura necesaria: Completa la igualdad 13 × (16 + 16) − 13 × 16 = 4 × □. ¿Qué número sustituye □?; decisiones explícitas El resultado solicitado es 52. | En otro cálculo, la expresión 23 × (11 + 8) − 23 × 11 vale 184. | En otro cálculo, la expresión (21 × (17 + 12) − 21 × 17) ÷ 7 vale 609."
+        },
+        "E": {
+          "score": 3,
+          "reason": "13×16÷4=52; 23×8=184; 21×12÷7=36, no 609.; devolución de cada afirmación: El resultado solicitado es 52. → Al distribuir se cancelan los productos 13×16. Queda 13×16=208. Como 4×□ debe valer 208, divide por 4: 52. | En otro cálculo, la expresión 23 × (11 + 8) − 23 × 11 vale 184. → Se cancela 23×11 y queda 23×8=184. | En otro cálculo, la expresión (21 × (17 + 12) − 21 × 17) ÷ 7 vale 609. → Se cancela 21×17, queda 252 y se divide entre 7: 36. El 609 es el primer producto antes de cancelar y dividir."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado: Cancelar productos idénticos y despejar factor faltante por división.; progresión relativa a objetivos R4, no magnitudes aisladas ni calibración empírica. Completa la igualdad 13 × (16 + 16) − 13 × 16 = 4 × □. ¿Qué número sustituye □?"
+        },
+        "G": {
+          "score": 3,
+          "reason": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 13 apariciones en rotación y máximo 3 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material."
+        },
+        "H": {
+          "score": 3,
+          "reason": "R181/R222: 8 trayectorias exactas para este hash; componente R181 elegido por ID en la ruta real, decisiones y feedback comprobados, sin cambiar 439 modelos ni sus componentes. M4 del PR285 aprobado. No equivale a lector de pantalla/dispositivo físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "Completa la igualdad # × (# + #) − # × # = # × □. ¿Qué número sustituye □?",
+      "variation_justification": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 13 apariciones en rotación y máximo 3 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46874155375/job/143435828586",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R216-successor-selection.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47023011648",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47022296840",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/47019513407"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-15",
+        "hash": "c36b1efb3f5302e870488dfd6d495bc3f224fa19e2e97a9b67c6d64633d8ecde",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R222/R223",
+        "production_ci": 47022296840,
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc"
+      },
+      "reviewed_at": "2026-12-02",
+      "modelo_revisor": "R223 individual, sin firma docente",
+      "decision_basis": "Decisión explícita por ID después de revisión individual A-H, B exacto, CI y Render del mismo SHA de contenido.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc",
+        "production_ci": 47022296840,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143966749116,
+        "browser_job": 143966749316,
+        "render_deploy": "dep-dc8dflpsrm7s73cgdqk0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "ab4881bc6955ff9accee3787c1bee65d6c42ef1c",
+        "pr_ci": 47023011648,
+        "pr_ci_status": "SUCCESS",
+        "review_job": 143969102565,
+        "review_browser_job": 143969102248,
+        "observed_at": "2026-12-02",
+        "bilateral_run": 47019513407,
+        "bilateral_job": 143957388793
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-17",
+      "content_hash": "d2a71e51053c7fa543227c778edf9f17c9738bf482c920f2a803a5712b58f4c6",
+      "content_identity_sha256": "d2a71e51053c7fa543227c778edf9f17c9738bf482c920f2a803a5712b58f4c6",
+      "live_content_sha256": "d2a71e51053c7fa543227c778edf9f17c9738bf482c920f2a803a5712b58f4c6",
+      "activation_required": false,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "avanzado",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-03"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "OP-03; Repaso R4 A16; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Cancelar producto repetido, conservar factor y efectuar división. Completa la igualdad 15 × (18 + 24) − 15 × 18 = 4 × □. ¿Qué número sustituye □?",
+      "operation": "factor-desconocido-tras-cancelar",
+      "family_id": "math-m2-operaciones-factor-desconocido-tras-cancelar",
+      "stimulus": "Completa la igualdad 15 × (18 + 24) − 15 × 18 = 4 × □. ¿Qué número sustituye □?\nEn otro cálculo, la expresión (27 × (13 + 16) − 27 × 13) ÷ 9 vale 87.\nEl resultado solicitado es 90.\nEn otro cálculo, la expresión (25 × (19 + 18) − 25 × 19) ÷ 5 vale 90.",
+      "respuesta_esperada": "Falso | Verdadero | Verdadero",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "primary value and two distinct independently solved expressions",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "stimulus": "En otro cálculo, la expresión (27 × (13 + 16) − 27 × 13) ÷ 9 vale 87.",
+            "target": "independent-expression",
+            "value": "48",
+            "declared": "87",
+            "truth": false
+          },
+          {
+            "stimulus": "El resultado solicitado es 90.",
+            "target": "value",
+            "value": "90",
+            "declared": "90",
+            "truth": true
+          },
+          {
+            "stimulus": "En otro cálculo, la expresión (25 × (19 + 18) − 25 × 19) ÷ 5 vale 90.",
+            "target": "independent-expression",
+            "value": "90",
+            "declared": "90",
+            "truth": true
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-b-executor.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Al distribuir se cancelan los productos 15×18. Queda 15×24=360. Como 4×□ debe valer 360, divide por 4: 90.\n15×24÷4=90; 25×18÷5=90; 27×16÷9=48, no 87.; devolución de cada afirmación: En otro cálculo, la expresión (27 × (13 + 16) − 27 × 13) ÷ 9 vale 87. → La diferencia queda en 27×16=432; 432÷9=48. El 87 omite restar el segundo producto. | El resultado solicitado es 90. → Al distribuir se cancelan los productos 15×18. Queda 15×24=360. Como 4×□ debe valer 360, divide por 4: 90. | En otro cálculo, la expresión (25 × (19 + 18) − 25 × 19) ÷ 5 vale 90. → La diferencia de los productos es 25×18=450; el cociente por 5 vale 90.",
+      "distractors": {
+        "assertions": {
+          "El resultado solicitado es 90.": "Al distribuir se cancelan los productos 15×18. Queda 15×24=360. Como 4×□ debe valer 360, divide por 4: 90.",
+          "En otro cálculo, la expresión (25 × (19 + 18) − 25 × 19) ÷ 5 vale 90.": "La diferencia de los productos es 25×18=450; el cociente por 5 vale 90.",
+          "En otro cálculo, la expresión (27 × (13 + 16) − 27 × 13) ÷ 9 vale 87.": "La diferencia queda en 27×16=432; 432÷9=48. El 87 omite restar el segundo producto."
+        }
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-03; Repaso R4 A16; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Cancelar producto repetido, conservar factor y efectuar división. Completa la igualdad 15 × (18 + 24) − 15 × 18 = 4 × □. ¿Qué número sustituye □?"
+        },
+        "B": {
+          "score": 3,
+          "reason": "primary value and two distinct independently solved expressions: [{\"stimulus\":\"En otro cálculo, la expresión (27 × (13 + 16) − 27 × 13) ÷ 9 vale 87.\",\"target\":\"independent-expression\",\"value\":\"48\",\"declared\":\"87\",\"truth\":false},{\"stimulus\":\"El resultado solicitado es 90.\",\"target\":\"value\",\"value\":\"90\",\"declared\":\"90\",\"truth\":true},{\"stimulus\":\"En otro cálculo, la expresión (25 × (19 + 18) − 25 × 19) ÷ 5 vale 90.\",\"target\":\"independent-expression\",\"value\":\"90\",\"declared\":\"90\",\"truth\":true}]; oracle sources {\"./visible-operation-oracle.mjs\":\"af5723c1ad1446c518f03dd4865105f302e773afbf41d27e645d3c9b6fa55e4e\",\"../../../src/lib/math-operations-r41-visible-oracle.ts\":\"b3d5b6df91e62038d22e1f711589a225c15f01973c32eed329b31e67d0b3f3fb\"}"
+        },
+        "C": {
+          "score": 3,
+          "reason": "Una afirmación sobre el estímulo y dos expresiones autónomas, no tres copias de la clave; cada verdad comprobada por B: [{\"stimulus\":\"En otro cálculo, la expresión (27 × (13 + 16) − 27 × 13) ÷ 9 vale 87.\",\"target\":\"independent-expression\",\"value\":\"48\",\"declared\":\"87\",\"truth\":false},{\"stimulus\":\"El resultado solicitado es 90.\",\"target\":\"value\",\"value\":\"90\",\"declared\":\"90\",\"truth\":true},{\"stimulus\":\"En otro cálculo, la expresión (25 × (19 + 18) − 25 × 19) ÷ 5 vale 90.\",\"target\":\"independent-expression\",\"value\":\"90\",\"declared\":\"90\",\"truth\":true}]"
+        },
+        "D": {
+          "score": 3,
+          "reason": "Enunciado delimitado sin figura necesaria: Completa la igualdad 15 × (18 + 24) − 15 × 18 = 4 × □. ¿Qué número sustituye □?; decisiones explícitas En otro cálculo, la expresión (27 × (13 + 16) − 27 × 13) ÷ 9 vale 87. | El resultado solicitado es 90. | En otro cálculo, la expresión (25 × (19 + 18) − 25 × 19) ÷ 5 vale 90."
+        },
+        "E": {
+          "score": 3,
+          "reason": "15×24÷4=90; 25×18÷5=90; 27×16÷9=48, no 87.; devolución de cada afirmación: En otro cálculo, la expresión (27 × (13 + 16) − 27 × 13) ÷ 9 vale 87. → La diferencia queda en 27×16=432; 432÷9=48. El 87 omite restar el segundo producto. | El resultado solicitado es 90. → Al distribuir se cancelan los productos 15×18. Queda 15×24=360. Como 4×□ debe valer 360, divide por 4: 90. | En otro cálculo, la expresión (25 × (19 + 18) − 25 × 19) ÷ 5 vale 90. → La diferencia de los productos es 25×18=450; el cociente por 5 vale 90."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado: Cancelar producto repetido, conservar factor y efectuar división.; progresión relativa a objetivos R4, no magnitudes aisladas ni calibración empírica. Completa la igualdad 15 × (18 + 24) − 15 × 18 = 4 × □. ¿Qué número sustituye □?"
+        },
+        "G": {
+          "score": 3,
+          "reason": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 15 apariciones en rotación y máximo 3 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material."
+        },
+        "H": {
+          "score": 3,
+          "reason": "R181/R222: 8 trayectorias exactas para este hash; componente R181 elegido por ID en la ruta real, decisiones y feedback comprobados, sin cambiar 439 modelos ni sus componentes. M4 del PR285 aprobado. No equivale a lector de pantalla/dispositivo físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "Completa la igualdad # × (# + #) − # × # = # × □. ¿Qué número sustituye □?",
+      "variation_justification": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 15 apariciones en rotación y máximo 3 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46874155375/job/143435828586",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R216-successor-selection.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47023011648",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47022296840",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/47019513407"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m2-aritmetica-operaciones-clasificar-avanzado-17",
+        "hash": "d2a71e51053c7fa543227c778edf9f17c9738bf482c920f2a803a5712b58f4c6",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R222/R223",
+        "production_ci": 47022296840,
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc"
+      },
+      "reviewed_at": "2026-12-02",
+      "modelo_revisor": "R223 individual, sin firma docente",
+      "decision_basis": "Decisión explícita por ID después de revisión individual A-H, B exacto, CI y Render del mismo SHA de contenido.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc",
+        "production_ci": 47022296840,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143966749116,
+        "browser_job": 143966749316,
+        "render_deploy": "dep-dc8dflpsrm7s73cgdqk0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "ab4881bc6955ff9accee3787c1bee65d6c42ef1c",
+        "pr_ci": 47023011648,
+        "pr_ci_status": "SUCCESS",
+        "review_job": 143969102565,
+        "review_browser_job": 143969102248,
+        "observed_at": "2026-12-02",
+        "bilateral_run": 47019513407,
+        "bilateral_job": 143957388793
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-6",
+      "content_hash": "04839188548af79c35c0454fab9617b0a5360588651822eac6bb181dc26f9b08",
+      "content_identity_sha256": "04839188548af79c35c0454fab9617b0a5360588651822eac6bb181dc26f9b08",
+      "live_content_sha256": "04839188548af79c35c0454fab9617b0a5360588651822eac6bb181dc26f9b08",
+      "activation_required": false,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "principiante",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "OP-01; Repaso R4 A12; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Signo de un producto negativo seguido de suma; dos cálculos de contraste independientes. Calcula −7 × 3 + 3. ¿Cuál es el resultado?",
+      "operation": "producto-negativo-y-suma",
+      "family_id": "math-m2-operaciones-producto-negativo-y-suma",
+      "stimulus": "Calcula −7 × 3 + 3. ¿Cuál es el resultado?\nEn otro cálculo, la expresión −11 × 4 + 9 vale -35.\nEn otro cálculo, la expresión −9 × 6 + 7 vale 61.\nEl resultado solicitado es 24.",
+      "respuesta_esperada": "Verdadero | Falso | Falso",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "primary value and two distinct independently solved expressions",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "stimulus": "En otro cálculo, la expresión −11 × 4 + 9 vale -35.",
+            "target": "independent-expression",
+            "value": "-35",
+            "declared": "-35",
+            "truth": true
+          },
+          {
+            "stimulus": "En otro cálculo, la expresión −9 × 6 + 7 vale 61.",
+            "target": "independent-expression",
+            "value": "-47",
+            "declared": "61",
+            "truth": false
+          },
+          {
+            "stimulus": "El resultado solicitado es 24.",
+            "target": "value",
+            "value": "-18",
+            "declared": "24",
+            "truth": false
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-b-executor.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Un factor negativo por uno positivo da un producto negativo: −21. El producto va primero; luego suma 3, resultado -18.\n−11×4+9=−35; −9×6+7=−47, no 61; distinguir perder el signo.; devolución de cada afirmación: En otro cálculo, la expresión −11 × 4 + 9 vale -35. → El producto negativo es −44; al sumar 9 se obtiene −35. | En otro cálculo, la expresión −9 × 6 + 7 vale 61. → El producto es −54; al sumar 7 da −47, no 61. Se perdió el signo negativo. | El resultado solicitado es 24. → Se perdió el signo negativo del producto. El resultado correcto es -18.",
+      "distractors": {
+        "assertions": {
+          "El resultado solicitado es 24.": "Se perdió el signo negativo del producto. El resultado correcto es -18.",
+          "En otro cálculo, la expresión −11 × 4 + 9 vale -35.": "El producto negativo es −44; al sumar 9 se obtiene −35.",
+          "En otro cálculo, la expresión −9 × 6 + 7 vale 61.": "El producto es −54; al sumar 7 da −47, no 61. Se perdió el signo negativo."
+        }
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01; Repaso R4 A12; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Signo de un producto negativo seguido de suma; dos cálculos de contraste independientes. Calcula −7 × 3 + 3. ¿Cuál es el resultado?"
+        },
+        "B": {
+          "score": 3,
+          "reason": "primary value and two distinct independently solved expressions: [{\"stimulus\":\"En otro cálculo, la expresión −11 × 4 + 9 vale -35.\",\"target\":\"independent-expression\",\"value\":\"-35\",\"declared\":\"-35\",\"truth\":true},{\"stimulus\":\"En otro cálculo, la expresión −9 × 6 + 7 vale 61.\",\"target\":\"independent-expression\",\"value\":\"-47\",\"declared\":\"61\",\"truth\":false},{\"stimulus\":\"El resultado solicitado es 24.\",\"target\":\"value\",\"value\":\"-18\",\"declared\":\"24\",\"truth\":false}]; oracle sources {\"./visible-operation-oracle.mjs\":\"af5723c1ad1446c518f03dd4865105f302e773afbf41d27e645d3c9b6fa55e4e\",\"../../../src/lib/math-operations-r41-visible-oracle.ts\":\"b3d5b6df91e62038d22e1f711589a225c15f01973c32eed329b31e67d0b3f3fb\"}"
+        },
+        "C": {
+          "score": 3,
+          "reason": "Una afirmación sobre el estímulo y dos expresiones autónomas, no tres copias de la clave; cada verdad comprobada por B: [{\"stimulus\":\"En otro cálculo, la expresión −11 × 4 + 9 vale -35.\",\"target\":\"independent-expression\",\"value\":\"-35\",\"declared\":\"-35\",\"truth\":true},{\"stimulus\":\"En otro cálculo, la expresión −9 × 6 + 7 vale 61.\",\"target\":\"independent-expression\",\"value\":\"-47\",\"declared\":\"61\",\"truth\":false},{\"stimulus\":\"El resultado solicitado es 24.\",\"target\":\"value\",\"value\":\"-18\",\"declared\":\"24\",\"truth\":false}]"
+        },
+        "D": {
+          "score": 3,
+          "reason": "Enunciado delimitado sin figura necesaria: Calcula −7 × 3 + 3. ¿Cuál es el resultado?; decisiones explícitas En otro cálculo, la expresión −11 × 4 + 9 vale -35. | En otro cálculo, la expresión −9 × 6 + 7 vale 61. | El resultado solicitado es 24."
+        },
+        "E": {
+          "score": 3,
+          "reason": "−11×4+9=−35; −9×6+7=−47, no 61; distinguir perder el signo.; devolución de cada afirmación: En otro cálculo, la expresión −11 × 4 + 9 vale -35. → El producto negativo es −44; al sumar 9 se obtiene −35. | En otro cálculo, la expresión −9 × 6 + 7 vale 61. → El producto es −54; al sumar 7 da −47, no 61. Se perdió el signo negativo. | El resultado solicitado es 24. → Se perdió el signo negativo del producto. El resultado correcto es -18."
+        },
+        "F": {
+          "score": 3,
+          "reason": "principiante: Signo de un producto negativo seguido de suma; dos cálculos de contraste independientes.; progresión relativa a objetivos R4, no magnitudes aisladas ni calibración empírica. Calcula −7 × 3 + 3. ¿Cuál es el resultado?"
+        },
+        "G": {
+          "score": 3,
+          "reason": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 39 apariciones en rotación y máximo 2 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material."
+        },
+        "H": {
+          "score": 3,
+          "reason": "R181/R222: 8 trayectorias exactas para este hash; componente R181 elegido por ID en la ruta real, decisiones y feedback comprobados, sin cambiar 439 modelos ni sus componentes. M4 del PR285 aprobado. No equivale a lector de pantalla/dispositivo físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "Calcula −# × # + #. ¿Cuál es el resultado?",
+      "variation_justification": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 39 apariciones en rotación y máximo 2 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46874155375/job/143435828586",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R216-successor-selection.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47023011648",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47022296840",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/47019513407"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m2-aritmetica-operaciones-clasificar-principiante-6",
+        "hash": "04839188548af79c35c0454fab9617b0a5360588651822eac6bb181dc26f9b08",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R222/R223",
+        "production_ci": 47022296840,
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc"
+      },
+      "reviewed_at": "2026-12-02",
+      "modelo_revisor": "R223 individual, sin firma docente",
+      "decision_basis": "Decisión explícita por ID después de revisión individual A-H, B exacto, CI y Render del mismo SHA de contenido.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc",
+        "production_ci": 47022296840,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143966749116,
+        "browser_job": 143966749316,
+        "render_deploy": "dep-dc8dflpsrm7s73cgdqk0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "ab4881bc6955ff9accee3787c1bee65d6c42ef1c",
+        "pr_ci": 47023011648,
+        "pr_ci_status": "SUCCESS",
+        "review_job": 143969102565,
+        "review_browser_job": 143969102248,
+        "observed_at": "2026-12-02",
+        "bilateral_run": 47019513407,
+        "bilateral_job": 143957388793
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-7",
+      "content_hash": "5a1da120fd2c96c07c3c0e2f2d17694804f2f2383513600b72f9b41c0fa921c1",
+      "content_identity_sha256": "5a1da120fd2c96c07c3c0e2f2d17694804f2f2383513600b72f9b41c0fa921c1",
+      "live_content_sha256": "5a1da120fd2c96c07c3c0e2f2d17694804f2f2383513600b72f9b41c0fa921c1",
+      "activation_required": false,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "principiante",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "OP-01; Repaso R4 A12; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Producto y suma de igual contenido con agrupación implícita errónea; tres decisiones distintas. Calcula −8 × 4 + 3. ¿Cuál es el resultado?",
+      "operation": "producto-negativo-y-suma",
+      "family_id": "math-m2-operaciones-producto-negativo-y-suma",
+      "stimulus": "Calcula −8 × 4 + 3. ¿Cuál es el resultado?\nEn otro cálculo, la expresión −12 × 7 + 10 vale -74.\nEl resultado solicitado es -56.\nEn otro cálculo, la expresión −13 × 5 + 8 vale 73.",
+      "respuesta_esperada": "Verdadero | Falso | Falso",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "primary value and two distinct independently solved expressions",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "stimulus": "En otro cálculo, la expresión −12 × 7 + 10 vale -74.",
+            "target": "independent-expression",
+            "value": "-74",
+            "declared": "-74",
+            "truth": true
+          },
+          {
+            "stimulus": "El resultado solicitado es -56.",
+            "target": "value",
+            "value": "-29",
+            "declared": "-56",
+            "truth": false
+          },
+          {
+            "stimulus": "En otro cálculo, la expresión −13 × 5 + 8 vale 73.",
+            "target": "independent-expression",
+            "value": "-57",
+            "declared": "73",
+            "truth": false
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-b-executor.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "Un factor negativo por uno positivo da un producto negativo: −32. El producto va primero; luego suma 3, resultado -29.\n−13×5+8=−57, no 73; −12×7+10=−74.; devolución de cada afirmación: En otro cálculo, la expresión −12 × 7 + 10 vale -74. → Multiplica −12 por 7: −84; suma 10 y resulta −74. | El resultado solicitado es -56. → Se agrupó una suma sin paréntesis. El resultado correcto es -29. | En otro cálculo, la expresión −13 × 5 + 8 vale 73. → El producto es −65; al sumar 8 da −57. 73 pierde el signo del producto.",
+      "distractors": {
+        "assertions": {
+          "El resultado solicitado es -56.": "Se agrupó una suma sin paréntesis. El resultado correcto es -29.",
+          "En otro cálculo, la expresión −13 × 5 + 8 vale 73.": "El producto es −65; al sumar 8 da −57. 73 pierde el signo del producto.",
+          "En otro cálculo, la expresión −12 × 7 + 10 vale -74.": "Multiplica −12 por 7: −84; suma 10 y resulta −74."
+        }
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01; Repaso R4 A12; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Producto y suma de igual contenido con agrupación implícita errónea; tres decisiones distintas. Calcula −8 × 4 + 3. ¿Cuál es el resultado?"
+        },
+        "B": {
+          "score": 3,
+          "reason": "primary value and two distinct independently solved expressions: [{\"stimulus\":\"En otro cálculo, la expresión −12 × 7 + 10 vale -74.\",\"target\":\"independent-expression\",\"value\":\"-74\",\"declared\":\"-74\",\"truth\":true},{\"stimulus\":\"El resultado solicitado es -56.\",\"target\":\"value\",\"value\":\"-29\",\"declared\":\"-56\",\"truth\":false},{\"stimulus\":\"En otro cálculo, la expresión −13 × 5 + 8 vale 73.\",\"target\":\"independent-expression\",\"value\":\"-57\",\"declared\":\"73\",\"truth\":false}]; oracle sources {\"./visible-operation-oracle.mjs\":\"af5723c1ad1446c518f03dd4865105f302e773afbf41d27e645d3c9b6fa55e4e\",\"../../../src/lib/math-operations-r41-visible-oracle.ts\":\"b3d5b6df91e62038d22e1f711589a225c15f01973c32eed329b31e67d0b3f3fb\"}"
+        },
+        "C": {
+          "score": 3,
+          "reason": "Una afirmación sobre el estímulo y dos expresiones autónomas, no tres copias de la clave; cada verdad comprobada por B: [{\"stimulus\":\"En otro cálculo, la expresión −12 × 7 + 10 vale -74.\",\"target\":\"independent-expression\",\"value\":\"-74\",\"declared\":\"-74\",\"truth\":true},{\"stimulus\":\"El resultado solicitado es -56.\",\"target\":\"value\",\"value\":\"-29\",\"declared\":\"-56\",\"truth\":false},{\"stimulus\":\"En otro cálculo, la expresión −13 × 5 + 8 vale 73.\",\"target\":\"independent-expression\",\"value\":\"-57\",\"declared\":\"73\",\"truth\":false}]"
+        },
+        "D": {
+          "score": 3,
+          "reason": "Enunciado delimitado sin figura necesaria: Calcula −8 × 4 + 3. ¿Cuál es el resultado?; decisiones explícitas En otro cálculo, la expresión −12 × 7 + 10 vale -74. | El resultado solicitado es -56. | En otro cálculo, la expresión −13 × 5 + 8 vale 73."
+        },
+        "E": {
+          "score": 3,
+          "reason": "−13×5+8=−57, no 73; −12×7+10=−74.; devolución de cada afirmación: En otro cálculo, la expresión −12 × 7 + 10 vale -74. → Multiplica −12 por 7: −84; suma 10 y resulta −74. | El resultado solicitado es -56. → Se agrupó una suma sin paréntesis. El resultado correcto es -29. | En otro cálculo, la expresión −13 × 5 + 8 vale 73. → El producto es −65; al sumar 8 da −57. 73 pierde el signo del producto."
+        },
+        "F": {
+          "score": 3,
+          "reason": "principiante: Producto y suma de igual contenido con agrupación implícita errónea; tres decisiones distintas.; progresión relativa a objetivos R4, no magnitudes aisladas ni calibración empírica. Calcula −8 × 4 + 3. ¿Cuál es el resultado?"
+        },
+        "G": {
+          "score": 3,
+          "reason": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 40 apariciones en rotación y máximo 2 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material."
+        },
+        "H": {
+          "score": 3,
+          "reason": "R181/R222: 8 trayectorias exactas para este hash; componente R181 elegido por ID en la ruta real, decisiones y feedback comprobados, sin cambiar 439 modelos ni sus componentes. M4 del PR285 aprobado. No equivale a lector de pantalla/dispositivo físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "Calcula −# × # + #. ¿Cuál es el resultado?",
+      "variation_justification": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 40 apariciones en rotación y máximo 2 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46874155375/job/143435828586",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R216-successor-selection.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47023011648",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47022296840",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/47019513407"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m2-aritmetica-operaciones-clasificar-principiante-7",
+        "hash": "5a1da120fd2c96c07c3c0e2f2d17694804f2f2383513600b72f9b41c0fa921c1",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R222/R223",
+        "production_ci": 47022296840,
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc"
+      },
+      "reviewed_at": "2026-12-02",
+      "modelo_revisor": "R223 individual, sin firma docente",
+      "decision_basis": "Decisión explícita por ID después de revisión individual A-H, B exacto, CI y Render del mismo SHA de contenido.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc",
+        "production_ci": 47022296840,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143966749116,
+        "browser_job": 143966749316,
+        "render_deploy": "dep-dc8dflpsrm7s73cgdqk0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "ab4881bc6955ff9accee3787c1bee65d6c42ef1c",
+        "pr_ci": 47023011648,
+        "pr_ci_status": "SUCCESS",
+        "review_job": 143969102565,
+        "review_browser_job": 143969102248,
+        "observed_at": "2026-12-02",
+        "bilateral_run": 47019513407,
+        "bilateral_job": 143957388793
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-8",
+      "content_hash": "ea6174ef7a2f9cbee0efcad96285457e0ef38439e391f8f45e21c01b4bdcae49",
+      "content_identity_sha256": "ea6174ef7a2f9cbee0efcad96285457e0ef38439e391f8f45e21c01b4bdcae49",
+      "live_content_sha256": "ea6174ef7a2f9cbee0efcad96285457e0ef38439e391f8f45e21c01b4bdcae49",
+      "activation_required": false,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "principiante",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "OP-01; Repaso R4 A2/A3; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Diferencia nula, divisor distinto de cero y suma; resolución elemental. Calcula (28 − 28) ÷ 4 + 8. ¿Cuál es el resultado?",
+      "operation": "cero-dividido-por-no-cero",
+      "family_id": "math-m2-operaciones-cero-dividido-por-no-cero",
+      "stimulus": "Calcula (28 − 28) ÷ 4 + 8. ¿Cuál es el resultado?\nEl resultado solicitado es 15.\nEn otro cálculo, la expresión (37 − 37) ÷ 5 + 6 vale 6.\nEn otro cálculo, la expresión (42 − 42) ÷ 7 + 3 vale 9.",
+      "respuesta_esperada": "Falso | Verdadero | Falso",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "primary value and two distinct independently solved expressions",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "stimulus": "El resultado solicitado es 15.",
+            "target": "value",
+            "value": "8",
+            "declared": "15",
+            "truth": false
+          },
+          {
+            "stimulus": "En otro cálculo, la expresión (37 − 37) ÷ 5 + 6 vale 6.",
+            "target": "independent-expression",
+            "value": "6",
+            "declared": "6",
+            "truth": true
+          },
+          {
+            "stimulus": "En otro cálculo, la expresión (42 − 42) ÷ 7 + 3 vale 9.",
+            "target": "independent-expression",
+            "value": "3",
+            "declared": "9",
+            "truth": false
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-b-executor.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "La diferencia de números iguales es cero. Cero dividido por 4, que no es cero, da cero. Después suma 8; resultado 8.\n(37−37)÷5+6=6; (42−42)÷7+3=3, no 9.; devolución de cada afirmación: El resultado solicitado es 15. → Se omitió la resta del numerador. El resultado correcto es 8. | En otro cálculo, la expresión (37 − 37) ÷ 5 + 6 vale 6. → La diferencia es cero; el divisor 5 es no nulo; 0+6=6. | En otro cálculo, la expresión (42 − 42) ÷ 7 + 3 vale 9. → El numerador vale cero; 0÷7+3=3. El 9 omite la resta del numerador.",
+      "distractors": {
+        "assertions": {
+          "El resultado solicitado es 15.": "Se omitió la resta del numerador. El resultado correcto es 8.",
+          "En otro cálculo, la expresión (37 − 37) ÷ 5 + 6 vale 6.": "La diferencia es cero; el divisor 5 es no nulo; 0+6=6.",
+          "En otro cálculo, la expresión (42 − 42) ÷ 7 + 3 vale 9.": "El numerador vale cero; 0÷7+3=3. El 9 omite la resta del numerador."
+        }
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01; Repaso R4 A2/A3; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Diferencia nula, divisor distinto de cero y suma; resolución elemental. Calcula (28 − 28) ÷ 4 + 8. ¿Cuál es el resultado?"
+        },
+        "B": {
+          "score": 3,
+          "reason": "primary value and two distinct independently solved expressions: [{\"stimulus\":\"El resultado solicitado es 15.\",\"target\":\"value\",\"value\":\"8\",\"declared\":\"15\",\"truth\":false},{\"stimulus\":\"En otro cálculo, la expresión (37 − 37) ÷ 5 + 6 vale 6.\",\"target\":\"independent-expression\",\"value\":\"6\",\"declared\":\"6\",\"truth\":true},{\"stimulus\":\"En otro cálculo, la expresión (42 − 42) ÷ 7 + 3 vale 9.\",\"target\":\"independent-expression\",\"value\":\"3\",\"declared\":\"9\",\"truth\":false}]; oracle sources {\"./visible-operation-oracle.mjs\":\"af5723c1ad1446c518f03dd4865105f302e773afbf41d27e645d3c9b6fa55e4e\",\"../../../src/lib/math-operations-r41-visible-oracle.ts\":\"b3d5b6df91e62038d22e1f711589a225c15f01973c32eed329b31e67d0b3f3fb\"}"
+        },
+        "C": {
+          "score": 3,
+          "reason": "Una afirmación sobre el estímulo y dos expresiones autónomas, no tres copias de la clave; cada verdad comprobada por B: [{\"stimulus\":\"El resultado solicitado es 15.\",\"target\":\"value\",\"value\":\"8\",\"declared\":\"15\",\"truth\":false},{\"stimulus\":\"En otro cálculo, la expresión (37 − 37) ÷ 5 + 6 vale 6.\",\"target\":\"independent-expression\",\"value\":\"6\",\"declared\":\"6\",\"truth\":true},{\"stimulus\":\"En otro cálculo, la expresión (42 − 42) ÷ 7 + 3 vale 9.\",\"target\":\"independent-expression\",\"value\":\"3\",\"declared\":\"9\",\"truth\":false}]"
+        },
+        "D": {
+          "score": 3,
+          "reason": "Enunciado delimitado sin figura necesaria: Calcula (28 − 28) ÷ 4 + 8. ¿Cuál es el resultado?; decisiones explícitas El resultado solicitado es 15. | En otro cálculo, la expresión (37 − 37) ÷ 5 + 6 vale 6. | En otro cálculo, la expresión (42 − 42) ÷ 7 + 3 vale 9."
+        },
+        "E": {
+          "score": 3,
+          "reason": "(37−37)÷5+6=6; (42−42)÷7+3=3, no 9.; devolución de cada afirmación: El resultado solicitado es 15. → Se omitió la resta del numerador. El resultado correcto es 8. | En otro cálculo, la expresión (37 − 37) ÷ 5 + 6 vale 6. → La diferencia es cero; el divisor 5 es no nulo; 0+6=6. | En otro cálculo, la expresión (42 − 42) ÷ 7 + 3 vale 9. → El numerador vale cero; 0÷7+3=3. El 9 omite la resta del numerador."
+        },
+        "F": {
+          "score": 3,
+          "reason": "principiante: Diferencia nula, divisor distinto de cero y suma; resolución elemental.; progresión relativa a objetivos R4, no magnitudes aisladas ni calibración empírica. Calcula (28 − 28) ÷ 4 + 8. ¿Cuál es el resultado?"
+        },
+        "G": {
+          "score": 3,
+          "reason": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 39 apariciones en rotación y máximo 2 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material."
+        },
+        "H": {
+          "score": 3,
+          "reason": "R181/R222: 8 trayectorias exactas para este hash; componente R181 elegido por ID en la ruta real, decisiones y feedback comprobados, sin cambiar 439 modelos ni sus componentes. M4 del PR285 aprobado. No equivale a lector de pantalla/dispositivo físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "Calcula (# − #) ÷ # + #. ¿Cuál es el resultado?",
+      "variation_justification": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 39 apariciones en rotación y máximo 2 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46874155375/job/143435828586",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R216-successor-selection.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47023011648",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47022296840",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/47019513407"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m2-aritmetica-operaciones-clasificar-principiante-8",
+        "hash": "ea6174ef7a2f9cbee0efcad96285457e0ef38439e391f8f45e21c01b4bdcae49",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R222/R223",
+        "production_ci": 47022296840,
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc"
+      },
+      "reviewed_at": "2026-12-02",
+      "modelo_revisor": "R223 individual, sin firma docente",
+      "decision_basis": "Decisión explícita por ID después de revisión individual A-H, B exacto, CI y Render del mismo SHA de contenido.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc",
+        "production_ci": 47022296840,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143966749116,
+        "browser_job": 143966749316,
+        "render_deploy": "dep-dc8dflpsrm7s73cgdqk0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "ab4881bc6955ff9accee3787c1bee65d6c42ef1c",
+        "pr_ci": 47023011648,
+        "pr_ci_status": "SUCCESS",
+        "review_job": 143969102565,
+        "review_browser_job": 143969102248,
+        "observed_at": "2026-12-02",
+        "bilateral_run": 47019513407,
+        "bilateral_job": 143957388793
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-operaciones-clasificar-principiante-9",
+      "content_hash": "6ccaa22c2e00892a4cfd310fc60b0ac42bb2152e8918cd750e5c990de27aa9ed",
+      "content_identity_sha256": "6ccaa22c2e00892a4cfd310fc60b0ac42bb2152e8918cd750e5c990de27aa9ed",
+      "live_content_sha256": "6ccaa22c2e00892a4cfd310fc60b0ac42bb2152e8918cd750e5c990de27aa9ed",
+      "activation_required": false,
+      "activation_status": "PUBLISHED",
+      "area": "matematicas",
+      "tema": "Aritmética",
+      "subtema": "Operaciones",
+      "modalidad": "clasificar",
+      "nivel": "principiante",
+      "exam": [
+        "PHUMA"
+      ],
+      "competencia": "Operaciones con números reales",
+      "objective_ids": [
+        "OP-01"
+      ],
+      "fuente_id": "PHUMA-UNAH-2026",
+      "pagina_seccion": "OP-01; Repaso R4 A2/A3; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Cero como dividendo, divisor no nulo y suma, con números propios. Calcula (32 − 32) ÷ 4 + 9. ¿Cuál es el resultado?",
+      "operation": "cero-dividido-por-no-cero",
+      "family_id": "math-m2-operaciones-cero-dividido-por-no-cero",
+      "stimulus": "Calcula (32 − 32) ÷ 4 + 9. ¿Cuál es el resultado?\nEn otro cálculo, la expresión (45 − 45) ÷ 9 + 11 vale 16.\nEn otro cálculo, la expresión (56 − 56) ÷ 8 + 13 vale 13.\nEl resultado solicitado es 17.",
+      "respuesta_esperada": "Falso | Verdadero | Falso",
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "method": "primary value and two distinct independently solved expressions",
+        "checked": 3,
+        "mismatches": 0,
+        "computed": [
+          {
+            "stimulus": "En otro cálculo, la expresión (45 − 45) ÷ 9 + 11 vale 16.",
+            "target": "independent-expression",
+            "value": "11",
+            "declared": "16",
+            "truth": false
+          },
+          {
+            "stimulus": "En otro cálculo, la expresión (56 − 56) ÷ 8 + 13 vale 13.",
+            "target": "independent-expression",
+            "value": "13",
+            "declared": "13",
+            "truth": true
+          },
+          {
+            "stimulus": "El resultado solicitado es 17.",
+            "target": "value",
+            "value": "9",
+            "declared": "17",
+            "truth": false
+          }
+        ],
+        "source_script": "qa/certification/rdg/operations-b-executor.mjs"
+      },
+      "oracle_status": "VERIFIED",
+      "explicacion_verificada": "La diferencia de números iguales es cero. Cero dividido por 4, que no es cero, da cero. Después suma 9; resultado 9.\n(45−45)÷9+11=11, no 16; (56−56)÷8+13=13.; devolución de cada afirmación: En otro cálculo, la expresión (45 − 45) ÷ 9 + 11 vale 16. → La diferencia es cero; 0÷9+11=11. El 16 omite la resta agrupada. | En otro cálculo, la expresión (56 − 56) ÷ 8 + 13 vale 13. → Cero dividido entre 8 es cero; al sumar 13 resulta 13. | El resultado solicitado es 17. → Se omitió la resta del numerador. El resultado correcto es 9.",
+      "distractors": {
+        "assertions": {
+          "El resultado solicitado es 17.": "Se omitió la resta del numerador. El resultado correcto es 9.",
+          "En otro cálculo, la expresión (45 − 45) ÷ 9 + 11 vale 16.": "La diferencia es cero; 0÷9+11=11. El 16 omite la resta agrupada.",
+          "En otro cálculo, la expresión (56 − 56) ÷ 8 + 13 vale 13.": "Cero dividido entre 8 es cero; al sumar 13 resulta 13."
+        }
+      },
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "OP-01; Repaso R4 A2/A3; guía UNAH 2026 p. física 7, anclas 54/56/58/61. Cero como dividendo, divisor no nulo y suma, con números propios. Calcula (32 − 32) ÷ 4 + 9. ¿Cuál es el resultado?"
+        },
+        "B": {
+          "score": 3,
+          "reason": "primary value and two distinct independently solved expressions: [{\"stimulus\":\"En otro cálculo, la expresión (45 − 45) ÷ 9 + 11 vale 16.\",\"target\":\"independent-expression\",\"value\":\"11\",\"declared\":\"16\",\"truth\":false},{\"stimulus\":\"En otro cálculo, la expresión (56 − 56) ÷ 8 + 13 vale 13.\",\"target\":\"independent-expression\",\"value\":\"13\",\"declared\":\"13\",\"truth\":true},{\"stimulus\":\"El resultado solicitado es 17.\",\"target\":\"value\",\"value\":\"9\",\"declared\":\"17\",\"truth\":false}]; oracle sources {\"./visible-operation-oracle.mjs\":\"af5723c1ad1446c518f03dd4865105f302e773afbf41d27e645d3c9b6fa55e4e\",\"../../../src/lib/math-operations-r41-visible-oracle.ts\":\"b3d5b6df91e62038d22e1f711589a225c15f01973c32eed329b31e67d0b3f3fb\"}"
+        },
+        "C": {
+          "score": 3,
+          "reason": "Una afirmación sobre el estímulo y dos expresiones autónomas, no tres copias de la clave; cada verdad comprobada por B: [{\"stimulus\":\"En otro cálculo, la expresión (45 − 45) ÷ 9 + 11 vale 16.\",\"target\":\"independent-expression\",\"value\":\"11\",\"declared\":\"16\",\"truth\":false},{\"stimulus\":\"En otro cálculo, la expresión (56 − 56) ÷ 8 + 13 vale 13.\",\"target\":\"independent-expression\",\"value\":\"13\",\"declared\":\"13\",\"truth\":true},{\"stimulus\":\"El resultado solicitado es 17.\",\"target\":\"value\",\"value\":\"9\",\"declared\":\"17\",\"truth\":false}]"
+        },
+        "D": {
+          "score": 3,
+          "reason": "Enunciado delimitado sin figura necesaria: Calcula (32 − 32) ÷ 4 + 9. ¿Cuál es el resultado?; decisiones explícitas En otro cálculo, la expresión (45 − 45) ÷ 9 + 11 vale 16. | En otro cálculo, la expresión (56 − 56) ÷ 8 + 13 vale 13. | El resultado solicitado es 17."
+        },
+        "E": {
+          "score": 3,
+          "reason": "(45−45)÷9+11=11, no 16; (56−56)÷8+13=13.; devolución de cada afirmación: En otro cálculo, la expresión (45 − 45) ÷ 9 + 11 vale 16. → La diferencia es cero; 0÷9+11=11. El 16 omite la resta agrupada. | En otro cálculo, la expresión (56 − 56) ÷ 8 + 13 vale 13. → Cero dividido entre 8 es cero; al sumar 13 resulta 13. | El resultado solicitado es 17. → Se omitió la resta del numerador. El resultado correcto es 9."
+        },
+        "F": {
+          "score": 3,
+          "reason": "principiante: Cero como dividendo, divisor no nulo y suma, con números propios.; progresión relativa a objetivos R4, no magnitudes aisladas ni calibración empírica. Calcula (32 − 32) ÷ 4 + 9. ¿Cuál es el resultado?"
+        },
+        "G": {
+          "score": 3,
+          "reason": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 38 apariciones en rotación y máximo 2 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material."
+        },
+        "H": {
+          "score": 3,
+          "reason": "R181/R222: 8 trayectorias exactas para este hash; componente R181 elegido por ID en la ruta real, decisiones y feedback comprobados, sin cambiar 439 modelos ni sus componentes. M4 del PR285 aprobado. No equivale a lector de pantalla/dispositivo físico."
+        }
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "technical_status": "PASS",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN",
+      "reason_codes": [],
+      "promotion_candidate": true,
+      "criteria_revision": "7.10",
+      "criterion_revisions": {
+        "A": "7.10",
+        "B": "7.10",
+        "C": "7.10",
+        "D": "7.10",
+        "E": "7.10",
+        "F": "7.10",
+        "G": "7.10",
+        "H": "7.10"
+      },
+      "policy_version": "8.0",
+      "variation_class": "CONSOLIDACION_PARAMETRICA",
+      "variation_signature": "Calcula (# − #) ÷ # + #. ¿Cuál es el resultado?",
+      "variation_justification": "R216 decisión individual con estímulo propio, sin coincidencias contextuales exactas/compuestas, 38 apariciones en rotación y máximo 2 por familia. R223 contraste de los 24 nuevos reactivos exclusivos sin colisión contra este banco. Se acepta consolidación paramétrica pertinente, no duplicado material.",
+      "distribution_evidence_ref": "https://github.com/c2melendez/academia-paa-phuma/actions/runs/46874155375/job/143435828586",
+      "family_evidence_ref": "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+      "dependency_hashes": {
+        "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c",
+        "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f"
+      },
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R216-successor-selection.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R223-individual-review.json",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47023011648",
+        "https://github.com/c2melendez/desafio-gramatical/actions/runs/47022296840",
+        "https://github.com/c2melendez/academia-paa-phuma/actions/runs/47019513407"
+      ],
+      "evidence_fingerprint": {
+        "id": "math-m2-aritmetica-operaciones-clasificar-principiante-9",
+        "hash": "6ccaa22c2e00892a4cfd310fc60b0ac42bb2152e8918cd750e5c990de27aa9ed",
+        "source": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "route": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237",
+        "criteria": "7.10",
+        "oraculo": "R222/R223",
+        "production_ci": 47022296840,
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc"
+      },
+      "reviewed_at": "2026-12-02",
+      "modelo_revisor": "R223 individual, sin firma docente",
+      "decision_basis": "Decisión explícita por ID después de revisión individual A-H, B exacto, CI y Render del mismo SHA de contenido.",
+      "evidence_level": "E1",
+      "publication_evidence": {
+        "published_sha": "d289de9a15f96f434570436fbb6dc8221f8deebc",
+        "production_ci": 47022296840,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 143966749116,
+        "browser_job": 143966749316,
+        "render_deploy": "dep-dc8dflpsrm7s73cgdqk0",
+        "render_status": "LIVE_WHEN_OBSERVED",
+        "review_head": "ab4881bc6955ff9accee3787c1bee65d6c42ef1c",
+        "pr_ci": 47023011648,
+        "pr_ci_status": "SUCCESS",
+        "review_job": 143969102565,
+        "review_browser_job": 143969102248,
+        "observed_at": "2026-12-02",
+        "bilateral_run": 47019513407,
+        "bilateral_job": 143957388793
+      },
+      "risks": [
+        "CALIBRACION_CUALITATIVA",
+        "SIN_VALIDACION_DOCENTE_O_EMPIRICA"
+      ]
+    }
+  ]
+}
