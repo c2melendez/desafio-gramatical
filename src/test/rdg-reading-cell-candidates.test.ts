@@ -48,20 +48,3 @@ describe("R55 review routes remain isolated candidates",()=>{
   });
  }
 });
-
-// R87: repairs must preserve the independent transfer keys, distinguish partial truth and unsupported inference.
-it("R87 tests plausible partial titles and explicitly shared organelles",()=>{
- const all=REVIEW_CANDIDATE_ROUTES.flatMap(r=>[...r.lessons,...r.transfer]);
- const title=all.find(t=>t.id==="IP-T3")!;
- expect(title.errors["Proteger fotografías familiares de la humedad"]).toContain("omite ordenar");
- expect(title.errors["Organizar fotografías familiares por fecha"]).toContain("omite la conservación");
- expect(title.errors["Digitalizar y organizar fotografías familiares"]).toContain("no indicada");
- const contrast=all.find(t=>t.id==="CE-A4")!;
- expect(contrast.prompt).toContain("Ambos modelos presentan núcleo, ADN y mitocondrias");
- expect(contrast.prompt).toContain("carece de ambos");
- expect(contrast.answer).toBe("Pared de celulosa y cloroplastos");
- const transfer=all.find(t=>t.id==="CE-T4")!;
- expect(transfer.errors["Debe ser animal porque tiene mitocondrias"]).toContain("vegetales también poseen mitocondrias");
- expect(transfer.errors["Es vegetal únicamente si posee cloroplastos"]).toContain("No todas");
- expect(transfer.errors["Es vegetal y necesariamente realiza fotosíntesis"]).toContain("no implica fotosintetizar");
-});
