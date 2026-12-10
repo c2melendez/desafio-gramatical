@@ -68,3 +68,27 @@ it("R42: transfer keys require a new inference rather than repeating the guided 
  }
  console.log("RDG_R42_TRANSFER "+JSON.stringify({routes:2,repaired:4,transferObjectives:7,semanticPass:0}));
 });
+
+it("SharedReview opt-in: restore only the stage, isolate route revisions, preserve default non-persistence",()=>{
+ const key="rdg:test:idea:r1",other="rdg:test:idea:r2",back=<a href="/?return=1">Volver a los juegos</a>;
+ try{
+  localStorage.setItem("rdg-test-sentinel","keep");
+  render(<SharedReview route={IDEA_REVIEW} back={back} progressKey={key}/>);
+  fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
+  expect(localStorage.getItem(key)).toBe(String(IDEA_REVIEW.lessons.length+1));
+  fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:IDEA_REVIEW.transfer[0].answer,exact:true}));
+  fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));cleanup();
+  render(<SharedReview route={IDEA_REVIEW} back={back} progressKey={key}/>);
+  expect(screen.getByText(IDEA_REVIEW.transfer[0].prompt)).toBeVisible();
+  expect(screen.getByRole("button",{name:"Comprobar"})).toBeDisabled();
+  expect(screen.queryByTestId("review-feedback")).not.toBeInTheDocument();cleanup();
+  localStorage.setItem(other,"9999");
+  render(<SharedReview route={IDEA_REVIEW} back={back} progressKey={other}/>);
+  expect(screen.getByText(IDEA_REVIEW.lessons[0].prompt)).toBeVisible();cleanup();
+  const before=JSON.stringify(localStorage);
+  render(<SharedReview route={IDEA_REVIEW} back={back}/>);
+  fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
+  expect(JSON.stringify(localStorage)).toBe(before);
+  expect(localStorage.getItem("rdg-test-sentinel")).toBe("keep");
+ }finally{cleanup();for(const k of [key,other,"rdg-test-sentinel"])localStorage.removeItem(k);}
+});
