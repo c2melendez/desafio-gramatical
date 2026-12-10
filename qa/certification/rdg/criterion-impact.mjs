@@ -2,6 +2,7 @@
 // The caller supplies the locally reviewed policy and authentic native receipts.
 // No ledger write, PASS, automatic REUSE, or authorization to omit required CI.
 import {assembleDossiers} from './adjudication.mjs';
+import {evaluateVisibleB} from './operations-b-executor.mjs';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {isDeepStrictEqual} from 'node:util';
@@ -35,6 +36,18 @@ const reviewedOperationsHashes={
  ...operationsExecutionInputs
 };
 const operationsOracleInputs=Object.keys(reviewedOperationsHashes);
+// These are operational B dependencies. They do not amend the historical
+// route contract or migrate a historical admission to a new judgement.
+export function bindOperationsIndex(index,read=readFileSync){
+ const hashes={...index.current_dependency_hashes};
+ for(const path of operationsOracleInputs){
+  const digest=createHash('sha256').update(read(path)).digest('hex');
+  need(!own(hashes,path)||hashes[path]===digest,'Operations index dependency conflict: '+path);
+  hashes[path]=digest;
+ }
+ return {...index,current_dependency_hashes:hashes};
+}
+
 // Observed execution identity, not the Node major declared in workflow YAML.
 export function observedCriterionRuntime(){
  return createHash('sha256').update(JSON.stringify({versions:process.versions,
@@ -70,6 +83,32 @@ export function observeOperationsDependencyEvidence(index,bExecution,checkout,re
   missing_index_bindings:uncovered,observed_execution_counts:bExecution.counts,
   revalidation:'FULL_UNTIL_AUTHENTIC_INDIVIDUAL_RECEIPTS_AND_COMPLETE_NATIVE_SNAPSHOT'
  };
+}
+
+// Recheck the exact live model independently. These observations are kept
+// outside the adjudication dossier and never change the historical ledger.
+export function observeOperationsBReceipts(index,models,evidence,inputsMatchCheckout){
+ const empty={authority:'B_RECHECK_ONLY_NO_PASS_NO_REUSE',records:[],counts:{}};
+ if(!inputsMatchCheckout||evidence.checkout_status==='UNBOUND'||evidence.graph_status!=='REVIEWED'||
+    evidence.missing_index_bindings.length){
+  return {...empty,status:'REVIEW_REQUIRED'};
+ }
+ const records=index.entries.map(entry=>{
+  const model=models.get(entry.id);
+  const matches=model&&entry.live_content_sha256===entry.content_sha256&&
+   createHash('sha256').update(JSON.stringify(model)).digest('hex')===entry.content_sha256;
+  const observation=matches?evaluateVisibleB(model):null;
+  return {
+   id:entry.id,content_sha256:entry.content_sha256,
+   status:observation?.status??'CONTENT_UNVERIFIED',
+   ...(observation?.status==='VERIFIED'?{
+    observation_sha256:createHash('sha256').update(JSON.stringify(observation)).digest('hex')
+   }:{})
+  };
+ });
+ const counts={};
+ for(const row of records)counts[row.status]=(counts[row.status]??0)+1;
+ return {...empty,status:'OBSERVED',records,counts};
 }
 
 export function planCriterionImpact(index,receipts,context,readDependency=readFileSync,nativeRecords){
