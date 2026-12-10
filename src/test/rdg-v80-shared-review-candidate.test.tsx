@@ -110,3 +110,45 @@ it("SharedReview transfer distribution: at most one more key per position",()=>{
  for(const task of tasks)counts[ordered[task.id].indexOf(task.answer)]++;
  expect(Math.max(...counts)-Math.min(...counts)).toBeLessThanOrEqual(1);
 });
+
+// Cross-curricular reuse checks use existing candidate assets; no new route, items or PASS.
+import {INFERENCE_REVIEW} from "@/lib/rdg/inference-candidate";
+import {CRITICAL_REVIEW} from "@/lib/rdg/critical-candidate";
+import {PROPORTIONS_REVIEW} from "@/lib/rdg/proportions-candidate";
+import {GENETICS_REVIEW} from "@/lib/rdg/genetics-candidate";
+
+for(const route of [INFERENCE_REVIEW,CRITICAL_REVIEW,PROPORTIONS_REVIEW,GENETICS_REVIEW]){
+ it(route.title+" cross-curricular reuse: guided aids, independent transfer and causal feedback",()=>{
+  expect(route.lessons.length).toBeGreaterThan(0);
+  expect(route.transfer.length).toBeGreaterThan(0);
+  const ids=[...route.lessons,...route.transfer].map(t=>t.id);
+  expect(new Set(ids).size).toBe(ids.length);
+  for(const task of [...route.lessons,...route.transfer]){
+   expect(task.options).toHaveLength(4);
+   expect(new Set(task.options).size).toBe(4);
+   expect(task.options.filter(option=>option===task.answer)).toHaveLength(1);
+   for(const wrong of task.options.filter(option=>option!==task.answer))expect(task.errors[wrong]?.trim()).toBeTruthy();
+  }
+  render(<SharedReview route={route} back={<a href="/?return=1">Volver a los juegos</a>}/>);
+  expect(screen.getByRole("heading",{name:"Modo Repaso: "+route.title})).toBeInTheDocument();
+  const lesson=route.lessons[0];
+  expect(screen.getByText(lesson.prompt)).toBeVisible();
+  if(lesson.hint){
+   fireEvent.click(screen.getByRole("button",{name:"Necesito una pista"}));
+   expect(screen.getByText(lesson.hint)).toBeVisible();
+  }
+  fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
+  const transfer=route.transfer[0];
+  expect(screen.getByText(transfer.prompt)).toBeVisible();
+  expect(screen.queryByRole("button",{name:/pista/i})).not.toBeInTheDocument();
+  expect(screen.queryByRole("button",{name:"Revelar siguiente paso"})).not.toBeInTheDocument();
+  const group=within(screen.getByRole("group",{name:"Respuestas"}));
+  const wrong=transfer.options.find(option=>option!==transfer.answer)!;
+  fireEvent.click(group.getByRole("button",{name:wrong,exact:true}));
+  fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));
+  expect(screen.getByTestId("review-feedback")).toHaveTextContent(transfer.errors[wrong]);
+  expect(screen.getByTestId("review-feedback")).toHaveFocus();
+  expect(screen.queryByRole("button",{name:"Intentar de nuevo"})).not.toBeInTheDocument();
+  cleanup();
+ });
+}
