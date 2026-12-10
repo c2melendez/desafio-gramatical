@@ -48,6 +48,8 @@ it("R4 candidate preserves the exact historical R3 dispatcher and rejects unrela
  const blob=(b:Buffer)=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
  expect(actual.toString("utf8")).toContain('return <CellReviewR4 back={back}/>');
  expect(historical.toString("utf8")).toContain('return <CellReviewR3 back={back}/>');
- expect(blob(historical)).toBe("57f1054e6cfc10a332c250d185cee7110c11ecb7");
+ expect(blob(historical)).toBe("3a266517a0a978d3e8c6fbbf70299932261d53b5");
+ expect(historical.toString("utf8")).toContain('reviewCandidateFor');
+ expect(actual.toString("utf8")).toContain('reviewCandidateFor');
  const drift=Buffer.concat([actual,Buffer.from("\n")]);expect(cellR4HistoricalIndex(drift)).toEqual(drift);
 });

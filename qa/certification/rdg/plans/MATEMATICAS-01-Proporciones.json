@@ -1,0 +1,1606 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MATEMATICAS-01",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "matematicas",
+        "topic": "Aritmética",
+        "subtopic": "Proporciones"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            7,
+            55
+          ],
+          "finding": "Página impresa 6: proporcionalidad y porcentaje. Página impresa 54, pregunta 26: razón directa con cuatro alternativas numéricas. Edición oficial en línea inspeccionada 2026-12-09; SHA identifica copia del manifiesto, bytes en línea no cotejados. Subdivisiones inversa, compuesta, escala, mezclas y descuentos son desarrollo curricular inferido, no ejemplos oficiales específicos verificados."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-03",
+          "finding": "Reutiliza decisión registrada para ejemplos resueltos y representaciones; no nueva investigación.",
+          "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "PR-01",
+          "statement": "Razón y tasa constante",
+          "operation": "Conservar una razón directa y calcular/comparar tasas unitarias",
+          "depth": "Alcance cualitativo; precio-unitario, razon-equivalente, tasa-unitaria, lotes-equivalentes, proporcion-no-entera, comparacion-tasas",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "PR-02",
+          "statement": "Escala y unidades",
+          "operation": "Interpretar escalas y convertir unidades manteniendo su correspondencia",
+          "depth": "Alcance cualitativo; escala-mapa, escala-unidades",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "HYPOTHESIS"
+        },
+        {
+          "id": "PR-03",
+          "statement": "Proporcionalidad inversa",
+          "operation": "Mantener el producto de recursos y tiempo en tareas con productividad constante",
+          "depth": "Alcance cualitativo; proporcion-inversa, trabajo-restante",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "HYPOTHESIS"
+        },
+        {
+          "id": "PR-04",
+          "statement": "Reparto y conservación de razón",
+          "operation": "Repartir un total por partes y restaurar razones tras un cambio",
+          "depth": "Alcance cualitativo; parte-de-razon, restaurar-razon",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "HYPOTHESIS"
+        },
+        {
+          "id": "PR-05",
+          "statement": "Tasas compuestas y por tramos",
+          "operation": "Combinar tasas constantes por recurso y tiempo o separar etapas con tasas diferentes",
+          "depth": "Alcance cualitativo; tasa-por-tramos, proporcion-compuesta",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "HYPOTHESIS"
+        },
+        {
+          "id": "PR-06",
+          "statement": "Mezclas y partes del total",
+          "operation": "Calcular la cantidad de un componente con razones de mezcla y sumar aportes",
+          "depth": "Alcance cualitativo; mezcla-compuesta",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "HYPOTHESIS"
+        },
+        {
+          "id": "PR-07",
+          "statement": "Relación con condiciones de compra",
+          "operation": "Ajustar la cantidad pagada o la tasa cuando cambia una condición explícita",
+          "depth": "Alcance cualitativo; Play ajustar-cantidad-con-bonificacion, escalado-de-cantidad-y-descuento",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "HYPOTHESIS"
+        }
+      ],
+      "foundations": [
+        "Una razón compara cantidades mediante un cociente. Si la relación es directamente proporcional, multiplicar una cantidad por un factor multiplica la otra por el mismo factor; la tasa por unidad se conserva.",
+        "Una escala indica la correspondencia dibujo-realidad. En 1:n ambas medidas están inicialmente en la misma unidad: multiplica la longitud dibujada por n y luego convierte.",
+        "Para una cantidad fija de trabajo, si cada recurso tiene el mismo ritmo y no hay interferencia, recursos × tiempo es constante. Duplicar recursos reduce a la mitad el tiempo.",
+        "Una razón a:b expresa a partes del primer grupo por b del segundo. En un total compartido hay a+b partes; si se agrega al primero una cantidad, conserva la razón agregando al segundo esa cantidad por b/a.",
+        "Si el ritmo por máquina y hora es constante, producción = tasa × máquinas × horas. Si la tasa cambia, calcula cada tramo por separado y suma; para hallar el tiempo restante divide lo que falta por la nueva tasa.",
+        "En una mezcla de razón a:b, la fracción del primer componente es a/(a+b). Si se combinan mezclas diferentes, calcula primero la cantidad del componente en cada una y luego suma.",
+        "La proporcionalidad directa supone tasa constante. Una unidad gratuita cambia la cantidad pagada; un descuento porcentual cambia la tasa por unidad. Identifica qué variable cambia antes de aplicar la razón."
+      ],
+      "bridges": [
+        "Divide para hallar la tasa o identifica el factor de escala; multiplica por la cantidad solicitada y comprueba las unidades.",
+        "Escribe primero las unidades, aplica el factor y convierte al final.",
+        "Calcula el trabajo total, descuenta lo realizado si corresponde y divide por los recursos disponibles.",
+        "Distingue total y una parte. Calcula el valor por parte o el factor del cambio; conserva el orden de los grupos.",
+        "Identifica la tasa por unidad de recurso y tiempo; evita mantener una tasa cuando cambia la condición.",
+        "Divide por el total de partes y multiplica por las partes del componente en cada mezcla.",
+        "Halla el precio unitario original, aplica la condición al precio o cantidad que corresponda y multiplica."
+      ],
+      "common_errors": [
+        "Calcula solo 10 metros en lugar de 14.",
+        "Multiplica el precio del lote por 7 sin conservar la tasa.",
+        "Suma los 6 metros adicionales como si fueran lempiras.",
+        "Deja la respuesta en centímetros.",
+        "Convierte solo la escala, sin multiplicar por los 6 cm.",
+        "Divide por 1000 en lugar de 100.",
+        "Aplica proporcionalidad directa al tiempo.",
+        "Ignora el cambio de recursos.",
+        "Confunde el factor de recursos con el tiempo.",
+        "Asigna las cinco partes de la primera caja.",
+        "Da el valor de una sola parte.",
+        "Asigna todo a la segunda caja.",
+        "Cambia los equipos pero no las horas.",
+        "Cambia las horas pero no los equipos.",
+        "No ajusta ninguna magnitud.",
+        "Cuenta solo el concentrado de A.",
+        "Cuenta solo el concentrado de B.",
+        "Confunde volumen total con concentrado.",
+        "Cobra todas las carpetas.",
+        "Cobra ocho carpetas y no nueve.",
+        "Calcula el valor de las dos gratuitas."
+      ],
+      "activities": [
+        {
+          "id": "PR-A1",
+          "objective_ids": [
+            "PR-01"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "SharedReview: pasos voluntarios y feedback",
+          "representation": "Tabla de cantidades y tasa por unidad",
+          "prompt": "Una cinta de 8 metros cuesta L 52 a precio constante. ¿Cuántos lempiras cuestan 14 metros?",
+          "expected_reasoning": "52 ÷ 8 = 6.5; 14 × 6.5 = 91 lempiras.",
+          "feedback": "Suma los 6 metros adicionales como si fueran lempiras. Calcula 10 metros a L 6.50 en lugar de los 14 solicitados. Multiplica L 52 por 7 en vez de hallar la tasa y multiplicar por 14.",
+          "help": "Calcula primero el precio de una unidad de longitud.",
+          "acceptance": "Fundamento visible; cuatro alternativas, clave independiente, ejemplo voluntario y transferencia sin ayudas."
+        },
+        {
+          "id": "PR-A2",
+          "objective_ids": [
+            "PR-02"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "SharedReview: pasos voluntarios y feedback",
+          "representation": "Correspondencia escrita cm del dibujo, cm reales y m reales",
+          "prompt": "En un plano 1:2500, un camino mide 6 cm. ¿Cuántos metros mide en realidad?",
+          "expected_reasoning": "6 × 2500 = 15000 cm; 15000 ÷ 100 = 150 m.",
+          "feedback": "Divide por 1000 en lugar de 100. Convierte solo la escala, sin multiplicar por los 6 cm. Deja la respuesta en centímetros.",
+          "help": "Convierte la distancia del plano a la distancia real antes de cambiar de centímetros a metros.",
+          "acceptance": "Fundamento visible; cuatro alternativas, clave independiente, ejemplo voluntario y transferencia sin ayudas."
+        },
+        {
+          "id": "PR-A3",
+          "objective_ids": [
+            "PR-03"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "SharedReview: pasos voluntarios y feedback",
+          "representation": "Tabla recursos-tiempo y trabajo pendiente",
+          "prompt": "Cinco impresoras iguales terminan un pedido en 18 horas. Con el mismo rendimiento por impresora y sin interferencias, ¿cuántas horas requieren 15 impresoras?",
+          "expected_reasoning": "5 × 18 = 90 horas-impresora; 90 ÷ 15 = 6 horas.",
+          "feedback": "Confunde el factor de recursos con el tiempo. Ignora el cambio de recursos. Aplica proporcionalidad directa al tiempo.",
+          "help": "Mantén constante el trabajo total: compara impresoras por horas.",
+          "acceptance": "Fundamento visible; cuatro alternativas, clave independiente, ejemplo voluntario y transferencia sin ayudas."
+        },
+        {
+          "id": "PR-A4",
+          "objective_ids": [
+            "PR-04"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "SharedReview: pasos voluntarios y feedback",
+          "representation": "Partes iguales y tabla de razón",
+          "prompt": "Se reparten 96 fichas entre dos cajas en razón 5:7. ¿Cuántas fichas corresponden a la segunda caja?",
+          "expected_reasoning": "96 ÷ 12 = 8 por parte; 7 × 8 = 56.",
+          "feedback": "Da el valor de una sola parte. Asigna las cinco partes de la primera caja. Asigna todo a la segunda caja.",
+          "help": "Suma las partes de la razón antes de repartir el total.",
+          "acceptance": "Fundamento visible; cuatro alternativas, clave independiente, ejemplo voluntario y transferencia sin ayudas."
+        },
+        {
+          "id": "PR-A5",
+          "objective_ids": [
+            "PR-05"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "SharedReview: pasos voluntarios y feedback",
+          "representation": "Tabla de recursos, tiempos y tramos",
+          "prompt": "Tres equipos iguales elaboran 144 piezas en 4 horas. A igual rendimiento por equipo, ¿cuántas elaboran cinco equipos en 6 horas?",
+          "expected_reasoning": "144 ÷ (3 × 4) = 12; 12 × 5 × 6 = 360.",
+          "feedback": "No ajusta ninguna magnitud. Cambia las horas pero no los equipos. Cambia los equipos pero no las horas.",
+          "help": "Determina cuántas piezas produce un equipo en una hora.",
+          "acceptance": "Fundamento visible; cuatro alternativas, clave independiente, ejemplo voluntario y transferencia sin ayudas."
+        },
+        {
+          "id": "PR-A6",
+          "objective_ids": [
+            "PR-06"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "SharedReview: pasos voluntarios y feedback",
+          "representation": "Tabla de partes y aportes de cada mezcla",
+          "prompt": "Se juntan 42 litros de mezcla A, con razón concentrado:agua 2:5, y 24 litros de mezcla B, con razón 1:3. ¿Cuántos litros de concentrado hay en total?",
+          "expected_reasoning": "42 × 2/7 = 12; 24 × 1/4 = 6; 12 + 6 = 18 L.",
+          "feedback": "Cuenta solo el concentrado de B. Cuenta solo el concentrado de A. Confunde volumen total con concentrado.",
+          "help": "Calcula la fracción de concentrado de cada mezcla por separado.",
+          "acceptance": "Fundamento visible; cuatro alternativas, clave independiente, ejemplo voluntario y transferencia sin ayudas."
+        },
+        {
+          "id": "PR-A7",
+          "objective_ids": [
+            "PR-07"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "SharedReview: pasos voluntarios y feedback",
+          "representation": "Tabla precio unitario, cantidad pagada y condición",
+          "prompt": "Cuatro carpetas cuestan L 76 al mismo precio. Se entregan 11 carpetas, de las que dos son gratuitas. ¿Cuántos lempiras se pagan?",
+          "expected_reasoning": "76 ÷ 4 = 19 por carpeta; (11 − 2) × 19 = 171.",
+          "feedback": "Calcula el valor de las dos gratuitas. Cobra ocho carpetas y no nueve. Cobra todas las carpetas.",
+          "help": "Distingue las unidades entregadas de las unidades que generan un cobro.",
+          "acceptance": "Fundamento visible; cuatro alternativas, clave independiente, ejemplo voluntario y transferencia sin ayudas."
+        }
+      ],
+      "worked_examples": [
+        "Si 12 etiquetas cuestan L 18, cada una cuesta L 1.50; 18 etiquetas cuestan L 27. Para comparar paquetes, divide cada precio entre su cantidad.",
+        "En un plano 1:750, 4 cm equivalen a 3000 cm reales, es decir 30 m; si el mapa indica km por cm, multiplica directamente por esa tasa.",
+        "Una tarea de 36 horas-persona tarda 9 horas con 4 personas o 6 horas con 6. Si cambia la cuadrilla a mitad del trabajo, resta las horas-persona ya ejecutadas antes de dividir por el nuevo tamaño.",
+        "En un reparto 2:7 de 45 fichas, cada parte vale 5; corresponden 10 y 35. Si a esos grupos se agregan 6 fichas al primero, se añaden 21 al segundo para conservar la razón.",
+        "Si 4 máquinas producen 120 piezas en 3 horas, cada una produce 10 por hora; 6 máquinas en 5 horas producen 300. Si una bomba entrega 12 L/min durante 3 min y luego 8 L/min durante 2 min, entrega 36+16=52 L.",
+        "En 30 L de razón 2:3 hay 12 L del primer componente. En 20 L de razón 1:4 hay 4 L; juntos aportan 16 L, no el promedio simple de las razones.",
+        "Si 5 artículos cuestan L 80, cada uno vale L 16. Si se entregan 9 y se cobra solo por 8, se pagan L 128; si no hay regalo y el precio unitario baja 25%, cada uno cuesta L 12."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "Un equipo registra 35 muestras en 10 minutos a ritmo constante. ¿Cuántas muestras registra en 18 minutos?",
+          "solution": "63",
+          "oracle": "35 × 18 ÷ 10 = 63 muestras.",
+          "objective_ids": [
+            "PR-01"
+          ]
+        },
+        {
+          "prompt": "Una maqueta tiene escala 1:320 y un puente mide 15 cm. ¿Cuántos metros representa?",
+          "solution": "48",
+          "oracle": "15 × 320 ÷ 100 = 48 m.",
+          "objective_ids": [
+            "PR-02"
+          ]
+        },
+        {
+          "prompt": "Ocho equipos iguales completarían una tarea en 15 horas. Tras 3 horas se retiran dos equipos. A ritmo constante y sin interferencias, ¿cuántas horas adicionales necesitan los seis restantes?",
+          "solution": "16",
+          "oracle": "8 × (15 − 3) = 96 horas-equipo pendientes; 96 ÷ 6 = 16.",
+          "objective_ids": [
+            "PR-03"
+          ]
+        },
+        {
+          "prompt": "Una colección contiene 45 piezas azules y 75 verdes, razón 3:5. Se agregan 12 azules. ¿Cuántas verdes deben añadirse para mantener la razón?",
+          "solution": "20",
+          "oracle": "12 ÷ 3 = 4 grupos adicionales; 4 × 5 = 20 verdes.",
+          "objective_ids": [
+            "PR-04"
+          ]
+        },
+        {
+          "prompt": "Una máquina imprime 14 páginas por minuto durante 5 minutos y luego 9 páginas por minuto. Si debe imprimir 142 páginas en total, ¿cuántos minutos dura la segunda etapa?",
+          "solution": "8",
+          "oracle": "(142 − 14 × 5) ÷ 9 = 8 minutos.",
+          "objective_ids": [
+            "PR-05"
+          ]
+        },
+        {
+          "prompt": "Se combinan 35 litros de mezcla con razón colorante:agua 2:5 y 48 litros de otra con razón 1:7. ¿Cuántos litros de colorante contienen juntas?",
+          "solution": "16",
+          "oracle": "35 × 2/7 + 48 × 1/8 = 10 + 6 = 16 L.",
+          "objective_ids": [
+            "PR-06"
+          ]
+        },
+        {
+          "prompt": "Seis marcadores cuestan L 150 al mismo precio. Se compran 14 y se aplica una rebaja del 12% al precio unitario original. ¿Cuántos lempiras se pagan?",
+          "solution": "308",
+          "oracle": "150 ÷ 6 = 25; 25 × 0.88 × 14 = 308.",
+          "objective_ids": [
+            "PR-07"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "PR-01",
+            "PR-02",
+            "PR-03",
+            "PR-04",
+            "PR-05",
+            "PR-06",
+            "PR-07"
+          ],
+          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "PR-01",
+            "PR-02",
+            "PR-03",
+            "PR-04",
+            "PR-05",
+            "PR-06",
+            "PR-07"
+          ],
+          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "PR-01",
+            "PR-02",
+            "PR-03",
+            "PR-04",
+            "PR-05",
+            "PR-06",
+            "PR-07"
+          ],
+          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "PR-01",
+            "PR-02",
+            "PR-03",
+            "PR-04",
+            "PR-05",
+            "PR-06",
+            "PR-07"
+          ],
+          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "PR-01",
+            "PR-02",
+            "PR-03",
+            "PR-04",
+            "PR-05",
+            "PR-06",
+            "PR-07"
+          ],
+          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "PR-01",
+            "PR-02",
+            "PR-03",
+            "PR-04",
+            "PR-05",
+            "PR-06",
+            "PR-07"
+          ],
+          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "PR-01",
+            "PR-02",
+            "PR-03",
+            "PR-04",
+            "PR-05",
+            "PR-06",
+            "PR-07"
+          ],
+          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "PR-01",
+            "PR-02",
+            "PR-03",
+            "PR-04",
+            "PR-05",
+            "PR-06",
+            "PR-07"
+          ],
+          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "PR-01",
+            "PR-02",
+            "PR-03",
+            "PR-04",
+            "PR-05",
+            "PR-06",
+            "PR-07"
+          ],
+          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+        }
+      ],
+      "acceptance": [
+        "Candidato aislado hasta G-REPASO/RDG_READY y comparación bilateral actual.",
+        "Conservar objetivos, transferencia sin ayudas y navegación; persistencia y prueba de navegador pendientes.",
+        "No duplicar bancos ni atribuir aceptación a familias; distinguir evidencia compartida y evaluación por ID."
+      ],
+      "external_research": {
+        "status": "LIMITADA",
+        "searches": [
+          {
+            "query": "Recuperar evidencia WWC y anclas PHUMA de la familia proporcionalidad; consulta oficial pp. impresas 6 y 54",
+            "date": "2026-12-09",
+            "channel": "web",
+            "results_reviewed": 1,
+            "finding": "Razón directa documentada; cobertura de otros diseños inferida de familias nativas; reutiliza consulta didáctica WWC del plan R6."
+          }
+        ],
+        "resources": [
+          {
+            "id": "wwc-2007",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "title": "Organizing Instruction and Study to Improve Student Learning (2007)",
+            "producer": "IES / WWC",
+            "lineage": "wwc",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Reutiliza consulta registrada en MAT-ARIT-01-R6-UNI-candidate; recomendaciones sobre ejemplos y representaciones.",
+            "finding": "Evidencia moderada para ejemplos alternados y gráficos con explicaciones; mínima para preguntas previas; fuerte para recuperación y preguntas explicativas.",
+            "quality": "Evidencia compartida registrada, no ensayo de esta ruta.",
+            "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes.",
+            "decision": "REFUERZA"
+          }
+        ],
+        "coverage_note": "15 familias de Estudio R169 y familias Play de proporcionalidad; mapa inicial por competencia. No se verificó correspondencia por ID.",
+        "stop_reason": "Reutilizar evidencia vigente para el corte P0/P1; falta comparación específica avanzada y forma PHUMA por ID.",
+        "limitations": "Sin equivalencia psicométrica, no se declara C09 ni RDG_READY.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "wwc-2007"
+            ],
+            "operation": "Razón directa y tasa unitaria",
+            "reasoning_steps": "Un cociente o factor",
+            "prerequisites": "Multiplicación, división y lectura de unidades",
+            "representations": "Texto y tabla conceptual",
+            "reading_load": "Breve",
+            "distractors": "Inversión de razón, unidades, cantidad o tasa incorrecta",
+            "format": "Cuatro alternativas; Juegos mantienen mecánicas propias.",
+            "autonomy": "Apoyos voluntarios durante aprendizaje, sin pistas en transferencia.",
+            "time_basis": "No medido, cualitativo.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "Si 12 etiquetas cuestan L 18, cada una cuesta L 1.50; 18 etiquetas cuestan L 27. Para comparar paquetes, divide cada precio entre su cantidad.",
+            "decision": "Comparabilidad de operación directa con ejemplo oficial; otras complejidades son propuestas cualitativas no oficiales."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "wwc-2007"
+            ],
+            "operation": "Aplicar relación modificada, unidades y partes",
+            "reasoning_steps": "Identificar invariante y convertir",
+            "prerequisites": "Multiplicación, división y lectura de unidades",
+            "representations": "Texto y tabla conceptual",
+            "reading_load": "Moderada",
+            "distractors": "Inversión de razón, unidades, cantidad o tasa incorrecta",
+            "format": "Cuatro alternativas; Juegos mantienen mecánicas propias.",
+            "autonomy": "Apoyos voluntarios durante aprendizaje, sin pistas en transferencia.",
+            "time_basis": "No medido, cualitativo.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "En un reparto 2:7 de 45 fichas, cada parte vale 5; corresponden 10 y 35. Si a esos grupos se agregan 6 fichas al primero, se añaden 21 al segundo para conservar la razón.",
+            "decision": "Comparabilidad de operación directa con ejemplo oficial; otras complejidades son propuestas cualitativas no oficiales."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "wwc-2007"
+            ],
+            "operation": "Combinar condiciones y tasas",
+            "reasoning_steps": "Separar tramos o recursos, verificar resultado",
+            "prerequisites": "Multiplicación, división y lectura de unidades",
+            "representations": "Texto y tabla conceptual",
+            "reading_load": "Mayor por condiciones pertinentes",
+            "distractors": "Inversión de razón, unidades, cantidad o tasa incorrecta",
+            "format": "Cuatro alternativas; Juegos mantienen mecánicas propias.",
+            "autonomy": "Apoyos voluntarios durante aprendizaje, sin pistas en transferencia.",
+            "time_basis": "No medido, cualitativo.",
+            "phuma_relation": "AMPLIACION",
+            "original_example": "Si 4 máquinas producen 120 piezas en 3 horas, cada una produce 10 por hora; 6 máquinas en 5 horas producen 300. Si una bomba entrega 12 L/min durante 3 min y luego 8 L/min durante 2 min, entrega 36+16=52 L.",
+            "decision": "Comparabilidad de operación directa con ejemplo oficial; otras complejidades son propuestas cualitativas no oficiales."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "PR-01",
+              "PR-02",
+              "PR-03",
+              "PR-04",
+              "PR-05",
+              "PR-06",
+              "PR-07"
+            ],
+            "resource_ids": [
+              "wwc-2007"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Conservar alcance aritmético y apoyos voluntarios, reutilizar evidencia didáctica de representaciones y ejemplos."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-03",
+            "study_type": "Guía práctica WWC; página de recomendaciones consultada.",
+            "population": "K–12 y postsecundaria; tamaños individuales no verificados.",
+            "context": "Ciencias y otras áreas de alto contenido.",
+            "findings": "Evidencia moderada para ejemplos alternados y gráficos con explicaciones; mínima para preguntas previas; fuerte para recuperación y preguntas explicativas.",
+            "contradictions": "No se verificaron estudios individuales ni contradicciones; recomendaciones de fuerza distinta.",
+            "confidence": "Moderada para decisión general, no eficacia ADM.",
+            "topic": "Ejemplos y representaciones.",
+            "decision": "Reutilizar la evidencia consultada el 2026-12-03 para ejemplos, representaciones y retirada de ayudas; no inferir eficacia de Operaciones.",
+            "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "PR-01-family",
+            "objective_ids": [
+              "PR-01"
+            ],
+            "observable": "Conservar una razón directa y calcular/comparar tasas unitarias",
+            "depth": "Reconocer relación y aplicar hasta la condición pertinente; no equivalencia psicométrica.",
+            "diagnosis": "Actividad guiada PR-A1; distinguir error de relación sin penalización.",
+            "recovery": "Una razón compara cantidades mediante un cociente. Si la relación es directamente proporcional, multiplicar una cantidad por un factor multiplica la otra por el mismo factor; la tasa por unidad se conserva.",
+            "return_path": "Navegación voluntaria y retorno contextual del motor compartido.",
+            "clarity": "Consigna y unidades explícitas; ejemplo voluntario separado de transferencia.",
+            "feedback": "Causa específica de cada alternativa, seguida del procedimiento.",
+            "worked_example": "Si 12 etiquetas cuestan L 18, cada una cuesta L 1.50; 18 etiquetas cuestan L 27. Para comparar paquetes, divide cada precio entre su cantidad.",
+            "fading": "Primer fundamento visible, pasos opcionales, transferencia sin pistas.",
+            "independent_oracle": "Reconstrucción desde los datos de cada estímulo en prueba focal, sin usar respuesta del candidato.",
+            "transfer": "PR-T1",
+            "review": "Retorno voluntario a la actividad y síntesis.",
+            "progress": "Avance de etapas en sesión, persistencia aún pendiente; no inferir dominio.",
+            "hypothesis": "El fundamento y ejemplo consultables reducirán errores de relación sin cambiar exigencia autónoma.",
+            "indicator": "Comparar errores y transferencia inédita antes/después en estudiantes; no medido.",
+            "representation": "Tabla de cantidades y tasa por unidad",
+            "representation_limit": "Organizador textual; no se afirma simulación ni equivalencia empírica.",
+            "sequence_rationale": "Fundamento visible antes de elegir; no exigir predicción; ejemplo opcional y retiro de ayudas.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Multiplicar, dividir e interpretar unidades y fracciones.",
+                "depth": "Reconocimiento",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Una razón compara cantidades mediante un cociente. Si la relación es directamente proporcional, multiplicar una cantidad por un factor multiplica la otra por el mismo factor; la tasa por unidad se conserva.",
+                "depth": "Comprensión",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Divide para hallar la tasa o identifica el factor de escala; multiplica por la cantidad solicitada y comprueba las unidades.",
+                "depth": "Aplicación guiada",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Conservar una razón directa y calcular/comparar tasas unitarias",
+                "depth": "Aplicación",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "Un equipo registra 35 muestras en 10 minutos a ritmo constante. ¿Cuántas muestras registra en 18 minutos?",
+                "depth": "Autónoma",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Puente textual gradual con ejemplo resuelto y Tabla de cantidades y tasa por unidad",
+                "simulation": false,
+                "learning": "Conservar una razón directa y calcular/comparar tasas unitarias",
+                "cognitive_load": "Una relación a la vez y consulta voluntaria",
+                "evidence": "Principio de ejemplos y representación de WWC; eficacia específica no verificada.",
+                "accessibility": "Texto y controles nativos",
+                "cost": "Reutiliza SharedReview",
+                "verifiability": "Comprobar opciones y ausencia de apoyos en transferencia"
+              },
+              {
+                "id": "D2",
+                "design": "Manipular cantidades y observar cambio de relación",
+                "simulation": true,
+                "learning": "Conservar una razón directa y calcular/comparar tasas unitarias",
+                "cognitive_load": "Más controles y riesgo de carga extra",
+                "evidence": "Hipótesis pedagógica; efecto no probado",
+                "accessibility": "Requiere alternativa equivalente",
+                "cost": "Implementación y verificación adicional",
+                "verifiability": "Prueba de estados y transferencia pendiente"
+              },
+              {
+                "id": "D3",
+                "design": "Comparar dos soluciones simbólicas, una errónea",
+                "simulation": false,
+                "learning": "Distinguir el error de relación",
+                "cognitive_load": "Menor carga visual, mayor abstracción",
+                "evidence": "Principio de ejemplos resueltos reutilizado",
+                "accessibility": "Texto nativo",
+                "cost": "Bajo, reutiliza retroalimentación",
+                "verifiability": "Revisión de razonamiento y error"
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Reutiliza motor probado y representación textual; no exige simulación artificial ni agotar variaciones.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco de feedback existente; verificar integración.",
+              "screen_reader": "Texto de cada paso y estado, prueba física pendiente.",
+              "mobile": "Diseño adaptable existente; prueba específica pendiente.",
+              "low_bandwidth": "Sin nuevos activos o servicios remotos."
+            }
+          },
+          {
+            "id": "PR-02-family",
+            "objective_ids": [
+              "PR-02"
+            ],
+            "observable": "Interpretar escalas y convertir unidades manteniendo su correspondencia",
+            "depth": "Reconocer relación y aplicar hasta la condición pertinente; no equivalencia psicométrica.",
+            "diagnosis": "Actividad guiada PR-A2; distinguir error de relación sin penalización.",
+            "recovery": "Una escala indica la correspondencia dibujo-realidad. En 1:n ambas medidas están inicialmente en la misma unidad: multiplica la longitud dibujada por n y luego convierte.",
+            "return_path": "Navegación voluntaria y retorno contextual del motor compartido.",
+            "clarity": "Consigna y unidades explícitas; ejemplo voluntario separado de transferencia.",
+            "feedback": "Causa específica de cada alternativa, seguida del procedimiento.",
+            "worked_example": "En un plano 1:750, 4 cm equivalen a 3000 cm reales, es decir 30 m; si el mapa indica km por cm, multiplica directamente por esa tasa.",
+            "fading": "Primer fundamento visible, pasos opcionales, transferencia sin pistas.",
+            "independent_oracle": "Reconstrucción desde los datos de cada estímulo en prueba focal, sin usar respuesta del candidato.",
+            "transfer": "PR-T2",
+            "review": "Retorno voluntario a la actividad y síntesis.",
+            "progress": "Avance de etapas en sesión, persistencia aún pendiente; no inferir dominio.",
+            "hypothesis": "El fundamento y ejemplo consultables reducirán errores de relación sin cambiar exigencia autónoma.",
+            "indicator": "Comparar errores y transferencia inédita antes/después en estudiantes; no medido.",
+            "representation": "Correspondencia escrita cm del dibujo, cm reales y m reales",
+            "representation_limit": "Organizador textual; no se afirma simulación ni equivalencia empírica.",
+            "sequence_rationale": "Fundamento visible antes de elegir; no exigir predicción; ejemplo opcional y retiro de ayudas.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Multiplicar, dividir e interpretar unidades y fracciones.",
+                "depth": "Reconocimiento",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Una escala indica la correspondencia dibujo-realidad. En 1:n ambas medidas están inicialmente en la misma unidad: multiplica la longitud dibujada por n y luego convierte.",
+                "depth": "Comprensión",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Escribe primero las unidades, aplica el factor y convierte al final.",
+                "depth": "Aplicación guiada",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Interpretar escalas y convertir unidades manteniendo su correspondencia",
+                "depth": "Aplicación",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "Una maqueta tiene escala 1:320 y un puente mide 15 cm. ¿Cuántos metros representa?",
+                "depth": "Autónoma",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Puente textual gradual con ejemplo resuelto y Correspondencia escrita cm del dibujo, cm reales y m reales",
+                "simulation": false,
+                "learning": "Interpretar escalas y convertir unidades manteniendo su correspondencia",
+                "cognitive_load": "Una relación a la vez y consulta voluntaria",
+                "evidence": "Principio de ejemplos y representación de WWC; eficacia específica no verificada.",
+                "accessibility": "Texto y controles nativos",
+                "cost": "Reutiliza SharedReview",
+                "verifiability": "Comprobar opciones y ausencia de apoyos en transferencia"
+              },
+              {
+                "id": "D2",
+                "design": "Manipular cantidades y observar cambio de relación",
+                "simulation": true,
+                "learning": "Interpretar escalas y convertir unidades manteniendo su correspondencia",
+                "cognitive_load": "Más controles y riesgo de carga extra",
+                "evidence": "Hipótesis pedagógica; efecto no probado",
+                "accessibility": "Requiere alternativa equivalente",
+                "cost": "Implementación y verificación adicional",
+                "verifiability": "Prueba de estados y transferencia pendiente"
+              },
+              {
+                "id": "D3",
+                "design": "Comparar dos soluciones simbólicas, una errónea",
+                "simulation": false,
+                "learning": "Distinguir el error de relación",
+                "cognitive_load": "Menor carga visual, mayor abstracción",
+                "evidence": "Principio de ejemplos resueltos reutilizado",
+                "accessibility": "Texto nativo",
+                "cost": "Bajo, reutiliza retroalimentación",
+                "verifiability": "Revisión de razonamiento y error"
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Reutiliza motor probado y representación textual; no exige simulación artificial ni agotar variaciones.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco de feedback existente; verificar integración.",
+              "screen_reader": "Texto de cada paso y estado, prueba física pendiente.",
+              "mobile": "Diseño adaptable existente; prueba específica pendiente.",
+              "low_bandwidth": "Sin nuevos activos o servicios remotos."
+            }
+          },
+          {
+            "id": "PR-03-family",
+            "objective_ids": [
+              "PR-03"
+            ],
+            "observable": "Mantener el producto de recursos y tiempo en tareas con productividad constante",
+            "depth": "Reconocer relación y aplicar hasta la condición pertinente; no equivalencia psicométrica.",
+            "diagnosis": "Actividad guiada PR-A3; distinguir error de relación sin penalización.",
+            "recovery": "Para una cantidad fija de trabajo, si cada recurso tiene el mismo ritmo y no hay interferencia, recursos × tiempo es constante. Duplicar recursos reduce a la mitad el tiempo.",
+            "return_path": "Navegación voluntaria y retorno contextual del motor compartido.",
+            "clarity": "Consigna y unidades explícitas; ejemplo voluntario separado de transferencia.",
+            "feedback": "Causa específica de cada alternativa, seguida del procedimiento.",
+            "worked_example": "Una tarea de 36 horas-persona tarda 9 horas con 4 personas o 6 horas con 6. Si cambia la cuadrilla a mitad del trabajo, resta las horas-persona ya ejecutadas antes de dividir por el nuevo tamaño.",
+            "fading": "Primer fundamento visible, pasos opcionales, transferencia sin pistas.",
+            "independent_oracle": "Reconstrucción desde los datos de cada estímulo en prueba focal, sin usar respuesta del candidato.",
+            "transfer": "PR-T3",
+            "review": "Retorno voluntario a la actividad y síntesis.",
+            "progress": "Avance de etapas en sesión, persistencia aún pendiente; no inferir dominio.",
+            "hypothesis": "El fundamento y ejemplo consultables reducirán errores de relación sin cambiar exigencia autónoma.",
+            "indicator": "Comparar errores y transferencia inédita antes/después en estudiantes; no medido.",
+            "representation": "Tabla recursos-tiempo y trabajo pendiente",
+            "representation_limit": "Organizador textual; no se afirma simulación ni equivalencia empírica.",
+            "sequence_rationale": "Fundamento visible antes de elegir; no exigir predicción; ejemplo opcional y retiro de ayudas.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Multiplicar, dividir e interpretar unidades y fracciones.",
+                "depth": "Reconocimiento",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Para una cantidad fija de trabajo, si cada recurso tiene el mismo ritmo y no hay interferencia, recursos × tiempo es constante. Duplicar recursos reduce a la mitad el tiempo.",
+                "depth": "Comprensión",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Calcula el trabajo total, descuenta lo realizado si corresponde y divide por los recursos disponibles.",
+                "depth": "Aplicación guiada",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Mantener el producto de recursos y tiempo en tareas con productividad constante",
+                "depth": "Aplicación",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "Ocho equipos iguales completarían una tarea en 15 horas. Tras 3 horas se retiran dos equipos. A ritmo constante y sin interferencias, ¿cuántas horas adicionales necesitan los seis restantes?",
+                "depth": "Autónoma",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Puente textual gradual con ejemplo resuelto y Tabla recursos-tiempo y trabajo pendiente",
+                "simulation": false,
+                "learning": "Mantener el producto de recursos y tiempo en tareas con productividad constante",
+                "cognitive_load": "Una relación a la vez y consulta voluntaria",
+                "evidence": "Principio de ejemplos y representación de WWC; eficacia específica no verificada.",
+                "accessibility": "Texto y controles nativos",
+                "cost": "Reutiliza SharedReview",
+                "verifiability": "Comprobar opciones y ausencia de apoyos en transferencia"
+              },
+              {
+                "id": "D2",
+                "design": "Manipular cantidades y observar cambio de relación",
+                "simulation": true,
+                "learning": "Mantener el producto de recursos y tiempo en tareas con productividad constante",
+                "cognitive_load": "Más controles y riesgo de carga extra",
+                "evidence": "Hipótesis pedagógica; efecto no probado",
+                "accessibility": "Requiere alternativa equivalente",
+                "cost": "Implementación y verificación adicional",
+                "verifiability": "Prueba de estados y transferencia pendiente"
+              },
+              {
+                "id": "D3",
+                "design": "Comparar dos soluciones simbólicas, una errónea",
+                "simulation": false,
+                "learning": "Distinguir el error de relación",
+                "cognitive_load": "Menor carga visual, mayor abstracción",
+                "evidence": "Principio de ejemplos resueltos reutilizado",
+                "accessibility": "Texto nativo",
+                "cost": "Bajo, reutiliza retroalimentación",
+                "verifiability": "Revisión de razonamiento y error"
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Reutiliza motor probado y representación textual; no exige simulación artificial ni agotar variaciones.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco de feedback existente; verificar integración.",
+              "screen_reader": "Texto de cada paso y estado, prueba física pendiente.",
+              "mobile": "Diseño adaptable existente; prueba específica pendiente.",
+              "low_bandwidth": "Sin nuevos activos o servicios remotos."
+            }
+          },
+          {
+            "id": "PR-04-family",
+            "objective_ids": [
+              "PR-04"
+            ],
+            "observable": "Repartir un total por partes y restaurar razones tras un cambio",
+            "depth": "Reconocer relación y aplicar hasta la condición pertinente; no equivalencia psicométrica.",
+            "diagnosis": "Actividad guiada PR-A4; distinguir error de relación sin penalización.",
+            "recovery": "Una razón a:b expresa a partes del primer grupo por b del segundo. En un total compartido hay a+b partes; si se agrega al primero una cantidad, conserva la razón agregando al segundo esa cantidad por b/a.",
+            "return_path": "Navegación voluntaria y retorno contextual del motor compartido.",
+            "clarity": "Consigna y unidades explícitas; ejemplo voluntario separado de transferencia.",
+            "feedback": "Causa específica de cada alternativa, seguida del procedimiento.",
+            "worked_example": "En un reparto 2:7 de 45 fichas, cada parte vale 5; corresponden 10 y 35. Si a esos grupos se agregan 6 fichas al primero, se añaden 21 al segundo para conservar la razón.",
+            "fading": "Primer fundamento visible, pasos opcionales, transferencia sin pistas.",
+            "independent_oracle": "Reconstrucción desde los datos de cada estímulo en prueba focal, sin usar respuesta del candidato.",
+            "transfer": "PR-T4",
+            "review": "Retorno voluntario a la actividad y síntesis.",
+            "progress": "Avance de etapas en sesión, persistencia aún pendiente; no inferir dominio.",
+            "hypothesis": "El fundamento y ejemplo consultables reducirán errores de relación sin cambiar exigencia autónoma.",
+            "indicator": "Comparar errores y transferencia inédita antes/después en estudiantes; no medido.",
+            "representation": "Partes iguales y tabla de razón",
+            "representation_limit": "Organizador textual; no se afirma simulación ni equivalencia empírica.",
+            "sequence_rationale": "Fundamento visible antes de elegir; no exigir predicción; ejemplo opcional y retiro de ayudas.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Multiplicar, dividir e interpretar unidades y fracciones.",
+                "depth": "Reconocimiento",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Una razón a:b expresa a partes del primer grupo por b del segundo. En un total compartido hay a+b partes; si se agrega al primero una cantidad, conserva la razón agregando al segundo esa cantidad por b/a.",
+                "depth": "Comprensión",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Distingue total y una parte. Calcula el valor por parte o el factor del cambio; conserva el orden de los grupos.",
+                "depth": "Aplicación guiada",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Repartir un total por partes y restaurar razones tras un cambio",
+                "depth": "Aplicación",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "Una colección contiene 45 piezas azules y 75 verdes, razón 3:5. Se agregan 12 azules. ¿Cuántas verdes deben añadirse para mantener la razón?",
+                "depth": "Autónoma",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Puente textual gradual con ejemplo resuelto y Partes iguales y tabla de razón",
+                "simulation": false,
+                "learning": "Repartir un total por partes y restaurar razones tras un cambio",
+                "cognitive_load": "Una relación a la vez y consulta voluntaria",
+                "evidence": "Principio de ejemplos y representación de WWC; eficacia específica no verificada.",
+                "accessibility": "Texto y controles nativos",
+                "cost": "Reutiliza SharedReview",
+                "verifiability": "Comprobar opciones y ausencia de apoyos en transferencia"
+              },
+              {
+                "id": "D2",
+                "design": "Manipular cantidades y observar cambio de relación",
+                "simulation": true,
+                "learning": "Repartir un total por partes y restaurar razones tras un cambio",
+                "cognitive_load": "Más controles y riesgo de carga extra",
+                "evidence": "Hipótesis pedagógica; efecto no probado",
+                "accessibility": "Requiere alternativa equivalente",
+                "cost": "Implementación y verificación adicional",
+                "verifiability": "Prueba de estados y transferencia pendiente"
+              },
+              {
+                "id": "D3",
+                "design": "Comparar dos soluciones simbólicas, una errónea",
+                "simulation": false,
+                "learning": "Distinguir el error de relación",
+                "cognitive_load": "Menor carga visual, mayor abstracción",
+                "evidence": "Principio de ejemplos resueltos reutilizado",
+                "accessibility": "Texto nativo",
+                "cost": "Bajo, reutiliza retroalimentación",
+                "verifiability": "Revisión de razonamiento y error"
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Reutiliza motor probado y representación textual; no exige simulación artificial ni agotar variaciones.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco de feedback existente; verificar integración.",
+              "screen_reader": "Texto de cada paso y estado, prueba física pendiente.",
+              "mobile": "Diseño adaptable existente; prueba específica pendiente.",
+              "low_bandwidth": "Sin nuevos activos o servicios remotos."
+            }
+          },
+          {
+            "id": "PR-05-family",
+            "objective_ids": [
+              "PR-05"
+            ],
+            "observable": "Combinar tasas constantes por recurso y tiempo o separar etapas con tasas diferentes",
+            "depth": "Reconocer relación y aplicar hasta la condición pertinente; no equivalencia psicométrica.",
+            "diagnosis": "Actividad guiada PR-A5; distinguir error de relación sin penalización.",
+            "recovery": "Si el ritmo por máquina y hora es constante, producción = tasa × máquinas × horas. Si la tasa cambia, calcula cada tramo por separado y suma; para hallar el tiempo restante divide lo que falta por la nueva tasa.",
+            "return_path": "Navegación voluntaria y retorno contextual del motor compartido.",
+            "clarity": "Consigna y unidades explícitas; ejemplo voluntario separado de transferencia.",
+            "feedback": "Causa específica de cada alternativa, seguida del procedimiento.",
+            "worked_example": "Si 4 máquinas producen 120 piezas en 3 horas, cada una produce 10 por hora; 6 máquinas en 5 horas producen 300. Si una bomba entrega 12 L/min durante 3 min y luego 8 L/min durante 2 min, entrega 36+16=52 L.",
+            "fading": "Primer fundamento visible, pasos opcionales, transferencia sin pistas.",
+            "independent_oracle": "Reconstrucción desde los datos de cada estímulo en prueba focal, sin usar respuesta del candidato.",
+            "transfer": "PR-T5",
+            "review": "Retorno voluntario a la actividad y síntesis.",
+            "progress": "Avance de etapas en sesión, persistencia aún pendiente; no inferir dominio.",
+            "hypothesis": "El fundamento y ejemplo consultables reducirán errores de relación sin cambiar exigencia autónoma.",
+            "indicator": "Comparar errores y transferencia inédita antes/después en estudiantes; no medido.",
+            "representation": "Tabla de recursos, tiempos y tramos",
+            "representation_limit": "Organizador textual; no se afirma simulación ni equivalencia empírica.",
+            "sequence_rationale": "Fundamento visible antes de elegir; no exigir predicción; ejemplo opcional y retiro de ayudas.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Multiplicar, dividir e interpretar unidades y fracciones.",
+                "depth": "Reconocimiento",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Si el ritmo por máquina y hora es constante, producción = tasa × máquinas × horas. Si la tasa cambia, calcula cada tramo por separado y suma; para hallar el tiempo restante divide lo que falta por la nueva tasa.",
+                "depth": "Comprensión",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Identifica la tasa por unidad de recurso y tiempo; evita mantener una tasa cuando cambia la condición.",
+                "depth": "Aplicación guiada",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Combinar tasas constantes por recurso y tiempo o separar etapas con tasas diferentes",
+                "depth": "Aplicación",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "Una máquina imprime 14 páginas por minuto durante 5 minutos y luego 9 páginas por minuto. Si debe imprimir 142 páginas en total, ¿cuántos minutos dura la segunda etapa?",
+                "depth": "Autónoma",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Puente textual gradual con ejemplo resuelto y Tabla de recursos, tiempos y tramos",
+                "simulation": false,
+                "learning": "Combinar tasas constantes por recurso y tiempo o separar etapas con tasas diferentes",
+                "cognitive_load": "Una relación a la vez y consulta voluntaria",
+                "evidence": "Principio de ejemplos y representación de WWC; eficacia específica no verificada.",
+                "accessibility": "Texto y controles nativos",
+                "cost": "Reutiliza SharedReview",
+                "verifiability": "Comprobar opciones y ausencia de apoyos en transferencia"
+              },
+              {
+                "id": "D2",
+                "design": "Manipular cantidades y observar cambio de relación",
+                "simulation": true,
+                "learning": "Combinar tasas constantes por recurso y tiempo o separar etapas con tasas diferentes",
+                "cognitive_load": "Más controles y riesgo de carga extra",
+                "evidence": "Hipótesis pedagógica; efecto no probado",
+                "accessibility": "Requiere alternativa equivalente",
+                "cost": "Implementación y verificación adicional",
+                "verifiability": "Prueba de estados y transferencia pendiente"
+              },
+              {
+                "id": "D3",
+                "design": "Comparar dos soluciones simbólicas, una errónea",
+                "simulation": false,
+                "learning": "Distinguir el error de relación",
+                "cognitive_load": "Menor carga visual, mayor abstracción",
+                "evidence": "Principio de ejemplos resueltos reutilizado",
+                "accessibility": "Texto nativo",
+                "cost": "Bajo, reutiliza retroalimentación",
+                "verifiability": "Revisión de razonamiento y error"
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Reutiliza motor probado y representación textual; no exige simulación artificial ni agotar variaciones.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco de feedback existente; verificar integración.",
+              "screen_reader": "Texto de cada paso y estado, prueba física pendiente.",
+              "mobile": "Diseño adaptable existente; prueba específica pendiente.",
+              "low_bandwidth": "Sin nuevos activos o servicios remotos."
+            }
+          },
+          {
+            "id": "PR-06-family",
+            "objective_ids": [
+              "PR-06"
+            ],
+            "observable": "Calcular la cantidad de un componente con razones de mezcla y sumar aportes",
+            "depth": "Reconocer relación y aplicar hasta la condición pertinente; no equivalencia psicométrica.",
+            "diagnosis": "Actividad guiada PR-A6; distinguir error de relación sin penalización.",
+            "recovery": "En una mezcla de razón a:b, la fracción del primer componente es a/(a+b). Si se combinan mezclas diferentes, calcula primero la cantidad del componente en cada una y luego suma.",
+            "return_path": "Navegación voluntaria y retorno contextual del motor compartido.",
+            "clarity": "Consigna y unidades explícitas; ejemplo voluntario separado de transferencia.",
+            "feedback": "Causa específica de cada alternativa, seguida del procedimiento.",
+            "worked_example": "En 30 L de razón 2:3 hay 12 L del primer componente. En 20 L de razón 1:4 hay 4 L; juntos aportan 16 L, no el promedio simple de las razones.",
+            "fading": "Primer fundamento visible, pasos opcionales, transferencia sin pistas.",
+            "independent_oracle": "Reconstrucción desde los datos de cada estímulo en prueba focal, sin usar respuesta del candidato.",
+            "transfer": "PR-T6",
+            "review": "Retorno voluntario a la actividad y síntesis.",
+            "progress": "Avance de etapas en sesión, persistencia aún pendiente; no inferir dominio.",
+            "hypothesis": "El fundamento y ejemplo consultables reducirán errores de relación sin cambiar exigencia autónoma.",
+            "indicator": "Comparar errores y transferencia inédita antes/después en estudiantes; no medido.",
+            "representation": "Tabla de partes y aportes de cada mezcla",
+            "representation_limit": "Organizador textual; no se afirma simulación ni equivalencia empírica.",
+            "sequence_rationale": "Fundamento visible antes de elegir; no exigir predicción; ejemplo opcional y retiro de ayudas.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Multiplicar, dividir e interpretar unidades y fracciones.",
+                "depth": "Reconocimiento",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "En una mezcla de razón a:b, la fracción del primer componente es a/(a+b). Si se combinan mezclas diferentes, calcula primero la cantidad del componente en cada una y luego suma.",
+                "depth": "Comprensión",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Divide por el total de partes y multiplica por las partes del componente en cada mezcla.",
+                "depth": "Aplicación guiada",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Calcular la cantidad de un componente con razones de mezcla y sumar aportes",
+                "depth": "Aplicación",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "Se combinan 35 litros de mezcla con razón colorante:agua 2:5 y 48 litros de otra con razón 1:7. ¿Cuántos litros de colorante contienen juntas?",
+                "depth": "Autónoma",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Puente textual gradual con ejemplo resuelto y Tabla de partes y aportes de cada mezcla",
+                "simulation": false,
+                "learning": "Calcular la cantidad de un componente con razones de mezcla y sumar aportes",
+                "cognitive_load": "Una relación a la vez y consulta voluntaria",
+                "evidence": "Principio de ejemplos y representación de WWC; eficacia específica no verificada.",
+                "accessibility": "Texto y controles nativos",
+                "cost": "Reutiliza SharedReview",
+                "verifiability": "Comprobar opciones y ausencia de apoyos en transferencia"
+              },
+              {
+                "id": "D2",
+                "design": "Manipular cantidades y observar cambio de relación",
+                "simulation": true,
+                "learning": "Calcular la cantidad de un componente con razones de mezcla y sumar aportes",
+                "cognitive_load": "Más controles y riesgo de carga extra",
+                "evidence": "Hipótesis pedagógica; efecto no probado",
+                "accessibility": "Requiere alternativa equivalente",
+                "cost": "Implementación y verificación adicional",
+                "verifiability": "Prueba de estados y transferencia pendiente"
+              },
+              {
+                "id": "D3",
+                "design": "Comparar dos soluciones simbólicas, una errónea",
+                "simulation": false,
+                "learning": "Distinguir el error de relación",
+                "cognitive_load": "Menor carga visual, mayor abstracción",
+                "evidence": "Principio de ejemplos resueltos reutilizado",
+                "accessibility": "Texto nativo",
+                "cost": "Bajo, reutiliza retroalimentación",
+                "verifiability": "Revisión de razonamiento y error"
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Reutiliza motor probado y representación textual; no exige simulación artificial ni agotar variaciones.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco de feedback existente; verificar integración.",
+              "screen_reader": "Texto de cada paso y estado, prueba física pendiente.",
+              "mobile": "Diseño adaptable existente; prueba específica pendiente.",
+              "low_bandwidth": "Sin nuevos activos o servicios remotos."
+            }
+          },
+          {
+            "id": "PR-07-family",
+            "objective_ids": [
+              "PR-07"
+            ],
+            "observable": "Ajustar la cantidad pagada o la tasa cuando cambia una condición explícita",
+            "depth": "Reconocer relación y aplicar hasta la condición pertinente; no equivalencia psicométrica.",
+            "diagnosis": "Actividad guiada PR-A7; distinguir error de relación sin penalización.",
+            "recovery": "La proporcionalidad directa supone tasa constante. Una unidad gratuita cambia la cantidad pagada; un descuento porcentual cambia la tasa por unidad. Identifica qué variable cambia antes de aplicar la razón.",
+            "return_path": "Navegación voluntaria y retorno contextual del motor compartido.",
+            "clarity": "Consigna y unidades explícitas; ejemplo voluntario separado de transferencia.",
+            "feedback": "Causa específica de cada alternativa, seguida del procedimiento.",
+            "worked_example": "Si 5 artículos cuestan L 80, cada uno vale L 16. Si se entregan 9 y se cobra solo por 8, se pagan L 128; si no hay regalo y el precio unitario baja 25%, cada uno cuesta L 12.",
+            "fading": "Primer fundamento visible, pasos opcionales, transferencia sin pistas.",
+            "independent_oracle": "Reconstrucción desde los datos de cada estímulo en prueba focal, sin usar respuesta del candidato.",
+            "transfer": "PR-T7",
+            "review": "Retorno voluntario a la actividad y síntesis.",
+            "progress": "Avance de etapas en sesión, persistencia aún pendiente; no inferir dominio.",
+            "hypothesis": "El fundamento y ejemplo consultables reducirán errores de relación sin cambiar exigencia autónoma.",
+            "indicator": "Comparar errores y transferencia inédita antes/después en estudiantes; no medido.",
+            "representation": "Tabla precio unitario, cantidad pagada y condición",
+            "representation_limit": "Organizador textual; no se afirma simulación ni equivalencia empírica.",
+            "sequence_rationale": "Fundamento visible antes de elegir; no exigir predicción; ejemplo opcional y retiro de ayudas.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Multiplicar, dividir e interpretar unidades y fracciones.",
+                "depth": "Reconocimiento",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "La proporcionalidad directa supone tasa constante. Una unidad gratuita cambia la cantidad pagada; un descuento porcentual cambia la tasa por unidad. Identifica qué variable cambia antes de aplicar la razón.",
+                "depth": "Comprensión",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Halla el precio unitario original, aplica la condición al precio o cantidad que corresponda y multiplica.",
+                "depth": "Aplicación guiada",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Ajustar la cantidad pagada o la tasa cuando cambia una condición explícita",
+                "depth": "Aplicación",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "Seis marcadores cuestan L 150 al mismo precio. Se compran 14 y se aplica una rebaja del 12% al precio unitario original. ¿Cuántos lempiras se pagan?",
+                "depth": "Autónoma",
+                "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Conectar saber previo, relación, procedimiento y transferencia.",
+                "provenance": "Hipótesis didáctica pendiente de comprobación"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Puente textual gradual con ejemplo resuelto y Tabla precio unitario, cantidad pagada y condición",
+                "simulation": false,
+                "learning": "Ajustar la cantidad pagada o la tasa cuando cambia una condición explícita",
+                "cognitive_load": "Una relación a la vez y consulta voluntaria",
+                "evidence": "Principio de ejemplos y representación de WWC; eficacia específica no verificada.",
+                "accessibility": "Texto y controles nativos",
+                "cost": "Reutiliza SharedReview",
+                "verifiability": "Comprobar opciones y ausencia de apoyos en transferencia"
+              },
+              {
+                "id": "D2",
+                "design": "Manipular cantidades y observar cambio de relación",
+                "simulation": true,
+                "learning": "Ajustar la cantidad pagada o la tasa cuando cambia una condición explícita",
+                "cognitive_load": "Más controles y riesgo de carga extra",
+                "evidence": "Hipótesis pedagógica; efecto no probado",
+                "accessibility": "Requiere alternativa equivalente",
+                "cost": "Implementación y verificación adicional",
+                "verifiability": "Prueba de estados y transferencia pendiente"
+              },
+              {
+                "id": "D3",
+                "design": "Comparar dos soluciones simbólicas, una errónea",
+                "simulation": false,
+                "learning": "Distinguir el error de relación",
+                "cognitive_load": "Menor carga visual, mayor abstracción",
+                "evidence": "Principio de ejemplos resueltos reutilizado",
+                "accessibility": "Texto nativo",
+                "cost": "Bajo, reutiliza retroalimentación",
+                "verifiability": "Revisión de razonamiento y error"
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Reutiliza motor probado y representación textual; no exige simulación artificial ni agotar variaciones.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco de feedback existente; verificar integración.",
+              "screen_reader": "Texto de cada paso y estado, prueba física pendiente.",
+              "mobile": "Diseño adaptable existente; prueba específica pendiente.",
+              "low_bandwidth": "Sin nuevos activos o servicios remotos."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

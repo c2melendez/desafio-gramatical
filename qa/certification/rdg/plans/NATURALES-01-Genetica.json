@@ -159,7 +159,7 @@
         "ABO y Rh son sistemas distintos; el antígeno D permite interpretar Rh habitual.",
         "Los cromosomas sexuales permiten rastrear transmisiones ligadas a X en un modelo simplificado; las variantes somáticas no implican transmisión germinal.",
         "Información, no sustancia: El ADN conserva información en una secuencia de bases. Un gen es una región funcional de ADN; los cromosomas organizan ese ADN. ARN y ADN son moléculas distintas.",
-        "Un alelo por gameto: Un individuo diploide tiene dos copias de cada gen autosómico del modelo. Un homocigoto tiene dos alelos iguales; un heterocigoto, distintos. Cada gameto recibe uno. Dominancia describe el fenotipo del heterocigoto, no qué alelo se transmite.",
+        "Un alelo por gameto: Un individuo diploide tiene dos copias de cada gen autosómico del modelo. Un homocigoto tiene dos alelos iguales; un heterocigoto, distintos. Cada gameto recibe uno. Dominancia describe el fenotipo del heterocigoto, no qué alelo se transmite. Con codominancia se observan los dos rasgos del heterocigoto. La segregación de los alelos sigue la misma regla.",
         "Una comparación controlada: Genotipo es la composición genética; fenotipo, el rasgo observado. Para evaluar el ambiente mantén el genotipo y cambia la condición; para evaluar una variante genética mantén las condiciones.",
         "Tres alelos, cuatro grupos: En el modelo ABO, IᴬIᴬ e Iᴬi producen A; IᴮIᴮ e Iᴮi producen B; IᴬIᴮ produce AB e ii produce O. Iᴬ e Iᴮ son codominantes; i es recesivo. Cada progenitor aporta un alelo.",
         "Tres escalas de cambio: Una sustitución, inserción o pérdida pequeña cambia la secuencia de ADN. Una inversión o pérdida de segmento cambia la estructura de un cromosoma. Una copia completa extra o ausente cambia el número.",
@@ -195,7 +195,7 @@
           "prompt": "Una célula produce una molécula de ARN mensajero a partir de una región de su ADN. ¿Qué relación describe el proceso?",
           "expected_reasoning": "La transcripción genera ARN a partir de una plantilla de ADN; el ARN mensajero puede utilizarse en la traducción.",
           "feedback": "La transcripción no convierte físicamente ADN en proteína. En el modelo celular el ADN sigue siendo el material hereditario. Un cromosoma entero no se desplaza al ribosoma.",
-          "help": "Relaciona las condiciones del caso antes de elegir.",
+          "help": "Distingue la molécula que sirve de plantilla del producto sintetizado.",
           "acceptance": "Cuatro opciones distintas; una clave, explicación causal y ayudas voluntarias."
         },
         {
@@ -209,7 +209,7 @@
           "prompt": "En una especie vegetal hipotética, R domina completamente sobre r. Se cruzan Rr × rr; los gametos son equiprobables. ¿Qué proporción esperada de descendientes es rr?",
           "expected_reasoning": "El primer progenitor aporta r en la mitad de sus gametos; el segundo siempre aporta r. Dos de las cuatro combinaciones equiprobables son rr.",
           "feedback": "El progenitor Rr también aporta R. No es el cruce Rr × Rr. Los dos progenitores pueden aportar r.",
-          "help": "Relaciona las condiciones del caso antes de elegir.",
+          "help": "Enumera los gametos posibles de cada progenitor y combina sus alelos.",
           "acceptance": "Cuatro opciones distintas; una clave, explicación causal y ayudas voluntarias."
         },
         {
@@ -223,7 +223,7 @@
           "prompt": "Dos plantas del mismo clon crecen con diferente disponibilidad de agua; una alcanza mayor altura. ¿Qué conclusión es compatible con lo observado?",
           "expected_reasoning": "La disponibilidad de agua puede modificar el crecimiento sin que sea necesario un cambio de secuencia hereditaria.",
           "feedback": "La diferencia de altura no demuestra mutación. El ambiente también puede influir. El crecimiento desigual no establece especies distintas.",
-          "help": "Relaciona las condiciones del caso antes de elegir.",
+          "help": "Identifica qué característica genética se mantiene y qué condición ambiental cambia.",
           "acceptance": "Cuatro opciones distintas; una clave, explicación causal y ayudas voluntarias."
         },
         {
@@ -237,7 +237,7 @@
           "prompt": "En el modelo ABO habitual, una persona tiene genotipo Iᴬi y otra ii. ¿Qué grupos sanguíneos pueden resultar en su descendencia?",
           "expected_reasoning": "Los gametos Iᴬ o i se combinan con i: los genotipos Iᴬi e ii corresponden a grupos A y O.",
           "feedback": "No aparece el alelo Iᴮ. No existe alelo Iᴮ para producir AB. Iᴬ también puede transmitirse.",
-          "help": "Relaciona las condiciones del caso antes de elegir.",
+          "help": "Separa los alelos que puede aportar cada progenitor antes de identificar los fenotipos.",
           "acceptance": "Cuatro opciones distintas; una clave, explicación causal y ayudas voluntarias."
         },
         {
@@ -251,7 +251,7 @@
           "prompt": "En un modelo de cariotipo, aparece una copia adicional completa de un cromosoma. ¿Qué clase de alteración describe?",
           "expected_reasoning": "Una copia cromosómica adicional cambia el número de cromosomas; no se trata de una mera sustitución de un nucleótido.",
           "feedback": "Afectaría una posición de la secuencia, no el número de cromosomas. La traducción es expresión genética. El riego no describe un cariotipo.",
-          "help": "Relaciona las condiciones del caso antes de elegir.",
+          "help": "Distingue un cambio en el número de cromosomas de un cambio en una secuencia de bases.",
           "acceptance": "Cuatro opciones distintas; una clave, explicación causal y ayudas voluntarias."
         },
         {
@@ -265,7 +265,7 @@
           "prompt": "Un modelo de tipificación informa grupo B y presencia del antígeno D del sistema Rh en los eritrocitos. ¿Cómo se expresa ese resultado?",
           "expected_reasoning": "El grupo ABO es B y la presencia del antígeno D corresponde al Rh positivo en la tipificación habitual.",
           "feedback": "El signo negativo indica ausencia del antígeno D. La información ABO es B, no AB. El grupo ABO no es O.",
-          "help": "Identifica qué evidencia distingue los modelos.",
+          "help": "Interpreta por separado el sistema ABO y la presencia o ausencia del antígeno D.",
           "acceptance": "Una clave, cuatro alternativas y causalidad explícita; sin afirmar diagnóstico clínico."
         },
         {
@@ -279,7 +279,7 @@
           "prompt": "En un modelo simplificado, un padre XY presenta una variante en su cromosoma X y una madre XX no la porta. ¿Qué descendencia recibe necesariamente el X paterno en el modelo?",
           "expected_reasoning": "Las hijas XX reciben un X de cada progenitor; los hijos XY reciben el Y paterno. Recibir la variante no garantiza por sí solo manifestar un trastorno.",
           "feedback": "Los hijos XY reciben el Y paterno. Los hijos XY no reciben ese X. Las hijas XX sí reciben el X paterno.",
-          "help": "Identifica qué evidencia distingue los modelos.",
+          "help": "Sigue la transmisión de los cromosomas sexuales paternos en el modelo indicado.",
           "acceptance": "Una clave, cuatro alternativas y causalidad explícita; sin afirmar diagnóstico clínico."
         },
         {
@@ -293,13 +293,14 @@
           "prompt": "En células de piel expuestas a radiación ultravioleta se detecta una sustitución de ADN ausente en una muestra de células germinales del mismo individuo. ¿Qué interpretación está apoyada?",
           "expected_reasoning": "La radiación UV puede contribuir a variantes adquiridas; el dato muestra una sustitución en piel, no una transmisión hereditaria ni causalidad exclusiva.",
           "feedback": "No se observó cambio de todos los genes. No hay evidencia de variante en células germinales. Una sustitución de ADN sí es un cambio genético.",
-          "help": "Identifica qué evidencia distingue los modelos.",
+          "help": "Compara el tejido donde se detectó la variante con la muestra germinal antes de inferir herencia.",
           "acceptance": "Una clave, cuatro alternativas y causalidad explícita; sin afirmar diagnóstico clínico."
         }
       ],
       "worked_examples": [
         "La transcripción genera ARN a partir de una plantilla de ADN; el ARN mensajero puede utilizarse en la traducción.",
         "Ejemplo de comparación: En los fragmentos alineados AGCTGA y AGTTCA cambian las posiciones 3 y 5. Cuenta posiciones diferentes; no cuentes toda la longitud ni confundas una diferencia con una pérdida cromosómica.",
+        "Combinar: Cada casilla representa una combinación equiprobable. En una especie hipotética, LL muestra solo líneas, LP muestra líneas y puntos, y PP muestra solo puntos. En LP × LP se obtienen LL, LP, PL y PP con igual probabilidad. Dos de las cuatro combinaciones muestran ambos rasgos, así que entre 14 descendientes se esperan 7 con líneas y puntos.",
         "Contar copias y personas: Si un grupo contiene 4 MM, 3 Mm y 2 mm, hay 11 copias M (2×4+3) entre 9 individuos. Son portadores 7 individuos, no 11.",
         "Dos genes independientes: MmNn × mmNn: en M, la probabilidad de mm es 1/2; en N, nn es 1/4. Si segregan independientemente, ambos recesivos tienen probabilidad 1/8. No sumes probabilidades cuando se exigen las dos condiciones.",
         "Repetir nacimientos independientes: En un cruce de prueba con probabilidad 1/2 de recesivo, exactamente dos recesivos en tres nacimientos pueden aparecer en tres órdenes (RRd, RdR, dRR, con R = recesivo y d = no recesivo). Cada orden tiene probabilidad (1/2)^3; total 3/8.",
@@ -769,6 +770,1185 @@
             ],
             "action": "REFUERZA",
             "rationale": "Amplía alcance a Rh, transmisión ligada a X y variantes somáticas; evita inferencias clínicas o ambientales absolutas."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-03",
+            "study_type": "Guía práctica WWC; página de recomendaciones consultada.",
+            "population": "K–12 y postsecundaria; tamaños individuales no verificados.",
+            "context": "Ciencias y otras áreas de alto contenido.",
+            "findings": "Evidencia moderada para ejemplos alternados y gráficos con explicaciones; mínima para preguntas previas; fuerte para recuperación y preguntas explicativas.",
+            "contradictions": "No se verificaron estudios individuales ni contradicciones; recomendaciones de fuerza distinta.",
+            "confidence": "Moderada para la decisión general. Efecto en estas competencias y población ADM sin medir.",
+            "topic": "Ejemplos y representaciones.",
+            "decision": "Reutilizar la evidencia consultada para alternar ejemplos con decisiones, explicar los organizadores y retirar apoyos antes de la transferencia de Genética.",
+            "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "GE-01-family",
+            "objective_ids": [
+              "GE-01"
+            ],
+            "observable": "Relacionar ADN, gen, cromosoma y ARN",
+            "depth": "Fundamentos",
+            "diagnosis": "GE-A1 · ADN, gen y ARN. Revisar la causa del primer error sin calificación.",
+            "recovery": "El ADN conserva información en una secuencia de bases. Un gen es una región funcional de ADN; los cromosomas organizan ese ADN. ARN y ADN son moléculas distintas.",
+            "return_path": "Volver voluntariamente mediante la navegación del motor SharedReview.",
+            "clarity": "Usar las condiciones del caso y las convenciones del modelo explícito.",
+            "feedback": "Explicación de la decisión y causa de cada distractor en GE-A1 y GE-T1.",
+            "worked_example": "Paso Expresión de GE-A1: se transcribe ADN a ARN. El ARN mensajero puede llevar la información que el ribosoma utiliza para sintetizar una proteína.",
+            "fading": "Consultar pasos, ejemplo y pista a demanda en el guiado. La transferencia solo presenta el caso y las alternativas.",
+            "independent_oracle": "Resolución manual desde el estímulo de GE-T1: La molécula descrita lleva un mensaje del gen hacia ribosomas; esa función identifica al ARN mensajero.",
+            "transfer": "GE-T1",
+            "review": "Revisitar la actividad guiada o la síntesis según el error observado.",
+            "progress": "El candidato puede conservar la posición por revisión. Esta posición no acredita dominio.",
+            "hypothesis": "Poder consultar el fundamento y su ejemplo antes de practicar facilitará relacionar ADN, gen, cromosoma y ARN.",
+            "indicator": "Medir el tipo de error en una situación nueva sin apoyos. Evaluación con estudiantes pendiente.",
+            "representation": "Secuencia textual de cromosoma, gen y expresión",
+            "representation_limit": "Modelo escolar simplificado para interpretar los casos propuestos; no pretende exhaustividad biológica.",
+            "sequence_rationale": "Presentar el fundamento antes de decidir y ofrecer apoyos según necesidad. Predecir una respuesta es voluntario; la transferencia se realiza antes de ver la explicación.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer célula, núcleo y molécula",
+                "depth": "Reconocimiento",
+                "provenance": "Correspondencia con la actividad GE-A1",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "El ADN conserva información en una secuencia de bases. Un gen es una región funcional de ADN; los cromosomas organizan ese ADN. ARN y ADN son moléculas distintas.",
+                "depth": "Comprensión",
+                "provenance": "Correspondencia con la actividad GE-A1"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Distinguir dónde se organiza la información y qué molécula la lleva a ribosomas",
+                "depth": "Aplicación guiada",
+                "provenance": "Correspondencia con la actividad GE-A1"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Relacionar ADN, gen, cromosoma y ARN",
+                "depth": "Aplicación",
+                "provenance": "Guía PRE-U UNAH 2026, p. impresa 7 (física 8); anclas disciplinares del plan de Genética."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "GE-T1",
+                "depth": "Autónoma",
+                "provenance": "Correspondencia con la actividad GE-A1"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Reconocer los términos necesarios para comprender el fundamento.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A1"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Convertir el fundamento en pasos observables.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A1"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Aplicar los pasos para distinguir las opciones.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A1"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Volver a decidir con datos nuevos y sin apoyos.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A1"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Secuencia textual de cromosoma, gen y expresión con ejemplo resuelto",
+                "simulation": false,
+                "learning": "Relacionar ADN, gen, cromosoma y ARN",
+                "cognitive_load": "Revela una relación cada vez.",
+                "evidence": "Principio de ejemplos y representación de WWC; efecto local pendiente.",
+                "accessibility": "Texto nativo; encabezados en las tablas cuando se usan.",
+                "cost": "Reutiliza SharedReview.",
+                "verifiability": "Verificar los apoyos opcionales en GE-A1 y su ausencia durante GE-T1."
+              },
+              {
+                "id": "D2",
+                "design": "Relacionar términos con funciones en una tabla accesible",
+                "simulation": false,
+                "learning": "Relacionar ADN, gen, cromosoma y ARN",
+                "cognitive_load": "Aísla el paso crítico antes de integrarlo en un caso.",
+                "evidence": "Diseño alternativo pendiente de contraste.",
+                "accessibility": "Selección por teclado y etiquetas textuales.",
+                "cost": "Extender actividades y sus pruebas.",
+                "verifiability": "Contrastar errores de clasificación o relación antes y después."
+              },
+              {
+                "id": "D3",
+                "design": "Contrastar la justificación válida con una que contiene este error: La transcripción no convierte físicamente ADN en proteína.",
+                "simulation": false,
+                "learning": "Explicar por qué esa interpretación falla frente al estímulo.",
+                "cognitive_load": "Requiere leer y evaluar dos razonamientos.",
+                "evidence": "Principio de preguntas explicativas reutilizado.",
+                "accessibility": "Razonamientos en texto y controles nativos.",
+                "cost": "Reutiliza la retroalimentación; añade una decisión.",
+                "verifiability": "Observar si se identifica la causa del error en una variante del caso."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Permite hacer observable la relación específica en la ruta existente. Añadir otra interacción se justifica si persiste el error que D2 o D3 aborda.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco en encabezado y feedback.",
+              "screen_reader": "Texto y tablas con encabezados; uso con lector físico pendiente.",
+              "mobile": "Componentes adaptables compartidos sujetos a M4 del candidato.",
+              "low_bandwidth": "Organizadores y explicaciones con datos locales."
+            }
+          },
+          {
+            "id": "GE-02-family",
+            "objective_ids": [
+              "GE-02"
+            ],
+            "observable": "Aplicar segregación mendeliana y probabilidad en cruces simples",
+            "depth": "Aplicación",
+            "diagnosis": "GE-A2 · Segregación y cuadro de Punnett. Revisar la causa del primer error sin calificación.",
+            "recovery": "Un individuo diploide tiene dos copias de cada gen autosómico del modelo. Un homocigoto tiene dos alelos iguales; un heterocigoto, distintos. Cada gameto recibe uno. Dominancia describe el fenotipo del heterocigoto, no qué alelo se transmite. Con codominancia se observan los dos rasgos del heterocigoto. La segregación de los alelos sigue la misma regla.",
+            "return_path": "Volver voluntariamente mediante la navegación del motor SharedReview.",
+            "clarity": "Usar las condiciones del caso y las convenciones del modelo explícito.",
+            "feedback": "Explicación de la decisión y causa de cada distractor en GE-A2 y GE-T2.",
+            "worked_example": "Cuadro de GE-A2: Rr produce R y r en proporción 1:1, y rr aporta r. Dos casillas Rr y dos rr dan una proporción esperada de 1/2 para cada genotipo. En el ejemplo opcional de codominancia, se aplica la misma enumeración a LP × LP y se identifican las dos casillas donde se observan ambos rasgos.",
+            "fading": "Consultar pasos, ejemplo y pista a demanda en el guiado. La transferencia solo presenta el caso y las alternativas.",
+            "independent_oracle": "Resolución manual desde el estímulo de GE-T2: Cada progenitor Bb aporta b con probabilidad 1/2. El fenotipo recesivo requiere bb, por lo que la proporción esperada es 1/4.",
+            "transfer": "GE-T2",
+            "review": "Revisitar la actividad guiada o la síntesis según el error observado.",
+            "progress": "El candidato puede conservar la posición por revisión. Esta posición no acredita dominio.",
+            "hypothesis": "Poder consultar el fundamento y su ejemplo antes de practicar facilitará aplicar segregación mendeliana y probabilidad en cruces simples.",
+            "indicator": "Medir el tipo de error en una situación nueva sin apoyos. Evaluación con estudiantes pendiente.",
+            "representation": "Cuadro de Punnett en tabla semántica",
+            "representation_limit": "Modelo escolar simplificado para interpretar los casos propuestos; no pretende exhaustividad biológica.",
+            "sequence_rationale": "Presentar el fundamento antes de decidir y ofrecer apoyos según necesidad. Predecir una respuesta es voluntario; la transferencia se realiza antes de ver la explicación.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Interpretar alelo y multiplicar probabilidades independientes",
+                "depth": "Reconocimiento",
+                "provenance": "Correspondencia con la actividad GE-A2",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Un individuo diploide tiene dos copias de cada gen autosómico del modelo. Un homocigoto tiene dos alelos iguales; un heterocigoto, distintos. Cada gameto recibe uno. Dominancia describe el fenotipo del heterocigoto, no qué alelo se transmite. Con codominancia se observan los dos rasgos del heterocigoto. La segregación de los alelos sigue la misma regla.",
+                "depth": "Comprensión",
+                "provenance": "Correspondencia con la actividad GE-A2"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Enumerar los gametos posibles y distinguir transmisión de expresión",
+                "depth": "Aplicación guiada",
+                "provenance": "Correspondencia con la actividad GE-A2"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Aplicar segregación mendeliana y probabilidad en cruces simples",
+                "depth": "Aplicación",
+                "provenance": "Guía PRE-U UNAH 2026, p. impresa 7 (física 8); anclas disciplinares del plan de Genética."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "GE-T2",
+                "depth": "Autónoma",
+                "provenance": "Correspondencia con la actividad GE-A2"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Reconocer los términos necesarios para comprender el fundamento.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A2"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Convertir el fundamento en pasos observables.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A2"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Aplicar los pasos para distinguir las opciones.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A2"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Volver a decidir con datos nuevos y sin apoyos.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A2"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Cuadro de Punnett en tabla semántica con ejemplo resuelto",
+                "simulation": false,
+                "learning": "Aplicar segregación mendeliana y probabilidad en cruces simples",
+                "cognitive_load": "Revela una relación cada vez.",
+                "evidence": "Principio de ejemplos y representación de WWC; efecto local pendiente.",
+                "accessibility": "Texto nativo; encabezados en las tablas cuando se usan.",
+                "cost": "Reutiliza SharedReview.",
+                "verifiability": "Verificar los apoyos opcionales en GE-A2 y su ausencia durante GE-T2."
+              },
+              {
+                "id": "D2",
+                "design": "Enumerar en una lista los pares posibles y luego contar fenotipos",
+                "simulation": false,
+                "learning": "Aplicar segregación mendeliana y probabilidad en cruces simples",
+                "cognitive_load": "Aísla el paso crítico antes de integrarlo en un caso.",
+                "evidence": "Diseño alternativo pendiente de contraste.",
+                "accessibility": "Selección por teclado y etiquetas textuales.",
+                "cost": "Extender actividades y sus pruebas.",
+                "verifiability": "Contrastar errores de clasificación o relación antes y después."
+              },
+              {
+                "id": "D3",
+                "design": "Contrastar la justificación válida con una que contiene este error: El progenitor Rr también aporta R.",
+                "simulation": false,
+                "learning": "Explicar por qué esa interpretación falla frente al estímulo.",
+                "cognitive_load": "Requiere leer y evaluar dos razonamientos.",
+                "evidence": "Principio de preguntas explicativas reutilizado.",
+                "accessibility": "Razonamientos en texto y controles nativos.",
+                "cost": "Reutiliza la retroalimentación; añade una decisión.",
+                "verifiability": "Observar si se identifica la causa del error en una variante del caso."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Permite hacer observable la relación específica en la ruta existente. Añadir otra interacción se justifica si persiste el error que D2 o D3 aborda.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco en encabezado y feedback.",
+              "screen_reader": "Texto y tablas con encabezados; uso con lector físico pendiente.",
+              "mobile": "Componentes adaptables compartidos sujetos a M4 del candidato.",
+              "low_bandwidth": "Organizadores y explicaciones con datos locales."
+            }
+          },
+          {
+            "id": "GE-03-family",
+            "objective_ids": [
+              "GE-03"
+            ],
+            "observable": "Distinguir genotipo, fenotipo y ambiente",
+            "depth": "Contraste y límites",
+            "diagnosis": "GE-A3 · Genotipo y ambiente. Revisar la causa del primer error sin calificación.",
+            "recovery": "Genotipo es la composición genética; fenotipo, el rasgo observado. Para evaluar el ambiente mantén el genotipo y cambia la condición; para evaluar una variante genética mantén las condiciones.",
+            "return_path": "Volver voluntariamente mediante la navegación del motor SharedReview.",
+            "clarity": "Usar las condiciones del caso y las convenciones del modelo explícito.",
+            "feedback": "Explicación de la decisión y causa de cada distractor en GE-A3 y GE-T3.",
+            "worked_example": "Contraste de respuestas: En un ensayo controlado P crece 2 cm con poca luz y 6 cm con más luz; Q crece 3 y 9 cm. El efecto de luz es +4 frente a +6: la respuesta depende del genotipo. Si ambas variedades se probaran con una sola luz diferente, no podría separarse la causa.",
+            "fading": "Consultar pasos, ejemplo y pista a demanda en el guiado. La transferencia solo presenta el caso y las alternativas.",
+            "independent_oracle": "Resolución manual desde el estímulo de GE-T3: Distinto número de hojas con luz diferente describe un fenotipo. Comparar ADN relevante aporta evidencia directa sobre una posible diferencia genética.",
+            "transfer": "GE-T3",
+            "review": "Revisitar la actividad guiada o la síntesis según el error observado.",
+            "progress": "El candidato puede conservar la posición por revisión. Esta posición no acredita dominio.",
+            "hypothesis": "Poder consultar el fundamento y su ejemplo antes de practicar facilitará distinguir genotipo, fenotipo y ambiente.",
+            "indicator": "Medir el tipo de error en una situación nueva sin apoyos. Evaluación con estudiantes pendiente.",
+            "representation": "Organizador de genotipo, ambiente y fenotipo",
+            "representation_limit": "Modelo escolar simplificado para interpretar los casos propuestos; no pretende exhaustividad biológica.",
+            "sequence_rationale": "Presentar el fundamento antes de decidir y ofrecer apoyos según necesidad. Predecir una respuesta es voluntario; la transferencia se realiza antes de ver la explicación.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Identificar condición ambiental y rasgo observable",
+                "depth": "Reconocimiento",
+                "provenance": "Correspondencia con la actividad GE-A3",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Genotipo es la composición genética; fenotipo, el rasgo observado. Para evaluar el ambiente mantén el genotipo y cambia la condición; para evaluar una variante genética mantén las condiciones.",
+                "depth": "Comprensión",
+                "provenance": "Correspondencia con la actividad GE-A3"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Comparar el mismo genotipo bajo distinta luz y distinguir la observación de la prueba genética",
+                "depth": "Aplicación guiada",
+                "provenance": "Correspondencia con la actividad GE-A3"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Distinguir genotipo, fenotipo y ambiente",
+                "depth": "Aplicación",
+                "provenance": "Guía PRE-U UNAH 2026, p. impresa 7 (física 8); anclas disciplinares del plan de Genética."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "GE-T3",
+                "depth": "Autónoma",
+                "provenance": "Correspondencia con la actividad GE-A3"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Reconocer los términos necesarios para comprender el fundamento.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A3"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Convertir el fundamento en pasos observables.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A3"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Aplicar los pasos para distinguir las opciones.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A3"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Volver a decidir con datos nuevos y sin apoyos.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A3"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Organizador de genotipo, ambiente y fenotipo con ejemplo resuelto",
+                "simulation": false,
+                "learning": "Distinguir genotipo, fenotipo y ambiente",
+                "cognitive_load": "Revela una relación cada vez.",
+                "evidence": "Principio de ejemplos y representación de WWC; efecto local pendiente.",
+                "accessibility": "Texto nativo; encabezados en las tablas cuando se usan.",
+                "cost": "Reutiliza SharedReview.",
+                "verifiability": "Verificar los apoyos opcionales en GE-A3 y su ausencia durante GE-T3."
+              },
+              {
+                "id": "D2",
+                "design": "Comparar dos esquemas de observación con una sola condición modificada",
+                "simulation": false,
+                "learning": "Distinguir genotipo, fenotipo y ambiente",
+                "cognitive_load": "Aísla el paso crítico antes de integrarlo en un caso.",
+                "evidence": "Diseño alternativo pendiente de contraste.",
+                "accessibility": "Selección por teclado y etiquetas textuales.",
+                "cost": "Extender actividades y sus pruebas.",
+                "verifiability": "Contrastar errores de clasificación o relación antes y después."
+              },
+              {
+                "id": "D3",
+                "design": "Contrastar la justificación válida con una que contiene este error: La diferencia de altura no demuestra mutación.",
+                "simulation": false,
+                "learning": "Explicar por qué esa interpretación falla frente al estímulo.",
+                "cognitive_load": "Requiere leer y evaluar dos razonamientos.",
+                "evidence": "Principio de preguntas explicativas reutilizado.",
+                "accessibility": "Razonamientos en texto y controles nativos.",
+                "cost": "Reutiliza la retroalimentación; añade una decisión.",
+                "verifiability": "Observar si se identifica la causa del error en una variante del caso."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Permite hacer observable la relación específica en la ruta existente. Añadir otra interacción se justifica si persiste el error que D2 o D3 aborda.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco en encabezado y feedback.",
+              "screen_reader": "Texto y tablas con encabezados; uso con lector físico pendiente.",
+              "mobile": "Componentes adaptables compartidos sujetos a M4 del candidato.",
+              "low_bandwidth": "Organizadores y explicaciones con datos locales."
+            }
+          },
+          {
+            "id": "GE-04-family",
+            "objective_ids": [
+              "GE-04"
+            ],
+            "observable": "Aplicar modelo ABO habitual",
+            "depth": "Contraste y límites",
+            "diagnosis": "GE-A4 · Grupo ABO. Revisar la causa del primer error sin calificación.",
+            "recovery": "En el modelo ABO, IᴬIᴬ e Iᴬi producen A; IᴮIᴮ e Iᴮi producen B; IᴬIᴮ produce AB e ii produce O. Iᴬ e Iᴮ son codominantes; i es recesivo. Cada progenitor aporta un alelo.",
+            "return_path": "Volver voluntariamente mediante la navegación del motor SharedReview.",
+            "clarity": "Usar las condiciones del caso y las convenciones del modelo explícito.",
+            "feedback": "Explicación de la decisión y causa de cada distractor en GE-A4 y GE-T4.",
+            "worked_example": "Ejemplo de codominancia: Una persona Iᴮi puede aportar Iᴮ o i. Si se cruza con IᴬIᴬ, los descendientes previstos son IᴬIᴮ (AB) o Iᴬi (A), con igual probabilidad.",
+            "fading": "Consultar pasos, ejemplo y pista a demanda en el guiado. La transferencia solo presenta el caso y las alternativas.",
+            "independent_oracle": "Resolución manual desde el estímulo de GE-T4: IᴬIᴮ aporta Iᴬ o Iᴮ e ii solo aporta i. Las combinaciones Iᴬi e Iᴮi dan A y B en el modelo.",
+            "transfer": "GE-T4",
+            "review": "Revisitar la actividad guiada o la síntesis según el error observado.",
+            "progress": "El candidato puede conservar la posición por revisión. Esta posición no acredita dominio.",
+            "hypothesis": "Poder consultar el fundamento y su ejemplo antes de practicar facilitará aplicar modelo ABO habitual.",
+            "indicator": "Medir el tipo de error en una situación nueva sin apoyos. Evaluación con estudiantes pendiente.",
+            "representation": "Cuadro de combinaciones ABO en tabla semántica",
+            "representation_limit": "Modelo escolar simplificado para interpretar los casos propuestos; no pretende exhaustividad biológica.",
+            "sequence_rationale": "Presentar el fundamento antes de decidir y ofrecer apoyos según necesidad. Predecir una respuesta es voluntario; la transferencia se realiza antes de ver la explicación.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir alelos de grupos observados",
+                "depth": "Reconocimiento",
+                "provenance": "Correspondencia con la actividad GE-A4",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "En el modelo ABO, IᴬIᴬ e Iᴬi producen A; IᴮIᴮ e Iᴮi producen B; IᴬIᴮ produce AB e ii produce O. Iᴬ e Iᴮ son codominantes; i es recesivo. Cada progenitor aporta un alelo.",
+                "depth": "Comprensión",
+                "provenance": "Correspondencia con la actividad GE-A4"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Enumerar qué transmite cada progenitor y combinar las aportaciones",
+                "depth": "Aplicación guiada",
+                "provenance": "Correspondencia con la actividad GE-A4"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Aplicar modelo ABO habitual",
+                "depth": "Aplicación",
+                "provenance": "Guía PRE-U UNAH 2026, p. impresa 7 (física 8); anclas disciplinares del plan de Genética."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "GE-T4",
+                "depth": "Autónoma",
+                "provenance": "Correspondencia con la actividad GE-A4"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Reconocer los términos necesarios para comprender el fundamento.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A4"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Convertir el fundamento en pasos observables.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A4"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Aplicar los pasos para distinguir las opciones.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A4"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Volver a decidir con datos nuevos y sin apoyos.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A4"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Cuadro de combinaciones ABO en tabla semántica con ejemplo resuelto",
+                "simulation": false,
+                "learning": "Aplicar modelo ABO habitual",
+                "cognitive_load": "Revela una relación cada vez.",
+                "evidence": "Principio de ejemplos y representación de WWC; efecto local pendiente.",
+                "accessibility": "Texto nativo; encabezados en las tablas cuando se usan.",
+                "cost": "Reutiliza SharedReview.",
+                "verifiability": "Verificar los apoyos opcionales en GE-A4 y su ausencia durante GE-T4."
+              },
+              {
+                "id": "D2",
+                "design": "Asignar gametos y grupos con una lista breve de casos",
+                "simulation": false,
+                "learning": "Aplicar modelo ABO habitual",
+                "cognitive_load": "Aísla el paso crítico antes de integrarlo en un caso.",
+                "evidence": "Diseño alternativo pendiente de contraste.",
+                "accessibility": "Selección por teclado y etiquetas textuales.",
+                "cost": "Extender actividades y sus pruebas.",
+                "verifiability": "Contrastar errores de clasificación o relación antes y después."
+              },
+              {
+                "id": "D3",
+                "design": "Contrastar la justificación válida con una que contiene este error: No aparece el alelo Iᴮ.",
+                "simulation": false,
+                "learning": "Explicar por qué esa interpretación falla frente al estímulo.",
+                "cognitive_load": "Requiere leer y evaluar dos razonamientos.",
+                "evidence": "Principio de preguntas explicativas reutilizado.",
+                "accessibility": "Razonamientos en texto y controles nativos.",
+                "cost": "Reutiliza la retroalimentación; añade una decisión.",
+                "verifiability": "Observar si se identifica la causa del error en una variante del caso."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Permite hacer observable la relación específica en la ruta existente. Añadir otra interacción se justifica si persiste el error que D2 o D3 aborda.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco en encabezado y feedback.",
+              "screen_reader": "Texto y tablas con encabezados; uso con lector físico pendiente.",
+              "mobile": "Componentes adaptables compartidos sujetos a M4 del candidato.",
+              "low_bandwidth": "Organizadores y explicaciones con datos locales."
+            }
+          },
+          {
+            "id": "GE-05-family",
+            "objective_ids": [
+              "GE-05"
+            ],
+            "observable": "Distinguir cambios de secuencia y número cromosómico",
+            "depth": "Contraste y límites",
+            "diagnosis": "GE-A5 · Alteraciones cromosómicas. Revisar la causa del primer error sin calificación.",
+            "recovery": "Una sustitución, inserción o pérdida pequeña cambia la secuencia de ADN. Una inversión o pérdida de segmento cambia la estructura de un cromosoma. Una copia completa extra o ausente cambia el número.",
+            "return_path": "Volver voluntariamente mediante la navegación del motor SharedReview.",
+            "clarity": "Usar las condiciones del caso y las convenciones del modelo explícito.",
+            "feedback": "Explicación de la decisión y causa de cada distractor en GE-A5 y GE-T5.",
+            "worked_example": "Comparar escala y evidencia: Si un cariotipo conserva el número total pero muestra un segmento invertido, hay alteración estructural; si únicamente se observa una diferencia de color, todavía no se demuestra una alteración genética.",
+            "fading": "Consultar pasos, ejemplo y pista a demanda en el guiado. La transferencia solo presenta el caso y las alternativas.",
+            "independent_oracle": "Resolución manual desde el estímulo de GE-T5: La sustitución de un nucleótido documenta un cambio de secuencia. Un conteo habitual de cromosomas no aporta evidencia de un cambio en su número.",
+            "transfer": "GE-T5",
+            "review": "Revisitar la actividad guiada o la síntesis según el error observado.",
+            "progress": "El candidato puede conservar la posición por revisión. Esta posición no acredita dominio.",
+            "hypothesis": "Poder consultar el fundamento y su ejemplo antes de practicar facilitará distinguir cambios de secuencia y número cromosómico.",
+            "indicator": "Medir el tipo de error en una situación nueva sin apoyos. Evaluación con estudiantes pendiente.",
+            "representation": "Organizador por escala de cambio",
+            "representation_limit": "Modelo escolar simplificado para interpretar los casos propuestos; no pretende exhaustividad biológica.",
+            "sequence_rationale": "Presentar el fundamento antes de decidir y ofrecer apoyos según necesidad. Predecir una respuesta es voluntario; la transferencia se realiza antes de ver la explicación.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir posición en una secuencia de una unidad cromosómica completa",
+                "depth": "Reconocimiento",
+                "provenance": "Correspondencia con la actividad GE-A5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Una sustitución, inserción o pérdida pequeña cambia la secuencia de ADN. Una inversión o pérdida de segmento cambia la estructura de un cromosoma. Una copia completa extra o ausente cambia el número.",
+                "depth": "Comprensión",
+                "provenance": "Correspondencia con la actividad GE-A5"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Clasificar por escala: secuencia, estructura o número de cromosomas",
+                "depth": "Aplicación guiada",
+                "provenance": "Correspondencia con la actividad GE-A5"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Distinguir cambios de secuencia y número cromosómico",
+                "depth": "Aplicación",
+                "provenance": "Guía PRE-U UNAH 2026, p. impresa 7 (física 8); anclas disciplinares del plan de Genética."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "GE-T5",
+                "depth": "Autónoma",
+                "provenance": "Correspondencia con la actividad GE-A5"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Reconocer los términos necesarios para comprender el fundamento.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A5"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Convertir el fundamento en pasos observables.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A5"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Aplicar los pasos para distinguir las opciones.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A5"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Volver a decidir con datos nuevos y sin apoyos.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A5"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Organizador por escala de cambio con ejemplo resuelto",
+                "simulation": false,
+                "learning": "Distinguir cambios de secuencia y número cromosómico",
+                "cognitive_load": "Revela una relación cada vez.",
+                "evidence": "Principio de ejemplos y representación de WWC; efecto local pendiente.",
+                "accessibility": "Texto nativo; encabezados en las tablas cuando se usan.",
+                "cost": "Reutiliza SharedReview.",
+                "verifiability": "Verificar los apoyos opcionales en GE-A5 y su ausencia durante GE-T5."
+              },
+              {
+                "id": "D2",
+                "design": "Clasificar ejemplos con tres categorías y justificar la unidad que cambió",
+                "simulation": false,
+                "learning": "Distinguir cambios de secuencia y número cromosómico",
+                "cognitive_load": "Aísla el paso crítico antes de integrarlo en un caso.",
+                "evidence": "Diseño alternativo pendiente de contraste.",
+                "accessibility": "Selección por teclado y etiquetas textuales.",
+                "cost": "Extender actividades y sus pruebas.",
+                "verifiability": "Contrastar errores de clasificación o relación antes y después."
+              },
+              {
+                "id": "D3",
+                "design": "Contrastar la justificación válida con una que contiene este error: Afectaría una posición de la secuencia, no el número de cromosomas.",
+                "simulation": false,
+                "learning": "Explicar por qué esa interpretación falla frente al estímulo.",
+                "cognitive_load": "Requiere leer y evaluar dos razonamientos.",
+                "evidence": "Principio de preguntas explicativas reutilizado.",
+                "accessibility": "Razonamientos en texto y controles nativos.",
+                "cost": "Reutiliza la retroalimentación; añade una decisión.",
+                "verifiability": "Observar si se identifica la causa del error en una variante del caso."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Permite hacer observable la relación específica en la ruta existente. Añadir otra interacción se justifica si persiste el error que D2 o D3 aborda.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco en encabezado y feedback.",
+              "screen_reader": "Texto y tablas con encabezados; uso con lector físico pendiente.",
+              "mobile": "Componentes adaptables compartidos sujetos a M4 del candidato.",
+              "low_bandwidth": "Organizadores y explicaciones con datos locales."
+            }
+          },
+          {
+            "id": "GE-06-family",
+            "objective_ids": [
+              "GE-06"
+            ],
+            "observable": "Distinguir el resultado ABO y el factor Rh en la tipificación habitual",
+            "depth": "Aplicación y límites de evidencia",
+            "diagnosis": "GE-A6 · ABO y factor Rh. Revisar la causa del primer error sin calificación.",
+            "recovery": "ABO identifica A, B, AB u O; Rh habitual informa presencia (+) o ausencia (−) de D. Para los cruces escolares, Dd y DD se modelan como positivos y dd como negativo; no es un modelo clínico completo.",
+            "return_path": "Volver voluntariamente mediante la navegación del motor SharedReview.",
+            "clarity": "Usar las condiciones del caso y las convenciones del modelo explícito.",
+            "feedback": "Explicación de la decisión y causa de cada distractor en GE-A6 y GE-T6.",
+            "worked_example": "Cruce Rh y combinación ABO/Rh: En el modelo IᴬIᴮ Dd × ii dd, ABO da A o B con probabilidad 1/2; Rh da positivo o negativo con probabilidad 1/2. Con segregación independiente, cada etiqueta (A+, A−, B+, B−) tiene probabilidad 1/4.",
+            "fading": "Consultar pasos, ejemplo y pista a demanda en el guiado. La transferencia solo presenta el caso y las alternativas.",
+            "independent_oracle": "Resolución manual desde el estímulo de GE-T6: Con grupo ABO A y sin detección de D en la prueba habitual planteada, la etiqueta del ejercicio es A−.",
+            "transfer": "GE-T6",
+            "review": "Revisitar la actividad guiada o la síntesis según el error observado.",
+            "progress": "El candidato puede conservar la posición por revisión. Esta posición no acredita dominio.",
+            "hypothesis": "Poder consultar el fundamento y su ejemplo antes de practicar facilitará distinguir el resultado ABO y el factor Rh en la tipificación habitual.",
+            "indicator": "Medir el tipo de error en una situación nueva sin apoyos. Evaluación con estudiantes pendiente.",
+            "representation": "Organizador textual con dos resultados independientes",
+            "representation_limit": "Modelo escolar simplificado para interpretar los casos propuestos; no pretende exhaustividad biológica.",
+            "sequence_rationale": "Presentar el fundamento antes de decidir y ofrecer apoyos según necesidad. Predecir una respuesta es voluntario; la transferencia se realiza antes de ver la explicación.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Interpretar las etiquetas ABO y presencia o ausencia de D",
+                "depth": "Reconocimiento",
+                "provenance": "Correspondencia con la actividad GE-A6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "ABO identifica A, B, AB u O; Rh habitual informa presencia (+) o ausencia (−) de D. Para los cruces escolares, Dd y DD se modelan como positivos y dd como negativo; no es un modelo clínico completo.",
+                "depth": "Comprensión",
+                "provenance": "Correspondencia con la actividad GE-A6"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Conservar el resultado ABO y obtener el signo a partir de la condición Rh descrita",
+                "depth": "Aplicación guiada",
+                "provenance": "Correspondencia con la actividad GE-A6"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Distinguir el resultado ABO y el factor Rh en la tipificación habitual",
+                "depth": "Aplicación",
+                "provenance": "Guía PRE-U UNAH 2026, p. impresa 7 (física 8); anclas disciplinares del plan de Genética."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "GE-T6",
+                "depth": "Autónoma",
+                "provenance": "Correspondencia con la actividad GE-A6"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Reconocer los términos necesarios para comprender el fundamento.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A6"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Convertir el fundamento en pasos observables.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A6"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Aplicar los pasos para distinguir las opciones.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A6"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Volver a decidir con datos nuevos y sin apoyos.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A6"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Organizador textual con dos resultados independientes con ejemplo resuelto",
+                "simulation": false,
+                "learning": "Distinguir el resultado ABO y el factor Rh en la tipificación habitual",
+                "cognitive_load": "Revela una relación cada vez.",
+                "evidence": "Principio de ejemplos y representación de WWC; efecto local pendiente.",
+                "accessibility": "Texto nativo; encabezados en las tablas cuando se usan.",
+                "cost": "Reutiliza SharedReview.",
+                "verifiability": "Verificar los apoyos opcionales en GE-A6 y su ausencia durante GE-T6."
+              },
+              {
+                "id": "D2",
+                "design": "Completar una tabla de etiquetas con una columna para cada sistema",
+                "simulation": false,
+                "learning": "Distinguir el resultado ABO y el factor Rh en la tipificación habitual",
+                "cognitive_load": "Aísla el paso crítico antes de integrarlo en un caso.",
+                "evidence": "Diseño alternativo pendiente de contraste.",
+                "accessibility": "Selección por teclado y etiquetas textuales.",
+                "cost": "Extender actividades y sus pruebas.",
+                "verifiability": "Contrastar errores de clasificación o relación antes y después."
+              },
+              {
+                "id": "D3",
+                "design": "Contrastar la justificación válida con una que contiene este error: El signo negativo indica ausencia del antígeno D.",
+                "simulation": false,
+                "learning": "Explicar por qué esa interpretación falla frente al estímulo.",
+                "cognitive_load": "Requiere leer y evaluar dos razonamientos.",
+                "evidence": "Principio de preguntas explicativas reutilizado.",
+                "accessibility": "Razonamientos en texto y controles nativos.",
+                "cost": "Reutiliza la retroalimentación; añade una decisión.",
+                "verifiability": "Observar si se identifica la causa del error en una variante del caso."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Permite hacer observable la relación específica en la ruta existente. Añadir otra interacción se justifica si persiste el error que D2 o D3 aborda.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco en encabezado y feedback.",
+              "screen_reader": "Texto y tablas con encabezados; uso con lector físico pendiente.",
+              "mobile": "Componentes adaptables compartidos sujetos a M4 del candidato.",
+              "low_bandwidth": "Organizadores y explicaciones con datos locales."
+            }
+          },
+          {
+            "id": "GE-07-family",
+            "objective_ids": [
+              "GE-07"
+            ],
+            "observable": "Relacionar genoma y transmisión cromosómica ligada a X en un modelo explícito",
+            "depth": "Aplicación y límites de evidencia",
+            "diagnosis": "GE-A7 · Herencia ligada al cromosoma X. Revisar la causa del primer error sin calificación.",
+            "recovery": "En el modelo XX/XY, el progenitor XX aporta un X y el XY aporta X o Y. Distingue recibir una variante de manifestarla; la probabilidad depende de los genotipos y las hipótesis del modelo.",
+            "return_path": "Volver voluntariamente mediante la navegación del motor SharedReview.",
+            "clarity": "Usar las condiciones del caso y las convenciones del modelo explícito.",
+            "feedback": "Explicación de la decisión y causa de cada distractor en GE-A7 y GE-T7.",
+            "worked_example": "Probabilidad conjunta y condicionada: En un modelo con madre portadora XᴺXⁿ y padre XᴺY, cuatro combinaciones tienen igual probabilidad: XᴺXᴺ, XᴺXⁿ, XᴺY, XⁿY. Entre todos los nacimientos, XY con la variante n es 1/4; entre los XY solamente, 1/2.",
+            "fading": "Consultar pasos, ejemplo y pista a demanda en el guiado. La transferencia solo presenta el caso y las alternativas.",
+            "independent_oracle": "Resolución manual desde el estímulo de GE-T7: En el modelo XX/XY descrito, el progenitor XY aportó Y al descendiente XY; por tanto su X viene de la madre.",
+            "transfer": "GE-T7",
+            "review": "Revisitar la actividad guiada o la síntesis según el error observado.",
+            "progress": "El candidato puede conservar la posición por revisión. Esta posición no acredita dominio.",
+            "hypothesis": "Poder consultar el fundamento y su ejemplo antes de practicar facilitará relacionar genoma y transmisión cromosómica ligada a X en un modelo explícito.",
+            "indicator": "Medir el tipo de error en una situación nueva sin apoyos. Evaluación con estudiantes pendiente.",
+            "representation": "Secuencia textual del origen del cromosoma X",
+            "representation_limit": "Modelo escolar simplificado para interpretar los casos propuestos; no pretende exhaustividad biológica.",
+            "sequence_rationale": "Presentar el fundamento antes de decidir y ofrecer apoyos según necesidad. Predecir una respuesta es voluntario; la transferencia se realiza antes de ver la explicación.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer el par XX o XY en el modelo indicado",
+                "depth": "Reconocimiento",
+                "provenance": "Correspondencia con la actividad GE-A7",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "En el modelo XX/XY, el progenitor XX aporta un X y el XY aporta X o Y. Distingue recibir una variante de manifestarla; la probabilidad depende de los genotipos y las hipótesis del modelo.",
+                "depth": "Comprensión",
+                "provenance": "Correspondencia con la actividad GE-A7"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Seguir qué cromosoma aporta cada progenitor antes de localizar una variante",
+                "depth": "Aplicación guiada",
+                "provenance": "Correspondencia con la actividad GE-A7"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Relacionar genoma y transmisión cromosómica ligada a X en un modelo explícito",
+                "depth": "Aplicación",
+                "provenance": "Guía PRE-U UNAH 2026, p. impresa 7 (física 8); anclas disciplinares del plan de Genética."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "GE-T7",
+                "depth": "Autónoma",
+                "provenance": "Correspondencia con la actividad GE-A7"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Reconocer los términos necesarios para comprender el fundamento.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A7"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Convertir el fundamento en pasos observables.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A7"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Aplicar los pasos para distinguir las opciones.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A7"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Volver a decidir con datos nuevos y sin apoyos.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A7"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Secuencia textual del origen del cromosoma X con ejemplo resuelto",
+                "simulation": false,
+                "learning": "Relacionar genoma y transmisión cromosómica ligada a X en un modelo explícito",
+                "cognitive_load": "Revela una relación cada vez.",
+                "evidence": "Principio de ejemplos y representación de WWC; efecto local pendiente.",
+                "accessibility": "Texto nativo; encabezados en las tablas cuando se usan.",
+                "cost": "Reutiliza SharedReview.",
+                "verifiability": "Verificar los apoyos opcionales en GE-A7 y su ausencia durante GE-T7."
+              },
+              {
+                "id": "D2",
+                "design": "Enumerar rutas de transmisión en un cuadro de dos columnas",
+                "simulation": false,
+                "learning": "Relacionar genoma y transmisión cromosómica ligada a X en un modelo explícito",
+                "cognitive_load": "Aísla el paso crítico antes de integrarlo en un caso.",
+                "evidence": "Diseño alternativo pendiente de contraste.",
+                "accessibility": "Selección por teclado y etiquetas textuales.",
+                "cost": "Extender actividades y sus pruebas.",
+                "verifiability": "Contrastar errores de clasificación o relación antes y después."
+              },
+              {
+                "id": "D3",
+                "design": "Contrastar la justificación válida con una que contiene este error: Los hijos XY reciben el Y paterno.",
+                "simulation": false,
+                "learning": "Explicar por qué esa interpretación falla frente al estímulo.",
+                "cognitive_load": "Requiere leer y evaluar dos razonamientos.",
+                "evidence": "Principio de preguntas explicativas reutilizado.",
+                "accessibility": "Razonamientos en texto y controles nativos.",
+                "cost": "Reutiliza la retroalimentación; añade una decisión.",
+                "verifiability": "Observar si se identifica la causa del error en una variante del caso."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Permite hacer observable la relación específica en la ruta existente. Añadir otra interacción se justifica si persiste el error que D2 o D3 aborda.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco en encabezado y feedback.",
+              "screen_reader": "Texto y tablas con encabezados; uso con lector físico pendiente.",
+              "mobile": "Componentes adaptables compartidos sujetos a M4 del candidato.",
+              "low_bandwidth": "Organizadores y explicaciones con datos locales."
+            }
+          },
+          {
+            "id": "GE-08-family",
+            "objective_ids": [
+              "GE-08"
+            ],
+            "observable": "Distinguir variante somática, hereditaria y efecto ambiental observado",
+            "depth": "Aplicación y límites de evidencia",
+            "diagnosis": "GE-A8 · Ambiente y variantes. Revisar la causa del primer error sin calificación.",
+            "recovery": "Un fenotipo diferente no prueba un cambio de ADN. Una variante somática se observa en tejidos corporales; una variante germinal puede transmitirse. Para demostrar transmisión, sigue la variante hasta la descendencia.",
+            "return_path": "Volver voluntariamente mediante la navegación del motor SharedReview.",
+            "clarity": "Usar las condiciones del caso y las convenciones del modelo explícito.",
+            "feedback": "Explicación de la decisión y causa de cada distractor en GE-A8 y GE-T8.",
+            "worked_example": "Límite de una inferencia: Si se encuentra una variante en un gameto pero todavía no se ha estudiado progenie, se documenta su presencia germinal, no una transmisión ya ocurrida. Un marcador que identifica su origen parental en un descendiente sí aporta evidencia de transmisión.",
+            "fading": "Consultar pasos, ejemplo y pista a demanda en el guiado. La transferencia solo presenta el caso y las alternativas.",
+            "independent_oracle": "Resolución manual desde el estímulo de GE-T8: El cambio de color es observable. Como faltan datos de ADN y de descendencia, no se demuestra una variante hereditaria.",
+            "transfer": "GE-T8",
+            "review": "Revisitar la actividad guiada o la síntesis según el error observado.",
+            "progress": "El candidato puede conservar la posición por revisión. Esta posición no acredita dominio.",
+            "hypothesis": "Poder consultar el fundamento y su ejemplo antes de practicar facilitará distinguir variante somática, hereditaria y efecto ambiental observado.",
+            "indicator": "Medir el tipo de error en una situación nueva sin apoyos. Evaluación con estudiantes pendiente.",
+            "representation": "Organizador de exposición, muestra y conclusión",
+            "representation_limit": "Modelo escolar simplificado para interpretar los casos propuestos; no pretende exhaustividad biológica.",
+            "sequence_rationale": "Presentar el fundamento antes de decidir y ofrecer apoyos según necesidad. Predecir una respuesta es voluntario; la transferencia se realiza antes de ver la explicación.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir rasgo observado de evidencia de una variante",
+                "depth": "Reconocimiento",
+                "provenance": "Correspondencia con la actividad GE-A8",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Un fenotipo diferente no prueba un cambio de ADN. Una variante somática se observa en tejidos corporales; una variante germinal puede transmitirse. Para demostrar transmisión, sigue la variante hasta la descendencia.",
+                "depth": "Comprensión",
+                "provenance": "Correspondencia con la actividad GE-A8"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Separar exposición, detección de una variante y evidencia de transmisión",
+                "depth": "Aplicación guiada",
+                "provenance": "Correspondencia con la actividad GE-A8"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Distinguir variante somática, hereditaria y efecto ambiental observado",
+                "depth": "Aplicación",
+                "provenance": "Guía PRE-U UNAH 2026, p. impresa 7 (física 8); anclas disciplinares del plan de Genética."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "GE-T8",
+                "depth": "Autónoma",
+                "provenance": "Correspondencia con la actividad GE-A8"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Reconocer los términos necesarios para comprender el fundamento.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A8"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Convertir el fundamento en pasos observables.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A8"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Aplicar los pasos para distinguir las opciones.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A8"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Volver a decidir con datos nuevos y sin apoyos.",
+                "provenance": "Hipótesis de secuencia didáctica para GE-A8"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Organizador de exposición, muestra y conclusión con ejemplo resuelto",
+                "simulation": false,
+                "learning": "Distinguir variante somática, hereditaria y efecto ambiental observado",
+                "cognitive_load": "Revela una relación cada vez.",
+                "evidence": "Principio de ejemplos y representación de WWC; efecto local pendiente.",
+                "accessibility": "Texto nativo; encabezados en las tablas cuando se usan.",
+                "cost": "Reutiliza SharedReview.",
+                "verifiability": "Verificar los apoyos opcionales en GE-A8 y su ausencia durante GE-T8."
+              },
+              {
+                "id": "D2",
+                "design": "Clasificar qué evidencia permite identificar observación, variante o transmisión",
+                "simulation": false,
+                "learning": "Distinguir variante somática, hereditaria y efecto ambiental observado",
+                "cognitive_load": "Aísla el paso crítico antes de integrarlo en un caso.",
+                "evidence": "Diseño alternativo pendiente de contraste.",
+                "accessibility": "Selección por teclado y etiquetas textuales.",
+                "cost": "Extender actividades y sus pruebas.",
+                "verifiability": "Contrastar errores de clasificación o relación antes y después."
+              },
+              {
+                "id": "D3",
+                "design": "Contrastar la justificación válida con una que contiene este error: No se observó cambio de todos los genes.",
+                "simulation": false,
+                "learning": "Explicar por qué esa interpretación falla frente al estímulo.",
+                "cognitive_load": "Requiere leer y evaluar dos razonamientos.",
+                "evidence": "Principio de preguntas explicativas reutilizado.",
+                "accessibility": "Razonamientos en texto y controles nativos.",
+                "cost": "Reutiliza la retroalimentación; añade una decisión.",
+                "verifiability": "Observar si se identifica la causa del error en una variante del caso."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "Permite hacer observable la relación específica en la ruta existente. Añadir otra interacción se justifica si persiste el error que D2 o D3 aborda.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco en encabezado y feedback.",
+              "screen_reader": "Texto y tablas con encabezados; uso con lector físico pendiente.",
+              "mobile": "Componentes adaptables compartidos sujetos a M4 del candidato.",
+              "low_bandwidth": "Organizadores y explicaciones con datos locales."
+            }
           }
         ]
       }

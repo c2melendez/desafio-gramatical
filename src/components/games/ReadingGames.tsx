@@ -2,6 +2,7 @@ import {useState} from "react";
 import {NextButton} from "./Feedback";
 import {LearningFeedback} from "./LearningFeedback";
 import type {GameProps} from "./types";
+import {shuffle} from "@/lib/grammar";
 import {EVIDENCE_LABEL,checkReadingOrder,type EvidenceTag,type ReadingChallenge} from "@/lib/reading";
 import type {MainIdeaChoiceCase} from "@/lib/main-idea-choice-cases";
 import type {MainIdeaDetectiveCase} from "@/lib/main-idea-detective-cases";
@@ -23,7 +24,7 @@ function Passage({item}:{item:ReadingChallenge|MainIdeaChoiceCase|MainIdeaDetect
   <h2 className="text-xl font-black">{item.id.startsWith("m3-reading-")?`Integración de tres fuentes · ${item.subtopic}`:item.title}</h2>
   {item.id.startsWith("m3-reading-")
    ?<div className="space-y-3">
-     {item.passage.split(/(?=FUENTE [ABC]\\n)/).filter(Boolean).map((block,i)=>
+     {item.passage.split(/(?=FUENTE [ABC]\n)/).filter(Boolean).map((block,i)=>
       <section key={i} className="rounded-lg border-2 border-foreground/40 bg-background p-3 whitespace-pre-line leading-relaxed text-base"
        aria-label={`Fuente de lectura ${"ABC"[i]}`}>{block.trim()}</section>)}
     </div>
@@ -45,7 +46,9 @@ export function ReadingDetective({item,report,next,isLast}:GameProps<ReadingChal
  };
  return <div className="space-y-5">
   <Passage item={item}/>
-  <p className="font-bold">Detective de ideas: clasifica cada afirmación según las pruebas de la lectura.</p>
+  <p className="font-bold">{item.id.startsWith("m3-reading-vocabulario-en-contexto-clasificar-")&&"question" in item
+   ? item.question
+   : "Detective de ideas: clasifica cada afirmación según las pruebas de la lectura."}</p>
   {item.claims.map((claim,i)=><div key={i} className="card-ink bg-card p-4 space-y-3">
    <p className="font-semibold">{i+1}. {claim.text}</p>
    <div className="flex flex-wrap gap-2" role="group" aria-label={`Clasificación de afirmación ${i+1}`}>
@@ -83,13 +86,17 @@ export function ReadingInference({item,report,next,isLast}:GameProps<ReadingChal
 export function ReadingReconstruct({item,report,next,isLast}:GameProps<ReadingChallenge|MainIdeaReconstructCase|InferenceReconstructCase|CriticalReconstructCase|NewReadingReconstruct|AnalysisReconstruct|CompareReconstruct|FigurativeReconstructCase>){
  const [sequence,setSequence]=useState<number[]>([]);
  const [checked,setChecked]=useState(false);
- const pieces=item.order.parts;
- const bank=[2,0,1] as const;
- const ok=checkReadingOrder(pieces,sequence);
+ const solution=item.order.parts;
+ const distractor="distractor" in item.order&&typeof item.order.distractor==="string"
+  ? item.order.distractor
+  : undefined;
+ const pieces=distractor ? [...solution,distractor] : solution;
+ const [bank]=useState(()=>distractor ? shuffle([0,1,2,3]) : [2,0,1]);
+ const ok=checkReadingOrder(solution,sequence);
  const check=()=>{
-  if(checked||sequence.length!==pieces.length)return;
+  if(checked||sequence.length!==solution.length)return;
   setChecked(true);
-  report(ok,ok?undefined:{prompt:"Reconstruye el razonamiento: "+item.title,given:sequence.map(i=>pieces[i]).join(" → "),correct:pieces.join(" → "),exp:item.order.explanation});
+  report(ok,ok?undefined:{prompt:"Reconstruye el razonamiento: "+item.title,given:sequence.map(i=>pieces[i]).join(" → "),correct:solution.join(" → "),exp:item.order.explanation});
  };
  return <div className="space-y-5">
   <Passage item={item}/>
@@ -101,14 +108,14 @@ export function ReadingReconstruct({item,report,next,isLast}:GameProps<ReadingCh
     className="tile bg-accent text-left text-sm">{i+1}. {pieces[idx]} <span aria-hidden>×</span></button>)}
   </div>
   <p className="font-bold">Fichas disponibles</p>
-  <div className="grid gap-2">{bank.map(idx=><button key={idx} disabled={checked||sequence.includes(idx)}
+  <div className="grid gap-2">{bank.map(idx=><button key={idx} disabled={checked||sequence.length===solution.length||sequence.includes(idx)}
    onClick={()=>setSequence(xs=>[...xs,idx])} className="tile bg-card text-left text-sm disabled:opacity-30">{pieces[idx]}</button>)}</div>
   {!checked?<div className="grid grid-cols-2 gap-2">
    <button disabled={!sequence.length} onClick={()=>setSequence(xs=>xs.slice(0,-1))} className="tile bg-card disabled:opacity-40">↶ Deshacer</button>
    <button disabled={!sequence.length} onClick={()=>setSequence([])} className="tile bg-card disabled:opacity-40">Vaciar</button>
-   <button disabled={sequence.length!==3} onClick={check} className="tile col-span-2 bg-primary text-primary-foreground disabled:opacity-40">Comprobar secuencia</button>
+   <button disabled={sequence.length!==solution.length} onClick={check} className="tile col-span-2 bg-primary text-primary-foreground disabled:opacity-40">Comprobar secuencia</button>
   </div>:<div aria-live="polite" className="space-y-3">
    <LearningFeedback correct={ok} subtopic={item.subtopic} title={ok?"¡Orden correcto!":"Este no es el orden lógico."}
-     selected={sequence.map(i=>pieces[i]).join(" → ")} expected={pieces.join(" → ")} explanation={item.order.explanation}/><NextButton onClick={next} isLast={isLast}/></div>}
+     selected={sequence.map(i=>pieces[i]).join(" → ")} expected={solution.join(" → ")} explanation={item.order.explanation}/><NextButton onClick={next} isLast={isLast}/></div>}
  </div>;
 }
