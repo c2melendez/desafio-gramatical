@@ -683,7 +683,7 @@ test('STEM-05 batches require the dependency snapshot observed by the native ind
 
 test('STEM-05 Operations cannot narrow without the actual B executor and oracle inputs',()=>{
  const {x,context,receipts,current,digest}=reviewedCriterionFixture();
- const paths=['qa/certification/rdg/operations-b-executor.mjs','qa/certification/rdg/visible-operation-oracle.mjs','src/lib/math-operations-r41-visible-oracle.ts'];
+ const paths=['qa/certification/rdg/operations-b-executor.mjs','qa/certification/rdg/visible-operation-oracle.mjs','src/lib/math-operations-r41-visible-oracle.ts','scripts/ts-resolve.mjs','.github/workflows/ci.yml','package.json'];
  const real={scope:'MAT-ARIT-01',repository:'c2melendez/desafio-gramatical'};
  const run=(included,owner='B')=>{
   const bytes={...current,...Object.fromEntries(included.map(p=>[p,readFileSync(p)]))};
@@ -699,6 +699,7 @@ test('STEM-05 Operations cannot narrow without the actual B executor and oracle 
  };
  assert.deepEqual(run([]),[]);
  assert.deepEqual(run(paths.slice(0,2)),[]);
+ for(const omitted of paths.slice(3))assert.deepEqual(run(paths.filter(p=>p!==omitted)),[]);
  assert.deepEqual(run(paths,'A'),[]);
  assert.deepEqual(run(paths),['H']);
 });
