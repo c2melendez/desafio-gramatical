@@ -108,7 +108,7 @@
           "prompt": "Antes de salir, Omar observó que el cartel del cine decía «función cancelada». Guardó las entradas y llamó a sus amigos para cambiar el plan. ¿Qué se puede inferir razonablemente?",
           "expected_reasoning": "El cartel anuncia la cancelación y el cambio de plan permite inferir que el grupo no verá esa función; no se conoce el destino del cine.",
           "feedback": "Una cancelación no demuestra cierre definitivo. No se menciona una compra nueva. El texto no indica dónde estaban sus amigos.",
-          "help": "Señala las pistas del texto y distingue lo probable de lo demostrado.",
+          "help": "Relaciona el aviso con la reacción de Omar; distingue lo que ocurrió de lo que solo podría ocurrir.",
           "acceptance": "Cuatro alternativas distintas, clave reconstruible y retroalimentación específica."
         },
         {
@@ -122,7 +122,7 @@
           "prompt": "En un taller de cerámica, el lote recién pintado debía secarse antes de entrar al horno. Una filtración elevó la humedad durante la noche. Al amanecer, las piezas seguían húmedas y la encargada retrasó la cocción. ¿Qué explica mejor el retraso?",
           "expected_reasoning": "La condición de secado, la humedad y las piezas aún húmedas forman una cadena causal compatible con el retraso.",
           "feedback": "Un retraso no implica abandonar la producción. No hay dato de avería. El texto sitúa el secado antes de la cocción.",
-          "help": "Señala las pistas del texto y distingue lo probable de lo demostrado.",
+          "help": "Identifica el requisito previo a la cocción y el cambio ambiental que lo afecta.",
           "acceptance": "Cuatro alternativas distintas, clave reconstruible y retroalimentación específica."
         },
         {
@@ -136,7 +136,7 @@
           "prompt": "Una cooperativa comparó entregas antes y después de cambiar sus rutas. En el primer mes del nuevo sistema hubo menos retrasos, pero también disminuyó el volumen de pedidos. ¿Qué conclusión está mejor sustentada?",
           "expected_reasoning": "Dos factores variaron al mismo tiempo; los datos no permiten atribuir todo el resultado al sistema nuevo ni descartar su contribución.",
           "feedback": "Atribuye causalidad exclusiva sin controlar el volumen. Generaliza a todos los casos a partir de un mes. Niega una contribución que no fue descartada.",
-          "help": "Señala las pistas del texto y distingue lo probable de lo demostrado.",
+          "help": "Busca los dos factores que cambiaron simultáneamente antes de atribuir una causa.",
           "acceptance": "Cuatro alternativas distintas, clave reconstruible y retroalimentación específica."
         }
       ],

@@ -109,7 +109,7 @@
           "prompt": "Un boletín dice: «La sala abrió a las 8 y registró 42 visitas. Es el espacio más acogedor del municipio». ¿Qué parte exige criterios de valoración adicionales?",
           "expected_reasoning": "La superioridad en acogida es una valoración comparativa sin criterio ni medición; hora y visitas son afirmaciones verificables.",
           "feedback": "La hora puede contrastarse con el registro. El conteo puede verificarse. La existencia de la sala no es la valoración comparativa.",
-          "help": "Relaciona las condiciones del caso antes de elegir.",
+          "help": "Distingue los datos que pueden verificarse de una comparación que necesita criterios.",
           "acceptance": "Cuatro opciones distintas; una clave, explicación causal y ayudas voluntarias."
         },
         {
@@ -123,7 +123,7 @@
           "prompt": "En una carta se propone instalar sombra en una cancha porque las mediciones al mediodía muestran temperaturas altas en las gradas sin cubierta. ¿Qué evidencia respaldaría más directamente la propuesta?",
           "expected_reasoning": "Comparar condiciones equivalentes permite valorar si la sombra se relaciona con la temperatura; los demás materiales no examinan ese efecto.",
           "feedback": "El plano no mide el efecto propuesto. La fotografía no compara temperaturas. El color de uniformes no prueba la utilidad de la sombra.",
-          "help": "Relaciona las condiciones del caso antes de elegir.",
+          "help": "Busca evidencia que compare las condiciones térmicas con y sin cubierta.",
           "acceptance": "Cuatro opciones distintas; una clave, explicación causal y ayudas voluntarias."
         },
         {
@@ -137,7 +137,7 @@
           "prompt": "Una empresa publica un anuncio: «Elija nuestras lámparas: diez clientes entrevistados dijeron que iluminan bien». No informa cómo seleccionó a los clientes. ¿Cuál evaluación es más precisa?",
           "expected_reasoning": "El imperativo y la marca indican finalidad persuasiva; la muestra no permite generalizar, pero tampoco demuestra falsedad.",
           "feedback": "Una muestra de selección desconocida no representa necesariamente a todos. El llamado a elegir el producto evidencia persuasión. Falta de información metodológica no equivale a falsedad.",
-          "help": "Relaciona las condiciones del caso antes de elegir.",
+          "help": "Examina cómo se eligieron los entrevistados antes de generalizar sus opiniones.",
           "acceptance": "Cuatro opciones distintas; una clave, explicación causal y ayudas voluntarias."
         }
       ],
