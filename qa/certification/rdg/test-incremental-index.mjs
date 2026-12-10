@@ -660,6 +660,11 @@ test('STEM-05 batches require the dependency snapshot observed by the native ind
  const expandedBytes={...changed,extra:'new runtime dependency'};
  const expandedContext={...liveContext,dependencies:{...dependencies,extra:digest(expandedBytes.extra)}};
  assert.deepEqual(batch(index,expandedContext,path=>expandedBytes[path]).criteria,[]);
+ // Even identical snapshots cannot narrow a review with an unmapped dependency.
+ const expandedIndex=indexEvidence({...x,dependencies:{...x.dependencies,extra:digest(expandedBytes.extra)},currentDependencies:expandedContext.dependencies});
+ const expandedDossiers=assembleDossiers(expandedIndex,receipts,expandedContext);
+ const expandedBatch=playBatches(expandedIndex,prioritizePending(expandedIndex,[]),expandedDossiers,new Map(),{receipts,context:expandedContext,readDependency:path=>expandedBytes[path]}).batches.find(b=>b.items.some(i=>i.id==='y'));
+ assert.deepEqual(expandedBatch.criteria,[]);
  // A narrowed review that omits an indexed dependency must fail closed too.
  const partialContext={...liveContext,dependencies:Object.fromEntries(Object.entries(dependencies).filter(([path])=>path!=='runtime'))};
  // An internally inconsistent policy must be rejected by the native assembler.
