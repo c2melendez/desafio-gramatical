@@ -9,6 +9,8 @@ import {softTopic} from "@/lib/soft-m1";
 import {validateSoftSearch} from "@/lib/soft-route";
 
 import {softM3Pool} from "@/lib/soft-m3";
+import {softFacts} from "@/lib/soft-m1";
+import {withAnchorFeedback} from "@/lib/anchor-feedback";
 import {gameNames} from "@/lib/phuma-catalog";
 import {studyReturn} from "@/lib/study-context";
 import {GameSessionHeader,ROUNDS_PER_GAME} from "@/components/games/GameSessionHeader";
@@ -91,6 +93,6 @@ function SoftPlay(){
  return <main id="contenido-principal" tabIndex={-1} className="mx-auto max-w-2xl px-4 py-5 space-y-5">
   <GameSessionHeader context={`${subtema} · ${levelName}`} title={title} round={index+1} score={score}
    streak={streak} onRestart={()=>setRun(x=>x+1)} returnTo={returnTo}/>
-  <ScienceExerciseCard key={item.id} areaLabel="Habilidades Blandas" item={item} onResult={report} onNext={next} isLast={index===items.length-1}/>
+  <ScienceExerciseCard key={item.id} areaLabel="Habilidades Blandas" item={subtema==="Pensamiento crítico"?withAnchorFeedback(item,softFacts(subtema)):item} onResult={report} onNext={next} isLast={index===items.length-1}/>
  </main>;
 }
