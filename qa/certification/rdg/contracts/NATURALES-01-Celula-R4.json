@@ -1,0 +1,58 @@
+{
+  "schema_version": "7.8",
+  "block_id": "NATURALES-01",
+  "revision": "4",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "naturales",
+    "topic": "Biología",
+    "subtopic": "Célula"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b",
+  "data_path": "src/components/review/CellReviewR4.tsx",
+  "data_sha256": "a2e9bd0650702884afc6380a5f317de991b95154cd52978249f78a7c17566970",
+  "plan_path": "qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json",
+  "plan_sha256": "da7bbb58b2e92de2f3c4fbb1746a4116f433baaff8fcc986fbe7837e0a0a9f69",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b",
+    "src/components/review/CellReviewR4.tsx": "a2e9bd0650702884afc6380a5f317de991b95154cd52978249f78a7c17566970",
+    "qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json": "da7bbb58b2e92de2f3c4fbb1746a4116f433baaff8fcc986fbe7837e0a0a9f69",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/lib/rdg/cell-review-r2.ts": "e8c43f469477fcd46dc413fe254d659258607aaa58d101c461bb3739641ada00",
+    "src/lib/rdg/cell-review-r3.ts": "e50617eaa09092b7c13a463252be2ca36b688bf120dad7a2dcadf1105f1b5785",
+    "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+    "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+    "src/components/review/LearningBridge.tsx": "a6ac132fd0fac95ed61bcecdb6630170c5cd9987696fd2733bceb5d57f2c3476",
+    "src/components/review/CellAnatomyExplorer.tsx": "a15c09dd7e9d4e24f71336c38e06deff00b08e291442540bc9ee7ea35fb1a9b6",
+    "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+    "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+    "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+    "src/components/review/OperationsReview.tsx": "313b415667df5c77a21254916c939faa4d6ce90c49616f768835a74542dbf18c"
+  },
+  "objective_ids": [
+    "CE-01",
+    "CE-02",
+    "CE-03",
+    "CE-04"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/ADM-Celula-R4-Pages-publicacion.json",
+  "readiness_limit": "Repaso R4 técnico publicado. C09 bilateral, cuotas y validación docente y empírica conservan sus estados independientes.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 48670157901,
+    "ci": "SUCCESS",
+    "tested_sha": "858c4b5478a2ad4413479cdb3008987f0f93e85a",
+    "head_sha": "858c4b5478a2ad4413479cdb3008987f0f93e85a",
+    "event": "push",
+    "browser_artifact": 16467775662,
+    "browser_artifact_sha256": "940c4bc4cf1a0855bd073f0bfdcb61ccf4fd641538f050a3cd0edcc4d7563736",
+    "pages_run": 48671446608,
+    "pages_deploy_job": 149598905570,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "858c4b5478a2ad4413479cdb3008987f0f93e85a"
+  }
+}

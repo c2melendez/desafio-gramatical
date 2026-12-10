@@ -9,7 +9,7 @@ import {sameScope,assertRdgContract} from '../select-frozen.mjs';
 import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts,operationsR126Receipts,operationsR127Receipts,operationsR130Receipts,operationsR134Receipts,operationsR155Receipts,operationsR157Receipts,operationsR159Receipts,validCriterionRevisions,admitReviewedRecords} from './adjudication.mjs';
 import {playBatches,runFronts,nativeAdmissionCandidate,nativeWorkAction,validateWorkQueue} from './production-batches.mjs';
 import {executeOperationsB} from './operations-b-executor.mjs';
-import {observeOperationsDependencyEvidence} from './criterion-impact.mjs';
+import {bindOperationsIndex,observeOperationsDependencyEvidence,observeOperationsBReceipts} from './criterion-impact.mjs';
 import {operationsR138Receipts} from './operations-r138-adjudication.mjs';
 import {operationsR161Receipts,operationsR166Receipts} from './operations-r161-admission.mjs';
 import {operationsR167Receipts} from './operations-r167-classification-ce.mjs';
@@ -222,9 +222,10 @@ async function reconcileCellCE01(front,read,manifests,ledgers,dependencies,curre
 
 // Operational observation must use the actual CE01 provider after #302.
 // Preserve loadFront's historical R229 default for immutable receipt reconstruction.
-export function loadOperationalFront(front,locations=null,models=null){
+export async function loadOperationalFront(front,locations=null,models=null){
  const revision=front.r229_selection_path?'CE01':front.r222_selection_path?'R222':front.r205_selection_path?'R205':front.r141_selection_path?'R141':'current';
- return loadFront(front,undefined,scope=>liveInventory(scope,locations,models,false,revision));
+ const index=await loadFront(front,undefined,scope=>liveInventory(scope,locations,models,false,revision));
+ return front.block_id==='MAT-ARIT-01'?bindOperationsIndex(index):index;
 }
 // Operational queue, not an adjudicator. Existing repair evidence takes priority
 // over ordinary review; an old predecessor must never authorize a new hash.
@@ -466,9 +467,9 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
  try{
   const checkpoint=currentCheckpoint();
   const [{coverageRows},{inventoryItems}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
-  const liveCells=new Map();
+  const liveCells=new Map(),operationsModels=new Map();
   const executed=await runFronts(checkpoint.fronts.filter(f=>f.phase==='P2'),async f=>{
-   const locations=new Map(),models=new Map();liveCells.set(f.block_id,locations);
+   const locations=new Map(),models=f.block_id==='MAT-ARIT-01'?operationsModels:new Map();liveCells.set(f.block_id,locations);
    const index=await loadOperationalFront(f,locations,models);
    const {current:context,historical}=currentAdjudicationContexts(f.block_id,JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes);
    const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(historical),...operationsR99Receipts(historical),...operationsR113Receipts(historical),...operationsR126Receipts(historical),...operationsR127Receipts(historical),...operationsR130Receipts(historical),...operationsR134Receipts(historical),...operationsR138Receipts(historical,models),...operationsR155Receipts(index,models,historical)]:[];
@@ -501,6 +502,12 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    operations,operations.b_execution,inventory.sha,
    path=>execFileSync('git',['show',inventory.sha+':'+path])
   ):null;
+  if(criterion_dependency_evidence){
+   const changed=execFileSync('git',['diff','--name-only','--no-ext-diff',inventory.sha,'--','src/lib/','qa/certification/rdg/','scripts/inventory-items.mjs','qa/certification/batch-state.json'],{encoding:'utf8'});
+   criterion_dependency_evidence.individual_b_recheck=observeOperationsBReceipts(
+    operations,operationsModels,criterion_dependency_evidence,!changed.trim()
+   );
+  }
   console.error('STEM_PLAY_MACRO '+JSON.stringify(macroSummary(macro)));
   console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,criterion_dependency_evidence},null,2));
  }catch(e){console.error(e.message);process.exitCode=1;}
