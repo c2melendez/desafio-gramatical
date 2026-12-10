@@ -38,6 +38,8 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  need(assembled.new_pass===0&&assembled.publication_authorized===false,'unexpected promotion');
  const indexed=new Map(index.entries.map(entry=>[entry.id,entry]));
  const nativeById=nativeRecords&&new Map(nativeRecords.map(record=>[record.id,record]));
+ // A prior dossier is not interchangeable with another content or queue identity.
+ // Verify the complete native row, including blockers and conflicts, before narrowing.
  const mappedDependencies=new Set(Object.values(policy).flat());
  // The review reader and the native index must describe the same dependency
  // snapshot. Older indexes lack this evidence and retain full revalidation.
@@ -64,7 +66,7 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  const records=assembled.records.map(row=>{
   const changed=indexed.get(row.id).changed_dependencies;
   const native=nativeById?.get(row.id);
-  const dependencyOnly=sameSnapshot&&row.native_queue==='REVALIDACION'&&row.live_current&&
+  const dependencyOnly=sameSnapshot&&(!nativeById||isDeepStrictEqual(native,row))&&row.native_queue==='REVALIDACION'&&row.live_current&&
     row.blockers.length>0&&row.blockers.every(x=>x==='DEPENDENCY_CHANGED')&&
     Array.isArray(changed)&&changed.length>0&&changed.every(path=>own(snapshot,path)&&mappedDependencies.has(path));
   // A scoped review can exclude a criterion only if its evidence and decision
