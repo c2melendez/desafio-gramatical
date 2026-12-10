@@ -9,6 +9,12 @@ const criteria=[...'ABCDEFGH'];
 const need=(ok,message)=>{if(!ok)throw Error(message)};
 const hex=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
 const own=(x,k)=>Object.hasOwn(x,k);
+// Observed execution identity, not the Node major declared in workflow YAML.
+export function observedCriterionRuntime(){
+ return createHash('sha256').update(JSON.stringify({versions:process.versions,
+  platform:process.platform,arch:process.arch,execArgv:process.execArgv,
+  nodeOptions:process.env.NODE_OPTIONS??''})).digest('hex');
+}
 
 export function planCriterionImpact(index,receipts,context,readDependency=readFileSync,nativeRecords){
  const policy=context.criterion_dependencies;
@@ -67,7 +73,11 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
     row.criteria[k].status==='ASSESSED_SUFFICIENT'&&
     row.criteria[k].evidence.some(v=>v.criteria_revision==='7.11'&&v.kind==='INDIVIDUAL_CRITERION')&&
     (!nativeById||isDeepStrictEqual(native?.criteria?.[k],row.criteria[k]))&&
-    (k!=='B'||row.criteria[k].oracle_status==='VERIFIED')):[];
+    (k!=='B'||(row.criteria[k].oracle_status==='VERIFIED'&&
+      (context.scope!=='MAT-ARIT-01'||
+       receipts.some(r=>r.id===row.id&&r.criterion==='B'&&r.criteria_revision==='7.11'&&
+        r.runtime_sha256===observedCriterionRuntime()&&
+        row.criteria.B.evidence.some(v=>v.receipt_id===r.receipt_id&&v.kind==='INDIVIDUAL_CRITERION')))))):[];
   return {id:row.id,content_sha256:row.content_sha256,
     scope:context.scope,dependency_only:dependencyOnly,
     compatible_review_candidates:compatible,
