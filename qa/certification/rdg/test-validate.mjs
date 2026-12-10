@@ -83,3 +83,8 @@ test('UNI normative scope remains the entire existing 90-route catalog',()=>{
  assert.equal(rows.length,90);assert.equal(new Set(rows.map(r=>JSON.stringify([r.area,r.topic,r.subtopic]))).size,90);
  assert.deepEqual(Object.fromEntries([...new Set(rows.map(r=>r.area))].map(area=>[area,rows.filter(r=>r.area===area).length])),{matematicas:22,espanol:21,naturales:19,sociales:20,blandas:8});
 });
+
+test('Proporciones independent candidate: structural UNI profile and no block completion claim',()=>{
+ const result=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','qa/certification/rdg/validate.mjs','qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json','--uni'],{encoding:'utf8'}));
+ assert.equal(result.status,'PASS_STRUCTURAL');assert.equal(result.subtopics,1);assert.equal(result.uni[0].profiles,7);
+});

@@ -1,0 +1,428 @@
+import type {ReviewRoute} from "@/components/review/SharedReview";
+// Isolated P0/P1 candidate; no RDG_READY, no new bank and no public navigation.
+export const PROPORTIONS_REVIEW:ReviewRoute={
+  "context": "Matemáticas · Aritmética",
+  "title": "Proporciones",
+  "intro": "Aprende a reconocer qué se conserva y a aplicar razones, tasas, escalas y condiciones. Candidato de revisión, no ruta certificada.",
+  "lessons": [
+    {
+      "id": "PR-A1",
+      "objectiveIds": [
+        "PR-01"
+      ],
+      "title": "Razón y tasa constante",
+      "prompt": "Una cinta de 8 metros cuesta L 52 a precio constante. ¿Cuántos lempiras cuestan 14 metros?",
+      "options": [
+        "91",
+        "65",
+        "364",
+        "58"
+      ],
+      "answer": "91",
+      "explanation": "52 ÷ 8 = 6.5; 14 × 6.5 = 91 lempiras.",
+      "errors": {
+        "58": "Suma los 6 metros adicionales como si fueran lempiras.",
+        "65": "Calcula 10 metros a L 6.50 en lugar de los 14 solicitados.",
+        "364": "Multiplica L 52 por 7 en vez de hallar la tasa y multiplicar por 14."
+      },
+      "bridge": [
+        {
+          "label": "Fundamento",
+          "text": "Una razón compara cantidades mediante un cociente. Si la relación es directamente proporcional, multiplicar una cantidad por un factor multiplica la otra por el mismo factor; la tasa por unidad se conserva."
+        },
+        {
+          "label": "Procedimiento",
+          "text": "Divide para hallar la tasa o identifica el factor de escala; multiplica por la cantidad solicitada y comprueba las unidades."
+        },
+        {
+          "label": "Ejemplo resuelto",
+          "text": "Si 12 etiquetas cuestan L 18, cada una cuesta L 1.50; 18 etiquetas cuestan L 27. Para comparar paquetes, divide cada precio entre su cantidad."
+        }
+      ],
+      "hint": "Identifica la relación que se mantiene y las unidades de la cantidad solicitada."
+    },
+    {
+      "id": "PR-A2",
+      "objectiveIds": [
+        "PR-02"
+      ],
+      "title": "Escala y unidades",
+      "prompt": "En un plano 1:2500, un camino mide 6 cm. ¿Cuántos metros mide en realidad?",
+      "options": [
+        "15000",
+        "25",
+        "15",
+        "150"
+      ],
+      "answer": "150",
+      "explanation": "6 × 2500 = 15000 cm; 15000 ÷ 100 = 150 m.",
+      "errors": {
+        "15": "Divide por 1000 en lugar de 100.",
+        "25": "Convierte solo la escala, sin multiplicar por los 6 cm.",
+        "15000": "Deja la respuesta en centímetros."
+      },
+      "bridge": [
+        {
+          "label": "Fundamento",
+          "text": "Una escala indica la correspondencia dibujo-realidad. En 1:n ambas medidas están inicialmente en la misma unidad: multiplica la longitud dibujada por n y luego convierte."
+        },
+        {
+          "label": "Procedimiento",
+          "text": "Escribe primero las unidades, aplica el factor y convierte al final."
+        },
+        {
+          "label": "Ejemplo resuelto",
+          "text": "En un plano 1:750, 4 cm equivalen a 3000 cm reales, es decir 30 m; si el mapa indica km por cm, multiplica directamente por esa tasa."
+        }
+      ],
+      "hint": "Identifica la relación que se mantiene y las unidades de la cantidad solicitada."
+    },
+    {
+      "id": "PR-A3",
+      "objectiveIds": [
+        "PR-03"
+      ],
+      "title": "Proporcionalidad inversa",
+      "prompt": "Cinco impresoras iguales terminan un pedido en 18 horas. Con el mismo rendimiento por impresora y sin interferencias, ¿cuántas horas requieren 15 impresoras?",
+      "options": [
+        "18",
+        "3",
+        "6",
+        "54"
+      ],
+      "answer": "6",
+      "explanation": "5 × 18 = 90 horas-impresora; 90 ÷ 15 = 6 horas.",
+      "errors": {
+        "3": "Confunde el factor de recursos con el tiempo.",
+        "18": "Ignora el cambio de recursos.",
+        "54": "Aplica proporcionalidad directa al tiempo."
+      },
+      "bridge": [
+        {
+          "label": "Fundamento",
+          "text": "Para una cantidad fija de trabajo, si cada recurso tiene el mismo ritmo y no hay interferencia, recursos × tiempo es constante. Duplicar recursos reduce a la mitad el tiempo."
+        },
+        {
+          "label": "Procedimiento",
+          "text": "Calcula el trabajo total, descuenta lo realizado si corresponde y divide por los recursos disponibles."
+        },
+        {
+          "label": "Ejemplo resuelto",
+          "text": "Una tarea de 36 horas-persona tarda 9 horas con 4 personas o 6 horas con 6. Si cambia la cuadrilla a mitad del trabajo, resta las horas-persona ya ejecutadas antes de dividir por el nuevo tamaño."
+        }
+      ],
+      "hint": "Identifica la relación que se mantiene y las unidades de la cantidad solicitada."
+    },
+    {
+      "id": "PR-A4",
+      "objectiveIds": [
+        "PR-04"
+      ],
+      "title": "Reparto y conservación de razón",
+      "prompt": "Se reparten 96 fichas entre dos cajas en razón 5:7. ¿Cuántas fichas corresponden a la segunda caja?",
+      "options": [
+        "96",
+        "56",
+        "40",
+        "8"
+      ],
+      "answer": "56",
+      "explanation": "96 ÷ 12 = 8 por parte; 7 × 8 = 56.",
+      "errors": {
+        "8": "Da el valor de una sola parte.",
+        "40": "Asigna las cinco partes de la primera caja.",
+        "96": "Asigna todo a la segunda caja."
+      },
+      "bridge": [
+        {
+          "label": "Fundamento",
+          "text": "Una razón a:b expresa a partes del primer grupo por b del segundo. En un total compartido hay a+b partes; si se agrega al primero una cantidad, conserva la razón agregando al segundo esa cantidad por b/a."
+        },
+        {
+          "label": "Procedimiento",
+          "text": "Distingue total y una parte. Calcula el valor por parte o el factor del cambio; conserva el orden de los grupos."
+        },
+        {
+          "label": "Ejemplo resuelto",
+          "text": "En un reparto 2:7 de 45 fichas, cada parte vale 5; corresponden 10 y 35. Si a esos grupos se agregan 6 fichas al primero, se añaden 21 al segundo para conservar la razón."
+        }
+      ],
+      "hint": "Identifica la relación que se mantiene y las unidades de la cantidad solicitada."
+    },
+    {
+      "id": "PR-A5",
+      "objectiveIds": [
+        "PR-05"
+      ],
+      "title": "Tasas compuestas y por tramos",
+      "prompt": "Tres equipos iguales elaboran 144 piezas en 4 horas. A igual rendimiento por equipo, ¿cuántas elaboran cinco equipos en 6 horas?",
+      "options": [
+        "360",
+        "240",
+        "216",
+        "144"
+      ],
+      "answer": "360",
+      "explanation": "144 ÷ (3 × 4) = 12; 12 × 5 × 6 = 360.",
+      "errors": {
+        "144": "No ajusta ninguna magnitud.",
+        "216": "Cambia las horas pero no los equipos.",
+        "240": "Cambia los equipos pero no las horas."
+      },
+      "bridge": [
+        {
+          "label": "Fundamento",
+          "text": "Si el ritmo por máquina y hora es constante, producción = tasa × máquinas × horas. Si la tasa cambia, calcula cada tramo por separado y suma; para hallar el tiempo restante divide lo que falta por la nueva tasa."
+        },
+        {
+          "label": "Procedimiento",
+          "text": "Identifica la tasa por unidad de recurso y tiempo; evita mantener una tasa cuando cambia la condición."
+        },
+        {
+          "label": "Ejemplo resuelto",
+          "text": "Si 4 máquinas producen 120 piezas en 3 horas, cada una produce 10 por hora; 6 máquinas en 5 horas producen 300. Si una bomba entrega 12 L/min durante 3 min y luego 8 L/min durante 2 min, entrega 36+16=52 L."
+        }
+      ],
+      "hint": "Identifica la relación que se mantiene y las unidades de la cantidad solicitada."
+    },
+    {
+      "id": "PR-A6",
+      "objectiveIds": [
+        "PR-06"
+      ],
+      "title": "Mezclas y partes del total",
+      "prompt": "Se juntan 42 litros de mezcla A, con razón concentrado:agua 2:5, y 24 litros de mezcla B, con razón 1:3. ¿Cuántos litros de concentrado hay en total?",
+      "options": [
+        "12",
+        "6",
+        "66",
+        "18"
+      ],
+      "answer": "18",
+      "explanation": "42 × 2/7 = 12; 24 × 1/4 = 6; 12 + 6 = 18 L.",
+      "errors": {
+        "6": "Cuenta solo el concentrado de B.",
+        "12": "Cuenta solo el concentrado de A.",
+        "66": "Confunde volumen total con concentrado."
+      },
+      "bridge": [
+        {
+          "label": "Fundamento",
+          "text": "En una mezcla de razón a:b, la fracción del primer componente es a/(a+b). Si se combinan mezclas diferentes, calcula primero la cantidad del componente en cada una y luego suma."
+        },
+        {
+          "label": "Procedimiento",
+          "text": "Divide por el total de partes y multiplica por las partes del componente en cada mezcla."
+        },
+        {
+          "label": "Ejemplo resuelto",
+          "text": "En 30 L de razón 2:3 hay 12 L del primer componente. En 20 L de razón 1:4 hay 4 L; juntos aportan 16 L, no el promedio simple de las razones."
+        }
+      ],
+      "hint": "Identifica la relación que se mantiene y las unidades de la cantidad solicitada."
+    },
+    {
+      "id": "PR-A7",
+      "objectiveIds": [
+        "PR-07"
+      ],
+      "title": "Relación con condiciones de compra",
+      "prompt": "Cuatro carpetas cuestan L 76 al mismo precio. Se entregan 11 carpetas, de las que dos son gratuitas. ¿Cuántos lempiras se pagan?",
+      "options": [
+        "152",
+        "38",
+        "171",
+        "209"
+      ],
+      "answer": "171",
+      "explanation": "76 ÷ 4 = 19 por carpeta; (11 − 2) × 19 = 171.",
+      "errors": {
+        "38": "Calcula el valor de las dos gratuitas.",
+        "152": "Cobra ocho carpetas y no nueve.",
+        "209": "Cobra todas las carpetas."
+      },
+      "bridge": [
+        {
+          "label": "Fundamento",
+          "text": "La proporcionalidad directa supone tasa constante. Una unidad gratuita cambia la cantidad pagada; un descuento porcentual cambia la tasa por unidad. Identifica qué variable cambia antes de aplicar la razón."
+        },
+        {
+          "label": "Procedimiento",
+          "text": "Halla el precio unitario original, aplica la condición al precio o cantidad que corresponda y multiplica."
+        },
+        {
+          "label": "Ejemplo resuelto",
+          "text": "Si 5 artículos cuestan L 80, cada uno vale L 16. Si se entregan 9 y se cobra solo por 8, se pagan L 128; si no hay regalo y el precio unitario baja 25%, cada uno cuesta L 12."
+        }
+      ],
+      "hint": "Identifica la relación que se mantiene y las unidades de la cantidad solicitada."
+    }
+  ],
+  "transfer": [
+    {
+      "id": "PR-T1",
+      "objectiveIds": [
+        "PR-01"
+      ],
+      "title": "Razón y tasa constante",
+      "prompt": "Un equipo registra 35 muestras en 10 minutos a ritmo constante. ¿Cuántas muestras registra en 18 minutos?",
+      "options": [
+        "350",
+        "35",
+        "63",
+        "53"
+      ],
+      "answer": "63",
+      "explanation": "35 × 18 ÷ 10 = 63 muestras.",
+      "errors": {
+        "35": "Conserva el conteo aunque cambie el tiempo.",
+        "53": "Suma 18 al conteo sin aplicar una tasa.",
+        "350": "Multiplica el conteo por 10 en lugar de escalar el tiempo."
+      }
+    },
+    {
+      "id": "PR-T2",
+      "objectiveIds": [
+        "PR-02"
+      ],
+      "title": "Escala y unidades",
+      "prompt": "Una maqueta tiene escala 1:320 y un puente mide 15 cm. ¿Cuántos metros representa?",
+      "options": [
+        "4.8",
+        "48",
+        "4800",
+        "3.2"
+      ],
+      "answer": "48",
+      "explanation": "15 × 320 ÷ 100 = 48 m.",
+      "errors": {
+        "4800": "Conserva los centímetros.",
+        "3.2": "Omite la longitud de 15 cm.",
+        "4.8": "Usa 1000 como factor de centímetros a metros."
+      }
+    },
+    {
+      "id": "PR-T3",
+      "objectiveIds": [
+        "PR-03"
+      ],
+      "title": "Proporcionalidad inversa",
+      "prompt": "Ocho equipos iguales completarían una tarea en 15 horas. Tras 3 horas se retiran dos equipos. A ritmo constante y sin interferencias, ¿cuántas horas adicionales necesitan los seis restantes?",
+      "options": [
+        "16",
+        "12",
+        "19",
+        "20"
+      ],
+      "answer": "16",
+      "explanation": "8 × (15 − 3) = 96 horas-equipo pendientes; 96 ÷ 6 = 16.",
+      "errors": {
+        "12": "Ignora los equipos retirados.",
+        "19": "Incluye las tres horas transcurridas.",
+        "20": "Divide el trabajo original sin descontar lo realizado."
+      }
+    },
+    {
+      "id": "PR-T4",
+      "objectiveIds": [
+        "PR-04"
+      ],
+      "title": "Reparto y conservación de razón",
+      "prompt": "Una colección contiene 45 piezas azules y 75 verdes, razón 3:5. Se agregan 12 azules. ¿Cuántas verdes deben añadirse para mantener la razón?",
+      "options": [
+        "12",
+        "4",
+        "95",
+        "20"
+      ],
+      "answer": "20",
+      "explanation": "12 ÷ 3 = 4 grupos adicionales; 4 × 5 = 20 verdes.",
+      "errors": {
+        "4": "Calcula el número de grupos, no las piezas verdes.",
+        "12": "Agrega igual cantidad sin respetar la razón.",
+        "95": "Da el total verde final, no el incremento."
+      }
+    },
+    {
+      "id": "PR-T5",
+      "objectiveIds": [
+        "PR-05"
+      ],
+      "title": "Tasas compuestas y por tramos",
+      "prompt": "Una máquina imprime 14 páginas por minuto durante 5 minutos y luego 9 páginas por minuto. Si debe imprimir 142 páginas en total, ¿cuántos minutos dura la segunda etapa?",
+      "options": [
+        "72",
+        "16",
+        "8",
+        "13"
+      ],
+      "answer": "8",
+      "explanation": "(142 − 14 × 5) ÷ 9 = 8 minutos.",
+      "errors": {
+        "13": "Incluye la primera etapa.",
+        "16": "Divide las 72 páginas pendientes por 4.5 páginas/minuto, la mitad de la tasa indicada.",
+        "72": "Da las páginas pendientes, no el tiempo."
+      }
+    },
+    {
+      "id": "PR-T6",
+      "objectiveIds": [
+        "PR-06"
+      ],
+      "title": "Mezclas y partes del total",
+      "prompt": "Se combinan 35 litros de mezcla con razón colorante:agua 2:5 y 48 litros de otra con razón 1:7. ¿Cuántos litros de colorante contienen juntas?",
+      "options": [
+        "83",
+        "16",
+        "10",
+        "6"
+      ],
+      "answer": "16",
+      "explanation": "35 × 2/7 + 48 × 1/8 = 10 + 6 = 16 L.",
+      "errors": {
+        "6": "Omite el aporte de la primera mezcla.",
+        "10": "Omite el aporte de la segunda mezcla.",
+        "83": "Suma los volúmenes totales sin extraer el componente."
+      }
+    },
+    {
+      "id": "PR-T7",
+      "objectiveIds": [
+        "PR-07"
+      ],
+      "title": "Relación con condiciones de compra",
+      "prompt": "Seis marcadores cuestan L 150 al mismo precio. Se compran 14 y se aplica una rebaja del 12% al precio unitario original. ¿Cuántos lempiras se pagan?",
+      "options": [
+        "308",
+        "350",
+        "42",
+        "338"
+      ],
+      "answer": "308",
+      "explanation": "150 ÷ 6 = 25; 25 × 0.88 × 14 = 308.",
+      "errors": {
+        "42": "Da solo el importe total de descuento.",
+        "338": "Resta 12 lempiras al total en lugar del 12%.",
+        "350": "Omite la rebaja."
+      }
+    }
+  ],
+  "summary": [
+    {
+      "label": "Directa",
+      "text": "Conserva el cociente o tasa."
+    },
+    {
+      "label": "Inversa",
+      "text": "Conserva el producto para un trabajo fijo."
+    },
+    {
+      "label": "Parte y todo",
+      "text": "Distingue las partes de una razón del total."
+    },
+    {
+      "label": "Condiciones",
+      "text": "Separa cambios de tasa, recursos, tiempo o cantidad."
+    }
+  ]
+};
