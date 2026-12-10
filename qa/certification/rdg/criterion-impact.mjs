@@ -33,12 +33,18 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  const indexed=new Map(index.entries.map(entry=>[entry.id,entry]));
  const nativeById=nativeRecords&&new Map(nativeRecords.map(record=>[record.id,record]));
  const mappedDependencies=new Set(Object.values(policy).flat());
+ // The review reader and the native index must describe the same dependency
+ // snapshot. Older indexes lack this evidence and retain full revalidation.
+ const snapshot=index.current_dependency_hashes??{};
+ const observed=Object.entries(snapshot);
+ const sameSnapshot=observed.length>0&&observed.every(([path,digest])=>hex(digest)&&
+   own(context.dependencies,path)&&context.dependencies[path]===digest);
  const records=assembled.records.map(row=>{
   const changed=indexed.get(row.id).changed_dependencies;
   const native=nativeById?.get(row.id);
-  const dependencyOnly=row.native_queue==='REVALIDACION'&&row.live_current&&
+  const dependencyOnly=sameSnapshot&&row.native_queue==='REVALIDACION'&&row.live_current&&
     row.blockers.length>0&&row.blockers.every(x=>x==='DEPENDENCY_CHANGED')&&
-    Array.isArray(changed)&&changed.length>0&&changed.every(path=>mappedDependencies.has(path));
+    Array.isArray(changed)&&changed.length>0&&changed.every(path=>own(snapshot,path)&&mappedDependencies.has(path));
   // A scoped review can exclude a criterion only if its evidence and decision
   // agree with the dossier used by the native batch.
   const compatible=dependencyOnly?criteria.filter(k=>

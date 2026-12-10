@@ -640,3 +640,23 @@ test('STEM-05 dependency-only batching retains insufficient and conflicting crit
  const full=plan();
  assert.deepEqual(full.criteria,[]);
 });
+
+test('STEM-05 batches require the dependency snapshot observed by the native index',()=>{
+ const {x,context,receipts,readDependency,digest,current}=reviewedCriterionFixture();
+ const changed={...current,oracle:'new independent oracle'};
+ const dependencies={...context.dependencies,oracle:digest(changed.oracle)};
+ const index=indexEvidence({...x,currentDependencies:dependencies});
+ const queue=prioritizePending(index,[]);
+ const batch=(nativeIndex,reviewContext,read)=>{
+  const dossiers=assembleDossiers(nativeIndex,receipts,reviewContext);
+  const review={receipts,context:reviewContext,readDependency:read};
+  return playBatches(nativeIndex,queue,dossiers,new Map(),review).batches.find(b=>b.items.some(i=>i.id==='y'));
+ };
+ assert.deepEqual(index.entries.find(e=>e.id==='y').changed_dependencies,['oracle','ui']);
+ assert.deepEqual(batch(index,context,readDependency).criteria,[]);
+ const liveContext={...context,dependencies};
+ assert.deepEqual(batch(index,liveContext,path=>changed[path]).criteria,['B','H']);
+ const legacy={...index};
+ delete legacy.current_dependency_hashes;
+ assert.deepEqual(batch(legacy,liveContext,path=>changed[path]).criteria,[]);
+});
