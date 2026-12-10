@@ -47,7 +47,7 @@ export const GENETICS_REVIEW:ReviewRoute={
           "text": "En los fragmentos alineados AGCTGA y AGTTCA cambian las posiciones 3 y 5. Cuenta posiciones diferentes; no cuentes toda la longitud ni confundas una diferencia con una pérdida cromosómica."
         }
       ],
-      "hint": "Relaciona las condiciones del caso antes de elegir."
+      "hint": "Distingue la molécula que sirve de plantilla del producto sintetizado."
     },
     {
       "id": "GE-A2",
@@ -99,7 +99,7 @@ export const GENETICS_REVIEW:ReviewRoute={
           "text": "En un cruce de prueba con probabilidad 1/2 de recesivo, exactamente dos recesivos en tres nacimientos pueden aparecer en tres órdenes (RRd, RdR, dRR, con R = recesivo y d = no recesivo). Cada orden tiene probabilidad (1/2)^3; total 3/8."
         }
       ],
-      "hint": "Relaciona las condiciones del caso antes de elegir.",
+      "hint": "Enumera los gametos posibles de cada progenitor y combina sus alelos.",
       "matrix": {
         "caption": "Cuadro de Punnett Rr × rr",
         "columns": [
@@ -163,7 +163,7 @@ export const GENETICS_REVIEW:ReviewRoute={
           "text": "En un ensayo controlado P crece 2 cm con poca luz y 6 cm con más luz; Q crece 3 y 9 cm. El efecto de luz es +4 frente a +6: la respuesta depende del genotipo. Si ambas variedades se probaran con una sola luz diferente, no podría separarse la causa."
         }
       ],
-      "hint": "Relaciona las condiciones del caso antes de elegir."
+      "hint": "Identifica qué característica genética se mantiene y qué condición ambiental cambia."
     },
     {
       "id": "GE-A4",
@@ -207,7 +207,7 @@ export const GENETICS_REVIEW:ReviewRoute={
           "text": "Una persona Iᴮi puede aportar Iᴮ o i. Si se cruza con IᴬIᴬ, los descendientes previstos son IᴬIᴮ (AB) o Iᴬi (A), con igual probabilidad."
         }
       ],
-      "hint": "Relaciona las condiciones del caso antes de elegir.",
+      "hint": "Separa los alelos que puede aportar cada progenitor antes de identificar los fenotipos.",
       "matrix": {
         "caption": "Cruce ABO simplificado",
         "columns": [
@@ -271,7 +271,7 @@ export const GENETICS_REVIEW:ReviewRoute={
           "text": "Si un cariotipo conserva el número total pero muestra un segmento invertido, hay alteración estructural; si únicamente se observa una diferencia de color, todavía no se demuestra una alteración genética."
         }
       ],
-      "hint": "Relaciona las condiciones del caso antes de elegir."
+      "hint": "Distingue un cambio en el número de cromosomas de un cambio en una secuencia de bases."
     },
     {
       "id": "GE-A6",
@@ -315,7 +315,7 @@ export const GENETICS_REVIEW:ReviewRoute={
           "text": "En el modelo IᴬIᴮ Dd × ii dd, ABO da A o B con probabilidad 1/2; Rh da positivo o negativo con probabilidad 1/2. Con segregación independiente, cada etiqueta (A+, A−, B+, B−) tiene probabilidad 1/4."
         }
       ],
-      "hint": "Identifica qué evidencia distingue los modelos."
+      "hint": "Interpreta por separado el sistema ABO y la presencia o ausencia del antígeno D."
     },
     {
       "id": "GE-A7",
@@ -359,7 +359,7 @@ export const GENETICS_REVIEW:ReviewRoute={
           "text": "En un modelo con madre portadora XᴺXⁿ y padre XᴺY, cuatro combinaciones tienen igual probabilidad: XᴺXᴺ, XᴺXⁿ, XᴺY, XⁿY. Entre todos los nacimientos, XY con la variante n es 1/4; entre los XY solamente, 1/2."
         }
       ],
-      "hint": "Identifica qué evidencia distingue los modelos."
+      "hint": "Sigue la transmisión de los cromosomas sexuales paternos en el modelo indicado."
     },
     {
       "id": "GE-A8",
@@ -403,7 +403,7 @@ export const GENETICS_REVIEW:ReviewRoute={
           "text": "Si se encuentra una variante en un gameto pero todavía no se ha estudiado progenie, se documenta su presencia germinal, no una transmisión ya ocurrida. Un marcador que identifica su origen parental en un descendiente sí aporta evidencia de transmisión."
         }
       ],
-      "hint": "Identifica qué evidencia distingue los modelos."
+      "hint": "Compara el tejido donde se detectó la variante con la muestra germinal antes de inferir herencia."
     }
   ],
   "transfer": [
