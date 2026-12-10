@@ -195,7 +195,7 @@
           "prompt": "Una célula produce una molécula de ARN mensajero a partir de una región de su ADN. ¿Qué relación describe el proceso?",
           "expected_reasoning": "La transcripción genera ARN a partir de una plantilla de ADN; el ARN mensajero puede utilizarse en la traducción.",
           "feedback": "La transcripción no convierte físicamente ADN en proteína. En el modelo celular el ADN sigue siendo el material hereditario. Un cromosoma entero no se desplaza al ribosoma.",
-          "help": "Relaciona las condiciones del caso antes de elegir.",
+          "help": "Distingue la molécula que sirve de plantilla del producto sintetizado.",
           "acceptance": "Cuatro opciones distintas; una clave, explicación causal y ayudas voluntarias."
         },
         {
@@ -209,7 +209,7 @@
           "prompt": "En una especie vegetal hipotética, R domina completamente sobre r. Se cruzan Rr × rr; los gametos son equiprobables. ¿Qué proporción esperada de descendientes es rr?",
           "expected_reasoning": "El primer progenitor aporta r en la mitad de sus gametos; el segundo siempre aporta r. Dos de las cuatro combinaciones equiprobables son rr.",
           "feedback": "El progenitor Rr también aporta R. No es el cruce Rr × Rr. Los dos progenitores pueden aportar r.",
-          "help": "Relaciona las condiciones del caso antes de elegir.",
+          "help": "Enumera los gametos posibles de cada progenitor y combina sus alelos.",
           "acceptance": "Cuatro opciones distintas; una clave, explicación causal y ayudas voluntarias."
         },
         {
@@ -223,7 +223,7 @@
           "prompt": "Dos plantas del mismo clon crecen con diferente disponibilidad de agua; una alcanza mayor altura. ¿Qué conclusión es compatible con lo observado?",
           "expected_reasoning": "La disponibilidad de agua puede modificar el crecimiento sin que sea necesario un cambio de secuencia hereditaria.",
           "feedback": "La diferencia de altura no demuestra mutación. El ambiente también puede influir. El crecimiento desigual no establece especies distintas.",
-          "help": "Relaciona las condiciones del caso antes de elegir.",
+          "help": "Identifica qué característica genética se mantiene y qué condición ambiental cambia.",
           "acceptance": "Cuatro opciones distintas; una clave, explicación causal y ayudas voluntarias."
         },
         {
@@ -237,7 +237,7 @@
           "prompt": "En el modelo ABO habitual, una persona tiene genotipo Iᴬi y otra ii. ¿Qué grupos sanguíneos pueden resultar en su descendencia?",
           "expected_reasoning": "Los gametos Iᴬ o i se combinan con i: los genotipos Iᴬi e ii corresponden a grupos A y O.",
           "feedback": "No aparece el alelo Iᴮ. No existe alelo Iᴮ para producir AB. Iᴬ también puede transmitirse.",
-          "help": "Relaciona las condiciones del caso antes de elegir.",
+          "help": "Separa los alelos que puede aportar cada progenitor antes de identificar los fenotipos.",
           "acceptance": "Cuatro opciones distintas; una clave, explicación causal y ayudas voluntarias."
         },
         {
@@ -251,7 +251,7 @@
           "prompt": "En un modelo de cariotipo, aparece una copia adicional completa de un cromosoma. ¿Qué clase de alteración describe?",
           "expected_reasoning": "Una copia cromosómica adicional cambia el número de cromosomas; no se trata de una mera sustitución de un nucleótido.",
           "feedback": "Afectaría una posición de la secuencia, no el número de cromosomas. La traducción es expresión genética. El riego no describe un cariotipo.",
-          "help": "Relaciona las condiciones del caso antes de elegir.",
+          "help": "Distingue un cambio en el número de cromosomas de un cambio en una secuencia de bases.",
           "acceptance": "Cuatro opciones distintas; una clave, explicación causal y ayudas voluntarias."
         },
         {
@@ -265,7 +265,7 @@
           "prompt": "Un modelo de tipificación informa grupo B y presencia del antígeno D del sistema Rh en los eritrocitos. ¿Cómo se expresa ese resultado?",
           "expected_reasoning": "El grupo ABO es B y la presencia del antígeno D corresponde al Rh positivo en la tipificación habitual.",
           "feedback": "El signo negativo indica ausencia del antígeno D. La información ABO es B, no AB. El grupo ABO no es O.",
-          "help": "Identifica qué evidencia distingue los modelos.",
+          "help": "Interpreta por separado el sistema ABO y la presencia o ausencia del antígeno D.",
           "acceptance": "Una clave, cuatro alternativas y causalidad explícita; sin afirmar diagnóstico clínico."
         },
         {
@@ -279,7 +279,7 @@
           "prompt": "En un modelo simplificado, un padre XY presenta una variante en su cromosoma X y una madre XX no la porta. ¿Qué descendencia recibe necesariamente el X paterno en el modelo?",
           "expected_reasoning": "Las hijas XX reciben un X de cada progenitor; los hijos XY reciben el Y paterno. Recibir la variante no garantiza por sí solo manifestar un trastorno.",
           "feedback": "Los hijos XY reciben el Y paterno. Los hijos XY no reciben ese X. Las hijas XX sí reciben el X paterno.",
-          "help": "Identifica qué evidencia distingue los modelos.",
+          "help": "Sigue la transmisión de los cromosomas sexuales paternos en el modelo indicado.",
           "acceptance": "Una clave, cuatro alternativas y causalidad explícita; sin afirmar diagnóstico clínico."
         },
         {
@@ -293,7 +293,7 @@
           "prompt": "En células de piel expuestas a radiación ultravioleta se detecta una sustitución de ADN ausente en una muestra de células germinales del mismo individuo. ¿Qué interpretación está apoyada?",
           "expected_reasoning": "La radiación UV puede contribuir a variantes adquiridas; el dato muestra una sustitución en piel, no una transmisión hereditaria ni causalidad exclusiva.",
           "feedback": "No se observó cambio de todos los genes. No hay evidencia de variante en células germinales. Una sustitución de ADN sí es un cambio genético.",
-          "help": "Identifica qué evidencia distingue los modelos.",
+          "help": "Compara el tejido donde se detectó la variante con la muestra germinal antes de inferir herencia.",
           "acceptance": "Una clave, cuatro alternativas y causalidad explícita; sin afirmar diagnóstico clínico."
         }
       ],
