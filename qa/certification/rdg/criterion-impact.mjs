@@ -38,7 +38,16 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  const snapshot=index.current_dependency_hashes??{};
  const observed=Object.entries(snapshot);
  // Equal snapshots are insufficient if a contract dependency has no criterion owner.
- const completePolicy=observed.every(([path])=>mappedDependencies.has(path));
+ const operationsOracleInputs=[
+  'qa/certification/rdg/operations-b-executor.mjs',
+  'qa/certification/rdg/visible-operation-oracle.mjs',
+  'src/lib/math-operations-r41-visible-oracle.ts'
+ ];
+ // Known direct imports of the actual Operations B consumer are a minimum,
+ // not proof of full transitive closure or runtime compatibility.
+ const knownOracleCovered=context.scope!=='MAT-ARIT-01'||
+  operationsOracleInputs.every(path=>policy.B.includes(path)&&own(snapshot,path));
+ const completePolicy=knownOracleCovered&&observed.every(([path])=>mappedDependencies.has(path));
  const sameSnapshot=completePolicy&&observed.length>0&&
    observed.length===Object.keys(context.dependencies).length&&
    observed.every(([path,digest])=>hex(digest)&&
