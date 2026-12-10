@@ -662,7 +662,15 @@ test('STEM-05 batches require the dependency snapshot observed by the native ind
  assert.deepEqual(batch(index,expandedContext,path=>expandedBytes[path]).criteria,[]);
  // A narrowed review that omits an indexed dependency must fail closed too.
  const partialContext={...liveContext,dependencies:Object.fromEntries(Object.entries(dependencies).filter(([path])=>path!=='runtime'))};
- assert.deepEqual(batch(index,partialContext,path=>changed[path]).criteria,[]);
+ // An internally inconsistent policy must be rejected by the native assembler.
+ assert.throws(()=>batch(index,partialContext,path=>changed[path]),/invalid criterion dependency scope B/);
+ // A structurally valid smaller policy still cannot claim the native snapshot.
+ const partialPolicy=Object.fromEntries(Object.entries(context.criterion_dependencies).map(([k,paths])=>[k,paths.filter(path=>path!=='runtime')]));
+ const smallerContext={...partialContext,criterion_dependencies:partialPolicy};
+ const smallerReceipts=receipts.map(r=>({...r,dependencies:Object.fromEntries(Object.entries(r.dependencies).filter(([path])=>path!=='runtime'))}));
+ const smallerDossiers=assembleDossiers(index,smallerReceipts,smallerContext);
+ const smallerBatch=playBatches(index,queue,smallerDossiers,new Map(),{receipts:smallerReceipts,context:smallerContext,readDependency:path=>changed[path]}).batches.find(b=>b.items.some(i=>i.id==='y'));
+ assert.deepEqual(smallerBatch.criteria,[]);
  const legacy={...index};
  delete legacy.current_dependency_hashes;
  assert.deepEqual(batch(legacy,liveContext,path=>changed[path]).criteria,[]);
