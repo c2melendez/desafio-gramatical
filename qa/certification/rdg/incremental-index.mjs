@@ -71,7 +71,8 @@ export function indexEvidence({scope,manifests,ledgers,dependencies,currentDepen
   return {id,content_sha256:item.content_sha256,live_content_sha256:live??null,manifest:item.manifest,ledger:f?.ledger??null,queue:blocked||f?.reasons.length?'REVALIDACION':!f?'REVISION_SEMANTICA':'EVIDENCIA_VIGENTE',reasons,...(changed_dependencies.length?{changed_dependencies}: {})};
  });
  const counts={selected:entries.length,registered_pass:pass.size,reusable:entries.filter(x=>x.queue==='EVIDENCIA_VIGENTE').length,revalidation:entries.filter(x=>x.queue==='REVALIDACION').length,review:entries.filter(x=>x.queue==='REVISION_SEMANTICA').length,new_pass:0};
- return {counts,stale_dependencies:staleDeps,entries};
+ const current_dependency_hashes=Object.fromEntries(Object.keys(dependencies).map(path=>[path,currentDependencies[path]??null]));
+ return {counts,stale_dependencies:staleDeps,current_dependency_hashes,entries};
 }
 // Native compressed ledger encoding: decisions are explicit per ID; only the
 // previously adjudicated, pinned individual dossier is reconstructed, never
