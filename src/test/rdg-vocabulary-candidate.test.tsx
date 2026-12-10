@@ -16,12 +16,17 @@ const oracle = {
     "La intervención se puede deshacer donde se conserva el barniz original",
     "allí se puede retirar la capa añadida",
   ],
+  "VC-A5": ["Como fecha posible, pendiente de comprobación", "falta cotejar el libro de obras"],
   "VC-T1": ["Cambiar la fecha", "fijó una nueva fecha"],
   "VC-T2": ["A intervalos", "el agua salía unos minutos y luego se detenía"],
   "VC-T3": ["Grupo organizado para colaborar", "Se turnaron para prestar linternas"],
   "VC-T4": [
     "Las correas de los relojes de la serie L pueden sustituirse entre sí",
     "entre los relojes de la serie L",
+  ],
+  "VC-T5": [
+    "Guardar semillas es una posibilidad que aún requiere pruebas",
+    "todavía no se analizaron los residuos",
   ],
 };
 

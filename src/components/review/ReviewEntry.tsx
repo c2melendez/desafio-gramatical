@@ -2,7 +2,7 @@ import { lazy, type ReactNode } from "react";
 import type { StudySelection } from "@/lib/study-context";
 import type { ReviewRoute } from "./SharedReview";
 
-function reviewPreview(id: string, load: () => Promise<ReviewRoute>) {
+function reviewPreview(id: string, load: () => Promise<ReviewRoute>, revision = 1) {
   return lazy(async () => {
     const [{ SharedReview }, route] = await Promise.all([import("./SharedReview"), load()]);
     return {
@@ -17,7 +17,7 @@ function reviewPreview(id: string, load: () => Promise<ReviewRoute>) {
           <SharedReview
             route={route}
             back={back}
-            progressKey={"rdg:" + context + "-preview:" + id + ":r1"}
+            progressKey={"rdg:" + context + "-preview:" + id + ":r" + revision}
           />
         );
       },
@@ -49,8 +49,10 @@ export const teacherReviewCandidates = [
     area: "espanol",
     topic: "Comprensión lectora",
     title: "Vocabulario en contexto",
-    Preview: reviewPreview("vocabulario-en-contexto", () =>
-      import("@/lib/rdg/vocabulary-candidate").then((m) => m.VOCABULARY_REVIEW),
+    Preview: reviewPreview(
+      "vocabulario-en-contexto",
+      () => import("@/lib/rdg/vocabulary-candidate").then((m) => m.VOCABULARY_REVIEW),
+      2,
     ),
   },
   {

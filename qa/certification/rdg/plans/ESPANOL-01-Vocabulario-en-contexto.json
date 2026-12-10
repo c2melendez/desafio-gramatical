@@ -33,6 +33,18 @@
           "accessed_at": "2026-12-01",
           "finding": "El modelado didáctico de pistas respalda el uso de indicios explícitos antes de justificar una elección.",
           "limitations": "Recurso consultado para Inferencias y reutilizado como apoyo de diseño. Su alcance no verifica dificultad PHUMA en vocabulario."
+        },
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/WWC-practice-guide-reading-intervention-full-text.pdf",
+          "accessed_at": "2026-12-10",
+          "finding": "Modelar la búsqueda de pistas desde la oración de la palabra hacia las oraciones vecinas. Explicar cuándo el texto deja el sentido indeterminado.",
+          "limitations": "Se consultó la sección pertinente. La población de grados 4–9 y el contexto estadounidense limitan la transferencia al preuniversitario hondureño."
+        },
+        {
+          "url": "https://www.readingrockets.org/topics/vocabulary/articles/using-context-clues-understand-word-meanings",
+          "accessed_at": "2026-12-10",
+          "finding": "Modela preguntas para elegir pistas pertinentes y propone apoyos de marcado textual en materiales digitales.",
+          "limitations": "Ejemplo de cuarto grado. Se consultó el texto; no se reprodujo el video y no aporta medición PHUMA."
         }
       ],
       "objectives": [
@@ -75,25 +87,38 @@
             "PHUMA-UNAH-2026"
           ],
           "classification": "PHUMA"
+        },
+        {
+          "id": "VC-05",
+          "statement": "Conservar el grado de certeza que expresa un término en su fuente.",
+          "operation": "Distinguir una hipótesis apoyada, una afirmación confirmada y un descarte. Atribuir cada indicio a su fuente.",
+          "depth": "Integrar pistas de dos fuentes y comprobar a qué afirmación se aplica la certeza.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
         }
       ],
       "foundations": [
         "Una frase cercana puede explicar una palabra con otros términos. Busca el hecho que reformula la palabra y prueba si tu sustitución conserva la idea.",
         "Un contraste puede delimitar el significado. Identifica qué característica cambia: extensión, frecuencia, intensidad u otra.",
         "Una palabra puede tener varios usos. Combina las pistas cercanas y sustituye la palabra por una acepción que conserve lo que sucede en el pasaje.",
-        "Al sustituir una palabra, conserva las condiciones que delimitan su sentido. Busca a qué lugares, casos o momentos se aplica la afirmación."
+        "Al sustituir una palabra, conserva las condiciones que delimitan su sentido. Busca a qué lugares, casos o momentos se aplica la afirmación.",
+        "Las palabras que expresan certeza o duda cambian lo que afirma el texto. Ubica el término en su fuente y distingue la pista que permite proponer algo de la prueba que permitiría confirmarlo."
       ],
       "bridges": [
         "Vincular la palabra con el hecho que la explica.",
         "Identificar el rasgo que cambia entre dos situaciones.",
         "Integrar indicios del pasaje y descartar acepciones de otros contextos.",
-        "Reformular el término sin ampliar lo que el pasaje afirma."
+        "Reformular el término sin ampliar lo que el pasaje afirma.",
+        "Distinguir una hipótesis apoyada, una afirmación confirmada y un descarte. Atribuir cada indicio a su fuente."
       ],
       "common_errors": [
         "Distractores asociados al inventario o al evento, sin equivalencia de sentido.",
         "Distractores que describen otro rasgo, como precisión, solemnidad o presión.",
         "Significados habituales de la palabra en contextos diferentes.",
-        "Generalizar a otro caso o trasladar el atributo a un objeto distinto."
+        "Generalizar a otro caso o trasladar el atributo a un objeto distinto.",
+        "Tomar la certeza de una fuente como confirmación de otra afirmación."
       ],
       "activities": [
         {
@@ -151,13 +176,28 @@
           "feedback": "La primera oración limita la afirmación a las zonas con barniz original y el borde presenta una condición distinta. El texto indica que los pigmentos del borde se mezclaron con la capa, sin afirmar que se los pueda recuperar. El texto describe la posibilidad de retirar la capa, sin atribuir el cambio al paso del tiempo.",
           "help": "Identifica a qué zonas remite «allí» y compara esas zonas con el borde.",
           "acceptance": "Cuatro opciones distintas, una acepción defendible con el texto y devolución específica por alternativa."
+        },
+        {
+          "id": "VC-A5",
+          "objective_ids": [
+            "VC-05"
+          ],
+          "function": "Procedimientos",
+          "interaction": "Organizador textual revelable, elección y retroalimentación por alternativa.",
+          "representation": "Organizador textual de pistas, significado y sustitución.",
+          "prompt": "Ficha A: «El nombre y el año son legibles en la placa del puente». Ficha B: «La fecha de la reparación es tentativa. Se propuso al comparar dos fotografías sin fecha y falta cotejar el libro de obras». ¿Cómo debe quedar la fecha de la reparación en el registro?",
+          "expected_reasoning": "La ficha B da un fundamento para proponer la fecha, pero indica que aún falta cotejar el libro. La ficha A solo habla de la placa y no confirma la reparación.",
+          "feedback": "La ficha A no vincula el año de la placa con la reparación. Las fotografías sustentaron una fecha posible; la falta de verificación no la descarta. La ficha B dice que ese libro queda por cotejar.",
+          "help": "Vuelve a la ficha que habla de la reparación y localiza qué falta revisar.",
+          "acceptance": "Cuatro opciones distintas, una acepción defendible con el texto y devolución específica por alternativa."
         }
       ],
       "worked_examples": [
         "«Hubo un aplazamiento: la reunión se pasó del martes al jueves». El cambio a un día posterior permite sustituir «aplazamiento» por «postergación».",
         "«Antes dejaban pasar a cualquiera, pero hoy el acceso es restringido y solo entran quienes tienen credencial». El contraste indica que el acceso es «limitado».",
         "«Saca la llave inglesa de la caja de herramientas para ajustar la tuerca». La función y la ubicación permiten leer «llave» como herramienta, no como objeto para abrir una puerta.",
-        "«El espectáculo es gratuito para menores de doce años; las demás personas pagan entrada». La expresión «sin costo» conserva el sentido de «gratuito» si se mantiene el grupo al que se aplica."
+        "«El espectáculo es gratuito para menores de doce años; las demás personas pagan entrada». La expresión «sin costo» conserva el sentido de «gratuito» si se mantiene el grupo al que se aplica.",
+        "«El origen del ruido es incierto. Cesó cuando apagaron el ventilador, pero en ese momento también se cerró la puerta». El cambio permite considerar dos explicaciones. Hace falta observarlas por separado para confirmar una."
       ],
       "transfer_tasks": [
         {
@@ -191,6 +231,14 @@
           "objective_ids": [
             "VC-04"
           ]
+        },
+        {
+          "prompt": "Inventario: «El sello de la vasija corresponde con seguridad al taller del valle». Informe de campo: «La función de la vasija es dudosa. Su forma sugiere que guardaba semillas, pero todavía no se analizaron los residuos del interior». ¿Qué interpretación conserva el sentido de «dudosa»?",
+          "solution": "Guardar semillas es una posibilidad que aún requiere pruebas",
+          "oracle": "La forma sugiere un uso, y el informe precisa que falta analizar los residuos. La certeza del inventario corresponde al taller, no a la función.",
+          "objective_ids": [
+            "VC-05"
+          ]
         }
       ],
       "games": [
@@ -203,7 +251,7 @@
             "VC-03",
             "VC-04"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Reconocer el sentido contextual y atribuir afirmaciones a la fuente correcta. Revisar por ID si la decisión exige vocabulario o solo localizar el origen de la afirmación."
         },
         {
           "mode": "quiz",
@@ -214,7 +262,7 @@
             "VC-03",
             "VC-04"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Seleccionar el sentido contextual, incluido el caso de varias fuentes. Revisar por ID dónde la respuesta requiere interpretar un término y dónde basta recuperar un dato."
         },
         {
           "mode": "construir",
@@ -225,7 +273,7 @@
             "VC-03",
             "VC-04"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Ordenar la relación entre término, pista y sentido. Revisar por ID si la secuencia exige una decisión léxica o únicamente ordenar fuentes y conclusiones."
         },
         {
           "mode": "clasificar",
@@ -236,7 +284,7 @@
             "VC-03",
             "VC-04"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Reconocer el sentido contextual y atribuir afirmaciones a la fuente correcta. Revisar por ID si la decisión exige vocabulario o solo localizar el origen de la afirmación."
         },
         {
           "mode": "quiz",
@@ -247,7 +295,7 @@
             "VC-03",
             "VC-04"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Seleccionar el sentido contextual, incluido el caso de varias fuentes. Revisar por ID dónde la respuesta requiere interpretar un término y dónde basta recuperar un dato."
         },
         {
           "mode": "construir",
@@ -258,7 +306,7 @@
             "VC-03",
             "VC-04"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Ordenar la relación entre término, pista y sentido. Revisar por ID si la secuencia exige una decisión léxica o únicamente ordenar fuentes y conclusiones."
         },
         {
           "mode": "clasificar",
@@ -267,9 +315,10 @@
             "VC-01",
             "VC-02",
             "VC-03",
-            "VC-04"
+            "VC-04",
+            "VC-05"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Reconocer el sentido contextual y atribuir afirmaciones a la fuente correcta. Revisar por ID si la decisión exige vocabulario o solo localizar el origen de la afirmación."
         },
         {
           "mode": "quiz",
@@ -278,9 +327,10 @@
             "VC-01",
             "VC-02",
             "VC-03",
-            "VC-04"
+            "VC-04",
+            "VC-05"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Seleccionar el sentido contextual, incluido el caso de varias fuentes. Revisar por ID dónde la respuesta requiere interpretar un término y dónde basta recuperar un dato."
         },
         {
           "mode": "construir",
@@ -289,9 +339,10 @@
             "VC-01",
             "VC-02",
             "VC-03",
-            "VC-04"
+            "VC-04",
+            "VC-05"
           ],
-          "operation": "Correspondencia prevista de reformulación, contraste, acepciones y alcance. Verificar la asignación de IDs reales antes del cierre."
+          "operation": "Ordenar la relación entre término, pista y sentido. Revisar por ID si la secuencia exige una decisión léxica o únicamente ordenar fuentes y conclusiones."
         }
       ],
       "acceptance": [
@@ -309,6 +360,13 @@
             "channel": "documento oficial local",
             "results_reviewed": 1,
             "finding": "P. física 6: lexicología y semántica contextual. P. física 13: sustitución de un término conservando el sentido y la coherencia de la oración."
+          },
+          {
+            "query": "What Works Clearinghouse grades 4–9 derive meanings unknown words using context y PowerUp WHAT WORKS context clues",
+            "date": "2026-12-10",
+            "channel": "web",
+            "results_reviewed": 2,
+            "finding": "El modelado y las pistas graduales respaldan el diseño. La dificultad preuniversitaria local exige validación propia."
           }
         ],
         "resources": [
@@ -326,11 +384,41 @@
             "quality": "Formación docente",
             "limitations": "Recurso consultado para Inferencias y reutilizado como apoyo de diseño. Su alcance no verifica dificultad PHUMA en vocabulario.",
             "decision": "REFUERZA"
+          },
+          {
+            "id": "wwc-2022-contexto",
+            "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/WWC-practice-guide-reading-intervention-full-text.pdf",
+            "title": "Providing Reading Interventions for Students in Grades 4–9",
+            "producer": "What Works Clearinghouse, Institute of Education Sciences",
+            "lineage": "wwc-2022",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "PARCIAL",
+            "locator": "Recomendación 3A, paso 3, pp. impresas 26–27",
+            "finding": "Modelar la búsqueda de pistas desde la oración de la palabra hacia las oraciones vecinas. Explicar cuándo el texto deja el sentido indeterminado.",
+            "quality": "Guía de práctica fundada en evidencia para intervención lectora.",
+            "limitations": "Se consultó la sección pertinente. La población de grados 4–9 y el contexto estadounidense limitan la transferencia al preuniversitario hondureño.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "powerup-contexto",
+            "url": "https://www.readingrockets.org/topics/vocabulary/articles/using-context-clues-understand-word-meanings",
+            "title": "Using Context Clues to Understand Word Meanings",
+            "producer": "Judy Zorfass y Tracy Gray, PowerUp WHAT WORKS",
+            "lineage": "powerup-what-works",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Helping struggling students use context clues y Embedded supports in digital text",
+            "finding": "Modela preguntas para elegir pistas pertinentes y propone apoyos de marcado textual en materiales digitales.",
+            "quality": "Recurso didáctico aplicado con ejemplo de aula y alternativas de apoyo.",
+            "limitations": "Ejemplo de cuarto grado. Se consultó el texto; no se reprodujo el video y no aporta medición PHUMA.",
+            "decision": "REFUERZA"
           }
         ],
-        "coverage_note": "Ancla curricular y ejemplo oficial de sustitución; recurso didáctico previo para el uso de pistas.",
+        "coverage_note": "Ancla curricular y ejemplo oficial de sustitución. WWC y PowerUp respaldan las ayudas contextuales. El legado PAA aporta diagnóstico de alcance y certeza, sin adjudicación.",
         "stop_reason": "Contraste cualitativo suficiente para el piloto. Pendiente validación de la ruta pública y cierre bilateral.",
-        "limitations": "Sin calibración de dificultad por nivel ni cobertura de otros ejercicios léxicos como registro, tono y matices de certeza.",
+        "limitations": "Comparación cualitativa sin tiempos medidos. Sigue pendiente verificar los perfiles por modalidad, registro y tono y la dificultad PHUMA de cada familia.",
         "profiles": [
           {
             "level": "principiante",
@@ -338,7 +426,9 @@
               "PHUMA-UNAH-2026"
             ],
             "external_resource_ids": [
-              "intef-inferencia"
+              "intef-inferencia",
+              "wwc-2022-contexto",
+              "powerup-contexto"
             ],
             "operation": "Vincular la palabra con el hecho que la explica.",
             "reasoning_steps": "Vincular la palabra con el hecho que la explica.",
@@ -359,7 +449,9 @@
               "PHUMA-UNAH-2026"
             ],
             "external_resource_ids": [
-              "intef-inferencia"
+              "intef-inferencia",
+              "wwc-2022-contexto",
+              "powerup-contexto"
             ],
             "operation": "Identificar el rasgo que cambia entre dos situaciones.",
             "reasoning_steps": "Identificar el rasgo que cambia entre dos situaciones.",
@@ -380,19 +472,21 @@
               "PHUMA-UNAH-2026"
             ],
             "external_resource_ids": [
-              "intef-inferencia"
+              "intef-inferencia",
+              "wwc-2022-contexto",
+              "powerup-contexto"
             ],
-            "operation": "Integrar indicios del pasaje y descartar acepciones de otros contextos. Reformular el término sin ampliar lo que el pasaje afirma.",
-            "reasoning_steps": "Contrastar acepciones y conservar la condición delimitadora del término.",
+            "operation": "Integrar indicios del pasaje y descartar acepciones de otros contextos. Reformular el término sin ampliar lo que el pasaje afirma. Distinguir una hipótesis apoyada, una afirmación confirmada y un descarte. Atribuir cada indicio a su fuente.",
+            "reasoning_steps": "Contrastar acepciones y conservar la condición delimitadora del término. Mantener el grado de certeza de cada fuente.",
             "prerequisites": "Reconocer que una palabra puede tener varias acepciones.",
             "representations": "Organizador textual de pistas y sustitución.",
-            "reading_load": "Dos oraciones con pistas de una acepción.",
+            "reading_load": "Dos fuentes breves con pistas separadas, una afirmación tentativa y otra confirmada.",
             "distractors": "Significados habituales de la palabra en contextos diferentes.",
             "format": "Pasaje original y cuatro opciones.",
             "autonomy": "Práctica con ayuda a demanda y transferencia autónoma.",
             "time_basis": "Estimación cualitativa del volumen de lectura; sin medición.",
             "phuma_relation": "AMPLIACION",
-            "original_example": "Elegir entre acepciones",
+            "original_example": "Distinguir una estimación tentativa de una confirmación.",
             "decision": "La guía permite comparar la operación de sustitución contextual. La progresión propuesta es pedagógica."
           }
         ],
@@ -412,6 +506,20 @@
             ],
             "action": "REFUERZA",
             "rationale": "Usar textos originales con sustitución contextual, ejemplos resueltos y retirada de apoyos."
+          },
+          {
+            "objective_ids": [
+              "VC-05"
+            ],
+            "resource_ids": [
+              "wwc-2022-contexto",
+              "powerup-contexto"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Aplicar la búsqueda de pistas a dos fuentes, marcar el límite de la evidencia y pedir una reformulación autónoma en otro contexto."
           }
         ]
       },
@@ -437,6 +545,21 @@
             "topic": "Ejemplos y representaciones.",
             "decision": "Reutilizar la evidencia consultada el 2026-12-03 para alternar ejemplos resueltos con decisiones del lector, explicar la representación textual y retirar apoyos en transferencia.",
             "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+          },
+          {
+            "id": "wwc-2022-contexto",
+            "status": "CONSULTED",
+            "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/WWC-practice-guide-reading-intervention-full-text.pdf",
+            "date": "2026-12-10",
+            "study_type": "Guía de práctica fundada en evidencia para intervención lectora.",
+            "population": "Lectores de grados 4–9 que requieren intervención.",
+            "context": "Recomendación 3A, paso 3.",
+            "findings": "Modelar la búsqueda de pistas desde la oración de la palabra hacia las oraciones vecinas. Explicar cuándo el texto deja el sentido indeterminado.",
+            "contradictions": "Leer el contexto puede ser insuficiente en algunos pasajes.",
+            "confidence": "Guía de práctica para su contexto. Aplicación a esta ruta con alcance pedagógico provisional.",
+            "topic": "Lectura del contexto para inferir significado",
+            "decision": "Revelar la búsqueda de pistas cercanas y retirar esta ayuda en transferencia.",
+            "limitations": "Se consultó la sección pertinente. La población de grados 4–9 y el contexto estadounidense limitan la transferencia al preuniversitario hondureño."
           }
         ],
         "profiles": [
@@ -998,6 +1121,150 @@
             "selection_reason": "El apoyo textual permite mostrar la estrategia con SharedReview y retirarla en transferencia. La marcación y la respuesta abierta requieren mecanismos de validación adicionales.",
             "research_ids": [
               "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Controles nativos y foco en encabezado y retroalimentación.",
+              "screen_reader": "Organizador textual y estados anunciados; prueba con lector físico pendiente.",
+              "mobile": "Diseño adaptable de SharedReview, sujeto a prueba de esta ruta en el navegador.",
+              "low_bandwidth": "Texto local y sin activos remotos adicionales."
+            }
+          },
+          {
+            "id": "VC-05-family",
+            "objective_ids": [
+              "VC-05"
+            ],
+            "observable": "Distinguir una hipótesis apoyada, una afirmación confirmada y un descarte. Atribuir cada indicio a su fuente.",
+            "depth": "Integrar pistas de dos fuentes y comprobar a qué afirmación se aplica la certeza.",
+            "diagnosis": "VC-A5 permite observar si se atribuye el indicio a la fuente correcta y si se conserva la incertidumbre.",
+            "recovery": "Las palabras que expresan certeza o duda cambian lo que afirma el texto. Ubica el término en su fuente y distingue la pista que permite proponer algo de la prueba que permitiría confirmarlo.",
+            "return_path": "En el candidato, el selector y el panel docente ofrecen retorno al contexto de entrada.",
+            "clarity": "El pasaje señala el término y la consigna pide su sentido en ese contexto.",
+            "feedback": "La actividad y la transferencia explican por qué cada distractor pierde el sentido del pasaje.",
+            "worked_example": "«El origen del ruido es incierto. Cesó cuando apagaron el ventilador, pero en ese momento también se cerró la puerta». El cambio permite considerar dos explicaciones. Hace falta observarlas por separado para confirmar una.",
+            "fading": "Fundamento visible, ejemplo resuelto y pista voluntarios. En transferencia queda solo el pasaje y la decisión.",
+            "independent_oracle": "VC-T5. El inventario asocia con certeza el sello a un taller. El informe solo propone que la vasija guardaba semillas y deja el análisis de residuos pendiente. La respuesta debe preservar esa posibilidad.",
+            "transfer": "VC-T5",
+            "review": "Síntesis consultable a demanda y retorno voluntario a las actividades.",
+            "progress": "SharedReview guarda solamente la posición, con una clave independiente para cada contexto de entrada.",
+            "hypothesis": "Un ejemplo que explicita la pista favorece la justificación de una sustitución cuando se retira el apoyo.",
+            "indicator": "Observar si en un pasaje nuevo se elige la acepción correcta y se puede señalar el indicio pertinente.",
+            "representation": "Dos fichas breves con fuente identificada, afirmación y condición para verificarla.",
+            "representation_limit": "Las dos fichas comparten un objeto. La certeza de cada afirmación se decide con su propio indicio.",
+            "sequence_rationale": "Ofrecer un fundamento y un ejemplo consultable a demanda, pasar a un pasaje autónomo y conservar el acceso a la síntesis.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Ubicar una afirmación en su fuente.",
+                "depth": "Reconocimiento",
+                "provenance": "Diseño del candidato VC-A5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Las palabras que expresan certeza o duda cambian lo que afirma el texto. Ubica el término en su fuente y distingue la pista que permite proponer algo de la prueba que permitiría confirmarlo.",
+                "depth": "Comprensión",
+                "provenance": "Diseño del candidato VC-A5"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Distinguir una hipótesis apoyada, una afirmación confirmada y un descarte. Atribuir cada indicio a su fuente.",
+                "depth": "Aplicación guiada",
+                "provenance": "Diseño del candidato VC-A5"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Conservar el grado de certeza que expresa un término en su fuente.",
+                "depth": "Aplicación",
+                "provenance": "Guía PRE-U UNAH 2026, páginas físicas 6 y 13."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "VC-T5",
+                "depth": "Autónoma",
+                "provenance": "Diseño del candidato VC-A5"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Leer los datos explícitos antes de aplicar el fundamento.",
+                "provenance": "Diseño del candidato VC-A5"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Aplicar el fundamento con los pasos del organizador.",
+                "provenance": "Diseño del candidato VC-A5"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Justificar la decisión frente a las alternativas de la actividad.",
+                "provenance": "Diseño del candidato VC-A5"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Resolver un pasaje nuevo con el mismo criterio y sin pistas.",
+                "provenance": "Diseño del candidato VC-A5"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Organizador textual con ejemplo resuelto y práctica voluntaria.",
+                "simulation": false,
+                "learning": "Distinguir una hipótesis apoyada, una afirmación confirmada y un descarte. Atribuir cada indicio a su fuente.",
+                "cognitive_load": "Revela un paso a la vez.",
+                "evidence": "Principio de ejemplos y explicaciones reutilizado; efecto local sin medir.",
+                "accessibility": "Texto, controles nativos y posibilidad de seguir sin pista.",
+                "cost": "Reutiliza SharedReview y el contenido candidato.",
+                "verifiability": "Comprobar que el alumno interpreta VC-T5 sin pistas y preserva la fuente y su grado de certeza."
+              },
+              {
+                "id": "D2",
+                "design": "Marcar en las dos fichas el término de certeza y el indicio que lo justifica.",
+                "simulation": false,
+                "learning": "Atribuir cada indicio y el grado de certeza a su fuente.",
+                "cognitive_load": "Aísla la decisión antes de integrarla con el pasaje.",
+                "evidence": "Alternativa de diseño por contrastar.",
+                "accessibility": "Requiere selección por teclado y orden de lectura equivalente.",
+                "cost": "Añade contenido e interacción focal.",
+                "verifiability": "Evaluar la correspondencia entre pista marcada y acepción."
+              },
+              {
+                "id": "D3",
+                "design": "Proponer una sustitución abierta y justificarla con una pista.",
+                "simulation": false,
+                "learning": "Preservar el sentido y la función gramatical con una respuesta propia.",
+                "cognitive_load": "Introduce una segunda lectura; más apropiada una vez comprendido el criterio.",
+                "evidence": "Hipótesis basada en preguntas explicativas de WWC.",
+                "accessibility": "Justificaciones en texto y botones nativos.",
+                "cost": "Extiende contenido y retroalimentación del motor compartido.",
+                "verifiability": "Revisar equivalencia semántica y gramatical con una rúbrica."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El apoyo textual permite mostrar la estrategia con SharedReview y retirarla en transferencia. La marcación y la respuesta abierta requieren mecanismos de validación adicionales.",
+            "research_ids": [
+              "wwc-2022-contexto"
             ],
             "sequence": [
               "DIAGNOSTICAR",

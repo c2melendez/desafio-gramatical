@@ -124,6 +124,41 @@ export const VOCABULARY_REVIEW: ReviewRoute = {
       ],
       hint: "Identifica a qué zonas remite «allí» y compara esas zonas con el borde.",
     },
+    {
+      id: "VC-A5",
+      objectiveIds: ["VC-05"],
+      title: "Distinguir una hipótesis de una confirmación",
+      prompt:
+        "Ficha A: «El nombre y el año son legibles en la placa del puente». Ficha B: «La fecha de la reparación es tentativa. Se propuso al comparar dos fotografías sin fecha y falta cotejar el libro de obras». ¿Cómo debe quedar la fecha de la reparación en el registro?",
+      options: [
+        "Como fecha cierta, porque en la placa hay un año legible",
+        "Como fecha posible, pendiente de comprobación",
+        "Como fecha descartada, porque no figura en las fotografías",
+        "Como fecha registrada en el libro de obras",
+      ],
+      answer: "Como fecha posible, pendiente de comprobación",
+      explanation:
+        "La ficha B da un fundamento para proponer la fecha, pero indica que aún falta cotejar el libro. La ficha A solo habla de la placa y no confirma la reparación.",
+      errors: {
+        "Como fecha cierta, porque en la placa hay un año legible":
+          "La ficha A no vincula el año de la placa con la reparación.",
+        "Como fecha descartada, porque no figura en las fotografías":
+          "Las fotografías sustentaron una fecha posible; la falta de verificación no la descarta.",
+        "Como fecha registrada en el libro de obras":
+          "La ficha B dice que ese libro queda por cotejar.",
+      },
+      bridge: [
+        {
+          label: "Fundamento",
+          text: "Las palabras que expresan certeza o duda cambian lo que afirma el texto. Ubica el término en su fuente y distingue la pista que permite proponer algo de la prueba que permitiría confirmarlo.",
+        },
+        {
+          label: "Ejemplo resuelto",
+          text: "«El origen del ruido es incierto. Cesó cuando apagaron el ventilador, pero en ese momento también se cerró la puerta». El cambio permite considerar dos explicaciones. Hace falta observarlas por separado para confirmar una.",
+        },
+      ],
+      hint: "Vuelve a la ficha que habla de la reparación y localiza qué falta revisar.",
+    },
   ],
   transfer: [
     {
@@ -218,6 +253,30 @@ export const VOCABULARY_REVIEW: ReviewRoute = {
           "El manual señala explícitamente que el broche de la serie M es más ancho.",
       },
     },
+    {
+      id: "VC-T5",
+      objectiveIds: ["VC-05"],
+      title: "Leer el grado de certeza de cada fuente",
+      prompt:
+        "Inventario: «El sello de la vasija corresponde con seguridad al taller del valle». Informe de campo: «La función de la vasija es dudosa. Su forma sugiere que guardaba semillas, pero todavía no se analizaron los residuos del interior». ¿Qué interpretación conserva el sentido de «dudosa»?",
+      options: [
+        "Se comprobó el uso de la vasija al identificar el taller",
+        "Se descartó que la vasija pudiera guardar semillas",
+        "Guardar semillas es una posibilidad que aún requiere pruebas",
+        "El análisis de residuos ya permitió determinar su función",
+      ],
+      answer: "Guardar semillas es una posibilidad que aún requiere pruebas",
+      explanation:
+        "La forma sugiere un uso, y el informe precisa que falta analizar los residuos. La certeza del inventario corresponde al taller, no a la función.",
+      errors: {
+        "Se comprobó el uso de la vasija al identificar el taller":
+          "La procedencia y la función son afirmaciones distintas en las dos fuentes.",
+        "Se descartó que la vasija pudiera guardar semillas":
+          "El informe conserva ese uso como posibilidad apoyada por la forma.",
+        "El análisis de residuos ya permitió determinar su función":
+          "El análisis se menciona como trabajo pendiente.",
+      },
+    },
   ],
   summary: [
     { label: "Reformulación", text: "Busca una explicación cercana de la palabra." },
@@ -226,6 +285,10 @@ export const VOCABULARY_REVIEW: ReviewRoute = {
     {
       label: "Alcance",
       text: "Mantén las condiciones que delimitan dónde o cuándo se aplica la palabra.",
+    },
+    {
+      label: "Certeza",
+      text: "Distingue lo posible de lo comprobado y conserva la fuente de cada pista.",
     },
   ],
 };
