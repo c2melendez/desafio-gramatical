@@ -680,3 +680,25 @@ test('STEM-05 batches require the dependency snapshot observed by the native ind
  delete legacy.current_dependency_hashes;
  assert.deepEqual(batch(legacy,liveContext,path=>changed[path]).criteria,[]);
 });
+
+test('STEM-05 Operations cannot narrow without the actual B executor and oracle inputs',()=>{
+ const {x,context,receipts,current,digest}=reviewedCriterionFixture();
+ const paths=['qa/certification/rdg/operations-b-executor.mjs','qa/certification/rdg/visible-operation-oracle.mjs','src/lib/math-operations-r41-visible-oracle.ts'];
+ const real={scope:'MAT-ARIT-01',repository:'c2melendez/desafio-gramatical'};
+ const run=(included,owner='B')=>{
+  const bytes={...current,...Object.fromEntries(included.map(p=>[p,readFileSync(p)]))};
+  const added=Object.fromEntries(included.map(p=>[p,digest(bytes[p])]));
+  const dependencies={...context.dependencies,...added};
+  const policy={...context.criterion_dependencies,[owner]:[...context.criterion_dependencies[owner],...included]};
+  const ctx={...context,...real,dependencies,criterion_dependencies:policy};
+  const rs=receipts.map(r=>({...r,...real,dependencies:{...r.dependencies,...(r.criterion===owner?added:{})}}));
+  const index=indexEvidence({...x,dependencies:{...x.dependencies,...added},currentDependencies:dependencies});
+  const dossiers=assembleDossiers(index,rs,ctx);
+  const batch=playBatches(index,prioritizePending(index,[]),dossiers,new Map(),{receipts:rs,context:ctx,readDependency:p=>bytes[p]}).batches.find(b=>b.items.some(i=>i.id==='y'));
+  return batch.criteria;
+ };
+ assert.deepEqual(run([]),[]);
+ assert.deepEqual(run(paths.slice(0,2)),[]);
+ assert.deepEqual(run(paths,'A'),[]);
+ assert.deepEqual(run(paths),['H']);
+});
