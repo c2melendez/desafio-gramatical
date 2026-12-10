@@ -174,6 +174,26 @@ jobs:
                   expect(page.get_by_role('button', name='Comprobar', exact=True)).to_be_disabled()
                   page.get_by_role('link', name='Volver al panel docente', exact=False).first.press('Enter')
                   expect(page.get_by_role('heading', name='Panel docente ADM')).to_be_visible()
+              from urllib.parse import urlencode, urlparse, parse_qs
+              for title, area, topic in [
+                  ('Inferencias', 'espanol', 'Comprensión lectora'),
+                  ('Lectura crítica', 'espanol', 'Comprensión lectora'),
+                  ('Proporciones', 'matematicas', 'Aritmética'),
+                  ('Genética', 'naturales', 'Biología'),
+              ]:
+                  selection = dict(area=area, tema=topic, subtema=title, modo='quiz', nivel='intermedio')
+                  page.goto(base + '?' + urlencode(selection))
+                  link = page.get_by_role('link', name='Modo Repaso', exact=False)
+                  expect(link).to_be_visible()
+                  link.press('Enter')
+                  expect(page.get_by_role('heading', name=f'Modo Repaso: {title}', exact=True)).to_be_visible()
+                  expect(page.get_by_role('button', name='Necesito una pista', exact=True)).to_be_visible()
+                  page.get_by_role('button', name='Transferencia', exact=True).press('Enter')
+                  expect(page.get_by_role('button', name='Necesito una pista', exact=True)).to_have_count(0)
+                  page.get_by_role('link', name='Volver a los juegos', exact=False).first.press('Enter')
+                  expect(page.get_by_role('heading', name='Academia PHUMA Play', exact=True)).to_be_visible()
+                  assert {k: v[0] for k, v in parse_qs(urlparse(page.url).query).items()} == selection
+              page.goto(base + '?revision-docente=repaso')
               for scope, route in [('Operaciones','matematicas'),('Célula','naturales'),('Proporciones','matematicas')]:
                   for level, level_name in [('principiante','Básico'),('intermedio','Intermedio'),('avanzado','Avanzado')]:
                       for mode, mode_name in [('clasificar','Clasificar'),('quiz','Selección única'),('construir','Construir')]:

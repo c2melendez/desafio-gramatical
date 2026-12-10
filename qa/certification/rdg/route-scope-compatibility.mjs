@@ -98,10 +98,27 @@ export function cellR229ProviderBytes(path,actual){
 
 /** R3 changes exactly the Cell review binding. Never reconstruct arbitrary drift. */
 export function cellR3HistoricalIndex(actual){
+ actual=preLote1ReviewIndex(actual);
  const pin='83c7ffd19607eeafff7547ebba99cd82b5433d1d';
  if(cellBlob(actual)===pin)return actual;
  const src=actual.toString('utf8'),imp='import {CellReviewR3} from "@/components/review/CellReviewR2";\n',dispatch='  if(selected.area==="naturales"&&selected.tema==="Biología"&&selected.subtema==="Célula")return <CellReviewR3 back={back}/>;\n';
  if(src.split(imp).length!==2||src.split(dispatch).length!==2)return actual;
  const previous=Buffer.from(src.replace(imp,CELL_R2_IMPORT).replace(dispatch,CELL_R2_DISPATCH),'utf8');
  return cellBlob(previous)===pin?previous:actual;
+}
+
+// Recover the exact prior selector only for receipts whose expected hash still matches.
+function preLote1ReviewIndex(actual){
+ const source=actual.toString("utf8");
+ const additions=[
+  'import {reviewCandidateFor} from "@/components/review/ReviewEntry";\n',
+  ' const candidate = reviewCandidateFor(selection);\n',
+  '  const selectedCandidate = reviewCandidateFor(selected);\n  if(selectedCandidate)return <selectedCandidate.Preview back={back} context="student"/>;\n',
+ ];
+ const link='||resolveReviewCandidate(selection)||candidate)?<Link';
+ if(additions.some(line=>source.split(line).length!==2)||source.split(link).length!==2)return actual;
+ let previous=source;
+ for(const addition of additions)previous=previous.replace(addition,"");
+ const historical=Buffer.from(previous.replace(link,'||resolveReviewCandidate(selection))?<Link'),"utf8");
+ return cellBlob(historical)==='57f1054e6cfc10a332c250d185cee7110c11ecb7'?historical:actual;
 }
