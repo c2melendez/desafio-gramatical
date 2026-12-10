@@ -632,7 +632,13 @@ test('STEM-05 dependency-only batching retains insufficient and conflicting crit
  assert.deepEqual(plan().criteria,['F','G','H']);
  const newerReview=receipts.filter(r=>r.receipt_id!=='y:G:conflict').map(r=>r.criterion==='F'?{...r,score:3}:r);
  const mismatched=playBatches(index,prioritizePending(index,[]),d,new Map(),{...review,receipts:newerReview});
- assert.deepEqual(mismatched.batches.find(b=>b.items.some(i=>i.id==='y')).criteria,['F','G','H']);
+ assert.deepEqual(mismatched.batches.find(b=>b.items.some(i=>i.id==='y')).criteria,[]);
+ // The same criterion evidence is not enough if native row provenance differs.
+ for(const patch of [{blockers:['DEPENDENCY_CHANGED','LIVE_CONTENT_CHANGED']},{conflicts:['A']},{live_current:false}]){
+  const different={...d,records:d.records.map(r=>r.id==='y'?{...r,...patch}:r)};
+  const full=playBatches(index,prioritizePending(index,[]),different,new Map(),review).batches.find(b=>b.items.some(i=>i.id==='y'));
+  assert.deepEqual(full.criteria,[]);
+ }
  assert.throws(()=>playBatches(index,prioritizePending(index,[]),d,new Map(),{...review,context:{...context,scope:'different'}}),/context mismatch/);
  assert.equal(d.new_pass,0);
  // A dossier cannot narrow an actual content or scope blocker to a dependency-only task.
