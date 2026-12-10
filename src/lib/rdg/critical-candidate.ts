@@ -36,10 +36,10 @@ export const CRITICAL_REVIEW:ReviewRoute={
         },
         {
           "label": "Control",
-          "text": "Distingue una afirmación comprobable de una comprobada. Ejemplo resuelto: «se prestaron 20 libros» se puede contrastar con el registro; «fue el mejor servicio» exige definir un criterio de calidad."
+          "text": "Distingue una afirmación comprobable de una comprobada. Ejemplo resuelto: En el pictograma de un vivero, cada símbolo representa cuatro bandejas. El huerto norte tiene tres símbolos y el sur tiene dos: son 12 y 8 bandejas, respectivamente. El norte preparó cuatro bandejas más; para decir que trabajó mejor harían falta criterios y datos de calidad."
         }
       ],
-      "hint": "Relaciona las condiciones del caso antes de elegir.",
+      "hint": "Distingue los datos que pueden verificarse de una comparación que necesita criterios.",
       "matrix": {
         "caption": "Clasificación de afirmaciones",
         "columns": [
@@ -92,7 +92,7 @@ export const CRITICAL_REVIEW:ReviewRoute={
           "text": "Comparar con cubierta bajo condiciones similares. Ejemplo resuelto: para evaluar si una lámpara reduce consumo, compara energía usada con igual tiempo de encendido e iluminación equivalente; su color no mide consumo."
         }
       ],
-      "hint": "Relaciona las condiciones del caso antes de elegir."
+      "hint": "Busca evidencia que compare las condiciones térmicas con y sin cubierta."
     },
     {
       "id": "LC-A3",
@@ -128,7 +128,7 @@ export const CRITICAL_REVIEW:ReviewRoute={
           "text": "No se explica cómo se seleccionaron los entrevistados. Ejemplo resuelto: si un club encuesta solo a sus socios más activos, las respuestas pueden ser verdaderas, pero no representan necesariamente a todos los socios."
         }
       ],
-      "hint": "Relaciona las condiciones del caso antes de elegir."
+      "hint": "Busca si el anuncio explica cómo eligió a los entrevistados y limita la conclusión a lo que esos datos permiten."
     }
   ],
   "transfer": [
