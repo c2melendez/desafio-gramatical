@@ -1,4 +1,4 @@
-// One candidate audit for four scopes. Reuse the M4 browser install, compiled CSS,
+// One candidate audit for the shared routes. Reuse the M4 browser install, compiled CSS,
 // native SharedReview and original stimuli. No public navigation or semantic PASS.
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
@@ -21,6 +21,7 @@ const specs=[
  {scope:'proportions',title:'Proporciones',prefix:'PR',guided:[52/8*14,6*2500/100,5*18/15,96*7/12,144/(3*4)*5*6,42*2/7+24/4,76/4*9].map(String),transfer:[35*18/10,15*320/100,8*(15-3)/6,12/3*5,(142-14*5)/9,35*2/7+48/8,150/6*14*88/100].map(String)},
  {scope:'inference',title:'Inferencias',prefix:'IN',guided:['El grupo probablemente no verá esa función','La humedad dificultó que las piezas estuvieran listas','El sistema nuevo pudo contribuir, pero no se aisló su efecto'],transfer:['Nuria probablemente busca algo que olvidó','Dependía de información que todavía no estaba disponible','El horario pudo ayudar, pero la gratuidad también pudo influir']},
  {scope:'critical',title:'Lectura crítica',prefix:'LC',guided:['La afirmación de que es el espacio más acogedor','Mediciones comparables de gradas cubiertas y descubiertas en horarios equivalentes','El anuncio busca persuadir y la selección desconocida limita la generalización'],transfer:['Que se repararon seis pupitres','Los tiempos de espera antes y después, con demanda y personal comparables','La selección de casos y la ausencia de comparación impiden establecer superioridad general']},
+ {scope:'vocabulary',title:'Vocabulario en contexto',prefix:'VC',guided:['Pérdida','Breve','Nivel del edificio','La intervención se puede deshacer donde se conserva el barniz original','Como fecha posible, pendiente de comprobación'],transfer:['Cambiar la fecha','A intervalos','Grupo organizado para colaborar','Las correas de los relojes de la serie L pueden sustituirse entre sí','Guardar semillas es una posibilidad que aún requiere pruebas']},
  {scope:'genetics',title:'Genética',prefix:'GE',guided:['La información de la región de ADN se transcribe en ARN','50 %','El ambiente puede influir en el fenotipo aun con genotipos iguales','A y O','Alteración numérica cromosómica','B+','Las hijas XX','La variante somática se detectó en piel, sin evidencia de transmisión germinal'],transfer:['ARN mensajero','25 %','Una comparación directa de las secuencias de ADN relevantes','A y B','Existe un cambio en la secuencia de ADN sin evidencia de cambio en el número cromosómico','A−','De la madre','La diferencia de color es observada, pero no demuestra una variante genética hereditaria']}
 ];
 try{
@@ -59,7 +60,7 @@ try{
    }finally{await context.close();}
   }
  }finally{await browser.close();}}
- assert.equal(records.length,16);
- const paths=[entry,'scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts'];
+ assert.equal(records.length,specs.length*4);
+ const paths=[entry,'scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts'];
  writeFileSync(join(out,'report.json'),JSON.stringify({authority:'ISOLATED_SHARED_REVIEW_BROWSER_NO_RDG_READY',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),dependencies:Object.fromEntries(paths.map(p=>[p,sha(readFileSync(p))])),stylesheet_sha256:sha(css),records,physical_device:false,screen_reader:false,new_pass:0},null,2)+'\n');
 }finally{if(server)await new Promise(r=>server.close(r));rmSync(tmp,{recursive:true,force:true});}

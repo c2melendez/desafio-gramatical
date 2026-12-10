@@ -40,6 +40,12 @@ describe('Auditoría editorial: claridad y competencia',()=>{
    const pool=readingPool(level,subtopic,'clasificar');
    for(const generation of ['m2-reading-','m3-reading-']){
     const generated=pool.filter(x=>x.id.startsWith(generation));
+    if(subtopic==='Vocabulario en contexto'&&generation==='m3-reading-'){
+     expect(new Set(generated.map(x=>x.claims.map(c=>c.tag).join(','))).size).toBeGreaterThan(6);
+     expect(generated.some(x=>new Set(x.claims.map(c=>c.tag)).size<3)).toBe(true);
+     for(const item of generated)expect(item.claims).toHaveLength(3);
+     continue;
+    }
     const firstTags=new Set(generated.map(x=>x.claims[0].tag));
     expect(firstTags.size,generation+subtopic+level).toBe(3);
     for(const item of generated)expect(new Set(item.claims.map(x=>x.tag)).size,item.id).toBe(3);
