@@ -72,6 +72,9 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
   // A scoped review can exclude a criterion only if its evidence and decision
   // agree with the dossier used by the native batch.
   const compatible=dependencyOnly?criteria.filter(k=>
+    // A receipt updated to current hashes cannot erase an observed invalidation.
+    // Until independent execution provenance is bound, affected criteria remain work.
+    !policy[k].some(path=>changed.includes(path))&&
     row.criteria[k].status==='ASSESSED_SUFFICIENT'&&
     row.criteria[k].evidence.some(v=>v.criteria_revision==='7.11'&&v.kind==='INDIVIDUAL_CRITERION')&&
     (!nativeById||isDeepStrictEqual(native?.criteria?.[k],row.criteria[k]))&&
