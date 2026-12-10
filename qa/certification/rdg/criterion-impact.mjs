@@ -63,10 +63,15 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
    observed.length===Object.keys(context.dependencies).length&&
    observed.every(([path,digest])=>hex(digest)&&
      own(context.dependencies,path)&&context.dependencies[path]===digest);
+ // CE01's witnessed classification evidence has inputs beyond the R205 route
+ // contract. Until a separately reviewed dependency policy and authenticated
+ // execution receipt exist, do not narrow these nine individual dossiers.
+ const cellCE01=/^science-m1-biologia-celula-clasificar-(principiante|intermedio|avanzado)-[012]$/;
  const records=assembled.records.map(row=>{
+  const heldCellWitness=context.scope==='NATURALES-01'&&cellCE01.test(row.id);
   const changed=indexed.get(row.id).changed_dependencies;
   const native=nativeById?.get(row.id);
-  const dependencyOnly=sameSnapshot&&(!nativeById||isDeepStrictEqual(native,row))&&row.native_queue==='REVALIDACION'&&row.live_current&&
+  const dependencyOnly=!heldCellWitness&&sameSnapshot&&(!nativeById||isDeepStrictEqual(native,row))&&row.native_queue==='REVALIDACION'&&row.live_current&&
     row.blockers.length>0&&row.blockers.every(x=>x==='DEPENDENCY_CHANGED')&&
     Array.isArray(changed)&&changed.length>0&&changed.every(path=>own(snapshot,path)&&mappedDependencies.has(path));
   // A scoped review can exclude a criterion only if its evidence and decision
