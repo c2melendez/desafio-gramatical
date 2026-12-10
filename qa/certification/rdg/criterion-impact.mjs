@@ -37,7 +37,9 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  // snapshot. Older indexes lack this evidence and retain full revalidation.
  const snapshot=index.current_dependency_hashes??{};
  const observed=Object.entries(snapshot);
- const sameSnapshot=observed.length>0&&
+ // Equal snapshots are insufficient if a contract dependency has no criterion owner.
+ const completePolicy=observed.every(([path])=>mappedDependencies.has(path));
+ const sameSnapshot=completePolicy&&observed.length>0&&
    observed.length===Object.keys(context.dependencies).length&&
    observed.every(([path,digest])=>hex(digest)&&
      own(context.dependencies,path)&&context.dependencies[path]===digest);
