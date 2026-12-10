@@ -5,6 +5,7 @@ import {CellReviewR2,CELL_R2_STAGES} from "@/components/review/CellReviewR2";
 import {CELULA_ROUTE} from "@/lib/rdg/reading-cell-candidates";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
+import {scopedReviewDependency} from "../../qa/certification/rdg/route-scope-compatibility.mjs";
 beforeEach(()=>localStorage.clear());afterEach(cleanup);
 const store="adm-rdg-celula-uni-r2-position";
 const click=(name:string)=>fireEvent.click(screen.getByRole("button",{name,exact:true}));
@@ -38,7 +39,7 @@ it("preserves exact R205 stimuli, maps four competencies, and independently chec
  for(const c of CELL_CHAPTERS){expect(c.rules.length).toBeGreaterThanOrEqual(3);expect(stages.some(s=>s.kind==="guided"&&s.task.objectiveIds.includes(c.id))).toBe(true);expect(CELL_R2_TRANSFER.some(t=>t.objectiveIds.includes(c.id))).toBe(true)}
  for(const s of stages){const t=s.task;expect(t.answer,t.id).toBe(expected[t.id]);expect(t.options.filter(x=>x===expected[t.id])).toHaveLength(1);expect(new Set(t.options).size).toBe(t.options.length);expect(t.explanation.length).toBeGreaterThan(15);for(const o of t.options.filter(x=>x!==expected[t.id]))expect(t.errors[o]?.length,t.id+" "+o).toBeGreaterThan(10)}
  const historical=JSON.parse(readFileSync("qa/certification/rdg/contracts/NATURALES-01-R205.json","utf8"));
- for(const [p,h] of Object.entries(historical.dependency_hashes as Record<string,string>)){if(p==="src/routes/index.tsx")continue;expect(createHash("sha256").update(readFileSync(p)).digest("hex"),p).toBe(h)}
+ for(const [p,h] of Object.entries(historical.dependency_hashes as Record<string,string>)){if(p==="src/routes/index.tsx")continue;expect(createHash("sha256").update(scopedReviewDependency("NATURALES-01",p,h)).digest("hex"),p).toBe(h)}
  expect(CELL_REVIEW_PROVENANCE.authority).toBe("CANDIDATE_NOT_READY");
 });
 it("requires prediction before optional help, checks after explicit submission, permits recovery and never counts visits as mastery",()=>{

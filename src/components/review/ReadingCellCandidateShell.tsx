@@ -1,9 +1,10 @@
 import type {ReactNode} from "react";
 import type {StudySelection} from "@/lib/study-context";
-import {IDEA_PRINCIPAL_ROUTE,CELULA_ROUTE} from "@/lib/rdg/reading-cell-candidates";
+import {CELULA_ROUTE} from "@/lib/rdg/reading-cell-candidates";
+import {MAIN_IDEA_REVIEW} from "@/lib/rdg/main-idea-review";
 import {ReadingCellReview} from "./ReadingCellReview";
 export function resolveReviewCandidate(selection:StudySelection){
- if(selection.area==="espanol"&&selection.tema==="Comprensión lectora"&&selection.subtema==="Idea principal")return IDEA_PRINCIPAL_ROUTE;
+ if(selection.area==="espanol"&&selection.tema==="Comprensión lectora"&&selection.subtema==="Idea principal")return MAIN_IDEA_REVIEW;
  if(selection.area==="naturales"&&selection.tema==="Biología"&&selection.subtema==="Célula")return CELULA_ROUTE;
  return null;
 }
