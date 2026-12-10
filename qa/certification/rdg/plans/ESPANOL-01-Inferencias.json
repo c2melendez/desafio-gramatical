@@ -108,7 +108,7 @@
           "prompt": "Antes de salir, Omar observó que el cartel del cine decía «función cancelada». Guardó las entradas y llamó a sus amigos para cambiar el plan. ¿Qué se puede inferir razonablemente?",
           "expected_reasoning": "El cartel anuncia la cancelación y el cambio de plan permite inferir que el grupo no verá esa función; no se conoce el destino del cine.",
           "feedback": "Una cancelación no demuestra cierre definitivo. No se menciona una compra nueva. El texto no indica dónde estaban sus amigos.",
-          "help": "Señala las pistas del texto y distingue lo probable de lo demostrado.",
+          "help": "Relaciona el aviso con la reacción de Omar; distingue lo que ocurrió de lo que solo podría ocurrir.",
           "acceptance": "Cuatro alternativas distintas, clave reconstruible y retroalimentación específica."
         },
         {
@@ -122,7 +122,7 @@
           "prompt": "En un taller de cerámica, el lote recién pintado debía secarse antes de entrar al horno. Una filtración elevó la humedad durante la noche. Al amanecer, las piezas seguían húmedas y la encargada retrasó la cocción. ¿Qué explica mejor el retraso?",
           "expected_reasoning": "La condición de secado, la humedad y las piezas aún húmedas forman una cadena causal compatible con el retraso.",
           "feedback": "Un retraso no implica abandonar la producción. No hay dato de avería. El texto sitúa el secado antes de la cocción.",
-          "help": "Señala las pistas del texto y distingue lo probable de lo demostrado.",
+          "help": "Identifica el requisito previo a la cocción y el cambio ambiental que lo afecta.",
           "acceptance": "Cuatro alternativas distintas, clave reconstruible y retroalimentación específica."
         },
         {
@@ -136,7 +136,7 @@
           "prompt": "Una cooperativa comparó entregas antes y después de cambiar sus rutas. En el primer mes del nuevo sistema hubo menos retrasos, pero también disminuyó el volumen de pedidos. ¿Qué conclusión está mejor sustentada?",
           "expected_reasoning": "Dos factores variaron al mismo tiempo; los datos no permiten atribuir todo el resultado al sistema nuevo ni descartar su contribución.",
           "feedback": "Atribuye causalidad exclusiva sin controlar el volumen. Generaliza a todos los casos a partir de un mes. Niega una contribución que no fue descartada.",
-          "help": "Señala las pistas del texto y distingue lo probable de lo demostrado.",
+          "help": "Busca los dos factores que cambiaron simultáneamente antes de atribuir una causa.",
           "acceptance": "Cuatro alternativas distintas, clave reconstruible y retroalimentación específica."
         }
       ],
@@ -397,6 +397,465 @@
             ],
             "action": "REFUERZA",
             "rationale": "Modelar la conexión de indicios y la justificación de límites con textos originales."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-03",
+            "study_type": "Guía práctica WWC; página de recomendaciones consultada.",
+            "population": "K–12 y postsecundaria; tamaños individuales no verificados.",
+            "context": "Ciencias y otras áreas de alto contenido.",
+            "findings": "Evidencia moderada para ejemplos alternados y gráficos con explicaciones; mínima para preguntas previas; fuerte para recuperación y preguntas explicativas.",
+            "contradictions": "No se verificaron estudios individuales ni contradicciones; recomendaciones de fuerza distinta.",
+            "confidence": "Moderada para el diseño general. La aplicación a estos objetivos de lectura es una hipótesis didáctica.",
+            "topic": "Ejemplos y representaciones.",
+            "decision": "Reutilizar la evidencia consultada el 2026-12-03 para alternar ejemplos resueltos con decisiones del lector, explicar la representación textual y retirar apoyos en transferencia.",
+            "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "IN-01-family",
+            "objective_ids": [
+              "IN-01"
+            ],
+            "observable": "Conectar indicios de acciones con conclusión plausible.",
+            "depth": "Literal e inferencial breve.",
+            "diagnosis": "IN-A1 · Dato, inferencia y suposición. Registrar el tipo de error indicado por la decisión guiada, sin calificación.",
+            "recovery": "Un dato explícito es lo que el texto dice; una inferencia es una conclusión apoyada en indicios, y una suposición no tiene apoyo suficiente. Aquí, el dato explícito es que la función está cancelada.",
+            "return_path": "Navegación voluntaria y retorno contextual mediante SharedReview en la auditoría del candidato.",
+            "clarity": "Pasaje completo, consigna explícita y explicación vinculada al indicio o criterio evaluado.",
+            "feedback": "Causa del distractor elegido y explicación de la decisión en IN-A1 y IN-T1.",
+            "worked_example": "si un aviso dice que se suspendió una excursión y el grupo devuelve los permisos, es razonable inferir que cambiará el plan; no que la escuela cerró.",
+            "fading": "Primer fundamento visible, pasos y pista a demanda en guiado. Transferencia con pasaje completo y sin organizador ni pista.",
+            "independent_oracle": "Resolución manual desde el pasaje visible de IN-T1: El atril vacío por sí solo no identifica el objeto. Revisar la mochila y regresar al salón anterior apoya la búsqueda de algo olvidado; no aporta evidencia sobre daño, fin del ensayo ni abandono colectivo.",
+            "transfer": "IN-T1",
+            "review": "Volver voluntariamente a los fundamentos y a la síntesis de la ruta.",
+            "progress": "El candidato permite guardar la posición por ruta y revisión. La posición no acredita dominio.",
+            "hypothesis": "El ejemplo y el organizador ayudan a separar lo afirmado de lo probable antes de retirar apoyos.",
+            "indicator": "Comparar el tipo de error en un pasaje nuevo sin ayudas antes y después de la ruta. Sin medición estudiantil.",
+            "representation": "Cadena de indicios explícitos y conclusión probable",
+            "representation_limit": "Organizador textual del razonamiento. La calidad de una conclusión se determina a partir del pasaje completo.",
+            "sequence_rationale": "Partir de una decisión voluntaria, revelar relaciones y ejemplo según necesidad, sintetizar y usar el mismo criterio con otro pasaje. La previsión de la respuesta es una opción de razonamiento, no una pantalla obligatoria.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Lectura literal de acciones y avisos",
+                "depth": "Reconocimiento",
+                "provenance": "Correspondencia con el candidato de Repaso IN-A1",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Un dato explícito es lo que el texto dice; una inferencia es una conclusión apoyada en indicios, y una suposición no tiene apoyo suficiente. Aquí, el dato explícito es que la función está cancelada.",
+                "depth": "Comprensión",
+                "provenance": "Correspondencia con el candidato de Repaso IN-A1"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Conectar el aviso con la reacción y limitar la conclusión al episodio",
+                "depth": "Aplicación guiada",
+                "provenance": "Correspondencia con el candidato de Repaso IN-A1"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Distinguir dato explícito, inferencia razonable y suposición sin apoyo.",
+                "depth": "Aplicación",
+                "provenance": "Guía PRE-U UNAH 2026, p. impresa 5; Guía PAA College Board, p. física 11, como apoyo."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "IN-T1",
+                "depth": "Autónoma",
+                "provenance": "Correspondencia con el candidato de Repaso IN-A1"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Leer los datos explícitos antes de aplicar el fundamento.",
+                "provenance": "Diseño didáctico del candidato IN-A1"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Aplicar el fundamento con los pasos del organizador.",
+                "provenance": "Diseño didáctico del candidato IN-A1"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Justificar la decisión frente a las alternativas de la actividad.",
+                "provenance": "Diseño didáctico del candidato IN-A1"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Resolver un pasaje nuevo con el mismo criterio y sin pistas.",
+                "provenance": "Diseño didáctico del candidato IN-A1"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Cadena de indicios explícitos y conclusión probable con ejemplo resuelto y práctica voluntaria",
+                "simulation": false,
+                "learning": "Separar lo afirmado de lo probable",
+                "cognitive_load": "Revela un paso a la vez.",
+                "evidence": "Principio de ejemplos y explicaciones reutilizado; efecto local sin medir.",
+                "accessibility": "Texto, controles nativos y posibilidad de seguir sin pista.",
+                "cost": "Reutiliza SharedReview y el contenido candidato.",
+                "verifiability": "Comprobar que el ejemplo y la pista no aparecen al resolver IN-T1."
+              },
+              {
+                "id": "D2",
+                "design": "Escoger entre una conclusión prudente y dos supuestos sin apoyo",
+                "simulation": false,
+                "learning": "Separar lo afirmado de lo probable",
+                "cognitive_load": "Aísla la decisión antes de integrarla con el pasaje.",
+                "evidence": "Alternativa de diseño por contrastar.",
+                "accessibility": "Requiere selección por teclado y orden de lectura equivalente.",
+                "cost": "Añade contenido e interacción focal.",
+                "verifiability": "Comparar errores específicos y verificar interacción por teclado."
+              },
+              {
+                "id": "D3",
+                "design": "Comparar dos justificaciones de la misma respuesta, una con un salto de razonamiento",
+                "simulation": false,
+                "learning": "Explicar por qué una justificación es pertinente y la otra insuficiente.",
+                "cognitive_load": "Introduce una segunda lectura; más apropiada una vez comprendido el criterio.",
+                "evidence": "Hipótesis basada en preguntas explicativas de WWC.",
+                "accessibility": "Justificaciones en texto y botones nativos.",
+                "cost": "Extiende contenido y retroalimentación del motor compartido.",
+                "verifiability": "Pedir una nueva justificación y comprobar que cita evidencia pertinente."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El organizador ya aplicado permite enseñar este objetivo con evidencia textual y retirar apoyos con el mismo motor. D2 y D3 pueden cubrir errores persistentes si se observan.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Controles nativos y foco en encabezado y retroalimentación.",
+              "screen_reader": "Organizador textual y estados anunciados; prueba con lector físico pendiente.",
+              "mobile": "Mismo motor adaptable sujeto a M4 en el SHA candidato.",
+              "low_bandwidth": "Texto local y sin activos remotos adicionales."
+            }
+          },
+          {
+            "id": "IN-02-family",
+            "objective_ids": [
+              "IN-02"
+            ],
+            "observable": "Integrar condición, cambio y consecuencia.",
+            "depth": "Inferencia de varias proposiciones.",
+            "diagnosis": "IN-A2 · Conectar causas y efectos. Registrar el tipo de error indicado por la decisión guiada, sin calificación.",
+            "recovery": "Una condición necesaria debe cumplirse para que ocurra un paso; una causa explica un cambio con evidencia pertinente. Aquí, las piezas deben secarse antes de cocerse.",
+            "return_path": "Navegación voluntaria y retorno contextual mediante SharedReview en la auditoría del candidato.",
+            "clarity": "Pasaje completo, consigna explícita y explicación vinculada al indicio o criterio evaluado.",
+            "feedback": "Causa del distractor elegido y explicación de la decisión en IN-A2 y IN-T2.",
+            "worked_example": "si una impresora necesita papel y el depósito está vacío, la falta de papel explica que no imprima; no demuestra una avería del motor.",
+            "fading": "Primer fundamento visible, pasos y pista a demanda en guiado. Transferencia con pasaje completo y sin organizador ni pista.",
+            "independent_oracle": "Resolución manual desde el pasaje visible de IN-T2: El gráfico requiere cifras definitivas y estas llegan después del cierre; el texto ya estaba disponible. Una avería o pérdida de páginas exigiría datos ausentes.",
+            "transfer": "IN-T2",
+            "review": "Volver voluntariamente a los fundamentos y a la síntesis de la ruta.",
+            "progress": "El candidato permite guardar la posición por ruta y revisión. La posición no acredita dominio.",
+            "hypothesis": "El ejemplo y el organizador ayudan a reconstruir el requisito antes de atribuir una causa antes de retirar apoyos.",
+            "indicator": "Comparar el tipo de error en un pasaje nuevo sin ayudas antes y después de la ruta. Sin medición estudiantil.",
+            "representation": "Cadena condición, cambio y consecuencia",
+            "representation_limit": "Organizador textual del razonamiento. La calidad de una conclusión se determina a partir del pasaje completo.",
+            "sequence_rationale": "Partir de una decisión voluntaria, revelar relaciones y ejemplo según necesidad, sintetizar y usar el mismo criterio con otro pasaje. La previsión de la respuesta es una opción de razonamiento, no una pantalla obligatoria.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer orden temporal y requisitos explícitos",
+                "depth": "Reconocimiento",
+                "provenance": "Correspondencia con el candidato de Repaso IN-A2",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Una condición necesaria debe cumplirse para que ocurra un paso; una causa explica un cambio con evidencia pertinente. Aquí, las piezas deben secarse antes de cocerse.",
+                "depth": "Comprensión",
+                "provenance": "Correspondencia con el candidato de Repaso IN-A2"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Ubicar el requisito de secado y explicar cómo la humedad afecta su cumplimiento",
+                "depth": "Aplicación guiada",
+                "provenance": "Correspondencia con el candidato de Repaso IN-A2"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Reconstruir una relación causal o de condición a partir de indicios.",
+                "depth": "Aplicación",
+                "provenance": "Guía PRE-U UNAH 2026, p. impresa 5; Guía PAA College Board, p. física 11, como apoyo."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "IN-T2",
+                "depth": "Autónoma",
+                "provenance": "Correspondencia con el candidato de Repaso IN-A2"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Leer los datos explícitos antes de aplicar el fundamento.",
+                "provenance": "Diseño didáctico del candidato IN-A2"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Aplicar el fundamento con los pasos del organizador.",
+                "provenance": "Diseño didáctico del candidato IN-A2"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Justificar la decisión frente a las alternativas de la actividad.",
+                "provenance": "Diseño didáctico del candidato IN-A2"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Resolver un pasaje nuevo con el mismo criterio y sin pistas.",
+                "provenance": "Diseño didáctico del candidato IN-A2"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Cadena condición, cambio y consecuencia con ejemplo resuelto y práctica voluntaria",
+                "simulation": false,
+                "learning": "Reconstruir el requisito antes de atribuir una causa",
+                "cognitive_load": "Revela un paso a la vez.",
+                "evidence": "Principio de ejemplos y explicaciones reutilizado; efecto local sin medir.",
+                "accessibility": "Texto, controles nativos y posibilidad de seguir sin pista.",
+                "cost": "Reutiliza SharedReview y el contenido candidato.",
+                "verifiability": "Comprobar que el ejemplo y la pista no aparecen al resolver IN-T2."
+              },
+              {
+                "id": "D2",
+                "design": "Ordenar condición y consecuencia en tarjetas con lectura equivalente",
+                "simulation": false,
+                "learning": "Reconstruir el requisito antes de atribuir una causa",
+                "cognitive_load": "Aísla la decisión antes de integrarla con el pasaje.",
+                "evidence": "Alternativa de diseño por contrastar.",
+                "accessibility": "Requiere selección por teclado y orden de lectura equivalente.",
+                "cost": "Añade contenido e interacción focal.",
+                "verifiability": "Comparar errores específicos y verificar interacción por teclado."
+              },
+              {
+                "id": "D3",
+                "design": "Comparar dos justificaciones de la misma respuesta, una con un salto de razonamiento",
+                "simulation": false,
+                "learning": "Explicar por qué una justificación es pertinente y la otra insuficiente.",
+                "cognitive_load": "Introduce una segunda lectura; más apropiada una vez comprendido el criterio.",
+                "evidence": "Hipótesis basada en preguntas explicativas de WWC.",
+                "accessibility": "Justificaciones en texto y botones nativos.",
+                "cost": "Extiende contenido y retroalimentación del motor compartido.",
+                "verifiability": "Pedir una nueva justificación y comprobar que cita evidencia pertinente."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El organizador ya aplicado permite enseñar este objetivo con evidencia textual y retirar apoyos con el mismo motor. D2 y D3 pueden cubrir errores persistentes si se observan.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Controles nativos y foco en encabezado y retroalimentación.",
+              "screen_reader": "Organizador textual y estados anunciados; prueba con lector físico pendiente.",
+              "mobile": "Mismo motor adaptable sujeto a M4 en el SHA candidato.",
+              "low_bandwidth": "Texto local y sin activos remotos adicionales."
+            }
+          },
+          {
+            "id": "IN-03-family",
+            "objective_ids": [
+              "IN-03"
+            ],
+            "observable": "Contrastar explicaciones compatibles y evitar causalidad no demostrada.",
+            "depth": "Criterial con dos factores.",
+            "diagnosis": "IN-A3 · Evaluar límites de una conclusión. Registrar el tipo de error indicado por la decisión guiada, sin calificación.",
+            "recovery": "Una asociación muestra que dos hechos varían juntos; por sí sola no demuestra causalidad. Aquí se observaron menos retrasos.",
+            "return_path": "Navegación voluntaria y retorno contextual mediante SharedReview en la auditoría del candidato.",
+            "clarity": "Pasaje completo, consigna explícita y explicación vinculada al indicio o criterio evaluado.",
+            "feedback": "Causa del distractor elegido y explicación de la decisión en IN-A3 y IN-T3.",
+            "worked_example": "si un comedor agrega una caja y al mismo tiempo disminuyen los clientes, una fila más corta no permite aislar el efecto de la nueva caja.",
+            "fading": "Primer fundamento visible, pasos y pista a demanda en guiado. Transferencia con pasaje completo y sin organizador ni pista.",
+            "independent_oracle": "Resolución manual desde el pasaje visible de IN-T3: En abril coinciden nuevo horario, gratuidad y mayor asistencia. El contraste de dos meses admite ambas contribuciones posibles, sin aislar ninguna ni establecer tendencia.",
+            "transfer": "IN-T3",
+            "review": "Volver voluntariamente a los fundamentos y a la síntesis de la ruta.",
+            "progress": "El candidato permite guardar la posición por ruta y revisión. La posición no acredita dominio.",
+            "hypothesis": "El ejemplo y el organizador ayudan a limitar una atribución a la fuerza de los datos antes de retirar apoyos.",
+            "indicator": "Comparar el tipo de error en un pasaje nuevo sin ayudas antes y después de la ruta. Sin medición estudiantil.",
+            "representation": "Comparación de dos factores simultáneos",
+            "representation_limit": "Organizador textual del razonamiento. La calidad de una conclusión se determina a partir del pasaje completo.",
+            "sequence_rationale": "Partir de una decisión voluntaria, revelar relaciones y ejemplo según necesidad, sintetizar y usar el mismo criterio con otro pasaje. La previsión de la respuesta es una opción de razonamiento, no una pantalla obligatoria.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Identificar qué cambió y qué resultado se observó",
+                "depth": "Reconocimiento",
+                "provenance": "Correspondencia con el candidato de Repaso IN-A3",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Una asociación muestra que dos hechos varían juntos; por sí sola no demuestra causalidad. Aquí se observaron menos retrasos.",
+                "depth": "Comprensión",
+                "provenance": "Correspondencia con el candidato de Repaso IN-A3"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Distinguir coincidencia de causa aislada cuando cambian ruta y volumen",
+                "depth": "Aplicación guiada",
+                "provenance": "Correspondencia con el candidato de Repaso IN-A3"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Evaluar fuerza y alcance de una inferencia.",
+                "depth": "Aplicación",
+                "provenance": "Guía PRE-U UNAH 2026, p. impresa 5; Guía PAA College Board, p. física 11, como apoyo."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "IN-T3",
+                "depth": "Autónoma",
+                "provenance": "Correspondencia con el candidato de Repaso IN-A3"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Leer los datos explícitos antes de aplicar el fundamento.",
+                "provenance": "Diseño didáctico del candidato IN-A3"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Aplicar el fundamento con los pasos del organizador.",
+                "provenance": "Diseño didáctico del candidato IN-A3"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Justificar la decisión frente a las alternativas de la actividad.",
+                "provenance": "Diseño didáctico del candidato IN-A3"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Resolver un pasaje nuevo con el mismo criterio y sin pistas.",
+                "provenance": "Diseño didáctico del candidato IN-A3"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "design": "Comparación de dos factores simultáneos con ejemplo resuelto y práctica voluntaria",
+                "simulation": false,
+                "learning": "Limitar una atribución a la fuerza de los datos",
+                "cognitive_load": "Revela un paso a la vez.",
+                "evidence": "Principio de ejemplos y explicaciones reutilizado; efecto local sin medir.",
+                "accessibility": "Texto, controles nativos y posibilidad de seguir sin pista.",
+                "cost": "Reutiliza SharedReview y el contenido candidato.",
+                "verifiability": "Comprobar que el ejemplo y la pista no aparecen al resolver IN-T3."
+              },
+              {
+                "id": "D2",
+                "design": "Contrastar dos observaciones hipotéticas que sí separarían los factores",
+                "simulation": false,
+                "learning": "Limitar una atribución a la fuerza de los datos",
+                "cognitive_load": "Aísla la decisión antes de integrarla con el pasaje.",
+                "evidence": "Alternativa de diseño por contrastar.",
+                "accessibility": "Requiere selección por teclado y orden de lectura equivalente.",
+                "cost": "Añade contenido e interacción focal.",
+                "verifiability": "Comparar errores específicos y verificar interacción por teclado."
+              },
+              {
+                "id": "D3",
+                "design": "Comparar dos justificaciones de la misma respuesta, una con un salto de razonamiento",
+                "simulation": false,
+                "learning": "Explicar por qué una justificación es pertinente y la otra insuficiente.",
+                "cognitive_load": "Introduce una segunda lectura; más apropiada una vez comprendido el criterio.",
+                "evidence": "Hipótesis basada en preguntas explicativas de WWC.",
+                "accessibility": "Justificaciones en texto y botones nativos.",
+                "cost": "Extiende contenido y retroalimentación del motor compartido.",
+                "verifiability": "Pedir una nueva justificación y comprobar que cita evidencia pertinente."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El organizador ya aplicado permite enseñar este objetivo con evidencia textual y retirar apoyos con el mismo motor. D2 y D3 pueden cubrir errores persistentes si se observan.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Controles nativos y foco en encabezado y retroalimentación.",
+              "screen_reader": "Organizador textual y estados anunciados; prueba con lector físico pendiente.",
+              "mobile": "Mismo motor adaptable sujeto a M4 en el SHA candidato.",
+              "low_bandwidth": "Texto local y sin activos remotos adicionales."
+            }
           }
         ]
       }

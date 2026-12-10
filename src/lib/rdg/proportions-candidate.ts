@@ -39,7 +39,7 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
           "text": "Si 12 etiquetas cuestan L 18, cada una cuesta L 1.50; 18 etiquetas cuestan L 27. Para comparar paquetes, divide cada precio entre su cantidad."
         }
       ],
-      "hint": "Identifica la relación que se mantiene y las unidades de la cantidad solicitada."
+      "hint": "Calcula primero el precio de una unidad de longitud."
     },
     {
       "id": "PR-A2",
@@ -75,7 +75,7 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
           "text": "En un plano 1:750, 4 cm equivalen a 3000 cm reales, es decir 30 m; si el mapa indica km por cm, multiplica directamente por esa tasa."
         }
       ],
-      "hint": "Identifica la relación que se mantiene y las unidades de la cantidad solicitada."
+      "hint": "Convierte la distancia del plano a la distancia real antes de cambiar de centímetros a metros."
     },
     {
       "id": "PR-A3",
@@ -111,7 +111,7 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
           "text": "Una tarea de 36 horas-persona tarda 9 horas con 4 personas o 6 horas con 6. Si cambia la cuadrilla a mitad del trabajo, resta las horas-persona ya ejecutadas antes de dividir por el nuevo tamaño."
         }
       ],
-      "hint": "Identifica la relación que se mantiene y las unidades de la cantidad solicitada."
+      "hint": "Mantén constante el trabajo total: compara impresoras por horas."
     },
     {
       "id": "PR-A4",
@@ -147,7 +147,7 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
           "text": "En un reparto 2:7 de 45 fichas, cada parte vale 5; corresponden 10 y 35. Si a esos grupos se agregan 6 fichas al primero, se añaden 21 al segundo para conservar la razón."
         }
       ],
-      "hint": "Identifica la relación que se mantiene y las unidades de la cantidad solicitada."
+      "hint": "Suma las partes de la razón antes de repartir el total."
     },
     {
       "id": "PR-A5",
@@ -183,7 +183,7 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
           "text": "Si 4 máquinas producen 120 piezas en 3 horas, cada una produce 10 por hora; 6 máquinas en 5 horas producen 300. Si una bomba entrega 12 L/min durante 3 min y luego 8 L/min durante 2 min, entrega 36+16=52 L."
         }
       ],
-      "hint": "Identifica la relación que se mantiene y las unidades de la cantidad solicitada."
+      "hint": "Determina cuántas piezas produce un equipo en una hora."
     },
     {
       "id": "PR-A6",
@@ -219,7 +219,7 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
           "text": "En 30 L de razón 2:3 hay 12 L del primer componente. En 20 L de razón 1:4 hay 4 L; juntos aportan 16 L, no el promedio simple de las razones."
         }
       ],
-      "hint": "Identifica la relación que se mantiene y las unidades de la cantidad solicitada."
+      "hint": "Calcula la fracción de concentrado de cada mezcla por separado."
     },
     {
       "id": "PR-A7",
@@ -255,7 +255,7 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
           "text": "Si 5 artículos cuestan L 80, cada uno vale L 16. Si se entregan 9 y se cobra solo por 8, se pagan L 128; si no hay regalo y el precio unitario baja 25%, cada uno cuesta L 12."
         }
       ],
-      "hint": "Identifica la relación que se mantiene y las unidades de la cantidad solicitada."
+      "hint": "Distingue las unidades entregadas de las unidades que generan un cobro."
     }
   ],
   "transfer": [

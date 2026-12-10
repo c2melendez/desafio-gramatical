@@ -39,7 +39,7 @@ export const INFERENCE_REVIEW:ReviewRoute={
           "text": "Relaciona ambas pistas sin inventar hechos. Ejemplo resuelto: si un aviso dice que se suspendió una excursión y el grupo devuelve los permisos, es razonable inferir que cambiará el plan; no que la escuela cerró."
         }
       ],
-      "hint": "Señala las pistas del texto y distingue lo probable de lo demostrado."
+      "hint": "Relaciona el aviso con la reacción de Omar; distingue lo que ocurrió de lo que solo podría ocurrir."
     },
     {
       "id": "IN-A2",
@@ -75,7 +75,7 @@ export const INFERENCE_REVIEW:ReviewRoute={
           "text": "Las piezas aún estaban húmedas. Ejemplo resuelto: si una impresora necesita papel y el depósito está vacío, la falta de papel explica que no imprima; no demuestra una avería del motor."
         }
       ],
-      "hint": "Señala las pistas del texto y distingue lo probable de lo demostrado."
+      "hint": "Identifica el requisito previo a la cocción y el cambio ambiental que lo afecta."
     },
     {
       "id": "IN-A3",
@@ -111,7 +111,7 @@ export const INFERENCE_REVIEW:ReviewRoute={
           "text": "Menos pedidos: otra explicación posible. Ejemplo resuelto: si un comedor agrega una caja y al mismo tiempo disminuyen los clientes, una fila más corta no permite aislar el efecto de la nueva caja."
         }
       ],
-      "hint": "Señala las pistas del texto y distingue lo probable de lo demostrado."
+      "hint": "Busca los dos factores que cambiaron simultáneamente antes de atribuir una causa."
     }
   ],
   "transfer": [

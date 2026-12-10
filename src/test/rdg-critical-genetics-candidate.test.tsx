@@ -62,7 +62,26 @@ it("Genética: eight visible foundations before response and optional worked exa
  expect(outcomes(["M","m"],["m","m"]).filter(x=>x==="mm").length*outcomes(["N","n"],["N","n"]).filter(x=>x==="nn").length/16).toBe(1/8);
  const births=["R","d"].flatMap(a=>["R","d"].flatMap(b=>["R","d"].map(c=>a+b+c)));
  expect(births.filter(x=>[...x].filter(y=>y==="R").length===2).length/births.length).toBe(3/8);
- console.log("ADM_GENETICS_REPASO_FOUNDATIONS "+JSON.stringify({foundations:8,worked_examples:10,transfer_preserved:8,renderer:"SharedReview",rdg_ready:false,new_pass:0}));
+ console.log("ADM_GENETICS_REPASO_FOUNDATIONS "+JSON.stringify({foundations:8,worked_examples:11,transfer_preserved:8,renderer:"SharedReview",rdg_ready:false,new_pass:0}));
+});
+
+it("Genética: applies codominance beyond ABO through optional guided practice",()=>{
+ const task=GENETICS_REVIEW.lessons.find(lesson=>lesson.id==="GE-A2")!;
+ const gametes=["L","P"];
+ const offspring=gametes.flatMap(first=>gametes.map(second=>first+second));
+ const expectedCount=14*offspring.filter(genotype=>new Set(genotype).size===2).length/offspring.length;
+ render(<ReviewActivity task={task}/>);
+ const organizer=screen.getByRole("region",{name:"Organizador de razonamiento"});
+ expect(organizer).toHaveTextContent("Con codominancia se observan los dos rasgos del heterocigoto");
+ expect(organizer).not.toHaveTextContent("LP × LP");
+ fireEvent.click(screen.getByRole("button",{name:"Revelar siguiente paso"}));
+ fireEvent.click(screen.getByRole("button",{name:"Revelar siguiente paso"}));
+ fireEvent.click(screen.getByRole("button",{name:"Revelar siguiente paso"}));
+ expect(organizer).toHaveTextContent("LP × LP");
+ expect(organizer).toHaveTextContent(`se esperan ${expectedCount} con líneas y puntos`);
+ cleanup();
+ render(<ReviewActivity task={GENETICS_REVIEW.transfer.find(item=>item.id==="GE-T2")!} transfer/>);
+ expect(screen.queryByText(/LP × LP/)).not.toBeInTheDocument();
 });
 
 it("CRITICAL_REVIEW: foundations before response and optional worked examples without transfer leakage",()=>{
