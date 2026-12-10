@@ -630,6 +630,9 @@ test('STEM-05 dependency-only batching retains insufficient and conflicting crit
  const review={receipts,context,readDependency};
  const plan=()=>playBatches(index,prioritizePending(index,[]),d,new Map(),review).batches.find(b=>b.items.some(i=>i.id==='y'));
  assert.deepEqual(plan().criteria,['F','G','H']);
+ const newerReview=receipts.filter(r=>r.receipt_id!=='y:G:conflict').map(r=>r.criterion==='F'?{...r,score:3}:r);
+ const mismatched=playBatches(index,prioritizePending(index,[]),d,new Map(),{...review,receipts:newerReview});
+ assert.deepEqual(mismatched.batches.find(b=>b.items.some(i=>i.id==='y')).criteria,['F','G','H']);
  assert.throws(()=>playBatches(index,prioritizePending(index,[]),d,new Map(),{...review,context:{...context,scope:'different'}}),/context mismatch/);
  assert.equal(d.new_pass,0);
  // A dossier cannot narrow an actual content or scope blocker to a dependency-only task.
