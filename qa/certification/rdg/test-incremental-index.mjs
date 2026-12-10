@@ -720,6 +720,33 @@ test('STEM-05 publishes the reviewed Operations graph against the exact checkout
  assert.equal(check(readFileSync,readFileSync,{}).checkout_status,'LOCAL_CHECKOUT_MATCH');
 });
 
+test('STEM-05 binds six operational hashes and rechecks only exact live models',async()=>{
+ const {createHash}=await import('node:crypto');
+ const {bindOperationsIndex,observeOperationsDependencyEvidence,observeOperationsBReceipts}=await import('./criterion-impact.mjs');
+ const quiz={id:'quiz',mode:'quiz',operation:'sum',prompt:'Calcula 3+4. ¿Cuál es el resultado?',options:['7','8','6','9'],answerIndex:0};
+ const wrong={...quiz,id:'wrong',answerIndex:1};
+ const models=new Map([['quiz',quiz],['wrong',wrong],['stale',{...quiz,id:'stale'}]]);
+ const entry=(model)=>({id:model.id,content_sha256:createHash('sha256').update(JSON.stringify(model)).digest('hex')});
+ const entries=[entry(quiz),entry(wrong),entry(models.get('stale'))].map(e=>({...e,live_content_sha256:e.content_sha256}));
+ entries[2].live_content_sha256='b'.repeat(64);
+ const native={entries,current_dependency_hashes:{route:'c'.repeat(64)},counts:{reusable:3,new_pass:0}};
+ const bound=bindOperationsIndex(native);
+ const evidence=observeOperationsDependencyEvidence(bound,{counts:{}},'a'.repeat(40),readFileSync,readFileSync,{});
+ assert.equal(Object.keys(bound.current_dependency_hashes).length,7);
+ assert.deepEqual(native.current_dependency_hashes,{route:'c'.repeat(64)});
+ assert.equal(bound.counts,native.counts);
+ assert.deepEqual(evidence.missing_index_bindings,[]);
+ assert.throws(()=>bindOperationsIndex({...native,current_dependency_hashes:{[evidence.root]:'d'.repeat(64)}}),/dependency conflict/);
+ const report=observeOperationsBReceipts(bound,models,evidence,true);
+ assert.deepEqual(report.counts,{VERIFIED:1,REVIEW:1,CONTENT_UNVERIFIED:1});
+ assert.match(report.records[0].observation_sha256,/^[0-9a-f]{64}$/);
+ assert.deepEqual(Object.keys(report.records[0]),['id','content_sha256','status','observation_sha256']);
+ for(const change of [{checkout_status:'UNBOUND'},{graph_status:'REVIEW_REQUIRED'},{missing_index_bindings:[evidence.root]}]){
+  assert.equal(observeOperationsBReceipts(bound,models,{...evidence,...change},true).status,'REVIEW_REQUIRED');
+ }
+ assert.deepEqual(observeOperationsBReceipts(bound,models,evidence,false).records,[]);
+});
+
 test('STEM-05 Operations cannot narrow without the actual B executor and oracle inputs',async()=>{
  const {observedCriterionRuntime}=await import('./criterion-impact.mjs');
  const {x,context,receipts,current,digest}=reviewedCriterionFixture();
