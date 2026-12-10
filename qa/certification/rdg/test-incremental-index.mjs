@@ -509,6 +509,14 @@ test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without p
  const result=planCriterionImpact(index,receipts,context,readDependency),row=result.records.find(e=>e.id==='y');
  assert.deepEqual(row.compatible_review_candidates,[...'ABCDEFG']);assert.deepEqual(row.revalidation_candidates,['H']);
  assert.equal(row.native_decision,'REVALIDATE');assert.equal(result.new_pass,0);assert.equal(result.publication_authorized,false);
+ // Refreshing receipt hashes alone does not prove the invalidated criterion ran.
+ const refreshed=receipts.map(r=>r.criterion==='H'?{...r,source_sha256:context.dependencies.ui,dependencies:Object.fromEntries(context.criterion_dependencies.H.map(p=>[p,context.dependencies[p]]))}:r);
+ const refreshedDossiers=assembleDossiers(index,refreshed,context);
+ assert.equal(refreshedDossiers.records.find(r=>r.id==='y').criteria.H.status,'ASSESSED_SUFFICIENT');
+ const refreshedImpact=planCriterionImpact(index,refreshed,context,readDependency,refreshedDossiers.records);
+ assert.deepEqual(refreshedImpact.records.find(r=>r.id==='y').revalidation_candidates,['H']);
+ const refreshedBatch=playBatches(index,prioritizePending(index,[]),refreshedDossiers,new Map(),{receipts:refreshed,context,readDependency}).batches.find(b=>b.items.some(i=>i.id==='y'));
+ assert.deepEqual(refreshedBatch.criteria,['H']);
  const legacy=receipts.map(r=>({...r,criteria_revision:'7.10',dependencies:x.dependencies}));
  assert.equal(planCriterionImpact(index,legacy,context,readDependency).compatible_review_candidates,0);
  const bad=receipts.map(r=>r.criterion==='B'?{...r,source_sha256:other}:r);
