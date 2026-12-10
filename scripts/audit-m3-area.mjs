@@ -11,6 +11,24 @@ const expected={principiante:629,intermedio:945,avanzado:1575};
 const issues=[],rows=[],ids=new Set(),signatures=new Map();
 const byLevel={principiante:0,intermedio:0,avanzado:0};
 const byGame={quiz:0,clasificar:0,construir:0};
+const evidenceTags=new Set(['explicit','inference','unsupported']);
+function lexicalClaimsMatchSources(passage,claims){
+ if(claims.length!==3)return false;
+ const sources=passage.split('\n\n');
+ if(sources.length!==3)return false;
+ const letters=new Set();
+ for(const claim of claims){
+  const match=/^Fuente ([ABC]): («[^»]+» significa «[^»]+»\.)$/.exec(claim.text);
+  if(!match||!evidenceTags.has(claim.tag))return false;
+  const [,letter,statement]=match;
+  if(letters.has(letter))return false;
+  letters.add(letter);
+  const source=sources['ABC'.indexOf(letter)];
+  if(!source.startsWith('FUENTE '+letter+'\n'))return false;
+  if(source.includes(statement)!==(claim.tag==='explicit'))return false;
+ }
+ return true;
+}
 let mutants=0,mutantsDetected=0,withParents=0;
 for(const row of coverageRows().filter(x=>x.area==='espanol')){
  const items=pool(row),result=auditCell(row,items,ids);
@@ -44,7 +62,17 @@ for(const row of coverageRows().filter(x=>x.area==='espanol')){
    mutants++;if(gradeConstruction(item,item.solutions[0])&&!gradeConstruction(item,[]))mutantsDetected++;
   }
   if(item.claims&&row.mode==='clasificar'){
-   mutants++;if(item.claims.length===3&&new Set(item.claims.map(x=>x.tag)).size===3)mutantsDetected++;
+   mutants++;
+   if(row.subtopic==='Vocabulario en contexto'){
+    // Contextual classifications can repeat tags. Check the referenced source
+    // and reject an explicit/inferred mutation even when counts stay valid.
+    const index=item.claims.findIndex(claim=>claim.tag!=='unsupported');
+    const mutant=item.claims.map((claim,i)=>i===index
+     ? {...claim,tag:claim.tag==='explicit'?'inference':'explicit'}
+     : claim);
+    if(index>=0&&lexicalClaimsMatchSources(item.passage,item.claims)&&
+       !lexicalClaimsMatchSources(item.passage,mutant))mutantsDetected++;
+   }else if(item.claims.length===3&&new Set(item.claims.map(x=>x.tag)).size===3)mutantsDetected++;
   }
   if(item.order&&row.mode==='construir'){
    mutants++;if(item.order.parts.length===3&&new Set(item.order.parts).size===3)mutantsDetected++;
