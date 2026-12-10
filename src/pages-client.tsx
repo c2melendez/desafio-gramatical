@@ -3,6 +3,7 @@ import { RouterProvider } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 import { getRouter } from "./router";
 import "./styles.css";
+import {teacherReviewCandidates} from "./components/review/ReviewEntry";
 import {teacherGameScopes} from "@/lib/teacher-game-scopes";
 
 const OperationsReview = lazy(() => import("./components/review/OperationsReviewR6").then(m => ({default:m.OperationsReviewR6})));
@@ -11,7 +12,8 @@ const TeacherGameReview = lazy(() => import("./components/games/TeacherGameRevie
 const base = import.meta.env.BASE_URL;
 const review = new URLSearchParams(window.location.search).get("revision-docente");
 const menu = base + "?revision-docente=repaso";
-const isReview = review === "repaso" || review === "operaciones" || review === "celula" || review === "juegos";
+const candidate = teacherReviewCandidates.find(route => route.id === review);
+const isReview = Boolean(candidate) || review === "repaso" || review === "operaciones" || review === "celula" || review === "juegos";
 
 function ReviewPortal() {
   const back = <a className="tile inline-block bg-card" href={menu}>← Volver al panel docente</a>;
@@ -20,7 +22,7 @@ function ReviewPortal() {
       <p className="rounded-lg border border-foreground/40 bg-card p-3 text-sm"><strong>Revisión docente · no certificación final.</strong> Versiones de Repaso en evaluación. El acceso es público y no requiere registro; no introduzcas datos personales. La revisión docente no equivale a la admisión de nuevos reactivos ni a un examen certificado.</p>
     </aside>
     <Suspense fallback={<p role="status" className="p-4">Cargando Repaso…</p>}>
-      {review === "juegos" ? <>{back}<TeacherGameReview/></> : review === "operaciones" ? <OperationsReview back={back}/> : review === "celula" ? <CellReview back={back}/> :
+      {review === "juegos" ? <>{back}<TeacherGameReview/></> : review === "operaciones" ? <OperationsReview back={back}/> : review === "celula" ? <CellReview back={back}/> : candidate ? <candidate.Preview back={back}/> :
         <main id="contenido-principal" className="mx-auto max-w-3xl px-4 py-6 space-y-5">
           <h1 className="text-3xl font-black">Panel docente ADM</h1>
           <p>Evalúa el recorrido completo: fundamentos y ayudas antes de contestar, ejemplos, práctica con retroalimentación y transferencia sin pistas.</p>
@@ -30,6 +32,13 @@ function ReviewPortal() {
             <a className="tile block bg-card p-4" href={base+"?"+new URLSearchParams({area:"espanol",tema:"Comprensión lectora",subtema:"Idea principal",modo:"quiz",nivel:"principiante",repaso:"true"}).toString()}>Idea principal · Repaso existente R205</a>
           </div>
           <p className="text-sm">En Operaciones y Célula, la posición se guarda en el dispositivo. Idea principal recupera la ruta histórica R205 para revisión; no equivale a un nuevo RDG_READY, C09 ni aprobación docente.</p>
+          <section aria-labelledby="repasos-candidatos" className="space-y-3">
+            <h2 id="repasos-candidatos" className="text-2xl font-black">Repasos candidatos</h2>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {teacherReviewCandidates.map(route =>
+                <a key={route.id} className="tile block bg-card p-4" href={base + "?revision-docente=" + route.id}>{route.title} · Repaso candidato</a>)}
+            </div>
+          </section>
           <section aria-labelledby="juegos-docentes" className="space-y-4">
             <h2 id="juegos-docentes" className="text-2xl font-black">Juegos · los tres niveles</h2>
             <a className="tile block bg-card p-4" href={base+"?revision-docente=juegos"}>Revisar todos los reactivos de Juegos por ID</a>
