@@ -37,8 +37,10 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  // snapshot. Older indexes lack this evidence and retain full revalidation.
  const snapshot=index.current_dependency_hashes??{};
  const observed=Object.entries(snapshot);
- const sameSnapshot=observed.length>0&&observed.every(([path,digest])=>hex(digest)&&
-   own(context.dependencies,path)&&context.dependencies[path]===digest);
+ const sameSnapshot=observed.length>0&&
+   observed.length===Object.keys(context.dependencies).length&&
+   observed.every(([path,digest])=>hex(digest)&&
+     own(context.dependencies,path)&&context.dependencies[path]===digest);
  const records=assembled.records.map(row=>{
   const changed=indexed.get(row.id).changed_dependencies;
   const native=nativeById?.get(row.id);
