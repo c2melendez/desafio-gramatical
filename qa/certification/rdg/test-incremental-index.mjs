@@ -704,5 +704,6 @@ test('STEM-05 Operations cannot narrow without the actual B executor and oracle 
  assert.deepEqual(run(paths,'A'),[]);
  assert.deepEqual(run(paths),['B','H']);
  assert.deepEqual(run(paths,'B','0'.repeat(64)),['B','H']);
- assert.deepEqual(run(paths,'B',observedCriterionRuntime()),['H']);
+ // A matching self-declared hash is not an authenticated execution receipt.
+ assert.deepEqual(run(paths,'B',observedCriterionRuntime()),['B','H']);
 });
