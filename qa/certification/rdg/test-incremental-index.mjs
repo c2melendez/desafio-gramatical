@@ -461,7 +461,7 @@ test('DEP-04: dependency-only block identifies exact drift even without a prior 
  assert.equal(dossier.decision,'REVALIDATE');assert.equal(dossier.new_pass,false);
  const batches=playBatches(index,prioritizePending(index,[]),assembleDossiers(index,receipts,context));
  const affected=batches.batches.find(b=>b.items.some(i=>i.id==='y'));
- assert.equal(affected.stage,'REVALIDATE');assert.deepEqual(affected.criteria,['H']);assert.equal(batches.new_pass,0);
+ assert.equal(affected.stage,'REVALIDATE');assert.deepEqual(affected.criteria,[]);assert.equal(batches.new_pass,0);
  const dispatch=productionDispatch([dispatchFront],[dispatchIndex([],x)]);
  assert.deepEqual(dispatch.lanes[0].groups[0].items.map(i=>i.changed_dependencies),[['ui'],['ui']]);
  x.currentItems.set('y',h);
@@ -484,19 +484,46 @@ test('DEP-04: per-ID ledger dependency drift remains distinct from live contract
  assert.equal(index.counts.new_pass,0);
 });
 
+function reviewedCriterionFixture(){
+ const current={p:'base source',ui:'new UI',source:'source receipt',oracle:'independent oracle',runtime:'node version'};
+ const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+ const dependencies=Object.fromEntries(Object.entries(current).map(([path,bytes])=>[path,digest(bytes)]));
+ const historical={...dependencies,ui:digest('old UI')};
+ const x=fixture();
+ x.dependencies=historical;x.currentDependencies=dependencies;
+ x.ledgers[0].data.records[0].dependency_hashes=historical;
+ const criterion_dependencies={A:['p','source'],B:['p','oracle','runtime'],C:['p'],D:['p'],E:['p'],F:['p'],G:['p'],H:['p','ui','runtime']};
+ const context={...adjContext,criteria_revision:'7.11',dependencies,criterion_dependencies};
+ const receipts=[...'ABCDEFGH'].map(k=>{
+  const source_ref={A:'source',B:'oracle',H:'ui'}[k]??'p';
+  return receipt(k,{criteria_revision:'7.11',source_ref,source_sha256:historical[source_ref],
+   dependencies:Object.fromEntries(criterion_dependencies[k].map(path=>[path,historical[path]]))});
+ });
+ return {x,context,receipts,current,readDependency:path=>current[path],digest};
+}
+
 test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without promoting any item',async()=>{
  const {planCriterionImpact}=await import('./criterion-impact.mjs');
- const x=fixture();x.dependencies.ui=h;x.currentDependencies.ui=other;x.ledgers[0].data.records[0].dependency_hashes.ui=h;
+ const {x,context,receipts,readDependency,digest,current}=reviewedCriterionFixture();
  const index=indexEvidence(x);
- const context={...adjContext,criteria_revision:'7.11',dependencies:{p:h,ui:other},criterion_dependencies:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,k==='H'?['p','ui']:['p']]))};
- const receipts=[...'ABCDEFGH'].map(k=>receipt(k,{criteria_revision:'7.11',dependencies:k==='H'?{p:h,ui:h}:{p:h},source_ref:k==='H'?'ui':'p',source_sha256:h}));
- const result=planCriterionImpact(index,receipts,context),row=result.records.find(e=>e.id==='y');
+ const result=planCriterionImpact(index,receipts,context,readDependency),row=result.records.find(e=>e.id==='y');
  assert.deepEqual(row.compatible_review_candidates,[...'ABCDEFG']);assert.deepEqual(row.revalidation_candidates,['H']);
  assert.equal(row.native_decision,'REVALIDATE');assert.equal(result.new_pass,0);assert.equal(result.publication_authorized,false);
- const legacy=receipts.map(r=>({...r,criteria_revision:'7.10',dependencies:{p:h,ui:h}}));
- assert.equal(planCriterionImpact(index,legacy,context).compatible_review_candidates,0);
+ const legacy=receipts.map(r=>({...r,criteria_revision:'7.10',dependencies:x.dependencies}));
+ assert.equal(planCriterionImpact(index,legacy,context,readDependency).compatible_review_candidates,0);
  const bad=receipts.map(r=>r.criterion==='B'?{...r,source_sha256:other}:r);
- assert.throws(()=>planCriterionImpact(index,bad,context),/source not bound/);
+ assert.throws(()=>planCriterionImpact(index,bad,context,readDependency),/source not bound/);
+ for(const [path,expected] of [['source',['A','H']],['oracle',['B','H']],['runtime',['B','H']]]){
+  const changed={...current,[path]:'changed bytes'};
+  const dependencies={...context.dependencies,[path]:digest(changed[path])};
+  const changedIndex=indexEvidence({...x,currentDependencies:dependencies});
+  assert.throws(()=>planCriterionImpact(changedIndex,receipts,context,p=>changed[p]),/dependency has changed/);
+  const scoped=planCriterionImpact(changedIndex,receipts,{...context,dependencies},p=>changed[p]);
+  assert.deepEqual(scoped.records.find(r=>r.id==='y').revalidation_candidates,expected);
+ }
+ const unclassified=structuredClone(index);
+ unclassified.entries[1].changed_dependencies.push('unclassified');
+ assert.equal(planCriterionImpact(unclassified,receipts,context,readDependency).compatible_review_candidates,0);
 });
 
 test('ADM v1.8 prioritizes exact complete dossiers before new content and retains independent route preparation',()=>{
@@ -593,16 +620,20 @@ test('STEM-05 native evidence work consumers reject changed actions, repairs and
  assert.equal(q.entries[1].action,'RECONCILIAR_CANDIDATO');
 });
 test('STEM-05 dependency-only batching retains insufficient and conflicting criteria in the complete repair lot',()=>{
- const x=fixture();x.dependencies.ui=h;x.currentDependencies.ui=other;x.ledgers[0].data.records[0].dependency_hashes.ui=h;
- const index=indexEvidence(x),context={...adjContext,criteria_revision:'7.11',dependencies:{p:h,ui:other},criterion_dependencies:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,k==='H'?['p','ui']:['p']]))};
- const receipts=[...'ABCDEFGH'].map(k=>receipt(k,{criteria_revision:'7.11',dependencies:k==='H'?{p:h,ui:h}:{p:h},...(k==='F'?{score:2}:{})}));
- receipts.push(receipt('G',{criteria_revision:'7.11',receipt_id:'y:G:conflict',reason:'different individual decision',dependencies:{p:h}}));
+ const {x,context,receipts,readDependency}=reviewedCriterionFixture();
+ const index=indexEvidence(x);
+ receipts.find(r=>r.criterion==='F').score=2;
+ receipts.push({...receipts.find(r=>r.criterion==='G'),receipt_id:'y:G:conflict',reason:'different individual decision'});
  const d=assembleDossiers(index,receipts,context);
  const batch=playBatches(index,prioritizePending(index,[]),d).batches.find(b=>b.items.some(i=>i.id==='y'));
- assert.equal(batch.stage,'REVALIDATE');assert.deepEqual(batch.criteria,['F','G','H']);
+ assert.equal(batch.stage,'REVALIDATE');assert.deepEqual(batch.criteria,[]);
+ const review={receipts,context,readDependency};
+ const plan=()=>playBatches(index,prioritizePending(index,[]),d,new Map(),review).batches.find(b=>b.items.some(i=>i.id==='y'));
+ assert.deepEqual(plan().criteria,['F','G','H']);
+ assert.throws(()=>playBatches(index,prioritizePending(index,[]),d,new Map(),{...review,context:{...context,scope:'different'}}),/context mismatch/);
  assert.equal(d.new_pass,0);
  // A dossier cannot narrow an actual content or scope blocker to a dependency-only task.
  const row=index.entries.find(e=>e.id==='y');row.reasons.push('LIVE_CONTENT_CHANGED');
- const full=playBatches(index,prioritizePending(index,[]),d).batches.find(b=>b.items.some(i=>i.id==='y'));
+ const full=plan();
  assert.deepEqual(full.criteria,[]);
 });

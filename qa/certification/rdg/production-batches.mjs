@@ -1,4 +1,6 @@
 // Native dossier work batching: no ledger writes, no semantic promotion.
+import {planCriterionImpact} from './criterion-impact.mjs';
+
 const need=(v,m)=>{if(!v)throw Error(m)};
 const hex=v=>typeof v==='string'&&/^[0-9a-f]{64}$/.test(v);
 const criteria=[...'ABCDEFGH'];
@@ -80,10 +82,19 @@ export function validateWorkQueue(index,queue){
  need(queue.counts&&queueActions.every(a=>queue.counts[a]===counts[a]),'native work count mismatch');
  return work;
 }
-export function playBatches(index,queue,dossiers,models=new Map()){
+export function playBatches(index,queue,dossiers,models=new Map(),criterionReview){
  need(dossiers.authority==='DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE'&&dossiers.new_pass===0&&queue.new_pass===0,'invalid native authority');
  const work=validateWorkQueue(index,queue),rows=new Map(index.entries.map(e=>[e.id,e]));
  need(work.size===queue.entries.length&&rows.size===index.entries.length&&work.size===rows.size&&dossiers.records.length===rows.size,'cohort mismatch');
+ let scopedReview=new Map();
+ if(criterionReview){
+  const {receipts,context,readDependency}=criterionReview;
+  need(context.scope===dossiers.scope&&context.repository===dossiers.repository&&
+    context.criteria_revision===dossiers.criteria_revision,'criterion review context mismatch');
+  const impact=planCriterionImpact(index,receipts,context,readDependency);
+  scopedReview=new Map(impact.records.filter(row=>row.compatible_review_candidates.length>0&&
+    row.revalidation_candidates.length>0).map(row=>[row.id,row.revalidation_candidates]));
+ }
  const seen=new Set(),tasks=[];
  for(const r of dossiers.records){
   const e=rows.get(r.id),q=work.get(r.id);
@@ -93,20 +104,8 @@ export function playBatches(index,queue,dossiers,models=new Map()){
   let stage=r.decision,missing=r.pending;
   if(q.action==='REVALIDAR'){
    stage='REVALIDATE';
-   // Only a current stimulus with dependency-only drift may retain a scoped
-   // 7.11 assessment. Full/uncertain invalidation remains an unscoped task.
-   const nativeBlockers=(e.reasons??[]).filter(x=>x!=='NO_PASS_RECORD');
-   const dependencyOnly=dossiers.criteria_revision==='7.11'&&e.queue==='REVALIDACION'&&r.native_queue===e.queue&&e.live_content_sha256===e.content_sha256&&r.live_current===true&&nativeBlockers.length>0&&nativeBlockers.every(x=>x==='DEPENDENCY_CHANGED')&&Array.isArray(r.blockers)&&r.blockers.length>0&&r.blockers.every(x=>x==='DEPENDENCY_CHANGED')&&Array.isArray(e.changed_dependencies)&&e.changed_dependencies.length>0;
-   // Insufficient or conflicting criteria are obligations too. Pending alone
-   // omits an explicitly insufficient assessment. Only sufficient compatible
-   // individual evidence can be retained as an advisory review candidate.
-   missing=dependencyOnly?criteria.filter(k=>{
-    const v=r.criteria?.[k];
-    return !(v?.status==='ASSESSED_SUFFICIENT'&&Number.isInteger(v.score)&&v.score>=3&&v.score<=4&&
-      typeof v.reason==='string'&&v.reason.trim()&&(k!=='B'||v.oracle_status==='VERIFIED')&&
-      Array.isArray(v.evidence)&&v.evidence.some(p=>p?.kind==='INDIVIDUAL_CRITERION'&&p.reason===v.reason&&
-        typeof p.receipt_id==='string'&&p.receipt_id.trim()&&typeof p.source_ref==='string'&&p.source_ref.trim()&&hex(p.source_sha256)));
-   }):[];
+   // Use full revalidation unless the explicit review proved narrower impact.
+   missing=scopedReview.get(r.id)??[];
   }
   else if(q.action==='RECONCILIAR_CANDIDATO'){stage='RECONCILE_CANDIDATE';missing=[];}
   else if(q.action==='RESOLVER_BLOQUEO'&&stage!=='REPAIR'){stage='RESOLVE_BLOCKERS';missing=[];}
