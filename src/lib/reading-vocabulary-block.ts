@@ -363,6 +363,16 @@ export const VOCABULARY_SEEDS=[
   }
 ] as const;
 const levelFor=(i:number):Level=>i<7?"principiante":i<19?"intermedio":"avanzado";
+const reconstructId=(i:number)=>"vocab-recon-"+i;
+
+export const VOCAB_RECONSTRUCT_SOURCES=VOCABULARY_SEEDS.map((seed,i)=>({
+ id:reconstructId(i),
+ level:levelFor(i),
+ word:seed.word,
+ passage:seed.contexts[2],
+ meaning:seed.meaning,
+ distractor:seed.wrong,
+}));
 export type NewReadingDetective={id:string;level:Level;subtopic:"Vocabulario en contexto";title:string;passage:string;claims:{text:string;tag:EvidenceTag;explanation:string}[];reviewStatus:"editorial-draft"};
 export type NewReadingChoice={id:string;level:Level;subtopic:"Vocabulario en contexto";title:string;passage:string;question:string;options:[string,string,string,string];answer:number;explanation:string;reviewStatus:"editorial-draft"};
 export type NewReadingReconstruct={id:string;level:Level;subtopic:"Vocabulario en contexto";title:string;passage:string;order:{parts:[string,string,string];hint:string;explanation:string};reviewStatus:"editorial-draft"};
@@ -382,5 +392,5 @@ export const VOCAB_CHOICE_CASES:NewReadingChoice[]=VOCABULARY_SEEDS.map((s,i)=>{
 export const VOCAB_RECONSTRUCT_CASES:NewReadingReconstruct[]=VOCABULARY_SEEDS.map((s,i)=>{
  const passage=s.contexts[2]+" Para explicar el vocabulario de este pasaje, la clase siguió un procedimiento: encontrar la palabra, recuperar el contexto relevante y establecer el sentido compatible con la situación sin sustituirlo por una acepción ajena.";
  const parts:[string,string,string]=["Identificar en la lectura el empleo de la palabra «"+s.word+"».","Relacionar «"+s.word+"» con esta pista: "+s.contexts[2],"Concluir que el significado contextual es «"+s.meaning+"»."];
- return {id:"vocab-recon-"+i,level:levelFor(i),subtopic:"Vocabulario en contexto",title:"Razonamiento léxico: «"+s.word+"»",passage,order:{parts,hint:"Ordena palabra, pista contextual y significado válido.",explanation:"La lectura de «"+s.word+"» requiere consultar la pista narrativa antes de seleccionar la acepción «"+s.meaning+"»."},reviewStatus:"editorial-draft"};
+ return {id:reconstructId(i),level:levelFor(i),subtopic:"Vocabulario en contexto",title:"Razonamiento léxico: «"+s.word+"»",passage,order:{parts,hint:"Ordena palabra, pista contextual y significado válido.",explanation:"La lectura de «"+s.word+"» requiere consultar la pista narrativa antes de seleccionar la acepción «"+s.meaning+"»."},reviewStatus:"editorial-draft"};
 });

@@ -251,7 +251,7 @@
             "VC-03",
             "VC-04"
           ],
-          "operation": "Reconocer el sentido contextual y atribuir afirmaciones a la fuente correcta. Revisar por ID si la decisión exige vocabulario o solo localizar el origen de la afirmación."
+          "operation": "Distinguir afirmaciones según la evidencia de su fuente. En M3 se detectaron plantillas que permiten predecir etiquetas sin interpretar el significado. Revisar esa clasificación antes de acreditar paridad léxica."
         },
         {
           "mode": "quiz",
@@ -273,7 +273,7 @@
             "VC-03",
             "VC-04"
           ],
-          "operation": "Ordenar la relación entre término, pista y sentido. Revisar por ID si la secuencia exige una decisión léxica o únicamente ordenar fuentes y conclusiones."
+          "operation": "Asignar a tres términos sus fichas de significado, en el orden de las fuentes A, B y C. La revisión M3 conserva los IDs y requiere interpretar cada pasaje con fichas de posición variable. C09 sigue pendiente para los demás ejercicios de la celda."
         },
         {
           "mode": "clasificar",
@@ -284,7 +284,7 @@
             "VC-03",
             "VC-04"
           ],
-          "operation": "Reconocer el sentido contextual y atribuir afirmaciones a la fuente correcta. Revisar por ID si la decisión exige vocabulario o solo localizar el origen de la afirmación."
+          "operation": "Distinguir afirmaciones según la evidencia de su fuente. En M3 se detectaron plantillas que permiten predecir etiquetas sin interpretar el significado. Revisar esa clasificación antes de acreditar paridad léxica."
         },
         {
           "mode": "quiz",
@@ -306,7 +306,7 @@
             "VC-03",
             "VC-04"
           ],
-          "operation": "Ordenar la relación entre término, pista y sentido. Revisar por ID si la secuencia exige una decisión léxica o únicamente ordenar fuentes y conclusiones."
+          "operation": "Asignar a tres términos sus fichas de significado, en el orden de las fuentes A, B y C. La revisión M3 conserva los IDs y requiere interpretar cada pasaje con fichas de posición variable. C09 sigue pendiente para los demás ejercicios de la celda."
         },
         {
           "mode": "clasificar",
@@ -318,7 +318,7 @@
             "VC-04",
             "VC-05"
           ],
-          "operation": "Reconocer el sentido contextual y atribuir afirmaciones a la fuente correcta. Revisar por ID si la decisión exige vocabulario o solo localizar el origen de la afirmación."
+          "operation": "Distinguir afirmaciones según la evidencia de su fuente. En M3 se detectaron plantillas que permiten predecir etiquetas sin interpretar el significado. Revisar esa clasificación antes de acreditar paridad léxica."
         },
         {
           "mode": "quiz",
@@ -342,7 +342,7 @@
             "VC-04",
             "VC-05"
           ],
-          "operation": "Ordenar la relación entre término, pista y sentido. Revisar por ID si la secuencia exige una decisión léxica o únicamente ordenar fuentes y conclusiones."
+          "operation": "Asignar a tres términos sus fichas de significado, en el orden de las fuentes A, B y C. La revisión M3 conserva los IDs y requiere interpretar cada pasaje con fichas de posición variable. C09 sigue pendiente para los demás ejercicios de la celda."
         }
       ],
       "acceptance": [

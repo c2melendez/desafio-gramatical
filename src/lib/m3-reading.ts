@@ -1,6 +1,7 @@
 import type {Level,Mode} from './grammar';
 import type {ReadingChallenge,ReadingItem,ReadingSubtopic} from './reading';
 import {distributeAnswer} from './answer-position';
+import {VOCAB_RECONSTRUCT_SOURCES} from './reading-vocabulary-block';
 const count:Record<Level,number>={principiante:10,intermedio:15,avanzado:25};
 const slug=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const tri=<T,>(xs:T[],i:number):[T,T,T]=>{
@@ -9,7 +10,39 @@ const tri=<T,>(xs:T[],i:number):[T,T,T]=>{
  let c=(b+1)%xs.length;if(c===a)c=(c+1)%xs.length;
  return [xs[a],xs[b],xs[c]];
 };
+function vocabularyConstruction(level:Level,existing:ReadingItem[]):ReadingChallenge[]{
+ const availableIds=new Set(existing.map(item=>item.id));
+ const sources=VOCAB_RECONSTRUCT_SOURCES.filter(source=>source.level===level&&availableIds.has(source.id));
+ return Array.from({length:count[level]},(_,i)=>{
+  const [a,b,c]=tri(sources,i);
+  const rows=[a,b,c] as const;
+  const question='Relaciona cada término con el sentido que tiene en su fuente.';
+  const distractor=rows[i%3]!.distractor;
+  const hint='Lee las fuentes A, B y C. Elige un significado para cada término en el orden de las fuentes. Una ficha sobra.';
+  const explanation=rows.map((source,j)=>
+   'Fuente '+('ABC'[j])+': «'+source.word+'» significa «'+source.meaning+'». '+source.passage,
+  ).join(' ');
+  return {
+   id:'m3-reading-vocabulario-en-contexto-construir-'+level+'-'+(i+1),
+   level,subtopic:'Vocabulario en contexto',title:'Análisis comparativo de tres textos',
+   passage:rows.map((source,j)=>'FUENTE '+('ABC'[j])+'\nTérmino: «'+source.word+'»\n'+source.passage).join('\n\n'),
+   sourceIds:rows.map(source=>source.id),
+   origin:'adaptacion-reconstruccion-lexica',
+   reviewStatus:'editorial-draft' as const,
+   family:'vocabulario-lexico-tres-fuentes',
+   sourceLocator:'Guía PRE-U UNAH 2026, pp. físicas 6 y 13; contextos originales de Vocabulario en contexto',
+   competence:'Competencias comunicativas — Comprensión lectora',
+   cognitiveGoal:'Relacionar un término con la acepción sustentada por cada contexto',
+   question,
+   order:{parts:[a.meaning,b.meaning,c.meaning],distractor,hint,explanation},
+   claims:[],options:[a.meaning,b.meaning,c.meaning,distractor],answer:0,
+   explanation,
+  };
+ });
+}
+
 export function m3ReadingPool(level:Level,subtopic:ReadingSubtopic,mode:Mode,existing:ReadingItem[]):ReadingChallenge[]{
+ if(subtopic==='Vocabulario en contexto'&&mode==='construir')return vocabularyConstruction(level,existing);
  // Usar tres textos base individuales, no tres composites M2 de dos textos:
  // evita exigir seis lecturas para resolver una sola ronda y reduce ambigüedad.
  const sources=existing.filter(x=>!x.id.startsWith('m2-reading-') &&
