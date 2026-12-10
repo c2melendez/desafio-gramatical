@@ -89,7 +89,7 @@ export const CRITICAL_REVIEW:ReviewRoute={
         },
         {
           "label": "Contraste",
-          "text": "Comparar con cubierta bajo condiciones similares. Ejemplo resuelto: para evaluar si una lámpara reduce consumo, compara energía usada con igual tiempo de encendido e iluminación equivalente; su color no mide consumo."
+          "text": "Comparar con cubierta bajo condiciones similares. Ejemplo resuelto: para evaluar si una lámpara reduce consumo, compara energía usada con igual tiempo de encendido e iluminación equivalente; su color no mide consumo. En una gráfica, verifica unidad, escala, origen y fuente antes de comparar. Un eje vertical que comienza en 40 puede hacer que 42 y 46 parezcan muy distantes; la diferencia observada sigue siendo de 4 unidades."
         }
       ],
       "hint": "Busca evidencia que compare las condiciones térmicas con y sin cubierta."

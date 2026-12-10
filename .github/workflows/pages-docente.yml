@@ -165,6 +165,13 @@ jobs:
                   expect(page.get_by_role('region', name='Organizador de razonamiento')).to_have_count(0)
                   expect(page.get_by_role('button', name='Necesito una pista', exact=True)).to_have_count(0)
                   expect(page.get_by_role('group', name='Respuestas').get_by_role('button')).to_have_count(4)
+                  page.get_by_role('group', name='Respuestas').get_by_role('button').first.press('Enter')
+                  page.get_by_role('button', name='Comprobar', exact=True).press('Enter')
+                  expect(page.get_by_test_id('review-feedback')).to_be_visible()
+                  page.reload()
+                  expect(page.get_by_role('button', name='Transferencia', exact=True)).to_have_attribute('aria-current', 'step')
+                  expect(page.get_by_test_id('review-feedback')).to_have_count(0)
+                  expect(page.get_by_role('button', name='Comprobar', exact=True)).to_be_disabled()
                   page.get_by_role('link', name='Volver al panel docente', exact=False).first.press('Enter')
                   expect(page.get_by_role('heading', name='Panel docente ADM')).to_be_visible()
               for scope, route in [('Operaciones','matematicas'),('Célula','naturales'),('Proporciones','matematicas')]:

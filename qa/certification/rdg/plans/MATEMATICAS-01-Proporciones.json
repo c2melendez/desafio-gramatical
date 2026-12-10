@@ -307,9 +307,9 @@
           ]
         },
         {
-          "prompt": "Seis marcadores cuestan L 150 al mismo precio. Se compran 14 y se aplica una rebaja del 12% al precio unitario original. ¿Cuántos lempiras se pagan?",
-          "solution": "308",
-          "oracle": "150 ÷ 6 = 25; 25 × 0.88 × 14 = 308.",
+          "prompt": "Seis marcadores cuestan L 150 al mismo precio. En una promoción se entregan 14 marcadores y 3 son gratuitos. Se aplica una rebaja del 12% al precio unitario original de los marcadores que sí se cobran. ¿Cuántos lempiras se pagan?",
+          "solution": "242",
+          "oracle": "El precio original es L 150 ÷ 6 = L 25. Se cobran 14 − 3 = 11 marcadores a L 25 × 0.88 = L 22 cada uno: se pagan L 242.",
           "objective_ids": [
             "PR-07"
           ]
@@ -445,7 +445,7 @@
       ],
       "acceptance": [
         "Candidato aislado hasta G-REPASO/RDG_READY y comparación bilateral actual.",
-        "Conservar objetivos, transferencia sin ayudas y navegación; persistencia y prueba de navegador pendientes.",
+        "Conservar objetivos, transferencia sin ayudas y navegación. Verificar reanudación por ruta y revisión y que el panel docente no conserva respuestas.",
         "No duplicar bancos ni atribuir aceptación a familias; distinguir evidencia compartida y evaluación por ID."
       ],
       "external_research": {
@@ -608,7 +608,7 @@
             "independent_oracle": "Reconstrucción desde los datos de cada estímulo en prueba focal, sin usar respuesta del candidato.",
             "transfer": "PR-T1",
             "review": "Retorno voluntario a la actividad y síntesis.",
-            "progress": "Avance de etapas en sesión, persistencia aún pendiente; no inferir dominio.",
+            "progress": "El candidato docente guarda solo la posición por ruta y revisión; no conserva respuestas ni infiere dominio.",
             "hypothesis": "El fundamento y ejemplo consultables reducirán errores de relación sin cambiar exigencia autónoma.",
             "indicator": "Comparar errores y transferencia inédita antes/después en estudiantes; no medido.",
             "representation": "Tabla de cantidades y tasa por unidad",
@@ -752,7 +752,7 @@
             "independent_oracle": "Reconstrucción desde los datos de cada estímulo en prueba focal, sin usar respuesta del candidato.",
             "transfer": "PR-T2",
             "review": "Retorno voluntario a la actividad y síntesis.",
-            "progress": "Avance de etapas en sesión, persistencia aún pendiente; no inferir dominio.",
+            "progress": "El candidato docente guarda solo la posición por ruta y revisión; no conserva respuestas ni infiere dominio.",
             "hypothesis": "El fundamento y ejemplo consultables reducirán errores de relación sin cambiar exigencia autónoma.",
             "indicator": "Comparar errores y transferencia inédita antes/después en estudiantes; no medido.",
             "representation": "Correspondencia escrita cm del dibujo, cm reales y m reales",
@@ -896,7 +896,7 @@
             "independent_oracle": "Reconstrucción desde los datos de cada estímulo en prueba focal, sin usar respuesta del candidato.",
             "transfer": "PR-T3",
             "review": "Retorno voluntario a la actividad y síntesis.",
-            "progress": "Avance de etapas en sesión, persistencia aún pendiente; no inferir dominio.",
+            "progress": "El candidato docente guarda solo la posición por ruta y revisión; no conserva respuestas ni infiere dominio.",
             "hypothesis": "El fundamento y ejemplo consultables reducirán errores de relación sin cambiar exigencia autónoma.",
             "indicator": "Comparar errores y transferencia inédita antes/después en estudiantes; no medido.",
             "representation": "Tabla recursos-tiempo y trabajo pendiente",
@@ -1040,7 +1040,7 @@
             "independent_oracle": "Reconstrucción desde los datos de cada estímulo en prueba focal, sin usar respuesta del candidato.",
             "transfer": "PR-T4",
             "review": "Retorno voluntario a la actividad y síntesis.",
-            "progress": "Avance de etapas en sesión, persistencia aún pendiente; no inferir dominio.",
+            "progress": "El candidato docente guarda solo la posición por ruta y revisión; no conserva respuestas ni infiere dominio.",
             "hypothesis": "El fundamento y ejemplo consultables reducirán errores de relación sin cambiar exigencia autónoma.",
             "indicator": "Comparar errores y transferencia inédita antes/después en estudiantes; no medido.",
             "representation": "Partes iguales y tabla de razón",
@@ -1184,7 +1184,7 @@
             "independent_oracle": "Reconstrucción desde los datos de cada estímulo en prueba focal, sin usar respuesta del candidato.",
             "transfer": "PR-T5",
             "review": "Retorno voluntario a la actividad y síntesis.",
-            "progress": "Avance de etapas en sesión, persistencia aún pendiente; no inferir dominio.",
+            "progress": "El candidato docente guarda solo la posición por ruta y revisión; no conserva respuestas ni infiere dominio.",
             "hypothesis": "El fundamento y ejemplo consultables reducirán errores de relación sin cambiar exigencia autónoma.",
             "indicator": "Comparar errores y transferencia inédita antes/después en estudiantes; no medido.",
             "representation": "Tabla de recursos, tiempos y tramos",
@@ -1328,7 +1328,7 @@
             "independent_oracle": "Reconstrucción desde los datos de cada estímulo en prueba focal, sin usar respuesta del candidato.",
             "transfer": "PR-T6",
             "review": "Retorno voluntario a la actividad y síntesis.",
-            "progress": "Avance de etapas en sesión, persistencia aún pendiente; no inferir dominio.",
+            "progress": "El candidato docente guarda solo la posición por ruta y revisión; no conserva respuestas ni infiere dominio.",
             "hypothesis": "El fundamento y ejemplo consultables reducirán errores de relación sin cambiar exigencia autónoma.",
             "indicator": "Comparar errores y transferencia inédita antes/después en estudiantes; no medido.",
             "representation": "Tabla de partes y aportes de cada mezcla",
@@ -1472,7 +1472,7 @@
             "independent_oracle": "Reconstrucción desde los datos de cada estímulo en prueba focal, sin usar respuesta del candidato.",
             "transfer": "PR-T7",
             "review": "Retorno voluntario a la actividad y síntesis.",
-            "progress": "Avance de etapas en sesión, persistencia aún pendiente; no inferir dominio.",
+            "progress": "El candidato docente guarda solo la posición por ruta y revisión; no conserva respuestas ni infiere dominio.",
             "hypothesis": "El fundamento y ejemplo consultables reducirán errores de relación sin cambiar exigencia autónoma.",
             "indicator": "Comparar errores y transferencia inédita antes/después en estudiantes; no medido.",
             "representation": "Tabla precio unitario, cantidad pagada y condición",
@@ -1511,7 +1511,7 @@
               {
                 "id": "t",
                 "type": "TRANSFERENCIA",
-                "description": "Seis marcadores cuestan L 150 al mismo precio. Se compran 14 y se aplica una rebaja del 12% al precio unitario original. ¿Cuántos lempiras se pagan?",
+                "description": "Seis marcadores cuestan L 150 al mismo precio. En una promoción se entregan 14 marcadores y 3 son gratuitos. Se aplica una rebaja del 12% al precio unitario original de los marcadores que sí se cobran. ¿Cuántos lempiras se pagan?",
                 "depth": "Autónoma",
                 "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
               }
