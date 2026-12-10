@@ -8,6 +8,8 @@ import {type ScienceItem} from "@/lib/science-m1";
 import {socialTopic} from "@/lib/social-m1";
 import {validateSocialSearch} from "@/lib/social-route";
 import {socialM3Pool} from "@/lib/social-m3";
+import {socialFacts} from "@/lib/social-m1";
+import {withAnchorFeedback} from "@/lib/anchor-feedback";
 import {gameNames} from "@/lib/phuma-catalog";
 import {studyReturn} from "@/lib/study-context";
 import {GameSessionHeader,ROUNDS_PER_GAME} from "@/components/games/GameSessionHeader";
@@ -90,6 +92,6 @@ function SocialPlay(){
  return <main id="contenido-principal" tabIndex={-1} className="mx-auto max-w-2xl px-4 py-5 space-y-5">
   <GameSessionHeader context={`${subtema} · ${levelName}`} title={title} round={index+1} score={score}
    streak={streak} onRestart={()=>setRun(x=>x+1)} returnTo={returnTo}/>
-  <ScienceExerciseCard key={item.id} areaLabel="Ciencias Sociales" item={item} onResult={report} onNext={next} isLast={index===items.length-1}/>
+  <ScienceExerciseCard key={item.id} areaLabel="Ciencias Sociales" item={subtema==="Independencia"?withAnchorFeedback(item,socialFacts(subtema)):item} onResult={report} onNext={next} isLast={index===items.length-1}/>
  </main>;
 }
