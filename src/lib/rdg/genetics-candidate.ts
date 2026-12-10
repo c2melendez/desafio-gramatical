@@ -72,7 +72,7 @@ export const GENETICS_REVIEW:ReviewRoute={
       "bridge": [
         {
           "label": "Un alelo por gameto",
-          "text": "Un individuo diploide tiene dos copias de cada gen autosómico del modelo. Un homocigoto tiene dos alelos iguales; un heterocigoto, distintos. Cada gameto recibe uno. Dominancia describe el fenotipo del heterocigoto, no qué alelo se transmite."
+          "text": "Un individuo diploide tiene dos copias de cada gen autosómico del modelo. Un homocigoto tiene dos alelos iguales; un heterocigoto, distintos. Cada gameto recibe uno. Dominancia describe el fenotipo del heterocigoto, no qué alelo se transmite. Con codominancia se observan los dos rasgos del heterocigoto. La segregación de los alelos sigue la misma regla."
         },
         {
           "label": "Progenitor 1",
@@ -84,7 +84,7 @@ export const GENETICS_REVIEW:ReviewRoute={
         },
         {
           "label": "Combinar",
-          "text": "Cada casilla representa una combinación equiprobable."
+          "text": "Cada casilla representa una combinación equiprobable. En una especie hipotética, LL muestra solo líneas, LP muestra líneas y puntos, y PP muestra solo puntos. En LP × LP se obtienen LL, LP, PL y PP con igual probabilidad. Dos de las cuatro combinaciones muestran ambos rasgos, así que entre 14 descendientes se esperan 7 con líneas y puntos."
         },
         {
           "label": "Contar copias y personas",
