@@ -10,10 +10,19 @@ export function balanceTransferOptions(tasks:readonly SharedTask[], random:()=>n
   for(let i=result.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
   return result;
  };
+ const ids=new Set<string>();
+ for(const task of tasks){
+  if(ids.has(task.id))throw Error("Duplicate transfer task id: "+task.id);
+  ids.add(task.id);
+  if(!task.explanation.trim())throw Error("Missing transfer explanation: "+task.id);
+  if(task.options.length!==4||new Set(task.options).size!==4||!task.options.includes(task.answer))throw Error("Invalid transfer options: "+task.id);
+  for(const option of task.options){
+   if(option!==task.answer&&!task.errors[option]?.trim())throw Error("Missing transfer distractor feedback: "+task.id);
+  }
+ }
  const slots=shuffled(tasks.map((_,i)=>i%4));
  const order:Record<string,readonly string[]>={};
  tasks.forEach((task,i)=>{
-  if(task.options.length!==4||new Set(task.options).size!==4||!task.options.includes(task.answer))throw Error("Invalid transfer options: "+task.id);
   const options=shuffled(task.options.filter(x=>x!==task.answer));
   options.splice(slots[i],0,task.answer);
   order[task.id]=options;
