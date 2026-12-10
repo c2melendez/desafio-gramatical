@@ -391,19 +391,19 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
         "PR-07"
       ],
       "title": "Relación con condiciones de compra",
-      "prompt": "Seis marcadores cuestan L 150 al mismo precio. En una promoción se entregan 14 marcadores y 3 son gratuitos. Se aplica una rebaja del 12% al precio unitario original de los marcadores que sí se cobran. ¿Cuántos lempiras se pagan?",
+      "prompt": "Seis marcadores cuestan L 150 al mismo precio. Se compran 14 y se aplica una rebaja del 12% al precio unitario original. ¿Cuántos lempiras se pagan?",
       "options": [
-        "242",
-        "275",
         "308",
-        "33"
+        "350",
+        "42",
+        "338"
       ],
-      "answer": "242",
-      "explanation": "El precio original es L 150 ÷ 6 = L 25. Se cobran 14 − 3 = 11 marcadores a L 25 × 0.88 = L 22 cada uno: se pagan L 242.",
+      "answer": "308",
+      "explanation": "150 ÷ 6 = 25; 25 × 0.88 × 14 = 308.",
       "errors": {
-        "33": "Calcula solo la rebaja de los 11 marcadores cobrados, no el pago final.",
-        "275": "Resta las unidades gratuitas pero conserva el precio original.",
-        "308": "Aplica la rebaja pero cobra los 14 marcadores entregados."
+        "42": "Da solo el importe total de descuento.",
+        "338": "Resta 12 lempiras al total en lugar del 12%.",
+        "350": "Omite la rebaja."
       }
     }
   ],

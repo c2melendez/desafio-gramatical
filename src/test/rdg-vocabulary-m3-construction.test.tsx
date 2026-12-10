@@ -1,8 +1,13 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { ReadingReconstruct } from "@/components/games/ReadingGames";
+import { ReadingDetective, ReadingReconstruct } from "@/components/games/ReadingGames";
 import { LEVELS, type Level } from "@/lib/grammar";
-import { checkReadingOrder, readingPool, type ReadingChallenge } from "@/lib/reading";
+import {
+  EVIDENCE_LABEL,
+  checkReadingOrder,
+  readingPool,
+  type ReadingChallenge,
+} from "@/lib/reading";
 
 const subtopic = "Vocabulario en contexto";
 const counts = { principiante: 10, intermedio: 15, avanzado: 25 };
@@ -143,4 +148,77 @@ it("separates the sources and lets the same meanings be solved in different card
       correct: item.order.parts.join(" → "),
     }),
   );
+});
+
+function classifications(level: Level) {
+  return readingPool(level, subtopic, "clasificar").filter(
+    (item): item is ReadingChallenge =>
+      item.id.startsWith("m3-reading-vocabulario-en-contexto-clasificar-") &&
+      "options" in item &&
+      "claims" in item,
+  );
+}
+
+it("verifies evidence independently for all 150 classifications across the same 50 IDs", () => {
+  const tagsByStatement = new Map<string, Set<string>>();
+  for (const level of LEVELS) {
+    const items = classifications(level);
+    expect(items.map((item) => item.id)).toEqual(
+      Array.from(
+        { length: counts[level] },
+        (_, i) => "m3-reading-vocabulario-en-contexto-clasificar-" + level + "-" + (i + 1),
+      ),
+    );
+    for (const item of items) {
+      const sources = item.passage.split("\n\n");
+      expect(sources).toHaveLength(3);
+      for (const claim of item.claims) {
+        const groups = /^Fuente ([ABC]): («([^»]+)» significa «([^»]+)»\.)$/.exec(claim.text);
+        if (!groups) throw new Error("Malformed lexical claim for " + item.id);
+        const [, letter, statement, word, meaning] = groups;
+        if (!letter || !statement || !word || !meaning || !oracle[word]) {
+          throw new Error("Missing oracle for " + claim.text);
+        }
+        const source = sources["ABC".indexOf(letter)];
+        if (!source) throw new Error("Missing source " + letter);
+        expect(source).toMatch(new RegExp("^FUENTE " + letter));
+        const expected = oracle[word].test(meaning)
+          ? source.includes(statement)
+            ? "explicit"
+            : "inference"
+          : "unsupported";
+        expect(claim.tag, item.id + " " + claim.text).toBe(expected);
+        expect(claim.explanation).toContain("fuente " + letter);
+        const tags = tagsByStatement.get(claim.text) ?? new Set<string>();
+        tags.add(claim.tag);
+        tagsByStatement.set(claim.text, tags);
+      }
+    }
+  }
+  expect(
+    [...tagsByStatement.values()].some((tags) => tags.has("explicit") && tags.has("inference")),
+  ).toBe(true);
+});
+
+it("accepts repeating evidence categories and reports one result per claim in the existing game", () => {
+  const [item] = classifications("principiante");
+  if (!item) throw new Error("Missing classification fixture");
+  const report = vi.fn();
+  render(<ReadingDetective item={item} report={report} next={vi.fn()} isLast={false} />);
+  expect(screen.getByText(/Las categorías pueden repetirse/)).toBeVisible();
+  expect(screen.getByRole("region", { name: "Fuente de lectura A" })).toHaveTextContent(/banco/);
+  for (const [index, tag] of ["explicit", "explicit", "inference"].entries()) {
+    const group = screen.getByRole("group", { name: "Clasificación de afirmación " + (index + 1) });
+    fireEvent.click(
+      within(group).getByRole("button", {
+        name: EVIDENCE_LABEL[tag as keyof typeof EVIDENCE_LABEL],
+      }),
+    );
+  }
+  fireEvent.click(screen.getByRole("button", { name: "Comprobar las tres afirmaciones" }));
+  expect(report.mock.calls).toEqual([
+    [true, undefined],
+    [true, undefined],
+    [true, undefined],
+  ]);
 });

@@ -46,7 +46,9 @@ export function ReadingDetective({item,report,next,isLast}:GameProps<ReadingChal
  };
  return <div className="space-y-5">
   <Passage item={item}/>
-  <p className="font-bold">Detective de ideas: clasifica cada afirmación según las pruebas de la lectura.</p>
+  <p className="font-bold">{item.id.startsWith("m3-reading-vocabulario-en-contexto-clasificar-")&&"question" in item
+   ? item.question
+   : "Detective de ideas: clasifica cada afirmación según las pruebas de la lectura."}</p>
   {item.claims.map((claim,i)=><div key={i} className="card-ink bg-card p-4 space-y-3">
    <p className="font-semibold">{i+1}. {claim.text}</p>
    <div className="flex flex-wrap gap-2" role="group" aria-label={`Clasificación de afirmación ${i+1}`}>

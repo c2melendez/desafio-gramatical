@@ -14,7 +14,7 @@ const solve:Record<string,(n:number[])=>number>={
  "PR-A4":([sum,a,b])=>sum*b/(a+b),"PR-T4":([a,b,x,y,added])=>added*y/x,
  "PR-A5":([p,t,w])=>p/(3*t)*5*w,"PR-T5":([r,t,s,total])=>(total-r*t)/s,
  "PR-A6":([v,a,b,w,c,d])=>v*a/(a+b)+w*c/(c+d),"PR-T6":([v,a,b,w,c,d])=>v*a/(a+b)+w*c/(c+d),
- "PR-A7":([price,total])=>price/4*(total-2),"PR-T7":([price,delivered,free,discount])=>price/6*(delivered-free)*(100-discount)/100
+ "PR-A7":([price,total])=>price/4*(total-2),"PR-T7":([price,total,discount])=>price/6*total*(100-discount)/100
 };
 it("Proporciones: every real candidate decision, voluntary examples, feedback and no transfer aids",()=>{
  const plan=JSON.parse(readFileSync("qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json","utf8")).route_specs[0];

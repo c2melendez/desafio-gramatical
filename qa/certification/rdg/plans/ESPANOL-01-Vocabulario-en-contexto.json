@@ -251,7 +251,7 @@
             "VC-03",
             "VC-04"
           ],
-          "operation": "Distinguir afirmaciones según la evidencia de su fuente. En M3 se detectaron plantillas que permiten predecir etiquetas sin interpretar el significado. Revisar esa clasificación antes de acreditar paridad léxica."
+          "operation": "Distinguir significado explícito, inferible o no sustentado en cada fuente. La revisión M3 conserva los IDs, permite repetir categorías y exige leer el pasaje de cada afirmación. C09 sigue pendiente para los demás ejercicios."
         },
         {
           "mode": "quiz",
@@ -284,7 +284,7 @@
             "VC-03",
             "VC-04"
           ],
-          "operation": "Distinguir afirmaciones según la evidencia de su fuente. En M3 se detectaron plantillas que permiten predecir etiquetas sin interpretar el significado. Revisar esa clasificación antes de acreditar paridad léxica."
+          "operation": "Distinguir significado explícito, inferible o no sustentado en cada fuente. La revisión M3 conserva los IDs, permite repetir categorías y exige leer el pasaje de cada afirmación. C09 sigue pendiente para los demás ejercicios."
         },
         {
           "mode": "quiz",
@@ -318,7 +318,7 @@
             "VC-04",
             "VC-05"
           ],
-          "operation": "Distinguir afirmaciones según la evidencia de su fuente. En M3 se detectaron plantillas que permiten predecir etiquetas sin interpretar el significado. Revisar esa clasificación antes de acreditar paridad léxica."
+          "operation": "Distinguir significado explícito, inferible o no sustentado en cada fuente. La revisión M3 conserva los IDs, permite repetir categorías y exige leer el pasaje de cada afirmación. C09 sigue pendiente para los demás ejercicios."
         },
         {
           "mode": "quiz",

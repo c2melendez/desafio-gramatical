@@ -1,6 +1,6 @@
 {
   "version": 48,
-  "scope": "Candidato ADM lote 1: aprender y regresar desde cuatro entradas de Repaso verificables",
+  "scope": "Candidato ADM: acceso contextual al Repaso de Vocabulario en contexto",
   "baseline_main": "97f8cce60bfdc64077a2aeece4611954ba5e7aa9",
   "hash_algorithm": "git-blob-sha1",
   "files": {
@@ -22,6 +22,6 @@
     "src/lib/soft-route.ts": "d132088ba75bcddb353b8da840d6a3f00f49aaa5"
   },
   "notes": "Hash de archivo no equivale a comprobación pedagógica ni de compatibilidad de UI. Cambios posteriores exigen actualizar lock tras ejecutar los controles.",
-  "change_note": "Solo cambia la huella del selector por cuatro accesos de candidato. El verificador histórico reconstruye el selector previo byte a byte y rechaza deriva ajena. El PR sigue condicionado a G-REPASO por subtema.",
+  "change_note": "Solo cambia la huella del selector por el acceso de Vocabulario en contexto. El verificador histórico reconstruye el selector previo byte a byte y rechaza deriva ajena. El PR sigue condicionado a G-REPASO por subtema.",
   "previous_baseline": "ac8f9ad805dd3ad13e4a845b316831df293c7b24"
 }

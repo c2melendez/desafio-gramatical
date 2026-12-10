@@ -364,6 +364,18 @@ export const VOCABULARY_SEEDS=[
 ] as const;
 const levelFor=(i:number):Level=>i<7?"principiante":i<19?"intermedio":"avanzado";
 const reconstructId=(i:number)=>"vocab-recon-"+i;
+const detectiveId=(i:number)=>"vocab-det-"+i;
+
+export const VOCAB_DETECTIVE_SOURCES=VOCABULARY_SEEDS.map((seed,i)=>({
+ id:detectiveId(i),
+ level:levelFor(i),
+ word:seed.word,
+ passage:seed.word==="denotación"
+  ? "En el taller separaron la denotación de «puente», una estructura que cruza un obstáculo, de la esperanza que la imagen evocaba en el poema."
+  : seed.contexts[0],
+ meaning:seed.meaning,
+ distractor:seed.wrong,
+}));
 
 export const VOCAB_RECONSTRUCT_SOURCES=VOCABULARY_SEEDS.map((seed,i)=>({
  id:reconstructId(i),
@@ -381,7 +393,7 @@ export const VOCAB_DETECTIVE_CASES:NewReadingDetective[]=VOCABULARY_SEEDS.map((s
  const passage=s.contexts[0]+" La docente explicó que en esta oración la palabra «"+s.word+"» se emplea con el sentido de «"+s.meaning+"». Después pidió distinguir el significado empleado de otros posibles usos del término, sin alterar el sentido del relato.";
  const claims=[{text:"En esta lectura, «"+s.word+"» se usa con el sentido de "+s.meaning+".",tag:"explicit" as const,explanation:"La aclaración del texto define ese uso específico."},{text:"Las pistas de la oración permiten distinguir este significado de «"+s.word+"» de otros posibles usos.",tag:"inference" as const,explanation:"La situación y la explicación ayudan a precisar el sentido contextual."},{text:"Aquí «"+s.word+"» significa necesariamente "+s.wrong+".",tag:"unsupported" as const,explanation:"Ese significado no corresponde a las pistas de esta oración."}];
  const k=i%3;
- return {id:"vocab-det-"+i,level:levelFor(i),subtopic:"Vocabulario en contexto",title:"Sentido de «"+s.word+"» en un relato",passage,claims:[...claims.slice(k),...claims.slice(0,k)],reviewStatus:"editorial-draft"};
+ return {id:detectiveId(i),level:levelFor(i),subtopic:"Vocabulario en contexto",title:"Sentido de «"+s.word+"» en un relato",passage,claims:[...claims.slice(k),...claims.slice(0,k)],reviewStatus:"editorial-draft"};
 });
 export const VOCAB_CHOICE_CASES:NewReadingChoice[]=VOCABULARY_SEEDS.map((s,i)=>{
  const passage=s.contexts[1]+" El fragmento exige elegir el significado que encaja en esta situación y no interpretar la palabra fuera de contexto. Una lectura cuidadosa debe fijarse en la acción descrita y en los objetos o ideas cercanos.";

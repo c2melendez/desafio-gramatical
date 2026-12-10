@@ -725,7 +725,7 @@
             "return_path": "Navegación voluntaria y retorno contextual mediante SharedReview en la auditoría del candidato.",
             "clarity": "Pasaje completo, consigna explícita y explicación vinculada al indicio o criterio evaluado.",
             "feedback": "Causa del distractor elegido y explicación de la decisión en IN-A3 y IN-T3.",
-            "worked_example": "si un comedor agrega una caja y al mismo tiempo disminuyen los clientes, una fila más corta no permite aislar el efecto de la nueva caja. Si además solo se encuesta a quienes decidieron quedarse en la fila, sus respuestas describen a ese grupo y no representan automáticamente a quienes se retiraron.",
+            "worked_example": "si un comedor agrega una caja y al mismo tiempo disminuyen los clientes, una fila más corta no permite aislar el efecto de la nueva caja.",
             "fading": "Primer fundamento visible, pasos y pista a demanda en guiado. Transferencia con pasaje completo y sin organizador ni pista.",
             "independent_oracle": "Resolución manual desde el pasaje visible de IN-T3: En abril coinciden nuevo horario, gratuidad y mayor asistencia. El contraste de dos meses admite ambas contribuciones posibles, sin aislar ninguna ni establecer tendencia.",
             "transfer": "IN-T3",

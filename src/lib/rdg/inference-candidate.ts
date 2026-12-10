@@ -108,7 +108,7 @@ export const INFERENCE_REVIEW:ReviewRoute={
         },
         {
           "label": "Factor 2",
-          "text": "Menos pedidos: otra explicación posible. Ejemplo resuelto: si un comedor agrega una caja y al mismo tiempo disminuyen los clientes, una fila más corta no permite aislar el efecto de la nueva caja. Si además solo se encuesta a quienes decidieron quedarse en la fila, sus respuestas describen a ese grupo y no representan automáticamente a quienes se retiraron."
+          "text": "Menos pedidos: otra explicación posible. Ejemplo resuelto: si un comedor agrega una caja y al mismo tiempo disminuyen los clientes, una fila más corta no permite aislar el efecto de la nueva caja."
         }
       ],
       "hint": "Busca los dos factores que cambiaron simultáneamente antes de atribuir una causa."

@@ -155,7 +155,7 @@ jobs:
               expect(page.get_by_role('heading', name='Academia PHUMA Play', exact=True)).to_be_visible()
               page.goto(base + '?revision-docente=repaso')
               expect(page.get_by_role('link', name='Abrir revisión docente de Estudio y Simulacro')).to_have_attribute('href','https://c2melendez.github.io/academia-paa-phuma/src/revision-docente.html')
-              for candidate in ['Inferencias', 'Lectura crítica', 'Vocabulario en contexto', 'Proporciones', 'Genética']:
+              for candidate in ['Vocabulario en contexto']:
                   page.get_by_role('link', name=f'{candidate} · Repaso candidato', exact=True).press('Enter')
                   expect(page.get_by_role('heading', name=f'Modo Repaso: {candidate}', exact=True)).to_be_visible()
                   expect(page.get_by_role('region', name='Organizador de razonamiento')).to_be_visible()
@@ -176,11 +176,7 @@ jobs:
                   expect(page.get_by_role('heading', name='Panel docente ADM')).to_be_visible()
               from urllib.parse import urlencode, urlparse, parse_qs
               for title, area, topic in [
-                  ('Inferencias', 'espanol', 'Comprensión lectora'),
-                  ('Lectura crítica', 'espanol', 'Comprensión lectora'),
                   ('Vocabulario en contexto', 'espanol', 'Comprensión lectora'),
-                  ('Proporciones', 'matematicas', 'Aritmética'),
-                  ('Genética', 'naturales', 'Biología'),
               ]:
                   selection = dict(area=area, tema=topic, subtema=title, modo='quiz', nivel='intermedio')
                   page.goto(base + '?' + urlencode(selection))

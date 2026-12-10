@@ -1,7 +1,7 @@
 import type {Level,Mode} from './grammar';
-import type {ReadingChallenge,ReadingItem,ReadingSubtopic} from './reading';
+import type {EvidenceTag,ReadingChallenge,ReadingItem,ReadingSubtopic} from './reading';
 import {distributeAnswer} from './answer-position';
-import {VOCAB_RECONSTRUCT_SOURCES} from './reading-vocabulary-block';
+import {VOCAB_DETECTIVE_SOURCES,VOCAB_RECONSTRUCT_SOURCES} from './reading-vocabulary-block';
 const count:Record<Level,number>={principiante:10,intermedio:15,avanzado:25};
 const slug=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const tri=<T,>(xs:T[],i:number):[T,T,T]=>{
@@ -41,8 +41,62 @@ function vocabularyConstruction(level:Level,existing:ReadingItem[]):ReadingChall
  });
 }
 
+const vocabularyTags:readonly (readonly [EvidenceTag,EvidenceTag,EvidenceTag])[]=[
+ ['explicit','explicit','inference'],['inference','unsupported','inference'],
+ ['unsupported','unsupported','explicit'],['inference','inference','explicit'],
+ ['explicit','inference','unsupported'],['unsupported','explicit','unsupported'],
+ ['inference','explicit','explicit'],['explicit','unsupported','unsupported'],
+ ['unsupported','inference','inference'],
+];
+
+function vocabularyClassification(level:Level,existing:ReadingItem[]):ReadingChallenge[]{
+ const availableIds=new Set(existing.map(item=>item.id));
+ const sources=VOCAB_DETECTIVE_SOURCES.filter(source=>source.level===level&&availableIds.has(source.id));
+ return Array.from({length:count[level]},(_,i)=>{
+  const rows=tri(sources,i);
+  const tags=vocabularyTags[i%vocabularyTags.length]!;
+  const definitions=rows.map((source,j)=>{
+   const tag=tags[j]!;
+   const letter='ABC'[j];
+   const meaning=tag==='unsupported'?source.distractor:source.meaning;
+   const statement='«'+source.word+'» significa «'+meaning+'».';
+   const explicit=tag==='explicit';
+   const passage='FUENTE '+letter+'\n'+source.passage+(explicit?' '+statement:'');
+   const explanation=explicit
+    ? 'La fuente '+letter+' define el término directamente: '+statement
+    : (tag==='inference'?'La situación permite deducir el significado. ':'Ese significado no encaja con el uso mostrado. ')+
+      'La fuente '+letter+' dice: «'+source.passage+'» Aquí «'+source.word+'» significa «'+source.meaning+'».';
+   return {passage,claim:{text:'Fuente '+letter+': '+statement,tag,explanation}};
+  });
+  return {
+   id:'m3-reading-vocabulario-en-contexto-clasificar-'+level+'-'+(i+1),
+   level,subtopic:'Vocabulario en contexto',title:'Análisis comparativo de tres textos',
+   passage:definitions.map(source=>source.passage).join('\n\n'),
+   sourceIds:rows.map(source=>source.id),
+   origin:'adaptacion-clasificacion-lexica',
+   reviewStatus:'editorial-draft' as const,
+   family:'vocabulario-evidencia-lexica-tres-fuentes',
+   sourceLocator:'Guía PRE-U UNAH 2026, pp. físicas 6 y 13; contextos originales de Vocabulario en contexto',
+   competence:'Competencias comunicativas — Comprensión lectora',
+   cognitiveGoal:'Distinguir significados explícitos, inferibles y no sustentados según la fuente',
+   question:'Clasifica cada significado según cómo lo respalda su fuente. Las categorías pueden repetirse.',
+   claims:definitions.map(source=>source.claim),
+   options:['Dato explícito','Inferencia','No sustentado','No aplica'],answer:0,
+   explanation:definitions.map(source=>source.claim.explanation).join(' '),
+   order:{
+    parts:['Localizar el término','Leer su contexto','Comprobar el significado propuesto'],
+    hint:'Verifica el uso del término en su propia fuente.',
+    explanation:'Una fuente puede definir el término directamente o aportar pistas para inferirlo.',
+   },
+  };
+ });
+}
+
 export function m3ReadingPool(level:Level,subtopic:ReadingSubtopic,mode:Mode,existing:ReadingItem[]):ReadingChallenge[]{
- if(subtopic==='Vocabulario en contexto'&&mode==='construir')return vocabularyConstruction(level,existing);
+ if(subtopic==='Vocabulario en contexto'){
+  if(mode==='construir')return vocabularyConstruction(level,existing);
+  if(mode==='clasificar')return vocabularyClassification(level,existing);
+ }
  // Usar tres textos base individuales, no tres composites M2 de dos textos:
  // evita exigir seis lecturas para resolver una sola ronda y reduce ambigüedad.
  const sources=existing.filter(x=>!x.id.startsWith('m2-reading-') &&
