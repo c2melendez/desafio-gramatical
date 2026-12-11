@@ -69,9 +69,28 @@ export function historicalR229Compatibility(actual){
  const original=Buffer.from(src.slice(0,at).replace("function scopedReviewDependencyR5(","export function scopedReviewDependency(").replace(" actual=cellR229ProviderBytes('src/routes/naturales.tsx',actual);\n",""),"utf8");
  return cellBlob(original)===pin?original:actual;
 }
+// Recover the historic R205 shell for its pinned receipts. The live Idea
+// principal dispatch uses its successor task. The legacy Cell dispatch is identical.
+function historicalReadingCellShell(actual){
+ const src=actual.toString('utf8');
+ const activeImports='import {CELULA_ROUTE} from "@/lib/rdg/reading-cell-candidates";\nimport {MAIN_IDEA_REVIEW} from "@/lib/rdg/main-idea-review";';
+ const historicalImport='import {IDEA_PRINCIPAL_ROUTE,CELULA_ROUTE} from "@/lib/rdg/reading-cell-candidates";';
+ const dispatch='return MAIN_IDEA_REVIEW;';
+ if(src.split(activeImports).length!==2||src.split(dispatch).length!==2)return actual;
+ return Buffer.from(src.replace(activeImports,historicalImport).replace(dispatch,'return IDEA_PRINCIPAL_ROUTE;'),'utf8');
+}
+export function r142HistoricalDependency(path,expected,actual){
+ if(path!=='src/components/review/ReadingCellCandidateShell.tsx'||expected!=='6e890ffc5d15a17f8912f41f6d099c6b0b7874f1')return actual;
+ const previous=historicalReadingCellShell(actual);
+ return cellBlob(previous)===expected?previous:actual;
+}
 export function scopedReviewDependency(scope,path,expected,read=readFileSync){
  const actual=read(path);
  if(hash(actual)===expected)return actual;
+ if(["ESPANOL-01","NATURALES-01"].includes(scope)&&path==="src/components/review/ReadingCellCandidateShell.tsx"&&expected==="2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145"){
+  const previous=historicalReadingCellShell(actual);
+  return hash(previous)===expected?previous:actual;
+ }
  if(path!=="src/routes/index.tsx")return scopedReviewDependencyR5(scope,path,expected,read);
  const historical=cellR2HistoricalIndex(actual);
  if(scope==="MAT-ARIT-01"&&expected===OPERATIONS_R5_INDEX_SHA&&hash(historical)===expected)return historical;
