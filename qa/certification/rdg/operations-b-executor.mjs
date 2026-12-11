@@ -2,7 +2,7 @@
 // A verified B receipt is a single criterion, never PASS_SEMANTIC.
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {canonicalValue,solveVisiblePrompt} from './visible-operation-oracle.mjs';
+import {canonicalValue,equivalentVisibleAffine,solveVisibleAffineEquation,solveVisiblePrompt} from './visible-operation-oracle.mjs';
 import {solveR41} from '../../../src/lib/math-operations-r41-visible-oracle.ts';
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const need=(ok,msg)=>{if(!ok)throw Error(msg)};
@@ -69,6 +69,7 @@ function solveCurrentConstructionStep(prompt,label){
  const text=prompt.replace(/[−–—]/g,'-').replace(/\s+/g,' ').trim();
  const compact=text.replace(/\s+/g,'');
  const rules=[
+  ['Calcula el factor dentro del paréntesis',/^Simplifica(\d+)×(\d+)-\(\1-(\d+)\)×\2\.¿Cuáleselvalor\?$/,([a,,b])=>a+'-'+b],
   ['Calcula la resta del entero negativo',/^Calcula(-?\d+)-\((-\d+)\)-\d+\.¿Cuáleselresultado\?$/,([a,b])=>a+'-('+b+')'],
   ['Suma los términos del divisor',/^Calcula\d+÷\((\d+)\+(\d+)\)\.¿Cuáleselresultado\?$/,([a,b])=>a+'+'+b],
   ['Calcula el numerador agrupado',/^Calcula\((\d+)-(\d+)\)÷\d+\+\(\d+-\d+\)\.¿Cuáleselresultado\?$/,([a,b])=>a+'-'+b],
@@ -149,7 +150,7 @@ function classifyIndependentPair(q){
  return {status:'VERIFIED',method:'primary value and two distinct independently solved expressions',decisions};
 }
 
-export function evaluateVisibleB(q,{currentConstruction=false}={}){
+function evaluateVisibleBaselineB(q,{currentConstruction=false}={}){
  try{
   if(q.mode==='quiz'){
    // The existing equation oracle uses a bounded linearity check; do not
@@ -192,6 +193,117 @@ export function evaluateVisibleB(q,{currentConstruction=false}={}){
    return {status:'VERIFIED',method:'exact independent intermediate and final construction decisions',decisions};
   }
   return {status:'REVIEW',reason:'unsupported modality'};
+ }catch(e){return {status:'REVIEW',reason:e instanceof Error?e.message:'oracle unavailable'};}
+}
+const compactVisible=text=>text.replace(/[−–—]/g,'-').replace(/\s+/g,'');
+function equationStep(prompt,label,proof){
+ const text=compactVisible(prompt);
+ const rules=[
+  ['Al llevar los términos con □ al lado izquierdo, ¿qué coeficiente los multiplica?',/^Completa\(□-\d+\)×\(\d+-\d+\)=\d+×\(□\+\d+\)\+\d+\./,()=>proof.coefficient],
+  ['Determina el valor necesario del producto dentro del corchete',/^Completa(\d+)-\[(\d+)-\d+×\(□-\d+\)\]=(\d+)\./,([a,b,c])=>c+'-'+a+'+'+b],
+  ['Determina la diferencia de los productos completos; los paréntesis no son iguales',/^Completa(\d+×\(\d+-\d+\)-\d+×\(\d+\+\d+\))=\d+×□\./,([left])=>left],
+  ['Evalúa el primer paréntesis y su raíz principal',/^Completa\((√\d+-\d+)\)×\(□-√\d+\)\+\d+=\d+\./,([first])=>first],
+  ['Determina el término constante después de distribuir y cancelar',/^Completa\d+×\(\d+-\d+\)-\d+×\d+\+\d+×□=\d+\./,()=>proof.left_constant],
+  ['Calcula el cociente que se resta del producto.',/^Completa\d+×\(□\+\d+\)-\((\d+÷\d+)\)=\d+\./,([quotient])=>quotient],
+  ['Calcula el cociente que no contiene el cuadro.',/^Completa\d+×□\+(\d+÷\(\d+-\d+\))=\d+\./,([quotient])=>quotient],
+  ['Determina el coeficiente que queda al extraer el factor desconocido',/^Completa\d+×□-\(\d+-\d+\)×□=\d+\./,()=>proof.coefficient],
+  ['Determina el valor completo del segundo paréntesis',/^Completa\((√\d+-\d+)\)×\(□\+√\d+\)-(\d+)=(\d+)\./,([factor,a,b])=>'('+a+'+'+b+')÷('+factor+')'],
+  ['Calcula el producto conocido del lado izquierdo',/^Completalaigualdad(\d+×\(\d+-\d+\))\+□=\d+×\(\d+\+\d+\)\./,([product])=>product],
+  ['Simplifica el lado izquierdo',/^Completalaigualdad(\d+×\(\d+\+\d+\)-\d+×\d+)=\d+×□\./,([left])=>left],
+  ['Determina el valor que debe tener el producto dentro del corchete',/^Completa(\d+)-\[(\d+)-□×\(\d+-\d+\)\]=(\d+)\./,([a,b,c])=>c+'-'+a+'+'+b],
+  ['¿Qué valor debe tener todo el corchete?',/^Completa(\d+)×\[\d+-\(□\+\d+\)\]=(\d+)\./,([a,b])=>b+'÷'+a]
+ ];
+ for(const [expected,pattern,expression] of rules){
+  if(label!==expected)continue;
+  const match=pattern.exec(text);
+  if(match)return canonicalValue(expression(match.slice(1)));
+ }
+ throw Error('unsupported equation step');
+}
+function recheckEquation(q){
+ const proof=solveVisibleAffineEquation(q.prompt);
+ if(q.mode==='quiz'){
+  return {status:'VERIFIED',method:proof.method,decisions:[{stimulus:q.prompt,value:proof.value,
+   choices:checkedOptions(q.options,q.answerIndex,proof.value),selected:q.answerIndex}]};
+ }
+ need(q.steps?.length===2&&q.steps[1].label==='Resultado final','unsupported equation steps');
+ const values=[equationStep(q.prompt,q.steps[0].label,proof),proof.value];
+ return {status:'VERIFIED',method:proof.method,decisions:q.steps.map((step,i)=>({
+  stimulus:q.prompt,label:step.label,value:values[i],
+  choices:checkedOptions(step.choices,step.answerIndex,values[i]),selected:step.answerIndex
+ }))};
+}
+
+function contextualClassificationTargets(prompt){
+ const p=compactVisible(prompt);
+ let m;
+ if((m=rationalRootConstruction.exec(p))){
+  const [,radical]=m;
+  const central=/\+(.*?)-\d+\/\d+\.$/.exec(p)[1];
+  return {root:'√('+radical+')',central};
+ }
+ if((m=/^Laexpresiónoriginales\((\d+)\+(\d+)\)×(\d+)\.Sielsegundosumandoaumenta2yelfactorexteriordisminuye1,¿cuántovalelaexpresiónmodificada\?$/.exec(p))){
+  const [,a,b,c]=m;
+  return {modifiedSum:a+'+'+b+'+2',modifiedFactor:c+'-1',original:'('+a+'+'+b+')×'+c};
+ }
+ if((m=/^Resuelve\((\d+)\+(\d+)\)×(\d+)\.¿Cuáleselresultado\?$/.exec(p))){
+  const [,a,b,c]=m;
+  return {sum:a+'+'+b,distributed:a+'×'+c};
+ }
+ if((m=/^Paracomprar\d+cuadernos,latiendaAcobraL\d+porcuadernomásL(\d+)porelpedido;laBcobraL\d+porcuadernomásL(\d+)porelpedido\.¿CuáleselcostodeBmenoselcostodeA,enlempiras\?$/.exec(p)))return {fees:m[2]+'-'+m[1]};
+ if((m=/^Calcula\(√\((\d+\/\d+)\)-\d+\/\d+\)÷\d+\.Expresaunafracciónsimplificada\.$/.exec(p)))return {root:'√('+m[1]+')'};
+ return {};
+}
+const visibleClaimTargets=new Map([
+ ['El resultado solicitado es','result'],['El resultado correcto es','result'],
+ ['El resultado de la situación o expresión es','result'],['El resultado de la expresión completa es','result'],
+ ['El valor de la expresión solicitada es','result'],['La raíz principal del radical es','root'],
+ ['La raíz cuadrada principal es','root'],['Después de los cambios, la suma dentro del paréntesis es','modifiedSum'],
+ ['El factor después del cambio es','modifiedFactor'],['Antes de modificar los datos, el valor de la expresión original es','original'],
+ ['La suma dentro del paréntesis es','sum'],['Al distribuir, el producto del primer sumando por el factor es','distributed'],
+ ['La diferencia de los cargos fijos (B menos A) es','fees']
+]);
+function recheckClassification(q){
+ need(Array.isArray(q.assertions)&&q.assertions.length===3&&new Set(q.assertions.map(a=>a.text)).size===3,'invalid visible classification');
+ const seen=new Set(),values=contextualClassificationTargets(q.prompt),decisions=q.assertions.map(a=>{
+  const affine=/^En otro cálculo, la expresión (.+) equivale para todo entero □ a (.+)\.$/.exec(a.text);
+  let target,value,declared;
+  if(affine){
+   target='independent-affine';value=equivalentVisibleAffine(affine[1],affine[2]);declared=true;
+  }else{
+   const claim=/^(.*) ([-−]?\d+(?:\/\d+)?)\.$/.exec(a.text);
+   need(claim,'unsupported classification assertion');
+   const [,label,stated]=claim;
+   declared=canonicalValue(stated);
+   const step=/^El valor correcto del paso «(.+)» es$/.exec(label);
+   const units=/^El término central, expresado en unidades de 1\/(\d+), tiene numerador$/.exec(label);
+   const other=/^En otro cálculo, la expresión (.+) vale$/.exec(label);
+   if(step){target='step';value=solveCurrentConstructionStep(q.prompt,step[1]);}
+   else if(units){target='central';need(values.central&&BigInt(units[1])>0n,'invalid central-term units');value=canonicalValue('('+values.central+')×'+units[1]);}
+   else if(other){
+    target='independent-expression';
+    need(!compactVisible(q.prompt).includes(compactVisible(other[1])),'dependent visible expression');
+    value=canonicalValue(other[1]);
+   }else{
+    target=visibleClaimTargets.get(label);
+    need(target==='result'||target&&Object.hasOwn(values,target),'unsupported classification target');
+    value=target==='result'?solveVisiblePrompt(q.prompt).value:canonicalValue(values[target]);
+   }
+  }
+  need(!seen.has(target),'repeated classification decision');seen.add(target);
+  const truth=value===declared;
+  need(typeof a.truth==='boolean'&&truth===a.truth,'assertion key differs from independent result');
+  return {stimulus:a.text,target,value,declared,truth};
+ });
+ return {status:'VERIFIED',method:'independent contextual, arithmetic and affine classification',decisions};
+}
+export function evaluateVisibleB(q,options={}){
+ const baseline=evaluateVisibleBaselineB(q,options);
+ if(!options.currentResidual||baseline.status!=='REVIEW')return baseline;
+ try{
+  if(q.mode==='clasificar')return recheckClassification(q);
+  if((q.mode==='quiz'||q.mode==='construir')&&typeof q.prompt==='string'&&q.prompt.includes('□'))return recheckEquation(q);
+  return baseline;
  }catch(e){return {status:'REVIEW',reason:e instanceof Error?e.message:'oracle unavailable'};}
 }
 export function executeOperationsB(index,items,existing,context){

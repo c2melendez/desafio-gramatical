@@ -10,17 +10,18 @@ const div=(a,b)=>q(a[0]*b[1],a[1]*b[0]);
 const fmt=a=>a[1]===1n?String(a[0]):a.join("/");
 const eq=(a,b)=>a[0]===b[0]&&a[1]===b[1];
 const root=n=>{if(n<0n)throw Error("negative radicand");let lo=0n,hi=n+1n;while(hi-lo>1n){const m=(lo+hi)/2n;if(m*m<=n)lo=m;else hi=m}if(lo*lo!==n)throw Error("nonrational square root");return lo};
-export function evaluateVisibleExpression(src,unknown){
+const rationalOps={constant:q,neg,add,sub,mul,div,root:v=>q(root(v[0]),root(v[1]))};
+export function evaluateVisibleExpression(src,unknown,ops=rationalOps){
  const s=src.replace(/[−–—]/g,"-").replace(/[·⋅*]/g,"×").replace(/\//g,"÷").replace(/\[/g,"(").replace(/\]/g,")").replace(/\s+/g,"");
  const t=s.match(/\d+|[()+\-×÷√□]/g)??[];
  if(!t.length||t.join("")!==s)throw Error("unsupported expression: "+src);
  let p=0;
  const atom=()=>{const c=t[p++];if(c==="("){const v=expr();if(t[p++]!==")")throw Error("missing closing group");return v}
   if(c==="□"){if(unknown===undefined)throw Error("missing unknown");return unknown}
-  if(c&&/^\d+$/.test(c))return q(c);throw Error("invalid operand")};
- const unary=()=>{if(t[p]==="-"){p++;return neg(unary())}if(t[p]==="+"){p++;return unary()}if(t[p]==="√"){p++;const v=atom();return q(root(v[0]),root(v[1]))}return atom()};
- const term=()=>{let a=unary();while(t[p]==="×"||t[p]==="÷"){const op=t[p++],b=unary();a=op==="×"?mul(a,b):div(a,b)}return a};
- const expr=()=>{let a=term();while(t[p]==="+"||t[p]==="-"){const op=t[p++],b=term();a=op==="+"?add(a,b):sub(a,b)}return a};
+  if(c&&/^\d+$/.test(c))return ops.constant(c);throw Error("invalid operand")};
+ const unary=()=>{if(t[p]==="-"){p++;return ops.neg(unary())}if(t[p]==="+"){p++;return unary()}if(t[p]==="√"){p++;return ops.root(atom())}return atom()};
+ const term=()=>{let a=unary();while(t[p]==="×"||t[p]==="÷"){const op=t[p++],b=unary();a=op==="×"?ops.mul(a,b):ops.div(a,b)}return a};
+ const expr=()=>{let a=term();while(t[p]==="+"||t[p]==="-"){const op=t[p++],b=term();a=op==="+"?ops.add(a,b):ops.sub(a,b)}return a};
  const v=expr();if(p!==t.length)throw Error("trailing tokens");return v;
 }
 const normalized=s=>s.replace(/[−–—]/g,"-");
@@ -53,3 +54,47 @@ export function solveVisiblePrompt(prompt){
  throw Error("stimulus outside supported visible grammar");
 }
 export const canonicalValue=s=>fmt(evaluateVisibleExpression(String(s)));
+
+// Propagate exact affine forms through the same visible grammar. A divisor
+// or root must be constant; a product must have at least one constant side.
+const affineConstant=v=>v.coefficient[0]===0n;
+const affine=(constant,coefficient=q(0))=>({constant,coefficient});
+const affineOps={
+ constant:n=>affine(q(n)),
+ neg:a=>affine(neg(a.constant),neg(a.coefficient)),
+ add:(a,b)=>affine(add(a.constant,b.constant),add(a.coefficient,b.coefficient)),
+ sub:(a,b)=>affine(sub(a.constant,b.constant),sub(a.coefficient,b.coefficient)),
+ mul(a,b){
+  if(!affineConstant(a)&&!affineConstant(b))throw Error("nonlinear product");
+  return affine(mul(a.constant,b.constant),add(mul(a.constant,b.coefficient),mul(a.coefficient,b.constant)));
+ },
+ div(a,b){
+  if(!affineConstant(b))throw Error("variable denominator");
+  return affine(div(a.constant,b.constant),div(a.coefficient,b.constant));
+ },
+ root(a){
+  if(!affineConstant(a))throw Error("variable under root");
+  return affine(rationalOps.root(a.constant));
+ }
+};
+const visibleAffine=s=>evaluateVisibleExpression(s,affine(q(0),q(1)),affineOps);
+export function equivalentVisibleAffine(left,right){
+ const a=visibleAffine(left),b=visibleAffine(right);
+ return eq(a.constant,b.constant)&&eq(a.coefficient,b.coefficient);
+}
+export function solveVisibleAffineEquation(prompt){
+ const m=/^Completa(?: la igualdad)? (.+?)\. (¿Qué número sustituye □\?|¿Qué entero sustituye □\?|El mismo entero sustituye ambos cuadros\. ¿Cuál es\?)$/.exec(normalized(prompt));
+ if(!m)throw Error("unsupported equation statement");
+ const sides=m[1].split("=");
+ const boxes=(m[1].match(/□/g)??[]).length;
+ const repeated=m[2].startsWith("El mismo entero");
+ if(sides.length!==2||boxes!==(repeated?2:1))throw Error("ambiguous equation statement");
+ const [left,right]=sides.map(visibleAffine);
+ const diff=affineOps.sub(left,right);
+ if(affineConstant(diff))throw Error("equation has no unique solution");
+ const value=div(neg(diff.constant),diff.coefficient);
+ if(!m[2].startsWith("¿Qué número")&&value[1]!==1n)throw Error("solution outside integer domain");
+ if(!eq(evaluateVisibleExpression(sides[0],value),evaluateVisibleExpression(sides[1],value)))throw Error("substitution failed");
+ return {value:fmt(value),method:"exact affine proof and substitution",sides,
+  left_constant:fmt(left.constant),coefficient:fmt(diff.coefficient)};
+}

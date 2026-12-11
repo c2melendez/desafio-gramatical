@@ -16,11 +16,11 @@ const own=(x,k)=>Object.hasOwn(x,k);
 const operationsExecutor='qa/certification/rdg/operations-b-executor.mjs';
 const operationsOracleGraph={
  [operationsExecutor]:{
-  sha256:'2ba3bab6cc95fab9cfa25a372ac0ffd021ca570cef2f2357e39af1045513bc9a',
+  sha256:'b28cdfa146405fc6fd8a64abf6db3a19117527491be3e5019b61486dba5f37c9',
   imports:['qa/certification/rdg/visible-operation-oracle.mjs','src/lib/math-operations-r41-visible-oracle.ts']
  },
  'qa/certification/rdg/visible-operation-oracle.mjs':{
-  sha256:'af5723c1ad1446c518f03dd4865105f302e773afbf41d27e645d3c9b6fa55e4e',imports:[]
+  sha256:'c53c4c0055a83adc753f92921798950cae740e45c31640f0b9848e8d6df0e684',imports:[]
  },
  'src/lib/math-operations-r41-visible-oracle.ts':{
   sha256:'b3d5b6df91e62038d22e1f711589a225c15f01973c32eed329b31e67d0b3f3fb',imports:[]
@@ -97,7 +97,7 @@ export function observeOperationsBReceipts(index,models,evidence,inputsMatchChec
   const model=models.get(entry.id);
   const matches=model&&entry.live_content_sha256===entry.content_sha256&&
    createHash('sha256').update(JSON.stringify(model)).digest('hex')===entry.content_sha256;
-  const observation=matches?evaluateVisibleB(model,{currentConstruction:true}):null;
+  const observation=matches?evaluateVisibleB(model,{currentConstruction:true,currentResidual:true}):null;
   return {
    id:entry.id,content_sha256:entry.content_sha256,
    status:observation?.status??'CONTENT_UNVERIFIED',
