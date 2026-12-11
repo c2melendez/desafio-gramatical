@@ -508,7 +508,24 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
     operations,operationsModels,criterion_dependency_evidence,!changed.trim()
    );
   }
+  const cell=result.find(f=>f.block_id==='NATURALES-01');
+  let cell_ce01_dependency_evidence=null;
+  if(cell&&checkpoint.fronts.some(f=>f.block_id===cell.block_id&&f.ce01_admission_path)){
+   try{
+    const evidence=JSON.parse(execFileSync(process.execPath,[
+     '--import','./scripts/ts-resolve.mjs','qa/certification/rdg/cell-ce01-dependency-evidence.mjs'
+    ],{encoding:'utf8'}));
+    const current=new Map(cell.entries.map(row=>[row.id,row.live_content_sha256]));
+    need(evidence.checkout===inventory.sha&&evidence.records.every(row=>current.get(row.id)===row.content_sha256),
+     'CE01 dependency report differs from live index');
+    cell_ce01_dependency_evidence=evidence;
+   }catch(error){
+    cell_ce01_dependency_evidence={checkout:inventory.sha,checkout_status:'UNBOUND',
+     authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',reason:error.message,
+     revalidation:'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT'};
+   }
+  }
   console.error('STEM_PLAY_MACRO '+JSON.stringify(macroSummary(macro)));
-  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,criterion_dependency_evidence},null,2));
+  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,criterion_dependency_evidence,cell_ce01_dependency_evidence},null,2));
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
