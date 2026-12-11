@@ -147,9 +147,9 @@
       ],
       "transfer_tasks": [
         {
-          "prompt": "Un acta indica que se repararon seis pupitres en junio y añade que la reparación fue «extraordinaria». ¿Qué afirmación puede comprobarse mediante el inventario, sin establecer una escala de calidad?",
-          "solution": "Que se repararon seis pupitres",
-          "oracle": "El inventario permite contrastar la cantidad reparada; los juicios sobre calidad o satisfacción requieren otros criterios.",
+          "prompt": "Un acta afirma que en junio se repararon 6 pupitres y califica el trabajo de «extraordinario». El registro de mantenimiento distingue las reparaciones terminadas de las pendientes al cierre de cada mes. En junio figuran 4 reparaciones terminadas y 2 pendientes; en mayo figuran 3 terminadas. ¿Qué conclusión respalda ese registro?",
+          "solution": "El registro contradice la cifra del acta: en junio solo constan 4 reparaciones terminadas",
+          "oracle": "Para contrastar la cifra hay que contar las reparaciones terminadas en junio: el registro solo confirma 4 de las 6 que afirma el acta. El registro consigna estado y fecha, pero no mide calidad.",
           "objective_ids": [
             "LC-01"
           ]
@@ -441,7 +441,7 @@
             "feedback": "Causa del distractor elegido y explicación de la decisión en LC-A1 y LC-T1.",
             "worked_example": "En el pictograma de un vivero, cada símbolo representa cuatro bandejas. El huerto norte tiene tres símbolos y el sur tiene dos: son 12 y 8 bandejas, respectivamente. El norte preparó cuatro bandejas más; para decir que trabajó mejor harían falta criterios y datos de calidad.",
             "fading": "Primer fundamento visible, pasos y pista a demanda en guiado. Transferencia con pasaje completo y sin organizador ni pista.",
-            "independent_oracle": "Resolución manual desde el pasaje visible de LC-T1: El inventario puede contrastar cuántos pupitres se repararon. Superioridad, perfección y satisfacción requieren datos o criterios de calidad que esa cantidad no aporta.",
+            "independent_oracle": "Resolución desde el pasaje de LC-T1: filtrar el registro por junio y por estado terminado da 4; la cifra del acta es 6. Sumar pendientes da 6 y sumar mayo da 7, pero ambas operaciones incluyen filas ajenas a la afirmación. Los recuentos no describen calidad.",
             "transfer": "LC-T1",
             "review": "Volver voluntariamente a los fundamentos y a la síntesis de la ruta.",
             "progress": "El candidato permite guardar la posición por ruta y revisión. La posición no acredita dominio.",
