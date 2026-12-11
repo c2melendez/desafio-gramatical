@@ -2,7 +2,7 @@
 // A verified B receipt is a single criterion, never PASS_SEMANTIC.
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {canonicalValue,equivalentVisibleAffine,solveVisibleAffineEquation,solveVisiblePrompt} from './visible-operation-oracle.mjs';
+import {canonicalValue,evaluateVisibleExpression,solveVisiblePrompt} from './visible-operation-oracle.mjs';
 import {solveR41} from '../../../src/lib/math-operations-r41-visible-oracle.ts';
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const need=(ok,msg)=>{if(!ok)throw Error(msg)};
@@ -196,6 +196,74 @@ function evaluateVisibleBaselineB(q,{currentConstruction=false}={}){
  }catch(e){return {status:'REVIEW',reason:e instanceof Error?e.message:'oracle unavailable'};}
 }
 const compactVisible=text=>text.replace(/[−–—]/g,'-').replace(/\s+/g,'');
+// Historical reconstruction fingerprints visible-operation-oracle.mjs.
+// Prove the new scope here, reusing its exact rational arithmetic operations
+// without changing that archived module or relying on sampled substitution.
+const exact=(a,op,b)=>canonicalValue('('+a+')'+op+'('+b+')');
+function visibleAffine(source){
+ const text=compactVisible(source).replace(/\//g,'÷').replace(/\[/g,'(').replace(/\]/g,')');
+ const tokens=text.match(/\d+|[()+\-×÷√□]/g)??[];
+ need(tokens.length&&tokens.join('')===text,'unsupported affine expression');
+ const add=(a,op,b)=>a.map((n,i)=>exact(n,op,b[i]));
+ let pos=0;
+ function atom(){
+  const token=tokens[pos++];
+  if(token==='('){const form=sum();need(tokens[pos++]===')','missing closing group');return form;}
+  if(token==='□')return ['0','1'];
+  need(token&&/^\d+$/.test(token),'invalid affine operand');
+  return [canonicalValue(token),'0'];
+ }
+ function unary(){
+  const operator=tokens[pos];
+  if(operator==='-'||operator==='+'){pos++;const form=unary();return operator==='-'?add(['0','0'],'-',form):form;}
+  if(operator==='√'){
+   pos++;const [constant,coefficient]=atom();need(coefficient==='0','variable under root');
+   return [canonicalValue('√('+constant+')'),'0'];
+  }
+  return atom();
+ }
+ function term(){
+  let [constant,coef]=unary();
+  while(tokens[pos]==='×'||tokens[pos]==='÷'){
+   const op=tokens[pos++],[next,nextCoef]=unary();
+   if(op==='÷'){
+    need(nextCoef==='0','variable denominator');
+    coef=exact(coef,'÷',next);
+   }else{
+    need(coef==='0'||nextCoef==='0','nonlinear product');
+    coef=exact(exact(constant,'×',nextCoef),'+',exact(coef,'×',next));
+   }
+   constant=exact(constant,op,next);
+  }
+  return [constant,coef];
+ }
+ function sum(){
+  let form=term();
+  while(tokens[pos]==='+'||tokens[pos]==='-'){const op=tokens[pos++];form=add(form,op,term());}
+  return form;
+ }
+ const form=sum();need(pos===tokens.length,'trailing affine tokens');return form;
+}
+export function equivalentVisibleAffine(left,right){
+ const a=visibleAffine(left),b=visibleAffine(right);
+ return a.every((part,i)=>part===b[i]);
+}
+export function solveVisibleAffineEquation(prompt){
+ const m=/^Completa(?: la igualdad)? (.+?)\. (¿Qué número sustituye □\?|¿Qué entero sustituye □\?|El mismo entero sustituye ambos cuadros\. ¿Cuál es\?)$/.exec(prompt);
+ need(m,'unsupported equation statement');
+ const sides=m[1].split('='),boxes=(m[1].match(/□/g)??[]).length;
+ need(sides.length===2&&boxes===(m[2].startsWith('El mismo entero')?2:1),'ambiguous equation statement');
+ const [left,right]=sides.map(visibleAffine);
+ const coefficient=exact(left[1],'-',right[1]);
+ need(coefficient!=='0','equation has no unique solution');
+ const value=exact(exact(right[0],'-',left[0]),'÷',coefficient);
+ need(m[2].startsWith('¿Qué número')||!value.includes('/'),'solution outside integer domain');
+ const unknown=evaluateVisibleExpression(value);
+ const evaluated=sides.map(side=>evaluateVisibleExpression(side,unknown));
+ need(evaluated[0].every((n,i)=>n===evaluated[1][i]),'substitution failed');
+ return {value,method:'exact affine proof and substitution',left_constant:left[0],coefficient};
+}
+
 function equationStep(prompt,label,proof){
  const text=compactVisible(prompt);
  const rules=[

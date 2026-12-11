@@ -765,7 +765,7 @@ test('STEM-05 independently rechecks the remaining construction intermediates',a
 });
 
 test('STEM-05 proves equations structurally and rejects invalid domains',async()=>{
- const {solveVisibleAffineEquation,equivalentVisibleAffine}=await import('./visible-operation-oracle.mjs');
+ const {solveVisibleAffineEquation,equivalentVisibleAffine}=await import('./operations-b-executor.mjs');
  assert.equal(solveVisibleAffineEquation('Completa 8÷2 + 2×□ = 16. ¿Qué entero sustituye □?').value,'6');
  assert.equal(solveVisibleAffineEquation('Completa 4×(□−2) = 2×□ + 6. El mismo entero sustituye ambos cuadros. ¿Cuál es?').value,'7');
  assert.equal(solveVisibleAffineEquation('Completa 2×□ = 3. ¿Qué número sustituye □?').value,'3/2');

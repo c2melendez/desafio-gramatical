@@ -16,11 +16,11 @@ const own=(x,k)=>Object.hasOwn(x,k);
 const operationsExecutor='qa/certification/rdg/operations-b-executor.mjs';
 const operationsOracleGraph={
  [operationsExecutor]:{
-  sha256:'b28cdfa146405fc6fd8a64abf6db3a19117527491be3e5019b61486dba5f37c9',
+  sha256:'6076b76d362cda33f36531fdc8c3a05ef28769c1c0dc8ced9c27962ff665e47d',
   imports:['qa/certification/rdg/visible-operation-oracle.mjs','src/lib/math-operations-r41-visible-oracle.ts']
  },
  'qa/certification/rdg/visible-operation-oracle.mjs':{
-  sha256:'c53c4c0055a83adc753f92921798950cae740e45c31640f0b9848e8d6df0e684',imports:[]
+  sha256:'af5723c1ad1446c518f03dd4865105f302e773afbf41d27e645d3c9b6fa55e4e',imports:[]
  },
  'src/lib/math-operations-r41-visible-oracle.ts':{
   sha256:'b3d5b6df91e62038d22e1f711589a225c15f01973c32eed329b31e67d0b3f3fb',imports:[]
