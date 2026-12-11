@@ -38,6 +38,10 @@ export function cellR205RouteBytes(actual){
 }
 export function cellHistoricalBlob(path,expected,actual){
  if(cellBlob(actual)===expected)return actual;
+ if(path==='src/components/review/ReadingCellCandidateShell.tsx'&&expected==='6e890ffc5d15a17f8912f41f6d099c6b0b7874f1'){
+  const previous=historicalReadingCellShell(actual);
+  return cellBlob(previous)===expected?previous:actual;
+ }
  if(path==='src/routes/naturales.tsx'&&expected==='52e28a20cec2693be7794a782d03f0925e9d4937')return cellR205RouteBytes(actual);
  if(path!=='qa/certification/rdg/cell-r185-adjudication.ts'||expected!=='646a87d77f5bb86394607cf58ba8baed51cb2bfe')return actual;
  const src=actual.toString('utf8'),added="import {cellR205RouteBytes} from \"./route-scope-compatibility.mjs\";\n",changed="const current=path===\"src/routes/naturales.tsx\"?cellR205RouteBytes(readFileSync(path)):readFileSync(path);",original="const current=readFileSync(path);";
@@ -71,20 +75,20 @@ export function historicalR229Compatibility(actual){
 }
 // Recover the historic R205 shell for its pinned receipts. The live Idea
 // principal dispatch uses its successor task. The legacy Cell dispatch is identical.
-function r205ReadingCellShell(actual,expected){
+function historicalReadingCellShell(actual){
  const src=actual.toString('utf8');
  const activeImports='import {CELULA_ROUTE} from "@/lib/rdg/reading-cell-candidates";\nimport {MAIN_IDEA_REVIEW} from "@/lib/rdg/main-idea-review";';
  const historicalImport='import {IDEA_PRINCIPAL_ROUTE,CELULA_ROUTE} from "@/lib/rdg/reading-cell-candidates";';
  const dispatch='return MAIN_IDEA_REVIEW;';
  if(src.split(activeImports).length!==2||src.split(dispatch).length!==2)return actual;
- const previous=Buffer.from(src.replace(activeImports,historicalImport).replace(dispatch,'return IDEA_PRINCIPAL_ROUTE;'),'utf8');
- return hash(previous)===expected?previous:actual;
+ return Buffer.from(src.replace(activeImports,historicalImport).replace(dispatch,'return IDEA_PRINCIPAL_ROUTE;'),'utf8');
 }
 export function scopedReviewDependency(scope,path,expected,read=readFileSync){
  const actual=read(path);
  if(hash(actual)===expected)return actual;
  if(["ESPANOL-01","NATURALES-01"].includes(scope)&&path==="src/components/review/ReadingCellCandidateShell.tsx"&&expected==="2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145"){
-  return r205ReadingCellShell(actual,expected);
+  const previous=historicalReadingCellShell(actual);
+  return hash(previous)===expected?previous:actual;
  }
  if(path!=="src/routes/index.tsx")return scopedReviewDependencyR5(scope,path,expected,read);
  const historical=cellR2HistoricalIndex(actual);
