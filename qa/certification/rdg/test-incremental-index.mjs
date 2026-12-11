@@ -747,6 +747,23 @@ test('STEM-05 binds six operational hashes and rechecks only exact live models',
  assert.deepEqual(observeOperationsBReceipts(bound,models,evidence,false).records,[]);
 });
 
+test('STEM-05 independently rechecks the remaining construction intermediates',async()=>{
+ const {currentCheckpoint,loadOperationalFront}=await import('./incremental-index.mjs');
+ const models=new Map();
+ const front=currentCheckpoint().fronts.find(f=>f.block_id==='MAT-ARIT-01');
+ const index=await loadOperationalFront(front,null,models);
+ const pending=index.entries.map(row=>models.get(row.id))
+  .filter(model=>evaluateVisibleB(model).status==='PARTIAL');
+ assert.ok(pending.length>=54);
+ for(const model of pending){
+  assert.equal(evaluateVisibleB(model,{currentConstruction:true}).status,'VERIFIED',model.id);
+  for(const position of [0,1]){
+   const steps=model.steps.map((step,i)=>i===position?{...step,answerIndex:(step.answerIndex+1)%4}:step);
+   assert.equal(evaluateVisibleB({...model,steps},{currentConstruction:true}).status,'REVIEW',model.id);
+  }
+ }
+});
+
 test('STEM-05 Operations cannot narrow without the actual B executor and oracle inputs',async()=>{
  const {observedCriterionRuntime}=await import('./criterion-impact.mjs');
  const {x,context,receipts,current,digest}=reviewedCriterionFixture();

@@ -6,6 +6,7 @@ import {canonicalValue,solveVisiblePrompt} from './visible-operation-oracle.mjs'
 import {solveR41} from '../../../src/lib/math-operations-r41-visible-oracle.ts';
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const need=(ok,msg)=>{if(!ok)throw Error(msg)};
+const rationalRootConstruction=/^Calcula√\((\d+\/\d+)\)\+(?:\d+\/\d+|2×\(\d+\/\d+\))-\d+\/\d+\.$/;
 const numeric=s=>typeof s==='string'||typeof s==='number'?canonicalValue(String(s)):null;
 const checkedOptions=(choices,key,expected)=>{
  need(Array.isArray(choices)&&choices.length===4&&Number.isInteger(key)&&key>=0&&key<4,'invalid visible options/key');
@@ -59,6 +60,35 @@ export function classificationTargets(prompt){
  if((m=/^Calcula2×\(√\((\d+\/\d+)\)-(\d+\/\d+)\)\+(\d+\/\d+)\.Expresaunafracciónsimplificada\.$/.exec(c)))return out('2×(√('+m[1]+')-'+m[2]+')+'+m[3],'√('+m[1]+')-'+m[2],'Resuelve el paréntesis antes de multiplicar','√('+m[1]+')','La raíz cuadrada principal del radical es');
  return null;
 }
+// Current construction receipts also require an independent intermediate
+// for the remaining visible templates. Keep the older solver available for
+// historical reconstructions. No generated labels or keys supply a value.
+function solveCurrentConstructionStep(prompt,label){
+ const target=classificationTargets(prompt);
+ if(target?.label===label)return target.step;
+ const text=prompt.replace(/[−–—]/g,'-').replace(/\s+/g,' ').trim();
+ const compact=text.replace(/\s+/g,'');
+ const rules=[
+  ['Calcula la resta del entero negativo',/^Calcula(-?\d+)-\((-\d+)\)-\d+\.¿Cuáleselresultado\?$/,([a,b])=>a+'-('+b+')'],
+  ['Suma los términos del divisor',/^Calcula\d+÷\((\d+)\+(\d+)\)\.¿Cuáleselresultado\?$/,([a,b])=>a+'+'+b],
+  ['Calcula el numerador agrupado',/^Calcula\((\d+)-(\d+)\)÷\d+\+\(\d+-\d+\)\.¿Cuáleselresultado\?$/,([a,b])=>a+'-'+b],
+  ['Calcula el costo de los artículos de igual precio',/^Una persona tiene L \d+\. Compra (\d+) artículos a L (\d+) cada uno y otro artículo por L \d+\. ¿Cuánto dinero le queda, en lempiras\?$/,([a,b])=>a+'×'+b],
+  ['Calcula las unidades recibidas',/^Un depósito termina con \d+ unidades tras recibir (\d+) cajas de (\d+) unidades y retirar \d+ unidades\. ¿Cuántas unidades tenía antes de esos movimientos\?$/,([a,b])=>a+'×'+b],
+  ['Calcula el costo completo en la tienda A',/^Para comprar (\d+) cuadernos, la tienda A cobra L (\d+) por cuaderno más L (\d+) por el pedido; la B cobra L \d+ por cuaderno más L \d+ por el pedido\. ¿Cuál es el costo de B menos el costo de A, en lempiras\?$/,([a,b,c])=>a+'×'+b+'+'+c],
+  ['Resuelve la diferencia dentro del paréntesis',/^Calcula\(√\((\d+\/\d+)\)-(\d+\/\d+)\)÷\d+\.Expresaunafracciónsimplificada\.$/,([a,b])=>'√('+a+')-'+b],
+  ['Determina el valor exacto de la raíz principal',rationalRootConstruction,([a])=>'√('+a+')'],
+  ['Determina la diferencia entre los factores exteriores tras extraer el grupo común',/^Calcula\[\((\d+-\d+)\)×(\d+)-\(\1\)×(\d+)\]÷\d+\+\d+\.¿Cuáleselresultado\?$/,([,a,b])=>a+'-'+b],
+  ['Resuelve el segundo paréntesis antes de multiplicar',/^Calcula(\d+)×\((\d+)-(\d+)\)-\(\1-\d+\)×\(\2-\3-(\d+)\)\.¿Cuáleselresultado\?$/,([,a,b,c])=>a+'-'+b+'-'+c],
+  ['Evalúa el corchete completo antes de la resta exterior',/^Calcula\d+-\[(\d+)-√(\d+)×\((\d+)-(\d+)\)\]\+\d+×\d+\.¿Cuáleselresultado\?$/,([a,b,c,d])=>a+'-√'+b+'×('+c+'-'+d+')']
+ ];
+ for(const [expected,pattern,expression] of rules){
+  if(label!==expected)continue;
+  const match=pattern.exec(compact)??pattern.exec(text);
+  if(match)return canonicalValue(expression(match.slice(1)));
+ }
+ return solveConstructionStep(prompt,label);
+}
+
 function classifyVisible(q){
  const t=classificationTargets(q.prompt);if(!t)return null;
  const targets=new Set(),decisions=q.assertions.map(a=>{
@@ -119,7 +149,7 @@ function classifyIndependentPair(q){
  return {status:'VERIFIED',method:'primary value and two distinct independently solved expressions',decisions};
 }
 
-export function evaluateVisibleB(q){
+export function evaluateVisibleB(q,{currentConstruction=false}={}){
  try{
   if(q.mode==='quiz'){
    // The existing equation oracle uses a bounded linearity check; do not
@@ -153,8 +183,11 @@ export function evaluateVisibleB(q){
    const o=solveVisiblePrompt(q.prompt);
    const partial={status:'PARTIAL',method:o.method,decisions:[{stimulus:q.prompt,value:o.value}],reason:'step-specific oracle required'};
    if(!Array.isArray(q.steps)||q.steps.length!==2)return partial;
-   let intermediate;try{intermediate=solveConstructionStep(q.prompt,q.steps[0].label)}catch{return partial;}
-   need(q.steps[1].label==='Resultado final','unsupported final step label');
+   const constructionStep=currentConstruction?solveCurrentConstructionStep:solveConstructionStep;
+   let intermediate;try{intermediate=constructionStep(q.prompt,q.steps[0].label)}catch{return partial;}
+   const rationalRootFinal=currentConstruction&&rationalRootConstruction.test(q.prompt.replace(/[−–—]/g,'-').replace(/\s+/g,''))&&
+    q.steps[1].label==='Combina las operaciones respetando precedencia y denominadores';
+   need(q.steps[1].label==='Resultado final'||rationalRootFinal,'unsupported final step label');
    const decisions=[intermediate,o.value].map((value,i)=>({stimulus:q.prompt,label:q.steps[i].label,value,choices:checkedOptions(q.steps[i].choices,q.steps[i].answerIndex,value),selected:q.steps[i].answerIndex}));
    return {status:'VERIFIED',method:'exact independent intermediate and final construction decisions',decisions};
   }

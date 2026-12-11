@@ -16,7 +16,7 @@ const own=(x,k)=>Object.hasOwn(x,k);
 const operationsExecutor='qa/certification/rdg/operations-b-executor.mjs';
 const operationsOracleGraph={
  [operationsExecutor]:{
-  sha256:'1722e0845715386bd96b17608cd09e168d1240501202133b4cd1ee300960f768',
+  sha256:'2ba3bab6cc95fab9cfa25a372ac0ffd021ca570cef2f2357e39af1045513bc9a',
   imports:['qa/certification/rdg/visible-operation-oracle.mjs','src/lib/math-operations-r41-visible-oracle.ts']
  },
  'qa/certification/rdg/visible-operation-oracle.mjs':{
@@ -97,7 +97,7 @@ export function observeOperationsBReceipts(index,models,evidence,inputsMatchChec
   const model=models.get(entry.id);
   const matches=model&&entry.live_content_sha256===entry.content_sha256&&
    createHash('sha256').update(JSON.stringify(model)).digest('hex')===entry.content_sha256;
-  const observation=matches?evaluateVisibleB(model):null;
+  const observation=matches?evaluateVisibleB(model,{currentConstruction:true}):null;
   return {
    id:entry.id,content_sha256:entry.content_sha256,
    status:observation?.status??'CONTENT_UNVERIFIED',
