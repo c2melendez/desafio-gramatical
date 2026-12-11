@@ -307,9 +307,9 @@
           ]
         },
         {
-          "prompt": "Seis marcadores cuestan L 150 al mismo precio. Se compran 14 y se aplica una rebaja del 12% al precio unitario original. ¿Cuántos lempiras se pagan?",
-          "solution": "308",
-          "oracle": "150 ÷ 6 = 25; 25 × 0.88 × 14 = 308.",
+          "prompt": "Seis marcadores cuestan L 150 al mismo precio. En una promoción se entregan 14 marcadores y 3 son gratuitos. Se aplica una rebaja del 12% al precio unitario original de los marcadores que sí se cobran. ¿Cuántos lempiras se pagan?",
+          "solution": "242",
+          "oracle": "El precio original es L 150 ÷ 6 = L 25. Se cobran 14 − 3 = 11 marcadores a L 25 × 0.88 = L 22 cada uno: se pagan L 242.",
           "objective_ids": [
             "PR-07"
           ]
@@ -1511,7 +1511,7 @@
               {
                 "id": "t",
                 "type": "TRANSFERENCIA",
-                "description": "Seis marcadores cuestan L 150 al mismo precio. Se compran 14 y se aplica una rebaja del 12% al precio unitario original. ¿Cuántos lempiras se pagan?",
+                "description": "Seis marcadores cuestan L 150 al mismo precio. En una promoción se entregan 14 marcadores y 3 son gratuitos. Se aplica una rebaja del 12% al precio unitario original de los marcadores que sí se cobran. ¿Cuántos lempiras se pagan?",
                 "depth": "Autónoma",
                 "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
               }
