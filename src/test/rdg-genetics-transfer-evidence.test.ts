@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GENETICS_REVIEW } from "@/lib/rdg/genetics-candidate";
 
@@ -24,4 +25,22 @@ describe("GE-T1 traces the expression of a gene", () => {
       "Cromosoma que contiene el gen": expect.stringMatching(/cromosoma permanece/i),
     });
   });
+});
+
+it("GE-02 uses the eligible group as the denominator after conditioning", () => {
+  const lesson = GENETICS_REVIEW.lessons.find(({ id }) => id === "GE-A2");
+  const example = lesson?.bridge?.find(({ label }) => label === "Contar copias y personas");
+  const homozygousDominant = 4;
+  const heterozygous = 3;
+  const homozygousRecessive = 2;
+  const eligible = homozygousDominant + heterozygous;
+  const total = eligible + homozygousRecessive;
+
+  expect(example?.text).toContain(`el denominador pasa de ${total} a ${eligible}`);
+  expect(example?.text).toContain(`${heterozygous}/${eligible}`);
+
+  const plan = JSON.parse(
+    readFileSync("qa/certification/rdg/plans/NATURALES-01-Genetica.json", "utf8"),
+  );
+  expect(plan.route_specs[0].worked_examples).toContain(`Contar copias y personas: ${example?.text}`);
 });
