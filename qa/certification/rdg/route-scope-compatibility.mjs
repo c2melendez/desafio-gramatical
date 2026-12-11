@@ -38,10 +38,6 @@ export function cellR205RouteBytes(actual){
 }
 export function cellHistoricalBlob(path,expected,actual){
  if(cellBlob(actual)===expected)return actual;
- if(path==='src/components/review/ReadingCellCandidateShell.tsx'&&expected==='6e890ffc5d15a17f8912f41f6d099c6b0b7874f1'){
-  const previous=historicalReadingCellShell(actual);
-  return cellBlob(previous)===expected?previous:actual;
- }
  if(path==='src/routes/naturales.tsx'&&expected==='52e28a20cec2693be7794a782d03f0925e9d4937')return cellR205RouteBytes(actual);
  if(path!=='qa/certification/rdg/cell-r185-adjudication.ts'||expected!=='646a87d77f5bb86394607cf58ba8baed51cb2bfe')return actual;
  const src=actual.toString('utf8'),added="import {cellR205RouteBytes} from \"./route-scope-compatibility.mjs\";\n",changed="const current=path===\"src/routes/naturales.tsx\"?cellR205RouteBytes(readFileSync(path)):readFileSync(path);",original="const current=readFileSync(path);";
@@ -82,6 +78,11 @@ function historicalReadingCellShell(actual){
  const dispatch='return MAIN_IDEA_REVIEW;';
  if(src.split(activeImports).length!==2||src.split(dispatch).length!==2)return actual;
  return Buffer.from(src.replace(activeImports,historicalImport).replace(dispatch,'return IDEA_PRINCIPAL_ROUTE;'),'utf8');
+}
+export function r142HistoricalDependency(path,expected,actual){
+ if(path!=='src/components/review/ReadingCellCandidateShell.tsx'||expected!=='6e890ffc5d15a17f8912f41f6d099c6b0b7874f1')return actual;
+ const previous=historicalReadingCellShell(actual);
+ return cellBlob(previous)===expected?previous:actual;
 }
 export function scopedReviewDependency(scope,path,expected,read=readFileSync){
  const actual=read(path);
