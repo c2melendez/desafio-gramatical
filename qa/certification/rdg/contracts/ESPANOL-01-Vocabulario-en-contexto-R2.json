@@ -1,0 +1,53 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-01",
+  "revision": "2",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Vocabulario en contexto"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "ec6ff34858babcd38944fc53430b64e495c9d287ca091d177771f0988428717b",
+  "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Vocabulario-en-contexto.json",
+  "plan_sha256": "ae30852e41d3ff5c3f28f5eb1f0040e610729422caaf9b926141f39daf25f808",
+  "data_path": "src/lib/rdg/vocabulary-candidate.ts",
+  "data_sha256": "53244e9d8ce60db0d6916ca845db04d63cff515023b5862c48ae00d0b5ac4d34",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "ec6ff34858babcd38944fc53430b64e495c9d287ca091d177771f0988428717b",
+    "qa/certification/rdg/plans/ESPANOL-01-Vocabulario-en-contexto.json": "ae30852e41d3ff5c3f28f5eb1f0040e610729422caaf9b926141f39daf25f808",
+    "src/lib/rdg/vocabulary-candidate.ts": "53244e9d8ce60db0d6916ca845db04d63cff515023b5862c48ae00d0b5ac4d34",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "21f885e476d73d497eb9cdb3175d1299e8288dcfd4bb7256aa363a9aaed46584",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+  },
+  "objective_ids": [
+    "VC-01",
+    "VC-02",
+    "VC-03",
+    "VC-04",
+    "VC-05"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-en-contexto-R2-pages.json",
+  "readiness_limit": "Repaso técnico publicado en GitHub Pages. C09 sigue abierto. Sin aval docente, medición empírica ni PASS de bancos.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 48620947580,
+    "ci": "SUCCESS",
+    "tested_sha": "080c152e9a43fcb958675854cf0944e670b8839a",
+    "head_sha": "080c152e9a43fcb958675854cf0944e670b8839a",
+    "event": "push",
+    "browser_artifact": 16442741296,
+    "browser_artifact_sha256": "9741ee958a1c85ef4d4d6760811389de791eca68064aea3e4dcc77bf019917ce",
+    "pages_run": 48622178914,
+    "pages_deploy_job": 149424009150,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "080c152e9a43fcb958675854cf0944e670b8839a"
+  }
+}
