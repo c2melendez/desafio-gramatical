@@ -864,3 +864,26 @@ test('STEM-05 CE01 witness cohort retains full review without independently esta
  const row=planCriterionImpact(scoped,rs,ctx,readDependency,dossiers.records).records.find(r=>r.id===otherId);
  assert.deepEqual(row.revalidation_candidates,['H']);
 });
+
+
+test('STEM-05 CE01 graph resolves transitively and preserves exact historical decisions',async()=>{
+ const {execFileSync}=await import('node:child_process');
+ const {bindCellCE01Graph}=await import('./cell-ce01-dependency-evidence.mjs');
+ const report=JSON.parse(execFileSync(process.execPath,[
+  '--import','./scripts/ts-resolve.mjs','qa/certification/rdg/cell-ce01-dependency-evidence.mjs'
+ ],{encoding:'utf8'}));
+ assert.equal(report.checkout,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());
+ assert.equal(report.authority,'OBSERVATION_ONLY_NO_PASS_NO_REUSE');
+ assert.equal(report.records.length,9);
+ assert.equal(new Set(report.records.map(row=>row.id)).size,9);
+ assert.ok(report.records.every(row=>row.independently_rechecked_claims===2&&row.historical_first_claim==='EXACT_REVIEWED_IDENTITY'));
+ assert.ok(report.imports['src/lib/science-cell-ce01-provider.ts'].includes('src/lib/science-cell-r229-provider.ts'));
+ assert.ok(report.imports['src/lib/science-cell-r147-candidate.ts'].includes('src/lib/science-m3.ts'));
+ assert.ok(report.missing_historical_bindings.includes('src/lib/science-m3.ts'));
+ assert.ok(!report.missing_historical_bindings.includes('src/lib/science-cell-r147-oracle.ts'));
+ assert.equal(report.revalidation,'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT');
+ const graph={'src/lib/science-m3.ts':[]},p='src/lib/science-m3.ts';
+ const changed=bindCellCE01Graph(graph,()=>Buffer.from('committed'),path=>Buffer.from(path===p?'different':'committed'));
+ assert.notEqual(changed[p].sha256,changed[p].checkout_sha256);
+ assert.equal(changed['package.json'].sha256,changed['package.json'].checkout_sha256);
+});
