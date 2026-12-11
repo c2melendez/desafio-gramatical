@@ -412,20 +412,20 @@ export const GENETICS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "GE-01"
       ],
-      "title": "Identificar el intermediario",
-      "prompt": "Un laboratorio observa una copia de ARN que lleva información de un gen hacia ribosomas. ¿Cuál molécula corresponde a esa función?",
+      "title": "Rastrear la información del gen",
+      "prompt": "En un modelo escolar, el gen permanece en su cromosoma. Una copia temporal de su información llega a un ribosoma antes de que aparezca la proteína. ¿Qué molécula llega al ribosoma en ese paso?",
       "options": [
         "ARN mensajero",
-        "Glucógeno",
-        "Fosfolípido",
-        "Colesterol"
+        "ADN del gen",
+        "Proteína recién sintetizada",
+        "Cromosoma que contiene el gen"
       ],
       "answer": "ARN mensajero",
-      "explanation": "El ARN mensajero lleva la información que el ribosoma puede traducir.",
+      "explanation": "La transcripción produce un ARN mensajero a partir del ADN. Ese ARN lleva la información al ribosoma, donde la traducción produce la proteína.",
       "errors": {
-        "Glucógeno": "Es reserva de carbohidratos.",
-        "Fosfolípido": "Forma parte de membranas.",
-        "Colesterol": "Es un lípido, no el mensaje de traducción."
+        "ADN del gen": "El ADN sirve de plantilla y permanece en el cromosoma. Al ribosoma llega la copia en ARN.",
+        "Proteína recién sintetizada": "La proteína aparece después de que el ribosoma recibe y traduce el mensaje.",
+        "Cromosoma que contiene el gen": "El cromosoma permanece en su lugar. Se desplaza una copia de la información del gen, no todo el cromosoma."
       }
     },
     {

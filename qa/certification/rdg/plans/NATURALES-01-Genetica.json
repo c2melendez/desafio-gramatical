@@ -812,7 +812,7 @@
             "feedback": "Explicación de la decisión y causa de cada distractor en GE-A1 y GE-T1.",
             "worked_example": "Paso Expresión de GE-A1: se transcribe ADN a ARN. El ARN mensajero puede llevar la información que el ribosoma utiliza para sintetizar una proteína.",
             "fading": "Consultar pasos, ejemplo y pista a demanda en el guiado. La transferencia solo presenta el caso y las alternativas.",
-            "independent_oracle": "Resolución manual desde el estímulo de GE-T1: La molécula descrita lleva un mensaje del gen hacia ribosomas; esa función identifica al ARN mensajero.",
+            "independent_oracle": "Resolución desde las observaciones de GE-T1: el gen y su cromosoma quedan donde estaban, y la proteína aparece después. La copia de la información que llega primero al ribosoma corresponde al ARN mensajero.",
             "transfer": "GE-T1",
             "review": "Revisitar la actividad guiada o la síntesis según el error observado.",
             "progress": "El candidato puede conservar la posición por revisión. Esta posición no acredita dominio.",
