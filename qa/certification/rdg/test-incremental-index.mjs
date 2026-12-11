@@ -764,6 +764,54 @@ test('STEM-05 independently rechecks the remaining construction intermediates',a
  }
 });
 
+test('STEM-05 proves equations structurally and rejects invalid domains',async()=>{
+ const {solveVisibleAffineEquation,equivalentVisibleAffine}=await import('./operations-b-executor.mjs');
+ assert.equal(solveVisibleAffineEquation('Completa 8÷2 + 2×□ = 16. ¿Qué entero sustituye □?').value,'6');
+ assert.equal(solveVisibleAffineEquation('Completa 4×(□−2) = 2×□ + 6. El mismo entero sustituye ambos cuadros. ¿Cuál es?').value,'7');
+ assert.equal(solveVisibleAffineEquation('Completa 2×□ = 3. ¿Qué número sustituye □?').value,'3/2');
+ for(const [stmt,pattern] of [
+  ['Completa 2×□ = 3. ¿Qué entero sustituye □?',/integer domain/],
+  ['Completa □+1 = □+1. El mismo entero sustituye ambos cuadros. ¿Cuál es?',/unique/],
+  ['Completa □+1 = □+2. El mismo entero sustituye ambos cuadros. ¿Cuál es?',/unique/],
+  ['Completa 9÷(4−□) = 3. ¿Qué entero sustituye □?',/denominator/],
+  ['Completa √(□+1) = 4. ¿Qué entero sustituye □?',/variable under root/],
+  ['Completa □×□ = 4. El mismo entero sustituye ambos cuadros. ¿Cuál es?',/nonlinear/],
+  ['Completa □+□ = 4. ¿Qué entero sustituye □?',/ambiguous/]
+ ])assert.throws(()=>solveVisibleAffineEquation(stmt),pattern);
+ assert.equal(equivalentVisibleAffine('(□+3)×2','2×□+6'),true);
+ assert.equal(equivalentVisibleAffine('(□+3)×2','2×□+5'),false);
+ assert.throws(()=>equivalentVisibleAffine('□×(□−1)×(□−2)+□','□'),/nonlinear/);
+});
+
+test('STEM-05 verifies the residual live classifications and equations independently',async()=>{
+ const {currentCheckpoint,loadOperationalFront}=await import('./incremental-index.mjs');
+ const models=new Map();
+ const front=currentCheckpoint().fronts.find(f=>f.block_id==='MAT-ARIT-01');
+ const index=await loadOperationalFront(front,null,models);
+ const preserved={clasificar:0,quiz:0,construir:0};
+ const baseline={currentConstruction:true},current={...baseline,currentResidual:true};
+ for(const entry of index.entries){
+  const model=models.get(entry.id),old=evaluateVisibleB(model,baseline),result=evaluateVisibleB(model,current);
+  if(old.status==='VERIFIED'){assert.deepEqual(result,old,model.id);continue;}
+  assert.equal(result.status,'VERIFIED',model.id);
+  preserved[model.mode]++;
+  if(model.mode==='clasificar'){
+   for(const pos of [0,1,2]){
+    const assertions=model.assertions.map((a,i)=>i===pos?{...a,truth:!a.truth}:a);
+    assert.equal(evaluateVisibleB({...model,assertions},current).status,'REVIEW',model.id);
+   }
+  }else if(model.mode==='quiz'){
+   assert.equal(evaluateVisibleB({...model,answerIndex:(model.answerIndex+1)%4},current).status,'REVIEW',model.id);
+  }else{
+   for(const pos of [0,1]){
+    const steps=model.steps.map((step,i)=>i===pos?{...step,answerIndex:(step.answerIndex+1)%4}:step);
+    assert.equal(evaluateVisibleB({...model,steps},current).status,'REVIEW',model.id);
+   }
+  }
+ }
+ assert.deepEqual(preserved,{clasificar:73,quiz:35,construir:35});
+});
+
 test('STEM-05 Operations cannot narrow without the actual B executor and oracle inputs',async()=>{
  const {observedCriterionRuntime}=await import('./criterion-impact.mjs');
  const {x,context,receipts,current,digest}=reviewedCriterionFixture();
