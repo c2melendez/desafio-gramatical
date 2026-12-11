@@ -138,19 +138,19 @@ export const CRITICAL_REVIEW:ReviewRoute={
         "LC-01"
       ],
       "title": "Verificar una afirmación",
-      "prompt": "Un acta indica que se repararon seis pupitres en junio y añade que la reparación fue «extraordinaria». ¿Qué afirmación puede comprobarse mediante el inventario, sin establecer una escala de calidad?",
+      "prompt": "Un acta afirma que en junio se repararon 6 pupitres y califica el trabajo de «extraordinario». El registro de mantenimiento distingue las reparaciones terminadas de las pendientes al cierre de cada mes. En junio figuran 4 reparaciones terminadas y 2 pendientes; en mayo figuran 3 terminadas. ¿Qué conclusión respalda ese registro?",
       "options": [
-        "Que la reparación superó cualquier otra",
-        "Que todos quedaron encantados",
-        "Que el trabajo fue perfecto",
-        "Que se repararon seis pupitres"
+        "El registro confirma las 6 reparaciones de junio, pues 4 terminadas y 2 pendientes suman 6",
+        "El acta se queda corta: el registro muestra 7 reparaciones terminadas entre mayo y junio",
+        "El registro confirma que el trabajo fue extraordinario, pues en junio terminaron más reparaciones que en mayo",
+        "El registro contradice la cifra del acta: en junio solo constan 4 reparaciones terminadas"
       ],
-      "answer": "Que se repararon seis pupitres",
-      "explanation": "El inventario permite contrastar la cantidad reparada; los juicios sobre calidad o satisfacción requieren otros criterios.",
+      "answer": "El registro contradice la cifra del acta: en junio solo constan 4 reparaciones terminadas",
+      "explanation": "Para contrastar la cifra hay que contar las reparaciones terminadas en junio: el registro solo confirma 4 de las 6 que afirma el acta. El registro consigna estado y fecha, pero no mide calidad.",
       "errors": {
-        "Que la reparación superó cualquier otra": "Es una comparación de calidad.",
-        "Que todos quedaron encantados": "No consta una encuesta de satisfacción.",
-        "Que el trabajo fue perfecto": "Es un juicio absoluto."
+        "El registro confirma las 6 reparaciones de junio, pues 4 terminadas y 2 pendientes suman 6": "Una reparación pendiente todavía no cuenta como terminada, aunque figure en el registro.",
+        "El acta se queda corta: el registro muestra 7 reparaciones terminadas entre mayo y junio": "Las 3 reparaciones de mayo son de otro mes; el acta solo afirma una cifra para junio.",
+        "El registro confirma que el trabajo fue extraordinario, pues en junio terminaron más reparaciones que en mayo": "Que se terminen más reparaciones indica cantidad. Para valorar la calidad se necesitan criterios y observaciones del trabajo."
       }
     },
     {
