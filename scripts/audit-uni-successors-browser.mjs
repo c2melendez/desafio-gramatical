@@ -53,7 +53,7 @@ try{
        if(chapters===3||chapters===4){
         await intro.getByText('Aclarar términos de las aplicaciones',{exact:true}).click();
         const panel=intro.getByRole('region',{name:'Puentes de estructura y función'});
-        for(const [label,normal,changed] of chapters===3?[['Gradiente de protones','ATP sintasa','puede disminuir el aporte mitocondrial'],['Lumen del retículo','Espacio interior delimitado','aunque otras proteínas']]:[['Tilacoides','Membranas internas del cloroplasto','puede disminuir la fotosíntesis'],['Ósmosis y turgencia','medio hipertónico','presión de turgencia']]){
+        for(const [label,normal,changed] of chapters===3?[['Gradiente de protones','ATP sintasa','puede disminuir el aporte mitocondrial'],['Lumen del retículo','Espacio interior delimitado','aunque otras proteínas'],['Ósmosis y turgencia','medio hipertónico','presión de turgencia'],['Transporte selectivo','mismo tiempo','efecto observado es selectivo']]:[['Tilacoides','Membranas internas del cloroplasto','puede disminuir la fotosíntesis'],['Ósmosis y turgencia','medio hipertónico','presión de turgencia']]){
          const target=panel.getByRole('button',{name:label,exact:true});await target.focus();await page.keyboard.press('Enter');
          assert.ok((await panel.innerText()).includes(normal));
          if(label==='Gradiente de protones')assert.match(await panel.innerText(),/cadena respiratoria ayuda a mantener/);
