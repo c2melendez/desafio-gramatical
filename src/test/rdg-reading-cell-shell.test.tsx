@@ -49,3 +49,18 @@ for(const [title,feedback] of cases)it("IP-T3 explica la cobertura de «"+title+
  continueReview();
  expect(screen.getByRole("status")).toHaveTextContent(title===target?"3 de 3":"2 de 3");
 });
+
+it("Idea principal: la transferencia distingue detalles ciertos, propósito e inferencias exageradas", () => {
+ const route = resolveReviewCandidate(idea)!;
+ const [literal, inference] = route.transfer;
+ expect(literal.options).toHaveLength(4);
+ expect(literal.options.filter(option => option === literal.answer)).toHaveLength(1);
+ expect(literal.errors["El grupo guarda agua de lluvia en depósitos cerrados"]).toMatch(/cómo se almacena.*finalidad/);
+ expect(literal.errors["El grupo riega el huerto al comienzo de la mañana"]).toMatch(/cuándo.*riega.*aprovechamiento/);
+ expect(literal.errors["El grupo recoge agua de lluvia para mantener llenos los depósitos"]).toMatch(/almacenamiento.*regar/);
+ expect(inference.options).toHaveLength(4);
+ expect(inference.options.filter(option => option === inference.answer)).toHaveLength(1);
+ expect(inference.errors["Los talleres ajustan su horario y comprueban cada mes cómo evoluciona el ruido"]).toMatch(/revisar los horarios.*vecinos/);
+ expect(inference.errors["Los vecinos reorganizan sus reuniones y resuelven las molestias del barrio"]).toMatch(/persisten molestias.*talleres/);
+ expect(inference.errors["Los grupos ajustan sus horarios para trasladar las actividades de ambos a la mañana"]).toMatch(/talleres.*mañana.*sin indicar/);
+});
