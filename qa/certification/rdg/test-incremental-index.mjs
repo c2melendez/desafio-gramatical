@@ -100,9 +100,9 @@ test('real repository index and preserved legacy continuity',async()=>{
 const macroFixture=()=>{
  const rows=Array.from({length:90},(_,n)=>['clasificar','quiz','construir'].flatMap(mode=>Object.entries({principiante:30,intermedio:50,avanzado:70}).map(([level,target])=>({area:'fixture',topic:'fixture',subtopic:'s'+n,mode,level,target,available:target})))).flat();
  const f={block_id:'one',scope:{area:'fixture',topic:'fixture',subtopic:'s0'},phase:'P2',rdg_status:'RDG_READY'};
- const index={block_id:'one',entries:[{id:'x',queue:'EVIDENCIA_VIGENTE',content_sha256:h,live_content_sha256:h,reasons:[],ledger:'l'}],counts:{selected:1,reusable:1,new_pass:0}};
+ const index={block_id:'one',scope:f.scope,entries:[{id:'x',queue:'EVIDENCIA_VIGENTE',content_sha256:h,live_content_sha256:h,reasons:[],ledger:'l'}],counts:{selected:1,reusable:1,new_pass:0}};
  const inventory=rows.map(r=>({area:r.area,tema:r.topic,subtema:r.subtopic,juego:r.mode,nivel:r.level,matches:true,ids:Array.from({length:r.available},(_,n)=>r.subtopic==='s0'&&r.mode==='quiz'&&r.level==='principiante'&&n===0?'x':JSON.stringify([r.subtopic,r.mode,r.level,n]))}));
- return {rows,inventory,fronts:[f],indexes:[index],cells:new Map([['one',new Map([['x',JSON.stringify(['quiz','principiante'])]])]])};
+ return {rows,inventory,fronts:[f],indexes:[index],cells:new Map([[scopeKey(f.scope),new Map([['x',JSON.stringify(['quiz','principiante'])]])]])};
 };
 test('macro preserves 40500 denominator and unobserved subtopics are unknown',()=>{
  const x=macroFixture(),r=macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory);
@@ -118,7 +118,7 @@ test('macro refuses stale evidence and duplicate selected ID',()=>{
  x.indexes[0].entries[0].live_content_sha256=h;x.indexes[0].entries.push(x.indexes[0].entries[0]);assert.throws(()=>macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory),/duplicate selected ID/);
 });
 test('macro does not count an unmapped missing ID in revalidation',()=>{
- const x=macroFixture();x.indexes[0].entries[0].queue='REVALIDACION';x.indexes[0].counts.reusable=0;x.cells.get('one').clear();
+ const x=macroFixture();x.indexes[0].entries[0].queue='REVALIDACION';x.indexes[0].counts.reusable=0;x.cells.get(scopeKey(x.fronts[0].scope)).clear();
  assert.equal(macroProjection(x.rows,x.fronts,x.indexes,x.cells,x.inventory).confirmed_minimum,0);
 });
 
@@ -136,7 +136,7 @@ test('macro full selection does not hide missing or ambiguous live positions',()
  const x=macroFixture(),f=x.inventory.find(g=>g.subtema==='s0'&&g.juego==='quiz'&&g.nivel==='principiante');
  for(const id of f.ids.slice(1)){
   x.indexes[0].entries.push({id,queue:'REVISION_SEMANTICA',content_sha256:h,live_content_sha256:h,reasons:['NO_PASS_RECORD']});
-  x.cells.get('one').set(id,JSON.stringify(['quiz','principiante']));
+  x.cells.get(scopeKey(x.fronts[0].scope)).set(id,JSON.stringify(['quiz','principiante']));
  }
  x.indexes[0].counts.selected=30;
  const cell=r=>r.subtopics[0].cells.find(c=>c.mode==='quiz'&&c.level==='principiante');
@@ -152,7 +152,7 @@ test('macro full selection does not hide surplus technical positions',()=>{
  const x=macroFixture(),f=x.inventory.find(g=>g.subtema==='s0'&&g.juego==='quiz'&&g.nivel==='principiante');
  for(const id of f.ids.slice(1)){
   x.indexes[0].entries.push({id,queue:'REVISION_SEMANTICA',content_sha256:h,live_content_sha256:h,reasons:['NO_PASS_RECORD']});
-  x.cells.get('one').set(id,JSON.stringify(['quiz','principiante']));
+  x.cells.get(scopeKey(x.fronts[0].scope)).set(id,JSON.stringify(['quiz','principiante']));
  }
  x.indexes[0].counts.selected=30;
  f.ids.push('extra-unobserved');x.rows.find(r=>r.subtopic==='s0'&&r.mode==='quiz'&&r.level==='principiante').available++;
@@ -178,7 +178,7 @@ function dispatchIndex(groups=[],input=fixture()){
 test('dispatch keeps independent route preparation visible and prioritizes current successors without awarding PASS',()=>{
  const d=productionDispatch([dispatchFront,preflight],[dispatchIndex(repair([{id:'y',previous_sha256:h,candidate_sha256:other}]))]);
  assert.equal(d.authority,'DISPATCH_ONLY_NO_PASS_NO_REUSE');assert.equal(d.new_pass,0);assert.equal(d.publication_authorized,false);
- assert.deepEqual(d.first_wave,[{block_id:'one',action:'ADJUDICAR_SUCESOR',count:1},{block_id:'reading',action:'PREPARAR_O_VERIFICAR_RUTA'}]);
+ assert.deepEqual(d.first_wave,[{block_id:'one',scope,action:'ADJUDICAR_SUCESOR',count:1},{block_id:'reading',scope:preflight.scope,action:'PREPARAR_O_VERIFICAR_RUTA'}]);
  assert.equal(d.lanes[0].preserved,1);assert.equal(d.lanes[1].semantic_eligible,false);
  assert.deepEqual(d.lanes[0].groups[0].items,[{id:'y',content_sha256:other}]);
 });
@@ -312,7 +312,7 @@ test('preventive real Play screen reconciles 450 active items and 12 isolated R7
 });
 
 
-import {buildBatches,playBatches,runFronts} from './production-batches.mjs';
+import {buildBatches,playBatches,runFronts,scopeKey} from './production-batches.mjs';
 test('production closes completed dossiers first and never reschedules preserved evidence',()=>{
  const i=indexEvidence(fixture()),d=assembleDossiers(i,[...'ABCDEFGH'].map(c=>receipt(c)),adjContext);
  const r=playBatches(i,prioritizePending(i,[]),d);
@@ -337,7 +337,7 @@ test('production batches do not truncate a cohort and reject duplicate ID',()=>{
 });
 test('native independent fronts retain successful results on sibling failure',async()=>{
  const begun=[];
- const result=await runFronts([{block_id:'a'},{block_id:'b'}],async f=>{
+ const result=await runFronts([{block_id:'a',scope},{block_id:'b',scope:preflight.scope}],async f=>{
   begun.push(f.block_id);await Promise.resolve();
   assert.equal(begun.length,2);
   if(f.block_id==='a')throw Error('blocked');return f.block_id;
@@ -915,4 +915,46 @@ test('Vocabulario R2 keeps its published dependencies after the independent Cell
  assert.ok(changed.stale_dependencies.includes(routePath));
  assert.notEqual(changed.current_dependency_hashes[routePath],contract.dependency_hashes[routePath]);
  assert.equal(changed.counts.new_pass,0);
+});
+
+test('ESPANOL-01 keeps Idea principal independent of the seven Vocabulario Quiz',async()=>{
+ const {loadOperationalFront,currentCheckpoint}=await import('./incremental-index.mjs');
+ const {coverageRows}=await import('../../../src/lib/coverage.ts');
+ const {inventoryItems}=await import('../../../scripts/inventory-items.mjs');
+ const contract_path='qa/certification/rdg/contracts/ESPANOL-01-Vocabulario-en-contexto-R2.json';
+ const contract=JSON.parse(readFileSync(contract_path));
+ const idea=currentCheckpoint().fronts.find(f=>f.scope.subtopic==='Idea principal');
+ const vocab={block_id:contract.block_id,scope:contract.subtopic_scope,phase:'P2',rdg_status:contract.status,contract_path,
+  selection_paths:['qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R2-base-quiz.json'],ledger_paths:[]};
+ const locations=new Map(),index=await loadOperationalFront(vocab,locations);
+ const i={block_id:vocab.block_id,...index,work_queue:prioritizePending(index,[])};
+ const fronts=[idea,vocab],rows=coverageRows(),inventory=inventoryItems().groups;
+ const cells=new Map([[JSON.stringify([vocab.scope.area,vocab.scope.topic,vocab.scope.subtopic]),locations]]);
+ const d=productionDispatch(fronts,[i]);
+ assert.deepEqual(d.first_wave.map(x=>x.scope),[idea.scope,vocab.scope]);
+ assert.equal(d.lanes[1].review_candidates,7);
+ const macro=macroProjection(rows,fronts,[i],cells,inventory);
+ assert.equal(macro.subtopics.find(s=>s.subtopic===vocab.scope.subtopic).cells.reduce((n,c)=>n+c.selected,0),7);
+ const crossed={...i,scope:idea.scope};
+ assert.throws(()=>productionDispatch(fronts,[crossed]),/outside P2/);
+ assert.throws(()=>macroProjection(rows,fronts,[crossed],cells,inventory),/invalid macro index/);
+ assert.throws(()=>productionDispatch([...fronts,vocab],[i]),/duplicate dispatch front/);
+ assert.throws(()=>macroProjection(rows,[...fronts,vocab],[i],cells,inventory),/duplicate macro front/);
+ const parallel=await runFronts(fronts,async f=>f.scope);
+ assert.deepEqual(parallel.results,[idea.scope,vocab.scope]);
+ await assert.rejects(runFronts([idea,idea],async()=>{}),/duplicate front/);
+});
+
+test('admission cannot suppress another route in the same block or accept a crossed block',()=>{
+ const i=dispatchIndex();
+ i.adjudication=assembleDossiers(i,[...'ABCDEFGH'].map(k=>receipt(k)),adjContext);
+ const sibling={...preflight,block_id:dispatchFront.block_id};
+ const d=productionDispatch([dispatchFront,sibling],[i]);
+ assert.deepEqual(d.first_wave.map(x=>[x.action,x.scope]),[
+  ['ADMITIR_NATIVO',scope],['PREPARAR_O_VERIFICAR_RUTA',sibling.scope]
+ ]);
+ assert.throws(()=>productionDispatch([dispatchFront],[{...i,block_id:'other'}]),/block mismatch/);
+ assert.throws(()=>productionDispatch([dispatchFront],[i,i]),/duplicate dispatch index/);
+ assert.throws(()=>productionDispatch([dispatchFront,{...sibling,phase:'P2',rdg_status:'RDG_READY'}],
+  [i,{...i,scope:sibling.scope}]),/duplicate dispatch ID/);
 });
