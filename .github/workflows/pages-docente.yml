@@ -37,8 +37,6 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ env.RELEASE_SHA }}
-      - name: Probar espera acotada y fail-closed del CI exacto
-        run: node --test scripts/test-wait-exact-ci.mjs
       - name: Verificar revisión exacta y CI de main
         if: github.event_name != 'pull_request'
         env:
@@ -54,6 +52,8 @@ jobs:
           node-version: '24'
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
+      - name: Probar espera acotada y fail-closed del CI exacto
+        run: bun run test src/test/wait-exact-ci.test.ts
       - name: Compilación nativa previa (regenera todas las rutas)
         run: bun run build
       # La CI nativa independiente ejecuta la suite completa del mismo SHA.
