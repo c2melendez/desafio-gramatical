@@ -120,7 +120,7 @@ function CellWorkedExample({objective}:{objective:Chapter["id"]}){
 // encounters a new assessment. This example is not a reserved question.
 const CELL_SCALE_LEVELS=[
  {name:"Célula",example:"Una célula muscular del estómago",detail:"Es una unidad estructural y funcional: tiene organización celular y realiza actividades como la contracción."},
- {name:"Tejido",example:"Tejido muscular de la pared del estómago",detail:"Células organizadas y sus componentes cooperan en una función, como la contracción del tejido."},
+ {name:"Tejido",example:"Tejido muscular de la pared del estómago",detail:"Células organizadas y sus componentes cooperan en una función, como la contracción del tejido. Entre las células hay una matriz extracelular que les da soporte. Por ejemplo, una fibra de colágeno producida por una célula forma parte del tejido, pero carece de membrana y citoplasma propios. Por eso la fibra no es otra célula."},
  {name:"Órgano",example:"Estómago",detail:"Distintos tejidos, entre ellos muscular y epitelial, cooperan para que el órgano cumpla sus funciones."},
  {name:"Organismo",example:"Persona",detail:"Los órganos y sistemas cooperan en un organismo pluricelular. Una levadura unicelular, en cambio, realiza sus funciones vitales en una sola célula."}
 ] as const;
