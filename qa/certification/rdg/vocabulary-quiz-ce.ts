@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readingPool } from "../../../src/lib/reading.ts";
 
 // Play #380 freezes these seven Quiz predecessors. Guide PHUMA 2026, PDF pp. 6 and 13.
-// This QA projection preserves the passages and the bank. It produces REVIEW successors only.
+// This QA projection preserves the active bank. It produces REVIEW successors only.
 const repairs = [
   {
     id: "reading-principiante-2-3--quiz",
@@ -22,8 +22,8 @@ const repairs = [
         "La inscripción de puestos ocurre antes de que se cuenten las visitas que recibieron.",
       ],
       [
-        "Una anotación de cuántas visitas recibió cada puesto.",
-        "Las cifras de reciclaje y biología son conteos. Falta el de física para completar la asistencia.",
+        "Las anotaciones que reúnen los conteos de visitas por puesto.",
+        "El plural incluye los conteos publicados de reciclaje y biología y el de física que aún falta reunir. Todos sirven para calcular la asistencia.",
       ],
     ],
   },
@@ -99,7 +99,9 @@ const repairs = [
   {
     id: "reading-avanzado-6-3--quiz",
     predecessor: "3adf45f62c2fa981111b5577e75e3f66e9928d998e03266a7895b23813359c96",
-    objective: "VC-01",
+    objective: "VC-03",
+    passage:
+      "En una investigación con 240 estudiantes, quienes eligieron tutorías voluntarias promediaban 75 puntos al inicio y 81 al final. Quienes no asistieron pasaron de 71 a 74. En un apartado sobre posibles confusores, el equipo anotó que los grupos ya tenían medias iniciales distintas y no se midieron todas las condiciones de estudio doméstico. Un boletín atribuyó los ocho puntos de diferencia final exclusivamente a las tutorías. Los autores del estudio rechazaron esa conclusión causal y mantuvieron abierta la comparación.",
     alternatives: [
       [
         "Variaciones del puntaje registradas después de ofrecer tutorías.",
@@ -176,7 +178,8 @@ export function prepareVocabularyQuizRepairs(
 ) {
   const byId = new Map(bank.map((item) => [item.id, item]));
   if (byId.size !== bank.length) throw new Error("Duplicate Quiz predecessor ID");
-  return repairs.map(({ id, predecessor, objective, alternatives }) => {
+  return repairs.map((repair) => {
+    const { id, predecessor, objective, alternatives } = repair;
     const original = byId.get(id);
     if (
       !original ||
@@ -189,7 +192,8 @@ export function prepareVocabularyQuizRepairs(
     const [first, second, third, fourth] = alternatives;
     const options: [string, string, string, string] = [first[0], second[0], third[0], fourth[0]];
     const explanation = alternatives.map(([option, reason]) => `«${option}» ${reason}`).join(" ");
-    const candidate = { ...original, options, explanation };
+    const passage = "passage" in repair ? repair.passage : original.passage;
+    const candidate = { ...original, passage, options, explanation };
     return {
       id,
       predecessor_sha256: predecessor,

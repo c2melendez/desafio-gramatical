@@ -8,8 +8,12 @@ import {
 // Reconstrucción editorial desde lo que ve el alumno. Las claves originales no se usan.
 const witnesses = [
   {
-    evidence: ["No publicó el registro de física", "calcular la asistencia total"],
-    answer: "Una anotación de cuántas visitas recibió cada puesto.",
+    evidence: [
+      "reciclaje recibió 60 visitas y el de biología 45",
+      "No publicó el registro de física",
+      "calcular la asistencia total",
+    ],
+    answer: "Las anotaciones que reúnen los conteos de visitas por puesto.",
   },
   {
     evidence: ["El promedio pasó de 60 a 72 puntos", "aplicaron instrumentos distintos"],
@@ -24,7 +28,11 @@ const witnesses = [
     answer: "Una diferencia entre las fechas que dan dos testimonios.",
   },
   {
-    evidence: ["los grupos diferían antes de la intervención", "podían distorsionar la estimación"],
+    evidence: [
+      "posibles confusores",
+      "no se midieron todas las condiciones de estudio doméstico",
+      "rechazaron esa conclusión causal",
+    ],
     answer: "Condiciones previas que pueden sesgar la estimación del efecto de las tutorías.",
   },
   {
@@ -63,7 +71,9 @@ describe("ADM C/E · Vocabulario en contexto", () => {
       const { question, passage, options, answer, explanation } = row.candidate;
       if (!("question" in predecessor)) throw new Error("Se esperaba un reactivo de Quiz");
       expect(question).toBe(predecessor.question);
-      expect(passage).toBe(predecessor.passage);
+      if (row.id !== "reading-avanzado-6-3--quiz") {
+        expect(passage).toBe(predecessor.passage);
+      }
       for (const excerpt of witness.evidence)
         expect(passage.toLowerCase()).toContain(excerpt.toLowerCase());
       expect(options).toHaveLength(4);
@@ -95,6 +105,18 @@ describe("ADM C/E · Vocabulario en contexto", () => {
     expect(new Set(repairedDistractors).size).toBe(21);
     expect(original.map(vocabularyQuizHash)).toEqual(originalHashes);
     expect(live().map(vocabularyQuizHash)).toEqual(originalHashes);
+  });
+
+  it("mantiene la decisión avanzada sobre pistas distribuidas en el pasaje", () => {
+    const row = prepareVocabularyQuizRepairs().find(
+      ({ id }) => id === "reading-avanzado-6-3--quiz",
+    )!;
+    const { passage } = row.candidate;
+    expect(row.objective).toBe("VC-03");
+    expect(passage).not.toMatch(/llamó confusores|confusores son|confusores a las condiciones/i);
+    expect(passage).toMatch(/media inicial más alta|promediaban 75 puntos al inicio/);
+    expect(passage).toContain("no se midieron todas las condiciones de estudio doméstico");
+    expect(passage).toContain("rechazaron esa conclusión causal");
   });
 
   it("rechaza contaminación de IDs y cambios en el estímulo o en la clave histórica", () => {
