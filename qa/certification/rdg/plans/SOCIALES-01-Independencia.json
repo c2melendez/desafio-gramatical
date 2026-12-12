@@ -158,9 +158,9 @@
           ]
         },
         {
-          "prompt": "Texto A: un gobierno estatal objeta que las autoridades federales intervengan en asuntos internos. Texto B: el gobierno común recibe aportaciones de manera desigual. ¿Qué explicación es compatible con ambos datos?",
-          "solution": "Las disputas de autoridad y la financiación desigual dificultaban sostener un gobierno común.",
-          "oracle": "A aporta desacuerdo de competencias. B aporta desigualdad fiscal. Ambos dificultan la coordinación. No hay datos de que un solo factor bastara ni de que cada estado se opusiera por la misma razón.",
+          "prompt": "Una cédula de museo atribuye el retraso de una obra federal únicamente a cuotas impagas. En un expediente didáctico ficticio, el libro de cuentas registra que las cuotas se completaron el 3 de mayo. El acta del 5 de mayo, fecha prevista de inicio, dice que se aplazó la obra porque el Estado y la Federación disputaban quién podía firmar el permiso. ¿Qué corrección sustentan los dos registros?",
+          "solution": "Las cuotas estaban pagadas. El acta atribuye este aplazamiento a una disputa sobre quién podía autorizar la obra.",
+          "oracle": "Comparar el pago completo del día 3 con el inicio previsto del día 5 descarta cuotas impagas ese día. El acta atribuye este aplazamiento a una disputa sobre el permiso. La evidencia se limita al episodio ficticio.",
           "objective_ids": [
             "IH-03"
           ]
@@ -812,7 +812,7 @@
             "feedback": "Una explicación solo financiera pierde el desacuerdo político. Atribuir todo al año de salida confunde cronología con causa. Invocar un factor demográfico sin dato añade información.",
             "worked_example": "Un resumen registra oposición política a reformas. Otro, desacuerdos sobre contribuciones al gobierno federal. La combinación es compatible con dificultades políticas y fiscales para mantener la unión. Los datos no dicen que una sola fecha explique la crisis.",
             "fading": "Permitir consultar el ejemplo en guiado. Retirar organizador y pista antes de la transferencia.",
-            "independent_oracle": "A aporta desacuerdo de competencias. B aporta desigualdad fiscal. Ambos dificultan la coordinación. No hay datos de que un solo factor bastara ni de que cada estado se opusiera por la misma razón.",
+            "independent_oracle": "Comparar el pago completo del día 3 con el inicio previsto del día 5 descarta cuotas impagas ese día. El acta atribuye este aplazamiento a una disputa sobre el permiso. La evidencia se limita al episodio ficticio.",
             "transfer": "IH-03-T",
             "review": "Ofrecer volver al paso que distingue la categoría confundida.",
             "progress": "Persistir solo la posición por revisión. Comprobar recarga y retorno sin transferir la respuesta.",
@@ -854,7 +854,7 @@
               {
                 "id": "transfer",
                 "type": "TRANSFERENCIA",
-                "description": "Texto A: un gobierno estatal objeta que las autoridades federales intervengan en asuntos internos. Texto B: el gobierno común recibe aportaciones de manera desigual. ¿Qué explicación es compatible con ambos datos?",
+                "description": "Una cédula de museo atribuye el retraso de una obra federal únicamente a cuotas impagas. En un expediente didáctico ficticio, el libro de cuentas registra que las cuotas se completaron el 3 de mayo. El acta del 5 de mayo, fecha prevista de inicio, dice que se aplazó la obra porque el Estado y la Federación disputaban quién podía firmar el permiso. ¿Qué corrección sustentan los dos registros?",
                 "depth": "Autónoma",
                 "provenance": "IH-03-T"
               }

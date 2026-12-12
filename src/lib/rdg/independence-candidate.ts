@@ -186,26 +186,26 @@ export const INDEPENDENCE_REVIEW: ReviewRoute = {
     {
       id: "IH-T3",
       objectiveIds: ["IH-03"],
-      title: "Relacionar dos registros federales",
+      title: "Revisar la causa que propone una cédula",
       prompt:
-        "El registro A indica que un gobierno estatal objetó la intervención federal en asuntos internos. El registro B indica que el gobierno común recibía aportes desiguales. ¿Qué explicación se ajusta a los dos registros?",
+        "Una cédula de museo atribuye el retraso de una obra federal únicamente a cuotas impagas. En un expediente didáctico ficticio, el libro de cuentas registra que las cuotas se completaron el 3 de mayo. El acta del 5 de mayo, fecha prevista de inicio, dice que se aplazó la obra porque el Estado y la Federación disputaban quién podía firmar el permiso. ¿Qué corrección sustentan los dos registros?",
       options: [
-        "La desigualdad de aportes demuestra que todos los Estados rechazaban la intervención federal.",
-        "Las disputas de autoridad y la financiación desigual dificultaban sostener un gobierno común.",
-        "La disputa de autoridad explica todas las dificultades, aun sin considerar los aportes.",
-        "La distancia entre los Estados causó tanto el conflicto de autoridad como los aportes desiguales.",
+        "El pago del 3 de mayo llegó tarde y causó el aplazamiento del inicio previsto el día 5.",
+        "Las cuotas estaban pagadas. El acta atribuye este aplazamiento a una disputa sobre quién podía autorizar la obra.",
+        "El acta demuestra que las disputas de autoridad causaron todos los retrasos de obras federales.",
+        "El pago completo antes del 5 demuestra que la obra empezó ese día, aunque el acta señale un aplazamiento.",
       ],
       answer:
-        "Las disputas de autoridad y la financiación desigual dificultaban sostener un gobierno común.",
+        "Las cuotas estaban pagadas. El acta atribuye este aplazamiento a una disputa sobre quién podía autorizar la obra.",
       explanation:
-        "A muestra un conflicto de competencias y B una dificultad para financiar la coordinación. La explicación usa ambos registros sin atribuir a todos los Estados la misma postura.",
+        "El libro sitúa el pago antes del inicio previsto. El acta atribuye el aplazamiento a la disputa por el permiso. Juntos permiten corregir la causa de este episodio.",
       errors: {
-        "La desigualdad de aportes demuestra que todos los Estados rechazaban la intervención federal.":
-          "A describe la objeción de un gobierno estatal. B informa sobre aportes, no sobre la postura política de todos los Estados.",
-        "La disputa de autoridad explica todas las dificultades, aun sin considerar los aportes.":
-          "Esta explicación usa A y deja fuera el dato de financiación que aporta B.",
-        "La distancia entre los Estados causó tanto el conflicto de autoridad como los aportes desiguales.":
-          "Los registros no miden distancias ni relacionan la ubicación con sus observaciones.",
+        "El pago del 3 de mayo llegó tarde y causó el aplazamiento del inicio previsto el día 5.":
+          "El pago quedó completo el día 3, dos días antes del inicio previsto. La demora del permiso figura en otro registro.",
+        "El acta demuestra que las disputas de autoridad causaron todos los retrasos de obras federales.":
+          "El acta registra el aplazamiento de una sola obra. Para explicar otros retrasos harían falta sus propios registros.",
+        "El pago completo antes del 5 demuestra que la obra empezó ese día, aunque el acta señale un aplazamiento.":
+          "El libro de cuentas acredita el pago. El acta documenta que, aun con las cuotas completas, el inicio se aplazó.",
       },
     },
   ],

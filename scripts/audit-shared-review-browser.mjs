@@ -22,7 +22,7 @@ const specs=[
  {scope:'inference',title:'Inferencias',prefix:'IN',guided:['El grupo probablemente no verá esa función','La humedad dificultó que las piezas estuvieran listas','El sistema nuevo pudo contribuir, pero no se aisló su efecto'],transfer:['Nuria probablemente busca algo que olvidó','Dependía de información que todavía no estaba disponible','El horario pudo ayudar, pero la gratuidad también pudo influir']},
  {scope:'critical',title:'Lectura crítica',prefix:'LC',guided:['La afirmación de que es el espacio más acogedor','Mediciones comparables de gradas cubiertas y descubiertas en horarios equivalentes','El anuncio busca persuadir y la selección desconocida limita la generalización'],transfer:['Que se repararon seis pupitres','Los tiempos de espera antes y después, con demanda y personal comparables','La selección de casos y la ausencia de comparación impiden establecer superioridad general']},
  {scope:'vocabulary',title:'Vocabulario en contexto',prefix:'VC',guided:['Pérdida','Breve','Nivel del edificio','La intervención se puede deshacer donde se conserva el barniz original','Como fecha posible, pendiente de comprobación'],transfer:['Cambiar la fecha','A intervalos','Grupo organizado para colaborar','Las correas de los relojes de la serie L pueden sustituirse entre sí','Guardar semillas es una posibilidad que aún requiere pruebas']},
- // IH-01 uses 15 < 22 < 28. IH-02 requires a promulgated rule. IH-03 requires both records.
+ // IH-01 uses 15 < 22 < 28. IH-02 requires a promulgated rule. IH-03 compares dates and limits the conclusion to one work.
  {
   scope: "independence", title: "Independencia", prefix: "IH",
   guided: [
@@ -33,7 +33,7 @@ const specs=[
   transfer: [
    "Acuerdo en Guatemala → recepción en Gracias → recepción en Tegucigalpa.",
    "C, porque documenta la promulgación de las reglas federales.",
-   "Las disputas de autoridad y la financiación desigual dificultaban sostener un gobierno común.",
+   "Las cuotas estaban pagadas. El acta atribuye este aplazamiento a una disputa sobre quién podía autorizar la obra.",
   ],
  },
  {scope:'genetics',title:'Genética',prefix:'GE',guided:['La información de la región de ADN se transcribe en ARN','50 %','El ambiente puede influir en el fenotipo aun con genotipos iguales','A y O','Alteración numérica cromosómica','B+','Las hijas XX','La variante somática se detectó en piel, sin evidencia de transmisión germinal'],transfer:['ARN mensajero','25 %','Una comparación directa de las secuencias de ADN relevantes','A y B','Existe un cambio en la secuencia de ADN sin evidencia de cambio en el número cromosómico','A−','De la madre','La diferencia de color es observada, pero no demuestra una variante genética hereditaria']}
@@ -70,8 +70,8 @@ try{
       await page.locator('#task-IH-T'+(i+1)).waitFor();
       const wrong=i===0
        ? 'Acuerdo en Guatemala → recepción en Tegucigalpa → recepción en Gracias.'
-       : 'La disputa de autoridad explica todas las dificultades, aun sin considerar los aportes.';
-      const cause=i===0 ? /el 22 de Gracias va antes/ : /deja fuera el dato de financiación/;
+       : 'El acta demuestra que las disputas de autoridad causaron todos los retrasos de obras federales.';
+      const cause=i===0 ? /el 22 de Gracias va antes/ : /el aplazamiento de una sola obra/;
       await group.getByRole('button',{name:wrong,exact:true}).press('Enter');
       await btn('Comprobar').press('Enter');
       await feedback.getByText(cause).waitFor();
