@@ -163,7 +163,7 @@ export const INFERENCE_REVIEW:ReviewRoute={
         "IN-03"
       ],
       "title": "Separar indicio de demostración",
-      "prompt": "Un club comparó la asistencia a sus encuentros. En abril ofreció actividades por la tarde y asistieron más socios que en marzo. Ese mismo mes incorporó inscripciones gratuitas para nuevos participantes. ¿Qué inferencia respeta los datos?",
+      "prompt": "Un club contó a todas las personas que asistieron a sus encuentros, tanto socios como visitantes. En marzo los encuentros fueron por la mañana y la inscripción tenía costo. En abril pasaron a la tarde y se ofreció inscripción gratuita a los visitantes. En abril se registraron más asistentes que en marzo. ¿Qué inferencia respeta los datos?",
       "options": [
         "El horario explica por sí solo toda la subida",
         "La gratuidad no influyó en ningún asistente",
@@ -171,11 +171,11 @@ export const INFERENCE_REVIEW:ReviewRoute={
         "El horario pudo ayudar, pero la gratuidad también pudo influir"
       ],
       "answer": "El horario pudo ayudar, pero la gratuidad también pudo influir",
-      "explanation": "Ambas modificaciones coinciden con el aumento; se necesita más evidencia para separar sus contribuciones.",
+      "explanation": "El recuento incluye a los visitantes que podían inscribirse gratis. Tanto el horario como la gratuidad pudieron cambiar la asistencia. Como los dos cambios ocurrieron juntos, el recuento no permite saber cuánto influyó cada uno.",
       "errors": {
-        "El horario explica por sí solo toda la subida": "Ignora el segundo cambio simultáneo.",
-        "La gratuidad no influyó en ningún asistente": "Descarta sin evidencia una explicación posible.",
-        "La asistencia aumentará todos los meses": "Un mes de datos no permite predecir una tendencia."
+        "El horario explica por sí solo toda la subida": "También cambió el costo de inscripción para los visitantes incluidos en el recuento.",
+        "La gratuidad no influyó en ningún asistente": "El recuento incluye a quienes podían inscribirse gratis, pero no registra por qué asistieron.",
+        "La asistencia aumentará todos los meses": "Una sola comparación entre marzo y abril no establece una tendencia."
       }
     }
   ],
