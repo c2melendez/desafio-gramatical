@@ -364,8 +364,10 @@ it("ADM v1.11 CE-01 teaches the complete organization hierarchy before answering
  expect(within(map).getByRole("status")).toHaveTextContent("unidad estructural y funcional");
  fireEvent.click(within(map).getByRole("button",{name:"Tejido"}));
  expect(within(map).getByRole("status")).toHaveTextContent("Células organizadas");
+ expect(within(map).getByRole("status")).toHaveTextContent(/matriz extracelular.*fibra de colágeno.*carece de membrana y citoplasma propios/);
  fireEvent.click(within(map).getByRole("button",{name:"Órgano"}));
  expect(within(map).getByRole("status")).toHaveTextContent("muscular y epitelial");
+ expect(map).not.toHaveTextContent("fibra de colágeno");
  expect(within(map).getByRole("button",{name:"Órgano"})).toHaveAttribute("aria-pressed","true");
  fireEvent.click(within(map).getByRole("button",{name:"Organismo"}));
  expect(within(map).getByRole("status")).toHaveTextContent("levadura unicelular");
