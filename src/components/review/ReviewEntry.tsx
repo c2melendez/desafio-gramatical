@@ -2,7 +2,7 @@ import { lazy, type ReactNode } from "react";
 import type { StudySelection } from "@/lib/study-context";
 import type { ReviewRoute } from "./SharedReview";
 
-function reviewPreview(id: string, load: () => Promise<ReviewRoute>, revision = 1) {
+export function reviewPreview(id: string, load: () => Promise<ReviewRoute>, revision = 1) {
   return lazy(async () => {
     const [{ SharedReview }, route] = await Promise.all([import("./SharedReview"), load()]);
     return {

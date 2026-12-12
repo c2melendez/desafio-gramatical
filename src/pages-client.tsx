@@ -3,7 +3,7 @@ import { RouterProvider } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 import { getRouter } from "./router";
 import "./styles.css";
-import {teacherReviewCandidates} from "./components/review/ReviewEntry";
+import {reviewPreview, teacherReviewCandidates} from "./components/review/ReviewEntry";
 import {teacherGameScopes} from "@/lib/teacher-game-scopes";
 
 const OperationsReview = lazy(() => import("./components/review/OperationsReviewR6").then(m => ({default:m.OperationsReviewR6})));
@@ -12,7 +12,18 @@ const TeacherGameReview = lazy(() => import("./components/games/TeacherGameRevie
 const base = import.meta.env.BASE_URL;
 const review = new URLSearchParams(window.location.search).get("revision-docente");
 const menu = base + "?revision-docente=repaso";
-const candidate = teacherReviewCandidates.find(route => route.id === review);
+const pagesReviewCandidates = [
+  ...teacherReviewCandidates,
+  {
+    id: "conectores",
+    title: "Conectores",
+    Preview: reviewPreview(
+      "conectores",
+      () => import("@/lib/rdg/connectors-candidate").then((m) => m.CONNECTORS_REVIEW),
+    ),
+  },
+];
+const candidate = pagesReviewCandidates.find(route => route.id === review);
 const isReview = Boolean(candidate) || review === "repaso" || review === "operaciones" || review === "celula" || review === "juegos";
 
 function ReviewPortal() {
@@ -35,7 +46,7 @@ function ReviewPortal() {
           <section aria-labelledby="repasos-candidatos" className="space-y-3">
             <h2 id="repasos-candidatos" className="text-2xl font-black">Repasos candidatos</h2>
             <div className="grid gap-3 sm:grid-cols-2">
-              {teacherReviewCandidates.map(route =>
+              {pagesReviewCandidates.map(route =>
                 <a key={route.id} className="tile block bg-card p-4" href={base + "?revision-docente=" + route.id}>{route.title} · Repaso candidato</a>)}
             </div>
           </section>
