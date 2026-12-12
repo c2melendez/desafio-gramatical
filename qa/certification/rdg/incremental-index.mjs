@@ -1,5 +1,6 @@
 // Incremental index of existing evidence; this does NOT adjudicate or promote any exercise.
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {scopedReviewDependency,cellHistoricalBlob,historicalR229Compatibility,cellR229ProviderBytes} from './route-scope-compatibility.mjs';
 import {pathToFileURL} from 'node:url';
@@ -8,6 +9,7 @@ import {sameScope,assertRdgContract} from '../select-frozen.mjs';
 import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts,operationsR126Receipts,operationsR127Receipts,operationsR130Receipts,operationsR134Receipts,operationsR155Receipts,operationsR157Receipts,operationsR159Receipts,validCriterionRevisions,admitReviewedRecords} from './adjudication.mjs';
 import {playBatches,runFronts,nativeAdmissionCandidate,nativeWorkAction,validateWorkQueue} from './production-batches.mjs';
 import {executeOperationsB} from './operations-b-executor.mjs';
+import {bindOperationsIndex,observeOperationsDependencyEvidence,observeOperationsBReceipts} from './criterion-impact.mjs';
 import {operationsR138Receipts} from './operations-r138-adjudication.mjs';
 import {operationsR161Receipts,operationsR166Receipts} from './operations-r161-admission.mjs';
 import {operationsR167Receipts} from './operations-r167-classification-ce.mjs';
@@ -71,7 +73,8 @@ export function indexEvidence({scope,manifests,ledgers,dependencies,currentDepen
   return {id,content_sha256:item.content_sha256,live_content_sha256:live??null,manifest:item.manifest,ledger:f?.ledger??null,queue:blocked||f?.reasons.length?'REVALIDACION':!f?'REVISION_SEMANTICA':'EVIDENCIA_VIGENTE',reasons,...(changed_dependencies.length?{changed_dependencies}: {})};
  });
  const counts={selected:entries.length,registered_pass:pass.size,reusable:entries.filter(x=>x.queue==='EVIDENCIA_VIGENTE').length,revalidation:entries.filter(x=>x.queue==='REVALIDACION').length,review:entries.filter(x=>x.queue==='REVISION_SEMANTICA').length,new_pass:0};
- return {counts,stale_dependencies:staleDeps,entries};
+ const current_dependency_hashes=Object.fromEntries(Object.keys(dependencies).map(path=>[path,currentDependencies[path]??null]));
+ return {counts,stale_dependencies:staleDeps,current_dependency_hashes,entries};
 }
 // Native compressed ledger encoding: decisions are explicit per ID; only the
 // previously adjudicated, pinned individual dossier is reconstructed, never
@@ -219,9 +222,10 @@ async function reconcileCellCE01(front,read,manifests,ledgers,dependencies,curre
 
 // Operational observation must use the actual CE01 provider after #302.
 // Preserve loadFront's historical R229 default for immutable receipt reconstruction.
-export function loadOperationalFront(front,locations=null,models=null){
+export async function loadOperationalFront(front,locations=null,models=null){
  const revision=front.r229_selection_path?'CE01':front.r222_selection_path?'R222':front.r205_selection_path?'R205':front.r141_selection_path?'R141':'current';
- return loadFront(front,undefined,scope=>liveInventory(scope,locations,models,false,revision));
+ const index=await loadFront(front,undefined,scope=>liveInventory(scope,locations,models,false,revision));
+ return front.block_id==='MAT-ARIT-01'?bindOperationsIndex(index):index;
 }
 // Operational queue, not an adjudicator. Existing repair evidence takes priority
 // over ordinary review; an old predecessor must never authorize a new hash.
@@ -463,9 +467,9 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
  try{
   const checkpoint=currentCheckpoint();
   const [{coverageRows},{inventoryItems}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
-  const liveCells=new Map();
+  const liveCells=new Map(),operationsModels=new Map();
   const executed=await runFronts(checkpoint.fronts.filter(f=>f.phase==='P2'),async f=>{
-   const locations=new Map(),models=new Map();liveCells.set(f.block_id,locations);
+   const locations=new Map(),models=f.block_id==='MAT-ARIT-01'?operationsModels:new Map();liveCells.set(f.block_id,locations);
    const index=await loadOperationalFront(f,locations,models);
    const {current:context,historical}=currentAdjudicationContexts(f.block_id,JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes);
    const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(historical),...operationsR99Receipts(historical),...operationsR113Receipts(historical),...operationsR126Receipts(historical),...operationsR127Receipts(historical),...operationsR130Receipts(historical),...operationsR134Receipts(historical),...operationsR138Receipts(historical,models),...operationsR155Receipts(index,models,historical)]:[];
@@ -493,7 +497,35 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const inventory=inventoryItems();
   const macro={...macroProjection(coverageRows(),checkpoint.fronts,result,liveCells,inventory.groups),checkout:inventory.sha};
   const dispatch=productionDispatch(checkpoint.fronts,result);
+  const operations=result.find(f=>f.block_id==='MAT-ARIT-01');
+  const criterion_dependency_evidence=operations?observeOperationsDependencyEvidence(
+   operations,operations.b_execution,inventory.sha,
+   path=>execFileSync('git',['show',inventory.sha+':'+path])
+  ):null;
+  if(criterion_dependency_evidence){
+   const changed=execFileSync('git',['diff','--name-only','--no-ext-diff',inventory.sha,'--','src/lib/','qa/certification/rdg/','scripts/inventory-items.mjs','qa/certification/batch-state.json'],{encoding:'utf8'});
+   criterion_dependency_evidence.individual_b_recheck=observeOperationsBReceipts(
+    operations,operationsModels,criterion_dependency_evidence,!changed.trim()
+   );
+  }
+  const cell=result.find(f=>f.block_id==='NATURALES-01');
+  let cell_ce01_dependency_evidence=null;
+  if(cell&&checkpoint.fronts.some(f=>f.block_id===cell.block_id&&f.ce01_admission_path)){
+   try{
+    const evidence=JSON.parse(execFileSync(process.execPath,[
+     '--import','./scripts/ts-resolve.mjs','qa/certification/rdg/cell-ce01-dependency-evidence.mjs'
+    ],{encoding:'utf8'}));
+    const current=new Map(cell.entries.map(row=>[row.id,row.live_content_sha256]));
+    need(evidence.checkout===inventory.sha&&evidence.records.every(row=>current.get(row.id)===row.content_sha256),
+     'CE01 dependency report differs from live index');
+    cell_ce01_dependency_evidence=evidence;
+   }catch(error){
+    cell_ce01_dependency_evidence={checkout:inventory.sha,checkout_status:'UNBOUND',
+     authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',reason:error.message,
+     revalidation:'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT'};
+   }
+  }
   console.error('STEM_PLAY_MACRO '+JSON.stringify(macroSummary(macro)));
-  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro},null,2));
+  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,criterion_dependency_evidence,cell_ce01_dependency_evidence},null,2));
  }catch(e){console.error(e.message);process.exitCode=1;}
 }

@@ -69,10 +69,34 @@ export function historicalR229Compatibility(actual){
  const original=Buffer.from(src.slice(0,at).replace("function scopedReviewDependencyR5(","export function scopedReviewDependency(").replace(" actual=cellR229ProviderBytes('src/routes/naturales.tsx',actual);\n",""),"utf8");
  return cellBlob(original)===pin?original:actual;
 }
+// Recover the historic R205 shell for its pinned receipts. The live Idea
+// principal dispatch uses its successor task. The legacy Cell dispatch is identical.
+function historicalReadingCellShell(actual){
+ const src=actual.toString('utf8');
+ const activeImports='import {CELULA_ROUTE} from "@/lib/rdg/reading-cell-candidates";\nimport {MAIN_IDEA_REVIEW} from "@/lib/rdg/main-idea-review";';
+ const historicalImport='import {IDEA_PRINCIPAL_ROUTE,CELULA_ROUTE} from "@/lib/rdg/reading-cell-candidates";';
+ const dispatch='return MAIN_IDEA_REVIEW;';
+ if(src.split(activeImports).length!==2||src.split(dispatch).length!==2)return actual;
+ return Buffer.from(src.replace(activeImports,historicalImport).replace(dispatch,'return IDEA_PRINCIPAL_ROUTE;'),'utf8');
+}
+export function r142HistoricalDependency(path,expected,actual){
+ if(path!=='src/components/review/ReadingCellCandidateShell.tsx'||expected!=='6e890ffc5d15a17f8912f41f6d099c6b0b7874f1')return actual;
+ const previous=historicalReadingCellShell(actual);
+ return cellBlob(previous)===expected?previous:actual;
+}
 export function scopedReviewDependency(scope,path,expected,read=readFileSync){
  const actual=read(path);
  if(hash(actual)===expected)return actual;
+ if(["ESPANOL-01","NATURALES-01"].includes(scope)&&path==="src/components/review/ReadingCellCandidateShell.tsx"&&expected==="2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145"){
+  const previous=historicalReadingCellShell(actual);
+  return hash(previous)===expected?previous:actual;
+ }
  if(path!=="src/routes/index.tsx")return scopedReviewDependencyR5(scope,path,expected,read);
+ // Keep Vocabulario R2's receipt valid across the exact, independent Célula dispatch change.
+ if(scope==="ESPANOL-01"&&expected==="ec6ff34858babcd38944fc53430b64e495c9d287ca091d177771f0988428717b"){
+  const previous=cellR4HistoricalIndex(actual);
+  return hash(previous)===expected?previous:actual;
+ }
  const historical=cellR2HistoricalIndex(actual);
  if(scope==="MAT-ARIT-01"&&expected===OPERATIONS_R5_INDEX_SHA&&hash(historical)===expected)return historical;
  if(["ESPANOL-01","NATURALES-01"].includes(scope)&&expected===OLD_ROUTE){
@@ -98,7 +122,7 @@ export function cellR229ProviderBytes(path,actual){
 
 /** R3 changes exactly the Cell review binding. Never reconstruct arbitrary drift. */
 export function cellR3HistoricalIndex(actual){
- actual=preLote1ReviewIndex(actual);
+ actual=preLote1ReviewIndex(cellR4HistoricalIndex(actual));
  const pin='83c7ffd19607eeafff7547ebba99cd82b5433d1d';
  if(cellBlob(actual)===pin)return actual;
  const src=actual.toString('utf8'),imp='import {CellReviewR3} from "@/components/review/CellReviewR2";\n',dispatch='  if(selected.area==="naturales"&&selected.tema==="Biología"&&selected.subtema==="Célula")return <CellReviewR3 back={back}/>;\n';
@@ -121,4 +145,15 @@ function preLote1ReviewIndex(actual){
  for(const addition of additions)previous=previous.replace(addition,"");
  const historical=Buffer.from(previous.replace(link,'||resolveReviewCandidate(selection))?<Link'),"utf8");
  return cellBlob(historical)==='57f1054e6cfc10a332c250d185cee7110c11ecb7'?historical:actual;
+}
+
+// Restore only the exact prior Cell R3 dispatch for historical consumers.
+// Preserve the vocabulary binding introduced independently in Lote 1.
+export function cellR4HistoricalIndex(actual){
+ const pins=new Set(['57f1054e6cfc10a332c250d185cee7110c11ecb7','3a266517a0a978d3e8c6fbbf70299932261d53b5']);
+ if(pins.has(cellBlob(actual)))return actual;
+ const src=actual.toString('utf8'),imp="import {CellReviewR4} from \"@/components/review/CellReviewR4\";\n",dispatch="  if(selected.area===\"naturales\"&&selected.tema===\"Biología\"&&selected.subtema===\"Célula\")return <CellReviewR4 back={back}/>;\n";
+ if(src.split(imp).length!==2||src.split(dispatch).length!==2)return actual;
+ const previous=Buffer.from(src.replace(imp,"import {CellReviewR3} from \"@/components/review/CellReviewR2\";\n").replace(dispatch,"  if(selected.area===\"naturales\"&&selected.tema===\"Biología\"&&selected.subtema===\"Célula\")return <CellReviewR3 back={back}/>;\n"),'utf8');
+ return pins.has(cellBlob(previous))?previous:actual;
 }

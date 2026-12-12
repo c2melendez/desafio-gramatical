@@ -1,7 +1,7 @@
 {
-  "version": 48,
-  "scope": "Candidato ADM: acceso contextual al Repaso de Vocabulario en contexto",
-  "baseline_main": "97f8cce60bfdc64077a2aeece4611954ba5e7aa9",
+  "version": 49,
+  "scope": "Candidato ADM: Célula R4, preservando acceso contextual de Vocabulario",
+  "baseline_main": "080c152e9a43fcb958675854cf0944e670b8839a",
   "hash_algorithm": "git-blob-sha1",
   "files": {
     "src/lib/phuma-catalog.ts": "059cc139787d59d6342f4a5bd3a9214fc8b338ac",
@@ -10,7 +10,7 @@
     "src/lib/grammar.ts": "767f866b55e6ca7143590511b4ca29172592e63f",
     "src/lib/reading.ts": "08b0bc602fd50a19c0915fa5261be6817bf27449",
     "src/lib/writing.ts": "623c4d4c2429fd340a52359a80a44dcc83425094",
-    "src/routes/index.tsx": "3a266517a0a978d3e8c6fbbf70299932261d53b5",
+    "src/routes/index.tsx": "1fb4b146cb4834aa48118c379a9168f3333e86a8",
     "src/routes/jugar.tsx": "a1e4f4e2fad6cd392c901a145d32743bb38cac04",
     "src/routes/lectura.tsx": "16b9a2be56dc7c91b0450a2c237c741aaecebf2c",
     "src/routes/redaccion.tsx": "5cc4bbc2f756563d9c9be66cf7526070178a7580",
@@ -22,6 +22,6 @@
     "src/lib/soft-route.ts": "d132088ba75bcddb353b8da840d6a3f00f49aaa5"
   },
   "notes": "Hash de archivo no equivale a comprobación pedagógica ni de compatibilidad de UI. Cambios posteriores exigen actualizar lock tras ejecutar los controles.",
-  "change_note": "Solo cambia la huella del selector por el acceso de Vocabulario en contexto. El verificador histórico reconstruye el selector previo byte a byte y rechaza deriva ajena. El PR sigue condicionado a G-REPASO por subtema.",
-  "previous_baseline": "ac8f9ad805dd3ad13e4a845b316831df293c7b24"
+  "change_note": "PR #350 reconciliado con main: únicamente importación y despacho Célula R4. Se conserva Vocabulario y los pins de los demás archivos. CI M0/M4 pendiente en este checkout; no concede G-REPASO, RDG_READY, PASS ni publicación.",
+  "previous_baseline": "97f8cce60bfdc64077a2aeece4611954ba5e7aa9"
 }

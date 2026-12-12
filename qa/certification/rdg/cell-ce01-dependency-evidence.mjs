@@ -1,0 +1,105 @@
+// Observe the resolved runtime inputs for the nine CE01 classification rows.
+// The historical receipt stays the authority for the reviewed first claim.
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {readFileSync} from 'node:fs';
+import {registerHooks} from 'node:module';
+import {relative} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {observedCriterionRuntime} from './criterion-impact.mjs';
+
+const providerPath='src/lib/science-cell-ce01-provider.ts';
+const oraclePath='src/lib/science-cell-r147-oracle.ts';
+const roots=[providerPath,oraclePath];
+const receiptPath='qa/certification/rdg/evidence/NATURALES-01-CE01-pass.json';
+const runnerInputs=['scripts/ts-resolve.mjs','.github/workflows/ci.yml','package.json'];
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const modelHash=model=>hash(JSON.stringify(model));
+const blob=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+const need=(ok,message)=>{if(!ok)throw Error(message)};
+
+export function bindCellCE01Graph(graph,readAtCheckout,read=readFileSync){
+ const files={};
+ for(const path of [...new Set([...Object.keys(graph),...runnerInputs])].sort()){
+  const bytes=read(path),committed=readAtCheckout(path);
+  files[path]={sha256:hash(bytes),checkout_sha256:hash(committed),blob:blob(committed)};
+ }
+ return files;
+}
+
+async function observeCellCE01(){
+ // Run in a clean process so previously loaded inventory modules cannot hide
+ // dependency edges. Observe imports through the native TypeScript resolver.
+ const resolved=new Map();
+ const hook=registerHooks({resolve(specifier,context,next){
+  const result=next(specifier,context);
+  if(result.url.startsWith('file:')&&context.parentURL?.startsWith('file:')){
+   const parent=relative(process.cwd(),fileURLToPath(context.parentURL));
+   const child=relative(process.cwd(),fileURLToPath(result.url));
+   if(!resolved.has(parent))resolved.set(parent,new Set());
+   resolved.get(parent).add(child);
+  }
+  return result;
+ }});
+ let provider,oracle,classification,science;
+ try{
+  provider=await import('../../../'+providerPath);
+  oracle=await import('../../../'+oraclePath);
+  classification=await import('../../../src/lib/science-cell-ce01-classification.ts');
+  science=await import('../../../src/lib/science-m1.ts');
+ }finally{hook.deregister();}
+ const graph={};
+ function visit(path){
+  if(Object.hasOwn(graph,path))return;
+  need(path.startsWith('src/lib/')||path.startsWith('qa/certification/rdg/'),'unexpected CE01 runtime input '+path);
+  graph[path]=[...(resolved.get(path)??[])].sort();
+  graph[path].forEach(visit);
+ }
+ roots.forEach(visit);
+ const checkout=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+ const atCheckout=path=>execFileSync('git',['show',checkout+':'+path]);
+ const bytes=readFileSync(receiptPath);
+ need(blob(bytes)==='47c29de2361dfd30a6a6de295fdfe2b5e17dae18'&&bytes.equals(atCheckout(receiptPath)),
+  'CE01 receipt does not match the checkout');
+ const receipt=JSON.parse(bytes);
+ const files=bindCellCE01Graph(graph,atCheckout);
+ const ci=process.env.GITHUB_ACTIONS==='true';
+ const env=process.env;
+ const producerBound=ci&&env.GITHUB_SHA===checkout&&env.GITHUB_REPOSITORY==='c2melendez/desafio-gramatical'&&
+  env.GITHUB_JOB==='verificar'&&/^[1-9][0-9]*$/.test(env.GITHUB_RUN_ID??'')&&/^[1-9][0-9]*$/.test(env.GITHUB_RUN_ATTEMPT??'');
+ const pinsMatch=Object.entries(receipt.source_blob_pins).every(([path,pin])=>
+  blob(readFileSync(path))===pin&&blob(atCheckout(path))===pin);
+ const bound=pinsMatch&&Object.values(files).every(f=>f.sha256===f.checkout_sha256)&&(!ci||producerBound);
+ const missing=Object.keys(graph).filter(path=>receipt.source_blob_pins[path]!==files[path].blob).sort();
+ const historical=new Map(receipt.lineage.map(row=>[row.id,row]));
+ const live=new Map(),candidates=[];
+ for(const level of science.SCIENCE_LEVELS){
+  for(const item of provider.scienceCE01FullCandidatePool('Biología','Célula',level,'clasificar')){
+   need(!live.has(item.id),'duplicate live CE01 classification ID');
+   live.set(item.id,item);
+  }
+  candidates.push(...classification.cellCE01ClassificationCandidates(level));
+ }
+ need(candidates.length===historical.size&&new Set(candidates.map(row=>row.id)).size===historical.size,'unexpected CE01 cohort');
+ const records=bound?candidates.map(row=>{
+  const entry=historical.get(row.id),item=live.get(row.id);
+  const reviewedSuccessor=row.id===provider.CE01_HELD_ID?provider.cellCE01HeldRepair().successor:row.successor;
+  need(entry&&item&&modelHash(item)===entry.successor&&modelHash(reviewedSuccessor)===entry.successor&&
+   modelHash(row.predecessor)===entry.previous,'CE01 model identity differs from receipt');
+  need(modelHash({...item,explanation:row.successor.explanation})===modelHash(row.successor),
+   'CE01 active successor alters a reviewed decision');
+  const retained=oracle.assessCellR147(row.predecessor).decisions.slice(1);
+  need(retained.length===2&&JSON.stringify(item.assertions.slice(1))===JSON.stringify(row.predecessor.assertions.slice(1)),
+   'CE01 retained claims differ from independent predecessor check');
+  return {id:row.id,content_sha256:entry.successor,historical_first_claim:'EXACT_REVIEWED_IDENTITY',
+   independently_rechecked_claims:retained.length,retained_decisions_sha256:modelHash(retained)};
+ }):[];
+ return {authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',scope:'NATURALES-01',criterion:'B',checkout,
+  checkout_status:!bound?'UNBOUND':producerBound?'CI_CHECKOUT_MATCH':'LOCAL_CHECKOUT_MATCH',
+  producer:producerBound?{repository:env.GITHUB_REPOSITORY,run_id:env.GITHUB_RUN_ID,attempt:env.GITHUB_RUN_ATTEMPT,job:env.GITHUB_JOB}:null,
+  historical_receipt_blob:blob(bytes),runtime_sha256:observedCriterionRuntime(),roots,imports:graph,files,
+  missing_historical_bindings:missing,records,revalidation:'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT'};
+}
+if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
+ console.log(JSON.stringify(await observeCellCE01()));
+}

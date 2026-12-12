@@ -59,10 +59,10 @@ const scopedReceipts=[..."ABCDEFGH"].map(k=>{
  const source=keys.at(-1) as keyof typeof scopedHashes;
  return {...receipt(k),dependencies:Object.fromEntries(keys.map(p=>[p,scopedHashes[p as keyof typeof scopedHashes]])),source_ref:source,source_sha256:scopedHashes[source]};
 });
-const staleIndex={entries:[{...index.entries[0],queue:"REVALIDACION",reasons:["DEPENDENCY_CHANGED"],changed_dependencies:["feedback"]}]};
 const feedbackBytes={...originalBytes,feedback:"updated feedback"};
 const readFeedbackBytes=(key:keyof typeof feedbackBytes)=>feedbackBytes[key];
 const scopedContext={...context,dependencies:{...scopedHashes,feedback:digest(feedbackBytes.feedback)},criterion_dependencies:scopedPolicy};
+const staleIndex={current_dependency_hashes:scopedContext.dependencies,entries:[{...index.entries[0],queue:"REVALIDACION",reasons:["DEPENDENCY_CHANGED"],changed_dependencies:["feedback"]}]};
 it("DEP-04 isolates an exact feedback dependency change without replacing native admission",()=>{
  const r=planCriterionImpact(staleIndex,scopedReceipts,scopedContext,readFeedbackBytes);
  expect(r.records[0].compatible_review_candidates).toEqual([..."ABCDFGH"]);
@@ -75,11 +75,11 @@ it("DEP-04 isolates an exact feedback dependency change without replacing native
 it("DEP-04 follows dependencies shared by multiple criteria and rejects unsafe reuse",()=>{
  const oracleBytes={...originalBytes,oracle:"updated oracle"};
  const changed={...scopedContext,dependencies:{...scopedHashes,oracle:digest(oracleBytes.oracle)}};
- const staleOracle={entries:[{...staleIndex.entries[0],changed_dependencies:["oracle"]}]};
+ const staleOracle={current_dependency_hashes:changed.dependencies,entries:[{...staleIndex.entries[0],changed_dependencies:["oracle"]}]};
  expect(planCriterionImpact(staleOracle,scopedReceipts,changed,(key:keyof typeof oracleBytes)=>oracleBytes[key]).records[0].revalidation_candidates).toEqual(["B","C"]);
- const staleContent={entries:[{...staleIndex.entries[0],live_content_sha256:"9".repeat(64),reasons:["LIVE_CONTENT_CHANGED","DEPENDENCY_CHANGED"]}]};
+ const staleContent={...staleIndex,entries:[{...staleIndex.entries[0],live_content_sha256:"9".repeat(64),reasons:["LIVE_CONTENT_CHANGED","DEPENDENCY_CHANGED"]}]};
  expect(planCriterionImpact(staleContent,scopedReceipts,scopedContext,readFeedbackBytes).compatible_review_candidates).toBe(0);
- const unrelatedBlock={entries:[{...staleIndex.entries[0],reasons:["DEPENDENCY_CHANGED","ORACLE_NOT_VERIFIED"]}]};
+ const unrelatedBlock={...staleIndex,entries:[{...staleIndex.entries[0],reasons:["DEPENDENCY_CHANGED","ORACLE_NOT_VERIFIED"]}]};
  expect(planCriterionImpact(unrelatedBlock,scopedReceipts,scopedContext,readFeedbackBytes).compatible_review_candidates).toBe(0);
  const legacy=scopedReceipts.map(r=>({...r,criteria_revision:"7.10",dependencies:scopedHashes}));
  expect(planCriterionImpact(staleIndex,legacy,scopedContext,readFeedbackBytes).compatible_review_candidates).toBe(0);

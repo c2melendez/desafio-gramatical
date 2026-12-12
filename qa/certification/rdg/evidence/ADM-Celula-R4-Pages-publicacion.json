@@ -1,0 +1,58 @@
+{
+  "authority": "ROUTE_RDG_READY_ONLY_NO_SEMANTIC_PASS",
+  "scope": {
+    "area": "naturales",
+    "topic": "Biología",
+    "subtopic": "Célula"
+  },
+  "sha": "858c4b5478a2ad4413479cdb3008987f0f93e85a",
+  "ci": {
+    "status": "SUCCESS",
+    "run": 48670157901
+  },
+  "pages": {
+    "status": "SUCCESS",
+    "run": 48671446608,
+    "build_job": 149598252856,
+    "deploy_job": 149598905570
+  },
+  "browser_artifact": {
+    "id": 16467775662,
+    "sha256": "940c4bc4cf1a0855bd073f0bfdcb61ccf4fd641538f050a3cd0edcc4d7563736"
+  },
+  "public": {
+    "revision": "858c4b5478a2ad4413479cdb3008987f0f93e85a",
+    "revision_url": "https://c2melendez.github.io/desafio-gramatical/revision-docente.txt",
+    "url": "https://c2melendez.github.io/desafio-gramatical/?area=naturales&tema=Biolog%C3%ADa&subtema=C%C3%A9lula&modo=quiz&nivel=intermedio&repaso=true",
+    "transfer_without_help": true
+  },
+  "design": {
+    "source": "PHUMA-UNAH-2026",
+    "profiles": 4,
+    "chapters": 4,
+    "guided": 14,
+    "transfer": 6
+  },
+  "preservation": {
+    "play_ids": 450,
+    "exact_match": true,
+    "existing_r205_contract_changed": false
+  },
+  "review": {
+    "teacher_status": "PENDING",
+    "empirical_status": "NOT_RUN"
+  },
+  "pair": {
+    "sim_main": "6382602b0d57959f97f21189d760c8e6e476264e",
+    "study_native_published": 0,
+    "study_adjudicated_pending_publication": 6,
+    "exclusive_published": {
+      "basico": 3,
+      "intermedio": 4,
+      "avanzado": 5
+    },
+    "exclusive_target": 18,
+    "c09": "REVIEW",
+    "new_pass": 0
+  }
+}

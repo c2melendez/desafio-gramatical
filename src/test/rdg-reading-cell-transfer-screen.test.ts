@@ -2,7 +2,8 @@ import {expect,it} from "vitest";
 import {LEVELS,type Mode} from "@/lib/grammar";
 import {readingPool} from "@/lib/reading";
 import {scienceM3Pool} from "@/lib/science-m3";
-import {REVIEW_CANDIDATE_ROUTES} from "@/lib/rdg/reading-cell-candidates";
+import {CELULA_ROUTE} from "@/lib/rdg/reading-cell-candidates";
+import {MAIN_IDEA_REVIEW} from "@/lib/rdg/main-idea-review";
 import {createHash} from "node:crypto";
 const modes:Mode[]=["clasificar","quiz","construir"];
 const norm=(s:string)=>s.normalize("NFKC").toLocaleLowerCase("es").replace(/[“”«»]/g,'"').replace(/\s+/g," ").trim();
@@ -10,8 +11,8 @@ const hash=(s:string)=>createHash("sha256").update(norm(s)).digest("hex");
 const visible=(q:unknown)=>{const r=q as Record<string,unknown>;return ["prompt","passage","question"].flatMap(k=>typeof r[k]==="string"?[r[k] as string]:[]).filter(Boolean);};
 it("R70: local exact stimulus screen on two real game pools, not semantic adjudication",()=>{
  const pools=[LEVELS.flatMap(l=>modes.flatMap(m=>readingPool(l,"Idea principal",m))),LEVELS.flatMap(l=>modes.flatMap(m=>scienceM3Pool("Biología","Célula",l,m)))];
- for(let i=0;i<REVIEW_CANDIDATE_ROUTES.length;i++){
-  const route=REVIEW_CANDIDATE_ROUTES[i],bank=pools[i];expect(bank.length).toBeGreaterThan(0);
+ for(const [i,route] of [MAIN_IDEA_REVIEW,CELULA_ROUTE].entries()){
+  const bank=pools[i];expect(bank.length).toBeGreaterThan(0);
   const map=new Map<string,Set<string>>();
   for(const q of bank)for(const t of visible(q)){const h=hash(t);if(!map.has(h))map.set(h,new Set());map.get(h)!.add(q.id);}
   expect(map.size).toBeGreaterThan(0);
