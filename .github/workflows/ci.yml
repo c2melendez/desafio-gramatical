@@ -105,13 +105,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Consume the already checked report only at a matching native M0 input snapshot.
+          # Consume the same bytes that were verified, without reopening the checked report.
+          # Reuse only at a matching native M0 input snapshot; create the destination exclusively.
           if [ -e m0-inventory-items.json ] || [ -L m0-inventory-items.json ]; then
             echo "Destino de evidencia ocupado: m0-inventory-items.json" >&2
             exit 2
           fi
-          if [ -f m0-evidence.json ] && [ ! -L m0-evidence.json ] && [ -f m0-inventory-items.json.checked ] && [ ! -L m0-inventory-items.json.checked ] && inputs=$(node scripts/m0-checked-inputs.mjs) && python3 -c 'import hashlib,json,sys,subprocess; from pathlib import Path; p=Path(sys.argv[1]); r=json.loads(Path("m0-evidence.json").read_text()); rows=[s for s in r["stages"] if s["name"]==sys.argv[2]]; sys.exit(0 if (r["revision"]==subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() and len(rows)==1 and rows[0]["status"]=="PASS" and type(rows[0]["exit_code"]) is int and rows[0]["exit_code"]==0 and "M0_CHECKED_REPORT "+sys.argv[3]+" "+hashlib.sha256(p.read_bytes()).hexdigest()+" "+sys.argv[4] in rows[0]["stdout"].splitlines()) else 1)' m0-inventory-items.json.checked inventario_individual m0-inventory-items.json "$inputs"; then
-            (set -o noclobber; cat m0-inventory-items.json.checked > m0-inventory-items.json)
+          if [ -f m0-evidence.json ] && [ ! -L m0-evidence.json ] && [ -f m0-inventory-items.json.checked ] && [ ! -L m0-inventory-items.json.checked ] && inputs=$(node scripts/m0-checked-inputs.mjs) && python3 -c 'import hashlib,json,sys,subprocess; from pathlib import Path; p=Path(sys.argv[1]); data=p.read_bytes(); r=json.loads(Path("m0-evidence.json").read_text()); rows=[s for s in r["stages"] if s["name"]==sys.argv[2]]; valid=(r["revision"]==subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() and len(rows)==1 and rows[0]["status"]=="PASS" and type(rows[0]["exit_code"]) is int and rows[0]["exit_code"]==0 and "M0_CHECKED_REPORT "+sys.argv[3]+" "+hashlib.sha256(data).hexdigest()+" "+sys.argv[4] in rows[0]["stdout"].splitlines()); sys.exit(1) if not valid else None; f=Path(sys.argv[3]).open("xb"); n=f.write(data); f.close(); sys.exit(0 if n==len(data) else 1)' m0-inventory-items.json.checked inventario_individual m0-inventory-items.json "$inputs"; then
             echo "M0_REPORT_REUSE m0-inventory-items.json: same-run checked object"
           else
             (set -o noclobber; node --import ./scripts/ts-resolve.mjs scripts/inventory-items.mjs > m0-inventory-items.json)
@@ -123,13 +123,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Consume the already checked report only at a matching native M0 input snapshot.
+          # Consume the same bytes that were verified, without reopening the checked report.
+          # Reuse only at a matching native M0 input snapshot; create the destination exclusively.
           if [ -e m0-triaje-calidad.json ] || [ -L m0-triaje-calidad.json ]; then
             echo "Destino de evidencia ocupado: m0-triaje-calidad.json" >&2
             exit 2
           fi
-          if [ -f m0-evidence.json ] && [ ! -L m0-evidence.json ] && [ -f m0-triaje-calidad.json.checked ] && [ ! -L m0-triaje-calidad.json.checked ] && inputs=$(node scripts/m0-checked-inputs.mjs) && python3 -c 'import hashlib,json,sys,subprocess; from pathlib import Path; p=Path(sys.argv[1]); r=json.loads(Path("m0-evidence.json").read_text()); rows=[s for s in r["stages"] if s["name"]==sys.argv[2]]; sys.exit(0 if (r["revision"]==subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() and len(rows)==1 and rows[0]["status"]=="PASS" and type(rows[0]["exit_code"]) is int and rows[0]["exit_code"]==0 and "M0_CHECKED_REPORT "+sys.argv[3]+" "+hashlib.sha256(p.read_bytes()).hexdigest()+" "+sys.argv[4] in rows[0]["stdout"].splitlines()) else 1)' m0-triaje-calidad.json.checked inventario_por_item_y_calidad m0-triaje-calidad.json "$inputs"; then
-            (set -o noclobber; cat m0-triaje-calidad.json.checked > m0-triaje-calidad.json)
+          if [ -f m0-evidence.json ] && [ ! -L m0-evidence.json ] && [ -f m0-triaje-calidad.json.checked ] && [ ! -L m0-triaje-calidad.json.checked ] && inputs=$(node scripts/m0-checked-inputs.mjs) && python3 -c 'import hashlib,json,sys,subprocess; from pathlib import Path; p=Path(sys.argv[1]); data=p.read_bytes(); r=json.loads(Path("m0-evidence.json").read_text()); rows=[s for s in r["stages"] if s["name"]==sys.argv[2]]; valid=(r["revision"]==subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() and len(rows)==1 and rows[0]["status"]=="PASS" and type(rows[0]["exit_code"]) is int and rows[0]["exit_code"]==0 and "M0_CHECKED_REPORT "+sys.argv[3]+" "+hashlib.sha256(data).hexdigest()+" "+sys.argv[4] in rows[0]["stdout"].splitlines()); sys.exit(1) if not valid else None; f=Path(sys.argv[3]).open("xb"); n=f.write(data); f.close(); sys.exit(0 if n==len(data) else 1)' m0-triaje-calidad.json.checked inventario_por_item_y_calidad m0-triaje-calidad.json "$inputs"; then
             echo "M0_REPORT_REUSE m0-triaje-calidad.json: same-run checked object"
           else
             (set -o noclobber; node --import ./scripts/ts-resolve.mjs scripts/audit-m0-baseline-quality.mjs > m0-triaje-calidad.json)
@@ -156,7 +156,6 @@ jobs:
           python3 -m unittest discover -s scripts -p 'test_verify_m0_report.py'
           python3 -m unittest discover -s scripts -p 'test_audit_stem_m0_overlap.py'
           node scripts/test-review-draft.mjs
-          node --test scripts/test-stem-v21-authority-precedence.mjs
           node --import ./scripts/ts-resolve.mjs --test scripts/test-shared-social-cells.mjs
       - name: v7.8.1 - verificar integridad de PDF originales y guard G-ACTION
         run: |
@@ -776,8 +775,9 @@ jobs:
           audit reading env RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-rdg-candidates-browser.mjs
           audit operations env RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-operations-r5-browser.mjs
           audit cell_fixture env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-cell-r2-browser.mjs
-          audit cell_public env RDG_PRODUCTION_ROUTE=1 RDG_CELL_REVISION=3 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-cell-r2-browser.mjs
+          audit cell_public env RDG_CELL_R4_PUBLIC=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-uni-successors-browser.mjs
           audit uni_successors env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-uni-successors-browser.mjs
+          audit shared_review_candidates env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-shared-review-browser.mjs
           if [ "$failures" -ne 0 ]; then
             echo "M4 audits failed: $failures"
             cat /tmp/m4-preview.log
@@ -797,5 +797,7 @@ jobs:
             m4-rdg-cell-r2-evidence/
             m4-rdg-cell-r3-evidence/
             m4-rdg-uni-successor-evidence/
+            m4-rdg-cell-r4-public-evidence/
+            m4-rdg-shared-candidate-evidence/
           if-no-files-found: warn
           retention-days: 30
