@@ -24,6 +24,11 @@ const specs=[
  {scope:'vocabulary',title:'Vocabulario en contexto',prefix:'VC',guided:['Pérdida','Breve','Nivel del edificio','La intervención se puede deshacer donde se conserva el barniz original','Como fecha posible, pendiente de comprobación'],transfer:['Cambiar la fecha','A intervalos','Grupo organizado para colaborar','Las correas de los relojes de la serie L pueden sustituirse entre sí','Guardar semillas es una posibilidad que aún requiere pruebas']},
  {scope:'genetics',title:'Genética',prefix:'GE',guided:['La información de la región de ADN se transcribe en ARN','50 %','El ambiente puede influir en el fenotipo aun con genotipos iguales','A y O','Alteración numérica cromosómica','B+','Las hijas XX','La variante somática se detectó en piel, sin evidencia de transmisión germinal'],transfer:['ARN mensajero','25 %','Una comparación directa de las secuencias de ADN relevantes','A y B','Existe un cambio en la secuencia de ADN sin evidencia de cambio en el número cromosómico','A−','De la madre','La diferencia de color es observada, pero no demuestra una variante genética hereditaria']}
 ];
+ // CN-01 orders the visible cause before its effect. CN-02 contrasts a purpose
+ // with its observed outcome. CN-03 limits the claim to the recorded group.
+specs.push({scope:'connectors',title:'Conectores',prefix:'CN',
+  guided:['Cedió el soporte. Por eso se desprendió el rótulo.','Sin embargo','En la ruta norte se registraron menos retrasos, pero no hay datos para comparar con la sur.'],
+  transfer:['El marco se hinchó. Por eso se bloqueó la puerta.','La guía se instaló para reducir las peticiones. Sin embargo, el registro mostró un aumento.','En el sector alto se registraron menos averías. Sin embargo, los datos disponibles no permiten extender el resultado al sector bajo.']});
 try{
  assert.equal(spawnSync('bun',['build',entry,'--target=browser','--outfile='+bundle],{stdio:'inherit'}).status,0);
  const css=readdirSync('.output/public',{recursive:true}).filter(p=>typeof p==='string'&&p.endsWith('.css')).sort().map(p=>readFileSync(join('.output/public',p),'utf8')).join('\n');assert.ok(css.length);
@@ -49,6 +54,17 @@ try{
     await page.getByRole('heading',{name:'Conecta las ideas'}).waitFor();await btn('Siguiente').click();
     for(const [i,key] of spec.transfer.entries()){
      await page.locator('#task-'+spec.prefix+'-T'+(i+1)).waitFor();assert.equal(await bridge.count(),0);assert.equal(await btn('Necesito una pista').count(),0);assert.equal(await group.getByRole('button').count(),4);
+     if(spec.scope==='connectors'&&i===0){
+      // Both versions preserve causation. Only one follows the requested order.
+      await group.getByRole('button',{name:'La puerta se bloqueó porque se hinchó el marco.',exact:true}).press('Enter');
+      await btn('Comprobar').press('Enter');
+      await feedback.getByText(/comienza por la puerta bloqueada/).waitFor();
+      assert.equal(await btn('Intentar de nuevo').count(),0);
+      await page.reload();
+      await page.locator('#task-CN-T1').waitFor();
+      assert.equal(await feedback.count(),0);
+      assert.ok(await btn('Comprobar').isDisabled());
+     }
      await group.getByRole('button',{name:key,exact:true}).press('Enter');await btn('Comprobar').click();await feedback.getByText('¡Bien razonado!',{exact:true}).waitFor();assert.equal(await btn('Intentar de nuevo').count(),0);
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'overflow '+spec.scope+' transfer '+i);
      transfer++;if(i<spec.transfer.length-1)await btn('Siguiente').click();
@@ -61,6 +77,6 @@ try{
   }
  }finally{await browser.close();}}
  assert.equal(records.length,specs.length*4);
- const paths=[entry,'scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts'];
+ const paths=[entry,'scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts','src/lib/rdg/connectors-candidate.ts','qa/certification/rdg/plans/ESPANOL-03-Conectores.json'];
  writeFileSync(join(out,'report.json'),JSON.stringify({authority:'ISOLATED_SHARED_REVIEW_BROWSER_NO_RDG_READY',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),dependencies:Object.fromEntries(paths.map(p=>[p,sha(readFileSync(p))])),stylesheet_sha256:sha(css),records,physical_device:false,screen_reader:false,new_pass:0},null,2)+'\n');
 }finally{if(server)await new Promise(r=>server.close(r));rmSync(tmp,{recursive:true,force:true});}

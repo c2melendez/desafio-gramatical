@@ -1,0 +1,140 @@
+import type { ReviewRoute } from "@/components/review/SharedReview";
+
+export const CONNECTORS_REVIEW: ReviewRoute = {
+  context: "Comunicación y Español · Redacción",
+  title: "Conectores",
+  intro: "Reconstruye la relación entre dos hechos antes de decidir cómo enlazarlos.",
+  lessons: [
+    {
+      id: "CN-A1",
+      objectiveIds: ["CN-01"],
+      title: "Distinguir el motivo del resultado",
+      prompt: "Un rótulo se desprendió porque cedió su soporte. ¿Qué versión empieza por la causa y conserva quién produjo qué?",
+      options: [
+        "Cedió el soporte. Por eso se desprendió el rótulo.",
+        "Se desprendió el rótulo. Por eso cedió el soporte.",
+        "Cedió el soporte. Sin embargo, se desprendió el rótulo.",
+        "Se desprendió el rótulo porque cedió el soporte.",
+      ],
+      answer: "Cedió el soporte. Por eso se desprendió el rótulo.",
+      explanation: "La cesión del soporte explica el desprendimiento. Al presentar primero la causa, «por eso» introduce el resultado.",
+      errors: {
+        "Se desprendió el rótulo. Por eso cedió el soporte.": "Esta versión convierte el desprendimiento en la causa de la cesión.",
+        "Cedió el soporte. Sin embargo, se desprendió el rótulo.": "«Sin embargo» sugiere que el desprendimiento contradijo una expectativa. Aquí se presenta como resultado.",
+        "Se desprendió el rótulo porque cedió el soporte.": "Conserva el sentido de la relación, pero empieza por el efecto.",
+      },
+      bridge: [
+        { label: "Hecho que explica", text: "Sin corriente, un tablero se apaga. Abrirse el fusible explica la falta de corriente." },
+        { label: "Hecho explicado", text: "«Se abrió el fusible. Por eso se apagó el tablero». Si el efecto va primero, «porque» puede introducir la causa." },
+      ],
+      hint: "Nombra el hecho que explica el cambio y comprueba cuál se pide colocar primero.",
+    },
+    {
+      id: "CN-A2",
+      objectiveIds: ["CN-02"],
+      title: "Comparar lo esperado con lo observado",
+      prompt: "La sala amplió el horario para aumentar las consultas. El registro muestra que el número de consultas se mantuvo. ¿Qué conector expresa el contraste con el propósito?",
+      options: ["Por consiguiente", "Sin embargo", "Además", "En ese caso"],
+      answer: "Sin embargo",
+      explanation: "El propósito era aumentar las consultas. El recuento estable contradice esa expectativa. «Sin embargo» expresa la diferencia.",
+      errors: {
+        "Por consiguiente": "Presenta el recuento estable como una consecuencia deducida de ampliar el horario.",
+        Además: "Añade el recuento al relato sin señalar que difiere del resultado buscado.",
+        "En ese caso": "Plantea una consecuencia bajo una condición. El registro ya informa un hecho observado.",
+      },
+      bridge: [
+        { label: "Expectativa", text: "Un protocolo prevé que un filtro nuevo reducirá el sedimento." },
+        { label: "Observación", text: "El recuento queda igual. Este resultado contraría la expectativa que el protocolo había anunciado." },
+      ],
+      hint: "Compara lo que la sala esperaba conseguir con lo que dice el registro.",
+    },
+    {
+      id: "CN-A3",
+      objectiveIds: ["CN-03"],
+      title: "Delimitar lo que afirma un registro",
+      prompt: "Una memoria registra menos retrasos en la ruta norte tras mover una parada. Para la ruta sur no hay recuento. ¿Qué cierre conserva el alcance de la evidencia?",
+      options: [
+        "Por eso, el cambio redujo los retrasos de las dos rutas.",
+        "En la ruta norte hubo menos retrasos; por tanto, en la sur no aumentaron.",
+        "En la ruta norte se registraron menos retrasos, pero no hay datos para comparar con la sur.",
+        "Como la ruta sur no tiene recuento, tampoco se puede describir la ruta norte.",
+      ],
+      answer: "En la ruta norte se registraron menos retrasos, pero no hay datos para comparar con la sur.",
+      explanation: "La memoria describe un cambio en la ruta norte. La falta de recuento en la sur impide comparar ambas rutas.",
+      errors: {
+        "Por eso, el cambio redujo los retrasos de las dos rutas.": "Atribuye la reducción al cambio de parada a partir de una sucesión temporal y la extiende a una ruta sin datos.",
+        "En la ruta norte hubo menos retrasos; por tanto, en la sur no aumentaron.": "La ausencia de recuento no permite establecer cómo cambiaron los retrasos de la ruta sur.",
+        "Como la ruta sur no tiene recuento, tampoco se puede describir la ruta norte.": "La falta de un segundo registro impide comparar, pero el primero permite describir lo observado en la ruta norte.",
+      },
+      bridge: [
+        { label: "Grupo observado", text: "En el turno de mañana aumentaron las devoluciones a tiempo. El informe puede describir ese turno." },
+        { label: "Grupo sin recuento", text: "El turno de tarde carece de horarios registrados. Sin ese dato, no se pueden comparar ambos turnos." },
+      ],
+      hint: "Ubica el grupo al que corresponde cada dato. Un dato ausente no vale cero.",
+    },
+  ],
+  summary: [
+    { label: "Dirección", text: "Comprueba qué hecho explica al otro y en qué orden se presentan." },
+    { label: "Contraste", text: "Relaciona la expectativa expresada con lo que se observó." },
+    { label: "Alcance", text: "Vincula cada afirmación con el grupo y los datos que la sostienen." },
+  ],
+  transfer: [
+    {
+      id: "CN-T1",
+      objectiveIds: ["CN-01"],
+      title: "El aviso del vivero",
+      prompt: "La puerta del vivero quedó bloqueada al hincharse su marco con la humedad. ¿Qué formulación empieza por el hecho que originó el bloqueo y presenta después su consecuencia?",
+      options: [
+        "El marco se hinchó. Por eso se bloqueó la puerta.",
+        "La puerta se bloqueó y por eso se hinchó el marco.",
+        "El marco se hinchó a pesar de que la puerta se bloqueó.",
+        "La puerta se bloqueó porque se hinchó el marco.",
+      ],
+      answer: "El marco se hinchó. Por eso se bloqueó la puerta.",
+      explanation: "El marco hinchado explica el bloqueo. La versión coloca el marco primero y usa «por eso» para introducir el bloqueo.",
+      errors: {
+        "La puerta se bloqueó y por eso se hinchó el marco.": "Hace que el bloqueo explique por qué se hinchó el marco, invirtiendo la relación del aviso.",
+        "El marco se hinchó a pesar de que la puerta se bloqueó.": "«A pesar de» presenta el bloqueo como una circunstancia que se opone a la hinchazón. En el aviso es su resultado.",
+        "La puerta se bloqueó porque se hinchó el marco.": "Conserva la relación causal, pero comienza por la puerta bloqueada. La consigna pide que la causa aparezca primero.",
+      },
+    },
+    {
+      id: "CN-T2",
+      objectiveIds: ["CN-02"],
+      title: "El informe del comité",
+      prompt: "El comité esperaba que una guía con mapas redujera las peticiones de orientación. Con la guía ya instalada, el registro mostró más peticiones. ¿Qué edición expresa el contraste con esa expectativa?",
+      options: [
+        "Como se instaló la guía, aumentaron las peticiones.",
+        "La guía se instaló para reducir las peticiones. Sin embargo, el registro mostró un aumento.",
+        "Si se instala la guía, se registrará un aumento.",
+        "Se instaló la guía y, además, se registraron más peticiones.",
+      ],
+      answer: "La guía se instaló para reducir las peticiones. Sin embargo, el registro mostró un aumento.",
+      explanation: "El comité esperaba una reducción y el registro mostró un aumento. «Sin embargo» relaciona el resultado observado con lo que se esperaba.",
+      errors: {
+        "Como se instaló la guía, aumentaron las peticiones.": "El registro muestra un aumento después de instalar la guía. Esta versión atribuye el aumento a la instalación sin evidencia adicional.",
+        "Si se instala la guía, se registrará un aumento.": "Convierte lo ya observado en una predicción condicionada.",
+        "Se instaló la guía y, además, se registraron más peticiones.": "Enumera los hechos y omite para qué se instaló la guía, que es lo que permite reconocer el contraste.",
+      },
+    },
+    {
+      id: "CN-T3",
+      objectiveIds: ["CN-03"],
+      title: "El boletín de averías",
+      prompt: "Un boletín registra menos averías en el sector alto después de un cambio de horario. En el sector bajo el registro se interrumpió. ¿Qué cierre conserva la relación y el alcance de lo observado?",
+      options: [
+        "Por eso, el nuevo horario redujo las averías en ambos sectores.",
+        "En el sector alto hubo menos averías, por lo que en el bajo tampoco hubo un aumento.",
+        "En el sector alto se registraron menos averías. Sin embargo, los datos disponibles no permiten extender el resultado al sector bajo.",
+        "Si se interrumpió el registro en el sector bajo, tampoco se puede describir lo que registró el sector alto.",
+      ],
+      answer: "En el sector alto se registraron menos averías. Sin embargo, los datos disponibles no permiten extender el resultado al sector bajo.",
+      explanation: "El boletín sí permite describir la disminución en el sector alto. Como se interrumpió el otro registro, el contraste delimita dónde se observó el cambio.",
+      errors: {
+        "Por eso, el nuevo horario redujo las averías en ambos sectores.": "Afirma una causa y extiende el resultado al sector cuyo registro se interrumpió.",
+        "En el sector alto hubo menos averías, por lo que en el bajo tampoco hubo un aumento.": "Deduce la evolución del sector bajo a partir de datos que solo describen el sector alto.",
+        "Si se interrumpió el registro en el sector bajo, tampoco se puede describir lo que registró el sector alto.": "Invalida el registro del sector alto sin que la interrupción del otro sector afecte esos datos.",
+      },
+    },
+  ],
+};
