@@ -124,15 +124,15 @@
       ],
       "transfer_tasks": [
         {
-          "prompt": "Un atlas muestra almidón acumulado en un gránulo y fosfolípidos en una envoltura. ¿Qué clase cumple el papel de reserva en este registro?",
-          "solution": "Carbohidratos",
-          "oracle": "El almidón es un carbohidrato y aparece en el gránulo de reserva. En este registro los fosfolípidos integran la envoltura.",
+          "prompt": "Los depósitos A y B se usan como reserva de energía. No se midió la composición de A. El análisis identificó triglicéridos en B y fosfolípidos en la envoltura C. ¿Qué clasificación admite el registro?",
+          "solution": "B es una reserva lipídica y C tiene componentes lipídicos de membrana. La clase química de A queda abierta.",
+          "oracle": "Los triglicéridos identifican un lípido de reserva en B. Los fosfolípidos son lípidos y su ubicación en C sustenta la relación con la membrana. Ambos depósitos sirven de reserva, pero A podría contener carbohidratos o lípidos porque no se analizó su composición.",
           "objective_ids": ["BM-01"]
         },
         {
-          "prompt": "Dos registros identifican proteínas. M evita que un tejido pierda su forma; N acelera un cambio de la molécula X a Y. ¿Qué registro sostiene una función enzimática?",
-          "solution": "El de N",
-          "oracle": "El dato decisivo es que N acelera el cambio de X a Y. El de M describe conservación de forma.",
+          "prompt": "En comparaciones de igual duración se midieron 4 unidades de producto sin proteína, 12 con P y 4 con Q. En otra comparación, el soporte con Q mantuvo su forma y el soporte sin Q se deformó. ¿Qué función queda respaldada para cada proteína?",
+          "solution": "Los datos respaldan una función enzimática para P y una función estructural para Q.",
+          "oracle": "En el mismo intervalo P produce más que el control, lo que respalda la aceleración de la transformación con P. Q iguala al control en esa comparación y su presencia coincide con la conservación de la forma en la otra.",
           "objective_ids": ["BM-02"]
         },
         {
@@ -362,7 +362,7 @@
             "feedback": "La reserva también puede ser lipídica en otros casos, pero el informe identifica glucógeno en A. Una capa de fosfolípidos corresponde a una membrana; el glucógeno no es su componente señalado. El informe aporta una identidad química en cada registro, además de su función.",
             "worked_example": "Un depósito de glucógeno y una gota de grasa pueden servir de reserva. Una lámina de fosfolípidos se identifica por la composición y el papel de barrera, no por la presencia de una reserva.",
             "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
-            "independent_oracle": "El almidón es un carbohidrato y aparece en el gránulo de reserva. En este registro los fosfolípidos integran la envoltura.",
+            "independent_oracle": "Los triglicéridos identifican un lípido de reserva en B. Los fosfolípidos son lípidos y su ubicación en C sustenta la relación con la membrana. Ambos depósitos sirven de reserva, pero A podría contener carbohidratos o lípidos porque no se analizó su composición.",
             "transfer": "BM-T1",
             "review": "Hacer visible qué dato sustenta la respuesta y qué conclusión queda abierta.",
             "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
@@ -404,7 +404,7 @@
               {
                 "id": "transferencia",
                 "type": "TRANSFERENCIA",
-                "description": "Un atlas muestra almidón acumulado en un gránulo y fosfolípidos en una envoltura. ¿Qué clase cumple el papel de reserva en este registro?",
+                "description": "Los depósitos A y B se usan como reserva de energía. No se midió la composición de A. El análisis identificó triglicéridos en B y fosfolípidos en la envoltura C. ¿Qué clasificación admite el registro?",
                 "depth": "Transferencia",
                 "provenance": "BM-A1"
               }
@@ -502,7 +502,7 @@
             "feedback": "La clasificación como proteína no permite asignar la misma función a ambas. Estar presente en una fibra no demuestra que S acelere una transformación. Referirse a una transformación describe la observación de R, no la de S.",
             "worked_example": "Una proteína que contribuye a la resistencia de una fibra cumple una función estructural. Cuando una proteína acelera una transformación concreta, esa observación respalda el papel enzimático.",
             "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
-            "independent_oracle": "El dato decisivo es que N acelera el cambio de X a Y. El de M describe conservación de forma.",
+            "independent_oracle": "En el mismo intervalo P produce más que el control, lo que respalda la aceleración de la transformación con P. Q iguala al control en esa comparación y su presencia coincide con la conservación de la forma en la otra.",
             "transfer": "BM-T2",
             "review": "Hacer visible qué dato sustenta la respuesta y qué conclusión queda abierta.",
             "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
@@ -544,7 +544,7 @@
               {
                 "id": "transferencia",
                 "type": "TRANSFERENCIA",
-                "description": "Dos registros identifican proteínas. M evita que un tejido pierda su forma; N acelera un cambio de la molécula X a Y. ¿Qué registro sostiene una función enzimática?",
+                "description": "En comparaciones de igual duración se midieron 4 unidades de producto sin proteína, 12 con P y 4 con Q. En otra comparación, el soporte con Q mantuvo su forma y el soporte sin Q se deformó. ¿Qué función queda respaldada para cada proteína?",
                 "depth": "Transferencia",
                 "provenance": "BM-A2"
               }

@@ -47,3 +47,49 @@ it.each([
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+function transferPrompts(source = path) {
+  const route = JSON.parse(readFileSync(source, "utf8")).route_specs[0];
+  return new Map<string, string>(
+    route.transfer_tasks.map((task: { objective_ids: string[]; prompt: string }) => [
+      task.objective_ids[0],
+      task.prompt,
+    ]),
+  );
+}
+
+function compositionEvidence(prompt: string) {
+  return (
+    prompt.includes("Los depósitos A y B se usan como reserva de energía.") &&
+    prompt.includes("No se midió la composición de A.") &&
+    prompt.includes("triglicéridos en B y fosfolípidos en la envoltura C")
+  );
+}
+
+function proteinEvidence(prompt: string) {
+  const comparison = prompt.match(
+    /igual duración se midieron (\d+) unidades de producto sin proteína, (\d+) con P y (\d+) con Q/,
+  );
+  if (!comparison) return false;
+  const [control, withP, withQ] = comparison.slice(1).map(Number);
+  return (
+    withP > control &&
+    withQ === control &&
+    prompt.includes("el soporte con Q mantuvo su forma y el soporte sin Q se deformó")
+  );
+}
+
+it("BM-01 exige distinguir función de reserva y composición conocida", () => {
+  const prompt = transferPrompts().get("BM-01") ?? "";
+  expect(compositionEvidence(prompt)).toBe(true);
+  expect(compositionEvidence(prompt.replace("No se midió la composición de A.", ""))).toBe(false);
+  expect(compositionEvidence(prompt.replace("fosfolípidos en la envoltura C", ""))).toBe(false);
+});
+
+it("BM-02 exige comparar con el control y separar transformación de forma", () => {
+  const prompt = transferPrompts().get("BM-02") ?? "";
+  expect(proteinEvidence(prompt)).toBe(true);
+  expect(proteinEvidence(prompt.replace("12 con P", "4 con P"))).toBe(false);
+  expect(proteinEvidence(prompt.replace("4 con Q", "12 con Q"))).toBe(false);
+  expect(proteinEvidence(prompt.replace("y el soporte sin Q se deformó", ""))).toBe(false);
+});
