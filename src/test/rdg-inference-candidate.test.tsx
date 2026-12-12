@@ -22,6 +22,15 @@ it("R72 inference: voluntary navigation, conceptual reveal, no hints during tran
  expect(screen.queryByRole("button",{name:"Necesito una pista"})).not.toBeInTheDocument();
  expect(screen.getByRole("link",{name:"Volver a los juegos"})).toHaveAttribute("href","/?subtema=Inferencias");
 });
+it("IN-T3 counts the visitors affected by free registration in both months",()=>{
+ const task=INFERENCE_REVIEW.transfer.find(({id})=>id==="IN-T3")!;
+ render(<ReviewActivity task={task} transfer/>);
+ const passage=screen.getByText(/¿Qué inferencia respeta los datos\?/);
+ expect(passage).toHaveTextContent(/contó a todas las personas.*tanto socios como visitantes/);
+ expect(passage).toHaveTextContent(/marzo.*mañana.*inscripción tenía costo/);
+ expect(passage).toHaveTextContent(/abril.*tarde.*inscripción gratuita a los visitantes/);
+ expect(passage).toHaveTextContent(/abril.*más asistentes que en marzo/);
+});
 it("R72 local transfer screen on actual Inferencias pool, no semantic claim",()=>{
  const modes:Mode[]=["clasificar","quiz","construir"];
  const bank=LEVELS.flatMap(l=>modes.flatMap(m=>readingPool(l,"Inferencias",m)));

@@ -161,9 +161,9 @@
           ]
         },
         {
-          "prompt": "Un club comparó la asistencia a sus encuentros. En abril ofreció actividades por la tarde y asistieron más socios que en marzo. Ese mismo mes incorporó inscripciones gratuitas para nuevos participantes. ¿Qué inferencia respeta los datos?",
+          "prompt": "Un club contó a todas las personas que asistieron a sus encuentros, tanto socios como visitantes. En marzo los encuentros fueron por la mañana y la inscripción tenía costo. En abril pasaron a la tarde y se ofreció inscripción gratuita a los visitantes. En abril se registraron más asistentes que en marzo. ¿Qué inferencia respeta los datos?",
           "solution": "El horario pudo ayudar, pero la gratuidad también pudo influir",
-          "oracle": "Ambas modificaciones coinciden con el aumento; se necesita más evidencia para separar sus contribuciones.",
+          "oracle": "El recuento incluye a los visitantes que podían inscribirse gratis. Tanto el horario como la gratuidad pudieron cambiar la asistencia. Como los dos cambios ocurrieron juntos, el recuento no permite saber cuánto influyó cada uno.",
           "objective_ids": [
             "IN-03"
           ]
@@ -727,7 +727,7 @@
             "feedback": "Causa del distractor elegido y explicación de la decisión en IN-A3 y IN-T3.",
             "worked_example": "si un comedor agrega una caja y al mismo tiempo disminuyen los clientes, una fila más corta no permite aislar el efecto de la nueva caja.",
             "fading": "Primer fundamento visible, pasos y pista a demanda en guiado. Transferencia con pasaje completo y sin organizador ni pista.",
-            "independent_oracle": "Resolución manual desde el pasaje visible de IN-T3: En abril coinciden nuevo horario, gratuidad y mayor asistencia. El contraste de dos meses admite ambas contribuciones posibles, sin aislar ninguna ni establecer tendencia.",
+            "independent_oracle": "Resolución manual desde el pasaje visible de IN-T3: el recuento incluye socios y visitantes en ambos meses. El nuevo horario afecta la posibilidad de asistir y la gratuidad afecta a visitantes incluidos en el recuento. Se observó una sola diferencia agregada entre marzo y abril con dos cambios simultáneos. Los datos no permiten aislar cuánto aportó cada cambio ni extrapolar una tendencia.",
             "transfer": "IN-T3",
             "review": "Volver voluntariamente a los fundamentos y a la síntesis de la ruta.",
             "progress": "El candidato permite guardar la posición por ruta y revisión. La posición no acredita dominio.",
