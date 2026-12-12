@@ -88,3 +88,12 @@ test('Proporciones independent candidate: structural UNI profile and no block co
  const result=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','qa/certification/rdg/validate.mjs','qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json','--uni'],{encoding:'utf8'}));
  assert.equal(result.status,'PASS_STRUCTURAL');assert.equal(result.subtopics,1);assert.equal(result.uni[0].profiles,7);
 });
+
+test('Independencia validates against native sources and three scoped UNI profiles',()=>{
+ const path='qa/certification/rdg/plans/SOCIALES-01-Independencia.json';
+ const result=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','qa/certification/rdg/validate.mjs',path,'--uni'],{encoding:'utf8'}));
+ assert.equal(result.status,'PASS_STRUCTURAL');
+ assert.equal(result.subtopics,1);
+ assert.equal(result.uni[0].profiles,3);
+ console.log(JSON.stringify(result));
+});
