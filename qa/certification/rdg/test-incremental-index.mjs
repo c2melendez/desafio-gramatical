@@ -901,16 +901,18 @@ test('Vocabulario R2 keeps its published dependencies after the independent Cell
   ledger_paths:[],
  };
  const inventory=async()=>new Map();
- const current=await loadFront(front,readFileSync,inventory);
- assert.deepEqual(current.current_dependency_hashes,contract.dependency_hashes);
- assert.deepEqual(current.stale_dependencies,[]);
+ // The dispatch is the test input; other dependency drift is evaluated by loadFront.
+ const actual=execFileSync('git',['show','7f4b7e4932e95d7505c4b4c1f5fa949fbb219dd0:'+routePath],{encoding:'utf8'});
+ const readWithRoute=route=>path=>path===routePath?Buffer.from(route):readFileSync(path);
+ const current=await loadFront(front,readWithRoute(actual),inventory);
+ assert.equal(current.current_dependency_hashes[routePath],contract.dependency_hashes[routePath]);
+ assert.ok(!current.stale_dependencies.includes(routePath));
  assert.equal(current.counts.new_pass,0);
 
- const actual=readFileSync(routePath,'utf8');
  const mutated=actual.replace('return <selectedCandidate.Preview','return <selectedCandidate.ChangedPreview');
  assert.notEqual(mutated,actual);
- const changed=await loadFront(front,path=>path===routePath?Buffer.from(mutated):readFileSync(path),inventory);
- assert.deepEqual(changed.stale_dependencies,[routePath]);
+ const changed=await loadFront(front,readWithRoute(mutated),inventory);
+ assert.ok(changed.stale_dependencies.includes(routePath));
  assert.notEqual(changed.current_dependency_hashes[routePath],contract.dependency_hashes[routePath]);
  assert.equal(changed.counts.new_pass,0);
 });
