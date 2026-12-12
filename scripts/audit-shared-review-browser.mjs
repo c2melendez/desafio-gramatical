@@ -22,6 +22,20 @@ const specs=[
  {scope:'inference',title:'Inferencias',prefix:'IN',guided:['El grupo probablemente no verá esa función','La humedad dificultó que las piezas estuvieran listas','El sistema nuevo pudo contribuir, pero no se aisló su efecto'],transfer:['Nuria probablemente busca algo que olvidó','Dependía de información que todavía no estaba disponible','El horario pudo ayudar, pero la gratuidad también pudo influir']},
  {scope:'critical',title:'Lectura crítica',prefix:'LC',guided:['La afirmación de que es el espacio más acogedor','Mediciones comparables de gradas cubiertas y descubiertas en horarios equivalentes','El anuncio busca persuadir y la selección desconocida limita la generalización'],transfer:['Que se repararon seis pupitres','Los tiempos de espera antes y después, con demanda y personal comparables','La selección de casos y la ausencia de comparación impiden establecer superioridad general']},
  {scope:'vocabulary',title:'Vocabulario en contexto',prefix:'VC',guided:['Pérdida','Breve','Nivel del edificio','La intervención se puede deshacer donde se conserva el barniz original','Como fecha posible, pendiente de comprobación'],transfer:['Cambiar la fecha','A intervalos','Grupo organizado para colaborar','Las correas de los relojes de la serie L pueden sustituirse entre sí','Guardar semillas es una posibilidad que aún requiere pruebas']},
+ // IH-01 uses 15 < 22 < 28. IH-02 requires a promulgated rule. IH-03 requires both records.
+ {
+  scope: "independence", title: "Independencia", prefix: "IH",
+  guided: [
+   "La recepción en Comayagua ocurrió después del acuerdo en Guatemala.",
+   "La ficha de 1821 convoca a decidir y la de 1824 registra normas federales aprobadas.",
+   "Los desacuerdos sobre reformas y los problemas de financiación pudieron debilitar el pacto.",
+  ],
+  transfer: [
+   "Acuerdo en Guatemala → recepción en Gracias → recepción en Tegucigalpa.",
+   "C, porque documenta la promulgación de las reglas federales.",
+   "Las disputas de autoridad y la financiación desigual dificultaban sostener un gobierno común.",
+  ],
+ },
  {scope:'genetics',title:'Genética',prefix:'GE',guided:['La información de la región de ADN se transcribe en ARN','50 %','El ambiente puede influir en el fenotipo aun con genotipos iguales','A y O','Alteración numérica cromosómica','B+','Las hijas XX','La variante somática se detectó en piel, sin evidencia de transmisión germinal'],transfer:['ARN mensajero','25 %','Una comparación directa de las secuencias de ADN relevantes','A y B','Existe un cambio en la secuencia de ADN sin evidencia de cambio en el número cromosómico','A−','De la madre','La diferencia de color es observada, pero no demuestra una variante genética hereditaria']}
 ];
 try{
@@ -51,12 +65,34 @@ try{
      await page.locator('#task-'+spec.prefix+'-T'+(i+1)).waitFor();assert.equal(await bridge.count(),0);assert.equal(await btn('Necesito una pista').count(),0);assert.equal(await group.getByRole('button').count(),4);
      await group.getByRole('button',{name:key,exact:true}).press('Enter');await btn('Comprobar').click();await feedback.getByText('¡Bien razonado!',{exact:true}).waitFor();assert.equal(await btn('Intentar de nuevo').count(),0);
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'overflow '+spec.scope+' transfer '+i);
+     if(spec.scope==='independence' && (i===0 || i===2)){
+      await page.reload();
+      await page.locator('#task-IH-T'+(i+1)).waitFor();
+      const wrong=i===0
+       ? 'Acuerdo en Guatemala → recepción en Tegucigalpa → recepción en Gracias.'
+       : 'La disputa de autoridad explica todas las dificultades, aun sin considerar los aportes.';
+      const cause=i===0 ? /el 22 de Gracias va antes/ : /deja fuera el dato de financiación/;
+      await group.getByRole('button',{name:wrong,exact:true}).press('Enter');
+      await btn('Comprobar').press('Enter');
+      await feedback.getByText(cause).waitFor();
+      assert.equal(await btn('Intentar de nuevo').count(),0);
+      await page.reload();
+      await page.locator('#task-IH-T'+(i+1)).waitFor();
+      assert.equal(await feedback.count(),0);
+      assert.ok(await btn('Comprobar').isDisabled());
+     }
      transfer++;if(i<spec.transfer.length-1)await btn('Siguiente').click();
     }
     const final=spec.guided.length+spec.transfer.length;assert.equal(await page.evaluate(k=>localStorage.getItem(k),storage),String(final));await page.reload();await page.locator('#task-'+spec.prefix+'-T'+spec.transfer.length).waitFor();assert.equal(await feedback.count(),0);assert.ok(await btn('Comprobar').isDisabled());
     assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).sort()),[storage,'rdg-test-sentinel'].sort());assert.equal(await page.evaluate(()=>localStorage.getItem('rdg-test-sentinel')),'preserve');
     await page.screenshot({path:join(out,spec.scope+'-'+engine+'-'+profile+'.png'),fullPage:true,animations:'disabled'});await page.getByRole('link',{name:'Volver a los juegos'}).first().press('Enter');await page.getByRole('heading',{name:spec.title,exact:true}).waitFor();assert.equal(page.url(),url);assert.deepEqual(errors,[]);assert.deepEqual(third,[]);
     records.push({scope:spec.scope,engine,profile,guided,transfer,retries,optional,resume:true,answerPersistence:false,new_pass:0});console.log('ADM_SHARED_REVIEW_BROWSER '+JSON.stringify(records.at(-1)));
+    if (spec.scope === "independence") {
+      records.at(-1).dependencies = Object.fromEntries([
+        "src/lib/rdg/independence-candidate.ts",
+        "qa/certification/rdg/plans/SOCIALES-01-Independencia.json",
+      ].map(path => [path, sha(readFileSync(path))]));
+    }
    }finally{await context.close();}
   }
  }finally{await browser.close();}}
