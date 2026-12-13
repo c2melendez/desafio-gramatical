@@ -457,17 +457,17 @@ export const GENETICS_REVIEW:ReviewRoute={
       "title": "Distinguir evidencia y herencia",
       "prompt": "Dos esquejes clonales desarrollan distinto número de hojas bajo condiciones de luz diferentes. ¿Qué dato adicional ayudaría a probar si existe una diferencia genética?",
       "options": [
-        "El color de las macetas únicamente",
+        "Una comparación de la luz recibida en los dos sitios de cultivo",
         "Una comparación directa de las secuencias de ADN relevantes",
-        "El número de hojas sin ningún otro análisis",
-        "La fecha de riego solamente"
+        "Un recuento de hojas tras prolongar la exposición a luces distintas",
+        "Un registro de la altura sin modificar las condiciones de luz"
       ],
       "answer": "Una comparación directa de las secuencias de ADN relevantes",
       "explanation": "Comparar secuencias relevantes aporta evidencia genética directa; el fenotipo solo puede variar por ambiente.",
       "errors": {
-        "El color de las macetas únicamente": "No aporta evidencia genética.",
-        "El número de hojas sin ningún otro análisis": "No separa genotipo y ambiente.",
-        "La fecha de riego solamente": "No examina secuencias."
+        "Una comparación de la luz recibida en los dos sitios de cultivo": "Medir la luz comprueba una diferencia ambiental. No permite observar si los esquejes tienen secuencias distintas.",
+        "Un recuento de hojas tras prolongar la exposición a luces distintas": "Recontar hojas con luces distintas vuelve a medir un rasgo que el ambiente puede modificar.",
+        "Un registro de la altura sin modificar las condiciones de luz": "Agregar la altura aporta otro rasgo observable. Sin comparar el ADN, no comprueba una diferencia genética."
       }
     },
     {

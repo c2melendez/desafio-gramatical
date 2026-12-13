@@ -177,3 +177,14 @@ it("CRITICAL_REVIEW: foundations before response and optional worked examples wi
   cleanup();
  }
 });
+
+it.each([["LC-T2", CRITICAL_REVIEW], ["LC-T3", CRITICAL_REVIEW], ["GE-T3", GENETICS_REVIEW]] as const)("%s presenta alternativas de extensión comparable", (id, route) => {
+ const task = route.transfer.find(item => item.id === id)!;
+ render(<ReviewActivity task={task} transfer />);
+ const options = within(screen.getByRole("group", {name:"Respuestas"})).getAllByRole("button");
+ const texts = options.map(option => option.textContent!.trim());
+ const lengths = texts.map(text => text.length);
+ expect(lengths).toHaveLength(4);
+ expect(new Set(texts.map(text => /[.!?]$/.test(text))).size).toBe(1);
+ expect(Math.max(...lengths) / Math.min(...lengths)).toBeLessThanOrEqual(1.3);
+});

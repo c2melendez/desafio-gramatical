@@ -123,17 +123,17 @@ export const INFERENCE_REVIEW:ReviewRoute={
       "title": "Inferencia de una acción",
       "prompt": "Al llegar a la sala de ensayo, Nuria encontró el atril vacío. Revisó su mochila, miró hacia el salón anterior y regresó por el pasillo. ¿Qué conclusión resulta más razonable?",
       "options": [
-        "El atril está roto",
-        "Nuria terminó el ensayo",
+        "Nuria volvió a guardar el atril en otro salón",
+        "Nuria buscó en su mochila las llaves de la sala",
         "Nuria probablemente busca algo que olvidó",
-        "Todos abandonaron la sala"
+        "Nuria regresó por el pasillo al terminar el ensayo"
       ],
       "answer": "Nuria probablemente busca algo que olvidó",
       "explanation": "La revisión de la mochila y el regreso al salón anterior sugieren que busca algo faltante, sin identificar con certeza el objeto.",
       "errors": {
-        "El atril está roto": "No se describe daño.",
-        "Nuria terminó el ensayo": "Regresar no demuestra que terminó.",
-        "Todos abandonaron la sala": "El texto solo describe a Nuria."
+        "Nuria volvió a guardar el atril en otro salón": "El texto no dice que se llevara el atril. Revisar la mochila y volver al salón anterior apunta a algo que le falta.",
+        "Nuria buscó en su mochila las llaves de la sala": "La revisión de la mochila sugiere una búsqueda, pero ninguna pista identifica unas llaves.",
+        "Nuria regresó por el pasillo al terminar el ensayo": "No se menciona que el ensayo haya empezado o terminado. El regreso se describe después de que busca en su mochila."
       }
     },
     {
@@ -145,16 +145,16 @@ export const INFERENCE_REVIEW:ReviewRoute={
       "prompt": "Una revista debía incluir un gráfico elaborado con las cifras definitivas del año. La imprenta ya tenía las páginas de texto, pero el equipo recibió las últimas cifras dos días después del cierre. ¿Por qué resulta razonable inferir que el gráfico no pudo cerrarse a tiempo?",
       "options": [
         "Dependía de información que todavía no estaba disponible",
-        "El texto de la revista no se había escrito",
-        "Las cifras no eran necesarias para el gráfico",
-        "La imprenta había perdido las páginas"
+        "Dependía de redactar páginas que la imprenta aún no tenía",
+        "Dependía de corregir cifras que llegaron antes del cierre",
+        "Dependía de recuperar páginas extraviadas en la imprenta"
       ],
       "answer": "Dependía de información que todavía no estaba disponible",
       "explanation": "El requisito de usar cifras definitivas y su llegada posterior al cierre explican por qué faltaba un insumo indispensable.",
       "errors": {
-        "El texto de la revista no se había escrito": "Las páginas de texto ya estaban disponibles.",
-        "Las cifras no eran necesarias para el gráfico": "Contradice el requisito explícito.",
-        "La imprenta había perdido las páginas": "No se menciona pérdida de páginas."
+        "Dependía de redactar páginas que la imprenta aún no tenía": "La imprenta ya tenía el texto. Lo que llegó fuera del plazo fueron las cifras definitivas.",
+        "Dependía de corregir cifras que llegaron antes del cierre": "Las últimas cifras llegaron después del cierre. El texto no atribuye el retraso a corregirlas.",
+        "Dependía de recuperar páginas extraviadas en la imprenta": "No se describe ninguna pérdida de páginas. El gráfico requería un dato que todavía no había llegado."
       }
     },
     {
@@ -165,17 +165,17 @@ export const INFERENCE_REVIEW:ReviewRoute={
       "title": "Separar indicio de demostración",
       "prompt": "Un club contó a todas las personas que asistieron a sus encuentros, tanto socios como visitantes. En marzo los encuentros fueron por la mañana y la inscripción tenía costo. En abril pasaron a la tarde y se ofreció inscripción gratuita a los visitantes. En abril se registraron más asistentes que en marzo. ¿Qué inferencia respeta los datos?",
       "options": [
-        "El horario explica por sí solo toda la subida",
-        "La gratuidad no influyó en ningún asistente",
-        "La asistencia aumentará todos los meses",
+        "El horario explica la subida porque los visitantes no se contaron",
+        "Ambos cambios explican la misma parte del aumento de asistentes",
+        "La subida permite prever que la asistencia seguirá creciendo",
         "El horario pudo ayudar, pero la gratuidad también pudo influir"
       ],
       "answer": "El horario pudo ayudar, pero la gratuidad también pudo influir",
       "explanation": "El recuento incluye a los visitantes que podían inscribirse gratis. Tanto el horario como la gratuidad pudieron cambiar la asistencia. Como los dos cambios ocurrieron juntos, el recuento no permite saber cuánto influyó cada uno.",
       "errors": {
-        "El horario explica por sí solo toda la subida": "También cambió el costo de inscripción para los visitantes incluidos en el recuento.",
-        "La gratuidad no influyó en ningún asistente": "El recuento incluye a quienes podían inscribirse gratis, pero no registra por qué asistieron.",
-        "La asistencia aumentará todos los meses": "Una sola comparación entre marzo y abril no establece una tendencia."
+        "El horario explica la subida porque los visitantes no se contaron": "El recuento incluyó a visitantes y socios. Por tanto, el cambio de precio podía afectar a parte de las personas contadas.",
+        "Ambos cambios explican la misma parte del aumento de asistentes": "Los cambios coincidieron. El recuento no permite estimar cuánto aportó cada uno ni afirmar que aportaron lo mismo.",
+        "La subida permite prever que la asistencia seguirá creciendo": "Una diferencia entre dos meses no muestra si la asistencia seguirá subiendo."
       }
     }
   ],
