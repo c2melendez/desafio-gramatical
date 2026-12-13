@@ -433,7 +433,7 @@ export const GENETICS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "GE-02"
       ],
-      "title": "Aplicar la segregación",
+      "title": "Descendencia de un cruce",
       "prompt": "En una especie hipotética, B domina sobre b. Se cruzan Bb × Bb, con segregación y fecundación aleatoria. ¿Qué proporción esperada presenta el fenotipo recesivo?",
       "options": [
         "50 %",
@@ -475,7 +475,7 @@ export const GENETICS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "GE-04"
       ],
-      "title": "Codominancia ABO",
+      "title": "Grupos sanguíneos en la descendencia",
       "prompt": "En el modelo ABO habitual, se cruzan IᴬIᴮ × ii. ¿Qué grupos sanguíneos pueden obtenerse?",
       "options": [
         "AB y O",

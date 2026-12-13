@@ -8,6 +8,17 @@ import {scienceM3Pool} from "@/lib/science-m3";
 import {LEVELS,type Mode} from "@/lib/grammar";
 afterEach(cleanup);
 
+it.each([
+ ["GE-T2", "Descendencia de un cruce"],
+ ["GE-T4", "Grupos sanguíneos en la descendencia"],
+])("%s presenta los datos sin nombrar la regla de herencia", (id, heading) => {
+ const task = GENETICS_REVIEW.transfer.find(item => item.id === id)!;
+ render(<ReviewActivity task={task} transfer/>);
+ const region = screen.getByRole("region", {name: heading});
+ expect(within(region).getByRole("heading", {name: heading})).toBeVisible();
+ expect(within(region).getByText(task.prompt)).toBeVisible();
+});
+
 it("LC-T1 contrasta la cifra del acta con las reparaciones terminadas del mismo mes",()=>{
  const transfer=CRITICAL_REVIEW.transfer.find(task=>task.id==="LC-T1")!;
  render(<ReviewActivity task={transfer} transfer/>);
