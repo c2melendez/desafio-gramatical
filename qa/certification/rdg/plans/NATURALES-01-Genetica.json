@@ -346,7 +346,7 @@
         },
         {
           "prompt": "Una muestra tiene el número habitual de cromosomas, pero se detecta una sustitución de un nucleótido en un gen. ¿Qué conclusión se sostiene?",
-          "solution": "Existe un cambio en la secuencia de ADN sin evidencia de cambio en el número cromosómico",
+          "solution": "Secuencia con sustitución; número de cromosomas habitual.",
           "oracle": "La sustitución cambia la secuencia; el recuento normal no excluye mutaciones moleculares.",
           "objective_ids": [
             "GE-05"
@@ -370,7 +370,7 @@
         },
         {
           "prompt": "En una población de plantas sometida a un contaminante, un grupo cambia de color. No se analizó el ADN ni la descendencia. ¿Qué conclusión respeta la evidencia?",
-          "solution": "La diferencia de color es observada, pero no demuestra una variante genética hereditaria",
+          "solution": "Se observó un cambio de color. Falta comprobar su transmisión.",
           "oracle": "El color es un fenotipo; para atribuir un cambio heredable se requieren evidencias genéticas y de transmisión. No se puede descartar ni afirmar una mutación solo con ese dato.",
           "objective_ids": [
             "GE-08"
