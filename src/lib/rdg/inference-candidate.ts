@@ -120,7 +120,7 @@ export const INFERENCE_REVIEW:ReviewRoute={
       "objectiveIds": [
         "IN-01"
       ],
-      "title": "Inferencia de una acción",
+      "title": "En la sala de ensayo",
       "prompt": "Al llegar a la sala de ensayo, Nuria encontró el atril vacío. Revisó su mochila, miró hacia el salón anterior y regresó por el pasillo. ¿Qué conclusión resulta más razonable?",
       "options": [
         "Nuria volvió a guardar el atril en otro salón",
@@ -141,7 +141,7 @@ export const INFERENCE_REVIEW:ReviewRoute={
       "objectiveIds": [
         "IN-02"
       ],
-      "title": "Reconstruir la relación causal",
+      "title": "El cierre de la revista",
       "prompt": "Una revista debía incluir un gráfico elaborado con las cifras definitivas del año. La imprenta ya tenía las páginas de texto, pero el equipo recibió las últimas cifras dos días después del cierre. ¿Por qué resulta razonable inferir que el gráfico no pudo cerrarse a tiempo?",
       "options": [
         "Dependía de información que todavía no estaba disponible",
@@ -162,7 +162,7 @@ export const INFERENCE_REVIEW:ReviewRoute={
       "objectiveIds": [
         "IN-03"
       ],
-      "title": "Separar indicio de demostración",
+      "title": "Los encuentros del club",
       "prompt": "Un club contó a todas las personas que asistieron a sus encuentros, tanto socios como visitantes. En marzo los encuentros fueron por la mañana y la inscripción tenía costo. En abril pasaron a la tarde y se ofreció inscripción gratuita a los visitantes. En abril se registraron más asistentes que en marzo. ¿Qué inferencia respeta los datos?",
       "options": [
         "El horario explica la subida porque los visitantes no se contaron",
