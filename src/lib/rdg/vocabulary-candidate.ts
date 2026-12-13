@@ -164,7 +164,7 @@ export const VOCABULARY_REVIEW: ReviewRoute = {
     {
       id: "VC-T1",
       objectiveIds: ["VC-01"],
-      title: "Comprobar la reformulación",
+      title: "El aviso del concierto",
       prompt:
         "La lluvia obligó a reprogramar el concierto. La organización fijó una nueva fecha y confirmó que las entradas seguirían vigentes. ¿Qué significa «reprogramar» en el comunicado?",
       options: [
@@ -187,7 +187,7 @@ export const VOCABULARY_REVIEW: ReviewRoute = {
     {
       id: "VC-T2",
       objectiveIds: ["VC-02"],
-      title: "Resolver el contraste sin ayudas",
+      title: "El suministro de agua",
       prompt:
         "Durante la mañana, el suministro de agua fue continuo. Por la tarde, en cambio, se volvió intermitente: el agua salía unos minutos y luego se detenía. ¿Qué significa «intermitente»?",
       options: [
@@ -208,7 +208,7 @@ export const VOCABULARY_REVIEW: ReviewRoute = {
     {
       id: "VC-T3",
       objectiveIds: ["VC-03"],
-      title: "Descartar un significado habitual",
+      title: "Después del apagón",
       prompt:
         "Tras el apagón, las familias formaron una red de apoyo. Se turnaron para prestar linternas y acompañar a quienes vivían solos. ¿Qué significa «red» en este pasaje?",
       options: [
@@ -232,7 +232,7 @@ export const VOCABULARY_REVIEW: ReviewRoute = {
     {
       id: "VC-T4",
       objectiveIds: ["VC-04"],
-      title: "Mantener la condición del enunciado",
+      title: "El manual de los relojes",
       prompt:
         "El manual describe las correas como intercambiables entre los relojes de la serie L, porque comparten el mismo broche. En la serie M, el broche es más ancho. ¿Qué reformulación conserva el sentido de «intercambiables» en el manual?",
       options: [
@@ -256,7 +256,7 @@ export const VOCABULARY_REVIEW: ReviewRoute = {
     {
       id: "VC-T5",
       objectiveIds: ["VC-05"],
-      title: "Leer el grado de certeza de cada fuente",
+      title: "Dos documentos sobre una vasija",
       prompt:
         "Inventario: «El sello de la vasija corresponde con seguridad al taller del valle». Informe de campo: «La función de la vasija es dudosa. Su forma sugiere que guardaba semillas, pero todavía no se analizaron los residuos del interior». ¿Qué interpretación conserva el sentido de «dudosa»?",
       options: [
