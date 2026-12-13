@@ -264,7 +264,7 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "PR-01"
       ],
-      "title": "Razón y tasa constante",
+      "title": "Registro de muestras",
       "prompt": "Un equipo registra 35 muestras en 10 minutos a ritmo constante. ¿Cuántas muestras registra en 18 minutos?",
       "options": [
         "350",
@@ -285,7 +285,7 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "PR-02"
       ],
-      "title": "Escala y unidades",
+      "title": "Un puente en la maqueta",
       "prompt": "Una maqueta tiene escala 1:320 y un puente mide 15 cm. ¿Cuántos metros representa?",
       "options": [
         "4.8",
@@ -306,7 +306,7 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "PR-03"
       ],
-      "title": "Proporcionalidad inversa",
+      "title": "Cambio de equipos",
       "prompt": "Ocho equipos iguales completarían una tarea en 15 horas. Tras 3 horas se retiran dos equipos. A ritmo constante y sin interferencias, ¿cuántas horas adicionales necesitan los seis restantes?",
       "options": [
         "16",
@@ -327,7 +327,7 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "PR-04"
       ],
-      "title": "Reparto y conservación de razón",
+      "title": "Piezas de una colección",
       "prompt": "Una colección contiene 45 piezas azules y 75 verdes, razón 3:5. Se agregan 12 azules. ¿Cuántas verdes deben añadirse para mantener la razón?",
       "options": [
         "12",
@@ -348,7 +348,7 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "PR-05"
       ],
-      "title": "Tasas compuestas y por tramos",
+      "title": "Un encargo de impresión",
       "prompt": "Una máquina imprime 14 páginas por minuto durante 5 minutos y luego 9 páginas por minuto. Si debe imprimir 142 páginas en total, ¿cuántos minutos dura la segunda etapa?",
       "options": [
         "72",
@@ -369,7 +369,7 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "PR-06"
       ],
-      "title": "Mezclas y partes del total",
+      "title": "Dos recipientes de colorante",
       "prompt": "Se combinan 35 litros de mezcla con razón colorante:agua 2:5 y 48 litros de otra con razón 1:7. ¿Cuántos litros de colorante contienen juntas?",
       "options": [
         "83",
@@ -390,20 +390,20 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "PR-07"
       ],
-      "title": "Relación con condiciones de compra",
-      "prompt": "Seis marcadores cuestan L 150 al mismo precio. Se compran 14 y se aplica una rebaja del 12% al precio unitario original. ¿Cuántos lempiras se pagan?",
+      "title": "Una promoción de marcadores",
+      "prompt": "Seis marcadores cuestan L 150 al mismo precio. En una promoción se entregan 14 marcadores y 3 son gratuitos. Se aplica una rebaja del 12% al precio unitario original de los marcadores que sí se cobran. ¿Cuántos lempiras se pagan?",
       "options": [
+        "242",
+        "275",
         "308",
-        "350",
-        "42",
-        "338"
+        "33"
       ],
-      "answer": "308",
-      "explanation": "150 ÷ 6 = 25; 25 × 0.88 × 14 = 308.",
+      "answer": "242",
+      "explanation": "El precio original es L 150 ÷ 6 = L 25. Se cobran 14 − 3 = 11 marcadores a L 25 × 0.88 = L 22 cada uno: se pagan L 242.",
       "errors": {
-        "42": "Da solo el importe total de descuento.",
-        "338": "Resta 12 lempiras al total en lugar del 12%.",
-        "350": "Omite la rebaja."
+        "33": "Calcula solo la rebaja de los 11 marcadores cobrados, no el pago final.",
+        "275": "Resta las unidades gratuitas pero conserva el precio original.",
+        "308": "Aplica la rebaja pero cobra los 14 marcadores entregados."
       }
     }
   ],

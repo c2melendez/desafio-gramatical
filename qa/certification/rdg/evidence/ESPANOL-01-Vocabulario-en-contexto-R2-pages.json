@@ -1,0 +1,96 @@
+{
+  "authority": "ROUTE_RDG_READY_ONLY_NO_SEMANTIC_PASS",
+  "scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Vocabulario en contexto"
+  },
+  "checkout": "080c152e9a43fcb958675854cf0944e670b8839a",
+  "head_sha": "080c152e9a43fcb958675854cf0944e670b8839a",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "producer": {
+    "provider": "GitHub Pages",
+    "revision_url": "https://c2melendez.github.io/desafio-gramatical/revision-docente.txt",
+    "observed_revision": "080c152e9a43fcb958675854cf0944e670b8839a",
+    "route_url": "https://c2melendez.github.io/desafio-gramatical/?area=espanol&tema=Comprensi%C3%B3n+lectora&subtema=Vocabulario+en+contexto&modo=quiz&nivel=intermedio&repaso=true",
+    "checks": [
+      "Marcador público coincide con el SHA exacto",
+      "Entrada estudiantil pública de Vocabulario observada",
+      "Actividad autónoma sin organizador ni pistas observada"
+    ]
+  },
+  "ci": {
+    "run": 48620947580,
+    "status": "SUCCESS",
+    "event": "push",
+    "sha": "080c152e9a43fcb958675854cf0944e670b8839a"
+  },
+  "pages": {
+    "run": 48622178914,
+    "build_job": 149423140505,
+    "deploy_job": 149424009150,
+    "status": "SUCCESS",
+    "sha": "080c152e9a43fcb958675854cf0944e670b8839a"
+  },
+  "browser_artifact": {
+    "id": 16442741296,
+    "sha256": "9741ee958a1c85ef4d4d6760811389de791eca68064aea3e4dcc77bf019917ce"
+  },
+  "local": {
+    "plan": "PASS_STRUCTURAL_UNI",
+    "profiles": 5,
+    "m0_dependencies": 16,
+    "m3_coverage": 9450,
+    "m3_structural_checks": 3749
+  },
+  "c09": "OPEN",
+  "new_semantic_pass": 0,
+  "exclusive_published": 0,
+  "first_c09_batch": {
+    "selection": "qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R2-base-quiz.json",
+    "status": "FROZEN_FOR_REVIEW_ONLY",
+    "records": [
+      {
+        "id": "reading-principiante-2-3--quiz",
+        "objective": "VC-03",
+        "reason": "«Registros» remite a los conteos de visitas que falten o estén publicados."
+      },
+      {
+        "id": "reading-intermedio-3-3--quiz",
+        "objective": "VC-03",
+        "reason": "«Instrumentos» indica medios de evaluación entre centros, no objetos físicos descritos."
+      },
+      {
+        "id": "reading-intermedio-4-3--quiz",
+        "objective": "VC-01",
+        "reason": "La campaña de sensibilización acompaña acciones dirigidas a cambiar el uso de energía."
+      },
+      {
+        "id": "reading-intermedio-5-3--quiz",
+        "objective": "VC-02",
+        "reason": "Las fechas distintas de dos testimonios delimitan el sentido de «discrepancia»."
+      },
+      {
+        "id": "reading-avanzado-6-3--quiz",
+        "objective": "VC-01",
+        "reason": "La comparación entre grupos y los factores alternativos permiten interpretar «confusores»; conviene revisar la exigencia disciplinar."
+      },
+      {
+        "id": "reading-avanzado-7-3--quiz",
+        "objective": "VC-03",
+        "reason": "El contexto de alertas y frecuencia de eventos delimita la acepción de «incidencia»; queda contrastar respuesta y distractores."
+      },
+      {
+        "id": "reading-avanzado-8-3--quiz",
+        "objective": "VC-03",
+        "reason": "Autoría, origen y fecha permiten interpretar «procedencia» en las fuentes documentales."
+      }
+    ],
+    "diagnosis": {
+      "base_positions": 27,
+      "base_classify_and_construct_without_explicit_lexical_task": 18,
+      "base_quiz_literal_quantity_needs_repair": 2
+    }
+  }
+}

@@ -113,7 +113,14 @@ export function m3ReadingPool(level:Level,subtopic:ReadingSubtopic,mode:Mode,exi
   if(mode==='quiz'){
    const right=[a,b,c].map(q=>q.options[q.answer]),wrong=[a,b,c].map(q=>q.options[(q.answer+1)%4]);
    const show=(arr:string[])=>arr.map((v,k)=>'Fuente '+('ABC'[k])+': '+v).join('; ');
-   const shuffled=distributeAnswer(id,[show(right),show([wrong[0],right[1],right[2]]),show([right[0],wrong[1],right[2]]),show([right[0],right[1],wrong[2]])],0);
+   // Each source keeps two readings equally frequent across options.
+   // Replacing just one component per distractor made the key a frequency pattern.
+   const shuffled=distributeAnswer(id,[
+    show(right),
+    show([wrong[0],wrong[1],right[2]]),
+    show([wrong[0],right[1],wrong[2]]),
+    show([right[0],wrong[1],wrong[2]]),
+   ],0);
    return {...common,question:'Según cada fuente, ¿cuál opción resuelve simultáneamente estas tres tareas? A: '+a.question+' B: '+b.question+' C: '+c.question,
     options:shuffled.options as [string,string,string,string],answer:shuffled.answer,
     explanation:'A: '+a.explanation+' B: '+b.explanation+' C: '+c.explanation,

@@ -21,8 +21,12 @@ import {R119_IDS} from "@/lib/math-operations-r119-candidate";
 import {R37_IDS} from "@/lib/math-operations-r37-candidate";
 import {reconstructOperationsGameBasicIntermediate,reconstructOperationsGameCalculation,reconstructOperationsGameRational,reconstructOperationsGameRationalAssertion,reconstructOperationsGameAdvanced,reconstructOperationsGameNumericClaim} from "@/lib/rdg/operations-game-pc";
 beforeEach(()=>localStorage.clear());afterEach(cleanup);
-it("retains all historical learning and transfer stimuli and positions, not just counts",()=>{
- expect(R6_STAGES.slice(0,R5_STAGES.length)).toEqual(R5_STAGES);expect(R6_STAGES.length).toBe(R5_STAGES.length+4);expect(CELL_R4_STAGES.slice(0,CELL_R2_STAGES.length)).toEqual(CELL_R2_STAGES);expect(CELL_R4_STAGES.length).toBe(CELL_R2_STAGES.length+2);
+it("preserves the saved Célula positions and all stimuli except the CE-04 successor",()=>{
+ expect(R6_STAGES.slice(0,R5_STAGES.length)).toEqual(R5_STAGES);expect(R6_STAGES.length).toBe(R5_STAGES.length+4);const historicalT4 = CELL_R2_STAGES.findIndex(stage => stage.kind === "transfer" && stage.task.id === "CE-T4");
+ expect(historicalT4).toBeGreaterThan(-1);
+ expect(CELL_R4_STAGES[historicalT4]).toMatchObject({kind:"transfer",task:{id:"CE-T4-R4",objectiveIds:["CE-04"]}});
+ expect(CELL_R4_STAGES.slice(0,CELL_R2_STAGES.length).filter((_, index) => index !== historicalT4))
+   .toEqual(CELL_R2_STAGES.filter((_, index) => index !== historicalT4));expect(CELL_R4_STAGES.length).toBe(CELL_R2_STAGES.length+2);
  expect(Object.keys(LEARNING_BRIDGES).sort()).toEqual(["CE-01","CE-02","CE-03","CE-04","OP-01","OP-02","OP-03","OP-04"]);
  for(const b of Object.values(LEARNING_BRIDGES))for(const field of [b.foundation,b.rule,b.example,b.play,b.study,b.exam])expect(field.length).toBeGreaterThan(20);
 });
@@ -364,8 +368,10 @@ it("ADM v1.11 CE-01 teaches the complete organization hierarchy before answering
  expect(within(map).getByRole("status")).toHaveTextContent("unidad estructural y funcional");
  fireEvent.click(within(map).getByRole("button",{name:"Tejido"}));
  expect(within(map).getByRole("status")).toHaveTextContent("Células organizadas");
+ expect(within(map).getByRole("status")).toHaveTextContent(/matriz extracelular.*fibra de colágeno.*carece de membrana y citoplasma propios/);
  fireEvent.click(within(map).getByRole("button",{name:"Órgano"}));
  expect(within(map).getByRole("status")).toHaveTextContent("muscular y epitelial");
+ expect(map).not.toHaveTextContent("fibra de colágeno");
  expect(within(map).getByRole("button",{name:"Órgano"})).toHaveAttribute("aria-pressed","true");
  fireEvent.click(within(map).getByRole("button",{name:"Organismo"}));
  expect(within(map).getByRole("status")).toHaveTextContent("levadura unicelular");
@@ -522,4 +528,27 @@ it("ADM v1.11: the reticulum lumen prerequisite is not triggered by vacuolar vol
  expect(lumen.pattern.test("disminuye el volumen vacuolar")).toBe(false);
  expect(lumen.pattern.test("la proteína entra al lumen del retículo")).toBe(true);
  expect(lumen.pattern.test("se bloquea la entrada de cadenas secretoras")).toBe(true);
+});
+
+it("Célula CE-04: compare the observation across tissues without inferring origin or activity", () => {
+ const position = CELL_R4_STAGES.findIndex(stage => stage.kind === "transfer" && stage.task.id === "CE-T4-R4");
+ localStorage.setItem("adm-rdg-celula-uni-r3-position", String(position));
+ const alternatives = [
+  [/pueden fotosintetizar por igual/, /Ninguno de esos rasgos permite confirmar/],
+  [/corresponde a otro tipo celular/, /no cambia su procedencia/],
+  [/realiza el proceso a mayor velocidad/, /habría que medir la actividad fotosintética/],
+  [/Solo en el tejido exterior se detectó/, /La detección de una estructura no mide su actividad/],
+ ] as const;
+ for (const [option, explanation] of alternatives) {
+  const view = render(<CellReviewR4 back={<span>Regresar</span>}/>);
+  expect(screen.getByText(/dos tejidos del mismo tallo joven.*detecta cloroplastos solo en las células del tejido exterior/)).toBeInTheDocument();
+  expect(screen.queryByText(/La detección de una estructura no mide su actividad/)).toBeNull();
+  expect(screen.queryByRole("region", {name:"Fundamentos y puente a otros modos"})).toBeNull();
+  expect(screen.queryByRole("button", {name:"Necesito una pista"})).toBeNull();
+  fireEvent.click(within(screen.getByRole("group", {name:"Respuestas"})).getByRole("button", {name:option}));
+  fireEvent.click(screen.getByRole("button", {name:"Comprobar"}));
+  expect(screen.getByText(explanation)).toBeInTheDocument();
+  expect(document.activeElement).toHaveTextContent(explanation);
+  view.unmount();
+ }
 });

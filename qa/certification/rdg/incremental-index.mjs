@@ -7,7 +7,7 @@ import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
 import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts,operationsR126Receipts,operationsR127Receipts,operationsR130Receipts,operationsR134Receipts,operationsR155Receipts,operationsR157Receipts,operationsR159Receipts,validCriterionRevisions,admitReviewedRecords} from './adjudication.mjs';
-import {playBatches,runFronts,nativeAdmissionCandidate,nativeWorkAction,validateWorkQueue} from './production-batches.mjs';
+import {playBatches,runFronts,scopeKey,nativeAdmissionCandidate,nativeWorkAction,validateWorkQueue} from './production-batches.mjs';
 import {executeOperationsB} from './operations-b-executor.mjs';
 import {bindOperationsIndex,observeOperationsDependencyEvidence,observeOperationsBReceipts} from './criterion-impact.mjs';
 import {operationsR138Receipts} from './operations-r138-adjudication.mjs';
@@ -17,7 +17,7 @@ import {operationsR223Receipts} from './operations-r223-adjudication.mjs';
 const need=(condition,message)=>{if(!condition)throw Error(message)};
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
-const scopeKey=s=>JSON.stringify([s.area,s.topic,s.subtopic]);
+
 // Reuse the live inventory producer and the selector's exact item serialization.
 export async function liveInventory(scope,locations=null,models=null,historical=false,revision='current'){
  const [{coverageRows},{pool}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
@@ -74,7 +74,7 @@ export function indexEvidence({scope,manifests,ledgers,dependencies,currentDepen
  });
  const counts={selected:entries.length,registered_pass:pass.size,reusable:entries.filter(x=>x.queue==='EVIDENCIA_VIGENTE').length,revalidation:entries.filter(x=>x.queue==='REVALIDACION').length,review:entries.filter(x=>x.queue==='REVISION_SEMANTICA').length,new_pass:0};
  const current_dependency_hashes=Object.fromEntries(Object.keys(dependencies).map(path=>[path,currentDependencies[path]??null]));
- return {counts,stale_dependencies:staleDeps,current_dependency_hashes,entries};
+ return {scope,counts,stale_dependencies:staleDeps,current_dependency_hashes,entries};
 }
 // Native compressed ledger encoding: decisions are explicit per ID; only the
 // previously adjudicated, pinned individual dossier is reconstructed, never
@@ -254,15 +254,16 @@ export function prioritizePending(index, repairGroups){
 // Keep curricular fronts independent; an exception does not exhaust a front.
 export function productionDispatch(fronts,indexes){
  const actions=['ADJUDICAR_SUCESOR','REVISION_ORDINARIA','RECONCILIAR_CANDIDATO','RESOLVER_BLOQUEO','REVALIDAR','PRESERVAR_EVIDENCIA'];
- const priority=actions.slice(0,-1),byBlock=new Map(),seen=new Set(),ids=new Set();
+ const priority=actions.slice(0,-1),byScope=new Map(),seen=new Set(),ids=new Set();
  for(const i of indexes){
-  need(typeof i.block_id==='string'&&!byBlock.has(i.block_id),'duplicate dispatch index');
-  byBlock.set(i.block_id,i);
+  need(typeof i.block_id==='string'&&!byScope.has(scopeKey(i.scope)),'duplicate dispatch index');
+  byScope.set(scopeKey(i.scope),i);
  }
  const lanes=fronts.map(f=>{
-  need(typeof f.block_id==='string'&&f.block_id&&!seen.has(f.block_id),'duplicate dispatch front');
-  seen.add(f.block_id);
-  const i=byBlock.get(f.block_id);
+  need(typeof f.block_id==='string'&&f.block_id&&!seen.has(scopeKey(f.scope)),'duplicate dispatch front');
+  seen.add(scopeKey(f.scope));
+  const i=byScope.get(scopeKey(f.scope));
+  need(!i||i.block_id===f.block_id,'dispatch block mismatch');
   const lane={block_id:f.block_id,scope:f.scope,phase:f.phase,rdg_status:f.rdg_status,c09_status:f.c09??'UNKNOWN'};
   if(f.phase!=='P2'){
    need(!i,'index outside P2');
@@ -294,7 +295,7 @@ export function productionDispatch(fronts,indexes){
    semantic_eligible:review>0,review_candidates:review,exceptions,preserved:groups.get('PRESERVAR_EVIDENCIA').length,
    groups:priority.filter(a=>groups.get(a).length).map(action=>({action,count:groups.get(action).length,items:groups.get(action)}))};
  });
- need([...byBlock.keys()].every(k=>seen.has(k)),'dispatch index outside registered fronts');
+ need([...byScope.keys()].every(k=>seen.has(k)),'dispatch index outside registered fronts');
  // Emit the next task per independent front, not a global serial barrier.
  // Remaining groups are still present; this is not a cap or a promotion.
  // ADM-01/03: derive admission priority from the existing dossier, never from a PR or count.
@@ -312,15 +313,15 @@ export function productionDispatch(fronts,indexes){
    // just as in playBatches; do not silently admit it through another route.
    if(!['ADJUDICAR_SUCESOR','REVISION_ORDINARIA'].includes(q.action))continue;
    need(nativeAdmissionCandidate(row,r),'invalid ADM admission candidate');
-   ready.push({block_id:i.block_id,id:r.id,content_sha256:r.content_sha256});
+   ready.push({block_id:i.block_id,scope:i.scope,id:r.id,content_sha256:r.content_sha256});
   }
  }
- const first_wave=lanes.flatMap(l=>l.state==='PREPARAR_O_VERIFICAR_RUTA'?[{block_id:l.block_id,action:l.state}]:
-   l.groups.length?[{block_id:l.block_id,action:l.groups[0].action,count:l.groups[0].count}]:
-   l.state==='VERIFICACION_C09_PENDIENTE'?[{block_id:l.block_id,action:'VERIFICAR_C09',status:l.c09_status}]:[]);
- const admission=lanes.flatMap(l=>{const items=ready.filter(r=>r.block_id===l.block_id);return items.length?[{block_id:l.block_id,action:'ADMITIR_NATIVO',count:items.length,items}]:[]});
+ const first_wave=lanes.flatMap(l=>l.state==='PREPARAR_O_VERIFICAR_RUTA'?[{block_id:l.block_id,scope:l.scope,action:l.state}]:
+   l.groups.length?[{block_id:l.block_id,scope:l.scope,action:l.groups[0].action,count:l.groups[0].count}]:
+   l.state==='VERIFICACION_C09_PENDIENTE'?[{block_id:l.block_id,scope:l.scope,action:'VERIFICAR_C09',status:l.c09_status}]:[]);
+ const admission=lanes.flatMap(l=>{const items=ready.filter(r=>scopeKey(r.scope)===scopeKey(l.scope));return items.length?[{block_id:l.block_id,scope:l.scope,action:'ADMITIR_NATIVO',count:items.length,items}]:[]});
  const eligible=lanes.filter(l=>l.state==='PREPARAR_O_VERIFICAR_RUTA'||l.semantic_eligible);
- return {authority:'DISPATCH_ONLY_NO_PASS_NO_REUSE',lanes,first_wave:admission.length?[...admission,...first_wave.filter(x=>!admission.some(a=>a.block_id===x.block_id))]:first_wave,
+ return {authority:'DISPATCH_ONLY_NO_PASS_NO_REUSE',lanes,first_wave:admission.length?[...admission,...first_wave.filter(x=>!admission.some(a=>scopeKey(a.scope)===scopeKey(x.scope)))]:first_wave,
   adm_operational:{revision:'1.8',ordinary_moments:2,admission_candidates:ready.length,proposal_allowed_in_observed_scope:ready.length===0,eligible_fronts:eligible.length,front_target:5,front_gap:Math.max(0,5-eligible.length),scope_limit:'Native selected fronts only; reconcile open PR candidates and sibling before proposing. No global proposal permission.',new_pass:0},
   new_pass:0,publication_authorized:false,limitations:'Routing only. Candidate eligibility is not A–H acceptance; no inferred P0/P1 gate, no claimed concurrency or time savings.'};
 }
@@ -403,17 +404,16 @@ export function macroProjection(rows,fronts,indexes,liveCells,globalInventory){
    globalOwners.get(id).push(ck);
   }
  }
- const byBlock=new Map();
  for(const f of fronts){
   const g=groups.get(scopeKey(f.scope));
-  need(g&&!g.front&&!byBlock.has(f.block_id),'unknown or duplicate macro front');
-  g.front=f;byBlock.set(f.block_id,g);
+  need(g&&!g.front,'unknown or duplicate macro front');
+  g.front=f;
  }
  for(const i of indexes){
-  const g=byBlock.get(i.block_id);
-  need(g&&!g.index&&g.front.phase==='P2'&&g.front.rdg_status==='RDG_READY','invalid macro index front');
+  const g=groups.get(scopeKey(i.scope));
+  need(g?.front&&g.front.block_id===i.block_id&&!g.index&&g.front.phase==='P2'&&g.front.rdg_status==='RDG_READY','invalid macro index front');
   g.index=i;
-  const locations=liveCells.get(i.block_id);need(locations instanceof Map,'missing live cell mapping');
+  const locations=liveCells.get(scopeKey(i.scope));need(locations instanceof Map,'missing live cell mapping');
   let counted=0;
   for(const e of i.entries){
    need(!ids.has(e.id),'duplicate selected ID across macro fronts');ids.add(e.id);
@@ -469,7 +469,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const [{coverageRows},{inventoryItems}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
   const liveCells=new Map(),operationsModels=new Map();
   const executed=await runFronts(checkpoint.fronts.filter(f=>f.phase==='P2'),async f=>{
-   const locations=new Map(),models=f.block_id==='MAT-ARIT-01'?operationsModels:new Map();liveCells.set(f.block_id,locations);
+   const locations=new Map(),models=f.block_id==='MAT-ARIT-01'?operationsModels:new Map();liveCells.set(scopeKey(f.scope),locations);
    const index=await loadOperationalFront(f,locations,models);
    const {current:context,historical}=currentAdjudicationContexts(f.block_id,JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes);
    const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(historical),...operationsR99Receipts(historical),...operationsR113Receipts(historical),...operationsR126Receipts(historical),...operationsR127Receipts(historical),...operationsR130Receipts(historical),...operationsR134Receipts(historical),...operationsR138Receipts(historical,models),...operationsR155Receipts(index,models,historical)]:[];

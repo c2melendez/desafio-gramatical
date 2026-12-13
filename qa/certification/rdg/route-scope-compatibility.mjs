@@ -92,6 +92,11 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   return hash(previous)===expected?previous:actual;
  }
  if(path!=="src/routes/index.tsx")return scopedReviewDependencyR5(scope,path,expected,read);
+ // Keep Vocabulario R2's receipt valid across the exact, independent Célula dispatch change.
+ if(scope==="ESPANOL-01"&&expected==="ec6ff34858babcd38944fc53430b64e495c9d287ca091d177771f0988428717b"){
+  const previous=cellR4HistoricalIndex(actual);
+  return hash(previous)===expected?previous:actual;
+ }
  const historical=cellR2HistoricalIndex(actual);
  if(scope==="MAT-ARIT-01"&&expected===OPERATIONS_R5_INDEX_SHA&&hash(historical)===expected)return historical;
  if(["ESPANOL-01","NATURALES-01"].includes(scope)&&expected===OLD_ROUTE){
