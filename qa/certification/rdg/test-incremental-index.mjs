@@ -926,7 +926,19 @@ test('ESPANOL-01 keeps Idea principal independent of the seven Vocabulario Quiz'
  const idea=currentCheckpoint().fronts.find(f=>f.scope.subtopic==='Idea principal');
  const vocab={block_id:contract.block_id,scope:contract.subtopic_scope,phase:'P2',rdg_status:contract.status,contract_path,
   selection_paths:['qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R2-base-quiz.json'],ledger_paths:[]};
- const locations=new Map(),index=await loadOperationalFront(vocab,locations);
+ const live=await loadOperationalFront(vocab);
+ assert.deepEqual(live.stale_dependencies,[contract.data_path]);
+ assert.equal(live.counts.new_pass,0);
+ const currentDispatch=productionDispatch([idea,vocab],[{block_id:vocab.block_id,...live,work_queue:prioritizePending(live,[])}]);
+ assert.deepEqual(currentDispatch.first_wave.map(x=>x.scope),[idea.scope,vocab.scope]);
+ assert.equal(currentDispatch.lanes[1].review_candidates,0);
+ // Re-run the original seven-item control only with its own published vocabulary data.
+ const {liveInventory}=await import('./incremental-index.mjs');
+ const original=execFileSync('git',['show','012450e94a4c5893da130d65866907fec3151854:'+contract.data_path]);
+ const locations=new Map();
+ const index=await loadFront(vocab,path=>path===contract.data_path?original:readFileSync(path),
+  scope=>liveInventory(scope,locations,null,false));
+ assert.deepEqual(index.stale_dependencies,[]);
  const i={block_id:vocab.block_id,...index,work_queue:prioritizePending(index,[])};
  const fronts=[idea,vocab],rows=coverageRows(),inventory=inventoryItems().groups;
  const cells=new Map([[JSON.stringify([vocab.scope.area,vocab.scope.topic,vocab.scope.subtopic]),locations]]);

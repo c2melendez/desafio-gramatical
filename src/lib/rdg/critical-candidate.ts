@@ -161,17 +161,17 @@ export const CRITICAL_REVIEW:ReviewRoute={
       "title": "Seleccionar evidencia pertinente",
       "prompt": "Una editorial sostiene que reorganizar las filas del comedor reduce la espera. ¿Qué información permitiría evaluar mejor ese argumento?",
       "options": [
-        "El menú favorito de los alumnos",
-        "La cantidad de sillas pintadas",
+        "Los tiempos de espera de dos días posteriores, con el mismo personal",
+        "El número de alumnos atendidos antes y después, con el mismo menú",
         "Los tiempos de espera antes y después, con demanda y personal comparables",
-        "Los nombres de quienes diseñaron el cartel del comedor"
+        "Los tiempos de espera antes y después, con turnos de distinta demanda y personal"
       ],
       "answer": "Los tiempos de espera antes y después, con demanda y personal comparables",
       "explanation": "La comparación de tiempos controlando factores relevantes examina la consecuencia afirmada.",
       "errors": {
-        "El menú favorito de los alumnos": "No mide espera.",
-        "La cantidad de sillas pintadas": "No mide espera ni controla demanda.",
-        "Los nombres de quienes diseñaron el cartel del comedor": "La autoría del cartel no aporta tiempos."
+        "Los tiempos de espera de dos días posteriores, con el mismo personal": "Medir después del cambio informa sobre la espera actual, pero sin una medición anterior no puede comprobarse que disminuyó.",
+        "El número de alumnos atendidos antes y después, con el mismo menú": "Contar cuántos alumnos fueron atendidos no indica cuánto tiempo esperó cada uno.",
+        "Los tiempos de espera antes y después, con turnos de distinta demanda y personal": "La afluencia y el personal disponible pueden cambiar la espera por sí solos. Compararlos en condiciones distintas deja abierta esa explicación."
       }
     },
     {
@@ -182,17 +182,17 @@ export const CRITICAL_REVIEW:ReviewRoute={
       "title": "Evaluar una fuente",
       "prompt": "Un folleto de una academia asegura que su método es superior porque tres estudiantes elegidos por la propia academia mejoraron. ¿Qué límite debe señalar un lector crítico?",
       "options": [
-        "Las mejoras son necesariamente inventadas",
+        "Los casos bastan para establecer superioridad si cada mejora se describe con detalle",
         "La selección de casos y la ausencia de comparación impiden establecer superioridad general",
-        "La academia no puede comunicar ningún resultado",
-        "Tres mejoras garantizan el mismo resultado a todos"
+        "Las mejoras son atribuibles al método porque los estudiantes son de la misma academia",
+        "Los casos deben descartarse por completo porque la entidad que los eligió es quien difunde sus resultados"
       ],
       "answer": "La selección de casos y la ausencia de comparación impiden establecer superioridad general",
       "explanation": "Los casos seleccionados pueden ser reales; sin muestra representativa ni comparación no prueban superioridad.",
       "errors": {
-        "Las mejoras son necesariamente inventadas": "No hay prueba de falsificación.",
-        "La academia no puede comunicar ningún resultado": "Comunicar casos es distinto de probar superioridad.",
-        "Tres mejoras garantizan el mismo resultado a todos": "No se puede garantizar el resultado individual."
+        "Los casos bastan para establecer superioridad si cada mejora se describe con detalle": "Una descripción detallada puede respaldar cada mejora, pero no corrige la selección ni muestra cómo habría funcionado otro método.",
+        "Las mejoras son atribuibles al método porque los estudiantes son de la misma academia": "Estudiar en la misma academia no aísla el método de otros factores, como los conocimientos previos o el apoyo adicional.",
+        "Los casos deben descartarse por completo porque la entidad que los eligió es quien difunde sus resultados": "Que la academia seleccione y divulgue los casos limita lo que se puede generalizar. No vuelve falsos los resultados por sí solo."
       }
     }
   ],

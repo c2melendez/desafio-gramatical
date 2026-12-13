@@ -126,3 +126,14 @@ it("aligns the plan to the implemented exercises and screens exact Play matches"
   expect(new Set(candidateTexts).size).toBe(candidateTexts.length);
   for (const candidate of candidateTexts) expect(bankTexts.has(candidate)).toBe(false);
 });
+
+it("presenta la situación sin anticipar la estrategia de transferencia", () => {
+  const titles = ["El aviso del concierto", "El suministro de agua", "Después del apagón", "El manual de los relojes", "Dos documentos sobre una vasija"];
+  expect(VOCABULARY_REVIEW.transfer).toHaveLength(titles.length);
+  for (const [index, task] of VOCABULARY_REVIEW.transfer.entries()) {
+    render(<ReviewActivity task={task} transfer />);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(titles[index]);
+    expect(screen.getByText(task.prompt)).toBeVisible();
+    cleanup();
+  }
+});

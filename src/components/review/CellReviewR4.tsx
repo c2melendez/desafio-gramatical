@@ -11,7 +11,29 @@ import {ReviewConceptDiagram} from "./ReviewConceptDiagram";
 import {balanceTransferOptions} from "./OperationsReview";
 import {LearningBridge,MODE_CONNECTIONS} from "./LearningBridge";
 const tile="tile bg-card text-left p-3 min-h-11";
-export const CELL_R4_TRANSFER:readonly ReviewTask[]=[...CELL_R2_TRANSFER,...[
+const tissueEvidenceTransfer: ReviewTask = {
+  id: "CE-T4-R4",
+  objectiveIds: ["CE-04"],
+  title: "Distinguir lo observado en dos tejidos",
+  prompt: "Se examinan dos tejidos del mismo tallo joven. En ambos se observan células con núcleo y pared de celulosa. Una técnica validada para ambos tejidos detecta cloroplastos solo en las células del tejido exterior. ¿Qué conclusión respalda esa comparación?",
+  options: [
+    "Ambos tejidos pueden fotosintetizar por igual, pues comparten las estructuras observadas en toda la muestra.",
+    "Solo en el tejido exterior se detectó la estructura fotosintética; la actividad de ambos tejidos sigue sin medirse.",
+    "El tejido interior corresponde a otro tipo celular, pues los cloroplastos identifican el origen vegetal.",
+    "El tejido exterior realiza el proceso a mayor velocidad, como demuestra la señal que detecta los cloroplastos.",
+  ],
+  answer: "Solo en el tejido exterior se detectó la estructura fotosintética; la actividad de ambos tejidos sigue sin medirse.",
+  explanation: "En este modelo vegetal, detectar cloroplastos identifica la estructura asociada a la fotosíntesis. Ambos tejidos pertenecen al mismo tallo, pero compartir pared y núcleo no implica compartir cloroplastos. La detección de una estructura no mide su actividad.",
+  errors: {
+    "Ambos tejidos pueden fotosintetizar por igual, pues comparten las estructuras observadas en toda la muestra.": "La pared y el núcleo se observan en ambos tejidos. Ninguno de esos rasgos permite confirmar que los dos tengan cloroplastos.",
+    "El tejido interior corresponde a otro tipo celular, pues los cloroplastos identifican el origen vegetal.": "Ambos tejidos proceden del mismo tallo. La ausencia de cloroplastos en las células observadas no cambia su procedencia.",
+    "El tejido exterior realiza el proceso a mayor velocidad, como demuestra la señal que detecta los cloroplastos.": "La técnica informa si la estructura se detecta. Para comparar velocidades habría que medir la actividad fotosintética en condiciones comparables.",
+  },
+};
+// Replace the weak R4 decision in place to preserve saved positions and keep R2 intact.
+export const CELL_R4_TRANSFER:readonly ReviewTask[]=[
+  ...CELL_R2_TRANSFER.map(task => task.id === "CE-T4" ? tissueEvidenceTransfer : task),
+  ...[
   {
     "id": "CE-T5-R4",
     "objectiveIds": [

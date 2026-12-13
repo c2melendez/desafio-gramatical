@@ -336,9 +336,9 @@
           ]
         },
         {
-          "prompt": "Una célula de raíz de una planta presenta núcleo, pared de celulosa y mitocondrias, pero no cloroplastos visibles. ¿Qué interpretación concuerda con estas observaciones?",
-          "solution": "Una célula de raíz puede tener pared de celulosa y mitocondrias sin cloroplastos.",
-          "oracle": "No todas las células vegetales poseen cloroplastos. Una célula de raíz puede tener pared de celulosa, núcleo y mitocondrias sin fotosintetizar.",
+          "prompt": "Se examinan dos tejidos del mismo tallo joven. En ambos se observan células con núcleo y pared de celulosa. Una técnica validada para ambos tejidos detecta cloroplastos solo en las células del tejido exterior. ¿Qué conclusión respalda esa comparación?",
+          "solution": "Comparar ambos tejidos permite localizar la estructura fotosintética en las células observadas. Compartir pared y núcleo no implica compartir cloroplastos.",
+          "oracle": "Distinguir armazón común y estructura fotosintética localizada. La detección de cloroplastos no mide fotosíntesis ni justifica generalizar a otros tejidos.",
           "objective_ids": [
             "CE-04"
           ]
@@ -1311,8 +1311,8 @@
             "feedback": "Explicar regla y causa probable por alternativa; permitir revisar el modelo y reintentar.",
             "worked_example": "Una célula vegetal pierde agua pero conserva pared; explicar menor firmeza. Comparar función de tejido muscular y xilema como ejemplos introductorios. Organizador voluntario de estructura, relación normal y cambio cualitativo de tilacoides y estado hídrico.",
             "fading": "Primero explicación y ejemplo, después actividad guiada y finalmente caso nuevo sin pistas.",
-            "independent_oracle": "Conservar el oráculo del plan para CE-T4; interpretar célula de raíz sin cloroplastos.; revisar estímulos nuevos independientemente.",
-            "transfer": "CE-T4; interpretar célula de raíz sin cloroplastos.",
+            "independent_oracle": "CE-T4-R4: los rasgos comunes no discriminan entre tejidos. La detección validada localiza los cloroplastos, sin medir actividad ni alterar el origen vegetal de ambos tejidos.",
+            "transfer": "CE-T4-R4; acotar la inferencia a los cloroplastos detectados al comparar dos tejidos del mismo tallo.",
             "review": "Proponer recuperación posterior con una situación distinta; eficacia no medida.",
             "progress": "Guardar posición, no declarar dominio por visita ni una sola respuesta.",
             "hypothesis": "En comparación con R2, fundamentos visibles y la representación pertinente reducirán errores de interpretación de CE-04 sin reducir exigencia.",
@@ -1353,9 +1353,9 @@
               {
                 "id": "t",
                 "type": "TRANSFERENCIA",
-                "description": "CE-T4; interpretar célula de raíz sin cloroplastos.",
+                "description": "CE-T4-R4; acotar la inferencia a los cloroplastos detectados al comparar dos tejidos del mismo tallo.",
                 "depth": "Autónoma",
-                "provenance": "Transferencia histórica CELULA_ROUTE"
+                "provenance": "Sucesor de CE-T4 en CellReviewR4; Guía PHUMA 2026, p. física 8"
               }
             ],
             "links": [

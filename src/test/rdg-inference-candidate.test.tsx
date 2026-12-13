@@ -63,3 +63,25 @@ it("INFERENCE_REVIEW: foundations before response and optional worked examples w
   cleanup();
  }
 });
+
+it.each([["IN-T1", INFERENCE_REVIEW], ["IN-T2", INFERENCE_REVIEW], ["IN-T3", INFERENCE_REVIEW]] as const)("%s presenta alternativas de extensión comparable", (id, route) => {
+ const task = route.transfer.find(item => item.id === id)!;
+ render(<ReviewActivity task={task} transfer />);
+ const options = within(screen.getByRole("group", {name:"Respuestas"})).getAllByRole("button");
+ const texts = options.map(option => option.textContent!.trim());
+ const lengths = texts.map(text => text.length);
+ expect(lengths).toHaveLength(4);
+ expect(new Set(texts.map(text => /[.!?]$/.test(text))).size).toBe(1);
+ expect(Math.max(...lengths) / Math.min(...lengths)).toBeLessThanOrEqual(1.3);
+});
+
+it("presenta la situación sin anticipar la estrategia de transferencia", () => {
+  const titles = ["En la sala de ensayo", "El cierre de la revista", "Los encuentros del club"];
+  expect(INFERENCE_REVIEW.transfer).toHaveLength(titles.length);
+  for (const [index, task] of INFERENCE_REVIEW.transfer.entries()) {
+    render(<ReviewActivity task={task} transfer />);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(titles[index]);
+    expect(screen.getByText(task.prompt)).toBeVisible();
+    cleanup();
+  }
+});

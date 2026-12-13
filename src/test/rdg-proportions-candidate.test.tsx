@@ -31,6 +31,21 @@ it("Proporciones: every real candidate decision, voluntary examples, feedback an
   }
  }
 });
+it.each([
+ ["PR-T1", "Registro de muestras"],
+ ["PR-T2", "Un puente en la maqueta"],
+ ["PR-T3", "Cambio de equipos"],
+ ["PR-T4", "Piezas de una colección"],
+ ["PR-T5", "Un encargo de impresión"],
+ ["PR-T6", "Dos recipientes de colorante"],
+ ["PR-T7", "Una promoción de marcadores"],
+])("%s presenta la situación antes de elegir un procedimiento", (id, heading) => {
+ const task = route.transfer.find(item => item.id === id)!;
+ render(<ReviewActivity task={task} transfer/>);
+ const region = screen.getByRole("region", {name: heading});
+ expect(within(region).getByRole("heading", {name: heading})).toBeVisible();
+ expect(within(region).getByText(task.prompt)).toBeVisible();
+});
 it("Proporciones: no exact local transfer prompt in real 450-game pool, voluntary exit",()=>{
  const modes:Mode[]=["clasificar","quiz","construir"];const bank=LEVELS.flatMap(level=>modes.flatMap(mode=>mathM3R197CandidatePool("Aritmética","Proporciones",level,mode)));expect(bank.length).toBe(450);
  const norm=(s:string)=>s.normalize("NFKC").toLocaleLowerCase("es").replace(/\s+/g," ").trim();const visible=new Set(bank.map(q=>norm(q.prompt)));
