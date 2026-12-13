@@ -499,17 +499,17 @@ export const GENETICS_REVIEW:ReviewRoute={
       "title": "Distinguir escalas",
       "prompt": "Una muestra tiene el número habitual de cromosomas, pero se detecta una sustitución de un nucleótido en un gen. ¿Qué conclusión se sostiene?",
       "options": [
-        "Es necesariamente una trisomía",
-        "No ocurrió ningún cambio genético",
-        "Todos los rasgos cambiarán",
-        "Existe un cambio en la secuencia de ADN sin evidencia de cambio en el número cromosómico"
+        "Secuencia con sustitución; número de cromosomas alterado.",
+        "Secuencia sin sustitución; número de cromosomas habitual.",
+        "Secuencia sin sustitución; número de cromosomas alterado.",
+        "Secuencia con sustitución; número de cromosomas habitual."
       ],
-      "answer": "Existe un cambio en la secuencia de ADN sin evidencia de cambio en el número cromosómico",
+      "answer": "Secuencia con sustitución; número de cromosomas habitual.",
       "explanation": "La sustitución cambia la secuencia; el recuento normal no excluye mutaciones moleculares.",
       "errors": {
-        "Es necesariamente una trisomía": "Una trisomía implica una copia cromosómica adicional.",
-        "No ocurrió ningún cambio genético": "La sustitución observada es un cambio de secuencia.",
-        "Todos los rasgos cambiarán": "El efecto fenotípico depende del contexto."
+        "Secuencia con sustitución; número de cromosomas alterado.": "La sustitución sí se detectó, pero el recuento cromosómico fue el habitual.",
+        "Secuencia sin sustitución; número de cromosomas habitual.": "El recuento cromosómico fue el habitual, pero la comparación de secuencia sí detectó una sustitución.",
+        "Secuencia sin sustitución; número de cromosomas alterado.": "La comparación de secuencia detectó una sustitución y el recuento cromosómico fue el habitual."
       }
     },
     {
@@ -562,17 +562,17 @@ export const GENETICS_REVIEW:ReviewRoute={
       "title": "Distinguir cambio y exposición",
       "prompt": "En una población de plantas sometida a un contaminante, un grupo cambia de color. No se analizó el ADN ni la descendencia. ¿Qué conclusión respeta la evidencia?",
       "options": [
-        "El cambio demuestra una mutación hereditaria",
-        "La diferencia de color es observada, pero no demuestra una variante genética hereditaria",
-        "Todos los contaminantes producen la misma mutación",
-        "El ADN quedó necesariamente intacto"
+        "Se observó un cambio de color. Se comprobó su transmisión.",
+        "Se observó un cambio de color. Falta comprobar su transmisión.",
+        "Se detectó una variante de ADN. Se comprobó su transmisión.",
+        "Se detectó una variante de ADN. Falta comprobar su transmisión."
       ],
-      "answer": "La diferencia de color es observada, pero no demuestra una variante genética hereditaria",
+      "answer": "Se observó un cambio de color. Falta comprobar su transmisión.",
       "explanation": "El color es un fenotipo; para atribuir un cambio heredable se requieren evidencias genéticas y de transmisión. No se puede descartar ni afirmar una mutación solo con ese dato.",
       "errors": {
-        "El cambio demuestra una mutación hereditaria": "El fenotipo solo no demuestra herencia.",
-        "Todos los contaminantes producen la misma mutación": "Generaliza sin evidencia.",
-        "El ADN quedó necesariamente intacto": "No se evaluó el ADN."
+        "Se observó un cambio de color. Se comprobó su transmisión.": "El color cambió, pero no se examinó la descendencia para determinar si el rasgo se transmite.",
+        "Se detectó una variante de ADN. Se comprobó su transmisión.": "No se examinó el ADN para identificar una variante ni la descendencia para comprobar su transmisión.",
+        "Se detectó una variante de ADN. Falta comprobar su transmisión.": "La falta de datos de descendencia deja abierta la cuestión de la herencia, pero tampoco se examinó el ADN para identificar una variante."
       }
     }
   ],
