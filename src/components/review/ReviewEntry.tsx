@@ -37,6 +37,28 @@ export const teacherReviewCandidates = [
       2,
     ),
   },
+  {
+    id: "fracciones",
+    area: "matematicas",
+    topic: "Aritmética",
+    title: "Fracciones",
+    Preview: reviewPreview(
+      "fracciones",
+      () => import("@/lib/rdg/arithmetic-pilots").then((m) => m.FRACTIONS_REVIEW),
+      2,
+    ),
+  },
+  {
+    id: "porcentajes",
+    area: "matematicas",
+    topic: "Aritmética",
+    title: "Porcentajes",
+    Preview: reviewPreview(
+      "porcentajes",
+      () => import("@/lib/rdg/arithmetic-pilots").then((m) => m.PERCENTAGES_REVIEW),
+      2,
+    ),
+  },
 ] as const;
 
 export function reviewCandidateFor({ area, tema, subtema }: StudySelection) {
