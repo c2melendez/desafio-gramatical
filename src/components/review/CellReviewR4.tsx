@@ -39,20 +39,20 @@ export const CELL_R4_TRANSFER:readonly ReviewTask[]=[
     "objectiveIds": [
       "CE-01"
     ],
-    "title": "Elegir un control que permita interpretar el resultado",
+    "title": "El caso de las algas unicelulares",
     "prompt": "Se desea estudiar si la salinidad del medio afecta la proliferación de un alga unicelular. ¿Qué comparación permite investigar ese factor con mayor rigor?",
     "options": [
-      "Cultivos con distinta salinidad, distinta iluminación y el mismo tiempo",
+      "Cultivos equivalentes al inicio, con distinta salinidad e iluminación y la misma duración total",
       "Cultivos equivalentes al inicio, con distinta salinidad y las demás condiciones controladas",
-      "Un solo cultivo observado al final, sin recuento inicial",
-      "Dos cultivos con igual salinidad y diferente duración"
+      "Cultivos de distinta salinidad con iluminación controlada y sin datos de partida",
+      "Cultivos equivalentes al inicio, con igual salinidad y distinto tiempo de observación"
     ],
     "answer": "Cultivos equivalentes al inicio, con distinta salinidad y las demás condiciones controladas",
     "explanation": "La variable que se compara es la salinidad. Igualar las demás condiciones y registrar el estado inicial permite evaluar su efecto sobre la proliferación, sin atribuirlo a iluminación o tiempo.",
     "errors": {
-      "Cultivos con distinta salinidad, distinta iluminación y el mismo tiempo": "La iluminación también cambia; no se aísla la salinidad.",
-      "Un solo cultivo observado al final, sin recuento inicial": "No existe una comparación ni un estado inicial para estimar el cambio.",
-      "Dos cultivos con igual salinidad y diferente duración": "La salinidad no cambia; se compara la duración."
+      "Cultivos equivalentes al inicio, con distinta salinidad e iluminación y la misma duración total": "La iluminación también cambia; no se aísla la salinidad.",
+      "Cultivos de distinta salinidad con iluminación controlada y sin datos de partida": "Sin conocer los recuentos iniciales, una diferencia final podría existir desde el comienzo. Mantener la iluminación no resuelve esa duda.",
+      "Cultivos equivalentes al inicio, con igual salinidad y distinto tiempo de observación": "La salinidad no cambia; se compara la duración."
     }
   },
   {
