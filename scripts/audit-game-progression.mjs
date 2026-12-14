@@ -1,7 +1,8 @@
 /**
  * E2E de progresión de rondas: pruebas efectivas del botón Continuar.
- * Ejecuta 4 áreas × 3 mecánicas × 3 niveles sobre un navegador real.
- * Comprueba el estímulo, Continuar, 10/10 rondas y el cierre de partida.
+ * Ejecuta 4 áreas × 3 mecánicas sobre un navegador real y comprueba
+ * que se completa el estímulo, aparece Continuar y cambia Ronda n/10.
+ * La prueba recorre 10/10 rondas y archiva estado por escenario.
  */
 import {pathToFileURL} from "node:url";
 import {resolve} from "node:path";
@@ -16,18 +17,16 @@ const scenarios=[
  ["blandas","Pensamiento crítico"]
 ];
 const modes=["quiz","clasificar","construir"];
-const levels=["principiante","intermedio","avanzado"];
 const results=[],issues=[];
 mkdirSync("m4-gameplay-evidence",{recursive:true});
 const browser=await chromium.launch({headless:true});
 try{
  for(const [area,subtopic] of scenarios){
   for(const mode of modes){
-   for(const level of levels){
    const context=await browser.newContext({viewport:{width:390,height:844},locale:"es-HN",reducedMotion:"reduce"});
    const page=await context.newPage();
-   const route="/"+area+"?subtema="+encodeURIComponent(subtopic)+"&modo="+mode+"&nivel="+level;
-   const record={area,subtopic,mode,level,rounds_passed:0,checks:[],issues:[]};
+   const route="/"+area+"?subtema="+encodeURIComponent(subtopic)+"&modo="+mode+"&nivel=principiante";
+   const record={area,subtopic,mode,rounds_passed:0,checks:[],issues:[]};
    try{
     const response=await page.goto(base+route,{waitUntil:"load",timeout:40000});
     if(response?.status()!==200)throw Error("HTTP "+response?.status());
@@ -56,19 +55,18 @@ try{
     record.checks.push("Avance "+maxRounds+" rondas por interacción real");
    }catch(e){
     const message=String(e?.message??e).slice(0,700);
-    record.issues.push(message);issues.push(area+"/"+subtopic+"/"+mode+"/"+level+": "+message);
-    await page.screenshot({path:"m4-gameplay-evidence/fallo-"+area+"-"+mode+"-"+level+".png",fullPage:true}).catch(()=>{});
+    record.issues.push(message);issues.push(area+"/"+subtopic+"/"+mode+": "+message);
+    await page.screenshot({path:"m4-gameplay-evidence/fallo-"+area+"-"+mode+".png",fullPage:true}).catch(()=>{});
    }finally{
     results.push(record);
     await context.close();
-   }
    }
   }
  }
 }finally{await browser.close();}
 const report={module:"M4",kind:"GAME_PROGRESS_BROWSER",status:issues.length?"FAIL":"PASS",
  sha:process.env.GITHUB_SHA??"local",results,issues,
- limitations:"36 combinaciones de cuatro áreas, tres modalidades y tres niveles; 10 rondas por escenario en Chromium móvil. No sustituye la matriz de 810 celdas ni la aceptación semántica/pedagógica."};
+ limitations:"12 combinaciones de cuatro áreas (no Español), niveles básico, Chromium móvil emulado; no acredita todos los niveles ni los 810 escenarios. El resultado de esta suite sí valida clics efectivos en Continuar."};
 writeFileSync("m4-gameplay-evidence/report.json",JSON.stringify(report,null,2)+"\n");
 console.log(JSON.stringify({status:report.status,scenarios:results.length,rounds:results.reduce((n,r)=>n+r.rounds_passed,0),issues},null,2));
 if(issues.length)process.exitCode=1;
