@@ -320,127 +320,79 @@
           "mode": "clasificar",
           "level": "principiante",
           "objective_ids": [
-            "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
-            "PR-07"
+            "PR-01"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Razón directa: hallar el precio unitario y escalar la cantidad. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         },
         {
           "mode": "clasificar",
           "level": "intermedio",
           "objective_ids": [
             "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
             "PR-07"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Bonificación: distinguir unidades entregadas y cobradas para calcular el pago. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         },
         {
           "mode": "clasificar",
           "level": "avanzado",
           "objective_ids": [
             "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
             "PR-07"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Descuento: escalar la cantidad y ajustar el precio unitario por el descuento. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         },
         {
           "mode": "quiz",
           "level": "principiante",
           "objective_ids": [
-            "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
-            "PR-07"
+            "PR-01"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Razón directa: hallar el precio unitario y escalar la cantidad. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         },
         {
           "mode": "quiz",
           "level": "intermedio",
           "objective_ids": [
             "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
             "PR-07"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Bonificación: distinguir unidades entregadas y cobradas para calcular el pago. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         },
         {
           "mode": "quiz",
           "level": "avanzado",
           "objective_ids": [
             "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
             "PR-07"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Descuento: escalar la cantidad y ajustar el precio unitario por el descuento. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         },
         {
           "mode": "construir",
           "level": "principiante",
           "objective_ids": [
-            "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
-            "PR-07"
+            "PR-01"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Razón directa: hallar el precio unitario y escalar la cantidad. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         },
         {
           "mode": "construir",
           "level": "intermedio",
           "objective_ids": [
             "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
             "PR-07"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Bonificación: distinguir unidades entregadas y cobradas para calcular el pago. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         },
         {
           "mode": "construir",
           "level": "avanzado",
           "objective_ids": [
             "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
             "PR-07"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Descuento: escalar la cantidad y ajustar el precio unitario por el descuento. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         }
       ],
       "acceptance": [
@@ -476,7 +428,7 @@
             "decision": "REFUERZA"
           }
         ],
-        "coverage_note": "15 familias de Estudio R169 y familias Play de proporcionalidad; mapa inicial por competencia. No se verificó correspondencia por ID. El lote reservado de 24 candidatos de Simulacro y tres de Estudio contiene operaciones de PR-01 a PR-07. Se amplían los puentes de diferencias de tasa (PR-01), escala modificada (PR-02) y porcentaje de mezcla (PR-06). La pregunta 26 calibra la forma de razón directa. Para las extensiones queda pendiente un cotejo de forma y correspondencia individual.",
+        "coverage_note": "15 familias de Estudio R169 y familias Play de proporcionalidad; mapa inicial por competencia. No se verificó correspondencia por ID. El lote reservado de 24 candidatos de Simulacro y tres de Estudio contiene operaciones de PR-01 a PR-07. Se amplían los puentes de diferencias de tasa (PR-01), escala modificada (PR-02) y porcentaje de mezcla (PR-06). La pregunta 26 calibra la forma de razón directa. Para las extensiones queda pendiente un cotejo de forma y correspondencia individual. Los 450 Juegos se distribuyen en razón directa (90), cantidad con bonificación (150) y cantidad con descuento (210). En esas familias no se observó evaluación de PR-02 a PR-06.",
         "stop_reason": "Se reutilizan la guía oficial y las fuentes complementarias del plan. Los casos de transferencia se ampliaron donde el lote reservado reveló una brecha de procedimiento. Sigue pendiente verificar forma, nivel y aplicación por ID.",
         "limitations": "Sin equivalencia psicométrica, no se declara C09 ni RDG_READY.",
         "profiles": [
