@@ -37,9 +37,9 @@ try{
  for(const [areaIndex,area] of AREAS.entries()){
   await page.locator('section[aria-labelledby="select-area"] button').nth(areaIndex).click();
   for(const topic of area.topics){
-   await page.locator('section[aria-labelledby="select-topic"]').getByLabel("Tema de estudio").selectOption(topic.name);
+   await page.locator('section[aria-labelledby="select-topic"] select[aria-label="Tema de estudio"]').selectOption(topic.name);
    for(const subtopic of topic.subtopics){
-    await page.locator('section[aria-labelledby="select-topic"]').getByLabel("Subtema de estudio").selectOption(subtopic);
+    await page.locator('section[aria-labelledby="select-topic"] select[aria-label="Subtema de estudio"]').selectOption(subtopic);
     for(const [modeIndex,mode] of GAME_IDS.entries()){
      await page.locator('section[aria-labelledby="select-game"] button').nth(modeIndex).click();
      for(const [levelIndex,level] of LEVELS.entries()){
