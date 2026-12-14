@@ -772,6 +772,7 @@ jobs:
           audit privacy env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-m4-browser-r5.mjs
           audit gameplay env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-game-progression.mjs
           audit spanish env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-spanish-navigation.mjs
+          audit cell_matrix env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node --import ./scripts/ts-resolve.mjs scripts/audit-game-cell-matrix.mjs
           audit reading env RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-rdg-candidates-browser.mjs
           audit operations env RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-operations-r5-browser.mjs
           audit cell_fixture env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-cell-r2-browser.mjs
@@ -792,6 +793,7 @@ jobs:
             m4-browser-evidence/
             m4-gameplay-evidence/
             m4-spanish-evidence/
+            m4-cell-matrix-evidence/
             m4-rdg-production-evidence/
             m4-rdg-operations-r5-evidence/
             m4-rdg-cell-r2-evidence/
