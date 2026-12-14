@@ -552,3 +552,28 @@ it("Célula CE-04: compare the observation across tissues without inferring orig
   view.unmount();
  }
 });
+
+it("CE-T5 distingue tres errores sin pistas en el título ni en la longitud de la clave",()=>{
+ const task=CELL_R4_TRANSFER.find(t=>t.id==="CE-T5-R4")!;
+ const sizes=task.options.map(o=>o.length);
+ expect(Math.max(...sizes)/Math.min(...sizes)).toBeLessThan(1.2);
+ expect(task.answer.length).toBeLessThan(Math.max(...sizes));
+ const errors=[
+  ["distinta salinidad e iluminación","La iluminación también cambia"],
+  ["sin datos de partida","Sin conocer los recuentos iniciales"],
+  ["igual salinidad","La salinidad no cambia"]
+ ];
+ for(const [cue,cause] of errors){
+  localStorage.setItem("adm-rdg-celula-uni-r3-position",String(CELL_R4_STAGES.length-2));
+  render(<CellReviewR4 back={<span>Regresar</span>}/>);
+  expect(screen.getByRole("heading",{name:"El caso de las algas unicelulares"})).toBeVisible();
+  expect(screen.queryByText(task.explanation)).toBeNull();
+  const option=task.options.find(o=>o.includes(cue))!;
+  expect(option).not.toBe(task.answer);
+  fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:option,exact:true}));
+  fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));
+  expect(task.errors[option]).toContain(cause);
+  expect(screen.getByText(task.errors[option],{exact:false})).toBeVisible();
+  cleanup();
+ }
+});
