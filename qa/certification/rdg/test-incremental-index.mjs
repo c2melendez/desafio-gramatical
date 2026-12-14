@@ -866,7 +866,7 @@ test('STEM-05 CE01 witness cohort retains full review without independently esta
 });
 
 
-test('STEM-05 CE01 graph resolves transitively and preserves exact historical decisions',async()=>{
+test('STEM-05 CE01 graph stays unbound until every transitive runtime import has a historical pin',async()=>{
  const {execFileSync}=await import('node:child_process');
  const {bindCellCE01Graph}=await import('./cell-ce01-dependency-evidence.mjs');
  const report=JSON.parse(execFileSync(process.execPath,[
@@ -874,9 +874,11 @@ test('STEM-05 CE01 graph resolves transitively and preserves exact historical de
  ],{encoding:'utf8'}));
  assert.equal(report.checkout,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());
  assert.equal(report.authority,'OBSERVATION_ONLY_NO_PASS_NO_REUSE');
- assert.equal(report.records.length,9);
- assert.equal(new Set(report.records.map(row=>row.id)).size,9);
- assert.ok(report.records.every(row=>row.independently_rechecked_claims===2&&row.historical_first_claim==='EXACT_REVIEWED_IDENTITY'));
+ assert.equal(report.checkout_status,'UNBOUND');
+ assert.equal(report.historical_bindings_complete,false);
+ assert.ok(report.missing_historical_bindings.length>0);
+ assert.equal(report.records.length,0);
+ assert.ok(Object.values(report.files).every(file=>file.sha256===file.checkout_sha256));
  assert.ok(report.imports['src/lib/science-cell-ce01-provider.ts'].includes('src/lib/science-cell-r229-provider.ts'));
  assert.ok(report.imports['src/lib/science-cell-r147-candidate.ts'].includes('src/lib/science-m3.ts'));
  assert.ok(report.missing_historical_bindings.includes('src/lib/science-m3.ts'));
@@ -969,4 +971,17 @@ test('admission cannot suppress another route in the same block or accept a cros
  assert.throws(()=>productionDispatch([dispatchFront],[i,i]),/duplicate dispatch index/);
  assert.throws(()=>productionDispatch([dispatchFront,{...sibling,phase:'P2',rdg_status:'RDG_READY'}],
   [i,{...i,scope:sibling.scope}]),/duplicate dispatch ID/);
+});
+
+
+test('CE01 runtime evidence fails closed when any transitive import lacks a historical pin',async()=>{
+ const {cellCE01HistoricalBindingCoverage}=await import('./cell-ce01-dependency-evidence.mjs');
+ const graph={root:['dependency'],dependency:[]};
+ const files={root:{blob:'a'},dependency:{blob:'b'}};
+ assert.deepEqual(cellCE01HistoricalBindingCoverage(graph,{root:'a'},files),
+  {complete:false,missing:['dependency']});
+ assert.deepEqual(cellCE01HistoricalBindingCoverage(graph,{root:'a',dependency:'b'},files),
+  {complete:true,missing:[]});
+ assert.deepEqual(cellCE01HistoricalBindingCoverage(graph,{root:'a',dependency:'wrong'},files),
+  {complete:false,missing:['dependency']});
 });
