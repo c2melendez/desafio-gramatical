@@ -38,8 +38,8 @@
       "objectives": [
         {
           "id": "PR-01",
-          "statement": "Razón y tasa constante",
-          "operation": "Conservar una razón directa y calcular/comparar tasas unitarias",
+          "statement": "Hallar tasas unitarias, aplicar una razón constante y usar la diferencia entre tasas simultáneas para calcular una ventaja.",
+          "operation": "Hallar tasas unitarias, aplicar una razón constante y usar la diferencia entre tasas simultáneas para calcular una ventaja.",
           "depth": "Alcance cualitativo; precio-unitario, razon-equivalente, tasa-unitaria, lotes-equivalentes, proporcion-no-entera, comparacion-tasas",
           "source_refs": [
             "PHUMA-UNAH-2026"
@@ -48,8 +48,8 @@
         },
         {
           "id": "PR-02",
-          "statement": "Escala y unidades",
-          "operation": "Interpretar escalas y convertir unidades manteniendo su correspondencia",
+          "statement": "Convertir medidas a escala y conservar la longitud real cuando cambia el tamaño del dibujo.",
+          "operation": "Convertir medidas a escala y conservar la longitud real cuando cambia el tamaño del dibujo.",
           "depth": "Alcance cualitativo; escala-mapa, escala-unidades",
           "source_refs": [
             "PHUMA-UNAH-2026"
@@ -88,8 +88,8 @@
         },
         {
           "id": "PR-06",
-          "statement": "Mezclas y partes del total",
-          "operation": "Calcular la cantidad de un componente con razones de mezcla y sumar aportes",
+          "statement": "Calcular la cantidad de un componente y su porcentaje después de combinar mezclas con razones diferentes.",
+          "operation": "Calcular la cantidad de un componente y su porcentaje después de combinar mezclas con razones diferentes.",
           "depth": "Alcance cualitativo; mezcla-compuesta",
           "source_refs": [
             "PHUMA-UNAH-2026"
@@ -108,21 +108,21 @@
         }
       ],
       "foundations": [
-        "Una razón compara cantidades mediante un cociente. Si la relación es directamente proporcional, multiplicar una cantidad por un factor multiplica la otra por el mismo factor; la tasa por unidad se conserva.",
-        "Una escala indica la correspondencia dibujo-realidad. En 1:n ambas medidas están inicialmente en la misma unidad: multiplica la longitud dibujada por n y luego convierte.",
+        "Una razón compara cantidades mediante un cociente. Si la relación es directamente proporcional, la tasa por unidad se conserva. Para dos procesos simultáneos con tasas constantes en la misma unidad, la diferencia entre sus tasas indica cuánto aumenta o disminuye la ventaja en cada unidad de tiempo.",
+        "En la escala 1:n, multiplica la longitud del dibujo por n para obtener la longitud real en la misma unidad. Si el dibujo se amplía o reduce por un factor, la longitud real permanece fija. Cada unidad del dibujo nuevo representa la equivalencia original dividida por ese factor.",
         "Para una cantidad fija de trabajo, si cada recurso tiene el mismo ritmo y no hay interferencia, recursos × tiempo es constante. Duplicar recursos reduce a la mitad el tiempo.",
         "Una razón a:b expresa a partes del primer grupo por b del segundo. En un total compartido hay a+b partes; si se agrega al primero una cantidad, conserva la razón agregando al segundo esa cantidad por b/a.",
         "Si el ritmo por máquina y hora es constante, producción = tasa × máquinas × horas. Si la tasa cambia, calcula cada tramo por separado y suma; para hallar el tiempo restante divide lo que falta por la nueva tasa.",
-        "En una mezcla de razón a:b, la fracción del primer componente es a/(a+b). Si se combinan mezclas diferentes, calcula primero la cantidad del componente en cada una y luego suma.",
+        "En una mezcla de razón a:b, la fracción del primer componente es a/(a+b). Calcula y suma la cantidad de ese componente en cada mezcla. Si se pide su porcentaje final, divide la cantidad combinada del componente entre el volumen total combinado y multiplica por 100.",
         "La proporcionalidad directa supone tasa constante. Una unidad gratuita cambia la cantidad pagada; un descuento porcentual cambia la tasa por unidad. Identifica qué variable cambia antes de aplicar la razón."
       ],
       "bridges": [
-        "Divide para hallar la tasa o identifica el factor de escala; multiplica por la cantidad solicitada y comprueba las unidades.",
-        "Escribe primero las unidades, aplica el factor y convierte al final.",
+        "Divide para hallar cada tasa y comprueba las unidades. Si se pide el tiempo para alcanzar una ventaja partiendo de valores iguales, divide la ventaja solicitada entre la diferencia positiva de tasas.",
+        "Si cambia el tamaño del dibujo, divide la longitud dibujada nueva entre el factor de cambio para recuperar su longitud antigua. Aplica la escala original y convierte las unidades al final. Si conoces la longitud real y buscas la dibujada, expresa ambas en las mismas unidades y divide la longitud real por el factor de escala.",
         "Calcula el trabajo total, descuenta lo realizado si corresponde y divide por los recursos disponibles.",
         "Distingue total y una parte. Calcula el valor por parte o el factor del cambio; conserva el orden de los grupos.",
         "Identifica la tasa por unidad de recurso y tiempo; evita mantener una tasa cuando cambia la condición.",
-        "Divide por el total de partes y multiplica por las partes del componente en cada mezcla.",
+        "Calcula el componente en cada mezcla usando su propia razón. Suma los aportes; si buscas un porcentaje, usa como base la suma de los volúmenes completos.",
         "Halla el precio unitario original, aplica la condición al precio o cantidad que corresponda y multiplica."
       ],
       "common_errors": [
@@ -156,7 +156,7 @@
           ],
           "function": "Aprendizaje guiado",
           "interaction": "SharedReview: pasos voluntarios y feedback",
-          "representation": "Tabla de cantidades y tasa por unidad",
+          "representation": "Tasas en una unidad común, diferencia por unidad de tiempo y ventaja total.",
           "prompt": "Una cinta de 8 metros cuesta L 52 a precio constante. ¿Cuántos lempiras cuestan 14 metros?",
           "expected_reasoning": "52 ÷ 8 = 6.5; 14 × 6.5 = 91 lempiras.",
           "feedback": "Suma los 6 metros adicionales como si fueran lempiras. Calcula 10 metros a L 6.50 en lugar de los 14 solicitados. Multiplica L 52 por 7 en vez de hallar la tasa y multiplicar por 14.",
@@ -170,7 +170,7 @@
           ],
           "function": "Aprendizaje guiado",
           "interaction": "SharedReview: pasos voluntarios y feedback",
-          "representation": "Correspondencia escrita cm del dibujo, cm reales y m reales",
+          "representation": "Plano, longitud dibujada antes y después y longitud real fija.",
           "prompt": "En un plano 1:2500, un camino mide 6 cm. ¿Cuántos metros mide en realidad?",
           "expected_reasoning": "6 × 2500 = 15000 cm; 15000 ÷ 100 = 150 m.",
           "feedback": "Divide por 1000 en lugar de 100. Convierte solo la escala, sin multiplicar por los 6 cm. Deja la respuesta en centímetros.",
@@ -226,7 +226,7 @@
           ],
           "function": "Aprendizaje guiado",
           "interaction": "SharedReview: pasos voluntarios y feedback",
-          "representation": "Tabla de partes y aportes de cada mezcla",
+          "representation": "Volumen, razón y aporte de colorante de cada mezcla; volumen total como base.",
           "prompt": "Se juntan 42 litros de mezcla A, con razón concentrado:agua 2:5, y 24 litros de mezcla B, con razón 1:3. ¿Cuántos litros de concentrado hay en total?",
           "expected_reasoning": "42 × 2/7 = 12; 24 × 1/4 = 6; 12 + 6 = 18 L.",
           "feedback": "Cuenta solo el concentrado de B. Cuenta solo el concentrado de A. Confunde volumen total con concentrado.",
@@ -249,27 +249,27 @@
         }
       ],
       "worked_examples": [
-        "Si 12 etiquetas cuestan L 18, cada una cuesta L 1.50; 18 etiquetas cuestan L 27. Para comparar paquetes, divide cada precio entre su cantidad.",
-        "En un plano 1:750, 4 cm equivalen a 3000 cm reales, es decir 30 m; si el mapa indica km por cm, multiplica directamente por esa tasa.",
+        "Si 12 etiquetas cuestan L 18, el precio unitario es L 1,50. Para comparar ese precio con el de otro paquete, divide también el segundo precio entre su cantidad. Si un equipo clasifica 10 tarjetas por minuto y otro 6, empezando juntos el primero gana una ventaja de 4 tarjetas por minuto. Para tener 20 tarjetas de ventaja necesita 5 minutos.",
+        "En un plano 1:750, 4 cm representan 30 m. Si se amplía al 200 % del tamaño inicial, el mismo tramo mide 8 cm en el nuevo dibujo y sigue representando 30 m. Cada centímetro nuevo representa 30 ÷ 8 = 3,75 m.",
         "Una tarea de 36 horas-persona tarda 9 horas con 4 personas o 6 horas con 6. Si cambia la cuadrilla a mitad del trabajo, resta las horas-persona ya ejecutadas antes de dividir por el nuevo tamaño.",
         "En un reparto 2:7 de 45 fichas, cada parte vale 5; corresponden 10 y 35. Si a esos grupos se agregan 6 fichas al primero, se añaden 21 al segundo para conservar la razón.",
         "Si 4 máquinas producen 120 piezas en 3 horas, cada una produce 10 por hora; 6 máquinas en 5 horas producen 300. Si una bomba entrega 12 L/min durante 3 min y luego 8 L/min durante 2 min, entrega 36+16=52 L.",
-        "En 30 L de razón 2:3 hay 12 L del primer componente. En 20 L de razón 1:4 hay 4 L; juntos aportan 16 L, no el promedio simple de las razones.",
+        "En 30 L de razón 2:3 hay 12 L del primer componente. En 20 L de razón 1:4 hay 4 L. En total, el componente ocupa 16 L de 50 L, es decir, 32 %.",
         "Si 5 artículos cuestan L 80, cada uno vale L 16. Si se entregan 9 y se cobra solo por 8, se pagan L 128; si no hay regalo y el precio unitario baja 25%, cada uno cuesta L 12."
       ],
       "transfer_tasks": [
         {
-          "prompt": "Un equipo registra 35 muestras en 10 minutos a ritmo constante. ¿Cuántas muestras registra en 18 minutos?",
-          "solution": "63",
-          "oracle": "35 × 18 ÷ 10 = 63 muestras.",
+          "prompt": "Un equipo codifica 28 registros cada 4 minutos y otro 45 cada 5 minutos. Comienzan juntos y mantienen sus ritmos. ¿Cuántos minutos necesita el segundo para completar 18 registros más que el primero?",
+          "solution": "9",
+          "oracle": "El primero completa 28 ÷ 4 = 7 registros por minuto y el segundo 45 ÷ 5 = 9. La ventaja aumenta 2 registros por minuto, así que 18 ÷ 2 = 9 minutos.",
           "objective_ids": [
             "PR-01"
           ]
         },
         {
-          "prompt": "Una maqueta tiene escala 1:320 y un puente mide 15 cm. ¿Cuántos metros representa?",
-          "solution": "48",
-          "oracle": "15 × 320 ÷ 100 = 48 m.",
+          "prompt": "El dibujo original de una pasarela usa la escala 1:240. Una copia se amplía al 160 % del tamaño original. En esa copia, la pasarela mide 18 cm. ¿Cuántos metros mide la pasarela en realidad?",
+          "solution": "27",
+          "oracle": "Los 18 cm de la copia equivalen a 18 ÷ 1,6 = 11,25 cm del dibujo original. A escala 1:240 representan 2.700 cm reales, es decir, 27 m.",
           "objective_ids": [
             "PR-02"
           ]
@@ -299,9 +299,9 @@
           ]
         },
         {
-          "prompt": "Se combinan 35 litros de mezcla con razón colorante:agua 2:5 y 48 litros de otra con razón 1:7. ¿Cuántos litros de colorante contienen juntas?",
-          "solution": "16",
-          "oracle": "35 × 2/7 + 48 × 1/8 = 10 + 6 = 16 L.",
+          "prompt": "Se juntan 32 litros de colorante y agua en razón 1:3 con 18 litros de otra mezcla de colorante y agua en razón 2:7. ¿Qué porcentaje del volumen combinado es colorante?",
+          "solution": "24",
+          "oracle": "La primera mezcla aporta 32 × 1/4 = 8 L de colorante y la segunda, 18 × 2/9 = 4 L. Son 12 L de colorante en 50 L de mezcla, es decir, 24 %.",
           "objective_ids": [
             "PR-06"
           ]
@@ -320,132 +320,84 @@
           "mode": "clasificar",
           "level": "principiante",
           "objective_ids": [
-            "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
-            "PR-07"
+            "PR-01"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Razón directa: hallar el precio unitario y escalar la cantidad. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         },
         {
           "mode": "clasificar",
           "level": "intermedio",
           "objective_ids": [
             "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
             "PR-07"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Bonificación: distinguir unidades entregadas y cobradas para calcular el pago. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         },
         {
           "mode": "clasificar",
           "level": "avanzado",
           "objective_ids": [
             "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
             "PR-07"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Descuento: escalar la cantidad y ajustar el precio unitario por el descuento. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         },
         {
           "mode": "quiz",
           "level": "principiante",
           "objective_ids": [
-            "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
-            "PR-07"
+            "PR-01"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Razón directa: hallar el precio unitario y escalar la cantidad. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         },
         {
           "mode": "quiz",
           "level": "intermedio",
           "objective_ids": [
             "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
             "PR-07"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Bonificación: distinguir unidades entregadas y cobradas para calcular el pago. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         },
         {
           "mode": "quiz",
           "level": "avanzado",
           "objective_ids": [
             "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
             "PR-07"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Descuento: escalar la cantidad y ajustar el precio unitario por el descuento. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         },
         {
           "mode": "construir",
           "level": "principiante",
           "objective_ids": [
-            "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
-            "PR-07"
+            "PR-01"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Razón directa: hallar el precio unitario y escalar la cantidad. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         },
         {
           "mode": "construir",
           "level": "intermedio",
           "objective_ids": [
             "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
             "PR-07"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Bonificación: distinguir unidades entregadas y cobradas para calcular el pago. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         },
         {
           "mode": "construir",
           "level": "avanzado",
           "objective_ids": [
             "PR-01",
-            "PR-02",
-            "PR-03",
-            "PR-04",
-            "PR-05",
-            "PR-06",
             "PR-07"
           ],
-          "operation": "Correspondencia propuesta por familia; proveedor Play nativo R197; cotejo individual C09 pendiente, no prueba por título."
+          "operation": "Descuento: escalar la cantidad y ajustar el precio unitario por el descuento. Familia observada en el proveedor Play R197; correspondencia por ID pendiente para C09."
         }
       ],
       "acceptance": [
-        "Candidato aislado hasta G-REPASO/RDG_READY y comparación bilateral actual.",
-        "Conservar objetivos, transferencia sin ayudas y navegación; persistencia y prueba de navegador pendientes.",
+        "Ruta P1 con entrada de estudiante y docente. Requiere CI nativa y publicación Pages verificadas para acreditar visibilidad; RDG_READY, admisiones y C09 conservan sus gates propios.",
+        "Verificar transferencia sin pistas, reanudación por contexto y retorno al mismo subtema en navegador.",
         "No duplicar bancos ni atribuir aceptación a familias; distinguir evidencia compartida y evaluación por ID."
       ],
       "external_research": {
@@ -476,8 +428,8 @@
             "decision": "REFUERZA"
           }
         ],
-        "coverage_note": "15 familias de Estudio R169 y familias Play de proporcionalidad; mapa inicial por competencia. No se verificó correspondencia por ID.",
-        "stop_reason": "Reutilizar evidencia vigente para el corte P0/P1; falta comparación específica avanzada y forma PHUMA por ID.",
+        "coverage_note": "15 familias de Estudio R169 y familias Play de proporcionalidad; mapa inicial por competencia. No se verificó correspondencia por ID. El lote reservado de 24 candidatos de Simulacro y tres de Estudio contiene operaciones de PR-01 a PR-07. Se amplían los puentes de diferencias de tasa (PR-01), escala modificada (PR-02) y porcentaje de mezcla (PR-06). La pregunta 26 calibra la forma de razón directa. Para las extensiones queda pendiente un cotejo de forma y correspondencia individual. Los 450 Juegos se distribuyen en razón directa (90), cantidad con bonificación (150) y cantidad con descuento (210). En esas familias no se observó evaluación de PR-02 a PR-06.",
+        "stop_reason": "Se reutilizan la guía oficial y las fuentes complementarias del plan. Los casos de transferencia se ampliaron donde el lote reservado reveló una brecha de procedimiento. Sigue pendiente verificar forma, nivel y aplicación por ID.",
         "limitations": "Sin equivalencia psicométrica, no se declara C09 ni RDG_READY.",
         "profiles": [
           {
@@ -562,7 +514,7 @@
               "PHUMA-UNAH-2026"
             ],
             "action": "REFUERZA",
-            "rationale": "Conservar alcance aritmético y apoyos voluntarios, reutilizar evidencia didáctica de representaciones y ejemplos."
+            "rationale": "Conservar alcance aritmético y apoyos voluntarios, reutilizar evidencia didáctica de representaciones y ejemplos. El fundamento y el caso de transferencia ahora explicitan la operación: Hallar tasas unitarias, aplicar una razón constante y usar la diferencia entre tasas simultáneas para calcular una ventaja. El fundamento y el caso de transferencia ahora explicitan la operación: Convertir medidas a escala y conservar la longitud real cuando cambia el tamaño del dibujo. El fundamento y el caso de transferencia ahora explicitan la operación: Calcular la cantidad de un componente y su porcentaje después de combinar mezclas con razones diferentes."
           }
         ]
       },
@@ -596,14 +548,14 @@
             "objective_ids": [
               "PR-01"
             ],
-            "observable": "Conservar una razón directa y calcular/comparar tasas unitarias",
+            "observable": "Hallar tasas unitarias, aplicar una razón constante y usar la diferencia entre tasas simultáneas para calcular una ventaja.",
             "depth": "Reconocer relación y aplicar hasta la condición pertinente; no equivalencia psicométrica.",
             "diagnosis": "Actividad guiada PR-A1; distinguir error de relación sin penalización.",
-            "recovery": "Una razón compara cantidades mediante un cociente. Si la relación es directamente proporcional, multiplicar una cantidad por un factor multiplica la otra por el mismo factor; la tasa por unidad se conserva.",
+            "recovery": "Una razón compara cantidades mediante un cociente. Si la relación es directamente proporcional, la tasa por unidad se conserva. Para dos procesos simultáneos con tasas constantes en la misma unidad, la diferencia entre sus tasas indica cuánto aumenta o disminuye la ventaja en cada unidad de tiempo.",
             "return_path": "Navegación voluntaria y retorno contextual del motor compartido.",
             "clarity": "Consigna y unidades explícitas; ejemplo voluntario separado de transferencia.",
             "feedback": "Causa específica de cada alternativa, seguida del procedimiento.",
-            "worked_example": "Si 12 etiquetas cuestan L 18, cada una cuesta L 1.50; 18 etiquetas cuestan L 27. Para comparar paquetes, divide cada precio entre su cantidad.",
+            "worked_example": "Si 12 etiquetas cuestan L 18, el precio unitario es L 1,50. Para comparar ese precio con el de otro paquete, divide también el segundo precio entre su cantidad. Si un equipo clasifica 10 tarjetas por minuto y otro 6, empezando juntos el primero gana una ventaja de 4 tarjetas por minuto. Para tener 20 tarjetas de ventaja necesita 5 minutos.",
             "fading": "Primer fundamento visible, pasos opcionales, transferencia sin pistas.",
             "independent_oracle": "Reconstrucción desde los datos de cada estímulo en prueba focal, sin usar respuesta del candidato.",
             "transfer": "PR-T1",
@@ -626,28 +578,28 @@
               {
                 "id": "f",
                 "type": "FUNDAMENTO",
-                "description": "Una razón compara cantidades mediante un cociente. Si la relación es directamente proporcional, multiplicar una cantidad por un factor multiplica la otra por el mismo factor; la tasa por unidad se conserva.",
+                "description": "Una razón compara cantidades mediante un cociente. Si la relación es directamente proporcional, la tasa por unidad se conserva. Para dos procesos simultáneos con tasas constantes en la misma unidad, la diferencia entre sus tasas indica cuánto aumenta o disminuye la ventaja en cada unidad de tiempo.",
                 "depth": "Comprensión",
                 "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
               },
               {
                 "id": "b",
                 "type": "PUENTE_CONCEPTUAL",
-                "description": "Divide para hallar la tasa o identifica el factor de escala; multiplica por la cantidad solicitada y comprueba las unidades.",
+                "description": "Si 12 etiquetas cuestan L 18, el precio unitario es L 1,50. Para comparar ese precio con el de otro paquete, divide también el segundo precio entre su cantidad. Si un equipo clasifica 10 tarjetas por minuto y otro 6, empezando juntos el primero gana una ventaja de 4 tarjetas por minuto. Para tener 20 tarjetas de ventaja necesita 5 minutos.",
                 "depth": "Aplicación guiada",
                 "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
               },
               {
                 "id": "c",
                 "type": "COMPETENCIA_CURRICULAR",
-                "description": "Conservar una razón directa y calcular/comparar tasas unitarias",
+                "description": "Hallar tasas unitarias, aplicar una razón constante y usar la diferencia entre tasas simultáneas para calcular una ventaja.",
                 "depth": "Aplicación",
                 "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
               },
               {
                 "id": "t",
                 "type": "TRANSFERENCIA",
-                "description": "Un equipo registra 35 muestras en 10 minutos a ritmo constante. ¿Cuántas muestras registra en 18 minutos?",
+                "description": "Un equipo codifica 28 registros cada 4 minutos y otro 45 cada 5 minutos. Comienzan juntos y mantienen sus ritmos. ¿Cuántos minutos necesita el segundo para completar 18 registros más que el primero?",
                 "depth": "Autónoma",
                 "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
               }
@@ -740,14 +692,14 @@
             "objective_ids": [
               "PR-02"
             ],
-            "observable": "Interpretar escalas y convertir unidades manteniendo su correspondencia",
+            "observable": "Convertir medidas a escala y conservar la longitud real cuando cambia el tamaño del dibujo.",
             "depth": "Reconocer relación y aplicar hasta la condición pertinente; no equivalencia psicométrica.",
             "diagnosis": "Actividad guiada PR-A2; distinguir error de relación sin penalización.",
-            "recovery": "Una escala indica la correspondencia dibujo-realidad. En 1:n ambas medidas están inicialmente en la misma unidad: multiplica la longitud dibujada por n y luego convierte.",
+            "recovery": "En la escala 1:n, multiplica la longitud del dibujo por n para obtener la longitud real en la misma unidad. Si el dibujo se amplía o reduce por un factor, la longitud real permanece fija. Cada unidad del dibujo nuevo representa la equivalencia original dividida por ese factor.",
             "return_path": "Navegación voluntaria y retorno contextual del motor compartido.",
             "clarity": "Consigna y unidades explícitas; ejemplo voluntario separado de transferencia.",
             "feedback": "Causa específica de cada alternativa, seguida del procedimiento.",
-            "worked_example": "En un plano 1:750, 4 cm equivalen a 3000 cm reales, es decir 30 m; si el mapa indica km por cm, multiplica directamente por esa tasa.",
+            "worked_example": "En un plano 1:750, 4 cm representan 30 m. Si se amplía al 200 % del tamaño inicial, el mismo tramo mide 8 cm en el nuevo dibujo y sigue representando 30 m. Cada centímetro nuevo representa 30 ÷ 8 = 3,75 m.",
             "fading": "Primer fundamento visible, pasos opcionales, transferencia sin pistas.",
             "independent_oracle": "Reconstrucción desde los datos de cada estímulo en prueba focal, sin usar respuesta del candidato.",
             "transfer": "PR-T2",
@@ -770,28 +722,28 @@
               {
                 "id": "f",
                 "type": "FUNDAMENTO",
-                "description": "Una escala indica la correspondencia dibujo-realidad. En 1:n ambas medidas están inicialmente en la misma unidad: multiplica la longitud dibujada por n y luego convierte.",
+                "description": "En la escala 1:n, multiplica la longitud del dibujo por n para obtener la longitud real en la misma unidad. Si el dibujo se amplía o reduce por un factor, la longitud real permanece fija. Cada unidad del dibujo nuevo representa la equivalencia original dividida por ese factor.",
                 "depth": "Comprensión",
                 "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
               },
               {
                 "id": "b",
                 "type": "PUENTE_CONCEPTUAL",
-                "description": "Escribe primero las unidades, aplica el factor y convierte al final.",
+                "description": "En un plano 1:750, 4 cm representan 30 m. Si se amplía al 200 % del tamaño inicial, el mismo tramo mide 8 cm en el nuevo dibujo y sigue representando 30 m. Cada centímetro nuevo representa 30 ÷ 8 = 3,75 m.",
                 "depth": "Aplicación guiada",
                 "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
               },
               {
                 "id": "c",
                 "type": "COMPETENCIA_CURRICULAR",
-                "description": "Interpretar escalas y convertir unidades manteniendo su correspondencia",
+                "description": "Convertir medidas a escala y conservar la longitud real cuando cambia el tamaño del dibujo.",
                 "depth": "Aplicación",
                 "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
               },
               {
                 "id": "t",
                 "type": "TRANSFERENCIA",
-                "description": "Una maqueta tiene escala 1:320 y un puente mide 15 cm. ¿Cuántos metros representa?",
+                "description": "El dibujo original de una pasarela usa la escala 1:240. Una copia se amplía al 160 % del tamaño original. En esa copia, la pasarela mide 18 cm. ¿Cuántos metros mide la pasarela en realidad?",
                 "depth": "Autónoma",
                 "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
               }
@@ -1316,14 +1268,14 @@
             "objective_ids": [
               "PR-06"
             ],
-            "observable": "Calcular la cantidad de un componente con razones de mezcla y sumar aportes",
+            "observable": "Calcular la cantidad de un componente y su porcentaje después de combinar mezclas con razones diferentes.",
             "depth": "Reconocer relación y aplicar hasta la condición pertinente; no equivalencia psicométrica.",
             "diagnosis": "Actividad guiada PR-A6; distinguir error de relación sin penalización.",
-            "recovery": "En una mezcla de razón a:b, la fracción del primer componente es a/(a+b). Si se combinan mezclas diferentes, calcula primero la cantidad del componente en cada una y luego suma.",
+            "recovery": "En una mezcla de razón a:b, la fracción del primer componente es a/(a+b). Calcula y suma la cantidad de ese componente en cada mezcla. Si se pide su porcentaje final, divide la cantidad combinada del componente entre el volumen total combinado y multiplica por 100.",
             "return_path": "Navegación voluntaria y retorno contextual del motor compartido.",
             "clarity": "Consigna y unidades explícitas; ejemplo voluntario separado de transferencia.",
             "feedback": "Causa específica de cada alternativa, seguida del procedimiento.",
-            "worked_example": "En 30 L de razón 2:3 hay 12 L del primer componente. En 20 L de razón 1:4 hay 4 L; juntos aportan 16 L, no el promedio simple de las razones.",
+            "worked_example": "En 30 L de razón 2:3 hay 12 L del primer componente. En 20 L de razón 1:4 hay 4 L. En total, el componente ocupa 16 L de 50 L, es decir, 32 %.",
             "fading": "Primer fundamento visible, pasos opcionales, transferencia sin pistas.",
             "independent_oracle": "Reconstrucción desde los datos de cada estímulo en prueba focal, sin usar respuesta del candidato.",
             "transfer": "PR-T6",
@@ -1346,28 +1298,28 @@
               {
                 "id": "f",
                 "type": "FUNDAMENTO",
-                "description": "En una mezcla de razón a:b, la fracción del primer componente es a/(a+b). Si se combinan mezclas diferentes, calcula primero la cantidad del componente en cada una y luego suma.",
+                "description": "En una mezcla de razón a:b, la fracción del primer componente es a/(a+b). Calcula y suma la cantidad de ese componente en cada mezcla. Si se pide su porcentaje final, divide la cantidad combinada del componente entre el volumen total combinado y multiplica por 100.",
                 "depth": "Comprensión",
                 "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
               },
               {
                 "id": "b",
                 "type": "PUENTE_CONCEPTUAL",
-                "description": "Divide por el total de partes y multiplica por las partes del componente en cada mezcla.",
+                "description": "En 30 L de razón 2:3 hay 12 L del primer componente. En 20 L de razón 1:4 hay 4 L. En total, el componente ocupa 16 L de 50 L, es decir, 32 %.",
                 "depth": "Aplicación guiada",
                 "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
               },
               {
                 "id": "c",
                 "type": "COMPETENCIA_CURRICULAR",
-                "description": "Calcular la cantidad de un componente con razones de mezcla y sumar aportes",
+                "description": "Calcular la cantidad de un componente y su porcentaje después de combinar mezclas con razones diferentes.",
                 "depth": "Aplicación",
                 "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
               },
               {
                 "id": "t",
                 "type": "TRANSFERENCIA",
-                "description": "Se combinan 35 litros de mezcla con razón colorante:agua 2:5 y 48 litros de otra con razón 1:7. ¿Cuántos litros de colorante contienen juntas?",
+                "description": "Se juntan 32 litros de colorante y agua en razón 1:3 con 18 litros de otra mezcla de colorante y agua en razón 2:7. ¿Qué porcentaje del volumen combinado es colorante?",
                 "depth": "Autónoma",
                 "provenance": "PENDING_VALIDATION: diseño a partir de PHUMA p. 6 y familias existentes R169"
               }

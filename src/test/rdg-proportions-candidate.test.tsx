@@ -8,12 +8,12 @@ import {readFileSync} from "node:fs";
 afterEach(cleanup);
 // Independent numeric reconstruction: only visible prompt numbers, no generator or key input.
 const solve:Record<string,(n:number[])=>number>={
- "PR-A1":([m,c,w])=>c*w/m,"PR-T1":([q,t,w])=>q*w/t,
- "PR-A2":([a,b,c])=>b*c/(100*a),"PR-T2":([a,b,c])=>b*c/(100*a),
+ "PR-A1":([m,c,w])=>c*w/m,"PR-T1":([first,firstTime,second,secondTime,gap])=>gap/(second/secondTime-first/firstTime),
+ "PR-A2":([a,b,c])=>b*c/(100*a),"PR-T2":([drawing,real,scale,length])=>length*real/(drawing*scale),
  "PR-A3":([hours])=>5*hours/15,"PR-T3":([hours,elapsed])=>8*(hours-elapsed)/6,
  "PR-A4":([sum,a,b])=>sum*b/(a+b),"PR-T4":([a,b,x,y,added])=>added*y/x,
  "PR-A5":([p,t,w])=>p/(3*t)*5*w,"PR-T5":([r,t,s,total])=>(total-r*t)/s,
- "PR-A6":([v,a,b,w,c,d])=>v*a/(a+b)+w*c/(c+d),"PR-T6":([v,a,b,w,c,d])=>v*a/(a+b)+w*c/(c+d),
+ "PR-A6":([v,a,b,w,c,d])=>v*a/(a+b)+w*c/(c+d),"PR-T6":([v,a,b,w,c,d])=>100*(v*a/(a+b)+w*c/(c+d))/(v+w),
  "PR-A7":([price,total])=>price/4*(total-2),"PR-T7":([price,delivered,free,discount])=>price/6*(delivered-free)*(100-discount)/100
 };
 it("Proporciones: every real candidate decision, voluntary examples, feedback and no transfer aids",()=>{
@@ -32,8 +32,8 @@ it("Proporciones: every real candidate decision, voluntary examples, feedback an
  }
 });
 it.each([
- ["PR-T1", "Registro de muestras"],
- ["PR-T2", "Un puente en la maqueta"],
+ ["PR-T1", "Dos equipos de registro"],
+ ["PR-T2", "El dibujo de una pasarela"],
  ["PR-T3", "Cambio de equipos"],
  ["PR-T4", "Piezas de una colección"],
  ["PR-T5", "Un encargo de impresión"],
