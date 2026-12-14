@@ -10,6 +10,7 @@ on:
       - 'src/pages-client.tsx'
       - 'src/components/review/ReviewEntry.tsx'
       - 'src/lib/rdg/arithmetic-pilots.ts'
+      - 'src/lib/rdg/arithmetic-review-entries.ts'
       - 'src/components/games/TeacherGameReview.tsx'
       - 'src/lib/teacher-game-scopes.ts'
       - 'src/components/review/OperationsReviewR6.tsx'

@@ -940,6 +940,13 @@ test('ESPANOL-01 keeps Idea principal independent of the seven Vocabulario Quiz'
   selection_paths:['qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R2-base-quiz.json'],ledger_paths:[]};
  const live=await loadOperationalFront(vocab);
  assert.deepEqual(live.stale_dependencies,[contract.data_path]);
+ const previewPath='src/components/review/ReviewEntry.tsx';
+ const preview=readFileSync(previewPath,'utf8');
+ const changedPreview=preview.replace('rdg:', 'different-progress-namespace:');
+ assert.notEqual(changedPreview,preview);
+ const {scopedReviewDependency}=await import('./route-scope-compatibility.mjs');
+ const changedBytes=Buffer.from(changedPreview);
+ assert.equal(scopedReviewDependency(contract.block_id,previewPath,contract.dependency_hashes[previewPath],()=>changedBytes),changedBytes);
  assert.equal(live.counts.new_pass,0);
  const currentDispatch=productionDispatch([idea,vocab],[{block_id:vocab.block_id,...live,work_queue:prioritizePending(live,[])}]);
  assert.deepEqual(currentDispatch.first_wave.map(x=>x.scope),[idea.scope,vocab.scope]);

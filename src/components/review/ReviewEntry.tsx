@@ -1,4 +1,5 @@
 import { lazy, type ReactNode } from "react";
+import { arithmeticReviewEntries } from "@/lib/rdg/arithmetic-review-entries";
 import type { StudySelection } from "@/lib/study-context";
 import type { ReviewRoute } from "./SharedReview";
 
@@ -37,28 +38,7 @@ export const teacherReviewCandidates = [
       2,
     ),
   },
-  {
-    id: "fracciones",
-    area: "matematicas",
-    topic: "Aritmética",
-    title: "Fracciones",
-    Preview: reviewPreview(
-      "fracciones",
-      () => import("@/lib/rdg/arithmetic-pilots").then((m) => m.FRACTIONS_REVIEW),
-      2,
-    ),
-  },
-  {
-    id: "porcentajes",
-    area: "matematicas",
-    topic: "Aritmética",
-    title: "Porcentajes",
-    Preview: reviewPreview(
-      "porcentajes",
-      () => import("@/lib/rdg/arithmetic-pilots").then((m) => m.PERCENTAGES_REVIEW),
-      2,
-    ),
-  },
+  ...arithmeticReviewEntries.map(({ load, ...entry }) => ({ ...entry, Preview: reviewPreview(entry.id, load, 2) })),
 ] as const;
 
 export function reviewCandidateFor({ area, tema, subtema }: StudySelection) {
