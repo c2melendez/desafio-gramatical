@@ -37,15 +37,15 @@ try{
  for(const [areaIndex,area] of AREAS.entries()){
   await page.locator('section[aria-labelledby="select-area"] button').nth(areaIndex).click();
   for(const topic of area.topics){
-   await page.getByLabel("Tema de estudio").selectOption(topic.name);
+   await page.locator('section[aria-labelledby="select-topic"]').getByLabel("Tema de estudio").selectOption(topic.name);
    for(const subtopic of topic.subtopics){
-    await page.getByLabel("Subtema de estudio").selectOption(subtopic);
+    await page.locator('section[aria-labelledby="select-topic"]').getByLabel("Subtema de estudio").selectOption(subtopic);
     for(const [modeIndex,mode] of GAME_IDS.entries()){
      await page.locator('section[aria-labelledby="select-game"] button').nth(modeIndex).click();
      for(const [levelIndex,level] of LEVELS.entries()){
       const cell={area:area.id,topic:topic.name,subtopic,mode,level};
       const key=cellKey(cell);
-      const params=new URLSearchParams({area:area.id,tema:topic.name,subtema,modo:mode,nivel:level});
+      const params=new URLSearchParams({area:area.id,tema:topic.name,subtema:subtopic,modo:mode,nivel:level});
       const homeUrl=base+"/?"+params.toString();
       const stats=byArea[area.id];
       stats.cells++;
