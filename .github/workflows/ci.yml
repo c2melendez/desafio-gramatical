@@ -770,8 +770,8 @@ jobs:
             if [ "$code" -ne 0 ]; then failures=$((failures + 1)); fi
           }
           audit privacy env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-m4-browser-r5.mjs
-          audit gameplay env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-game-progression.mjs
-          audit spanish env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-spanish-navigation.mjs
+          audit gameplay env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-game-progression-expanded.mjs
+          audit spanish env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-spanish-navigation-expanded.mjs
           audit cell_matrix env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-game-cell-matrix.mjs
           audit reading env RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-rdg-candidates-browser.mjs
           audit operations env RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-operations-r5-browser.mjs
