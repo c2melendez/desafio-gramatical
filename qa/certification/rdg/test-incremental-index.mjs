@@ -884,6 +884,16 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  assert.ok(report.missing_historical_bindings.includes('src/lib/science-m3.ts'));
  assert.ok(!report.missing_historical_bindings.includes('src/lib/science-cell-r147-oracle.ts'));
  assert.equal(report.revalidation,'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT');
+ assert.equal(report.current_revalidation.records.length,9);
+ assert.equal(report.current_revalidation.positions,450);
+ assert.equal(report.current_revalidation.new_pass,0);
+ assert.ok(report.current_revalidation.records.every(row=>row.oracle_status==='VERIFIED'&&row.ui_paths===8));
+ const {observeCurrentCE01Revalidation}=await import('./cell-ce01-dependency-evidence.mjs');
+ const receipt=JSON.parse(readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json','utf8'));
+ const input={files:report.files,historicalBlob:report.historical_receipt_blob,missing:report.missing_historical_bindings};
+ const mutated=structuredClone(receipt);
+ mutated.dependencies['src/lib/science-m3.ts']='0'.repeat(64);
+ assert.equal(observeCurrentCE01Revalidation(mutated,input),null);
  const graph={'src/lib/science-m3.ts':[]},p='src/lib/science-m3.ts';
  const changed=bindCellCE01Graph(graph,()=>Buffer.from('committed'),path=>Buffer.from(path===p?'different':'committed'));
  assert.notEqual(changed[p].sha256,changed[p].checkout_sha256);
