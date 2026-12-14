@@ -4,7 +4,7 @@ import { IDEA_PRINCIPAL_ROUTE } from "./reading-cell-candidates";
 const titleSynthesis: ReviewTask = {
   id: "IP-T3",
   objectiveIds: ["IP-03"],
-  title: "Una síntesis para el taller",
+  title: "El taller de fotografías",
   prompt: "En un taller sobre fotografías familiares, se recomienda guardarlas en un lugar seco para evitar que se deterioren. También se enseña a agruparlas por fecha para encontrar con facilidad las de cada época. ¿Qué título sintetiza mejor el contenido del taller?",
   options: [
     "Cómo proteger del deterioro las fotografías familiares",
@@ -28,6 +28,7 @@ const transferRevisions = new Map<string, Partial<ReviewTask>>([
   [
     "IP-T1",
     {
+      title: "El huerto del grupo",
       options: [
         "El grupo aprovecha agua de lluvia para regar el huerto",
         "El grupo guarda agua de lluvia en depósitos cerrados",
@@ -44,6 +45,7 @@ const transferRevisions = new Map<string, Partial<ReviewTask>>([
   [
     "IP-T2",
     {
+      title: "Talleres y vecinos",
       options: [
         "Los talleres ajustan su horario y comprueban cada mes cómo evoluciona el ruido",
         "Los vecinos reorganizan sus reuniones y resuelven las molestias del barrio",

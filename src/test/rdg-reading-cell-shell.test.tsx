@@ -40,7 +40,7 @@ for(const [title,feedback] of cases)it("IP-T3 explica la cobertura de «"+title+
   fireEvent.click(choices().getByRole("button",{name:task.answer,exact:true}));
   continueReview();
  }
- expect(screen.getByRole("heading",{name:"Una síntesis para el taller"})).toBeVisible();
+ expect(screen.getByRole("heading",{name:"El taller de fotografías"})).toBeVisible();
  expect(screen.queryByRole("region",{name:"Organizador de razonamiento"})).not.toBeInTheDocument();
  expect(screen.queryByRole("status")).not.toBeInTheDocument();
  fireEvent.click(choices().getByRole("button",{name:title,exact:true}));
@@ -53,6 +53,7 @@ for(const [title,feedback] of cases)it("IP-T3 explica la cobertura de «"+title+
 it("Idea principal: la transferencia distingue detalles ciertos, propósito e inferencias exageradas", () => {
  const route = resolveReviewCandidate(idea)!;
  const [literal, inference] = route.transfer;
+ expect(route.transfer.map(({title})=>title)).toEqual(["El huerto del grupo","Talleres y vecinos","El taller de fotografías"]);
  expect(literal.options).toHaveLength(4);
  expect(literal.options.filter(option => option === literal.answer)).toHaveLength(1);
  expect(literal.errors["El grupo guarda agua de lluvia en depósitos cerrados"]).toMatch(/cómo se almacena.*finalidad/);
