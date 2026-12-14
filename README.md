@@ -2,18 +2,19 @@
 
 Plataforma independiente para practicar mediante juegos las competencias que se estudian para PHUMA, manteniendo el diseño y el historial de **Desafío Gramatical**.
 
-- **Aplicación:** https://desafio-gramatical.onrender.com/
+- **Aplicación publicada en GitHub Pages:** https://c2melendez.github.io/desafio-gramatical/
+- **Publicación:** [workflow de Pages](.github/workflows/pages-docente.yml) tras verificar la CI de `main`. El [marcador de revisión](https://c2melendez.github.io/desafio-gramatical/revision-docente.txt) identifica el SHA servido.
 - **Repositorio:** https://github.com/c2melendez/desafio-gramatical
 - **Catálogo:** 5 áreas, 19 temas, 90 subtemas
 - **Juegos disponibles:** cinco áreas (Español, Matemáticas, Ciencias Naturales, Ciencias Sociales y Habilidades Blandas), 90 subtemas, tres modalidades y tres niveles; 810 combinaciones de juego/nivel. El inventario técnico M3/CORTE registra 40.500 posiciones; no implica independencia cognitiva ni revisión docente aprobada.
 - **M4 en ejecución:** auditoría transversal ejecutable `scripts/audit-m4-global.mjs`, obligatoria en CI; accesibilidad manual, rendimiento real y certificación editorial permanecen sujetos a evidencia diferenciada.
 - **Historial:** se conservan registros locales de partidas antiguas; puntos de juego distintos de cualquier puntaje PHUMA oficial.
 
-## Política de corridas ampliadas
+## Política histórica de corridas ampliadas
 
-Se adopta una meta aproximada de **tres subtemas pendientes por corrida: 405 ejercicios nuevos si parten de cero**, para completar 10/15/20 en cada juego. La prioridad es **terminar los subtemas del tema actual antes de cambiar de tema**. Una corrida solo se declara completa después de **GitHub Actions success y despliegue Render Live en el mismo commit**, con auditoría aprobada. Si quedan menos de tres subtemas en el tema, se informa un bloque menor, sin trasladar trabajo de otra área para simular la cuota. Véanse [política operativa](docs/politica-corridas-bloques.md), [hoja de ruta por subtema](docs/hoja-ruta-expansion-phuma.md) e [informe del primer bloque](docs/corrida-bloque-lectura-324.md).
+Se adopta una meta aproximada de **tres subtemas pendientes por corrida: 405 ejercicios nuevos si parten de cero**, para completar 10/15/20 en cada juego. La prioridad es **terminar los subtemas del tema actual antes de cambiar de tema**. En esa etapa se exigían CI y despliegue en el mismo commit, con auditoría aprobada. Si quedan menos de tres subtemas en el tema, se informa un bloque menor, sin trasladar trabajo de otra área para simular la cuota. Véanse [política operativa](docs/politica-corridas-bloques.md), [hoja de ruta por subtema](docs/hoja-ruta-expansion-phuma.md) e [informe del primer bloque](docs/corrida-bloque-lectura-324.md).
 
-> **Política histórica de ejecución (17-11-2026; sustituida por v7.8.1):** las antiguas metas de 324 y 405 registros por corrida describen entregas históricas. El nuevo sistema modular prioriza terminar el bloque abierto, después finalizar **una sola área** en Núcleo 10/15/20, Ampliación 20/35/45 y Completo 30/50/70 por combinación elegible. Los paquetes orientativos de 450 y 900 no sustituyen el cierre ni la auditoría. M0 sigue EN_CURSO hasta que su runner tenga todas las etapas obligatorias PASS y CI/Render correspondan al mismo SHA. [Evidencia de esta ejecución](docs/m0-evidencia-sesion-20261117.md).
+> **Política histórica de ejecución (17-11-2026; sustituida por v7.8.1):** las antiguas metas de 324 y 405 registros por corrida describen entregas históricas. El nuevo sistema modular prioriza terminar el bloque abierto, después finalizar **una sola área** en Núcleo 10/15/20, Ampliación 20/35/45 y Completo 30/50/70 por combinación elegible. Los paquetes orientativos de 450 y 900 no sustituyen el cierre ni la auditoría. La evidencia enlazada conserva los requisitos y resultados de aquella ejecución. [Evidencia de esta ejecución](docs/m0-evidencia-sesion-20261117.md).
 
 ## Fase A — ampliación verificable
 
