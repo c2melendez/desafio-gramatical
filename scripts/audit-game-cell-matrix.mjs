@@ -117,10 +117,19 @@ try{
  await context.close();
  await browser.close();
 }
+const scopeKey=item=>[item.area,item.topic,item.subtopic].join("|");
+const scopes=[...new Map(cells.map(item=>[scopeKey(item),{area:item.area,topic:item.topic,subtopic:item.subtopic}])).values()];
+const repasoAvailableScopes=new Set(results.filter(item=>item.repasoAvailable).map(scopeKey));
+const missingRepasoScopes=scopes.filter(item=>!repasoAvailableScopes.has(scopeKey(item)));
+const repasoByArea=Object.fromEntries(AREAS.map(area=>{
+ const areaScopes=scopes.filter(item=>item.area===area.id);
+ const available=areaScopes.filter(item=>repasoAvailableScopes.has(scopeKey(item))).length;
+ return [area.id,{subtopics:areaScopes.length,available,missing:areaScopes.length-available}];
+}));
 const report={module:"M4",kind:"GAME_CELL_MATRIX_810",status:issues.length?"FAIL":"PASS",
  sha:process.env.GITHUB_SHA??"local",total_cells:cells.length,launch_samples:launchSamples.size,subtopics:AREAS.reduce((n,a)=>n+a.topics.reduce((m,t)=>m+t.subtopics.length,0),0),
- by_area:byArea,results,issues,
- limitations:"Las 810 celdas se contrastan en selección, disponibilidad, meta, CTA, destino y contexto de Modo Repaso. El arranque real se muestrea por área×modalidad×nivel (máximo 45 rutas) para acotar el coste del navegador; no juega diez rondas en cada celda ni acredita independencia, oráculos o aceptación académica/psicométrica."};
+ by_area:byArea,repaso_coverage:{status:missingRepasoScopes.length?"PARTIAL":"COMPLETE",target_subtopics:scopes.length,available_subtopics:repasoAvailableScopes.size,missing_subtopics:missingRepasoScopes.length,by_area:repasoByArea,missing_scopes:missingRepasoScopes},results,issues,
+ limitations:"Las 810 celdas se contrastan en selección, disponibilidad, meta, CTA, destino y contexto de Modo Repaso. El arranque real se muestrea por área×modalidad×nivel (máximo 45 rutas) para acotar el coste del navegador; no juega diez rondas en cada celda ni acredita independencia, oráculos o aceptación académica/psicométrica. La cobertura de Repaso se informa por separado y no se convierte en aceptación ni en gate de esta matriz."};
 writeFileSync("m4-cell-matrix-evidence/report.json",JSON.stringify(report,null,2)+"\n");
 console.log(JSON.stringify({status:report.status,total_cells:report.total_cells,active:Object.values(byArea).reduce((n,x)=>n+x.active,0),
  planned:Object.values(byArea).reduce((n,x)=>n+x.planned,0),launched:Object.values(byArea).reduce((n,x)=>n+x.launched,0),launch_samples:launchSamples.size,issues:issues.length},null,2));
