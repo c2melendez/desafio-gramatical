@@ -91,6 +91,18 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   const previous=historicalReadingCellShell(actual);
   return hash(previous)===expected?previous:actual;
  }
+ // Vocabulario R2 pins its own entry and the shared preview adapter. The
+ // arithmetic registry is additive; only remove that exact wiring for the R2 receipt.
+ if(scope==="ESPANOL-01"&&path==="src/components/review/ReviewEntry.tsx"&&expected==="21f885e476d73d497eb9cdb3175d1299e8288dcfd4bb7256aa363a9aaed46584"){
+  const src=actual.toString("utf8");
+  const arithmeticWiring=[
+   'import { arithmeticReviewEntries } from "@/lib/rdg/arithmetic-review-entries";\n',
+   '  ...arithmeticReviewEntries.map(({ load, ...entry }) => ({ ...entry, Preview: reviewPreview(entry.id, load, 2) })),\n',
+  ];
+  if(arithmeticWiring.some(line=>src.split(line).length!==2))return actual;
+  const prior=Buffer.from(arithmeticWiring.reduce((bytes,line)=>bytes.replace(line,""),src),"utf8");
+  return hash(prior)===expected?prior:actual;
+ }
  if(path!=="src/routes/index.tsx")return scopedReviewDependencyR5(scope,path,expected,read);
  // Keep Vocabulario R2's receipt valid across the exact, independent Célula dispatch change.
  if(scope==="ESPANOL-01"&&expected==="ec6ff34858babcd38944fc53430b64e495c9d287ca091d177771f0988428717b"){

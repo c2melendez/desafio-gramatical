@@ -20,6 +20,21 @@ const solve:Record<string,(n:number[])=>string>={
  "FR-A1":reduced,"FR-T1":reduced,
  "FR-A2":n=>"El recipiente con "+higher(n),"FR-T2":n=>"La bobina con "+higher(n),
  "FR-A3":difference,"FR-T3":difference,
+ "FR-A4":([a,b,c,d,e,f])=>String(((a*d+c*b)*f)/(b*d*e)),
+ "FR-T4":([a,b,c,d,e,f])=>String(((a*d-c*b)*f)/(b*d*e)),
+ "FR-A5":([total,a,b,c,d])=>String(total*(b-a)*(d-c)/(b*d)),
+ "FR-T5":([a,b,c,d,saldo])=>String(saldo*b*d/((b-a)*(d-c))),
+ "FR-A6":([a,b,c,d,e,f])=>reduced([a*c*f+e*b*d,b*d*f]),
+ "FR-T6":([a,b,c,d,e,f,g,h])=>reduced([a*c*f*h-e*g*b*d,b*d*f*h]),
+ "PC-A6":([total,a,b])=>String(total-total*(a+b)/100),
+ "PC-T6":([total,a,b])=>String(total-total*(a+b)/100),
+ "PC-A7":([n,m,a,b])=>String((n*a+m*b)/(n+m)),
+ "PC-T7":([n,a,m,b])=>String((n*a+m*b)/(n+m)),
+ "PC-A8":([initial,current])=>String((initial-current)/current*100),
+ "PC-T8":([target,current])=>String((target-current)/current*100),
+ "PC-A4":([before,after])=>String(after-before),"PC-T4":([before,after])=>String(after-before),
+ "PC-A5":([first,total,second])=>String(total*(100-first)*(100-second)/10000),
+ "PC-T5":([total,first,second])=>String(total*(100+first)*(100-second)/10000),
  "PC-A1":([base,percent])=>String(base*percent/100),"PC-T1":([base,percent])=>String(base*percent/100),
  "PC-A2":([amount,percent])=>String(amount*100/(100-percent)),"PC-T2":([percent,amount])=>String(amount*100/(100+percent)),
  "PC-A3":variation,"PC-T3":variation,
@@ -28,16 +43,17 @@ const normalize=(s:string)=>s.normalize("NFKC").toLocaleLowerCase("es").trim().r
 const modes:Mode[]=["clasificar","quiz","construir"];
 
 const contexts = [
-  [FRACTIONS_REVIEW, ["El archivo de fichas", "Las bobinas de hilo", "Los talleres de lámparas"]],
-  [PERCENTAGES_REVIEW, ["Las invitaciones al evento", "El pedido de cajas", "Los préstamos de la biblioteca"]],
+  [FRACTIONS_REVIEW, ["El archivo de fichas", "Las bobinas de hilo", "Los talleres de lámparas", "Las tiras de papel", "La reserva de pintura", "Las porciones de masa"]],
+  [PERCENTAGES_REVIEW, ["Las invitaciones al evento", "El pedido de cajas", "Los préstamos de la biblioteca", "Las entregas a tiempo", "El registro del depósito", "Las plazas del encuentro", "Los envíos de dos días", "Las reservas de papel"]],
 ] as const;
 
 for(const [route, titles] of contexts){
  it(route.title+" vincula su plan a las decisiones visibles y a un oráculo independiente",()=>{
   const p=JSON.parse(readFileSync("qa/certification/rdg/plans/MATEMATICAS-01-"+route.title+".json","utf8")).route_specs[0];
   expect(p.activities.map((a:{id:string;prompt:string})=>[a.id,a.prompt])).toEqual(route.lessons.map(q=>[q.id,q.prompt]));
-  expect(p.transfer_tasks.map((a:{prompt:string;solution:string})=>[a.prompt,a.solution])).toEqual(route.transfer.map(q=>[q.prompt,q.answer]));
-  expect(new Set(route.lessons.map(q=>q.options.indexOf(q.answer))).size).toBe(route.lessons.length);
+  expect(p.transfer_tasks.map((a:{prompt:string;solution:string;objective_ids:string[]})=>[a.prompt,a.solution,a.objective_ids])).toEqual(route.transfer.map(q=>[q.prompt,q.answer,q.objectiveIds]));
+  expect(p.activities.map((a:{objective_ids:string[]})=>a.objective_ids)).toEqual(route.lessons.map(q=>q.objectiveIds));
+  expect(new Set(route.lessons.map(q=>q.options.indexOf(q.answer))).size).toBe(4);
   for(const [transfer,tasks] of [[false,route.lessons],[true,route.transfer]] as const)for(const task of tasks){
    const inputs=Array.from(task.prompt.matchAll(/\d+/g),q=>Number(q[0]));
    const expected=solve[task.id](inputs);

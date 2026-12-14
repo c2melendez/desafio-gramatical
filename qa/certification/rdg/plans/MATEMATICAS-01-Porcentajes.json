@@ -38,8 +38,8 @@
       "objectives": [
         {
           "id": "PC-01",
-          "statement": "Calcular la parte que representa una tasa de una base dada.",
-          "operation": "Calcular la parte que representa una tasa de una base dada.",
+          "statement": "Calcular una parte a partir de la tasa o recuperar la tasa a partir de los conteos.",
+          "operation": "Calcular una parte a partir de la tasa o recuperar la tasa a partir de los conteos.",
           "depth": "Preparación aritmética cualitativa",
           "source_refs": [
             "PHUMA-UNAH-2026"
@@ -48,8 +48,8 @@
         },
         {
           "id": "PC-02",
-          "statement": "Recuperar la base original a partir de una cantidad final y su factor.",
-          "operation": "Recuperar la base original a partir de una cantidad final y su factor.",
+          "statement": "Recuperar la base a partir de una parte o un valor posterior a un cambio.",
+          "operation": "Recuperar la base a partir de una parte o un valor posterior a un cambio.",
           "depth": "Preparación aritmética cualitativa",
           "source_refs": [
             "PHUMA-UNAH-2026"
@@ -58,8 +58,58 @@
         },
         {
           "id": "PC-03",
-          "statement": "Comparar el inicio y el final usando como denominador la cantidad inicial.",
-          "operation": "Comparar el inicio y el final usando como denominador la cantidad inicial.",
+          "statement": "Medir la variación global respecto al valor inicial.",
+          "operation": "Medir la variación global respecto al valor inicial.",
+          "depth": "Preparación aritmética cualitativa",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "HYPOTHESIS"
+        },
+        {
+          "id": "PC-04",
+          "statement": "Distinguir la diferencia entre tasas del cambio porcentual relativo.",
+          "operation": "Distinguir la diferencia entre tasas del cambio porcentual relativo.",
+          "depth": "Preparación aritmética cualitativa",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "HYPOTHESIS"
+        },
+        {
+          "id": "PC-05",
+          "statement": "Calcular complementos, aumentos y descuentos simples o sucesivos, tomando la base de cada paso.",
+          "operation": "Calcular complementos, aumentos y descuentos simples o sucesivos, tomando la base de cada paso.",
+          "depth": "Preparación aritmética cualitativa",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "HYPOTHESIS"
+        },
+        {
+          "id": "PC-06",
+          "statement": "Combinar porcentajes de grupos disjuntos con base común y calcular el complemento.",
+          "operation": "Combinar porcentajes de grupos disjuntos con base común y calcular el complemento.",
+          "depth": "Preparación aritmética cualitativa",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "HYPOTHESIS"
+        },
+        {
+          "id": "PC-07",
+          "statement": "Hallar la tasa conjunta de grupos de distinto tamaño ponderando sus conteos.",
+          "operation": "Hallar la tasa conjunta de grupos de distinto tamaño ponderando sus conteos.",
+          "depth": "Preparación aritmética cualitativa",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "HYPOTHESIS"
+        },
+        {
+          "id": "PC-08",
+          "statement": "Hallar el aumento necesario para recuperar un valor usando la base reducida.",
+          "operation": "Hallar el aumento necesario para recuperar un valor usando la base reducida.",
           "depth": "Preparación aritmética cualitativa",
           "source_refs": [
             "PHUMA-UNAH-2026"
@@ -68,14 +118,24 @@
         }
       ],
       "foundations": [
-        "Un porcentaje expresa una parte por cada cien unidades de la base. Para hallar la cantidad, multiplica la base por la tasa como fracción de cien.",
-        "Una rebaja del p % deja el (100 − p) % de la base original. Si conoces el precio final y buscas la base, divide entre ese factor.",
-        "Cada etapa puede tener una base diferente. Para la variación global, divide la diferencia final menos inicial entre el valor inicial."
+        "Un porcentaje expresa una parte por cada cien unidades de la base. Para hallar la cantidad, multiplica la base por la tasa como fracción de cien. Para hallar la tasa cuando conoces la cantidad y el total, divide la cantidad entre el total y multiplica por 100.",
+        "Una rebaja del p % deja el (100 − p) % de la base original. Si conoces una parte del total o el precio final y buscas el total original, divide la cantidad conocida entre el factor que representa.",
+        "Cada etapa puede tener una base diferente. Para la variación global, divide la diferencia final menos inicial entre el valor inicial.",
+        "La diferencia entre dos porcentajes se expresa en puntos porcentuales y se obtiene restando las tasas. Para obtener el cambio porcentual relativo, divide esa diferencia por la tasa inicial y multiplica por 100.",
+        "Un aumento de p % multiplica el valor por (100 + p)/100. Una disminución de p % conserva el complemento, (100 − p) % del valor. Aplica cada factor al valor de la etapa anterior, aunque el segundo cambio sea de signo distinto.",
+        "Para sumar directamente los porcentajes de dos grupos, ambos deben referirse al mismo total y no compartir integrantes. Resta la suma de 100 % para hallar la tasa de quienes no pertenecen a ninguno. Si hay personas en ambos grupos, la suma directa las cuenta dos veces.",
+        "Si las tasas corresponden a grupos diferentes, recupera la cantidad de cada grupo aplicando su tasa a su propio tamaño. Suma esas cantidades y divide entre el total de los grupos; multiplica por 100. El promedio directo de las tasas da el mismo resultado cuando los grupos tienen igual tamaño.",
+        "Para expresar un aumento de recuperación, divide lo que falta entre el valor reducido, que es la base desde la que se recupera."
       ],
       "bridges": [
-        "Identificar la base → ejemplo a demanda → decisión guiada",
-        "Recuperar el precio anterior → ejemplo a demanda → decisión guiada",
-        "Comparar cambios de bases distintas → ejemplo a demanda → decisión guiada"
+        "Identificar la base → ejemplo original → decisión guiada → transferencia",
+        "Recuperar el precio anterior → ejemplo original → decisión guiada → transferencia",
+        "Comparar cambios de bases distintas → ejemplo original → decisión guiada → transferencia",
+        "Distinguir las unidades del cambio → ejemplo original → decisión guiada → transferencia",
+        "Actualizar una base → ejemplo original → decisión guiada → transferencia",
+        "Reunir grupos sin contar dos veces → ejemplo original → decisión guiada → transferencia",
+        "Combinar tasas de grupos de distinto tamaño → ejemplo original → decisión guiada → transferencia",
+        "Medir cuánto falta para recuperar un valor → ejemplo original → decisión guiada → transferencia"
       ],
       "common_errors": [
         "Confundiste la tasa porcentual con litros.",
@@ -86,7 +146,22 @@
         "Volviste a rebajar un precio que ya tenía descuento.",
         "Sumaste un aumento del 25 % y una reducción del 10 %, que usan bases distintas.",
         "Diez integrantes es el cambio absoluto. Para expresarlo como porcentaje hay que dividir entre 80.",
-        "Mediste el último cambio tomando 100 como base, no el recorrido completo desde 80."
+        "Mediste el último cambio tomando 100 como base, no el recorrido completo desde 80.",
+        "Es el porcentaje de aumento relativo, calculado sobre la tasa inicial.",
+        "Es la tasa final, sin compararla con la inicial.",
+        "Sumaste ambas tasas. Los puntos porcentuales indican la diferencia entre ellas.",
+        "Es la cantidad destinada a herramientas, no el saldo final.",
+        "Es el saldo tras materiales; falta descontar herramientas.",
+        "Descontaste ambos porcentajes sobre L 750.",
+        "Contaste quienes sí eligieron una de las dos opciones.",
+        "Excluiste a quienes eligieron grabado, pero incluiste a quienes eligieron cerámica.",
+        "Excluiste a quienes eligieron cerámica, pero incluiste a quienes eligieron grabado.",
+        "Calculaste la cantidad de piezas que pasaron, pero la pregunta pide el porcentaje.",
+        "Promediaste las dos tasas sin tener en cuenta los tamaños de los turnos.",
+        "Usaste solo la tasa del turno con más piezas.",
+        "Ese porcentaje duplicaría los 100 litros disponibles.",
+        "Expresaste el volumen objetivo como porcentaje de la base sin descontar el 100 % actual.",
+        "Mediste la pérdida tomando como base el depósito antes de vaciarse."
       ],
       "activities": [
         {
@@ -96,7 +171,7 @@
           ],
           "function": "Aprendizaje guiado",
           "interaction": "Consultar fundamento, ejemplo y pista opcionales y comprobar una decisión.",
-          "representation": "Base y tasa expresadas en texto con sus unidades.",
+          "representation": "Base, parte y tasa en términos de cien.",
           "prompt": "Un tanque de 350 litros está lleno al 18 % de su capacidad. ¿Cuántos litros contiene?",
           "expected_reasoning": "La base es 350 litros. El 18 % es 18/100, por lo que el volumen ocupado es 350 × 18/100 = 63 litros.",
           "feedback": "Confundiste la tasa porcentual con litros. Se obtiene al aplicar el 28 %, no el 18 % indicado. Es el volumen libre del tanque, no el volumen de agua.",
@@ -110,7 +185,7 @@
           ],
           "function": "Aprendizaje guiado",
           "interaction": "Consultar fundamento, ejemplo y pista opcionales y comprobar una decisión.",
-          "representation": "Porcentaje conservado y ecuación base × factor = resultado.",
+          "representation": "Parte o precio final y su factor sobre la base anterior.",
           "prompt": "Se pagaron L 168 por una lámpara después de una rebaja del 30 % sobre el precio original. ¿Qué precio tenía antes de la rebaja?",
           "expected_reasoning": "L 168 representan el 70 % del precio original. Dividir 168 entre 0,70 da L 240.",
           "feedback": "Trataste 30 % como una cantidad fija de 30 lempiras. Sumaste el 30 % del precio rebajado. La rebaja usaba el precio original como base. Volviste a rebajar un precio que ya tenía descuento.",
@@ -124,18 +199,93 @@
           ],
           "function": "Aprendizaje guiado",
           "interaction": "Consultar fundamento, ejemplo y pista opcionales y comprobar una decisión.",
-          "representation": "Secuencia de cantidades con la misma unidad y base de comparación explícita.",
+          "representation": "Secuencia de cantidades y cambio absoluto y relativo.",
           "prompt": "Un grupo tenía 80 integrantes. Aumentó a 100 y luego bajó a 90. ¿Cuál es la variación porcentual final respecto al principio?",
           "expected_reasoning": "El cambio total es de 10 integrantes a partir de 80. Como 10/80 × 100 = 12,5 %, la variación es un aumento.",
           "feedback": "Sumaste un aumento del 25 % y una reducción del 10 %, que usan bases distintas. Diez integrantes es el cambio absoluto. Para expresarlo como porcentaje hay que dividir entre 80. Mediste el último cambio tomando 100 como base, no el recorrido completo desde 80.",
           "help": "Compara directamente el comienzo con el final y usa el número inicial como base.",
           "acceptance": "Cuatro alternativas, una clave y explicación específica por error."
+        },
+        {
+          "id": "PC-A4",
+          "objective_ids": [
+            "PC-04"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Consultar fundamento, ejemplo y pista opcionales y comprobar una decisión.",
+          "representation": "Dos tasas y unidades de comparación.",
+          "prompt": "La tasa de aprobación pasó del 40 % al 56 %. ¿Cuántos puntos porcentuales aumentó?",
+          "expected_reasoning": "56 − 40 = 16 puntos porcentuales. El aumento relativo es 16/40 × 100 = 40 %. Miden cosas distintas.",
+          "feedback": "Es el porcentaje de aumento relativo, calculado sobre la tasa inicial. Es la tasa final, sin compararla con la inicial. Sumaste ambas tasas. Los puntos porcentuales indican la diferencia entre ellas.",
+          "help": "Mira la unidad solicitada. Los puntos porcentuales comparan directamente las dos tasas.",
+          "acceptance": "Cuatro alternativas, una clave y explicación específica por error."
+        },
+        {
+          "id": "PC-A5",
+          "objective_ids": [
+            "PC-05"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Consultar fundamento, ejemplo y pista opcionales y comprobar una decisión.",
+          "representation": "Factores sobre la base inicial y sucesivas.",
+          "prompt": "Un taller dedica el 20 % de L 750 a materiales y el 15 % del saldo a herramientas. ¿Cuántos lempiras quedan?",
+          "expected_reasoning": "Tras materiales quedan L 600. Las herramientas cuestan el 15 % de L 600, es decir, L 90. Quedan L 510.",
+          "feedback": "Es la cantidad destinada a herramientas, no el saldo final. Es el saldo tras materiales; falta descontar herramientas. Descontaste ambos porcentajes sobre L 750.",
+          "help": "Calcula el fondo que queda después de la primera compra. La segunda tasa se aplica a ese fondo.",
+          "acceptance": "Cuatro alternativas, una clave y explicación específica por error."
+        },
+        {
+          "id": "PC-A6",
+          "objective_ids": [
+            "PC-06"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Consultar fundamento, ejemplo y pista opcionales y comprobar una decisión.",
+          "representation": "Partición de un total en dos grupos y su complemento.",
+          "prompt": "En un taller de 150 personas, el 24 % eligió cerámica y el 36 % eligió grabado. Cada persona pudo elegir como máximo una opción. ¿Cuántas no eligieron ninguna?",
+          "expected_reasoning": "Las tasas se refieren a las mismas 150 personas y los grupos no se superponen. Eligió alguna opción el 60 %. El 40 % restante son 60 personas.",
+          "feedback": "Contaste quienes sí eligieron una de las dos opciones. Excluiste a quienes eligieron grabado, pero incluiste a quienes eligieron cerámica. Excluiste a quienes eligieron cerámica, pero incluiste a quienes eligieron grabado.",
+          "help": "Comprueba si alguien puede aparecer en ambas listas. ¿A qué grupo corresponde el porcentaje que falta para llegar a 100 %?",
+          "acceptance": "Cuatro alternativas, una clave y explicación específica por error."
+        },
+        {
+          "id": "PC-A7",
+          "objective_ids": [
+            "PC-07"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Consultar fundamento, ejemplo y pista opcionales y comprobar una decisión.",
+          "representation": "Conteo de cada grupo y total conjunto.",
+          "prompt": "Se revisaron 20 piezas en un turno y 60 en otro. Pasó la revisión el 30 % del primer turno y el 70 % del segundo. ¿Qué porcentaje de todas las piezas pasó la revisión?",
+          "expected_reasoning": "Pasaron 6 piezas del primer turno y 42 del segundo. El conjunto tiene 48 aprobadas de 80 revisadas, así que pasó el 60 %.",
+          "feedback": "Calculaste la cantidad de piezas que pasaron, pero la pregunta pide el porcentaje. Promediaste las dos tasas sin tener en cuenta los tamaños de los turnos. Usaste solo la tasa del turno con más piezas.",
+          "help": "Calcula cuántas piezas pasaron en cada turno antes de calcular la tasa conjunta.",
+          "acceptance": "Cuatro alternativas, una clave y explicación específica por error."
+        },
+        {
+          "id": "PC-A8",
+          "objective_ids": [
+            "PC-08"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Consultar fundamento, ejemplo y pista opcionales y comprobar una decisión.",
+          "representation": "Valor reducido, objetivo y diferencia.",
+          "prompt": "Un depósito tenía 160 litros y quedó con 100 litros. ¿En qué porcentaje debe aumentar el volumen actual para volver a su volumen inicial?",
+          "expected_reasoning": "Faltan 60 litros y la base para el aumento es el volumen actual de 100 litros. Por ello el aumento necesario es 60/100 × 100 = 60 %.",
+          "feedback": "Ese porcentaje duplicaría los 100 litros disponibles. Expresaste el volumen objetivo como porcentaje de la base sin descontar el 100 % actual. Mediste la pérdida tomando como base el depósito antes de vaciarse.",
+          "help": "Identifica desde qué cantidad empieza el aumento pedido.",
+          "acceptance": "Cuatro alternativas, una clave y explicación específica por error."
         }
       ],
       "worked_examples": [
-        "Si se completó el 35 % de un pedido de 240 piezas, se prepararon 240 × 35/100 = 84 piezas. El pedido completo es la base.",
+        "Si se completó el 35 % de un pedido de 240 piezas, se prepararon 240 × 35/100 = 84 piezas. El pedido completo es la base. Si solo conoces los conteos, 84/240 × 100 devuelve la tasa del 35 %.",
         "Después de un descuento de 16 %, unos materiales cuestan L 336. Son el 84 % del original, así que 336 ÷ 0,84 = L 400.",
-        "Una colección pasa de 150 a 180 piezas y luego a 171. El cambio global es 21/150 = 14 %, aunque las tasas por etapa son +20 % y −5 %."
+        "Una colección pasa de 150 a 180 piezas y luego a 171. El cambio global es 21/150 = 14 %, aunque las tasas por etapa son +20 % y −5 %.",
+        "Una tasa que pasa del 20 % al 35 % sube 15 puntos porcentuales. Respecto al 20 % inicial, el aumento relativo es 15/20 × 100 = 75 %.",
+        "A un precio de L 500 se aplican dos rebajas, primero 10 % y luego 20 % sobre el precio rebajado. El precio pasa a L 450 y luego a L 360: 500 × 0,90 × 0,80.",
+        "Si el 18 % de una colección está en préstamo y el 12 % en reparación y ningún libro está en ambos estados, el 30 % está en alguno de los dos. El 70 % está en ninguno.",
+        "En un grupo de 40 personas asiste el 75 % (30) y en otro de 10 asiste el 50 % (5). Asisten 35 de 50: la tasa conjunta es 70 %.",
+        "Una reserva baja de 120 a 80 unidades. Recuperar 40 unidades exige aumentar 40/80 × 100 = 50 % respecto a lo que quedó."
       ],
       "transfer_tasks": [
         {
@@ -161,6 +311,46 @@
           "objective_ids": [
             "PC-03"
           ]
+        },
+        {
+          "prompt": "En un centro de distribución, las entregas a tiempo pasaron del 48 % al 60 %. ¿Cuántos puntos porcentuales subió la tasa?",
+          "solution": "12",
+          "oracle": "La diferencia directa es 60 − 48 = 12 puntos porcentuales.",
+          "objective_ids": [
+            "PC-04"
+          ]
+        },
+        {
+          "prompt": "Un depósito tenía 320 cajas. Recibió un 25 % más y luego despachó el 30 % del total actualizado. ¿Cuántas cajas quedaron?",
+          "solution": "280",
+          "oracle": "El depósito tenía 320 × 1,25 = 400 cajas antes del despacho. Conservó el 70 %: 400 × 0,70 = 280 cajas.",
+          "objective_ids": [
+            "PC-05"
+          ]
+        },
+        {
+          "prompt": "De 250 asistentes, el 18 % se inscribió en un recorrido y el 46 % en una charla. Las actividades son simultáneas y cada persona se inscribió como máximo en una. ¿Cuántos asistentes no se inscribieron en ninguna?",
+          "solution": "90",
+          "oracle": "Se inscribió el 18 % + 46 % = 64 %. No se inscribió el 36 % de 250, es decir, 90 personas.",
+          "objective_ids": [
+            "PC-06"
+          ]
+        },
+        {
+          "prompt": "El lunes se enviaron 60 paquetes y llegaron a tiempo el 40 %. El martes se enviaron 90 y llegaron a tiempo el 60 %. ¿Qué porcentaje de los envíos de los dos días llegó a tiempo?",
+          "solution": "52",
+          "oracle": "El lunes llegaron a tiempo 24 paquetes y el martes 54. Son 78 de 150 envíos, así que la tasa conjunta es 52 %.",
+          "objective_ids": [
+            "PC-07"
+          ]
+        },
+        {
+          "prompt": "Un taller bajó de 180 a 120 hojas en reserva. ¿En qué porcentaje debe aumentar la reserva actual para llegar a 180 hojas?",
+          "solution": "50",
+          "oracle": "Faltan 60 hojas. Desde una reserva de 120, se requiere aumentar 60/120 × 100 = 50 %.",
+          "objective_ids": [
+            "PC-08"
+          ]
         }
       ],
       "games": [
@@ -168,95 +358,80 @@
           "mode": "clasificar",
           "level": "principiante",
           "objective_ids": [
-            "PC-01",
-            "PC-02",
-            "PC-03"
+            "PC-01"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Porcentaje directo de un precio. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         },
         {
           "mode": "quiz",
           "level": "principiante",
           "objective_ids": [
-            "PC-01",
-            "PC-02",
-            "PC-03"
+            "PC-01"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Porcentaje directo de un precio. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         },
         {
           "mode": "construir",
           "level": "principiante",
           "objective_ids": [
-            "PC-01",
-            "PC-02",
-            "PC-03"
+            "PC-01"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Porcentaje directo de un precio. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         },
         {
           "mode": "clasificar",
           "level": "intermedio",
           "objective_ids": [
             "PC-01",
-            "PC-02",
-            "PC-03"
+            "PC-05"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Complemento tras una rebaja sobre el precio inicial. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         },
         {
           "mode": "quiz",
           "level": "intermedio",
           "objective_ids": [
             "PC-01",
-            "PC-02",
-            "PC-03"
+            "PC-05"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Complemento tras una rebaja sobre el precio inicial. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         },
         {
           "mode": "construir",
           "level": "intermedio",
           "objective_ids": [
             "PC-01",
-            "PC-02",
-            "PC-03"
+            "PC-05"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Complemento tras una rebaja sobre el precio inicial. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         },
         {
           "mode": "clasificar",
           "level": "avanzado",
           "objective_ids": [
-            "PC-01",
-            "PC-02",
-            "PC-03"
+            "PC-05"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Dos descuentos sobre bases sucesivas. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         },
         {
           "mode": "quiz",
           "level": "avanzado",
           "objective_ids": [
-            "PC-01",
-            "PC-02",
-            "PC-03"
+            "PC-05"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Dos descuentos sobre bases sucesivas. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         },
         {
           "mode": "construir",
           "level": "avanzado",
           "objective_ids": [
-            "PC-01",
-            "PC-02",
-            "PC-03"
+            "PC-05"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Dos descuentos sobre bases sucesivas. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         }
       ],
       "acceptance": [
-        "Candidato de Repaso aislado; sin publicación, G-REPASO ni C09.",
+        "Repaso disponible para revisión docente y práctica voluntaria desde el selector. Los expedientes por reactivo, G-REPASO y C09 requieren evidencia propia.",
         "Resolver desde el estímulo, verificar cada distractor y la transferencia sin pistas y contrastar con las cohortes nativas."
       ],
       "external_research": {
@@ -287,8 +462,8 @@
             "decision": "REFUERZA"
           }
         ],
-        "coverage_note": "Corte inicial de R207. Prioriza parte, recuperación de base tras un cambio y variación respecto de la base inicial. Puntos porcentuales, promedio ponderado y otras familias quedan fuera de este corte.",
-        "stop_reason": "Piloto con alcance acotado; falta cotejo PAA por nivel y modalidad antes de una admisión.",
+        "coverage_note": "Se vincularon 15 familias candidatas R207 a la enseñanza visible con fundamento, ejemplo y transferencia. La pregunta 36, p. impresa 56, ancla el porcentaje directo sobre una base con cuatro alternativas. Las extensiones aritméticas son preparatorias; el alcance observado no demuestra forma PHUMA ni admisión individual para todas las familias.",
+        "stop_reason": "Reutilización de fuentes y evidencia didáctica vigentes. Se cubrieron las operaciones de las 15 familias observadas. Sigue pendiente verificar forma, nivel y correspondencia por ID y modo.",
         "limitations": "Sin equivalencia psicométrica, no se declara C09 ni RDG_READY.",
         "profiles": [
           {
@@ -299,18 +474,18 @@
             "external_resource_ids": [
               "wwc-2007"
             ],
-            "operation": "Calcular la parte que representa una tasa de una base dada.",
+            "operation": "Calcular una parte a partir de la tasa o recuperar la tasa a partir de los conteos. Calcular complementos, aumentos y descuentos simples o sucesivos, tomando la base de cada paso.",
             "reasoning_steps": "Una conversión o cálculo directo",
-            "prerequisites": "Identificar un total, convertir una tasa a fracción de cien y multiplicar.",
-            "representations": "Base y tasa expresadas en texto con sus unidades.",
+            "prerequisites": "Identificar la base como el total de referencia. Identificar la base en cada etapa.",
+            "representations": "Base, parte y tasa en términos de cien. Factores sobre la base inicial y sucesivas.",
             "reading_load": "Breve, con unidades pertinentes",
-            "distractors": "Confundiste la tasa porcentual con litros. Se obtiene al aplicar el 28 %, no el 18 % indicado. Es el volumen libre del tanque, no el volumen de agua.",
+            "distractors": "Confundiste la tasa porcentual con litros. Es la cantidad destinada a herramientas, no el saldo final.",
             "format": "Cuatro alternativas; Juegos mantienen mecánicas propias.",
             "autonomy": "Apoyos voluntarios durante aprendizaje, sin pistas en transferencia.",
             "time_basis": "No medido, cualitativo.",
             "phuma_relation": "COMPARABLE",
-            "original_example": "Si se completó el 35 % de un pedido de 240 piezas, se prepararon 240 × 35/100 = 84 piezas. El pedido completo es la base.",
-            "decision": "Q36 ilustra la aplicación directa de una tasa sobre la base y la forma de cuatro alternativas."
+            "original_example": "Si se completó el 35 % de un pedido de 240 piezas, se prepararon 240 × 35/100 = 84 piezas. El pedido completo es la base. Si solo conoces los conteos, 84/240 × 100 devuelve la tasa del 35 %. A un precio de L 500 se aplican dos rebajas, primero 10 % y luego 20 % sobre el precio rebajado. El precio pasa a L 450 y luego a L 360: 500 × 0,90 × 0,80.",
+            "decision": "Proporcionalidad y porcentaje, p. impresa 6. La pregunta 36, p. impresa 56, ancla el porcentaje directo sobre una base con cuatro alternativas."
           },
           {
             "level": "intermedio",
@@ -320,18 +495,18 @@
             "external_resource_ids": [
               "wwc-2007"
             ],
-            "operation": "Recuperar la base original a partir de una cantidad final y su factor.",
+            "operation": "Recuperar la base a partir de una parte o un valor posterior a un cambio. Medir la variación global respecto al valor inicial. Distinguir la diferencia entre tasas del cambio porcentual relativo. Combinar porcentajes de grupos disjuntos con base común y calcular el complemento.",
             "reasoning_steps": "Relacionar datos y verificar la referencia",
-            "prerequisites": "Identificar el 100 % inicial y resolver una multiplicación inversa.",
-            "representations": "Porcentaje conservado y ecuación base × factor = resultado.",
+            "prerequisites": "Reconocer qué porcentaje representa el valor conocido. Identificar el valor inicial y final. Interpretar tasas y la unidad solicitada. Interpretar parte y total (PC-01) y el complemento (PC-05).",
+            "representations": "Parte o precio final y su factor sobre la base anterior. Secuencia de cantidades y cambio absoluto y relativo. Dos tasas y unidades de comparación. Partición de un total en dos grupos y su complemento.",
             "reading_load": "Breve, con unidades pertinentes",
-            "distractors": "Trataste 30 % como una cantidad fija de 30 lempiras. Sumaste el 30 % del precio rebajado. La rebaja usaba el precio original como base. Volviste a rebajar un precio que ya tenía descuento.",
+            "distractors": "Trataste 30 % como una cantidad fija de 30 lempiras. Sumaste un aumento del 25 % y una reducción del 10 %, que usan bases distintas. Es el porcentaje de aumento relativo, calculado sobre la tasa inicial. Contaste quienes sí eligieron una de las dos opciones.",
             "format": "Cuatro alternativas; Juegos mantienen mecánicas propias.",
             "autonomy": "Apoyos voluntarios durante aprendizaje, sin pistas en transferencia.",
             "time_basis": "No medido, cualitativo.",
             "phuma_relation": "PREPARATORIO",
-            "original_example": "Después de un descuento de 16 %, unos materiales cuestan L 336. Son el 84 % del original, así que 336 ÷ 0,84 = L 400.",
-            "decision": "Porcentajes en p. impresa 6; cálculo inverso como desarrollo del contenido."
+            "original_example": "Después de un descuento de 16 %, unos materiales cuestan L 336. Son el 84 % del original, así que 336 ÷ 0,84 = L 400. Una colección pasa de 150 a 180 piezas y luego a 171. El cambio global es 21/150 = 14 %, aunque las tasas por etapa son +20 % y −5 %. Una tasa que pasa del 20 % al 35 % sube 15 puntos porcentuales. Respecto al 20 % inicial, el aumento relativo es 15/20 × 100 = 75 %. Si el 18 % de una colección está en préstamo y el 12 % en reparación y ningún libro está en ambos estados, el 30 % está en alguno de los dos. El 70 % está en ninguno.",
+            "decision": "Proporcionalidad y porcentaje, p. impresa 6. La pregunta 36, p. impresa 56, ancla el porcentaje directo sobre una base con cuatro alternativas."
           },
           {
             "level": "avanzado",
@@ -341,18 +516,18 @@
             "external_resource_ids": [
               "wwc-2007"
             ],
-            "operation": "Comparar el inicio y el final usando como denominador la cantidad inicial.",
+            "operation": "Calcular complementos, aumentos y descuentos simples o sucesivos, tomando la base de cada paso. Hallar la tasa conjunta de grupos de distinto tamaño ponderando sus conteos. Hallar el aumento necesario para recuperar un valor usando la base reducida.",
             "reasoning_steps": "Identificar condiciones y comprobar la comparación",
-            "prerequisites": "Distinguir cambio absoluto, cambio relativo y base de cada etapa.",
-            "representations": "Secuencia de cantidades con la misma unidad y base de comparación explícita.",
+            "prerequisites": "Identificar la base en cada etapa. Calcular parte y tasa (PC-01) y reconocer grupos separados (PC-06). Distinguir la base de una tasa y la variación relativa (PC-01 y PC-03).",
+            "representations": "Factores sobre la base inicial y sucesivas. Conteo de cada grupo y total conjunto. Valor reducido, objetivo y diferencia.",
             "reading_load": "Mayor por condiciones explícitas",
-            "distractors": "Sumaste un aumento del 25 % y una reducción del 10 %, que usan bases distintas. Diez integrantes es el cambio absoluto. Para expresarlo como porcentaje hay que dividir entre 80. Mediste el último cambio tomando 100 como base, no el recorrido completo desde 80.",
+            "distractors": "Es la cantidad destinada a herramientas, no el saldo final. Calculaste la cantidad de piezas que pasaron, pero la pregunta pide el porcentaje. Ese porcentaje duplicaría los 100 litros disponibles.",
             "format": "Cuatro alternativas; Juegos mantienen mecánicas propias.",
             "autonomy": "Apoyos voluntarios durante aprendizaje, sin pistas en transferencia.",
             "time_basis": "No medido, cualitativo.",
             "phuma_relation": "PREPARATORIO",
-            "original_example": "Una colección pasa de 150 a 180 piezas y luego a 171. El cambio global es 21/150 = 14 %, aunque las tasas por etapa son +20 % y −5 %.",
-            "decision": "Porcentajes en p. impresa 6; variación de varias etapas como desarrollo del contenido."
+            "original_example": "A un precio de L 500 se aplican dos rebajas, primero 10 % y luego 20 % sobre el precio rebajado. El precio pasa a L 450 y luego a L 360: 500 × 0,90 × 0,80. En un grupo de 40 personas asiste el 75 % (30) y en otro de 10 asiste el 50 % (5). Asisten 35 de 50: la tasa conjunta es 70 %. Una reserva baja de 120 a 80 unidades. Recuperar 40 unidades exige aumentar 40/80 × 100 = 50 % respecto a lo que quedó.",
+            "decision": "Proporcionalidad y porcentaje, p. impresa 6. La pregunta 36, p. impresa 56, ancla el porcentaje directo sobre una base con cuatro alternativas."
           }
         ],
         "decisions": [
@@ -367,7 +542,7 @@
               "PHUMA-UNAH-2026"
             ],
             "action": "REFUERZA",
-            "rationale": "Reutilizar el formato didáctico acotado para estas familias observadas: parte. La correspondencia por reactivo queda pendiente."
+            "rationale": "Enseñanza PC-A1 y transferencia PC-T1 para r207-parte, r207-tasa. Verificar aplicación, forma y revisión por ID antes de admitir."
           },
           {
             "objective_ids": [
@@ -380,7 +555,7 @@
               "PHUMA-UNAH-2026"
             ],
             "action": "REFUERZA",
-            "rationale": "Reutilizar el formato didáctico acotado para estas familias observadas: precio inicial, total inverso. La correspondencia por reactivo queda pendiente."
+            "rationale": "Enseñanza PC-A2 y transferencia PC-T2 para r207-total-inverso, r207-precio-inicial. Verificar aplicación, forma y revisión por ID antes de admitir."
           },
           {
             "objective_ids": [
@@ -393,7 +568,72 @@
               "PHUMA-UNAH-2026"
             ],
             "action": "REFUERZA",
-            "rationale": "Reutilizar el formato didáctico acotado para estas familias observadas: cambio de base, composición. La correspondencia por reactivo queda pendiente."
+            "rationale": "Enseñanza PC-A3 y transferencia PC-T3 para r207-variacion-relativa. Verificar aplicación, forma y revisión por ID antes de admitir."
+          },
+          {
+            "objective_ids": [
+              "PC-04"
+            ],
+            "resource_ids": [
+              "wwc-2007"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Enseñanza PC-A4 y transferencia PC-T4 para r207-puntos-porcentuales. Verificar aplicación, forma y revisión por ID antes de admitir."
+          },
+          {
+            "objective_ids": [
+              "PC-05"
+            ],
+            "resource_ids": [
+              "wwc-2007"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Enseñanza PC-A5 y transferencia PC-T5 para r207-complemento, r207-aumento, r207-descuento, r207-rebajas-sucesivas, r207-cambio-de-base, r207-reparto-condicionado. Verificar aplicación, forma y revisión por ID antes de admitir."
+          },
+          {
+            "objective_ids": [
+              "PC-06"
+            ],
+            "resource_ids": [
+              "wwc-2007"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Enseñanza PC-A6 y transferencia PC-T6 para r207-composicion. Verificar aplicación, forma y revisión por ID antes de admitir."
+          },
+          {
+            "objective_ids": [
+              "PC-07"
+            ],
+            "resource_ids": [
+              "wwc-2007"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Enseñanza PC-A7 y transferencia PC-T7 para r207-promedio-ponderado. Verificar aplicación, forma y revisión por ID antes de admitir."
+          },
+          {
+            "objective_ids": [
+              "PC-08"
+            ],
+            "resource_ids": [
+              "wwc-2007"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Enseñanza PC-A8 y transferencia PC-T8 para r207-recuperacion. Verificar aplicación, forma y revisión por ID antes de admitir."
           }
         ]
       },
@@ -427,14 +667,14 @@
             "objective_ids": [
               "PC-01"
             ],
-            "observable": "Calcular la parte que representa una tasa de una base dada.",
+            "observable": "Calcular una parte a partir de la tasa o recuperar la tasa a partir de los conteos.",
             "depth": "Aplicación guiada",
             "diagnosis": "Leer el fundamento o intentar la decisión sin calificación; usar el error elegido como señal puntual.",
-            "recovery": "Un porcentaje expresa una parte por cada cien unidades de la base. Para hallar la cantidad, multiplica la base por la tasa como fracción de cien.",
+            "recovery": "Un porcentaje expresa una parte por cada cien unidades de la base. Para hallar la cantidad, multiplica la base por la tasa como fracción de cien. Para hallar la tasa cuando conoces la cantidad y el total, divide la cantidad entre el total y multiplica por 100.",
             "return_path": "Volver al fundamento o a la síntesis dentro del componente SharedReview.",
             "clarity": "Consigna y referencias visibles; las cantidades conservan sus unidades.",
             "feedback": "Explicar el error elegido y después reconstruir el procedimiento.",
-            "worked_example": "Si se completó el 35 % de un pedido de 240 piezas, se prepararon 240 × 35/100 = 84 piezas. El pedido completo es la base.",
+            "worked_example": "Si se completó el 35 % de un pedido de 240 piezas, se prepararon 240 × 35/100 = 84 piezas. El pedido completo es la base. Si solo conoces los conteos, 84/240 × 100 devuelve la tasa del 35 %.",
             "fading": "Fundamento visible y ejemplo/pista opcionales. El caso de transferencia no muestra ayudas.",
             "independent_oracle": "Cálculo independiente a partir de las cantidades del enunciado en la prueba de los pilotos aritméticos.",
             "transfer": "PC-T1",
@@ -442,14 +682,14 @@
             "progress": "Candidato aislado. El motor admite reanudar una etapa si el consumidor lo habilita; no mide dominio.",
             "hypothesis": "Separar representación y decisión reducirá los errores de referencia frente a presentar solo la regla.",
             "indicator": "Comparar errores de referencia, equivalencia o procedimiento en una transferencia con datos inéditos; sin medición realizada.",
-            "representation": "Base y tasa expresadas en texto con sus unidades.",
+            "representation": "Base, parte y tasa en términos de cien.",
             "representation_limit": "El texto conserva todas las condiciones necesarias y ofrece alternativa de bajo ancho de banda.",
             "sequence_rationale": "Abrir con el fundamento. Predicción, ejemplo y pista a demanda; luego transferencia autónoma.",
             "nodes": [
               {
                 "id": "pre",
                 "type": "PREREQUISITO",
-                "description": "Identificar un total, convertir una tasa a fracción de cien y multiplicar.",
+                "description": "Identificar la base como el total de referencia.",
                 "depth": "Reconocimiento",
                 "provenance": "PC-A1",
                 "necessity": "ESSENTIAL"
@@ -457,23 +697,23 @@
               {
                 "id": "f",
                 "type": "FUNDAMENTO",
-                "description": "Un porcentaje expresa una parte por cada cien unidades de la base. Para hallar la cantidad, multiplica la base por la tasa como fracción de cien.",
+                "description": "Un porcentaje expresa una parte por cada cien unidades de la base. Para hallar la cantidad, multiplica la base por la tasa como fracción de cien. Para hallar la tasa cuando conoces la cantidad y el total, divide la cantidad entre el total y multiplica por 100.",
                 "depth": "Comprensión",
                 "provenance": "PC-A1"
               },
               {
                 "id": "b",
                 "type": "PUENTE_CONCEPTUAL",
-                "description": "Si se completó el 35 % de un pedido de 240 piezas, se prepararon 240 × 35/100 = 84 piezas. El pedido completo es la base.",
+                "description": "Si se completó el 35 % de un pedido de 240 piezas, se prepararon 240 × 35/100 = 84 piezas. El pedido completo es la base. Si solo conoces los conteos, 84/240 × 100 devuelve la tasa del 35 %.",
                 "depth": "Modelado",
                 "provenance": "PC-A1"
               },
               {
                 "id": "c",
                 "type": "COMPETENCIA_CURRICULAR",
-                "description": "Calcular la parte que representa una tasa de una base dada.",
+                "description": "Calcular una parte a partir de la tasa o recuperar la tasa a partir de los conteos.",
                 "depth": "Aplicación",
-                "provenance": "Q36 ilustra la aplicación directa de una tasa sobre la base y la forma de cuatro alternativas."
+                "provenance": "Proporcionalidad y porcentaje, p. impresa 6."
               },
               {
                 "id": "t",
@@ -571,10 +811,10 @@
             "objective_ids": [
               "PC-02"
             ],
-            "observable": "Recuperar la base original a partir de una cantidad final y su factor.",
+            "observable": "Recuperar la base a partir de una parte o un valor posterior a un cambio.",
             "depth": "Aplicación guiada",
             "diagnosis": "Leer el fundamento o intentar la decisión sin calificación; usar el error elegido como señal puntual.",
-            "recovery": "Una rebaja del p % deja el (100 − p) % de la base original. Si conoces el precio final y buscas la base, divide entre ese factor.",
+            "recovery": "Una rebaja del p % deja el (100 − p) % de la base original. Si conoces una parte del total o el precio final y buscas el total original, divide la cantidad conocida entre el factor que representa.",
             "return_path": "Volver al fundamento o a la síntesis dentro del componente SharedReview.",
             "clarity": "Consigna y referencias visibles; las cantidades conservan sus unidades.",
             "feedback": "Explicar el error elegido y después reconstruir el procedimiento.",
@@ -586,14 +826,14 @@
             "progress": "Candidato aislado. El motor admite reanudar una etapa si el consumidor lo habilita; no mide dominio.",
             "hypothesis": "Separar representación y decisión reducirá los errores de referencia frente a presentar solo la regla.",
             "indicator": "Comparar errores de referencia, equivalencia o procedimiento en una transferencia con datos inéditos; sin medición realizada.",
-            "representation": "Porcentaje conservado y ecuación base × factor = resultado.",
+            "representation": "Parte o precio final y su factor sobre la base anterior.",
             "representation_limit": "El texto conserva todas las condiciones necesarias y ofrece alternativa de bajo ancho de banda.",
             "sequence_rationale": "Abrir con el fundamento. Predicción, ejemplo y pista a demanda; luego transferencia autónoma.",
             "nodes": [
               {
                 "id": "pre",
                 "type": "PREREQUISITO",
-                "description": "Identificar el 100 % inicial y resolver una multiplicación inversa.",
+                "description": "Reconocer qué porcentaje representa el valor conocido.",
                 "depth": "Reconocimiento",
                 "provenance": "PC-A2",
                 "necessity": "ESSENTIAL"
@@ -601,7 +841,7 @@
               {
                 "id": "f",
                 "type": "FUNDAMENTO",
-                "description": "Una rebaja del p % deja el (100 − p) % de la base original. Si conoces el precio final y buscas la base, divide entre ese factor.",
+                "description": "Una rebaja del p % deja el (100 − p) % de la base original. Si conoces una parte del total o el precio final y buscas el total original, divide la cantidad conocida entre el factor que representa.",
                 "depth": "Comprensión",
                 "provenance": "PC-A2"
               },
@@ -615,9 +855,9 @@
               {
                 "id": "c",
                 "type": "COMPETENCIA_CURRICULAR",
-                "description": "Recuperar la base original a partir de una cantidad final y su factor.",
+                "description": "Recuperar la base a partir de una parte o un valor posterior a un cambio.",
                 "depth": "Aplicación",
-                "provenance": "Porcentajes en p. impresa 6; cálculo inverso como desarrollo del contenido."
+                "provenance": "Proporcionalidad y porcentaje, p. impresa 6."
               },
               {
                 "id": "t",
@@ -715,7 +955,7 @@
             "objective_ids": [
               "PC-03"
             ],
-            "observable": "Comparar el inicio y el final usando como denominador la cantidad inicial.",
+            "observable": "Medir la variación global respecto al valor inicial.",
             "depth": "Aplicación con condiciones",
             "diagnosis": "Leer el fundamento o intentar la decisión sin calificación; usar el error elegido como señal puntual.",
             "recovery": "Cada etapa puede tener una base diferente. Para la variación global, divide la diferencia final menos inicial entre el valor inicial.",
@@ -730,14 +970,14 @@
             "progress": "Candidato aislado. El motor admite reanudar una etapa si el consumidor lo habilita; no mide dominio.",
             "hypothesis": "Separar representación y decisión reducirá los errores de referencia frente a presentar solo la regla.",
             "indicator": "Comparar errores de referencia, equivalencia o procedimiento en una transferencia con datos inéditos; sin medición realizada.",
-            "representation": "Secuencia de cantidades con la misma unidad y base de comparación explícita.",
+            "representation": "Secuencia de cantidades y cambio absoluto y relativo.",
             "representation_limit": "El texto conserva todas las condiciones necesarias y ofrece alternativa de bajo ancho de banda.",
             "sequence_rationale": "Abrir con el fundamento. Predicción, ejemplo y pista a demanda; luego transferencia autónoma.",
             "nodes": [
               {
                 "id": "pre",
                 "type": "PREREQUISITO",
-                "description": "Distinguir cambio absoluto, cambio relativo y base de cada etapa.",
+                "description": "Identificar el valor inicial y final.",
                 "depth": "Reconocimiento",
                 "provenance": "PC-A3",
                 "necessity": "ESSENTIAL"
@@ -759,9 +999,9 @@
               {
                 "id": "c",
                 "type": "COMPETENCIA_CURRICULAR",
-                "description": "Comparar el inicio y el final usando como denominador la cantidad inicial.",
+                "description": "Medir la variación global respecto al valor inicial.",
                 "depth": "Aplicación",
-                "provenance": "Porcentajes en p. impresa 6; variación de varias etapas como desarrollo del contenido."
+                "provenance": "Proporcionalidad y porcentaje, p. impresa 6."
               },
               {
                 "id": "t",
@@ -795,6 +1035,726 @@
                 "to": "t",
                 "reason": "Resolver un caso nuevo sin ayudas",
                 "provenance": "PC-A3"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "guiado",
+                "design": "Fundamento, ejemplo original opcional y decisión breve con cuatro opciones; transferencia posterior.",
+                "simulation": false,
+                "learning": "Hace visible la base o equivalencia antes del cálculo.",
+                "cognitive_load": "Pocos elementos con apoyos optativos.",
+                "evidence": "Reutiliza el patrón previo de ejemplos y recuperación.",
+                "accessibility": "Texto operativo y botones nativos.",
+                "cost": "Reusa el motor sin agregar dependencias.",
+                "verifiability": "Oráculo y regresiones sobre cada opción."
+              },
+              {
+                "id": "tabla",
+                "design": "Tabla impresa con cantidades iniciales, conversión y resultado, seguida de explicación oral.",
+                "simulation": false,
+                "learning": "Hace visibles los cambios de representación.",
+                "cognitive_load": "Añade columnas que se leen a demanda.",
+                "evidence": "Representación alternativa para explorar si el texto no aclara la operación.",
+                "accessibility": "Tabla semántica con encabezados.",
+                "cost": "Puede reutilizarse el componente existente de matrices.",
+                "verifiability": "Requiere prueba de lectura de filas/columnas."
+              },
+              {
+                "id": "manipulacion",
+                "design": "Modelo manipulable con cambios de tamaño o base y actualización inmediata del resultado.",
+                "simulation": true,
+                "learning": "Permite explorar qué se conserva bajo cambios.",
+                "cognitive_load": "Añade controles que pueden distraer en el corte corto.",
+                "evidence": "Pendiente demostrar ventaja sobre una explicación breve.",
+                "accessibility": "Exige alternativa textual y controles equivalentes.",
+                "cost": "Necesita adaptación y verificación adicional.",
+                "verifiability": "Necesita oráculo también por estado y transición."
+              }
+            ],
+            "selected": "guiado",
+            "selection_reason": "El caso exige una decisión aritmética acotada. El motor ya permite ayudas optativas y transferencia sin introducir nuevos controles.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco de feedback existente; verificar integración.",
+              "screen_reader": "Texto de cada paso y estado, prueba física pendiente.",
+              "mobile": "Diseño adaptable existente; prueba específica pendiente.",
+              "low_bandwidth": "Sin nuevos activos o servicios remotos."
+            }
+          },
+          {
+            "id": "PC-04-family",
+            "objective_ids": [
+              "PC-04"
+            ],
+            "observable": "Distinguir la diferencia entre tasas del cambio porcentual relativo.",
+            "depth": "Aplicación guiada",
+            "diagnosis": "Leer el fundamento o intentar la decisión sin calificación; usar el error elegido como señal puntual.",
+            "recovery": "La diferencia entre dos porcentajes se expresa en puntos porcentuales y se obtiene restando las tasas. Para obtener el cambio porcentual relativo, divide esa diferencia por la tasa inicial y multiplica por 100.",
+            "return_path": "Volver al fundamento o a la síntesis dentro del componente SharedReview.",
+            "clarity": "Consigna y referencias visibles; las cantidades conservan sus unidades.",
+            "feedback": "Explicar el error elegido y después reconstruir el procedimiento.",
+            "worked_example": "Una tasa que pasa del 20 % al 35 % sube 15 puntos porcentuales. Respecto al 20 % inicial, el aumento relativo es 15/20 × 100 = 75 %.",
+            "fading": "Fundamento visible y ejemplo/pista opcionales. El caso de transferencia no muestra ayudas.",
+            "independent_oracle": "Cálculo independiente a partir de las cantidades del enunciado en la prueba de los pilotos aritméticos.",
+            "transfer": "PC-T4",
+            "review": "Comparar la decisión en transferencia con el fundamento y volver al ejemplo si hace falta.",
+            "progress": "Posición independiente por ruta y contexto docente/estudiante. No mide dominio.",
+            "hypothesis": "Nombrar la unidad o la base de cada paso puede reducir errores de referencia.",
+            "indicator": "Observar errores de referencia y de operación en una transferencia inédita. Sin medición realizada.",
+            "representation": "Dos tasas y unidades de comparación.",
+            "representation_limit": "El texto conserva todas las condiciones necesarias y ofrece alternativa de bajo ancho de banda.",
+            "sequence_rationale": "Abrir con el fundamento. Predicción, ejemplo y pista a demanda; luego transferencia autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Interpretar tasas y la unidad solicitada.",
+                "depth": "Reconocimiento",
+                "provenance": "PC-A4",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "La diferencia entre dos porcentajes se expresa en puntos porcentuales y se obtiene restando las tasas. Para obtener el cambio porcentual relativo, divide esa diferencia por la tasa inicial y multiplica por 100.",
+                "depth": "Comprensión",
+                "provenance": "PC-A4"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Una tasa que pasa del 20 % al 35 % sube 15 puntos porcentuales. Respecto al 20 % inicial, el aumento relativo es 15/20 × 100 = 75 %.",
+                "depth": "Modelado",
+                "provenance": "PC-A4"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Distinguir la diferencia entre tasas del cambio porcentual relativo.",
+                "depth": "Aplicación",
+                "provenance": "Proporcionalidad y porcentaje, p. impresa 6."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "En un centro de distribución, las entregas a tiempo pasaron del 48 % al 60 %. ¿Cuántos puntos porcentuales subió la tasa?",
+                "depth": "Autonomía",
+                "provenance": "PC-T4"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Reconocer las condiciones antes de elegir una regla",
+                "provenance": "PC-A4"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Modelar la operación con valores distintos",
+                "provenance": "PC-A4"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Retirar apoyos después de practicar",
+                "provenance": "PC-A4"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Resolver un caso nuevo sin ayudas",
+                "provenance": "PC-A4"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "guiado",
+                "design": "Fundamento, ejemplo original opcional y decisión breve con cuatro opciones; transferencia posterior.",
+                "simulation": false,
+                "learning": "Hace visible la base o equivalencia antes del cálculo.",
+                "cognitive_load": "Pocos elementos con apoyos optativos.",
+                "evidence": "Reutiliza el patrón previo de ejemplos y recuperación.",
+                "accessibility": "Texto operativo y botones nativos.",
+                "cost": "Reusa el motor sin agregar dependencias.",
+                "verifiability": "Oráculo y regresiones sobre cada opción."
+              },
+              {
+                "id": "tabla",
+                "design": "Tabla impresa con cantidades iniciales, conversión y resultado, seguida de explicación oral.",
+                "simulation": false,
+                "learning": "Hace visibles los cambios de representación.",
+                "cognitive_load": "Añade columnas que se leen a demanda.",
+                "evidence": "Representación alternativa para explorar si el texto no aclara la operación.",
+                "accessibility": "Tabla semántica con encabezados.",
+                "cost": "Puede reutilizarse el componente existente de matrices.",
+                "verifiability": "Requiere prueba de lectura de filas/columnas."
+              },
+              {
+                "id": "manipulacion",
+                "design": "Modelo manipulable con cambios de tamaño o base y actualización inmediata del resultado.",
+                "simulation": true,
+                "learning": "Permite explorar qué se conserva bajo cambios.",
+                "cognitive_load": "Añade controles que pueden distraer en el corte corto.",
+                "evidence": "Pendiente demostrar ventaja sobre una explicación breve.",
+                "accessibility": "Exige alternativa textual y controles equivalentes.",
+                "cost": "Necesita adaptación y verificación adicional.",
+                "verifiability": "Necesita oráculo también por estado y transición."
+              }
+            ],
+            "selected": "guiado",
+            "selection_reason": "El caso exige una decisión aritmética acotada. El motor ya permite ayudas optativas y transferencia sin introducir nuevos controles.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco de feedback existente; verificar integración.",
+              "screen_reader": "Texto de cada paso y estado, prueba física pendiente.",
+              "mobile": "Diseño adaptable existente; prueba específica pendiente.",
+              "low_bandwidth": "Sin nuevos activos o servicios remotos."
+            }
+          },
+          {
+            "id": "PC-05-family",
+            "objective_ids": [
+              "PC-05"
+            ],
+            "observable": "Calcular complementos, aumentos y descuentos simples o sucesivos, tomando la base de cada paso.",
+            "depth": "Aplicación multietapa",
+            "diagnosis": "Leer el fundamento o intentar la decisión sin calificación; usar el error elegido como señal puntual.",
+            "recovery": "Un aumento de p % multiplica el valor por (100 + p)/100. Una disminución de p % conserva el complemento, (100 − p) % del valor. Aplica cada factor al valor de la etapa anterior, aunque el segundo cambio sea de signo distinto.",
+            "return_path": "Volver al fundamento o a la síntesis dentro del componente SharedReview.",
+            "clarity": "Consigna y referencias visibles; las cantidades conservan sus unidades.",
+            "feedback": "Explicar el error elegido y después reconstruir el procedimiento.",
+            "worked_example": "A un precio de L 500 se aplican dos rebajas, primero 10 % y luego 20 % sobre el precio rebajado. El precio pasa a L 450 y luego a L 360: 500 × 0,90 × 0,80.",
+            "fading": "Fundamento visible y ejemplo/pista opcionales. El caso de transferencia no muestra ayudas.",
+            "independent_oracle": "Cálculo independiente a partir de las cantidades del enunciado en la prueba de los pilotos aritméticos.",
+            "transfer": "PC-T5",
+            "review": "Comparar la decisión en transferencia con el fundamento y volver al ejemplo si hace falta.",
+            "progress": "Posición independiente por ruta y contexto docente/estudiante. No mide dominio.",
+            "hypothesis": "Nombrar la unidad o la base de cada paso puede reducir errores de referencia.",
+            "indicator": "Observar errores de referencia y de operación en una transferencia inédita. Sin medición realizada.",
+            "representation": "Factores sobre la base inicial y sucesivas.",
+            "representation_limit": "El texto conserva todas las condiciones necesarias y ofrece alternativa de bajo ancho de banda.",
+            "sequence_rationale": "Abrir con el fundamento. Predicción, ejemplo y pista a demanda; luego transferencia autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Identificar la base en cada etapa.",
+                "depth": "Reconocimiento",
+                "provenance": "PC-A5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Un aumento de p % multiplica el valor por (100 + p)/100. Una disminución de p % conserva el complemento, (100 − p) % del valor. Aplica cada factor al valor de la etapa anterior, aunque el segundo cambio sea de signo distinto.",
+                "depth": "Comprensión",
+                "provenance": "PC-A5"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "A un precio de L 500 se aplican dos rebajas, primero 10 % y luego 20 % sobre el precio rebajado. El precio pasa a L 450 y luego a L 360: 500 × 0,90 × 0,80.",
+                "depth": "Modelado",
+                "provenance": "PC-A5"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Calcular complementos, aumentos y descuentos simples o sucesivos, tomando la base de cada paso.",
+                "depth": "Aplicación",
+                "provenance": "Proporcionalidad y porcentaje, p. impresa 6."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "Un depósito tenía 320 cajas. Recibió un 25 % más y luego despachó el 30 % del total actualizado. ¿Cuántas cajas quedaron?",
+                "depth": "Autonomía",
+                "provenance": "PC-T5"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Reconocer las condiciones antes de elegir una regla",
+                "provenance": "PC-A5"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Modelar la operación con valores distintos",
+                "provenance": "PC-A5"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Retirar apoyos después de practicar",
+                "provenance": "PC-A5"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Resolver un caso nuevo sin ayudas",
+                "provenance": "PC-A5"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "guiado",
+                "design": "Fundamento, ejemplo original opcional y decisión breve con cuatro opciones; transferencia posterior.",
+                "simulation": false,
+                "learning": "Hace visible la base o equivalencia antes del cálculo.",
+                "cognitive_load": "Pocos elementos con apoyos optativos.",
+                "evidence": "Reutiliza el patrón previo de ejemplos y recuperación.",
+                "accessibility": "Texto operativo y botones nativos.",
+                "cost": "Reusa el motor sin agregar dependencias.",
+                "verifiability": "Oráculo y regresiones sobre cada opción."
+              },
+              {
+                "id": "tabla",
+                "design": "Tabla impresa con cantidades iniciales, conversión y resultado, seguida de explicación oral.",
+                "simulation": false,
+                "learning": "Hace visibles los cambios de representación.",
+                "cognitive_load": "Añade columnas que se leen a demanda.",
+                "evidence": "Representación alternativa para explorar si el texto no aclara la operación.",
+                "accessibility": "Tabla semántica con encabezados.",
+                "cost": "Puede reutilizarse el componente existente de matrices.",
+                "verifiability": "Requiere prueba de lectura de filas/columnas."
+              },
+              {
+                "id": "manipulacion",
+                "design": "Modelo manipulable con cambios de tamaño o base y actualización inmediata del resultado.",
+                "simulation": true,
+                "learning": "Permite explorar qué se conserva bajo cambios.",
+                "cognitive_load": "Añade controles que pueden distraer en el corte corto.",
+                "evidence": "Pendiente demostrar ventaja sobre una explicación breve.",
+                "accessibility": "Exige alternativa textual y controles equivalentes.",
+                "cost": "Necesita adaptación y verificación adicional.",
+                "verifiability": "Necesita oráculo también por estado y transición."
+              }
+            ],
+            "selected": "guiado",
+            "selection_reason": "El caso exige una decisión aritmética acotada. El motor ya permite ayudas optativas y transferencia sin introducir nuevos controles.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco de feedback existente; verificar integración.",
+              "screen_reader": "Texto de cada paso y estado, prueba física pendiente.",
+              "mobile": "Diseño adaptable existente; prueba específica pendiente.",
+              "low_bandwidth": "Sin nuevos activos o servicios remotos."
+            }
+          },
+          {
+            "id": "PC-06-family",
+            "objective_ids": [
+              "PC-06"
+            ],
+            "observable": "Combinar porcentajes de grupos disjuntos con base común y calcular el complemento.",
+            "depth": "Aplicación multietapa",
+            "diagnosis": "Leer el fundamento o intentar la decisión sin calificación; usar el error elegido como señal puntual.",
+            "recovery": "Para sumar directamente los porcentajes de dos grupos, ambos deben referirse al mismo total y no compartir integrantes. Resta la suma de 100 % para hallar la tasa de quienes no pertenecen a ninguno. Si hay personas en ambos grupos, la suma directa las cuenta dos veces.",
+            "return_path": "Volver al fundamento o a la síntesis dentro del componente SharedReview.",
+            "clarity": "Consigna y referencias visibles; las cantidades conservan sus unidades.",
+            "feedback": "Explicar el error elegido y después reconstruir el procedimiento.",
+            "worked_example": "Si el 18 % de una colección está en préstamo y el 12 % en reparación y ningún libro está en ambos estados, el 30 % está en alguno de los dos. El 70 % está en ninguno.",
+            "fading": "Fundamento visible y ejemplo/pista opcionales. El caso de transferencia no muestra ayudas.",
+            "independent_oracle": "Cálculo independiente a partir de las cantidades del enunciado en la prueba de los pilotos aritméticos.",
+            "transfer": "PC-T6",
+            "review": "Comparar la decisión en transferencia con el fundamento y volver al ejemplo si hace falta.",
+            "progress": "Posición independiente por ruta y contexto docente/estudiante. No mide dominio.",
+            "hypothesis": "Nombrar la unidad o la base de cada paso puede reducir errores de referencia.",
+            "indicator": "Observar errores de referencia y de operación en una transferencia inédita. Sin medición realizada.",
+            "representation": "Partición de un total en dos grupos y su complemento.",
+            "representation_limit": "El texto conserva todas las condiciones necesarias y ofrece alternativa de bajo ancho de banda.",
+            "sequence_rationale": "Abrir con el fundamento. Predicción, ejemplo y pista a demanda; luego transferencia autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Interpretar parte y total (PC-01) y el complemento (PC-05).",
+                "depth": "Reconocimiento",
+                "provenance": "PC-A6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Para sumar directamente los porcentajes de dos grupos, ambos deben referirse al mismo total y no compartir integrantes. Resta la suma de 100 % para hallar la tasa de quienes no pertenecen a ninguno. Si hay personas en ambos grupos, la suma directa las cuenta dos veces.",
+                "depth": "Comprensión",
+                "provenance": "PC-A6"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Si el 18 % de una colección está en préstamo y el 12 % en reparación y ningún libro está en ambos estados, el 30 % está en alguno de los dos. El 70 % está en ninguno.",
+                "depth": "Modelado",
+                "provenance": "PC-A6"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Combinar porcentajes de grupos disjuntos con base común y calcular el complemento.",
+                "depth": "Aplicación",
+                "provenance": "Proporcionalidad y porcentaje, p. impresa 6."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "De 250 asistentes, el 18 % se inscribió en un recorrido y el 46 % en una charla. Las actividades son simultáneas y cada persona se inscribió como máximo en una. ¿Cuántos asistentes no se inscribieron en ninguna?",
+                "depth": "Autonomía",
+                "provenance": "PC-T6"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Reconocer las condiciones antes de elegir una regla",
+                "provenance": "PC-A6"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Modelar la operación con valores distintos",
+                "provenance": "PC-A6"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Retirar apoyos después de practicar",
+                "provenance": "PC-A6"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Resolver un caso nuevo sin ayudas",
+                "provenance": "PC-A6"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "guiado",
+                "design": "Fundamento, ejemplo original opcional y decisión breve con cuatro opciones; transferencia posterior.",
+                "simulation": false,
+                "learning": "Hace visible la base o equivalencia antes del cálculo.",
+                "cognitive_load": "Pocos elementos con apoyos optativos.",
+                "evidence": "Reutiliza el patrón previo de ejemplos y recuperación.",
+                "accessibility": "Texto operativo y botones nativos.",
+                "cost": "Reusa el motor sin agregar dependencias.",
+                "verifiability": "Oráculo y regresiones sobre cada opción."
+              },
+              {
+                "id": "tabla",
+                "design": "Tabla impresa con cantidades iniciales, conversión y resultado, seguida de explicación oral.",
+                "simulation": false,
+                "learning": "Hace visibles los cambios de representación.",
+                "cognitive_load": "Añade columnas que se leen a demanda.",
+                "evidence": "Representación alternativa para explorar si el texto no aclara la operación.",
+                "accessibility": "Tabla semántica con encabezados.",
+                "cost": "Puede reutilizarse el componente existente de matrices.",
+                "verifiability": "Requiere prueba de lectura de filas/columnas."
+              },
+              {
+                "id": "manipulacion",
+                "design": "Modelo manipulable con cambios de tamaño o base y actualización inmediata del resultado.",
+                "simulation": true,
+                "learning": "Permite explorar qué se conserva bajo cambios.",
+                "cognitive_load": "Añade controles que pueden distraer en el corte corto.",
+                "evidence": "Pendiente demostrar ventaja sobre una explicación breve.",
+                "accessibility": "Exige alternativa textual y controles equivalentes.",
+                "cost": "Necesita adaptación y verificación adicional.",
+                "verifiability": "Necesita oráculo también por estado y transición."
+              }
+            ],
+            "selected": "guiado",
+            "selection_reason": "El caso exige una decisión aritmética acotada. El motor ya permite ayudas optativas y transferencia sin introducir nuevos controles.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco de feedback existente; verificar integración.",
+              "screen_reader": "Texto de cada paso y estado, prueba física pendiente.",
+              "mobile": "Diseño adaptable existente; prueba específica pendiente.",
+              "low_bandwidth": "Sin nuevos activos o servicios remotos."
+            }
+          },
+          {
+            "id": "PC-07-family",
+            "objective_ids": [
+              "PC-07"
+            ],
+            "observable": "Hallar la tasa conjunta de grupos de distinto tamaño ponderando sus conteos.",
+            "depth": "Aplicación multietapa",
+            "diagnosis": "Leer el fundamento o intentar la decisión sin calificación; usar el error elegido como señal puntual.",
+            "recovery": "Si las tasas corresponden a grupos diferentes, recupera la cantidad de cada grupo aplicando su tasa a su propio tamaño. Suma esas cantidades y divide entre el total de los grupos; multiplica por 100. El promedio directo de las tasas da el mismo resultado cuando los grupos tienen igual tamaño.",
+            "return_path": "Volver al fundamento o a la síntesis dentro del componente SharedReview.",
+            "clarity": "Consigna y referencias visibles; las cantidades conservan sus unidades.",
+            "feedback": "Explicar el error elegido y después reconstruir el procedimiento.",
+            "worked_example": "En un grupo de 40 personas asiste el 75 % (30) y en otro de 10 asiste el 50 % (5). Asisten 35 de 50: la tasa conjunta es 70 %.",
+            "fading": "Fundamento visible y ejemplo/pista opcionales. El caso de transferencia no muestra ayudas.",
+            "independent_oracle": "Cálculo independiente a partir de las cantidades del enunciado en la prueba de los pilotos aritméticos.",
+            "transfer": "PC-T7",
+            "review": "Comparar la decisión en transferencia con el fundamento y volver al ejemplo si hace falta.",
+            "progress": "Posición independiente por ruta y contexto docente/estudiante. No mide dominio.",
+            "hypothesis": "Nombrar la unidad o la base de cada paso puede reducir errores de referencia.",
+            "indicator": "Observar errores de referencia y de operación en una transferencia inédita. Sin medición realizada.",
+            "representation": "Conteo de cada grupo y total conjunto.",
+            "representation_limit": "El texto conserva todas las condiciones necesarias y ofrece alternativa de bajo ancho de banda.",
+            "sequence_rationale": "Abrir con el fundamento. Predicción, ejemplo y pista a demanda; luego transferencia autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Calcular parte y tasa (PC-01) y reconocer grupos separados (PC-06).",
+                "depth": "Reconocimiento",
+                "provenance": "PC-A7",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Si las tasas corresponden a grupos diferentes, recupera la cantidad de cada grupo aplicando su tasa a su propio tamaño. Suma esas cantidades y divide entre el total de los grupos; multiplica por 100. El promedio directo de las tasas da el mismo resultado cuando los grupos tienen igual tamaño.",
+                "depth": "Comprensión",
+                "provenance": "PC-A7"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "En un grupo de 40 personas asiste el 75 % (30) y en otro de 10 asiste el 50 % (5). Asisten 35 de 50: la tasa conjunta es 70 %.",
+                "depth": "Modelado",
+                "provenance": "PC-A7"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Hallar la tasa conjunta de grupos de distinto tamaño ponderando sus conteos.",
+                "depth": "Aplicación",
+                "provenance": "Proporcionalidad y porcentaje, p. impresa 6."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "El lunes se enviaron 60 paquetes y llegaron a tiempo el 40 %. El martes se enviaron 90 y llegaron a tiempo el 60 %. ¿Qué porcentaje de los envíos de los dos días llegó a tiempo?",
+                "depth": "Autonomía",
+                "provenance": "PC-T7"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Reconocer las condiciones antes de elegir una regla",
+                "provenance": "PC-A7"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Modelar la operación con valores distintos",
+                "provenance": "PC-A7"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Retirar apoyos después de practicar",
+                "provenance": "PC-A7"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Resolver un caso nuevo sin ayudas",
+                "provenance": "PC-A7"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "guiado",
+                "design": "Fundamento, ejemplo original opcional y decisión breve con cuatro opciones; transferencia posterior.",
+                "simulation": false,
+                "learning": "Hace visible la base o equivalencia antes del cálculo.",
+                "cognitive_load": "Pocos elementos con apoyos optativos.",
+                "evidence": "Reutiliza el patrón previo de ejemplos y recuperación.",
+                "accessibility": "Texto operativo y botones nativos.",
+                "cost": "Reusa el motor sin agregar dependencias.",
+                "verifiability": "Oráculo y regresiones sobre cada opción."
+              },
+              {
+                "id": "tabla",
+                "design": "Tabla impresa con cantidades iniciales, conversión y resultado, seguida de explicación oral.",
+                "simulation": false,
+                "learning": "Hace visibles los cambios de representación.",
+                "cognitive_load": "Añade columnas que se leen a demanda.",
+                "evidence": "Representación alternativa para explorar si el texto no aclara la operación.",
+                "accessibility": "Tabla semántica con encabezados.",
+                "cost": "Puede reutilizarse el componente existente de matrices.",
+                "verifiability": "Requiere prueba de lectura de filas/columnas."
+              },
+              {
+                "id": "manipulacion",
+                "design": "Modelo manipulable con cambios de tamaño o base y actualización inmediata del resultado.",
+                "simulation": true,
+                "learning": "Permite explorar qué se conserva bajo cambios.",
+                "cognitive_load": "Añade controles que pueden distraer en el corte corto.",
+                "evidence": "Pendiente demostrar ventaja sobre una explicación breve.",
+                "accessibility": "Exige alternativa textual y controles equivalentes.",
+                "cost": "Necesita adaptación y verificación adicional.",
+                "verifiability": "Necesita oráculo también por estado y transición."
+              }
+            ],
+            "selected": "guiado",
+            "selection_reason": "El caso exige una decisión aritmética acotada. El motor ya permite ayudas optativas y transferencia sin introducir nuevos controles.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco de feedback existente; verificar integración.",
+              "screen_reader": "Texto de cada paso y estado, prueba física pendiente.",
+              "mobile": "Diseño adaptable existente; prueba específica pendiente.",
+              "low_bandwidth": "Sin nuevos activos o servicios remotos."
+            }
+          },
+          {
+            "id": "PC-08-family",
+            "objective_ids": [
+              "PC-08"
+            ],
+            "observable": "Hallar el aumento necesario para recuperar un valor usando la base reducida.",
+            "depth": "Aplicación multietapa",
+            "diagnosis": "Leer el fundamento o intentar la decisión sin calificación; usar el error elegido como señal puntual.",
+            "recovery": "Para expresar un aumento de recuperación, divide lo que falta entre el valor reducido, que es la base desde la que se recupera.",
+            "return_path": "Volver al fundamento o a la síntesis dentro del componente SharedReview.",
+            "clarity": "Consigna y referencias visibles; las cantidades conservan sus unidades.",
+            "feedback": "Explicar el error elegido y después reconstruir el procedimiento.",
+            "worked_example": "Una reserva baja de 120 a 80 unidades. Recuperar 40 unidades exige aumentar 40/80 × 100 = 50 % respecto a lo que quedó.",
+            "fading": "Fundamento visible y ejemplo/pista opcionales. El caso de transferencia no muestra ayudas.",
+            "independent_oracle": "Cálculo independiente a partir de las cantidades del enunciado en la prueba de los pilotos aritméticos.",
+            "transfer": "PC-T8",
+            "review": "Comparar la decisión en transferencia con el fundamento y volver al ejemplo si hace falta.",
+            "progress": "Posición independiente por ruta y contexto docente/estudiante. No mide dominio.",
+            "hypothesis": "Nombrar la unidad o la base de cada paso puede reducir errores de referencia.",
+            "indicator": "Observar errores de referencia y de operación en una transferencia inédita. Sin medición realizada.",
+            "representation": "Valor reducido, objetivo y diferencia.",
+            "representation_limit": "El texto conserva todas las condiciones necesarias y ofrece alternativa de bajo ancho de banda.",
+            "sequence_rationale": "Abrir con el fundamento. Predicción, ejemplo y pista a demanda; luego transferencia autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir la base de una tasa y la variación relativa (PC-01 y PC-03).",
+                "depth": "Reconocimiento",
+                "provenance": "PC-A8",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Para expresar un aumento de recuperación, divide lo que falta entre el valor reducido, que es la base desde la que se recupera.",
+                "depth": "Comprensión",
+                "provenance": "PC-A8"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Una reserva baja de 120 a 80 unidades. Recuperar 40 unidades exige aumentar 40/80 × 100 = 50 % respecto a lo que quedó.",
+                "depth": "Modelado",
+                "provenance": "PC-A8"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Hallar el aumento necesario para recuperar un valor usando la base reducida.",
+                "depth": "Aplicación",
+                "provenance": "Proporcionalidad y porcentaje, p. impresa 6."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "Un taller bajó de 180 a 120 hojas en reserva. ¿En qué porcentaje debe aumentar la reserva actual para llegar a 180 hojas?",
+                "depth": "Autonomía",
+                "provenance": "PC-T8"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Reconocer las condiciones antes de elegir una regla",
+                "provenance": "PC-A8"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Modelar la operación con valores distintos",
+                "provenance": "PC-A8"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Retirar apoyos después de practicar",
+                "provenance": "PC-A8"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Resolver un caso nuevo sin ayudas",
+                "provenance": "PC-A8"
               }
             ],
             "alternatives": [
