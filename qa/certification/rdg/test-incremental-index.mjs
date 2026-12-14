@@ -970,3 +970,16 @@ test('admission cannot suppress another route in the same block or accept a cros
  assert.throws(()=>productionDispatch([dispatchFront,{...sibling,phase:'P2',rdg_status:'RDG_READY'}],
   [i,{...i,scope:sibling.scope}]),/duplicate dispatch ID/);
 });
+
+
+test('CE01 runtime evidence fails closed when any transitive import lacks a historical pin',async()=>{
+ const {cellCE01HistoricalBindingCoverage}=await import('./cell-ce01-dependency-evidence.mjs');
+ const graph={root:['dependency'],dependency:[]};
+ const files={root:{blob:'a'},dependency:{blob:'b'}};
+ assert.deepEqual(cellCE01HistoricalBindingCoverage(graph,{root:'a'},files),
+  {complete:false,missing:['dependency']});
+ assert.deepEqual(cellCE01HistoricalBindingCoverage(graph,{root:'a',dependency:'b'},files),
+  {complete:true,missing:[]});
+ assert.deepEqual(cellCE01HistoricalBindingCoverage(graph,{root:'a',dependency:'wrong'},files),
+  {complete:false,missing:['dependency']});
+});

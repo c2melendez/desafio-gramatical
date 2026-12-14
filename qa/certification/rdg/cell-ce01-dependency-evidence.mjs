@@ -27,6 +27,13 @@ export function bindCellCE01Graph(graph,readAtCheckout,read=readFileSync){
  return files;
 }
 
+// A current checkout match is not historical provenance. Every transitive
+// runtime path must also be pinned by the reviewed receipt before records bind.
+export function cellCE01HistoricalBindingCoverage(graph,sourceBlobPins,files){
+ const missing=Object.keys(graph).filter(path=>sourceBlobPins[path]!==files[path]?.blob).sort();
+ return {complete:missing.length===0,missing};
+}
+
 async function observeCellCE01(){
  // Run in a clean process so previously loaded inventory modules cannot hide
  // dependency edges. Observe imports through the native TypeScript resolver.
@@ -69,8 +76,10 @@ async function observeCellCE01(){
   env.GITHUB_JOB==='verificar'&&/^[1-9][0-9]*$/.test(env.GITHUB_RUN_ID??'')&&/^[1-9][0-9]*$/.test(env.GITHUB_RUN_ATTEMPT??'');
  const pinsMatch=Object.entries(receipt.source_blob_pins).every(([path,pin])=>
   blob(readFileSync(path))===pin&&blob(atCheckout(path))===pin);
- const bound=pinsMatch&&Object.values(files).every(f=>f.sha256===f.checkout_sha256)&&(!ci||producerBound);
- const missing=Object.keys(graph).filter(path=>receipt.source_blob_pins[path]!==files[path].blob).sort();
+ const historicalBindings=cellCE01HistoricalBindingCoverage(graph,receipt.source_blob_pins,files);
+ const missing=historicalBindings.missing;
+ const checkoutMatches=Object.values(files).every(f=>f.sha256===f.checkout_sha256);
+ const bound=pinsMatch&&historicalBindings.complete&&checkoutMatches&&(!ci||producerBound);
  const historical=new Map(receipt.lineage.map(row=>[row.id,row]));
  const live=new Map(),candidates=[];
  for(const level of science.SCIENCE_LEVELS){
@@ -98,7 +107,7 @@ async function observeCellCE01(){
   checkout_status:!bound?'UNBOUND':producerBound?'CI_CHECKOUT_MATCH':'LOCAL_CHECKOUT_MATCH',
   producer:producerBound?{repository:env.GITHUB_REPOSITORY,run_id:env.GITHUB_RUN_ID,attempt:env.GITHUB_RUN_ATTEMPT,job:env.GITHUB_JOB}:null,
   historical_receipt_blob:blob(bytes),runtime_sha256:observedCriterionRuntime(),roots,imports:graph,files,
-  missing_historical_bindings:missing,records,revalidation:'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT'};
+  historical_bindings_complete:historicalBindings.complete,missing_historical_bindings:missing,records,revalidation:'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT'};
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
  console.log(JSON.stringify(await observeCellCE01()));
