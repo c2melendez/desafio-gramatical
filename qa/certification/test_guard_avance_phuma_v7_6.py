@@ -1,6 +1,21 @@
-import hashlib, subprocess, tempfile, unittest
+import hashlib, json, subprocess, tempfile, unittest
 from pathlib import Path
 from guard_avance_phuma_v7_6 import validate
+class ConectoresDesignTests(unittest.TestCase):
+    def test_p0_plan_executes_against_native_catalog_and_sources(self):
+        repo = Path(__file__).resolve().parents[2]
+        plan = 'qa/certification/rdg/plans/ESPANOL-03-Conectores.json'
+        result = json.loads(subprocess.check_output([
+            'node', '--import', './scripts/ts-resolve.mjs',
+            'qa/certification/rdg/validate.mjs', plan, '--uni',
+        ], cwd=repo, text=True))
+        self.assertEqual(result['status'], 'PASS_STRUCTURAL')
+        self.assertEqual(result['block_id'], 'ESPANOL-03')
+        self.assertEqual(result['subtopics'], 1)
+        self.assertEqual(result['uni'][0]['profiles'], 3)
+        print(json.dumps(result))
+
+
 class GuardTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory(); self.p=Path(self.tmp.name)
