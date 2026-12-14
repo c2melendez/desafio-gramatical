@@ -37,7 +37,7 @@ export const FRACTIONS_REVIEW: ReviewRoute = {
     ],"Con denominador común 56, las cantidades son 35/56 y 32/56. El recipiente con 5/8 tiene más agua."),
       "Al comparar partes de enteros iguales, escribe ambas fracciones en una unidad común. Con denominadores positivos también puedes comparar los productos cruzados.",
       "Para comparar 3/10 y 2/7, conviértelas a 21/70 y 20/70. La primera es mayor por 1/70 del mismo entero.",
-      "Usa séptimos de octavo u octavos de séptimo para obtener el mismo denominador."),
+      "Expresa ambas fracciones en cincuentaiseisavos. ¿Cuántas partes de ese tamaño ocupa cada recipiente?"),
     guided(task("FR-A3","FR-03","Distinguir enteros de referencia","Un vivero regó 3/8 de 40 plantas y otro regó 2/5 de 30 plantas. ¿Cuántas plantas más regó el primero?", [
       ["12","Es el número de plantas regadas en el segundo vivero."],["27","Sumaste las plantas regadas de ambos viveros."],["3"],["10","Restaste los totales de los viveros y no las partes regadas."],
     ],"El primero regó 15 plantas y el segundo 12. La diferencia es 15 − 12 = 3."),
@@ -46,13 +46,13 @@ export const FRACTIONS_REVIEW: ReviewRoute = {
       "Separa las dos bases y calcula cuántas plantas se regaron en cada vivero."),
   ],
   transfer: [
-    task("FR-T1","FR-01","Reducir una fracción equivalente","Se archivaron 18 de 42 fichas. ¿Qué fracción irreducible representa las fichas archivadas?",[
+    task("FR-T1","FR-01","El archivo de fichas","Se archivaron 18 de 42 fichas. ¿Qué fracción irreducible representa las fichas archivadas?",[
       ["3/7"],["3/42","Reducir solo el numerador cambia la parte representada."],["18/7","Reducir solo el denominador cambia el entero de referencia."],["4/7","Representa las fichas que quedaron por archivar."],
     ],"18 y 42 se dividen entre 6: 18/42 = 3/7."),
-    task("FR-T2","FR-02","Comparación sin ayudas","Dos bobinas de igual longitud conservan 7/12 y 5/9 de su hilo original. ¿Cuál conserva más hilo?",[
+    task("FR-T2","FR-02","Las bobinas de hilo","Dos bobinas de igual longitud conservan 7/12 y 5/9 de su hilo original. ¿Cuál conserva más hilo?",[
       ["La bobina con 7/12"],["La bobina con 5/9","Comparar solo denominadores ignora cuántas partes quedan."],["Conservan lo mismo","21/36 difiere de 20/36."],["No se puede determinar","Ambas bobinas parten de la misma longitud."],
     ],"Los restos equivalen a 21/36 y 20/36 de la misma longitud. El primero es mayor."),
-    task("FR-T3","FR-03","Comparar cantidades con bases distintas","Un taller revisó 3/7 de 56 lámparas y otro revisó 5/9 de 36 lámparas. ¿Cuántas lámparas más revisó el primero?",[
+    task("FR-T3","FR-03","Los talleres de lámparas","Un taller revisó 3/7 de 56 lámparas y otro revisó 5/9 de 36 lámparas. ¿Cuántas lámparas más revisó el primero?",[
       ["4"],["20","Es la cantidad revisada en el segundo taller, no la diferencia."],["44","Es la suma de las dos cantidades revisadas."],["92","Sumaste las cantidades iniciales, sin aplicar las fracciones."],
     ],"Se revisaron 24 lámparas en el primero y 20 en el segundo. La diferencia es 4."),
   ],
@@ -88,13 +88,13 @@ export const PERCENTAGES_REVIEW: ReviewRoute = {
       "Compara directamente el comienzo con el final y usa el número inicial como base."),
   ],
   transfer: [
-    task("PC-T1","PC-01","Del porcentaje a la cantidad","De las 700 invitaciones de un evento, el 17 % se reservó para estudiantes. ¿Cuántas invitaciones se reservaron?",[
+    task("PC-T1","PC-01","Las invitaciones al evento","De las 700 invitaciones de un evento, el 17 % se reservó para estudiantes. ¿Cuántas invitaciones se reservaron?",[
       ["119"],["17","Es la tasa por cada cien, no la cantidad reservada."],["581","Es la cantidad no reservada para estudiantes."],["170","Correspondería al 17 % de 1000 y la base es 700."],
     ],"La base es 700 invitaciones. 700 × 17/100 = 119 invitaciones."),
-    task("PC-T2","PC-02","Recuperar la cantidad inicial","Después de aumentar en 20 % la cantidad de cajas de un pedido, el total fue de 108 cajas. ¿Cuántas había antes?",[
+    task("PC-T2","PC-02","El pedido de cajas","Después de aumentar en 20 % la cantidad de cajas de un pedido, el total fue de 108 cajas. ¿Cuántas había antes?",[
       ["90"],["129.60","Aplicaste otro aumento a la cantidad final."],["86.40","Restaste el 20 % de la cantidad final; el aumento se calculó sobre la cantidad inicial."],["88","Restaste 20 cajas, pero el dato es un porcentaje."],
     ],"108 es el 120 % de la cantidad inicial. 108 ÷ 1,20 = 90 cajas."),
-    task("PC-T3","PC-03","Variación global sin ayudas","Una biblioteca registró 120 préstamos en enero, 144 en febrero y 108 en marzo. ¿Cuál fue la variación de enero a marzo respecto a enero?",[
+    task("PC-T3","PC-03","Los préstamos de la biblioteca","Una biblioteca registró 120 préstamos en enero, 144 en febrero y 108 en marzo. ¿Cuál fue la variación de enero a marzo respecto a enero?",[
       ["Disminución del 10 %"],["Disminución del 5 %","Sumaste tasas calculadas con bases diferentes."],["Disminución del 12 %","Doce es la caída absoluta en préstamos y no su porcentaje."],["Disminución del 25 %","Es la variación de febrero a marzo, no la variación desde enero."],
     ],"La caída fue de 12 préstamos. 12/120 = 0,10, así que disminuyó el 10 %."),
   ],

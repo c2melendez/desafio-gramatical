@@ -27,7 +27,12 @@ const solve:Record<string,(n:number[])=>string>={
 const normalize=(s:string)=>s.normalize("NFKC").toLocaleLowerCase("es").trim().replace(/\s+/g," ");
 const modes:Mode[]=["clasificar","quiz","construir"];
 
-for(const route of [FRACTIONS_REVIEW,PERCENTAGES_REVIEW]){
+const contexts = [
+  [FRACTIONS_REVIEW, ["El archivo de fichas", "Las bobinas de hilo", "Los talleres de lámparas"]],
+  [PERCENTAGES_REVIEW, ["Las invitaciones al evento", "El pedido de cajas", "Los préstamos de la biblioteca"]],
+] as const;
+
+for(const [route, titles] of contexts){
  it(route.title+" vincula su plan a las decisiones visibles y a un oráculo independiente",()=>{
   const p=JSON.parse(readFileSync("qa/certification/rdg/plans/MATEMATICAS-01-"+route.title+".json","utf8")).route_specs[0];
   expect(p.activities.map((a:{id:string;prompt:string})=>[a.id,a.prompt])).toEqual(route.lessons.map(q=>[q.id,q.prompt]));
@@ -67,7 +72,11 @@ for(const route of [FRACTIONS_REVIEW,PERCENTAGES_REVIEW]){
   for(const task of [...route.lessons,...route.transfer])expect(visible.has(normalize(task.prompt))).toBe(false);
   render(<SharedReview route={route} back={<a href="/?subtema=aritmetica">Volver a los juegos</a>}/>);
   fireEvent.click(screen.getByRole("button",{name:"Transferencia",exact:true}));
-  expect(screen.queryByRole("region",{name:"Organizador de razonamiento"})).not.toBeInTheDocument();
   expect(screen.getByRole("link",{name:"Volver a los juegos"})).toHaveAttribute("href","/?subtema=aritmetica");
+  for (const [index, title] of titles.entries()) {
+   expect(screen.getByRole("heading", { name: title })).toBeVisible();
+   expect(screen.queryByRole("region", { name: "Organizador de razonamiento" })).not.toBeInTheDocument();
+   if (index < titles.length - 1) fireEvent.click(screen.getByRole("button", { name: "Siguiente", exact: true }));
+  }
  });
 }
