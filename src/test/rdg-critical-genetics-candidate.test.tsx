@@ -188,3 +188,15 @@ it.each([["LC-T2", CRITICAL_REVIEW], ["LC-T3", CRITICAL_REVIEW], ["GE-T3", GENET
  expect(new Set(texts.map(text => /[.!?]$/.test(text))).size).toBe(1);
  expect(Math.max(...lengths) / Math.min(...lengths)).toBeLessThanOrEqual(1.3);
 });
+
+it("Lectura crítica reserva el nombre de la estrategia para la práctica guiada",()=>{
+ const contexts=["El acta de mantenimiento","Las filas del comedor","Los resultados de una academia"];
+ expect(CRITICAL_REVIEW.transfer).toHaveLength(contexts.length);
+ for(const [i,task] of CRITICAL_REVIEW.transfer.entries()){
+  render(<ReviewActivity task={task} transfer/>);
+  expect(screen.getByRole("heading",{level:2})).toHaveTextContent(contexts[i]);
+  expect(screen.getByText(task.prompt)).toBeVisible();
+  expect(screen.queryByText(task.explanation)).toBeNull();
+  cleanup();
+ }
+});

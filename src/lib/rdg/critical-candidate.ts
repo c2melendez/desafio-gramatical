@@ -137,7 +137,7 @@ export const CRITICAL_REVIEW:ReviewRoute={
       "objectiveIds": [
         "LC-01"
       ],
-      "title": "Verificar una afirmación",
+      "title": "El acta de mantenimiento",
       "prompt": "Un acta afirma que en junio se repararon 6 pupitres y califica el trabajo de «extraordinario». El registro de mantenimiento distingue las reparaciones terminadas de las pendientes al cierre de cada mes. En junio figuran 4 reparaciones terminadas y 2 pendientes; en mayo figuran 3 terminadas. ¿Qué conclusión respalda ese registro?",
       "options": [
         "El registro confirma las 6 reparaciones de junio, pues 4 terminadas y 2 pendientes suman 6",
@@ -158,7 +158,7 @@ export const CRITICAL_REVIEW:ReviewRoute={
       "objectiveIds": [
         "LC-02"
       ],
-      "title": "Seleccionar evidencia pertinente",
+      "title": "Las filas del comedor",
       "prompt": "Una editorial sostiene que reorganizar las filas del comedor reduce la espera. ¿Qué información permitiría evaluar mejor ese argumento?",
       "options": [
         "Los tiempos de espera de dos días posteriores, con el mismo personal",
@@ -179,7 +179,7 @@ export const CRITICAL_REVIEW:ReviewRoute={
       "objectiveIds": [
         "LC-03"
       ],
-      "title": "Evaluar una fuente",
+      "title": "Los resultados de una academia",
       "prompt": "Un folleto de una academia asegura que su método es superior porque tres estudiantes elegidos por la propia academia mejoraron. ¿Qué límite debe señalar un lector crítico?",
       "options": [
         "Los casos bastan para establecer superioridad si cada mejora se describe con detalle",
