@@ -46,7 +46,7 @@
       "registered_pass": 450,
       "selected": 450,
       "remaining": 0,
-      "next_action": "Preservar los 450 PASS y la selección histórica R4; C09 bilateral R5 revisado positivamente. Reabrir solo dependencias afectadas por cambios; validación docente y empírica separadas. Mantener observación macro del banco cerrado.",
+      "next_action": "CERRADO EN ALCANCE C09: conservar los 450 PASS de Juegos, la selección histórica R4 y el recibo bilateral R5 (150 Estudio y 24 Simulacro). Fuera de la cola ordinaria; no readjudicar ni crear candidatos duplicados por cambio de sesión, PR o SHA documental. Reabrir solo IDs/criterios afectados por defecto reproducible o cambio de dependencia con impacto demostrado, con causa y prueba. Mantener publicación por SHA y los estados docente/empírico separados. Continuar Idea principal y los frentes elegibles del README.",
       "r56_previous_selection_paths": [
         "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30.json",
         "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30.json",
@@ -186,7 +186,7 @@
       "phase": "P1",
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json",
-      "next_action": "Adjudicar banco y congelar selección P2.",
+      "next_action": "Siguiente prioridad de cierre: consumir RDG_READY y el Repaso vigente; reconciliar candidatos/PR de Play y PAA, congelar la selección P2 faltante y adjudicar por ID/hash, con cobertura C09 y publicación propias. No reiniciar Operaciones o Célula. Primera ola compartida con Proporciones en PAA; en paralelo elegible, revisar/integrar PR #426 de Fracciones/Porcentajes como preparación curricular, sin contar candidatos como PASS.",
       "contract_path": "qa/certification/rdg/contracts/ESPANOL-01-R205.json"
     },
     {
@@ -199,7 +199,7 @@
       "phase": "P2",
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/NATURALES-01-Celula.json",
-      "next_action": "Mantener la publicación de Célula y revisar las identidades o dependencias afectadas por cambios posteriores.",
+      "next_action": "CERRADO EN ALCANCE C09: conservar 450 Juegos, 150 Estudio (146 adjudicados más cuatro previos) y 18 Simulacro (seis adjudicados más doce previos), los recibos bilaterales y la revalidación CE01. Publicado en Play; fuera de la cola ordinaria, sin repetir adjudicación ni producir candidatos duplicados. Reabrir solo IDs/criterios afectados por defecto reproducible o cambio de dependencia con impacto demostrado. Una publicación posterior pendiente se resuelve sin revocar el cierre C09 registrado; docente/empírico y examen global conservan estados propios. Continuar Idea principal y los frentes elegibles del README.",
       "contract_path": "qa/certification/rdg/contracts/NATURALES-01-R205.json",
       "selection_paths": [
         "qa/certification/rdg/selections/NATURALES-01-CE01.json",
@@ -345,5 +345,5 @@
       }
     }
   ],
-  "notes": "R231 conserva las 450 posiciones de Célula. El cierre C09 vincula los cuatro objetivos de Repaso con los bancos de Estudio y Simulacro observados en GitHub Pages."
+  "notes": "R231 conserva las 450 posiciones de Célula y el cierre C09 bilateral de sus cuatro objetivos. Observación 2026-12-14: Operaciones y Célula tienen 450 admisiones Play vigentes y reutilizables cada uno; los recibos existentes conservan 150/24 y 150/18 en Estudio/Simulacro, respectivamente. Célula integró 146 Estudio y seis Simulacro pendientes; no volver a sumarlos como nuevas admisiones. Play publicado en 3ab4429edb24d2245ec53becc9eea8e3fefb8498, CI 49333616966 y Pages 49334839526 SUCCESS, marcador coincidente. Cierres fuera de cola ordinaria: solo reabrir alcance con defecto reproducible o dependencia afectada demostrada; no por cambio de sesión, PR o SHA documental. Preservar recibos, IDs/hash y evidencia compatible. Separar una publicación posterior pendiente de adjudicación, y mantener autoridad docente/empírica y habilitación global del examen independientes. Primera ola de siguientes cierres: Idea principal y Proporciones según elegibilidad; recuperar el PR #426 de Fracciones/Porcentajes como preparación curricular. El candidato vincula las 15 familias R208 de Fracciones y las 15 R207 de Porcentajes a fundamentos y transferencias; verificar CI y Pages del SHA integrado antes de acreditar las entradas visibles. Después verificar PC/PF y adjudicar por ID/hash en los bancos nativos; los 300 reactivos cotejados conservan REVIEW. Después recuperar Lectura crítica y Genética sin duplicar lotes. Ver README para fuentes, límites y orden de continuidad. Esta reconciliación documental no crea PASS."
 }

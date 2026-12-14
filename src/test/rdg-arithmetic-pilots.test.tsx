@@ -24,6 +24,14 @@ const solve:Record<string,(n:number[])=>string>={
  "FR-T4":([a,b,c,d,e,f])=>String(((a*d-c*b)*f)/(b*d*e)),
  "FR-A5":([total,a,b,c,d])=>String(total*(b-a)*(d-c)/(b*d)),
  "FR-T5":([a,b,c,d,saldo])=>String(saldo*b*d/((b-a)*(d-c))),
+ "FR-A6":([a,b,c,d,e,f])=>reduced([a*c*f+e*b*d,b*d*f]),
+ "FR-T6":([a,b,c,d,e,f,g,h])=>reduced([a*c*f*h-e*g*b*d,b*d*f*h]),
+ "PC-A6":([total,a,b])=>String(total-total*(a+b)/100),
+ "PC-T6":([total,a,b])=>String(total-total*(a+b)/100),
+ "PC-A7":([n,m,a,b])=>String((n*a+m*b)/(n+m)),
+ "PC-T7":([n,a,m,b])=>String((n*a+m*b)/(n+m)),
+ "PC-A8":([initial,current])=>String((initial-current)/current*100),
+ "PC-T8":([target,current])=>String((target-current)/current*100),
  "PC-A4":([before,after])=>String(after-before),"PC-T4":([before,after])=>String(after-before),
  "PC-A5":([first,total,second])=>String(total*(100-first)*(100-second)/10000),
  "PC-T5":([total,first,second])=>String(total*(100+first)*(100-second)/10000),
@@ -35,8 +43,8 @@ const normalize=(s:string)=>s.normalize("NFKC").toLocaleLowerCase("es").trim().r
 const modes:Mode[]=["clasificar","quiz","construir"];
 
 const contexts = [
-  [FRACTIONS_REVIEW, ["El archivo de fichas", "Las bobinas de hilo", "Los talleres de lámparas", "Las tiras de papel", "La reserva de pintura"]],
-  [PERCENTAGES_REVIEW, ["Las invitaciones al evento", "El pedido de cajas", "Los préstamos de la biblioteca", "Las entregas a tiempo", "El registro del depósito"]],
+  [FRACTIONS_REVIEW, ["El archivo de fichas", "Las bobinas de hilo", "Los talleres de lámparas", "Las tiras de papel", "La reserva de pintura", "Las porciones de masa"]],
+  [PERCENTAGES_REVIEW, ["Las invitaciones al evento", "El pedido de cajas", "Los préstamos de la biblioteca", "Las entregas a tiempo", "El registro del depósito", "Las plazas del encuentro", "Los envíos de dos días", "Las reservas de papel"]],
 ] as const;
 
 for(const [route, titles] of contexts){

@@ -29,7 +29,7 @@ export const FRACTIONS_REVIEW: ReviewRoute = {
     guided(task("FR-A1","FR-01","Conservar el valor","Una jardinera etiquetó 12 de sus 20 macetas. ¿Qué fracción irreducible representa la parte etiquetada?", [
       ["3/5"],["3/20","Dividiste la parte entre 4, pero conservaste el total original."],["12/5","Dividiste el total entre 4, pero conservaste la parte original."],["2/5","Es la parte de las macetas que quedaron sin etiqueta."],
     ],"Divide numerador y denominador entre 4: 12/20 y 3/5 representan la misma parte del total."),
-      "Una fracción representa partes iguales del mismo entero. Dividir numerador y denominador entre el mismo número positivo conserva el valor.",
+      "Una fracción representa partes iguales del mismo entero. Para expresar una parte del total, escribe el número de partes seleccionadas arriba y el total de partes iguales abajo. Dividir numerador y denominador entre el mismo número positivo conserva el valor.",
       "En una cuadrícula de 21 casillas, 14 están sombreadas. Si se agrupan de 7 en 7, quedan 2 grupos sombreados de 3: 14/21 = 2/3.",
       "Busca un número que divida exactamente tanto la parte marcada como el total."),
     guided(task("FR-A2","FR-02","Comparar proporciones del mismo entero","Dos recipientes idénticos están llenos hasta 5/8 y 4/7 de su capacidad. ¿Cuál tiene más agua?", [
@@ -52,8 +52,8 @@ export const FRACTIONS_REVIEW: ReviewRoute = {
         ["5"],
       ],
       "El agua aporta 2/8 L. La mezcla tiene 5/8 L y cada vaso requiere 1/8 L: se llenan 5 vasos."),
-      "Para sumar o restar volúmenes fraccionarios, exprésalos en partes del mismo tamaño y conserva el denominador común. Para saber cuántas porciones caben en un volumen, divide el volumen por el tamaño de una porción: multiplica por el recíproco del divisor.",
-      "De 7/12 L se sacan 1/3 L, que equivalen a 4/12 L. Quedan 3/12 L = 1/4 L. Si cada muestra requiere 1/8 L, se obtienen (1/4) ÷ (1/8) = 2 muestras.",
+      "Para sumar o restar volúmenes fraccionarios, si ya tienen el mismo denominador, opera solo con los numeradores. Si son distintos, reescribe ambos volúmenes en partes del mismo tamaño antes de operar. Si sumas y luego restas la misma fracción, ambos términos se cancelan y queda la otra fracción. Para saber cuántas porciones caben en un volumen, divide el volumen por el tamaño de una porción: multiplica por el recíproco del divisor.",
+      "De 7/12 L se sacan 1/3 L, que equivalen a 4/12 L. Quedan 3/12 L = 1/4 L. Si cada muestra requiere 1/8 L, se obtienen (1/4) ÷ (1/8) = 2 muestras. En (2/7 + 3/8) − 3/8, la suma y la resta de 3/8 se cancelan y queda 2/7.",
       "Combina los volúmenes en una unidad común. Luego compara el volumen total con el tamaño de cada vaso."),
     guided(task("FR-A5", "FR-05", "Seguir el saldo",
       "De 80 m de cuerda se usa 1/5 del total y luego 3/8 de lo restante. ¿Cuántos metros quedan?", [
@@ -66,6 +66,17 @@ export const FRACTIONS_REVIEW: ReviewRoute = {
       "En cada etapa calcula la fracción que queda respecto a su propia base. Multiplica los factores de conservación para obtener la fracción que queda del total original. Si conoces el saldo final, divídelo por ese producto para recuperar el total.",
       "Si se usa 1/3 de una reserva y después 1/2 del saldo, permanece (2/3) × (1/2) = 1/3 del total. Un saldo de 18 litros corresponde a 18 ÷ (1/3) = 54 litros iniciales.",
       "Calcula lo que queda después del primer retiro. Aplica el segundo retiro a ese saldo."),
+    guided(task("FR-A6", "FR-06", "Multiplicar fracciones de una misma unidad",
+      "Para preparar una muestra se usa 2/3 de una mezcla de 5/8 L y luego se añaden 1/12 L. ¿Cuánto volumen tiene la muestra?", [
+        ["5/12", "Calculaste la parte de la mezcla, pero faltó añadir el otro volumen."],
+        ["1/2"],
+        ["17/24", "Sumaste ambos volúmenes usando los 5/8 L completos."],
+        ["1/3", "Restaste el volumen adicional en lugar de sumarlo."],
+      ],
+      "Dos tercios de 5/8 L son 10/24 L, o 5/12 L. Al agregar 1/12 L se obtienen 6/12 L, es decir, 1/2 L."),
+      "Para hallar una fracción de otra, multiplica sus numeradores y sus denominadores. Un factor entero se puede escribir con denominador 1. Si hay paréntesis, resuelve primero lo agrupado. Para sumar o restar resultados, vuelve a una unidad común.",
+      "Para calcular la mitad de (1/3 L + 1/6 L), suma primero 2/6 L + 1/6 L = 1/2 L. Luego multiplica (1/2) × (1/2) para obtener 1/4 L.",
+      "Calcula primero qué volumen corresponde a dos tercios de la mezcla."),
   ],
   transfer: [
     task("FR-T1","FR-01","El archivo de fichas","Se archivaron 18 de 42 fichas. ¿Qué fracción irreducible representa las fichas archivadas?",[
@@ -93,6 +104,14 @@ export const FRACTIONS_REVIEW: ReviewRoute = {
         ["27", "El saldo corresponde al final; hubo dos retiros."],
       ],
       "Se conserva (3/5) × (3/4) = 9/20 del total. El lote inicial tenía 27 ÷ (9/20) = 60 litros."),
+    task("FR-T6", "FR-06", "Las porciones de masa",
+      "Un puesto usa 3/5 de un recipiente de 5/6 kg de masa y otro usa 2/3 de un recipiente de 3/8 kg. ¿Cuántos kilogramos más usa el primer puesto?", [
+        ["3/4", "Sumaste ambas porciones en lugar de calcular la diferencia."],
+        ["11/24", "Comparaste los recipientes completos sin aplicar las fracciones."],
+        ["1/2", "Calculaste lo que usa el primer puesto, pero faltó restar lo del segundo."],
+        ["1/4"],
+      ],
+      "El primero usa (3/5) × (5/6) = 1/2 kg. El segundo usa (2/3) × (3/8) = 1/4 kg. La diferencia es 1/2 − 1/4 = 1/4 kg."),
   ],
   summary: [
     {label:"Equivalencia",text:"Aplica el mismo factor al numerador y al denominador."},
@@ -100,6 +119,7 @@ export const FRACTIONS_REVIEW: ReviewRoute = {
     {label:"Base",text:"Con enteros distintos calcula cada cantidad antes de compararlas."},
     {label:"Unidad común",text:"Suma o resta en partes del mismo tamaño. Para contar porciones, divide por el tamaño de cada una."},
     {label:"Saldo",text:"Encadena las fracciones que quedan. Divide el saldo final por ese producto para recuperar el total."},
+    {label:"Producto",text:"Multiplica numeradores y denominadores. Si debes comparar dos productos, exprésalos en una misma unidad y resta."},
   ],
 };
 
@@ -111,13 +131,13 @@ export const PERCENTAGES_REVIEW: ReviewRoute = {
     guided(task("PC-A1","PC-01","Identificar la base","Un tanque de 350 litros está lleno al 18 % de su capacidad. ¿Cuántos litros contiene?",[
       ["18","Confundiste la tasa porcentual con litros."],["63"],["287","Es el volumen libre del tanque, no el volumen de agua."],["98","Se obtiene al aplicar el 28 %, no el 18 % indicado."],
     ],"La base es 350 litros. El 18 % es 18/100, por lo que el volumen ocupado es 350 × 18/100 = 63 litros."),
-      "Un porcentaje expresa una parte por cada cien unidades de la base. Para hallar la cantidad, multiplica la base por la tasa como fracción de cien.",
-      "Si se completó el 35 % de un pedido de 240 piezas, se prepararon 240 × 35/100 = 84 piezas. El pedido completo es la base.",
+      "Un porcentaje expresa una parte por cada cien unidades de la base. Para hallar la cantidad, multiplica la base por la tasa como fracción de cien. Para hallar la tasa cuando conoces la cantidad y el total, divide la cantidad entre el total y multiplica por 100.",
+      "Si se completó el 35 % de un pedido de 240 piezas, se prepararon 240 × 35/100 = 84 piezas. El pedido completo es la base. Si solo conoces los conteos, 84/240 × 100 devuelve la tasa del 35 %.",
       "Identifica la capacidad total y calcula qué cantidad representa 18 de cada 100."),
     guided(task("PC-A2","PC-02","Recuperar el precio anterior","Se pagaron L 168 por una lámpara después de una rebaja del 30 % sobre el precio original. ¿Qué precio tenía antes de la rebaja?",[
       ["218.40","Sumaste el 30 % del precio rebajado. La rebaja usaba el precio original como base."],["117.60","Volviste a rebajar un precio que ya tenía descuento."],["198","Trataste 30 % como una cantidad fija de 30 lempiras."],["240"],
     ],"L 168 representan el 70 % del precio original. Dividir 168 entre 0,70 da L 240."),
-      "Una rebaja del p % deja el (100 − p) % de la base original. Si conoces el precio final y buscas la base, divide entre ese factor.",
+      "Una rebaja del p % deja el (100 − p) % de la base original. Si conoces una parte del total o el precio final y buscas el total original, divide la cantidad conocida entre el factor que representa.",
       "Después de un descuento de 16 %, unos materiales cuestan L 336. Son el 84 % del original, así que 336 ÷ 0,84 = L 400.",
       "Escribe qué porcentaje del precio original representan los L 168."),
     guided(task("PC-A3","PC-03","Comparar cambios de bases distintas","Un grupo tenía 80 integrantes. Aumentó a 100 y luego bajó a 90. ¿Cuál es la variación porcentual final respecto al principio?",[
@@ -145,9 +165,42 @@ export const PERCENTAGES_REVIEW: ReviewRoute = {
         ["90", "Es la cantidad destinada a herramientas, no el saldo final."],
       ],
       "Tras materiales quedan L 600. Las herramientas cuestan el 15 % de L 600, es decir, L 90. Quedan L 510."),
-      "Un aumento de p % multiplica el valor por (100 + p)/100. Una disminución de p % lo multiplica por (100 − p)/100. Aplica cada factor al valor de la etapa anterior, aunque el segundo cambio sea de signo distinto.",
+      "Un aumento de p % multiplica el valor por (100 + p)/100. Una disminución de p % conserva el complemento, (100 − p) % del valor. Aplica cada factor al valor de la etapa anterior, aunque el segundo cambio sea de signo distinto.",
       "A un precio de L 500 se aplican dos rebajas, primero 10 % y luego 20 % sobre el precio rebajado. El precio pasa a L 450 y luego a L 360: 500 × 0,90 × 0,80.",
       "Calcula el fondo que queda después de la primera compra. La segunda tasa se aplica a ese fondo."),
+    guided(task("PC-A6", "PC-06", "Reunir grupos sin contar dos veces",
+      "En un taller de 150 personas, el 24 % eligió cerámica y el 36 % eligió grabado. Cada persona pudo elegir como máximo una opción. ¿Cuántas no eligieron ninguna?", [
+        ["60"],
+        ["90", "Contaste quienes sí eligieron una de las dos opciones."],
+        ["96", "Excluiste a quienes eligieron grabado, pero incluiste a quienes eligieron cerámica."],
+        ["114", "Excluiste a quienes eligieron cerámica, pero incluiste a quienes eligieron grabado."],
+      ],
+      "Las tasas se refieren a las mismas 150 personas y los grupos no se superponen. Eligió alguna opción el 60 %. El 40 % restante son 60 personas."),
+      "Para sumar directamente los porcentajes de dos grupos, ambos deben referirse al mismo total y no compartir integrantes. Resta la suma de 100 % para hallar la tasa de quienes no pertenecen a ninguno. Si hay personas en ambos grupos, la suma directa las cuenta dos veces.",
+      "Si el 18 % de una colección está en préstamo y el 12 % en reparación y ningún libro está en ambos estados, el 30 % está en alguno de los dos. El 70 % está en ninguno.",
+      "Comprueba si alguien puede aparecer en ambas listas. ¿A qué grupo corresponde el porcentaje que falta para llegar a 100 %?"),
+    guided(task("PC-A7", "PC-07", "Combinar tasas de grupos de distinto tamaño",
+      "Se revisaron 20 piezas en un turno y 60 en otro. Pasó la revisión el 30 % del primer turno y el 70 % del segundo. ¿Qué porcentaje de todas las piezas pasó la revisión?", [
+        ["50", "Promediaste las dos tasas sin tener en cuenta los tamaños de los turnos."],
+        ["70", "Usaste solo la tasa del turno con más piezas."],
+        ["60"],
+        ["48", "Calculaste la cantidad de piezas que pasaron, pero la pregunta pide el porcentaje."],
+      ],
+      "Pasaron 6 piezas del primer turno y 42 del segundo. El conjunto tiene 48 aprobadas de 80 revisadas, así que pasó el 60 %."),
+      "Si las tasas corresponden a grupos diferentes, recupera la cantidad de cada grupo aplicando su tasa a su propio tamaño. Suma esas cantidades y divide entre el total de los grupos; multiplica por 100. El promedio directo de las tasas da el mismo resultado cuando los grupos tienen igual tamaño.",
+      "En un grupo de 40 personas asiste el 75 % (30) y en otro de 10 asiste el 50 % (5). Asisten 35 de 50: la tasa conjunta es 70 %.",
+      "Calcula cuántas piezas pasaron en cada turno antes de calcular la tasa conjunta."),
+    guided(task("PC-A8", "PC-08", "Medir cuánto falta para recuperar un valor",
+      "Un depósito tenía 160 litros y quedó con 100 litros. ¿En qué porcentaje debe aumentar el volumen actual para volver a su volumen inicial?", [
+        ["37,5", "Mediste la pérdida tomando como base el depósito antes de vaciarse."],
+        ["60"],
+        ["160", "Expresaste el volumen objetivo como porcentaje de la base sin descontar el 100 % actual."],
+        ["100", "Ese porcentaje duplicaría los 100 litros disponibles."],
+      ],
+      "Faltan 60 litros y la base para el aumento es el volumen actual de 100 litros. Por ello el aumento necesario es 60/100 × 100 = 60 %."),
+      "Para expresar un aumento de recuperación, divide lo que falta entre el valor reducido, que es la base desde la que se recupera.",
+      "Una reserva baja de 120 a 80 unidades. Recuperar 40 unidades exige aumentar 40/80 × 100 = 50 % respecto a lo que quedó.",
+      "Identifica desde qué cantidad empieza el aumento pedido."),
   ],
   transfer: [
     task("PC-T1","PC-01","Las invitaciones al evento","De las 700 invitaciones de un evento, el 17 % se reservó para estudiantes. ¿Cuántas invitaciones se reservaron?",[
@@ -175,6 +228,30 @@ export const PERCENTAGES_REVIEW: ReviewRoute = {
         ["280"],
       ],
       "El depósito tenía 320 × 1,25 = 400 cajas antes del despacho. Conservó el 70 %: 400 × 0,70 = 280 cajas."),
+    task("PC-T6", "PC-06", "Las plazas del encuentro",
+      "De 250 asistentes, el 18 % se inscribió en un recorrido y el 46 % en una charla. Las actividades son simultáneas y cada persona se inscribió como máximo en una. ¿Cuántos asistentes no se inscribieron en ninguna?", [
+        ["160", "Es el número de personas inscritas en alguna de las dos actividades."],
+        ["135", "Solo excluiste a quienes se inscribieron en la charla."],
+        ["205", "Solo excluiste a quienes se inscribieron en el recorrido."],
+        ["90"],
+      ],
+      "Se inscribió el 18 % + 46 % = 64 %. No se inscribió el 36 % de 250, es decir, 90 personas."),
+    task("PC-T7", "PC-07", "Los envíos de dos días",
+      "El lunes se enviaron 60 paquetes y llegaron a tiempo el 40 %. El martes se enviaron 90 y llegaron a tiempo el 60 %. ¿Qué porcentaje de los envíos de los dos días llegó a tiempo?", [
+        ["52"],
+        ["50", "Promediaste las tasas de los días como si ambos tuvieran el mismo número de envíos."],
+        ["60", "Calculaste solo la tasa del martes."],
+        ["54", "Esta es la cantidad puntual del martes, pero faltan los envíos puntuales del lunes."],
+      ],
+      "El lunes llegaron a tiempo 24 paquetes y el martes 54. Son 78 de 150 envíos, así que la tasa conjunta es 52 %."),
+    task("PC-T8", "PC-08", "Las reservas de papel",
+      "Un taller bajó de 180 a 120 hojas en reserva. ¿En qué porcentaje debe aumentar la reserva actual para llegar a 180 hojas?", [
+        ["33⅓", "Esa es la tasa de pérdida respecto a las 180 hojas iniciales."],
+        ["150", "Incluiste el 100 % de las hojas actuales en la tasa de aumento."],
+        ["50"],
+        ["60", "Son las hojas que faltan, no su porcentaje respecto a la reserva actual."],
+      ],
+      "Faltan 60 hojas. Desde una reserva de 120, se requiere aumentar 60/120 × 100 = 50 %."),
   ],
   summary: [
     {label:"Base",text:"Identifica primero qué cantidad representa el 100 %."},
@@ -182,5 +259,8 @@ export const PERCENTAGES_REVIEW: ReviewRoute = {
     {label:"Variación",text:"Para el cambio global vuelve siempre a la base inicial."},
     {label:"Puntos porcentuales",text:"Resta las tasas. Para el cambio relativo, divide esa diferencia entre la tasa inicial."},
     {label:"Cambios sucesivos",text:"Aplica cada factor a la cantidad resultante de la etapa anterior."},
+    {label:"Grupos disjuntos",text:"Suma tasas directamente si comparten base y ningún integrante pertenece a ambos grupos. Resta de 100 % si buscas el complemento."},
+    {label:"Tasa conjunta",text:"Suma las cantidades de cada grupo y calcula qué porcentaje representan del total conjunto."},
+    {label:"Recuperación",text:"Compara la cantidad que falta con el valor reducido, desde el que comienza la recuperación."},
   ],
 };
