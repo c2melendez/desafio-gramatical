@@ -114,7 +114,7 @@
           "prompt": "Dos recipientes idénticos están llenos hasta 5/8 y 4/7 de su capacidad. ¿Cuál tiene más agua?",
           "expected_reasoning": "Con denominador común 56, las cantidades son 35/56 y 32/56. El recipiente con 5/8 tiene más agua.",
           "feedback": "Un denominador más pequeño no basta para decidir cuando también cambia el numerador. Los productos cruzados son distintos. Los recipientes tienen la misma capacidad; se pueden comparar sus fracciones.",
-          "help": "Usa séptimos de octavo u octavos de séptimo para obtener el mismo denominador.",
+          "help": "Expresa ambas fracciones en cincuentaiseisavos. ¿Cuántas partes de ese tamaño ocupa cada recipiente?",
           "acceptance": "Cuatro alternativas, una clave y explicación específica por error."
         },
         {
