@@ -81,6 +81,11 @@ it("DEP-04 follows dependencies shared by multiple criteria and rejects unsafe r
  expect(planCriterionImpact(staleContent,scopedReceipts,scopedContext,readFeedbackBytes).compatible_review_candidates).toBe(0);
  const unrelatedBlock={...staleIndex,entries:[{...staleIndex.entries[0],reasons:["DEPENDENCY_CHANGED","ORACLE_NOT_VERIFIED"]}]};
  expect(planCriterionImpact(unrelatedBlock,scopedReceipts,scopedContext,readFeedbackBytes).compatible_review_candidates).toBe(0);
+ const extraContext={...scopedContext,dependencies:{...scopedContext.dependencies,unobserved:digest("unobserved")}};
+ expect(planCriterionImpact(staleIndex,scopedReceipts,extraContext,(key)=>key==="unobserved"?"unobserved":readFeedbackBytes(key as keyof typeof feedbackBytes)).compatible_review_candidates).toBe(0);
+ const incompleteSnapshot={...staleIndex,current_dependency_hashes:{...staleIndex.current_dependency_hashes}};
+ delete incompleteSnapshot.current_dependency_hashes.ui;
+ expect(planCriterionImpact(incompleteSnapshot,scopedReceipts,scopedContext,readFeedbackBytes).compatible_review_candidates).toBe(0);
  const legacy=scopedReceipts.map(r=>({...r,criteria_revision:"7.10",dependencies:scopedHashes}));
  expect(planCriterionImpact(staleIndex,legacy,scopedContext,readFeedbackBytes).compatible_review_candidates).toBe(0);
  expect(()=>planCriterionImpact(staleIndex,scopedReceipts,{...scopedContext,criterion_dependencies:undefined},readFeedbackBytes)).toThrow(/policy/);

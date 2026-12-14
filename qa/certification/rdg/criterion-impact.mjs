@@ -36,9 +36,13 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  // The review reader and the native index must describe the same dependency
  // snapshot. Older indexes lack this evidence and retain full revalidation.
  const snapshot=index.current_dependency_hashes??{};
- const observed=Object.entries(snapshot);
- const sameSnapshot=observed.length>0&&observed.every(([path,digest])=>hex(digest)&&
-   own(context.dependencies,path)&&context.dependencies[path]===digest);
+ const snapshotKeys=Object.keys(snapshot).sort();
+ const reviewKeys=Object.keys(context.dependencies).sort();
+ // Missing or extra dependencies invalidate scoped review; both readers must
+ // expose exactly the same complete set of hashes, not merely overlapping keys.
+ const sameSnapshot=snapshotKeys.length>0&&snapshotKeys.length===reviewKeys.length&&
+   snapshotKeys.every((path,i)=>path===reviewKeys[i]&&hex(snapshot[path])&&
+     own(context.dependencies,path)&&context.dependencies[path]===snapshot[path]);
  const records=assembled.records.map(row=>{
   const changed=indexed.get(row.id).changed_dependencies;
   const native=nativeById?.get(row.id);

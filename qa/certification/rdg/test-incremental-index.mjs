@@ -656,6 +656,11 @@ test('STEM-05 batches require the dependency snapshot observed by the native ind
  assert.deepEqual(batch(index,context,readDependency).criteria,[]);
  const liveContext={...context,dependencies};
  assert.deepEqual(batch(index,liveContext,path=>changed[path]).criteria,['B','H']);
+ const extraContext={...liveContext,dependencies:{...liveContext.dependencies,unobserved:digest('unobserved')}};
+ assert.deepEqual(batch(index,extraContext,path=>path==='unobserved'?'unobserved':changed[path]).criteria,[]);
+ const incompleteSnapshot={...index,current_dependency_hashes:{...index.current_dependency_hashes}};
+ delete incompleteSnapshot.current_dependency_hashes.ui;
+ assert.deepEqual(batch(incompleteSnapshot,liveContext,path=>changed[path]).criteria,[]);
  const legacy={...index};
  delete legacy.current_dependency_hashes;
  assert.deepEqual(batch(legacy,liveContext,path=>changed[path]).criteria,[]);
