@@ -72,14 +72,25 @@ try{
         stats.repaso_links++;
         const reviewUrl=new URL(await review.getAttribute("href"),base);
         if(reviewUrl.pathname!=="/"||reviewUrl.searchParams.get("repaso")!=="true")throw Error("El enlace Modo Repaso no conserva el contexto de selección.");
+        for(const [name,value] of params){
+         if(reviewUrl.searchParams.getAll(name).length!==1||reviewUrl.searchParams.get(name)!==value)throw Error("Modo Repaso: parámetro incorrecto "+name+" para "+key);
+        }
        }
        if(active){
         stats.active++;
         if(available<10)throw Error("Celda activa con menos de 10 ejercicios: "+available);
         if(ctaCount!==1||lockedCount!==0)throw Error("Celda activa sin un único CTA disponible.");
         const href=await cta.getAttribute("href");
-        launchPath=new URL(href,base).pathname;
+        const launchUrl=new URL(href,base);
+        launchPath=launchUrl.pathname;
         const expected=expectedPath(area.id,topic.name);
+        const required={modo:mode,nivel:level};
+        // The legacy /jugar route supports a generic grammar game without
+        // a subtopic. Specialized routes and explicit pilot subtopics must match.
+        if(expected!=="/jugar"||launchUrl.searchParams.has("subtema"))required.subtema=subtopic;
+        for(const [name,value] of Object.entries(required)){
+         if(launchUrl.searchParams.getAll(name).length!==1||launchUrl.searchParams.get(name)!==value)throw Error("CTA: parámetro incorrecto "+name+" para "+key);
+        }
         if(launchPath!==expected)throw Error("Destino incorrecto: "+launchPath+"; esperado "+expected);
         const launchKey=[area.id,mode,level].join("|");
         launchSample=!launchSamples.has(launchKey);

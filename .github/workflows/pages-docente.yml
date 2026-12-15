@@ -3,9 +3,15 @@ on:
   pull_request:
     paths:
       - '.github/workflows/pages-docente.yml'
+      - 'scripts/wait-exact-ci.mjs'
+      - 'src/test/wait-exact-ci.test.ts'
       - 'vite.pages.config.ts'
       - 'src/routes/__root.tsx'
       - 'src/pages-client.tsx'
+      - 'src/components/review/ReviewEntry.tsx'
+      - 'src/lib/rdg/arithmetic-pilots.ts'
+      - 'src/lib/rdg/arithmetic-review-entries.ts'
+      - 'src/lib/rdg/proportions-candidate.ts'
       - 'src/components/games/TeacherGameReview.tsx'
       - 'src/lib/teacher-game-scopes.ts'
       - 'src/components/review/OperationsReviewR6.tsx'
@@ -157,7 +163,7 @@ jobs:
               expect(page.get_by_role('heading', name='Academia PHUMA Play', exact=True)).to_be_visible()
               page.goto(base + '?revision-docente=repaso')
               expect(page.get_by_role('link', name='Abrir revisión docente de Estudio y Simulacro')).to_have_attribute('href','https://c2melendez.github.io/academia-paa-phuma/src/revision-docente.html')
-              for candidate in ['Vocabulario en contexto']:
+              for candidate in ['Vocabulario en contexto', 'Inferencias', 'Lectura crítica', 'Fracciones', 'Porcentajes', 'Proporciones', 'Genética']:
                   page.get_by_role('link', name=f'{candidate} · Repaso candidato', exact=True).press('Enter')
                   expect(page.get_by_role('heading', name=f'Modo Repaso: {candidate}', exact=True)).to_be_visible()
                   expect(page.get_by_role('region', name='Organizador de razonamiento')).to_be_visible()
@@ -179,6 +185,12 @@ jobs:
               from urllib.parse import urlencode, urlparse, parse_qs
               for title, area, topic in [
                   ('Vocabulario en contexto', 'espanol', 'Comprensión lectora'),
+                  ('Inferencias', 'espanol', 'Comprensión lectora'),
+                  ('Lectura crítica', 'espanol', 'Comprensión lectora'),
+                  ('Genética', 'naturales', 'Biología'),
+                  ('Fracciones', 'matematicas', 'Aritmética'),
+                  ('Porcentajes', 'matematicas', 'Aritmética'),
+                  ('Proporciones', 'matematicas', 'Aritmética'),
               ]:
                   selection = dict(area=area, tema=topic, subtema=title, modo='quiz', nivel='intermedio')
                   page.goto(base + '?' + urlencode(selection))
@@ -229,6 +241,46 @@ jobs:
                           selector.select_option('0')
                           expect(page.get_by_text(f'Reactivo 1 de {count}', exact=True)).to_be_visible()
               assert len(all_ids) == 1350
+              # Review successors on the actual static artifact, with the same cards and IDs.
+              # Do not alter student rotation, scoring, or the previous 1350 positions.
+              before = page.evaluate('JSON.stringify(localStorage)')
+              candidate_ids = set()
+              candidate_strata = [
+                  ('Proporciones · candidatos','intermedio',mode,5) for mode in ('clasificar','quiz','construir')
+              ] + [
+                  (scope,level,'quiz',count)
+                  for scope,counts in [('Idea principal · candidatos',(7,12,17)),('Vocabulario en contexto · candidatos',(1,3,3))]
+                  for level,count in zip(('principiante','intermedio','avanzado'),counts)
+              ]
+              for scope,level,mode,count in candidate_strata:
+                  page.get_by_label('Subtema', exact=True).select_option(scope)
+                  page.get_by_label('Nivel', exact=True).select_option(level)
+                  page.get_by_label('Modalidad', exact=True).select_option(mode)
+                  expect(page.get_by_text('Candidato en REVIEW', exact=False)).to_be_visible()
+                  selector = page.get_by_label('Reactivo por ID')
+                  expect(selector.locator('option')).to_have_count(count)
+                  ids = [v.split('. ',1)[1] for v in selector.locator('option').all_text_contents()]
+                  assert len(set(ids)) == count and not candidate_ids.intersection(ids)
+                  candidate_ids.update(ids)
+                  for index in range(count):
+                      selector.select_option(str(index))
+                      page.get_by_role('button', name='Reintentar reactivo', exact=True).click()
+                      if scope.startswith('Proporciones'):
+                          exercise = page.get_by_role('region', name='Ejercicio matemático')
+                          if mode == 'clasificar':
+                              for _ in range(3):
+                                  exercise.get_by_role('button', name='Verdadero', exact=True).press('Enter')
+                          else:
+                              for _ in range(2 if mode == 'construir' else 1):
+                                  exercise.get_by_role('button').first.press('Enter')
+                          expect(page.get_by_role('region', name='Explicación del resultado')).to_be_focused()
+                      else:
+                          # The native Quiz card has four answer buttons after the direct navigation controls.
+                          page.get_by_role('main').locator('div.grid.gap-3').last.get_by_role('button').first.press('Enter')
+                          expect(page.get_by_test_id('learning-feedback')).to_be_visible()
+              assert len(candidate_ids) == 58
+              assert page.evaluate('JSON.stringify(localStorage)') == before
+              print('ADM_TEACHER_CANDIDATES: 58 exact review IDs, native feedback, no history or semantic PASS')
               print('ADM_TEACHER_GAME_REVIEW: 1350 unique native IDs, 27 strata, direct navigation; no semantic PASS')
               assert not errors, errors
               browser.close()
@@ -261,3 +313,22 @@ jobs:
           test "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?event=push&head_sha=$RELEASE_SHA&per_page=1" --jq '.workflow_runs[0] | [.head_sha,.status,.conclusion] | join(" ")')" = "$RELEASE_SHA completed success"
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verificar SHA servido por GitHub Pages
+        timeout-minutes: 4
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$PAGES_URL" == https://* ]]
+          url="${PAGES_URL%/}/revision-docente.txt?sha=$RELEASE_SHA"
+          for attempt in {1..12}; do
+            if observed="$(curl --fail --silent --show-error --connect-timeout 5 --max-time 10 --proto '=https' --header 'Cache-Control: no-cache' -- "$url")" && [[ "$observed" == "$RELEASE_SHA" ]]; then
+              printf 'PAGES_SHA_VERIFICADO %s intento=%s\n' "$RELEASE_SHA" "$attempt"
+              exit 0
+            fi
+            if [ "$attempt" -lt 12 ]; then sleep 5; fi
+          done
+          echo '::error::GitHub Pages no sirve el SHA esperado tras la espera acotada'
+          exit 1

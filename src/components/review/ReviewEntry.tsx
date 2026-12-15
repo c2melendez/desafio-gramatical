@@ -1,4 +1,5 @@
 import { lazy, type ReactNode } from "react";
+import { arithmeticReviewEntries } from "@/lib/rdg/arithmetic-review-entries";
 import type { StudySelection } from "@/lib/study-context";
 import type { ReviewRoute } from "./SharedReview";
 
@@ -35,6 +36,37 @@ export const teacherReviewCandidates = [
       "vocabulario-en-contexto",
       () => import("@/lib/rdg/vocabulary-candidate").then((m) => m.VOCABULARY_REVIEW),
       2,
+    ),
+  },
+  {
+    id: "inferencias",
+    area: "espanol",
+    topic: "Comprensión lectora",
+    title: "Inferencias",
+    Preview: reviewPreview(
+      "inferencias",
+      () => import("@/lib/rdg/inference-candidate").then((m) => m.INFERENCE_REVIEW),
+    ),
+  },
+  {
+    id: "lectura-critica",
+    area: "espanol",
+    topic: "Comprensión lectora",
+    title: "Lectura crítica",
+    Preview: reviewPreview(
+      "lectura-critica",
+      () => import("@/lib/rdg/critical-candidate").then((m) => m.CRITICAL_REVIEW),
+    ),
+  },
+  ...arithmeticReviewEntries.map(({ load, ...entry }) => ({ ...entry, Preview: reviewPreview(entry.id, load, 2) })),
+  {
+    id: "genetica",
+    area: "naturales",
+    topic: "Biología",
+    title: "Genética",
+    Preview: reviewPreview(
+      "genetica",
+      () => import("@/lib/rdg/genetics-candidate").then((m) => m.GENETICS_REVIEW),
     ),
   },
 ] as const;

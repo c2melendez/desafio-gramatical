@@ -42,6 +42,30 @@ jobs:
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
+      - name: Plan delta only against exact native baseline, otherwise full
+        shell: bash
+        run: |
+          set -euo pipefail
+          scope=full
+          if [ "$(git hash-object .github/workflows/ci.yml)" = "150a5bddb33609a82f36bb27be4af009320b38d6" ] &&
+             [ "$(git hash-object scripts/audit-game-progression.mjs)" = "5dccaf36b8f1f20bacfa024e914a2e6fe1807ab2" ] &&
+             [ "$(git hash-object scripts/audit-spanish-navigation.mjs)" = "ca702a95ef3e2aa5a67eb9464b4d0dd3131045e7" ]; then
+            scope=delta
+          fi
+          echo "M4_ADVISORY_SCOPE=$scope" >> "$GITHUB_ENV"
+          # No browser dependency: test both plans and a rejected invalid scope.
+          for script in scripts/audit-game-progression-expanded.mjs scripts/audit-spanish-navigation-expanded.mjs scripts/audit-game-cell-matrix.mjs; do
+            node --check "$script"
+          done
+          for script in scripts/audit-game-progression-expanded.mjs scripts/audit-spanish-navigation-expanded.mjs; do
+            M4_ADVISORY_SCOPE=full node "$script" --plan
+            M4_ADVISORY_SCOPE=delta node "$script" --plan
+            if M4_ADVISORY_SCOPE=invalid node "$script" --plan; then
+              echo "Invalid scope unexpectedly accepted"
+              exit 1
+            fi
+          done
+          echo "Advisory scope: $scope; delta requires native receipt for the exact checkout."
       - name: Build exact checkout
         run: |
           bun install --frozen-lockfile

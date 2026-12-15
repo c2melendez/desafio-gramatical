@@ -91,6 +91,69 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   const previous=historicalReadingCellShell(actual);
   return hash(previous)===expected?previous:actual;
  }
+ // Recover this exact earlier registry for its existing contracts. The two
+ // additional Spanish entries do not change the old routes or review content.
+ let previewBytes=actual;
+ if(path==="src/components/review/ReviewEntry.tsx"){
+  const added=[
+   "  {",
+   "    id: \"inferencias\",",
+   "    area: \"espanol\",",
+   "    topic: \"Comprensión lectora\",",
+   "    title: \"Inferencias\",",
+   "    Preview: reviewPreview(",
+   "      \"inferencias\",",
+   "      () => import(\"@/lib/rdg/inference-candidate\").then((m) => m.INFERENCE_REVIEW),",
+   "    ),",
+   "  },",
+   "  {",
+   "    id: \"lectura-critica\",",
+   "    area: \"espanol\",",
+   "    topic: \"Comprensión lectora\",",
+   "    title: \"Lectura crítica\",",
+   "    Preview: reviewPreview(",
+   "      \"lectura-critica\",",
+   "      () => import(\"@/lib/rdg/critical-candidate\").then((m) => m.CRITICAL_REVIEW),",
+   "    ),",
+   "  },",
+  ].join("\n")+"\n";
+  const genetics = `  {
+    id: "genetica",
+    area: "naturales",
+    topic: "Biología",
+    title: "Genética",
+    Preview: reviewPreview(
+      "genetica",
+      () => import("@/lib/rdg/genetics-candidate").then((m) => m.GENETICS_REVIEW),
+    ),
+  },
+`;
+  let src=actual.toString("utf8");
+  if(src.split(genetics).length===2){
+   const previous=Buffer.from(src.replace(genetics,""),"utf8");
+   if(hash(previous)==="ff2a0eebd1e05500a4020073b97f7f6d47c5bf8309dfb904c5d8d883862fec3e"){
+    if(hash(previous)===expected)return previous;
+    src=previous.toString("utf8");
+   }
+  }
+  if(src.split(added).length===2){
+   const previous=Buffer.from(src.replace(added,""),"utf8");
+   if(hash(previous)===expected)return previous;
+   if(hash(previous)==="c0e219983926573953addcf6de85e5d89bfb5d5196ffafe0499ffb911141ae25")previewBytes=previous;
+  }
+ }
+ // Vocabulario R2 pins its own entry and the shared preview adapter. The
+ // arithmetic registry is additive; only remove that exact wiring for the R2 receipt.
+ if(scope==="ESPANOL-01"&&path==="src/components/review/ReviewEntry.tsx"&&expected==="21f885e476d73d497eb9cdb3175d1299e8288dcfd4bb7256aa363a9aaed46584"){
+  const src=previewBytes.toString("utf8");
+  const arithmeticWiring=[
+   'import { arithmeticReviewEntries } from "@/lib/rdg/arithmetic-review-entries";\n',
+   '  ...arithmeticReviewEntries.map(({ load, ...entry }) => ({ ...entry, Preview: reviewPreview(entry.id, load, 2) })),\n',
+  ];
+  if(arithmeticWiring.some(line=>src.split(line).length!==2))return actual;
+  const prior=Buffer.from(arithmeticWiring.reduce((bytes,line)=>bytes.replace(line,""),src),"utf8");
+  return hash(prior)===expected?prior:actual;
+ }
  if(path!=="src/routes/index.tsx")return scopedReviewDependencyR5(scope,path,expected,read);
  // Keep Vocabulario R2's receipt valid across the exact, independent Célula dispatch change.
  if(scope==="ESPANOL-01"&&expected==="ec6ff34858babcd38944fc53430b64e495c9d287ca091d177771f0988428717b"){

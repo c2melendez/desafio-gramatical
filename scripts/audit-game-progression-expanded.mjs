@@ -7,7 +7,7 @@ import {pathToFileURL} from "node:url";
 import {resolve} from "node:path";
 import {mkdirSync,writeFileSync} from "node:fs";
 const root=process.env.M4_PLAYWRIGHT_ROOT??"/tmp/m4-playwright";
-const {chromium}=await import(pathToFileURL(resolve(root,"node_modules/playwright/index.mjs")).href);
+
 const base=process.env.M4_BASE_URL??"http://127.0.0.1:4173";
 const scenarios=[
  ["matematicas","Operaciones"],
@@ -16,7 +16,14 @@ const scenarios=[
  ["blandas","Pensamiento crítico"]
 ];
 const modes=["quiz","clasificar","construir"];
-const levels=["principiante","intermedio","avanzado"];
+const scope=process.env.M4_ADVISORY_SCOPE??"full";
+if(!["full","delta"].includes(scope))throw Error("Invalid M4_ADVISORY_SCOPE: "+scope);
+const levels=scope==="delta"?["intermedio","avanzado"]:["principiante","intermedio","avanzado"];
+const planned=scenarios.length*modes.length*levels.length;
+if(planned!==(scope==="delta"?24:36))throw Error("Unexpected general E2E plan size");
+const plan={scope,scenarios:planned,rounds:planned*10,baseline_scenarios_required:scope==="delta"?12:0};
+if(process.argv.includes("--plan")){console.log(JSON.stringify(plan));process.exit(0);}
+const {chromium}=await import(pathToFileURL(resolve(root,"node_modules/playwright/index.mjs")).href);
 const results=[],issues=[];
 mkdirSync("m4-gameplay-evidence",{recursive:true});
 const browser=await chromium.launch({headless:true});
@@ -67,8 +74,8 @@ try{
  }
 }finally{await browser.close();}
 const report={module:"M4",kind:"GAME_PROGRESS_BROWSER",status:issues.length?"FAIL":"PASS",
- sha:process.env.GITHUB_SHA??"local",results,issues,
- limitations:"36 combinaciones de cuatro áreas, tres modalidades y tres niveles; 10 rondas por escenario en Chromium móvil. No sustituye la matriz de 810 celdas ni la aceptación semántica/pedagógica."};
+ sha:process.env.GITHUB_SHA??"local",plan,results,issues,
+ limitations:"Diez rondas por escenario en Chromium móvil. En delta, las 12 combinaciones básicas se deben verificar mediante el recibo nativo del mismo checkout; este informe no demuestra su ejecución ni otorga PASS integral. No sustituye la matriz de 810 celdas ni la aceptación semántica/pedagógica."};
 writeFileSync("m4-gameplay-evidence/report.json",JSON.stringify(report,null,2)+"\n");
 console.log(JSON.stringify({status:report.status,scenarios:results.length,rounds:results.reduce((n,r)=>n+r.rounds_passed,0),issues},null,2));
 if(issues.length)process.exitCode=1;

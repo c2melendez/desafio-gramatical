@@ -866,7 +866,7 @@ test('STEM-05 CE01 witness cohort retains full review without independently esta
 });
 
 
-test('STEM-05 CE01 graph resolves transitively and preserves exact historical decisions',async()=>{
+test('STEM-05 CE01 graph stays unbound until every transitive runtime import has a historical pin',async()=>{
  const {execFileSync}=await import('node:child_process');
  const {bindCellCE01Graph}=await import('./cell-ce01-dependency-evidence.mjs');
  const report=JSON.parse(execFileSync(process.execPath,[
@@ -874,14 +874,26 @@ test('STEM-05 CE01 graph resolves transitively and preserves exact historical de
  ],{encoding:'utf8'}));
  assert.equal(report.checkout,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());
  assert.equal(report.authority,'OBSERVATION_ONLY_NO_PASS_NO_REUSE');
- assert.equal(report.records.length,9);
- assert.equal(new Set(report.records.map(row=>row.id)).size,9);
- assert.ok(report.records.every(row=>row.independently_rechecked_claims===2&&row.historical_first_claim==='EXACT_REVIEWED_IDENTITY'));
+ assert.equal(report.checkout_status,'UNBOUND');
+ assert.equal(report.historical_bindings_complete,false);
+ assert.ok(report.missing_historical_bindings.length>0);
+ assert.equal(report.records.length,0);
+ assert.ok(Object.values(report.files).every(file=>file.sha256===file.checkout_sha256));
  assert.ok(report.imports['src/lib/science-cell-ce01-provider.ts'].includes('src/lib/science-cell-r229-provider.ts'));
  assert.ok(report.imports['src/lib/science-cell-r147-candidate.ts'].includes('src/lib/science-m3.ts'));
  assert.ok(report.missing_historical_bindings.includes('src/lib/science-m3.ts'));
  assert.ok(!report.missing_historical_bindings.includes('src/lib/science-cell-r147-oracle.ts'));
  assert.equal(report.revalidation,'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT');
+ assert.equal(report.current_revalidation.records.length,9);
+ assert.equal(report.current_revalidation.positions,450);
+ assert.equal(report.current_revalidation.new_pass,0);
+ assert.ok(report.current_revalidation.records.every(row=>row.oracle_status==='VERIFIED'&&row.ui_paths===8));
+ const {observeCurrentCE01Revalidation}=await import('./cell-ce01-dependency-evidence.mjs');
+ const receipt=JSON.parse(readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json','utf8'));
+ const input={files:report.files,historicalBlob:report.historical_receipt_blob,missing:report.missing_historical_bindings};
+ const mutated=structuredClone(receipt);
+ mutated.dependencies['src/lib/science-m3.ts']='0'.repeat(64);
+ assert.equal(observeCurrentCE01Revalidation(mutated,input),null);
  const graph={'src/lib/science-m3.ts':[]},p='src/lib/science-m3.ts';
  const changed=bindCellCE01Graph(graph,()=>Buffer.from('committed'),path=>Buffer.from(path===p?'different':'committed'));
  assert.notEqual(changed[p].sha256,changed[p].checkout_sha256);
@@ -928,6 +940,13 @@ test('ESPANOL-01 keeps Idea principal independent of the seven Vocabulario Quiz'
   selection_paths:['qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R2-base-quiz.json'],ledger_paths:[]};
  const live=await loadOperationalFront(vocab);
  assert.deepEqual(live.stale_dependencies,[contract.data_path]);
+ const previewPath='src/components/review/ReviewEntry.tsx';
+ const preview=readFileSync(previewPath,'utf8');
+ const changedPreview=preview.replace('rdg:', 'different-progress-namespace:');
+ assert.notEqual(changedPreview,preview);
+ const {scopedReviewDependency}=await import('./route-scope-compatibility.mjs');
+ const changedBytes=Buffer.from(changedPreview);
+ assert.equal(scopedReviewDependency(contract.block_id,previewPath,contract.dependency_hashes[previewPath],()=>changedBytes),changedBytes);
  assert.equal(live.counts.new_pass,0);
  const currentDispatch=productionDispatch([idea,vocab],[{block_id:vocab.block_id,...live,work_queue:prioritizePending(live,[])}]);
  assert.deepEqual(currentDispatch.first_wave.map(x=>x.scope),[idea.scope,vocab.scope]);
@@ -969,4 +988,17 @@ test('admission cannot suppress another route in the same block or accept a cros
  assert.throws(()=>productionDispatch([dispatchFront],[i,i]),/duplicate dispatch index/);
  assert.throws(()=>productionDispatch([dispatchFront,{...sibling,phase:'P2',rdg_status:'RDG_READY'}],
   [i,{...i,scope:sibling.scope}]),/duplicate dispatch ID/);
+});
+
+
+test('CE01 runtime evidence fails closed when any transitive import lacks a historical pin',async()=>{
+ const {cellCE01HistoricalBindingCoverage}=await import('./cell-ce01-dependency-evidence.mjs');
+ const graph={root:['dependency'],dependency:[]};
+ const files={root:{blob:'a'},dependency:{blob:'b'}};
+ assert.deepEqual(cellCE01HistoricalBindingCoverage(graph,{root:'a'},files),
+  {complete:false,missing:['dependency']});
+ assert.deepEqual(cellCE01HistoricalBindingCoverage(graph,{root:'a',dependency:'b'},files),
+  {complete:true,missing:[]});
+ assert.deepEqual(cellCE01HistoricalBindingCoverage(graph,{root:'a',dependency:'wrong'},files),
+  {complete:false,missing:['dependency']});
 });

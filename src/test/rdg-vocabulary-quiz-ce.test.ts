@@ -1,0 +1,145 @@
+import { describe, expect, it } from "vitest";
+import { readingPool } from "@/lib/reading";
+import {
+  prepareVocabularyQuizRepairs,
+  vocabularyQuizHash,
+} from "../../qa/certification/rdg/vocabulary-quiz-ce.ts";
+
+// Reconstrucción editorial desde lo que ve el alumno. Las claves originales no se usan.
+const witnesses = [
+  {
+    evidence: [
+      "reciclaje recibió 60 visitas y el de biología 45",
+      "No publicó el registro de física",
+      "calcular la asistencia total",
+    ],
+    answer: "Las anotaciones que reúnen los conteos de visitas por puesto.",
+  },
+  {
+    evidence: ["El promedio pasó de 60 a 72 puntos", "aplicaron instrumentos distintos"],
+    answer: "Las herramientas utilizadas para medir el rendimiento lector.",
+  },
+  {
+    evidence: ["campañas de sensibilización", "en los hábitos de consumo"],
+    answer: "La promoción de hábitos de uso responsable del agua.",
+  },
+  {
+    evidence: ["Dos relatos orales situaban el acontecimiento en fechas diferentes"],
+    answer: "Una diferencia entre las fechas que dan dos testimonios.",
+  },
+  {
+    evidence: [
+      "posibles confusores",
+      "no se midieron todas las condiciones de estudio doméstico",
+      "rechazaron esa conclusión causal",
+    ],
+    answer: "Condiciones previas que pueden sesgar la estimación del efecto de las tutorías.",
+  },
+  {
+    evidence: [
+      "aumento equivalente de inundaciones reales",
+      "la incidencia real todavía debía estudiarse",
+    ],
+    answer: "La frecuencia de las inundaciones que efectivamente ocurrieron.",
+  },
+  {
+    evidence: [
+      "resumen anónimo sin fecha",
+      "verificar procedencia",
+      "intereses institucionales del autor",
+    ],
+    answer: "El origen comprobable de la fuente, incluida su autoría y su contexto.",
+  },
+] as const;
+
+const levels = ["principiante", "intermedio", "avanzado"] as const;
+const live = () => levels.flatMap((level) => readingPool(level, "Vocabulario en contexto", "quiz"));
+
+describe("ADM C/E · Vocabulario en contexto", () => {
+  it("reconstruye siete respuestas y confronta cada opción con el pasaje", () => {
+    const original = live();
+    const originalHashes = original.map(vocabularyQuizHash);
+    const candidates = prepareVocabularyQuizRepairs(original);
+    expect(candidates).toHaveLength(witnesses.length);
+    expect(new Set(candidates.map(({ id }) => id)).size).toBe(witnesses.length);
+    const originalDistractors: string[] = [];
+    const repairedDistractors: string[] = [];
+
+    for (const [index, witness] of witnesses.entries()) {
+      const row = candidates[index]!;
+      const predecessor = original.find(({ id }) => id === row.id)!;
+      const { question, passage, options, answer, explanation } = row.candidate;
+      if (!("question" in predecessor)) throw new Error("Se esperaba un reactivo de Quiz");
+      expect(question).toBe(predecessor.question);
+      if (row.id !== "reading-avanzado-6-3--quiz") {
+        expect(passage).toBe(predecessor.passage);
+      }
+      for (const excerpt of witness.evidence)
+        expect(passage.toLowerCase()).toContain(excerpt.toLowerCase());
+      expect(options).toHaveLength(4);
+      expect(new Set(options).size).toBe(4);
+      expect(options.filter((option) => option === witness.answer)).toHaveLength(1);
+      expect(options[answer]).toBe(witness.answer);
+      for (const option of options) expect(explanation).toContain(`«${option}»`);
+      originalDistractors.push(
+        ...predecessor.options.filter((_, index) => index !== predecessor.answer),
+      );
+      repairedDistractors.push(...options.filter((_, index) => index !== answer));
+
+      expect(vocabularyQuizHash(predecessor)).toBe(row.predecessor_sha256);
+      expect(row.candidate_sha256).not.toBe(row.predecessor_sha256);
+      expect(row.semantic_status).toBe("REVIEW");
+      console.log(
+        "ADM_VOCABULARY_CE " +
+          JSON.stringify({
+            id: row.id,
+            predecessor_sha256: row.predecessor_sha256,
+            candidate_sha256: row.candidate_sha256,
+            objective: row.objective,
+            semantic_status: row.semantic_status,
+          }),
+      );
+    }
+
+    expect(new Set(originalDistractors).size).toBe(3);
+    expect(new Set(repairedDistractors).size).toBe(21);
+    expect(original.map(vocabularyQuizHash)).toEqual(originalHashes);
+    expect(live().map(vocabularyQuizHash)).toEqual(originalHashes);
+  });
+
+  it("mantiene la decisión avanzada sobre pistas distribuidas en el pasaje", () => {
+    const row = prepareVocabularyQuizRepairs().find(
+      ({ id }) => id === "reading-avanzado-6-3--quiz",
+    )!;
+    const { passage } = row.candidate;
+    expect(row.objective).toBe("VC-03");
+    expect(passage).not.toMatch(/llamó confusores|confusores son|confusores a las condiciones/i);
+    expect(passage).toMatch(/media inicial más alta|promediaban 75 puntos al inicio/);
+    expect(passage).toContain("no se midieron todas las condiciones de estudio doméstico");
+    expect(passage).toContain("rechazaron esa conclusión causal");
+  });
+
+  it("rechaza contaminación de IDs y cambios en el estímulo o en la clave histórica", () => {
+    const original = live();
+    const { id } = prepareVocabularyQuizRepairs(original)[0]!;
+    const target = original.find((item) => item.id === id)!;
+    expect(() => prepareVocabularyQuizRepairs([...original, target])).toThrow(/Duplicate/);
+    expect(() => prepareVocabularyQuizRepairs(original.filter((item) => item.id !== id))).toThrow(
+      /drift/,
+    );
+    expect(() =>
+      prepareVocabularyQuizRepairs(
+        original.map((item) =>
+          item.id === id ? { ...item, passage: item.passage + " Otro registro." } : item,
+        ),
+      ),
+    ).toThrow(/drift/);
+    expect(() =>
+      prepareVocabularyQuizRepairs(
+        original.map((item) =>
+          item.id === id && "answer" in item ? { ...item, answer: (item.answer + 1) % 4 } : item,
+        ),
+      ),
+    ).toThrow(/drift/);
+  });
+});
