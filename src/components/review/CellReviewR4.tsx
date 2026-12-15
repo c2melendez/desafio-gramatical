@@ -11,26 +11,48 @@ import {ReviewConceptDiagram} from "./ReviewConceptDiagram";
 import {balanceTransferOptions} from "./OperationsReview";
 import {LearningBridge,MODE_CONNECTIONS} from "./LearningBridge";
 const tile="tile bg-card text-left p-3 min-h-11";
-export const CELL_R4_TRANSFER:readonly ReviewTask[]=[...CELL_R2_TRANSFER,...[
+const tissueEvidenceTransfer: ReviewTask = {
+  id: "CE-T4-R4",
+  objectiveIds: ["CE-04"],
+  title: "Distinguir lo observado en dos tejidos",
+  prompt: "Se examinan dos tejidos del mismo tallo joven. En ambos se observan células con núcleo y pared de celulosa. Una técnica validada para ambos tejidos detecta cloroplastos solo en las células del tejido exterior. ¿Qué conclusión respalda esa comparación?",
+  options: [
+    "Ambos tejidos pueden fotosintetizar por igual, pues comparten las estructuras observadas en toda la muestra.",
+    "Solo en el tejido exterior se detectó la estructura fotosintética; la actividad de ambos tejidos sigue sin medirse.",
+    "El tejido interior corresponde a otro tipo celular, pues los cloroplastos identifican el origen vegetal.",
+    "El tejido exterior realiza el proceso a mayor velocidad, como demuestra la señal que detecta los cloroplastos.",
+  ],
+  answer: "Solo en el tejido exterior se detectó la estructura fotosintética; la actividad de ambos tejidos sigue sin medirse.",
+  explanation: "En este modelo vegetal, detectar cloroplastos identifica la estructura asociada a la fotosíntesis. Ambos tejidos pertenecen al mismo tallo, pero compartir pared y núcleo no implica compartir cloroplastos. La detección de una estructura no mide su actividad.",
+  errors: {
+    "Ambos tejidos pueden fotosintetizar por igual, pues comparten las estructuras observadas en toda la muestra.": "La pared y el núcleo se observan en ambos tejidos. Ninguno de esos rasgos permite confirmar que los dos tengan cloroplastos.",
+    "El tejido interior corresponde a otro tipo celular, pues los cloroplastos identifican el origen vegetal.": "Ambos tejidos proceden del mismo tallo. La ausencia de cloroplastos en las células observadas no cambia su procedencia.",
+    "El tejido exterior realiza el proceso a mayor velocidad, como demuestra la señal que detecta los cloroplastos.": "La técnica informa si la estructura se detecta. Para comparar velocidades habría que medir la actividad fotosintética en condiciones comparables.",
+  },
+};
+// Replace the weak R4 decision in place to preserve saved positions and keep R2 intact.
+export const CELL_R4_TRANSFER:readonly ReviewTask[]=[
+  ...CELL_R2_TRANSFER.map(task => task.id === "CE-T4" ? tissueEvidenceTransfer : task),
+  ...[
   {
     "id": "CE-T5-R4",
     "objectiveIds": [
       "CE-01"
     ],
-    "title": "Elegir un control que permita interpretar el resultado",
+    "title": "El caso de las algas unicelulares",
     "prompt": "Se desea estudiar si la salinidad del medio afecta la proliferación de un alga unicelular. ¿Qué comparación permite investigar ese factor con mayor rigor?",
     "options": [
-      "Cultivos con distinta salinidad, distinta iluminación y el mismo tiempo",
+      "Cultivos equivalentes al inicio, con distinta salinidad e iluminación y la misma duración total",
       "Cultivos equivalentes al inicio, con distinta salinidad y las demás condiciones controladas",
-      "Un solo cultivo observado al final, sin recuento inicial",
-      "Dos cultivos con igual salinidad y diferente duración"
+      "Cultivos de distinta salinidad con iluminación controlada y sin datos de partida",
+      "Cultivos equivalentes al inicio, con igual salinidad y distinto tiempo de observación"
     ],
     "answer": "Cultivos equivalentes al inicio, con distinta salinidad y las demás condiciones controladas",
     "explanation": "La variable que se compara es la salinidad. Igualar las demás condiciones y registrar el estado inicial permite evaluar su efecto sobre la proliferación, sin atribuirlo a iluminación o tiempo.",
     "errors": {
-      "Cultivos con distinta salinidad, distinta iluminación y el mismo tiempo": "La iluminación también cambia; no se aísla la salinidad.",
-      "Un solo cultivo observado al final, sin recuento inicial": "No existe una comparación ni un estado inicial para estimar el cambio.",
-      "Dos cultivos con igual salinidad y diferente duración": "La salinidad no cambia; se compara la duración."
+      "Cultivos equivalentes al inicio, con distinta salinidad e iluminación y la misma duración total": "La iluminación también cambia; no se aísla la salinidad.",
+      "Cultivos de distinta salinidad con iluminación controlada y sin datos de partida": "Sin conocer los recuentos iniciales, una diferencia final podría existir desde el comienzo. Mantener la iluminación no resuelve esa duda.",
+      "Cultivos equivalentes al inicio, con igual salinidad y distinto tiempo de observación": "La salinidad no cambia; se compara la duración."
     }
   },
   {
@@ -120,7 +142,7 @@ function CellWorkedExample({objective}:{objective:Chapter["id"]}){
 // encounters a new assessment. This example is not a reserved question.
 const CELL_SCALE_LEVELS=[
  {name:"Célula",example:"Una célula muscular del estómago",detail:"Es una unidad estructural y funcional: tiene organización celular y realiza actividades como la contracción."},
- {name:"Tejido",example:"Tejido muscular de la pared del estómago",detail:"Células organizadas y sus componentes cooperan en una función, como la contracción del tejido."},
+ {name:"Tejido",example:"Tejido muscular de la pared del estómago",detail:"Células organizadas y sus componentes cooperan en una función, como la contracción del tejido. Entre las células hay una matriz extracelular que les da soporte. Por ejemplo, una fibra de colágeno producida por una célula forma parte del tejido, pero carece de membrana y citoplasma propios. Por eso la fibra no es otra célula."},
  {name:"Órgano",example:"Estómago",detail:"Distintos tejidos, entre ellos muscular y epitelial, cooperan para que el órgano cumpla sus funciones."},
  {name:"Organismo",example:"Persona",detail:"Los órganos y sistemas cooperan en un organismo pluricelular. Una levadura unicelular, en cambio, realiza sus funciones vitales en una sola célula."}
 ] as const;
@@ -139,14 +161,17 @@ function CellOrganizationScale(){
 }
 // Minimal prerequisite bridges required by the existing game oracles.
 // Qualitative, original examples; no reserved stimuli or new assessed steps.
+const osmosisBridge={label:"Ósmosis y turgencia",structure:"Membrana selectiva, vacuola y pared vegetal",normal:"En la ósmosis el agua atraviesa una membrana selectiva. En un medio isotónico no hay una tendencia neta de entrada o salida de agua por diferencia de concentración de solutos efectivos. Si el exterior tiene más solutos no permeables (medio hipertónico), puede salir agua, cuando las demás condiciones son comparables.",change:"Al salir agua puede reducirse el volumen vacuolar y la presión de turgencia aunque la pared permanezca intacta.",limit:"La dirección descrita supone solutos no permeables y condiciones comparables; no predice cantidades ni velocidad."} as const;
 const CELL_MICRO_BRIDGES={
  "CE-03":[
   {label:"Gradiente de protones",structure:"Membrana interna de la mitocondria",normal:"La cadena respiratoria ayuda a mantener una diferencia de concentración de protones a ambos lados de la membrana interna mitocondrial. Esa diferencia forma parte del gradiente que almacena energía; el flujo de protones por la ATP sintasa contribuye a formar ATP.",change:"Inhibir la cadena respiratoria o disipar el gradiente puede reducir la diferencia; por ello puede disminuir el aporte mitocondrial de ATP. No se deduce que la glucólisis se detenga.",limit:"Se representa la relación, no las cantidades ni las reacciones moleculares."},
-  {label:"Lumen del retículo",structure:"Espacio interior delimitado por la membrana del retículo rugoso",normal:"Una cadena destinada a secreción puede entrar en ese espacio mientras se sintetiza. Allí comienza parte de su procesamiento.",change:"Un problema de entrada al lumen altera la vía secretora aunque otras proteínas todavía se fabriquen en el citosol.",limit:"No todas las proteínas entran al retículo."}
+  {label:"Lumen del retículo",structure:"Espacio interior delimitado por la membrana del retículo rugoso",normal:"Una cadena destinada a secreción puede entrar en ese espacio mientras se sintetiza. Allí comienza parte de su procesamiento.",change:"Un problema de entrada al lumen altera la vía secretora aunque otras proteínas todavía se fabriquen en el citosol.",limit:"No todas las proteínas entran al retículo."},
+  osmosisBridge,
+  {label:"Transporte selectivo",structure:"Proteínas de la membrana plasmática",normal:"Distintas sustancias pueden atravesar la membrana por vías diferentes. Para comparar dos vías, mide el paso de cada sustancia durante el mismo tiempo y mantén las demás condiciones constantes.",change:"Si disminuye el paso de una sustancia y el de otra se mantiene, el efecto observado es selectivo. La segunda medición permite descartar una interrupción total del intercambio.",limit:"Los flujos por sí solos no identifican una proteína concreta ni demuestran que todas las demás vías funcionen."}
  ],
  "CE-04":[
   {label:"Tilacoides",structure:"Membranas internas del cloroplasto",normal:"Contienen pigmentos y maquinaria que captan energía luminosa para la fotosíntesis.",change:"Si se altera la captación útil de luz en los tilacoides, puede disminuir la fotosíntesis sin que se detenga directamente la respiración mitocondrial.",limit:"No se estudian aquí todas las reacciones de la fotosíntesis."},
-  {label:"Ósmosis y turgencia",structure:"Membrana selectiva, vacuola y pared vegetal",normal:"En la ósmosis el agua atraviesa una membrana selectiva. En un medio isotónico no hay una tendencia neta de entrada o salida de agua por diferencia de concentración de solutos efectivos. Si el exterior tiene más solutos no permeables (medio hipertónico), puede salir agua, cuando las demás condiciones son comparables.",change:"Al salir agua puede reducirse el volumen vacuolar y la presión de turgencia aunque la pared permanezca intacta.",limit:"La dirección descrita supone solutos no permeables y condiciones comparables; no predice cantidades ni velocidad."}
+  osmosisBridge
  ]
 } as const;
 function CellMicroBridges({objective}:{objective:"CE-03"|"CE-04"}){

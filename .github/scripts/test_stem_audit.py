@@ -93,14 +93,39 @@ class CommentTests(unittest.TestCase):
 
         with patch.object(audit, "collection", side_effect=fixture):
             result = audit.comments_in_window(audit.parse(START), audit.parse(END))
-        self.assertEqual([c["created_at"] for c in result], [START, END] * 2)
-        self.assertEqual(len({c["id"] for c in result}), 4)
+        self.assertEqual([c["created_at"] for c in result], [START] * 2)
+        self.assertEqual(len({c["id"] for c in result}), 2)
+
+
+class WindowTests(unittest.TestCase):
+    def test_adjacent_windows_count_boundary_once(self):
+        start, end, late = map(audit.parse, (START, END, LATE))
+        self.assertTrue(audit.inside(START, start, end))
+        self.assertFalse(audit.inside(END, start, end))
+        self.assertTrue(audit.inside(END, end, late))
+
+    def test_manual_window_requires_both_ordered_bounds(self):
+        for since, until in ((START, ""), ("", END), (END, START), (END, END)):
+            with self.subTest(since=since, until=until), patch.dict(
+                os.environ, {"AUDIT_SINCE": since, "AUDIT_UNTIL": until}
+            ):
+                with self.assertRaises(ValueError):
+                    audit.window()
+        with patch.dict(os.environ, {"AUDIT_SINCE": START, "AUDIT_UNTIL": END}):
+            self.assertEqual(audit.window(), (audit.parse(START), audit.parse(END)))
+
+    def test_pushes_exclude_upper_boundary(self):
+        rows = [{"timestamp": timestamp, "activity_type": "push",
+                 "ref": "refs/heads/main", "after": SHA}
+                for timestamp in (START, AT, END)]
+        with patch.object(audit, "collection", return_value=rows):
+            self.assertEqual(audit.pushes(audit.parse(START), audit.parse(END)), rows[:2])
 
 
 class VerdictTests(unittest.TestCase):
     def setUp(self):
         self.end = audit.parse(END)
-        self.job = {"id": 25, "run_id": 1, "run_attempt": 1, "status": "completed",
+        self.job = {"id": 25, "head_sha": SHA, "run_id": 1, "run_attempt": 1, "status": "completed",
                     "conclusion": "success", "started_at": AT, "completed_at": END}
 
     def verdict(self, runs, shas=None):
@@ -131,6 +156,17 @@ class VerdictTests(unittest.TestCase):
         failed = self.job | {"id": 26, "conclusion": "failure"}
         with patch.object(audit, "collection", return_value=[self.job, failed]):
             self.assertEqual(self.verdict([run()]), audit.FAILED)
+
+    def test_foreign_or_missing_job_sha_never_confirms_a_run(self):
+        for value in (OTHER, None):
+            job = self.job | {"id": 26, "head_sha": value}
+            with self.subTest(value=value), patch.object(audit, "collection", return_value=[self.job, job]):
+                with self.assertRaisesRegex(ValueError, "SHA"):
+                    self.verdict([run()])
+
+    def test_job_after_run_update_is_not_evidence_at_cutoff(self):
+        with patch.object(audit, "collection", return_value=[self.job]):
+            self.assertEqual(self.verdict([run(updated_at=AT)]), audit.UNVERIFIED)
 
     def test_rerun_does_not_replace_original_result(self):
         with patch.object(audit, "gh", return_value=run(conclusion="failure")) as first:

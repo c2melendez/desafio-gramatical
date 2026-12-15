@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Auditoría STEM horaria — independiente de lo que reporte el agente.
 
-Cuenta, para una ventana [INICIO, FIN] en UTC, solo lo que GitHub registra:
+Cuenta, para una ventana [INICIO, FIN) en UTC, solo lo que GitHub registra:
   - commits nuevos (committer.date dentro de la ventana) en cualquier rama
   - runs de Actions creados en la ventana (excluye esta auditoría y los cron)
   - PR integrados (merged_at dentro de la ventana)
@@ -98,8 +98,13 @@ def parse(s):
 
 def window():
     s, u = os.environ.get("AUDIT_SINCE"), os.environ.get("AUDIT_UNTIL")
+    if bool(s) != bool(u):
+        raise ValueError("AUDIT_SINCE y AUDIT_UNTIL deben proporcionarse juntos")
     if s and u:
-        return parse(s), parse(u)
+        start, end = parse(s), parse(u)
+        if start >= end:
+            raise ValueError("La ventana debe tener inicio anterior al fin")
+        return start, end
     now = datetime.now(timezone.utc)
     end = now.replace(minute=55, second=0, microsecond=0)
     if end > now:
@@ -120,14 +125,14 @@ def pushes(start, end):
     for a in collection(f"repos/{REPO}/activity?direction=desc",
                         older_than=lambda row: parse(activity_timestamp(row)) < start):
         t = parse(activity_timestamp(a))
-        if start <= t <= end and a["activity_type"] in ("push", "branch_creation", "force_push") \
+        if start <= t < end and a["activity_type"] in ("push", "branch_creation", "force_push") \
                 and a["ref"].startswith("refs/heads/") and a["after"] != ZERO:
             out.append(a)
     return out
 
 
 def inside(value, start, end):
-    return start <= parse(value) <= end
+    return start <= parse(value) < end
 
 
 def comments_in_window(start, end):
@@ -160,10 +165,12 @@ def ci_state(run, end):
     )
     if any(j["run_id"] != run["id"] or j["run_attempt"] != 1 for j in jobs):
         raise ValueError(f"Jobs de otro run o intento: run {run['id']}")
+    if any(j.get("head_sha") != run["head_sha"] for j in jobs):
+        raise ValueError(f"SHA de job incompatible con el run {run['id']}")
     completed = [
         j for j in jobs if j["status"] == "completed"
         and j.get("started_at") and j.get("completed_at")
-        and parse(run["created_at"]) <= parse(j["started_at"]) <= parse(j["completed_at"]) <= end
+        and parse(run["created_at"]) <= parse(j["started_at"]) <= parse(j["completed_at"]) <= parse(run["updated_at"]) <= end
     ]
     if any(j["conclusion"] in FAILED_CONCLUSIONS for j in completed):
         return "failed"
@@ -204,7 +211,7 @@ def main():
                              "commits", count_key="total_commits", identity="sha")
         for c in got:
             d = c["commit"]["committer"]["date"]
-            bucket = commits if start <= parse(d) <= end else stale
+            bucket = commits if inside(d, start, end) else stale
             entry = bucket.setdefault(c["sha"], {"date": d, "branches": [],
                                                  "msg": c["commit"]["message"].splitlines()[0][:80]})
             if branch not in entry["branches"]:
@@ -238,7 +245,7 @@ def main():
 
     tg = lambda d: d.astimezone(TGU).strftime("%Y-%m-%d %H:%M")
     L = [f"### {verdict}",
-         f"Ventana **{s} → {e}** UTC ({tg(start)} → {tg(end)} Tegucigalpa) · `{REPO}`",
+         f"Ventana **[{s}, {e})** UTC ({tg(start)} → {tg(end)} Tegucigalpa) · `{REPO}`",
          "",
          "| Commits nuevos | Runs sobre SHA nuevo | Runs sobre SHA previo | Integraciones | Comentarios |",
          "|---|---|---|---|---|",

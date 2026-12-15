@@ -40,7 +40,7 @@ it("R5 direct review keeps transfer free of revealing assistance",async()=>{
 });
 function mountHistoricalR4(){render(<OperationsReview back={<a href="/">Volver a los juegos</a>}/>);}
 it("does not publish a false review for a different subtopic",async()=>{
- await mount(path.replace("subtema=Operaciones","subtema=Fracciones")+"&repaso=true");
+ await mount(path.replace("subtema=Operaciones","subtema=Potencias")+"&repaso=true");
  expect(await screen.findByRole("heading",{name:/Elige un juego/})).toBeInTheDocument();expect(screen.queryByRole("link",{name:/Modo Repaso/})).not.toBeInTheDocument();
 });
 it("independent arithmetic oracle covers all activity and transfer keys, rejects mutated keys",()=>{

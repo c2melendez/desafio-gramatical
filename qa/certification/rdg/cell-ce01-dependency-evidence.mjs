@@ -12,7 +12,11 @@ const providerPath='src/lib/science-cell-ce01-provider.ts';
 const oraclePath='src/lib/science-cell-r147-oracle.ts';
 const roots=[providerPath,oraclePath];
 const receiptPath='qa/certification/rdg/evidence/NATURALES-01-CE01-pass.json';
+const currentReceiptPath='qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json';
 const runnerInputs=['scripts/ts-resolve.mjs','.github/workflows/ci.yml','package.json'];
+const reviewInputs=['src/test/rdg-cell-ce01-classification.test.ts','src/test/rdg-cell-r2-c09-bidirectional.test.ts',
+ 'src/test/rdg-uni-bridge-successors.test.tsx','src/components/games/ScienceExerciseCard.tsx',
+ 'src/components/games/LearningFeedback.tsx','src/routes/naturales.tsx','scripts/inventory-items.mjs'];
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const modelHash=model=>hash(JSON.stringify(model));
 const blob=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
@@ -25,6 +29,42 @@ export function bindCellCE01Graph(graph,readAtCheckout,read=readFileSync){
   files[path]={sha256:hash(bytes),checkout_sha256:hash(committed),blob:blob(committed)};
  }
  return files;
+}
+
+// A current checkout match is not historical provenance. Every transitive
+// runtime path must also be pinned by the reviewed receipt before records bind.
+export function cellCE01HistoricalBindingCoverage(graph,sourceBlobPins,files){
+ const missing=Object.keys(graph).filter(path=>sourceBlobPins[path]!==files[path]?.blob).sort();
+ return {complete:missing.length===0,missing};
+}
+
+// Keep the historical claim unbound. A reviewed current checkout can carry
+// independent revalidation of the same active identities.
+export function observeCurrentCE01Revalidation(proof,{files,historical,live,historicalBlob,missing,read=readFileSync}){
+ const dependencies=[...Object.keys(files),...reviewInputs].sort();
+ if(proof.schema!==1||proof.scope!=='NATURALES-01'||proof.authority!=='NATIVE_CE01_CURRENT_REVALIDATION_NO_NEW_PASS'||
+    proof.historical_receipt_blob!==historicalBlob||proof.new_pass!==0||
+    JSON.stringify(proof.missing_historical_bindings)!==JSON.stringify(missing)||
+    JSON.stringify(Object.keys(proof.dependencies).sort())!==JSON.stringify(dependencies)||
+    !/^[a-f0-9]{40}$/.test(proof.checkout)||proof.checkout!==proof.pages.checkout||
+    proof.ci.event!=='push'||proof.ci.conclusion!=='success'||
+    ![proof.ci.run,proof.ci.job,proof.ci.queue_artifact,proof.ci.m0_artifact,proof.pages.run].every(id=>Number.isSafeInteger(id)&&id>0)||
+    ![proof.ci.queue_sha256,proof.ci.m0_sha256].every(digest=>/^[a-f0-9]{64}$/.test(digest))||
+    proof.suite.positions!==450||proof.suite.unchanged!==441||proof.suite.revalidated!==9||
+    proof.suite.external_signals!==0||proof.suite.reserved_signals!==0)return null;
+ if(!dependencies.every(path=>proof.dependencies[path]===hash(read(path))&&
+     (!files[path]||files[path].sha256===files[path].checkout_sha256)))return null;
+ if(proof.records.length!==9||new Set(proof.records.map(row=>row.id)).size!==9)return null;
+ for(const row of proof.records){
+  const item=live.get(row.id);
+  if(!item||historical.get(row.id)?.successor!==row.content_sha256||modelHash(item)!==row.content_sha256||
+     row.oracle_status!=='VERIFIED'||row.scores.length!==8||
+     !row.scores.every(score=>Number.isInteger(score)&&score>=3&&score<=4)||
+     row.teacher_status!=='PENDING'||row.empirical_status!=='NOT_RUN'||row.ui_paths!==8||
+     JSON.stringify(row.visible_decisions)!==JSON.stringify(item.assertions.map(a=>a.truth)))return null;
+ }
+ return {authority:proof.authority,checkout:proof.checkout,ci_run:proof.ci.run,pages_run:proof.pages.run,
+  records:proof.records,positions:proof.suite.positions,new_pass:0};
 }
 
 async function observeCellCE01(){
@@ -69,8 +109,10 @@ async function observeCellCE01(){
   env.GITHUB_JOB==='verificar'&&/^[1-9][0-9]*$/.test(env.GITHUB_RUN_ID??'')&&/^[1-9][0-9]*$/.test(env.GITHUB_RUN_ATTEMPT??'');
  const pinsMatch=Object.entries(receipt.source_blob_pins).every(([path,pin])=>
   blob(readFileSync(path))===pin&&blob(atCheckout(path))===pin);
- const bound=pinsMatch&&Object.values(files).every(f=>f.sha256===f.checkout_sha256)&&(!ci||producerBound);
- const missing=Object.keys(graph).filter(path=>receipt.source_blob_pins[path]!==files[path].blob).sort();
+ const historicalBindings=cellCE01HistoricalBindingCoverage(graph,receipt.source_blob_pins,files);
+ const missing=historicalBindings.missing;
+ const checkoutMatches=Object.values(files).every(f=>f.sha256===f.checkout_sha256);
+ const bound=pinsMatch&&historicalBindings.complete&&checkoutMatches&&(!ci||producerBound);
  const historical=new Map(receipt.lineage.map(row=>[row.id,row]));
  const live=new Map(),candidates=[];
  for(const level of science.SCIENCE_LEVELS){
@@ -94,11 +136,23 @@ async function observeCellCE01(){
   return {id:row.id,content_sha256:entry.successor,historical_first_claim:'EXACT_REVIEWED_IDENTITY',
    independently_rechecked_claims:retained.length,retained_decisions_sha256:modelHash(retained)};
  }):[];
+ let currentRevalidation=null;
+ try{
+  const observed=readFileSync(currentReceiptPath);
+  if(!ci||observed.equals(atCheckout(currentReceiptPath))){
+   currentRevalidation=observeCurrentCE01Revalidation(JSON.parse(observed),{
+    files,historical,live,historicalBlob:blob(bytes),missing,
+   });
+  }
+ }catch(error){
+  if(error.code!=='ENOENT')throw error;
+ }
  return {authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',scope:'NATURALES-01',criterion:'B',checkout,
   checkout_status:!bound?'UNBOUND':producerBound?'CI_CHECKOUT_MATCH':'LOCAL_CHECKOUT_MATCH',
   producer:producerBound?{repository:env.GITHUB_REPOSITORY,run_id:env.GITHUB_RUN_ID,attempt:env.GITHUB_RUN_ATTEMPT,job:env.GITHUB_JOB}:null,
   historical_receipt_blob:blob(bytes),runtime_sha256:observedCriterionRuntime(),roots,imports:graph,files,
-  missing_historical_bindings:missing,records,revalidation:'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT'};
+  historical_bindings_complete:historicalBindings.complete,missing_historical_bindings:missing,records,
+  revalidation:'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT',current_revalidation:currentRevalidation};
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
  console.log(JSON.stringify(await observeCellCE01()));

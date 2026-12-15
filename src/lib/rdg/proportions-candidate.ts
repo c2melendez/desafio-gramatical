@@ -1,9 +1,9 @@
 import type {ReviewRoute} from "@/components/review/SharedReview";
-// Isolated P0/P1 candidate; no RDG_READY, no new bank and no public navigation.
+// Ruta de Repaso P1. Los bancos conservan sus decisiones individuales.
 export const PROPORTIONS_REVIEW:ReviewRoute={
   "context": "Matemáticas · Aritmética",
   "title": "Proporciones",
-  "intro": "Aprende a reconocer qué se conserva y a aplicar razones, tasas, escalas y condiciones. Candidato de revisión, no ruta certificada.",
+  "intro": "Aprende a reconocer qué se conserva y a aplicar razones, tasas, escalas y condiciones.",
   "lessons": [
     {
       "id": "PR-A1",
@@ -28,15 +28,15 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
       "bridge": [
         {
           "label": "Fundamento",
-          "text": "Una razón compara cantidades mediante un cociente. Si la relación es directamente proporcional, multiplicar una cantidad por un factor multiplica la otra por el mismo factor; la tasa por unidad se conserva."
+          "text": "Una razón compara cantidades mediante un cociente. Si la relación es directamente proporcional, la tasa por unidad se conserva. Para dos procesos simultáneos con tasas constantes en la misma unidad, la diferencia entre sus tasas indica cuánto aumenta o disminuye la ventaja en cada unidad de tiempo."
         },
         {
           "label": "Procedimiento",
-          "text": "Divide para hallar la tasa o identifica el factor de escala; multiplica por la cantidad solicitada y comprueba las unidades."
+          "text": "Divide para hallar cada tasa y comprueba las unidades. Si se pide el tiempo para alcanzar una ventaja partiendo de valores iguales, divide la ventaja solicitada entre la diferencia positiva de tasas."
         },
         {
           "label": "Ejemplo resuelto",
-          "text": "Si 12 etiquetas cuestan L 18, cada una cuesta L 1.50; 18 etiquetas cuestan L 27. Para comparar paquetes, divide cada precio entre su cantidad."
+          "text": "Si 12 etiquetas cuestan L 18, el precio unitario es L 1,50. Para comparar ese precio con el de otro paquete, divide también el segundo precio entre su cantidad. Si un equipo clasifica 10 tarjetas por minuto y otro 6, empezando juntos el primero gana una ventaja de 4 tarjetas por minuto. Para tener 20 tarjetas de ventaja necesita 5 minutos."
         }
       ],
       "hint": "Calcula primero el precio de una unidad de longitud."
@@ -64,15 +64,15 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
       "bridge": [
         {
           "label": "Fundamento",
-          "text": "Una escala indica la correspondencia dibujo-realidad. En 1:n ambas medidas están inicialmente en la misma unidad: multiplica la longitud dibujada por n y luego convierte."
+          "text": "En la escala 1:n, multiplica la longitud del dibujo por n para obtener la longitud real en la misma unidad. Si el dibujo se amplía o reduce por un factor, la longitud real permanece fija. Cada unidad del dibujo nuevo representa la equivalencia original dividida por ese factor."
         },
         {
           "label": "Procedimiento",
-          "text": "Escribe primero las unidades, aplica el factor y convierte al final."
+          "text": "Si cambia el tamaño del dibujo, divide la longitud dibujada nueva entre el factor de cambio para recuperar su longitud antigua. Aplica la escala original y convierte las unidades al final. Si conoces la longitud real y buscas la dibujada, expresa ambas en las mismas unidades y divide la longitud real por el factor de escala."
         },
         {
           "label": "Ejemplo resuelto",
-          "text": "En un plano 1:750, 4 cm equivalen a 3000 cm reales, es decir 30 m; si el mapa indica km por cm, multiplica directamente por esa tasa."
+          "text": "En un plano 1:750, 4 cm representan 30 m. Si se amplía al 200 % del tamaño inicial, el mismo tramo mide 8 cm en el nuevo dibujo y sigue representando 30 m. Cada centímetro nuevo representa 30 ÷ 8 = 3,75 m."
         }
       ],
       "hint": "Convierte la distancia del plano a la distancia real antes de cambiar de centímetros a metros."
@@ -208,15 +208,15 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
       "bridge": [
         {
           "label": "Fundamento",
-          "text": "En una mezcla de razón a:b, la fracción del primer componente es a/(a+b). Si se combinan mezclas diferentes, calcula primero la cantidad del componente en cada una y luego suma."
+          "text": "En una mezcla de razón a:b, la fracción del primer componente es a/(a+b). Calcula y suma la cantidad de ese componente en cada mezcla. Si se pide su porcentaje final, divide la cantidad combinada del componente entre el volumen total combinado y multiplica por 100."
         },
         {
           "label": "Procedimiento",
-          "text": "Divide por el total de partes y multiplica por las partes del componente en cada mezcla."
+          "text": "Calcula el componente en cada mezcla usando su propia razón. Suma los aportes; si buscas un porcentaje, usa como base la suma de los volúmenes completos."
         },
         {
           "label": "Ejemplo resuelto",
-          "text": "En 30 L de razón 2:3 hay 12 L del primer componente. En 20 L de razón 1:4 hay 4 L; juntos aportan 16 L, no el promedio simple de las razones."
+          "text": "En 30 L de razón 2:3 hay 12 L del primer componente. En 20 L de razón 1:4 hay 4 L. En total, el componente ocupa 16 L de 50 L, es decir, 32 %."
         }
       ],
       "hint": "Calcula la fracción de concentrado de cada mezcla por separado."
@@ -264,20 +264,20 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "PR-01"
       ],
-      "title": "Razón y tasa constante",
-      "prompt": "Un equipo registra 35 muestras en 10 minutos a ritmo constante. ¿Cuántas muestras registra en 18 minutos?",
+      "title": "Dos equipos de registro",
+      "prompt": "Un equipo codifica 28 registros cada 4 minutos y otro 45 cada 5 minutos. Comienzan juntos y mantienen sus ritmos. ¿Cuántos minutos necesita el segundo para completar 18 registros más que el primero?",
       "options": [
-        "350",
-        "35",
-        "63",
-        "53"
+        "2",
+        "9",
+        "18",
+        "16"
       ],
-      "answer": "63",
-      "explanation": "35 × 18 ÷ 10 = 63 muestras.",
+      "answer": "9",
+      "explanation": "El primero completa 28 ÷ 4 = 7 registros por minuto y el segundo 45 ÷ 5 = 9. La ventaja aumenta 2 registros por minuto, así que 18 ÷ 2 = 9 minutos.",
       "errors": {
-        "35": "Conserva el conteo aunque cambie el tiempo.",
-        "53": "Suma 18 al conteo sin aplicar una tasa.",
-        "350": "Multiplica el conteo por 10 en lugar de escalar el tiempo."
+        "2": "Calcula la ventaja por minuto, no el tiempo necesario.",
+        "18": "Da la cantidad de registros de ventaja sin convertirla en tiempo.",
+        "16": "Suma las tasas de los equipos. La ventaja depende de su diferencia."
       }
     },
     {
@@ -285,20 +285,20 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "PR-02"
       ],
-      "title": "Escala y unidades",
-      "prompt": "Una maqueta tiene escala 1:320 y un puente mide 15 cm. ¿Cuántos metros representa?",
+      "title": "El dibujo de una pasarela",
+      "prompt": "El dibujo original de una pasarela usa la escala 1:240. Una copia se amplía al 160 % del tamaño original. En esa copia, la pasarela mide 18 cm. ¿Cuántos metros mide la pasarela en realidad?",
       "options": [
-        "4.8",
-        "48",
-        "4800",
-        "3.2"
+        "43.2",
+        "69.12",
+        "27",
+        "1.5"
       ],
-      "answer": "48",
-      "explanation": "15 × 320 ÷ 100 = 48 m.",
+      "answer": "27",
+      "explanation": "Los 18 cm de la copia equivalen a 18 ÷ 1,6 = 11,25 cm del dibujo original. A escala 1:240 representan 2.700 cm reales, es decir, 27 m.",
       "errors": {
-        "4800": "Conserva los centímetros.",
-        "3.2": "Omite la longitud de 15 cm.",
-        "4.8": "Usa 1000 como factor de centímetros a metros."
+        "43.2": "Aplica la escala original directamente a la copia ampliada.",
+        "69.12": "Multiplica por 1,6 cuando debe recuperar la longitud dibujada antes de la ampliación.",
+        "1.5": "Calcula los metros reales por centímetro de la copia, pero omite los 18 cm que mide la pasarela."
       }
     },
     {
@@ -306,7 +306,7 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "PR-03"
       ],
-      "title": "Proporcionalidad inversa",
+      "title": "Cambio de equipos",
       "prompt": "Ocho equipos iguales completarían una tarea en 15 horas. Tras 3 horas se retiran dos equipos. A ritmo constante y sin interferencias, ¿cuántas horas adicionales necesitan los seis restantes?",
       "options": [
         "16",
@@ -327,7 +327,7 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "PR-04"
       ],
-      "title": "Reparto y conservación de razón",
+      "title": "Piezas de una colección",
       "prompt": "Una colección contiene 45 piezas azules y 75 verdes, razón 3:5. Se agregan 12 azules. ¿Cuántas verdes deben añadirse para mantener la razón?",
       "options": [
         "12",
@@ -348,7 +348,7 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "PR-05"
       ],
-      "title": "Tasas compuestas y por tramos",
+      "title": "Un encargo de impresión",
       "prompt": "Una máquina imprime 14 páginas por minuto durante 5 minutos y luego 9 páginas por minuto. Si debe imprimir 142 páginas en total, ¿cuántos minutos dura la segunda etapa?",
       "options": [
         "72",
@@ -369,20 +369,20 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "PR-06"
       ],
-      "title": "Mezclas y partes del total",
-      "prompt": "Se combinan 35 litros de mezcla con razón colorante:agua 2:5 y 48 litros de otra con razón 1:7. ¿Cuántos litros de colorante contienen juntas?",
+      "title": "Dos recipientes de colorante",
+      "prompt": "Se juntan 32 litros de colorante y agua en razón 1:3 con 18 litros de otra mezcla de colorante y agua en razón 2:7. ¿Qué porcentaje del volumen combinado es colorante?",
       "options": [
-        "83",
-        "16",
-        "10",
-        "6"
+        "12",
+        "8",
+        "76",
+        "24"
       ],
-      "answer": "16",
-      "explanation": "35 × 2/7 + 48 × 1/8 = 10 + 6 = 16 L.",
+      "answer": "24",
+      "explanation": "La primera mezcla aporta 32 × 1/4 = 8 L de colorante y la segunda, 18 × 2/9 = 4 L. Son 12 L de colorante en 50 L de mezcla, es decir, 24 %.",
       "errors": {
-        "6": "Omite el aporte de la primera mezcla.",
-        "10": "Omite el aporte de la segunda mezcla.",
-        "83": "Suma los volúmenes totales sin extraer el componente."
+        "12": "Da los litros de colorante, pero no su porcentaje en la mezcla final.",
+        "8": "Cuenta solo los litros de colorante de la primera mezcla.",
+        "76": "Calcula el porcentaje de agua, que es el complemento del colorante."
       }
     },
     {
@@ -390,20 +390,20 @@ export const PROPORTIONS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "PR-07"
       ],
-      "title": "Relación con condiciones de compra",
-      "prompt": "Seis marcadores cuestan L 150 al mismo precio. Se compran 14 y se aplica una rebaja del 12% al precio unitario original. ¿Cuántos lempiras se pagan?",
+      "title": "Una promoción de marcadores",
+      "prompt": "Seis marcadores cuestan L 150 al mismo precio. En una promoción se entregan 14 marcadores y 3 son gratuitos. Se aplica una rebaja del 12% al precio unitario original de los marcadores que sí se cobran. ¿Cuántos lempiras se pagan?",
       "options": [
+        "242",
+        "275",
         "308",
-        "350",
-        "42",
-        "338"
+        "33"
       ],
-      "answer": "308",
-      "explanation": "150 ÷ 6 = 25; 25 × 0.88 × 14 = 308.",
+      "answer": "242",
+      "explanation": "El precio original es L 150 ÷ 6 = L 25. Se cobran 14 − 3 = 11 marcadores a L 25 × 0.88 = L 22 cada uno: se pagan L 242.",
       "errors": {
-        "42": "Da solo el importe total de descuento.",
-        "338": "Resta 12 lempiras al total en lugar del 12%.",
-        "350": "Omite la rebaja."
+        "33": "Calcula solo la rebaja de los 11 marcadores cobrados, no el pago final.",
+        "275": "Resta las unidades gratuitas pero conserva el precio original.",
+        "308": "Aplica la rebaja pero cobra los 14 marcadores entregados."
       }
     }
   ],

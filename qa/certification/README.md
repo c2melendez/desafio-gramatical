@@ -38,7 +38,7 @@ El informe contiene `technical_status` y `certified_for_exams=false` por separad
 2. **Bloque editorial**: extender oráculos independientes a todas las familias de Español, medir distractores duplicados/ambiguos y detectar etiquetas internas como las señaladas en #49. Cada familia debe tener casos correctos, negativos y mutantes.
 3. **Bloque curricular**: persistir `exam→competencia→subtema→item-id→fuente/página→evidencia` y clasificar `PASS | REVIEW | FAIL | NOT_APPLICABLE`. Cualquier evidencia genérica por tópico se marca REVIEW, no PASS individual.
 4. **Bloque de simulación**: implementar flujos **PAA** y **PHUMA** separados, cronómetro, guardado/recuperación, selección única y respuestas matemáticas abiertas (PAA), navegación y resultados auditables. Implementar simulador PHUMA 120/170 con distribución oficial. Incluir simulacro PAA solamente cuando la versión y forma de secciones estén fijadas por la referencia correcta.
-5. **Certificación**: continuidad por SHA, oráculos independientes, controles de CI y Render, reportes de revisión docente/psicométrica que permanezcan pendientes hasta evidencia real, trazabilidad de cambios y revocación si una prueba falla.
+5. **Certificación**: continuidad por SHA, oráculos independientes, controles de CI y GitHub Pages, reportes de revisión docente/psicométrica que permanezcan pendientes hasta evidencia real, trazabilidad de cambios y revocación si una prueba falla.
 
 ## Adaptaciones desde Axis-Suite y Academia_Play
 
@@ -62,7 +62,7 @@ El script `qa/certification/semantic-lineage.mjs` contrasta, de forma independie
 
 Las opciones que solo difieren por puntuación se conservan en estado **REVIEW**, pues pueden evaluar ortografía o uso de signos; la suite no debe decidir su equivalencia académica sin lectura contextual. Los `sourceIds` no resolubles también se registran como **REVIEW** para no inventar un linaje correcto.
 
-El oráculo de linaje **no prueba** que la clave original sea semánticamente correcta. Para obtener evidencia independiente de corrección factual serán necesarios reactivos con reglas lingüísticas formalizadas o validaciones por docentes que no dependan de la misma clave original. El resultado se archiva como `academia-spanish-semantic-lineage` y debe corresponder al mismo SHA que CI y Render antes de emitir conclusiones.
+El oráculo de linaje **no prueba** que la clave original sea semánticamente correcta. Para obtener evidencia independiente de corrección factual serán necesarios reactivos con reglas lingüísticas formalizadas o validaciones por docentes que no dependan de la misma clave original. El resultado se archiva como `academia-spanish-semantic-lineage` y debe corresponder al mismo SHA que CI y GitHub Pages antes de emitir conclusiones.
 
 ## Cuarta fase — anclajes originales de Español y priorización editorial
 
@@ -92,7 +92,7 @@ El auditor legado procesa lotes nominales de 450 registros técnicos; no define 
 
 ### Criterios de selección y avance
 
-- `qa/certification/batch-state.json` es el cursor versionado; `current_batch=0` representa el primer lote. Solo se incrementa a `1`, `2`, etc. después de obtener **CI SUCCESS y Render LIVE del mismo SHA** y conservar la evidencia del lote anterior. La herramienta nunca avanza el cursor silenciosamente ni marca lotes futuros como completos.
+- `qa/certification/batch-state.json` es el cursor versionado; `current_batch=0` representa el primer lote. Solo se incrementa a `1`, `2`, etc. después de obtener **CI SUCCESS y GitHub Pages build/deploy SUCCESS y marcador revision-docente.txt del mismo SHA** y conservar la evidencia del lote anterior. La herramienta nunca avanza el cursor silenciosamente ni marca lotes futuros como completos.
 - `qa/certification/audit-450.mjs` construye un orden estable de las 40.500 posiciones, intercalando **45 estratos de área × modalidad × nivel**, de forma equilibrada mientras tengan elementos; selecciona la franja [`450 × current_batch`, `450 × (current_batch+1)`). La secuencia evita inspeccionar reiteradamente siempre los primeros ejercicios y cubre el catálogo completo tras 90 pasadas. **El lote 1 es 0–449**.
 - Cada ítem queda registrado con ID, huella de contenido, área, tema, subtema, juego, nivel, estado técnico, banderas editoriales, referencias de fuente y estado de revisión académica. No se confunden `PASS` estructural con independencia semántica, corrección factual, dificultad o equivalencia a los exámenes.
 - La corrida **falla** si el lote no tiene 450 IDs únicos, si se rompe el inventario o si la clave/estructura no es utilizable. Una posible ambigüedad, similitud ortográfica o explicación deficiente se registra como `REVIEW` para corregir con criterio, sin etiquetarla falsamente como error o PASS.
@@ -100,7 +100,7 @@ El auditor legado procesa lotes nominales de 450 registros técnicos; no define 
 
 ### Cierre de un lote
 
-Un lote solo queda **técnicamente entregado** cuando su auditoría y la regresión global CI son SUCCESS, Render está LIVE con ese SHA, existe evidencia archivada y el siguiente cursor se actualiza en una nueva corrida. La aprobación **académica** necesita evidencia adicional por ejercicio y puede quedar en `REVIEW` sin detener el cierre técnico, pero debe distinguirse en todos los informes.
+Un lote solo queda **técnicamente entregado** cuando su auditoría y la regresión global CI son SUCCESS, GitHub Pages build/deploy SUCCESS y revision-docente.txt coincide con ese SHA, existe evidencia archivada y el siguiente cursor se actualiza en una nueva corrida. La aprobación **académica** necesita evidencia adicional por ejercicio y puede quedar en `REVIEW` sin detener el cierre técnico, pero debe distinguirse en todos los informes.
 
 La cobertura total de 90 lotes no sustituye calibración psicométrica, revisión por especialistas ni los simulacros reales PAA/PHUMA separados.
 
@@ -125,3 +125,6 @@ El manifiesto congelado requiere `subtopic_scope:{area,topic,subtopic}`, `rdg_co
 
 ## Política v7.9
 La familia pedagógica comparte evidencia verificable, no aprobación. Mantener decisión individual A–H >=3, B VERIFIED, originalidad/variación útil G y dificultad F calibrada. Aspiración inicial 150 PASS nuevos/corrida, no cuota ni garantía. REVIEW heredado se reevalúa con evidencia, no se convierte por etiqueta; el auditor legado sigue siendo diagnóstico técnico. Ver §§3–8 del ejecutor para criterios, mutaciones, invalidación y piloto.
+
+## Enmienda operativa del propietario — STEM-CORTE-20261214-01 (2026-12-14)
+Leer [ADM v2.2](https://github.com/c2melendez/Academia_Play/blob/ba4666a5089d04dafd6d1309e2ecab790452e775/sistema-maestro/stem/v2.2/PROMPT_ADM.md) y [STEM v2.2](https://github.com/c2melendez/Academia_Play/blob/ba4666a5089d04dafd6d1309e2ecab790452e775/sistema-maestro/stem/v2.2/PROMPT_MAESTRO.md) por pin exacto y el [corte transversal](https://github.com/c2melendez/Academia_Play/blob/ba4666a5089d04dafd6d1309e2ecab790452e775/sistema-maestro/stem/CORTE_2026-12-14.md). Los dos productos ADM se despliegan exclusivamente en GitHub Pages: https://c2melendez.github.io/desafio-gramatical/ y https://c2melendez.github.io/academia-paa-phuma/. Exigir CI nativa SUCCESS, build/deploy Pages SUCCESS y marcador revision-docente.txt igual al SHA de cada checkout para declarar publicación. Referencias Render previas son historia, no destino. No disparar despliegues por edición documental aislada. Aplicar VIGENCIA-STEM-001 con el mismo criterio de UNI y SCI: IMPLEMENTADO, IMPLEMENTADO — VIGENTE, REVALIDACIÓN PENDIENTE, REABIERTO POR REGRESIÓN. Conservar cierres y recibos históricos; revalidar por impacto transitivo y no por SHA ajeno. Mantener enums/ledgers y gates nativos hasta migración técnica verificada; la política aprobada no acredita PASS, REUSE, C09, RDG ni aceptación docente/empírica. Priorizar STEM-05 y continuar el frente local elegible; la versión consolidada ADM v2.2 es candidata hasta §10. No duplicar certificaciones ni alterar cuotas A–H/B VERIFIED, C00–C11, G-ACTION, C09 o exclusividad.

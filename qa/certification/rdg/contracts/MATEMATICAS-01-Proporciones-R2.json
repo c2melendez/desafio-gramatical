@@ -1,0 +1,56 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MATEMATICAS-01",
+  "revision": "2",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b",
+  "plan_path": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json",
+  "plan_sha256": "8fbb6241a4787845fcaeeebbcfd3a4c146cc0e66638c2f9354677e5f3e6931a9",
+  "data_path": "src/lib/rdg/proportions-candidate.ts",
+  "data_sha256": "48fa48859592afe3d9bbbec07d5a4c158149df51ec926b5870678ec8ee5da67d",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b",
+    "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json": "8fbb6241a4787845fcaeeebbcfd3a4c146cc0e66638c2f9354677e5f3e6931a9",
+    "src/lib/rdg/proportions-candidate.ts": "48fa48859592afe3d9bbbec07d5a4c158149df51ec926b5870678ec8ee5da67d",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "c0e219983926573953addcf6de85e5d89bfb5d5196ffafe0499ffb911141ae25",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/lib/rdg/arithmetic-review-entries.ts": "079a852c832abd1f99de52c6a20362654faa60ed284eb5ef61cf558cc92b62d0",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+  },
+  "objective_ids": [
+    "PR-01",
+    "PR-02",
+    "PR-03",
+    "PR-04",
+    "PR-05",
+    "PR-06",
+    "PR-07"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/MATEMATICAS-01-Proporciones-R2-pages.json",
+  "readiness_limit": "Disponibilidad técnica y pedagógica de la ruta publicada observada. C09, admisiones, aval docente y evaluación empírica pendientes.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 49379507104,
+    "ci": "SUCCESS",
+    "tested_sha": "3375aeeea3471fe1091ac8abd3ac3270d1d4ed83",
+    "head_sha": "3375aeeea3471fe1091ac8abd3ac3270d1d4ed83",
+    "event": "push",
+    "browser_artifact": 16803921459,
+    "browser_artifact_sha256": "2df69501a9b4b68af8d8e21a560bf5d52eb5be33b8308bc9cc369cbd31cbc86f",
+    "pages_run": 49380721461,
+    "pages_deploy_job": 151979277757,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "3375aeeea3471fe1091ac8abd3ac3270d1d4ed83"
+  }
+}

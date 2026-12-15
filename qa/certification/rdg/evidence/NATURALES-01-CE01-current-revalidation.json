@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "scope": "NATURALES-01",
+  "authority": "NATIVE_CE01_CURRENT_REVALIDATION_NO_NEW_PASS",
+  "checkout": "34677c6488a68c91d8f517c0c19498c92f06c1ad",
+  "historical_receipt_blob": "47c29de2361dfd30a6a6de295fdfe2b5e17dae18",
+  "missing_historical_bindings": [
+    "src/lib/phuma-catalog.ts",
+    "src/lib/science-cell-r148-quiz-candidate.ts",
+    "src/lib/science-cell-r149-construction-candidate.ts",
+    "src/lib/science-cell-r177-feedback.ts",
+    "src/lib/science-cell-r205-activation.ts",
+    "src/lib/science-cell-r212-c-repair.ts",
+    "src/lib/science-cell-r229-provider.ts",
+    "src/lib/science-m1.ts",
+    "src/lib/science-m2.ts",
+    "src/lib/science-m3.ts"
+  ],
+  "dependencies": {
+    ".github/workflows/ci.yml": "6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1",
+    "package.json": "a11661e22db276887cf52bb45365a0aaec62af016c79534b6425f7e6b4c058bf",
+    "qa/certification/rdg/selections/NATURALES-01-R205.json": "2f6752894ef68da27a277463a2bd3dc4996bcf42c798537c31abf535caf894d0",
+    "scripts/ts-resolve.mjs": "ded81c46fa24e13a9d6fa153b3ad934a7428b209ca08e712983be8c6767ab23a",
+    "src/lib/phuma-catalog.ts": "35e32f3f0335297365432965a1e84ace22395c76dd54376d3ae6bd506e49a777",
+    "src/lib/science-cell-ce01-classification.ts": "b96a5d839da984ad9f710eb90b63eb0289d7df8449b321a284e54080c924ec95",
+    "src/lib/science-cell-ce01-provider.ts": "d330766d6e95cdcf82509b82b5518818b5e6dfb058b682f9ff47b3ef95458031",
+    "src/lib/science-cell-r147-candidate.ts": "8d9066e5233d6b778cbf89bdd9c6cc54da121c07b4472e312fddda0b9c0cec4f",
+    "src/lib/science-cell-r147-oracle.ts": "1cebdf744ae1108ad685ccfbde808713c6ae2c594ff0f331269e07b926274fe9",
+    "src/lib/science-cell-r148-quiz-candidate.ts": "3d8f4363fabbfc5c0ab0a5575d589feef69099b5523a232d73b64c4428ecaab1",
+    "src/lib/science-cell-r149-construction-candidate.ts": "1ab690efe640d5b5345972eb2d7926676ce06c0c34e23825cf0ec56e83295f2e",
+    "src/lib/science-cell-r177-feedback.ts": "d88573040f18235a23ac66e9063c9f9eaada50fff953332f1f4b3f0c7ccd9c9b",
+    "src/lib/science-cell-r205-activation.ts": "ec014b8368accd92c5b0594b812898151204eb7b44eb25507b689aefd0fbdd37",
+    "src/lib/science-cell-r212-c-repair.ts": "fae42b6d6a7e9870866b1e1af0fb30ce7eee29d27f845ee65a9042cb8edd0432",
+    "src/lib/science-cell-r229-provider.ts": "49dbf743bb3eb8c547e555f937d7721c7fdef5054d47f29e32f06c41b9680234",
+    "src/lib/science-m1.ts": "dd482111ddaccdc4a12f63191ff39c2026bd5066a4bb2310be2c4c4f0782ab67",
+    "src/lib/science-m2.ts": "21b84e41aa5f322813ee2be143efaab66f2b7d2329ec358d1eb4a4b7ce5daa20",
+    "src/lib/science-m3.ts": "4c63ff144549213d5b8b37eb649d7059e0c511f0b1cb9cf3484004e6febfbc25",
+    "src/test/rdg-cell-ce01-classification.test.ts": "2c0782185baa1acdea8f79a5becca40294c09f9df2a5726d34d93b2d15146a6c",
+    "src/test/rdg-cell-r2-c09-bidirectional.test.ts": "5580021f780646e89ea1cef1ef79f9bd58f7931666b6d2545cf603002a932d32",
+    "src/test/rdg-uni-bridge-successors.test.tsx": "1d7b201e4bacef60564a7d9fc3a538ebe534268f07a9905ed151378a2b05097f",
+    "src/components/games/ScienceExerciseCard.tsx": "ac6be8e46f12c75098667ab9c45fa0e236635083fb996253917cb812b3a6a771",
+    "src/components/games/LearningFeedback.tsx": "377fafd3787a2d5a26ec0300826b4b724fc81d39d2a32ee84317b1a8b593e6d1",
+    "src/routes/naturales.tsx": "7c73135c5debc7b473f4531ccbd1d03dcbf542e1dacb868e4097fb106477e559",
+    "scripts/inventory-items.mjs": "683aff81f00745dfcef3d3b7992245ff637e626ef93dc52fa3aa4dce5ed3453d"
+  },
+  "ci": {
+    "run": 49207263122,
+    "job": 151378557415,
+    "event": "push",
+    "conclusion": "success",
+    "queue_artifact": 16714204883,
+    "queue_sha256": "25275a279b112cd1f929554aa81d4cb43ca9f2ad217c96c37c01159ffb20d2b0",
+    "m0_artifact": 16715387966,
+    "m0_sha256": "511bed107fd73b86542c29f69b5e3f49be47b8e1170a829f92af90b7cb50e33d"
+  },
+  "pages": {
+    "run": 49208000275,
+    "checkout": "34677c6488a68c91d8f517c0c19498c92f06c1ad"
+  },
+  "native_c09_reference": {
+    "run": 49200995543,
+    "artifact": 16711894549,
+    "route_checkout": "5566cdf1a7d753e06b17ffa113208b034b092af0",
+    "current_route_sha256": "cffef398ea357376ed1dfa7dc55622f0cf7759b3dc3dbfaa19ae2ffe0578242f"
+  },
+  "suite": {
+    "focused_tests": 38,
+    "positions": 450,
+    "unchanged": 441,
+    "revalidated": 9,
+    "local_pairs": 26,
+    "external_signals": 0,
+    "reserved_signals": 0
+  },
+  "records": [
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-0",
+      "content_sha256": "1e159b335a558ce3739d8668e73e3b3758d4fa5c45719b494024ed17a2a4e7bd",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "oracle_status": "VERIFIED",
+      "visible_decisions": [
+        false,
+        true,
+        true
+      ],
+      "ui_paths": 8,
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-1",
+      "content_sha256": "1620d9da4f56a58a315e8a4838f5db8615039b6536570164be25fb28b99fb25e",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "oracle_status": "VERIFIED",
+      "visible_decisions": [
+        true,
+        false,
+        true
+      ],
+      "ui_paths": 8,
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-principiante-2",
+      "content_sha256": "7d13a627f680da1e55948a7c8c92e96d03711d5ddaf761246e2c63f841987db9",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "oracle_status": "VERIFIED",
+      "visible_decisions": [
+        true,
+        true,
+        false
+      ],
+      "ui_paths": 8,
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-0",
+      "content_sha256": "49fdac8583872d3a6eb7223b90af85651f6c025fe14a8dbd5f8059d798b15e97",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "oracle_status": "VERIFIED",
+      "visible_decisions": [
+        true,
+        false,
+        true
+      ],
+      "ui_paths": 8,
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-1",
+      "content_sha256": "49df716c97fffd6a8fdcbcf58357a17878fce7f25b0ea0f77dcfc7b80e0d73aa",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "oracle_status": "VERIFIED",
+      "visible_decisions": [
+        true,
+        true,
+        false
+      ],
+      "ui_paths": 8,
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-intermedio-2",
+      "content_sha256": "0bb735a274978912fa26b21cfe52c26f8b734aae3151c3f1811ed41e815993dc",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "oracle_status": "VERIFIED",
+      "visible_decisions": [
+        false,
+        true,
+        true
+      ],
+      "ui_paths": 8,
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-0",
+      "content_sha256": "85cd626b3fc71db5437c273a511aebc95a33a275afef4c017900dbbab28bc4d1",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "oracle_status": "VERIFIED",
+      "visible_decisions": [
+        true,
+        true,
+        false
+      ],
+      "ui_paths": 8,
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-1",
+      "content_sha256": "9f4a2b72c57b5db217129666c79750b8ba10ebc335e0aba19f221d8b261ca96b",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "oracle_status": "VERIFIED",
+      "visible_decisions": [
+        false,
+        true,
+        true
+      ],
+      "ui_paths": 8,
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "science-m1-biologia-celula-clasificar-avanzado-2",
+      "content_sha256": "c1c20dd843fb8e8f0ef2583b0fb153dccbe287138114816e3362872239ba2fde",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "oracle_status": "VERIFIED",
+      "visible_decisions": [
+        true,
+        false,
+        true
+      ],
+      "ui_paths": 8,
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    }
+  ],
+  "new_pass": 0
+}

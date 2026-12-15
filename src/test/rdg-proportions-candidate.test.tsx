@@ -8,13 +8,13 @@ import {readFileSync} from "node:fs";
 afterEach(cleanup);
 // Independent numeric reconstruction: only visible prompt numbers, no generator or key input.
 const solve:Record<string,(n:number[])=>number>={
- "PR-A1":([m,c,w])=>c*w/m,"PR-T1":([q,t,w])=>q*w/t,
- "PR-A2":([a,b,c])=>b*c/(100*a),"PR-T2":([a,b,c])=>b*c/(100*a),
+ "PR-A1":([m,c,w])=>c*w/m,"PR-T1":([first,firstTime,second,secondTime,gap])=>gap/(second/secondTime-first/firstTime),
+ "PR-A2":([a,b,c])=>b*c/(100*a),"PR-T2":([drawing,real,scale,length])=>length*real/(drawing*scale),
  "PR-A3":([hours])=>5*hours/15,"PR-T3":([hours,elapsed])=>8*(hours-elapsed)/6,
  "PR-A4":([sum,a,b])=>sum*b/(a+b),"PR-T4":([a,b,x,y,added])=>added*y/x,
  "PR-A5":([p,t,w])=>p/(3*t)*5*w,"PR-T5":([r,t,s,total])=>(total-r*t)/s,
- "PR-A6":([v,a,b,w,c,d])=>v*a/(a+b)+w*c/(c+d),"PR-T6":([v,a,b,w,c,d])=>v*a/(a+b)+w*c/(c+d),
- "PR-A7":([price,total])=>price/4*(total-2),"PR-T7":([price,total,discount])=>price/6*total*(100-discount)/100
+ "PR-A6":([v,a,b,w,c,d])=>v*a/(a+b)+w*c/(c+d),"PR-T6":([v,a,b,w,c,d])=>100*(v*a/(a+b)+w*c/(c+d))/(v+w),
+ "PR-A7":([price,total])=>price/4*(total-2),"PR-T7":([price,delivered,free,discount])=>price/6*(delivered-free)*(100-discount)/100
 };
 it("Proporciones: every real candidate decision, voluntary examples, feedback and no transfer aids",()=>{
  const plan=JSON.parse(readFileSync("qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json","utf8")).route_specs[0];
@@ -30,6 +30,21 @@ it("Proporciones: every real candidate decision, voluntary examples, feedback an
    fireEvent.click(within(screen.getByRole("group",{name:"Respuestas"})).getByRole("button",{name:option,exact:true}));fireEvent.click(screen.getByRole("button",{name:"Comprobar"}));const feedback=screen.getByTestId("review-feedback");expect(feedback).toHaveTextContent(task.explanation);expect(feedback).toHaveFocus();if(option!==task.answer)expect(feedback).toHaveTextContent(task.errors[option]);cleanup();
   }
  }
+});
+it.each([
+ ["PR-T1", "Dos equipos de registro"],
+ ["PR-T2", "El dibujo de una pasarela"],
+ ["PR-T3", "Cambio de equipos"],
+ ["PR-T4", "Piezas de una colección"],
+ ["PR-T5", "Un encargo de impresión"],
+ ["PR-T6", "Dos recipientes de colorante"],
+ ["PR-T7", "Una promoción de marcadores"],
+])("%s presenta la situación antes de elegir un procedimiento", (id, heading) => {
+ const task = route.transfer.find(item => item.id === id)!;
+ render(<ReviewActivity task={task} transfer/>);
+ const region = screen.getByRole("region", {name: heading});
+ expect(within(region).getByRole("heading", {name: heading})).toBeVisible();
+ expect(within(region).getByText(task.prompt)).toBeVisible();
 });
 it("Proporciones: no exact local transfer prompt in real 450-game pool, voluntary exit",()=>{
  const modes:Mode[]=["clasificar","quiz","construir"];const bank=LEVELS.flatMap(level=>modes.flatMap(mode=>mathM3R197CandidatePool("Aritmética","Proporciones",level,mode)));expect(bank.length).toBe(450);

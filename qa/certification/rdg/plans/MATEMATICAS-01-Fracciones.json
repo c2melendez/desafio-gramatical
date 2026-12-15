@@ -38,8 +38,8 @@
       "objectives": [
         {
           "id": "FR-01",
-          "statement": "Conservar el valor al dividir numerador y denominador.",
-          "operation": "Conservar el valor al dividir numerador y denominador.",
+          "statement": "Identificar parte y total, y conservar el valor al reescribir una fracción.",
+          "operation": "Identificar parte y total, y conservar el valor al reescribir una fracción.",
           "depth": "Preparación aritmética cualitativa",
           "source_refs": [
             "PHUMA-UNAH-2026"
@@ -48,8 +48,8 @@
         },
         {
           "id": "FR-02",
-          "statement": "Comparar dos fracciones con el mismo entero mediante unidad común.",
-          "operation": "Comparar dos fracciones con el mismo entero mediante unidad común.",
+          "statement": "Comparar fracciones con el mismo entero mediante una unidad común.",
+          "operation": "Comparar fracciones con el mismo entero mediante una unidad común.",
           "depth": "Preparación aritmética cualitativa",
           "source_refs": [
             "PHUMA-UNAH-2026"
@@ -58,24 +58,60 @@
         },
         {
           "id": "FR-03",
-          "statement": "Calcular las dos cantidades con bases distintas y comparar la diferencia.",
-          "operation": "Calcular las dos cantidades con bases distintas y comparar la diferencia.",
+          "statement": "Calcular una fracción de su propio entero y comparar cantidades.",
+          "operation": "Calcular una fracción de su propio entero y comparar cantidades.",
           "depth": "Preparación aritmética cualitativa",
           "source_refs": [
             "PHUMA-UNAH-2026"
           ],
           "classification": "PHUMA"
+        },
+        {
+          "id": "FR-04",
+          "statement": "Sumar y restar fracciones en una unidad común y dividir por una fracción.",
+          "operation": "Sumar y restar fracciones en una unidad común y dividir por una fracción.",
+          "depth": "Preparación aritmética cualitativa",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "HYPOTHESIS"
+        },
+        {
+          "id": "FR-05",
+          "statement": "Encadenar fracciones sobre bases cambiantes y recuperar el entero.",
+          "operation": "Encadenar fracciones sobre bases cambiantes y recuperar el entero.",
+          "depth": "Preparación aritmética cualitativa",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "HYPOTHESIS"
+        },
+        {
+          "id": "FR-06",
+          "statement": "Multiplicar fracciones, operar dentro de paréntesis y restar productos en una unidad común.",
+          "operation": "Multiplicar fracciones, operar dentro de paréntesis y restar productos en una unidad común.",
+          "depth": "Preparación aritmética cualitativa",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "HYPOTHESIS"
         }
       ],
       "foundations": [
-        "Una fracción representa partes iguales del mismo entero. Dividir numerador y denominador entre el mismo número positivo conserva el valor.",
+        "Una fracción representa partes iguales del mismo entero. Para expresar una parte del total, escribe el número de partes seleccionadas arriba y el total de partes iguales abajo. Dividir numerador y denominador entre el mismo número positivo conserva el valor.",
         "Al comparar partes de enteros iguales, escribe ambas fracciones en una unidad común. Con denominadores positivos también puedes comparar los productos cruzados.",
-        "Con enteros distintos, la fracción mayor no garantiza la cantidad mayor. Multiplica cada fracción por su propio entero antes de comparar."
+        "Con enteros distintos, la fracción mayor no garantiza la cantidad mayor. Multiplica cada fracción por su propio entero antes de comparar.",
+        "Para sumar o restar volúmenes fraccionarios, si ya tienen el mismo denominador, opera solo con los numeradores. Si son distintos, reescribe ambos volúmenes en partes del mismo tamaño antes de operar. Si sumas y luego restas la misma fracción, ambos términos se cancelan y queda la otra fracción. Para saber cuántas porciones caben en un volumen, divide el volumen por el tamaño de una porción: multiplica por el recíproco del divisor.",
+        "En cada etapa calcula la fracción que queda respecto a su propia base. Multiplica los factores de conservación para obtener la fracción que queda del total original. Si conoces el saldo final, divídelo por ese producto para recuperar el total.",
+        "Para hallar una fracción de otra, multiplica sus numeradores y sus denominadores. Un factor entero se puede escribir con denominador 1. Si hay paréntesis, resuelve primero lo agrupado. Para sumar o restar resultados, vuelve a una unidad común."
       ],
       "bridges": [
-        "Conservar el valor → ejemplo a demanda → decisión guiada",
-        "Comparar proporciones del mismo entero → ejemplo a demanda → decisión guiada",
-        "Distinguir enteros de referencia → ejemplo a demanda → decisión guiada"
+        "Conservar el valor → ejemplo original → decisión guiada → transferencia",
+        "Comparar proporciones del mismo entero → ejemplo original → decisión guiada → transferencia",
+        "Distinguir enteros de referencia → ejemplo original → decisión guiada → transferencia",
+        "Preparar una mezcla → ejemplo original → decisión guiada → transferencia",
+        "Seguir el saldo → ejemplo original → decisión guiada → transferencia",
+        "Multiplicar fracciones de una misma unidad → ejemplo original → decisión guiada → transferencia"
       ],
       "common_errors": [
         "Dividiste la parte entre 4, pero conservaste el total original.",
@@ -86,7 +122,16 @@
         "Los recipientes tienen la misma capacidad; se pueden comparar sus fracciones.",
         "Restaste los totales de los viveros y no las partes regadas.",
         "Es el número de plantas regadas en el segundo vivero.",
-        "Sumaste las plantas regadas de ambos viveros."
+        "Sumaste las plantas regadas de ambos viveros.",
+        "Contaste solo la cantidad de agua: 1/4 L.",
+        "Contaste solo la cantidad de jugo: 3/8 L.",
+        "Un litro completo llenaría ocho vasos, pero la mezcla tiene menos de un litro.",
+        "Es la cantidad usada en el segundo retiro, no el saldo.",
+        "Restaste ambas fracciones de los 80 m iniciales.",
+        "Calculaste el primer saldo y omitiste el segundo retiro.",
+        "Calculaste la parte de la mezcla, pero faltó añadir el otro volumen.",
+        "Sumaste ambos volúmenes usando los 5/8 L completos.",
+        "Restaste el volumen adicional en lugar de sumarlo."
       ],
       "activities": [
         {
@@ -96,7 +141,7 @@
           ],
           "function": "Aprendizaje guiado",
           "interaction": "Consultar fundamento, ejemplo y pista opcionales y comprobar una decisión.",
-          "representation": "Fracción de un entero; agrupación textual equivalente.",
+          "representation": "Razón parte/total y agrupación equivalente.",
           "prompt": "Una jardinera etiquetó 12 de sus 20 macetas. ¿Qué fracción irreducible representa la parte etiquetada?",
           "expected_reasoning": "Divide numerador y denominador entre 4: 12/20 y 3/5 representan la misma parte del total.",
           "feedback": "Dividiste la parte entre 4, pero conservaste el total original. Dividiste el total entre 4, pero conservaste la parte original. Es la parte de las macetas que quedaron sin etiqueta.",
@@ -110,11 +155,11 @@
           ],
           "function": "Aprendizaje guiado",
           "interaction": "Consultar fundamento, ejemplo y pista opcionales y comprobar una decisión.",
-          "representation": "Denominador común para partes de enteros iguales.",
+          "representation": "Fracciones en una unidad común.",
           "prompt": "Dos recipientes idénticos están llenos hasta 5/8 y 4/7 de su capacidad. ¿Cuál tiene más agua?",
           "expected_reasoning": "Con denominador común 56, las cantidades son 35/56 y 32/56. El recipiente con 5/8 tiene más agua.",
           "feedback": "Un denominador más pequeño no basta para decidir cuando también cambia el numerador. Los productos cruzados son distintos. Los recipientes tienen la misma capacidad; se pueden comparar sus fracciones.",
-          "help": "Usa séptimos de octavo u octavos de séptimo para obtener el mismo denominador.",
+          "help": "Expresa ambas fracciones en cincuentaiseisavos. ¿Cuántas partes de ese tamaño ocupa cada recipiente?",
           "acceptance": "Cuatro alternativas, una clave y explicación específica por error."
         },
         {
@@ -124,18 +169,63 @@
           ],
           "function": "Aprendizaje guiado",
           "interaction": "Consultar fundamento, ejemplo y pista opcionales y comprobar una decisión.",
-          "representation": "Dos pares etiquetados de fracción y entero, con resultados en la misma unidad.",
+          "representation": "Enteros separados y sus fracciones.",
           "prompt": "Un vivero regó 3/8 de 40 plantas y otro regó 2/5 de 30 plantas. ¿Cuántas plantas más regó el primero?",
           "expected_reasoning": "El primero regó 15 plantas y el segundo 12. La diferencia es 15 − 12 = 3.",
           "feedback": "Restaste los totales de los viveros y no las partes regadas. Es el número de plantas regadas en el segundo vivero. Sumaste las plantas regadas de ambos viveros.",
           "help": "Separa las dos bases y calcula cuántas plantas se regaron en cada vivero.",
+          "acceptance": "Cuatro alternativas, una clave y explicación específica por error."
+        },
+        {
+          "id": "FR-A4",
+          "objective_ids": [
+            "FR-04"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Consultar fundamento, ejemplo y pista opcionales y comprobar una decisión.",
+          "representation": "Volúmenes en partes iguales y conteo de porciones.",
+          "prompt": "Se mezclan 3/8 L de jugo y 1/4 L de agua. Si se sirven vasos de 1/8 L, ¿cuántos vasos llenos salen?",
+          "expected_reasoning": "El agua aporta 2/8 L. La mezcla tiene 5/8 L y cada vaso requiere 1/8 L: se llenan 5 vasos.",
+          "feedback": "Contaste solo la cantidad de agua: 1/4 L. Contaste solo la cantidad de jugo: 3/8 L. Un litro completo llenaría ocho vasos, pero la mezcla tiene menos de un litro.",
+          "help": "Combina los volúmenes en una unidad común. Luego compara el volumen total con el tamaño de cada vaso.",
+          "acceptance": "Cuatro alternativas, una clave y explicación específica por error."
+        },
+        {
+          "id": "FR-A5",
+          "objective_ids": [
+            "FR-05"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Consultar fundamento, ejemplo y pista opcionales y comprobar una decisión.",
+          "representation": "Secuencia de saldos y factores de conservación.",
+          "prompt": "De 80 m de cuerda se usa 1/5 del total y luego 3/8 de lo restante. ¿Cuántos metros quedan?",
+          "expected_reasoning": "Quedan 64 m tras el primer retiro. Quedan 5/8 de esos 64 m después del segundo: 40 m.",
+          "feedback": "Es la cantidad usada en el segundo retiro, no el saldo. Restaste ambas fracciones de los 80 m iniciales. Calculaste el primer saldo y omitiste el segundo retiro.",
+          "help": "Calcula lo que queda después del primer retiro. Aplica el segundo retiro a ese saldo.",
+          "acceptance": "Cuatro alternativas, una clave y explicación específica por error."
+        },
+        {
+          "id": "FR-A6",
+          "objective_ids": [
+            "FR-06"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Consultar fundamento, ejemplo y pista opcionales y comprobar una decisión.",
+          "representation": "Expresión agrupada y comparación de cantidades en la misma unidad.",
+          "prompt": "Para preparar una muestra se usa 2/3 de una mezcla de 5/8 L y luego se añaden 1/12 L. ¿Cuánto volumen tiene la muestra?",
+          "expected_reasoning": "Dos tercios de 5/8 L son 10/24 L, o 5/12 L. Al agregar 1/12 L se obtienen 6/12 L, es decir, 1/2 L.",
+          "feedback": "Calculaste la parte de la mezcla, pero faltó añadir el otro volumen. Sumaste ambos volúmenes usando los 5/8 L completos. Restaste el volumen adicional en lugar de sumarlo.",
+          "help": "Calcula primero qué volumen corresponde a dos tercios de la mezcla.",
           "acceptance": "Cuatro alternativas, una clave y explicación específica por error."
         }
       ],
       "worked_examples": [
         "En una cuadrícula de 21 casillas, 14 están sombreadas. Si se agrupan de 7 en 7, quedan 2 grupos sombreados de 3: 14/21 = 2/3.",
         "Para comparar 3/10 y 2/7, conviértelas a 21/70 y 20/70. La primera es mayor por 1/70 del mismo entero.",
-        "La mitad de 18 cuadernos son 9. Dos tercios de 12 son 8. Aunque 2/3 > 1/2, el primer grupo aporta un cuaderno más."
+        "La mitad de 18 cuadernos son 9. Dos tercios de 12 son 8. Aunque 2/3 > 1/2, el primer grupo aporta un cuaderno más.",
+        "De 7/12 L se sacan 1/3 L, que equivalen a 4/12 L. Quedan 3/12 L = 1/4 L. Si cada muestra requiere 1/8 L, se obtienen (1/4) ÷ (1/8) = 2 muestras. En (2/7 + 3/8) − 3/8, la suma y la resta de 3/8 se cancelan y queda 2/7.",
+        "Si se usa 1/3 de una reserva y después 1/2 del saldo, permanece (2/3) × (1/2) = 1/3 del total. Un saldo de 18 litros corresponde a 18 ÷ (1/3) = 54 litros iniciales.",
+        "Para calcular la mitad de (1/3 L + 1/6 L), suma primero 2/6 L + 1/6 L = 1/2 L. Luego multiplica (1/2) × (1/2) para obtener 1/4 L."
       ],
       "transfer_tasks": [
         {
@@ -161,6 +251,30 @@
           "objective_ids": [
             "FR-03"
           ]
+        },
+        {
+          "prompt": "Una tira de 5/6 m pierde un tramo de 1/3 m. ¿Cuántas piezas de 1/12 m salen del resto?",
+          "solution": "6",
+          "oracle": "El resto es 5/6 − 2/6 = 1/2 m. Al dividirlo por 1/12 m se obtienen 6 piezas.",
+          "objective_ids": [
+            "FR-04"
+          ]
+        },
+        {
+          "prompt": "Se utiliza 2/5 de un lote de pintura y luego 1/4 de lo que queda. Al final hay 27 litros. ¿Cuántos litros había al inicio?",
+          "solution": "60",
+          "oracle": "Se conserva (3/5) × (3/4) = 9/20 del total. El lote inicial tenía 27 ÷ (9/20) = 60 litros.",
+          "objective_ids": [
+            "FR-05"
+          ]
+        },
+        {
+          "prompt": "Un puesto usa 3/5 de un recipiente de 5/6 kg de masa y otro usa 2/3 de un recipiente de 3/8 kg. ¿Cuántos kilogramos más usa el primer puesto?",
+          "solution": "1/4",
+          "oracle": "El primero usa (3/5) × (5/6) = 1/2 kg. El segundo usa (2/3) × (3/8) = 1/4 kg. La diferencia es 1/2 − 1/4 = 1/4 kg.",
+          "objective_ids": [
+            "FR-06"
+          ]
         }
       ],
       "games": [
@@ -169,94 +283,91 @@
           "level": "principiante",
           "objective_ids": [
             "FR-01",
-            "FR-02",
-            "FR-03"
+            "FR-04"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Suma y simplificación. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         },
         {
           "mode": "quiz",
           "level": "principiante",
           "objective_ids": [
             "FR-01",
-            "FR-02",
-            "FR-03"
+            "FR-04"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Suma y simplificación. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         },
         {
           "mode": "construir",
           "level": "principiante",
           "objective_ids": [
             "FR-01",
-            "FR-02",
-            "FR-03"
+            "FR-04"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Suma y simplificación. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         },
         {
           "mode": "clasificar",
           "level": "intermedio",
           "objective_ids": [
             "FR-01",
-            "FR-02",
-            "FR-03"
+            "FR-04"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Cancelación al restar el sumando que se agregó. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         },
         {
           "mode": "quiz",
           "level": "intermedio",
           "objective_ids": [
             "FR-01",
-            "FR-02",
-            "FR-03"
+            "FR-04"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Cancelación al restar el sumando que se agregó. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         },
         {
           "mode": "construir",
           "level": "intermedio",
           "objective_ids": [
             "FR-01",
-            "FR-02",
-            "FR-03"
+            "FR-04"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Cancelación al restar el sumando que se agregó. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         },
         {
           "mode": "clasificar",
           "level": "avanzado",
           "objective_ids": [
             "FR-01",
-            "FR-02",
-            "FR-03"
+            "FR-03",
+            "FR-04",
+            "FR-06"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Producto por entero y resta de fracciones. FR-03 aporta el significado de multiplicar una cantidad por una fracción. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         },
         {
           "mode": "quiz",
           "level": "avanzado",
           "objective_ids": [
             "FR-01",
-            "FR-02",
-            "FR-03"
+            "FR-03",
+            "FR-04",
+            "FR-06"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Producto por entero y resta de fracciones. FR-03 aporta el significado de multiplicar una cantidad por una fracción. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         },
         {
           "mode": "construir",
           "level": "avanzado",
           "objective_ids": [
             "FR-01",
-            "FR-02",
-            "FR-03"
+            "FR-03",
+            "FR-04",
+            "FR-06"
           ],
-          "operation": "Mapa pedagógico inicial; cotejar pertinencia por ID y modo antes de C09."
+          "operation": "Producto por entero y resta de fracciones. FR-03 aporta el significado de multiplicar una cantidad por una fracción. Mapa preliminar por celda; queda por confirmar la correspondencia individual para C09."
         }
       ],
       "acceptance": [
-        "Candidato de Repaso aislado; sin publicación, G-REPASO ni C09.",
+        "Repaso disponible para revisión docente y práctica voluntaria desde el selector. Los expedientes por reactivo, G-REPASO y C09 requieren evidencia propia.",
         "Resolver desde el estímulo, verificar cada distractor y la transferencia sin pistas y contrastar con las cohortes nativas."
       ],
       "external_research": {
@@ -287,8 +398,8 @@
             "decision": "REFUERZA"
           }
         ],
-        "coverage_note": "Corte inicial de R208. Prioriza equivalencia, comparación y fracción de cantidad. Las operaciones combinadas, la recuperación del entero y otras familias de R208 quedan fuera de este corte.",
-        "stop_reason": "Piloto con alcance acotado; falta cotejo PAA por nivel y modalidad antes de una admisión.",
+        "coverage_note": "Se vincularon 15 familias candidatas R208 a la enseñanza visible con fundamento, ejemplo y transferencia. La pregunta 26, p. impresa 54, ancla la razón directa con cuatro alternativas. Las extensiones aritméticas son preparatorias; el alcance observado no demuestra forma PHUMA ni admisión individual para todas las familias.",
+        "stop_reason": "Reutilización de fuentes y evidencia didáctica vigentes. Se cubrieron las operaciones de las 15 familias observadas. Sigue pendiente verificar forma, nivel y correspondencia por ID y modo.",
         "limitations": "Sin equivalencia psicométrica, no se declara C09 ni RDG_READY.",
         "profiles": [
           {
@@ -299,18 +410,18 @@
             "external_resource_ids": [
               "wwc-2007"
             ],
-            "operation": "Conservar el valor al dividir numerador y denominador.",
+            "operation": "Identificar parte y total, y conservar el valor al reescribir una fracción. Sumar y restar fracciones en una unidad común y dividir por una fracción.",
             "reasoning_steps": "Una conversión o cálculo directo",
-            "prerequisites": "Identificar parte y entero y reconocer divisores comunes.",
-            "representations": "Fracción de un entero; agrupación textual equivalente.",
+            "prerequisites": "Reconocer las partes de un mismo entero. Reconocer denominador común y tamaño de la porción.",
+            "representations": "Razón parte/total y agrupación equivalente. Volúmenes en partes iguales y conteo de porciones.",
             "reading_load": "Breve, con unidades pertinentes",
-            "distractors": "Dividiste la parte entre 4, pero conservaste el total original. Dividiste el total entre 4, pero conservaste la parte original. Es la parte de las macetas que quedaron sin etiqueta.",
+            "distractors": "Dividiste la parte entre 4, pero conservaste el total original. Contaste solo la cantidad de agua: 1/4 L.",
             "format": "Cuatro alternativas; Juegos mantienen mecánicas propias.",
             "autonomy": "Apoyos voluntarios durante aprendizaje, sin pistas en transferencia.",
             "time_basis": "No medido, cualitativo.",
             "phuma_relation": "PREPARATORIO",
-            "original_example": "En una cuadrícula de 21 casillas, 14 están sombreadas. Si se agrupan de 7 en 7, quedan 2 grupos sombreados de 3: 14/21 = 2/3.",
-            "decision": "Operaciones con números reales, p. impresa 6."
+            "original_example": "En una cuadrícula de 21 casillas, 14 están sombreadas. Si se agrupan de 7 en 7, quedan 2 grupos sombreados de 3: 14/21 = 2/3. De 7/12 L se sacan 1/3 L, que equivalen a 4/12 L. Quedan 3/12 L = 1/4 L. Si cada muestra requiere 1/8 L, se obtienen (1/4) ÷ (1/8) = 2 muestras. En (2/7 + 3/8) − 3/8, la suma y la resta de 3/8 se cancelan y queda 2/7.",
+            "decision": "Operaciones con números reales, p. impresa 6. La pregunta 26, p. impresa 54, ancla la razón directa con cuatro alternativas."
           },
           {
             "level": "intermedio",
@@ -320,18 +431,18 @@
             "external_resource_ids": [
               "wwc-2007"
             ],
-            "operation": "Comparar dos fracciones con el mismo entero mediante unidad común.",
+            "operation": "Comparar fracciones con el mismo entero mediante una unidad común. Sumar y restar fracciones en una unidad común y dividir por una fracción.",
             "reasoning_steps": "Relacionar datos y verificar la referencia",
-            "prerequisites": "Reconocer fracciones equivalentes y multiplicar enteros.",
-            "representations": "Denominador común para partes de enteros iguales.",
+            "prerequisites": "Encontrar fracciones equivalentes. Reconocer denominador común y tamaño de la porción.",
+            "representations": "Fracciones en una unidad común. Volúmenes en partes iguales y conteo de porciones.",
             "reading_load": "Breve, con unidades pertinentes",
-            "distractors": "Un denominador más pequeño no basta para decidir cuando también cambia el numerador. Los productos cruzados son distintos. Los recipientes tienen la misma capacidad; se pueden comparar sus fracciones.",
+            "distractors": "Un denominador más pequeño no basta para decidir cuando también cambia el numerador. Contaste solo la cantidad de agua: 1/4 L.",
             "format": "Cuatro alternativas; Juegos mantienen mecánicas propias.",
             "autonomy": "Apoyos voluntarios durante aprendizaje, sin pistas en transferencia.",
             "time_basis": "No medido, cualitativo.",
             "phuma_relation": "PREPARATORIO",
-            "original_example": "Para comparar 3/10 y 2/7, conviértelas a 21/70 y 20/70. La primera es mayor por 1/70 del mismo entero.",
-            "decision": "Operaciones con números reales, p. impresa 6."
+            "original_example": "Para comparar 3/10 y 2/7, conviértelas a 21/70 y 20/70. La primera es mayor por 1/70 del mismo entero. De 7/12 L se sacan 1/3 L, que equivalen a 4/12 L. Quedan 3/12 L = 1/4 L. Si cada muestra requiere 1/8 L, se obtienen (1/4) ÷ (1/8) = 2 muestras. En (2/7 + 3/8) − 3/8, la suma y la resta de 3/8 se cancelan y queda 2/7.",
+            "decision": "Operaciones con números reales, p. impresa 6. La pregunta 26, p. impresa 54, ancla la razón directa con cuatro alternativas."
           },
           {
             "level": "avanzado",
@@ -341,18 +452,18 @@
             "external_resource_ids": [
               "wwc-2007"
             ],
-            "operation": "Calcular las dos cantidades con bases distintas y comparar la diferencia.",
+            "operation": "Calcular una fracción de su propio entero y comparar cantidades. Encadenar fracciones sobre bases cambiantes y recuperar el entero. Multiplicar fracciones, operar dentro de paréntesis y restar productos en una unidad común.",
             "reasoning_steps": "Identificar condiciones y comprobar la comparación",
-            "prerequisites": "Identificar los dos enteros de referencia y multiplicar una cantidad por una fracción.",
-            "representations": "Dos pares etiquetados de fracción y entero, con resultados en la misma unidad.",
+            "prerequisites": "Distinguir los enteros de referencia. Distinguir el total del saldo. Reconocer equivalencia y denominador común (FR-01 y FR-04).",
+            "representations": "Enteros separados y sus fracciones. Secuencia de saldos y factores de conservación. Expresión agrupada y comparación de cantidades en la misma unidad.",
             "reading_load": "Mayor por condiciones explícitas",
-            "distractors": "Restaste los totales de los viveros y no las partes regadas. Es el número de plantas regadas en el segundo vivero. Sumaste las plantas regadas de ambos viveros.",
+            "distractors": "Restaste los totales de los viveros y no las partes regadas. Es la cantidad usada en el segundo retiro, no el saldo. Calculaste la parte de la mezcla, pero faltó añadir el otro volumen.",
             "format": "Cuatro alternativas; Juegos mantienen mecánicas propias.",
             "autonomy": "Apoyos voluntarios durante aprendizaje, sin pistas en transferencia.",
             "time_basis": "No medido, cualitativo.",
             "phuma_relation": "COMPARABLE",
-            "original_example": "La mitad de 18 cuadernos son 9. Dos tercios de 12 son 8. Aunque 2/3 > 1/2, el primer grupo aporta un cuaderno más.",
-            "decision": "Q26 ilustra el cálculo proporcional de una cantidad y la forma de respuesta, no la resta entre dos partes."
+            "original_example": "La mitad de 18 cuadernos son 9. Dos tercios de 12 son 8. Aunque 2/3 > 1/2, el primer grupo aporta un cuaderno más. Si se usa 1/3 de una reserva y después 1/2 del saldo, permanece (2/3) × (1/2) = 1/3 del total. Un saldo de 18 litros corresponde a 18 ÷ (1/3) = 54 litros iniciales. Para calcular la mitad de (1/3 L + 1/6 L), suma primero 2/6 L + 1/6 L = 1/2 L. Luego multiplica (1/2) × (1/2) para obtener 1/4 L.",
+            "decision": "Operaciones con números reales, p. impresa 6. La pregunta 26, p. impresa 54, ancla la razón directa con cuatro alternativas."
           }
         ],
         "decisions": [
@@ -367,7 +478,7 @@
               "PHUMA-UNAH-2026"
             ],
             "action": "REFUERZA",
-            "rationale": "Reutilizar el formato didáctico acotado para estas familias observadas: equivalencia, simplificación. La correspondencia por reactivo queda pendiente."
+            "rationale": "Enseñanza FR-A1 y transferencia FR-T1 para r208-parte-entero, r208-equivalencia, r208-simplificacion. Verificar aplicación, forma y revisión por ID antes de admitir."
           },
           {
             "objective_ids": [
@@ -380,7 +491,7 @@
               "PHUMA-UNAH-2026"
             ],
             "action": "REFUERZA",
-            "rationale": "Reutilizar el formato didáctico acotado para estas familias observadas: comparación. La correspondencia por reactivo queda pendiente."
+            "rationale": "Enseñanza FR-A2 y transferencia FR-T2 para r208-comparacion. Verificar aplicación, forma y revisión por ID antes de admitir."
           },
           {
             "objective_ids": [
@@ -393,7 +504,46 @@
               "PHUMA-UNAH-2026"
             ],
             "action": "REFUERZA",
-            "rationale": "Reutilizar el formato didáctico acotado para estas familias observadas: fracción de cantidad. La correspondencia por reactivo queda pendiente."
+            "rationale": "Enseñanza FR-A3 y transferencia FR-T3 para r208-fraccion-de-cantidad. Verificar aplicación, forma y revisión por ID antes de admitir."
+          },
+          {
+            "objective_ids": [
+              "FR-04"
+            ],
+            "resource_ids": [
+              "wwc-2007"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Enseñanza FR-A4 y transferencia FR-T4 para r208-suma-homogenea, r208-suma-heterogenea, r208-resta-heterogenea, r208-cociente, r208-division-suma. Verificar aplicación, forma y revisión por ID antes de admitir."
+          },
+          {
+            "objective_ids": [
+              "FR-05"
+            ],
+            "resource_ids": [
+              "wwc-2007"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Enseñanza FR-A5 y transferencia FR-T5 para r208-fraccion-restante, r208-recuperacion-total. Verificar aplicación, forma y revisión por ID antes de admitir."
+          },
+          {
+            "objective_ids": [
+              "FR-06"
+            ],
+            "resource_ids": [
+              "wwc-2007"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Enseñanza FR-A6 y transferencia FR-T6 para r208-producto, r208-operacion-compuesta, r208-diferencia-productos. Verificar aplicación, forma y revisión por ID antes de admitir."
           }
         ]
       },
@@ -427,10 +577,10 @@
             "objective_ids": [
               "FR-01"
             ],
-            "observable": "Conservar el valor al dividir numerador y denominador.",
+            "observable": "Identificar parte y total, y conservar el valor al reescribir una fracción.",
             "depth": "Aplicación guiada",
             "diagnosis": "Leer el fundamento o intentar la decisión sin calificación; usar el error elegido como señal puntual.",
-            "recovery": "Una fracción representa partes iguales del mismo entero. Dividir numerador y denominador entre el mismo número positivo conserva el valor.",
+            "recovery": "Una fracción representa partes iguales del mismo entero. Para expresar una parte del total, escribe el número de partes seleccionadas arriba y el total de partes iguales abajo. Dividir numerador y denominador entre el mismo número positivo conserva el valor.",
             "return_path": "Volver al fundamento o a la síntesis dentro del componente SharedReview.",
             "clarity": "Consigna y referencias visibles; las cantidades conservan sus unidades.",
             "feedback": "Explicar el error elegido y después reconstruir el procedimiento.",
@@ -442,14 +592,14 @@
             "progress": "Candidato aislado. El motor admite reanudar una etapa si el consumidor lo habilita; no mide dominio.",
             "hypothesis": "Separar representación y decisión reducirá los errores de referencia frente a presentar solo la regla.",
             "indicator": "Comparar errores de referencia, equivalencia o procedimiento en una transferencia con datos inéditos; sin medición realizada.",
-            "representation": "Fracción de un entero; agrupación textual equivalente.",
+            "representation": "Razón parte/total y agrupación equivalente.",
             "representation_limit": "El texto conserva todas las condiciones necesarias y ofrece alternativa de bajo ancho de banda.",
             "sequence_rationale": "Abrir con el fundamento. Predicción, ejemplo y pista a demanda; luego transferencia autónoma.",
             "nodes": [
               {
                 "id": "pre",
                 "type": "PREREQUISITO",
-                "description": "Identificar parte y entero y reconocer divisores comunes.",
+                "description": "Reconocer las partes de un mismo entero.",
                 "depth": "Reconocimiento",
                 "provenance": "FR-A1",
                 "necessity": "ESSENTIAL"
@@ -457,7 +607,7 @@
               {
                 "id": "f",
                 "type": "FUNDAMENTO",
-                "description": "Una fracción representa partes iguales del mismo entero. Dividir numerador y denominador entre el mismo número positivo conserva el valor.",
+                "description": "Una fracción representa partes iguales del mismo entero. Para expresar una parte del total, escribe el número de partes seleccionadas arriba y el total de partes iguales abajo. Dividir numerador y denominador entre el mismo número positivo conserva el valor.",
                 "depth": "Comprensión",
                 "provenance": "FR-A1"
               },
@@ -471,7 +621,7 @@
               {
                 "id": "c",
                 "type": "COMPETENCIA_CURRICULAR",
-                "description": "Conservar el valor al dividir numerador y denominador.",
+                "description": "Identificar parte y total, y conservar el valor al reescribir una fracción.",
                 "depth": "Aplicación",
                 "provenance": "Operaciones con números reales, p. impresa 6."
               },
@@ -571,7 +721,7 @@
             "objective_ids": [
               "FR-02"
             ],
-            "observable": "Comparar dos fracciones con el mismo entero mediante unidad común.",
+            "observable": "Comparar fracciones con el mismo entero mediante una unidad común.",
             "depth": "Aplicación guiada",
             "diagnosis": "Leer el fundamento o intentar la decisión sin calificación; usar el error elegido como señal puntual.",
             "recovery": "Al comparar partes de enteros iguales, escribe ambas fracciones en una unidad común. Con denominadores positivos también puedes comparar los productos cruzados.",
@@ -586,14 +736,14 @@
             "progress": "Candidato aislado. El motor admite reanudar una etapa si el consumidor lo habilita; no mide dominio.",
             "hypothesis": "Separar representación y decisión reducirá los errores de referencia frente a presentar solo la regla.",
             "indicator": "Comparar errores de referencia, equivalencia o procedimiento en una transferencia con datos inéditos; sin medición realizada.",
-            "representation": "Denominador común para partes de enteros iguales.",
+            "representation": "Fracciones en una unidad común.",
             "representation_limit": "El texto conserva todas las condiciones necesarias y ofrece alternativa de bajo ancho de banda.",
             "sequence_rationale": "Abrir con el fundamento. Predicción, ejemplo y pista a demanda; luego transferencia autónoma.",
             "nodes": [
               {
                 "id": "pre",
                 "type": "PREREQUISITO",
-                "description": "Reconocer fracciones equivalentes y multiplicar enteros.",
+                "description": "Encontrar fracciones equivalentes.",
                 "depth": "Reconocimiento",
                 "provenance": "FR-A2",
                 "necessity": "ESSENTIAL"
@@ -615,7 +765,7 @@
               {
                 "id": "c",
                 "type": "COMPETENCIA_CURRICULAR",
-                "description": "Comparar dos fracciones con el mismo entero mediante unidad común.",
+                "description": "Comparar fracciones con el mismo entero mediante una unidad común.",
                 "depth": "Aplicación",
                 "provenance": "Operaciones con números reales, p. impresa 6."
               },
@@ -715,7 +865,7 @@
             "objective_ids": [
               "FR-03"
             ],
-            "observable": "Calcular las dos cantidades con bases distintas y comparar la diferencia.",
+            "observable": "Calcular una fracción de su propio entero y comparar cantidades.",
             "depth": "Aplicación con condiciones",
             "diagnosis": "Leer el fundamento o intentar la decisión sin calificación; usar el error elegido como señal puntual.",
             "recovery": "Con enteros distintos, la fracción mayor no garantiza la cantidad mayor. Multiplica cada fracción por su propio entero antes de comparar.",
@@ -730,14 +880,14 @@
             "progress": "Candidato aislado. El motor admite reanudar una etapa si el consumidor lo habilita; no mide dominio.",
             "hypothesis": "Separar representación y decisión reducirá los errores de referencia frente a presentar solo la regla.",
             "indicator": "Comparar errores de referencia, equivalencia o procedimiento en una transferencia con datos inéditos; sin medición realizada.",
-            "representation": "Dos pares etiquetados de fracción y entero, con resultados en la misma unidad.",
+            "representation": "Enteros separados y sus fracciones.",
             "representation_limit": "El texto conserva todas las condiciones necesarias y ofrece alternativa de bajo ancho de banda.",
             "sequence_rationale": "Abrir con el fundamento. Predicción, ejemplo y pista a demanda; luego transferencia autónoma.",
             "nodes": [
               {
                 "id": "pre",
                 "type": "PREREQUISITO",
-                "description": "Identificar los dos enteros de referencia y multiplicar una cantidad por una fracción.",
+                "description": "Distinguir los enteros de referencia.",
                 "depth": "Reconocimiento",
                 "provenance": "FR-A3",
                 "necessity": "ESSENTIAL"
@@ -759,9 +909,9 @@
               {
                 "id": "c",
                 "type": "COMPETENCIA_CURRICULAR",
-                "description": "Calcular las dos cantidades con bases distintas y comparar la diferencia.",
+                "description": "Calcular una fracción de su propio entero y comparar cantidades.",
                 "depth": "Aplicación",
-                "provenance": "Q26 ilustra el cálculo proporcional de una cantidad y la forma de respuesta, no la resta entre dos partes."
+                "provenance": "Operaciones con números reales, p. impresa 6."
               },
               {
                 "id": "t",
@@ -795,6 +945,438 @@
                 "to": "t",
                 "reason": "Resolver un caso nuevo sin ayudas",
                 "provenance": "FR-A3"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "guiado",
+                "design": "Fundamento, ejemplo original opcional y decisión breve con cuatro opciones; transferencia posterior.",
+                "simulation": false,
+                "learning": "Hace visible la base o equivalencia antes del cálculo.",
+                "cognitive_load": "Pocos elementos con apoyos optativos.",
+                "evidence": "Reutiliza el patrón previo de ejemplos y recuperación.",
+                "accessibility": "Texto operativo y botones nativos.",
+                "cost": "Reusa el motor sin agregar dependencias.",
+                "verifiability": "Oráculo y regresiones sobre cada opción."
+              },
+              {
+                "id": "tabla",
+                "design": "Tabla impresa con cantidades iniciales, conversión y resultado, seguida de explicación oral.",
+                "simulation": false,
+                "learning": "Hace visibles los cambios de representación.",
+                "cognitive_load": "Añade columnas que se leen a demanda.",
+                "evidence": "Representación alternativa para explorar si el texto no aclara la operación.",
+                "accessibility": "Tabla semántica con encabezados.",
+                "cost": "Puede reutilizarse el componente existente de matrices.",
+                "verifiability": "Requiere prueba de lectura de filas/columnas."
+              },
+              {
+                "id": "manipulacion",
+                "design": "Modelo manipulable con cambios de tamaño o base y actualización inmediata del resultado.",
+                "simulation": true,
+                "learning": "Permite explorar qué se conserva bajo cambios.",
+                "cognitive_load": "Añade controles que pueden distraer en el corte corto.",
+                "evidence": "Pendiente demostrar ventaja sobre una explicación breve.",
+                "accessibility": "Exige alternativa textual y controles equivalentes.",
+                "cost": "Necesita adaptación y verificación adicional.",
+                "verifiability": "Necesita oráculo también por estado y transición."
+              }
+            ],
+            "selected": "guiado",
+            "selection_reason": "El caso exige una decisión aritmética acotada. El motor ya permite ayudas optativas y transferencia sin introducir nuevos controles.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco de feedback existente; verificar integración.",
+              "screen_reader": "Texto de cada paso y estado, prueba física pendiente.",
+              "mobile": "Diseño adaptable existente; prueba específica pendiente.",
+              "low_bandwidth": "Sin nuevos activos o servicios remotos."
+            }
+          },
+          {
+            "id": "FR-04-family",
+            "objective_ids": [
+              "FR-04"
+            ],
+            "observable": "Sumar y restar fracciones en una unidad común y dividir por una fracción.",
+            "depth": "Aplicación guiada",
+            "diagnosis": "Leer el fundamento o intentar la decisión sin calificación; usar el error elegido como señal puntual.",
+            "recovery": "Para sumar o restar volúmenes fraccionarios, si ya tienen el mismo denominador, opera solo con los numeradores. Si son distintos, reescribe ambos volúmenes en partes del mismo tamaño antes de operar. Si sumas y luego restas la misma fracción, ambos términos se cancelan y queda la otra fracción. Para saber cuántas porciones caben en un volumen, divide el volumen por el tamaño de una porción: multiplica por el recíproco del divisor.",
+            "return_path": "Volver al fundamento o a la síntesis dentro del componente SharedReview.",
+            "clarity": "Consigna y referencias visibles; las cantidades conservan sus unidades.",
+            "feedback": "Explicar el error elegido y después reconstruir el procedimiento.",
+            "worked_example": "De 7/12 L se sacan 1/3 L, que equivalen a 4/12 L. Quedan 3/12 L = 1/4 L. Si cada muestra requiere 1/8 L, se obtienen (1/4) ÷ (1/8) = 2 muestras. En (2/7 + 3/8) − 3/8, la suma y la resta de 3/8 se cancelan y queda 2/7.",
+            "fading": "Fundamento visible y ejemplo/pista opcionales. El caso de transferencia no muestra ayudas.",
+            "independent_oracle": "Cálculo independiente a partir de las cantidades del enunciado en la prueba de los pilotos aritméticos.",
+            "transfer": "FR-T4",
+            "review": "Comparar la decisión en transferencia con el fundamento y volver al ejemplo si hace falta.",
+            "progress": "Posición independiente por ruta y contexto docente/estudiante. No mide dominio.",
+            "hypothesis": "Nombrar la unidad o la base de cada paso puede reducir errores de referencia.",
+            "indicator": "Observar errores de referencia y de operación en una transferencia inédita. Sin medición realizada.",
+            "representation": "Volúmenes en partes iguales y conteo de porciones.",
+            "representation_limit": "El texto conserva todas las condiciones necesarias y ofrece alternativa de bajo ancho de banda.",
+            "sequence_rationale": "Abrir con el fundamento. Predicción, ejemplo y pista a demanda; luego transferencia autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer denominador común y tamaño de la porción.",
+                "depth": "Reconocimiento",
+                "provenance": "FR-A4",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Para sumar o restar volúmenes fraccionarios, si ya tienen el mismo denominador, opera solo con los numeradores. Si son distintos, reescribe ambos volúmenes en partes del mismo tamaño antes de operar. Si sumas y luego restas la misma fracción, ambos términos se cancelan y queda la otra fracción. Para saber cuántas porciones caben en un volumen, divide el volumen por el tamaño de una porción: multiplica por el recíproco del divisor.",
+                "depth": "Comprensión",
+                "provenance": "FR-A4"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "De 7/12 L se sacan 1/3 L, que equivalen a 4/12 L. Quedan 3/12 L = 1/4 L. Si cada muestra requiere 1/8 L, se obtienen (1/4) ÷ (1/8) = 2 muestras. En (2/7 + 3/8) − 3/8, la suma y la resta de 3/8 se cancelan y queda 2/7.",
+                "depth": "Modelado",
+                "provenance": "FR-A4"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Sumar y restar fracciones en una unidad común y dividir por una fracción.",
+                "depth": "Aplicación",
+                "provenance": "Operaciones con números reales, p. impresa 6."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "Una tira de 5/6 m pierde un tramo de 1/3 m. ¿Cuántas piezas de 1/12 m salen del resto?",
+                "depth": "Autonomía",
+                "provenance": "FR-T4"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Reconocer las condiciones antes de elegir una regla",
+                "provenance": "FR-A4"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Modelar la operación con valores distintos",
+                "provenance": "FR-A4"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Retirar apoyos después de practicar",
+                "provenance": "FR-A4"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Resolver un caso nuevo sin ayudas",
+                "provenance": "FR-A4"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "guiado",
+                "design": "Fundamento, ejemplo original opcional y decisión breve con cuatro opciones; transferencia posterior.",
+                "simulation": false,
+                "learning": "Hace visible la base o equivalencia antes del cálculo.",
+                "cognitive_load": "Pocos elementos con apoyos optativos.",
+                "evidence": "Reutiliza el patrón previo de ejemplos y recuperación.",
+                "accessibility": "Texto operativo y botones nativos.",
+                "cost": "Reusa el motor sin agregar dependencias.",
+                "verifiability": "Oráculo y regresiones sobre cada opción."
+              },
+              {
+                "id": "tabla",
+                "design": "Tabla impresa con cantidades iniciales, conversión y resultado, seguida de explicación oral.",
+                "simulation": false,
+                "learning": "Hace visibles los cambios de representación.",
+                "cognitive_load": "Añade columnas que se leen a demanda.",
+                "evidence": "Representación alternativa para explorar si el texto no aclara la operación.",
+                "accessibility": "Tabla semántica con encabezados.",
+                "cost": "Puede reutilizarse el componente existente de matrices.",
+                "verifiability": "Requiere prueba de lectura de filas/columnas."
+              },
+              {
+                "id": "manipulacion",
+                "design": "Modelo manipulable con cambios de tamaño o base y actualización inmediata del resultado.",
+                "simulation": true,
+                "learning": "Permite explorar qué se conserva bajo cambios.",
+                "cognitive_load": "Añade controles que pueden distraer en el corte corto.",
+                "evidence": "Pendiente demostrar ventaja sobre una explicación breve.",
+                "accessibility": "Exige alternativa textual y controles equivalentes.",
+                "cost": "Necesita adaptación y verificación adicional.",
+                "verifiability": "Necesita oráculo también por estado y transición."
+              }
+            ],
+            "selected": "guiado",
+            "selection_reason": "El caso exige una decisión aritmética acotada. El motor ya permite ayudas optativas y transferencia sin introducir nuevos controles.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco de feedback existente; verificar integración.",
+              "screen_reader": "Texto de cada paso y estado, prueba física pendiente.",
+              "mobile": "Diseño adaptable existente; prueba específica pendiente.",
+              "low_bandwidth": "Sin nuevos activos o servicios remotos."
+            }
+          },
+          {
+            "id": "FR-05-family",
+            "objective_ids": [
+              "FR-05"
+            ],
+            "observable": "Encadenar fracciones sobre bases cambiantes y recuperar el entero.",
+            "depth": "Aplicación multietapa",
+            "diagnosis": "Leer el fundamento o intentar la decisión sin calificación; usar el error elegido como señal puntual.",
+            "recovery": "En cada etapa calcula la fracción que queda respecto a su propia base. Multiplica los factores de conservación para obtener la fracción que queda del total original. Si conoces el saldo final, divídelo por ese producto para recuperar el total.",
+            "return_path": "Volver al fundamento o a la síntesis dentro del componente SharedReview.",
+            "clarity": "Consigna y referencias visibles; las cantidades conservan sus unidades.",
+            "feedback": "Explicar el error elegido y después reconstruir el procedimiento.",
+            "worked_example": "Si se usa 1/3 de una reserva y después 1/2 del saldo, permanece (2/3) × (1/2) = 1/3 del total. Un saldo de 18 litros corresponde a 18 ÷ (1/3) = 54 litros iniciales.",
+            "fading": "Fundamento visible y ejemplo/pista opcionales. El caso de transferencia no muestra ayudas.",
+            "independent_oracle": "Cálculo independiente a partir de las cantidades del enunciado en la prueba de los pilotos aritméticos.",
+            "transfer": "FR-T5",
+            "review": "Comparar la decisión en transferencia con el fundamento y volver al ejemplo si hace falta.",
+            "progress": "Posición independiente por ruta y contexto docente/estudiante. No mide dominio.",
+            "hypothesis": "Nombrar la unidad o la base de cada paso puede reducir errores de referencia.",
+            "indicator": "Observar errores de referencia y de operación en una transferencia inédita. Sin medición realizada.",
+            "representation": "Secuencia de saldos y factores de conservación.",
+            "representation_limit": "El texto conserva todas las condiciones necesarias y ofrece alternativa de bajo ancho de banda.",
+            "sequence_rationale": "Abrir con el fundamento. Predicción, ejemplo y pista a demanda; luego transferencia autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir el total del saldo.",
+                "depth": "Reconocimiento",
+                "provenance": "FR-A5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "En cada etapa calcula la fracción que queda respecto a su propia base. Multiplica los factores de conservación para obtener la fracción que queda del total original. Si conoces el saldo final, divídelo por ese producto para recuperar el total.",
+                "depth": "Comprensión",
+                "provenance": "FR-A5"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Si se usa 1/3 de una reserva y después 1/2 del saldo, permanece (2/3) × (1/2) = 1/3 del total. Un saldo de 18 litros corresponde a 18 ÷ (1/3) = 54 litros iniciales.",
+                "depth": "Modelado",
+                "provenance": "FR-A5"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Encadenar fracciones sobre bases cambiantes y recuperar el entero.",
+                "depth": "Aplicación",
+                "provenance": "Operaciones con números reales, p. impresa 6."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "Se utiliza 2/5 de un lote de pintura y luego 1/4 de lo que queda. Al final hay 27 litros. ¿Cuántos litros había al inicio?",
+                "depth": "Autonomía",
+                "provenance": "FR-T5"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Reconocer las condiciones antes de elegir una regla",
+                "provenance": "FR-A5"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Modelar la operación con valores distintos",
+                "provenance": "FR-A5"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Retirar apoyos después de practicar",
+                "provenance": "FR-A5"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Resolver un caso nuevo sin ayudas",
+                "provenance": "FR-A5"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "guiado",
+                "design": "Fundamento, ejemplo original opcional y decisión breve con cuatro opciones; transferencia posterior.",
+                "simulation": false,
+                "learning": "Hace visible la base o equivalencia antes del cálculo.",
+                "cognitive_load": "Pocos elementos con apoyos optativos.",
+                "evidence": "Reutiliza el patrón previo de ejemplos y recuperación.",
+                "accessibility": "Texto operativo y botones nativos.",
+                "cost": "Reusa el motor sin agregar dependencias.",
+                "verifiability": "Oráculo y regresiones sobre cada opción."
+              },
+              {
+                "id": "tabla",
+                "design": "Tabla impresa con cantidades iniciales, conversión y resultado, seguida de explicación oral.",
+                "simulation": false,
+                "learning": "Hace visibles los cambios de representación.",
+                "cognitive_load": "Añade columnas que se leen a demanda.",
+                "evidence": "Representación alternativa para explorar si el texto no aclara la operación.",
+                "accessibility": "Tabla semántica con encabezados.",
+                "cost": "Puede reutilizarse el componente existente de matrices.",
+                "verifiability": "Requiere prueba de lectura de filas/columnas."
+              },
+              {
+                "id": "manipulacion",
+                "design": "Modelo manipulable con cambios de tamaño o base y actualización inmediata del resultado.",
+                "simulation": true,
+                "learning": "Permite explorar qué se conserva bajo cambios.",
+                "cognitive_load": "Añade controles que pueden distraer en el corte corto.",
+                "evidence": "Pendiente demostrar ventaja sobre una explicación breve.",
+                "accessibility": "Exige alternativa textual y controles equivalentes.",
+                "cost": "Necesita adaptación y verificación adicional.",
+                "verifiability": "Necesita oráculo también por estado y transición."
+              }
+            ],
+            "selected": "guiado",
+            "selection_reason": "El caso exige una decisión aritmética acotada. El motor ya permite ayudas optativas y transferencia sin introducir nuevos controles.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Botones nativos y foco de feedback existente; verificar integración.",
+              "screen_reader": "Texto de cada paso y estado, prueba física pendiente.",
+              "mobile": "Diseño adaptable existente; prueba específica pendiente.",
+              "low_bandwidth": "Sin nuevos activos o servicios remotos."
+            }
+          },
+          {
+            "id": "FR-06-family",
+            "objective_ids": [
+              "FR-06"
+            ],
+            "observable": "Multiplicar fracciones, operar dentro de paréntesis y restar productos en una unidad común.",
+            "depth": "Aplicación multietapa",
+            "diagnosis": "Leer el fundamento o intentar la decisión sin calificación; usar el error elegido como señal puntual.",
+            "recovery": "Para hallar una fracción de otra, multiplica sus numeradores y sus denominadores. Un factor entero se puede escribir con denominador 1. Si hay paréntesis, resuelve primero lo agrupado. Para sumar o restar resultados, vuelve a una unidad común.",
+            "return_path": "Volver al fundamento o a la síntesis dentro del componente SharedReview.",
+            "clarity": "Consigna y referencias visibles; las cantidades conservan sus unidades.",
+            "feedback": "Explicar el error elegido y después reconstruir el procedimiento.",
+            "worked_example": "Para calcular la mitad de (1/3 L + 1/6 L), suma primero 2/6 L + 1/6 L = 1/2 L. Luego multiplica (1/2) × (1/2) para obtener 1/4 L.",
+            "fading": "Fundamento visible y ejemplo/pista opcionales. El caso de transferencia no muestra ayudas.",
+            "independent_oracle": "Cálculo independiente a partir de las cantidades del enunciado en la prueba de los pilotos aritméticos.",
+            "transfer": "FR-T6",
+            "review": "Comparar la decisión en transferencia con el fundamento y volver al ejemplo si hace falta.",
+            "progress": "Posición independiente por ruta y contexto docente/estudiante. No mide dominio.",
+            "hypothesis": "Nombrar la unidad o la base de cada paso puede reducir errores de referencia.",
+            "indicator": "Observar errores de referencia y de operación en una transferencia inédita. Sin medición realizada.",
+            "representation": "Expresión agrupada y comparación de cantidades en la misma unidad.",
+            "representation_limit": "El texto conserva todas las condiciones necesarias y ofrece alternativa de bajo ancho de banda.",
+            "sequence_rationale": "Abrir con el fundamento. Predicción, ejemplo y pista a demanda; luego transferencia autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer equivalencia y denominador común (FR-01 y FR-04).",
+                "depth": "Reconocimiento",
+                "provenance": "FR-A6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "f",
+                "type": "FUNDAMENTO",
+                "description": "Para hallar una fracción de otra, multiplica sus numeradores y sus denominadores. Un factor entero se puede escribir con denominador 1. Si hay paréntesis, resuelve primero lo agrupado. Para sumar o restar resultados, vuelve a una unidad común.",
+                "depth": "Comprensión",
+                "provenance": "FR-A6"
+              },
+              {
+                "id": "b",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Para calcular la mitad de (1/3 L + 1/6 L), suma primero 2/6 L + 1/6 L = 1/2 L. Luego multiplica (1/2) × (1/2) para obtener 1/4 L.",
+                "depth": "Modelado",
+                "provenance": "FR-A6"
+              },
+              {
+                "id": "c",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Multiplicar fracciones, operar dentro de paréntesis y restar productos en una unidad común.",
+                "depth": "Aplicación",
+                "provenance": "Operaciones con números reales, p. impresa 6."
+              },
+              {
+                "id": "t",
+                "type": "TRANSFERENCIA",
+                "description": "Un puesto usa 3/5 de un recipiente de 5/6 kg de masa y otro usa 2/3 de un recipiente de 3/8 kg. ¿Cuántos kilogramos más usa el primer puesto?",
+                "depth": "Autonomía",
+                "provenance": "FR-T6"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "f",
+                "reason": "Reconocer las condiciones antes de elegir una regla",
+                "provenance": "FR-A6"
+              },
+              {
+                "from": "f",
+                "to": "b",
+                "reason": "Modelar la operación con valores distintos",
+                "provenance": "FR-A6"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "reason": "Retirar apoyos después de practicar",
+                "provenance": "FR-A6"
+              },
+              {
+                "from": "c",
+                "to": "t",
+                "reason": "Resolver un caso nuevo sin ayudas",
+                "provenance": "FR-A6"
               }
             ],
             "alternatives": [

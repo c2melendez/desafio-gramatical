@@ -122,14 +122,20 @@ export function playBatches(index,queue,dossiers,models=new Map(),criterionRevie
 }
 // Independent native work: preserve successful observations even if a sibling
 // fails, but never treat a partial result as a successful global validation.
+export function scopeKey(s){
+ const parts=[s?.area,s?.topic,s?.subtopic];
+ need(parts.every(v=>typeof v==='string'&&v.trim()),'invalid curricular scope');
+ return JSON.stringify(parts);
+}
+
 export async function runFronts(fronts,execute){
- need(new Set(fronts.map(f=>f.block_id)).size===fronts.length,'duplicate front');
+ need(new Set(fronts.map(f=>scopeKey(f.scope))).size===fronts.length,'duplicate front');
  const settled=await Promise.allSettled(fronts.map(async f=>{
   const start=performance.now();
   const value=await execute(f);
   return {value,elapsed_ms:Math.round(performance.now()-start)};
  }));
  return {results:settled.flatMap(s=>s.status==='fulfilled'?[s.value.value]:[]),
-  timings:settled.flatMap((s,i)=>s.status==='fulfilled'?[{block_id:fronts[i].block_id,elapsed_ms:s.value.elapsed_ms}]:[]),
-  errors:settled.flatMap((s,i)=>s.status==='rejected'?[{block_id:fronts[i].block_id,reason:s.reason instanceof Error?s.reason.message:'front failed'}]:[])};
+  timings:settled.flatMap((s,i)=>s.status==='fulfilled'?[{block_id:fronts[i].block_id,scope:fronts[i].scope,elapsed_ms:s.value.elapsed_ms}]:[]),
+  errors:settled.flatMap((s,i)=>s.status==='rejected'?[{block_id:fronts[i].block_id,scope:fronts[i].scope,reason:s.reason instanceof Error?s.reason.message:'front failed'}]:[])};
 }

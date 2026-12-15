@@ -3,9 +3,15 @@ on:
   pull_request:
     paths:
       - '.github/workflows/pages-docente.yml'
+      - 'scripts/wait-exact-ci.mjs'
+      - 'src/test/wait-exact-ci.test.ts'
       - 'vite.pages.config.ts'
       - 'src/routes/__root.tsx'
       - 'src/pages-client.tsx'
+      - 'src/components/review/ReviewEntry.tsx'
+      - 'src/lib/rdg/arithmetic-pilots.ts'
+      - 'src/lib/rdg/arithmetic-review-entries.ts'
+      - 'src/lib/rdg/proportions-candidate.ts'
       - 'src/components/games/TeacherGameReview.tsx'
       - 'src/lib/teacher-game-scopes.ts'
       - 'src/components/review/OperationsReviewR6.tsx'
@@ -45,13 +51,15 @@ jobs:
         run: |
           set -euo pipefail
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$RELEASE_SHA"
-          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?event=push&head_sha=$RELEASE_SHA&per_page=1" --jq '.workflow_runs[0] | [.head_sha,.status,.conclusion] | join(" ")')" = "$RELEASE_SHA completed success"
+          node scripts/wait-exact-ci.mjs ci.yml "$RELEASE_SHA"
           test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
+      - name: Probar espera acotada y fail-closed del CI exacto
+        run: bun run test src/test/wait-exact-ci.test.ts
       - name: Compilación nativa previa (regenera todas las rutas)
         run: bun run build
       # La CI nativa independiente ejecuta la suite completa del mismo SHA.
@@ -155,7 +163,7 @@ jobs:
               expect(page.get_by_role('heading', name='Academia PHUMA Play', exact=True)).to_be_visible()
               page.goto(base + '?revision-docente=repaso')
               expect(page.get_by_role('link', name='Abrir revisión docente de Estudio y Simulacro')).to_have_attribute('href','https://c2melendez.github.io/academia-paa-phuma/src/revision-docente.html')
-              for candidate in ['Vocabulario en contexto']:
+              for candidate in ['Vocabulario en contexto', 'Fracciones', 'Porcentajes', 'Proporciones']:
                   page.get_by_role('link', name=f'{candidate} · Repaso candidato', exact=True).press('Enter')
                   expect(page.get_by_role('heading', name=f'Modo Repaso: {candidate}', exact=True)).to_be_visible()
                   expect(page.get_by_role('region', name='Organizador de razonamiento')).to_be_visible()
@@ -177,6 +185,9 @@ jobs:
               from urllib.parse import urlencode, urlparse, parse_qs
               for title, area, topic in [
                   ('Vocabulario en contexto', 'espanol', 'Comprensión lectora'),
+                  ('Fracciones', 'matematicas', 'Aritmética'),
+                  ('Porcentajes', 'matematicas', 'Aritmética'),
+                  ('Proporciones', 'matematicas', 'Aritmética'),
               ]:
                   selection = dict(area=area, tema=topic, subtema=title, modo='quiz', nivel='intermedio')
                   page.goto(base + '?' + urlencode(selection))
@@ -259,3 +270,22 @@ jobs:
           test "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?event=push&head_sha=$RELEASE_SHA&per_page=1" --jq '.workflow_runs[0] | [.head_sha,.status,.conclusion] | join(" ")')" = "$RELEASE_SHA completed success"
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verificar SHA servido por GitHub Pages
+        timeout-minutes: 4
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$PAGES_URL" == https://* ]]
+          url="${PAGES_URL%/}/revision-docente.txt?sha=$RELEASE_SHA"
+          for attempt in {1..12}; do
+            if observed="$(curl --fail --silent --show-error --connect-timeout 5 --max-time 10 --proto '=https' --header 'Cache-Control: no-cache' -- "$url")" && [[ "$observed" == "$RELEASE_SHA" ]]; then
+              printf 'PAGES_SHA_VERIFICADO %s intento=%s\n' "$RELEASE_SHA" "$attempt"
+              exit 0
+            fi
+            if [ "$attempt" -lt 12 ]; then sleep 5; fi
+          done
+          echo '::error::GitHub Pages no sirve el SHA esperado tras la espera acotada'
+          exit 1

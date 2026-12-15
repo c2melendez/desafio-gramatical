@@ -88,7 +88,7 @@ export const GENETICS_REVIEW:ReviewRoute={
         },
         {
           "label": "Contar copias y personas",
-          "text": "Si un grupo contiene 4 MM, 3 Mm y 2 mm, hay 11 copias M (2×4+3) entre 9 individuos. Son portadores 7 individuos, no 11."
+          "text": "En un grupo de 4 MM, 3 Mm y 2 mm hay 11 copias de M distribuidas entre 7 individuos. Entre los 9 individuos, 3 son heterocigotos. Si contamos solo a quienes tienen al menos una copia de M, el denominador pasa de 9 a 7 y la fracción de heterocigotos pasa de 3/9 a 3/7."
         },
         {
           "label": "Dos genes independientes",
@@ -412,20 +412,20 @@ export const GENETICS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "GE-01"
       ],
-      "title": "Identificar el intermediario",
-      "prompt": "Un laboratorio observa una copia de ARN que lleva información de un gen hacia ribosomas. ¿Cuál molécula corresponde a esa función?",
+      "title": "Rastrear la información del gen",
+      "prompt": "En un modelo escolar, el gen permanece en su cromosoma. Una copia temporal de su información llega a un ribosoma antes de que aparezca la proteína. ¿Qué molécula llega al ribosoma en ese paso?",
       "options": [
         "ARN mensajero",
-        "Glucógeno",
-        "Fosfolípido",
-        "Colesterol"
+        "ADN del gen",
+        "Proteína recién sintetizada",
+        "Cromosoma que contiene el gen"
       ],
       "answer": "ARN mensajero",
-      "explanation": "El ARN mensajero lleva la información que el ribosoma puede traducir.",
+      "explanation": "La transcripción produce un ARN mensajero a partir del ADN. Ese ARN lleva la información al ribosoma, donde la traducción produce la proteína.",
       "errors": {
-        "Glucógeno": "Es reserva de carbohidratos.",
-        "Fosfolípido": "Forma parte de membranas.",
-        "Colesterol": "Es un lípido, no el mensaje de traducción."
+        "ADN del gen": "El ADN sirve de plantilla y permanece en el cromosoma. Al ribosoma llega la copia en ARN.",
+        "Proteína recién sintetizada": "La proteína aparece después de que el ribosoma recibe y traduce el mensaje.",
+        "Cromosoma que contiene el gen": "El cromosoma permanece en su lugar. Se desplaza una copia de la información del gen, no todo el cromosoma."
       }
     },
     {
@@ -433,7 +433,7 @@ export const GENETICS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "GE-02"
       ],
-      "title": "Aplicar la segregación",
+      "title": "Descendencia de un cruce",
       "prompt": "En una especie hipotética, B domina sobre b. Se cruzan Bb × Bb, con segregación y fecundación aleatoria. ¿Qué proporción esperada presenta el fenotipo recesivo?",
       "options": [
         "50 %",
@@ -457,17 +457,17 @@ export const GENETICS_REVIEW:ReviewRoute={
       "title": "Distinguir evidencia y herencia",
       "prompt": "Dos esquejes clonales desarrollan distinto número de hojas bajo condiciones de luz diferentes. ¿Qué dato adicional ayudaría a probar si existe una diferencia genética?",
       "options": [
-        "El color de las macetas únicamente",
+        "Una comparación de la luz recibida en los dos sitios de cultivo",
         "Una comparación directa de las secuencias de ADN relevantes",
-        "El número de hojas sin ningún otro análisis",
-        "La fecha de riego solamente"
+        "Un recuento de hojas tras prolongar la exposición a luces distintas",
+        "Un registro de la altura sin modificar las condiciones de luz"
       ],
       "answer": "Una comparación directa de las secuencias de ADN relevantes",
       "explanation": "Comparar secuencias relevantes aporta evidencia genética directa; el fenotipo solo puede variar por ambiente.",
       "errors": {
-        "El color de las macetas únicamente": "No aporta evidencia genética.",
-        "El número de hojas sin ningún otro análisis": "No separa genotipo y ambiente.",
-        "La fecha de riego solamente": "No examina secuencias."
+        "Una comparación de la luz recibida en los dos sitios de cultivo": "Medir la luz comprueba una diferencia ambiental. No permite observar si los esquejes tienen secuencias distintas.",
+        "Un recuento de hojas tras prolongar la exposición a luces distintas": "Recontar hojas con luces distintas vuelve a medir un rasgo que el ambiente puede modificar.",
+        "Un registro de la altura sin modificar las condiciones de luz": "Agregar la altura aporta otro rasgo observable. Sin comparar el ADN, no comprueba una diferencia genética."
       }
     },
     {
@@ -475,7 +475,7 @@ export const GENETICS_REVIEW:ReviewRoute={
       "objectiveIds": [
         "GE-04"
       ],
-      "title": "Codominancia ABO",
+      "title": "Grupos sanguíneos en la descendencia",
       "prompt": "En el modelo ABO habitual, se cruzan IᴬIᴮ × ii. ¿Qué grupos sanguíneos pueden obtenerse?",
       "options": [
         "AB y O",
@@ -499,17 +499,17 @@ export const GENETICS_REVIEW:ReviewRoute={
       "title": "Distinguir escalas",
       "prompt": "Una muestra tiene el número habitual de cromosomas, pero se detecta una sustitución de un nucleótido en un gen. ¿Qué conclusión se sostiene?",
       "options": [
-        "Es necesariamente una trisomía",
-        "No ocurrió ningún cambio genético",
-        "Todos los rasgos cambiarán",
-        "Existe un cambio en la secuencia de ADN sin evidencia de cambio en el número cromosómico"
+        "Secuencia con sustitución; número de cromosomas alterado.",
+        "Secuencia sin sustitución; número de cromosomas habitual.",
+        "Secuencia sin sustitución; número de cromosomas alterado.",
+        "Secuencia con sustitución; número de cromosomas habitual."
       ],
-      "answer": "Existe un cambio en la secuencia de ADN sin evidencia de cambio en el número cromosómico",
+      "answer": "Secuencia con sustitución; número de cromosomas habitual.",
       "explanation": "La sustitución cambia la secuencia; el recuento normal no excluye mutaciones moleculares.",
       "errors": {
-        "Es necesariamente una trisomía": "Una trisomía implica una copia cromosómica adicional.",
-        "No ocurrió ningún cambio genético": "La sustitución observada es un cambio de secuencia.",
-        "Todos los rasgos cambiarán": "El efecto fenotípico depende del contexto."
+        "Secuencia con sustitución; número de cromosomas alterado.": "La sustitución sí se detectó, pero el recuento cromosómico fue el habitual.",
+        "Secuencia sin sustitución; número de cromosomas habitual.": "El recuento cromosómico fue el habitual, pero la comparación de secuencia sí detectó una sustitución.",
+        "Secuencia sin sustitución; número de cromosomas alterado.": "La comparación de secuencia detectó una sustitución y el recuento cromosómico fue el habitual."
       }
     },
     {
@@ -562,17 +562,17 @@ export const GENETICS_REVIEW:ReviewRoute={
       "title": "Distinguir cambio y exposición",
       "prompt": "En una población de plantas sometida a un contaminante, un grupo cambia de color. No se analizó el ADN ni la descendencia. ¿Qué conclusión respeta la evidencia?",
       "options": [
-        "El cambio demuestra una mutación hereditaria",
-        "La diferencia de color es observada, pero no demuestra una variante genética hereditaria",
-        "Todos los contaminantes producen la misma mutación",
-        "El ADN quedó necesariamente intacto"
+        "Se observó un cambio de color. Se comprobó su transmisión.",
+        "Se observó un cambio de color. Falta comprobar su transmisión.",
+        "Se detectó una variante de ADN. Se comprobó su transmisión.",
+        "Se detectó una variante de ADN. Falta comprobar su transmisión."
       ],
-      "answer": "La diferencia de color es observada, pero no demuestra una variante genética hereditaria",
+      "answer": "Se observó un cambio de color. Falta comprobar su transmisión.",
       "explanation": "El color es un fenotipo; para atribuir un cambio heredable se requieren evidencias genéticas y de transmisión. No se puede descartar ni afirmar una mutación solo con ese dato.",
       "errors": {
-        "El cambio demuestra una mutación hereditaria": "El fenotipo solo no demuestra herencia.",
-        "Todos los contaminantes producen la misma mutación": "Generaliza sin evidencia.",
-        "El ADN quedó necesariamente intacto": "No se evaluó el ADN."
+        "Se observó un cambio de color. Se comprobó su transmisión.": "El color cambió, pero no se examinó la descendencia para determinar si el rasgo se transmite.",
+        "Se detectó una variante de ADN. Se comprobó su transmisión.": "No se examinó el ADN para identificar una variante ni la descendencia para comprobar su transmisión.",
+        "Se detectó una variante de ADN. Falta comprobar su transmisión.": "La falta de datos de descendencia deja abierta la cuestión de la herencia, pero tampoco se examinó el ADN para identificar una variante."
       }
     }
   ],
