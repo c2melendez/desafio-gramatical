@@ -1,0 +1,57 @@
+{
+  "schema_version": "7.8",
+  "block_id": "NATURALES-01",
+  "revision": "1",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "naturales",
+    "topic": "Biología",
+    "subtopic": "Genética"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b",
+  "plan_path": "qa/certification/rdg/plans/NATURALES-01-Genetica.json",
+  "plan_sha256": "5167d49c29ab052aa576085011e3f068b95007f26a6e235bf350ef9994028208",
+  "data_path": "src/lib/rdg/genetics-candidate.ts",
+  "data_sha256": "6d76c8e2c72e8ac42f99aa634b7c81a9edfd5bca11449ede4d80044473bd9290",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b",
+    "qa/certification/rdg/plans/NATURALES-01-Genetica.json": "5167d49c29ab052aa576085011e3f068b95007f26a6e235bf350ef9994028208",
+    "src/lib/rdg/genetics-candidate.ts": "6d76c8e2c72e8ac42f99aa634b7c81a9edfd5bca11449ede4d80044473bd9290",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "7c31aa85a19244cf71a8547c10c547f765a00849b37ba31231a8ba3aa2f6ba95",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+  },
+  "objective_ids": [
+    "GE-01",
+    "GE-02",
+    "GE-03",
+    "GE-04",
+    "GE-05",
+    "GE-06",
+    "GE-07",
+    "GE-08"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/NATURALES-01-Genetica-R1-pages.json",
+  "readiness_limit": "Ruta ya publicada, ocho objetivos con práctica y transferencia; aceptación propuesta del alcance Repaso, condicionada a CI de este PR. No C09, ni admisión individual de Juegos/Estudio/Simulacro. G compara estímulos visibles; revisión docente y empírica pendientes.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 49601376923,
+    "ci": "SUCCESS",
+    "tested_sha": "6116a500a92890ee1b4b05508bf59cb16764c537",
+    "head_sha": "6116a500a92890ee1b4b05508bf59cb16764c537",
+    "event": "push",
+    "browser_artifact": 16909442320,
+    "browser_artifact_sha256": "278a6dac327af0d66fb5fcdc4623b3475e7fdf67a7870f9df18b34eeff6153cd",
+    "pages_run": 49602737227,
+    "pages_deploy_job": 152751295589,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "6116a500a92890ee1b4b05508bf59cb16764c537",
+    "observed_browser_evidence_sha256": "a85e20a8517cd87c06ecf520963259038433ff7256d4dbc66db1f731c4258635"
+  }
+}

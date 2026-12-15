@@ -1,0 +1,250 @@
+{
+  "authority": "OBSERVED_PUBLISHED_REVIEW_WITH_NATIVE_M4_AND_BILATERAL_VISIBLE_SCREEN_NO_PASS",
+  "checkout": "6116a500a92890ee1b4b05508bf59cb16764c537",
+  "publication": {
+    "run": 49602737227,
+    "build_job": 152750221721,
+    "deploy_job": 152751295589,
+    "marker": "6116a500a92890ee1b4b05508bf59cb16764c537",
+    "pages_artifact": 16910066356,
+    "pages_artifact_sha256": "321fa1792171113a52f34e3602196c921097940ddd64cf55709c20bfcd91e246",
+    "compared_to": "cf8209ce572dc1824fd7cd2e7a83589f0225a2ad",
+    "unchanged_product_files": 90,
+    "changed_files": [
+      "revision-docente.txt"
+    ],
+    "native_route_smoke": "teacher and student selectors, first transfer, hidden support, contextual return and reload"
+  },
+  "M4": {
+    "run": 49601376923,
+    "job": 152746197270,
+    "artifact": 16909442320,
+    "artifact_sha256": "278a6dac327af0d66fb5fcdc4623b3475e7fdf67a7870f9df18b34eeff6153cd",
+    "report_path": "m4-rdg-shared-candidate-evidence/report.json",
+    "report_sha256": "c9ca7facb4be0545d057a03e60bf6453e4ecebf799035226a3978f934c2c52d7",
+    "records": [
+      {
+        "scope": "genetics",
+        "engine": "chromium",
+        "profile": "desktop",
+        "guided": 8,
+        "transfer": 8,
+        "retries": 1,
+        "optional": 4,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "genetics",
+        "engine": "chromium",
+        "profile": "mobile",
+        "guided": 8,
+        "transfer": 8,
+        "retries": 1,
+        "optional": 4,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "genetics",
+        "engine": "firefox",
+        "profile": "desktop",
+        "guided": 8,
+        "transfer": 8,
+        "retries": 1,
+        "optional": 4,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "genetics",
+        "engine": "firefox",
+        "profile": "mobile",
+        "guided": 8,
+        "transfer": 8,
+        "retries": 1,
+        "optional": 4,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      }
+    ],
+    "physical_device": false,
+    "screen_reader": false
+  },
+  "G": {
+    "status": "VISIBLE_SCREEN_NO_ADMISSION",
+    "method": "Exact normalized visible text and lexical bigram Jaccard >=0.45. Reconstructed 40,500 compiled game IDs against M0 inventory; PAA artifact visible bank plus isolated candidate arrays and reserved local Proporciones, deduplicated by ID + stimulus. Compare 16 actual tasks, 11 worked-example bridge texts, 80 other route task records including own route, and 53 static route fields. No exact or near signal. Does not claim external authorship or fully reconstruct every dynamic field.",
+    "play_inventory_artifact": 16902400087,
+    "inventory_checkout": "cf8209ce572dc1824fd7cd2e7a83589f0225a2ad",
+    "paa_checkout": "e9209d464a03d9a55911c7f99dd0c66036f67e95",
+    "paa_pages_artifact": 16904447732,
+    "counts": {
+      "juegos": 40500,
+      "paa": 2093,
+      "repaso": 144
+    },
+    "comparisons": 1153872,
+    "records": [
+      {
+        "id": "GE-A1",
+        "content_sha256": "f814857fbcfa25bff679ca4d3ca19101061be63b6bde57f7bd1ddec1fb3703ce",
+        "signals": []
+      },
+      {
+        "id": "GE-A2",
+        "content_sha256": "7d26686c9ab2301b44713ef6e42cf783f08322d8da54e6e66315cdec0627299d",
+        "signals": []
+      },
+      {
+        "id": "GE-A3",
+        "content_sha256": "dbb6574d80acbb5a83facf78c810f379f54db04cbddad8eecf93f370e514232e",
+        "signals": []
+      },
+      {
+        "id": "GE-A4",
+        "content_sha256": "c6310442f45c628e109f9f0185988cbe6d440994d1e3ba1b5ddc51317af76f4a",
+        "signals": []
+      },
+      {
+        "id": "GE-A5",
+        "content_sha256": "53d1cef68b060362016bc1af70000a943eaf197c74ea94aeca771a88f2e43b11",
+        "signals": []
+      },
+      {
+        "id": "GE-A6",
+        "content_sha256": "39c266c379abd868a0cf0b6a240acb354c7645c428923eae2064830f2b493d6b",
+        "signals": []
+      },
+      {
+        "id": "GE-A7",
+        "content_sha256": "59c200dedbd6be2ec5a4d6609028b93151971c9715369a9a20a828f92ee324b2",
+        "signals": []
+      },
+      {
+        "id": "GE-A8",
+        "content_sha256": "50b5512f3efef0e539884dfb14b85758a51180b1177215b67b64ea27f14280f5",
+        "signals": []
+      },
+      {
+        "id": "GE-T1",
+        "content_sha256": "8216a18897a69c0aeb92732b509ea4513a29ac86e9daecd20fa93c80a1fc99c2",
+        "signals": []
+      },
+      {
+        "id": "GE-T2",
+        "content_sha256": "e8c2f4e60fab02115384f2a55f13d1d855d30862478694d62fb163582bb770b7",
+        "signals": []
+      },
+      {
+        "id": "GE-T3",
+        "content_sha256": "202c153d1f8605933301ae672bd937c90fbcdff6fcec2c145bbab8c28585f9b1",
+        "signals": []
+      },
+      {
+        "id": "GE-T4",
+        "content_sha256": "e5dbc8481fbb4da9b196a17a2fbec4b51bcd74612569e128f55f04264d1adf2b",
+        "signals": []
+      },
+      {
+        "id": "GE-T5",
+        "content_sha256": "a1a571131c939792268d6e2d3e9dac049708c275f9a40ca8e79c352e983685f4",
+        "signals": []
+      },
+      {
+        "id": "GE-T6",
+        "content_sha256": "737101248b6c3782f92a27d5d207eec688133fe00919ffdc4517e11f02d319a4",
+        "signals": []
+      },
+      {
+        "id": "GE-T7",
+        "content_sha256": "cadfa7a8ef4407acf9649723470744fbf92b87b0951f18f032f0a913ba3bcc90",
+        "signals": []
+      },
+      {
+        "id": "GE-T8",
+        "content_sha256": "243eb0bb4483bd9c25a5937897cdd8c1851d466ae09724b9d2763fd766ebf837",
+        "signals": []
+      },
+      {
+        "id": "GE-A1-BRIDGE-0",
+        "content_sha256": "33164f40938268bcbea794750b1794c1989bd696579f2142f7d6a7d03c5940bd",
+        "signals": []
+      },
+      {
+        "id": "GE-A2-BRIDGE-0",
+        "content_sha256": "6ee7dbe2df426d87ba710e942b281588ed51ba42174442bc3c511289de6fe9cf",
+        "signals": []
+      },
+      {
+        "id": "GE-A2-BRIDGE-1",
+        "content_sha256": "e436ee71058fb1e51a05db78df598ad490406920bf4daee16dd152f798611cde",
+        "signals": []
+      },
+      {
+        "id": "GE-A2-BRIDGE-2",
+        "content_sha256": "63bd70bee15fc001e8e04c3a421d4b41aa94af47656168ee2c7fa1ef7e86865e",
+        "signals": []
+      },
+      {
+        "id": "GE-A2-BRIDGE-3",
+        "content_sha256": "95cc89e06418b914033c348aa03acbd5543de92d664664fe67363fe39686be08",
+        "signals": []
+      },
+      {
+        "id": "GE-A3-BRIDGE-0",
+        "content_sha256": "ffdf9e481affcb02072c801fc1bf84090e8cc9ff94d6b19e560ad61fa5ae9939",
+        "signals": []
+      },
+      {
+        "id": "GE-A4-BRIDGE-0",
+        "content_sha256": "69ca215b02f29dbbf70d3c8f934b1a842878cc9ae5c5b4dcca153f5ae5806b9a",
+        "signals": []
+      },
+      {
+        "id": "GE-A5-BRIDGE-0",
+        "content_sha256": "e959424064c1af62c1038729e76057f55d0960d27c9a100d699f3eb46522dc7d",
+        "signals": []
+      },
+      {
+        "id": "GE-A6-BRIDGE-0",
+        "content_sha256": "8c2f50562541bfdb1f9aaed924797c258271e2fda6f68113f028164341eb508f",
+        "signals": []
+      },
+      {
+        "id": "GE-A7-BRIDGE-0",
+        "content_sha256": "79640496c4109dde016dbe9ffb3f94a7fa421c97424be958aa04eeca5b73675b",
+        "signals": []
+      },
+      {
+        "id": "GE-A8-BRIDGE-0",
+        "content_sha256": "1766c586c70eff90cea44f4f88d71f579c47e2d4c085813df7cf8f98c55dcdeb",
+        "signals": []
+      }
+    ],
+    "screen_sha256": "efb576d91ea0c2235cd603b900bb7a1ca0d0901694437b4e9b39252fd7a02250",
+    "decision": "Scoped technical screen; authored content still requires pedagogical adjudication. No reserved stimuli or keys included."
+  },
+  "source": {
+    "plan": "qa/certification/rdg/plans/NATURALES-01-Genetica.json",
+    "objectives": [
+      "GE-01",
+      "GE-02",
+      "GE-03",
+      "GE-04",
+      "GE-05",
+      "GE-06",
+      "GE-07",
+      "GE-08"
+    ],
+    "physical_page": 8,
+    "independent_review": "src/test/rdg-critical-genetics-candidate.test.tsx",
+    "transfer_review": "src/test/rdg-genetics-transfer-evidence.test.ts"
+  },
+  "new_pass": 0,
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN"
+}
