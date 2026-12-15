@@ -1,0 +1,556 @@
+{
+  "authority": "OBSERVED_PUBLIC_PAGES_TECHNICAL_REVIEW_NO_PASS",
+  "checkout": "c3ac66e2012eaaddecde63c45db720e2ecbda44f",
+  "chromium": "131.0.6778.85",
+  "resources": {
+    "/desafio-gramatical/index.html": "a9536be5af5382caac20c4d80b74910efec28bf7c601537109ff625c73fbc3f2",
+    "/desafio-gramatical/assets/pages-CAGOwYdb.js": "862bb45153097b37d290ed821fcb8878b0edb10380fb8f772037ac48953d712a",
+    "/desafio-gramatical/assets/jsx-runtime-Cltr0gcK.js": "e26f105e9234109963ded8d5eba4b903477be697960ecda8ea710c5151aab8c3",
+    "/desafio-gramatical/assets/link-cl2xasw9.js": "12785856f31f42d597374881b19a4a3d956e3459522ddfd88e5316683d01115d",
+    "/desafio-gramatical/assets/preload-helper-D6QZ0d8m.js": "9cb952493ac8d57d201105dd7233d4822cda0773e183023f1c91e6ec39b5c33d",
+    "/desafio-gramatical/assets/grammar-BOCEU0F1.js": "4f8d8ff550df8c43237fdb8038f2721a3d9532402d49786c32928b1d144bd7e2",
+    "/desafio-gramatical/assets/phuma-catalog-C9prwkI1.js": "f176fca542cd50b0dc46327e8414d88d3390a19d33ef8ec827f0cd55704d95ce",
+    "/desafio-gramatical/assets/styles-D9SwI7lA.css": "7c71dc29831e9c508fd8e766ba7705cd4d9393af04220512b082f62ee5eac984",
+    "/desafio-gramatical/assets/rotation-yQK1GlXh.js": "65c89d1b507f932982a41a288a7cc672bed9aed05d266993fe9d900621f57142",
+    "/desafio-gramatical/assets/ReviewEntry-B5mnkyZG.js": "63286df58eaf71ce399205ea0c4055bfe6f73d55bcde16c672b96d724e07ddee",
+    "/desafio-gramatical/assets/soft-m1-BXrRRCOS.js": "5e27761d1eb785fbaf8ba335a9b29c68d3e57f2ed803c278bca959d5212349cf",
+    "/desafio-gramatical/assets/blandas-feRsJ7VD.js": "1529b2f1f68df7231950170025605a83fd23af0daae0898ffa12aff8d310a31e",
+    "/desafio-gramatical/assets/answer-position-B636pzRd.js": "18861ee3e4ae25c2df53bf8c26d7e8a82e7a36669c2913a04927debb28b577fc",
+    "/desafio-gramatical/assets/m3-grammar-D_uVFciH.js": "e3d6a052fd1190264fa0685da1b6f5f77395aca8f50f88e4e83ea333f56dc09e",
+    "/desafio-gramatical/assets/jugar-CcQa79g1.js": "3f9c94ddd97b03ccfb3e6ea772cd93a8006b6eccc3e417f91b777776d26255b7",
+    "/desafio-gramatical/assets/laboratorio-estadistica-dF6bmXk2.js": "dbd6cae79c76f80dda721ceb6514f3112066631313da749e6ae7da424636e4bb",
+    "/desafio-gramatical/assets/laboratorio-estadistica-ii-C6JsrILS.js": "b6b76321793302fc70d379916f0436ad7f15c1008d38f77e492000e6d725ce81",
+    "/desafio-gramatical/assets/laboratorio-funciones-BnHmpt1w.js": "42f6ff3c61e08dc4b125975917cbba213ab9f82d5234e466c47c9666f26bf458",
+    "/desafio-gramatical/assets/laboratorio-funciones-ii-C6ixvBHc.js": "8e4c91afb6f2faa1daaab85a3b2fa5cc11b8dfd301184dab0a34f95b11a1ff25",
+    "/desafio-gramatical/assets/laboratorio-geometria-BpnqYYpr.js": "2b1c8705a1acf8176e26d00bd2c22c37502d512e2890f06bc8f86ddee8ba4acf",
+    "/desafio-gramatical/assets/reading-rWDAwSUa.js": "cb8b7282a61b8028386173b5eb7ff139f5a841bbaf3f71540dbbff3388a69dd8",
+    "/desafio-gramatical/assets/lectura-BZ3mN3NB.js": "153ea299d47e58e0c3b055aa7b8ab56b83a440ed4244c3a9b1d080b64ff773fd",
+    "/desafio-gramatical/assets/math-m1-Cz7hje0n.js": "2e4c98e28926c93ea375d42624472b2dcbc526db24fa1706e5dcfa0911ad633e",
+    "/desafio-gramatical/assets/matematicas-CCLyilWF.js": "70f0578c804d6757cd5860bbb6eee04be83c3ef71b02f3afe23addb2eb2bf67c",
+    "/desafio-gramatical/assets/science-m1-BZq56Rjh.js": "18cf3ffba6b150ec3121e4639d3b3ec9e12b92edab04f3fad4151a087a51f94c",
+    "/desafio-gramatical/assets/naturales-MsMJ7IUi.js": "e214470a876087cba674b02051abeba5a7cd21a5f75e4913cd8f7352cab067f2",
+    "/desafio-gramatical/assets/writing-Due5AMZs.js": "7f164dcbe833029d8f2fb1f7c86f0a10d6c6854d5ca438f53d629e1624131541",
+    "/desafio-gramatical/assets/redaccion-ByKvk0sg.js": "31b9433071b33f4fdfc39992088ce487bad8f129af0291cf6a0611f707504844",
+    "/desafio-gramatical/assets/social-m1-DNlcUR5v.js": "daffeb3ac4824cb19955f37930402fe2e80097ebf53e37080cbdb9a82bc29c16",
+    "/desafio-gramatical/assets/sociales-jNeEfvaa.js": "31e9815d00e7c6729e6f62f484f2d0da2c816ff349aac89584a0d278d9a94082",
+    "/desafio-gramatical/assets/teacher-game-scopes-C9aov8OM.js": "edec9b5cbb9cb3fa069af6a171ec273581286b209a1b00b6afa5bf9607f96e6d",
+    "/desafio-gramatical/assets/routes-bGvsQuSl.js": "2543d0c3bb45d93695e2b8cc6d39b2cdf26e6c0e858220ede40b6e50b6ce6c1d",
+    "/desafio-gramatical/assets/PerfectBadge-CMUlVsy4.js": "06701ac8beff35d57b2278e9ab0b44e7091fab2829242b7a87ceedfa7afdbce0",
+    "/desafio-gramatical/assets/math-m3-Cq5AE3hy.js": "b57194a41da25a254191175d82b13bbcbc183fa63f92498c3d16b707d6fd3e40",
+    "/desafio-gramatical/assets/science-m3-7i1WxuTS.js": "88f73dc1439a18f0efd50a4c8912e2d2ea86d58e3cc698ff2b83a52e47c45712",
+    "/desafio-gramatical/assets/operations-r5-BxYkn_us.js": "9acaa2872e8c4b77b1a3708e1e9cbd8934591740d9e3863d848d764832042cc6",
+    "/desafio-gramatical/assets/LearningBridge-BkwM1jOn.js": "4c34978e02deeb80a16c71f328a43f6b15ddb2d1a58789332d94172868d4b842",
+    "/desafio-gramatical/assets/CellReviewR4-CTLuQVUI.js": "ce1f8d01108effb7e4526aaf486325ea06b7cbded0bba1057d9beefe1fdc3fe7",
+    "/desafio-gramatical/assets/soft-m3-DvNLCJRc.js": "dd44389d1aef9aa3eb3eb9c748fe479a4bc77f17081a5fb95efc83e6f7b3afe7",
+    "/desafio-gramatical/assets/social-m3-D6t2U2t-.js": "e5ad34a25440e85d86caa4ac8ad61e77bd1df16678c68f1a4bf24cf847626d30",
+    "/desafio-gramatical/assets/SharedReview-B4XkfFxF.js": "296557d7295461376ae2895b1a81d375f6ebf01f8ec1139a3d5838b04460fdb9",
+    "/desafio-gramatical/assets/critical-candidate-DZjtPa1K.js": "8cfc09b623d35a5eddda2c670cbd36108f3dfec7c52993b3315960ef92aaf518",
+    "/desafio-gramatical/assets/inference-candidate-CB39UhmE.js": "b7c6dc2f964d923e720dbcb0dce35715e69139f5f6240ef82bebf340ad79b7c8"
+  },
+  "out": [
+    {
+      "subtopic": "Lectura crítica",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "reload_without_answers": true,
+      "return_preserves_selection": true,
+      "checked": [
+        {
+          "phase": "guided",
+          "i": 1
+        },
+        {
+          "phase": "guided",
+          "i": 2
+        },
+        {
+          "phase": "guided",
+          "i": 3
+        },
+        {
+          "phase": "transfer",
+          "i": 1
+        },
+        {
+          "phase": "transfer",
+          "i": 2
+        },
+        {
+          "phase": "transfer",
+          "i": 3
+        }
+      ]
+    },
+    {
+      "subtopic": "Lectura crítica",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "reload_without_answers": true,
+      "return_preserves_selection": true,
+      "checked": [
+        {
+          "phase": "guided",
+          "i": 1
+        },
+        {
+          "phase": "guided",
+          "i": 2
+        },
+        {
+          "phase": "guided",
+          "i": 3
+        },
+        {
+          "phase": "transfer",
+          "i": 1
+        },
+        {
+          "phase": "transfer",
+          "i": 2
+        },
+        {
+          "phase": "transfer",
+          "i": 3
+        }
+      ]
+    },
+    {
+      "subtopic": "Inferencias",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "reload_without_answers": true,
+      "return_preserves_selection": true,
+      "checked": [
+        {
+          "phase": "guided",
+          "i": 1
+        },
+        {
+          "phase": "guided",
+          "i": 2
+        },
+        {
+          "phase": "guided",
+          "i": 3
+        },
+        {
+          "phase": "transfer",
+          "i": 1
+        },
+        {
+          "phase": "transfer",
+          "i": 2
+        },
+        {
+          "phase": "transfer",
+          "i": 3
+        }
+      ]
+    },
+    {
+      "subtopic": "Inferencias",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "reload_without_answers": true,
+      "return_preserves_selection": true,
+      "checked": [
+        {
+          "phase": "guided",
+          "i": 1
+        },
+        {
+          "phase": "guided",
+          "i": 2
+        },
+        {
+          "phase": "guided",
+          "i": 3
+        },
+        {
+          "phase": "transfer",
+          "i": 1
+        },
+        {
+          "phase": "transfer",
+          "i": 2
+        },
+        {
+          "phase": "transfer",
+          "i": 3
+        }
+      ]
+    }
+  ],
+  "new_pass": 0,
+  "G": {
+    "status": "VISIBLE_SCREEN_NO_ADMISSION",
+    "comparisons": [
+      {
+        "id": "IN-A1",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "IN-A1",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "IN-A1",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      },
+      {
+        "id": "IN-A1-EXAMPLE",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "IN-A1-EXAMPLE",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "IN-A1-EXAMPLE",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      },
+      {
+        "id": "IN-A2",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "IN-A2",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "IN-A2",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      },
+      {
+        "id": "IN-A2-EXAMPLE",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "IN-A2-EXAMPLE",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "IN-A2-EXAMPLE",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      },
+      {
+        "id": "IN-A3",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "IN-A3",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "IN-A3",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      },
+      {
+        "id": "IN-A3-EXAMPLE",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "IN-A3-EXAMPLE",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "IN-A3-EXAMPLE",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      },
+      {
+        "id": "IN-T1",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "IN-T1",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "IN-T1",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      },
+      {
+        "id": "IN-T2",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "IN-T2",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "IN-T2",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      },
+      {
+        "id": "IN-T3",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "IN-T3",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "IN-T3",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      },
+      {
+        "id": "LC-A1",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "LC-A1",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "LC-A1",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      },
+      {
+        "id": "LC-A1-EXAMPLE",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "LC-A1-EXAMPLE",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "LC-A1-EXAMPLE",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      },
+      {
+        "id": "LC-A2",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "LC-A2",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "LC-A2",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      },
+      {
+        "id": "LC-A2-EXAMPLE",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "LC-A2-EXAMPLE",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "LC-A2-EXAMPLE",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      },
+      {
+        "id": "LC-A3",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "LC-A3",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "LC-A3",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      },
+      {
+        "id": "LC-A3-EXAMPLE",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "LC-A3-EXAMPLE",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "LC-A3-EXAMPLE",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      },
+      {
+        "id": "LC-T1",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "LC-T1",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "LC-T1",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      },
+      {
+        "id": "LC-T2",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "LC-T2",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "LC-T2",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      },
+      {
+        "id": "LC-T3",
+        "scope": "playGames",
+        "compared": 900,
+        "signals": []
+      },
+      {
+        "id": "LC-T3",
+        "scope": "paaVisible",
+        "compared": 233,
+        "signals": []
+      },
+      {
+        "id": "LC-T3",
+        "scope": "repaso",
+        "compared": 17,
+        "signals": []
+      }
+    ],
+    "signals": 0,
+    "source_bank_baseline": "f914010272954755e327a6ee2b86eb7e88b679c3"
+  },
+  "native_ci": {
+    "run": 49571164242,
+    "event": "push",
+    "checkout": "c3ac66e2012eaaddecde63c45db720e2ecbda44f",
+    "conclusion": "success",
+    "browser_artifact": 16896850346,
+    "browser_artifact_sha256": "cfb835190ea9890391d2886dccda71ed884b1f8b879a2cfc280e57cee67bfe1a"
+  },
+  "native_pages": {
+    "run": 49572552955,
+    "checkout": "c3ac66e2012eaaddecde63c45db720e2ecbda44f",
+    "build_job": 152641737154,
+    "deploy_job": 152643474500,
+    "conclusion": "success",
+    "artifact": 16893664938,
+    "artifact_sha256": "b707afafd34b53bd9932c3293185656c39b403359d38169513b397fcae3fc339"
+  },
+  "independent_oracle": {
+    "IN-A1": "La cancelación y el cambio de plan respaldan que no verán esa función.",
+    "IN-A2": "La humedad retrasó el secado requerido antes de la cocción.",
+    "IN-A3": "Las rutas y el volumen cambiaron juntos, por lo que su efecto no quedó aislado.",
+    "IN-T1": "Buscar en la mochila y regresar permiten inferir una búsqueda probable sin identificar el objeto.",
+    "IN-T2": "El gráfico exigía datos definitivos y estos llegaron después del cierre.",
+    "IN-T3": "El horario y el acceso gratuito cambiaron a la vez, y el recuento cubre socios y visitantes.",
+    "LC-A1": "La hora y el conteo se verifican con registros. La superioridad en acogida precisa un criterio.",
+    "LC-A2": "Comparar gradas en horas equivalentes contrasta el efecto pertinente de la cubierta.",
+    "LC-A3": "El texto publicitario intenta persuadir y la selección desconocida impide generalizar.",
+    "LC-T1": "El registro distingue cuatro reparaciones terminadas de dos pendientes en junio y tres terminadas en mayo.",
+    "LC-T2": "Los tiempos antes y después con demanda y personal comparables permiten contrastar el argumento.",
+    "LC-T3": "La selección de tres casos y la ausencia de grupo de comparación impiden concluir superioridad."
+  },
+  "limitations": [
+    "Cotejo de huellas de práctica guiada, ejemplos y transferencia frente a 900 posiciones Play y 233 PAA públicas. No adjudica selectores ni inventario reservado.",
+    "Chromium recorrió activos descargados de Pages en dos perfiles visuales con SHA estable.",
+    "Evidencia de Repaso. Admisión individual, correspondencia C09 completa, revisión docente y evaluación empírica siguen pendientes."
+  ]
+}

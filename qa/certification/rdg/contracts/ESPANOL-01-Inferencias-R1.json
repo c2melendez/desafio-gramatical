@@ -1,0 +1,52 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-01",
+  "revision": "1",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Inferencias"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b",
+  "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Inferencias.json",
+  "plan_sha256": "2a3d4bb35340b9ece41b863a9a9eef91600cdc22724427c1e7ef3d1e71abb8e8",
+  "data_path": "src/lib/rdg/inference-candidate.ts",
+  "data_sha256": "28a60778eae5bd9eb3b702c0a22da9ffc0aacebb547594a0c615e61ef5a9ddc5",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b",
+    "qa/certification/rdg/plans/ESPANOL-01-Inferencias.json": "2a3d4bb35340b9ece41b863a9a9eef91600cdc22724427c1e7ef3d1e71abb8e8",
+    "src/lib/rdg/inference-candidate.ts": "28a60778eae5bd9eb3b702c0a22da9ffc0aacebb547594a0c615e61ef5a9ddc5",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "ff2a0eebd1e05500a4020073b97f7f6d47c5bf8309dfb904c5d8d883862fec3e",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+  },
+  "objective_ids": [
+    "IN-01",
+    "IN-02",
+    "IN-03"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-01-Inferencias-Lectura-critica-R1-pages.json",
+  "readiness_limit": "Repaso publicado y recorrido. C09 del subtema y admisión individual del banco siguen pendientes.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 49571164242,
+    "ci": "SUCCESS",
+    "tested_sha": "c3ac66e2012eaaddecde63c45db720e2ecbda44f",
+    "head_sha": "c3ac66e2012eaaddecde63c45db720e2ecbda44f",
+    "event": "push",
+    "browser_artifact": 16896850346,
+    "browser_artifact_sha256": "cfb835190ea9890391d2886dccda71ed884b1f8b879a2cfc280e57cee67bfe1a",
+    "pages_run": 49572552955,
+    "pages_deploy_job": 152643474500,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "c3ac66e2012eaaddecde63c45db720e2ecbda44f",
+    "observed_browser_evidence_sha256": "9e6d7350bdec212ad946bc2e75934173191ca38be45b2884eded1a39fb29a965"
+  }
+}
