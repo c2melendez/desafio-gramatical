@@ -44,3 +44,12 @@ it("GE-02 uses the eligible group as the denominator after conditioning", () => 
   );
   expect(plan.route_specs[0].worked_examples).toContain(`Contar copias y personas: ${example?.text}`);
 });
+
+import {createHash} from "node:crypto";
+it("Genética: bind each of 16 current tasks and 11 worked examples to the observed G evidence",()=>{
+ const evidence=JSON.parse(readFileSync("qa/certification/rdg/evidence/NATURALES-01-Genetica-R1-pages.json","utf8"));
+ const examples=GENETICS_REVIEW.lessons.flatMap(q=>(q.bridge??[]).filter(b=>/ejemplo|combinar|contar|contraste|cruce|probabilidad|comparar|límite|repetir|dos genes/i.test(b.label)&&b.text.length>70).map((b,i)=>({id:q.id+"-BRIDGE-"+i,prompt:b.text})));
+ const rows=[...GENETICS_REVIEW.lessons,...GENETICS_REVIEW.transfer,...examples];
+ expect(examples).toHaveLength(11);expect(rows).toHaveLength(27);
+ expect(rows.map(q=>({id:q.id,content_sha256:createHash("sha256").update(JSON.stringify(q)).digest("hex"),signals:[]}))).toEqual(evidence.G.records);
+});

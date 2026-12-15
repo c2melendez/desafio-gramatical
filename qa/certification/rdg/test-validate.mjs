@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {validateArchitecture,validatePlan,validateUniReview} from './validate.mjs';
+import {validateArchitecture,validatePlan,validateUniReview,sha} from './validate.mjs';
 const schema=n=>JSON.parse(readFileSync(new URL(n+'.schema.json',import.meta.url),'utf8'));
 const schemas={arch:schema('architecture'),plan:schema('plan')},h='a'.repeat(64);
 const scope={area:'fixture',topic:'fixture',subtopic:'fixture'},ctx={catalogHash:h,sourceHash:h,archHash:h,rows:[{...scope,mode:'quiz',level:'principiante'}],documents:[{id:'s',sha256:h,pages:2,role:'official-primary'}]};
@@ -87,4 +87,21 @@ test('UNI normative scope remains the entire existing 90-route catalog',()=>{
 test('Proporciones independent candidate: structural UNI profile and no block completion claim',()=>{
  const result=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','qa/certification/rdg/validate.mjs','qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json','--uni'],{encoding:'utf8'}));
  assert.equal(result.status,'PASS_STRUCTURAL');assert.equal(result.subtopics,1);assert.equal(result.uni[0].profiles,7);
+});
+
+// Existing UNI validator: readiness of the published route is separate from C09 or item admission.
+test('Genética: eight UNI objectives and exact published route contract dependencies',()=>{
+ const p=JSON.parse(readFileSync('qa/certification/rdg/plans/NATURALES-01-Genetica.json','utf8'));
+ assert.equal(validateUniReview(p.route_specs[0]).profiles,8);
+ const c=JSON.parse(readFileSync('qa/certification/rdg/contracts/NATURALES-01-Genetica-R1.json','utf8'));
+ assert.deepEqual(c.objective_ids,p.route_specs[0].objectives.map(o=>o.id));
+ assert.equal(c.status,'RDG_READY');assert.equal(c.teacher_status,'PENDING');assert.equal(c.empirical_status,'NOT_RUN');
+ for(const [path,digest] of Object.entries(c.dependency_hashes))assert.equal(sha(readFileSync(path)),digest,path);
+ const bytes=readFileSync(c.evidence_ref),e=JSON.parse(bytes);
+ assert.equal(sha(bytes),c.gate_evidence.observed_browser_evidence_sha256);
+ assert.equal(e.checkout,c.gate_evidence.pages_sha);assert.equal(e.publication.marker,e.checkout);
+ assert.equal(e.G.records.length,27);assert.ok(e.G.records.every(r=>r.signals.length===0));
+ assert.equal(e.G.comparisons,27*(40500+2093+144-1));
+ assert.equal(e.M4.records.length,4);assert.ok(e.M4.records.every(r=>r.guided===8&&r.transfer===8&&!r.answerPersistence&&r.resume));
+ assert.equal(e.new_pass,0);
 });
