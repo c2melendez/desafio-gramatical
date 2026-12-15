@@ -38,6 +38,26 @@ export const teacherReviewCandidates = [
       2,
     ),
   },
+  {
+    id: "inferencias",
+    area: "espanol",
+    topic: "Comprensión lectora",
+    title: "Inferencias",
+    Preview: reviewPreview(
+      "inferencias",
+      () => import("@/lib/rdg/inference-candidate").then((m) => m.INFERENCE_REVIEW),
+    ),
+  },
+  {
+    id: "lectura-critica",
+    area: "espanol",
+    topic: "Comprensión lectora",
+    title: "Lectura crítica",
+    Preview: reviewPreview(
+      "lectura-critica",
+      () => import("@/lib/rdg/critical-candidate").then((m) => m.CRITICAL_REVIEW),
+    ),
+  },
   ...arithmeticReviewEntries.map(({ load, ...entry }) => ({ ...entry, Preview: reviewPreview(entry.id, load, 2) })),
 ] as const;
 
