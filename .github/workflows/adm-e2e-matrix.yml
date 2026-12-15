@@ -1,0 +1,128 @@
+name: ADM browser E2E matrix (advisory)
+
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "scripts/audit-game-progression-expanded.mjs"
+      - "scripts/audit-spanish-navigation-expanded.mjs"
+      - "scripts/audit-game-cell-matrix.mjs"
+      - ".github/workflows/adm-e2e-matrix.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "scripts/audit-game-progression-expanded.mjs"
+      - "scripts/audit-spanish-navigation-expanded.mjs"
+      - "scripts/audit-game-cell-matrix.mjs"
+      - ".github/workflows/adm-e2e-matrix.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: adm-e2e-matrix-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  expanded-browser-matrix:
+    name: M4 expanded ADM browser matrix
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@v4
+      - name: Prepare Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Prepare Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Plan delta only against exact native baseline, otherwise full
+        shell: bash
+        run: |
+          set -euo pipefail
+          scope=full
+          if [ "$(git hash-object .github/workflows/ci.yml)" = "150a5bddb33609a82f36bb27be4af009320b38d6" ] &&
+             [ "$(git hash-object scripts/audit-game-progression.mjs)" = "5dccaf36b8f1f20bacfa024e914a2e6fe1807ab2" ] &&
+             [ "$(git hash-object scripts/audit-spanish-navigation.mjs)" = "ca702a95ef3e2aa5a67eb9464b4d0dd3131045e7" ]; then
+            scope=delta
+          fi
+          echo "M4_ADVISORY_SCOPE=$scope" >> "$GITHUB_ENV"
+          # No browser dependency: test both plans and a rejected invalid scope.
+          for script in scripts/audit-game-progression-expanded.mjs scripts/audit-spanish-navigation-expanded.mjs scripts/audit-game-cell-matrix.mjs; do
+            node --check "$script"
+          done
+          for script in scripts/audit-game-progression-expanded.mjs scripts/audit-spanish-navigation-expanded.mjs; do
+            M4_ADVISORY_SCOPE=full node "$script" --plan
+            M4_ADVISORY_SCOPE=delta node "$script" --plan
+            if M4_ADVISORY_SCOPE=invalid node "$script" --plan; then
+              echo "Invalid scope unexpectedly accepted"
+              exit 1
+            fi
+          done
+          echo "Advisory scope: $scope; delta requires native receipt for the exact checkout."
+      - name: Build exact checkout
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+      - name: Restore pinned Playwright browser cache
+        id: browser_cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: adm-e2e-matrix-ubuntu24.04-${{ runner.arch }}-playwright-1.56.1-chromium-v1
+      - name: Install isolated Chromium
+        run: |
+          npm install --prefix /tmp/adm-e2e-playwright --no-package-lock --no-audit --no-fund playwright@1.56.1
+          /tmp/adm-e2e-playwright/node_modules/.bin/playwright install --with-deps chromium
+      - name: Install Wrangler outside project
+        run: npm install --prefix /tmp/adm-e2e-wrangler --no-package-lock --no-audit --no-fund wrangler@4.50.0
+      - name: Run expanded browser audits
+        shell: bash
+        env:
+          M4_PLAYWRIGHT_ROOT: /tmp/adm-e2e-playwright
+          M4_BASE_URL: http://127.0.0.1:4173
+        run: |
+          set -euo pipefail
+          /tmp/adm-e2e-wrangler/node_modules/.bin/wrangler dev --config .output/server/wrangler.json --local --port 4173 --ip 127.0.0.1 > /tmp/adm-e2e-matrix-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          ready=0
+          for attempt in $(seq 1 45); do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:4173/ > /dev/null; then ready=1; break; fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then cat /tmp/adm-e2e-matrix-preview.log; exit 1; fi
+          failures=0
+          audit() {
+            local label=$1
+            shift
+            local code=0
+            "$@" || code=$?
+            printf 'ADM_E2E_MATRIX_RESULT %s exit=%s\n' "$label" "$code"
+            if [ "$code" -ne 0 ]; then failures=$((failures + 1)); fi
+          }
+          audit progression env M4_PLAYWRIGHT_ROOT="$M4_PLAYWRIGHT_ROOT" M4_BASE_URL="$M4_BASE_URL" node scripts/audit-game-progression-expanded.mjs
+          audit spanish env M4_PLAYWRIGHT_ROOT="$M4_PLAYWRIGHT_ROOT" M4_BASE_URL="$M4_BASE_URL" node scripts/audit-spanish-navigation-expanded.mjs
+          audit cell_matrix env M4_PLAYWRIGHT_ROOT="$M4_PLAYWRIGHT_ROOT" M4_BASE_URL="$M4_BASE_URL" node scripts/audit-game-cell-matrix.mjs
+          if [ "$failures" -ne 0 ]; then
+            echo "ADM E2E matrix audits failed: $failures"
+            cat /tmp/adm-e2e-matrix-preview.log
+            exit 1
+          fi
+      - name: Preserve matrix evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adm-e2e-matrix-evidence
+          path: |
+            m4-gameplay-evidence/
+            m4-spanish-evidence/
+            m4-cell-matrix-evidence/
+          if-no-files-found: warn
+          retention-days: 30
