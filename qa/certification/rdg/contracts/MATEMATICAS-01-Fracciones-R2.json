@@ -1,0 +1,54 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MATEMATICAS-01",
+  "revision": "2",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Fracciones"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b",
+  "plan_path": "qa/certification/rdg/plans/MATEMATICAS-01-Fracciones.json",
+  "plan_sha256": "24593fec38aadb6559a91f269555de6211f32fb701d32c456461067ba6b79400",
+  "data_path": "src/lib/rdg/arithmetic-pilots.ts",
+  "data_sha256": "8027c60b7217a3d00a16baa2c918d619ca613b6d1d6df3437110ae94460d07cb",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b",
+    "qa/certification/rdg/plans/MATEMATICAS-01-Fracciones.json": "24593fec38aadb6559a91f269555de6211f32fb701d32c456461067ba6b79400",
+    "src/lib/rdg/arithmetic-pilots.ts": "8027c60b7217a3d00a16baa2c918d619ca613b6d1d6df3437110ae94460d07cb",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "c0e219983926573953addcf6de85e5d89bfb5d5196ffafe0499ffb911141ae25",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/lib/rdg/arithmetic-review-entries.ts": "079a852c832abd1f99de52c6a20362654faa60ed284eb5ef61cf558cc92b62d0",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+  },
+  "objective_ids": [
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-05",
+    "FR-06"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/MATEMATICAS-01-Fracciones-Porcentajes-R2-pages.json",
+  "readiness_limit": "Ruta de Repaso publicada y recorrida. C09, criterios del banco, revisión docente y evaluación empírica pendientes.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 49404188145,
+    "ci": "SUCCESS",
+    "tested_sha": "5e1e539c41531b62c1aeb8af228962cc17371ea6",
+    "head_sha": "5e1e539c41531b62c1aeb8af228962cc17371ea6",
+    "event": "push",
+    "pages_run": 49405248639,
+    "pages_deploy_job": 152073390858,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "5e1e539c41531b62c1aeb8af228962cc17371ea6",
+    "observed_browser_evidence_sha256": "ea09548509fed2e952b62dbb16119d1cb0361406c3a322e7e0987999f7de7bd7"
+  }
+}

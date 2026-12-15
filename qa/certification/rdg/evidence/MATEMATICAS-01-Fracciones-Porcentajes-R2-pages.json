@@ -1,0 +1,335 @@
+{
+  "authority": "OBSERVED_PUBLIC_PAGES_TECHNICAL_REVIEW_NO_PASS",
+  "checkout": "5e1e539c41531b62c1aeb8af228962cc17371ea6",
+  "chromium": "131.0.6778.85",
+  "resources": {
+    "/desafio-gramatical/index.html": "9231050beb9f1663b7b5116ffb7294d11e548c3370e13269019b84bf59d628cf",
+    "/desafio-gramatical/assets/pages-fVl8F0hg.js": "0901c26c0bf8e90377c7c5f794b7eef540959beb20b8a29b3f37a597335dcd15",
+    "/desafio-gramatical/assets/jsx-runtime-Cltr0gcK.js": "e26f105e9234109963ded8d5eba4b903477be697960ecda8ea710c5151aab8c3",
+    "/desafio-gramatical/assets/grammar-DG3pXTdC.js": "b976211de62d70c1344f5cb0872550b8b10b92627a0b26761f0ce4075addeabd",
+    "/desafio-gramatical/assets/rotation-C0BzsfwT.js": "f29b7bc81d7c16f259dc6318dda40b5f197b6de866b046d0053bc99ea165ab94",
+    "/desafio-gramatical/assets/phuma-catalog-C9prwkI1.js": "f176fca542cd50b0dc46327e8414d88d3390a19d33ef8ec827f0cd55704d95ce",
+    "/desafio-gramatical/assets/study-context-DZDE67Sc.js": "51ed7569ba645972a2934561ae84d02e6b9f90c4d1ec16010d9e365cb7136be1",
+    "/desafio-gramatical/assets/styles-D9SwI7lA.css": "7c71dc29831e9c508fd8e766ba7705cd4d9393af04220512b082f62ee5eac984",
+    "/desafio-gramatical/assets/ReviewEntry-CqsJoHPo.js": "3dcd5ff015cdde51f08982cf5c6d76cae03a3d9df750ae1f1de594ecfc7b72e5",
+    "/desafio-gramatical/assets/soft-m1-BXrRRCOS.js": "5e27761d1eb785fbaf8ba335a9b29c68d3e57f2ed803c278bca959d5212349cf",
+    "/desafio-gramatical/assets/blandas-DuL2wCcL.js": "0198a925207c562f5605d30ab6c94223f861eaaf35ad75f524874c38de6541a1",
+    "/desafio-gramatical/assets/answer-position-B636pzRd.js": "18861ee3e4ae25c2df53bf8c26d7e8a82e7a36669c2913a04927debb28b577fc",
+    "/desafio-gramatical/assets/m3-grammar-Dijo5Fow.js": "bcf2a8e4d9284d7ba29af6906452d42f48d62a2056fedccf8d46f94bb215a4d4",
+    "/desafio-gramatical/assets/jugar-CNhfLIkf.js": "04c65b34beca48f64f8824fa5ab663ce27b0bf2d64ccfbf179898c9c8c6e60c9",
+    "/desafio-gramatical/assets/laboratorio-estadistica-BNZtyyIm.js": "8a84f315e0c69aa639a0039307f67cb33c3e51c9126bff7880c3ca09eb1a0726",
+    "/desafio-gramatical/assets/laboratorio-estadistica-ii-BwOYCdAB.js": "52021d598eb27218e9f6dc1b4aba2dc44fedcf8fa7557c8521a68f7a8977fd6c",
+    "/desafio-gramatical/assets/laboratorio-funciones-Iv7BExii.js": "6a051df5634e746f6e8ba7a6ecb6031b1481fc307760a52ae52728da5e507c08",
+    "/desafio-gramatical/assets/laboratorio-funciones-ii-CJyEJeeK.js": "70c1c14a26f660f3b7d9b880655e6ca2752d36ebd0c3099c63fbf473a670cac3",
+    "/desafio-gramatical/assets/laboratorio-geometria-b1jXbY8e.js": "2270669ca3cedca1aeb06a99e9af4931b8c9ad2ab2ceb8c3db4e1a6e7232993b",
+    "/desafio-gramatical/assets/reading-CrOHSV2G.js": "e8c45d09eb2a5823211a560f79ba7655cc771e49a7e0b991aa9b1edd18bcc32a",
+    "/desafio-gramatical/assets/lectura-D_DQk7RB.js": "7b871afb214100f2a03d5ce1db7513be1e26238cddf85f12dee88567aa82f361",
+    "/desafio-gramatical/assets/math-m1-Cz7hje0n.js": "2e4c98e28926c93ea375d42624472b2dcbc526db24fa1706e5dcfa0911ad633e",
+    "/desafio-gramatical/assets/matematicas-CPcMEiiL.js": "a74f92a5154ed7fb3693a5ca7bf467cad406783e86e34633f8cb989460d993c4",
+    "/desafio-gramatical/assets/science-m1-BZq56Rjh.js": "18cf3ffba6b150ec3121e4639d3b3ec9e12b92edab04f3fad4151a087a51f94c",
+    "/desafio-gramatical/assets/naturales-DbG-DWTh.js": "bc940e271019445c219f20cd1632202443a269f1736dd586e1df82baf6dd2d09",
+    "/desafio-gramatical/assets/writing-KkGD99Ik.js": "9ff3d2000d29e96a0296b70891976e1d18d61dfd0ee2ae65244a8339613846cb",
+    "/desafio-gramatical/assets/redaccion-DzBRnoh3.js": "8d7ad02c5e5b43504da0f895cef31421e2c24bc48e8146f2ee2b17328d5341a2",
+    "/desafio-gramatical/assets/social-m1-DNlcUR5v.js": "daffeb3ac4824cb19955f37930402fe2e80097ebf53e37080cbdb9a82bc29c16",
+    "/desafio-gramatical/assets/sociales-Bqbnyh1z.js": "70fda1aa9cdd744e4505394570e1b23d4119dc9353e6eb4c5c52cd9397be9067",
+    "/desafio-gramatical/assets/teacher-game-scopes-C9aov8OM.js": "edec9b5cbb9cb3fa069af6a171ec273581286b209a1b00b6afa5bf9607f96e6d",
+    "/desafio-gramatical/assets/routes-BqhFHeJS.js": "cc15fb413a1d8af9faafd41501bf682721ac5644dee6e3c5245bf85d678fbe73",
+    "/desafio-gramatical/assets/PerfectBadge-CMUlVsy4.js": "06701ac8beff35d57b2278e9ab0b44e7091fab2829242b7a87ceedfa7afdbce0",
+    "/desafio-gramatical/assets/math-m3-Cq5AE3hy.js": "b57194a41da25a254191175d82b13bbcbc183fa63f92498c3d16b707d6fd3e40",
+    "/desafio-gramatical/assets/science-m3-7i1WxuTS.js": "88f73dc1439a18f0efd50a4c8912e2d2ea86d58e3cc698ff2b83a52e47c45712",
+    "/desafio-gramatical/assets/operations-r5-BxYkn_us.js": "9acaa2872e8c4b77b1a3708e1e9cbd8934591740d9e3863d848d764832042cc6",
+    "/desafio-gramatical/assets/LearningBridge-BkwM1jOn.js": "4c34978e02deeb80a16c71f328a43f6b15ddb2d1a58789332d94172868d4b842",
+    "/desafio-gramatical/assets/CellReviewR4-CTLuQVUI.js": "ce1f8d01108effb7e4526aaf486325ea06b7cbded0bba1057d9beefe1fdc3fe7",
+    "/desafio-gramatical/assets/soft-m3-DvNLCJRc.js": "dd44389d1aef9aa3eb3eb9c748fe479a4bc77f17081a5fb95efc83e6f7b3afe7",
+    "/desafio-gramatical/assets/social-m3-D6t2U2t-.js": "e5ad34a25440e85d86caa4ac8ad61e77bd1df16678c68f1a4bf24cf847626d30",
+    "/desafio-gramatical/assets/SharedReview-B4XkfFxF.js": "296557d7295461376ae2895b1a81d375f6ebf01f8ec1139a3d5838b04460fdb9",
+    "/desafio-gramatical/assets/arithmetic-pilots-Cy1B_9EW.js": "747bba23461881613acb3d6c353ed6fa5edc0a85b4c1672f181fcee964fc2c52"
+  },
+  "out": [
+    {
+      "subtopic": "Fracciones",
+      "profile": "desktop",
+      "guided": 6,
+      "transfer": 6,
+      "reload_without_answers": true,
+      "return_preserves_selection": true,
+      "checked": [
+        {
+          "phase": "guided",
+          "i": 1
+        },
+        {
+          "phase": "guided",
+          "i": 2
+        },
+        {
+          "phase": "guided",
+          "i": 3
+        },
+        {
+          "phase": "guided",
+          "i": 4
+        },
+        {
+          "phase": "guided",
+          "i": 5
+        },
+        {
+          "phase": "guided",
+          "i": 6
+        },
+        {
+          "phase": "transfer",
+          "i": 1
+        },
+        {
+          "phase": "transfer",
+          "i": 2
+        },
+        {
+          "phase": "transfer",
+          "i": 3
+        },
+        {
+          "phase": "transfer",
+          "i": 4
+        },
+        {
+          "phase": "transfer",
+          "i": 5
+        },
+        {
+          "phase": "transfer",
+          "i": 6
+        }
+      ]
+    },
+    {
+      "subtopic": "Fracciones",
+      "profile": "mobile",
+      "guided": 6,
+      "transfer": 6,
+      "reload_without_answers": true,
+      "return_preserves_selection": true,
+      "checked": [
+        {
+          "phase": "guided",
+          "i": 1
+        },
+        {
+          "phase": "guided",
+          "i": 2
+        },
+        {
+          "phase": "guided",
+          "i": 3
+        },
+        {
+          "phase": "guided",
+          "i": 4
+        },
+        {
+          "phase": "guided",
+          "i": 5
+        },
+        {
+          "phase": "guided",
+          "i": 6
+        },
+        {
+          "phase": "transfer",
+          "i": 1
+        },
+        {
+          "phase": "transfer",
+          "i": 2
+        },
+        {
+          "phase": "transfer",
+          "i": 3
+        },
+        {
+          "phase": "transfer",
+          "i": 4
+        },
+        {
+          "phase": "transfer",
+          "i": 5
+        },
+        {
+          "phase": "transfer",
+          "i": 6
+        }
+      ]
+    },
+    {
+      "subtopic": "Porcentajes",
+      "profile": "desktop",
+      "guided": 8,
+      "transfer": 8,
+      "reload_without_answers": true,
+      "return_preserves_selection": true,
+      "checked": [
+        {
+          "phase": "guided",
+          "i": 1
+        },
+        {
+          "phase": "guided",
+          "i": 2
+        },
+        {
+          "phase": "guided",
+          "i": 3
+        },
+        {
+          "phase": "guided",
+          "i": 4
+        },
+        {
+          "phase": "guided",
+          "i": 5
+        },
+        {
+          "phase": "guided",
+          "i": 6
+        },
+        {
+          "phase": "guided",
+          "i": 7
+        },
+        {
+          "phase": "guided",
+          "i": 8
+        },
+        {
+          "phase": "transfer",
+          "i": 1
+        },
+        {
+          "phase": "transfer",
+          "i": 2
+        },
+        {
+          "phase": "transfer",
+          "i": 3
+        },
+        {
+          "phase": "transfer",
+          "i": 4
+        },
+        {
+          "phase": "transfer",
+          "i": 5
+        },
+        {
+          "phase": "transfer",
+          "i": 6
+        },
+        {
+          "phase": "transfer",
+          "i": 7
+        },
+        {
+          "phase": "transfer",
+          "i": 8
+        }
+      ]
+    },
+    {
+      "subtopic": "Porcentajes",
+      "profile": "mobile",
+      "guided": 8,
+      "transfer": 8,
+      "reload_without_answers": true,
+      "return_preserves_selection": true,
+      "checked": [
+        {
+          "phase": "guided",
+          "i": 1
+        },
+        {
+          "phase": "guided",
+          "i": 2
+        },
+        {
+          "phase": "guided",
+          "i": 3
+        },
+        {
+          "phase": "guided",
+          "i": 4
+        },
+        {
+          "phase": "guided",
+          "i": 5
+        },
+        {
+          "phase": "guided",
+          "i": 6
+        },
+        {
+          "phase": "guided",
+          "i": 7
+        },
+        {
+          "phase": "guided",
+          "i": 8
+        },
+        {
+          "phase": "transfer",
+          "i": 1
+        },
+        {
+          "phase": "transfer",
+          "i": 2
+        },
+        {
+          "phase": "transfer",
+          "i": 3
+        },
+        {
+          "phase": "transfer",
+          "i": 4
+        },
+        {
+          "phase": "transfer",
+          "i": 5
+        },
+        {
+          "phase": "transfer",
+          "i": 6
+        },
+        {
+          "phase": "transfer",
+          "i": 7
+        },
+        {
+          "phase": "transfer",
+          "i": 8
+        }
+      ]
+    }
+  ],
+  "new_pass": 0,
+  "native_ci": {
+    "run": 49404188145,
+    "event": "push",
+    "sha": "5e1e539c41531b62c1aeb8af228962cc17371ea6",
+    "conclusion": "success"
+  },
+  "native_pages": {
+    "run": 49405248639,
+    "sha": "5e1e539c41531b62c1aeb8af228962cc17371ea6",
+    "build_job": 152065553160,
+    "deploy_job": 152073390858,
+    "conclusion": "success",
+    "artifact": 16815903052,
+    "artifact_sha256": "d6c00ee553b866ced9fde942a9e4089f8f5bb348a0a9e686c1016a9c1f689b8c"
+  },
+  "limitations": [
+    "Observación de los recursos públicos con SHA estable, replicados localmente.",
+    "Chromium con vistas emuladas; estados docente y empírico pendientes.",
+    "El alcance de esta prueba es Repaso; C09 y la adjudicación individual se mantienen pendientes."
+  ]
+}
