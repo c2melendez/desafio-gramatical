@@ -24,7 +24,7 @@ process.stdout.write(JSON.stringify({proportions,idea,vocabulary}));
 export default defineConfig({
   base: "/desafio-gramatical/",
   define: { "import.meta.env.VITE_PAGES_REVIEW": JSON.stringify("true"), ADM_TEACHER_CANDIDATE_BATCH: candidateBatch },
-  resolve: { tsconfigPaths: true },
+  resolve: { tsconfigPaths: true, alias: {"@":fileURLToPath(new URL("./src",import.meta.url))} },
   plugins: [tanstackRouter({ target: "react", autoCodeSplitting: true }), tailwindcss(), viteReact()],
   build: {
     outDir: "pages-dist",
