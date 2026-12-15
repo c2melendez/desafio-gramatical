@@ -1,11 +1,11 @@
 import {conceptRule} from "@/lib/study-context";
 
 /** Retroalimentación de la norma original, sin inventar información ajena al ejercicio. */
-export function LearningFeedback({correct,subtopic,explanation,selected,expected,title}:{
- correct:boolean;subtopic:string;explanation?:string;selected?:string;expected?:string;title?:string;
+export function LearningFeedback({correct,subtopic,explanation,selected,expected,title,concept}:{
+ correct:boolean;subtopic:string;explanation?:string;selected?:string;expected?:string;title?:string;concept?:string;
 }){
  const source=explanation?.trim()??"";
- const criterion=conceptRule(subtopic);
+ const criterion=concept??conceptRule(subtopic);
  return <section className={`rounded-lg border-2 border-foreground p-4 space-y-2 ${correct?"bg-success-soft":"bg-destructive-soft"}`}
   aria-label="Explicación del resultado" aria-live="polite" data-testid="learning-feedback">
   <p className="font-bold">{title??(correct?"✓ ¡Correcto!":"✗ Revisa tu respuesta.")}</p>

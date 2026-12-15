@@ -1,0 +1,1046 @@
+{
+  "authority": "DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE",
+  "scope": {
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Proporciones"
+  },
+  "criteria_revision": "7.11",
+  "contract_ref": "qa/certification/rdg/contracts/MATEMATICAS-01-Proporciones-R2.json",
+  "contract_sha256": "16f767491ed3780b1c28d476481359ff262ed05efe1489ed39f13c9f6d43d2fb",
+  "prior_candidate_checkout": "0cc063cd329ace76a00d13fd2f68b1b4ba83d9e2",
+  "provider": "STAGED_CANDIDATE_NOT_LIVE",
+  "selection_protocol": "selectFrozen; verified against the projected candidates only",
+  "comparison": {
+    "paa_pages_sha": "55d953340bbb61ce62b841186b800c521d325884",
+    "candidates": 15,
+    "peers": 1358,
+    "pairs": 20370,
+    "exact_or_compound": 0,
+    "lexical": 0
+  },
+  "dependencies": {
+    "src/routes/index.tsx": "f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b",
+    "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json": "8fbb6241a4787845fcaeeebbcfd3a4c146cc0e66638c2f9354677e5f3e6931a9",
+    "src/lib/rdg/proportions-candidate.ts": "48fa48859592afe3d9bbbec07d5a4c158149df51ec926b5870678ec8ee5da67d",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "c0e219983926573953addcf6de85e5d89bfb5d5196ffafe0499ffb911141ae25",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/lib/rdg/arithmetic-review-entries.ts": "079a852c832abd1f99de52c6a20362654faa60ed284eb5ef61cf558cc92b62d0",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+    "qa/certification/rdg/proportions-game-candidates.mjs": "1cfbb4721bf4856e4928f015ae0ad91e8999f806dc2f1fa0aea59b5fc6675965",
+    "src/components/games/MathExerciseCard.tsx": "aad66f4374645b92ec94ce67d7bce1826fa485ba801b371f67e5073795ddc0bb",
+    "src/components/games/LearningFeedback.tsx": "bd85ee15f25cc20d4f6d7359d849d3e6f5d706ef9bfe1ca0a8be562b4b495a83",
+    "src/test/rdg-proportions-games-pilot.test.ts": "6b53fdd3dd6591b2a111ca687cbf4889005d4fba6f874c2ca31a0c892ca06f96",
+    "src/test/rdg-proportions-games-feedback.test.tsx": "c500fbce9017d9a1047e8a6cac9d5603a14681417d0fd1de036f5077e8adf9c6"
+  },
+  "records": [
+    {
+      "id": "math-m3-aritmetica-proporciones-clasificar-intermedio-10",
+      "objective": "PR-02",
+      "mode": "clasificar",
+      "level": "intermedio",
+      "previous_live_hash": "c430c7c4a9231f3975e61401fc456b4e18bc09af7c459a1bc602cafe20918c2e",
+      "previous_candidate_hash": "ea22998632adb2ab4b917664300d7b59bda7bdbe58cebed4cbc274257c1153df",
+      "content_sha256": "1300ce89323b887c90f6d75489a9f6262c5e452142e09555aab8fd3cec1b491b",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Interpretar una escala y convertir la distancia real a metros, PR-A2.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Reconstrucción matemática independiente desde datos visibles del caso, selección única y comprobación de subdecisiones del modo.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts",
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Evalúa resultado, magnitud intermedia y condición con valores y combinaciones de verdad que no se deducen del orden.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts"
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El caso declara datos, objetos de referencia, condiciones necesarias y la cantidad solicitada.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        },
+        "F": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        }
+      },
+      "pending": [
+        "F",
+        "G",
+        "H"
+      ],
+      "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-proporciones-clasificar-intermedio-11",
+      "objective": "PR-03",
+      "mode": "clasificar",
+      "level": "intermedio",
+      "previous_live_hash": "eb8763e21e4ab4c077f754949e517d4b365a17568a49e4a39dd2aeeadcb1cc3f",
+      "previous_candidate_hash": "cffe17d9d5c4779e9fc6c8c7741c93a04cd27345a0acfed7e852270b7fc13ee0",
+      "content_sha256": "adb403ed412469a468926ae6759031eac40288a11e65a5fcd2526f5b9f112e69",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Conservar trabajo total con productividad individual constante, PR-A3.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Reconstrucción matemática independiente desde datos visibles del caso, selección única y comprobación de subdecisiones del modo.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts",
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Evalúa resultado, magnitud intermedia y condición con valores y combinaciones de verdad que no se deducen del orden.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts"
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El caso declara datos, objetos de referencia, condiciones necesarias y la cantidad solicitada.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        },
+        "F": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        }
+      },
+      "pending": [
+        "F",
+        "G",
+        "H"
+      ],
+      "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-proporciones-clasificar-intermedio-12",
+      "objective": "PR-04",
+      "mode": "clasificar",
+      "level": "intermedio",
+      "previous_live_hash": "f71e042649bf447d2578439a12d302f6ae97a031fcfc79a3b732f6fd696bc8b9",
+      "previous_candidate_hash": "b0ba820cb6e84437fc762975bd258e51b9c209916b18962027490630b9d32493",
+      "content_sha256": "c5529782007abb809212e6a865807ecccfb4e798fc0897be1c039d917dfee80f",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Repartir un total según la suma y orden de las partes, PR-A4.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Reconstrucción matemática independiente desde datos visibles del caso, selección única y comprobación de subdecisiones del modo.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts",
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Evalúa resultado, magnitud intermedia y condición con valores y combinaciones de verdad que no se deducen del orden.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts"
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El caso declara datos, objetos de referencia, condiciones necesarias y la cantidad solicitada.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        },
+        "F": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        }
+      },
+      "pending": [
+        "F",
+        "G",
+        "H"
+      ],
+      "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-proporciones-clasificar-intermedio-13",
+      "objective": "PR-05",
+      "mode": "clasificar",
+      "level": "intermedio",
+      "previous_live_hash": "04574d641d3b81ad4e21ec7a92cd3b38365fd79be0c0e81c6aa204127cc61b12",
+      "previous_candidate_hash": "a798f713332713045ae8a38be7e992c4b71aa4bf14fba2be601cc6da3e0ac0d4",
+      "content_sha256": "497318b114906005991cc1a1f32980cdee710d289ff105a20f25c1c1fc73881c",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Calcular por separado el aporte de dos ritmos y sumar, PR-A5.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Reconstrucción matemática independiente desde datos visibles del caso, selección única y comprobación de subdecisiones del modo.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts",
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Evalúa resultado, magnitud intermedia y condición con valores y combinaciones de verdad que no se deducen del orden.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts"
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El caso declara datos, objetos de referencia, condiciones necesarias y la cantidad solicitada.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        },
+        "F": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        }
+      },
+      "pending": [
+        "F",
+        "G",
+        "H"
+      ],
+      "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-proporciones-clasificar-intermedio-14",
+      "objective": "PR-06",
+      "mode": "clasificar",
+      "level": "intermedio",
+      "previous_live_hash": "aaf98dcbf5e5e48b14ff04c3e956cc46e499abd946e22b6386f43ed1c8b47e14",
+      "previous_candidate_hash": "b5eee14cf1c0a19d86c08344da6e01e3d441dd901721a59eda31f834b31c181e",
+      "content_sha256": "6936550e371c52303ae7a49871304c2aa49ca41e9d226bf8efdf779f54bcc098",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Extraer el pigmento de cada mezcla con su propia razón, PR-A6.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Reconstrucción matemática independiente desde datos visibles del caso, selección única y comprobación de subdecisiones del modo.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts",
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Evalúa resultado, magnitud intermedia y condición con valores y combinaciones de verdad que no se deducen del orden.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts"
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El caso declara datos, objetos de referencia, condiciones necesarias y la cantidad solicitada.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        },
+        "F": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        }
+      },
+      "pending": [
+        "F",
+        "G",
+        "H"
+      ],
+      "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-proporciones-quiz-intermedio-10",
+      "objective": "PR-02",
+      "mode": "quiz",
+      "level": "intermedio",
+      "previous_live_hash": "c19a17084666873ea35a3ec9cb08a4007c3d3b74ffae8ea37bd323f6f733e2ef",
+      "previous_candidate_hash": "b536cb54131c36cfb6d04d15a17298ee363fcce06d0d9330e50254517180c7c1",
+      "content_sha256": "8ea7dc68eda785e25c1a66d2b002a82bc52b4e3c9d8d8879479a33d27acba959",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Interpretar una escala y convertir la distancia real a metros, PR-A2.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Reconstrucción matemática independiente desde datos visibles del caso, selección única y comprobación de subdecisiones del modo.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts",
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Cuatro alternativas numéricamente distintas, con errores de procedimiento distinguibles.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts"
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El caso declara datos, objetos de referencia, condiciones necesarias y la cantidad solicitada.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        },
+        "F": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        }
+      },
+      "pending": [
+        "F",
+        "G",
+        "H"
+      ],
+      "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-proporciones-quiz-intermedio-11",
+      "objective": "PR-03",
+      "mode": "quiz",
+      "level": "intermedio",
+      "previous_live_hash": "e1d5ffdced33f5d204dfa3e23f6a212315b8c5494788a1a99585be1e9159bba1",
+      "previous_candidate_hash": "4abb66e816306c424132c87af0c7088a873a6149df34ac1208ea875dc6e7c0cf",
+      "content_sha256": "61b919bfc797c4517de86abae45d708207c93c1c06311c7bfd1e927dc06b71a5",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Conservar trabajo total con productividad individual constante, PR-A3.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Reconstrucción matemática independiente desde datos visibles del caso, selección única y comprobación de subdecisiones del modo.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts",
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Cuatro alternativas numéricamente distintas, con errores de procedimiento distinguibles.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts"
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El caso declara datos, objetos de referencia, condiciones necesarias y la cantidad solicitada.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        },
+        "F": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        }
+      },
+      "pending": [
+        "F",
+        "G",
+        "H"
+      ],
+      "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-proporciones-quiz-intermedio-12",
+      "objective": "PR-04",
+      "mode": "quiz",
+      "level": "intermedio",
+      "previous_live_hash": "8471eb66f76d7003f287a7852def4e1c03bd75a06dd066668cb98983a74298f7",
+      "previous_candidate_hash": "13463c1d9b4a30dd68b41f1b4307dd7d475c2ae85b12b34e9e59407289e60418",
+      "content_sha256": "05ca862526aa876d6c417b7f4b2c586934ca63685f7f9071ee1f2fd77c1fb6a7",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Repartir un total según la suma y orden de las partes, PR-A4.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Reconstrucción matemática independiente desde datos visibles del caso, selección única y comprobación de subdecisiones del modo.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts",
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Cuatro alternativas numéricamente distintas, con errores de procedimiento distinguibles.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts"
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El caso declara datos, objetos de referencia, condiciones necesarias y la cantidad solicitada.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        },
+        "F": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        }
+      },
+      "pending": [
+        "F",
+        "G",
+        "H"
+      ],
+      "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-proporciones-quiz-intermedio-13",
+      "objective": "PR-05",
+      "mode": "quiz",
+      "level": "intermedio",
+      "previous_live_hash": "1ca22e23623e78a182a54ad257603fdc35246ece416efd3b8634fa8e4aa62429",
+      "previous_candidate_hash": "73d64bd58cb53ae9f350882ca7190d2bc5d7fa76b237d3475f51eac3d5c8ff72",
+      "content_sha256": "d478ff1e940be11863187ecfea07ff645590c1003991e89e4ce07f391488cf6a",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Calcular por separado el aporte de dos ritmos y sumar, PR-A5.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Reconstrucción matemática independiente desde datos visibles del caso, selección única y comprobación de subdecisiones del modo.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts",
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Cuatro alternativas numéricamente distintas, con errores de procedimiento distinguibles.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts"
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El caso declara datos, objetos de referencia, condiciones necesarias y la cantidad solicitada.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        },
+        "F": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        }
+      },
+      "pending": [
+        "F",
+        "G",
+        "H"
+      ],
+      "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-proporciones-quiz-intermedio-14",
+      "objective": "PR-06",
+      "mode": "quiz",
+      "level": "intermedio",
+      "previous_live_hash": "2f04cfc32069d653bddcedffe78395e579e1e8efbf0cee6668387b80f7119aeb",
+      "previous_candidate_hash": "a2990de70be2e9a042161d0b0202477ed9de145eb970a27dc32f794daaf3c422",
+      "content_sha256": "2bd560654c2d878c413ed2804246bc3ae7868a9943ae662b8662c8a7d8e4ae15",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Extraer el pigmento de cada mezcla con su propia razón, PR-A6.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Reconstrucción matemática independiente desde datos visibles del caso, selección única y comprobación de subdecisiones del modo.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts",
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Cuatro alternativas numéricamente distintas, con errores de procedimiento distinguibles.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts"
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El caso declara datos, objetos de referencia, condiciones necesarias y la cantidad solicitada.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        },
+        "F": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        }
+      },
+      "pending": [
+        "F",
+        "G",
+        "H"
+      ],
+      "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-proporciones-construir-intermedio-10",
+      "objective": "PR-02",
+      "mode": "construir",
+      "level": "intermedio",
+      "previous_live_hash": "cbab585962b1478d4af45338ecc01511f901aea0e8142c7b000a07019b893d6c",
+      "previous_candidate_hash": "b0f76bc528b7062c25cfd49d4ad85d1d48157920e79dec86d405af27e5e459e9",
+      "content_sha256": "b5cb6b986823ad5d00154a65c26dd25d64c10a67267f2ce8e8da9a282decfa0c",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Interpretar una escala y convertir la distancia real a metros, PR-A2.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Reconstrucción matemática independiente desde datos visibles del caso, selección única y comprobación de subdecisiones del modo.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts",
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Dos pasos con opciones numéricas disjuntas dentro de cada paso y feedback diferenciado.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts"
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El caso declara datos, objetos de referencia, condiciones necesarias y la cantidad solicitada.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        },
+        "F": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        }
+      },
+      "pending": [
+        "F",
+        "G",
+        "H"
+      ],
+      "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-proporciones-construir-intermedio-11",
+      "objective": "PR-03",
+      "mode": "construir",
+      "level": "intermedio",
+      "previous_live_hash": "74fcbec7cb82459977a8789f6354aae46d0aa004ca76a74898d20d488e91b808",
+      "previous_candidate_hash": "ca455913e7af06dea0f59ee15c74daca37ea5e03370b11c21586ac1f9063ee7a",
+      "content_sha256": "4d8fb2a524359f1e2266227e79e8c488e85f7799e68485ac3de3840800c61b92",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Conservar trabajo total con productividad individual constante, PR-A3.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Reconstrucción matemática independiente desde datos visibles del caso, selección única y comprobación de subdecisiones del modo.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts",
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Dos pasos con opciones numéricas disjuntas dentro de cada paso y feedback diferenciado.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts"
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El caso declara datos, objetos de referencia, condiciones necesarias y la cantidad solicitada.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        },
+        "F": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        }
+      },
+      "pending": [
+        "F",
+        "G",
+        "H"
+      ],
+      "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-proporciones-construir-intermedio-12",
+      "objective": "PR-04",
+      "mode": "construir",
+      "level": "intermedio",
+      "previous_live_hash": "feeb0c13cda9f4a7fb499d1ebd86a90ffa65db9fa925a7309410135877f52669",
+      "previous_candidate_hash": "46c76ad0e222574d9181f64a231b8531ccb20aaafc308494a6bc437f707ecbab",
+      "content_sha256": "52c9412e345b5fd5a6ea6769fad8000b73605bd6cc08c18d67bd732fec002cc6",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Repartir un total según la suma y orden de las partes, PR-A4.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Reconstrucción matemática independiente desde datos visibles del caso, selección única y comprobación de subdecisiones del modo.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts",
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Dos pasos con opciones numéricas disjuntas dentro de cada paso y feedback diferenciado.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts"
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El caso declara datos, objetos de referencia, condiciones necesarias y la cantidad solicitada.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        },
+        "F": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        }
+      },
+      "pending": [
+        "F",
+        "G",
+        "H"
+      ],
+      "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-proporciones-construir-intermedio-13",
+      "objective": "PR-05",
+      "mode": "construir",
+      "level": "intermedio",
+      "previous_live_hash": "a67d1599ee2200ed9a255701c9febe9ab5d5a4678b6e525e657feefe80a36ced",
+      "previous_candidate_hash": "ef14f9e2420dbf09a1b386e4969aa4b6e59e3ea7a0505a49a766877458aea278",
+      "content_sha256": "92ffdc2cfa8a2441cefcd7822b3b422ea4d306a420547fda2eee7010c93c9f86",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Calcular por separado el aporte de dos ritmos y sumar, PR-A5.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Reconstrucción matemática independiente desde datos visibles del caso, selección única y comprobación de subdecisiones del modo.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts",
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Dos pasos con opciones numéricas disjuntas dentro de cada paso y feedback diferenciado.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts"
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El caso declara datos, objetos de referencia, condiciones necesarias y la cantidad solicitada.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        },
+        "F": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        }
+      },
+      "pending": [
+        "F",
+        "G",
+        "H"
+      ],
+      "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "math-m3-aritmetica-proporciones-construir-intermedio-14",
+      "objective": "PR-06",
+      "mode": "construir",
+      "level": "intermedio",
+      "previous_live_hash": "1b58d0055d779fdcc602fae803c7c49415078817335205f0788f3dbca56a6aec",
+      "previous_candidate_hash": "f799b8da98e0396e91781adba18e90090c20dfe4787336c2b8f006eb8e500dde",
+      "content_sha256": "c6c88fb7caa5248702f147549551dbe436c8ca1f0799d8acb96c5a0299c903f0",
+      "criteria": {
+        "A": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Extraer el pigmento de cada mezcla con su propia razón, PR-A6.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "B": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Reconstrucción matemática independiente desde datos visibles del caso, selección única y comprobación de subdecisiones del modo.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts",
+          "oracle_status": "VERIFIED"
+        },
+        "C": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Dos pasos con opciones numéricas disjuntas dentro de cada paso y feedback diferenciado.",
+          "evidence_ref": "src/test/rdg-proportions-games-pilot.test.ts"
+        },
+        "D": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El caso declara datos, objetos de referencia, condiciones necesarias y la cantidad solicitada.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "E": {
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        },
+        "F": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
+        },
+        "G": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
+          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+        },
+        "H": {
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+        }
+      },
+      "pending": [
+        "F",
+        "G",
+        "H"
+      ],
+      "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
+      "semantic_status": "REVIEW"
+    }
+  ],
+  "new_pass": 0
+}

@@ -7,7 +7,7 @@
     {
       "id": "math-m3-aritmetica-proporciones-clasificar-intermedio-10",
       "previous_hash": "c430c7c4a9231f3975e61401fc456b4e18bc09af7c459a1bc602cafe20918c2e",
-      "candidate_hash": "ea22998632adb2ab4b917664300d7b59bda7bdbe58cebed4cbc274257c1153df",
+      "candidate_hash": "1300ce89323b887c90f6d75489a9f6262c5e452142e09555aab8fd3cec1b491b",
       "objective": "PR-02",
       "lesson": "PR-A2",
       "status": "REVIEW",
@@ -17,7 +17,7 @@
     {
       "id": "math-m3-aritmetica-proporciones-clasificar-intermedio-11",
       "previous_hash": "eb8763e21e4ab4c077f754949e517d4b365a17568a49e4a39dd2aeeadcb1cc3f",
-      "candidate_hash": "cffe17d9d5c4779e9fc6c8c7741c93a04cd27345a0acfed7e852270b7fc13ee0",
+      "candidate_hash": "adb403ed412469a468926ae6759031eac40288a11e65a5fcd2526f5b9f112e69",
       "objective": "PR-03",
       "lesson": "PR-A3",
       "status": "REVIEW",
@@ -27,7 +27,7 @@
     {
       "id": "math-m3-aritmetica-proporciones-clasificar-intermedio-12",
       "previous_hash": "f71e042649bf447d2578439a12d302f6ae97a031fcfc79a3b732f6fd696bc8b9",
-      "candidate_hash": "b0ba820cb6e84437fc762975bd258e51b9c209916b18962027490630b9d32493",
+      "candidate_hash": "c5529782007abb809212e6a865807ecccfb4e798fc0897be1c039d917dfee80f",
       "objective": "PR-04",
       "lesson": "PR-A4",
       "status": "REVIEW",
@@ -37,7 +37,7 @@
     {
       "id": "math-m3-aritmetica-proporciones-clasificar-intermedio-13",
       "previous_hash": "04574d641d3b81ad4e21ec7a92cd3b38365fd79be0c0e81c6aa204127cc61b12",
-      "candidate_hash": "a798f713332713045ae8a38be7e992c4b71aa4bf14fba2be601cc6da3e0ac0d4",
+      "candidate_hash": "497318b114906005991cc1a1f32980cdee710d289ff105a20f25c1c1fc73881c",
       "objective": "PR-05",
       "lesson": "PR-A5",
       "status": "REVIEW",
@@ -47,7 +47,7 @@
     {
       "id": "math-m3-aritmetica-proporciones-clasificar-intermedio-14",
       "previous_hash": "aaf98dcbf5e5e48b14ff04c3e956cc46e499abd946e22b6386f43ed1c8b47e14",
-      "candidate_hash": "b5eee14cf1c0a19d86c08344da6e01e3d441dd901721a59eda31f834b31c181e",
+      "candidate_hash": "6936550e371c52303ae7a49871304c2aa49ca41e9d226bf8efdf779f54bcc098",
       "objective": "PR-06",
       "lesson": "PR-A6",
       "status": "REVIEW",
@@ -57,7 +57,7 @@
     {
       "id": "math-m3-aritmetica-proporciones-quiz-intermedio-10",
       "previous_hash": "c19a17084666873ea35a3ec9cb08a4007c3d3b74ffae8ea37bd323f6f733e2ef",
-      "candidate_hash": "b536cb54131c36cfb6d04d15a17298ee363fcce06d0d9330e50254517180c7c1",
+      "candidate_hash": "8ea7dc68eda785e25c1a66d2b002a82bc52b4e3c9d8d8879479a33d27acba959",
       "objective": "PR-02",
       "lesson": "PR-A2",
       "status": "REVIEW",
@@ -67,7 +67,7 @@
     {
       "id": "math-m3-aritmetica-proporciones-quiz-intermedio-11",
       "previous_hash": "e1d5ffdced33f5d204dfa3e23f6a212315b8c5494788a1a99585be1e9159bba1",
-      "candidate_hash": "4abb66e816306c424132c87af0c7088a873a6149df34ac1208ea875dc6e7c0cf",
+      "candidate_hash": "61b919bfc797c4517de86abae45d708207c93c1c06311c7bfd1e927dc06b71a5",
       "objective": "PR-03",
       "lesson": "PR-A3",
       "status": "REVIEW",
@@ -77,7 +77,7 @@
     {
       "id": "math-m3-aritmetica-proporciones-quiz-intermedio-12",
       "previous_hash": "8471eb66f76d7003f287a7852def4e1c03bd75a06dd066668cb98983a74298f7",
-      "candidate_hash": "13463c1d9b4a30dd68b41f1b4307dd7d475c2ae85b12b34e9e59407289e60418",
+      "candidate_hash": "05ca862526aa876d6c417b7f4b2c586934ca63685f7f9071ee1f2fd77c1fb6a7",
       "objective": "PR-04",
       "lesson": "PR-A4",
       "status": "REVIEW",
@@ -87,7 +87,7 @@
     {
       "id": "math-m3-aritmetica-proporciones-quiz-intermedio-13",
       "previous_hash": "1ca22e23623e78a182a54ad257603fdc35246ece416efd3b8634fa8e4aa62429",
-      "candidate_hash": "73d64bd58cb53ae9f350882ca7190d2bc5d7fa76b237d3475f51eac3d5c8ff72",
+      "candidate_hash": "d478ff1e940be11863187ecfea07ff645590c1003991e89e4ce07f391488cf6a",
       "objective": "PR-05",
       "lesson": "PR-A5",
       "status": "REVIEW",
@@ -97,7 +97,7 @@
     {
       "id": "math-m3-aritmetica-proporciones-quiz-intermedio-14",
       "previous_hash": "2f04cfc32069d653bddcedffe78395e579e1e8efbf0cee6668387b80f7119aeb",
-      "candidate_hash": "a2990de70be2e9a042161d0b0202477ed9de145eb970a27dc32f794daaf3c422",
+      "candidate_hash": "2bd560654c2d878c413ed2804246bc3ae7868a9943ae662b8662c8a7d8e4ae15",
       "objective": "PR-06",
       "lesson": "PR-A6",
       "status": "REVIEW",
@@ -107,7 +107,7 @@
     {
       "id": "math-m3-aritmetica-proporciones-construir-intermedio-10",
       "previous_hash": "cbab585962b1478d4af45338ecc01511f901aea0e8142c7b000a07019b893d6c",
-      "candidate_hash": "b0f76bc528b7062c25cfd49d4ad85d1d48157920e79dec86d405af27e5e459e9",
+      "candidate_hash": "b5cb6b986823ad5d00154a65c26dd25d64c10a67267f2ce8e8da9a282decfa0c",
       "objective": "PR-02",
       "lesson": "PR-A2",
       "status": "REVIEW",
@@ -117,7 +117,7 @@
     {
       "id": "math-m3-aritmetica-proporciones-construir-intermedio-11",
       "previous_hash": "74fcbec7cb82459977a8789f6354aae46d0aa004ca76a74898d20d488e91b808",
-      "candidate_hash": "ca455913e7af06dea0f59ee15c74daca37ea5e03370b11c21586ac1f9063ee7a",
+      "candidate_hash": "4d8fb2a524359f1e2266227e79e8c488e85f7799e68485ac3de3840800c61b92",
       "objective": "PR-03",
       "lesson": "PR-A3",
       "status": "REVIEW",
@@ -127,7 +127,7 @@
     {
       "id": "math-m3-aritmetica-proporciones-construir-intermedio-12",
       "previous_hash": "feeb0c13cda9f4a7fb499d1ebd86a90ffa65db9fa925a7309410135877f52669",
-      "candidate_hash": "46c76ad0e222574d9181f64a231b8531ccb20aaafc308494a6bc437f707ecbab",
+      "candidate_hash": "52c9412e345b5fd5a6ea6769fad8000b73605bd6cc08c18d67bd732fec002cc6",
       "objective": "PR-04",
       "lesson": "PR-A4",
       "status": "REVIEW",
@@ -137,7 +137,7 @@
     {
       "id": "math-m3-aritmetica-proporciones-construir-intermedio-13",
       "previous_hash": "a67d1599ee2200ed9a255701c9febe9ab5d5a4678b6e525e657feefe80a36ced",
-      "candidate_hash": "ef14f9e2420dbf09a1b386e4969aa4b6e59e3ea7a0505a49a766877458aea278",
+      "candidate_hash": "92ffdc2cfa8a2441cefcd7822b3b422ea4d306a420547fda2eee7010c93c9f86",
       "objective": "PR-05",
       "lesson": "PR-A5",
       "status": "REVIEW",
@@ -147,7 +147,7 @@
     {
       "id": "math-m3-aritmetica-proporciones-construir-intermedio-14",
       "previous_hash": "1b58d0055d779fdcc602fae803c7c49415078817335205f0788f3dbca56a6aec",
-      "candidate_hash": "f799b8da98e0396e91781adba18e90090c20dfe4787336c2b8f006eb8e500dde",
+      "candidate_hash": "c6c88fb7caa5248702f147549551dbe436c8ca1f0799d8acb96c5a0299c903f0",
       "objective": "PR-06",
       "lesson": "PR-A6",
       "status": "REVIEW",

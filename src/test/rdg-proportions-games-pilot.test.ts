@@ -27,6 +27,10 @@ it("links the five missing Proporciones objectives in all play modes, with repro
   ).toEqual(manifest.rows);
   expect(new Set(rows.map((r) => r.id)).size).toBe(15);
   expect(new Set(rows.map((r) => `${r.objective}/${r.model.mode}`)).size).toBe(15);
+  const classification = rows.filter(({ model }) => model.mode === "clasificar");
+  expect(
+    new Set(classification.map(({ model }) => model.assertions.filter((a) => a.truth).length)),
+  ).toEqual(new Set([0, 2, 3]));
   for (const { model, objective, lesson, id, status, previous_hash, candidate_hash } of rows) {
     const values = Array.from(model.prompt.matchAll(/\d+/g), (m) => Number(m[0]));
     const [step, result] = solve[objective](values);
@@ -38,9 +42,33 @@ it("links the five missing Proporciones objectives in all play modes, with repro
     expect(Number(model.options[model.answerIndex])).toBe(result);
     expect(Number(model.steps[0].choices[model.steps[0].answerIndex])).toBe(step);
     expect(model.steps[1].choices[model.steps[1].answerIndex]).toBe(String(result));
-    expect(model.assertions.filter((a) => a.truth).map((a) => a.text)).toEqual([
-      `El resultado solicitado es ${result}.`,
-    ]);
+    for (const claim of model.assertions.filter((x) => x.text.startsWith("El resultado"))) {
+      const value = Number(claim.text.slice("El resultado solicitado es ".length, -1));
+      expect(claim.truth).toBe(value === result);
+    }
+    if (model.mode === "clasificar") {
+      const label = model.steps[0].label;
+      const middle = model.assertions.find((claim) => claim.text.startsWith(label + ":"));
+      expect(middle).toBeDefined();
+      expect(middle?.truth).toBe(Number(middle?.text.slice(label.length + 1, -1)) === step);
+      const rule = model.assertions.find(
+        (claim) => claim !== middle && !claim.text.startsWith("El resultado"),
+      );
+      expect(rule?.truth).toBe(["PR-02", "PR-04", "PR-06"].includes(objective));
+      expect(
+        model.assertions.filter((claim) => claim.text.startsWith("El resultado")),
+      ).toHaveLength(1);
+    }
+    if (model.mode === "construir") {
+      const steps = model.steps[0];
+      expect(
+        new Set(
+          steps.choices
+            .filter((_, i) => i !== steps.answerIndex)
+            .map((choice) => model.stepOptionExplanations[choice]),
+        ).size,
+      ).toBe(3);
+    }
     for (const choice of model.options) expect(model.optionExplanations[choice]).toBeTruthy();
     const live = mathM3R197CandidatePool(model.topic, model.subtopic, model.level, model.mode);
     expect(live).toHaveLength(50);
