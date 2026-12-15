@@ -9,8 +9,8 @@
   "contract_ref": "qa/certification/rdg/contracts/MATEMATICAS-01-Proporciones-R2.json",
   "contract_sha256": "16f767491ed3780b1c28d476481359ff262ed05efe1489ed39f13c9f6d43d2fb",
   "prior_candidate_checkout": "0cc063cd329ace76a00d13fd2f68b1b4ba83d9e2",
-  "provider": "STAGED_CANDIDATE_NOT_LIVE",
-  "selection_protocol": "selectFrozen; verified against the projected candidates only",
+  "provider": "STAGED_NATIVE_PREVIEW_NOT_LIVE",
+  "selection_protocol": "Mismo selector de rotación y sesión de diez rondas de Play, con memoria aislada por contexto y pool intermedio de 50 ejercicios por modo.",
   "comparison": {
     "paa_pages_sha": "55d953340bbb61ce62b841186b800c521d325884",
     "candidates": 15,
@@ -33,7 +33,11 @@
     "src/components/games/MathExerciseCard.tsx": "12e54902a074f8194f7d9d2deb6e0e61d1f10ae7690f7ef91b4563a372bc2172",
     "src/components/games/LearningFeedback.tsx": "377fafd3787a2d5a26ec0300826b4b724fc81d39d2a32ee84317b1a8b593e6d1",
     "src/test/rdg-proportions-games-pilot.test.ts": "6b53fdd3dd6591b2a111ca687cbf4889005d4fba6f874c2ca31a0c892ca06f96",
-    "src/test/rdg-proportions-games-feedback.test.tsx": "8413a1a2ea0a2de1702b057c000463871776e0f339b40be5ee8754253ae605dd"
+    "src/test/rdg-proportions-games-feedback.test.tsx": "b1004b552998f0551b5a2f15da3601a1925e61d5ba8afe2187d83daecbac305a",
+    "qa/certification/rdg/proportions-game-preview.tsx": "8a4d0c0f6fd3f851f8b039c6c2834349e6263b0b1507294c83c197bc5271d445",
+    "src/routes/matematicas.tsx": "f253ff44b703cffccbe1bfa3257e73caa318e6a580b2dbfe6258793024ecbf3f",
+    "scripts/rdg-shared-review-browser-entry.tsx": "8ed27a70636afa466548d06e88867da18411bf7d0f201b9c65d8ba2de2ef5013",
+    "scripts/audit-shared-review-browser.mjs": "b3eceb27ad3d17920339a33b8b9593adaa5cf4839707109d67eb4e1f817e596a"
   },
   "records": [
     {
@@ -71,32 +75,31 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El proveedor de revisión muestra el concepto, el motivo del error y la resolución en el recorrido de la partida. La explicación distingue cada afirmación errada.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "reason": "Usa la escala, calcula la distancia real y convierte centímetros a metros. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
-          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
-          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "E",
         "F",
         "G",
         "H"
@@ -139,32 +142,31 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El proveedor de revisión muestra el concepto, el motivo del error y la resolución en el recorrido de la partida. La explicación distingue cada afirmación errada.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "reason": "Calcula horas-persona y redistribuye el trabajo con productividad constante. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
-          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
-          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "E",
         "F",
         "G",
         "H"
@@ -207,32 +209,31 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El proveedor de revisión muestra el concepto, el motivo del error y la resolución en el recorrido de la partida. La explicación distingue cada afirmación errada.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "reason": "Suma las partes de la razón, obtiene el valor de una parte y lo aplica a la cantidad pedida. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
-          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
-          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "E",
         "F",
         "G",
         "H"
@@ -275,32 +276,31 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El proveedor de revisión muestra el concepto, el motivo del error y la resolución en el recorrido de la partida. La explicación distingue cada afirmación errada.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "reason": "Calcula dos aportes a partir de tasas y duraciones y suma sus volúmenes. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
-          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
-          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "E",
         "F",
         "G",
         "H"
@@ -343,32 +343,31 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El proveedor de revisión muestra el concepto, el motivo del error y la resolución en el recorrido de la partida. La explicación distingue cada afirmación errada.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "reason": "Calcula la parte del componente en dos mezclas con denominadores distintos y suma las cantidades. Tiene la mayor carga de datos del lote. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
-          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
-          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "E",
         "F",
         "G",
         "H"
@@ -411,32 +410,31 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La interfaz vigente de Quiz muestra la causa de la opción elegida; falta presentar el concepto específico en el proveedor aprobado.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El proveedor de revisión muestra el concepto, el motivo del error y la resolución en el recorrido de la partida. La explicación depende del distractor elegido.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "reason": "Usa la escala, calcula la distancia real y convierte centímetros a metros. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
-          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
-          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "E",
         "F",
         "G",
         "H"
@@ -479,32 +477,31 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La interfaz vigente de Quiz muestra la causa de la opción elegida; falta presentar el concepto específico en el proveedor aprobado.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El proveedor de revisión muestra el concepto, el motivo del error y la resolución en el recorrido de la partida. La explicación depende del distractor elegido.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "reason": "Calcula horas-persona y redistribuye el trabajo con productividad constante. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
-          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
-          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "E",
         "F",
         "G",
         "H"
@@ -547,32 +544,31 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La interfaz vigente de Quiz muestra la causa de la opción elegida; falta presentar el concepto específico en el proveedor aprobado.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El proveedor de revisión muestra el concepto, el motivo del error y la resolución en el recorrido de la partida. La explicación depende del distractor elegido.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "reason": "Suma las partes de la razón, obtiene el valor de una parte y lo aplica a la cantidad pedida. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
-          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
-          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "E",
         "F",
         "G",
         "H"
@@ -615,32 +611,31 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La interfaz vigente de Quiz muestra la causa de la opción elegida; falta presentar el concepto específico en el proveedor aprobado.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El proveedor de revisión muestra el concepto, el motivo del error y la resolución en el recorrido de la partida. La explicación depende del distractor elegido.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "reason": "Calcula dos aportes a partir de tasas y duraciones y suma sus volúmenes. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
-          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
-          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "E",
         "F",
         "G",
         "H"
@@ -683,32 +678,31 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La interfaz vigente de Quiz muestra la causa de la opción elegida; falta presentar el concepto específico en el proveedor aprobado.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El proveedor de revisión muestra el concepto, el motivo del error y la resolución en el recorrido de la partida. La explicación depende del distractor elegido.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "reason": "Calcula la parte del componente en dos mezclas con denominadores distintos y suma las cantidades. Tiene la mayor carga de datos del lote. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
-          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
-          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "E",
         "F",
         "G",
         "H"
@@ -751,32 +745,31 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El proveedor de revisión muestra el concepto, el motivo del error y la resolución en el recorrido de la partida. La explicación distingue cada paso errado.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "reason": "Usa la escala, calcula la distancia real y convierte centímetros a metros. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
-          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
-          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "E",
         "F",
         "G",
         "H"
@@ -819,32 +812,31 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El proveedor de revisión muestra el concepto, el motivo del error y la resolución en el recorrido de la partida. La explicación distingue cada paso errado.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "reason": "Calcula horas-persona y redistribuye el trabajo con productividad constante. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
-          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
-          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "E",
         "F",
         "G",
         "H"
@@ -887,32 +879,31 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El proveedor de revisión muestra el concepto, el motivo del error y la resolución en el recorrido de la partida. La explicación distingue cada paso errado.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "reason": "Suma las partes de la razón, obtiene el valor de una parte y lo aplica a la cantidad pedida. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
-          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
-          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "E",
         "F",
         "G",
         "H"
@@ -955,32 +946,31 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El proveedor de revisión muestra el concepto, el motivo del error y la resolución en el recorrido de la partida. La explicación distingue cada paso errado.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "reason": "Calcula dos aportes a partir de tasas y duraciones y suma sus volúmenes. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
-          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
-          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "E",
         "F",
         "G",
         "H"
@@ -1023,32 +1013,31 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "El proveedor de revisión muestra el concepto, el motivo del error y la resolución en el recorrido de la partida. La explicación distingue cada paso errado.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "El piloto combina dos decisiones en intermedio; queda por calibrar la progresión con básico y avanzado y verificar la distribución esperada.",
+          "reason": "Calcula la parte del componente en dos mezclas con denominadores distintos y suma las cantidades. Tiene la mayor carga de datos del lote. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Cotejo de exclusividad contra PAA publicado y reservado sin señales; falta validar la distribución en partidas del proveedor sucesor.",
-          "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
+          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se verificó el componente en local por acierto y error; falta la comprobación del proveedor aprobado en el artefacto publicado.",
-          "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
+          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "E",
         "F",
         "G",
         "H"
@@ -1057,5 +1046,25 @@
       "semantic_status": "REVIEW"
     }
   ],
-  "new_pass": 0
+  "new_pass": 0,
+  "preview_observations": {
+    "difficulty": {
+      "scope": "Revisión editorial de las habilidades intermedias del plan. Comparación con el ejercicio directo básico y la situación compuesta avanzada de PR-07; falta calibración por familia entre niveles."
+    },
+    "distribution": {
+      "modes": 3,
+      "seeds_per_mode": 500,
+      "games_per_seed": 5,
+      "games_total": 7500,
+      "bank_size_per_mode": 50,
+      "candidate_families_per_mode": 5,
+      "first_game_without_candidate_per_mode": 156,
+      "coverage_at_five_games_per_mode": 50,
+      "repeats_in_each_cycle": 0,
+      "scope": "Rotación del nivel intermedio con el banco ordinario; el proveedor conserva la selección de Play y no impone cuotas por familia."
+    },
+    "experience": {
+      "scope": "Pruebas locales del feedback al acertar y errar en los 15 ID y del recorrido completo de diez rondas de cada modo. El workflow M4 incluye Chromium y Firefox con vista de escritorio y móvil emulado; el artefacto público sigue pendiente."
+    }
+  }
 }
