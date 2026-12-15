@@ -963,7 +963,8 @@ test('ESPANOL-01 keeps Idea principal independent of the seven Vocabulario Quiz'
  const vocab={block_id:contract.block_id,scope:contract.subtopic_scope,phase:'P2',rdg_status:contract.status,contract_path,
   selection_paths:['qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R2-base-quiz.json'],ledger_paths:[]};
  const live=await loadOperationalFront(vocab);
- assert.deepEqual(live.stale_dependencies,[contract.data_path]);
+ assert.deepEqual(live.stale_dependencies,[]);
+ assert.equal(live.counts.revalidation,0);assert.equal(live.counts.review,7);
  const previewPath='src/components/review/ReviewEntry.tsx';
  const preview=readFileSync(previewPath,'utf8');
  const changedPreview=preview.replace('rdg:', 'different-progress-namespace:');
@@ -974,8 +975,19 @@ test('ESPANOL-01 keeps Idea principal independent of the seven Vocabulario Quiz'
  assert.equal(live.counts.new_pass,0);
  const currentDispatch=productionDispatch([idea,vocab],[{block_id:vocab.block_id,...live,work_queue:prioritizePending(live,[])}]);
  assert.deepEqual(currentDispatch.first_wave.map(x=>x.scope),[idea.scope,vocab.scope]);
- assert.equal(currentDispatch.lanes[1].review_candidates,0);
- // Re-run the original seven-item control only with its own published vocabulary data.
+ assert.equal(currentDispatch.lanes[1].review_candidates,7);
+ // Preserve exact historical bytes; reject any material mutation to the
+ // current data (not just arbitrary changes in the shared dispatcher).
+ const data=readFileSync(contract.data_path,'utf8');
+ const previous=execFileSync('git',['show','080c152e9a43fcb958675854cf0944e670b8839a:'+contract.data_path]);
+ assert.deepEqual(scopedReviewDependency(contract.block_id,contract.data_path,contract.dependency_hashes[contract.data_path]),previous);
+ for(const mutation of [data.replace('El aviso del concierto','Otro aviso'),data.replace('Después del apagón','Durante el apagón'),data+'\n// unexpected material drift']){
+  assert.notEqual(mutation,data);const altered=Buffer.from(mutation);
+  assert.deepEqual(scopedReviewDependency(contract.block_id,contract.data_path,contract.dependency_hashes[contract.data_path],()=>altered),altered);
+ }
+ const originalBytes=Buffer.from(data);
+ assert.deepEqual(scopedReviewDependency('NATURALES-01',contract.data_path,contract.dependency_hashes[contract.data_path],()=>originalBytes),originalBytes);
+ // Compare with the existing historical seven-item control; no new bank or selection.
  const {liveInventory}=await import('./incremental-index.mjs');
  const original=execFileSync('git',['show','012450e94a4c5893da130d65866907fec3151854:'+contract.data_path]);
  const locations=new Map();

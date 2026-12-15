@@ -87,6 +87,22 @@ export function r142HistoricalDependency(path,expected,actual){
 export function scopedReviewDependency(scope,path,expected,read=readFileSync){
  const actual=read(path);
  if(hash(actual)===expected)return actual;
+ // Vocabulario R2: exact title-only transfer rewording. The published route
+ // at 2a23f79f (CI 49637355486 / M4 152874717285, Pages 49638887711)
+ // executed all 5+5 tasks in Chromium/Firefox desktop/mobile. Preserve only
+ // the historical readiness dependency, not a criterion PASS or new REUSE.
+ if(scope==='ESPANOL-01'&&path==='src/lib/rdg/vocabulary-candidate.ts'&&expected==='53244e9d8ce60db0d6916ca845db04d63cff515023b5862c48ae00d0b5ac4d34'&&hash(actual)==='ffad0b6a0adf3d92517de5d4a6fab784609348189362dc76ecc43e902933c3ba'){
+  const titles=[["El aviso del concierto","Comprobar la reformulación"],["El suministro de agua","Resolver el contraste sin ayudas"],["Después del apagón","Descartar un significado habitual"],["El manual de los relojes","Mantener la condición del enunciado"],["Dos documentos sobre una vasija","Leer el grado de certeza de cada fuente"]];
+  let src=actual.toString('utf8');
+  for(const [now,prior] of titles){
+   const from='      title: "'+now+'",',to='      title: "'+prior+'",';
+   if(src.split(from).length!==2)return actual;
+   src=src.replace(from,to);
+  }
+  const previous=Buffer.from(src,'utf8');
+  return hash(previous)===expected?previous:actual;
+ }
+
  if(["ESPANOL-01","NATURALES-01"].includes(scope)&&path==="src/components/review/ReadingCellCandidateShell.tsx"&&expected==="2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145"){
   const previous=historicalReadingCellShell(actual);
   return hash(previous)===expected?previous:actual;
