@@ -1,4 +1,7 @@
 // Isolated M4 fixture: explicit candidates, no public routes or admissions.
+import {createMemoryHistory,createRootRoute,createRouter,RouterProvider} from "@tanstack/react-router";
+import {MathPlaySession} from "../src/routes/matematicas";
+import {createProportionsPreviewProvider,type ProportionsGameCandidate} from "../qa/certification/rdg/proportions-game-preview";
 import {createRoot} from "react-dom/client";
 import {SharedReview} from "../src/components/review/SharedReview";
 import {PROPORTIONS_REVIEW} from "../src/lib/rdg/proportions-candidate";
@@ -6,10 +9,23 @@ import {INFERENCE_REVIEW} from "../src/lib/rdg/inference-candidate";
 import {CRITICAL_REVIEW} from "../src/lib/rdg/critical-candidate";
 import {GENETICS_REVIEW} from "../src/lib/rdg/genetics-candidate";
 import {VOCABULARY_REVIEW} from "../src/lib/rdg/vocabulary-candidate";
+declare const ADM_PROPORTIONS_GAME_MODELS: readonly ProportionsGameCandidate[];
 const routes={proportions:PROPORTIONS_REVIEW,inference:INFERENCE_REVIEW,critical:CRITICAL_REVIEW,genetics:GENETICS_REVIEW,vocabulary:VOCABULARY_REVIEW} as const;
 const q=new URLSearchParams(location.search),scope=q.get("route")??"";
-if(!Object.hasOwn(routes,scope))throw Error("Unknown isolated candidate");
+const app=createRoot(document.getElementById("app")!);
+
+if(scope==="proportions-game"){
+ const mode=q.get("mode");
+ if(mode!=="clasificar"&&mode!=="quiz"&&mode!=="construir")throw Error("Unknown preview mode");
+ let seed=11;
+ const preview={...createProportionsPreviewProvider(ADM_PROPORTIONS_GAME_MODELS),random:()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)};
+ const root=createRootRoute({component:()=> <MathPlaySession selection={{subtema:"Proporciones",modo:mode,nivel:"intermedio"}} preview={preview}/>});
+ const router=createRouter({routeTree:root,history:createMemoryHistory({initialEntries:["/"]})});
+ app.render(<RouterProvider router={router}/>);
+}else{
+ if(!Object.hasOwn(routes,scope))throw Error("Unknown isolated candidate");
 const route=routes[scope as keyof typeof routes],href="/?"+new URLSearchParams({route:scope});
-createRoot(document.getElementById("app")!).render(q.has("repaso")
+app.render(q.has("repaso")
  ? <SharedReview key={scope} route={route} progressKey={"rdg:shared-candidate:"+scope+":r1"} back={<a href={href}>Volver a los juegos</a>}/>
  : <main><h1>{route.title}</h1><a href={href+"&repaso=1"}>Modo Repaso · Candidato</a></main>);
+}

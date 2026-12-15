@@ -1,7 +1,7 @@
 import {savePerfect,newAttemptId} from "@/lib/perfect-achievements";
 import {PerfectBadge} from "@/components/games/PerfectBadge";
 import {createFileRoute,Link} from "@tanstack/react-router";
-import {useEffect,useState,useRef} from "react";
+import {useEffect,useState,useRef,type ComponentType,type ComponentProps} from "react";
 import {emptyLedger,recordRound,roundResult} from "@/lib/round-ledger";
 import {LEVELS,LEVEL_LABEL,saveHistory,type Level,type Mode,type Mistake} from "@/lib/grammar";
 import {mathTopic,MATH_SUBTOPICS,MATH_MODES,type MathModel} from "@/lib/math-m1";
@@ -12,7 +12,7 @@ import {gameNames} from "@/lib/phuma-catalog";
 import {studyReturn} from "@/lib/study-context";
 import {GameSessionHeader,ROUNDS_PER_GAME} from "@/components/games/GameSessionHeader";
 import {MathExerciseCard} from "@/components/games/MathExerciseCard";
-import {rotationKey,readRotation,selectRotation,recordRotation,writeRotation} from "@/lib/rotation";
+import {rotationKey,readRotation,selectRotation,recordRotation,writeRotation,emptyRotation,type RotationState} from "@/lib/rotation";
 import {selectOperationsRotation} from "@/lib/operations-rotation";
 
 export const Route=createFileRoute("/matematicas")({
@@ -26,7 +26,20 @@ export const Route=createFileRoute("/matematicas")({
  component:MathPlay,
 });
 function MathPlay(){
- const {subtema,modo,nivel}=Route.useSearch();
+ return <MathPlaySession selection={Route.useSearch()}/>;
+}
+
+type MathSelection={subtema:string;modo:Mode;nivel:Level};
+type MathPreviewProvider={
+ pool: typeof mathM3R197CandidatePool;
+ Card: ComponentType<ComponentProps<typeof MathExerciseCard>>;
+ random?: ()=>number;
+};
+
+export function MathPlaySession({selection:{subtema,modo,nivel},preview}:{
+ selection:MathSelection;
+ preview?:MathPreviewProvider;
+}){
  const topic=mathTopic(subtema);
  const returnTo=studyReturn(topic,subtema,modo,nivel,"matematicas");
  const [run,setRun]=useState(0);
@@ -39,20 +52,23 @@ function MathPlay(){
  const ledger=useRef(emptyLedger());
  const advanced=useRef(-1);
  const attemptId=useRef("");
+ const previewRotations=useRef(new Map<string,RotationState>());
+ const pool=preview?.pool??mathM3R197CandidatePool;
  useEffect(()=>{
-  const bank=mathM3R197CandidatePool(topic,subtema,nivel,modo),key=rotationKey("matematicas",topic,subtema,modo,nivel);
-  const rotation=readRotation(key,bank.map(x=>x.id));
-  const chosen=(subtema==="Operaciones"?selectOperationsRotation:selectRotation)(bank,rotation,ROUNDS_PER_GAME);
+  const bank=pool(topic,subtema,nivel,modo),key=rotationKey("matematicas",topic,subtema,modo,nivel);
+  const rotation=preview?(previewRotations.current.get(key)??emptyRotation()):readRotation(key,bank.map(x=>x.id));
+  const chosen=(subtema==="Operaciones"?selectOperationsRotation:selectRotation)(bank,rotation,ROUNDS_PER_GAME,preview?.random);
   ledger.current=emptyLedger();advanced.current=-1;attemptId.current=newAttemptId();
   setItems(chosen);setIndex(0);setCorrect(0);setTotal(0);setScore(0);setStreak(0);setBest(0);setMistakes([]);setFinished(false);
- },[topic,subtema,nivel,modo,run]);
+ },[topic,subtema,nivel,modo,run,pool,preview]);
  const report=(ok:boolean,given:string)=>{
   if(!items||total>index)return;
-  const item=items[index],bank=mathM3R197CandidatePool(topic,subtema,nivel,modo),key=rotationKey("matematicas",topic,subtema,modo,nivel);
+  const item=items[index],bank=pool(topic,subtema,nivel,modo),key=rotationKey("matematicas",topic,subtema,modo,nivel);
   const updated=recordRound(ledger.current,{id:item.id,correct:ok});
   if(updated===ledger.current)return;
   ledger.current=updated;
-  writeRotation(key,recordRotation(readRotation(key,bank.map(x=>x.id)),item.id,ok));
+  if(preview)previewRotations.current.set(key,recordRotation(previewRotations.current.get(key)??emptyRotation(),item.id,ok));
+  else writeRotation(key,recordRotation(readRotation(key,bank.map(x=>x.id)),item.id,ok));
   setTotal(updated.events.length);setCorrect(updated.correct);setScore(updated.score);setStreak(updated.streak);setBest(updated.bestStreak);
   if(!ok)setMistakes(ms=>[...ms,{prompt:item.prompt,given,correct:item.expected,exp:item.explanation}]);
  };
@@ -62,8 +78,10 @@ function MathPlay(){
   if(index===items.length-1){
    const result=roundResult(ledger.current);
    if(!result.finished)return;
-   savePerfect(returnTo,ledger.current,attemptId.current);saveHistory({date:new Date().toISOString(),mode:modo,level:nivel,score:result.score,correct:result.correct,total:result.attempted,bestStreak:ledger.current.bestStreak,
+   if(!preview){
+    savePerfect(returnTo,ledger.current,attemptId.current);saveHistory({date:new Date().toISOString(),mode:modo,level:nivel,score:result.score,correct:result.correct,total:result.attempted,bestStreak:ledger.current.bestStreak,
     area:"matematicas",topic,subtopic:subtema});
+   }
    setFinished(true);
   }else setIndex(i=>i+1);
  };
@@ -72,7 +90,7 @@ function MathPlay(){
  const names=gameNames(topic),title=modo==="quiz"&&subtema==="Funciones"?"Interpreta la función":modo==="quiz"&&subtema==="Inecuaciones"?"Lee la recta numérica":names[modo],levelName=nivel==="principiante"?"Básico":LEVEL_LABEL[nivel];
  if(finished){
   return <main id="contenido-principal" tabIndex={-1} className="mx-auto max-w-xl px-4 py-8 space-y-5">
-   <h1 className="text-3xl font-black">¡Reto matemático completado!</h1><PerfectBadge visible={roundResult(ledger.current).approved100}/>
+   <h1 className="text-3xl font-black">¡Reto matemático completado!</h1><PerfectBadge visible={!preview&&roundResult(ledger.current).approved100}/>
    <p>{topic} · {subtema} · {title} · {levelName}</p>
    <div className="grid grid-cols-3 gap-2 text-center">
     <div className="card-ink p-3"><p className="text-xs">Puntaje</p><strong className="text-2xl text-primary">{score}</strong></div>
@@ -93,7 +111,7 @@ function MathPlay(){
   </main>;
  }
  const item=items[index];
- const Card=Object.hasOwn(R173_PREDECESSORS,item.id)?MathExerciseCardR181:MathExerciseCard;
+ const Card=preview?.Card??(Object.hasOwn(R173_PREDECESSORS,item.id)?MathExerciseCardR181:MathExerciseCard);
  return <main id="contenido-principal" tabIndex={-1} className="mx-auto max-w-2xl px-4 py-5 space-y-5">
   <GameSessionHeader context={`${subtema} · ${levelName}`} title={title} round={index+1} score={score}
    streak={streak} onRestart={()=>setRun(x=>x+1)} returnTo={returnTo}/>
