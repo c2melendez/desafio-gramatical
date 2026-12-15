@@ -30,10 +30,10 @@
     "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
     "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
     "qa/certification/rdg/proportions-game-candidates.mjs": "1cfbb4721bf4856e4928f015ae0ad91e8999f806dc2f1fa0aea59b5fc6675965",
-    "src/components/games/MathExerciseCard.tsx": "aad66f4374645b92ec94ce67d7bce1826fa485ba801b371f67e5073795ddc0bb",
-    "src/components/games/LearningFeedback.tsx": "bd85ee15f25cc20d4f6d7359d849d3e6f5d706ef9bfe1ca0a8be562b4b495a83",
+    "src/components/games/MathExerciseCard.tsx": "12e54902a074f8194f7d9d2deb6e0e61d1f10ae7690f7ef91b4563a372bc2172",
+    "src/components/games/LearningFeedback.tsx": "377fafd3787a2d5a26ec0300826b4b724fc81d39d2a32ee84317b1a8b593e6d1",
     "src/test/rdg-proportions-games-pilot.test.ts": "6b53fdd3dd6591b2a111ca687cbf4889005d4fba6f874c2ca31a0c892ca06f96",
-    "src/test/rdg-proportions-games-feedback.test.tsx": "c500fbce9017d9a1047e8a6cac9d5603a14681417d0fd1de036f5077e8adf9c6"
+    "src/test/rdg-proportions-games-feedback.test.tsx": "8413a1a2ea0a2de1702b057c000463871776e0f339b40be5ee8754253ae605dd"
   },
   "records": [
     {
@@ -71,9 +71,9 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "ASSESSED_SUFFICIENT",
-          "score": 3,
-          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
@@ -96,6 +96,7 @@
         }
       },
       "pending": [
+        "E",
         "F",
         "G",
         "H"
@@ -138,9 +139,9 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "ASSESSED_SUFFICIENT",
-          "score": 3,
-          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
@@ -163,6 +164,7 @@
         }
       },
       "pending": [
+        "E",
         "F",
         "G",
         "H"
@@ -205,9 +207,9 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "ASSESSED_SUFFICIENT",
-          "score": 3,
-          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
@@ -230,6 +232,7 @@
         }
       },
       "pending": [
+        "E",
         "F",
         "G",
         "H"
@@ -272,9 +275,9 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "ASSESSED_SUFFICIENT",
-          "score": 3,
-          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
@@ -297,6 +300,7 @@
         }
       },
       "pending": [
+        "E",
         "F",
         "G",
         "H"
@@ -339,9 +343,9 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "ASSESSED_SUFFICIENT",
-          "score": 3,
-          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
@@ -364,6 +368,7 @@
         }
       },
       "pending": [
+        "E",
         "F",
         "G",
         "H"
@@ -406,9 +411,9 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "ASSESSED_SUFFICIENT",
-          "score": 3,
-          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "La interfaz vigente de Quiz muestra la causa de la opción elegida; falta presentar el concepto específico en el proveedor aprobado.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
@@ -431,6 +436,7 @@
         }
       },
       "pending": [
+        "E",
         "F",
         "G",
         "H"
@@ -473,9 +479,9 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "ASSESSED_SUFFICIENT",
-          "score": 3,
-          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "La interfaz vigente de Quiz muestra la causa de la opción elegida; falta presentar el concepto específico en el proveedor aprobado.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
@@ -498,6 +504,7 @@
         }
       },
       "pending": [
+        "E",
         "F",
         "G",
         "H"
@@ -540,9 +547,9 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "ASSESSED_SUFFICIENT",
-          "score": 3,
-          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "La interfaz vigente de Quiz muestra la causa de la opción elegida; falta presentar el concepto específico en el proveedor aprobado.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
@@ -565,6 +572,7 @@
         }
       },
       "pending": [
+        "E",
         "F",
         "G",
         "H"
@@ -607,9 +615,9 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "ASSESSED_SUFFICIENT",
-          "score": 3,
-          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "La interfaz vigente de Quiz muestra la causa de la opción elegida; falta presentar el concepto específico en el proveedor aprobado.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
@@ -632,6 +640,7 @@
         }
       },
       "pending": [
+        "E",
         "F",
         "G",
         "H"
@@ -674,9 +683,9 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "ASSESSED_SUFFICIENT",
-          "score": 3,
-          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "La interfaz vigente de Quiz muestra la causa de la opción elegida; falta presentar el concepto específico en el proveedor aprobado.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
@@ -699,6 +708,7 @@
         }
       },
       "pending": [
+        "E",
         "F",
         "G",
         "H"
@@ -741,9 +751,9 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "ASSESSED_SUFFICIENT",
-          "score": 3,
-          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
@@ -766,6 +776,7 @@
         }
       },
       "pending": [
+        "E",
         "F",
         "G",
         "H"
@@ -808,9 +819,9 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "ASSESSED_SUFFICIENT",
-          "score": 3,
-          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
@@ -833,6 +844,7 @@
         }
       },
       "pending": [
+        "E",
         "F",
         "G",
         "H"
@@ -875,9 +887,9 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "ASSESSED_SUFFICIENT",
-          "score": 3,
-          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
@@ -900,6 +912,7 @@
         }
       },
       "pending": [
+        "E",
         "F",
         "G",
         "H"
@@ -942,9 +955,9 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "ASSESSED_SUFFICIENT",
-          "score": 3,
-          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
@@ -967,6 +980,7 @@
         }
       },
       "pending": [
+        "E",
         "F",
         "G",
         "H"
@@ -1009,9 +1023,9 @@
           "evidence_ref": "qa/certification/rdg/proportions-game-candidates.mjs"
         },
         "E": {
-          "status": "ASSESSED_SUFFICIENT",
-          "score": 3,
-          "reason": "El componente nativo presenta la regla del caso y la causa de la decisión errada; el recorrido de acierto y error se verifica por ID.",
+          "status": "PARTIAL",
+          "score": null,
+          "reason": "Los datos candidatos distinguen el concepto y el motivo por subdecisión. La interfaz vigente muestra la explicación general; falta integrar el feedback específico del modo.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
@@ -1034,6 +1048,7 @@
         }
       },
       "pending": [
+        "E",
         "F",
         "G",
         "H"

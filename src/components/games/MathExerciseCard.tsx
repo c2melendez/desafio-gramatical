@@ -62,10 +62,7 @@ export function MathExerciseCard({item,onResult,onNext,isLast}:{
   if(text.includes("sin respetar el producto"))return "Sumar el factor como un tercer sumando sustituye una multiplicación por una suma y altera el resultado.";
   return item.explanation;
  };
- const hasSubdecisionFeedback=item.subtopic==="Operaciones"||
-  (item.mode==="clasificar"&&Boolean(item.assertionExplanations))||
-  (item.mode==="construir"&&Boolean(item.stepOptionExplanations));
- const subdecisionFeedback=complete&&!correct&&hasSubdecisionFeedback
+ const subdecisionFeedback=complete&&!correct&&item.subtopic==="Operaciones"
   ?item.mode==="clasificar"?item.assertions.flatMap((a,i)=>(choices[i]===0)===a.truth?[]:[`Afirmación «${a.text}»: es ${a.truth?"verdadera":"falsa"}. ${operationClaimReason(a.text,a.truth)}`]).join(" ")
    :item.mode==="construir"?item.steps.flatMap((s,i)=>{
     if(choices[i]===s.answerIndex)return [];
@@ -112,7 +109,7 @@ export function MathExerciseCard({item,onResult,onNext,isLast}:{
     <button key={index} onClick={()=>answer(index)} className="tile bg-card">{value}</button>)}</div>
   </div>}
   {complete&&<div className="space-y-3">
-   <LearningFeedback correct={correct} subtopic={item.subtopic} concept={item.feedbackConcept} selected={given} expected={expected}
+   <LearningFeedback correct={correct} subtopic={item.subtopic} selected={given} expected={expected}
     explanation={independentClaims?independentFeedback:transferClaim?independentFeedback+" "+item.explanation+" Procedimiento comprobable: "+item.formula+".":(subdecisionFeedback?subdecisionFeedback+" ":"")+(!correct&&item.mode==="quiz"&&item.optionExplanations?.[given]?item.optionExplanations[given]+" ":"")+item.explanation+" Procedimiento comprobable: "+item.formula+"."}/>
    <button type="button" className="tile w-full bg-primary text-primary-foreground" onClick={onNext}>
     {isLast?"Ver resultados":"Continuar"}

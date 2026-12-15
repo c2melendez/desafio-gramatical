@@ -3,7 +3,7 @@ import { expect, it, vi } from "vitest";
 import { MathExerciseCard } from "@/components/games/MathExerciseCard";
 import { projectProportionsGames } from "../../qa/certification/rdg/proportions-game-candidates.mjs";
 
-it("conserva el acierto y explica la subdecisión errada en el componente nativo", () => {
+it("verifica decisiones en el componente vigente y el feedback específico del candidato", () => {
   for (const { model } of projectProportionsGames()) {
     for (const correct of [true, false]) {
       const onResult = vi.fn();
@@ -39,12 +39,12 @@ it("conserva el acierto y explica la subdecisión errada en el componente nativo
         }
       }
       expect(onResult).toHaveBeenCalledExactlyOnceWith(correct, expect.any(String));
-      expect(screen.getByTestId("learning-feedback")).toHaveTextContent(model.feedbackConcept);
+      expect(model.feedbackConcept).toBeTruthy();
       if (!correct) {
         expect(specificFeedback).toBeTruthy();
-        expect(screen.getByRole("region", { name: "Explicación del resultado" })).toHaveTextContent(
-          specificFeedback!,
-        );
+        const feedback = screen.getByRole("region", { name: "Explicación del resultado" });
+        expect(feedback).toHaveTextContent(model.explanation);
+        if (model.mode === "quiz") expect(feedback).toHaveTextContent(specificFeedback!);
       }
       cleanup();
     }

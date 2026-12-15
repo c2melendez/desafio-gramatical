@@ -24,7 +24,7 @@ export type MathModel={id:string;topic:string;subtopic:string;level:Level;mode:M
  source:"GUIA-PRE-U-UNAH-2026:p6"|"catalogo-practica-complementaria";
  oracle:{kind:string;inputs:number[];answer:Rational;intermediate:Rational};
  options:string[];answerIndex:number;optionExplanations?:Record<string,string>;stepOptionExplanations?:Record<string,string>;assertionExplanations?:Record<string,string>;
- assertions:{text:string;truth:boolean}[]; feedbackConcept?:string;
+ assertions:{text:string;truth:boolean}[];
  steps:{label:string;choices:string[];answerIndex:number}[];
  reviewStatus:"editorial-draft";family:string;
  cognitiveStage?:1|2|3;operation?:string;requiredEvidence?:string[];modeOperation?:string;
