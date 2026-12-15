@@ -131,7 +131,19 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  }
  const assembled=assembleDossiers(index,receipts,context);
  need(assembled.new_pass===0&&assembled.publication_authorized===false,'unexpected promotion');
+ // The reviewed policy is a minimum boundary. A scoped receipt may also
+ // declare additional inputs. Preserve that evidence boundary across
+ // refreshed or superseding receipts for the same ID/content/criterion.
+ // Missing or changed extra inputs cannot be hidden by a fresh hash.
+ const receiptDependencies=new Map();
  const indexed=new Map(index.entries.map(entry=>[entry.id,entry]));
+ for(const r of receipts){
+  if(r.criteria_revision!=='7.11'||r.content_sha256!==indexed.get(r.id)?.content_sha256)continue;
+  if(!receiptDependencies.has(r.id))receiptDependencies.set(r.id,new Map());
+  const byCriterion=receiptDependencies.get(r.id);
+  if(!byCriterion.has(r.criterion))byCriterion.set(r.criterion,new Set());
+  for(const path of Object.keys(r.dependencies))byCriterion.get(r.criterion).add(path);
+ }
  const nativeById=nativeRecords&&new Map(nativeRecords.map(record=>[record.id,record]));
  // A prior dossier is not interchangeable with another content or queue identity.
  // Verify the complete native row, including blockers and conflicts, before narrowing.
@@ -166,6 +178,7 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
     // A receipt updated to current hashes cannot erase an observed invalidation.
     // Until independent execution provenance is bound, affected criteria remain work.
     !policy[k].some(path=>changed.includes(path))&&
+    [...(receiptDependencies.get(row.id)?.get(k)??[])].every(path=>own(snapshot,path)&&!changed.includes(path))&&
     row.criteria[k].status==='ASSESSED_SUFFICIENT'&&
     row.criteria[k].evidence.some(v=>v.criteria_revision==='7.11'&&v.kind==='INDIVIDUAL_CRITERION')&&
     (!nativeById||isDeepStrictEqual(native?.criteria?.[k],row.criteria[k]))&&

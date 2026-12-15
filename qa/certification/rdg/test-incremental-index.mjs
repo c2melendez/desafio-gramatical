@@ -534,6 +534,30 @@ test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without p
  assert.equal(planCriterionImpact(unclassified,receipts,context,readDependency).compatible_review_candidates,0);
 });
 
+test('DEP-04: additional declared receipt inputs cannot be refreshed or dropped to evade impact',async()=>{
+ const {planCriterionImpact}=await import('./criterion-impact.mjs');
+ const {x,context,receipts,readDependency}=reviewedCriterionFixture();
+ const index=indexEvidence(x);
+ const extra=receipts.map(r=>r.criterion==='A'?{...r,dependencies:{...r.dependencies,ui:context.dependencies.ui}}:r);
+ const project=rs=>planCriterionImpact(index,rs,context,readDependency).records.find(r=>r.id==='y');
+ assert.deepEqual(project(receipts).revalidation_candidates,['H']);
+ // A sufficient freshly hashed receipt still declares the changed UI input.
+ assert.equal(assembleDossiers(index,extra,context).records.find(r=>r.id==='y').criteria.A.status,'ASSESSED_SUFFICIENT');
+ assert.deepEqual(project(extra).revalidation_candidates,['A','H']);
+ // A successor must not silently erase a previously declared dependency.
+ const prior={...extra.find(r=>r.criterion==='A'),receipt_id:'y:A:prior',dependencies:{...extra.find(r=>r.criterion==='A').dependencies,ui:x.dependencies.ui}};
+ const successor=[...receipts,prior];
+ assert.deepEqual(project(successor).revalidation_candidates,['A','H']);
+ // An extra dependency not in the current native snapshot is unresolved.
+ const unknown={...receipts.find(r=>r.criterion==='C'),receipt_id:'y:C:prior',dependencies:{...receipts.find(r=>r.criterion==='C').dependencies,untracked:x.dependencies.p}};
+ assert.deepEqual(project([...successor,unknown]).revalidation_candidates,['A','C','H']);
+ // Native batch consumption retains the affected criteria, without promotion.
+ const dossiers=assembleDossiers(index,successor,context);
+ const batch=playBatches(index,prioritizePending(index,[]),dossiers,new Map(),{receipts:successor,context,readDependency}).batches.find(b=>b.items.some(i=>i.id==='y'));
+ assert.deepEqual(batch.criteria,['A','H']);
+ assert.equal(dossiers.new_pass,0);assert.equal(dossiers.publication_authorized,false);
+});
+
 test('ADM v1.8 prioritizes exact complete dossiers before new content and retains independent route preparation',()=>{
  const x=dispatchIndex();
  x.adjudication=assembleDossiers(x,[...'ABCDEFGH'].map(k=>receipt(k)),adjContext);
