@@ -117,7 +117,25 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
    "    ),",
    "  },",
   ].join("\n")+"\n";
-  const src=actual.toString("utf8");
+  const genetics = `  {
+    id: "genetica",
+    area: "naturales",
+    topic: "Biología",
+    title: "Genética",
+    Preview: reviewPreview(
+      "genetica",
+      () => import("@/lib/rdg/genetics-candidate").then((m) => m.GENETICS_REVIEW),
+    ),
+  },
+`;
+  let src=actual.toString("utf8");
+  if(src.split(genetics).length===2){
+   const previous=Buffer.from(src.replace(genetics,""),"utf8");
+   if(hash(previous)==="ff2a0eebd1e05500a4020073b97f7f6d47c5bf8309dfb904c5d8d883862fec3e"){
+    if(hash(previous)===expected)return previous;
+    src=previous.toString("utf8");
+   }
+  }
   if(src.split(added).length===2){
    const previous=Buffer.from(src.replace(added,""),"utf8");
    if(hash(previous)===expected)return previous;

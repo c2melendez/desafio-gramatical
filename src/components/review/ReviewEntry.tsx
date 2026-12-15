@@ -59,6 +59,16 @@ export const teacherReviewCandidates = [
     ),
   },
   ...arithmeticReviewEntries.map(({ load, ...entry }) => ({ ...entry, Preview: reviewPreview(entry.id, load, 2) })),
+  {
+    id: "genetica",
+    area: "naturales",
+    topic: "Biología",
+    title: "Genética",
+    Preview: reviewPreview(
+      "genetica",
+      () => import("@/lib/rdg/genetics-candidate").then((m) => m.GENETICS_REVIEW),
+    ),
+  },
 ] as const;
 
 export function reviewCandidateFor({ area, tema, subtema }: StudySelection) {
