@@ -10,14 +10,14 @@
   "contract_sha256": "16f767491ed3780b1c28d476481359ff262ed05efe1489ed39f13c9f6d43d2fb",
   "prior_candidate_checkout": "0cc063cd329ace76a00d13fd2f68b1b4ba83d9e2",
   "provider": "STAGED_NATIVE_PREVIEW_NOT_LIVE",
-  "selection_protocol": "Mismo selector de rotación y sesión de diez rondas de Play, con memoria aislada por contexto y pool intermedio de 50 ejercicios por modo.",
+  "selection_protocol": "Selector nativo de diez rondas sobre 50 posiciones intermedias por modalidad. Se conservan los ID, el orden de entrada y las prioridades de exposición y recuperación.",
   "comparison": {
-    "paa_pages_sha": "55d953340bbb61ce62b841186b800c521d325884",
-    "candidates": 15,
-    "peers": 1358,
-    "pairs": 20370,
-    "exact_or_compound": 0,
-    "lexical": 0
+    "existing_other_positions": 6525,
+    "review_guided_transfer_examples": 315,
+    "within_lot": 105,
+    "material_signals": 0,
+    "within_lot_lexical_signals": 15,
+    "disposition": "Cada señal léxica reúne el mismo objetivo en dos modos con datos distintos y decisiones diferenciadas. Los 15 pares se conservan como variantes pedagógicas controladas."
   },
   "dependencies": {
     "src/routes/index.tsx": "f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b",
@@ -32,12 +32,16 @@
     "qa/certification/rdg/proportions-game-candidates.mjs": "1cfbb4721bf4856e4928f015ae0ad91e8999f806dc2f1fa0aea59b5fc6675965",
     "src/components/games/MathExerciseCard.tsx": "12e54902a074f8194f7d9d2deb6e0e61d1f10ae7690f7ef91b4563a372bc2172",
     "src/components/games/LearningFeedback.tsx": "377fafd3787a2d5a26ec0300826b4b724fc81d39d2a32ee84317b1a8b593e6d1",
-    "src/test/rdg-proportions-games-pilot.test.ts": "6b53fdd3dd6591b2a111ca687cbf4889005d4fba6f874c2ca31a0c892ca06f96",
-    "src/test/rdg-proportions-games-feedback.test.tsx": "b1004b552998f0551b5a2f15da3601a1925e61d5ba8afe2187d83daecbac305a",
+    "src/test/rdg-proportions-games-pilot.test.ts": "a13109b250fa27a8ea63aecaf6731f31e002a7497ebdd4e49b8c7351581a6d22",
+    "src/test/rdg-proportions-games-feedback.test.tsx": "4fefa94a0f7b3bf70155a3c6338113f0938f9f9fd5ececc96cbc10c1bbb93ff0",
     "qa/certification/rdg/proportions-game-preview.tsx": "8a4d0c0f6fd3f851f8b039c6c2834349e6263b0b1507294c83c197bc5271d445",
     "src/routes/matematicas.tsx": "f253ff44b703cffccbe1bfa3257e73caa318e6a580b2dbfe6258793024ecbf3f",
     "scripts/rdg-shared-review-browser-entry.tsx": "8ed27a70636afa466548d06e88867da18411bf7d0f201b9c65d8ba2de2ef5013",
-    "scripts/audit-shared-review-browser.mjs": "b3eceb27ad3d17920339a33b8b9593adaa5cf4839707109d67eb4e1f817e596a"
+    "scripts/audit-shared-review-browser.mjs": "b3eceb27ad3d17920339a33b8b9593adaa5cf4839707109d67eb4e1f817e596a",
+    "src/lib/rotation.ts": "1b85b606bc9fcefb475202c57d7b930c062e83ca6ab83de6d7b390bce80350e0",
+    "src/lib/math-m3.ts": "b8ad3f621f550aa81468645abf2eff2edc2455ad0a76d6075a2f1dafc3cc62e7",
+    "src/lib/math-m1.ts": "5abd47b1167d201be4fdeb661da5a2f2428611984e0504c6eb55af3786878d52",
+    "qa/certification/rdg/evidence/MATEMATICAS-01-Proporciones-Juegos-PR02-PR06-candidates.json": "f3a5384fc6942869f0023133b356434dfb36d474cd474b1daf986a29a0487f3e"
   },
   "records": [
     {
@@ -81,31 +85,53 @@
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Usa la escala, calcula la distancia real y convierte centímetros a metros. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Juzga un resultado expresado en la unidad equivocada, comprueba la distancia previa y evalúa la regla de escala. La operación combina relaciones o pasos del nivel intermedio según las anclas documentadas.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Variante de práctica de PR-02 en clasificar. Aparece 97 de 500 veces en la primera partida y una vez en cada ciclo completo. Los dos pares léxicos con otros modos cambian los datos y la decisión visible; el cotejo con Play y Repaso no detectó duplicados materiales.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "reason": "M4 comprobó interacción, foco, teclado y aislamiento en el proveedor de revisión. Falta comprobar el artefacto servido del corte de activación.",
           "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "F",
-        "G",
         "H"
       ],
       "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
-      "semantic_status": "REVIEW"
+      "semantic_status": "REVIEW",
+      "difficulty": {
+        "basic_anchor": "Aplicación directa de una razón constante entre dos cantidades, como en PR-A1.",
+        "advanced_anchor": "Deshacer la ampliación de un plano antes de recuperar y convertir la medida real (PR-T2).",
+        "observed_decision": "Juzga un resultado expresado en la unidad equivocada, comprueba la distancia previa y evalúa la regla de escala."
+      },
+      "distribution": {
+        "by_game": [
+          97,
+          103,
+          92,
+          94,
+          114
+        ],
+        "retry_when_outside_previous_game": 386,
+        "cycles_with_exposure": 500,
+        "variant": "VARIANTE_PEDAGOGICA_CONTROLADA",
+        "same_family_lexical_pairs": 2
+      },
+      "c09": {
+        "lesson": "PR-A2",
+        "transfer": "PR-T2",
+        "bridge": "PR-A2 enseña escala 1:n, conservación de la longitud y conversión al final.",
+        "status": "VERIFIED_PLAY_LINK"
+      }
     },
     {
       "id": "math-m3-aritmetica-proporciones-clasificar-intermedio-11",
@@ -148,31 +174,53 @@
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Calcula horas-persona y redistribuye el trabajo con productividad constante. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Distingue trabajo fijo de tiempo transcurrido y verifica la dirección del cambio al pasar de 4 a 6 personas. La operación combina relaciones o pasos del nivel intermedio según las anclas documentadas.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Variante de práctica de PR-03 en clasificar. Aparece 100 de 500 veces en la primera partida y una vez en cada ciclo completo. Los dos pares léxicos con otros modos cambian los datos y la decisión visible; el cotejo con Play y Repaso no detectó duplicados materiales.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "reason": "M4 comprobó interacción, foco, teclado y aislamiento en el proveedor de revisión. Falta comprobar el artefacto servido del corte de activación.",
           "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "F",
-        "G",
         "H"
       ],
       "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
-      "semantic_status": "REVIEW"
+      "semantic_status": "REVIEW",
+      "difficulty": {
+        "basic_anchor": "Aplicar una tasa fija o hallar una tasa unitaria en un solo proceso (PR-A1).",
+        "advanced_anchor": "Descontar el trabajo completado después de un cambio de cuadrilla y calcular el tiempo restante (PR-T3).",
+        "observed_decision": "Distingue trabajo fijo de tiempo transcurrido y verifica la dirección del cambio al pasar de 4 a 6 personas."
+      },
+      "distribution": {
+        "by_game": [
+          100,
+          100,
+          99,
+          110,
+          91
+        ],
+        "retry_when_outside_previous_game": 409,
+        "cycles_with_exposure": 500,
+        "variant": "VARIANTE_PEDAGOGICA_CONTROLADA",
+        "same_family_lexical_pairs": 2
+      },
+      "c09": {
+        "lesson": "PR-A3",
+        "transfer": "PR-T3",
+        "bridge": "PR-A3 enseña a conservar recursos por tiempo bajo productividad constante e igual y ausencia de interferencia.",
+        "status": "VERIFIED_PLAY_LINK"
+      }
     },
     {
       "id": "math-m3-aritmetica-proporciones-clasificar-intermedio-12",
@@ -215,31 +263,53 @@
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Suma las partes de la razón, obtiene el valor de una parte y lo aplica a la cantidad pedida. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Contrasta una parte mal calculada con el resultado para el segundo grupo y con la regla de sumar los términos de 5:7. La operación combina relaciones o pasos del nivel intermedio según las anclas documentadas.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Variante de práctica de PR-04 en clasificar. Aparece 86 de 500 veces en la primera partida y una vez en cada ciclo completo. Los dos pares léxicos con otros modos cambian los datos y la decisión visible; el cotejo con Play y Repaso no detectó duplicados materiales.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "reason": "M4 comprobó interacción, foco, teclado y aislamiento en el proveedor de revisión. Falta comprobar el artefacto servido del corte de activación.",
           "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "F",
-        "G",
         "H"
       ],
       "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
-      "semantic_status": "REVIEW"
+      "semantic_status": "REVIEW",
+      "difficulty": {
+        "basic_anchor": "Escalar la cantidad cuando se conoce la razón por unidad (PR-A1).",
+        "advanced_anchor": "Reconstruir la razón tras añadir piezas a un solo grupo y calcular cuánto añadir al otro para restaurarla (PR-T4).",
+        "observed_decision": "Contrasta una parte mal calculada con el resultado para el segundo grupo y con la regla de sumar los términos de 5:7."
+      },
+      "distribution": {
+        "by_game": [
+          86,
+          103,
+          100,
+          106,
+          105
+        ],
+        "retry_when_outside_previous_game": 395,
+        "cycles_with_exposure": 500,
+        "variant": "VARIANTE_PEDAGOGICA_CONTROLADA",
+        "same_family_lexical_pairs": 2
+      },
+      "c09": {
+        "lesson": "PR-A4",
+        "transfer": "PR-T4",
+        "bridge": "PR-A4 distingue el total, el número de partes y el orden de los grupos.",
+        "status": "VERIFIED_PLAY_LINK"
+      }
     },
     {
       "id": "math-m3-aritmetica-proporciones-clasificar-intermedio-13",
@@ -282,31 +352,53 @@
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Calcula dos aportes a partir de tasas y duraciones y suma sus volúmenes. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Detecta tres afirmaciones falsas sobre aportes y regla usando tramos de 3 y 4 minutos a ritmos distintos. El patrón de verdad se evalúa junto con los otros reactivos de Clasificar. La operación combina relaciones o pasos del nivel intermedio según las anclas documentadas.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Variante de práctica de PR-05 en clasificar. Aparece 92 de 500 veces en la primera partida y una vez en cada ciclo completo. Los dos pares léxicos con otros modos cambian los datos y la decisión visible; el cotejo con Play y Repaso no detectó duplicados materiales.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "reason": "M4 comprobó interacción, foco, teclado y aislamiento en el proveedor de revisión. Falta comprobar el artefacto servido del corte de activación.",
           "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "F",
-        "G",
         "H"
       ],
       "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
-      "semantic_status": "REVIEW"
+      "semantic_status": "REVIEW",
+      "difficulty": {
+        "basic_anchor": "Aplicar una sola tasa constante a toda la duración (PR-A1).",
+        "advanced_anchor": "Descontar la producción de la primera etapa y despejar el tiempo de la segunda con otra tasa (PR-T5).",
+        "observed_decision": "Detecta tres afirmaciones falsas sobre aportes y regla usando tramos de 3 y 4 minutos a ritmos distintos. El patrón de verdad se evalúa junto con los otros reactivos de Clasificar."
+      },
+      "distribution": {
+        "by_game": [
+          92,
+          108,
+          107,
+          89,
+          104
+        ],
+        "retry_when_outside_previous_game": 396,
+        "cycles_with_exposure": 500,
+        "variant": "VARIANTE_PEDAGOGICA_CONTROLADA",
+        "same_family_lexical_pairs": 2
+      },
+      "c09": {
+        "lesson": "PR-A5",
+        "transfer": "PR-T5",
+        "bridge": "El ejemplo de bomba de PR-A5 enseña a calcular cada tramo con su propia tasa y sumar. PR-T5 exige invertir el cálculo.",
+        "status": "VERIFIED_PLAY_LINK"
+      }
     },
     {
       "id": "math-m3-aritmetica-proporciones-clasificar-intermedio-14",
@@ -349,31 +441,53 @@
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Calcula la parte del componente en dos mezclas con denominadores distintos y suma las cantidades. Tiene la mayor carga de datos del lote. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Comprueba el aporte individual, el total y la fracción de la mezcla con razones 2:5 y 1:3. Las tres afirmaciones verdaderas exigen verificar datos distintos en el mismo caso. La operación combina relaciones o pasos del nivel intermedio según las anclas documentadas.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Variante de práctica de PR-06 en clasificar. Aparece 113 de 500 veces en la primera partida y una vez en cada ciclo completo. Los dos pares léxicos con otros modos cambian los datos y la decisión visible; el cotejo con Play y Repaso no detectó duplicados materiales.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "reason": "M4 comprobó interacción, foco, teclado y aislamiento en el proveedor de revisión. Falta comprobar el artefacto servido del corte de activación.",
           "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "F",
-        "G",
         "H"
       ],
       "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
-      "semantic_status": "REVIEW"
+      "semantic_status": "REVIEW",
+      "difficulty": {
+        "basic_anchor": "Aplicar una tasa conocida a una sola cantidad (PR-A1).",
+        "advanced_anchor": "Reconstruir el porcentaje del componente en el volumen combinado después de calcular ambos aportes (PR-T6).",
+        "observed_decision": "Comprueba el aporte individual, el total y la fracción de la mezcla con razones 2:5 y 1:3. Las tres afirmaciones verdaderas exigen verificar datos distintos en el mismo caso."
+      },
+      "distribution": {
+        "by_game": [
+          113,
+          98,
+          102,
+          93,
+          94
+        ],
+        "retry_when_outside_previous_game": 406,
+        "cycles_with_exposure": 500,
+        "variant": "VARIANTE_PEDAGOGICA_CONTROLADA",
+        "same_family_lexical_pairs": 2
+      },
+      "c09": {
+        "lesson": "PR-A6",
+        "transfer": "PR-T6",
+        "bridge": "PR-A6 enseña a convertir cada razón en su propia fracción del total, sumar los aportes y usar el volumen combinado si se pide concentración.",
+        "status": "VERIFIED_PLAY_LINK"
+      }
     },
     {
       "id": "math-m3-aritmetica-proporciones-quiz-intermedio-10",
@@ -416,31 +530,53 @@
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Usa la escala, calcula la distancia real y convierte centímetros a metros. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Selecciona la distancia en metros partiendo de una escala 1:800 y una longitud de 9 cm. Distingue el valor sin convertir, un factor de conversión erróneo y la distancia de un solo centímetro. La operación combina relaciones o pasos del nivel intermedio según las anclas documentadas.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Variante de práctica de PR-02 en quiz. Aparece 97 de 500 veces en la primera partida y una vez en cada ciclo completo. Los dos pares léxicos con otros modos cambian los datos y la decisión visible; el cotejo con Play y Repaso no detectó duplicados materiales.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "reason": "M4 comprobó interacción, foco, teclado y aislamiento en el proveedor de revisión. Falta comprobar el artefacto servido del corte de activación.",
           "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "F",
-        "G",
         "H"
       ],
       "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
-      "semantic_status": "REVIEW"
+      "semantic_status": "REVIEW",
+      "difficulty": {
+        "basic_anchor": "Aplicación directa de una razón constante entre dos cantidades, como en PR-A1.",
+        "advanced_anchor": "Deshacer la ampliación de un plano antes de recuperar y convertir la medida real (PR-T2).",
+        "observed_decision": "Selecciona la distancia en metros partiendo de una escala 1:800 y una longitud de 9 cm. Distingue el valor sin convertir, un factor de conversión erróneo y la distancia de un solo centímetro."
+      },
+      "distribution": {
+        "by_game": [
+          97,
+          103,
+          92,
+          94,
+          114
+        ],
+        "retry_when_outside_previous_game": 386,
+        "cycles_with_exposure": 500,
+        "variant": "VARIANTE_PEDAGOGICA_CONTROLADA",
+        "same_family_lexical_pairs": 2
+      },
+      "c09": {
+        "lesson": "PR-A2",
+        "transfer": "PR-T2",
+        "bridge": "PR-A2 enseña escala 1:n, conservación de la longitud y conversión al final.",
+        "status": "VERIFIED_PLAY_LINK"
+      }
     },
     {
       "id": "math-m3-aritmetica-proporciones-quiz-intermedio-11",
@@ -483,31 +619,53 @@
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Calcula horas-persona y redistribuye el trabajo con productividad constante. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Recupera el trabajo a partir de 6 personas y 14 horas y lo divide entre 7 personas sin perder de vista la condición de productividad constante. La operación combina relaciones o pasos del nivel intermedio según las anclas documentadas.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Variante de práctica de PR-03 en quiz. Aparece 100 de 500 veces en la primera partida y una vez en cada ciclo completo. Los dos pares léxicos con otros modos cambian los datos y la decisión visible; el cotejo con Play y Repaso no detectó duplicados materiales.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "reason": "M4 comprobó interacción, foco, teclado y aislamiento en el proveedor de revisión. Falta comprobar el artefacto servido del corte de activación.",
           "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "F",
-        "G",
         "H"
       ],
       "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
-      "semantic_status": "REVIEW"
+      "semantic_status": "REVIEW",
+      "difficulty": {
+        "basic_anchor": "Aplicar una tasa fija o hallar una tasa unitaria en un solo proceso (PR-A1).",
+        "advanced_anchor": "Descontar el trabajo completado después de un cambio de cuadrilla y calcular el tiempo restante (PR-T3).",
+        "observed_decision": "Recupera el trabajo a partir de 6 personas y 14 horas y lo divide entre 7 personas sin perder de vista la condición de productividad constante."
+      },
+      "distribution": {
+        "by_game": [
+          100,
+          100,
+          99,
+          110,
+          91
+        ],
+        "retry_when_outside_previous_game": 409,
+        "cycles_with_exposure": 500,
+        "variant": "VARIANTE_PEDAGOGICA_CONTROLADA",
+        "same_family_lexical_pairs": 2
+      },
+      "c09": {
+        "lesson": "PR-A3",
+        "transfer": "PR-T3",
+        "bridge": "PR-A3 enseña a conservar recursos por tiempo bajo productividad constante e igual y ausencia de interferencia.",
+        "status": "VERIFIED_PLAY_LINK"
+      }
     },
     {
       "id": "math-m3-aritmetica-proporciones-quiz-intermedio-12",
@@ -550,31 +708,53 @@
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Suma las partes de la razón, obtiene el valor de una parte y lo aplica a la cantidad pedida. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Divide el total de 88 entre las partes de 3:8 y distingue el valor unitario, el grupo contrario y el total completo. La operación combina relaciones o pasos del nivel intermedio según las anclas documentadas.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Variante de práctica de PR-04 en quiz. Aparece 86 de 500 veces en la primera partida y una vez en cada ciclo completo. Los dos pares léxicos con otros modos cambian los datos y la decisión visible; el cotejo con Play y Repaso no detectó duplicados materiales.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "reason": "M4 comprobó interacción, foco, teclado y aislamiento en el proveedor de revisión. Falta comprobar el artefacto servido del corte de activación.",
           "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "F",
-        "G",
         "H"
       ],
       "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
-      "semantic_status": "REVIEW"
+      "semantic_status": "REVIEW",
+      "difficulty": {
+        "basic_anchor": "Escalar la cantidad cuando se conoce la razón por unidad (PR-A1).",
+        "advanced_anchor": "Reconstruir la razón tras añadir piezas a un solo grupo y calcular cuánto añadir al otro para restaurarla (PR-T4).",
+        "observed_decision": "Divide el total de 88 entre las partes de 3:8 y distingue el valor unitario, el grupo contrario y el total completo."
+      },
+      "distribution": {
+        "by_game": [
+          86,
+          103,
+          100,
+          106,
+          105
+        ],
+        "retry_when_outside_previous_game": 395,
+        "cycles_with_exposure": 500,
+        "variant": "VARIANTE_PEDAGOGICA_CONTROLADA",
+        "same_family_lexical_pairs": 2
+      },
+      "c09": {
+        "lesson": "PR-A4",
+        "transfer": "PR-T4",
+        "bridge": "PR-A4 distingue el total, el número de partes y el orden de los grupos.",
+        "status": "VERIFIED_PLAY_LINK"
+      }
     },
     {
       "id": "math-m3-aritmetica-proporciones-quiz-intermedio-13",
@@ -617,31 +797,53 @@
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Calcula dos aportes a partir de tasas y duraciones y suma sus volúmenes. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Asigna cada tasa a su duración y suma los dos aportes para los tramos 17 por 4 y 12 por 5. Las opciones recogen omisiones y una tasa aplicada fuera de su tramo. La operación combina relaciones o pasos del nivel intermedio según las anclas documentadas.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Variante de práctica de PR-05 en quiz. Aparece 92 de 500 veces en la primera partida y una vez en cada ciclo completo. Los dos pares léxicos con otros modos cambian los datos y la decisión visible; el cotejo con Play y Repaso no detectó duplicados materiales.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "reason": "M4 comprobó interacción, foco, teclado y aislamiento en el proveedor de revisión. Falta comprobar el artefacto servido del corte de activación.",
           "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "F",
-        "G",
         "H"
       ],
       "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
-      "semantic_status": "REVIEW"
+      "semantic_status": "REVIEW",
+      "difficulty": {
+        "basic_anchor": "Aplicar una sola tasa constante a toda la duración (PR-A1).",
+        "advanced_anchor": "Descontar la producción de la primera etapa y despejar el tiempo de la segunda con otra tasa (PR-T5).",
+        "observed_decision": "Asigna cada tasa a su duración y suma los dos aportes para los tramos 17 por 4 y 12 por 5. Las opciones recogen omisiones y una tasa aplicada fuera de su tramo."
+      },
+      "distribution": {
+        "by_game": [
+          92,
+          108,
+          107,
+          89,
+          104
+        ],
+        "retry_when_outside_previous_game": 396,
+        "cycles_with_exposure": 500,
+        "variant": "VARIANTE_PEDAGOGICA_CONTROLADA",
+        "same_family_lexical_pairs": 2
+      },
+      "c09": {
+        "lesson": "PR-A5",
+        "transfer": "PR-T5",
+        "bridge": "El ejemplo de bomba de PR-A5 enseña a calcular cada tramo con su propia tasa y sumar. PR-T5 exige invertir el cálculo.",
+        "status": "VERIFIED_PLAY_LINK"
+      }
     },
     {
       "id": "math-m3-aritmetica-proporciones-quiz-intermedio-14",
@@ -684,31 +886,53 @@
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Calcula la parte del componente en dos mezclas con denominadores distintos y suma las cantidades. Tiene la mayor carga de datos del lote. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Calcula el volumen del componente en mezclas de 48 y 28 litros con dos bases. La tarea concluye al sumar los aportes, con énfasis en escoger la cantidad y no la concentración. La operación combina relaciones o pasos del nivel intermedio según las anclas documentadas.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Variante de práctica de PR-06 en quiz. Aparece 113 de 500 veces en la primera partida y una vez en cada ciclo completo. Los dos pares léxicos con otros modos cambian los datos y la decisión visible; el cotejo con Play y Repaso no detectó duplicados materiales.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "reason": "M4 comprobó interacción, foco, teclado y aislamiento en el proveedor de revisión. Falta comprobar el artefacto servido del corte de activación.",
           "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "F",
-        "G",
         "H"
       ],
       "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
-      "semantic_status": "REVIEW"
+      "semantic_status": "REVIEW",
+      "difficulty": {
+        "basic_anchor": "Aplicar una tasa conocida a una sola cantidad (PR-A1).",
+        "advanced_anchor": "Reconstruir el porcentaje del componente en el volumen combinado después de calcular ambos aportes (PR-T6).",
+        "observed_decision": "Calcula el volumen del componente en mezclas de 48 y 28 litros con dos bases. La tarea concluye al sumar los aportes, con énfasis en escoger la cantidad y no la concentración."
+      },
+      "distribution": {
+        "by_game": [
+          113,
+          98,
+          102,
+          93,
+          94
+        ],
+        "retry_when_outside_previous_game": 406,
+        "cycles_with_exposure": 500,
+        "variant": "VARIANTE_PEDAGOGICA_CONTROLADA",
+        "same_family_lexical_pairs": 2
+      },
+      "c09": {
+        "lesson": "PR-A6",
+        "transfer": "PR-T6",
+        "bridge": "PR-A6 enseña a convertir cada razón en su propia fracción del total, sumar los aportes y usar el volumen combinado si se pide concentración.",
+        "status": "VERIFIED_PLAY_LINK"
+      }
     },
     {
       "id": "math-m3-aritmetica-proporciones-construir-intermedio-10",
@@ -751,31 +975,53 @@
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Usa la escala, calcula la distancia real y convierte centímetros a metros. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Resuelve de forma guiada la longitud real en centímetros de un tramo de 16 cm a escala 1:300 y la convierte a metros. La operación combina relaciones o pasos del nivel intermedio según las anclas documentadas.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Variante de práctica de PR-02 en construir. Aparece 97 de 500 veces en la primera partida y una vez en cada ciclo completo. Los dos pares léxicos con otros modos cambian los datos y la decisión visible; el cotejo con Play y Repaso no detectó duplicados materiales.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "reason": "M4 comprobó interacción, foco, teclado y aislamiento en el proveedor de revisión. Falta comprobar el artefacto servido del corte de activación.",
           "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "F",
-        "G",
         "H"
       ],
       "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
-      "semantic_status": "REVIEW"
+      "semantic_status": "REVIEW",
+      "difficulty": {
+        "basic_anchor": "Aplicación directa de una razón constante entre dos cantidades, como en PR-A1.",
+        "advanced_anchor": "Deshacer la ampliación de un plano antes de recuperar y convertir la medida real (PR-T2).",
+        "observed_decision": "Resuelve de forma guiada la longitud real en centímetros de un tramo de 16 cm a escala 1:300 y la convierte a metros."
+      },
+      "distribution": {
+        "by_game": [
+          97,
+          103,
+          92,
+          94,
+          114
+        ],
+        "retry_when_outside_previous_game": 386,
+        "cycles_with_exposure": 500,
+        "variant": "VARIANTE_PEDAGOGICA_CONTROLADA",
+        "same_family_lexical_pairs": 2
+      },
+      "c09": {
+        "lesson": "PR-A2",
+        "transfer": "PR-T2",
+        "bridge": "PR-A2 enseña escala 1:n, conservación de la longitud y conversión al final.",
+        "status": "VERIFIED_PLAY_LINK"
+      }
     },
     {
       "id": "math-m3-aritmetica-proporciones-construir-intermedio-11",
@@ -818,31 +1064,53 @@
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Calcula horas-persona y redistribuye el trabajo con productividad constante. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Separa el trabajo del equipo de 8 personas durante 15 horas del tiempo requerido por el equipo de 10. La operación combina relaciones o pasos del nivel intermedio según las anclas documentadas.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Variante de práctica de PR-03 en construir. Aparece 100 de 500 veces en la primera partida y una vez en cada ciclo completo. Los dos pares léxicos con otros modos cambian los datos y la decisión visible; el cotejo con Play y Repaso no detectó duplicados materiales.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "reason": "M4 comprobó interacción, foco, teclado y aislamiento en el proveedor de revisión. Falta comprobar el artefacto servido del corte de activación.",
           "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "F",
-        "G",
         "H"
       ],
       "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
-      "semantic_status": "REVIEW"
+      "semantic_status": "REVIEW",
+      "difficulty": {
+        "basic_anchor": "Aplicar una tasa fija o hallar una tasa unitaria en un solo proceso (PR-A1).",
+        "advanced_anchor": "Descontar el trabajo completado después de un cambio de cuadrilla y calcular el tiempo restante (PR-T3).",
+        "observed_decision": "Separa el trabajo del equipo de 8 personas durante 15 horas del tiempo requerido por el equipo de 10."
+      },
+      "distribution": {
+        "by_game": [
+          100,
+          100,
+          99,
+          110,
+          91
+        ],
+        "retry_when_outside_previous_game": 409,
+        "cycles_with_exposure": 500,
+        "variant": "VARIANTE_PEDAGOGICA_CONTROLADA",
+        "same_family_lexical_pairs": 2
+      },
+      "c09": {
+        "lesson": "PR-A3",
+        "transfer": "PR-T3",
+        "bridge": "PR-A3 enseña a conservar recursos por tiempo bajo productividad constante e igual y ausencia de interferencia.",
+        "status": "VERIFIED_PLAY_LINK"
+      }
     },
     {
       "id": "math-m3-aritmetica-proporciones-construir-intermedio-12",
@@ -885,31 +1153,53 @@
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Suma las partes de la razón, obtiene el valor de una parte y lo aplica a la cantidad pedida. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Obtiene el valor de cada parte del total de 90 según 4:6 y lo multiplica por las partes del segundo grupo. La operación combina relaciones o pasos del nivel intermedio según las anclas documentadas.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Variante de práctica de PR-04 en construir. Aparece 86 de 500 veces en la primera partida y una vez en cada ciclo completo. Los dos pares léxicos con otros modos cambian los datos y la decisión visible; el cotejo con Play y Repaso no detectó duplicados materiales.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "reason": "M4 comprobó interacción, foco, teclado y aislamiento en el proveedor de revisión. Falta comprobar el artefacto servido del corte de activación.",
           "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "F",
-        "G",
         "H"
       ],
       "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
-      "semantic_status": "REVIEW"
+      "semantic_status": "REVIEW",
+      "difficulty": {
+        "basic_anchor": "Escalar la cantidad cuando se conoce la razón por unidad (PR-A1).",
+        "advanced_anchor": "Reconstruir la razón tras añadir piezas a un solo grupo y calcular cuánto añadir al otro para restaurarla (PR-T4).",
+        "observed_decision": "Obtiene el valor de cada parte del total de 90 según 4:6 y lo multiplica por las partes del segundo grupo."
+      },
+      "distribution": {
+        "by_game": [
+          86,
+          103,
+          100,
+          106,
+          105
+        ],
+        "retry_when_outside_previous_game": 395,
+        "cycles_with_exposure": 500,
+        "variant": "VARIANTE_PEDAGOGICA_CONTROLADA",
+        "same_family_lexical_pairs": 2
+      },
+      "c09": {
+        "lesson": "PR-A4",
+        "transfer": "PR-T4",
+        "bridge": "PR-A4 distingue el total, el número de partes y el orden de los grupos.",
+        "status": "VERIFIED_PLAY_LINK"
+      }
     },
     {
       "id": "math-m3-aritmetica-proporciones-construir-intermedio-13",
@@ -952,31 +1242,53 @@
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Calcula dos aportes a partir de tasas y duraciones y suma sus volúmenes. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Calcula por separado el aporte inicial con tasa 19 durante 5 minutos y el total que incorpora tasa 11 durante 6 minutos. La operación combina relaciones o pasos del nivel intermedio según las anclas documentadas.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Variante de práctica de PR-05 en construir. Aparece 92 de 500 veces en la primera partida y una vez en cada ciclo completo. Los dos pares léxicos con otros modos cambian los datos y la decisión visible; el cotejo con Play y Repaso no detectó duplicados materiales.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "reason": "M4 comprobó interacción, foco, teclado y aislamiento en el proveedor de revisión. Falta comprobar el artefacto servido del corte de activación.",
           "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "F",
-        "G",
         "H"
       ],
       "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
-      "semantic_status": "REVIEW"
+      "semantic_status": "REVIEW",
+      "difficulty": {
+        "basic_anchor": "Aplicar una sola tasa constante a toda la duración (PR-A1).",
+        "advanced_anchor": "Descontar la producción de la primera etapa y despejar el tiempo de la segunda con otra tasa (PR-T5).",
+        "observed_decision": "Calcula por separado el aporte inicial con tasa 19 durante 5 minutos y el total que incorpora tasa 11 durante 6 minutos."
+      },
+      "distribution": {
+        "by_game": [
+          92,
+          108,
+          107,
+          89,
+          104
+        ],
+        "retry_when_outside_previous_game": 396,
+        "cycles_with_exposure": 500,
+        "variant": "VARIANTE_PEDAGOGICA_CONTROLADA",
+        "same_family_lexical_pairs": 2
+      },
+      "c09": {
+        "lesson": "PR-A5",
+        "transfer": "PR-T5",
+        "bridge": "El ejemplo de bomba de PR-A5 enseña a calcular cada tramo con su propia tasa y sumar. PR-T5 exige invertir el cálculo.",
+        "status": "VERIFIED_PLAY_LINK"
+      }
     },
     {
       "id": "math-m3-aritmetica-proporciones-construir-intermedio-14",
@@ -1019,37 +1331,60 @@
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "F": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "Calcula la parte del componente en dos mezclas con denominadores distintos y suma las cantidades. Tiene la mayor carga de datos del lote. Se ajusta al perfil intermedio del plan. Falta comprobar la progresión de esta familia entre niveles.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Distingue el aporte de la mezcla de 60 litros en razón 2:3 y la suma posterior con el aporte de 21 litros en razón 1:6. El primer paso ofrece andamiaje explícito. La operación combina relaciones o pasos del nivel intermedio según las anclas documentadas.",
           "evidence_ref": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json"
         },
         "G": {
-          "status": "PARTIAL",
-          "score": null,
-          "reason": "La comparación con PAA conserva los 20 370 pares sin señales. En el pool de 50 se cubren las cinco familias en cinco partidas sin repeticiones; 156 de 500 primeras partidas por modo omiten candidatos.",
+          "status": "ASSESSED_SUFFICIENT",
+          "score": 3,
+          "reason": "Variante de práctica de PR-06 en construir. Aparece 113 de 500 veces en la primera partida y una vez en cada ciclo completo. Los dos pares léxicos con otros modos cambian los datos y la decisión visible; el cotejo con Play y Repaso no detectó duplicados materiales.",
           "evidence_ref": "src/test/rdg-proportions-games-feedback.test.tsx"
         },
         "H": {
           "status": "PARTIAL",
           "score": null,
-          "reason": "Se comprobó en local la sesión nativa de diez rondas y el aislamiento de datos. M4 comprueba explicación, foco, teclado y ancho en ambos navegadores. Falta verificar el artefacto publicado.",
+          "reason": "M4 comprobó interacción, foco, teclado y aislamiento en el proveedor de revisión. Falta comprobar el artefacto servido del corte de activación.",
           "evidence_ref": "scripts/audit-shared-review-browser.mjs"
         }
       },
       "pending": [
-        "F",
-        "G",
         "H"
       ],
       "blocker": "CANDIDATE_PROVIDER_ACTIVATION_PENDING",
-      "semantic_status": "REVIEW"
+      "semantic_status": "REVIEW",
+      "difficulty": {
+        "basic_anchor": "Aplicar una tasa conocida a una sola cantidad (PR-A1).",
+        "advanced_anchor": "Reconstruir el porcentaje del componente en el volumen combinado después de calcular ambos aportes (PR-T6).",
+        "observed_decision": "Distingue el aporte de la mezcla de 60 litros en razón 2:3 y la suma posterior con el aporte de 21 litros en razón 1:6. El primer paso ofrece andamiaje explícito."
+      },
+      "distribution": {
+        "by_game": [
+          113,
+          98,
+          102,
+          93,
+          94
+        ],
+        "retry_when_outside_previous_game": 406,
+        "cycles_with_exposure": 500,
+        "variant": "VARIANTE_PEDAGOGICA_CONTROLADA",
+        "same_family_lexical_pairs": 2
+      },
+      "c09": {
+        "lesson": "PR-A6",
+        "transfer": "PR-T6",
+        "bridge": "PR-A6 enseña a convertir cada razón en su propia fracción del total, sumar los aportes y usar el volumen combinado si se pide concentración.",
+        "status": "VERIFIED_PLAY_LINK"
+      }
     }
   ],
   "new_pass": 0,
   "preview_observations": {
     "difficulty": {
-      "scope": "Revisión editorial de las habilidades intermedias del plan. Comparación con el ejercicio directo básico y la situación compuesta avanzada de PR-07; falta calibración por familia entre niveles."
+      "scope": "Adjudicación cualitativa por ID y modo. Se comparan aplicación directa del banco básico de Play y transferencia de Repaso para justificar carga, condiciones y autonomía.",
+      "source": "Guía PHUMA 2026, p. impresa 6, y plan de Proporciones; evidencia editorial."
     },
     "distribution": {
       "modes": 3,
@@ -1061,10 +1396,91 @@
       "first_game_without_candidate_per_mode": 156,
       "coverage_at_five_games_per_mode": 50,
       "repeats_in_each_cycle": 0,
-      "scope": "Rotación del nivel intermedio con el banco ordinario; el proveedor conserva la selección de Play y no impone cuotas por familia."
+      "scope": "Cobertura completa de los cinco objetivos en el ciclo de cinco partidas con el selector nativo. La ausencia del lote en 31,2 % de las primeras partidas no impide esa cobertura y no se adopta una cuota por partida.",
+      "retry_games_total": 1500,
+      "candidate_first_game_count_range": [
+        86,
+        113
+      ],
+      "retry_rule": "Tras cubrir el pool, se recupera cada candidato marcado incorrecto que quedó fuera de las diez rondas de la última partida."
     },
     "experience": {
-      "scope": "Pruebas locales del feedback al acertar y errar en los 15 ID y del recorrido completo de diez rondas de cada modo. El workflow M4 incluye Chromium y Firefox con vista de escritorio y móvil emulado; el artefacto público sigue pendiente."
+      "scope": "M4 aprobó doce casos de interacción del proveedor aislado en Chromium y Firefox, escritorio y móvil emulado. Falta validar el artefacto servido del corte de activación.",
+      "browser_run": 49436516461
+    }
+  },
+  "c09": {
+    "play": {
+      "status": "VERIFIED_FOR_CANDIDATE_CUT",
+      "repaso_contract": "RDG_READY",
+      "scope": "Correspondencia bidireccional del lote de 15 y cobertura vigente de PR-01/PR-07. PR-02 a PR-06 solo se incorporan al proveedor de revisión.",
+      "reverse": {
+        "PR-01": {
+          "lesson": "PR-A1",
+          "transfer": "PR-T1",
+          "candidate_modes": [],
+          "live_ids": 90
+        },
+        "PR-02": {
+          "lesson": "PR-A2",
+          "transfer": "PR-T2",
+          "candidate_modes": [
+            "clasificar",
+            "quiz",
+            "construir"
+          ],
+          "live_ids": 0
+        },
+        "PR-03": {
+          "lesson": "PR-A3",
+          "transfer": "PR-T3",
+          "candidate_modes": [
+            "clasificar",
+            "quiz",
+            "construir"
+          ],
+          "live_ids": 0
+        },
+        "PR-04": {
+          "lesson": "PR-A4",
+          "transfer": "PR-T4",
+          "candidate_modes": [
+            "clasificar",
+            "quiz",
+            "construir"
+          ],
+          "live_ids": 0
+        },
+        "PR-05": {
+          "lesson": "PR-A5",
+          "transfer": "PR-T5",
+          "candidate_modes": [
+            "clasificar",
+            "quiz",
+            "construir"
+          ],
+          "live_ids": 0
+        },
+        "PR-06": {
+          "lesson": "PR-A6",
+          "transfer": "PR-T6",
+          "candidate_modes": [
+            "clasificar",
+            "quiz",
+            "construir"
+          ],
+          "live_ids": 0
+        },
+        "PR-07": {
+          "lesson": "PR-A7",
+          "transfer": "PR-T7",
+          "candidate_modes": [],
+          "live_ids": 360
+        }
+      }
+    },
+    "bilateral": {
+      "status": "PENDING"
     }
   }
 }

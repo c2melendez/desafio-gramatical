@@ -1,3 +1,5 @@
+import dossier from "../../qa/certification/rdg/evidence/MATEMATICAS-01-Proporciones-Juegos-PR02-PR06-adjudicacion.json";
+import { mathM3R197CandidatePool } from "@/lib/math-m3";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import {
@@ -76,18 +78,17 @@ function randomFrom(seed: number) {
 }
 
 it("conserva 50 posiciones por modalidad, rota sin repetir y mide la exposición a las nuevas familias", () => {
-  const outcomes = [];
   for (const mode of ["clasificar", "quiz", "construir"] as const) {
     const pool = proportionsPreviewProvider.pool("Aritmética", "Proporciones", "intermedio", mode);
-    const candidateIds = new Set(
-      projectProportionsGames()
-        .filter((r) => r.model.mode === mode)
-        .map((r) => r.id),
-    );
+    const live = mathM3R197CandidatePool("Aritmética", "Proporciones", "intermedio", mode);
+    const records = dossier.records.filter((row) => row.mode === mode);
+    const counts = new Map(records.map(({ id }) => [id, [0, 0, 0, 0, 0]]));
+    const retries = new Map(records.map(({ id }) => [id, 0]));
     const objectives = new Set(
-      pool.filter((item) => candidateIds.has(item.id)).map((item) => item.operation),
+      pool.filter(({ id }) => counts.has(id)).map(({ operation }) => operation),
     );
     expect(objectives.size).toBe(5);
+    expect(pool.map(({ id }) => id)).toEqual(live.map(({ id }) => id));
     expect(pool).toHaveLength(50);
     let firstWithoutCandidate = 0;
     for (let seed = 1; seed <= 500; seed++) {
@@ -96,17 +97,31 @@ it("conserva 50 posiciones por modalidad, rota sin repetir y mide la exposición
       for (let session = 0; session < 5; session++) {
         const next = selectRotation(pool, state, 10, random);
         expect(next).toHaveLength(10);
-        expect(next.every((item) => !state.seen.includes(item.id))).toBe(true);
-        if (session === 0 && next.every((item) => !candidateIds.has(item.id)))
-          firstWithoutCandidate++;
-        for (const item of next) state = recordRotation(state, item.id, true);
+        expect(next.every(({ id }) => !state.seen.includes(id))).toBe(true);
+        if (session === 0 && next.every(({ id }) => !counts.has(id))) firstWithoutCandidate++;
+        for (const { id } of next) {
+          const tally = counts.get(id);
+          if (tally) tally[session] = (tally[session] ?? 0) + 1;
+          state = recordRotation(state, id, !tally);
+        }
       }
       expect(state.seen).toHaveLength(50);
-      expect([...candidateIds].every((id) => state.seen.includes(id))).toBe(true);
+      const retry = new Set(selectRotation(pool, state, 10, random).map(({ id }) => id));
+      for (const [id, count] of retries) {
+        if (!state.last.includes(id)) {
+          expect(retry.has(id)).toBe(true);
+          retries.set(id, count + 1);
+        }
+      }
     }
-    outcomes.push({ mode, cycles: 500, firstWithoutCandidate });
+    expect(firstWithoutCandidate).toBe(
+      dossier.preview_observations.distribution.first_game_without_candidate_per_mode,
+    );
+    for (const row of records) {
+      expect(counts.get(row.id)).toEqual(row.distribution.by_game);
+      expect(retries.get(row.id)).toBe(row.distribution.retry_when_outside_previous_game);
+    }
   }
-  expect(outcomes.map((entry) => entry.firstWithoutCandidate)).toEqual([156, 156, 156]);
 });
 
 it.each(["clasificar", "quiz", "construir"] as const)(

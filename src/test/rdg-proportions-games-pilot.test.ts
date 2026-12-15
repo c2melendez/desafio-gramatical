@@ -1,3 +1,5 @@
+import dossier from "../../qa/certification/rdg/evidence/MATEMATICAS-01-Proporciones-Juegos-PR02-PR06-adjudicacion.json";
+import { PROPORTIONS_REVIEW } from "@/lib/rdg/proportions-candidate";
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { projectProportionsGames } from "../../qa/certification/rdg/proportions-game-candidates.mjs";
@@ -74,4 +76,59 @@ it("links the five missing Proporciones objectives in all play modes, with repro
     expect(live).toHaveLength(50);
     expect(live.find((q) => q.id === id)?.operation).toBe("ajustar-cantidad-con-bonificacion");
   }
+});
+
+it("traza el lote entre decisiones, enseñanza y transferencia sin reutilizar estímulos", () => {
+  const { records, c09 } = dossier;
+  const rows = projectProportionsGames();
+  const lessons = PROPORTIONS_REVIEW.lessons;
+  const transfers = PROPORTIONS_REVIEW.transfer;
+  const expectedObjectives = lessons.map((lesson) => lesson.objectiveIds[0]);
+  expect(Object.keys(c09.play.reverse)).toEqual(expectedObjectives);
+  expect(records).toHaveLength(rows.length);
+  const prompts = [
+    ...rows.map(({ model }) => model.prompt),
+    ...lessons.map((lesson) => lesson.prompt),
+    ...transfers.map((task) => task.prompt),
+  ];
+  expect(new Set(prompts).size).toBe(prompts.length);
+  expect(transfers.every((task) => !task.hint && !task.bridge)).toBe(true);
+  for (const { id, candidate_hash, objective, lesson: lessonId, model } of rows) {
+    const row = records.find((r) => r.id === id)!;
+    const link = row.c09;
+    expect(row.content_sha256).toBe(candidate_hash);
+    expect(row.criteria.F.score).toBe(3);
+    expect(row.criteria.G.score).toBe(3);
+    expect(row.semantic_status).toBe("REVIEW");
+    expect(row.pending).toEqual(["H"]);
+    expect(link.lesson).toBe(lessonId);
+    expect(lessons.find(({ id }) => id === link.lesson)?.objectiveIds).toEqual([objective]);
+    expect(transfers.find(({ id }) => id === link.transfer)?.objectiveIds).toEqual([objective]);
+    expect(c09.play.reverse[objective as keyof typeof c09.play.reverse].candidate_modes).toContain(
+      model.mode,
+    );
+  }
+  const liveOperations = (["clasificar", "quiz", "construir"] as const).flatMap((mode) =>
+    (["principiante", "intermedio", "avanzado"] as const).flatMap((level) =>
+      mathM3R197CandidatePool("Aritmética", "Proporciones", level, mode).map(
+        ({ operation }) => operation,
+      ),
+    ),
+  );
+  expect(c09.play.reverse["PR-01"].live_ids).toBe(
+    liveOperations.filter((op) => op === "razon-directa").length,
+  );
+  expect(c09.play.reverse["PR-07"].live_ids).toBe(
+    liveOperations.filter((op) =>
+      ["ajustar-cantidad-con-bonificacion", "escalado-de-cantidad-y-descuento"].includes(op),
+    ).length,
+  );
+  for (const objective of expectedObjectives) {
+    const group = rows.filter((row) => row.objective === objective);
+    const reverse = c09.play.reverse[objective as keyof typeof c09.play.reverse];
+    expect(reverse.candidate_modes).toEqual(group.map(({ model }) => model.mode));
+    expect(group.length > 0 || reverse.live_ids > 0).toBe(true);
+  }
+  expect(c09.bilateral.status).toBe("PENDING");
+  expect(dossier.new_pass).toBe(0);
 });
