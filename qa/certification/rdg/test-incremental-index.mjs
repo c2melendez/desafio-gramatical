@@ -908,13 +908,26 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  assert.ok(report.missing_historical_bindings.includes('src/lib/science-m3.ts'));
  assert.ok(!report.missing_historical_bindings.includes('src/lib/science-cell-r147-oracle.ts'));
  assert.equal(report.revalidation,'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT');
- assert.equal(report.current_revalidation.records.length,9);
- assert.equal(report.current_revalidation.positions,450);
- assert.equal(report.current_revalidation.new_pass,0);
- assert.ok(report.current_revalidation.records.every(row=>row.oracle_status==='VERIFIED'&&row.ui_paths===8));
+ // The prior receipt binds the old manifest. Never project it onto a changed runner.
+ assert.equal(report.current_revalidation,null);
  const {observeCurrentCE01Revalidation}=await import('./cell-ce01-dependency-evidence.mjs');
  const receipt=JSON.parse(readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json','utf8'));
- const input={files:report.files,historicalBlob:report.historical_receipt_blob,missing:report.missing_historical_bindings};
+ const manifest=execFileSync('git',['show',receipt.checkout+':package.json']);
+ assert.equal(manifest.toString().replace('"vite": "8.1.6"','"vite": "8.1.7"'),readFileSync('package.json','utf8'));
+ const read=path=>path==='package.json'?manifest:readFileSync(path);
+ const {scienceCE01FullCandidatePool}=await import('../../../src/lib/science-cell-ce01-provider.ts');
+ const {SCIENCE_LEVELS}=await import('../../../src/lib/science-m1.ts');
+ const live=new Map(SCIENCE_LEVELS.flatMap(level=>scienceCE01FullCandidatePool('Biología','Célula',level,'clasificar')).map(q=>[q.id,q]));
+ const lineage=JSON.parse(readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-pass.json')).lineage;
+ const historical=new Map(lineage.map(row=>[row.id,row]));
+ const input={files:bindCellCE01Graph(report.imports,read,read),historicalBlob:report.historical_receipt_blob,
+  missing:report.missing_historical_bindings,read,live,historical};
+ const prior=observeCurrentCE01Revalidation(receipt,input);
+ assert.equal(prior.records.length,9);
+ assert.equal(prior.positions,450);
+ assert.equal(prior.new_pass,0);
+ assert.ok(prior.records.every(row=>row.oracle_status==='VERIFIED'&&row.ui_paths===8));
+ assert.equal(observeCurrentCE01Revalidation(receipt,{...input,files:report.files,read:readFileSync}),null);
  const mutated=structuredClone(receipt);
  mutated.dependencies['src/lib/science-m3.ts']='0'.repeat(64);
  assert.equal(observeCurrentCE01Revalidation(mutated,input),null);

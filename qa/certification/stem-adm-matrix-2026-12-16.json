@@ -116,7 +116,7 @@
       "estado_legacy": "IMPLEMENTADO",
       "estado_vigencia": "VIGENTE",
       "gap": "Preexisting CE01 test failure on clean origin/main (STEM-05 CE01 graph stays unbound until every transitive runtime import has a historical pin) is not caused by this change; CI verificar passed. Historical ADM closure receipt was not recovered; current E1 is used.",
-      "next_action": "Separate the CE01 fix in its own change; keep criterion impact and historical receipts unchanged.",
+      "next_action": "SAC 49884833786 job 153730192317 at dbef7d82fa64b804aafabe02df314724a6175b92, M0 17038818954 passed 31/31. Vite 8.1.7 changed only package.json among 25 CE01 dependencies. Three Operations tests failed locally before updating the Node execution pin. Five focused tests now pass. Isolated check retained nine prior rows at 34677c6488a68c91d8f517c0c19498c92f06c1ad and rejected changed inputs. Verify the full checkout in CI, recover fresh CE01 evidence before current reuse and reconcile #457. Zero new PASS.",
       "receipts": {
         "current_ci_run": 49805723249,
         "current_ci_job": 153449374999,
