@@ -192,7 +192,8 @@ function adapt(item){
 }
 
 // Reconstruir la única combinación desde los pasajes y sus anclas, sin usar la clave.
-export function verify(item){
+export function verify(item){return verifyPairs(item,pairs);}
+function verifyPairs(item,contrasts){
  const {sourceIds:ids,options,id}=item;
  const triple=id.startsWith('m3-');
  need(ids.length===(triple?3:2)&&new Set(ids).size===ids.length,id);
@@ -200,7 +201,7 @@ export function verify(item){
  const parts=options.map(s=>s.split('; '));
  need(parts.every(row=>row.length===ids.length),id);
  const expected=ids.map((key,i)=>{
-  const [anchor,meaning,wrong,reason]=pairs[key];
+  const [anchor,meaning,wrong,reason]=contrasts[key];
   const prefix=(triple?'Fuente ':i?'lectura ':'Lectura ')+'ABC'[i]+': ';
   const label=(triple?'FUENTE ':'LECTURA ')+'ABC'[i]+(triple?'\n':' — ');
   const passage=item.passage.split(label)[1]?.split('\n\n')[0];
@@ -251,6 +252,51 @@ export async function reviewVocabularyOrder(r236){
  return projectCompositions(r236).map(({candidate:before,candidate_sha256:prior})=>{
   const candidate=projectReadingOrder(before);
   const observed=verify(candidate);
+  return {id:candidate.id,prior,candidate_sha256:hash(candidate),observed,
+   semantic_status:'REVIEW',active:false,candidate};
+ });
+}
+
+// Contrastes privados. La versión de orden y sus huellas permanecen intactas.
+const revisedDistractors={
+  "reading-principiante-1-3--quiz": "El período entre riegos consecutivos de aquellas macetas.",
+  "reading-principiante-2-3--quiz": "Las listas de grupos registrados para participar en la feria.",
+  "vocab-quiz-0": "entidad que custodia ahorros",
+  "reading-principiante-0-3--quiz": "La biblioteca añadirá cinco tardes más a las dos anteriores.",
+  "vocab-quiz-1": "piso de un edificio que alberga tres viviendas",
+  "reading-intermedio-5-3--quiz": "Una ausencia de documentos sobre la fecha del encuentro.",
+  "reading-intermedio-3-3--quiz": "Los criterios para distribuir estudiantes entre ambos clubes.",
+  "reading-intermedio-4-3--quiz": "El cálculo del ahorro hídrico tras la nueva campaña.",
+  "vocab-quiz-7": "que pide elegir dos opciones válidas",
+  "vocab-quiz-9": "que aparece expresamente en las frases del autor",
+  "vocab-quiz-10": "combinar testimonios para reconstruir una versión conjunta",
+  "vocab-quiz-34": "que relaciona los acontecimientos pertenecientes a una misma narración",
+  "vocab-quiz-35": "transcripción que reproduce fielmente las palabras del texto original",
+  "reading-avanzado-7-3--quiz": "La periodicidad de notificaciones registradas por el municipio.",
+  "vocab-quiz-19": "empleo de palabras distintas para designar idéntico concepto",
+  "vocab-quiz-20": "significado literal de un término documentado en diccionarios",
+  "vocab-quiz-21": "significado simbólico que rodea a una palabra",
+  "vocab-quiz-22": "que sustituye una valoración por otra al conocer información",
+  "vocab-quiz-32": "que respalda una idea con datos firmes y pruebas suficientes"
+};
+const revisedPairs=Object.fromEntries(Object.entries(pairs).map(([id,[anchor,meaning,wrong,reason]])=>
+ [id,[anchor,meaning,revisedDistractors[id]??wrong,reason]]));
+const words=s=>s.trim().split(/\s+/u).length;
+export function verifyVocabularyWords(item){
+ const observed=verifyPairs(item,revisedPairs);
+ need(new Set(item.options.map(words)).size===1,item.id);
+ return observed;
+}
+export async function reviewVocabularyWords(r236){
+ const ordered=await reviewVocabularyOrder(r236);
+ return ordered.map(({candidate:before,candidate_sha256:prior})=>{
+  const options=before.options.map(text=>text.split('; ').map((part,i)=>{
+   const key=before.sourceIds[i],old=pairs[key][2];
+   return part.endsWith(': '+old)?part.slice(0,-old.length)+revisedPairs[key][2]:part;
+  }).join('; '));
+  const candidate={...before,options};
+  const observed=verifyVocabularyWords(candidate);
+  need(options[before.answer]===before.options[before.answer],candidate.id);
   return {id:candidate.id,prior,candidate_sha256:hash(candidate),observed,
    semantic_status:'REVIEW',active:false,candidate};
  });

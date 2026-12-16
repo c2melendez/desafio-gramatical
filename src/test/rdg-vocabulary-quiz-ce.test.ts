@@ -293,3 +293,32 @@ it('R237: orden privado por identidad sin pista de columnas ni activación',asyn
   assert.equal(min,short);
  }
 });
+
+it('R237: conserva anclas y orden al retirar extremos por palabras',async()=>{
+ const {default:assert}=await import('node:assert/strict');
+ const {reviewVocabularyOrder,reviewVocabularyWords,verifyVocabularyWords}=await import('../../qa/certification/rdg/vocabulary-r237.mjs');
+ const {shape}=await import('../../qa/certification/rdg/reading-composition-review.mjs');
+ const input=JSON.parse(readFileSync('qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json','utf8'));
+ const old=await reviewVocabularyOrder(input),rows=await reviewVocabularyWords(input);
+ assert.equal(rows.length,36);
+ const seen=new Set();let changed=0;
+ for(const [i,row] of rows.entries()){
+  const q=row.candidate,prev=old[i].candidate;
+  assert.equal(row.prior,old[i].candidate_sha256);
+  assert.deepEqual({...q,options:prev.options},prev);
+  assert.equal(q.options[q.answer],prev.options[prev.answer]);
+  assert.equal(shape(q.options),shape(prev.options));
+  assert.equal(row.semantic_status,'REVIEW');assert.equal(row.active,false);
+  assert.equal(row.observed.omittable.length,q.sourceIds.length===2?0:3);
+  const widths=new Set(q.options.map((s:string)=>s.trim().split(/\s+/u).length));
+  assert.equal(widths.size,1);
+  assert.equal(new Set(q.options.map((s:string)=>s.length)).size,1);
+  assert.throws(()=>verifyVocabularyWords({...q,answer:(q.answer+1)%4}));
+  assert.throws(()=>verifyVocabularyWords({...q,passage:''}));
+  const options=q.options.slice();options[(q.answer+1)%4]=q.options[q.answer];
+  assert.throws(()=>verifyVocabularyWords({...q,options}));
+  seen.add(q.id);if(row.prior!==row.candidate_sha256)changed++;
+  console.log('ADM_R237_WORDS '+JSON.stringify({id:q.id,prior:row.prior,hash:row.candidate_sha256,omittable:row.observed.omittable.length,new_pass:0}));
+ }
+ assert.equal(seen.size,36);assert.equal(changed,35);
+});
