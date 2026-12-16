@@ -105,3 +105,48 @@ test('Genética: eight UNI objectives and exact published route contract depende
  assert.equal(e.M4.records.length,4);assert.ok(e.M4.records.every(r=>r.guided===8&&r.transfer===8&&!r.answerPersistence&&r.resume));
  assert.equal(e.new_pass,0);
 });
+
+test('STEM-06 reconciles scoped native gates and isolates mismatched evidence',async()=>{
+ const {validationInputs,reconcileContinuity}=await import('./validate.mjs');
+ const {currentCheckpoint}=await import('./incremental-index.mjs');
+ const inputs=await validationInputs();
+ const {fronts}=currentCheckpoint();
+ const checkpoint=JSON.parse(readFileSync('qa/certification/batch-state.json')).rdg_continuity.current_checkpoint;
+ const observe=(list,files={})=>reconcileContinuity(inputs,null,p=>
+  p===checkpoint?Buffer.from(JSON.stringify({fronts:list})):files[p]??readFileSync(p));
+ const report=await observe(fronts);
+ assert.equal(report.results.length+report.errors.length,fronts.length);
+ assert.equal(report.registered+report.unregistered,report.catalog);
+ assert.equal(report.new_pass,0);
+ assert.equal(report.queue_checked,false);
+ const historical=JSON.parse(readFileSync('qa/certification/rdg/continuity-v234.json')).fronts;
+ const vocab=historical.find(f=>f.scope.subtopic==='Vocabulario en contexto');
+ const idea=historical.find(f=>f.scope.subtopic==='Idea principal');
+ const c=JSON.parse(readFileSync(vocab.contract_path));
+ const p0={block_id:vocab.block_id,scope:vocab.scope,phase:'P0'};
+ const initial=await observe([p0,idea]);
+ assert.equal(initial.results[0].plan,'UNKNOWN');
+ assert.equal(initial.results[0].route,'UNKNOWN');
+ assert.equal(initial.results[1].publication,'HISTORICAL_ONLY');
+ assert.equal(initial.results[1].selection,'NOT_INDEXED');
+ for(const edit of [
+  {phase:'P3'},{phase:'P1'},{rdg_status:'PENDING'},{selection_paths:[]},
+  {contract_path:idea.contract_path},{plan_path:idea.plan_path}
+ ]){
+  const r=await observe([{...vocab,...edit},idea]);
+  assert.equal(r.errors.length,1);
+  assert.deepEqual(r.errors[0].scope,vocab.scope);
+  assert.deepEqual(r.results.map(x=>x.scope),[idea.scope]);
+ }
+ for(const files of [
+  {[c.evidence_ref]:Buffer.from('{}')},
+  {[c.data_path]:Buffer.from('changed')},
+  {[vocab.contract_path]:Buffer.from(JSON.stringify({...c,gate_evidence:{...c.gate_evidence,pages_run:0}}))},
+ ]){
+  const r=await observe([vocab],files);
+  assert.equal(r.errors.length,1);
+  assert.equal(r.new_pass,0);
+ }
+ await assert.rejects(observe([vocab,vocab]),/duplicate front/);
+ await assert.rejects(reconcileContinuity(inputs,{macro:{checkout:'0'.repeat(40)}}),/foreign queue/);
+});

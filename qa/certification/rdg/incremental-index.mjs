@@ -518,7 +518,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    throw Error('Independent front validation failed; successful observations retained');
   }
   const inventory=inventoryItems();
-  const macro={...macroProjection(coverageRows(),checkpoint.fronts,result,liveCells,inventory.groups),checkout:inventory.sha};
+  const coverage=coverageRows();
+  const macro={...macroProjection(coverage,checkpoint.fronts,result,liveCells,inventory.groups),checkout:inventory.sha};
   const dispatch=productionDispatch(checkpoint.fronts,result);
   const operations=result.find(f=>f.block_id==='MAT-ARIT-01');
   const criterion_dependency_evidence=operations?observeOperationsDependencyEvidence(
@@ -548,7 +549,18 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
      revalidation:'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT'};
    }
   }
+  // STEM-06 consumes the same in-memory queue. A missing observation does
+  // not grant, revoke or replace the independent native adjudication.
+  let continuity;
+  try{
+   const {reconcileContinuity,validationInputs}=await import('./validate.mjs');
+   continuity=await reconcileContinuity(await validationInputs(coverage),
+    {macro,dispatch,fronts:result},readFileSync,{currentCheckpoint,productionDispatch});
+  }catch(error){
+   continuity={authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',checkout:inventory.sha,
+    status:'REVIEW_REQUIRED',reason:error.message,new_pass:0};
+  }
   console.error('STEM_PLAY_MACRO '+JSON.stringify(macroSummary(macro)));
-  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,criterion_dependency_evidence,cell_ce01_dependency_evidence},null,2));
+  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,continuity,criterion_dependency_evidence,cell_ce01_dependency_evidence},null,2));
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
