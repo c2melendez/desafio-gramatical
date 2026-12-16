@@ -140,7 +140,7 @@ export async function runFronts(fronts,execute){
   errors:settled.flatMap((s,i)=>s.status==='rejected'?[{block_id:fronts[i].block_id,scope:fronts[i].scope,reason:s.reason instanceof Error?s.reason.message:'front failed'}]:[])};
 }
 const SHA40=v=>typeof v==='string'&&/^[a-f0-9]{40}$/.test(v);
-const validAttempt=state=>state&&state.authority==='CONTINUITY_ATTEMPT_ONLY_NO_PASS'&&
+const validAttempt=state=>state&&state.repository==='c2melendez/desafio-gramatical'&&state.authority==='CONTINUITY_ATTEMPT_ONLY_NO_PASS'&&
  typeof state.scope==='string'&&state.scope.trim()&&Number.isSafeInteger(state.attempt)&&state.attempt>0&&
  SHA40(state.checkout)&&typeof state.branch==='string'&&state.branch.trim()&&
  Array.isArray(state.moments)&&state.moments.length<=2&&Number.isSafeInteger(state.version)&&state.version>0&&
@@ -162,11 +162,21 @@ export function recordMoment(state,{checkout,branch,kind}={}){
  need(state.moments.length<2,'continuity attempt already has its two ordinary moments');
  return {...state,checkout,branch,version:state.version+1,moments:[...state.moments,{kind,checkout,branch,attempt:state.attempt}],history:[...state.history,{event:'MOMENT_'+kind,checkout,branch,attempt:state.attempt,restarted:false}]};
 }
-export function claimWriter(state,{scope,writer,expectedVersion}={}){
+export function claimWriter(state,{scope,writer,expectedVersion,ids=[],files=[]}={}){
  need(validAttempt(state)&&typeof scope==='string'&&scope.trim()&&typeof writer==='string'&&writer.trim()&&Number.isSafeInteger(expectedVersion),'invalid writer claim');
  need(state.version===expectedVersion,'concurrent writer claim rejected: stale version');
- const current=state.writers[scope];
- if(current&&current!==writer)throw Error('concurrent writer claim rejected: scope owned');
- if(current===writer)return state;
- return {...state,version:state.version+1,writers:{...state.writers,[scope]:writer},history:[...state.history,{event:'WRITER_CLAIMED',scope,writer,expectedVersion}]};
+ const resources=(values,prefix)=>{
+  need(Array.isArray(values)&&values.every(x=>typeof x==='string'&&x&&x===x.trim()&&
+   (prefix!=='file'||(!x.includes('\\')&&x.split('/').every(p=>p&&p!=='.'&&p!=='..')))),'invalid writer resource');
+  return values.map(x=>prefix+':'+x);
+ };
+ need(scope===scope.trim()&&writer===writer.trim(),'invalid writer scope');
+ const keys=[...new Set([scope,...resources(ids,'id'),...resources(files,'file')])];
+ const writers={...state.writers};
+ for(const key of keys){
+  if(Object.hasOwn(writers,key)&&writers[key]!==writer)throw Error('concurrent writer claim rejected: scope owned');
+ }
+ if(keys.every(k=>Object.hasOwn(writers,k)))return state;
+ return {...state,version:state.version+1,writers:{...writers,...Object.fromEntries(keys.map(k=>[k,writer]))},
+  history:[...state.history,{event:'WRITER_CLAIMED',scope,writer,expectedVersion,resources:keys}]};
 }
