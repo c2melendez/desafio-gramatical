@@ -2025,10 +2025,20 @@
         ]
       }
     ],
+    "library_scope_repair": {
+      "id": "reading-main-quiz-v1-principiante-0",
+      "previous_sha256": "7f0ce322ab602e89921fbb9033979dadaf94a11c8a8c71bf1406de622273e26b",
+      "content_sha256": "7add6ca6fb08a18397095136a7694b574990eaff15de7b6aca3884af9f4a54f0",
+      "criterion": "IP-03 · cobertura y fidelidad, guía UNAH 2026 p. 5",
+      "finding": "Horario escolar podía extender a la jornada de clases lo que el texto atribuye solo a la biblioteca. La síntesis debe identificar el servicio, la ampliación y cómo se observará su uso.",
+      "decision": "Conservar el pasaje y los tres distractores. Precisar el sujeto, las visitas y la explicación. La cantidad de tardes sola omite la evaluación. Libros nuevos y personal no fueron prometidos.",
+      "residual": "REVIEW. No heredar evidencia del predecesor. Comprobar el sucesor en la interfaz y contrastar la transferencia con ambos bancos. El índice de respuesta de los 36 sigue un ciclo de cuatro en el orden de origen. Verificar orden efectivo antes de inferir una pista visible.",
+      "new_pass": 0
+    },
     "teacher_successors": [
       {
         "id": "reading-main-quiz-v1-principiante-0",
-        "content_sha256": "7f0ce322ab602e89921fbb9033979dadaf94a11c8a8c71bf1406de622273e26b",
+        "content_sha256": "7add6ca6fb08a18397095136a7694b574990eaff15de7b6aca3884af9f4a54f0",
         "unique_longest": false
       },
       {

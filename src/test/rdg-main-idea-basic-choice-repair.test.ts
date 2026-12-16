@@ -6,7 +6,7 @@ const hash=(q:unknown)=>createHash("sha256").update(JSON.stringify(q)).digest("h
 // Independent editorial witness: selected synthesis and concrete evidence in visible passage.
 // Not a general NLP oracle or a PASS adjudication.
 const witness=[
- ["La ampliación del horario escolar y la evaluación de su uso.","Durante un mes se registrará"],
+ ["La ampliación del horario de la biblioteca y el registro de visitas.","se registrará cuántas visitas reciben los horarios nuevos"],
  ["La observación del crecimiento y la comparación de condiciones de cultivo.","comparar las condiciones antes de afirmar"],
  ["La colaboración vecinal en la limpieza y su posible continuidad.","propusieron repetir la actividad cada mes"],
  ["El intercambio de libros usados como iniciativa para compartir lecturas.","intercambio de libros usados entre dos cursos"],
@@ -30,6 +30,11 @@ it("repairs C/E on seven basic candidates, preserves identity and requires indiv
    expect(new Set(q.options).size).toBe(4);
    const [synthesis,evidence]=witness[i];
    expect(q.passage).toContain(evidence);
+   if(q.id==="reading-main-quiz-v1-principiante-0"){
+     expect(q.passage).toContain("La biblioteca escolar anunció que abrirá tres tardes adicionales");
+     expect(synthesis).not.toContain("horario escolar");
+     expect(q.explanation).toContain("no a la jornada de clases");
+   }
    expect(q.options.filter(v=>v===synthesis)).toHaveLength(1);
    expect(q.options[q.answer]).toBe(synthesis);
    for(const [j,o] of q.options.entries())if(j!==q.answer)expect(q.explanation).toContain("«"+o+"»:");
