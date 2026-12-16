@@ -1039,11 +1039,11 @@ test('CE01 runtime evidence fails closed when any transitive import lacks a hist
   {complete:false,missing:['dependency']});
 });
 
-test('R235 reproduce los siete Quiz, las tres alineaciones y la cascada sin activar derivados',async()=>{
- const {project,receipt,contrast,checkGap}=await import('./vocabulary-r235.mjs');
- const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v235.json'));
+test('R236 reproduce los siete Quiz, las tres alineaciones y la cascada sin activar derivados',async()=>{
+ const {project,receipt,contrast,checkGap}=await import('./vocabulary-r236.mjs');
+ const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v236.json'));
  const front=checkpoint.fronts.find(f=>f.scope.subtopic==='Vocabulario en contexto');
- const snapshot=JSON.parse(readFileSync(front.r235_path));
+ const snapshot=JSON.parse(readFileSync(front.r236_path));
  assert.deepEqual(receipt(),snapshot);
  const [group]=loadRepairGroups(front);
  assert.deepEqual(group.records.map(r=>r.candidate_sha256).sort(),snapshot.records.filter(r=>r.contrast).map(r=>r.candidate_sha256).sort());
@@ -1057,6 +1057,6 @@ test('R235 reproduce los siete Quiz, las tres alineaciones y la cascada sin acti
   assert.throws(()=>contrast({...c,options:Array(4).fill(c.options[c.answer])}),/Respuesta/);
  }
  for(const change of [{active:true},{new_pass:1},{records:snapshot.records.slice(1)}]){
-  assert.throws(()=>loadRepairGroups(front,p=>p===front.r235_path?JSON.stringify({...snapshot,...change}):readFileSync(p)),/receipt drift/);
+  assert.throws(()=>loadRepairGroups(front,p=>p===front.r236_path?JSON.stringify({...snapshot,...change}):readFileSync(p)),/receipt drift/);
  }
 });

@@ -150,3 +150,38 @@ test('STEM-06 reconciles scoped native gates and isolates mismatched evidence',a
  await assert.rejects(observe([vocab,vocab]),/duplicate front/);
  await assert.rejects(reconcileContinuity(inputs,{macro:{checkout:'0'.repeat(40)}}),/foreign queue/);
 });
+
+test('STEM-06 distinguishes recovered P0, missing scopes and isolated plan drift',async()=>{
+ const {validationInputs,reconcileContinuity,key}=await import('./validate.mjs');
+ const {currentCheckpoint}=await import('./incremental-index.mjs');
+ const inputs=await validationInputs();
+ const pointer=JSON.parse(readFileSync('qa/certification/batch-state.json')).rdg_continuity.current_checkpoint;
+ const p0=JSON.parse(readFileSync('qa/certification/rdg/continuity-v235.json')).fronts.filter(f=>f.plan_origin);
+ const observe=fronts=>reconcileContinuity(inputs,null,p=>p===pointer?Buffer.from(JSON.stringify({fronts})):readFileSync(p));
+ const real=await reconcileContinuity(inputs);
+ const catalog=new Set(inputs.ctx.rows.map(key));
+ const registered=currentCheckpoint().fronts.map(f=>key(f.scope));
+ assert.deepEqual(new Set([...registered,...real.unregistered_scopes.map(r=>key(r.scope))]),catalog);
+ assert.equal(real.unregistered_scopes.length+registered.length,catalog.size);
+ assert.ok(real.unregistered_scopes.every(r=>r.phase==='UNKNOWN'&&r.action==='RECOVER_EVIDENCE'));
+ const recovered=await observe(p0);
+ assert.deepEqual(recovered.errors,[]);
+ assert.equal(recovered.results.length,4);
+ for(const r of recovered.results){
+  assert.equal(r.plan,'STRUCTURAL_ONLY');
+  assert.equal(r.design_gate,'REVIEW_REQUIRED');
+  assert.equal(r.route,'UNKNOWN');
+  assert.equal(r.selection,'NOT_INDEXED');
+  assert.equal(r.plan_sha256,p0.find(f=>key(f.scope)===key(r.scope)).plan_sha256);
+ }
+ assert.equal(recovered.results.filter(r=>r.calibration==='LIMITADA').length,2);
+ for(const patch of [{plan_sha256:'0'.repeat(64)},{plan_sha256:null},{plan_path:null},{plan_path:p0[1].plan_path}]){
+  const result=await observe([{...p0[0],...patch},...p0.slice(1)]);
+  assert.equal(result.errors.length,1);
+  assert.deepEqual(result.results,recovered.results.slice(1));
+  assert.deepEqual(result.unregistered_scopes,recovered.unregistered_scopes);
+  assert.equal(result.new_pass,0);
+ }
+ const legacy={...p0[0]};delete legacy.plan_origin;delete legacy.plan_sha256;
+ assert.equal((await observe([legacy])).results[0].plan,'STRUCTURAL_ONLY');
+});

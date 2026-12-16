@@ -143,7 +143,14 @@ export async function reconcileContinuity({a,ctx,schemas},queue=null,read=readFi
  const {assertRdgContract}=await import('../select-frozen.mjs');
  const {isDeepStrictEqual:equal}=await import('node:util');
  const {fronts}=currentCheckpoint(read);
+ validateArchitecture(a,ctx,schemas);
  const catalog=new Set(ctx.rows.map(scopeKey));
+ // Derive only missing catalog scopes. A registered front with a bad
+ // receipt stays in errors, never in the queue for new design.
+ const registered=new Set(fronts.map(f=>scopeKey(f.scope)));
+ const unregistered_scopes=a.blocks.flatMap(b=>b.subtopics
+  .filter(scope=>!registered.has(scopeKey(scope)))
+  .map(scope=>({block_id:b.block_id,scope,phase:'UNKNOWN',action:'RECOVER_EVIDENCE'})));
  const selected=new Map();
  const report=await runFronts(fronts,f=>{
   const scope=scopeKey(f.scope);
@@ -155,12 +162,21 @@ export async function reconcileContinuity({a,ctx,schemas},queue=null,read=readFi
   need(f.phase!=='P2'||ready,'P2 without RDG_READY');
   const c=ready?JSON.parse(read(f.contract_path)):null;
   const path=f.plan_path??c?.plan_path;
+  if(Object.hasOwn(f,'plan_sha256')||f.plan_origin){
+   need(path&&/^[a-f0-9]{64}$/.test(f.plan_sha256??''),'missing declared plan binding');
+  }
   if(!path&&!ready)return row;
   const bytes=read(path),plan=JSON.parse(bytes);
+  if(Object.hasOwn(f,'plan_sha256'))need(sha(bytes)===f.plan_sha256,'checkpoint plan hash mismatch');
   validatePlan(plan,a,ctx,schemas);
   const route=plan.route_specs.find(r=>scopeKey(r.scope)===scope);
   need(route&&plan.block_id===f.block_id,'wrong plan scope');
   row.plan='STRUCTURAL_ONLY';
+  if(f.phase==='P0'){
+   row.plan_sha256=sha(bytes);
+   row.calibration=route.external_research.status;
+   row.design_gate='REVIEW_REQUIRED';
+  }
   if(!ready)return row;
   need(f.phase!=='P0','P0 cannot assert a ready route');
   assertRdgContract({subtopic_scope:f.scope,rdg_contract:c});
@@ -223,7 +239,7 @@ export async function reconcileContinuity({a,ctx,schemas},queue=null,read=readFi
   }
  }
  return {authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',checkout:queue?.macro.checkout??null,catalog:catalog.size,registered:fronts.length,
-  unregistered:catalog.size-fronts.length,queue_checked:!!queue,new_pass:0,...report};
+  unregistered:unregistered_scopes.length,unregistered_scopes,queue_checked:!!queue,new_pass:0,...report};
 }
 
 export async function validationInputs(coverage=null,inputsOnly=false){

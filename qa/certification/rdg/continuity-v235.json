@@ -484,7 +484,7 @@
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Vocabulario-en-contexto.json",
       "contract_path": "qa/certification/rdg/contracts/ESPANOL-01-Vocabulario-en-contexto-R2.json",
-      "next_action": "Contrastar por ID los 7 Quiz con A–H, interfaz, PC y exclusividad. Separar avanzado-6 y revisar las 153 composiciones afectadas por la propuesta conjunta según sus dependencias. No activar ni heredar PASS.",
+      "next_action": "R234: los 7 sucesores REVIEW se corrigieron contra sus pasajes (C: distractores con datos del texto y sin pista de longitud; E: explicación por opción con Correcta/Incorrecta). Los predecesores siguen FAIL (R233) y no hay PASS. Siguiente: activar los 7 sucesores, congelar la selección R3, adjudicar A–H por ID con H observado y verificar CI y Pages exactos. Juegos, Repaso y Examen de avanzado-6 quedan alineados al nuevo pasaje como candidatos REVIEW (sibling_passage_alignment); activarlos junto con el Quiz. Las composiciones M2 avanzado-6 de esos tres modos ya tienen LECTURA A proyectada con el pasaje nuevo (m2_passage_alignment); al activar, revisar la cascada al resto de M2/M3.",
       "c09": "OPEN",
       "selection_paths": [
         "qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R2-base-quiz.json"
@@ -494,9 +494,95 @@
       "selected": 7,
       "remaining": 7,
       "r233_adjudication_path": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-en-contexto-R2-adjudication.json",
-      "r234_successor_path": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-en-contexto-R2-successors-r234.json",
-      "r235_path": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R235.json"
+      "r234_successor_path": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-en-contexto-R2-successors-r234.json"
+    },
+    {
+      "block_id": "SOCIALES-01",
+      "scope": {
+        "area": "sociales",
+        "topic": "Historia de Honduras",
+        "subtopic": "Independencia"
+      },
+      "phase": "P0",
+      "rdg_status": "CANDIDATE_NOT_READY",
+      "plan_path": "qa/certification/rdg/plans/SOCIALES-01-Independencia.json",
+      "plan_sha256": "aa9de4a181654d36b524ddbbe6a892f88a12d1b3dc01f61940f6b59917675bb5",
+      "plan_origin": {
+        "pr": 394,
+        "head": "2224d8a9ddce91331508eee6bfb75cf2614568d7",
+        "run": 48970266489,
+        "job": 150619344225
+      },
+      "next_action": "Recuperar el organizador y los casos de #394. Revisar cronología y causalidad por objetivo antes de G-REPASO."
+    },
+    {
+      "block_id": "ESPANOL-03",
+      "scope": {
+        "area": "espanol",
+        "topic": "Redacción",
+        "subtopic": "Conectores"
+      },
+      "phase": "P0",
+      "rdg_status": "CANDIDATE_NOT_READY",
+      "plan_path": "qa/certification/rdg/plans/ESPANOL-03-Conectores.json",
+      "plan_sha256": "55afefa6b1386e0ea862f2d41d1c8e9b1dc2c82f82fd2a377b5e44105f349a4a",
+      "plan_origin": {
+        "pr": 396,
+        "head": "bc2c7e452ee1748b10b4b352f73c17ed71375291",
+        "run": 48969565088,
+        "job": 150617108433
+      },
+      "next_action": "Cotejar el prototipo de #396 y el defecto #49 por ID. Mantener la edición directa como preparación hasta acreditar la forma evaluativa."
+    },
+    {
+      "block_id": "NATURALES-01",
+      "scope": {
+        "area": "naturales",
+        "topic": "Biología",
+        "subtopic": "Biomoléculas"
+      },
+      "phase": "P0",
+      "rdg_status": "CANDIDATE_NOT_READY",
+      "plan_path": "qa/certification/rdg/plans/NATURALES-01-Biomoleculas.json",
+      "plan_sha256": "ecdf58a35eb715f372e4d93411665f588966d2f7a614df367be91431baeb480c",
+      "plan_origin": {
+        "pr": 397,
+        "head": "cc7a8376adb0b98926d067c6b3202cc7987335eb",
+        "run": 48967041711,
+        "job": 150609159466
+      },
+      "next_action": "Conservar LIMITADA. Revisar las funciones de biomoléculas por objetivo y las transferencias de #397 antes de preparar P1."
+    },
+    {
+      "block_id": "BLANDAS-01",
+      "scope": {
+        "area": "blandas",
+        "topic": "Toma de decisiones",
+        "subtopic": "Pensamiento crítico"
+      },
+      "phase": "P0",
+      "rdg_status": "CANDIDATE_NOT_READY",
+      "plan_path": "qa/certification/rdg/plans/BLANDAS-01-Pensamiento-critico.json",
+      "plan_sha256": "61befea2453d0c383af02a1159e3703354d4060f569297f96ef99870a972346b",
+      "plan_origin": {
+        "pr": 399,
+        "head": "bd5fbf8e31b088873580e2685b6cf2e3a7a76aa1",
+        "run": 49003280426,
+        "job": 150724978848
+      },
+      "next_action": "Conservar LIMITADA y la clasificación PAA_COMPLEMENT. Recuperar el cotejo de evidencia de #399 sin atribuir forma oficial PHUMA."
     }
   ],
-  "notes": "R231 conserva las 450 posiciones de Célula y el cierre C09 bilateral de sus cuatro objetivos. Observación 2026-12-14: Operaciones y Célula tienen 450 admisiones Play vigentes y reutilizables cada uno; los recibos existentes conservan 150/24 y 150/18 en Estudio/Simulacro, respectivamente. Célula integró 146 Estudio y seis Simulacro pendientes; no volver a sumarlos como nuevas admisiones. Play publicado en 3ab4429edb24d2245ec53becc9eea8e3fefb8498, CI 49333616966 y Pages 49334839526 SUCCESS, marcador coincidente. Cierres fuera de cola ordinaria: solo reabrir alcance con defecto reproducible o dependencia afectada demostrada; no por cambio de sesión, PR o SHA documental. Preservar recibos, IDs/hash y evidencia compatible. Separar una publicación posterior pendiente de adjudicación, y mantener autoridad docente/empírica y habilitación global del examen independientes. Primera ola de siguientes cierres: Idea principal y Proporciones según elegibilidad; recuperar el PR #426 de Fracciones/Porcentajes como preparación curricular. El candidato vincula las 15 familias R208 de Fracciones y las 15 R207 de Porcentajes a fundamentos y transferencias; verificar CI y Pages del SHA integrado antes de acreditar las entradas visibles. Después verificar PC/PF y adjudicar por ID/hash en los bancos nativos; los 300 reactivos cotejados conservan REVIEW. Después recuperar Lectura crítica y Genética sin duplicar lotes. Ver README para fuentes, límites y orden de continuidad. Esta reconciliación documental no crea PASS. R232: recuperar en el despachador las seis rutas RDG_READY omitidas y la selección nativa R2 de Vocabulario con su excepción de dependencia. Mantener Idea principal, Operaciones y Célula byte-equivalentes como objetos; los cierres C09 no se reabren. No hay nuevos PASS, selección inventada, activación de banco ni autorización de publicación derivada del ruteo. Cinco frentes es un objetivo operativo de tareas elegibles, no cinco admisiones semánticas ni concurrencia demostrada. La revisión prioriza expedientes existentes, evidencia por impacto y excepciones aisladas. R233 (base f5f2902b): Proporciones Estudio PAA registra 150 PASS vigentes publicados en 8eb994d0 (CI 49647676930, Pages 49650653245, marcador coincidente, activos en vivo iguales al E1); altas netas 0 porque los tres sucesores reemplazan predecesores. Vocabulario R2: 7 decisiones individuales FAIL (C/E) sobre predecesores, sin PASS; sucesores REVIEW enrutados como candidatos por loadRepairGroups. Sin cambios en Operaciones, Célula, Idea principal ni C09. R234 (base 5b3b86a8): se corrigen los 7 sucesores de Vocabulario R2; nuevas huellas en evidence/…-successors-r234.json, con cadena verificada contra R233. Sin PASS ni activación. R235 · CI de base 49709077320, job 153125015762, cola 16957834049. Contraste de significado por estímulo. Cuatro Quiz conservados, tres con corrección de feedback. Brecha final 81−74=7, inicial 75−71=4 y cambio diferencial 3. Se alinean las tres proyecciones hermanas de tutorías. Medir la cascada completa por regeneración y hash antes de activar. 153 diferencias derivadas frente al banco activo en la proyección conjunta, sin adjudicación de derivados. Sin altas ni publicación de producto."
+  "notes": "R231 conserva las 450 posiciones de Célula y el cierre C09 bilateral de sus cuatro objetivos. Observación 2026-12-14: Operaciones y Célula tienen 450 admisiones Play vigentes y reutilizables cada uno; los recibos existentes conservan 150/24 y 150/18 en Estudio/Simulacro, respectivamente. Célula integró 146 Estudio y seis Simulacro pendientes; no volver a sumarlos como nuevas admisiones. Play publicado en 3ab4429edb24d2245ec53becc9eea8e3fefb8498, CI 49333616966 y Pages 49334839526 SUCCESS, marcador coincidente. Cierres fuera de cola ordinaria: solo reabrir alcance con defecto reproducible o dependencia afectada demostrada; no por cambio de sesión, PR o SHA documental. Preservar recibos, IDs/hash y evidencia compatible. Separar una publicación posterior pendiente de adjudicación, y mantener autoridad docente/empírica y habilitación global del examen independientes. Primera ola de siguientes cierres: Idea principal y Proporciones según elegibilidad; recuperar el PR #426 de Fracciones/Porcentajes como preparación curricular. El candidato vincula las 15 familias R208 de Fracciones y las 15 R207 de Porcentajes a fundamentos y transferencias; verificar CI y Pages del SHA integrado antes de acreditar las entradas visibles. Después verificar PC/PF y adjudicar por ID/hash en los bancos nativos; los 300 reactivos cotejados conservan REVIEW. Después recuperar Lectura crítica y Genética sin duplicar lotes. Ver README para fuentes, límites y orden de continuidad. Esta reconciliación documental no crea PASS. R232: recuperar en el despachador las seis rutas RDG_READY omitidas y la selección nativa R2 de Vocabulario con su excepción de dependencia. Mantener Idea principal, Operaciones y Célula byte-equivalentes como objetos; los cierres C09 no se reabren. No hay nuevos PASS, selección inventada, activación de banco ni autorización de publicación derivada del ruteo. Cinco frentes es un objetivo operativo de tareas elegibles, no cinco admisiones semánticas ni concurrencia demostrada. La revisión prioriza expedientes existentes, evidencia por impacto y excepciones aisladas. R233 (base f5f2902b): Proporciones Estudio PAA registra 150 PASS vigentes publicados en 8eb994d0 (CI 49647676930, Pages 49650653245, marcador coincidente, activos en vivo iguales al E1); altas netas 0 porque los tres sucesores reemplazan predecesores. Vocabulario R2: 7 decisiones individuales FAIL (C/E) sobre predecesores, sin PASS; sucesores REVIEW enrutados como candidatos por loadRepairGroups. Sin cambios en Operaciones, Célula, Idea principal ni C09. R234 (base 5b3b86a8): se corrigen los 7 sucesores de Vocabulario R2; nuevas huellas en evidence/…-successors-r234.json, con cadena verificada contra R233. Sin PASS ni activación. R235: recuperar cuatro planes P0 por bytes de origen. Su validación estructural no concede G-DISEÑO, G-REPASO ni C09. No hay cambios en los diez frentes previos. Mantener separados los prototipos de los borradores y verificar el alcance antes de reutilizar.",
+  "stem06": {
+    "baseline": {
+      "run": 49709077320,
+      "job": 153125015762,
+      "artifact": 16957834049,
+      "pages_run": 49709930601
+    },
+    "action": "RECOVER_EVIDENCE",
+    "finding": "El lector aceptaba una huella declarada de plan P0 distinta y solo daba la cantidad de ámbitos sin registro. Cotejar los bytes declarados y derivar los pendientes desde la arquitectura sin inferir una fase.",
+    "new_pass": 0
+  }
 }

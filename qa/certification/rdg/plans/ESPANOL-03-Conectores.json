@@ -1,0 +1,913 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-03",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "espanol",
+    "topic": "Redacción",
+    "subtopic": "Conectores"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "espanol",
+        "topic": "Redacción",
+        "subtopic": "Conectores"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            6,
+            14,
+            16
+          ],
+          "finding": "P. impresa 5: cohesión, coherencia y corrección en textos literarios y no literarios. P. impresa 13, ejemplo 3: selección única entre cuatro alternativas para justificar una consecuencia circunscrita por el pasaje. P. impresa 15, ejemplo 5: selección única que descarta coincidencias léxicas e inferencias incompatibles. Las dos muestras aportan operación y formato de lectura contextual. La sustitución directa de conectores queda como preparación de Juegos; falta una muestra oficial para acreditar su PF."
+        },
+        {
+          "source_id": "PAA-CB-PRACTICA",
+          "sha256": "5801f046a0caa7236fc80f4680c511fbb09203c547e979b4d710cc05cd349c86",
+          "pages": [
+            5
+          ],
+          "finding": "Práctica PAA en español, p. física 5. Complementa la contrastación de inferencias con información disponible del pasaje. Conserva el alcance local de PHUMA."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-11",
+          "finding": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+          "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "CN-01",
+          "statement": "Reconstruir la dirección entre motivo y consecuencia antes de enlazar dos hechos.",
+          "operation": "Reconstruir la dirección entre motivo y consecuencia antes de enlazar dos hechos.",
+          "depth": "Dos proposiciones con motivo observable y un efecto identificado.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "CN-02",
+          "statement": "Distinguir una expectativa contrariada de la adición o la consecuencia al corregir un conector.",
+          "operation": "Distinguir una expectativa contrariada de la adición o la consecuencia al corregir un conector.",
+          "depth": "Un párrafo breve con una expectativa explícita y un resultado inesperado.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "CN-03",
+          "statement": "Elegir una reformulación que conserve la relación lógica y el alcance de la evidencia en un párrafo.",
+          "operation": "Elegir una reformulación que conserve la relación lógica y el alcance de la evidencia en un párrafo.",
+          "depth": "Tres segmentos con grupo acotado, contraste y un dato faltante.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "La causa explica un hecho. La consecuencia es lo que se produjo. Una misma relación puede expresarse en ambos órdenes si el enlace y la puntuación se ajustan.",
+        "Hay contraste si un segundo hecho contradice una expectativa construida por el primero. Dos sucesos consecutivos pueden ser compatibles y no justificar por sí solos un enlace causal.",
+        "Un enlace orienta la lectura, pero no amplía el conjunto observado ni transforma una comparación en una prueba causal."
+      ],
+      "bridges": [
+        "Leer por separado qué ocurrió y por qué. Comprobar el sentido de la flecha motivo → efecto antes de elegir el enlace.",
+        "Nombrar lo que se esperaba y cotejarlo con lo que ocurrió. Probar cómo cambia la interpretación al sustituir el enlace por uno de otra función.",
+        "Identificar a qué grupo alcanza cada dato. Comparar versiones que cambian solo el nexo con las que también cambian lo que puede concluirse."
+      ],
+      "common_errors": [
+        "Invertir la flecha atribuye al rótulo lo que ocurrió en su soporte. Adición solo enumera. Contraste introduce una expectativa contrariada que el caso no da.",
+        "Un enlace consecutivo hace del recuento estable un resultado deducido. La adición omite el contraste pedido. Una condición transforma una observación en una eventualidad.",
+        "Generalizar excede el grupo observado. Afirmar causalidad requiere otra comparación. Convertir una celda vacía en ausencia de cambios inventa un dato."
+      ],
+      "activities": [
+        {
+          "id": "CN-01-A",
+          "objective_ids": [
+            "CN-01"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Leer un párrafo autónomo y ensayar un enlace. Apoyo voluntario mediante el organizador textual.",
+          "representation": "Dos líneas nombradas «hecho que explica» y «hecho explicado», con opción textual para invertir el orden de lectura.",
+          "prompt": "Un rótulo se desprendió porque cedió su soporte. Reescribe con la causa primero y conserva quién produjo qué.",
+          "expected_reasoning": "La cesión del soporte precede y causa la caída. El enlace consecutivo introduce la caída, que es el resultado.",
+          "feedback": "Invertir la flecha atribuye al rótulo lo que ocurrió en su soporte. Adición solo enumera. Contraste introduce una expectativa contrariada que el caso no da.",
+          "help": "Leer por separado qué ocurrió y por qué. Comprobar el sentido de la flecha motivo → efecto antes de elegir el enlace.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "CN-02-A",
+          "objective_ids": [
+            "CN-02"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Leer un párrafo autónomo y ensayar un enlace. Apoyo voluntario mediante el organizador textual.",
+          "representation": "Párrafo breve y anotaciones voluntarias en dos líneas, «expectativa» y «observación».",
+          "prompt": "La sala amplió el horario para aumentar las consultas. El registro muestra que el número de consultas se mantuvo. Revisa el enlace «por consiguiente» para expresar el contraste con el propósito.",
+          "expected_reasoning": "El horario más amplio no produjo la subida buscada. El enlace adversativo conserva el propósito y el resultado observado.",
+          "feedback": "Un enlace consecutivo hace del recuento estable un resultado deducido. La adición omite el contraste pedido. Una condición transforma una observación en una eventualidad.",
+          "help": "Nombrar lo que se esperaba y cotejarlo con lo que ocurrió. Probar cómo cambia la interpretación al sustituir el enlace por uno de otra función.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "CN-03-A",
+          "objective_ids": [
+            "CN-03"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Leer un párrafo autónomo y ensayar un enlace. Apoyo voluntario mediante el organizador textual.",
+          "representation": "Párrafo con dos grupos identificables y versión textual de la comparación.",
+          "prompt": "Una memoria registra menos retrasos en la ruta norte tras mover una parada. Para la ruta sur no hay recuento. Revisa un cierre que atribuye la reducción a todas las rutas.",
+          "expected_reasoning": "Hay un cambio registrado en la ruta norte. La falta de datos de la ruta sur impide extenderlo. La sucesión temporal por sí sola no atribuye el efecto al cambio de parada.",
+          "feedback": "Generalizar excede el grupo observado. Afirmar causalidad requiere otra comparación. Convertir una celda vacía en ausencia de cambios inventa un dato.",
+          "help": "Identificar a qué grupo alcanza cada dato. Comparar versiones que cambian solo el nexo con las que también cambian lo que puede concluirse.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        }
+      ],
+      "worked_examples": [
+        "Un fusible se abrió y dejó sin corriente el tablero. Se puede empezar por la causa («Se abrió el fusible. Por eso se apagó el tablero») o por el efecto («El tablero se apagó porque se abrió el fusible»).",
+        "El protocolo preveía que un filtro nuevo reduciría el sedimento. Sin embargo, el recuento se mantuvo igual. El segundo hecho contraría la expectativa anunciada.",
+        "En el turno de mañana aumentaron las devoluciones a tiempo. El turno de tarde no registró horarios. Por tanto, el informe puede describir la mañana, pero no comparar ambos turnos."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "La puerta del vivero quedó bloqueada al hincharse su marco con la humedad. ¿Qué formulación empieza por el hecho que originó el bloqueo y presenta después su consecuencia? A. El marco se hinchó. Por eso se bloqueó la puerta. B. La puerta se bloqueó y por eso se hinchó el marco. C. El marco se hinchó a pesar de que la puerta se bloqueó. D. La puerta se bloqueó porque se hinchó el marco.",
+          "solution": "A. El marco hinchado aparece primero y la puerta bloqueada como su efecto.",
+          "oracle": "Reconstruir marco hinchado → bloqueo a partir del enunciado. B invierte la relación, C la convierte en concesión y D conserva el sentido pero coloca el efecto primero.",
+          "objective_ids": [
+            "CN-01"
+          ]
+        },
+        {
+          "prompt": "El comité esperaba que una guía con mapas redujera las peticiones de orientación. Con la guía ya instalada, el registro mostró más peticiones. ¿Qué edición expresa el contraste con esa expectativa? A. Como se instaló la guía, aumentaron las peticiones. B. La guía se instaló para reducir las peticiones. Sin embargo, el registro mostró un aumento. C. Si se instala la guía, se registrará un aumento. D. Se instaló la guía y, además, se registraron más peticiones.",
+          "solution": "B. Conserva el hecho observado y señala el contraste con el propósito.",
+          "oracle": "Identificar la expectativa de una reducción y el aumento observado. A añade imputación causal, C cambia el hecho a hipótesis y D enumera sin expresar la relación solicitada.",
+          "objective_ids": [
+            "CN-02"
+          ]
+        },
+        {
+          "prompt": "Un boletín registra menos averías en el sector alto después de un cambio de horario. En el sector bajo el registro se interrumpió. ¿Qué cierre conserva la relación y el alcance de lo observado? A. Por eso, el nuevo horario redujo las averías en ambos sectores. B. En el sector alto hubo menos averías, por lo que en el bajo tampoco hubo un aumento. C. En el sector alto se registraron menos averías. Sin embargo, los datos disponibles no permiten extender el resultado al sector bajo. D. Si se interrumpió el registro en el sector bajo, tampoco se puede describir lo que registró el sector alto.",
+          "solution": "C. Distingue el alcance del resultado del límite introducido por el segundo dato.",
+          "oracle": "Separar sector alto (disminución observada) de sector bajo (registro incompleto). A inventa causalidad general, B infiere un dato ausente y D invalida sin motivo el registro disponible.",
+          "objective_ids": [
+            "CN-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "CN-01"
+          ],
+          "operation": "Identificar la relación y el enlace incompatible a partir de un párrafo autónomo. Mapa propuesto; certificar por ID."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "CN-01"
+          ],
+          "operation": "Seleccionar la edición que conserva la relación solicitada. Mapa propuesto; certificar por ID."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "CN-01"
+          ],
+          "operation": "Relacionar segmentos y justificar el alcance con el editor existente. Mapa propuesto; certificar por ID."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "CN-02"
+          ],
+          "operation": "Identificar la relación y el enlace incompatible a partir de un párrafo autónomo. Mapa propuesto; certificar por ID."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "CN-02"
+          ],
+          "operation": "Seleccionar la edición que conserva la relación solicitada. Mapa propuesto; certificar por ID."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "CN-02"
+          ],
+          "operation": "Relacionar segmentos y justificar el alcance con el editor existente. Mapa propuesto; certificar por ID."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "CN-03"
+          ],
+          "operation": "Identificar la relación y el enlace incompatible a partir de un párrafo autónomo. Mapa propuesto; certificar por ID."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "CN-03"
+          ],
+          "operation": "Seleccionar la edición que conserva la relación solicitada. Mapa propuesto; certificar por ID."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "CN-03"
+          ],
+          "operation": "Relacionar segmentos y justificar el alcance con el editor existente. Mapa propuesto; certificar por ID."
+        }
+      ],
+      "acceptance": [
+        "El corte P0 delimita relaciones textuales, aporta tres decisiones observables y reserva revisión independiente de ejemplos y oráculos antes de P1.",
+        "Incidencia #49: 50 de 150 identidades de Clasificar presentan casos mezclados en Play 7f4b7e4932e95d7505c4b4c1f5fa949fbb219dd0, con 10/15/25 por nivel. Antes de reparar, congelar ID/hash, distinguir variación y duplicación, y rechazar alternativas materialmente equivalentes al sustituirlas en cada estímulo.",
+        "G-REPASO exige implementación con tres transferencias sin pistas, feedback causal, teclado, móvil y retorno/reanudación. Comprobar PC por ID y exclusividad. En Estudio y Simulacro usar familias de lectura contextual ancladas y verificar PF por identidad; la sustitución directa sigue preparatoria.",
+        "En #49 conservar la selección histórica; proponer un caso autónomo por identidad reparada y comprobar categorías y distractores desde el estímulo. Contrastar el banco de PAA por operación, familia, nivel e identidad antes de C09."
+      ],
+      "external_research": {
+        "status": "CALIBRACION_CUALITATIVA",
+        "searches": [
+          {
+            "query": "Guía PHUMA UNAH 2026: cohesión, coherencia y solución por contexto",
+            "date": "2026-12-11",
+            "channel": "Guía verificada y páginas impresas 5, 13 y 15",
+            "results_reviewed": 3,
+            "finding": "Ancla curricular directa. Los ejemplos sustentan lectura contextual con cuatro opciones."
+          },
+          {
+            "query": "Conectores discursivos: apuntes, guía de nivelación y diccionario",
+            "date": "2026-12-11",
+            "channel": "CVC, UNC y dossier alojado en UV",
+            "results_reviewed": 3,
+            "finding": "Se distinguen relaciones entre segmentos y clases gramaticales. Se contrastan clasificaciones incompatibles de conectores consecutivos."
+          },
+          {
+            "query": "Conectores discursivos: ejercicios resueltos, cuestionarios, simulacros, Studocu y videos",
+            "date": "2026-12-11",
+            "channel": "Búsqueda web en español",
+            "results_reviewed": 1,
+            "finding": "Se inspeccionó un ejercicio con solución de Aprender Español. Sin simulacro adicional, cuestionario o video aptos y verificables para esta calibración."
+          }
+        ],
+        "resources": [
+          {
+            "id": "cvc-marcadores",
+            "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/diccio_ele/diccionario/marcadoresdiscurso.htm",
+            "title": "Marcadores del discurso",
+            "producer": "Instituto Cervantes",
+            "lineage": "cvc-ele",
+            "kind": "OTRO",
+            "access": "CONSULTADO",
+            "locator": "Definición y clasificación del diccionario de ELE",
+            "finding": "Los enlaces orientan la interpretación entre segmentos y pueden pertenecer a categorías diferentes.",
+            "quality": "Síntesis lingüística con bibliografía de referencia.",
+            "limitations": "Marco ELE. No establece dificultad ni formato PHUMA.",
+            "decision": "REFUERZA",
+            "scope": "DISCIPLINAR"
+          },
+          {
+            "id": "unc-lengua",
+            "url": "https://lenguas.unc.edu.ar/uploads/Manual%20de%20Lengua%20Castellana%20CN%202027-2028.%20Facultad%20de%20Lenguas%2C%20UNC.pdf#page=66",
+            "title": "Manual de Lengua Castellana para nivelación",
+            "producer": "Universidad Nacional de Córdoba",
+            "lineage": "unc-lenguas",
+            "kind": "GUIA",
+            "access": "PARCIAL",
+            "locator": "Sección «Los conectores y marcadores discursivos», cuadros de síntesis y orientación",
+            "finding": "Distingue función discursiva de clase gramatical y separa las relaciones causal, consecutiva y adversativa.",
+            "quality": "Manual universitario de nivelación.",
+            "limitations": "Únicamente se consultó la sección pertinente. No es un temario hondureño.",
+            "decision": "REFUERZA",
+            "scope": "DISCIPLINAR"
+          },
+          {
+            "id": "uv-cohesion",
+            "url": "https://www.uv.mx/celulaode/leta-2024/descargas/modulo-2/AutoevModuloII-El%20texto_adecuacion_coherencia_cohesion.pdf#page=2",
+            "title": "El texto: adecuación, coherencia y cohesión",
+            "producer": "Universidad Veracruzana, recurso alojado",
+            "lineage": "uv-dossier-cohesion",
+            "kind": "APUNTES",
+            "access": "PARCIAL",
+            "locator": "Página 2, relaciones lógicas y argumentativas",
+            "finding": "La tabla agrupa «por eso» con causa, a diferencia de otras clasificaciones orientadas por la función del segundo segmento.",
+            "quality": "Material de apoyo alojado en sitio universitario.",
+            "limitations": "La discrepancia impide emplear la clasificación aislada como oráculo.",
+            "decision": "DESCARTA",
+            "scope": "DISCIPLINAR"
+          },
+          {
+            "id": "ae-ejercicios",
+            "url": "https://www.aprenderespanol.es/gramatica/ejercicios/connectors",
+            "title": "Ejercicios de conectores y marcadores",
+            "producer": "Aprender Español",
+            "lineage": "aprender-espanol",
+            "kind": "OTRO",
+            "access": "PARCIAL",
+            "locator": "Ejemplo resuelto inicial y objetivo de aprendizaje",
+            "finding": "Varios enlaces de consecuencia contrastan con uno causal, pero la explicación formula una generalización excesiva.",
+            "quality": "Práctica abierta con solución comentada.",
+            "limitations": "Se descarta para calibración y redacción; sin reutilización de reactivos.",
+            "decision": "DESCARTA",
+            "scope": "DISCIPLINAR"
+          }
+        ],
+        "coverage_note": "Relaciones de causa y efecto, contraste y alcance de la evidencia. Adición figura como alternativa contrastada, sin exigir memorizar taxonomías.",
+        "stop_reason": "Las anclas y dos linajes disciplinares permiten delimitar el prototipo. Queda por recuperar una forma oficial de edición directa antes de validar ese uso evaluativo.",
+        "limitations": "Dificultad cualitativa; sin tiempo ni equivalencia psicométrica. Ejemplos y transferencias propios, sin reutilizar textos de examen.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "cvc-marcadores",
+              "unc-lengua"
+            ],
+            "operation": "Reconstruir la dirección entre motivo y consecuencia antes de enlazar dos hechos.",
+            "reasoning_steps": "Dos proposiciones con motivo observable y un efecto identificado.",
+            "prerequisites": "Identificar a qué hecho se refiere cada segmento.",
+            "representations": "Dos líneas nombradas «hecho que explica» y «hecho explicado», con opción textual para invertir el orden de lectura.",
+            "reading_load": "Dos o tres segmentos breves de una misma situación.",
+            "distractors": "Invertir la flecha atribuye al rótulo lo que ocurrió en su soporte. Adición solo enumera. Contraste introduce una expectativa contrariada que el caso no da.",
+            "format": "Transferencia de Repaso con cuatro alternativas. El formato de edición directa requiere ancla adicional para Estudio o Simulacro.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Un fusible se abrió y dejó sin corriente el tablero. Se puede empezar por la causa («Se abrió el fusible. Por eso se apagó el tablero») o por el efecto («El tablero se apagó porque se abrió el fusible»).",
+            "decision": "La relación de cohesión es curricular; la tarea de editar directamente el enlace prepara esa operación."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "cvc-marcadores",
+              "unc-lengua"
+            ],
+            "operation": "Distinguir una expectativa contrariada de la adición o la consecuencia al corregir un conector.",
+            "reasoning_steps": "Un párrafo breve con una expectativa explícita y un resultado inesperado.",
+            "prerequisites": "Identificar a qué hecho se refiere cada segmento.",
+            "representations": "Párrafo breve y anotaciones voluntarias en dos líneas, «expectativa» y «observación».",
+            "reading_load": "Dos o tres segmentos breves de una misma situación.",
+            "distractors": "Un enlace consecutivo hace del recuento estable un resultado deducido. La adición omite el contraste pedido. Una condición transforma una observación en una eventualidad.",
+            "format": "Transferencia de Repaso con cuatro alternativas. El formato de edición directa requiere ancla adicional para Estudio o Simulacro.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "El protocolo preveía que un filtro nuevo reduciría el sedimento. Sin embargo, el recuento se mantuvo igual. El segundo hecho contraría la expectativa anunciada.",
+            "decision": "La relación de cohesión es curricular; la tarea de editar directamente el enlace prepara esa operación."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "cvc-marcadores",
+              "unc-lengua"
+            ],
+            "operation": "Elegir una reformulación que conserve la relación lógica y el alcance de la evidencia en un párrafo.",
+            "reasoning_steps": "Tres segmentos con grupo acotado, contraste y un dato faltante.",
+            "prerequisites": "Identificar a qué hecho se refiere cada segmento.",
+            "representations": "Párrafo con dos grupos identificables y versión textual de la comparación.",
+            "reading_load": "Dos o tres segmentos breves de una misma situación.",
+            "distractors": "Generalizar excede el grupo observado. Afirmar causalidad requiere otra comparación. Convertir una celda vacía en ausencia de cambios inventa un dato.",
+            "format": "Transferencia de Repaso con cuatro alternativas. El formato de edición directa requiere ancla adicional para Estudio o Simulacro.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "En el turno de mañana aumentaron las devoluciones a tiempo. El turno de tarde no registró horarios. Por tanto, el informe puede describir la mañana, pero no comparar ambos turnos.",
+            "decision": "El ejemplo PHUMA 3 permite comparar el alcance de una conclusión contextual."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "CN-01"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "cvc-marcadores",
+              "unc-lengua"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Evaluar el sentido entre segmentos desde el texto; descartar equivalencias de conector solo después de comprobar el contexto y el alcance."
+          },
+          {
+            "objective_ids": [
+              "CN-02"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "cvc-marcadores",
+              "unc-lengua"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Evaluar el sentido entre segmentos desde el texto; descartar equivalencias de conector solo después de comprobar el contexto y el alcance."
+          },
+          {
+            "objective_ids": [
+              "CN-03"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "cvc-marcadores",
+              "unc-lengua"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Evaluar el sentido entre segmentos desde el texto; descartar equivalencias de conector solo después de comprobar el contexto y el alcance."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "topic": "Ejemplos resueltos alternados con resolución",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-11",
+            "study_type": "Guía de práctica con revisión de evidencia",
+            "population": "Contextos escolares de instrucción con contenidos; sin muestra local.",
+            "context": "Alternancia entre ejemplos resueltos, práctica propia y mayor autonomía.",
+            "findings": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+            "contradictions": "La guía no compara los tres diseños de esta ruta de conectores.",
+            "confidence": "Moderada en la recomendación general. Pertinencia local por comprobar.",
+            "decision": "Insertar un ejemplo seguido de práctica con apoyo voluntario y caso inédito sin apoyo.",
+            "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "CN-01-familia",
+            "objective_ids": [
+              "CN-01"
+            ],
+            "observable": "Reconstruir la dirección entre motivo y consecuencia antes de enlazar dos hechos.",
+            "depth": "Dos proposiciones con motivo observable y un efecto identificado.",
+            "diagnosis": "Un rótulo se desprendió porque cedió su soporte. Reescribe con la causa primero y conserva quién produjo qué.",
+            "recovery": "La causa explica un hecho. La consecuencia es lo que se produjo. Una misma relación puede expresarse en ambos órdenes si el enlace y la puntuación se ajustan.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Presentar un estímulo autónomo con instrucciones sobre la decisión solicitada.",
+            "feedback": "Invertir la flecha atribuye al rótulo lo que ocurrió en su soporte. Adición solo enumera. Contraste introduce una expectativa contrariada que el caso no da.",
+            "worked_example": "Un fusible se abrió y dejó sin corriente el tablero. Se puede empezar por la causa («Se abrió el fusible. Por eso se apagó el tablero») o por el efecto («El tablero se apagó porque se abrió el fusible»).",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "Reconstruir marco hinchado → bloqueo a partir del enunciado. B invierte la relación, C la convierte en concesión y D conserva el sentido pero coloca el efecto primero.",
+            "transfer": "CN-01-T",
+            "review": "Volver al vínculo entre hechos y practicar de nuevo con otro estímulo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Separar los segmentos antes de elegir un nexo reduce respuestas por palabra suelta o por ruido editorial.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Dos líneas nombradas «hecho que explica» y «hecho explicado», con opción textual para invertir el orden de lectura.",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Avanzar desde identificar segmentos hacia comprobar la relación, resolver con orientación voluntaria y transferir sin ayuda.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Identificar los dos hechos o grupos implicados y qué afirma cada oración.",
+                "depth": "Reconocimiento",
+                "provenance": "PHUMA 2026, p. impresa 5; operación contrastada con ejemplos 3 y 5 de pp. impresas 13 y 15.",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "La causa explica un hecho. La consecuencia es lo que se produjo. Una misma relación puede expresarse en ambos órdenes si el enlace y la puntuación se ajustan.",
+                "depth": "Comprensión",
+                "provenance": "cvc-marcadores y unc-lengua"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Leer por separado qué ocurrió y por qué. Comprobar el sentido de la flecha motivo → efecto antes de elegir el enlace.",
+                "depth": "Aplicación guiada",
+                "provenance": "CN-01-A"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Reconstruir la dirección entre motivo y consecuencia antes de enlazar dos hechos.",
+                "depth": "Aplicación",
+                "provenance": "PHUMA 2026, p. impresa 5; operación contrastada con ejemplos 3 y 5 de pp. impresas 13 y 15."
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "La puerta del vivero quedó bloqueada al hincharse su marco con la humedad. ¿Qué formulación empieza por el hecho que originó el bloqueo y presenta después su consecuencia? A. El marco se hinchó. Por eso se bloqueó la puerta. B. La puerta se bloqueó y por eso se hinchó el marco. C. El marco se hinchó a pesar de que la puerta se bloqueó. D. La puerta se bloqueó porque se hinchó el marco.",
+                "depth": "Autónoma",
+                "provenance": "CN-01-T"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Los hechos se identifican antes de relacionarlos.",
+                "provenance": "CN-01",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Leer por separado qué ocurrió y por qué. Comprobar el sentido de la flecha motivo → efecto antes de elegir el enlace.",
+                "provenance": "CN-01",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "La relación orienta la operación pedida.",
+                "provenance": "CN-01",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Se verifica que la regla se aplique a un caso nuevo.",
+                "provenance": "CN-01",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Dos líneas nombradas «hecho que explica» y «hecho explicado», con opción textual para invertir el orden de lectura.",
+                "learning": "Reconstruir la dirección entre motivo y consecuencia antes de enlazar dos hechos.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Edición de un párrafo con anotación expandible del nexo y sus dos segmentos.",
+                "learning": "Probar el efecto de cambiar solo el enlace y justificar qué se conserva.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Marco disciplinar de relación entre segmentos, descrito por CVC.",
+                "accessibility": "Selección por botones con el nexo en texto completo.",
+                "cost": "Reutilizar las tarjetas de edición y comprobar la transición de foco.",
+                "verifiability": "Contrastar una edición que conserva la relación y otra que cambia el hecho."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Emparejamiento por teclado de segmentos o alcances antes de redactar el cierre.",
+                "learning": "Hacer observable cuál de los datos respalda cada conexión.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La lectura en orden y el contraste explícito aíslan la relación sin añadir manipulación ajena al objetivo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "CN-02-familia",
+            "objective_ids": [
+              "CN-02"
+            ],
+            "observable": "Distinguir una expectativa contrariada de la adición o la consecuencia al corregir un conector.",
+            "depth": "Un párrafo breve con una expectativa explícita y un resultado inesperado.",
+            "diagnosis": "La sala amplió el horario para aumentar las consultas. El registro muestra que el número de consultas se mantuvo. Revisa el enlace «por consiguiente» para expresar el contraste con el propósito.",
+            "recovery": "Hay contraste si un segundo hecho contradice una expectativa construida por el primero. Dos sucesos consecutivos pueden ser compatibles y no justificar por sí solos un enlace causal.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Presentar un estímulo autónomo con instrucciones sobre la decisión solicitada.",
+            "feedback": "Un enlace consecutivo hace del recuento estable un resultado deducido. La adición omite el contraste pedido. Una condición transforma una observación en una eventualidad.",
+            "worked_example": "El protocolo preveía que un filtro nuevo reduciría el sedimento. Sin embargo, el recuento se mantuvo igual. El segundo hecho contraría la expectativa anunciada.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "Identificar la expectativa de una reducción y el aumento observado. A añade imputación causal, C cambia el hecho a hipótesis y D enumera sin expresar la relación solicitada.",
+            "transfer": "CN-02-T",
+            "review": "Volver al vínculo entre hechos y practicar de nuevo con otro estímulo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Separar los segmentos antes de elegir un nexo reduce respuestas por palabra suelta o por ruido editorial.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Párrafo breve y anotaciones voluntarias en dos líneas, «expectativa» y «observación».",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Avanzar desde identificar segmentos hacia comprobar la relación, resolver con orientación voluntaria y transferir sin ayuda.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Identificar los dos hechos o grupos implicados y qué afirma cada oración.",
+                "depth": "Reconocimiento",
+                "provenance": "PHUMA 2026, p. impresa 5; operación contrastada con ejemplos 3 y 5 de pp. impresas 13 y 15.",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Hay contraste si un segundo hecho contradice una expectativa construida por el primero. Dos sucesos consecutivos pueden ser compatibles y no justificar por sí solos un enlace causal.",
+                "depth": "Comprensión",
+                "provenance": "cvc-marcadores y unc-lengua"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Nombrar lo que se esperaba y cotejarlo con lo que ocurrió. Probar cómo cambia la interpretación al sustituir el enlace por uno de otra función.",
+                "depth": "Aplicación guiada",
+                "provenance": "CN-02-A"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Distinguir una expectativa contrariada de la adición o la consecuencia al corregir un conector.",
+                "depth": "Aplicación",
+                "provenance": "PHUMA 2026, p. impresa 5; operación contrastada con ejemplos 3 y 5 de pp. impresas 13 y 15."
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "El comité esperaba que una guía con mapas redujera las peticiones de orientación. Con la guía ya instalada, el registro mostró más peticiones. ¿Qué edición expresa el contraste con esa expectativa? A. Como se instaló la guía, aumentaron las peticiones. B. La guía se instaló para reducir las peticiones. Sin embargo, el registro mostró un aumento. C. Si se instala la guía, se registrará un aumento. D. Se instaló la guía y, además, se registraron más peticiones.",
+                "depth": "Autónoma",
+                "provenance": "CN-02-T"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Los hechos se identifican antes de relacionarlos.",
+                "provenance": "CN-02",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Nombrar lo que se esperaba y cotejarlo con lo que ocurrió. Probar cómo cambia la interpretación al sustituir el enlace por uno de otra función.",
+                "provenance": "CN-02",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "La relación orienta la operación pedida.",
+                "provenance": "CN-02",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Se verifica que la regla se aplique a un caso nuevo.",
+                "provenance": "CN-02",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Párrafo breve y anotaciones voluntarias en dos líneas, «expectativa» y «observación».",
+                "learning": "Distinguir una expectativa contrariada de la adición o la consecuencia al corregir un conector.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Edición de un párrafo con anotación expandible del nexo y sus dos segmentos.",
+                "learning": "Probar el efecto de cambiar solo el enlace y justificar qué se conserva.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Marco disciplinar de relación entre segmentos, descrito por CVC.",
+                "accessibility": "Selección por botones con el nexo en texto completo.",
+                "cost": "Reutilizar las tarjetas de edición y comprobar la transición de foco.",
+                "verifiability": "Contrastar una edición que conserva la relación y otra que cambia el hecho."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Emparejamiento por teclado de segmentos o alcances antes de redactar el cierre.",
+                "learning": "Hacer observable cuál de los datos respalda cada conexión.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La lectura en orden y el contraste explícito aíslan la relación sin añadir manipulación ajena al objetivo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "CN-03-familia",
+            "objective_ids": [
+              "CN-03"
+            ],
+            "observable": "Elegir una reformulación que conserve la relación lógica y el alcance de la evidencia en un párrafo.",
+            "depth": "Tres segmentos con grupo acotado, contraste y un dato faltante.",
+            "diagnosis": "Una memoria registra menos retrasos en la ruta norte tras mover una parada. Para la ruta sur no hay recuento. Revisa un cierre que atribuye la reducción a todas las rutas.",
+            "recovery": "Un enlace orienta la lectura, pero no amplía el conjunto observado ni transforma una comparación en una prueba causal.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Presentar un estímulo autónomo con instrucciones sobre la decisión solicitada.",
+            "feedback": "Generalizar excede el grupo observado. Afirmar causalidad requiere otra comparación. Convertir una celda vacía en ausencia de cambios inventa un dato.",
+            "worked_example": "En el turno de mañana aumentaron las devoluciones a tiempo. El turno de tarde no registró horarios. Por tanto, el informe puede describir la mañana, pero no comparar ambos turnos.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "Separar sector alto (disminución observada) de sector bajo (registro incompleto). A inventa causalidad general, B infiere un dato ausente y D invalida sin motivo el registro disponible.",
+            "transfer": "CN-03-T",
+            "review": "Volver al vínculo entre hechos y practicar de nuevo con otro estímulo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Separar los segmentos antes de elegir un nexo reduce respuestas por palabra suelta o por ruido editorial.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Párrafo con dos grupos identificables y versión textual de la comparación.",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Avanzar desde identificar segmentos hacia comprobar la relación, resolver con orientación voluntaria y transferir sin ayuda.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Identificar los dos hechos o grupos implicados y qué afirma cada oración.",
+                "depth": "Reconocimiento",
+                "provenance": "PHUMA 2026, p. impresa 5; operación contrastada con ejemplos 3 y 5 de pp. impresas 13 y 15.",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Un enlace orienta la lectura, pero no amplía el conjunto observado ni transforma una comparación en una prueba causal.",
+                "depth": "Comprensión",
+                "provenance": "cvc-marcadores y unc-lengua"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Identificar a qué grupo alcanza cada dato. Comparar versiones que cambian solo el nexo con las que también cambian lo que puede concluirse.",
+                "depth": "Aplicación guiada",
+                "provenance": "CN-03-A"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Elegir una reformulación que conserve la relación lógica y el alcance de la evidencia en un párrafo.",
+                "depth": "Aplicación",
+                "provenance": "PHUMA 2026, p. impresa 5; operación contrastada con ejemplos 3 y 5 de pp. impresas 13 y 15."
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "Un boletín registra menos averías en el sector alto después de un cambio de horario. En el sector bajo el registro se interrumpió. ¿Qué cierre conserva la relación y el alcance de lo observado? A. Por eso, el nuevo horario redujo las averías en ambos sectores. B. En el sector alto hubo menos averías, por lo que en el bajo tampoco hubo un aumento. C. En el sector alto se registraron menos averías. Sin embargo, los datos disponibles no permiten extender el resultado al sector bajo. D. Si se interrumpió el registro en el sector bajo, tampoco se puede describir lo que registró el sector alto.",
+                "depth": "Autónoma",
+                "provenance": "CN-03-T"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Los hechos se identifican antes de relacionarlos.",
+                "provenance": "CN-03",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Identificar a qué grupo alcanza cada dato. Comparar versiones que cambian solo el nexo con las que también cambian lo que puede concluirse.",
+                "provenance": "CN-03",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "La relación orienta la operación pedida.",
+                "provenance": "CN-03",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Se verifica que la regla se aplique a un caso nuevo.",
+                "provenance": "CN-03",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Párrafo con dos grupos identificables y versión textual de la comparación.",
+                "learning": "Elegir una reformulación que conserve la relación lógica y el alcance de la evidencia en un párrafo.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Edición de un párrafo con anotación expandible del nexo y sus dos segmentos.",
+                "learning": "Probar el efecto de cambiar solo el enlace y justificar qué se conserva.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Marco disciplinar de relación entre segmentos, descrito por CVC.",
+                "accessibility": "Selección por botones con el nexo en texto completo.",
+                "cost": "Reutilizar las tarjetas de edición y comprobar la transición de foco.",
+                "verifiability": "Contrastar una edición que conserva la relación y otra que cambia el hecho."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Emparejamiento por teclado de segmentos o alcances antes de redactar el cierre.",
+                "learning": "Hacer observable cuál de los datos respalda cada conexión.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La lectura en orden y el contraste explícito aíslan la relación sin añadir manipulación ajena al objetivo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
