@@ -244,3 +244,14 @@ export function projectCompositions(r236){
  need(used.size===27&&out.length===36&&new Set(out.map(r=>r.id)).size===36,'inventario');
  return out;
 }
+
+// Private successor only. Preserve R237 as the immutable pre-order witness.
+export async function reviewVocabularyOrder(r236){
+ const {projectReadingOrder}=await import('./reading-composition-review.mjs');
+ return projectCompositions(r236).map(({candidate:before,candidate_sha256:prior})=>{
+  const candidate=projectReadingOrder(before);
+  const observed=verify(candidate);
+  return {id:candidate.id,prior,candidate_sha256:hash(candidate),observed,
+   semantic_status:'REVIEW',active:false,candidate};
+ });
+}
