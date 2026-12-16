@@ -251,3 +251,45 @@ describe("ADM C/E · Vocabulario en contexto", () => {
     ).toEqual(rows.map((r) => [r.id, r.predecessor_sha256, r.candidate_sha256]));
   });
 });
+
+it('R237: orden privado por identidad sin pista de columnas ni activación',async()=>{
+ const {default:assert}=await import("node:assert/strict");
+ const {projectCompositions,reviewVocabularyOrder,verify}=await import('../../qa/certification/rdg/vocabulary-r237.mjs');
+ const {shape}=await import('../../qa/certification/rdg/reading-composition-review.mjs');
+ const read=(n:number)=>JSON.parse(readFileSync('qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R'+n+'.json'));
+ type Entry={id:string;candidate:{answer:number;options:string[];sourceIds:string[]}};
+ const prior:Entry[]=projectCompositions(read(236));
+ const rows:(Entry & {prior:string;candidate_sha256:string;active:boolean;semantic_status:string;observed:{omittable:string[]}})[]=await reviewVocabularyOrder(read(236));
+ assert.deepEqual(rows.map(x=>[x.id,x.prior]),read(237).records.map((x:{id:string;candidate_sha256:string})=>[x.id,x.candidate_sha256]));
+ for(const [count,total,changed,short] of [[2,15,12,6],[3,21,13,11]]){
+  const group=rows.filter(x=>x.candidate.sourceIds.length===count);
+  assert.equal(group.length,total);
+  const signals=new Map(),after=new Set();
+  let min=0;
+  for(const row of group){
+   const old=prior.find(x=>x.id===row.id)!.candidate,q=row.candidate;
+   const signal=shape(old.options);
+   if(signals.has(signal))assert.equal(signals.get(signal),old.answer);
+   signals.set(signal,old.answer);
+   after.add(shape(q.options));
+   assert.deepEqual({...q,options:old.options},old);
+   assert.deepEqual([...q.options].sort(),[...old.options].sort());
+   assert.equal(q.options[q.answer],old.options[old.answer]);
+   assert.equal(row.active,false);
+   assert.equal(row.semantic_status,'REVIEW');
+   assert.equal(row.observed.omittable.length,count===2?0:3);
+   assert.throws(()=>verify({...q,answer:(q.answer+1)%4}));
+   assert.throws(()=>verify({...q,passage:''}));
+   const sizes=q.options.map(s=>s.trim().split(/\s+/).length);
+   if(sizes.every((n,i)=>i===q.answer||n>sizes[q.answer]!))min++;
+   const {id,prior:source,candidate_sha256,observed,semantic_status,active}=row;
+   const metadata={id,prior:source,candidate_sha256,observed,semantic_status,active};
+   console.log('ADM_R237_ORDER '+JSON.stringify(metadata));
+  }
+  assert.equal(signals.size,4);
+  assert.equal(new Set(signals.values()).size,4);
+  assert.equal(after.size,1);
+  assert.equal(group.filter(x=>x.prior!==x.candidate_sha256).length,changed);
+  assert.equal(min,short);
+ }
+});
