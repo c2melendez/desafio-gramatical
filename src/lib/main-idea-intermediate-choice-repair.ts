@@ -110,7 +110,7 @@ const reviews=[
       "La identificación de las costumbres de una época mediante una fotografía representativa.",
       "La interpretación crítica de costumbres históricas mediante fuentes de distinta procedencia.",
       "La reunión de fotografías familiares y anuncios de prensa en una exposición sobre el pasado.",
-      "La clasificación de las fuentes según la época sin considerar su propósito."
+      "La clasificación de las fuentes según la época sin su propósito."
     ],
     "reasons": [
       "La curadora advierte contra representar una generación por una sola imagen.",
@@ -155,7 +155,7 @@ const reviews=[
     "options": [
       "La identificación de una ruta con trayecto más corto y mayores esperas.",
       "La recomendación general de la ruta de menor distancia hacia el hospital.",
-      "La comparación de rutas considerando únicamente la duración de las esperas.",
+      "La comparación de rutas considerando solo la espera.",
       "La comparación integral de rutas mediante traslado, espera y conexiones."
     ],
     "reasons": [
@@ -223,7 +223,7 @@ const reviews=[
     "answer": 0,
     "options": [
       "El seguimiento de la turbidez del río y la cautela al atribuir sus causas.",
-      "El aumento observado de turbidez después de las lluvias.",
+      "El aumento observado de la turbidez del agua del río después de las lluvias.",
       "La identificación de una actividad económica como principal fuente de sedimentos.",
       "La confirmación de las lluvias como explicación suficiente de la turbidez."
     ],

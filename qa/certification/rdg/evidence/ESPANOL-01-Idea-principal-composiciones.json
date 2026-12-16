@@ -2028,7 +2028,7 @@
     "teacher_successors": [
       {
         "id": "reading-main-quiz-v1-principiante-0",
-        "content_sha256": "f69c3191a4806d22580a351dd6e674e8eeed76d96a664ab1c9568da3aba1c7f0",
+        "content_sha256": "7f0ce322ab602e89921fbb9033979dadaf94a11c8a8c71bf1406de622273e26b",
         "unique_longest": false
       },
       {
@@ -2038,17 +2038,17 @@
       },
       {
         "id": "reading-main-quiz-v1-principiante-2",
-        "content_sha256": "9b16deb082f6b2088ea2cd5b252bd71fde8ae997fbab02433b57538de1378a42",
+        "content_sha256": "c96dc12e95c9d16dfcedfb9c8eb8c193595a4c29b828dc0923316f9dc236fe5d",
         "unique_longest": false
       },
       {
         "id": "reading-main-quiz-v1-principiante-3",
-        "content_sha256": "00485217487bf8aefc26f2952be5d843414e67367e1d1bd7f3e69fc029515b0b",
+        "content_sha256": "d196082a6e3470b6086fdcf0792c74c3df8f1b6330375b7ee09b573847a60c57",
         "unique_longest": false
       },
       {
         "id": "reading-main-quiz-v1-principiante-4",
-        "content_sha256": "c0cc230f95ac48e1c42afb54fad95c4197922f1f245cabfb3e2330f8103fe030",
+        "content_sha256": "72aaa6dbc49da08fb94ccea436b65688fff556583a6348751684daf64c373649",
         "unique_longest": false
       },
       {
@@ -2083,7 +2083,7 @@
       },
       {
         "id": "reading-main-quiz-v1-intermedio-11",
-        "content_sha256": "8aac83ef5928c60b764c516753d79022c22582bc83640317b44f2cd7e3e5e775",
+        "content_sha256": "f0131686c3ad23bf206d133afef152e0262cc2aae86275feddf1e1f89b2636a5",
         "unique_longest": false
       },
       {
@@ -2093,7 +2093,7 @@
       },
       {
         "id": "reading-main-quiz-v1-intermedio-13",
-        "content_sha256": "279fe21a396f7d579ca7ad7322b36e3a5ba7b2c20886304c3632b2ce3968ec00",
+        "content_sha256": "3fe93d5e3080b1343c55e52ae8d4946edf1d3b77e9efa0ed66851b03df5161c6",
         "unique_longest": false
       },
       {
@@ -2108,7 +2108,7 @@
       },
       {
         "id": "reading-main-quiz-v1-intermedio-16",
-        "content_sha256": "5d6bc2a4a481c64177b46a6d16fb49551c0bf9c94b839fef2a34e3dc48b95e28",
+        "content_sha256": "a7b392040a308d04d6d6cad1b3c2c68e06195ddf75583eaab216c23a1952dace",
         "unique_longest": false
       },
       {
@@ -2138,17 +2138,17 @@
       },
       {
         "id": "reading-main-quiz-v1-avanzado-22",
-        "content_sha256": "aa9b589b6de30553d5a99fd4b3f85efc42cc17a55b31b465d145fffb2e34fd41",
+        "content_sha256": "be158e09138063c0f932137d9cffcd9dc952ba7665f8d6731bcf5a8eecbad845",
         "unique_longest": false
       },
       {
         "id": "reading-main-quiz-v1-avanzado-23",
-        "content_sha256": "5d81667cac1b226883bb7517f0bc69951c0d0b0b07657190daec1f8dd9a5b4a8",
+        "content_sha256": "5a7eabd0e300dad372240f28c7c027d3faedb5e220a600b62d8a7dcbabe4cbeb",
         "unique_longest": false
       },
       {
         "id": "reading-main-quiz-v1-avanzado-24",
-        "content_sha256": "1948505c77d7bf3271573ea6c19ce7ca1f0f2592f67fdc2972538b4ae4058c22",
+        "content_sha256": "d7dc6c3cd21f598cda0e8c1c6153254912e2c88c9acaea7139660b20ac456bac",
         "unique_longest": false
       },
       {
@@ -2158,7 +2158,7 @@
       },
       {
         "id": "reading-main-quiz-v1-avanzado-26",
-        "content_sha256": "088e6d93e459f022e9f999eb9e985196ea90839d685f6488f427144331e38dc2",
+        "content_sha256": "224d918ffacab6baf6e4f3cbb68f43768e0dcc2b09dc1c4a90e2255700b56689",
         "unique_longest": false
       },
       {
@@ -2173,7 +2173,7 @@
       },
       {
         "id": "reading-main-quiz-v1-avanzado-29",
-        "content_sha256": "19d68a1811d1951d60d37cf1738fd30abbbdbe6a0b32abd7c8a8f71706872191",
+        "content_sha256": "ebc4b55342279cd7fdc7d23dff81162cf9c1e962b05f081fbd2518f42b2f7127",
         "unique_longest": false
       },
       {
@@ -2203,7 +2203,7 @@
       },
       {
         "id": "reading-main-quiz-v1-avanzado-35",
-        "content_sha256": "94b1b23ba71933d5f6f2aa584eb02ff883a6be0c7d0c2f8e05cf1565e27a0115",
+        "content_sha256": "388960b2a2d0e760e63b0cfbb181c8c7c3ef5c422df33c54545de5cb98072342",
         "unique_longest": false
       }
     ],
@@ -3214,7 +3214,17 @@
         "semantic_status": "REVIEW"
       }
     ],
-    "next_action": "Recuperar el informe M4 por huella. Los 55 M2 requieren adjudicación individual y contraste bilateral antes de cualquier admisión. Mantener M3 separado por fuente prescindible. Los 36 predecesores seleccionados y sus 36 sucesores docentes son versiones distintas. Revisar PC, PF, nivel, originalidad y posibles pistas residuales por ID tras los cambios en 18 distractores. No activar la corrección compartida en bancos públicos sin revisar dependencias.",
+    "next_action": "Recuperar el informe M4 por huella. Los 55 M2 requieren adjudicación individual y contraste bilateral antes de cualquier admisión. Mantener M3 separado por fuente prescindible. Los 36 predecesores seleccionados y sus 36 sucesores docentes son versiones distintas. Revisar PC, PF, nivel, originalidad y posibles pistas residuales por ID tras los cambios en 18 distractores y 13 reparaciones de longitud; sin PASS. No activar la corrección compartida en bancos públicos sin revisar dependencias.",
+    "residual_length_repair": {
+      "predecessor_checkout": "9923a372a85f3d56ac4d08cef106d31947307f44",
+      "finding": "La síntesis era la única alternativa más corta o más larga por caracteres o palabras en 13 de 36 sucesores docentes: 3 mínimos únicos por caracteres, 4 máximos únicos por palabras y 7 mínimos únicos por palabras (algunos ID con más de una marca). Se ajustaron solo distractores, sin cambiar síntesis, respuesta ni posición; quedan 0 de 36 respuestas únicas mínimas o máximas por caracteres o palabras. Los 13 distractores modificados difieren del predecesor y conservan explicación y razón.",
+      "before": {"uniqueMinChars": 3, "uniqueMaxChars": 0, "uniqueMinWords": 7, "uniqueMaxWords": 4},
+      "after": {"uniqueMinChars": 0, "uniqueMaxChars": 0, "uniqueMinWords": 0, "uniqueMaxWords": 0},
+      "affected_ids": ["reading-main-quiz-v1-principiante-0", "reading-main-quiz-v1-principiante-2", "reading-main-quiz-v1-principiante-3", "reading-main-quiz-v1-principiante-4", "reading-main-quiz-v1-intermedio-11", "reading-main-quiz-v1-intermedio-13", "reading-main-quiz-v1-intermedio-16", "reading-main-quiz-v1-avanzado-22", "reading-main-quiz-v1-avanzado-23", "reading-main-quiz-v1-avanzado-24", "reading-main-quiz-v1-avanzado-26", "reading-main-quiz-v1-avanzado-29", "reading-main-quiz-v1-avanzado-35"],
+      "local_check": "Proyección local con Bun 1.4.4 sobre el checkout predecesor 9923a372a85f3d56ac4d08cef106d31947307f44: 36 candidatos docentes, métricas de caracteres y palabras por alternativa, 0 respuestas únicas mínimas o máximas; test focal R239/IP-03 ejecutado sobre las huellas actualizadas. No es CI ni publicación.",
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    },
     "teacher_length_repair": {
       "finding": "La síntesis era la única alternativa más larga en 11 de 36 sucesores. Tras ajustar detalles, inferencias y alcance sin cambiar la síntesis, quedan 0 de 36. En cinco de los once hay empate en el máximo y en seis hay distractores más largos. Subsiste el riesgo de descarte por longitud en el conjunto, sin inferir independencia.",
       "local_check": "Proyección privada sobre el checkout predecesor con los cambios identificados por teacher_successors. ReadingInference con el bloque IP-03 aislado, Bun 1.4.5, Playwright 1.56.1, Chromium 141.0.7390.37, 1365×768 y 390×844. Testigos editoriales desde pasaje y alternativas. 36 huellas cotejadas en ambos anchos, 72 rutas correctas y 216 negativas, con feedback, foco y avance. No es CI ni publicación.",

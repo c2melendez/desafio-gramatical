@@ -16,8 +16,8 @@ const reviews = [
     "oldAnswer": 0,
     "options": [
       "La ampliación del horario escolar y la evaluación de su uso.",
-      "La cantidad de tardes adicionales anunciadas por la biblioteca.",
-      "La adquisición de libros para atender las solicitudes estudiantiles.",
+      "Cantidad de tardes adicionales anunciadas por la biblioteca.",
+      "La adquisición de libros nuevos para atender las solicitudes de los estudiantes.",
       "La asignación de personal como condición para ampliar el horario."
     ],
     "reasons": [
@@ -64,7 +64,7 @@ const reviews = [
       "La organización de un calendario mensual de limpieza ya establecido.",
       "La limpieza del parque como solución definitiva al problema de residuos.",
       "La colaboración vecinal en la limpieza y su posible continuidad.",
-      "La colocación de recipientes para separar los residuos del parque."
+      "La ubicación de recipientes para separar residuos del parque."
     ],
     "reasons": [
       "Las familias proponen repetir la jornada, pero aún no existe calendario.",
@@ -87,7 +87,7 @@ const reviews = [
       "La ampliación del intercambio a otros cursos en una nueva edición confirmada.",
       "El intercambio de libros usados como iniciativa para compartir lecturas.",
       "La revisión y el registro de los ejemplares recibidos por los docentes.",
-      "La compra de libros nuevos para renovar las lecturas de los cursos."
+      "La compra de libros nuevos para renovar las lecturas escolares."
     ],
     "reasons": [
       "La ampliación se recomienda, pero no se anunció otra edición.",
@@ -108,7 +108,7 @@ const reviews = [
     "oldAnswer": 0,
     "options": [
       "La mejora del acceso al agua durante el recreo y el cuidado de las fuentes.",
-      "La instalación de fuentes de agua potable cerca de las canchas del colegio.",
+      "La instalación de fuentes nuevas de agua potable cerca de todas las canchas del colegio.",
       "La reducción de desplazamientos como motivo para prescindir de revisiones.",
       "La sustitución de las fuentes antiguas por problemas de funcionamiento."
     ],
