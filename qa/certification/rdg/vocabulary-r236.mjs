@@ -1,5 +1,5 @@
 // Proyección privada. No modifica readingPool ni concede admisión.
-import {prepareVocabularyQuizRepairs,prepareAvanzado6SiblingAlignments,vocabularyQuizHash as hash} from './vocabulary-quiz-ce.ts';
+import {prepareVocabularyQuizRepairs,vocabularyQuizHash as hash} from './vocabulary-quiz-ce.ts';
 import {readingPool} from '../../../src/lib/reading.ts';
 import {m2ReadingPool} from '../../../src/lib/m2-reading.ts';
 import {m3ReadingPool} from '../../../src/lib/m3-reading.ts';
@@ -38,7 +38,16 @@ export function checkGap(item){
 }
 
 export function project(){
- const rows=[...prepareVocabularyQuizRepairs(),...prepareAvanzado6SiblingAlignments()];
+ const rows=[...prepareVocabularyQuizRepairs(),...[
+  ['clasificar','213f6e808ee1e3304d527e2f2669c090148b75d9e34df34fda6eb51bb1ab47c1'],
+  ['construir','26cc34e6a11de42d07adf937065bf94e8b7ff4799a06c485606b0a4c0a45c70a'],
+ ].map(([mode,predecessor_sha256])=>{
+  const original=readingPool('avanzado',scope,mode).find(item=>item.id===seed+mode);
+  if(!original||hash(original)!==predecessor_sha256)throw Error('Deriva de modalidad '+mode);
+  // R234 usaba roles ajenos a Mode. Solo Quiz tiene un candidato anterior.
+  const passage=prepareVocabularyQuizRepairs().find(r=>r.id===seed+'quiz').candidate.passage;
+  return {candidate:{...original,passage},candidate_sha256:null,predecessor_sha256};
+ })];
  return rows.map(({candidate:original,candidate_sha256:prior,predecessor_sha256})=>{
   const c=structuredClone(original);
   if(c.id.startsWith(seed)){
@@ -62,7 +71,7 @@ export function project(){
 export function impact(rows){
  const changes=[];
  for(const level of ['principiante','intermedio','avanzado'])
- for(const mode of ['quiz','juegos','repaso','examen']){
+ for(const mode of ['quiz','clasificar','construir']){
   const live=readingPool(level,scope,mode);
   const before=new Map(live.map(x=>[x.id,x]));
   const base=live.filter(x=>!/^m[23]-/.test(x.id)).map(x=>rows.find(r=>r.id===x.id)?.candidate??x);

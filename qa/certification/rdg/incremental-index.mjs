@@ -352,7 +352,7 @@ export function loadRepairGroups(front,read=path=>readFileSync(path)){
    source=front.r236_path;
    need(front.r234_successor_path&&source==='qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json','unexpected R236 path');
    const bytes=read(source);
-   need(createHash('sha256').update(bytes).digest('hex')==='9ea9bd8940b69bc9aa15650790ab80243c1d88889e79ef1cd9a87d4c892f3b26','R236 receipt drift');
+   need(createHash('sha256').update(bytes).digest('hex')==='9c08d2138a4c72f8047fc91640f76a74f55aa7c2c83c8fcd844b7a374511d510','R236 receipt drift');
    const reviewed=JSON.parse(bytes);
    need(reviewed.scope===front.scope.subtopic&&reviewed.authority==='REVIEW_NO_PASS'&&reviewed.active===false&&reviewed.new_pass===0,'invalid R236 authority');
    const quiz=reviewed.records.filter(r=>r.id.endsWith('--quiz'));
