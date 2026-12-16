@@ -47,3 +47,27 @@ describe("Redacción: tres juegos, cinco subtemas y tres dificultades",()=>{
   expect(available.filter(x=>x.a==="blandas")).toHaveLength(8);
  });
 });
+
+// #49. Observe every level without turning the current defect count into
+// an acceptance threshold. Stripping labels alone can duplicate a source.
+it("distingue los casos resueltos de Conectores y los estímulos que quedarían al retirarlos",async()=>{
+ const {createHash}=await import("node:crypto");
+ const hash=(value:unknown)=>createHash("sha256").update(JSON.stringify(value)).digest("hex");
+ const inspect=(text:string)=>({
+  solved:/CASO [BC](?: CORREGIDO:|, resuelto correctamente:)/iu.test(text),
+  task:hash(text.split(/CASO A(?: POR CORREGIR|, por revisar):\s*/iu).at(-1)?.trim()),
+ });
+ const clean="La lluvia terminó. Por eso salimos.";
+ expect(inspect(clean).solved).toBe(false);
+ expect(inspect("CASO B CORREGIDO: texto\nCASO A POR CORREGIR: CASO B, resuelto correctamente: otro\nCASO A, por revisar: "+clean))
+  .toEqual({solved:true,task:inspect(clean).task});
+ for(const level of LEVELS){
+  const rows=writingPool(level,"Conectores","clasificar").map(q=>{
+   if(!("flawed" in q))throw Error("Missing editing task "+q.id);
+   return {id:q.id,hash:hash(q),...inspect(q.flawed)};
+  });
+  const tasks=new Set(rows.map(r=>r.task));
+  console.log("ADM_CONNECTORS_49 "+JSON.stringify({level,positions:rows.length,solved:rows.filter(r=>r.solved).length,
+   distinct_after_removal:tasks.size,rows,new_pass:0}));
+ }
+});

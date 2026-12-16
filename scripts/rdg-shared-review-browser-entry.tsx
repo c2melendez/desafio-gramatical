@@ -12,7 +12,9 @@ import {CRITICAL_REVIEW} from "../src/lib/rdg/critical-candidate";
 import {GENETICS_REVIEW} from "../src/lib/rdg/genetics-candidate";
 import {VOCABULARY_REVIEW} from "../src/lib/rdg/vocabulary-candidate";
 declare const ADM_PROPORTIONS_GAME_MODELS: readonly ProportionsGameCandidate[];
-const routes={proportions:PROPORTIONS_REVIEW,inference:INFERENCE_REVIEW,critical:CRITICAL_REVIEW,genetics:GENETICS_REVIEW,vocabulary:VOCABULARY_REVIEW} as const;
+import {INDEPENDENCE_REVIEW} from "../src/lib/rdg/independence-candidate";
+import {CONNECTORS_REVIEW} from "../src/lib/rdg/connectors-candidate";
+const routes={independence:INDEPENDENCE_REVIEW,connectors:CONNECTORS_REVIEW,proportions:PROPORTIONS_REVIEW,inference:INFERENCE_REVIEW,critical:CRITICAL_REVIEW,genetics:GENETICS_REVIEW,vocabulary:VOCABULARY_REVIEW} as const;
 const q=new URLSearchParams(location.search),scope=q.get("route")??"";
 const app=createRoot(document.getElementById("app")!);
 

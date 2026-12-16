@@ -25,12 +25,29 @@ assert.equal(pairs.length,55);
 // Independently reviewed visible solutions for the actual candidate stimuli.
 // This oracle is not imported from the candidate or from its answer fields.
 const specs=[
+ // IH-01 uses 15 < 22 < 28. IH-02 requires a promulgated rule. IH-03 compares dates and limits the conclusion to one work.
+ {
+  scope: "independence", title: "Independencia", prefix: "IH",
+  guided: [
+   "La recepción en Comayagua ocurrió después del acuerdo en Guatemala.",
+   "La ficha de 1821 convoca a decidir y la de 1824 registra normas federales aprobadas.",
+   "Los desacuerdos sobre reformas y los problemas de financiación pudieron debilitar el pacto.",
+  ],
+  transfer: [
+   "Acuerdo en Guatemala → recepción en Gracias → recepción en Tegucigalpa.",
+   "C, porque documenta la promulgación de las reglas federales.",
+   "Las cuotas estaban pagadas. El acta atribuye este aplazamiento a una disputa sobre quién podía autorizar la obra.",
+  ],
+ },
  {scope:'proportions',title:'Proporciones',prefix:'PR',guided:[52/8*14,6*2500/100,5*18/15,96*7/12,144/(3*4)*5*6,42*2/7+24/4,76/4*9].map(String),transfer:[18/(45/5-28/4),18*240/160,8*(15-3)/6,12/3*5,(142-14*5)/9,100*(32/4+18*2/9)/(32+18),150/6*(14-3)*88/100].map(String)},
  {scope:'inference',title:'Inferencias',prefix:'IN',guided:['El grupo probablemente no verá esa función','La humedad dificultó que las piezas estuvieran listas','El sistema nuevo pudo contribuir, pero no se aisló su efecto'],transfer:['Nuria probablemente busca algo que olvidó','Dependía de información que todavía no estaba disponible','El horario pudo ayudar, pero la gratuidad también pudo influir']},
  {scope:'critical',title:'Lectura crítica',prefix:'LC',guided:['La afirmación de que es el espacio más acogedor','Mediciones comparables de gradas cubiertas y descubiertas en horarios equivalentes','El anuncio busca persuadir y la selección desconocida limita la generalización'],transfer:['El registro contradice la cifra del acta: en junio solo constan 4 reparaciones terminadas','Los tiempos de espera antes y después, con demanda y personal comparables','La selección de casos y la ausencia de comparación impiden establecer superioridad general']},
  {scope:'vocabulary',title:'Vocabulario en contexto',prefix:'VC',guided:['Pérdida','Breve','Nivel del edificio','La intervención se puede deshacer donde se conserva el barniz original','Como fecha posible, pendiente de comprobación'],transfer:['Cambiar la fecha','A intervalos','Grupo organizado para colaborar','Las correas de los relojes de la serie L pueden sustituirse entre sí','Guardar semillas es una posibilidad que aún requiere pruebas']},
  {scope:'genetics',title:'Genética',prefix:'GE',guided:['La información de la región de ADN se transcribe en ARN','50 %','El ambiente puede influir en el fenotipo aun con genotipos iguales','A y O','Alteración numérica cromosómica','B+','Las hijas XX','La variante somática se detectó en piel, sin evidencia de transmisión germinal'],transfer:['ARN mensajero','25 %','Una comparación directa de las secuencias de ADN relevantes','A y B','Secuencia con sustitución; número de cromosomas habitual.','A−','De la madre','Se observó un cambio de color. Falta comprobar su transmisión.']}
 ];
+specs.push({scope:'connectors',title:'Conectores',prefix:'CN',
+  guided:['Cedió el soporte. Por eso se desprendió el rótulo.','Sin embargo','En la ruta norte se registraron menos retrasos, pero no hay datos para comparar con la sur.'],
+  transfer:['El marco se hinchó. Por eso se bloqueó la puerta.','La guía se instaló para reducir las peticiones. Sin embargo, el registro mostró un aumento.','En el sector alto se registraron menos averías. Sin embargo, los datos disponibles no permiten extender el resultado al sector bajo.']});
 try{
  const gameModels=execFileSync('bun',['-e','import {projectProportionsGames} from "./qa/certification/rdg/proportions-game-candidates.mjs"; process.stdout.write(JSON.stringify(projectProportionsGames().map(({model})=>model)));'],{encoding:'utf8'});
  assert.equal(JSON.parse(gameModels).length,15);
@@ -58,6 +75,33 @@ try{
     await page.getByRole('heading',{name:'Conecta las ideas'}).waitFor();await btn('Siguiente').click();
     for(const [i,key] of spec.transfer.entries()){
      await page.locator('#task-'+spec.prefix+'-T'+(i+1)).waitFor();assert.equal(await bridge.count(),0);assert.equal(await btn('Necesito una pista').count(),0);assert.equal(await group.getByRole('button').count(),4);
+     if(spec.scope==='independence' && (i===0 || i===2)){
+      await page.reload();
+      await page.locator('#task-IH-T'+(i+1)).waitFor();
+      const wrong=i===0
+       ? 'Acuerdo en Guatemala → recepción en Tegucigalpa → recepción en Gracias.'
+       : 'El acta demuestra que las disputas de autoridad causaron todos los retrasos de obras federales.';
+      const cause=i===0 ? /el 22 de Gracias va antes/ : /el aplazamiento de una sola obra/;
+      await group.getByRole('button',{name:wrong,exact:true}).press('Enter');
+      await btn('Comprobar').press('Enter');
+      await feedback.getByText(cause).waitFor();
+      assert.equal(await btn('Intentar de nuevo').count(),0);
+      await page.reload();
+      await page.locator('#task-IH-T'+(i+1)).waitFor();
+      assert.equal(await feedback.count(),0);
+      assert.ok(await btn('Comprobar').isDisabled());
+     }
+     if(spec.scope==='connectors'&&i===0){
+      // Both versions preserve causation. Only one follows the requested order.
+      await group.getByRole('button',{name:'La puerta se bloqueó porque se hinchó el marco.',exact:true}).press('Enter');
+      await btn('Comprobar').press('Enter');
+      await feedback.getByText(/comienza por la puerta bloqueada/).waitFor();
+      assert.equal(await btn('Intentar de nuevo').count(),0);
+      await page.reload();
+      await page.locator('#task-CN-T1').waitFor();
+      assert.equal(await feedback.count(),0);
+      assert.ok(await btn('Comprobar').isDisabled());
+     }
      await group.getByRole('button',{name:key,exact:true}).press('Enter');await btn('Comprobar').click();await feedback.getByText('¡Bien razonado!',{exact:true}).waitFor();assert.equal(await btn('Intentar de nuevo').count(),0);
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'overflow '+spec.scope+' transfer '+i);
      transfer++;if(i<spec.transfer.length-1)await btn('Siguiente').click();
@@ -139,6 +183,6 @@ try{
  assert.equal(gameRecords.length,12);
  assert.equal(pairRecords.length,110);
  console.log('ADM_IP03_M2_BROWSER '+JSON.stringify({checkout,ids:55,paths:440,new_pass:0}));
- const paths=[entry,'qa/certification/rdg/reading-composition-review.mjs','qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json','src/components/games/ReadingGames.tsx','src/components/games/Feedback.tsx','src/components/games/LearningFeedback.tsx','src/lib/reading.ts','src/lib/m2-reading.ts','scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts','src/routes/matematicas.tsx','qa/certification/rdg/proportions-game-preview.tsx','qa/certification/rdg/proportions-game-candidates.mjs'];
+ const paths=['src/lib/rdg/independence-candidate.ts','src/lib/rdg/connectors-candidate.ts','qa/certification/rdg/plans/ESPANOL-03-Conectores.json','qa/certification/rdg/plans/SOCIALES-01-Independencia.json',entry,'qa/certification/rdg/reading-composition-review.mjs','qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json','src/components/games/ReadingGames.tsx','src/components/games/Feedback.tsx','src/components/games/LearningFeedback.tsx','src/lib/reading.ts','src/lib/m2-reading.ts','scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts','src/routes/matematicas.tsx','qa/certification/rdg/proportions-game-preview.tsx','qa/certification/rdg/proportions-game-candidates.mjs'];
  writeFileSync(join(out,'report.json'),JSON.stringify({authority:'ISOLATED_SHARED_REVIEW_BROWSER_NO_RDG_READY',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),dependencies:Object.fromEntries(paths.map(p=>[p,sha(readFileSync(p))])),stylesheet_sha256:sha(css),records,game_preview:gameRecords,physical_device:false,screen_reader:false,new_pass:0},null,2)+'\n');
 }finally{if(server)await new Promise(r=>server.close(r));rmSync(tmp,{recursive:true,force:true});}
