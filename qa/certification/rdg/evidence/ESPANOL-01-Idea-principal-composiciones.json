@@ -1816,6 +1816,26 @@
       "semantic_status": "REVIEW"
     }
   ],
+  "m4_review": {
+    "authority": "M4_SHARED_REVIEW_RECOVERED_NO_PASS",
+    "checkout": "c555ccee33efdcdf049bf6b26c0f8059d8f86ccd",
+    "ci_run": 49740776644,
+    "job": 153228815870,
+    "artifact": 16972037872,
+    "artifact_digest": "sha256:0df682366f5a13d7caaa9fe9c84a0c5d10ffcb07e24e29ad1d6fd72aa817953b",
+    "idea_pairs_sha256": "1c1ccb991b20d6bf7540ae9f3b92d8ac9d87421ca66e18fb26761ed32f97998a",
+    "report_sha256": "29eb90454ef0d39ca157a17d0f49cbfe900e34f629ff21e91ee6cf2b9e160f44",
+    "records": 110,
+    "ids": 55,
+    "engines": ["chromium"],
+    "profiles": ["desktop", "mobile"],
+    "reconciled_by_id_and_sha256": true,
+    "report_dependencies_match_checkout": 22,
+    "finding": "Los 55 pares M2 y sus 110 trayectorias de navegador coinciden por ID, huella de contenido, respuesta y recorrido; el informe declara 0 nuevos PASS y sus 22 dependencias coinciden con el checkout.",
+    "residual": "Falta revisión individual G/H/E/F y PC de los 55 M2; 20/55 M2 y 33/50 M3 conservan síntesis de mínimo único por palabras; M3 sigue abierto por fuente prescindible; H individual no se declara.",
+    "semantic_status": "REVIEW",
+    "new_pass": 0
+  },
   "order_review": {
     "checkout": "be917f898d4d6291a80091b51bb0927880160541",
     "active": false,
