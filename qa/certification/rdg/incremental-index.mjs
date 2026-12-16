@@ -362,6 +362,16 @@ export function loadRepairGroups(front,read=path=>readFileSync(path)){
     successors.set(r.id,r.candidate_sha256);
    }
   }
+  // Contrastar la proyección dependiente sin añadir derivados a la selección P2.
+  if(front.r237_path){
+   need(front.r236_path&&front.r237_path==='qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R237.json','unexpected R237 path');
+   const bytes=read(front.r237_path);
+   need(createHash('sha256').update(bytes).digest('hex')==='67583734d4e100572ea9e89052bb2b88d6a0b0a546cf64be61b9d0f456fcebbd','R237 receipt drift');
+   const review=JSON.parse(bytes);
+   const prior=new Map(JSON.parse(read(front.r236_path)).impact.filter(x=>x.mode==='quiz').map(x=>[x.id,x.after]));
+   need(review.scope===front.scope.subtopic&&review.authority==='REVIEW_ONLY_NO_ADMISSION'&&review.new_pass===0&&review.active===false,'invalid R237 scope');
+   need(prior.size===36&&review.records.length===36&&review.records.every(r=>r.semantic_status==='REVIEW'&&r.active===false&&prior.get(r.id)===r.r236_sha256&&prior.delete(r.id)),'invalid R237 dependencies');
+  }
   return [{source,kind:'CANDIDATE_REPAIR',records:data.records.map(r=>({id:r.id,previous_sha256:r.content_sha256,candidate_sha256:successors.get(r.id)}))}];
  }
  // Explicit current pilot only; other fronts need their own repair inventory.
