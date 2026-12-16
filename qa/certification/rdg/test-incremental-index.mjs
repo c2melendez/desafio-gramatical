@@ -1071,3 +1071,29 @@ test('R236 reproduce los siete Quiz, las dos alineaciones y la cascada sin activ
   assert.throws(()=>loadRepairGroups(front,p=>p===front.r236_path?JSON.stringify({...snapshot,...change}):readFileSync(p)),/receipt drift/);
  }
 });
+
+test('R237 elimina la señal de longitud sin transferir decisiones a M2/M3',async()=>{
+ const {projectCompositions,verify}=await import('./vocabulary-r237.mjs');
+ const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v237.json'));
+ const front=checkpoint.fronts.find(f=>f.scope.subtopic==='Vocabulario en contexto');
+ const baseline=JSON.parse(readFileSync(front.r236_path));
+ const receipt=JSON.parse(readFileSync(front.r237_path));
+ const rows=projectCompositions(baseline);
+ assert.deepEqual(rows.map(({candidate,...metadata})=>metadata),receipt.records);
+ assert.equal(rows.filter(x=>x.baseline.longest).length,26);
+ assert.equal(rows.filter(x=>x.observed.spread!==0).length,0);
+ assert.equal(new Set(rows.map(x=>[...x.sourceIds].sort().join('|'))).size,36);
+ const [group]=loadRepairGroups(front);
+ assert.deepEqual(group.records.map(x=>x.candidate_sha256).sort(),baseline.records.filter(x=>x.contrast).map(x=>x.candidate_sha256).sort());
+ for(const {candidate:c} of rows){
+  for(const patch of [
+   {answer:(c.answer+1)%4},{passage:''},{explanation:''},
+   {options:c.options.map((s,i)=>i===c.answer?s+' extra':s)},
+   {options:[c.options[1],...c.options.slice(1)]},
+   {sourceIds:[...c.sourceIds].reverse()}
+  ])assert.throws(()=>verify({...c,...patch}),/Contraste R237/);
+ }
+ for(const patch of [{active:true},{new_pass:1},{records:receipt.records.slice(1)}]){
+  assert.throws(()=>loadRepairGroups(front,p=>p===front.r237_path?JSON.stringify({...receipt,...patch}):readFileSync(p)),/R237 receipt drift/);
+ }
+});
