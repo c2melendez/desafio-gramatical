@@ -15,13 +15,13 @@ const reviews = [
     ],
     "oldAnswer": 0,
     "options": [
-      "La ampliación del horario escolar y la evaluación de su uso.",
+      "La ampliación del horario de la biblioteca y el registro de visitas.",
       "Cantidad de tardes adicionales anunciadas por la biblioteca.",
       "La adquisición de libros nuevos para atender las solicitudes de los estudiantes.",
       "La asignación de personal como condición para ampliar el horario."
     ],
     "reasons": [
-      "La apertura responde a solicitudes y se observará su uso durante un mes.",
+      "La biblioteca abrirá tres tardes más y registrará las visitas durante un mes. El anuncio se refiere a la biblioteca, no a la jornada de clases.",
       "Solo precisa un dato del anuncio, no su propósito y evaluación.",
       "El texto aclara que no se prometieron libros nuevos.",
       "No se anunció personal adicional ni se condicionó a ello la apertura."
