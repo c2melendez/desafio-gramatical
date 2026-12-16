@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { readingPool } from "@/lib/reading";
 import {
   AVANZADO_6_PASSAGE,
+  prepareAvanzado6M2Alignments,
   prepareAvanzado6SiblingAlignments,
   prepareVocabularyQuizRepairs,
   vocabularyQuizHash,
@@ -217,5 +218,36 @@ describe("ADM C/E · Vocabulario en contexto", () => {
         ),
       ),
     ).toThrow(/drift/);
+  });
+
+  it("actualiza LECTURA A de las composiciones M2 avanzado-6 con el pasaje nuevo", () => {
+    const rows = prepareAvanzado6M2Alignments();
+    expect(rows.map(({ mode }) => mode)).toEqual(["juegos", "repaso", "examen"]);
+    for (const row of rows) {
+      const live = readingPool("avanzado", "Vocabulario en contexto", row.mode);
+      const predecessor = live.find(({ id }) => id === row.id)!;
+      expect(vocabularyQuizHash(predecessor)).toBe(row.predecessor_sha256);
+      const [a, b] = row.candidate.passage.split("\n\nLECTURA B — ");
+      expect(a).toBe("LECTURA A — " + AVANZADO_6_PASSAGE);
+      expect(b).toBe(predecessor.passage.split("\n\nLECTURA B — ")[1]);
+      expect(row.candidate.passage).not.toMatch(/llamó confusores/);
+      expect({ ...row.candidate, passage: predecessor.passage }).toEqual(predecessor);
+      expect(row.semantic_status).toBe("REVIEW");
+    }
+    const file = JSON.parse(
+      readFileSync(
+        "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-en-contexto-R2-successors-r234.json",
+        "utf8",
+      ),
+    );
+    expect(
+      file.m2_passage_alignment.records.map(
+        (r: { id: string; predecessor_sha256: string; candidate_sha256: string }) => [
+          r.id,
+          r.predecessor_sha256,
+          r.candidate_sha256,
+        ],
+      ),
+    ).toEqual(rows.map((r) => [r.id, r.predecessor_sha256, r.candidate_sha256]));
   });
 });

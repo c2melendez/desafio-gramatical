@@ -12,8 +12,9 @@
   "supersedes_successor_hashes_of": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-en-contexto-R2-adjudication.json",
   "source": "qa/certification/rdg/vocabulary-quiz-ce.ts",
   "source_blobs": {
-    "qa/certification/rdg/vocabulary-quiz-ce.ts": "95a294619843579890351b49fce383be65c095257427f5f9473d932a54d00e7c",
-    "src/lib/reading.ts": "5c22ef01b158d25e402707aabf9a1edc37196fbcf6c7bd3f3e90ff9253da5be0"
+    "qa/certification/rdg/vocabulary-quiz-ce.ts": "ef2b5c521d0eda93016b817d99bb7d9c6b29ff3e60ba592e44e7a67e059b00b3",
+    "src/lib/reading.ts": "5c22ef01b158d25e402707aabf9a1edc37196fbcf6c7bd3f3e90ff9253da5be0",
+    "src/lib/m2-reading.ts": "79c6d95494f7d12a99f155aac24fbbc653bc3e29fc2af9af7106c798fa901d85"
   },
   "corrections": "C: cada distractor contradice o deja fuera un dato nombrado en el pasaje; la clave no supera en más de 3 caracteres al distractor más largo. E: cada opción tiene su explicación propia, con la evidencia del pasaje y la marca Correcta o Incorrecta.",
   "summary": {
@@ -106,7 +107,7 @@
     "Activar los 7 sucesores en el banco",
     "Congelar la selección R3 con estos hashes",
     "A–H individual con H observado en la ruta publicada",
-    "Activar avanzado-6 junto con sus tres hermanos alineados (juegos, repaso, examen) para que el pasaje no diverja en el banco"
+    "Activar avanzado-6 junto con sus tres hermanos y verificar que las composiciones M2 avanzado-6 publicadas coinciden con m2_passage_alignment; registrar las demás composiciones afectadas (cascade_on_activation)"
   ],
   "limits": "Sin PASS ni activación. Los predecesores siguen FAIL en R233.",
   "sibling_passage_alignment": {
@@ -141,7 +142,44 @@
         "active": false
       }
     ],
-    "not_in_scope": "Las composiciones m2-reading-vocabulario-en-contexto-{juegos,repaso,examen}-avanzado-6 citan el pasaje anterior como LECTURA A; no se modificaron.",
     "limits": "Sin PASS ni activación. Estos IDs no tienen adjudicación propia en R2."
+  },
+  "m2_passage_alignment": {
+    "decision": "ALIGN_LECTURA_A",
+    "authority": "CANDIDATE_SUCCESSORS_REVIEW_NO_PASS",
+    "source": "qa/certification/rdg/vocabulary-quiz-ce.ts#prepareAvanzado6M2Alignments",
+    "method": "Regeneradas con m2ReadingPool (src/lib/m2-reading.ts) sobre el banco base con los hermanos alineados; el generador reproduce exactamente las composiciones vivas antes del cambio.",
+    "change": "Solo LECTURA A del pasaje; LECTURA B, pregunta, opciones, clave, claims, order y metadatos sin cambios.",
+    "records": [
+      {
+        "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-6",
+        "mode": "juegos",
+        "predecessor_sha256": "5de84b298cef90b684dbb83aa38016e6bc6dd6f56997dee6da7e27ba2781044d",
+        "candidate_sha256": "693b304a03ad856417e1e6248cc7f947ba36621e4b9cb5a0d80222ae09eda1dd",
+        "lectura_a_source": "reading-avanzado-6-3--juegos",
+        "semantic_status": "REVIEW",
+        "active": false
+      },
+      {
+        "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-6",
+        "mode": "repaso",
+        "predecessor_sha256": "ef5abe73c6e60c5d2e820c6286d52813109ced78fc35a28f7bb0305cdc25ede0",
+        "candidate_sha256": "285f127ecfa15627fa80ac73edaca870aebfda9642f182b8f5eb4d69ec22a265",
+        "lectura_a_source": "reading-avanzado-6-3--repaso",
+        "semantic_status": "REVIEW",
+        "active": false
+      },
+      {
+        "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-6",
+        "mode": "examen",
+        "predecessor_sha256": "11c36c7a4c9a4a7f808e9e3c213bce6e365b0f3d926e19a5659d36c7a6c1ea64",
+        "candidate_sha256": "fed62681ce255fdca8a0b71beaded38219cfd10b6a7fae558d822bfeee5f2de2",
+        "lectura_a_source": "reading-avanzado-6-3--examen",
+        "semantic_status": "REVIEW",
+        "active": false
+      }
+    ],
+    "cascade_on_activation": "Las composiciones se generan en tiempo de ejecución desde el banco base. Al activar los hermanos, también cambiarán otras 14 composiciones M2 por modo (42) y 22 M3 por modo (66) que citan avanzado-6; y al activar el Quiz, 3 M2 y 5 M3 de Quiz. No se registran aquí.",
+    "limits": "Sin PASS ni activación; las composiciones siguen en editorial-draft."
   }
 }

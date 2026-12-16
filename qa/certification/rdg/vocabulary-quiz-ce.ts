@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { m2ReadingPool } from "../../../src/lib/m2-reading.ts";
 import { readingPool } from "../../../src/lib/reading.ts";
 
 // Play #380 freezes these seven Quiz predecessors. Guide PHUMA 2026, PDF pp. 6 and 13.
@@ -254,6 +255,65 @@ export function prepareAvanzado6SiblingAlignments(
       throw new Error("Vocabulary sibling predecessor drift: " + id);
     }
     const candidate = { ...original, passage: AVANZADO_6_PASSAGE };
+    return {
+      id,
+      mode,
+      predecessor_sha256: predecessor,
+      candidate_sha256: vocabularyQuizHash(candidate),
+      semantic_status: "REVIEW",
+      candidate,
+    };
+  });
+}
+
+// R234: the M2 compositions avanzado-6 of Juegos, Repaso and Examen quote the
+// avanzado-6 sibling as LECTURA A. They are regenerated with the real M2
+// generator over the aligned base, so only LECTURA A may change.
+const m2Alignments = [
+  {
+    id: "m2-reading-vocabulario-en-contexto-juegos-avanzado-6",
+    mode: "juegos",
+    predecessor: "5de84b298cef90b684dbb83aa38016e6bc6dd6f56997dee6da7e27ba2781044d",
+  },
+  {
+    id: "m2-reading-vocabulario-en-contexto-repaso-avanzado-6",
+    mode: "repaso",
+    predecessor: "ef5abe73c6e60c5d2e820c6286d52813109ced78fc35a28f7bb0305cdc25ede0",
+  },
+  {
+    id: "m2-reading-vocabulario-en-contexto-examen-avanzado-6",
+    mode: "examen",
+    predecessor: "11c36c7a4c9a4a7f808e9e3c213bce6e365b0f3d926e19a5659d36c7a6c1ea64",
+  },
+] as const;
+
+export function prepareAvanzado6M2Alignments() {
+  const siblings = new Map(
+    prepareAvanzado6SiblingAlignments().map(({ id, candidate }) => [id, candidate]),
+  );
+  return m2Alignments.map(({ id, mode, predecessor }) => {
+    const live = readingPool("avanzado", "Vocabulario en contexto", mode);
+    const base = live.filter((item) => !/^m[23]-/.test(item.id));
+    const original = live.find((item) => item.id === id);
+    if (!original || vocabularyQuizHash(original) !== predecessor)
+      throw new Error("Vocabulary M2 predecessor drift: " + id);
+    const aligned = m2ReadingPool(
+      "avanzado",
+      "Vocabulario en contexto",
+      mode,
+      base.map((item) => siblings.get(item.id) ?? item),
+    );
+    const candidate = aligned.find((item) => item.id === id);
+    const [, lecturaB] = original.passage.split("\n\nLECTURA B — ");
+    if (
+      !candidate ||
+      !("sourceIds" in original) ||
+      original.sourceIds[0] !== `reading-avanzado-6-3--${mode}` ||
+      candidate.passage !== "LECTURA A — " + AVANZADO_6_PASSAGE + "\n\nLECTURA B — " + lecturaB ||
+      JSON.stringify({ ...candidate, passage: original.passage }) !== JSON.stringify(original)
+    ) {
+      throw new Error("Vocabulary M2 alignment changed more than LECTURA A: " + id);
+    }
     return {
       id,
       mode,

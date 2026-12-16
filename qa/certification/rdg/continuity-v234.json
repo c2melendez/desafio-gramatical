@@ -484,7 +484,7 @@
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Vocabulario-en-contexto.json",
       "contract_path": "qa/certification/rdg/contracts/ESPANOL-01-Vocabulario-en-contexto-R2.json",
-      "next_action": "R234: los 7 sucesores REVIEW se corrigieron contra sus pasajes (C: distractores con datos del texto y sin pista de longitud; E: explicación por opción con Correcta/Incorrecta). Los predecesores siguen FAIL (R233) y no hay PASS. Siguiente: activar los 7 sucesores, congelar la selección R3, adjudicar A–H por ID con H observado y verificar CI y Pages exactos. Juegos, Repaso y Examen de avanzado-6 quedan alineados al nuevo pasaje como candidatos REVIEW (sibling_passage_alignment); activarlos junto con el Quiz.",
+      "next_action": "R234: los 7 sucesores REVIEW se corrigieron contra sus pasajes (C: distractores con datos del texto y sin pista de longitud; E: explicación por opción con Correcta/Incorrecta). Los predecesores siguen FAIL (R233) y no hay PASS. Siguiente: activar los 7 sucesores, congelar la selección R3, adjudicar A–H por ID con H observado y verificar CI y Pages exactos. Juegos, Repaso y Examen de avanzado-6 quedan alineados al nuevo pasaje como candidatos REVIEW (sibling_passage_alignment); activarlos junto con el Quiz. Las composiciones M2 avanzado-6 de esos tres modos ya tienen LECTURA A proyectada con el pasaje nuevo (m2_passage_alignment); al activar, revisar la cascada al resto de M2/M3.",
       "c09": "OPEN",
       "selection_paths": [
         "qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R2-base-quiz.json"
