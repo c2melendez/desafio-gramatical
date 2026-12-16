@@ -1038,3 +1038,25 @@ test('CE01 runtime evidence fails closed when any transitive import lacks a hist
  assert.deepEqual(cellCE01HistoricalBindingCoverage(graph,{root:'a',dependency:'wrong'},files),
   {complete:false,missing:['dependency']});
 });
+
+test('R235 reproduce los siete Quiz, las tres alineaciones y la cascada sin activar derivados',async()=>{
+ const {project,receipt,contrast,checkGap}=await import('./vocabulary-r235.mjs');
+ const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v235.json'));
+ const front=checkpoint.fronts.find(f=>f.scope.subtopic==='Vocabulario en contexto');
+ const snapshot=JSON.parse(readFileSync(front.r235_path));
+ assert.deepEqual(receipt(),snapshot);
+ const [group]=loadRepairGroups(front);
+ assert.deepEqual(group.records.map(r=>r.candidate_sha256).sort(),snapshot.records.filter(r=>r.contrast).map(r=>r.candidate_sha256).sort());
+ assert.equal(new Set(snapshot.impact.map(x=>x.id)).size,153);
+ const {prepareVocabularyQuizRepairs}=await import('./vocabulary-quiz-ce.ts');
+ assert.throws(()=>checkGap(prepareVocabularyQuizRepairs()[4].candidate),/Brecha/);
+ for(const {candidate:c} of project().filter(x=>x.contrast)){
+  assert.throws(()=>contrast({...c,answer:(c.answer+1)%4}),/Respuesta/);
+  assert.throws(()=>contrast({...c,passage:''}),/Evidencia/);
+  assert.throws(()=>contrast({...c,explanation:''}),/Feedback/);
+  assert.throws(()=>contrast({...c,options:Array(4).fill(c.options[c.answer])}),/Respuesta/);
+ }
+ for(const change of [{active:true},{new_pass:1},{records:snapshot.records.slice(1)}]){
+  assert.throws(()=>loadRepairGroups(front,p=>p===front.r235_path?JSON.stringify({...snapshot,...change}):readFileSync(p)),/receipt drift/);
+ }
+});

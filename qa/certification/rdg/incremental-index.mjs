@@ -348,6 +348,20 @@ export function loadRepairGroups(front,read=path=>readFileSync(path)){
     successors.set(r.id,r.candidate_sha256);
    }
   }
+  if(front.r235_path){
+   source=front.r235_path;
+   need(front.r234_successor_path&&source==='qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R235.json','unexpected R235 path');
+   const bytes=read(source);
+   need(createHash('sha256').update(bytes).digest('hex')==='9ea9bd8940b69bc9aa15650790ab80243c1d88889e79ef1cd9a87d4c892f3b26','R235 receipt drift');
+   const reviewed=JSON.parse(bytes);
+   need(reviewed.scope===front.scope.subtopic&&reviewed.authority==='REVIEW_NO_PASS'&&reviewed.active===false&&reviewed.new_pass===0,'invalid R235 authority');
+   const quiz=reviewed.records.filter(r=>r.id.endsWith('--quiz'));
+   need(quiz.length===7&&new Set(quiz.map(r=>r.id)).size===7,'invalid R235 inventory');
+   for(const r of quiz){
+    need(successors.get(r.id)===r.previous_candidate_sha256&&r.semantic_status==='REVIEW'&&r.active===false,'invalid R235 chain');
+    successors.set(r.id,r.candidate_sha256);
+   }
+  }
   return [{source,kind:'CANDIDATE_REPAIR',records:data.records.map(r=>({id:r.id,previous_sha256:r.content_sha256,candidate_sha256:successors.get(r.id)}))}];
  }
  // Explicit current pilot only; other fronts need their own repair inventory.

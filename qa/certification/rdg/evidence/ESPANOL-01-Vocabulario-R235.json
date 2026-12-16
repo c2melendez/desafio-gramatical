@@ -1,0 +1,1575 @@
+{
+  "authority": "REVIEW_NO_PASS",
+  "scope": "Vocabulario en contexto",
+  "active": false,
+  "new_pass": 0,
+  "records": [
+    {
+      "id": "reading-principiante-2-3--quiz",
+      "predecessor_sha256": "27d31e76c209d133821ab6d926584938f254662bb0a53c6765e365f6d4098776",
+      "previous_candidate_sha256": "8eeb4dc9fbc64985690a22926a4cd784b6092611861ed00e18e1036ef80ecd9e",
+      "candidate_sha256": "8eeb4dc9fbc64985690a22926a4cd784b6092611861ed00e18e1036ef80ecd9e",
+      "semantic_status": "REVIEW",
+      "active": false,
+      "contrast": {
+        "term": "registros",
+        "support": "reunir los registros para calcular la asistencia total",
+        "meaning": "Las anotaciones que reúnen los conteos de visitas por puesto."
+      }
+    },
+    {
+      "id": "reading-intermedio-3-3--quiz",
+      "predecessor_sha256": "63e945765c6a0b5b92caa7ca7dc69b19dea3b8193c5c7a3d33b264ea34ba23c2",
+      "previous_candidate_sha256": "54c133f2d121095d6ec16028809e1bc2a1a8072d26f8b0f6a6ebf99fdf84aee1",
+      "candidate_sha256": "54c133f2d121095d6ec16028809e1bc2a1a8072d26f8b0f6a6ebf99fdf84aee1",
+      "semantic_status": "REVIEW",
+      "active": false,
+      "contrast": {
+        "term": "instrumentos",
+        "support": "Los profesores aplicaron instrumentos distintos",
+        "meaning": "Las herramientas utilizadas para medir el rendimiento lector."
+      }
+    },
+    {
+      "id": "reading-intermedio-4-3--quiz",
+      "predecessor_sha256": "08422ace8ce0374b87d98d66c4299446c6931e9940abcc0906f1a240085939b5",
+      "previous_candidate_sha256": "a4e22935e070ed49cc37dac67bf640aabbe1437906b31592d88267b515bd29bd",
+      "candidate_sha256": "a4e22935e070ed49cc37dac67bf640aabbe1437906b31592d88267b515bd29bd",
+      "semantic_status": "REVIEW",
+      "active": false,
+      "contrast": {
+        "term": "sensibilización",
+        "support": "en los hábitos de consumo",
+        "meaning": "La promoción de hábitos de uso responsable del agua."
+      }
+    },
+    {
+      "id": "reading-intermedio-5-3--quiz",
+      "predecessor_sha256": "74172887c2205fee078958035846a9c881380381a802beac0cbfec8d95e348c3",
+      "previous_candidate_sha256": "3daf08324aa36f0d602d1fcc7eb373107a90aea71d8bb0102a91d9f07612efbc",
+      "candidate_sha256": "f7b57247639bfd16ae26eb5514664efb6a02edd7a0934a8b82330d6e703ef0f0",
+      "semantic_status": "REVIEW",
+      "active": false,
+      "contrast": {
+        "term": "discrepancia",
+        "support": "en fechas diferentes",
+        "meaning": "Una diferencia entre las fechas que dan dos testimonios."
+      }
+    },
+    {
+      "id": "reading-avanzado-6-3--quiz",
+      "predecessor_sha256": "3adf45f62c2fa981111b5577e75e3f66e9928d998e03266a7895b23813359c96",
+      "previous_candidate_sha256": "87e99f6add5a10bfce335f89d2b9d29259cfb3e68d87826ce7b7aa24ab99071d",
+      "candidate_sha256": "9c66c787edd6ee4a1d2a04cd7ed2567ca6415797ed5ebbec95faa71269863b04",
+      "semantic_status": "REVIEW",
+      "active": false,
+      "contrast": {
+        "term": "confusores",
+        "support": "medias iniciales distintas",
+        "meaning": "Factores ajenos a las tutorías que pueden explicar la diferencia."
+      }
+    },
+    {
+      "id": "reading-avanzado-7-3--quiz",
+      "predecessor_sha256": "a68c79a7490341e58170841675e77baa9474305940e0451911e0ad1582bab5be",
+      "previous_candidate_sha256": "2af6f7ad74e05ccfa6bac6f87a9c13ad34135485a5df98e4c5ad85208b35d6cd",
+      "candidate_sha256": "2af6f7ad74e05ccfa6bac6f87a9c13ad34135485a5df98e4c5ad85208b35d6cd",
+      "semantic_status": "REVIEW",
+      "active": false,
+      "contrast": {
+        "term": "incidencia",
+        "support": "aumento equivalente de inundaciones reales",
+        "meaning": "La frecuencia de las inundaciones que efectivamente ocurrieron."
+      }
+    },
+    {
+      "id": "reading-avanzado-8-3--quiz",
+      "predecessor_sha256": "b6e5c4e502321c9c847fa70fb4a1740440676d6562696a72883e12b1aadaa85d",
+      "previous_candidate_sha256": "52ddbb0f862971851f6dcb080154821cb6773331d36572569b48ef671faac693",
+      "candidate_sha256": "cd1403a567de8819b478f2180cc4f229eee1081eca56c5588257275af97cbfef",
+      "semantic_status": "REVIEW",
+      "active": false,
+      "contrast": {
+        "term": "procedencia",
+        "support": "resumen anónimo sin fecha",
+        "meaning": "El origen verificable: quién produjo la fuente y cuándo."
+      }
+    },
+    {
+      "id": "reading-avanzado-6-3--juegos",
+      "predecessor_sha256": "85ba35a6c8766c1cf52cc9fe7c9352d92852a19c40671420aa54d5c1d61ba773",
+      "previous_candidate_sha256": "1669a0bf05a36d6c3f399ececcf2879e0216a96fd5bf125f1099cc3bec3c8a1a",
+      "candidate_sha256": "37da59475e50e06099d186e2d9f9a0fdcd17099d6a79a5dd4bec23e5f146f99a",
+      "semantic_status": "REVIEW",
+      "active": false,
+      "contrast": null
+    },
+    {
+      "id": "reading-avanzado-6-3--repaso",
+      "predecessor_sha256": "f75c826a78520c84e8075ee33492ec795d3c61ab1ebf29925e3aa16b3e983c84",
+      "previous_candidate_sha256": "a963855ca8e20d952ecb9ee7a6ba6b44f3c687d6d447ed21bcb34828b4e3fd43",
+      "candidate_sha256": "fcb2329da25a211b812c2a77fd5330ed80890bd2142802f8948e745ace62ec38",
+      "semantic_status": "REVIEW",
+      "active": false,
+      "contrast": null
+    },
+    {
+      "id": "reading-avanzado-6-3--examen",
+      "predecessor_sha256": "a4607162ecc32c6bee70e0510898b4c2f06958b42e5616e4ec537f450de4b032",
+      "previous_candidate_sha256": "576b6a1163e9d4e5a145ccbc00810c10ce14a5d730f139132752dda4773358d3",
+      "candidate_sha256": "65a206aa25803474543df09f4fc5a9d71e679b0c73516ebfc0e9a1fd3a61e2e0",
+      "semantic_status": "REVIEW",
+      "active": false,
+      "contrast": null
+    }
+  ],
+  "impact": [
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-2",
+      "mode": "quiz",
+      "before": "a8fcee8a7e31abba28c2be4e569234e41de3b0bf89f843b5aff62eaef3166522",
+      "after": "1419a9ca7a0bfb3604b6d6b591e9da59eeaff6514a0f7346b3257503e248d9b4",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-3",
+      "mode": "quiz",
+      "before": "c8fac3b0615768c24911bc4405f24a1256061f2901a57c4cae709bd2797494de",
+      "after": "aa993469f2afa9f593f0597419b931d02b97830613a2ad5880f9a45734e813df",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-1",
+      "mode": "quiz",
+      "before": "771ff5d44c0cc7467cb4053c6c2298374c9429d9d6e2d6998969be81e12a9e51",
+      "after": "2863e70663b73b26667fe40c103a8b8f0ea5d4cc6deed9cb983095a9038fdc5e",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-2",
+      "mode": "quiz",
+      "before": "0bfc6073421fbd800c71e8a31b7512df5049b5f8a5f94a4042cecc2c0b15a045",
+      "after": "524f03d5d91acc37d76c535f3d86794cf8ee45bacf42e300a87d92c1c4c11983",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-3",
+      "mode": "quiz",
+      "before": "f12ce48a576afd41dca58ba99e0141562802e0303c87bc0f0c50dd8e283ff4eb",
+      "after": "aa49543a6eef141bd96ec0af9e58752079727a5cf21b4614748e8e10786fd216",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-1",
+      "mode": "quiz",
+      "before": "416e411b16b63966d55679aaebc6102c632672b932c79f4698f6805f8b8022d4",
+      "after": "fb67cb7580d0c2e6157763fa9abb92b60053f55a2bd611e32f2067708ae0f64c",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-12",
+      "mode": "quiz",
+      "before": "24a031371872d53170eab6d51ae64b1019b28e5d2e3334225e3b0faa681a63ee",
+      "after": "fdd1b11bf68573e98dbcb078f899ccd6df5f9d38944ffbae226bb9a41ca04330",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-13",
+      "mode": "quiz",
+      "before": "eba943f194cfecd8aeb3652ce3c349b6204b073a3a4f042ba8e2c63ff33b536b",
+      "after": "3325cf9bfb423d3251911cda3eecc2a69ddfc475ca448e16a81124227f7405d5",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-14",
+      "mode": "quiz",
+      "before": "f58d8e8ce88ad55ef515210456df5feeaf9eb314f30dd938103998a793923008",
+      "after": "aa8386314315acc9a6debf3613fcfa3fd062186897867066c20adce7f8b27936",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-15",
+      "mode": "quiz",
+      "before": "436e419bc1a49e9289230c19ed933022cdc0ac2256f9270e411b3160c31164d2",
+      "after": "efa6612bbcc439faa863253fac2af997d5a2f6a7e8099240688cee2fd2b532a4",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-16",
+      "mode": "quiz",
+      "before": "16f51329f3510b64a3d0379c27a3dbbf7760ef3110c63e3508ceb50a226a556e",
+      "after": "f6ae9dcc8713889a554b2d33f4df926621ecbe5aba3fd0c4ce6d4460b951cb36",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-9",
+      "mode": "quiz",
+      "before": "1a7a808d223cb445d518764051f7450ff22849fbd3f50c4d3fb5f5409f5e574e",
+      "after": "ce49071ee3ac08b245fdcfb0ecf6d37e7de366d2b18872712b20efc4ae6b89d6",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-10",
+      "mode": "quiz",
+      "before": "133ace394a3d9d9ea1f3f6dec71964151c8a8f3c73cea1a6510cd412753ec9b9",
+      "after": "4753bacb241695feccf324fcaa1fa5426ac44b057c0bfa9d2c5a97de270da94b",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-11",
+      "mode": "quiz",
+      "before": "79ed1a711b36d74682a41051d7f4568152b8d84855129caa89240e2933cebae9",
+      "after": "6b49a6772602e74a25cd1f5f074705520009b79e5219eec80ac1a6c102f7d4e2",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-12",
+      "mode": "quiz",
+      "before": "289b86bf07e759927aca97a65502e269ea04a76fd27da128d2a2de398800a2bd",
+      "after": "3d37e0263d1d7bc1e5abff29c9213d648ce562e97613ed2d0f772d8312303f74",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-13",
+      "mode": "quiz",
+      "before": "27cbf8d470e1c255b8c5b564804a0f84d33c59f7ad13a7b65c80add5e0229e20",
+      "after": "beb44bbd9bd1a7bd9ace22c1e24483796d3c0b6bb8d289657d3835b2a7dcb025",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-14",
+      "mode": "quiz",
+      "before": "92d4ab821d5afae9bfd6863b56e37896c63e50d04687d769c170959ae2679008",
+      "after": "e81746d13b8a95860c6c83fd416f3b29b2caaa5918a643616c4c3cf9ba68eb48",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-5",
+      "mode": "quiz",
+      "before": "48fd474a469889edfc32cb30dbb359965f8f776948184001f0d16913c10982ba",
+      "after": "9afc3beac437f5c08b130db0bddd94a543672b15c5144256ce3f5ede9beaf376",
+      "fields": [
+        "passage",
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-6",
+      "mode": "quiz",
+      "before": "6f609769af3b1718013442655c88a2b19aea3bcc820699e78f75f2b756f16d0e",
+      "after": "ea4cb56a9d342fcecef0b60141254140028ea929be61c4c9089e08f4c6dafc94",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-7",
+      "mode": "quiz",
+      "before": "73dc2c2bf14b192a1e388e49fbf8e2fd68715fd2da3f2cac08a5ea8f7f31d5d6",
+      "after": "38e5dc1fcec59b56c4e22615bec4f918b151892ed6109422f9d586a01f9a643d",
+      "fields": [
+        "passage",
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-8",
+      "mode": "quiz",
+      "before": "c0229eab8d2b81b52881b7ee5b5efa46721f2b05ae0d0fdc12878338615b8afd",
+      "after": "e9066670ff880a51b399f56fabc20537ebfaec674fce67ce156fe9afea987902",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-9",
+      "mode": "quiz",
+      "before": "b80499736f0fcdbcc94c341670d0b5b3036bd3b5cbc53cc6ad4a8014425db56d",
+      "after": "734c3e7a13647883febd5fa2ef5fa7c656f5ef1cbd8083c1df150d51be053e99",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-24",
+      "mode": "quiz",
+      "before": "c719847127d6638875c04c3cddcefe70d832abe388a654beb48e9ad454066c81",
+      "after": "e225835bec0a7a1235b9d5f9ad1cc4351e6676f4d777c9b53ef33695e4bae1bf",
+      "fields": [
+        "passage",
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-25",
+      "mode": "quiz",
+      "before": "f92aa83a6abe267d65df989a1c273cd167c3e7b038cf02755fa974c7c6c45d24",
+      "after": "76c34ad9a3cb9d629be8767c25b609f65d0edb2c71d5e04356024aa5bec45679",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-1",
+      "mode": "quiz",
+      "before": "7368bf1c02dff0524eee9be7bf8c7c3d89a9b58b8732d8ea358be008b5a8570a",
+      "after": "724c2e47b95c1257ccc7bb22b7cc0651a52d1843de87a1eaa070c1af59b03bca",
+      "fields": [
+        "passage",
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-2",
+      "mode": "quiz",
+      "before": "2bb8f4aa259700d5c19142a2e0386e89e2651f3525c4babaff15172af39a8a02",
+      "after": "893e1e5dd81b9df83500ad4262e5cb1b4a741cb28f4207caaecd44fe42e92fb4",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-3",
+      "mode": "quiz",
+      "before": "8235a2543ef1be9d692308ceb7cafbaac14cdd11d8e1d5fc9ba3794bbbaaf587",
+      "after": "7c3bc13e6e322d3d60e73ea0761a4f21c03124b2123245dfa5aa1987fcca2be6",
+      "fields": [
+        "passage",
+        "options",
+        "explanation",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-4",
+      "mode": "quiz",
+      "before": "df9ae31ec1c66972f1aa101f40ed21cad0d6f43da52d9ded88469dd1e4b385e6",
+      "after": "ef88e9cb7328c142444799ba7cde14afcd18d26c16fb55302870f6ce879461cf",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-5",
+      "mode": "quiz",
+      "before": "8cf49145cd33b1cd9051d28fe940ae615d5a9249c05fbae2d10dfcf8bb3cc8f2",
+      "after": "9a01901bc0ed0cb831b52f740f4ea82724c9560b0136dabe39495767fb037b0b",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-19",
+      "mode": "quiz",
+      "before": "efc0a91d3cb78ae9253bc1d771fb67c5baaa580049cd897215bb8b9a1bb8d7d6",
+      "after": "621a5a2dcad4ef5185d14e9be761b20a947f933f223b76ac99cd58a642be4c89",
+      "fields": [
+        "passage",
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-20",
+      "mode": "quiz",
+      "before": "361f26768104627d64bddfd52a03864a1827080e14180266872d06d239533376",
+      "after": "e18b5780562dd64335c8bc2abde252151742f77bb7c1ff6120b0ac3f57d45508",
+      "fields": [
+        "passage",
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-21",
+      "mode": "quiz",
+      "before": "7162af1ae2916cd82c2d5a897b6f0694c75e9c587b9248d1386fc5154ca1d396",
+      "after": "f031926c4f434951113013e3fef383ead91cb5b4c99ba9ec9fbda0fec87d4d0a",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-22",
+      "mode": "quiz",
+      "before": "194b1e57bbec17f49380b4c457c558bfad90154610137c6c97f33dbf4bca971b",
+      "after": "323f993bfdabe85b47984095890323bb29f8a8d6793b0a3d31b4b455cebb7c1d",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-23",
+      "mode": "quiz",
+      "before": "9f9e87007d6ac4b614b90dffe94d07a4676b8492434fc077925f0ce969572832",
+      "after": "892063c28f8d9e44f95fdab7458032eb9a575a7d2b7416fb7ad3a01d3ef7e0e3",
+      "fields": [
+        "passage",
+        "options",
+        "explanation",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-24",
+      "mode": "quiz",
+      "before": "8ea260ae590c394a3b45379cc9bf1cdd898a3ba403bcb29c9949d9c26151808a",
+      "after": "ad852671a2998f9eeb715e0a1d1fc46b9e76662f245f719c2472d01707823e92",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-25",
+      "mode": "quiz",
+      "before": "08926127c2845de5fef9c2c0e64ec94665ca67d96154933072b46cb2479be461",
+      "after": "397af1578b46ecb79a40be8a952e2afa34a4753b4d21ca40f412a4dfd6a56410",
+      "fields": [
+        "options",
+        "explanation"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-2",
+      "mode": "juegos",
+      "before": "557f4d0b15e35f179757bd2d573eac63c0defd9d23bf8279010715a1d2ff42ab",
+      "after": "d2cc43a24db977e22edece90ef81142f6822617662a9362ea1e957530c80b1be",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-3",
+      "mode": "juegos",
+      "before": "d881bbcd058b8a6e35e9ac1375c52b4572977d1c5033c13c2148636b3ffef5c5",
+      "after": "7ad678eb0fbf46bccbdde2ccc2c95a987a162268bda7686b539e450a415c74d3",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-5",
+      "mode": "juegos",
+      "before": "2aaaaeda517f634bbe80870adb0d5528bc234f5ed50673b89632dbcbaaf38ce9",
+      "after": "fae298187e0a16568c0bf285bb9d4544a93c89dbefe7a122a0781090f0d2507b",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-6",
+      "mode": "juegos",
+      "before": "5de84b298cef90b684dbb83aa38016e6bc6dd6f56997dee6da7e27ba2781044d",
+      "after": "8bf03fc894cb483726d6634a4ccc594ebe5dd6280f4bbf6fb1b089a6cf9ca852",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-7",
+      "mode": "juegos",
+      "before": "d8d6f93e774f1464e2df97c60a9facf24144ca42359e5b2e1dfc42a54463ca52",
+      "after": "d1fb10edf6871b04f0f267532fa674f54844d4a42651a975eb29ab761f101fc2",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-9",
+      "mode": "juegos",
+      "before": "d235e467c037e200f28bc18b137909d75d6c68f1363292a7adc5665fe33f94f2",
+      "after": "fa48e97adc37e9cda10f27194ec5ae437bc0f3f00181911f4847d7bd497f3011",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-11",
+      "mode": "juegos",
+      "before": "8d08f33bafb795b569612062ec9cf8962517135c88d256c976c5bb1a2667b166",
+      "after": "08e40a23b6692062625b5c669ae26488b0891ad4655f9eebd095f04f9da33c97",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-12",
+      "mode": "juegos",
+      "before": "d3c3ce56e26785e13b94f286a09df76f637ba1fd3c5fc7da482e1b629aa5a923",
+      "after": "4256f262b3d6e7e1029f50d5eba0c23b4f15b1ce5bc03758270c575620ce1cc2",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-14",
+      "mode": "juegos",
+      "before": "748785129e1bb52a8be875880536e0ee98fed5722f7ec1581f163389a3a3c5cb",
+      "after": "04f8613d9acdd818249d09ce5cc6e708d3f43910d94cd116e1390de7cbf511b8",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-15",
+      "mode": "juegos",
+      "before": "34df4a9fe471f30d45c6d8cdf7cdd2e899b6b7ff9c40bfe91622349e7f90a0a7",
+      "after": "2e4f2c4b7ccf33c93b17e1508d79d94456927e134e3b12192c68931d4849748b",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-16",
+      "mode": "juegos",
+      "before": "72f488f3d233706458d5523f1ab6a59ffdeff6b3eebf77f6bf9e7b26cd32cf38",
+      "after": "bb390d0f44dee20121f0ef918b65a12ad44f0f3b29270de8a2acb4142ee971c0",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-18",
+      "mode": "juegos",
+      "before": "c9abe692977959526080da45a43b6ab2270b797209a198217870c35470f268f0",
+      "after": "3950b576241324fe1e7ca84c5d50759ed7023b7f0baa6dded177cf6181757d2b",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-20",
+      "mode": "juegos",
+      "before": "0640ac7a48f313d261fcac16a242979cd6501cc6f7ba504d1db1a2b7faa1cadc",
+      "after": "dce98336529b7f7efd3a667a410daeef571fb711956fe2c342478e736672f56f",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-21",
+      "mode": "juegos",
+      "before": "4cd454bef7938e743b09e3cefd79bcc6548ddf09c6c6a70ce1ff03fdca5623ea",
+      "after": "66f3cb0655195ed74146545e625b5001211e3ec989f5fda5f2cb54912421719f",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-23",
+      "mode": "juegos",
+      "before": "19199c8a8c6bbc38c6da44fbbbd673d15d5786a27fa64816f29efb0f4949cdd2",
+      "after": "76932c4dbafacb2c9a6596d13e7b0ce8ee5afe925973bc97149c8dc5076f63ed",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-24",
+      "mode": "juegos",
+      "before": "2055ef38ca5686984e6468256aa7ac0735bff4cae2b10082abdb77793492e3f4",
+      "after": "1ff50a7d1c619be38aaf175e6b3d03362fb7f7c349bc6f2c56ddaa71e2936266",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-juegos-avanzado-25",
+      "mode": "juegos",
+      "before": "84199163dfa9cfc4f881e74fef3f1ee847152154d79d965cfdc08e6e09d1959a",
+      "after": "41ac4ec7304847c39be7c632ed6b41db233a4a04ec3968f2fd6d7447c48edf6c",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-1",
+      "mode": "juegos",
+      "before": "330d083b734c138cc562dfc5a516557a1cde9d9462a0367d52fd1ddb6ff3b5ef",
+      "after": "b20c986eab72698016c2c0997e2496e7e8729a69ca50a2d1d4f1d1ce7ad68a39",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-2",
+      "mode": "juegos",
+      "before": "96015d9eee0ae83a72460e1bb2eaf4da3ee246725073fddd11377ae3d8416790",
+      "after": "a70bb4036c8e9f11fc1b8fbcd6d2a202765ba2af3762ef3f80a2bea55521351f",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-3",
+      "mode": "juegos",
+      "before": "25d66ebb510e8ff1a08b94fb973c39b7fad03488883761686e058f20d865c6b3",
+      "after": "456c993c51fb4f4fa211b51f57c9208d2fedb0dcbacfd6545f69445b36393c13",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-4",
+      "mode": "juegos",
+      "before": "7c7e07c89d59b82b3871f1037a3ad613b0105404d47b2c9ab2bbdcce22f2c0f5",
+      "after": "0cc0420ce89ef9ab6c17dccd4aa5b0e514f13c491da36e884e525256fd83bdbd",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-5",
+      "mode": "juegos",
+      "before": "ea3788e1ed16c84abe909749307b9b578f239de13c7ec68bbbcbc327eb16f974",
+      "after": "70c496c1c86bb7ac6f0946c2a6088f83ebe4f42998ac9613a989711506e28a6c",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-7",
+      "mode": "juegos",
+      "before": "0e1e31a8609cd170f581a090d7f0c25647652f259f26c1352c161d70fc914295",
+      "after": "d4331bcb059f5d98516388b590046ac293ef6ae36a2fac5d21fcac62ea9b7630",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-8",
+      "mode": "juegos",
+      "before": "7bc45153067ee65438df7a86298667854ccc81481358bed512e7dc0d0d6ba7c4",
+      "after": "8b02cd0347bfc56f6c462dab65fae497de10b7542bc19f3fc62e25273f7697d8",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-9",
+      "mode": "juegos",
+      "before": "a777fa3870a08477049fd91f9a6bdce4d66d1a1052459eb46720ad804fa3d34a",
+      "after": "055dc20ff86de550572a3ea727eb1bc292c2020bac3ab2d09733a844e62176de",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-10",
+      "mode": "juegos",
+      "before": "2cec8ea8685c686212776cbaf813f1058f9d49e8d8af4a4469d3717e1d6db2d1",
+      "after": "4792fbbc3faf14a1b58fc5a2e98f04e172e520293ea90d051accd8271fcef9fe",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-11",
+      "mode": "juegos",
+      "before": "52c91642cd9ed785694765900bf37f8ec2cd993a931a5097c23b25f26500d16a",
+      "after": "cdae6d19f5fb27bd536425b73e597b83ef9dd32b2a4aac30cb69ccf30209d5dd",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-12",
+      "mode": "juegos",
+      "before": "c55d87ac94a60818e8c83d99541ea788574344055b4550e2027c4f1888cf0a7e",
+      "after": "d6b93a77ad6f7fe9d1252037bc182787b270d34a0c17ec221f82408d88dd0856",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-13",
+      "mode": "juegos",
+      "before": "73dcb2b8c349f8133e33bcc45d73249187561b4f42c4782d9857eccc84540c00",
+      "after": "596ef0f0c12788b5bebb4dbfb52e7e547d05d7232c9c562038b3d067e002f62a",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-14",
+      "mode": "juegos",
+      "before": "2ca9a073dd59c8c636fcdac75dc79e3cf3be6585df5ac9173beae5ecfdcea717",
+      "after": "415a89a471f456b1e1c5c47db514dbd8dd844f008d8c74acf3c1674f6d89222b",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-16",
+      "mode": "juegos",
+      "before": "9f0185d139802aa5db474aa228bd565d16c06318bf1b6f628fe85ec101fb5e1f",
+      "after": "b83775a42b5871bbd1cc9a7e3b2f644e42b13b2fb42ed97b88619dd19a52dcd1",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-17",
+      "mode": "juegos",
+      "before": "bb708e3c298ff0f4c0060424ea6102433d3be59555e3c6942474def3d51f1a30",
+      "after": "acd73a1f2a6aa25cf8ffb933981204fd7af15e6068d16b33798c988c191410c6",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-18",
+      "mode": "juegos",
+      "before": "7ebd1074d6f5797169c9f19fa0166e9ddc685d63ebaecdf2787399ecc43b3125",
+      "after": "63ab0f2dbbb3b4b420170c85b4a83160c96add6f6a605e149778291a7fab3202",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-19",
+      "mode": "juegos",
+      "before": "d46e8e28db24951b83d0eeb40584b78ea97a37c38805ad2b649a7d5521219696",
+      "after": "7e05e18d82719d215acc3727bef1cb9ca331cf250553a17758cd7d668b16a326",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-20",
+      "mode": "juegos",
+      "before": "4ce3342df2e8832d60728da76be6352663c1ea953fb97ad4ee015f9447e2a0f7",
+      "after": "4baea651d8a801094e6e8fdee8d1fb6362f98b589d3e7d726125d2e73da5fc41",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-21",
+      "mode": "juegos",
+      "before": "d1b59bd83719c1acf4fc5d45aa9b2a3aa6afeec5493fff49a0bfe434b5aabf48",
+      "after": "3e6124c36912e99d67fdb03a93507b4e7984b9b8a2917743436ecf49687c0c6c",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-22",
+      "mode": "juegos",
+      "before": "89df2dae57c33f694e788370adefe8b69c8d3fc2bebd50ff3f83929d441fd650",
+      "after": "5cf0472ba1e5f0f269370cb70227da76e401f397ca2698de9761bda53a484b4a",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-23",
+      "mode": "juegos",
+      "before": "5fa3b5a065cce400c4f172961748346ada9db239a822d5cb934eda8f56ca37b4",
+      "after": "c06300a9bd24a02c0c414d9369428e9f4bf230b68933b79c33b36691dd6d0881",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-juegos-avanzado-25",
+      "mode": "juegos",
+      "before": "ac21d1ed6baa3d4462d413fe83d6b6ce9f734a4c42939f74f1d2c3d8f5865766",
+      "after": "a99596f15e87a5b153071bb42213ada8ffdf1cf877c4a33f98b1ddd3c1869243",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-2",
+      "mode": "repaso",
+      "before": "a48623eb75985c41a192c2fd61d227eb7ab395a81b5d3b16376c691b047fab23",
+      "after": "6b3255eaf027302444584ac694d9aad03f568694083e594f8fe609d7636b88b0",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-3",
+      "mode": "repaso",
+      "before": "e714109e6bc38390d1f6254b49ac75a3721714de64da9c1ece547654e5171693",
+      "after": "1acffd5a558bac64dfa127e9967ea0c2628d28579481b03f975b423a61ad4165",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-5",
+      "mode": "repaso",
+      "before": "6fd3c56d11313c4bbdc07e2e8dab7ce31c1d37c144e486e67234136b0818341c",
+      "after": "0d8e9d37d0f39804781b6766ef408c7eeadd677af327e274fbdd92821751fc64",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-6",
+      "mode": "repaso",
+      "before": "ef5abe73c6e60c5d2e820c6286d52813109ced78fc35a28f7bb0305cdc25ede0",
+      "after": "0761f71bb9b629d4ea8de4312d447eabefd955dde32d502711c7598209d26435",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-7",
+      "mode": "repaso",
+      "before": "76e3383d3209cba999033c447d0737c4fb27476cb3df3171b2448631a1701e39",
+      "after": "1de10d7112bbaaa7ba619301d38f93e534535726b56940ec5cb8d36d37a238bf",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-9",
+      "mode": "repaso",
+      "before": "a200abdb9fbbd5c537a3f23d90b051d497cb48a9d0756f9e698d5f67f3d72237",
+      "after": "41f8bff0b837811d4b71d8f92fecd86159901a17f9800f955288b6a0a516b812",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-11",
+      "mode": "repaso",
+      "before": "9c369c35a3e09dd27d999a89c2232693456cce488e102777a64a2d6a963b7dd0",
+      "after": "a0dcc973295c2eb2e4213f23ce516556f5c0b7dd2813c165a013a6ba05451d89",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-12",
+      "mode": "repaso",
+      "before": "df3690d443d477ca7f0cd5b1e237bf2a4363892269a019461dbbd86cf7157ec5",
+      "after": "033d4d1db06ea5833cafd02988d734b1ef8af132485973f277f3586da0b397ea",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-14",
+      "mode": "repaso",
+      "before": "81969bb0785b2df66f1d03a510f6d2d1ef0140056c253553840fa1d51ed79f53",
+      "after": "03877ef38b106a52b0f8207aea73d3a0841e092525f2e7c9363b311b8a76e95c",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-15",
+      "mode": "repaso",
+      "before": "80dd338a8732262a48c02fe5820d79b5b1b3b9878a589a87950b31a98dd1fff1",
+      "after": "57442320928bc769b937c2bb4f5862d4e140feb3e9b12594ccc3c9feb0a32dc9",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-16",
+      "mode": "repaso",
+      "before": "bda99e4da1cbf4368c969fc691da5c35d8e457219273fe33683272e5dc17adf5",
+      "after": "87faf966d8f6e5027d41d92f8d7b22af4bbe03931921f913aeb826e6bdbfad3e",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-18",
+      "mode": "repaso",
+      "before": "6c2e017d886b6f1e8dcf2698e22fd0de99c1295c0d123d4f092fe83ce5406fed",
+      "after": "c117c011873451ce6d60b8e8e48453bee989e3714a990a721b48255d334adbb4",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-20",
+      "mode": "repaso",
+      "before": "498f45a2444d37ee9a084aa1315a94c8ae569161d8ea44672e4d1aceacb3795f",
+      "after": "706096a39b9200837bf0bd4afbe90e970764313a4ea40a9072d6bc8aab180dad",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-21",
+      "mode": "repaso",
+      "before": "dda55f337db47a7a017ad5c69eeb3bf1ec5005de88f1bde663789099a4ce68ab",
+      "after": "182ebe80ba0509449cd8fb2f842f8fc1f796c1686aa10e77acbbb70a6c225735",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-23",
+      "mode": "repaso",
+      "before": "d130c765f1ad4825fce324fe10d266d50707229b021a81b7e8f2a3a26400889b",
+      "after": "6aa05dd14b7cdc59f17f324d978fe93e57ccebff1a89f232ec826b874cb9219a",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-24",
+      "mode": "repaso",
+      "before": "05cad241c71ba8ecf8bf6007653b1046ed2578f4e1f83b5aaffc6fbfb350762e",
+      "after": "7c972bedc7610ef2d4f396db1cb568035a0ffe74a85e41ef1945b795295c4bae",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-repaso-avanzado-25",
+      "mode": "repaso",
+      "before": "054e1c822a0cb97241c48ac009d7af39e218383020e09a81fa3901740f18b98e",
+      "after": "4b00b6752bc96466ceb7ae60c425136a2719e932c6ff68efd7fccaada0d4dd70",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-1",
+      "mode": "repaso",
+      "before": "ea2a69d116c46a711965d9da9386ea59b57b5d65859fd955b27b872d5bff8672",
+      "after": "1238da7f42fe818af34584a4305630182502a1eaa22b4a8ebac0a3b733d2e8fb",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-2",
+      "mode": "repaso",
+      "before": "284dd1fe7debf4d4d9f0207e2ecb6dc21855b99ae174f92717a4ad1c4ef8d6a5",
+      "after": "6679970007a46b5ad4f5e0cec9e2164f636124b293dfb4fb0187d2593a9c57a7",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-3",
+      "mode": "repaso",
+      "before": "afc0eed18dd0f933f6be0c72ef3428e0667e453c0f04edc0b418f641045fa463",
+      "after": "9ac34fd14e1f14cf49f834a824b9a7926193652c97be8d5ec288eb8d8f0f650f",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-4",
+      "mode": "repaso",
+      "before": "1a2d97dcc13d084a4a907718558d8ba55ed685c79c48448d367cadc8ca63dde4",
+      "after": "d15a3602e33f2babd7e974d3db9348d7d0596a1f0f487d3f280797c68e1b1bc2",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-5",
+      "mode": "repaso",
+      "before": "2a83fd49243f94c7526cc586e2f6a9f08eae9f29ad8b1886a7c3bc0b0d974954",
+      "after": "69b16bf8ba373b88b4f4e5d72bf5ddffb3ddae7082cc9b259c7af649e245499b",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-7",
+      "mode": "repaso",
+      "before": "50c32ebc2bc9f6f5837c44c56aa990254c4d4bcb51076256dbcc62829b07ebf5",
+      "after": "0feb9a65180b86d3f34672081018bf6e8157b3d86b40ca5deab0b14da71c7f6e",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-8",
+      "mode": "repaso",
+      "before": "7d810e0bcc36a77ee9176aa6f43847a8046a77bd2b0b098244d3fbfa0777d2fa",
+      "after": "d846f0efe7fa28c0b1f6e53cb21e1e21c75ab1fbf45b923b4d17dc26e79385cd",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-9",
+      "mode": "repaso",
+      "before": "a17d1b2ae72e1edde1d57290b2446e7b773445f0a6aa45e1a7b8b84011e3e05e",
+      "after": "72e399fda61587750bf5b2908944bbf61c6cc2c529379b68ee6fc9d347672820",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-10",
+      "mode": "repaso",
+      "before": "cc7a8a8eb206692b9e4b4102078c4c489cb00294a6c315d97e27b2e0bd14dee5",
+      "after": "a0a25d8b320a31271ba50a386c5aa6253f988a911c41b586a063460c7e5c45d6",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-11",
+      "mode": "repaso",
+      "before": "54bc8e2825a5baa18f85d24b186659746ddf98796def71d07bd6da505fe6ddce",
+      "after": "f8a23f8c22d32d940ceed336aa496a8a4b37b01605a9b17c44a8681af6339d52",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-12",
+      "mode": "repaso",
+      "before": "cc3bcad055f4b578ff0aca48207761392978727026f23ebce2160b0dd31c4ac3",
+      "after": "f5b0541562e46ebe250d1a5c905ce56f30d4915cf2ef231202724ecf7d1695ef",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-13",
+      "mode": "repaso",
+      "before": "d7fb9408c38a7a9030839edba610f4fcf70f808719cad46772fb2b2f9c3db377",
+      "after": "b057b1eebfcb0c5f50a7ebfd1c7d7a12f3c649405e73b6101c417b772bc7769a",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-14",
+      "mode": "repaso",
+      "before": "e229f13f40504e57a60dbdb129ddf56dbea9c09a39b55c6bd555e29fd913572a",
+      "after": "e8bcd1ab23beb32b32e9a1cebe8803ec0639877a0b5a66dcfc7b4d11d3685a44",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-16",
+      "mode": "repaso",
+      "before": "1f15019ad21e04967f7410f7c0c196994075450116a4088f7b5ed6b82b239036",
+      "after": "c6c6edad103b1b3983f68a018bbbb7b228c3994caf91ce111b8e68cd4087dbba",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-17",
+      "mode": "repaso",
+      "before": "b31476bad2c8a86537572d10b58668862d98a44de082bae8c6aaa8be7e206025",
+      "after": "5fc60a441243faf5684097d3ebe86b2c3e3b3e1e7d5c0d9fd40812423b9c645b",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-18",
+      "mode": "repaso",
+      "before": "c7f2815c1dc103e995b6208abe55f5ba2c8abab58f14305bff21b423632db3fb",
+      "after": "d00f5945a386aac03716796b9988baf82110fb24d1787fc95efc3340d80c3c05",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-19",
+      "mode": "repaso",
+      "before": "3b62de11e7d072a9b168774d882a80766b661efaf0fc5e3367ce35fe5d4d5d88",
+      "after": "c2e91468fae78c44702a9e1e750d1084cc75c5d86d5540df4a3bf13c319e214b",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-20",
+      "mode": "repaso",
+      "before": "025b88ffc2bbf080381fe05d8d58b1d26bb08c1dd0b65dbc5fc8f102b7abae0b",
+      "after": "0798200bafa0ba04f3e479333275d89527af46d8979e89468e8e411d03e2f235",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-21",
+      "mode": "repaso",
+      "before": "7710bafd6d2547957945cb72adb9ab64c7b1eeaec212b823e13f43920d2ca9bf",
+      "after": "0cea20d98bbfd41e46da54ad4ac576dee9d7d31588efb9e80bde6e264ce8f7c7",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-22",
+      "mode": "repaso",
+      "before": "ad33706e2ec798943ba81c67cdd066c6dbdc511513446ef0e25db745a6946e74",
+      "after": "f82360399bca3e37e50b66c0b3d67fdcb005834e8dbc8c2d427e964e7c46a4bd",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-23",
+      "mode": "repaso",
+      "before": "ec97efb427590ab8c94f2965e5815fe0f7b9ae8cbbf827a89eef8c7f8d9aeabe",
+      "after": "64a35af8275107334ee048ed07b2426473da4a9d7139c6403610f14ae77c2152",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-repaso-avanzado-25",
+      "mode": "repaso",
+      "before": "1803646325906b72247fa93a0f4718258c92766f8275504020a804571ded755b",
+      "after": "366ebb57b6b666403ad6abc37f1b42c592a669459b9407c5f34bc208a8a5feff",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-2",
+      "mode": "examen",
+      "before": "75d1ec67ebe507aededd9ad2127a3bc1d58557fa1c20eabed1d2c831b7007437",
+      "after": "68660ccbcb443da669347e053b5e7f0727bd4a933d6240f9b31bcee6e951f972",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-3",
+      "mode": "examen",
+      "before": "ffc90d2da2acdf5c9f91872f261e167be6b038154193ffa1b2953c4197878738",
+      "after": "a5f47270c4e6a6a3ded0c5e49de665136bb6028d39a2eb65706950d554e4f170",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-5",
+      "mode": "examen",
+      "before": "be0c36a24e6ea4739ce8e66d58c6c0986d741a5ac1c988f698338893abcabd9a",
+      "after": "abba937baf3d2003922f10156326e4d61e877fcb2134ed47b84cc33e3479ce4a",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-6",
+      "mode": "examen",
+      "before": "11c36c7a4c9a4a7f808e9e3c213bce6e365b0f3d926e19a5659d36c7a6c1ea64",
+      "after": "28e3da89b168d485afef10c5784544d1d604d3bb65d02be5ee4c736414d57e42",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-7",
+      "mode": "examen",
+      "before": "3519f9043862bbcfef715658f6f9d109a310c5944eb547eb2da42cf5ec494d47",
+      "after": "f603c7457a90a48f36f58adeeb0de5fad9d0e05062bae4187f0703becf523860",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-9",
+      "mode": "examen",
+      "before": "083c22050aba138a29fe0ebf5567cb784333292c192f93cf750da8997c2999e8",
+      "after": "a6061a5699a6e2ce78603fe1d77eebe1135612de333e906207c32f1f1409c6a7",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-11",
+      "mode": "examen",
+      "before": "a816a57eae7c3f87ba1983fd45962e64745caac2d4ec3d5963db1e001d875ff6",
+      "after": "45cf29b06f404ceb2ecd903bdf094626b4e5745dc6c0bb055afe891549e06db1",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-12",
+      "mode": "examen",
+      "before": "1ca74bd44df1fd056321da1d5d954b2042e016cfd5c106f7d4d67fe18abb8966",
+      "after": "a9bc770aceec89b2e835532164b56f218615120edb583f1611e3a4e2acc0f3f6",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-14",
+      "mode": "examen",
+      "before": "7868aa4448e07d2584a91d6922b12f0bf505c3b1e2170310ff3c9787c74a2b59",
+      "after": "60427fa4aa7a821928d918a4576ade6676776098899bd37ea4def1d7a9a67796",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-15",
+      "mode": "examen",
+      "before": "593b98cf9e7f2b8b7c03974e430bd1ad08a9e8794a503182030b4961b96b4341",
+      "after": "4ab069a64b2565eb24f70684892689554e27aa475f71f21b4f8b652e7a339041",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-16",
+      "mode": "examen",
+      "before": "71746d33c325d42e51eb68b516b6d0d81efbd22a6b04fb4db7936e5be5fc1caa",
+      "after": "d10ecb4710f45f8d427b723f4f7d22172319bf72a26832b175e93a5b7582d4cc",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-18",
+      "mode": "examen",
+      "before": "d28bfe123a5d516cdb4f5da1fe4d831f1ee48431e6a8cabada7d3d8bb15c1f8c",
+      "after": "025ea1d5f9aad3b8c7fc189cbd5e2d529985e2b775e1b2d5c79647ea9654459f",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-20",
+      "mode": "examen",
+      "before": "9f6753cab428bb8ab70b3a0644e8c5b0a894e7f07d5828a734455d56da837f6c",
+      "after": "f645a4b3972c1b3ce18eb53086fe9849d07ea7a8a8b33e7e0929b7b603decde5",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-21",
+      "mode": "examen",
+      "before": "1a91c78aeefb32c067a277fc394643dc1b475f441db9f86030c432672c61c9e8",
+      "after": "408343dc369c25b2bdf518e73f85dd13dcfc34c7319a0694eb5e20bb12e81ad2",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-23",
+      "mode": "examen",
+      "before": "1985112ed715a621165b6ca83819f0084826a00b5cfcac780aaa2b835a263ff6",
+      "after": "948869efe27e3452894fb598a5dfb380acabec674f1fa386385e0c2ce00e7697",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-24",
+      "mode": "examen",
+      "before": "7c2a169852e08a1225e035ab32d18ce7d6a562aa17db992b5c3332e24bb606d0",
+      "after": "caa10334ca73bb3372e51a6868f9246b0585b86d7d8f4b2e7126c8d02d224311",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-examen-avanzado-25",
+      "mode": "examen",
+      "before": "9cca303b88a3e72ddc1df191558df6ab016ce0dd19c66fca97cb0d2c903f619e",
+      "after": "78232fc9fc96176054c99e24f152f0eea96c95fa070c140c709f21f87a56736f",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-1",
+      "mode": "examen",
+      "before": "a49c1c4dc19a74871412f57c721b0f683ec52d7293e23b06982983f82f58c3da",
+      "after": "c28c52b6b2771668c4259d2151e88fcfe239ea5ace8fac6f702259c761293874",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-2",
+      "mode": "examen",
+      "before": "5d0e93c22c2ce1f2041ed95108cf031a0cf1d9fede396bbdb1ab235a1364199d",
+      "after": "dca093b14a777d5e94c474ad69370eeb968475b6c516c48b5f5d658d43580201",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-3",
+      "mode": "examen",
+      "before": "a7772a698fd5970fcd103d77c9ac89288022a3eaaa4aaa0fa29fb2f953ee2867",
+      "after": "34cc5deb401a1706f1ce749696627b18d80bed89eb7eff2400d3797d4b28dfc8",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-4",
+      "mode": "examen",
+      "before": "f5aca58d021fe9d61e04d53228e6e090f3f39df1f41503ff742b5867d3d89643",
+      "after": "e2621f08126d6028b0c78505ecc99385da70edd29225f48963ce29513e864282",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-5",
+      "mode": "examen",
+      "before": "fac9d5e861ba73ecfe79f8b6ef86d56659059ea30449f515d415cf5d0404404c",
+      "after": "c4c3f1f94ca832241eb7adee6545c4fe413c5dbfa7949d590f9e278583f75a60",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-7",
+      "mode": "examen",
+      "before": "e4009019e6f7a642b60915e5a7c73756033debe4e43c304d660dbe325b5f6bcf",
+      "after": "cf6b2b244259a785091f44bf7d84c872d2461969afb019d2388ab82add7a546a",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-8",
+      "mode": "examen",
+      "before": "794e4c2d2f2ddeed1ce00c637de5389bd70897d96d24408bb7cfdcf23cf8ec80",
+      "after": "8610257667c824db9c31d41c353cae4914839d62b24c6e60b5aebdde0609c0d7",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-9",
+      "mode": "examen",
+      "before": "cc19c1d46928ef0b735e2de6456e1d1a2d464e9f035388de6b1b5aeedc297040",
+      "after": "06d01cd5bff033eec1088770b1088b1d0bcc98312360cd66cf803bfeb2664bdd",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-10",
+      "mode": "examen",
+      "before": "47ce7c34fa31bc3dd1ff8d712492afb6c7b613a27917f0f4f48a8bf363f1b523",
+      "after": "6d3172e45e1d044729d53df07a175b32fcfdd14a566f848da128e11da424774e",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-11",
+      "mode": "examen",
+      "before": "118499d559b6188b7513ec81ef8726704b3d35eb22a0a0466701f87428b0cbfb",
+      "after": "ac9cbe86772f8cf7f08c5bd69bf1103d0d6af61133c194307074303bc2894d79",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-12",
+      "mode": "examen",
+      "before": "2503fb91326ca0d02a93b0b206242321d648be6f528d3c05361dee81ce8ca240",
+      "after": "1cdaa0abe3a76cbfa275a7651ca2cab91b57727906a275b28b1caa0643bd9374",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-13",
+      "mode": "examen",
+      "before": "950f1c21be69e6768d719aaf3a0e5de4bd3dfc0e109f5c95383ee0dc683140b7",
+      "after": "947e0b0c69e649c7c885c0dcf477162444d99e20079a97fbea542e3a800d57f1",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-14",
+      "mode": "examen",
+      "before": "bdf22de22116e52ab992eb91523576054c9a4d95404c4311d2d7fd8c29453e98",
+      "after": "a49861a6e0790fa92a76b683debd2d5400b067850805a32a4ba6f808b1c068e9",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-16",
+      "mode": "examen",
+      "before": "e2acd3f0dfdf214e09048a21a3c282f8cf3c007c93097f2928e385a13ff1ac0e",
+      "after": "17da46d6a1fd49c8aa77deb3b7e12162ed25f69467d9596e032f66c2f4f7db9b",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-17",
+      "mode": "examen",
+      "before": "e185ee0c2855a2a146d3b1745e2e1252822c67225f19e2eea70bde89f5b7a296",
+      "after": "9165bb047061e9c0cb5bffb97e5a7475dc180c67b9dc0e9972920142e01fbcdf",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-18",
+      "mode": "examen",
+      "before": "aa89d16dead91d5ac6f4fa658e3ed5dbe8ea8f18c1b32ea0cdd456d94bcd93e1",
+      "after": "b6464a8ddc537ae962d438faca8484b1cb988a1b7044ea9aebd580cf605d32c8",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-19",
+      "mode": "examen",
+      "before": "ec222fd6187494947680db36677eca725e5867516ab8972b33e2174327680faa",
+      "after": "bf53b7fce00ce623731e89c4f06f60b218b4f0649427204447dbd0dc7e4b46ae",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-20",
+      "mode": "examen",
+      "before": "78786fdeb731956d2644d52a3e0c50547fd4b67d88bdaa35b3c099cfb267415b",
+      "after": "c7cd31d62e1e1157bf7adbf38e8979221cb97e1050b001e94c4f2f83c946f555",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-21",
+      "mode": "examen",
+      "before": "71c2a8fff137daf305981d2e016db8723bc7852969391dba17d32964c0fb0412",
+      "after": "9c90cf05e34d9a5b54c64731ba1866c967960b13bdded5ed29e2d413ccae14fd",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-22",
+      "mode": "examen",
+      "before": "618bae1ddd7c64937bb1def9e722c27fe97cec8936c1d429bdcf36f55547e6e4",
+      "after": "506ce6e38e87c673f11187fda688de1adaa5c560cb6972a0bc5eb30dca2b3a4a",
+      "fields": [
+        "passage"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-23",
+      "mode": "examen",
+      "before": "d35703d2652967c90948bac60aca98176d33d42a6579b6174a917f3e92308ae5",
+      "after": "9086b82b12f4435ad2a8ee8279c16c8e3971dd8df143be8ed7ddc9fb6ba8aa9d",
+      "fields": [
+        "passage",
+        "claims"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-examen-avanzado-25",
+      "mode": "examen",
+      "before": "bd541904aee9f8d93cadf139fa913e6c40a31bc54cc79a166b84057fa6590b98",
+      "after": "f75447d94f45f741951cd648b7596e3fd73436bf881e52007bb75889b7b975e0",
+      "fields": [
+        "passage"
+      ]
+    }
+  ]
+}
