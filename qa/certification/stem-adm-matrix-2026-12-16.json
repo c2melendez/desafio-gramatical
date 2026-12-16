@@ -3,87 +3,160 @@
   "date": "2026-12-16",
   "repository": "c2melendez/desafio-gramatical",
   "authority": "STEM_V22_COORDINATION_OBSERVATION_ONLY_NO_PASS",
-  "vigencia_policy": "VIGENCIA-STEM-001: legacy state is preserved; second dimension is not adjudicated until E1 CI/run/job/artifact exists.",
+  "vigencia_policy": "VIGENCIA-STEM-001: legacy state and second dimension are recorded separately; E1 receipts are cited per cell; no product PASS.",
+  "checkpoint": {
+    "checkout": "eb6f030b092f3213c3377d6c9769204908591964",
+    "ci_run": 49805723249,
+    "ci_jobs": {
+      "preflight": 153449185495,
+      "verificar": 153449374999
+    },
+    "artifacts": {
+      "phuma-rdg-incremental-work-queue": 17003749929,
+      "m0-auditoria": 17003958485,
+      "phuma-pair-operations-index": 17003448528,
+      "stem-policy-drift": 17003347926
+    },
+    "pages_run": 49806779919,
+    "pages_attempt": 2,
+    "pages_build_job": 153456448200,
+    "pages_deploy_job": 153457406292,
+    "revision_docente": "eb6f030b092f3213c3377d6c9769204908591964"
+  },
   "cells": [
     {
       "mechanism": "STEM-01",
       "instrument": "qa/certification/rdg/incremental-index.mjs + production-batches.mjs + adjudication.mjs",
       "consumer": "native RDG dispatch/batch consumers and existing tests",
-      "evidence": "qa/certification/rdg/test-incremental-index.mjs: STEM-01/06 admission dispatch and work batching share native predicate; STEM-01 all current fronts use 7.11",
-      "estado_legacy": "PARCIAL",
-      "estado_vigencia": "NO_ADJUDICADA",
-      "gap": "Exact historical ADM STEM-01 closure receipt was not located; current local test run has one pre-existing CE01 unbound test failure on a clean-origin-main stash check.",
-      "next_action": "Recover the authenticated STEM-01 ADM receipt and distinguish the pre-existing CE01 test condition from this change; do not infer PASS."
+      "evidence": "Historical closure recovered from Academia_Play audit run 49342449249 (workflow 425123083, push main, head e109d1a7860e970cfe31c84a963c9c989af2b935), artifact stem-implementation-audit 16784303847 digest sha256:5f3509344b73dea4249c06fce36637aac6bc12e85737141f1405668d207ed737: Play STEM-01 IMPLEMENTADO, closure_authorized=true, head 3ab4429edb24d2245ec53becc9eea8e3fefb8498, profile ADM_PLAY_PAGES_OPERATIVE_EXACT, authority STEM_01_INTEROPERABILITY_ONLY_NO_PRODUCT_PASS, reviewed_entry_blob 3a96bf4e032850f0c952acdcb57fd86d1a644d22, canonical_revision e109d1a7860e970cfe31c84a963c9c989af2b935, reviewed authority blobs docs/Sistema_modulos_Academia_PHUMA_Play_v7_6.md 722197c1df8fbb55dfc20fff6d0d073d057fb888 and qa/certification/rdg/README.md eeb809d56c12cde97cfcfd77f0ff5c303fb8551b, reviewed dependency blobs MASTER 53dc626dad55facd0b2447f6302a3e44139d168f, pace b1f1ab0c195d565b355eccb407c5b22665915333, PAIR 6bb86ebbed09c158dce79d75492f47dbdd502ad5, DIRECTIVA 2febdafec6d3988d66997a341399711656bad6e0, sources b240a4174df23a991b254b31ef9781cc32fa582b; current CI run 49805723249 verificar job 153449374999 success and Pages run 49806779919 attempt 2 marker eb6f030b092f3213c3377d6c9769204908591964. Current HEAD changed PROMPT_EJECUTOR_REPOSITORIO.md (blob 78b2b082b9c24b155bc41d15b76d2b8401375c3d) and docs/Sistema_modulos_Academia_PHUMA_Play_v7_6.md (blob 780feae49798b16b4d25875f540cc1b62d35a57c), so coordinator pin reconciliation is pending; mechanism was not reimplemented.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "REVALIDACION_PENDIENTE",
+      "gap": "Historical closure is valid for head 3ab4429edb24d2245ec53becc9eea8e3fefb8498 and reviewed blobs. Current HEAD changed the local prompt and authority doc to v2.2/Pages wording; Academia_Play auditor pins are read-only and still target 3a96bf4e032850f0c952acdcb57fd86d1a644d22 and 722197c1df8fbb55dfc20fff6d0d073d057fb888. No mechanism reimplementation is needed.",
+      "next_action": "Reconcile the coordinator pin/reader for the current PROMPT and authority doc in Academia_Play; keep the Play mechanism unchanged.",
+      "receipts": {
+        "historical_audit_run": 49342449249,
+        "historical_audit_artifact": 16784303847,
+        "historical_head": "3ab4429edb24d2245ec53becc9eea8e3fefb8498",
+        "current_ci_run": 49805723249,
+        "current_ci_job": 153449374999,
+        "current_pages_run": 49806779919
+      }
     },
     {
       "mechanism": "STEM-02",
-      "instrument": "qa/certification/rdg/visible-operation-oracle.mjs + operations-b-executor.mjs + independent B executor; product science oracles",
-      "consumer": "native RDG B/dossier consumers and tests",
-      "evidence": "qa/certification/rdg/test-incremental-index.mjs: visible key independent verification, ambiguous options and unsupported steps fail closed; R81/R87 oracle receipts",
-      "estado_legacy": "PARCIAL",
-      "estado_vigencia": "NO_ADJUDICADA",
-      "gap": "Existing independent B/oracle coverage is present for Operations and selected science families; full eight-model Simulacro threshold reconciliation in the active Play consumer is not newly verified here.",
-      "next_action": "Reconcile family oracles against the active consumer with a fresh positive/negative E1 before claiming a wider closure."
+      "instrument": "qa/certification/rdg/visible-operation-oracle.mjs + operations-b-executor.mjs + science-cell-r147-oracle.ts",
+      "consumer": "Play visible B/Operations and science review consumers",
+      "evidence": "Local focused test at eb6f030b092f3213c3377d6c9769204908591964: node --import ./scripts/ts-resolve.mjs --test --test-name-pattern='^(?!.*CE01).*(native B executes visible keys|ADM 7\\.11|DEP-04|STEM-05 (native evidence|dependency-only|batches|publishes|binds|independently|proves|verifies|Operations))' qa/certification/rdg/test-incremental-index.mjs -> 16/16 PASS, exit 0. Positive and negative cases derive visible keys without stored keys, reject ambiguous options/unsupported steps, and verify independent B receipts. CI run 49805723249 verificar job 153449374999 success; artifact phuma-rdg-incremental-work-queue 17003749929.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Verified scope: Play visible B/Operations and selected science oracles. The eight Simulacro scoring models are PAA scope and are covered in the PAA cell. Full family coverage was not re-audited in this window.",
+      "next_action": "Keep per-family key-free oracles; extend only when a new family is added.",
+      "receipts": {
+        "current_ci_run": 49805723249,
+        "current_ci_job": 153449374999,
+        "artifact": 17003749929,
+        "local_tests": "16/16 PASS"
+      }
     },
     {
       "mechanism": "STEM-03",
       "instrument": "scripts/phuma-pair-identity.mjs (identityIndex/classifyIdentityPair)",
       "consumer": "scripts/phuma-pair-operations-index.mjs (identity_screen) and QA test",
-      "evidence": "Real consumer run exit 0 produced identity_screen records=450, distinct_stimuli=450, duplicate_groups=0; unit tests block exact duplicate/permutation and allow parametric G consolidation; qa/certification/rdg/test-incremental-index.mjs new STEM-03 Play test passes",
-      "estado_legacy": "EN_VALIDACION",
-      "estado_vigencia": "NO_ADJUDICADA",
-      "gap": "Local real consumer run and tests pass; integrated CI E1 run/job/artifact is pending.",
-      "next_action": "Verify CI run and artifact; keep index fingerprints-only with no raw keys/options/prompts."
+      "evidence": "Real consumer run exit 0 produced identity_screen records=450, distinct_stimuli=450, duplicate_groups=0; unit tests block exact duplicate/permutation and allow parametric G consolidation; qa/certification/rdg/test-incremental-index.mjs new STEM-03 Play test passes. CI run 49805723249 verificar job 153449374999 success; artifact phuma-rdg-incremental-work-queue 17003749929; Pages run 49806779919 attempt 2 marker eb6f030b092f3213c3377d6c9769204908591964.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "No functional residual. Pages attempt 1 failed in the browser step; attempt 2 succeeded. Structural similarity remains a signal only.",
+      "next_action": "Watch browser-step flakiness; do not change the index without a material change.",
+      "receipts": {
+        "current_ci_run": 49805723249,
+        "current_ci_job": 153449374999,
+        "artifact": 17003749929,
+        "current_pages_run": 49806779919
+      }
     },
     {
       "mechanism": "STEM-04",
       "instrument": "qa/stem/STEM-03.md historical M0 report and native M0 runner/Verifier",
       "consumer": "Play CI M0/preflight and artifact checks",
-      "evidence": "qa/stem/STEM-03.md records DC-06/09 run 48248177600 SUCCESS, job 148111921469, checkout 8d4eb0148be04d7647484c9c1b56c3af4f2ee34d, two M0_REPORT_REUSE and artifacts 16258416135/16256988691/16257462765; integration #359 b0cc5f9 push 48267979294 SUCCESS job 148178378556 with two M0_REPORT_REUSE and Pages 48268922241 SUCCESS; doc explicitly says not a cell closure and lists residuals",
-      "estado_legacy": "PARCIAL",
-      "estado_vigencia": "NO_ADJUDICADA",
-      "gap": "Historical repair closure is documented, but the cell closure and residual recovery/integrity checks are not re-adjudicated on the current HEAD; no new E1 run here.",
-      "next_action": "Verify current CI markers/artifacts and close only the documented residual scope; preserve all 31 M0 obligations."
+      "evidence": "Historical closure recovered from Academia_Play audit run 49342449249, artifact stem-implementation-audit 16784303847: Play STEM-04 IMPLEMENTADO, closure_authorized=true, head 3ab4429edb24d2245ec53becc9eea8e3fefb8498, status PRIMARY_EXECUTION_VERIFIED, after run 49333616966 job 151809427565 artifact 16781850805 digest sha256:c3516764f8781425f35ed2dd924037171aef05bc3bd3b9a187d3cab74727e2ee, obligations 31, before_executions 31, after_executions 29, removed_invocations 2, before_vitest_seconds 145.224, after_vitest_seconds 135.843, causal_saved_seconds null, scope M0_INTERNAL_VITEST_AND_MUTATION, reuse_authorized false. Current E1: CI run 49805723249 verificar job 153449374999 success; artifact m0-auditoria 17003958485 digest sha256:a8b0240f3228af35f0d31779cf282dc6786779816f224453f6d07ed755b75a80; m0-evidence revision eb6f030b092f3213c3377d6c9769204908591964, version 3, 31 stages PASS, shared executions 2; m0-verification integrity PASS, closure_ready true, pass 31, fail 0, problems []. Current Play producer files match PLAY_M0_V3_CELL_R4_FILES in Academia_Play runner_evidence.py. Pages run 49806779919 attempt 2 marker matches checkout.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "No functional residual. causal_saved_seconds is null; no time saving is claimed. Coordinator audit was not rerun in this window.",
+      "next_action": "Keep the reviewed M0 producer profile pins; revalidate on producer change.",
+      "receipts": {
+        "historical_audit_run": 49342449249,
+        "historical_audit_artifact": 16784303847,
+        "historical_m0_run": 49333616966,
+        "historical_m0_job": 151809427565,
+        "historical_m0_artifact": 16781850805,
+        "current_ci_run": 49805723249,
+        "current_ci_job": 153449374999,
+        "current_m0_artifact": 17003958485,
+        "current_pages_run": 49806779919
+      }
     },
     {
       "mechanism": "STEM-05",
       "instrument": "qa/certification/rdg/criterion-impact.mjs + incremental-index.mjs + production-batches.mjs",
       "consumer": "RDG 7.11 dossier/planner/dispatch tests",
-      "evidence": "qa/certification/rdg/test-incremental-index.mjs: UI dependency change preserves exact B evidence and reopens only H; historical contracts reject silent dependency shedding; DEP-04 tests pass in local run",
-      "estado_legacy": "PARCIAL",
-      "estado_vigencia": "NO_ADJUDICADA",
-      "gap": "Implementation exists and local tests pass; fresh integrated E1 for this branch is pending and historical ADM closure receipt was not recovered.",
-      "next_action": "Retain existing unrelated receipt history; verify integrated CI run/artifact and checkpoint before any state upgrade."
+      "evidence": "qa/certification/rdg/test-incremental-index.mjs: UI dependency change preserves exact B evidence and reopens only H; historical contracts reject silent dependency shedding; DEP-04 tests pass. Local focused subset excluding preexisting CE01 test: 16/16 PASS, exit 0. CI run 49805723249 verificar job 153449374999 success; artifact phuma-rdg-incremental-work-queue 17003749929; Pages run 49806779919 attempt 2 marker matches checkout.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Preexisting CE01 test failure on clean origin/main (STEM-05 CE01 graph stays unbound until every transitive runtime import has a historical pin) is not caused by this change; CI verificar passed. Historical ADM closure receipt was not recovered; current E1 is used.",
+      "next_action": "Separate the CE01 fix in its own change; keep criterion impact and historical receipts unchanged.",
+      "receipts": {
+        "current_ci_run": 49805723249,
+        "current_ci_job": 153449374999,
+        "artifact": 17003749929,
+        "current_pages_run": 49806779919,
+        "local_tests": "16/16 PASS excluding preexisting CE01"
+      }
     },
     {
       "mechanism": "STEM-06",
       "instrument": "qa/certification/rdg/production-batches.mjs (createContinuityAttempt/observeContinuity/recordMoment/claimWriter) + existing native cursor/dispatch",
       "consumer": "QA test and native RDG continuity consumers",
-      "evidence": "New STEM-06 Play test passes: branch/SHA wait keeps same attempt and two moments; third moment rejected; concurrent writer claim stale/owned rejected; existing dispatch/continuity tests pass in local run",
-      "estado_legacy": "EN_VALIDACION",
-      "estado_vigencia": "NO_ADJUDICADA",
-      "gap": "Local focused tests pass; integrated CI E1 pending.",
-      "next_action": "Verify integrated run/job/artifact; do not create parallel cursor or ledger."
+      "evidence": "New STEM-06 Play test passes: branch/SHA wait keeps same attempt and two moments; third moment rejected; concurrent writer claim stale/owned rejected; existing dispatch/continuity tests pass. Local focused subset 16/16 PASS; CI run 49805723249 verificar job 153449374999 success; artifact phuma-rdg-incremental-work-queue 17003749929; Pages run 49806779919 attempt 2 marker matches checkout.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "No functional residual. The native cursor remains the only work queue.",
+      "next_action": "Keep the native cursor and continuity attempt; do not create a parallel queue.",
+      "receipts": {
+        "current_ci_run": 49805723249,
+        "current_ci_job": 153449374999,
+        "artifact": 17003749929,
+        "current_pages_run": 49806779919
+      }
     },
     {
       "mechanism": "STEM-07",
       "instrument": "Play shared quiz/classification/construction/feedback/Repaso providers; qa/stem/STEM-07.md shared review candidate",
       "consumer": "Play product consumers and historical SharedReview candidate evidence; PAA cross-repo consumption not verified",
-      "evidence": "qa/stem/STEM-07.md documents SharedReview candidate limited to textual overlap and no RDG_READY/PASS; PAA has no verified import of the real Play provider",
-      "estado_legacy": "PARCIAL",
-      "estado_vigencia": "NO_ADJUDICADA",
-      "gap": "Cross-repo PAA consumption of Play shared engines is not wired/verified; shared review candidate has explicit unresolved pedagogical and oracle limits.",
-      "next_action": "Add a pinned shared-provider consumer in PAA in a separate change without moving stimuli, keys, IDs or PASS."
+      "evidence": "qa/stem/STEM-07.md documents SharedReview candidate limited to textual overlap and no RDG_READY/PASS. PAA has no verified import of the real Play provider; no stable cross-repo provider contract/module is wired.",
+      "estado_legacy": "BLOQUEADO",
+      "estado_vigencia": "BLOQUEADO",
+      "gap": "Cross-repo PAA consumption of Play shared engines is not wired/verified. SharedReview candidate has explicit unresolved pedagogical and oracle limits. Copying route/validator logic is forbidden.",
+      "next_action": "Options: (a) create a pinned read-only shared provider in Play and consume it from PAA through a reviewed dependency/submodule with license review; (b) keep Play-specific providers and record that PAA does not consume them; (c) use only the existing shared policy sentinel. Requires a separate scoped change.",
+      "receipts": {
+        "current_ci_run": 49805723249,
+        "current_ci_job": 153449374999
+      }
     },
     {
       "mechanism": "STEM-08",
       "instrument": "qa/certification/rdg/incremental-index.mjs (productivityReview) + scripts/policy_sentinel.py CI sentinel + macro projection",
       "consumer": "qa/certification/rdg/incremental-index.mjs CLI output (productivity) and CI sentinel artifact",
-      "evidence": "New STEM-08 Play test passes: net/integrated/published separated; candidates/green CI never add; two windows without advance require intervention; policy sentinel CI step exists with advisory artifact",
-      "estado_legacy": "EN_VALIDACION",
-      "estado_vigencia": "NO_ADJUDICADA",
-      "gap": "Local tests pass; no fresh measured time saving or integrated E1 artifact yet.",
-      "next_action": "Verify integrated CI run and artifact; keep productivity observation-only and do not count commits, documents, candidates or green CI as acceptance."
+      "evidence": "New STEM-08 Play test passes: net/integrated/published separated; candidates/green CI never add; two windows without advance require intervention; policy sentinel CI step exists with advisory artifact. Local focused subset 16/16 PASS; CI run 49805723249 verificar job 153449374999 success; artifact phuma-rdg-incremental-work-queue 17003749929 and stem-policy-drift 17003347926; Pages run 49806779919 attempt 2 marker matches checkout.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "No time saving measured; productivity remains observation-only. No PASS is inferred from candidates or green CI.",
+      "next_action": "Measure real windows; keep net/integrated/published separated.",
+      "receipts": {
+        "current_ci_run": 49805723249,
+        "current_ci_job": 153449374999,
+        "artifact": 17003749929,
+        "current_pages_run": 49806779919
+      }
     }
   ]
 }
