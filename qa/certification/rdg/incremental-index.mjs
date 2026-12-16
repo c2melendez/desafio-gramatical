@@ -512,23 +512,34 @@ export function macroSummary(m){
 
 // STEM-08: local productivity view over observed windows. PASS netos,
 // integrados y publicados remain separate; candidates and green CI never add.
-export function productivityReview({windows=[],current={}}={}){
+export function productivityReview({windows=[],current=null}={}){
+ if(current===null&&Array.isArray(windows)&&!windows.length)return {
+  authority:'PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS',status:'MEASURE',windows_observed:0,
+  net_semantic_pass:null,integrated:null,published:null,eligible_to_published:null,
+  consecutive_windows_without_advance:null,intervention_required:null,new_pass:0};
  need(Array.isArray(windows),'Invalid productivity windows');
  const row=(value,label)=>{
   need(value&&typeof value==='object'&&!Array.isArray(value),'Invalid productivity '+label);
   for(const k of ['net_semantic_pass','integrated','published'])need(Number.isSafeInteger(value[k])&&value[k]>=0,'Invalid productivity '+k);
   for(const k of ['candidates','ci_green'])if(value[k]!==undefined&&value[k]!==null)need(Number.isSafeInteger(value[k])&&value[k]>=0,'Invalid productivity '+k);
-  return {net_semantic_pass:value.net_semantic_pass,integrated:value.integrated,published:value.published,
+  const {eligible,eligible_published,revoked=0}=value;
+  need(Number.isSafeInteger(revoked)&&revoked>=0,'Invalid productivity revocations');
+  const measured=eligible!==undefined||eligible_published!==undefined;
+  if(measured)need(Number.isSafeInteger(eligible)&&Number.isSafeInteger(eligible_published)&&
+   eligible>=eligible_published&&eligible_published>=0&&eligible_published<=value.published,'Invalid productivity conversion');
+  return {revoked,eligible_to_published:measured&&eligible>0?eligible_published/eligible:null,
+   net_semantic_pass:value.net_semantic_pass,integrated:value.integrated,published:value.published,
    candidates:value.candidates??0,ci_green:value.ci_green??null,checkout:typeof value.checkout==='string'&&/^[a-f0-9]{40}$/.test(value.checkout)?value.checkout:null};
  };
  const history=windows.map((w,i)=>row(w,'window '+i)),observed=row(current,'current');
  const sequence=[...history,observed];
  let trailing=0;
  for(let i=sequence.length-1;i>=0;i--){
-  const w=sequence[i];if(w.net_semantic_pass+w.integrated+w.published>0)break;trailing++;
+  const w=sequence[i];if(w.net_semantic_pass>0)break;trailing++;
  }
- const status=sequence.length<2?'MEASURE':trailing>=2?'INTERVENTION_REQUIRED':'CONTINUE';
+ const status=observed.revoked>0||trailing>=2?'INTERVENTION_REQUIRED':sequence.length<2?'MEASURE':'CONTINUE';
  return {authority:'PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS',net_semantic_pass:observed.net_semantic_pass,
+  revoked:observed.revoked,eligible_to_published:observed.eligible_to_published,
   integrated:observed.integrated,published:observed.published,candidates:observed.candidates,
   ci_green:observed.ci_green,candidates_included_in_pass:false,ci_green_included_in_pass:false,
   windows_observed:sequence.length,consecutive_windows_without_advance:trailing,status,
@@ -570,7 +581,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const coverage=coverageRows();
   const macro={...macroProjection(coverage,checkpoint.fronts,result,liveCells,inventory.groups),checkout:inventory.sha};
   const dispatch=productionDispatch(checkpoint.fronts,result);
-  const productivity=productivityReview({windows:[],current:{net_semantic_pass:0,integrated:0,published:0,candidates:0,ci_green:null}});
+  const productivity=productivityReview(checkpoint.productivity_observations);
   const operations=result.find(f=>f.block_id==='MAT-ARIT-01');
   const criterion_dependency_evidence=operations?observeOperationsDependencyEvidence(
    operations,operations.b_execution,inventory.sha,
@@ -613,4 +624,27 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   console.error('STEM_PLAY_MACRO '+JSON.stringify(macroSummary(macro)));
   console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,continuity,productivity,criterion_dependency_evidence,cell_ce01_dependency_evidence},null,2));
  }catch(e){console.error(e.message);process.exitCode=1;}
+}
+
+// Public capability projection. The plan, item identities and answers stay in Play.
+export function cellProviderProjection(bytes,pool){
+ const plan=JSON.parse(bytes),[route]=plan.route_specs;
+ need(plan.block_id==='NATURALES-01'&&plan.route_specs.length===1,'unexpected Cell plan');
+ const objectives=new Set(route.objectives.map(o=>o.id)),seen=new Set(),families=new Set();
+ need(objectives.size===4&&route.activities.every(a=>a.feedback)&&
+  [...objectives].every(id=>[route.activities,route.transfer_tasks,route.games].every(rows=>
+   rows.some(row=>row.objective_ids.includes(id)))),'incomplete Cell mapping');
+ const coverage=route.games.map(({level,mode})=>{
+  const rows=pool('Biología','Célula',level,mode);
+  need(rows.length===({principiante:30,intermedio:50,avanzado:70})[level],'Cell capacity drift');
+  for(const row of rows){
+   need(row.id&&!seen.has(row.id)&&row.level===level&&row.mode===mode&&row.family&&
+    typeof row.explanation==='string'&&row.explanation.trim(),'invalid Cell provider or feedback');
+   seen.add(row.id);families.add(row.family);
+  }
+  return [mode,level,rows.length];
+ });
+ need(seen.size===450&&coverage.length===9&&new Set(coverage.map(x=>x.slice(0,2).join('/'))).size===9,'Cell coverage drift');
+ return {version:1,plan_sha256:createHash('sha256').update(bytes).digest('hex'),
+  objectives:objectives.size,families:families.size,feedback:seen.size,coverage};
 }

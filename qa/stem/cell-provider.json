@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "plan_sha256": "654b6ffca81205c23d50b422207c29728f0451590286143ddf0c4d37ae322dfa",
+  "objectives": 4,
+  "families": 105,
+  "feedback": 450,
+  "coverage": [
+    [
+      "clasificar",
+      "principiante",
+      30
+    ],
+    [
+      "quiz",
+      "principiante",
+      30
+    ],
+    [
+      "construir",
+      "principiante",
+      30
+    ],
+    [
+      "clasificar",
+      "intermedio",
+      50
+    ],
+    [
+      "quiz",
+      "intermedio",
+      50
+    ],
+    [
+      "construir",
+      "intermedio",
+      50
+    ],
+    [
+      "clasificar",
+      "avanzado",
+      70
+    ],
+    [
+      "quiz",
+      "avanzado",
+      70
+    ],
+    [
+      "construir",
+      "avanzado",
+      70
+    ]
+  ]
+}
