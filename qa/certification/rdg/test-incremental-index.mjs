@@ -1266,6 +1266,17 @@ test('R239: IP-03 separa 36 sucesores docentes, 55 pares y 50 tríos',async()=>{
  }
  assert.deepEqual(teachers,r.teacher_successors);
  assert.equal(teachers.length,36);
+ const {predecessors,semantic_status,new_pass}=r.teacher_length_repair;
+ assert.equal(semantic_status,'REVIEW');
+ assert.equal(new_pass,0);
+ assert.equal(predecessors.length,11);
+ assert.equal(new Set(predecessors.map(row=>row.id)).size,11);
+ for(const prior of predecessors){
+  const current=teachers.find(row=>row.id===prior.id);
+  assert.equal(prior.unique_longest,true);
+  assert.notEqual(current.content_sha256,prior.content_sha256);
+  assert.equal(current.unique_longest,false,prior.id);
+ }
  const records=ideaCompositions().map(({candidate:q,...row})=>{
   const visible={passage:q.passage,options:q.options};
   const pair=q.sourceIds.length===2;

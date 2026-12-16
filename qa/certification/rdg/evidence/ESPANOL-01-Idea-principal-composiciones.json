@@ -2021,8 +2021,8 @@
       },
       {
         "id": "reading-main-quiz-v1-principiante-4",
-        "content_sha256": "a87c7818204dc0a14b03b719835b9594acefd58ceb5350783541bdc69ddf680f",
-        "unique_longest": true
+        "content_sha256": "c0cc230f95ac48e1c42afb54fad95c4197922f1f245cabfb3e2330f8103fe030",
+        "unique_longest": false
       },
       {
         "id": "reading-main-quiz-v1-principiante-5",
@@ -2031,8 +2031,8 @@
       },
       {
         "id": "reading-main-quiz-v1-principiante-6",
-        "content_sha256": "deee65ff0b37dffbc153a90c0d0eb2f9b19e66a6745ffbeb9b0c35463141c4ec",
-        "unique_longest": true
+        "content_sha256": "bfa2b9849f26d1a9a53995ba6933d60e7298ec22eb23911ba909eb67d2ed9985",
+        "unique_longest": false
       },
       {
         "id": "reading-main-quiz-v1-intermedio-7",
@@ -2046,8 +2046,8 @@
       },
       {
         "id": "reading-main-quiz-v1-intermedio-9",
-        "content_sha256": "28a8abb8cde6b5824df70d60243eb5d7421c8ff09952fad5bf104283f42125ec",
-        "unique_longest": true
+        "content_sha256": "7826e47cba90d7826938ac689769f3847bf43de51221321ab3d315a6b682ca81",
+        "unique_longest": false
       },
       {
         "id": "reading-main-quiz-v1-intermedio-10",
@@ -2056,13 +2056,13 @@
       },
       {
         "id": "reading-main-quiz-v1-intermedio-11",
-        "content_sha256": "23b074985ac3f8832178bdbc998deab6ba207b81e808382a74356b577afe4ffe",
-        "unique_longest": true
+        "content_sha256": "8aac83ef5928c60b764c516753d79022c22582bc83640317b44f2cd7e3e5e775",
+        "unique_longest": false
       },
       {
         "id": "reading-main-quiz-v1-intermedio-12",
-        "content_sha256": "5f4ee1a8ee57830d146df85e5f875cad6d36e54c18df3935c9b0f5aabddaea37",
-        "unique_longest": true
+        "content_sha256": "94a182293b38aab6ef8bc08131df03dd0c92cbb754ac1fb782f2a647d6816f4d",
+        "unique_longest": false
       },
       {
         "id": "reading-main-quiz-v1-intermedio-13",
@@ -2076,8 +2076,8 @@
       },
       {
         "id": "reading-main-quiz-v1-intermedio-15",
-        "content_sha256": "9e8667ca3a7ac003c778a5f4aff908cad9bf6cbfa30580828a36adb44bb1f1ff",
-        "unique_longest": true
+        "content_sha256": "691aee18fdc78ca7cdb4f80e4d14161ab37f2b4460aff9fbf42941786d19c14f",
+        "unique_longest": false
       },
       {
         "id": "reading-main-quiz-v1-intermedio-16",
@@ -2091,8 +2091,8 @@
       },
       {
         "id": "reading-main-quiz-v1-intermedio-18",
-        "content_sha256": "2a6a04af5babb2cb65ce1f8385820503a144250c9b9c290f7f68e7e23f60ad6c",
-        "unique_longest": true
+        "content_sha256": "9887422e1d6f1d131c327ef61af14b32b57055cf1f75ca344abcf01c0032c1e7",
+        "unique_longest": false
       },
       {
         "id": "reading-main-quiz-v1-avanzado-19",
@@ -2101,8 +2101,8 @@
       },
       {
         "id": "reading-main-quiz-v1-avanzado-20",
-        "content_sha256": "1e4e74f78db8c66a6eb1a847bf7d36c7ff0df035d0a9a82434f05fa4c83c2876",
-        "unique_longest": true
+        "content_sha256": "b2bbce9984f3cd2803e1cb785c6c4fdddaab580977e568dee6f8309bb1f9d9a2",
+        "unique_longest": false
       },
       {
         "id": "reading-main-quiz-v1-avanzado-21",
@@ -2116,8 +2116,8 @@
       },
       {
         "id": "reading-main-quiz-v1-avanzado-23",
-        "content_sha256": "eacedfff95cf2aa28db9b41182857954daa682239959271305426415bb916f36",
-        "unique_longest": true
+        "content_sha256": "5d81667cac1b226883bb7517f0bc69951c0d0b0b07657190daec1f8dd9a5b4a8",
+        "unique_longest": false
       },
       {
         "id": "reading-main-quiz-v1-avanzado-24",
@@ -2151,8 +2151,8 @@
       },
       {
         "id": "reading-main-quiz-v1-avanzado-30",
-        "content_sha256": "39716293c73cc2ce3544461afa20c0b299bbdd5309e3b2dcaa92cd5bbe368e1d",
-        "unique_longest": true
+        "content_sha256": "336e1528edce516b0697f5f54a1a0e45cf2defd1322ee8dbf0154a1a3e21698f",
+        "unique_longest": false
       },
       {
         "id": "reading-main-quiz-v1-avanzado-31",
@@ -2176,8 +2176,8 @@
       },
       {
         "id": "reading-main-quiz-v1-avanzado-35",
-        "content_sha256": "954165ab43e957f86f1ca840bf1a81140e0688b799117c4bd08061cf6a5cf4f4",
-        "unique_longest": true
+        "content_sha256": "94b1b23ba71933d5f6f2aa584eb02ff883a6be0c7d0c2f8e05cf1565e27a0115",
+        "unique_longest": false
       }
     ],
     "records": [
@@ -3187,6 +3187,70 @@
         "semantic_status": "REVIEW"
       }
     ],
-    "next_action": "Recuperar el informe M4 por huella. Los 55 M2 requieren adjudicación individual y contraste bilateral antes de cualquier admisión. Mantener M3 separado por fuente prescindible. Los 36 predecesores seleccionados y sus 36 sucesores docentes son versiones distintas. Revisar primero los once sucesores que conservan máximo único. No activar la corrección compartida en bancos públicos sin revisar dependencias."
+    "next_action": "Recuperar el informe M4 por huella. Los 55 M2 requieren adjudicación individual y contraste bilateral antes de cualquier admisión. Mantener M3 separado por fuente prescindible. Los 36 predecesores seleccionados y sus 36 sucesores docentes son versiones distintas. Revisar PC, PF, nivel, originalidad y posibles pistas residuales por ID tras los cambios en 18 distractores. No activar la corrección compartida en bancos públicos sin revisar dependencias.",
+    "teacher_length_repair": {
+      "finding": "La síntesis era la única alternativa más larga en 11 de 36 sucesores. Tras ajustar detalles, inferencias y alcance sin cambiar la síntesis, quedan 0 de 36. En cinco de los once hay empate en el máximo y en seis hay distractores más largos. Subsiste el riesgo de descarte por longitud en el conjunto, sin inferir independencia.",
+      "local_check": "Proyección privada sobre el checkout predecesor con los cambios identificados por teacher_successors. ReadingInference con el bloque IP-03 aislado, Bun 1.4.5, Playwright 1.56.1, Chromium 141.0.7390.37, 1365×768 y 390×844. Testigos editoriales desde pasaje y alternativas. 36 huellas cotejadas en ambos anchos, 72 rutas correctas y 216 negativas, con feedback, foco y avance. No es CI ni publicación.",
+      "predecessor_checkout": "326ff6c96cbc0df79844b492e6d58f47bcfec777",
+      "predecessors": [
+        {
+          "id": "reading-main-quiz-v1-principiante-4",
+          "content_sha256": "a87c7818204dc0a14b03b719835b9594acefd58ceb5350783541bdc69ddf680f",
+          "unique_longest": true
+        },
+        {
+          "id": "reading-main-quiz-v1-principiante-6",
+          "content_sha256": "deee65ff0b37dffbc153a90c0d0eb2f9b19e66a6745ffbeb9b0c35463141c4ec",
+          "unique_longest": true
+        },
+        {
+          "id": "reading-main-quiz-v1-intermedio-9",
+          "content_sha256": "28a8abb8cde6b5824df70d60243eb5d7421c8ff09952fad5bf104283f42125ec",
+          "unique_longest": true
+        },
+        {
+          "id": "reading-main-quiz-v1-intermedio-11",
+          "content_sha256": "23b074985ac3f8832178bdbc998deab6ba207b81e808382a74356b577afe4ffe",
+          "unique_longest": true
+        },
+        {
+          "id": "reading-main-quiz-v1-intermedio-12",
+          "content_sha256": "5f4ee1a8ee57830d146df85e5f875cad6d36e54c18df3935c9b0f5aabddaea37",
+          "unique_longest": true
+        },
+        {
+          "id": "reading-main-quiz-v1-intermedio-15",
+          "content_sha256": "9e8667ca3a7ac003c778a5f4aff908cad9bf6cbfa30580828a36adb44bb1f1ff",
+          "unique_longest": true
+        },
+        {
+          "id": "reading-main-quiz-v1-intermedio-18",
+          "content_sha256": "2a6a04af5babb2cb65ce1f8385820503a144250c9b9c290f7f68e7e23f60ad6c",
+          "unique_longest": true
+        },
+        {
+          "id": "reading-main-quiz-v1-avanzado-20",
+          "content_sha256": "1e4e74f78db8c66a6eb1a847bf7d36c7ff0df035d0a9a82434f05fa4c83c2876",
+          "unique_longest": true
+        },
+        {
+          "id": "reading-main-quiz-v1-avanzado-23",
+          "content_sha256": "eacedfff95cf2aa28db9b41182857954daa682239959271305426415bb916f36",
+          "unique_longest": true
+        },
+        {
+          "id": "reading-main-quiz-v1-avanzado-30",
+          "content_sha256": "39716293c73cc2ce3544461afa20c0b299bbdd5309e3b2dcaa92cd5bbe368e1d",
+          "unique_longest": true
+        },
+        {
+          "id": "reading-main-quiz-v1-avanzado-35",
+          "content_sha256": "954165ab43e957f86f1ca840bf1a81140e0688b799117c4bd08061cf6a5cf4f4",
+          "unique_longest": true
+        }
+      ],
+      "semantic_status": "REVIEW",
+      "new_pass": 0
+    }
   }
 }

@@ -37,7 +37,7 @@ const reviews=[
     "answer": 0,
     "options": [
       "La dificultad de interpretar resultados de tutorías cuando se pierde parte de la muestra.",
-      "La mejora registrada entre los alumnos que completaron la medición.",
+      "La mejora registrada entre los ochenta alumnos que completaron la evaluación de tutorías.",
       "La estimación del efecto del programa a partir de los alumnos que permanecieron.",
       "La explicación de los abandonos a partir de los resultados finales de los participantes."
     ],
@@ -105,7 +105,7 @@ const reviews=[
     ],
     "answer": 1,
     "options": [
-      "La comparación de las tasas regionales mediante un ajuste por edad como único criterio.",
+      "La comparación del desempeño sanitario de ambas regiones ajustando las tasas solo por la edad.",
       "La comparación de tasas sanitarias condicionada por diferencias demográficas y metodológicas.",
       "La identificación de diferencias en edades y definiciones de consulta de ambas regiones.",
       "La clasificación de las regiones según el promedio de sus tasas de atención."
@@ -267,9 +267,9 @@ const reviews=[
     "answer": 2,
     "options": [
       "La elección de la media de todos los registros como única estimación válida.",
-      "La descripción del número de observaciones retiradas del cálculo original.",
+      "El registro de la cantidad de observaciones que el equipo retiró antes de calcular el primer promedio.",
       "La necesidad de justificar la eliminación de datos y revisar su efecto en los resultados.",
-      "La corrección de la media mediante la eliminación de las observaciones más altas."
+      "La mejora de la precisión del promedio mediante la exclusión de los valores más altos de la serie."
     ],
     "reasons": [
       "El texto exige justificación y evaluación del efecto, no prohíbe toda exclusión válida.",
@@ -381,10 +381,10 @@ const reviews=[
     ],
     "answer": 1,
     "options": [
-      "La estimación de la eficacia de la medida municipal a partir de los distritos que mejoraron.",
+      "El efecto de la medida municipal en la asistencia a las bibliotecas puede estimarse a partir de los distritos cuyo promedio anual mejoró.",
       "Los resultados de asistencia a bibliotecas deben interpretarse considerando diferencias entre distritos y selección de participantes.",
-      "La descripción de los cierres temporales y las condiciones de las encuestas voluntarias.",
-      "La explicación de las diferencias de asistencia mediante los horarios registrados."
+      "El estudio de asistencia a bibliotecas documentó cierres temporales en algunos distritos y diferencias de horario en las encuestas voluntarias.",
+      "Los horarios registrados en las encuestas explican las diferencias de asistencia a bibliotecas entre los distritos estudiados."
     ],
     "reasons": [
       "La muestra voluntaria y las diferencias de distritos no permiten aislar el efecto municipal.",

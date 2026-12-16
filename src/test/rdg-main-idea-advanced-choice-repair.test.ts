@@ -6,6 +6,24 @@ import {intermediateMainIdeaChoiceCandidates} from "@/lib/main-idea-intermediate
 import {advancedMainIdeaChoiceCandidates,repairAdvancedMainIdeaChoice} from "@/lib/main-idea-advanced-choice-repair";
 const hash=(q:unknown)=>createHash("sha256").update(JSON.stringify(q)).digest("hex");
 const witness=["armonizar el indicador","sesgo de abandono","constructos comparables","comparar contextos similares","examinar ambos factores","sin descartar automáticamente la memoria oral","publicaron resultados por grupos","mayor capacidad de detección","por día de funcionamiento","inferencias causales","formularios equivalentes","una exclusión selectiva","una estimación condicionada","avisos de incidentes comprobados","zonas comparables","mantuvo abiertas las discrepancias","no permite atribuir las mejoras"];
+// The passage cues above and these editorial contrasts identify the synthesis
+// without consulting the predecessor answer or the candidate explanation.
+const synthesis=[
+ "definir de forma equivalente", "se pierde parte de la muestra", "equivalencia conceptual",
+ "atribuir resultados cuando existen cambios simultáneos", "diferencias demográficas y metodológicas",
+ "evaluación contextual", "heterogeneidad entre grupos", "separar cambios reales",
+ "reducción monetaria y una mejora energética", "compara resultados y diseños",
+ "efecto de las definiciones y preguntas", "justificar la eliminación de datos",
+ "naturaleza condicional", "considerando la detección y las condiciones",
+ "integrar beneficios, costos y límites", "integración cuidadosa", "selección de participantes"
+];
+function resolveVisible(passage:string,options:string[]){
+ const topics=witness.flatMap((cue,i)=>passage.includes(cue)?[i]:[]);
+ if(topics.length!==1)throw Error("ambiguous passage");
+ const matches=options.filter(o=>o.includes(synthesis[topics[0]]));
+ if(matches.length!==1)throw Error("ambiguous synthesis");
+ return matches[0];
+}
 it("preserves 17 advanced answer syntheses and ties distractor feedback to the passage",()=>{
  const out=advancedMainIdeaChoiceCandidates();
  expect(out).toHaveLength(17);
@@ -14,6 +32,10 @@ it("preserves 17 advanced answer syntheses and ties distractor feedback to the p
   expect(p).toBeDefined();expect(q.passage).toBe(p.passage);expect(q.title).toBe(p.title);expect(q.question).toBe(p.question);
   expect(q.level).toBe("avanzado");expect(q.reviewStatus).toBe("editorial-draft");expect(q.answer).toBe(p.answer);
   expect(q.options[q.answer]).toBe(p.options[p.answer]);expect(q.passage).toContain(witness[i]);expect(new Set(q.options).size).toBe(4);
+  const expected=resolveVisible(q.passage,[...q.options].reverse());
+  expect(q.options[q.answer]).toBe(expected);
+  expect(()=>resolveVisible(q.passage.replace(witness[i],""),q.options)).toThrow(/passage/);
+  expect(()=>resolveVisible(q.passage,Array(4).fill(expected))).toThrow(/synthesis/);
   for(const [j,o] of q.options.entries())if(j!==q.answer){expect(o).not.toBe(p.options[j]);expect(q.explanation).toContain("«"+o+"»:");}
   expect(hash(q)).not.toBe(hash(p));
   expect(()=>repairAdvancedMainIdeaChoice({...p,passage:p.passage+" alterado"})).toThrow(/predecessor drift/);
