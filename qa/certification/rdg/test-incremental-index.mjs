@@ -1081,6 +1081,19 @@ test('R237 elimina la señal de longitud sin transferir decisiones a M2/M3',asyn
  const rows=projectCompositions(baseline);
  assert.deepEqual(rows.map(({candidate,...metadata})=>metadata),receipt.records);
  assert.equal(rows.filter(x=>x.baseline.longest).length,26);
+ const originals=new Map();
+ const {liveInventory}=await import('./incremental-index.mjs');
+ await liveInventory(front.scope,null,originals);
+ const {project}=await import('./vocabulary-r236.mjs');
+ for(const x of project())originals.set(x.id,x.candidate);
+ for(const {candidate:c,sourceIds} of rows){
+  const clauses=c.options[c.answer].split('; ');
+  sourceIds.forEach((key,i)=>{
+   const source=originals.get(key);
+   assert.equal(clauses[i].replace(/^[^:]+: /u,''),source.options[source.answer],c.id);
+  });
+ }
+
  assert.equal(rows.filter(x=>x.observed.spread!==0).length,0);
  assert.equal(new Set(rows.map(x=>[...x.sourceIds].sort().join('|'))).size,36);
  const [group]=loadRepairGroups(front);

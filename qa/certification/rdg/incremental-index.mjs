@@ -366,7 +366,7 @@ export function loadRepairGroups(front,read=path=>readFileSync(path)){
   if(front.r237_path){
    need(front.r236_path&&front.r237_path==='qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R237.json','unexpected R237 path');
    const bytes=read(front.r237_path);
-   need(createHash('sha256').update(bytes).digest('hex')==='081b1cf07a7cf46adde4517d24b557893091efb486f56c5123ca5e473d429750','R237 receipt drift');
+   need(createHash('sha256').update(bytes).digest('hex')==='67583734d4e100572ea9e89052bb2b88d6a0b0a546cf64be61b9d0f456fcebbd','R237 receipt drift');
    const review=JSON.parse(bytes);
    const prior=new Map(JSON.parse(read(front.r236_path)).impact.filter(x=>x.mode==='quiz').map(x=>[x.id,x.after]));
    need(review.scope===front.scope.subtopic&&review.authority==='REVIEW_ONLY_NO_ADMISSION'&&review.new_pass===0&&review.active===false,'invalid R237 scope');

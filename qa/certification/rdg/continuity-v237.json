@@ -484,7 +484,7 @@
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Vocabulario-en-contexto.json",
       "contract_path": "qa/certification/rdg/contracts/ESPANOL-01-Vocabulario-en-contexto-R2.json",
-      "next_action": "Mantener los siete Quiz de base en su cola original. Consumir R237 para los 36 derivados de Quiz y R236 para los otros seis. Revisar G/H, E/F y PC por ID, especialmente dependencia de las tres fuentes en M3. No activar ni sumar plazas sin selección y A–H completos.",
+      "next_action": "Mantener los siete Quiz de base en su cola original. Consumir R237 para los 36 derivados de Quiz y R236 para los otros seis. Separar los 15 M2 para G/H, E/F y PC por ID. En 21 M3 cualquier par de columnas identifica la respuesta. Resolver la integración de evidencias sin perder la frecuencia ni cambiar la clave textual de cada fuente. No activar ni sumar plazas sin selección y A–H completos.",
       "c09": "OPEN",
       "selection_paths": [
         "qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R2-base-quiz.json"
