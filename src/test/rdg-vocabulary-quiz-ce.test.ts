@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { readingPool } from "@/lib/reading";
 import {
+  AVANZADO_6_PASSAGE,
+  prepareAvanzado6SiblingAlignments,
   prepareVocabularyQuizRepairs,
   vocabularyQuizHash,
 } from "../../qa/certification/rdg/vocabulary-quiz-ce.ts";
@@ -165,5 +167,55 @@ describe("ADM C/E · Vocabulario en contexto", () => {
     expect(
       file.records.map((r: { id: string; candidate_sha256: string }) => [r.id, r.candidate_sha256]),
     ).toEqual(rows.map((r) => [r.id, r.candidate_sha256]));
+  });
+
+  it("alinea Juegos, Repaso y Examen de avanzado-6 con el pasaje del Quiz", () => {
+    const quiz = prepareVocabularyQuizRepairs().find(
+      ({ id }) => id === "reading-avanzado-6-3--quiz",
+    )!;
+    expect(quiz.candidate.passage).toBe(AVANZADO_6_PASSAGE);
+    const live = (["juegos", "repaso", "examen"] as const).flatMap((mode) =>
+      readingPool("avanzado", "Vocabulario en contexto", mode),
+    );
+    const liveHashes = live.map(vocabularyQuizHash);
+    const rows = prepareAvanzado6SiblingAlignments();
+    expect(rows.map(({ id }) => id)).toEqual([
+      "reading-avanzado-6-3--juegos",
+      "reading-avanzado-6-3--repaso",
+      "reading-avanzado-6-3--examen",
+    ]);
+    for (const row of rows) {
+      const predecessor = live.find(({ id }) => id === row.id)!;
+      expect(vocabularyQuizHash(predecessor)).toBe(row.predecessor_sha256);
+      expect(row.candidate.passage).toBe(quiz.candidate.passage);
+      // Solo cambia el pasaje.
+      expect({ ...row.candidate, passage: predecessor.passage }).toEqual(predecessor);
+      expect(row.candidate_sha256).not.toBe(row.predecessor_sha256);
+      expect(row.semantic_status).toBe("REVIEW");
+    }
+    expect(live.map(vocabularyQuizHash)).toEqual(liveHashes);
+
+    const file = JSON.parse(
+      readFileSync(
+        "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-en-contexto-R2-successors-r234.json",
+        "utf8",
+      ),
+    );
+    expect(
+      file.sibling_passage_alignment.records.map(
+        (r: { id: string; predecessor_sha256: string; candidate_sha256: string }) => [
+          r.id,
+          r.predecessor_sha256,
+          r.candidate_sha256,
+        ],
+      ),
+    ).toEqual(rows.map((r) => [r.id, r.predecessor_sha256, r.candidate_sha256]));
+    expect(() =>
+      prepareAvanzado6SiblingAlignments(
+        live.map((item) =>
+          item.id === "reading-avanzado-6-3--repaso" ? { ...item, title: "Otro" } : item,
+        ),
+      ),
+    ).toThrow(/drift/);
   });
 });

@@ -4,6 +4,11 @@ import { readingPool } from "../../../src/lib/reading.ts";
 // Play #380 freezes these seven Quiz predecessors. Guide PHUMA 2026, PDF pp. 6 and 13.
 // This QA projection preserves the active bank. It produces REVIEW successors only.
 // R234: every option is tied to passage evidence and the explanation marks the key.
+// R234: shared stimulus of reading-avanzado-6-3. The Quiz successor and its
+// Juegos, Repaso and Examen siblings must show the same passage.
+export const AVANZADO_6_PASSAGE =
+  "En una investigación con 240 estudiantes, quienes eligieron tutorías voluntarias promediaban 75 puntos al inicio y 81 al final. Quienes no asistieron pasaron de 71 a 74. En un apartado sobre posibles confusores, el equipo anotó que los grupos ya tenían medias iniciales distintas y no se midieron todas las condiciones de estudio doméstico. Un boletín atribuyó los ocho puntos de diferencia final exclusivamente a las tutorías. Los autores del estudio rechazaron esa conclusión causal y mantuvieron abierta la comparación.";
+
 const repairs = [
   {
     id: "reading-principiante-2-3--quiz",
@@ -101,8 +106,7 @@ const repairs = [
     id: "reading-avanzado-6-3--quiz",
     predecessor: "3adf45f62c2fa981111b5577e75e3f66e9928d998e03266a7895b23813359c96",
     objective: "VC-03",
-    passage:
-      "En una investigación con 240 estudiantes, quienes eligieron tutorías voluntarias promediaban 75 puntos al inicio y 81 al final. Quienes no asistieron pasaron de 71 a 74. En un apartado sobre posibles confusores, el equipo anotó que los grupos ya tenían medias iniciales distintas y no se midieron todas las condiciones de estudio doméstico. Un boletín atribuyó los ocho puntos de diferencia final exclusivamente a las tutorías. Los autores del estudio rechazaron esa conclusión causal y mantuvieron abierta la comparación.",
+    passage: AVANZADO_6_PASSAGE,
     alternatives: [
       [
         "Cambios de puntaje medidos al terminar el periodo de tutorías.",
@@ -207,6 +211,54 @@ export function prepareVocabularyQuizRepairs(
       predecessor_sha256: predecessor,
       candidate_sha256: vocabularyQuizHash(candidate),
       objective,
+      semantic_status: "REVIEW",
+      candidate,
+    };
+  });
+}
+
+// R234: Juegos, Repaso and Examen share the avanzado-6 seed with the Quiz.
+// Only the passage is aligned; question, options, key and claims stay as-is.
+const siblingAlignments = [
+  {
+    id: "reading-avanzado-6-3--juegos",
+    mode: "juegos",
+    predecessor: "85ba35a6c8766c1cf52cc9fe7c9352d92852a19c40671420aa54d5c1d61ba773",
+  },
+  {
+    id: "reading-avanzado-6-3--repaso",
+    mode: "repaso",
+    predecessor: "f75c826a78520c84e8075ee33492ec795d3c61ab1ebf29925e3aa16b3e983c84",
+  },
+  {
+    id: "reading-avanzado-6-3--examen",
+    mode: "examen",
+    predecessor: "a4607162ecc32c6bee70e0510898b4c2f06958b42e5616e4ec537f450de4b032",
+  },
+] as const;
+
+export function prepareAvanzado6SiblingAlignments(
+  bank = siblingAlignments.flatMap(({ mode }) =>
+    readingPool("avanzado", "Vocabulario en contexto", mode),
+  ),
+) {
+  const byId = new Map(bank.map((item) => [item.id, item]));
+  if (byId.size !== bank.length) throw new Error("Duplicate sibling predecessor ID");
+  return siblingAlignments.map(({ id, mode, predecessor }) => {
+    const original = byId.get(id);
+    if (
+      !original ||
+      original.subtopic !== "Vocabulario en contexto" ||
+      vocabularyQuizHash(original) !== predecessor
+    ) {
+      throw new Error("Vocabulary sibling predecessor drift: " + id);
+    }
+    const candidate = { ...original, passage: AVANZADO_6_PASSAGE };
+    return {
+      id,
+      mode,
+      predecessor_sha256: predecessor,
+      candidate_sha256: vocabularyQuizHash(candidate),
       semantic_status: "REVIEW",
       candidate,
     };
