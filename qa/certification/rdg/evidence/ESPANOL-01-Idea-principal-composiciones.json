@@ -1,0 +1,1812 @@
+{
+  "authority": "REVIEW_ONLY_NO_ADMISSION",
+  "active": false,
+  "new_pass": 0,
+  "scope": "Idea principal",
+  "baseline": {
+    "sha": "458396035c836818a5ae881d7e3f61cc6eea5217",
+    "run": 49718770097,
+    "job": 153157122805,
+    "artifact": 16963670219,
+    "inventory": 16963575237
+  },
+  "sac": {
+    "finding": "Máximo único en la respuesta de 41/55 M2 y 39/50 M3. Sustituir solo el contraste de las 36 fuentes IP-03 deja 37 composiciones de longitud desigual. Incluir los nueve antecedentes adicionales solo como insumos de composición, sin ampliar la selección.",
+    "result": "Cuatro longitudes iguales en 105/105. Se conserva la respuesta literal y su posición. No proyectar los pares binarios como preguntas base.",
+    "next_action": "Revisar individualmente las 55 M2. En las 50 M3, dos fuentes bastan para distinguir las filas. Mantener en revisión y no transferir resultados a los 36 Quiz base ni a otros modos."
+  },
+  "designs": [
+    {
+      "id": "reading-main-quiz-v1-principiante-0",
+      "content_sha256": "5a7129ac7c35cf4e3acc443b6aadb2f7934d6ec78a6c780dabf09d168e4c0fd7",
+      "contrast": "Una ampliación de la colección que se evaluará según los préstamos de libros.",
+      "reason": "Se cuentan visitas en las tardes nuevas. La encargada no prometió ampliar la colección."
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-1",
+      "content_sha256": "6682c927c19fe937279abc07f9f6710a7cb280a47fcc12417e1be401a5537b58",
+      "contrast": "Un huerto escolar en el que se constató que la luz define las diferencias entre plantas.",
+      "reason": "La maestra pide comparar las condiciones antes de atribuir las diferencias a un solo factor."
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-2",
+      "content_sha256": "e67b54e714f6977528f1df402ecb648426dd014d5b52651782d925a5f2d763c8",
+      "contrast": "Una jornada de limpieza con un calendario mensual pactado por los vecinos.",
+      "reason": "La repetición mensual es una propuesta. Todavía falta fijar el calendario."
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-3",
+      "content_sha256": "3c7e5273b831391a23d0c206a4be1c8f5477858d47a353b735bfb911444ce7ff",
+      "contrast": "Un intercambio de libros entre salones con una segunda edición ya planificada.",
+      "reason": "Compartir los libros sí ocurrió. Ampliar la actividad quedó como recomendación."
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-4",
+      "content_sha256": "188f36d2bc36f1c2dcc3b19d6e4457ca0e041f6e86f37926a25ff4d39577e0a4",
+      "contrast": "La instalación de fuentes de agua que evita revisiones periódicas en el instituto.",
+      "reason": "El acceso mejora, pero la dirección pide limpieza y avisos sobre fugas."
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-5",
+      "content_sha256": "f8bfe3c4a37b20c68328b68e0700c3e94a957095d9a68d2fe1798433b82b1e5c",
+      "contrast": "Una colección de testimonios que da fe sobre cómo jugaban todas las familias del barrio.",
+      "reason": "Las fotografías y los relatos aportan experiencias distintas sin representar a todas las familias."
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-6",
+      "content_sha256": "68ecc3cfbed13548f206d29ae00b7c6b381dc1ea7dcfccb879b3321d574face4",
+      "contrast": "La reparación de la vía escolar tras una inspección pedida por las familias.",
+      "reason": "Las familias documentaron los daños. La inspección se anunció y la reparación sigue sin fecha."
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-7",
+      "content_sha256": "5abd7047702609f53626430a776a616b3e2a65350579fcf9b1885614349901a3",
+      "contrast": "La confirmación de un mayor interés del público ante el aumento de las visitas escolares.",
+      "reason": "Ahora se incluyen excursiones antes omitidas. La diferencia de conteo impide aislar el interés."
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-8",
+      "content_sha256": "d205bb94565b6e772eb9eb5aff061884e4650d71c77d611b71ff91939ba133ba",
+      "contrast": "Una medición precisa del crecimiento urbano con dos mapas de diferente escala.",
+      "reason": "Las escalas y lagunas de registro limitan qué superficies se pueden calcular."
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-9",
+      "content_sha256": "97562a9f13a25048f58c15126953d585a14e98ee6b8090100018994dbc2679e5",
+      "contrast": "La selección de una fecha para la noticia según la opinión de los entrevistados.",
+      "reason": "Los estudiantes acudieron a documentos para resolver la discrepancia entre las fuentes."
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-10",
+      "content_sha256": "ca5becff2af8604ce29a5895fcdc3647542f6983c71612cf16812e042ea91379",
+      "contrast": "La asignación de más bicicletas al centro pues concentra la mayoría de los viajes.",
+      "reason": "La flota y la población también son mayores allí. Falta comparar préstamos por estación."
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-11",
+      "content_sha256": "2e8efdb39bd0056ac4df6457bf5691e2769285cb2dfb5bd008a042024f3e4a32",
+      "contrast": "La selección de una foto familiar para describir las costumbres de una generación.",
+      "reason": "La curadora propone combinar materiales y explicar su origen para evitar esa generalización."
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-12",
+      "content_sha256": "2ddc466e40cf3851fd1abb961972d6840018c6691821bc4722cd70819e79f716",
+      "contrast": "La reducción del consumo escolar explicada por el recambio de lámparas en las aulas.",
+      "reason": "Las vacaciones y las charlas coincidieron con el cambio. Se requieren días comparables."
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-13",
+      "content_sha256": "644acd373f03b7c6df5390e177005860e86a52fea0b8c32519bb9afa38858597",
+      "contrast": "La selección de la ruta al hospital con menos minutos de viaje en el autobús.",
+      "reason": "La espera y las conexiones pueden anular la ventaja de un trayecto corto."
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-14",
+      "content_sha256": "b9cb6d4fb43992c7d7476469ecb62c5dd87363ee47a0c46b1883721ddfefebcb",
+      "contrast": "La confirmación de que el crecimiento depende solo de la luz que capta cada planta.",
+      "reason": "El riego también varió. El ensayo que permitiría distinguir ambos efectos aún se propone."
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-15",
+      "content_sha256": "d8350af1491553d6f0a6ed583d813d6711c37151f9bf0078f0b6fa53247ec84f",
+      "contrast": "Una encuesta que fija la preferencia por novelas para los lectores de la biblioteca.",
+      "reason": "Solo participaron seguidores de redes. La preferencia observada no representa a quienes quedaron fuera."
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-16",
+      "content_sha256": "8fa29c5900c4d79398f8e9e139458006e4761ab85c1ba27af0034721cd943a0e",
+      "contrast": "La identificación de la lluvia como causa central de la turbidez del río.",
+      "reason": "La turbidez aumentó después de las lluvias, pero faltan fuentes de sedimentos por investigar."
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-17",
+      "content_sha256": "4552bcddae0a3e6b1169c05a2956cb8d64dd71a9f7329b56a0bf8de52247b72b",
+      "contrast": "La difusión del resultado deportivo antes de consultar las actas del torneo.",
+      "reason": "Las actas se consultaron antes de imprimir para resolver contradicciones y duplicados."
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-18",
+      "content_sha256": "4315d7b17c6b6d02d76904334f6a64e218cfb520bdba70824dd50d43c29c5254",
+      "contrast": "La selección de una versión común del pasado por coincidir en ciertos personajes.",
+      "reason": "Coinciden personajes, pero se publicaron versiones distintas con fechas por verificar."
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-19",
+      "content_sha256": "e098cd0b68e942be6408561d50011057e75ab3c0eea0c837f88d9eae929e6322",
+      "contrast": "La comparación de las tasas de abandono con el total de ausencias como base común.",
+      "reason": "Una medida cuenta ausencias y la otra exige falta de retorno. Esa base común aún no existe."
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-20",
+      "content_sha256": "7822a3ff4ba3cf9be1fcb36e433cea24f2cd9ab5746196e6f01fa0d3dc0cfcf3",
+      "contrast": "La mejora del grupo inicial de tutorías determinada por el progreso de quienes siguieron.",
+      "reason": "Faltan cuarenta mediciones. Si esos alumnos diferían del resto, la mejora puede no extenderse al grupo inicial."
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-21",
+      "content_sha256": "1dd3ffd3e13f327440d650d6347b0d09fe366a9234cef474eee833e6c63e88e4",
+      "contrast": "La combinación de escalas de bienestar porque los estudios dan un mismo nombre a la medida.",
+      "reason": "Un mismo nombre puede cubrir dimensiones distintas. Primero se examina qué mide cada instrumento."
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-22",
+      "content_sha256": "4a4f16e23d6631801c3efc56cda7b3293da466603b6f44e2cb50a3f9bd236b2a",
+      "contrast": "La atribución del aumento de asistencia al nuevo programa de becas de transporte.",
+      "reason": "Esa es la lectura del boletín. La evaluación también considera los cambios de horario."
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-23",
+      "content_sha256": "c283632f10bffd57121580ea8c040513b3e2225bddd8982c4ba6acc77da259b1",
+      "contrast": "La comparación del nivel sanitario tras ajustar por edad y mantener las definiciones locales.",
+      "reason": "La edad es solo una diferencia. También cambia qué se registra como consulta."
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-24",
+      "content_sha256": "bc6d431b2431959d32679c544ca6fb3e49e203226127c6a3b9c724d04c76794a",
+      "contrast": "La exclusión de los testimonios tardíos que no presentan documentos de respaldo.",
+      "reason": "Se busca corroboración y se registra el origen sin descartar de entrada la memoria oral."
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-25",
+      "content_sha256": "f59f000fecc9e026ca744d130d18f2e376f25c05ec99710f7226a6aad99435ff",
+      "contrast": "La mejora de la lectura en cada escuela según el dato general de la evaluación.",
+      "reason": "Algunas escuelas no avanzaron. La media no describe por sí sola a cada grupo."
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-26",
+      "content_sha256": "58b162cfa66c4c231bc8f01783aaacda2f16e3712926b6805d11e2d53b05244d",
+      "contrast": "La confirmación de un alza real de contaminación tras instalar sensores nuevos.",
+      "reason": "Una mayor sensibilidad también elevaría el registro de episodios. Falta comparar instrumentos."
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-27",
+      "content_sha256": "6bbacb4d0241afd607fedf43d1e0a54fbf6ec245c98c0ff8348ea0f7c67b39c1",
+      "contrast": "La reducción del gasto como medida de la eficiencia ganada con la remodelación.",
+      "reason": "También bajaron las tarifas y hubo cierres. Se propone medir energía por día de funcionamiento."
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-28",
+      "content_sha256": "a6d088f60f43ad517c4ae76011421b8957a2298c3f4323488ede8516aef9b5f0",
+      "contrast": "Una síntesis que establece la eficiencia del método sumando los estudios favorables.",
+      "reason": "Los autores examinan diseños y resultados discrepantes para distinguir asociación de causalidad."
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-29",
+      "content_sha256": "cb12a111077ee38ddd4b77ba46a9186ef7692061adf1b995678acdb98ba90633",
+      "contrast": "La comparación de hábitos lectores a partir del porcentaje de cada encuesta.",
+      "reason": "Lectura por placer y lectura obligatoria son conductas distintas. Se necesitan preguntas equivalentes."
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-30",
+      "content_sha256": "1296015c212768494a09ba72cdff7d7cc2599ca8a066f01aef3d959f29f5e4c0",
+      "contrast": "La mejora de la precisión del promedio al dejar de lado las observaciones de mayor valor.",
+      "reason": "Los datos altos se retiraron sin justificación. El segundo cálculo permite evaluar el efecto de excluirlos."
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-31",
+      "content_sha256": "793771597f661480992d8496561298f4c08ff7640d19aff43ea86b486828933f",
+      "contrast": "La selección del escenario migratorio que pronostica la población con certeza.",
+      "reason": "Los tres escenarios dependen de supuestos. No se identifica una cifra futura segura."
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-32",
+      "content_sha256": "ef45c170a23ed76e628bac52abee7215a48eb9187d99603cef0f5a44a11f55e7",
+      "contrast": "La identificación de más incendios ante el aumento de los avisos a la nueva línea.",
+      "reason": "La línea puede facilitar los avisos. Se deben distinguir de los incidentes comprobados."
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-33",
+      "content_sha256": "82a6d3c6746b878a28ed7f0a7f3f72446f6fa22b4f17ac50041ab4432712cb31",
+      "contrast": "La extensión inmediata de las becas en cada localidad por el acceso a los talleres.",
+      "reason": "La comisión propone empezar en zonas comparables y seguir midiendo gastos y resultados."
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-34",
+      "content_sha256": "c5efae3139c5a5002d8a90d5f59f8b47e404ed991822bd158873d7ae5bca5c60",
+      "contrast": "La resolución de las diferencias entre las fuentes al confirmar el mismo lugar del hecho.",
+      "reason": "La coincidencia se limita al lugar. La identidad de los participantes sigue en discusión."
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-35",
+      "content_sha256": "f169553d79193108dce2df6dfb11384e8647583ad1b9f10008b35d49fd32203d",
+      "contrast": "Los aumentos de asistencia medidos en varios distritos permiten atribuir la mejora anual a una misma medida municipal de bibliotecas.",
+      "reason": "Los cierres y horarios difieren y la participación fue voluntaria. La muestra no permite aislar una causa municipal."
+    },
+    {
+      "id": "reading-principiante-0-0--quiz",
+      "content_sha256": "aaddb1eaa2ed3c35839b6b549907a2ffe80d13ed0110902315b65fa7a66bdb7f",
+      "contrast": "La compra de mesas para dar cabida a más estudiantes",
+      "reason": "Las mesas se solicitaron y aún no se han aprobado. Lo confirmado es el cambio de horario."
+    },
+    {
+      "id": "reading-principiante-1-0--quiz",
+      "content_sha256": "757aee854be38423b0272c2ccf38a2f3710111dfb1ab3ad010fb24e7e4236c8d",
+      "contrast": "Atribuir los resultados solo al agua de riego",
+      "reason": "La luz también varió entre las macetas. El riego no se estudió de forma aislada."
+    },
+    {
+      "id": "reading-principiante-2-0--quiz",
+      "content_sha256": "9f5e497b9d0d299f7a7feb0bf9971224fc8a497bdc162d28d3a6b6da4e282e1b",
+      "contrast": "Determinar el total de asistentes a la feria",
+      "reason": "Falta el registro de física y las visitas a puestos pueden repetirse. Solo hay datos parciales."
+    },
+    {
+      "id": "reading-intermedio-3-0--quiz",
+      "content_sha256": "ea44b06ba965ec4b1167bf546def60005418412c1e089dfb3e72177131009b50",
+      "contrast": "Atribuir a los clubes los resultados en los dos centros",
+      "reason": "Los instrumentos difieren y la participación fue voluntaria. El aumento observado no aísla la causa."
+    },
+    {
+      "id": "reading-intermedio-4-0--quiz",
+      "content_sha256": "aa92ac05f4b0373b8c2a34b3e81ad8454b0a5e752f7c00049e814f3ab6ca11ee",
+      "contrast": "Atribuir el ahorro a los dispositivos nuevos",
+      "reason": "Otros cambios coinciden con la instalación. Hay que distinguir la reducción observada de su causa."
+    },
+    {
+      "id": "reading-intermedio-5-0--quiz",
+      "content_sha256": "a52d66566b714a840cae8b6fe428cb063c9fe6c426f43be2dbf7d39fa75696e6",
+      "contrast": "Dar por buena la versión de un solo relato",
+      "reason": "Las discrepancias requieren comparar el origen de los relatos y buscar registros cercanos al hecho."
+    },
+    {
+      "id": "reading-avanzado-6-0--quiz",
+      "content_sha256": "38e5f80807525de1405ef1203260021ec241b6b44d9a79bc0eefd3e1fe198ab5",
+      "contrast": "Atribuir la ventaja final a las tutorías",
+      "reason": "Los grupos ya diferían al inicio. El resultado final mezcla esa diferencia con los cambios posteriores."
+    },
+    {
+      "id": "reading-avanzado-7-0--quiz",
+      "content_sha256": "c9d0abbe7c61e27fa80797ae45e0a0d3b7e8bd9e5812ce5da76e10237818bb77",
+      "contrast": "Equiparar cada reporte con una inundación real",
+      "reason": "El sistema amplió su cobertura. Más avisos no implican un aumento equivalente de inundaciones."
+    },
+    {
+      "id": "reading-avanzado-8-0--quiz",
+      "content_sha256": "08feccc215d803b5a87fe331b37e4b29058cbb3d1b95aa0455eaff9a6ff9e30b",
+      "contrast": "Dar prioridad automática al registro más antiguo",
+      "reason": "La cercanía temporal no elimina los intereses del autor. Corresponde contrastar las fuentes."
+    }
+  ],
+  "records": [
+    {
+      "id": "m2-reading-idea-principal-quiz-principiante-1",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-principiante-0-0--quiz",
+        "reading-principiante-1-0--quiz"
+      ],
+      "prior": "033509af5b91caeb6d88fdcdeccad91f540135cc49677cb236193463ec633825",
+      "candidate": "0c3d7200062f7f8d77f6f70a940dbd328703ca2e4499ce42e1301cded2b6f9d7",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-principiante-2",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-principiante-1-0--quiz",
+        "reading-principiante-2-0--quiz"
+      ],
+      "prior": "72313d94dd09393477779ebacdefeebd68132f18d7fd720a0fc556b79e402349",
+      "candidate": "46ee5b93a57c88451592704328c619d020a43ca578dd3521b8b222a1cd7c94f4",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-principiante-3",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-principiante-2-0--quiz",
+        "reading-main-quiz-v1-principiante-0"
+      ],
+      "prior": "1595b938c0d6820a28446c423affb26305926084cc57e011c272f51cf5cbe5f3",
+      "candidate": "9d43bd5d05351f470c994779f96ac343a20bd045bc01dcb2e5bb2a34f4136b4b",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-principiante-4",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-main-quiz-v1-principiante-0",
+        "reading-main-quiz-v1-principiante-1"
+      ],
+      "prior": "566af5c98b0701e9ee91c31ddcdd3aa748397132ae9528969be94dea7bc3cb89",
+      "candidate": "45cbc914240fa0c04da4832623d73ec4fb147d51b63a42646a8fad1335b4682c",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-principiante-5",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-main-quiz-v1-principiante-1",
+        "reading-main-quiz-v1-principiante-2"
+      ],
+      "prior": "d18ea0d47a309defc7965a168efef98a3e5bb8d60d29338bbc57d7d58e5ff5a5",
+      "candidate": "ba7e744c096fe27d3571e233f953d623d599032cf1a0f018949e1d443047bacc",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-principiante-6",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-main-quiz-v1-principiante-2",
+        "reading-main-quiz-v1-principiante-3"
+      ],
+      "prior": "f69efee8c099ce2b1f11db52674120d785605b56e1cc049efbf550ed287ae338",
+      "candidate": "27d5b4c3ceffde4d3633c5c5b7bac4efa4b92706bc26c67e82f226a755d5afbf",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-principiante-7",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-main-quiz-v1-principiante-3",
+        "reading-main-quiz-v1-principiante-4"
+      ],
+      "prior": "655a9114d766e0a952596e6d3f3551c5eb2abeb42b38f25906a85794bc2c2d17",
+      "candidate": "cbcb44249d840dc529a4a02e8c5a3029e9c3805137e45b1b6177d33a38cf2068",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-principiante-8",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-main-quiz-v1-principiante-4",
+        "reading-main-quiz-v1-principiante-5"
+      ],
+      "prior": "5d281c2dcf5c91d2c77f734f8814b6fdf484d1a92a32aa489341dac8be03243e",
+      "candidate": "2e42bccacb37ba0f04f17047d30a57654a13ef3f7cdc8dc5cb9882b7c1bac784",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-principiante-9",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-main-quiz-v1-principiante-5",
+        "reading-main-quiz-v1-principiante-6"
+      ],
+      "prior": "68f2dfaf9987c08421a2fd481c0bc0293a4f189bc6ef8fe436557cedbbeb7497",
+      "candidate": "cb962fa0cfe0b1b6c6aa5b2b9b444ce38fc4636fb5fc2084079e259db7651f01",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-principiante-10",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-main-quiz-v1-principiante-6",
+        "reading-principiante-0-0--quiz"
+      ],
+      "prior": "f698059b0ad75d2501d00a3923d568b9bc90f54600b80bcfe052bba5006e8447",
+      "candidate": "3c96fa43321aec17aa7ff708e010ced55b7e7c5c86cbbcc8b4fd3ee4b7526310",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-principiante-1",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-principiante-0-0--quiz",
+        "reading-principiante-1-0--quiz",
+        "reading-principiante-2-0--quiz"
+      ],
+      "prior": "3387192e84730d89d6e7fed4051e22729e0555c09df12567f2005e94da39dcf5",
+      "candidate": "bbf3f25edf666e099271781c6339a847f928cccca3cfe01c1302ef782c3e972c",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-principiante-2",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-principiante-1-0--quiz",
+        "reading-principiante-2-0--quiz",
+        "reading-main-quiz-v1-principiante-0"
+      ],
+      "prior": "7dc341ccdf9b08e507e6047fe8c6b821a91d50184a344716019f96f9893ae3d1",
+      "candidate": "c3f3bddd013de1b9386951199c48369bb233bd51c1409464262a9e223965976e",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-principiante-3",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-principiante-2-0--quiz",
+        "reading-main-quiz-v1-principiante-0",
+        "reading-main-quiz-v1-principiante-1"
+      ],
+      "prior": "783b60e50f847362a0abaa71b2d4eaf149fb69bc7dd7782f1aaa95ddf37ca8b3",
+      "candidate": "de6642b8d25ce8e713322e1c21dbc4a1928e9308fc914126b58e92186bb2a18e",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-principiante-4",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-main-quiz-v1-principiante-0",
+        "reading-main-quiz-v1-principiante-1",
+        "reading-main-quiz-v1-principiante-2"
+      ],
+      "prior": "d8df45d09fe4b449fbaddcc8629b55f698d5c89accaf63b0c5bf3d7a5cb333c9",
+      "candidate": "43493002cc6bbe0e0785a78f8c6a41eaa5a3e59973c450a388f2e566e7750bef",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-principiante-5",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-main-quiz-v1-principiante-1",
+        "reading-main-quiz-v1-principiante-2",
+        "reading-main-quiz-v1-principiante-3"
+      ],
+      "prior": "9cd309b212237fc5bd6c63ceffac3bf26872d4f5d27d1c9cb443be85db95088c",
+      "candidate": "402d042e0220e46c0b1853f8d50ff3798f8221ab7e8baa7eb83f048402ebc988",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-principiante-6",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-main-quiz-v1-principiante-2",
+        "reading-main-quiz-v1-principiante-3",
+        "reading-main-quiz-v1-principiante-4"
+      ],
+      "prior": "ce7ba61b3c189c1d628044d04df29a8fddd441adf46c90400e4b531852623f83",
+      "candidate": "b12f76e804e98044495e2b6053edf4c9652c98a057fb4fec57795b5060165cd6",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-principiante-7",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-main-quiz-v1-principiante-3",
+        "reading-main-quiz-v1-principiante-4",
+        "reading-main-quiz-v1-principiante-5"
+      ],
+      "prior": "d4e590cf83e51cefc8344fafee1f5eb303640a8e654c6b44aaf00324d6bea515",
+      "candidate": "0a866dcce93435ed985708d0361da3e83e1d5251b77c427c0133de8895d9fa39",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-principiante-8",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-main-quiz-v1-principiante-4",
+        "reading-main-quiz-v1-principiante-5",
+        "reading-main-quiz-v1-principiante-6"
+      ],
+      "prior": "1cce82f6fe3a82630b419acf83ba94457468fd1d03c1135fa67dc0ba8f09e32b",
+      "candidate": "1f2d7e6c992dc9d996a193b5c34a088bf8cce42bec30e695e7b019e34f8f7953",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-principiante-9",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-main-quiz-v1-principiante-5",
+        "reading-main-quiz-v1-principiante-6",
+        "reading-principiante-0-0--quiz"
+      ],
+      "prior": "a9f14b1df92e8646ea6ac85c5746ccf81901b067a7f529f6ff531d91ad767656",
+      "candidate": "325c17564107fc501ba234c3e657668841897750bd4a2c79e43bddf8c0ff1af4",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-principiante-10",
+      "level": "principiante",
+      "sourceIds": [
+        "reading-main-quiz-v1-principiante-6",
+        "reading-principiante-0-0--quiz",
+        "reading-principiante-1-0--quiz"
+      ],
+      "prior": "dfc8e46459960544f8a1e1306f582d723b389c630ab5eb060dbddc033dbf7f40",
+      "candidate": "3ffa00fbee34d6002ccd935bf4cc34fe14f32d8356380487b9ab9c6c23f2c9ba",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-1",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-intermedio-5-0--quiz",
+        "reading-main-quiz-v1-intermedio-8"
+      ],
+      "prior": "d1fb0f9b15c4a80eeba8c9aea0837b1bf2277fd73ffb5535f4ba8a8d3155a6ee",
+      "candidate": "47c84968535084062af18e86389e678e767759e0d5abab77aff91bbdb124cbb5",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-2",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-7",
+        "reading-main-quiz-v1-intermedio-9"
+      ],
+      "prior": "ba2a0500974c37a6f64af757e677df37d08758eb8292df6af3e83c91c77e4f85",
+      "candidate": "5340a39588f08bcab69c767e0d76387c0545a59066048771b130e390e8498470",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-3",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-8",
+        "reading-main-quiz-v1-intermedio-10"
+      ],
+      "prior": "22c8ae73a33be4988790fd55c75a98061ecf29d9e7e50d8ff199f14110383c44",
+      "candidate": "d3215f10ecc70d83dd762784f45fa5a764d789e5e4350f91a0ade3ad344f9be8",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-4",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-9",
+        "reading-main-quiz-v1-intermedio-11"
+      ],
+      "prior": "8fd44d84574b6459682c2d460f6f3fdf16c3c18e4431f7c27e65f45e56999e46",
+      "candidate": "85decf109cd12f11ba175d2f5ffd03b1ec8ca87c957caa797406d73504e3dbb0",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-5",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-10",
+        "reading-main-quiz-v1-intermedio-12"
+      ],
+      "prior": "34cd26a4dd08ceda1ebebbd7c402fe8fa98b93b30e4024beda655639a3433671",
+      "candidate": "5a74f77d408806a08ffb95cbbdfdb296add187e58b83a3021feccdd1da6d310a",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-6",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-11",
+        "reading-main-quiz-v1-intermedio-13"
+      ],
+      "prior": "cc809bfc3ba682a30725dc24fa271f31835aeb7e5e7e7dd13d974a3e8c56ba26",
+      "candidate": "3d7947e865a71559620277746c65043e9dea8ba963b9c16f64797594b9bfd69e",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-7",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-12",
+        "reading-main-quiz-v1-intermedio-14"
+      ],
+      "prior": "c2c93f55fe517dd59638b96edf97f3d00ec8d975af805d775b82af5a38d89905",
+      "candidate": "188ef7e863f1458815e394cc3520b5e1a3eea1ae07a9aaef11d345525b90b458",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-8",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-13",
+        "reading-main-quiz-v1-intermedio-15"
+      ],
+      "prior": "0a882ac3de03179311cf231bca409a16611df41f700a83656463e086602566ef",
+      "candidate": "05942d7ccb222493d2406d630750b4b90ccf07bcc99e1a6eba145103235579cb",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-9",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-14",
+        "reading-main-quiz-v1-intermedio-16"
+      ],
+      "prior": "4e4962cf01b3f4003bc0e8d2b90c9cb5f4cfe5cff26cd954093d4e4a18729215",
+      "candidate": "3cdcfde37df3dd1cd497fa9ff7e9e4769e98b6134cbef3027399bcfab73465e2",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-10",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-15",
+        "reading-main-quiz-v1-intermedio-17"
+      ],
+      "prior": "ef25c44989e688bea31a80bcaab7e02a6bb9e6786696ceb84e4d93291b1ecfe5",
+      "candidate": "316fd44d3e63f0cd96acdc3be8be0326ffcd80ee8457058212418c47ff145e3e",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-11",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-16",
+        "reading-main-quiz-v1-intermedio-18"
+      ],
+      "prior": "57d060d1af941a3540c7eba15e2fc402fa8eaa8d251dca11244dcae101508f2a",
+      "candidate": "017f14bd5ceaad215c6fc141ad3e4539db9b29f378a348359025fbc0954c27d4",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-12",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-17",
+        "reading-intermedio-3-0--quiz"
+      ],
+      "prior": "10c95baa2baea0587e4e5cb7b776b6668e97e486848e7e44e174456f7b18e175",
+      "candidate": "a8e4aad20a12a5ebb324368dd70d781182987bd9b490423f1b1fff2663f617df",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-13",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-18",
+        "reading-intermedio-4-0--quiz"
+      ],
+      "prior": "e2c8bde517b8df0bd9530745a397078b08d4102975d310e7e827948bf75052cf",
+      "candidate": "aa2e1f8030e68293c7e2569024d492bf0cbe264db6efce45487029d75ee8a1ca",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-14",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-intermedio-3-0--quiz",
+        "reading-main-quiz-v1-intermedio-7"
+      ],
+      "prior": "bec10c247f7b5ef76f21b286be8249928dcfaf4ed51adb491cf9b7b538165800",
+      "candidate": "66419789ba78aee743bf1e53fbf7fd2ceee21202068a77155a463affc58ec5a8",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-15",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-intermedio-4-0--quiz",
+        "reading-main-quiz-v1-intermedio-8"
+      ],
+      "prior": "15267c445fd2c628ca2c6eeb8211a8db43f3c7b2229f80ff296c9f5cf474f090",
+      "candidate": "e634eea40a5b07573da3ab02d96f27b948b8aa04e24f6b290608b763253c39d4",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-16",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-intermedio-5-0--quiz",
+        "reading-main-quiz-v1-intermedio-9"
+      ],
+      "prior": "89ec8aad80c1b990cb00bb7444afb64a2fcf77d3c836ec68ad5546d43045d37f",
+      "candidate": "826e41483acb0054acaf93e5d42d7f00fe392494a2527701f090606dc9143ada",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-17",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-7",
+        "reading-main-quiz-v1-intermedio-10"
+      ],
+      "prior": "ac67736c2bd9cc744cbbbe0e8f3efff2c775f95ff86c510be8e068dba4e81f3e",
+      "candidate": "edfc2e23afa2f7c9fe221bc4a66e891a1470d2c4e8caf8e19b020d612ddce129",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-18",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-8",
+        "reading-main-quiz-v1-intermedio-11"
+      ],
+      "prior": "310e423f5afe87c5e475893416cd672dd634629216f54536ae42860cb3a0536b",
+      "candidate": "4dfe3594d98b40b233b91d7399e757ac14d8401e64e8d6907292b37a94b1bec6",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-19",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-9",
+        "reading-main-quiz-v1-intermedio-12"
+      ],
+      "prior": "e8ccbec171cf7bc6bd28ff64bd3a576a3af80319836d2b568f2bca5d37ca0480",
+      "candidate": "47e57bf1491e8776ce44fd3bc9961cad3f8a68cc03da17804298ab62e2945e78",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-intermedio-20",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-10",
+        "reading-main-quiz-v1-intermedio-13"
+      ],
+      "prior": "e978639eeda04c7d83ea8e80f4b57f677f74eadc08aef3749d6459b1a70b4cfc",
+      "candidate": "eb5b9e92339de7af190a030819ff4bb35d66dcec3389e01098f6ae548cda00d6",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-intermedio-1",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-8",
+        "reading-main-quiz-v1-intermedio-10",
+        "reading-main-quiz-v1-intermedio-11"
+      ],
+      "prior": "b66870becb9a6cdfbb5eed40af7e62403c9a275160776f633b81b166f45c1aa3",
+      "candidate": "116fe579991785f44db8e911d4774425b31eeae9d4ab2b3c15f7d168a7b81bdb",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-intermedio-2",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-9",
+        "reading-main-quiz-v1-intermedio-11",
+        "reading-main-quiz-v1-intermedio-12"
+      ],
+      "prior": "b28d2186b06aaacf7efe8074c2ac97800700d432b64dbea9ca1d67f7bc5f4245",
+      "candidate": "4ef20674863e75e52b3facce95651bdbb3a316f31c6177bef417099f92bb0158",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-intermedio-3",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-10",
+        "reading-main-quiz-v1-intermedio-12",
+        "reading-main-quiz-v1-intermedio-13"
+      ],
+      "prior": "05d3e0016c322cfd2b5c3fe052f5dc4f137c6739142291d0a15bea34bb91d5ef",
+      "candidate": "8d1f6373c34528e899846c920aa2ffe0398606259b5eaa98b6147132893710f1",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-intermedio-4",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-11",
+        "reading-main-quiz-v1-intermedio-13",
+        "reading-main-quiz-v1-intermedio-14"
+      ],
+      "prior": "6aa20d352ba6f00153c853d4f749fa7c35231555cdb8fc9d66a8e4935acb149c",
+      "candidate": "d639b273c529169f0d91193c339b93146c3bc044e687fbe69e346373eed1bcc3",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-intermedio-5",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-12",
+        "reading-main-quiz-v1-intermedio-14",
+        "reading-main-quiz-v1-intermedio-15"
+      ],
+      "prior": "0be440e7f0e59d41099990a59025258f1f8f52a9579828e3c93204d66a5f1687",
+      "candidate": "9f2f3405334c9cf247bdf3dca7e18218f9f963bbe65356968218fa4c80f703a6",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-intermedio-6",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-13",
+        "reading-main-quiz-v1-intermedio-15",
+        "reading-main-quiz-v1-intermedio-16"
+      ],
+      "prior": "3ce8670cbb0430b2d6c601f197792e76599f5f9646718d3a2b939113adfbb2ef",
+      "candidate": "12ede4ac05ba839620f5f7977de7bb65c59c03fd32edf728f573f20546bf7095",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-intermedio-7",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-14",
+        "reading-main-quiz-v1-intermedio-16",
+        "reading-main-quiz-v1-intermedio-17"
+      ],
+      "prior": "13e96609c84504431e597e011aa7e530b949654bc64c2729f2a41abee894ee23",
+      "candidate": "95476c5c6dbbfbd9b91cf68d020c4ad5603b89d350a413b24d60533e90dcf626",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-intermedio-8",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-15",
+        "reading-main-quiz-v1-intermedio-17",
+        "reading-main-quiz-v1-intermedio-18"
+      ],
+      "prior": "935feaaf6025ca87f354937068b2ef91e630b86a0f7144ffc8bf9a47392e9034",
+      "candidate": "2d133968edd528f162755f6eee2ba81bd93f10267fde9cec8bb262ab35e84647",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-intermedio-9",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-16",
+        "reading-main-quiz-v1-intermedio-18",
+        "reading-intermedio-3-0--quiz"
+      ],
+      "prior": "c03fbcebf13296334f1d6e9591033ff570ea8fe3f174db47e92f16836a3dc74a",
+      "candidate": "ead133ee394d0809a517ebacd28a81c84dfe8d3f7891070510e982a84b763ed2",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-intermedio-10",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-17",
+        "reading-intermedio-3-0--quiz",
+        "reading-intermedio-4-0--quiz"
+      ],
+      "prior": "1d8b0237d3aa509c686ad9311868d94f07ff5ac05028265814f86c68a7ba0fce",
+      "candidate": "c9a81821955bc580b991a321b2db09990a5227ba6cf5c196b13ae72fae9ee351",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-intermedio-11",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-18",
+        "reading-intermedio-4-0--quiz",
+        "reading-intermedio-5-0--quiz"
+      ],
+      "prior": "55c0bc22f55c8e5351d826203832cf18793dd9bffae68839e17fd1b9b8992876",
+      "candidate": "87f0b3b237072945117a7391bc2a7301f18090d58d470d8b7e7d87660839134f",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-intermedio-12",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-intermedio-3-0--quiz",
+        "reading-main-quiz-v1-intermedio-7",
+        "reading-main-quiz-v1-intermedio-8"
+      ],
+      "prior": "09eb6fff58ac0809e3e6c368f99d37706f5a6aa7fca110e008281a3e16f975c7",
+      "candidate": "e48f23c8433108fcf13174b86db86b060bd5e21f5261a46fa605131fbd91bf62",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-intermedio-13",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-intermedio-4-0--quiz",
+        "reading-main-quiz-v1-intermedio-8",
+        "reading-main-quiz-v1-intermedio-9"
+      ],
+      "prior": "48de2948256c7fd658224148b3d86440f6f7b3a0bf65acf7bdf9ded99a86899c",
+      "candidate": "87880ec372b2056413717cbe52d988283643c21777d927821a8d58720a8cefff",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-intermedio-14",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-intermedio-5-0--quiz",
+        "reading-main-quiz-v1-intermedio-9",
+        "reading-main-quiz-v1-intermedio-10"
+      ],
+      "prior": "0c07bc0b0f5dc4f36225bb8cec94847eb137ff2e9cdfbd0504ad818ad1b753b5",
+      "candidate": "197171568a1a08c7b94268626765287e43b1183551bc738035cee2eaa72facb1",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-intermedio-15",
+      "level": "intermedio",
+      "sourceIds": [
+        "reading-main-quiz-v1-intermedio-7",
+        "reading-main-quiz-v1-intermedio-10",
+        "reading-main-quiz-v1-intermedio-11"
+      ],
+      "prior": "3bfa69883b1c8f82ff2a5e2e3c5abf6f04a683c91ec5635874b04ebd0f373ee6",
+      "candidate": "82c9b799e0a68a49deb4ba127482b4676e9de36de1671cd26cd01aa7192aa29e",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-1",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-30",
+        "reading-main-quiz-v1-avanzado-32"
+      ],
+      "prior": "d52a560b0517151da685de4fcbe67fce16019c311e3433a788c222ced3bf3f18",
+      "candidate": "9b5b7b809e0520309e6d4dcb573b82f2d759b8085b44e7b340fa06c199e25781",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-2",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-31",
+        "reading-main-quiz-v1-avanzado-33"
+      ],
+      "prior": "8169413917afb04e565228d6af1fae50569725fac45c3a66b5aecc715294b9e6",
+      "candidate": "db85bab649e03f52adf637e9fa02ca2cf2be600d3c0db7a47941e4df5e9164e3",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-3",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-32",
+        "reading-main-quiz-v1-avanzado-34"
+      ],
+      "prior": "e128bd096b250b4d8446cfa22f58ae24e822d365a2a974c894fc0a9041cac47b",
+      "candidate": "4ccce17e52846622192ed12ad356f01c4e85d4b00e87421a0750df6d9f4449ac",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-4",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-33",
+        "reading-main-quiz-v1-avanzado-35"
+      ],
+      "prior": "fe78e5cdc174a73981e9dd139f54636e5d22275995f78397978b8d2cd58af77c",
+      "candidate": "624940856463193c7253c18b5ad50c56a1268289898361e1e8b46a23ff24a38b",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-5",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-34",
+        "reading-avanzado-6-0--quiz"
+      ],
+      "prior": "272565c81b1d148a953713bc760989fec553471386230756dd830d02dad7c754",
+      "candidate": "e04022bba6bf1bf846789c0496d1f4308b9d0e718292a3e274ef2e530758c654",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-6",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-35",
+        "reading-avanzado-7-0--quiz"
+      ],
+      "prior": "699449972c91b3a45235617732ef0b39400d115979f0c38428a2d931996c383a",
+      "candidate": "e72f08e172bf397be24a71cd9978590d6a14eec19feb2a78c9d623ee088a8909",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-7",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-avanzado-6-0--quiz",
+        "reading-main-quiz-v1-avanzado-19"
+      ],
+      "prior": "25e5e37e8f726b40b7d167a476a542ed80a19a511beb0f7717e8697a75ae3c22",
+      "candidate": "54ab6a7590aa0e4590fe325bbc1b740b993565e92394cf74bb2ce5b5cccb85ec",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-8",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-avanzado-7-0--quiz",
+        "reading-main-quiz-v1-avanzado-20"
+      ],
+      "prior": "76e972f459cec42013be7f19aa33bcc3eb5dfc83b936b84e5d4c03513433d950",
+      "candidate": "91f171afb5743351294a554a9fb9e85e36178684950f5703a8c4f8b3280f5ff9",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-9",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-avanzado-8-0--quiz",
+        "reading-main-quiz-v1-avanzado-21"
+      ],
+      "prior": "34b951d29b148e26afe5404d01d0da47299404c9571e51d70494714f301550e3",
+      "candidate": "a24ea97fd28106e01ad535366d7ac0f5860ade5b3751558e97ad101cdac43603",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-10",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-19",
+        "reading-main-quiz-v1-avanzado-22"
+      ],
+      "prior": "4d4c1b895ab487ecb4d7ebed4f1c946b49e885e75465b7c39cd4ca3f7491db11",
+      "candidate": "ff484ec1197d0c6e3ff9e74063dc01e3081386ef7f06c8b54d6e0280e3e10d7c",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-11",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-20",
+        "reading-main-quiz-v1-avanzado-23"
+      ],
+      "prior": "c1db8bda991cb58f757cb002edfb58fdadec51ca531ea4eb440aba640466c388",
+      "candidate": "efdd537d0b855248a9c3e29a5960787475d7c0268779a7f165069ca468400803",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-12",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-21",
+        "reading-main-quiz-v1-avanzado-24"
+      ],
+      "prior": "0194cc5a0374cb49497467dfc6aae37b2b7c670e021f2e3021fdadec05cefee7",
+      "candidate": "7521dbe5f480542d70d1be7394bff83ebf3331d6b5cbd51c53d49bac7f1a70d0",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-13",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-22",
+        "reading-main-quiz-v1-avanzado-25"
+      ],
+      "prior": "73ac7448462d33ba2ae4ca0b130299e5871dedee587e743a6e0e8ea20dd72eaa",
+      "candidate": "146fbc64dd98a5a51431390fa86d1e620fc5b1d3af9059ed281a58200ca41ef2",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-14",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-23",
+        "reading-main-quiz-v1-avanzado-26"
+      ],
+      "prior": "2d9c3442dd7017e182aa24ee8b97fa3d9becca58b5a9acbee6e8b02a5bd479b8",
+      "candidate": "84d714bd2ca9e03e924063f91a939f2ea5ec4625c8c9c77f803c67f5658c1e62",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-15",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-24",
+        "reading-main-quiz-v1-avanzado-27"
+      ],
+      "prior": "c1090e9c9821cb7628dd5183a556f86b2946999e2a98c4df5358c3cf22e9c98e",
+      "candidate": "f1d97a5ec96f50f044f5f9e1d726f024536302b0094c2d6102301a40cdbc5fa1",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-16",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-25",
+        "reading-main-quiz-v1-avanzado-28"
+      ],
+      "prior": "87c105672abacf587c632b6324b34f92440547a390c03933fb876facf7a48085",
+      "candidate": "fbf96a52693c14cd5cf7c7735b2f6d564d794ce5d9894c0b8530678dbf6c77de",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-17",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-26",
+        "reading-main-quiz-v1-avanzado-29"
+      ],
+      "prior": "5c9289913163336426ae9f0de1eecdc5adf3580f03bf95e0c05807cf19aeb613",
+      "candidate": "362c4c3163286041fdab928a249926dc15efc73e7dbce0061fddd779c1a20665",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-18",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-27",
+        "reading-main-quiz-v1-avanzado-30"
+      ],
+      "prior": "7ac76478ba98908bae1e380902bcb4d32b64f73fd9cb14dd96a58d525e932b96",
+      "candidate": "376b2482f77ede913f8ce68d0c22bebb7f0c69a512ad7f0c3e59411ba119b2be",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-19",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-28",
+        "reading-main-quiz-v1-avanzado-31"
+      ],
+      "prior": "f3e0c3740afd1c14bac86c8cc94a456e3693a31500ba58e910a10a1321bcf876",
+      "candidate": "9e42433cb2b44e39a73d847e17ef0f224f8e931ae498a394c41229cee477c4e1",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-20",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-29",
+        "reading-main-quiz-v1-avanzado-32"
+      ],
+      "prior": "314a76fb9ff541544a12daad23f031bc632d9e31fd2c9beb2c2fa583d093a66c",
+      "candidate": "fbcc500ff176cd183e59fdc095c34463f82a7c672d159f57caccf3ee6bcf5025",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-21",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-30",
+        "reading-main-quiz-v1-avanzado-33"
+      ],
+      "prior": "a37bdbbce9cbb1c35f662be7bc0458b7988089e792d892b2be6548ffcbe71c8b",
+      "candidate": "13613ef4674a0788fa1063f709572f06570f85b779ff777659f331662f686527",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-22",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-31",
+        "reading-main-quiz-v1-avanzado-34"
+      ],
+      "prior": "496097cabd7ee3c6cc434e80d4c1e4b21bd0597ed9b994d285240a8ec4ba6c64",
+      "candidate": "ef2668b80db82e7c1b5b38a385b52b0d753c9e6d7026e3965ce21f2c3c2b2f38",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-23",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-32",
+        "reading-main-quiz-v1-avanzado-35"
+      ],
+      "prior": "88a459a8e77c754e14ec6d83a3525ff5a7b691975855238a4b4a8cf888539059",
+      "candidate": "c87d6c2a9f734221c17c39686ca820e137e53c03cdd380a4556a73495d5a6920",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-24",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-33",
+        "reading-avanzado-6-0--quiz"
+      ],
+      "prior": "9ff53f36202a851fccfcb669bb9b79e28b8527e6b645bb12703b600db00ee4f8",
+      "candidate": "6d9322c842e71e2d33869ed93737eb6c8553964d28358a67656e80cd17116e85",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m2-reading-idea-principal-quiz-avanzado-25",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-34",
+        "reading-avanzado-7-0--quiz"
+      ],
+      "prior": "e1e6f2241487564cb630ed04c25ab51283975ef86bf61dab5f4435171e860e73",
+      "candidate": "9f70a93faa757fa721fc1f8a3359cd6577422df97835622c8f06ce823706993c",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-1",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-34",
+        "reading-avanzado-6-0--quiz",
+        "reading-avanzado-7-0--quiz"
+      ],
+      "prior": "6d2a741889d3985ed4b9a6f43c506dae6e663602439dabba42c0f5d9837b0d86",
+      "candidate": "f7c7f067909df046de09738365fe6ecb3ed5719b25d4e06651d457926eacaf5c",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-2",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-35",
+        "reading-avanzado-7-0--quiz",
+        "reading-avanzado-8-0--quiz"
+      ],
+      "prior": "83710e8a49a16e0ed0325c780b2d179349a4c23ee3073404f1df0de067791135",
+      "candidate": "c54b8f99d37445851a5bb7f2922aee31cf2dab9d3e4e3841cec81cdb8e3567bb",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-3",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-avanzado-6-0--quiz",
+        "reading-main-quiz-v1-avanzado-19",
+        "reading-main-quiz-v1-avanzado-20"
+      ],
+      "prior": "5212db4123d48c52d2aa2c8d150406c69bcf6c560654e3641bf0ae43d3f3092f",
+      "candidate": "b2a0777099bf333ffc14bf2def45024143c23ac47e050c170a2d51b3b0de1685",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-4",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-avanzado-7-0--quiz",
+        "reading-main-quiz-v1-avanzado-20",
+        "reading-main-quiz-v1-avanzado-21"
+      ],
+      "prior": "4f98b6e9734dad0f99e1d1ddd702dc4f7251607c01f3e0ba385eafa456f6d20c",
+      "candidate": "bca6f0daac6ce19942cbd1dd23cadc0fb23207b22a2f2e29d3fde13f46f55db2",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-5",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-avanzado-8-0--quiz",
+        "reading-main-quiz-v1-avanzado-21",
+        "reading-main-quiz-v1-avanzado-22"
+      ],
+      "prior": "204e990048ff781ebd412dc09d792b68ad527adf820ff2c8aa3a993eb7fa0e62",
+      "candidate": "f3e5a1e8981fc1be8966a8eb8355f1f9f421390114e921992bdc934898817817",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-6",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-19",
+        "reading-main-quiz-v1-avanzado-22",
+        "reading-main-quiz-v1-avanzado-23"
+      ],
+      "prior": "a7509253b4d2c58a70750f3e971105022261a1a1af52ffb54a48e2398d16965c",
+      "candidate": "625ea515107b25ad98cf2ce16a77fb72556df2c2db9e54d14aa896953853c671",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-7",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-20",
+        "reading-main-quiz-v1-avanzado-23",
+        "reading-main-quiz-v1-avanzado-24"
+      ],
+      "prior": "6ad99e4fab8f19c0bdd7a910bf9c6ccbb958e60a3a1eb2f5c31b56aa48eec59b",
+      "candidate": "19818fc12cc4e2fef9d41bc7358794b653f553cfcf8ddede05591f87460ea90d",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-8",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-21",
+        "reading-main-quiz-v1-avanzado-24",
+        "reading-main-quiz-v1-avanzado-25"
+      ],
+      "prior": "bb9a9236ed2d6f3e1f4908f02cde5ecd25e057c9ef779b0fa876350ce413328d",
+      "candidate": "da2995967d559e5f657a63a3bf2a66ccb2e36b8a6cbbb4fab411818daf480c76",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-9",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-22",
+        "reading-main-quiz-v1-avanzado-25",
+        "reading-main-quiz-v1-avanzado-26"
+      ],
+      "prior": "7df6cf9e02c66940289c30318ca38815a6501df5fa122e7a7bcafc9c773652ad",
+      "candidate": "d0b8f4ec775d60ad06776f4f8aabbdc314d631064868e5f62535f033fa8445d9",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-10",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-23",
+        "reading-main-quiz-v1-avanzado-26",
+        "reading-main-quiz-v1-avanzado-27"
+      ],
+      "prior": "8fef0bd3186fede3a887a7bddceb78cfe44510c7f7a0aa815a2e05acab159bd5",
+      "candidate": "49f17fc48a3543b1de8ddffd49694dfa97ef62c0df5575773d9c98291c16352e",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-11",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-24",
+        "reading-main-quiz-v1-avanzado-27",
+        "reading-main-quiz-v1-avanzado-28"
+      ],
+      "prior": "3e6edd83e204463c0094e3950d05538ef1548798a3b1fbabfc33473c8e7fd014",
+      "candidate": "927ce0d7e9aa7dc20e372b688ef2221f9485c5b1ab4b93f26da16a3262afa1d5",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-12",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-25",
+        "reading-main-quiz-v1-avanzado-28",
+        "reading-main-quiz-v1-avanzado-29"
+      ],
+      "prior": "1360cd28936862e92ba757d4fefb85fa772b15cc93127734c63bdc9175321775",
+      "candidate": "c02e3861a4f21ba9f1b55cef5a2d0b3a866c0b25d3c7db2edbfa6e45d6c262a2",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-13",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-26",
+        "reading-main-quiz-v1-avanzado-29",
+        "reading-main-quiz-v1-avanzado-30"
+      ],
+      "prior": "2c835c0167b083d670404baea116b8aba6f6a0470b70e9c2933d95b4f529a638",
+      "candidate": "4f34b3938d66f6d3cbe971912f692403b1d23d1de5d03c923639686fd2ea43c6",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-14",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-27",
+        "reading-main-quiz-v1-avanzado-30",
+        "reading-main-quiz-v1-avanzado-31"
+      ],
+      "prior": "044886c6b72ddd06517b8799f246d8942eaf094c0e0e7e449548350d6c9cb943",
+      "candidate": "7f0284d1636c544b4d55f7932a1c29cca310c10c3761f43ae782106641d23188",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-15",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-28",
+        "reading-main-quiz-v1-avanzado-31",
+        "reading-main-quiz-v1-avanzado-32"
+      ],
+      "prior": "e471bc919ec1bd19e312032f2464dad04c02fcc13af81d25533ca1e7d3efd69c",
+      "candidate": "7b895cb7add510dcbfa7abcfa8089e52e2c51b5b83c8e6b0b52e1792fdf6d7c8",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-16",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-29",
+        "reading-main-quiz-v1-avanzado-32",
+        "reading-main-quiz-v1-avanzado-33"
+      ],
+      "prior": "964e255a91f211ea9907c68e208b3d3abcf532079ee95b70aab3a858d41774ef",
+      "candidate": "b7197bf637cccbf9c02a8b418f0d4c94699ae2ce04df81799ed727e59a3d2f56",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-17",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-30",
+        "reading-main-quiz-v1-avanzado-33",
+        "reading-main-quiz-v1-avanzado-34"
+      ],
+      "prior": "848a717e52ec23e779e1414fc0cdadf60d76de46d73000dd242b76467e49fe22",
+      "candidate": "444a91c0adde807d64a142be9fd9181d866d439b7321d7f3927b54aaf233017a",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-18",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-31",
+        "reading-main-quiz-v1-avanzado-34",
+        "reading-main-quiz-v1-avanzado-35"
+      ],
+      "prior": "5fc49d40e98d172ef23ec26a7c6bf1b9cefcda4680f2d64f757c197cf52d82fd",
+      "candidate": "337c4292b0c6c15550a821f8771897fc71521eea4efc33458fe5cdfd41681b55",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-19",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-32",
+        "reading-main-quiz-v1-avanzado-35",
+        "reading-avanzado-6-0--quiz"
+      ],
+      "prior": "cc47cd329cde21632871af3c6b21385ea27bfa364f8df735f27e5fd6fc7bdde9",
+      "candidate": "63e854ce39661fd0d5ec669c05a2dde9c5e76b93461e34c7809a2d2c59baa119",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-20",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-33",
+        "reading-avanzado-6-0--quiz",
+        "reading-avanzado-7-0--quiz"
+      ],
+      "prior": "0ed3c08e5e9e243697629355cf6f2ad1424327d8fefe5a1e2739ccbed9baa5ea",
+      "candidate": "a0a609fdb6490c6e16f9f3431388de104b4249f3421eb0195acef146ca955ecc",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-21",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-34",
+        "reading-avanzado-7-0--quiz",
+        "reading-avanzado-8-0--quiz"
+      ],
+      "prior": "1478742de344f61549ed7c3d7e153a22fd4cb25ce8f43ec41220c2946a7f6b47",
+      "candidate": "79900cff0dddae1db39011094ea221a97d3842e5af9d90d2dadfc21ec01fbd50",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-22",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-main-quiz-v1-avanzado-35",
+        "reading-avanzado-8-0--quiz",
+        "reading-main-quiz-v1-avanzado-19"
+      ],
+      "prior": "b3a5f88ec767ea6459c83cc5917ba639a8842a685d23a59293e6af22ce6a2ce2",
+      "candidate": "6a294de9f2e9d084d83873f0d63d669d9bd659e0894bcdbcb0a4f32149b7fcb1",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-23",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-avanzado-6-0--quiz",
+        "reading-main-quiz-v1-avanzado-20",
+        "reading-main-quiz-v1-avanzado-21"
+      ],
+      "prior": "40c99b426cb36c0c4197115439b5bd681d0a43d9ab880754e6f7d4f0e9483717",
+      "candidate": "8ceb9b8506347f6cbd582321a2e2f7a9384ca6c212209487fdf4890b773a689d",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-24",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-avanzado-7-0--quiz",
+        "reading-main-quiz-v1-avanzado-21",
+        "reading-main-quiz-v1-avanzado-22"
+      ],
+      "prior": "7641a6bd2668ad8bbc966a58d9dbf6944d4fa541da2a3d69faff34883d183408",
+      "candidate": "9535661a6832ae8309f5908912a82033f848079cec09ea0182c00fb683c326b2",
+      "before_unique_max": false,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    },
+    {
+      "id": "m3-reading-idea-principal-quiz-avanzado-25",
+      "level": "avanzado",
+      "sourceIds": [
+        "reading-avanzado-8-0--quiz",
+        "reading-main-quiz-v1-avanzado-22",
+        "reading-main-quiz-v1-avanzado-23"
+      ],
+      "prior": "7a43f692edf639f02c65a2579399b6826f73a76fd7acac288ece906702f2caa3",
+      "candidate": "9e13686860714f27341336afa61f0c63db4a3f6215b99baf871778b104abd9c0",
+      "before_unique_max": true,
+      "after_unique_max": false,
+      "equal": true,
+      "semantic_status": "REVIEW"
+    }
+  ]
+}
