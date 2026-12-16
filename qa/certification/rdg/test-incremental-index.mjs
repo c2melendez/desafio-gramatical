@@ -954,12 +954,13 @@ test('Vocabulario R2 keeps its published dependencies after the independent Cell
 });
 
 test('ESPANOL-01 keeps Idea principal independent of the seven Vocabulario Quiz',async()=>{
- const {loadOperationalFront,currentCheckpoint}=await import('./incremental-index.mjs');
+ const {loadOperationalFront}=await import('./incremental-index.mjs');
+ // Preserve the P1 × P2 negative control at the last checkpoint before IP-03 selection.
  const {coverageRows}=await import('../../../src/lib/coverage.ts');
  const {inventoryItems}=await import('../../../scripts/inventory-items.mjs');
  const contract_path='qa/certification/rdg/contracts/ESPANOL-01-Vocabulario-en-contexto-R2.json';
  const contract=JSON.parse(readFileSync(contract_path));
- const idea=currentCheckpoint().fronts.find(f=>f.scope.subtopic==='Idea principal');
+ const idea=JSON.parse(readFileSync('qa/certification/rdg/continuity-v237.json')).fronts.find(f=>f.scope.subtopic==='Idea principal');
  const vocab={block_id:contract.block_id,scope:contract.subtopic_scope,phase:'P2',rdg_status:contract.status,contract_path,
   selection_paths:['qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R2-base-quiz.json'],ledger_paths:[]};
  const live=await loadOperationalFront(vocab);
@@ -1109,4 +1110,37 @@ test('R237 elimina la señal de longitud sin transferir decisiones a M2/M3',asyn
  for(const patch of [{active:true},{new_pass:1},{records:receipt.records.slice(1)}]){
   assert.throws(()=>loadRepairGroups(front,p=>p===front.r237_path?JSON.stringify({...receipt,...patch}):readFileSync(p)),/R237 receipt drift/);
  }
+});
+
+test('R238: selección IP-03 por hash y separación de Vocabulario en ESPANOL-01',async()=>{
+ const {readingPool}=await import('../../../src/lib/reading.ts');
+ const {selectFrozen}=await import('../select-frozen.mjs');
+ const {createHash}=await import('node:crypto');
+ const hash=item=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
+ const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v238.json'));
+ const fronts=checkpoint.fronts.filter(f=>f.block_id==='ESPANOL-01'&&f.phase==='P2');
+ const indexes=[];
+ for(const f of fronts){
+  const manifest=JSON.parse(readFileSync(f.selection_paths[0]));
+  const rows=['principiante','intermedio','avanzado'].flatMap(level=>
+   readingPool(level,f.scope.subtopic,'quiz').map(item=>({item,row:{...f.scope,level,mode:'quiz'}})));
+  const inventory=new Map(rows.map(({item})=>[item.id,hash(item)]));
+  const index=await loadFront(f,undefined,()=>inventory);
+  assert.deepEqual(index.stale_dependencies,[]);
+  assert.equal(index.counts.review,f.selected);
+  assert.equal(index.counts.new_pass,0);
+  indexes.push({block_id:f.block_id,...index,work_queue:prioritizePending(index,[])});
+  if(f.scope.subtopic!=='Idea principal')continue;
+  const selected=selectFrozen(rows,manifest,hash);
+  assert.equal(selected.length,36);
+  assert.ok(manifest.items.every(x=>x.objective_ids.join()==='IP-03'));
+  assert.deepEqual(selected.map(x=>x.item.id),rows.filter(x=>x.item.id.startsWith('reading-main-quiz-v1-')).map(x=>x.item.id));
+  const altered=structuredClone(manifest);
+  altered.items[0].content_sha256='0'.repeat(64);
+  assert.throws(()=>selectFrozen(rows,altered,hash),/Hash obsoleto/);
+  assert.throws(()=>selectFrozen(rows,{...manifest,items:[...manifest.items,manifest.items[0]]},hash),/duplicado/);
+ }
+ const d=productionDispatch(fronts,indexes);
+ assert.deepEqual(d.lanes.map(l=>l.review_candidates),[36,7]);
+ assert.throws(()=>productionDispatch(fronts,indexes.slice(1)),/missing|index|P2/);
 });
