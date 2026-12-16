@@ -510,6 +510,31 @@ export function macroSummary(m){
  return {authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',checkout:m.checkout,denominator:m.denominator,status:m.status,certified:m.certified,confirmed_minimum:m.confirmed_minimum,subtopics_observed:m.subtopics_observed,subtopic_target:m.subtopic_target,inventory_positions:m.inventory_positions,unique_inventory_ids:m.unique_inventory_ids,shared_inventory_ids:m.shared_inventory_ids,areas:list};
 }
 
+// STEM-08: local productivity view over observed windows. PASS netos,
+// integrados y publicados remain separate; candidates and green CI never add.
+export function productivityReview({windows=[],current={}}={}){
+ need(Array.isArray(windows),'Invalid productivity windows');
+ const row=(value,label)=>{
+  need(value&&typeof value==='object'&&!Array.isArray(value),'Invalid productivity '+label);
+  for(const k of ['net_semantic_pass','integrated','published'])need(Number.isSafeInteger(value[k])&&value[k]>=0,'Invalid productivity '+k);
+  for(const k of ['candidates','ci_green'])if(value[k]!==undefined&&value[k]!==null)need(Number.isSafeInteger(value[k])&&value[k]>=0,'Invalid productivity '+k);
+  return {net_semantic_pass:value.net_semantic_pass,integrated:value.integrated,published:value.published,
+   candidates:value.candidates??0,ci_green:value.ci_green??null,checkout:typeof value.checkout==='string'&&/^[a-f0-9]{40}$/.test(value.checkout)?value.checkout:null};
+ };
+ const history=windows.map((w,i)=>row(w,'window '+i)),observed=row(current,'current');
+ const sequence=[...history,observed];
+ let trailing=0;
+ for(let i=sequence.length-1;i>=0;i--){
+  const w=sequence[i];if(w.net_semantic_pass+w.integrated+w.published>0)break;trailing++;
+ }
+ const status=sequence.length<2?'MEASURE':trailing>=2?'INTERVENTION_REQUIRED':'CONTINUE';
+ return {authority:'PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS',net_semantic_pass:observed.net_semantic_pass,
+  integrated:observed.integrated,published:observed.published,candidates:observed.candidates,
+  ci_green:observed.ci_green,candidates_included_in_pass:false,ci_green_included_in_pass:false,
+  windows_observed:sequence.length,consecutive_windows_without_advance:trailing,status,
+  intervention_required:status==='INTERVENTION_REQUIRED',new_pass:0};
+}
+
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  try{
   const checkpoint=currentCheckpoint();
@@ -545,6 +570,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const coverage=coverageRows();
   const macro={...macroProjection(coverage,checkpoint.fronts,result,liveCells,inventory.groups),checkout:inventory.sha};
   const dispatch=productionDispatch(checkpoint.fronts,result);
+  const productivity=productivityReview({windows:[],current:{net_semantic_pass:0,integrated:0,published:0,candidates:0,ci_green:null}});
   const operations=result.find(f=>f.block_id==='MAT-ARIT-01');
   const criterion_dependency_evidence=operations?observeOperationsDependencyEvidence(
    operations,operations.b_execution,inventory.sha,
@@ -585,6 +611,6 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
     status:'REVIEW_REQUIRED',reason:error.message,new_pass:0};
   }
   console.error('STEM_PLAY_MACRO '+JSON.stringify(macroSummary(macro)));
-  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,continuity,criterion_dependency_evidence,cell_ce01_dependency_evidence},null,2));
+  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,continuity,productivity,criterion_dependency_evidence,cell_ce01_dependency_evidence},null,2));
  }catch(e){console.error(e.message);process.exitCode=1;}
 }

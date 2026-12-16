@@ -53,3 +53,51 @@ export function eligibility(bank,history=[]){
  return {eligible:bank.filter(q=>!seen.has(q.id)&&!seenStimuli.has(stimulusKey(q))),
   unknownHistory:[...seen].filter(id=>!known.has(id))};
 }
+import {createHash} from 'node:crypto';
+const digest=value=>createHash('sha256').update(value).digest('hex');
+const need=(ok,message)=>{if(!ok)throw Error(message);};
+const scopeOf=q=>JSON.stringify([q.area,q.topic,q.subtopic]);
+const answerOf=q=>Number.isInteger(q.correct)?q.correct:Number.isInteger(q.answerIndex)?q.answerIndex:null;
+const optionsSignature=q=>{
+ const values=(q.options??[]).map(v=>normalizeText(v)),idx=answerOf(q);
+ const correct=idx!=null&&idx>=0&&idx<values.length?values[idx]:null;
+ return {set:digest(JSON.stringify(values.slice().sort())),correct,values};
+};
+// Per-version/checkout index of IDs and fingerprints only: no prompts, options,
+// keys or personal data leave this function.
+export function identityIndex({repository='c2melendez/desafio-gramatical',checkout,version,items}={}){
+ need(/^[a-f0-9]{40}$/.test(checkout),'invalid identity index checkout');
+ need((typeof version==='string'&&version.trim())||Number.isSafeInteger(version),'invalid identity index version');
+ need(Array.isArray(items)&&items.length>0,'missing identity index items');
+ const ids=new Set(),records=items.map(q=>{
+  need(typeof q?.id==='string'&&q.id.trim()&&!ids.has(q.id)&&typeof q.prompt==='string'&&q.prompt.trim(),'invalid identity index item');
+  ids.add(q.id);
+  const options=optionsSignature(q),family=typeof q.familyId==='string'&&q.familyId.trim()?q.familyId:typeof q.family==='string'&&q.family.trim()?q.family:null;
+  return {id:q.id,state:q.candidateOnly||q.reviewStatus==='CANDIDATE'?'CANDIDATE':'ACTIVE',scope:scopeOf(q),
+   level:q.level??null,family,mode:q.mode??null,version,checkout,
+   stimulus_sha256:digest(stimulusKey(q)),prompt_sha256:digest(canonicalPrompt(q.prompt)),
+   visual_sha256:digest(JSON.stringify(q.visual??null)),option_set_sha256:options.set,
+   correct_text_sha256:options.correct==null?null:digest(options.correct)};
+ });
+ const groups=new Map();
+ for(const r of records){if(!groups.has(r.stimulus_sha256))groups.set(r.stimulus_sha256,[]);groups.get(r.stimulus_sha256).push(r);}
+ const duplicate_groups=[...groups].filter(([,rows])=>rows.length>1).map(([stimulus_sha256,rows])=>({stimulus_sha256,
+  ids:rows.map(r=>r.id).sort(),relation:rows.every(r=>r.option_set_sha256===rows[0].option_set_sha256&&r.correct_text_sha256===rows[0].correct_text_sha256)
+   ?'BLOCK_DUPLICATE_OR_OPTION_PERMUTATION':'BLOCK_MATERIAL_DUPLICATE'}));
+ return {authority:'IDENTITY_INDEX_ONLY_NO_PASS',repository,checkout,version,records,duplicate_groups,
+  distinct_stimuli:groups.size,new_pass:0,limitations:'Fingerprints and metadata only; no options, keys or prompts exported. Structural similarity is a review signal.'};
+}
+export function classifyIdentityPair(a,b){
+ need(a&&b&&typeof a.id==='string'&&a.id&&typeof b.id==='string'&&b.id&&a.id!==b.id,'invalid identity pair');
+ if(stimulusKey(a)===stimulusKey(b)){
+  const ao=optionsSignature(a),bo=optionsSignature(b);
+  const exact=JSON.stringify([a.prompt,a.passage??null,a.visual??null,ao.values,ao.correct])===JSON.stringify([b.prompt,b.passage??null,b.visual??null,bo.values,bo.correct]);
+  if(exact)return {decision:'BLOCK_EXACT_DUPLICATE',reason:'same normalized stimulus, options and key',semantic_status:'REVIEW'};
+  if(ao.set===bo.set&&ao.correct===bo.correct)return {decision:'BLOCK_OPTION_PERMUTATION',reason:'same stimulus and answer with permuted options',semantic_status:'REVIEW'};
+  return {decision:'BLOCK_MATERIAL_DUPLICATE',reason:'same normalized stimulus',semantic_status:'REVIEW'};
+ }
+ const familyA=a.familyId??a.family,familyB=b.familyId??b.family;
+ if(scopeOf(a)===scopeOf(b)&&a.level===b.level&&typeof familyA==='string'&&familyA.trim()&&familyA===familyB&&structuralSignal(a)&&structuralSignal(a)===structuralSignal(b))
+  return {decision:'ALLOW_PARAMETRIC_CONSOLIDATION_G',reason:'different stimulus with same scope, level and declared family; requires individual G review',semantic_status:'REVIEW'};
+ return {decision:'DISTINCT_OR_REVIEW',reason:'no exact material duplicate',semantic_status:'REVIEW'};
+}

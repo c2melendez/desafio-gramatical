@@ -1302,3 +1302,46 @@ test('R239: IP-03 separa 36 sucesores docentes, 55 pares y 50 tríos',async()=>{
  assert.deepEqual(records,r.records);
  assert.equal(records.filter(x=>x.anchors.length===2).length,55);
 });
+
+import {identityIndex,classifyIdentityPair} from '../../../scripts/phuma-pair-identity.mjs';
+import {createContinuityAttempt,observeContinuity,recordMoment,claimWriter} from './production-batches.mjs';
+import {productivityReview} from './incremental-index.mjs';
+test('STEM-03 Play: identity index blocks exact/permuted duplicate and allows parametric G consolidation',()=>{
+ const base={id:'a',area:'matematicas',topic:'Aritmética',subtopic:'Porcentajes',level:'basico',familyId:'porcentaje-parte',prompt:'Calcula 20% de 80.',options:['12','16','18','20'],correct:1};
+ const same={...base,id:'b'};
+ const permuted={...base,id:'c',options:['12','20','18','16'],correct:3};
+ const variant={...base,id:'d',prompt:'Calcula 30% de 200.',options:['50','60','70','80'],correct:1};
+ assert.equal(classifyIdentityPair(base,same).decision,'BLOCK_EXACT_DUPLICATE');
+ assert.equal(classifyIdentityPair(base,permuted).decision,'BLOCK_OPTION_PERMUTATION');
+ assert.equal(classifyIdentityPair(base,variant).decision,'ALLOW_PARAMETRIC_CONSOLIDATION_G');
+ const idx=identityIndex({checkout:'1'.repeat(40),version:'active-game-models',items:[base,same,permuted,variant]});
+ assert.equal(idx.authority,'IDENTITY_INDEX_ONLY_NO_PASS');assert.equal(idx.new_pass,0);
+ assert.equal(idx.records.length,4);assert.equal(idx.duplicate_groups.length,1);assert.deepEqual(idx.duplicate_groups[0].ids,['a','b','c']);
+ const serialized=JSON.stringify(idx);
+ assert.ok(!serialized.includes('Calcula 20%')&&idx.records.every(r=>!Object.hasOwn(r,'options')&&!Object.hasOwn(r,'correct')&&!Object.hasOwn(r,'prompt')));
+ assert.throws(()=>identityIndex({checkout:'bad',version:'v',items:[base]}),/checkout/);
+});
+test('STEM-06 Play: branch/SHA wait keeps attempt and M1/M2; concurrent writer claim fails closed',()=>{
+ const state=createContinuityAttempt({scope:'naturales:Célula',checkout:'1'.repeat(40),branch:'b1'});
+ const branchChange=observeContinuity(state,{checkout:'2'.repeat(40),branch:'b2'});
+ assert.equal(branchChange.attempt,state.attempt);assert.equal(branchChange.history.at(-1).restarted,false);assert.deepEqual(branchChange.moments,[]);
+ const m1=recordMoment(branchChange,{checkout:'2'.repeat(40),branch:'b2',kind:'M1'});
+ const m2=recordMoment(m1,{checkout:'3'.repeat(40),branch:'b3',kind:'M2'});
+ assert.equal(m2.attempt,state.attempt);assert.equal(m2.moments.length,2);
+ assert.throws(()=>recordMoment(m2,{checkout:'3'.repeat(40),branch:'b3',kind:'M1'}),/two ordinary moments|moment must/);
+ const claimed=claimWriter(m2,{scope:'naturales:Célula',writer:'writer-a',expectedVersion:m2.version});
+ assert.equal(claimed.writers['naturales:Célula'],'writer-a');
+ assert.throws(()=>claimWriter(claimed,{scope:'naturales:Célula',writer:'writer-b',expectedVersion:m2.version}),/stale version/);
+ assert.throws(()=>claimWriter(claimed,{scope:'naturales:Célula',writer:'writer-b',expectedVersion:claimed.version}),/scope owned/);
+});
+test('STEM-08 Play: productivity separates net/integrated/published and candidates or green CI never add',()=>{
+ const baseline=productivityReview({windows:[],current:{net_semantic_pass:0,integrated:0,published:0,candidates:5,ci_green:9}});
+ assert.equal(baseline.authority,'PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS');assert.equal(baseline.status,'MEASURE');
+ assert.equal(baseline.net_semantic_pass,0);assert.equal(baseline.candidates_included_in_pass,false);assert.equal(baseline.ci_green_included_in_pass,false);
+ const intervention=productivityReview({windows:[{net_semantic_pass:0,integrated:0,published:0,candidates:12,ci_green:4}],current:{net_semantic_pass:0,integrated:0,published:0,candidates:20,ci_green:8}});
+ assert.equal(intervention.status,'INTERVENTION_REQUIRED');assert.equal(intervention.intervention_required,true);
+ assert.equal(intervention.net_semantic_pass,0);assert.equal(intervention.candidates,20);
+ const progress=productivityReview({windows:[{net_semantic_pass:1,integrated:0,published:0}],current:{net_semantic_pass:0,integrated:1,published:0}});
+ assert.equal(progress.status,'CONTINUE');
+ assert.throws(()=>productivityReview({current:{net_semantic_pass:-1,integrated:0,published:0}}),/Invalid productivity/);
+});
