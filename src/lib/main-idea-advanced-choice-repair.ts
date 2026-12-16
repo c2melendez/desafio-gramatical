@@ -83,7 +83,7 @@ const reviews=[
     "answer": 2,
     "options": [
       "La valoración de las becas de transporte mediante el aumento posterior de asistencia.",
-      "La comparación de los efectos de cambiar horarios en escuelas con nuevas becas.",
+      "La comparación de efectos de horarios en escuelas con becas.",
       "La cautela necesaria para atribuir resultados cuando existen cambios simultáneos.",
       "La descripción de las dos medidas que coincidieron con el aumento de asistencia."
     ],
@@ -108,7 +108,7 @@ const reviews=[
       "La comparación del desempeño sanitario de ambas regiones ajustando las tasas solo por la edad.",
       "La comparación de tasas sanitarias condicionada por diferencias demográficas y metodológicas.",
       "La identificación de diferencias en edades y definiciones de consulta de ambas regiones.",
-      "La clasificación de las regiones según el promedio de sus tasas de atención."
+      "La clasificación de regiones según el promedio de sus tasas."
     ],
     "reasons": [
       "Además de la edad, las definiciones de consulta afectan la comparabilidad.",
@@ -129,7 +129,7 @@ const reviews=[
     "answer": 0,
     "options": [
       "La evaluación contextual de testimonios tardíos mediante comparación documental.",
-      "La identificación de discrepancias cronológicas entre las entrevistas del archivo.",
+      "La identificación de discrepancias entre las entrevistas del archivo.",
       "La selección de testimonios únicamente cuando cuentan con documentos contemporáneos.",
       "La reconstrucción de una cronología común mediante la coincidencia de recuerdos."
     ],
@@ -177,7 +177,7 @@ const reviews=[
       "La atribución del incremento de contaminación a la expansión de las fábricas.",
       "La comparación de instrumentos como medio para confirmar el aumento de emisiones.",
       "La necesidad de separar cambios reales de cambios en la capacidad de detección.",
-      "La instalación de sensores y el incremento posterior de episodios registrados."
+      "La instalación de sensores nuevos y el incremento posterior de episodios registrados en la ciudad."
     ],
     "reasons": [
       "La columna hace esa atribución sin pruebas adicionales.",
@@ -244,7 +244,7 @@ const reviews=[
     "answer": 3,
     "options": [
       "La descripción de las dos clases de materiales de lectura incluidas en los formularios.",
-      "La estimación de hábitos nacionales mediante la combinación de ambos porcentajes.",
+      "La estimación de hábitos nacionales combinando ambos porcentajes.",
       "La evaluación de la exactitud de las encuestas según la diferencia entre sus porcentajes.",
       "El efecto de las definiciones y preguntas sobre la comparación de encuestas."
     ],
@@ -384,7 +384,7 @@ const reviews=[
       "El efecto de la medida municipal en la asistencia a las bibliotecas puede estimarse a partir de los distritos cuyo promedio anual mejoró.",
       "Los resultados de asistencia a bibliotecas deben interpretarse considerando diferencias entre distritos y selección de participantes.",
       "El estudio de asistencia a bibliotecas documentó cierres temporales en algunos distritos y diferencias de horario en las encuestas voluntarias.",
-      "Los horarios registrados en las encuestas explican las diferencias de asistencia a bibliotecas entre los distritos estudiados."
+      "Los horarios de las encuestas explican las diferencias de asistencia entre los distritos estudiados."
     ],
     "reasons": [
       "La muestra voluntaria y las diferencias de distritos no permiten aislar el efecto municipal.",
