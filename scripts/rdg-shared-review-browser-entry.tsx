@@ -21,10 +21,11 @@ if(scope==="idea-pair"){
  let round=0;
  window.addEventListener("idea-pair",event=>{
   const item=(event as CustomEvent<ReadingChallenge>).detail;
-  app.render(<main key={++round} data-round={round}>
+  const currentRound=++round;
+  app.render(<main key={currentRound} data-round={currentRound}>
    <ReadingInference item={item} isLast={false}
     report={ok=>document.body.dataset.result=String(ok)}
-    next={()=>document.body.dataset.advanced=String(round)}/>
+    next={()=>document.body.dataset.advanced=String(currentRound)}/>
   </main>);
   delete document.body.dataset.result;
  });

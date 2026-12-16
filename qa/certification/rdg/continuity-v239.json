@@ -186,7 +186,7 @@
       "phase": "P2",
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json",
-      "next_action": "Recuperar order_review en qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json y el artefacto M4 idea-pairs.json por huella. Revisar G/H/E/F y PC en los 55 M2, sin dar por resuelto el requisito de tres fuentes en los 50 M3. Conservar los 36 seleccionados. Contrastar los sucesores docentes existentes antes de reparar los 11 con máximo único. No transferir PASS a los derivados ni activar el proveedor.",
+      "next_action": "SAC M4 #448 sobre 8105956ffe341872d34fcaa5fc6a278e93bec94e, run 49733819584 job 153206131112. Reproducción Chromium de IP-03: DOM 0 frente a ronda 1 por incremento en key después de evaluar las props. Fijar ronda antes del JSX (blob ae08c73c99c90788b7ed356db1a8f70ff2d10325). Verificación local parcial Bun 1.4.5, Playwright 1.56.1, Chromium 141.0.7390.37: 55 ID × dos anchos × cuatro elecciones, 110 correctas y 330 negativas con feedback, foco y avance. Sin PASS. Exigir CI completa del sucesor. Recuperar order_review en qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json y el artefacto M4 idea-pairs.json por huella. Revisar G/H/E/F y PC en los 55 M2, sin dar por resuelto el requisito de tres fuentes en los 50 M3. Conservar los 36 seleccionados. Contrastar los sucesores docentes existentes antes de reparar los 11 con máximo único. No transferir PASS a los derivados ni activar el proveedor.",
       "contract_path": "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
       "selection_paths": [
         "qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R205-quiz.json"
@@ -363,7 +363,7 @@
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json",
       "contract_path": "qa/certification/rdg/contracts/MATEMATICAS-01-Proporciones-R2.json",
-      "next_action": "Estudio PAA: 150 PASS vigentes publicados en 8eb994d0 (PR-07 reconciliado; ver paa_study_admission_receipt). No readjudicar. Pendiente: 24 exclusivos de Simulacro (ocho por nivel), PC/PF bidireccional, G-REPASO y C09; recuperar PR #230 de PAA y los 15 candidatos PR-02–06 de Play reutilizando A–G por ID/hash, sin duplicar.",
+      "next_action": "Estudio PAA: 150 PASS vigentes publicados en 8eb994d0 (PR-07 reconciliado; ver paa_study_admission_receipt). No readjudicar. Pendiente: 24 exclusivos de Simulacro (ocho por nivel), PC/PF bidireccional, G-REPASO y C09; PR #230 PAA ya integrado. Cotejo adm-proportions-review-bilateral.mjs con Play be917f898d4d6291a80091b51bb0927880160541 y PAA e201650417e4f6f999e8423f6c148cbbcd535942 Pages 49726838661 artefacto 16965579920, marcador exacto: 13.020 cruces de Repaso y 67.500 Juegos × Estudio sin señales. El legado comparte 150 ID de Estudio. Cero exclusivos publicados por nivel. Recuperar los expedientes privados de los 24 REVIEW del segmento nativo de Simulacro antes de publicar, sin trasladar PASS. Recuperar los 15 candidatos PR-02–06 de Play reutilizando A–G por ID/hash, sin duplicar.",
       "c09": "OPEN",
       "paa_study_admission_receipt": {
         "repository": "c2melendez/academia-paa-phuma",
