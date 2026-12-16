@@ -908,13 +908,26 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  assert.ok(report.missing_historical_bindings.includes('src/lib/science-m3.ts'));
  assert.ok(!report.missing_historical_bindings.includes('src/lib/science-cell-r147-oracle.ts'));
  assert.equal(report.revalidation,'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT');
- assert.equal(report.current_revalidation.records.length,9);
- assert.equal(report.current_revalidation.positions,450);
- assert.equal(report.current_revalidation.new_pass,0);
- assert.ok(report.current_revalidation.records.every(row=>row.oracle_status==='VERIFIED'&&row.ui_paths===8));
+ // The prior receipt binds the old manifest. Never project it onto a changed runner.
+ assert.equal(report.current_revalidation,null);
  const {observeCurrentCE01Revalidation}=await import('./cell-ce01-dependency-evidence.mjs');
  const receipt=JSON.parse(readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json','utf8'));
- const input={files:report.files,historicalBlob:report.historical_receipt_blob,missing:report.missing_historical_bindings};
+ const manifest=execFileSync('git',['show',receipt.checkout+':package.json']);
+ assert.equal(manifest.toString().replace('"vite": "8.1.6"','"vite": "8.1.7"'),readFileSync('package.json','utf8'));
+ const read=path=>path==='package.json'?manifest:readFileSync(path);
+ const {scienceCE01FullCandidatePool}=await import('../../../src/lib/science-cell-ce01-provider.ts');
+ const {SCIENCE_LEVELS}=await import('../../../src/lib/science-m1.ts');
+ const live=new Map(SCIENCE_LEVELS.flatMap(level=>scienceCE01FullCandidatePool('Biología','Célula',level,'clasificar')).map(q=>[q.id,q]));
+ const lineage=JSON.parse(readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-pass.json')).lineage;
+ const historical=new Map(lineage.map(row=>[row.id,row]));
+ const input={files:bindCellCE01Graph(report.imports,read,read),historicalBlob:report.historical_receipt_blob,
+  missing:report.missing_historical_bindings,read,live,historical};
+ const prior=observeCurrentCE01Revalidation(receipt,input);
+ assert.equal(prior.records.length,9);
+ assert.equal(prior.positions,450);
+ assert.equal(prior.new_pass,0);
+ assert.ok(prior.records.every(row=>row.oracle_status==='VERIFIED'&&row.ui_paths===8));
+ assert.equal(observeCurrentCE01Revalidation(receipt,{...input,files:report.files,read:readFileSync}),null);
  const mutated=structuredClone(receipt);
  mutated.dependencies['src/lib/science-m3.ts']='0'.repeat(64);
  assert.equal(observeCurrentCE01Revalidation(mutated,input),null);
@@ -1344,4 +1357,31 @@ test('STEM-08 Play: productivity separates net/integrated/published and candidat
  const progress=productivityReview({windows:[{net_semantic_pass:1,integrated:0,published:0}],current:{net_semantic_pass:0,integrated:1,published:0}});
  assert.equal(progress.status,'CONTINUE');
  assert.throws(()=>productivityReview({current:{net_semantic_pass:-1,integrated:0,published:0}}),/Invalid productivity/);
+});
+
+test('STEM-06: reject overlapping writers across scopes, files and repositories',()=>{
+ const start=createContinuityAttempt({scope:'cell',branch:'main',checkout:'a'.repeat(40)});
+ const state=claimWriter(start,{scope:'one',writer:'A',ids:['x'],files:['qa/a'],expectedVersion:1});
+ const other={scope:'two',writer:'B',expectedVersion:state.version};
+ for(const overlap of [{ids:['x']},{files:['qa/a']}])assert.throws(()=>claimWriter(state,{...other,...overlap}),/owned/);
+ assert.throws(()=>claimWriter({...state,repository:'foreign'},other),/invalid/);
+ assert.throws(()=>claimWriter(state,{...other,files:['qa/./a']}),/resource/);
+ assert.equal(claimWriter(state,{...other,ids:['y'],files:['qa/b']}).writers['id:y'],'B');
+});
+test('STEM-08: unknown windows, revocation and conversion stay distinct from net gain',()=>{
+ const w={net_semantic_pass:0,integrated:3,published:2,eligible:4,eligible_published:2};
+ const result=productivityReview({windows:[w],current:w});
+ assert.equal(result.status,'INTERVENTION_REQUIRED');
+ assert.equal(result.eligible_to_published,0.5);
+ assert.equal(productivityReview().net_semantic_pass,null);
+ assert.equal(productivityReview({current:{...w,revoked:1}}).intervention_required,true);
+ assert.throws(()=>productivityReview({current:{...w,eligible_published:3}}),/conversion/);
+});
+
+test('STEM-07: public Cell capabilities agree with live games and Repaso without item data',async()=>{
+ const {cellProviderProjection}=await import('./incremental-index.mjs');
+ const {scienceCE01FullCandidatePool:pool}=await import('../../../src/lib/science-cell-ce01-provider.ts');
+ const plan=readFileSync('qa/certification/rdg/plans/NATURALES-01-Celula.json');
+ assert.deepEqual(cellProviderProjection(plan,pool),JSON.parse(readFileSync('qa/stem/cell-provider.json')));
+ assert.throws(()=>cellProviderProjection(plan,(...args)=>pool(...args).map(q=>({...q,explanation:''}))),/feedback/);
 });
