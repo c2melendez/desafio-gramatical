@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { readingPool } from "@/lib/reading";
 import {
+  AVANZADO_6_PASSAGE,
+  prepareAvanzado6M2Alignments,
+  prepareAvanzado6SiblingAlignments,
   prepareVocabularyQuizRepairs,
   vocabularyQuizHash,
 } from "../../qa/certification/rdg/vocabulary-quiz-ce.ts";
@@ -33,7 +37,7 @@ const witnesses = [
       "no se midieron todas las condiciones de estudio doméstico",
       "rechazaron esa conclusión causal",
     ],
-    answer: "Condiciones previas que pueden sesgar la estimación del efecto de las tutorías.",
+    answer: "Factores ajenos a las tutorías que pueden explicar la diferencia.",
   },
   {
     evidence: [
@@ -48,7 +52,7 @@ const witnesses = [
       "verificar procedencia",
       "intereses institucionales del autor",
     ],
-    answer: "El origen comprobable de la fuente, incluida su autoría y su contexto.",
+    answer: "El origen verificable: quién produjo la fuente y cuándo.",
   },
 ] as const;
 
@@ -80,7 +84,16 @@ describe("ADM C/E · Vocabulario en contexto", () => {
       expect(new Set(options).size).toBe(4);
       expect(options.filter((option) => option === witness.answer)).toHaveLength(1);
       expect(options[answer]).toBe(witness.answer);
-      for (const option of options) expect(explanation).toContain(`«${option}»`);
+      for (const [index, option] of options.entries())
+        expect(explanation).toContain(
+          `«${option}» ${index === answer ? "Correcta" : "Incorrecta"}.`,
+        );
+      expect(explanation.match(/» Correcta\./g)).toHaveLength(1);
+      // La clave no se delata por longitud.
+      const longestDistractor = Math.max(
+        ...options.filter((_, i) => i !== answer).map((o) => o.length),
+      );
+      expect(options[answer]!.length - longestDistractor).toBeLessThanOrEqual(3);
       originalDistractors.push(
         ...predecessor.options.filter((_, index) => index !== predecessor.answer),
       );
@@ -141,5 +154,100 @@ describe("ADM C/E · Vocabulario en contexto", () => {
         ),
       ),
     ).toThrow(/drift/);
+  });
+
+  it("R234 registra exactamente las huellas de los siete sucesores corregidos", () => {
+    const file = JSON.parse(
+      readFileSync(
+        "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-en-contexto-R2-successors-r234.json",
+        "utf8",
+      ),
+    );
+    const rows = prepareVocabularyQuizRepairs();
+    expect(file.summary.new_pass).toBe(0);
+    expect(
+      file.records.map((r: { id: string; candidate_sha256: string }) => [r.id, r.candidate_sha256]),
+    ).toEqual(rows.map((r) => [r.id, r.candidate_sha256]));
+  });
+
+  it("alinea Juegos, Repaso y Examen de avanzado-6 con el pasaje del Quiz", () => {
+    const quiz = prepareVocabularyQuizRepairs().find(
+      ({ id }) => id === "reading-avanzado-6-3--quiz",
+    )!;
+    expect(quiz.candidate.passage).toBe(AVANZADO_6_PASSAGE);
+    const live = (["juegos", "repaso", "examen"] as const).flatMap((mode) =>
+      readingPool("avanzado", "Vocabulario en contexto", mode),
+    );
+    const liveHashes = live.map(vocabularyQuizHash);
+    const rows = prepareAvanzado6SiblingAlignments();
+    expect(rows.map(({ id }) => id)).toEqual([
+      "reading-avanzado-6-3--juegos",
+      "reading-avanzado-6-3--repaso",
+      "reading-avanzado-6-3--examen",
+    ]);
+    for (const row of rows) {
+      const predecessor = live.find(({ id }) => id === row.id)!;
+      expect(vocabularyQuizHash(predecessor)).toBe(row.predecessor_sha256);
+      expect(row.candidate.passage).toBe(quiz.candidate.passage);
+      // Solo cambia el pasaje.
+      expect({ ...row.candidate, passage: predecessor.passage }).toEqual(predecessor);
+      expect(row.candidate_sha256).not.toBe(row.predecessor_sha256);
+      expect(row.semantic_status).toBe("REVIEW");
+    }
+    expect(live.map(vocabularyQuizHash)).toEqual(liveHashes);
+
+    const file = JSON.parse(
+      readFileSync(
+        "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-en-contexto-R2-successors-r234.json",
+        "utf8",
+      ),
+    );
+    expect(
+      file.sibling_passage_alignment.records.map(
+        (r: { id: string; predecessor_sha256: string; candidate_sha256: string }) => [
+          r.id,
+          r.predecessor_sha256,
+          r.candidate_sha256,
+        ],
+      ),
+    ).toEqual(rows.map((r) => [r.id, r.predecessor_sha256, r.candidate_sha256]));
+    expect(() =>
+      prepareAvanzado6SiblingAlignments(
+        live.map((item) =>
+          item.id === "reading-avanzado-6-3--repaso" ? { ...item, title: "Otro" } : item,
+        ),
+      ),
+    ).toThrow(/drift/);
+  });
+
+  it("actualiza LECTURA A de las composiciones M2 avanzado-6 con el pasaje nuevo", () => {
+    const rows = prepareAvanzado6M2Alignments();
+    expect(rows.map(({ mode }) => mode)).toEqual(["juegos", "repaso", "examen"]);
+    for (const row of rows) {
+      const live = readingPool("avanzado", "Vocabulario en contexto", row.mode);
+      const predecessor = live.find(({ id }) => id === row.id)!;
+      expect(vocabularyQuizHash(predecessor)).toBe(row.predecessor_sha256);
+      const [a, b] = row.candidate.passage.split("\n\nLECTURA B — ");
+      expect(a).toBe("LECTURA A — " + AVANZADO_6_PASSAGE);
+      expect(b).toBe(predecessor.passage.split("\n\nLECTURA B — ")[1]);
+      expect(row.candidate.passage).not.toMatch(/llamó confusores/);
+      expect({ ...row.candidate, passage: predecessor.passage }).toEqual(predecessor);
+      expect(row.semantic_status).toBe("REVIEW");
+    }
+    const file = JSON.parse(
+      readFileSync(
+        "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-en-contexto-R2-successors-r234.json",
+        "utf8",
+      ),
+    );
+    expect(
+      file.m2_passage_alignment.records.map(
+        (r: { id: string; predecessor_sha256: string; candidate_sha256: string }) => [
+          r.id,
+          r.predecessor_sha256,
+          r.candidate_sha256,
+        ],
+      ),
+    ).toEqual(rows.map((r) => [r.id, r.predecessor_sha256, r.candidate_sha256]));
   });
 });

@@ -335,7 +335,20 @@ export function loadRepairGroups(front,read=path=>readFileSync(path)){
   const data=JSON.parse(read(path));
   need(data.scope===front.block_id&&data.authority==='INDIVIDUAL_ADJUDICATION_NO_NEW_PASS'&&data.summary.new_pass===0&&data.summary.pass===0&&
    data.records.length===7&&data.records.every(r=>r.decision==='FAIL'&&r.semantic_status==='FAIL'&&r.successor?.status==='REVIEW_NOT_ACTIVE'),'invalid Vocabulario adjudication scope');
-  return [{source:path,kind:'CANDIDATE_REPAIR',records:data.records.map(r=>({id:r.id,previous_sha256:r.content_sha256,candidate_sha256:r.successor.candidate_sha256}))}];
+  const successors=new Map(data.records.map(r=>[r.id,r.successor.candidate_sha256]));
+  let source=path;
+  if(front.r234_successor_path){
+   source=front.r234_successor_path;
+   need(source==='qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-en-contexto-R2-successors-r234.json','unexpected Vocabulario successor path');
+   const next=JSON.parse(read(source));
+   need(next.scope===front.block_id&&next.authority==='CANDIDATE_SUCCESSORS_REVIEW_NO_PASS'&&next.summary.new_pass===0&&next.records.length===7,'invalid R234 successor scope');
+   for(const r of next.records){
+    const prior=data.records.find(x=>x.id===r.id);
+    need(prior&&prior.content_sha256===r.predecessor_sha256&&successors.get(r.id)===r.previous_candidate_sha256&&r.semantic_status==='REVIEW'&&r.candidate_sha256!==r.predecessor_sha256,'invalid R234 successor chain');
+    successors.set(r.id,r.candidate_sha256);
+   }
+  }
+  return [{source,kind:'CANDIDATE_REPAIR',records:data.records.map(r=>({id:r.id,previous_sha256:r.content_sha256,candidate_sha256:successors.get(r.id)}))}];
  }
  // Explicit current pilot only; other fronts need their own repair inventory.
  if(front.block_id!=='MAT-ARIT-01')return [];
