@@ -1212,3 +1212,74 @@ test('IP-03: contraste privado de las 105 composiciones sin sustituir sus fuente
  assert.equal(new Set(records.map(r=>r.id)).size,105);
  assert.deepEqual(records,receipt.records);
 });
+
+test('R239: la estructura visible no identifica la clave en los siete subtemas',async()=>{
+ const {readingPool,READING_SUBTOPICS}=await import('../../../src/lib/reading.ts');
+ const {projectReadingOrder}=await import('./reading-composition-review.mjs');
+ const {order_review:r}=JSON.parse(readFileSync('qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json'));
+ assert.equal(r.active,false);
+ assert.equal(r.new_pass,0);
+ const observed=[];
+ // Independent observer: for each fragment in row zero, which other row repeats it?
+ const signature=q=>{
+  const parts=q.options.map(s=>s.split(/; (?:lectura B|Fuente B|Fuente C): /));
+  assert.ok(parts.every(row=>row.length===q.sourceIds.length));
+  return parts[0].map((v,i)=>{
+   const other=parts.slice(1).flatMap((row,j)=>row[i]===v?[j+1]:[]);
+   assert.equal(other.length,1);
+   return other[0];
+  }).join('');
+ };
+ for(const subtopic of READING_SUBTOPICS)for(const mode of ['m2','m3']){
+  const before=new Map(),after=new Set(),counts=[0,0,0,0];
+  const rows=['principiante','intermedio','avanzado'].flatMap(level=>readingPool(level,subtopic,'quiz')).filter(q=>q.id.startsWith(mode+'-'));
+  for(const q of rows){
+   const original=structuredClone(q),pattern=signature(q);
+   if(before.has(pattern))assert.equal(before.get(pattern),q.answer);
+   before.set(pattern,q.answer);
+   const candidate=projectReadingOrder(q);
+   assert.deepEqual(q,original);
+   assert.deepEqual({...candidate,options:q.options},q);
+   assert.deepEqual([...candidate.options].sort(),[...q.options].sort());
+   assert.equal(candidate.options[q.answer],q.options[q.answer]);
+   after.add(signature(candidate));counts[candidate.answer]++;
+   assert.throws(()=>projectReadingOrder({...q,options:q.options.with(1,q.options[0])}),/unexpected contrasts/);
+  }
+  assert.equal(before.size,4);assert.equal(after.size,1);assert.ok(counts.every(Boolean));
+  observed.push({subtopic,mode,items:rows.length,before:before.size,after:after.size,position_counts:counts});
+ }
+ assert.deepEqual(observed,r.risk);
+ assert.equal(observed.reduce((n,x)=>n+x.items,0),735);
+});
+
+test('R239: IP-03 separa 36 sucesores docentes, 55 pares y 50 tríos',async()=>{
+ const {ideaCompositions,resolveVisiblePair}=await import('./reading-composition-review.mjs');
+ const {createHash}=await import('node:crypto');
+ const digest=q=>createHash('sha256').update(JSON.stringify(q)).digest('hex');
+ const {order_review:r}=JSON.parse(readFileSync('qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json'));
+ const teachers=[];
+ for(const level of ['basic','intermediate','advanced']){
+  const provider=await import('../../../src/lib/main-idea-'+level+'-choice-repair.ts');
+  for(const q of provider[level+'MainIdeaChoiceCandidates']()){
+   teachers.push({id:q.id,content_sha256:digest(q),unique_longest:q.options.every((v,i)=>i===q.answer||v.length<q.options[q.answer].length)});
+  }
+ }
+ assert.deepEqual(teachers,r.teacher_successors);
+ assert.equal(teachers.length,36);
+ const records=ideaCompositions().map(({candidate:q,...row})=>{
+  const visible={passage:q.passage,options:q.options};
+  const pair=q.sourceIds.length===2;
+  const result=pair?resolveVisiblePair(visible):{anchors:[]};
+  if(pair){
+   assert.equal(result.expected,q.options[q.answer]);
+   assert.equal(resolveVisiblePair({...visible,options:[...q.options].reverse()}).expected,result.expected);
+   assert.throws(()=>resolveVisiblePair({...visible,passage:''}));
+   assert.throws(()=>resolveVisiblePair({...visible,options:Array(4).fill(result.expected)}));
+   for(const cue of result.anchors)
+    assert.throws(()=>resolveVisiblePair({...visible,passage:q.passage.toLowerCase().replaceAll(cue,'…')}));
+  }else assert.throws(()=>resolveVisiblePair(visible));
+  return {...row,level:q.level,anchors:result.anchors,semantic_status:'REVIEW'};
+ });
+ assert.deepEqual(records,r.records);
+ assert.equal(records.filter(x=>x.anchors.length===2).length,55);
+});

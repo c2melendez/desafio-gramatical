@@ -1,4 +1,6 @@
 // Isolated M4 fixture: explicit candidates, no public routes or admissions.
+import {ReadingInference} from "../src/components/games/ReadingGames";
+import type {ReadingChallenge} from "../src/lib/reading";
 import {createMemoryHistory,createRootRoute,createRouter,RouterProvider} from "@tanstack/react-router";
 import {MathPlaySession} from "../src/routes/matematicas";
 import {createProportionsPreviewProvider,type ProportionsGameCandidate} from "../qa/certification/rdg/proportions-game-preview";
@@ -14,7 +16,19 @@ const routes={proportions:PROPORTIONS_REVIEW,inference:INFERENCE_REVIEW,critical
 const q=new URLSearchParams(location.search),scope=q.get("route")??"";
 const app=createRoot(document.getElementById("app")!);
 
-if(scope==="proportions-game"){
+if(scope==="idea-pair"){
+ // Private M4 fixture. No preview route or test data in the public application.
+ let round=0;
+ window.addEventListener("idea-pair",event=>{
+  const item=(event as CustomEvent<ReadingChallenge>).detail;
+  app.render(<main key={++round} data-round={round}>
+   <ReadingInference item={item} isLast={false}
+    report={ok=>document.body.dataset.result=String(ok)}
+    next={()=>document.body.dataset.advanced=String(round)}/>
+  </main>);
+  delete document.body.dataset.result;
+ });
+}else if(scope==="proportions-game"){
  const mode=q.get("mode");
  if(mode!=="clasificar"&&mode!=="quiz"&&mode!=="construir")throw Error("Unknown preview mode");
  let seed=11;

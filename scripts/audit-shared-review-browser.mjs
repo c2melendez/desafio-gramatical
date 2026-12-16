@@ -14,7 +14,14 @@ const tmp=mkdtempSync(join(tmpdir(),'rdg-shared-')),bundle=join(tmp,'fixture.js'
 mkdirSync(out,{recursive:true});
 const sha=x=>createHash('sha256').update(x).digest('hex');
 let server;
-const records=[],gameRecords=[];
+const records=[],gameRecords=[],pairRecords=[];
+const checkout=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const pairs=JSON.parse(execFileSync('bun',['-e',`
+ import {ideaCompositions,resolveVisiblePair} from "./qa/certification/rdg/reading-composition-review.mjs";
+ const pairs=ideaCompositions().filter(r=>r.id.startsWith("m2-"));
+ process.stdout.write(JSON.stringify(pairs.map(r=>({...r,...resolveVisiblePair(r.candidate)}))));
+`],{encoding:'utf8',maxBuffer:4*1024*1024}));
+assert.equal(pairs.length,55);
 // Independently reviewed visible solutions for the actual candidate stimuli.
 // This oracle is not imported from the candidate or from its answer fields.
 const specs=[
@@ -73,6 +80,42 @@ try{
     const page=await context.newPage(),errors=[],third=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))third.push(r.url());});
+    if(engine==='chromium'){
+     await page.goto(origin+'/?route=idea-pair');
+     page.setDefaultTimeout(6000);
+     let round=0;
+     for(const {id,content_sha256,candidate,expected} of pairs){
+      const paths=[];
+      for(const [i,choice] of candidate.options.entries()){
+       await page.evaluate(item=>window.dispatchEvent(new CustomEvent('idea-pair',{detail:item})),candidate);
+       const view=page.locator('main[data-round="'+(++round)+'"]');
+       const buttons=view.getByRole('button');
+       await buttons.nth(3).waitFor();
+       assert.deepEqual(await buttons.allTextContents(),candidate.options,id);
+       assert.ok((await view.textContent()).includes(candidate.passage),id);
+       const fits=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2);
+       assert.ok(await fits(),id);
+       await buttons.nth(i).press('Enter');
+       const feedback=view.getByTestId('learning-feedback');
+       await feedback.waitFor();
+       const text=await feedback.textContent();
+       assert.ok(text.includes(expected)&&text.includes(candidate.explanation),id);
+       if(choice!==expected)assert.ok(text.includes(choice),id);
+       assert.equal(await page.locator('body').getAttribute('data-result'),String(choice===expected),id);
+       assert.ok(await fits(),id);
+       const next=view.getByRole('button',{name:/Siguiente/});
+       assert.ok(await next.evaluate(el=>el===document.activeElement),id);
+       await next.press('Enter');
+       assert.equal(await page.locator('body').getAttribute('data-advanced'),String(round),id);
+       paths.push({option:i,correct:choice===expected});
+      }
+      pairRecords.push({id,content_sha256,engine,version:browser.version(),profile,viewport,paths});
+      writeFileSync(join(out,'idea-pairs.json'),JSON.stringify({checkout,records:pairRecords,new_pass:0}));
+     }
+     assert.equal(round,220);
+     assert.equal(await page.evaluate(()=>localStorage.length),0);
+     page.setDefaultTimeout(30000);
+    }
     for(const spec of gameCases){
      await page.goto(origin+'/?route=proportions-game&mode='+spec.mode);
      await page.getByRole('heading',{name:/En un croquis de un sendero/}).waitFor();
@@ -94,6 +137,8 @@ try{
  }finally{await browser.close();}}
  assert.equal(records.length,specs.length*4);
  assert.equal(gameRecords.length,12);
- const paths=[entry,'scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts','src/routes/matematicas.tsx','qa/certification/rdg/proportions-game-preview.tsx','qa/certification/rdg/proportions-game-candidates.mjs'];
+ assert.equal(pairRecords.length,110);
+ console.log('ADM_IP03_M2_BROWSER '+JSON.stringify({checkout,ids:55,paths:440,new_pass:0}));
+ const paths=[entry,'qa/certification/rdg/reading-composition-review.mjs','qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json','src/components/games/ReadingGames.tsx','src/components/games/Feedback.tsx','src/components/games/LearningFeedback.tsx','src/lib/reading.ts','src/lib/m2-reading.ts','scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts','src/routes/matematicas.tsx','qa/certification/rdg/proportions-game-preview.tsx','qa/certification/rdg/proportions-game-candidates.mjs'];
  writeFileSync(join(out,'report.json'),JSON.stringify({authority:'ISOLATED_SHARED_REVIEW_BROWSER_NO_RDG_READY',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),dependencies:Object.fromEntries(paths.map(p=>[p,sha(readFileSync(p))])),stylesheet_sha256:sha(css),records,game_preview:gameRecords,physical_device:false,screen_reader:false,new_pass:0},null,2)+'\n');
 }finally{if(server)await new Promise(r=>server.close(r));rmSync(tmp,{recursive:true,force:true});}
