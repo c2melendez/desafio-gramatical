@@ -135,17 +135,120 @@ export function validatePlan(p,a,ctx,schemas){
  }
  return true;
 }
-async function main(){
+// Observe the current checkpoint. Historical publication never certifies HEAD.
+export async function reconcileContinuity({a,ctx,schemas},queue=null,read=readFileSync,index=null){
+ const {currentCheckpoint,productionDispatch}=index??await import('./incremental-index.mjs');
+ const {scopeKey,runFronts}=await import('./production-batches.mjs');
+ const {scopedReviewDependency}=await import('./route-scope-compatibility.mjs');
+ const {assertRdgContract}=await import('../select-frozen.mjs');
+ const {isDeepStrictEqual:equal}=await import('node:util');
+ const {fronts}=currentCheckpoint(read);
+ const catalog=new Set(ctx.rows.map(scopeKey));
+ const selected=new Map();
+ const report=await runFronts(fronts,f=>{
+  const scope=scopeKey(f.scope);
+  need(catalog.has(scope)&&['P0','P1','P2'].includes(f.phase),'unknown phase or scope');
+  const row={scope:f.scope,block_id:f.block_id,phase:f.phase,c09:f.c09??'UNKNOWN',
+   plan:'UNKNOWN',route:'UNKNOWN',selection:'NOT_INDEXED',next_action:f.next_action??null};
+  const ready=f.rdg_status==='RDG_READY';
+  need(f.phase==='P2'||!f.selection_paths?.length,'selection outside P2');
+  need(f.phase!=='P2'||ready,'P2 without RDG_READY');
+  const c=ready?JSON.parse(read(f.contract_path)):null;
+  const path=f.plan_path??c?.plan_path;
+  if(!path&&!ready)return row;
+  const bytes=read(path),plan=JSON.parse(bytes);
+  validatePlan(plan,a,ctx,schemas);
+  const route=plan.route_specs.find(r=>scopeKey(r.scope)===scope);
+  need(route&&plan.block_id===f.block_id,'wrong plan scope');
+  row.plan='STRUCTURAL_ONLY';
+  if(!ready)return row;
+  need(f.phase!=='P0','P0 cannot assert a ready route');
+  assertRdgContract({subtopic_scope:f.scope,rdg_contract:c});
+  need(c.block_id===f.block_id&&c.plan_path===path&&c.plan_sha256===sha(bytes)
+   &&c.catalog_sha256===ctx.catalogHash&&c.source_manifest_sha256===ctx.sourceHash,'stale plan binding');
+  need(equalSets(new Set(c.objective_ids),new Set(route.objectives.map(o=>o.id))),'objective mismatch');
+  need(typeof c.data_path==='string'&&/^[a-f0-9]{64}$/.test(c.data_sha256)
+   &&c.dependency_hashes[c.route_path]===c.route_sha256&&c.dependency_hashes[c.data_path]===c.data_sha256,'route binding mismatch');
+  for(const [p,h] of Object.entries(c.dependency_hashes))
+   need(sha(scopedReviewDependency(f.block_id,p,h,read))===h,'review dependency '+p);
+  const raw=read(c.evidence_ref),e=JSON.parse(raw),g=c.gate_evidence;
+  const rev=g.tested_sha;
+  need(/^[a-f0-9]{40}$/.test(rev)&&rev===g.head_sha&&g.ci==='SUCCESS'&&Number.isSafeInteger(g.ci_run)&&g.ci_run>0,'invalid CI identity');
+  if(Object.hasOwn(g,'observed_browser_evidence_sha256'))need(sha(raw)===g.observed_browser_evidence_sha256,'receipt drift');
+  if(e.scope||e.scopes)need((e.scopes??[e.scope]).some(s=>scopeKey(s)===scope),'foreign receipt');
+  if(g.pages_sha){
+   const pages=e.native_pages??e.pages??e.publication,ci=e.native_ci??e.ci;
+   need(Number.isSafeInteger(g.pages_run)&&g.pages_run>0&&Number.isSafeInteger(g.pages_deploy_job)&&g.pages_deploy_job>0
+    &&g.pages_sha===rev&&e.checkout===rev&&g.pages==='LIVE_WHEN_OBSERVED'&&g.event==='push'
+    &&(pages.sha??pages.checkout??pages.marker)===rev&&pages.run===g.pages_run&&pages.deploy_job===g.pages_deploy_job
+    &&(pages.status??pages.conclusion??(pages.marker?'success':'')).toLowerCase()==='success','Pages identity mismatch');
+   if(ci)need(ci.run===g.ci_run&&(ci.sha??ci.checkout)===rev&&(ci.status??ci.conclusion).toLowerCase()==='success','CI receipt mismatch');
+   else need(!!g.observed_browser_evidence_sha256&&pages.marker===rev,'missing CI binding');
+   row.publication='PAGES_AT_RECEIPT';
+  }else{
+   need(equal(e.gate??e.production_gate,g)&&g.render_sha===rev&&['LIVE','LIVE_WHEN_OBSERVED'].includes(g.render),'legacy gate mismatch');
+   row.publication='HISTORICAL_ONLY';
+  }
+  Object.assign(row,{route:'RDG_READY_RECORDED',receipt:c.evidence_ref,ci_run:g.ci_run,revision:rev});
+  if(f.phase==='P2'){
+   need(f.selection_paths?.length>0,'missing selection');
+   const frozen=new Map();
+   for(const file of f.selection_paths){
+    const m=JSON.parse(read(file)),r=assertRdgContract(m);
+    need(scopeKey(m.subtopic_scope)===scope&&m.block_id===c.block_id&&r.block_id===c.block_id&&r.revision===c.revision
+     &&Object.entries(c.dependency_hashes).every(([p,h])=>r.dependency_hashes?.[p]===h),'selection contract mismatch');
+    for(const item of m.items){
+     need(typeof item.id==='string'&&item.id&&!frozen.has(item.id)&&/^[a-f0-9]{64}$/.test(item.content_sha256)
+      &&item.objective_ids?.length&&item.objective_ids.every(id=>c.objective_ids.includes(id)),'invalid frozen item');
+     frozen.set(item.id,item.content_sha256);
+    }
+   }
+   need(frozen.size===f.selected,'selection count mismatch');
+   selected.set(scope,frozen);
+   row.selection='BOUND_MANIFESTS';
+  }
+  return row;
+ });
+ if(queue){
+  const {execFileSync}=await import('node:child_process');
+  need(queue.macro.checkout===execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),'foreign queue checkout');
+  need(equal(productionDispatch(fronts,queue.fronts),queue.dispatch),'dispatch mismatch');
+  for(const row of report.results.filter(r=>r.phase==='P2')){
+   const i=queue.fronts.find(x=>scopeKey(x.scope)===scopeKey(row.scope));
+   const f=fronts.find(x=>scopeKey(x.scope)===scopeKey(row.scope));
+   const frozen=selected.get(scopeKey(row.scope));
+   need(i.entries.length===frozen.size&&i.counts.registered_pass===(f.registered_pass??0)
+    &&i.entries.every(x=>frozen.get(x.id)===x.content_sha256),'checkpoint identity mismatch');
+   row.queue=i.work_queue.counts;
+  }
+ }
+ return {authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',checkout:queue?.macro.checkout??null,catalog:catalog.size,registered:fronts.length,
+  unregistered:catalog.size-fronts.length,queue_checked:!!queue,new_pass:0,...report};
+}
+
+export async function validationInputs(coverage=null,inputsOnly=false){
  const dir='qa/certification/rdg/';
  const schemas={arch:JSON.parse(readFileSync(dir+'architecture.schema.json','utf8')),plan:JSON.parse(readFileSync(dir+'plan.schema.json','utf8'))};
  const {coverageRows}=await import('../../../src/lib/coverage.ts');
- const rows=coverageRows().map(({area,topic,subtopic,mode,level})=>({area,topic,subtopic,mode,level})).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en'));
+ const rows=(coverage??coverageRows()).map(({area,topic,subtopic,mode,level})=>({area,topic,subtopic,mode,level})).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en'));
  const catalogHash=sha(JSON.stringify(rows));
  const sourceBytes=readFileSync('docs/fuentes_certificacion_paa_phuma_v6.json'),sourceHash=sha(sourceBytes),documents=JSON.parse(sourceBytes).documents;
  for(const d of documents)if(d.repository_copy)need(sha(readFileSync(d.repository_path))===d.sha256,'source bytes differ: '+d.id);
+ if(inputsOnly)return {ctx:{rows,documents,catalogHash,sourceHash}};
+ const archBytes=readFileSync(dir+'architecture.json'),a=JSON.parse(archBytes),ctx={rows,documents,catalogHash,sourceHash,archHash:sha(archBytes)};
+ return {a,ctx,schemas};
+}
+async function main(){
+ const dir='qa/certification/rdg/';
+ const inputs=await validationInputs(null,process.argv[2]==='--inputs'),{a,ctx,schemas}=inputs,{rows,documents,catalogHash,sourceHash}=ctx;
  if(process.argv[2]==='--inputs'){console.log(JSON.stringify({catalog_sha256:catalogHash,source_manifest_sha256:sourceHash,rows,documents:documents.map(({id,sha256,pages,role})=>({id,sha256,pages,role}))},null,2));return;}
  const path=process.argv[2];need(path,'plan path or --architecture required');
- const archBytes=readFileSync(dir+'architecture.json'),a=JSON.parse(archBytes),ctx={rows,documents,catalogHash,sourceHash,archHash:sha(archBytes)};
+ if(path==='--continuity'){
+  const result=await reconcileContinuity(inputs,process.argv[3]?JSON.parse(readFileSync(process.argv[3])):null);
+  console.log(JSON.stringify(result));
+  if(result.errors.length)process.exitCode=1;
+  return;
+ }
  if(path==='--architecture'){validateArchitecture(a,ctx,schemas);console.log(JSON.stringify({status:'PASS_STRUCTURAL',path:dir+'architecture.json',sha256:ctx.archHash,scope:'architecture only; no route implemented'}));return;}
  const bytes=readFileSync(path),p=JSON.parse(bytes);validatePlan(p,a,ctx,schemas);
  const uni=process.argv.includes('--uni')?p.route_specs.map(validateUniReview):undefined;
