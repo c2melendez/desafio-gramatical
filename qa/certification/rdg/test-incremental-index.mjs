@@ -1038,3 +1038,36 @@ test('CE01 runtime evidence fails closed when any transitive import lacks a hist
  assert.deepEqual(cellCE01HistoricalBindingCoverage(graph,{root:'a',dependency:'wrong'},files),
   {complete:false,missing:['dependency']});
 });
+
+test('R236 reproduce los siete Quiz, las dos alineaciones y la cascada sin activar derivados',async()=>{
+ const {project,receipt,contrast,checkGap,impact}=await import('./vocabulary-r236.mjs');
+ const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v236.json'));
+ const front=checkpoint.fronts.find(f=>f.scope.subtopic==='Vocabulario en contexto');
+ const snapshot=JSON.parse(readFileSync(front.r236_path));
+ assert.deepEqual(receipt(),snapshot);
+ const [group]=loadRepairGroups(front);
+ assert.deepEqual(group.records.map(r=>r.candidate_sha256).sort(),snapshot.records.filter(r=>r.contrast).map(r=>r.candidate_sha256).sort());
+ assert.equal(new Set(snapshot.impact.map(x=>x.id)).size,42);
+ const {liveInventory}=await import('./incremental-index.mjs');
+ const live=await liveInventory(front.scope);
+ assert.equal(live.size,450);
+ assert.deepEqual(impact([]),[]);
+ for(const r of [...snapshot.records,...snapshot.impact]){
+  assert.ok(live.has(r.id),r.id);
+  assert.equal(live.get(r.id),r.before??r.predecessor_sha256,r.id);
+ }
+ const {prepareAvanzado6SiblingAlignments}=await import('./vocabulary-quiz-ce.ts');
+ for(const legacy of prepareAvanzado6SiblingAlignments())assert.equal(live.has(legacy.id),false);
+ assert.throws(()=>impact(project().filter(r=>r.id==='reading-avanzado-7-3--quiz')),/Arrastre/);
+ const {prepareVocabularyQuizRepairs}=await import('./vocabulary-quiz-ce.ts');
+ assert.throws(()=>checkGap(prepareVocabularyQuizRepairs()[4].candidate),/Brecha/);
+ for(const {candidate:c} of project().filter(x=>x.contrast)){
+  assert.throws(()=>contrast({...c,answer:(c.answer+1)%4}),/Respuesta/);
+  assert.throws(()=>contrast({...c,passage:''}),/Evidencia/);
+  assert.throws(()=>contrast({...c,explanation:''}),/Feedback/);
+  assert.throws(()=>contrast({...c,options:Array(4).fill(c.options[c.answer])}),/Respuesta/);
+ }
+ for(const change of [{active:true},{new_pass:1},{records:snapshot.records.slice(1)}]){
+  assert.throws(()=>loadRepairGroups(front,p=>p===front.r236_path?JSON.stringify({...snapshot,...change}):readFileSync(p)),/receipt drift/);
+ }
+});
