@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "repository": "c2melendez/desafio-gramatical",
+  "authority": "STEM_V22_COORDINATION_OBSERVATION_ONLY_NO_PASS",
+  "vigencia_policy": "VIGENCIA-STEM-001: legacy state is preserved; second dimension is not adjudicated until E1 CI/run/job/artifact exists.",
+  "cells": [
+    {
+      "mechanism": "STEM-01",
+      "instrument": "qa/certification/rdg/incremental-index.mjs + production-batches.mjs + adjudication.mjs",
+      "consumer": "native RDG dispatch/batch consumers and existing tests",
+      "evidence": "qa/certification/rdg/test-incremental-index.mjs: STEM-01/06 admission dispatch and work batching share native predicate; STEM-01 all current fronts use 7.11",
+      "estado_legacy": "PARCIAL",
+      "estado_vigencia": "NO_ADJUDICADA",
+      "gap": "Exact historical ADM STEM-01 closure receipt was not located; current local test run has one pre-existing CE01 unbound test failure on a clean-origin-main stash check.",
+      "next_action": "Recover the authenticated STEM-01 ADM receipt and distinguish the pre-existing CE01 test condition from this change; do not infer PASS."
+    },
+    {
+      "mechanism": "STEM-02",
+      "instrument": "qa/certification/rdg/visible-operation-oracle.mjs + operations-b-executor.mjs + independent B executor; product science oracles",
+      "consumer": "native RDG B/dossier consumers and tests",
+      "evidence": "qa/certification/rdg/test-incremental-index.mjs: visible key independent verification, ambiguous options and unsupported steps fail closed; R81/R87 oracle receipts",
+      "estado_legacy": "PARCIAL",
+      "estado_vigencia": "NO_ADJUDICADA",
+      "gap": "Existing independent B/oracle coverage is present for Operations and selected science families; full eight-model Simulacro threshold reconciliation in the active Play consumer is not newly verified here.",
+      "next_action": "Reconcile family oracles against the active consumer with a fresh positive/negative E1 before claiming a wider closure."
+    },
+    {
+      "mechanism": "STEM-03",
+      "instrument": "scripts/phuma-pair-identity.mjs (identityIndex/classifyIdentityPair)",
+      "consumer": "scripts/phuma-pair-operations-index.mjs (identity_screen) and QA test",
+      "evidence": "Real consumer run exit 0 produced identity_screen records=450, distinct_stimuli=450, duplicate_groups=0; unit tests block exact duplicate/permutation and allow parametric G consolidation; qa/certification/rdg/test-incremental-index.mjs new STEM-03 Play test passes",
+      "estado_legacy": "EN_VALIDACION",
+      "estado_vigencia": "NO_ADJUDICADA",
+      "gap": "Local real consumer run and tests pass; integrated CI E1 run/job/artifact is pending.",
+      "next_action": "Verify CI run and artifact; keep index fingerprints-only with no raw keys/options/prompts."
+    },
+    {
+      "mechanism": "STEM-04",
+      "instrument": "qa/stem/STEM-03.md historical M0 report and native M0 runner/Verifier",
+      "consumer": "Play CI M0/preflight and artifact checks",
+      "evidence": "qa/stem/STEM-03.md records DC-06/09 run 48248177600 SUCCESS, job 148111921469, checkout 8d4eb0148be04d7647484c9c1b56c3af4f2ee34d, two M0_REPORT_REUSE and artifacts 16258416135/16256988691/16257462765; integration #359 b0cc5f9 push 48267979294 SUCCESS job 148178378556 with two M0_REPORT_REUSE and Pages 48268922241 SUCCESS; doc explicitly says not a cell closure and lists residuals",
+      "estado_legacy": "PARCIAL",
+      "estado_vigencia": "NO_ADJUDICADA",
+      "gap": "Historical repair closure is documented, but the cell closure and residual recovery/integrity checks are not re-adjudicated on the current HEAD; no new E1 run here.",
+      "next_action": "Verify current CI markers/artifacts and close only the documented residual scope; preserve all 31 M0 obligations."
+    },
+    {
+      "mechanism": "STEM-05",
+      "instrument": "qa/certification/rdg/criterion-impact.mjs + incremental-index.mjs + production-batches.mjs",
+      "consumer": "RDG 7.11 dossier/planner/dispatch tests",
+      "evidence": "qa/certification/rdg/test-incremental-index.mjs: UI dependency change preserves exact B evidence and reopens only H; historical contracts reject silent dependency shedding; DEP-04 tests pass in local run",
+      "estado_legacy": "PARCIAL",
+      "estado_vigencia": "NO_ADJUDICADA",
+      "gap": "Implementation exists and local tests pass; fresh integrated E1 for this branch is pending and historical ADM closure receipt was not recovered.",
+      "next_action": "Retain existing unrelated receipt history; verify integrated CI run/artifact and checkpoint before any state upgrade."
+    },
+    {
+      "mechanism": "STEM-06",
+      "instrument": "qa/certification/rdg/production-batches.mjs (createContinuityAttempt/observeContinuity/recordMoment/claimWriter) + existing native cursor/dispatch",
+      "consumer": "QA test and native RDG continuity consumers",
+      "evidence": "New STEM-06 Play test passes: branch/SHA wait keeps same attempt and two moments; third moment rejected; concurrent writer claim stale/owned rejected; existing dispatch/continuity tests pass in local run",
+      "estado_legacy": "EN_VALIDACION",
+      "estado_vigencia": "NO_ADJUDICADA",
+      "gap": "Local focused tests pass; integrated CI E1 pending.",
+      "next_action": "Verify integrated run/job/artifact; do not create parallel cursor or ledger."
+    },
+    {
+      "mechanism": "STEM-07",
+      "instrument": "Play shared quiz/classification/construction/feedback/Repaso providers; qa/stem/STEM-07.md shared review candidate",
+      "consumer": "Play product consumers and historical SharedReview candidate evidence; PAA cross-repo consumption not verified",
+      "evidence": "qa/stem/STEM-07.md documents SharedReview candidate limited to textual overlap and no RDG_READY/PASS; PAA has no verified import of the real Play provider",
+      "estado_legacy": "PARCIAL",
+      "estado_vigencia": "NO_ADJUDICADA",
+      "gap": "Cross-repo PAA consumption of Play shared engines is not wired/verified; shared review candidate has explicit unresolved pedagogical and oracle limits.",
+      "next_action": "Add a pinned shared-provider consumer in PAA in a separate change without moving stimuli, keys, IDs or PASS."
+    },
+    {
+      "mechanism": "STEM-08",
+      "instrument": "qa/certification/rdg/incremental-index.mjs (productivityReview) + scripts/policy_sentinel.py CI sentinel + macro projection",
+      "consumer": "qa/certification/rdg/incremental-index.mjs CLI output (productivity) and CI sentinel artifact",
+      "evidence": "New STEM-08 Play test passes: net/integrated/published separated; candidates/green CI never add; two windows without advance require intervention; policy sentinel CI step exists with advisory artifact",
+      "estado_legacy": "EN_VALIDACION",
+      "estado_vigencia": "NO_ADJUDICADA",
+      "gap": "Local tests pass; no fresh measured time saving or integrated E1 artifact yet.",
+      "next_action": "Verify integrated CI run and artifact; keep productivity observation-only and do not count commits, documents, candidates or green CI as acceptance."
+    }
+  ]
+}

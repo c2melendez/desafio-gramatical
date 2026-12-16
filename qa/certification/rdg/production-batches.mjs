@@ -139,3 +139,34 @@ export async function runFronts(fronts,execute){
   timings:settled.flatMap((s,i)=>s.status==='fulfilled'?[{block_id:fronts[i].block_id,scope:fronts[i].scope,elapsed_ms:s.value.elapsed_ms}]:[]),
   errors:settled.flatMap((s,i)=>s.status==='rejected'?[{block_id:fronts[i].block_id,scope:fronts[i].scope,reason:s.reason instanceof Error?s.reason.message:'front failed'}]:[])};
 }
+const SHA40=v=>typeof v==='string'&&/^[a-f0-9]{40}$/.test(v);
+const validAttempt=state=>state&&state.authority==='CONTINUITY_ATTEMPT_ONLY_NO_PASS'&&
+ typeof state.scope==='string'&&state.scope.trim()&&Number.isSafeInteger(state.attempt)&&state.attempt>0&&
+ SHA40(state.checkout)&&typeof state.branch==='string'&&state.branch.trim()&&
+ Array.isArray(state.moments)&&state.moments.length<=2&&Number.isSafeInteger(state.version)&&state.version>0&&
+ state.writers&&typeof state.writers==='object'&&!Array.isArray(state.writers)&&Array.isArray(state.history);
+// One logical attempt survives branch/SHA changes and waiting; it has exactly
+// two ordinary moments (M1/M2) and no new attempt is opened by observation.
+export function createContinuityAttempt({scope,checkout,branch,attempt=1}={}){
+ need(typeof scope==='string'&&scope.trim()&&SHA40(checkout)&&typeof branch==='string'&&branch.trim()&&Number.isSafeInteger(attempt)&&attempt>0,'invalid continuity attempt');
+ return {authority:'CONTINUITY_ATTEMPT_ONLY_NO_PASS',repository:'c2melendez/desafio-gramatical',scope,attempt,checkout,branch,moments:[],writers:{},version:1,history:[]};
+}
+export function observeContinuity(state,{checkout,branch}={}){
+ need(validAttempt(state)&&SHA40(checkout)&&typeof branch==='string'&&branch.trim(),'invalid continuity observation');
+ return {...state,checkout,branch,history:[...state.history,{event:'OBSERVED',checkout,branch,attempt:state.attempt,restarted:false}]};
+}
+export function recordMoment(state,{checkout,branch,kind}={}){
+ need(validAttempt(state)&&SHA40(checkout)&&typeof branch==='string'&&branch.trim(),'invalid continuity moment');
+ const expected=state.moments.length===0?'M1':'M2';
+ need(kind===expected,'continuity moment must be '+expected);
+ need(state.moments.length<2,'continuity attempt already has its two ordinary moments');
+ return {...state,checkout,branch,version:state.version+1,moments:[...state.moments,{kind,checkout,branch,attempt:state.attempt}],history:[...state.history,{event:'MOMENT_'+kind,checkout,branch,attempt:state.attempt,restarted:false}]};
+}
+export function claimWriter(state,{scope,writer,expectedVersion}={}){
+ need(validAttempt(state)&&typeof scope==='string'&&scope.trim()&&typeof writer==='string'&&writer.trim()&&Number.isSafeInteger(expectedVersion),'invalid writer claim');
+ need(state.version===expectedVersion,'concurrent writer claim rejected: stale version');
+ const current=state.writers[scope];
+ if(current&&current!==writer)throw Error('concurrent writer claim rejected: scope owned');
+ if(current===writer)return state;
+ return {...state,version:state.version+1,writers:{...state.writers,[scope]:writer},history:[...state.history,{event:'WRITER_CLAIMED',scope,writer,expectedVersion}]};
+}
