@@ -108,7 +108,7 @@ const reviews = [
     "oldAnswer": 0,
     "options": [
       "La mejora del acceso al agua durante el recreo y el cuidado de las fuentes.",
-      "La instalación de fuentes de agua potable cerca de las canchas.",
+      "La instalación de fuentes de agua potable cerca de las canchas del colegio.",
       "La reducción de desplazamientos como motivo para prescindir de revisiones.",
       "La sustitución de las fuentes antiguas por problemas de funcionamiento."
     ],
@@ -153,10 +153,10 @@ const reviews = [
     ],
     "oldAnswer": 2,
     "options": [
-      "La ejecución de las reparaciones de la vía tras la inspección municipal.",
+      "La reparación de los daños en la calle de la escuela tras la inspección municipal.",
       "La determinación de la fecha de reparación de la calle escolar.",
       "La documentación de dificultades de acceso escolar para gestionar una solución.",
-      "La toma de fotografías de baches y zonas inundadas por las familias."
+      "El registro fotográfico de los baches y las zonas inundadas en la calle que lleva a la escuela."
     ],
     "reasons": [
       "Solo se anunció una inspección; no se informa una reparación realizada.",

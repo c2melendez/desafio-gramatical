@@ -61,8 +61,8 @@ const reviews=[
     ],
     "answer": 3,
     "options": [
-      "La corrección de una discrepancia de fechas mediante la consulta de documentos.",
-      "La preparación de entrevistas como actividad central del taller de radio.",
+      "La corrección del guion tras consultar documentos para aclarar la fecha de un acontecimiento narrado.",
+      "La preparación de entrevistas para el programa escolar como actividad principal del taller de radio.",
       "La selección de una fuente como sustituto de toda comprobación documental.",
       "La formación en comunicación responsable mediante verificación y distinción entre hechos y opiniones."
     ],
@@ -109,7 +109,7 @@ const reviews=[
     "options": [
       "La identificación de las costumbres de una época mediante una fotografía representativa.",
       "La interpretación crítica de costumbres históricas mediante fuentes de distinta procedencia.",
-      "La reunión de fotografías familiares y anuncios de periódicos en una exposición.",
+      "La reunión de fotografías familiares y anuncios de prensa en una exposición sobre el pasado.",
       "La clasificación de las fuentes según la época sin considerar su propósito."
     ],
     "reasons": [
@@ -131,8 +131,8 @@ const reviews=[
     "answer": 0,
     "options": [
       "La evaluación del descenso de consumo considerando cambios simultáneos y días comparables.",
-      "La realización de charlas para promover el ahorro eléctrico en la escuela.",
-      "La atribución del descenso energético a las nuevas lámparas instaladas.",
+      "La organización de charlas dirigidas a la comunidad escolar para promover el ahorro de energía eléctrica.",
+      "La explicación de la reducción del consumo eléctrico por el cambio de lámparas en la escuela.",
       "La comparación del consumo total sin ajustar el número de días lectivos."
     ],
     "reasons": [
@@ -201,8 +201,8 @@ const reviews=[
     "options": [
       "La identificación de las novelas como preferencia general de toda la comunidad.",
       "La interpretación de preferencias lectoras reconociendo límites de la muestra y ampliando la consulta.",
-      "La popularidad de las novelas entre las personas que respondieron por redes sociales.",
-      "La sustitución de todos los resultados digitales por entrevistas presenciales."
+      "La preferencia por las novelas entre quienes respondieron a la consulta en las redes sociales de la biblioteca.",
+      "El reemplazo de los resultados de la encuesta en redes por los que se obtengan en entrevistas presenciales."
     ],
     "reasons": [
       "La consulta no representa a quienes carecen de acceso a internet.",
@@ -271,7 +271,7 @@ const reviews=[
       "La reconstrucción de una cronología única a partir de las coincidencias entre testimonios.",
       "La publicación de relatos sin indicar las diferencias de sus fechas.",
       "La conservación contextualizada de memorias comunitarias con discrepancias aún por comprobar.",
-      "La coincidencia de personajes y la diferencia de fechas en algunas narraciones."
+      "Las coincidencias de personajes y las diferencias de fechas en los relatos de varios vecinos."
     ],
     "reasons": [
       "Las fechas siguen en discrepancia y requieren comprobación documental.",
