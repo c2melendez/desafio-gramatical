@@ -1144,3 +1144,71 @@ test('R238: selección IP-03 por hash y separación de Vocabulario en ESPANOL-01
  assert.deepEqual(d.lanes.map(l=>l.review_candidates),[36,7]);
  assert.throws(()=>productionDispatch(fronts,indexes.slice(1)),/missing|index|P2/);
 });
+
+test('IP-03: contraste privado de las 105 composiciones sin sustituir sus fuentes',async()=>{
+ const {readingPool}=await import('../../../src/lib/reading.ts');
+ const {m2ReadingPool}=await import('../../../src/lib/m2-reading.ts');
+ const {m3ReadingPool}=await import('../../../src/lib/m3-reading.ts');
+ const {createHash}=await import('node:crypto');
+ const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+ const receipt=JSON.parse(readFileSync('qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json'));
+ assert.equal(receipt.active,false);
+ assert.equal(receipt.new_pass,0);
+ const designs=new Map(receipt.designs.map(p=>[p.id,p]));
+ assert.equal(designs.size,45);
+ assert.equal(receipt.designs.length,45);
+ const selected=JSON.parse(readFileSync('qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R205-quiz.json'));
+ for(const item of selected.items)assert.equal(designs.get(item.id).content_sha256,item.content_sha256);
+ const records=[],used=new Set();
+ const uniqueMax=q=>q.options.every((v,i)=>i===q.answer||v.length<q.options[q.answer].length);
+ for(const level of ['principiante','intermedio','avanzado']){
+  const live=readingPool(level,receipt.scope,'quiz'),before=hash(live);
+  const sources=new Map(live.filter(q=>!q.sourceIds).map(q=>[q.id,q]));
+  // Only the two alternatives consumed by the native composers are reviewed.
+  const inputs=Array.from(sources.values(),q=>{
+   const p=designs.get(q.id);
+   assert.equal(hash(q),p.content_sha256);
+   const options=q.options.with((q.answer+1)%4,p.contrast);
+   return {...q,options,explanation:p.reason};
+  });
+  const m2=m2ReadingPool(level,receipt.scope,'quiz',inputs);
+  const m3=m3ReadingPool(level,receipt.scope,'quiz',[...inputs,...m2]);
+  for(const q of [...m2,...m3]){
+   const old=live.find(x=>x.id===q.id);
+   const n=q.sourceIds.length;
+   assert.equal(n,q.id.startsWith('m2-')?2:3);
+   assert.equal(new Set(q.sourceIds).size,n);
+   const verify=item=>{
+    assert.deepEqual({...item,options:old.options,explanation:old.explanation},old);
+    assert.equal(item.options[item.answer],old.options[old.answer]);
+    assert.equal(new Set(item.options.map(s=>s.length)).size,1);
+    assert.equal(new Set(item.options).size,4);
+    const parts=item.options.map(s=>s.split('; '));
+    for(const row of parts)assert.equal(row.length,n);
+    for(const [j,id] of item.sourceIds.entries()){
+     const source=sources.get(id),design=designs.get(id);
+     assert.ok(item.passage.includes(source.passage));
+     assert.ok(item.explanation.includes(design.reason));
+     const prefix=(n===3?'Fuente ':j?'lectura ':'Lectura ')+'ABC'[j]+': ';
+     for(const text of [source.options[source.answer],design.contrast])
+      assert.equal(parts.filter(row=>row[j]===prefix+text).length,2);
+     // M3 remains open: every projection onto two columns is injective.
+     const omitted=new Set(parts.map(row=>JSON.stringify(row.filter((_,k)=>k!==j))));
+     assert.equal(omitted.size,n===3?4:2);
+    }
+   };
+   verify(q);
+   for(const patch of [{answer:(q.answer+1)%4},{passage:''},{explanation:''},
+    {options:q.options.with((q.answer+1)%4,q.options[q.answer])}])
+    assert.throws(()=>verify({...q,...patch}),assert.AssertionError);
+   q.sourceIds.forEach(id=>used.add(id));
+   records.push({id:q.id,level,sourceIds:q.sourceIds,prior:hash(old),candidate:hash(q),
+    before_unique_max:uniqueMax(old),after_unique_max:uniqueMax(q),
+    equal:new Set(q.options.map(s=>s.length)).size===1,semantic_status:'REVIEW'});
+  }
+  assert.equal(hash(live),before);
+ }
+ assert.deepEqual(used,new Set(designs.keys()));
+ assert.equal(new Set(records.map(r=>r.id)).size,105);
+ assert.deepEqual(records,receipt.records);
+});
