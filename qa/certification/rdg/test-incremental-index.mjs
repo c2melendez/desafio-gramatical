@@ -1160,6 +1160,11 @@ test('IP-03: contraste privado de las 105 composiciones sin sustituir sus fuente
  const selected=JSON.parse(readFileSync('qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R205-quiz.json'));
  for(const item of selected.items)assert.equal(designs.get(item.id).content_sha256,item.content_sha256);
  const records=[],used=new Set();
+ const shortest={m2:[],m3:[]};
+ const words=s=>s.trim().split(/\s+/u).length;
+ const uniqueMin=q=>q.options.every((v,i)=>i===q.answer||words(v)>words(q.options[q.answer]));
+ assert.equal(uniqueMin({answer:0,options:['abc','a b','c d','e f']}),true);
+ assert.equal(uniqueMin({answer:0,options:['abc','def','c d','e f']}),false);
  const uniqueMax=q=>q.options.every((v,i)=>i===q.answer||v.length<q.options[q.answer].length);
  for(const level of ['principiante','intermedio','avanzado']){
   const live=readingPool(level,receipt.scope,'quiz'),before=hash(live);
@@ -1201,6 +1206,7 @@ test('IP-03: contraste privado de las 105 composiciones sin sustituir sus fuente
    for(const patch of [{answer:(q.answer+1)%4},{passage:''},{explanation:''},
     {options:q.options.with((q.answer+1)%4,q.options[q.answer])}])
     assert.throws(()=>verify({...q,...patch}),assert.AssertionError);
+   if(uniqueMin(q))shortest[n===2?'m2':'m3'].push(q.id);
    q.sourceIds.forEach(id=>used.add(id));
    records.push({id:q.id,level,sourceIds:q.sourceIds,prior:hash(old),candidate:hash(q),
     before_unique_max:uniqueMax(old),after_unique_max:uniqueMax(q),
@@ -1208,6 +1214,8 @@ test('IP-03: contraste privado de las 105 composiciones sin sustituir sus fuente
   }
   assert.equal(hash(live),before);
  }
+ // Report residual IDs without making their count an acceptance rule.
+ console.log('ADM_IP03_WORD_REVIEW '+JSON.stringify({shortest,new_pass:0}));
  assert.deepEqual(used,new Set(designs.keys()));
  assert.equal(new Set(records.map(r=>r.id)).size,105);
  assert.deepEqual(records,receipt.records);

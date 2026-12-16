@@ -11,6 +11,13 @@
     "inventory": 16963575237
   },
   "sac": {
+    "word_review": {
+      "predecessor": "d1584e94d28c44049e4b63cd02e8e4a4e318bd13",
+      "finding": "Excepción material tras #448 y #449. Igual longitud en caracteres ocultaba una señal distinta: la síntesis era la única más breve por palabras en 31/55 M2 y 43/50 M3.",
+      "intervention": "Descartada la reescritura de 37 contrastes. Igualaba palabras, pero aumentaba señales de redacción. Se conservan nueve cambios que respetan los caracteres, el número de palabras de la síntesis y el contraste del pasaje. Cambian 18 M2 y 21 M3, las restantes 66 identidades conservan su huella.",
+      "residual": "20/55 M2 y 33/50 M3 aún tienen síntesis de mínimo único por palabras. Revisar sintaxis y cobertura por ID antes de admitir. No equiparar menor frecuencia con ausencia de pistas. Los tríos siguen abiertos por fuente prescindible.",
+      "new_pass": 0
+    },
     "finding": "Máximo único en la respuesta de 41/55 M2 y 39/50 M3. Sustituir solo el contraste de las 36 fuentes IP-03 deja 37 composiciones de longitud desigual. Incluir los nueve antecedentes adicionales solo como insumos de composición, sin ampliar la selección.",
     "result": "Cuatro longitudes iguales en 105/105. Se conserva la respuesta literal y su posición. No proyectar los pares binarios como preguntas base.",
     "next_action": "Revisar individualmente las 55 M2. En las 50 M3, dos fuentes bastan para distinguir las filas. Mantener en revisión y no transferir resultados a los 36 Quiz base ni a otros modos."
@@ -31,7 +38,7 @@
     {
       "id": "reading-main-quiz-v1-principiante-2",
       "content_sha256": "e67b54e714f6977528f1df402ecb648426dd014d5b52651782d925a5f2d763c8",
-      "contrast": "Una jornada de limpieza con un calendario mensual pactado por los vecinos.",
+      "contrast": "Una jornada de limpieza con calendario mensual acordado entre los vecinos.",
       "reason": "La repetición mensual es una propuesta. Todavía falta fijar el calendario."
     },
     {
@@ -43,7 +50,7 @@
     {
       "id": "reading-main-quiz-v1-principiante-4",
       "content_sha256": "188f36d2bc36f1c2dcc3b19d6e4457ca0e041f6e86f37926a25ff4d39577e0a4",
-      "contrast": "La instalación de fuentes de agua que evita revisiones periódicas en el instituto.",
+      "contrast": "La instalación de fuentes de agua que evita las revisiones periódicas en el patio.",
       "reason": "El acceso mejora, pero la dirección pide limpieza y avisos sobre fugas."
     },
     {
@@ -55,7 +62,7 @@
     {
       "id": "reading-main-quiz-v1-principiante-6",
       "content_sha256": "68ecc3cfbed13548f206d29ae00b7c6b381dc1ea7dcfccb879b3321d574face4",
-      "contrast": "La reparación de la vía escolar tras una inspección pedida por las familias.",
+      "contrast": "La reparación del acceso escolar tras una inspección requerida por familias.",
       "reason": "Las familias documentaron los daños. La inspección se anunció y la reparación sigue sin fecha."
     },
     {
@@ -241,37 +248,37 @@
     {
       "id": "reading-principiante-1-0--quiz",
       "content_sha256": "757aee854be38423b0272c2ccf38a2f3710111dfb1ab3ad010fb24e7e4236c8d",
-      "contrast": "Atribuir los resultados solo al agua de riego",
+      "contrast": "Dar por seguro que todo mejoró con el regadío",
       "reason": "La luz también varió entre las macetas. El riego no se estudió de forma aislada."
     },
     {
       "id": "reading-principiante-2-0--quiz",
       "content_sha256": "9f5e497b9d0d299f7a7feb0bf9971224fc8a497bdc162d28d3a6b6da4e282e1b",
-      "contrast": "Determinar el total de asistentes a la feria",
+      "contrast": "Estimar la asistencia total contando visitas",
       "reason": "Falta el registro de física y las visitas a puestos pueden repetirse. Solo hay datos parciales."
     },
     {
       "id": "reading-intermedio-3-0--quiz",
       "content_sha256": "ea44b06ba965ec4b1167bf546def60005418412c1e089dfb3e72177131009b50",
-      "contrast": "Atribuir a los clubes los resultados en los dos centros",
+      "contrast": "Adjudicar ambos incrementos al programa extracurricular",
       "reason": "Los instrumentos difieren y la participación fue voluntaria. El aumento observado no aísla la causa."
     },
     {
       "id": "reading-intermedio-4-0--quiz",
       "content_sha256": "aa92ac05f4b0373b8c2a34b3e81ad8454b0a5e752f7c00049e814f3ab6ca11ee",
-      "contrast": "Atribuir el ahorro a los dispositivos nuevos",
+      "contrast": "Atribuir el ahorro a dispositivos instalados",
       "reason": "Otros cambios coinciden con la instalación. Hay que distinguir la reducción observada de su causa."
     },
     {
       "id": "reading-intermedio-5-0--quiz",
       "content_sha256": "a52d66566b714a840cae8b6fe428cb063c9fe6c426f43be2dbf7d39fa75696e6",
-      "contrast": "Dar por buena la versión de un solo relato",
+      "contrast": "Aceptar una versión sin contrastar relatos",
       "reason": "Las discrepancias requieren comparar el origen de los relatos y buscar registros cercanos al hecho."
     },
     {
       "id": "reading-avanzado-6-0--quiz",
       "content_sha256": "38e5f80807525de1405ef1203260021ec241b6b44d9a79bc0eefd3e1fe198ab5",
-      "contrast": "Atribuir la ventaja final a las tutorías",
+      "contrast": "Atribuir logros obtenidos a las tutorías",
       "reason": "Los grupos ya diferían al inicio. El resultado final mezcla esa diferencia con los cambios posteriores."
     },
     {
@@ -296,7 +303,7 @@
         "reading-principiante-1-0--quiz"
       ],
       "prior": "033509af5b91caeb6d88fdcdeccad91f540135cc49677cb236193463ec633825",
-      "candidate": "0c3d7200062f7f8d77f6f70a940dbd328703ca2e4499ce42e1301cded2b6f9d7",
+      "candidate": "50d55c27efa52a2accaf67ce8c9c05e9b452d02f5f2990f3a9063a47ef6e1355",
       "before_unique_max": false,
       "after_unique_max": false,
       "equal": true,
@@ -310,7 +317,7 @@
         "reading-principiante-2-0--quiz"
       ],
       "prior": "72313d94dd09393477779ebacdefeebd68132f18d7fd720a0fc556b79e402349",
-      "candidate": "46ee5b93a57c88451592704328c619d020a43ca578dd3521b8b222a1cd7c94f4",
+      "candidate": "e5724410e6d86f8d62c688ffddc1cfcdb2a8702491000ecb1e6b5e758f96eb51",
       "before_unique_max": false,
       "after_unique_max": false,
       "equal": true,
@@ -324,7 +331,7 @@
         "reading-main-quiz-v1-principiante-0"
       ],
       "prior": "1595b938c0d6820a28446c423affb26305926084cc57e011c272f51cf5cbe5f3",
-      "candidate": "9d43bd5d05351f470c994779f96ac343a20bd045bc01dcb2e5bb2a34f4136b4b",
+      "candidate": "f73a0e9127e547d339ea7a12565b7f57bd6ea89339ca1d2d38f3df4d49b0daea",
       "before_unique_max": false,
       "after_unique_max": false,
       "equal": true,
@@ -352,7 +359,7 @@
         "reading-main-quiz-v1-principiante-2"
       ],
       "prior": "d18ea0d47a309defc7965a168efef98a3e5bb8d60d29338bbc57d7d58e5ff5a5",
-      "candidate": "ba7e744c096fe27d3571e233f953d623d599032cf1a0f018949e1d443047bacc",
+      "candidate": "374359c9ffe8988e6b9ef7479430adfee01b704cce943e7719f93e6708d71dc1",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -366,7 +373,7 @@
         "reading-main-quiz-v1-principiante-3"
       ],
       "prior": "f69efee8c099ce2b1f11db52674120d785605b56e1cc049efbf550ed287ae338",
-      "candidate": "27d5b4c3ceffde4d3633c5c5b7bac4efa4b92706bc26c67e82f226a755d5afbf",
+      "candidate": "26564e5b7ec8ba182a325dc5d091df5bffdb1683c3061ba0ad9d48a8fb2bbbe0",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -380,7 +387,7 @@
         "reading-main-quiz-v1-principiante-4"
       ],
       "prior": "655a9114d766e0a952596e6d3f3551c5eb2abeb42b38f25906a85794bc2c2d17",
-      "candidate": "cbcb44249d840dc529a4a02e8c5a3029e9c3805137e45b1b6177d33a38cf2068",
+      "candidate": "7c9c0545f2872e09cc8aa7980d8fa1d2aa02c439587f400873cc36a890936bd1",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -394,7 +401,7 @@
         "reading-main-quiz-v1-principiante-5"
       ],
       "prior": "5d281c2dcf5c91d2c77f734f8814b6fdf484d1a92a32aa489341dac8be03243e",
-      "candidate": "2e42bccacb37ba0f04f17047d30a57654a13ef3f7cdc8dc5cb9882b7c1bac784",
+      "candidate": "55b764985d1b94778529eae39541410db2e09e2ad0ec9522c2cc82d4ce75825a",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -408,7 +415,7 @@
         "reading-main-quiz-v1-principiante-6"
       ],
       "prior": "68f2dfaf9987c08421a2fd481c0bc0293a4f189bc6ef8fe436557cedbbeb7497",
-      "candidate": "cb962fa0cfe0b1b6c6aa5b2b9b444ce38fc4636fb5fc2084079e259db7651f01",
+      "candidate": "757ad35e2f0aaacd5c8b6103588f63dfc865b409182152deaa79cfbd2f9f6dea",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -422,7 +429,7 @@
         "reading-principiante-0-0--quiz"
       ],
       "prior": "f698059b0ad75d2501d00a3923d568b9bc90f54600b80bcfe052bba5006e8447",
-      "candidate": "3c96fa43321aec17aa7ff708e010ced55b7e7c5c86cbbcc8b4fd3ee4b7526310",
+      "candidate": "bf8cc2efef1dde877cc2fccaed1b585832051df9f949a87e61b38ba7de5bdb2c",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -437,7 +444,7 @@
         "reading-principiante-2-0--quiz"
       ],
       "prior": "3387192e84730d89d6e7fed4051e22729e0555c09df12567f2005e94da39dcf5",
-      "candidate": "bbf3f25edf666e099271781c6339a847f928cccca3cfe01c1302ef782c3e972c",
+      "candidate": "aff1dc7d05906cedcff89c343bd1d402ac05034e8e3b31b11d7f410d8d6ec340",
       "before_unique_max": false,
       "after_unique_max": false,
       "equal": true,
@@ -452,7 +459,7 @@
         "reading-main-quiz-v1-principiante-0"
       ],
       "prior": "7dc341ccdf9b08e507e6047fe8c6b821a91d50184a344716019f96f9893ae3d1",
-      "candidate": "c3f3bddd013de1b9386951199c48369bb233bd51c1409464262a9e223965976e",
+      "candidate": "e48eace534945707c0e908d94304d23ce0c6f40c5424b2f8d3ca4c59a6e21691",
       "before_unique_max": false,
       "after_unique_max": false,
       "equal": true,
@@ -467,7 +474,7 @@
         "reading-main-quiz-v1-principiante-1"
       ],
       "prior": "783b60e50f847362a0abaa71b2d4eaf149fb69bc7dd7782f1aaa95ddf37ca8b3",
-      "candidate": "de6642b8d25ce8e713322e1c21dbc4a1928e9308fc914126b58e92186bb2a18e",
+      "candidate": "5c6b1a7195ab83fe1172cd95157d90fc40dc81f880629c87c976a519ae531d78",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -482,7 +489,7 @@
         "reading-main-quiz-v1-principiante-2"
       ],
       "prior": "d8df45d09fe4b449fbaddcc8629b55f698d5c89accaf63b0c5bf3d7a5cb333c9",
-      "candidate": "43493002cc6bbe0e0785a78f8c6a41eaa5a3e59973c450a388f2e566e7750bef",
+      "candidate": "d7cb8ef3c86b3014428fdebf0097eea8b1fe23808e3efdab94f3811ba9d82836",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -497,7 +504,7 @@
         "reading-main-quiz-v1-principiante-3"
       ],
       "prior": "9cd309b212237fc5bd6c63ceffac3bf26872d4f5d27d1c9cb443be85db95088c",
-      "candidate": "402d042e0220e46c0b1853f8d50ff3798f8221ab7e8baa7eb83f048402ebc988",
+      "candidate": "cdbf0f04741d777ee380e109e3604b5d63472fe8b3489ba4e0fa50932c4d541a",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -512,7 +519,7 @@
         "reading-main-quiz-v1-principiante-4"
       ],
       "prior": "ce7ba61b3c189c1d628044d04df29a8fddd441adf46c90400e4b531852623f83",
-      "candidate": "b12f76e804e98044495e2b6053edf4c9652c98a057fb4fec57795b5060165cd6",
+      "candidate": "f655b9afc8a23a2ab7e43e4b1f234acf71a751503b9325ad07e88a9617e9e36e",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -527,7 +534,7 @@
         "reading-main-quiz-v1-principiante-5"
       ],
       "prior": "d4e590cf83e51cefc8344fafee1f5eb303640a8e654c6b44aaf00324d6bea515",
-      "candidate": "0a866dcce93435ed985708d0361da3e83e1d5251b77c427c0133de8895d9fa39",
+      "candidate": "84153c47c34b4637119397f7e7c7956dff584af784d06a9b0f11ee4928a9fca9",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -542,7 +549,7 @@
         "reading-main-quiz-v1-principiante-6"
       ],
       "prior": "1cce82f6fe3a82630b419acf83ba94457468fd1d03c1135fa67dc0ba8f09e32b",
-      "candidate": "1f2d7e6c992dc9d996a193b5c34a088bf8cce42bec30e695e7b019e34f8f7953",
+      "candidate": "9aebca056ec5a2d0639be1d57ff7c98c1ff42602ea988b3f0e4e62f17bccbd07",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -557,7 +564,7 @@
         "reading-principiante-0-0--quiz"
       ],
       "prior": "a9f14b1df92e8646ea6ac85c5746ccf81901b067a7f529f6ff531d91ad767656",
-      "candidate": "325c17564107fc501ba234c3e657668841897750bd4a2c79e43bddf8c0ff1af4",
+      "candidate": "c6782cda03def47dd2ab0ccbc95b8e9079a554ab0029b2578e7ae45b04fe5ece",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -572,7 +579,7 @@
         "reading-principiante-1-0--quiz"
       ],
       "prior": "dfc8e46459960544f8a1e1306f582d723b389c630ab5eb060dbddc033dbf7f40",
-      "candidate": "3ffa00fbee34d6002ccd935bf4cc34fe14f32d8356380487b9ab9c6c23f2c9ba",
+      "candidate": "86dc791eccdcf7aa949ee95394232c3ce758313bc354c81564dff7dccdae29d8",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -586,7 +593,7 @@
         "reading-main-quiz-v1-intermedio-8"
       ],
       "prior": "d1fb0f9b15c4a80eeba8c9aea0837b1bf2277fd73ffb5535f4ba8a8d3155a6ee",
-      "candidate": "47c84968535084062af18e86389e678e767759e0d5abab77aff91bbdb124cbb5",
+      "candidate": "93b0601d296ad9cfa0dfd294a918abf0c92e1cdfce41894fe27538beb37fa246",
       "before_unique_max": false,
       "after_unique_max": false,
       "equal": true,
@@ -740,7 +747,7 @@
         "reading-intermedio-3-0--quiz"
       ],
       "prior": "10c95baa2baea0587e4e5cb7b776b6668e97e486848e7e44e174456f7b18e175",
-      "candidate": "a8e4aad20a12a5ebb324368dd70d781182987bd9b490423f1b1fff2663f617df",
+      "candidate": "69a05d037a08a83926892f83168d490ecc5edb8d70bd58410009d168bc4874f4",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -754,7 +761,7 @@
         "reading-intermedio-4-0--quiz"
       ],
       "prior": "e2c8bde517b8df0bd9530745a397078b08d4102975d310e7e827948bf75052cf",
-      "candidate": "aa2e1f8030e68293c7e2569024d492bf0cbe264db6efce45487029d75ee8a1ca",
+      "candidate": "58c9790d90963dfd4960a357ab3f83bb54622d19a20110aff738cca3610386e7",
       "before_unique_max": false,
       "after_unique_max": false,
       "equal": true,
@@ -768,7 +775,7 @@
         "reading-main-quiz-v1-intermedio-7"
       ],
       "prior": "bec10c247f7b5ef76f21b286be8249928dcfaf4ed51adb491cf9b7b538165800",
-      "candidate": "66419789ba78aee743bf1e53fbf7fd2ceee21202068a77155a463affc58ec5a8",
+      "candidate": "21b72d8319c58895a65562e671c42fb4fb5c1c6ee4152019b6fc08759149236e",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -782,7 +789,7 @@
         "reading-main-quiz-v1-intermedio-8"
       ],
       "prior": "15267c445fd2c628ca2c6eeb8211a8db43f3c7b2229f80ff296c9f5cf474f090",
-      "candidate": "e634eea40a5b07573da3ab02d96f27b948b8aa04e24f6b290608b763253c39d4",
+      "candidate": "099b3cb1ce3cc5a1689e71ed81fa52176cce69d7f6fc0343856437bd364f8950",
       "before_unique_max": false,
       "after_unique_max": false,
       "equal": true,
@@ -796,7 +803,7 @@
         "reading-main-quiz-v1-intermedio-9"
       ],
       "prior": "89ec8aad80c1b990cb00bb7444afb64a2fcf77d3c836ec68ad5546d43045d37f",
-      "candidate": "826e41483acb0054acaf93e5d42d7f00fe392494a2527701f090606dc9143ada",
+      "candidate": "135511fee33005d496194d7db430f65b9daafac46ba88a3e2f7503cca5e10698",
       "before_unique_max": false,
       "after_unique_max": false,
       "equal": true,
@@ -987,7 +994,7 @@
         "reading-intermedio-3-0--quiz"
       ],
       "prior": "c03fbcebf13296334f1d6e9591033ff570ea8fe3f174db47e92f16836a3dc74a",
-      "candidate": "ead133ee394d0809a517ebacd28a81c84dfe8d3f7891070510e982a84b763ed2",
+      "candidate": "5c37b0c5d7818a1209693228d4f01938523b238f1c8e562efd9c777e0ef02948",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -1002,7 +1009,7 @@
         "reading-intermedio-4-0--quiz"
       ],
       "prior": "1d8b0237d3aa509c686ad9311868d94f07ff5ac05028265814f86c68a7ba0fce",
-      "candidate": "c9a81821955bc580b991a321b2db09990a5227ba6cf5c196b13ae72fae9ee351",
+      "candidate": "5cd13c5996b680022d8181d20dfeb5d97f31fc2c294ce6793c5a49c3b3fcc77f",
       "before_unique_max": false,
       "after_unique_max": false,
       "equal": true,
@@ -1017,7 +1024,7 @@
         "reading-intermedio-5-0--quiz"
       ],
       "prior": "55c0bc22f55c8e5351d826203832cf18793dd9bffae68839e17fd1b9b8992876",
-      "candidate": "87f0b3b237072945117a7391bc2a7301f18090d58d470d8b7e7d87660839134f",
+      "candidate": "a9f56a28135d4e6ddb8065f3331d54bd19a44752ca8fd1782b039e5fdd3239fa",
       "before_unique_max": false,
       "after_unique_max": false,
       "equal": true,
@@ -1032,7 +1039,7 @@
         "reading-main-quiz-v1-intermedio-8"
       ],
       "prior": "09eb6fff58ac0809e3e6c368f99d37706f5a6aa7fca110e008281a3e16f975c7",
-      "candidate": "e48f23c8433108fcf13174b86db86b060bd5e21f5261a46fa605131fbd91bf62",
+      "candidate": "14e22602859fc191aea6dc8f7e907fad0077ef02069e62243180c5a5818d872b",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -1047,7 +1054,7 @@
         "reading-main-quiz-v1-intermedio-9"
       ],
       "prior": "48de2948256c7fd658224148b3d86440f6f7b3a0bf65acf7bdf9ded99a86899c",
-      "candidate": "87880ec372b2056413717cbe52d988283643c21777d927821a8d58720a8cefff",
+      "candidate": "3441b52b3e8ad6c56ae52f0f939d22ca8ed8e474208f7a567871708865340b36",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -1062,7 +1069,7 @@
         "reading-main-quiz-v1-intermedio-10"
       ],
       "prior": "0c07bc0b0f5dc4f36225bb8cec94847eb137ff2e9cdfbd0504ad818ad1b753b5",
-      "candidate": "197171568a1a08c7b94268626765287e43b1183551bc738035cee2eaa72facb1",
+      "candidate": "3a94c92447ef1f04ea0a86f7c11782d04097fd2015a1677da3da3a4b45cba5b7",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -1147,7 +1154,7 @@
         "reading-avanzado-6-0--quiz"
       ],
       "prior": "272565c81b1d148a953713bc760989fec553471386230756dd830d02dad7c754",
-      "candidate": "e04022bba6bf1bf846789c0496d1f4308b9d0e718292a3e274ef2e530758c654",
+      "candidate": "f3a4eb508c4396b799c908d0c6b17e6e82169ce5ddaf408c2e5a0cb3dfcd4e43",
       "before_unique_max": false,
       "after_unique_max": false,
       "equal": true,
@@ -1175,7 +1182,7 @@
         "reading-main-quiz-v1-avanzado-19"
       ],
       "prior": "25e5e37e8f726b40b7d167a476a542ed80a19a511beb0f7717e8697a75ae3c22",
-      "candidate": "54ab6a7590aa0e4590fe325bbc1b740b993565e92394cf74bb2ce5b5cccb85ec",
+      "candidate": "5a5864810701d003f2cbe316b2fddab81388a3a22b06cd96c1ec1bb844355822",
       "before_unique_max": false,
       "after_unique_max": false,
       "equal": true,
@@ -1413,7 +1420,7 @@
         "reading-avanzado-6-0--quiz"
       ],
       "prior": "9ff53f36202a851fccfcb669bb9b79e28b8527e6b645bb12703b600db00ee4f8",
-      "candidate": "6d9322c842e71e2d33869ed93737eb6c8553964d28358a67656e80cd17116e85",
+      "candidate": "bb36595b4c1d53ca2c0ae9d1b01d0e6a0459ba420acfcbaca677e2a7155adfd9",
       "before_unique_max": false,
       "after_unique_max": false,
       "equal": true,
@@ -1442,7 +1449,7 @@
         "reading-avanzado-7-0--quiz"
       ],
       "prior": "6d2a741889d3985ed4b9a6f43c506dae6e663602439dabba42c0f5d9837b0d86",
-      "candidate": "f7c7f067909df046de09738365fe6ecb3ed5719b25d4e06651d457926eacaf5c",
+      "candidate": "f683f2f65fb8d7767b48573d1e6f4d10cb493abb6d3cc841c59b258e8f7cf201",
       "before_unique_max": false,
       "after_unique_max": false,
       "equal": true,
@@ -1472,7 +1479,7 @@
         "reading-main-quiz-v1-avanzado-20"
       ],
       "prior": "5212db4123d48c52d2aa2c8d150406c69bcf6c560654e3641bf0ae43d3f3092f",
-      "candidate": "b2a0777099bf333ffc14bf2def45024143c23ac47e050c170a2d51b3b0de1685",
+      "candidate": "e29d676d62b54462098891bb3dfa15120a24a4395a2890de9f090a08afe4d054",
       "before_unique_max": false,
       "after_unique_max": false,
       "equal": true,
@@ -1712,7 +1719,7 @@
         "reading-avanzado-6-0--quiz"
       ],
       "prior": "cc47cd329cde21632871af3c6b21385ea27bfa364f8df735f27e5fd6fc7bdde9",
-      "candidate": "63e854ce39661fd0d5ec669c05a2dde9c5e76b93461e34c7809a2d2c59baa119",
+      "candidate": "a7503725438a4718cb62e4bf45d664b027f4d2d09f51540686e2a39d7d2f2039",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -1727,7 +1734,7 @@
         "reading-avanzado-7-0--quiz"
       ],
       "prior": "0ed3c08e5e9e243697629355cf6f2ad1424327d8fefe5a1e2739ccbed9baa5ea",
-      "candidate": "a0a609fdb6490c6e16f9f3431388de104b4249f3421eb0195acef146ca955ecc",
+      "candidate": "2d5a8b4c63398e5656c56a770aa8da2e29bf441e6ae962c243c88e17ea4a4b82",
       "before_unique_max": false,
       "after_unique_max": false,
       "equal": true,
@@ -1772,7 +1779,7 @@
         "reading-main-quiz-v1-avanzado-21"
       ],
       "prior": "40c99b426cb36c0c4197115439b5bd681d0a43d9ab880754e6f7d4f0e9483717",
-      "candidate": "8ceb9b8506347f6cbd582321a2e2f7a9384ca6c212209487fdf4890b773a689d",
+      "candidate": "59238a0bf5413c1bbf7798e22819c9c99148acb7f1c52ce538319b66b73a8f88",
       "before_unique_max": true,
       "after_unique_max": false,
       "equal": true,
@@ -2183,8 +2190,8 @@
     "records": [
       {
         "id": "m2-reading-idea-principal-quiz-principiante-1",
-        "previous_sha256": "0c3d7200062f7f8d77f6f70a940dbd328703ca2e4499ce42e1301cded2b6f9d7",
-        "content_sha256": "2e7f8007cb73322491f8b55f879381c4613f82465526e450e3ebe1b6b1774f4c",
+        "previous_sha256": "50d55c27efa52a2accaf67ce8c9c05e9b452d02f5f2990f3a9063a47ef6e1355",
+        "content_sha256": "0c56e862a0d3afafbe03f476c951ad23a688cc79bfa2db6422a10016251e3ff7",
         "level": "principiante",
         "anchors": [
           "facilitará las visitas",
@@ -2194,8 +2201,8 @@
       },
       {
         "id": "m2-reading-idea-principal-quiz-principiante-2",
-        "previous_sha256": "46ee5b93a57c88451592704328c619d020a43ca578dd3521b8b222a1cd7c94f4",
-        "content_sha256": "7c03b03dbfdba4d02a32b31a767d19b670adb743c15f01af5987ba68abd266d6",
+        "previous_sha256": "e5724410e6d86f8d62c688ffddc1cfcdb2a8702491000ecb1e6b5e758f96eb51",
+        "content_sha256": "7cf013e1c708a385d075d030f469182d59ee1e3d2f4b4cb3bd0fd76d8a9c66ac",
         "level": "principiante",
         "anchors": [
           "más sol",
@@ -2205,8 +2212,8 @@
       },
       {
         "id": "m2-reading-idea-principal-quiz-principiante-3",
-        "previous_sha256": "9d43bd5d05351f470c994779f96ac343a20bd045bc01dcb2e5bb2a34f4136b4b",
-        "content_sha256": "af56e5694e198a6afc59de8ebd35deec20b8af6d5198a51fd6d9231956c9e86f",
+        "previous_sha256": "f73a0e9127e547d339ea7a12565b7f57bd6ea89339ca1d2d38f3df4d49b0daea",
+        "content_sha256": "f7854eed206259cbffce9b837c32baff5fb5f963b2160319a1bf3ef1a65c4dda",
         "level": "principiante",
         "anchors": [
           "registro de física",
@@ -2227,8 +2234,8 @@
       },
       {
         "id": "m2-reading-idea-principal-quiz-principiante-5",
-        "previous_sha256": "ba7e744c096fe27d3571e233f953d623d599032cf1a0f018949e1d443047bacc",
-        "content_sha256": "43ad8c90fee138bad8bd77a0328eb5b9dacf042056aed524af374fa7555b991f",
+        "previous_sha256": "374359c9ffe8988e6b9ef7479430adfee01b704cce943e7719f93e6708d71dc1",
+        "content_sha256": "555fed1b7e4aa8fd6755763a4c70aa3b91d15d1cd2fc3d732c582016daeede6c",
         "level": "principiante",
         "anchors": [
           "comparar las condiciones",
@@ -2238,8 +2245,8 @@
       },
       {
         "id": "m2-reading-idea-principal-quiz-principiante-6",
-        "previous_sha256": "27d5b4c3ceffde4d3633c5c5b7bac4efa4b92706bc26c67e82f226a755d5afbf",
-        "content_sha256": "d163092e21260555220f59b9daab317d80dc89ca728f6d03a7d3f22a4891801c",
+        "previous_sha256": "26564e5b7ec8ba182a325dc5d091df5bffdb1683c3061ba0ad9d48a8fb2bbbe0",
+        "content_sha256": "a776b2224f0353e6b3f1355910626bd1d75557ffd4199e9c6288fc558e1cef30",
         "level": "principiante",
         "anchors": [
           "no fijó un calendario",
@@ -2249,8 +2256,8 @@
       },
       {
         "id": "m2-reading-idea-principal-quiz-principiante-7",
-        "previous_sha256": "cbcb44249d840dc529a4a02e8c5a3029e9c3805137e45b1b6177d33a38cf2068",
-        "content_sha256": "82904ddfc143c3dca31b7334d1f289f5029b74fbf1dd87e12d31411c366ea297",
+        "previous_sha256": "7c9c0545f2872e09cc8aa7980d8fa1d2aa02c439587f400873cc36a890936bd1",
+        "content_sha256": "941622e00eed0ccadb9f74ae6ced56741aecc99463e656cf7763cec4e289d385",
         "level": "principiante",
         "anchors": [
           "intercambio de libros usados",
@@ -2260,8 +2267,8 @@
       },
       {
         "id": "m2-reading-idea-principal-quiz-principiante-8",
-        "previous_sha256": "2e42bccacb37ba0f04f17047d30a57654a13ef3f7cdc8dc5cb9882b7c1bac784",
-        "content_sha256": "2e42bccacb37ba0f04f17047d30a57654a13ef3f7cdc8dc5cb9882b7c1bac784",
+        "previous_sha256": "55b764985d1b94778529eae39541410db2e09e2ad0ec9522c2cc82d4ce75825a",
+        "content_sha256": "55b764985d1b94778529eae39541410db2e09e2ad0ec9522c2cc82d4ce75825a",
         "level": "principiante",
         "anchors": [
           "limpieza y mantenimiento",
@@ -2271,8 +2278,8 @@
       },
       {
         "id": "m2-reading-idea-principal-quiz-principiante-9",
-        "previous_sha256": "cb962fa0cfe0b1b6c6aa5b2b9b444ce38fc4636fb5fc2084079e259db7651f01",
-        "content_sha256": "1d2ce9cfde76b3701c32a0c69c79c6cc28e20b9e129f73ad3c58355d91fa58a1",
+        "previous_sha256": "757ad35e2f0aaacd5c8b6103588f63dfc865b409182152deaa79cfbd2f9f6dea",
+        "content_sha256": "250ac125fe2da95828026d1d4542ab4bea32c5847b2122c7dd6db29205361b54",
         "level": "principiante",
         "anchors": [
           "memoria local",
@@ -2282,8 +2289,8 @@
       },
       {
         "id": "m2-reading-idea-principal-quiz-principiante-10",
-        "previous_sha256": "3c96fa43321aec17aa7ff708e010ced55b7e7c5c86cbbcc8b4fd3ee4b7526310",
-        "content_sha256": "9832034470485574a917c44b26e75d403f90c7398209ffa07abd7b4d4a21bee3",
+        "previous_sha256": "bf8cc2efef1dde877cc2fccaed1b585832051df9f949a87e61b38ba7de5bdb2c",
+        "content_sha256": "6b36e9a7deea2babcd395dfae853e7d4ec90e4f8d4055ad2f8f9b9d630168144",
         "level": "principiante",
         "anchors": [
           "entregó las observaciones",
@@ -2293,88 +2300,88 @@
       },
       {
         "id": "m3-reading-idea-principal-quiz-principiante-1",
-        "previous_sha256": "bbf3f25edf666e099271781c6339a847f928cccca3cfe01c1302ef782c3e972c",
-        "content_sha256": "c2c3f68efc456f5f09b4633f8ffbb12d927836a0a55852b1e86534ed902bb3e8",
+        "previous_sha256": "aff1dc7d05906cedcff89c343bd1d402ac05034e8e3b31b11d7f410d8d6ec340",
+        "content_sha256": "34b3d5f3c481aecd65fcb8de58264cc8b20e8e1f7c97b89600ce05ce0e00da7b",
         "level": "principiante",
         "anchors": [],
         "semantic_status": "REVIEW"
       },
       {
         "id": "m3-reading-idea-principal-quiz-principiante-2",
-        "previous_sha256": "c3f3bddd013de1b9386951199c48369bb233bd51c1409464262a9e223965976e",
-        "content_sha256": "a4b744273e90e9b23a1fc7c875fdc9751e990a8d32a988d9d6252251688ab4f3",
+        "previous_sha256": "e48eace534945707c0e908d94304d23ce0c6f40c5424b2f8d3ca4c59a6e21691",
+        "content_sha256": "a5f9b569651e3a29c068aed1ab4b39b5d747c3cde314db005147fbe123eb3594",
         "level": "principiante",
         "anchors": [],
         "semantic_status": "REVIEW"
       },
       {
         "id": "m3-reading-idea-principal-quiz-principiante-3",
-        "previous_sha256": "de6642b8d25ce8e713322e1c21dbc4a1928e9308fc914126b58e92186bb2a18e",
-        "content_sha256": "de6642b8d25ce8e713322e1c21dbc4a1928e9308fc914126b58e92186bb2a18e",
+        "previous_sha256": "5c6b1a7195ab83fe1172cd95157d90fc40dc81f880629c87c976a519ae531d78",
+        "content_sha256": "5c6b1a7195ab83fe1172cd95157d90fc40dc81f880629c87c976a519ae531d78",
         "level": "principiante",
         "anchors": [],
         "semantic_status": "REVIEW"
       },
       {
         "id": "m3-reading-idea-principal-quiz-principiante-4",
-        "previous_sha256": "43493002cc6bbe0e0785a78f8c6a41eaa5a3e59973c450a388f2e566e7750bef",
-        "content_sha256": "a7e8c70520ff1c35a4938ecf7fce1a59035fe8cfa7da4d11a71003a198db6b44",
+        "previous_sha256": "d7cb8ef3c86b3014428fdebf0097eea8b1fe23808e3efdab94f3811ba9d82836",
+        "content_sha256": "5ef7e110858f06b5ecd26ed392e57ad91e912d1fc5e1f9eb68a2cd72f09e0a69",
         "level": "principiante",
         "anchors": [],
         "semantic_status": "REVIEW"
       },
       {
         "id": "m3-reading-idea-principal-quiz-principiante-5",
-        "previous_sha256": "402d042e0220e46c0b1853f8d50ff3798f8221ab7e8baa7eb83f048402ebc988",
-        "content_sha256": "af6b4b83012268ea9aab20682c303af4cf37c9871fa0eea32a9ac891a051cf08",
+        "previous_sha256": "cdbf0f04741d777ee380e109e3604b5d63472fe8b3489ba4e0fa50932c4d541a",
+        "content_sha256": "25a7ac1f4cc6c07d3d51faca7ffd6053f446aae1f42ef3dfbec7c14fadba40c9",
         "level": "principiante",
         "anchors": [],
         "semantic_status": "REVIEW"
       },
       {
         "id": "m3-reading-idea-principal-quiz-principiante-6",
-        "previous_sha256": "b12f76e804e98044495e2b6053edf4c9652c98a057fb4fec57795b5060165cd6",
-        "content_sha256": "228be97113a4a27176b0ea36d5bb2b033bc508c5453ce8cb6c7161b269604a20",
+        "previous_sha256": "f655b9afc8a23a2ab7e43e4b1f234acf71a751503b9325ad07e88a9617e9e36e",
+        "content_sha256": "a7372cf876d0479e116a03e89cbebdf35d81d81e5cca4f7b60c72a153bdbbca1",
         "level": "principiante",
         "anchors": [],
         "semantic_status": "REVIEW"
       },
       {
         "id": "m3-reading-idea-principal-quiz-principiante-7",
-        "previous_sha256": "0a866dcce93435ed985708d0361da3e83e1d5251b77c427c0133de8895d9fa39",
-        "content_sha256": "0a866dcce93435ed985708d0361da3e83e1d5251b77c427c0133de8895d9fa39",
+        "previous_sha256": "84153c47c34b4637119397f7e7c7956dff584af784d06a9b0f11ee4928a9fca9",
+        "content_sha256": "84153c47c34b4637119397f7e7c7956dff584af784d06a9b0f11ee4928a9fca9",
         "level": "principiante",
         "anchors": [],
         "semantic_status": "REVIEW"
       },
       {
         "id": "m3-reading-idea-principal-quiz-principiante-8",
-        "previous_sha256": "1f2d7e6c992dc9d996a193b5c34a088bf8cce42bec30e695e7b019e34f8f7953",
-        "content_sha256": "47c623d7ed079cfea67928a762d29c27f9f78b14e3aee513ab25c3dedf1f4ee4",
+        "previous_sha256": "9aebca056ec5a2d0639be1d57ff7c98c1ff42602ea988b3f0e4e62f17bccbd07",
+        "content_sha256": "3e086af24d1857c3ac6d0fd54b634ba595d3bf9056c9e657581f4dbc0994e61a",
         "level": "principiante",
         "anchors": [],
         "semantic_status": "REVIEW"
       },
       {
         "id": "m3-reading-idea-principal-quiz-principiante-9",
-        "previous_sha256": "325c17564107fc501ba234c3e657668841897750bd4a2c79e43bddf8c0ff1af4",
-        "content_sha256": "1f951930af5a97f84c2295eeffcb7639bc11bf1d246ba27702fba9e17dbcd4d9",
+        "previous_sha256": "c6782cda03def47dd2ab0ccbc95b8e9079a554ab0029b2578e7ae45b04fe5ece",
+        "content_sha256": "7490b10385bc0c227a44bc06f7c503b185db27dfbb42e6c8d2f81eab01a51ad3",
         "level": "principiante",
         "anchors": [],
         "semantic_status": "REVIEW"
       },
       {
         "id": "m3-reading-idea-principal-quiz-principiante-10",
-        "previous_sha256": "3ffa00fbee34d6002ccd935bf4cc34fe14f32d8356380487b9ab9c6c23f2c9ba",
-        "content_sha256": "c4d89b83b418da8f2a0010dd7e7125f37689ce51ed00c16cf80759b8d963859c",
+        "previous_sha256": "86dc791eccdcf7aa949ee95394232c3ce758313bc354c81564dff7dccdae29d8",
+        "content_sha256": "6a360ecae24b2a9abf2ef1b41dd2594b77280fbd3720c3a26a99b09ba00b643c",
         "level": "principiante",
         "anchors": [],
         "semantic_status": "REVIEW"
       },
       {
         "id": "m2-reading-idea-principal-quiz-intermedio-1",
-        "previous_sha256": "47c84968535084062af18e86389e678e767759e0d5abab77aff91bbdb124cbb5",
-        "content_sha256": "69a82b1e56867849982e8cdb189923b0728f8a591313213b47df413567df9133",
+        "previous_sha256": "93b0601d296ad9cfa0dfd294a918abf0c92e1cdfce41894fe27538beb37fa246",
+        "content_sha256": "652e1cc4d58b2e0e3a570605ac769a76e5414c99a33a8e54d461d088a1e31082",
         "level": "intermedio",
         "anchors": [
           "registros cercanos a los hechos",
@@ -2494,8 +2501,8 @@
       },
       {
         "id": "m2-reading-idea-principal-quiz-intermedio-12",
-        "previous_sha256": "a8e4aad20a12a5ebb324368dd70d781182987bd9b490423f1b1fff2663f617df",
-        "content_sha256": "8835dd4faf2bfcd69e0aa56ae6834751597a6b775612b3b299e0a412aad1b518",
+        "previous_sha256": "69a05d037a08a83926892f83168d490ecc5edb8d70bd58410009d168bc4874f4",
+        "content_sha256": "341abdd815129f4723f87e215155813f7cfe15c16da240303d09eb84d40369bb",
         "level": "intermedio",
         "anchors": [
           "nota sobre las correcciones",
@@ -2505,8 +2512,8 @@
       },
       {
         "id": "m2-reading-idea-principal-quiz-intermedio-13",
-        "previous_sha256": "aa2e1f8030e68293c7e2569024d492bf0cbe264db6efce45487029d75ee8a1ca",
-        "content_sha256": "65338281a936faa6708fc85da8c006aeb4c06fcb7f133ecfafb1ddae415fe692",
+        "previous_sha256": "58c9790d90963dfd4960a357ab3f83bb54622d19a20110aff738cca3610386e7",
+        "content_sha256": "dab528238a317ff5b288c4943fcab73cf20dc7b8f0bd6d256c7fed030716d35a",
         "level": "intermedio",
         "anchors": [
           "diferían en fechas",
@@ -2516,8 +2523,8 @@
       },
       {
         "id": "m2-reading-idea-principal-quiz-intermedio-14",
-        "previous_sha256": "66419789ba78aee743bf1e53fbf7fd2ceee21202068a77155a463affc58ec5a8",
-        "content_sha256": "d7cff9e47e96c1fba79d7588ecdf460046f124e17e7f1e973ec5e3948c4204fd",
+        "previous_sha256": "21b72d8319c58895a65562e671c42fb4fb5c1c6ee4152019b6fc08759149236e",
+        "content_sha256": "ecddd2bdfe393f1cc401bf291ce645e9fa96c63c55fceb2ae55877c8eb5c138a",
         "level": "intermedio",
         "anchors": [
           "instrumentos distintos y no",
@@ -2527,8 +2534,8 @@
       },
       {
         "id": "m2-reading-idea-principal-quiz-intermedio-15",
-        "previous_sha256": "e634eea40a5b07573da3ab02d96f27b948b8aa04e24f6b290608b763253c39d4",
-        "content_sha256": "e634eea40a5b07573da3ab02d96f27b948b8aa04e24f6b290608b763253c39d4",
+        "previous_sha256": "099b3cb1ce3cc5a1689e71ed81fa52176cce69d7f6fc0343856437bd364f8950",
+        "content_sha256": "099b3cb1ce3cc5a1689e71ed81fa52176cce69d7f6fc0343856437bd364f8950",
         "level": "intermedio",
         "anchors": [
           "cambios en el clima",
@@ -2538,8 +2545,8 @@
       },
       {
         "id": "m2-reading-idea-principal-quiz-intermedio-16",
-        "previous_sha256": "826e41483acb0054acaf93e5d42d7f00fe392494a2527701f090606dc9143ada",
-        "content_sha256": "1c2f64c502fc74aacc857051e36fbf10e3d53bdda3f4bfc5b9cef339aad30e3d",
+        "previous_sha256": "135511fee33005d496194d7db430f65b9daafac46ba88a3e2f7503cca5e10698",
+        "content_sha256": "52852f2cf196613147ff7a821550f3af355258f4265c6d2ce63ca43253899cfb",
         "level": "intermedio",
         "anchors": [
           "registros cercanos a los hechos",
@@ -2657,48 +2664,48 @@
       },
       {
         "id": "m3-reading-idea-principal-quiz-intermedio-9",
-        "previous_sha256": "ead133ee394d0809a517ebacd28a81c84dfe8d3f7891070510e982a84b763ed2",
-        "content_sha256": "ead133ee394d0809a517ebacd28a81c84dfe8d3f7891070510e982a84b763ed2",
+        "previous_sha256": "5c37b0c5d7818a1209693228d4f01938523b238f1c8e562efd9c777e0ef02948",
+        "content_sha256": "5c37b0c5d7818a1209693228d4f01938523b238f1c8e562efd9c777e0ef02948",
         "level": "intermedio",
         "anchors": [],
         "semantic_status": "REVIEW"
       },
       {
         "id": "m3-reading-idea-principal-quiz-intermedio-10",
-        "previous_sha256": "c9a81821955bc580b991a321b2db09990a5227ba6cf5c196b13ae72fae9ee351",
-        "content_sha256": "c9a81821955bc580b991a321b2db09990a5227ba6cf5c196b13ae72fae9ee351",
+        "previous_sha256": "5cd13c5996b680022d8181d20dfeb5d97f31fc2c294ce6793c5a49c3b3fcc77f",
+        "content_sha256": "5cd13c5996b680022d8181d20dfeb5d97f31fc2c294ce6793c5a49c3b3fcc77f",
         "level": "intermedio",
         "anchors": [],
         "semantic_status": "REVIEW"
       },
       {
         "id": "m3-reading-idea-principal-quiz-intermedio-11",
-        "previous_sha256": "87f0b3b237072945117a7391bc2a7301f18090d58d470d8b7e7d87660839134f",
-        "content_sha256": "577562cf5c23fbe3f3139bd7fd007a405a2759626f7ae67afd3a203ac66e8925",
+        "previous_sha256": "a9f56a28135d4e6ddb8065f3331d54bd19a44752ca8fd1782b039e5fdd3239fa",
+        "content_sha256": "6e0c705b5ec7da9c20dd453417f10de99863405f8c84dbc577555ffbe1bba07a",
         "level": "intermedio",
         "anchors": [],
         "semantic_status": "REVIEW"
       },
       {
         "id": "m3-reading-idea-principal-quiz-intermedio-12",
-        "previous_sha256": "e48f23c8433108fcf13174b86db86b060bd5e21f5261a46fa605131fbd91bf62",
-        "content_sha256": "8279edf84107c9a0d06907cdb50d0e8559d9abab5136717e6888a8cfc6fd7ef3",
+        "previous_sha256": "14e22602859fc191aea6dc8f7e907fad0077ef02069e62243180c5a5818d872b",
+        "content_sha256": "55238d4743cb2ad250819fb03b00ec1ec574bb166b22629714f68fed35abf6b5",
         "level": "intermedio",
         "anchors": [],
         "semantic_status": "REVIEW"
       },
       {
         "id": "m3-reading-idea-principal-quiz-intermedio-13",
-        "previous_sha256": "87880ec372b2056413717cbe52d988283643c21777d927821a8d58720a8cefff",
-        "content_sha256": "3e7512a7ef4fb93f7fe4f4f3ce117f46ab5643a03bf5183119274a15bffb918a",
+        "previous_sha256": "3441b52b3e8ad6c56ae52f0f939d22ca8ed8e474208f7a567871708865340b36",
+        "content_sha256": "6b8e337b8106609803c1ab21ba74ee5bf8bcd05055a7c949730e478a20593e8f",
         "level": "intermedio",
         "anchors": [],
         "semantic_status": "REVIEW"
       },
       {
         "id": "m3-reading-idea-principal-quiz-intermedio-14",
-        "previous_sha256": "197171568a1a08c7b94268626765287e43b1183551bc738035cee2eaa72facb1",
-        "content_sha256": "197171568a1a08c7b94268626765287e43b1183551bc738035cee2eaa72facb1",
+        "previous_sha256": "3a94c92447ef1f04ea0a86f7c11782d04097fd2015a1677da3da3a4b45cba5b7",
+        "content_sha256": "3a94c92447ef1f04ea0a86f7c11782d04097fd2015a1677da3da3a4b45cba5b7",
         "level": "intermedio",
         "anchors": [],
         "semantic_status": "REVIEW"
@@ -2757,8 +2764,8 @@
       },
       {
         "id": "m2-reading-idea-principal-quiz-avanzado-5",
-        "previous_sha256": "e04022bba6bf1bf846789c0496d1f4308b9d0e718292a3e274ef2e530758c654",
-        "content_sha256": "24b671f88ea1bdf6cfa81ab12fd5b6cc14cbc65dd41816f5a6575551a5691d51",
+        "previous_sha256": "f3a4eb508c4396b799c908d0c6b17e6e82169ce5ddaf408c2e5a0cb3dfcd4e43",
+        "content_sha256": "025bc9397dddde8a94a7b49b6fd8f5566dc65a080da74acd3c930323494fb9aa",
         "level": "avanzado",
         "anchors": [
           "mantuvo abiertas",
@@ -2779,8 +2786,8 @@
       },
       {
         "id": "m2-reading-idea-principal-quiz-avanzado-7",
-        "previous_sha256": "54ab6a7590aa0e4590fe325bbc1b740b993565e92394cf74bb2ce5b5cccb85ec",
-        "content_sha256": "1f77661b73a9ddbef558f033bf455704d9ce5069f2cf7baaa5fed0a7d6ea4375",
+        "previous_sha256": "5a5864810701d003f2cbe316b2fddab81388a3a22b06cd96c1ec1bb844355822",
+        "content_sha256": "df2ec5077ae44144f5b0c384b44637bfe156ce04e0c2bf48636dc4727e0f64a9",
         "level": "avanzado",
         "anchors": [
           "diferían antes de la intervención",
@@ -2966,8 +2973,8 @@
       },
       {
         "id": "m2-reading-idea-principal-quiz-avanzado-24",
-        "previous_sha256": "6d9322c842e71e2d33869ed93737eb6c8553964d28358a67656e80cd17116e85",
-        "content_sha256": "6d9322c842e71e2d33869ed93737eb6c8553964d28358a67656e80cd17116e85",
+        "previous_sha256": "bb36595b4c1d53ca2c0ae9d1b01d0e6a0459ba420acfcbaca677e2a7155adfd9",
+        "content_sha256": "bb36595b4c1d53ca2c0ae9d1b01d0e6a0459ba420acfcbaca677e2a7155adfd9",
         "level": "avanzado",
         "anchors": [
           "seguir evaluando los gastos",
@@ -2988,8 +2995,8 @@
       },
       {
         "id": "m3-reading-idea-principal-quiz-avanzado-1",
-        "previous_sha256": "f7c7f067909df046de09738365fe6ecb3ed5719b25d4e06651d457926eacaf5c",
-        "content_sha256": "f7c7f067909df046de09738365fe6ecb3ed5719b25d4e06651d457926eacaf5c",
+        "previous_sha256": "f683f2f65fb8d7767b48573d1e6f4d10cb493abb6d3cc841c59b258e8f7cf201",
+        "content_sha256": "f683f2f65fb8d7767b48573d1e6f4d10cb493abb6d3cc841c59b258e8f7cf201",
         "level": "avanzado",
         "anchors": [],
         "semantic_status": "REVIEW"
@@ -3004,8 +3011,8 @@
       },
       {
         "id": "m3-reading-idea-principal-quiz-avanzado-3",
-        "previous_sha256": "b2a0777099bf333ffc14bf2def45024143c23ac47e050c170a2d51b3b0de1685",
-        "content_sha256": "d6d7516d4893f8c2524be7034c4063a2d32fbc56b275e4deea8e1e033c1202ba",
+        "previous_sha256": "e29d676d62b54462098891bb3dfa15120a24a4395a2890de9f090a08afe4d054",
+        "content_sha256": "1107baa9e3318bd7b8e1a35ecca57b1db73679794b3f0f3ff2b067fc70dd7b1e",
         "level": "avanzado",
         "anchors": [],
         "semantic_status": "REVIEW"
@@ -3132,16 +3139,16 @@
       },
       {
         "id": "m3-reading-idea-principal-quiz-avanzado-19",
-        "previous_sha256": "63e854ce39661fd0d5ec669c05a2dde9c5e76b93461e34c7809a2d2c59baa119",
-        "content_sha256": "43c329cc8ff04c9519e9f259e0946f23be7f087180a39b7911604a7993d83745",
+        "previous_sha256": "a7503725438a4718cb62e4bf45d664b027f4d2d09f51540686e2a39d7d2f2039",
+        "content_sha256": "0235b71f0a666a91c0d75e55d1d5bd9f95d6c983bb631cd594c57029dae49fcd",
         "level": "avanzado",
         "anchors": [],
         "semantic_status": "REVIEW"
       },
       {
         "id": "m3-reading-idea-principal-quiz-avanzado-20",
-        "previous_sha256": "a0a609fdb6490c6e16f9f3431388de104b4249f3421eb0195acef146ca955ecc",
-        "content_sha256": "98d4ee3c2b23e2e5680259877787a442fcb151808bf10c8475460bde73aa3595",
+        "previous_sha256": "2d5a8b4c63398e5656c56a770aa8da2e29bf441e6ae962c243c88e17ea4a4b82",
+        "content_sha256": "3c91d4737e67eba9fdaccf0f1740d85e390544635e7d879a52d9cab376a23721",
         "level": "avanzado",
         "anchors": [],
         "semantic_status": "REVIEW"
@@ -3164,8 +3171,8 @@
       },
       {
         "id": "m3-reading-idea-principal-quiz-avanzado-23",
-        "previous_sha256": "8ceb9b8506347f6cbd582321a2e2f7a9384ca6c212209487fdf4890b773a689d",
-        "content_sha256": "805c30a6d117468d090847dafe6f54aa8027257a0fcf261470aab2b8aac87610",
+        "previous_sha256": "59238a0bf5413c1bbf7798e22819c9c99148acb7f1c52ce538319b66b73a8f88",
+        "content_sha256": "2a51cc375716ff1ac32f37646922bfb5a82a405de8a3dbb52a04e3a8681f90db",
         "level": "avanzado",
         "anchors": [],
         "semantic_status": "REVIEW"
