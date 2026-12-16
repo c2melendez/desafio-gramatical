@@ -1,0 +1,949 @@
+{
+  "schema_version": "7.8",
+  "block_id": "SOCIALES-01",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "sociales",
+    "topic": "Historia de Honduras",
+    "subtopic": "Independencia"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "sociales",
+        "topic": "Historia de Honduras",
+        "subtopic": "Independencia"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            11,
+            38,
+            52
+          ],
+          "finding": "P. impresa 10: independencia de Honduras y Federación en Historia de Honduras. P. impresa 37: se evalúa la ubicación de acontecimientos dentro de su período con cuatro opciones. P. impresa 51, práctica 14: elegir un factor pertinente para explicar el fracaso federal. Anclas de operación y forma, sin equivalencia psicométrica."
+        },
+        {
+          "source_id": "PAA-CB-PRACTICA",
+          "sha256": "5801f046a0caa7236fc80f4680c511fbb09203c547e979b4d710cc05cd349c86",
+          "pages": [
+            5
+          ],
+          "finding": "Página física 5, lectura en español: reconocer inferencias respaldadas por la información del pasaje. Complementa el contraste de indicios. No prescribe el contenido histórico ni sustituye la forma PHUMA."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-03",
+          "finding": "Se conserva la evidencia de ejemplos resueltos y representaciones citada en el perfil nativo de Fracciones.",
+          "limitations": "Transferencia del principio didáctico, sin estudios ni alumnos de esta ruta."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "IH-01",
+          "statement": "Ordenar declaraciones, recepción de documentos y organización política por su fecha y alcance.",
+          "operation": "Ordenar declaraciones, recepción de documentos y organización política por su fecha y alcance.",
+          "depth": "Distinguir acontecimientos usando una cronología explícita.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "IH-02",
+          "statement": "Distinguir un acuerdo de emancipación, la separación de México y la constitución de un gobierno federal.",
+          "operation": "Distinguir un acuerdo de emancipación, la separación de México y la constitución de un gobierno federal.",
+          "depth": "Relacionar fecha, tipo de documento y alcance institucional.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "IH-03",
+          "statement": "Sostener una explicación histórica con dos factores pertinentes y rechazar una causa que el material no demuestra.",
+          "operation": "Sostener una explicación histórica con dos factores pertinentes y rechazar una causa que el material no demuestra.",
+          "depth": "Integrar dos evidencias y limitar el alcance de la conclusión.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "El 15 de septiembre de 1821 se acordó en Guatemala declarar la independencia y convocar representación de las provincias. El envío y la recepción de la noticia ocurrieron después y en fechas distintas según la población.",
+        "El acuerdo de 1821 convocó un congreso y dejó decisiones por resolver. El decreto de independencia absoluta de 1823 siguió al período de anexión a México. En 1824 se promulgó la Constitución de la República Federal.",
+        "Los desacuerdos sobre reformas y las tensiones entre autoridades federales y estatales dificultaron sostener el pacto. Una fecha de separación registra un resultado y no identifica por sí sola todas sus causas."
+      ],
+      "bridges": [
+        "En cada ficha, separar emisor, lugar, fecha y acción. Alinear las fichas por fecha sin sustituir la acción que registra cada una.",
+        "Emparejar cada cambio con el documento que puede probarlo. Contrastar una convocatoria con una decisión ya promulgada.",
+        "Subrayar por separado cada observación que sostiene el mecanismo. Comprobar si la explicación usa ambas y si atribuye una causa ausente."
+      ],
+      "common_errors": [
+        "Intercambiar fecha de acuerdo y fecha de recepción invierte las acciones. Suponer simultaneidad contradice el calendario. Atribuir una causa a la demora exige otro dato.",
+        "Afirmar que en 1821 se promulgó la Constitución confunde etapas. Afirmar que en 1824 solo hubo una convocatoria confunde intención con acto realizado. Equiparar una norma federal con una municipal cambia su alcance.",
+        "Una explicación solo financiera pierde el desacuerdo político. Atribuir todo al año de salida confunde cronología con causa. Invocar un factor demográfico sin dato añade información."
+      ],
+      "activities": [
+        {
+          "id": "IH-01-A",
+          "objective_ids": [
+            "IH-01"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Mostrar el documento o resumen pertinente y pedir una decisión. Puente y pista voluntarios.",
+          "representation": "Secuencia textual con fecha, lugar y acción en cada entrada.",
+          "prompt": "Un cuadro presenta el acuerdo en Guatemala del 15 de septiembre de 1821 y la recepción de sus documentos en Comayagua el 28. ¿Qué relación muestran las fechas?",
+          "expected_reasoning": "La recepción del 28 fue posterior al acuerdo del 15. Cada fecha corresponde a una acción diferente.",
+          "feedback": "Intercambiar fecha de acuerdo y fecha de recepción invierte las acciones. Suponer simultaneidad contradice el calendario. Atribuir una causa a la demora exige otro dato.",
+          "help": "Lee el verbo de cada registro antes de comparar los números de día.",
+          "acceptance": "Cuatro alternativas, una respuesta sustentada y una explicación por cada error."
+        },
+        {
+          "id": "IH-02-A",
+          "objective_ids": [
+            "IH-02"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Mostrar el documento o resumen pertinente y pedir una decisión. Puente y pista voluntarios.",
+          "representation": "Tabla de textos breves con año, órgano y alcance. Lectura lineal equivalente.",
+          "prompt": "Una ficha dice que se convocó a las provincias a elegir diputados en 1821. Otra dice que en 1824 se promulgó la Constitución federal. ¿Qué diferencia permiten comprobar?",
+          "expected_reasoning": "La primera ficha registra una convocatoria para decidir. La segunda registra normas aprobadas para el gobierno federal.",
+          "feedback": "Afirmar que en 1821 se promulgó la Constitución confunde etapas. Afirmar que en 1824 solo hubo una convocatoria confunde intención con acto realizado. Equiparar una norma federal con una municipal cambia su alcance.",
+          "help": "Identifica qué documento anuncia una reunión y cuál establece las reglas.",
+          "acceptance": "Cuatro alternativas, una respuesta sustentada y una explicación por cada error."
+        },
+        {
+          "id": "IH-03-A",
+          "objective_ids": [
+            "IH-03"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Mostrar el documento o resumen pertinente y pedir una decisión. Puente y pista voluntarios.",
+          "representation": "Dos tarjetas breves con evidencias diferentes y un renglón que limita la atribución.",
+          "prompt": "Dos resúmenes sobre el período federal señalan desacuerdos sobre reformas y problemas para asegurar aportes de los Estados. ¿Qué explicación reúne los dos hallazgos?",
+          "expected_reasoning": "Las rivalidades sobre reformas y las dificultades de sostener el gobierno común pudieron debilitar el pacto juntas.",
+          "feedback": "Una explicación solo financiera pierde el desacuerdo político. Atribuir todo al año de salida confunde cronología con causa. Invocar un factor demográfico sin dato añade información.",
+          "help": "Comprueba si tu explicación incluye una decisión política y una dificultad de coordinación.",
+          "acceptance": "Cuatro alternativas, una respuesta sustentada y una explicación por cada error."
+        }
+      ],
+      "worked_examples": [
+        "Una ficha de Guatemala registra el acuerdo del 15 de septiembre de 1821. Una ficha de Gracias registra la recepción de los documentos el 22. La segunda fecha documenta cuándo llegó la noticia a esa ciudad.",
+        "En 1821 se pidió elegir representantes para deliberar. La solicitud permite inferir que quedaba una decisión institucional pendiente. Una constitución promulgada en 1824 acredita un paso nuevo: fijar normas federales.",
+        "Un resumen registra oposición política a reformas. Otro, desacuerdos sobre contribuciones al gobierno federal. La combinación es compatible con dificultades políticas y fiscales para mantener la unión. Los datos no dicen que una sola fecha explique la crisis."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "Un inventario del aula registra, sin orden cronológico, los siguientes documentos: constancia de recepción en Tegucigalpa el 28 de septiembre de 1821, constancia de recepción en Gracias el 22 de septiembre de 1821 y acuerdo firmado en Guatemala el 15 de septiembre de 1821. ¿En qué orden deben quedar?",
+          "solution": "Acuerdo en Guatemala → recepción en Gracias → recepción en Tegucigalpa.",
+          "oracle": "Los tres registros comparten mes y año. Los días son 15 para el acuerdo, 22 para Gracias y 28 para Tegucigalpa. Orden creciente 15 < 22 < 28.",
+          "objective_ids": [
+            "IH-01"
+          ]
+        },
+        {
+          "prompt": "Una sala debe etiquetar tres fichas: A, solicitud de representantes en 1821. B, decisión de separarse formalmente de México en 1823. C, texto de reglas de gobierno federal promulgado en 1824. ¿Qué ficha da evidencia directa de que ya existía una norma federal?",
+          "solution": "C, la ficha del texto promulgado en 1824.",
+          "oracle": "La pregunta exige reglas de gobierno ya promulgadas. A solo anuncia representación. B documenta una separación. C es la única con el acto normativo requerido.",
+          "objective_ids": [
+            "IH-02"
+          ]
+        },
+        {
+          "prompt": "Una cédula de museo atribuye el retraso de una obra federal únicamente a cuotas impagas. En un expediente didáctico ficticio, el libro de cuentas registra que las cuotas se completaron el 3 de mayo. El acta del 5 de mayo, fecha prevista de inicio, dice que se aplazó la obra porque el Estado y la Federación disputaban quién podía firmar el permiso. ¿Qué corrección sustentan los dos registros?",
+          "solution": "Las cuotas estaban pagadas. El acta atribuye este aplazamiento a una disputa sobre quién podía autorizar la obra.",
+          "oracle": "Comparar el pago completo del día 3 con el inicio previsto del día 5 descarta cuotas impagas ese día. El acta atribuye este aplazamiento a una disputa sobre el permiso. La evidencia se limita al episodio ficticio.",
+          "objective_ids": [
+            "IH-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "IH-01"
+          ],
+          "operation": "Clasificar en declaración o recepción. Quiz contrasta la secuencia. Construir ordena documentos por fecha y conserva su acción. Mapa de diseño sin aprobación por ID."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "IH-01"
+          ],
+          "operation": "Clasificar en declaración o recepción. Quiz contrasta la secuencia. Construir ordena documentos por fecha y conserva su acción. Mapa de diseño sin aprobación por ID."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "IH-01"
+          ],
+          "operation": "Clasificar en declaración o recepción. Quiz contrasta la secuencia. Construir ordena documentos por fecha y conserva su acción. Mapa de diseño sin aprobación por ID."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "IH-02"
+          ],
+          "operation": "Clasificar convocatoria, separación o norma. Quiz selecciona el documento pertinente. Construir asocia decisiones y etapas. Mapa de diseño sin aprobación por ID."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "IH-02"
+          ],
+          "operation": "Clasificar convocatoria, separación o norma. Quiz selecciona el documento pertinente. Construir asocia decisiones y etapas. Mapa de diseño sin aprobación por ID."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "IH-02"
+          ],
+          "operation": "Clasificar convocatoria, separación o norma. Quiz selecciona el documento pertinente. Construir asocia decisiones y etapas. Mapa de diseño sin aprobación por ID."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "IH-03"
+          ],
+          "operation": "Clasificar observación, motivo o consecuencia. Quiz contrasta explicaciones. Construir enlaza dos indicios con una inferencia acotada. Mapa de diseño sin aprobación por ID."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "IH-03"
+          ],
+          "operation": "Clasificar observación, motivo o consecuencia. Quiz contrasta explicaciones. Construir enlaza dos indicios con una inferencia acotada. Mapa de diseño sin aprobación por ID."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "IH-03"
+          ],
+          "operation": "Clasificar observación, motivo o consecuencia. Quiz contrasta explicaciones. Construir enlaza dos indicios con una inferencia acotada. Mapa de diseño sin aprobación por ID."
+        }
+      ],
+      "acceptance": [
+        "Validar el plan contra el catálogo y fuentes. Antes de P1, revisar de forma independiente las paráfrasis y los tres oráculos.",
+        "A partir de Play 7f4b7e4932e95d7505c4b4c1f5fa949fbb219dd0 se recuperaron 450 Juegos, 30/50/70 por modalidad. PAA 68a90fe98960736c01f0f2c5b2c02536ee538f5f contiene nueve legados, tres por nivel. Se requiere cotejar PC y PF por identidad vigente y observar el banco exclusivo.",
+        "G-REPASO requiere navegación real, ayuda optativa, transferencia inédita, retorno, reanudación y navegador. Las nueve celdas son un mapa propuesto. C09 y aceptación docente y empírica pendientes."
+      ],
+      "external_research": {
+        "status": "CALIBRACION_CUALITATIVA",
+        "searches": [
+          {
+            "query": "Guía UNAH/CEI-TEST 2026 y práctica PAA College Board en español",
+            "date": "2026-12-11",
+            "channel": "PDF verificados por SHA-256",
+            "results_reviewed": 2,
+            "finding": "Inspección de temario y ejemplos oficiales. PAA aporta contraste de indicios y mantiene carácter complementario."
+          },
+          {
+            "query": "Cronología de Independencia de Honduras y fondos de la Federación Centroamericana",
+            "date": "2026-12-11",
+            "channel": "Búsqueda documental, UNAH, AGCA y Archivo Nacional",
+            "results_reviewed": 3,
+            "finding": "Contraste entre fecha de acuerdo, recepción provincial y alcance de cada documento."
+          },
+          {
+            "query": "Historia mínima de Honduras y crisis de la Federación Centroamericana",
+            "date": "2026-12-11",
+            "channel": "Búsqueda de fuentes disciplinares",
+            "results_reviewed": 2,
+            "finding": "Manual consultado por secciones. La revista UNA devolvió comprobación de acceso. Se conserva como fuente pendiente, fuera de la inferencia."
+          },
+          {
+            "query": "Independencia y Federación Centroamericana, cuestionarios, apuntes, ejercicios resueltos, simulacros y videos",
+            "date": "2026-12-11",
+            "channel": "Búsqueda complementaria dirigida a Studocu y videos UNAH",
+            "results_reviewed": 1,
+            "finding": "Solo la vista previa HH-101 permitió cotejar el tipo de ejercicio abierto. No se vio un video completo ni se validó un simulacro reutilizable."
+          }
+        ],
+        "resources": [
+          {
+            "id": "agca-acta",
+            "url": "https://ahgua.ufm.edu/agca/acta-de-independencia-de-centroamerica-15-de-septiembre-1821-003/",
+            "title": "Acta de Independencia de Centroamérica, 1821",
+            "producer": "Archivo General de Centro América, reproducción UFM",
+            "lineage": "archivo-guatemala",
+            "kind": "OTRO",
+            "access": "CONSULTADO",
+            "locator": "Ficha y transcripción de los acuerdos 1 y 2",
+            "finding": "Registra proclamación y convocatoria de representantes.",
+            "quality": "Documento primario reproducido.",
+            "limitations": "Se emplea el alcance de los acuerdos. Sin copiar texto ni facsímil.",
+            "decision": "REFUERZA",
+            "scope": "DISCIPLINAR"
+          },
+          {
+            "id": "en-pliegos",
+            "url": "https://blogs.unah.edu.hn/presencia-universitaria/28-de-septiembre-de-1821-llegada-de-los-pliegos-de-independencia-a-comayagua-y-tegucigalpa-en-la-provincia-de-honduras/",
+            "title": "Llegada de los pliegos de Independencia",
+            "producer": "Dirección de Cultura, UNAH",
+            "lineage": "unah-cultura",
+            "kind": "APUNTES",
+            "access": "CONSULTADO",
+            "locator": "Párrafos sobre el itinerario de los pliegos",
+            "finding": "Distingue acuerdo del día 15, llegada a Gracias el 22 y recepción en Comayagua y Tegucigalpa el 28.",
+            "quality": "Síntesis histórica institucional.",
+            "limitations": "Paráfrasis de fechas y acciones, sin reproducir el texto.",
+            "decision": "REFUERZA",
+            "scope": "DISCIPLINAR"
+          },
+          {
+            "id": "se-historia",
+            "url": "https://www.se.gob.hn/media/files/coleccion_civica/documentos/Historia_M%C3%ADnima_de_Honduras_G7vJbX7.pdf",
+            "title": "Historia mínima de Honduras",
+            "producer": "Secretaría de Educación de Honduras",
+            "lineage": "se-historia-minima",
+            "kind": "GUIA",
+            "access": "PARCIAL",
+            "locator": "Páginas impresas 103–106 y 109–110",
+            "finding": "Contrasta la separación formal de México de 1823 con el pacto constitucional de 1824 y distingue factores que favorecieron la fragmentación.",
+            "quality": "Síntesis con referencias historiográficas.",
+            "limitations": "Consulta selectiva del capítulo. No convierte una interpretación en causa única ni reproduce el manual.",
+            "decision": "REFUERZA",
+            "scope": "DISCIPLINAR"
+          },
+          {
+            "id": "ihah-fondos",
+            "url": "https://cdihh.ihah.hn/fondos-del-archivo-nacional-de-honduras/",
+            "title": "Fondos del Archivo Nacional de Honduras",
+            "producer": "Instituto Hondureño de Antropología e Historia",
+            "lineage": "ihah-cdihh",
+            "kind": "OTRO",
+            "access": "CONSULTADO",
+            "locator": "Fondos documentales del siglo XIX",
+            "finding": "Permite distinguir la serie de la Provincia de Honduras de la serie de la Federación.",
+            "quality": "Descripción archivística de procedencia.",
+            "limitations": "El inventario no verifica el contenido de cada manuscrito.",
+            "decision": "AMPLIA_APOYO",
+            "scope": "DISCIPLINAR"
+          },
+          {
+            "id": "studocu",
+            "url": "https://www.studocu.com/latam/document/universidad-nacional-autonoma-de-honduras/historia-de-honduras/cuestionario-de-evaluacion-iii-unidad/101639342",
+            "title": "Cuestionario HH-101, III unidad",
+            "producer": "Vista previa subida por tercero a Studocu",
+            "lineage": "studocu-hh101",
+            "kind": "CUESTIONARIO",
+            "access": "PARCIAL",
+            "locator": "Vista previa del ejercicio expositivo",
+            "finding": "Pide argumentar sobre acontecimientos. Su forma abierta difiere de la selección única PHUMA.",
+            "quality": "Procedencia de la copia sin verificación independiente.",
+            "limitations": "No se reutilizan preguntas, respuestas ni conclusiones.",
+            "decision": "DESCARTA",
+            "scope": "DISCIPLINAR"
+          },
+          {
+            "id": "revista-una",
+            "url": "https://www.revistas.una.ac.cr/index.php/historia/article/download/20621/32152/96730?inline=1",
+            "title": "Honduras y la Confederación Centroamericana (1838–1844)",
+            "producer": "Revista Historia, Universidad Nacional de Costa Rica",
+            "lineage": "revista-historia-una",
+            "kind": "APUNTES",
+            "access": "SIN_ACCESO",
+            "locator": "La página mostró una comprobación automática al intentar abrirla",
+            "finding": "Solo se recuperaron extractos de búsqueda.",
+            "quality": "Sin lectura verificable del artículo.",
+            "limitations": "No se atribuyen resultados al texto completo.",
+            "decision": "DESCARTA",
+            "scope": "DISCIPLINAR"
+          }
+        ],
+        "coverage_note": "Cronología de 1821, transición a la Federación y explicación de su crisis. Se conservan historia contemporánea, biografías exhaustivas y otros casos como ámbitos separados.",
+        "stop_reason": "Hay anclas directas para clasificación temporal y evaluación causal y evidencia suficiente para diseñar prototipo. La originalidad bilateral se revisa con el banco real antes del cierre.",
+        "limitations": "No se equiparan tiempos ni resultados a PHUMA. No se han observado alumnos. El cotejo de ejercicios existentes no equivale a PC/PF por identidad.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "en-pliegos",
+              "agca-acta"
+            ],
+            "operation": "Ordenar declaraciones, recepción de documentos y organización política por su fecha y alcance.",
+            "reasoning_steps": "Distinguir acontecimientos usando una cronología explícita.",
+            "prerequisites": "Leer fechas completas y reconocer Guatemala y Honduras en el contexto regional.",
+            "representations": "Secuencia textual con fecha, lugar y acción en cada entrada.",
+            "reading_load": "Dos o tres fichas breves con etiquetas pertinentes.",
+            "distractors": "Intercambiar fecha de acuerdo y fecha de recepción invierte las acciones. Suponer simultaneidad contradice el calendario. Atribuir una causa a la demora exige otro dato.",
+            "format": "Selección única de cuatro opciones en Estudio y Simulacro. Juegos conservan su mecánica.",
+            "autonomy": "Apoyos voluntarios primero. Transferencia sin pistas.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "Una ficha de Guatemala registra el acuerdo del 15 de septiembre de 1821. Una ficha de Gracias registra la recepción de los documentos el 22. La segunda fecha documenta cuándo llegó la noticia a esa ciudad.",
+            "decision": "PHUMA p. impresa 37. La operación de detectar ubicación histórica impropia se transfiere a fechas y acciones explícitas."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "agca-acta",
+              "se-historia"
+            ],
+            "operation": "Distinguir un acuerdo de emancipación, la separación de México y la constitución de un gobierno federal.",
+            "reasoning_steps": "Relacionar fecha, tipo de documento y alcance institucional.",
+            "prerequisites": "Distinguir cuándo se emitió un documento y qué decisión registra.",
+            "representations": "Tabla de textos breves con año, órgano y alcance. Lectura lineal equivalente.",
+            "reading_load": "Dos o tres fichas breves con etiquetas pertinentes.",
+            "distractors": "Afirmar que en 1821 se promulgó la Constitución confunde etapas. Afirmar que en 1824 solo hubo una convocatoria confunde intención con acto realizado. Equiparar una norma federal con una municipal cambia su alcance.",
+            "format": "Selección única de cuatro opciones en Estudio y Simulacro. Juegos conservan su mecánica.",
+            "autonomy": "Apoyos voluntarios primero. Transferencia sin pistas.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "En 1821 se pidió elegir representantes para deliberar. La solicitud permite inferir que quedaba una decisión institucional pendiente. Una constitución promulgada en 1824 acredita un paso nuevo: fijar normas federales.",
+            "decision": "La p. impresa 10 distingue en el temario independencia y Federación. El contraste de alcance es un puente didáctico."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "se-historia",
+              "ihah-fondos"
+            ],
+            "operation": "Sostener una explicación histórica con dos factores pertinentes y rechazar una causa que el material no demuestra.",
+            "reasoning_steps": "Integrar dos evidencias y limitar el alcance de la conclusión.",
+            "prerequisites": "Distinguir antecedente, consecuencia y motivo aducido por una fuente.",
+            "representations": "Dos tarjetas breves con evidencias diferentes y un renglón que limita la atribución.",
+            "reading_load": "Dos o tres fichas breves con etiquetas pertinentes.",
+            "distractors": "Una explicación solo financiera pierde el desacuerdo político. Atribuir todo al año de salida confunde cronología con causa. Invocar un factor demográfico sin dato añade información.",
+            "format": "Selección única de cuatro opciones en Estudio y Simulacro. Juegos conservan su mecánica.",
+            "autonomy": "Apoyos voluntarios primero. Transferencia sin pistas.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "Un resumen registra oposición política a reformas. Otro, desacuerdos sobre contribuciones al gobierno federal. La combinación es compatible con dificultades políticas y fiscales para mantener la unión. Los datos no dicen que una sola fecha explique la crisis.",
+            "decision": "PHUMA p. impresa 51, práctica 14. Lee una síntesis de causas posibles y selecciona el factor que mejor explica el proceso. Aquí se usan dos indicios originales y un límite explícito."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "IH-01"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "en-pliegos",
+              "agca-acta"
+            ],
+            "action": "REFUERZA",
+            "rationale": "PHUMA p. impresa 37. La operación de detectar ubicación histórica impropia se transfiere a fechas y acciones explícitas."
+          },
+          {
+            "objective_ids": [
+              "IH-02"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "agca-acta",
+              "se-historia"
+            ],
+            "action": "REFUERZA",
+            "rationale": "La p. impresa 10 distingue en el temario independencia y Federación. El contraste de alcance es un puente didáctico."
+          },
+          {
+            "objective_ids": [
+              "IH-03"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "se-historia",
+              "ihah-fondos"
+            ],
+            "action": "REFUERZA",
+            "rationale": "PHUMA p. impresa 51, práctica 14. Lee una síntesis de causas posibles y selecciona el factor que mejor explica el proceso. Aquí se usan dos indicios originales y un límite explícito."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-03",
+            "study_type": "Guía práctica WWC; página de recomendaciones consultada.",
+            "population": "K–12 y postsecundaria; tamaños individuales no verificados.",
+            "context": "Lectura de fuentes históricas y contraste de explicaciones.",
+            "findings": "Evidencia moderada para ejemplos alternados y gráficos con explicaciones; mínima para preguntas previas; fuerte para recuperación y preguntas explicativas.",
+            "contradictions": "No se verificaron estudios individuales ni contradicciones; recomendaciones de fuerza distinta.",
+            "confidence": "Moderada para decisión general, no eficacia ADM.",
+            "topic": "Ejemplos y representaciones.",
+            "decision": "Reutilizar las recomendaciones sobre ejemplos y representaciones en Independencia. La aplicación local sigue como hipótesis.",
+            "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "IH-01-family",
+            "objective_ids": [
+              "IH-01"
+            ],
+            "observable": "Ordenar declaraciones, recepción de documentos y organización política por su fecha y alcance.",
+            "depth": "Distinguir acontecimientos usando una cronología explícita.",
+            "diagnosis": "Un cuadro presenta el acuerdo en Guatemala del 15 de septiembre de 1821 y la recepción de sus documentos en Comayagua el 28. ¿Qué relación muestran las fechas?",
+            "recovery": "El 15 de septiembre de 1821 se acordó en Guatemala declarar la independencia y convocar representación de las provincias. El envío y la recepción de la noticia ocurrieron después y en fechas distintas según la población.",
+            "return_path": "Regresar voluntariamente a Juegos y conservar modo y nivel de origen.",
+            "clarity": "Etiquetar fecha, acción y alcance. Identificar las recreaciones como resúmenes originales.",
+            "feedback": "Intercambiar fecha de acuerdo y fecha de recepción invierte las acciones. Suponer simultaneidad contradice el calendario. Atribuir una causa a la demora exige otro dato.",
+            "worked_example": "Una ficha de Guatemala registra el acuerdo del 15 de septiembre de 1821. Una ficha de Gracias registra la recepción de los documentos el 22. La segunda fecha documenta cuándo llegó la noticia a esa ciudad.",
+            "fading": "Permitir consultar el ejemplo en guiado. Retirar organizador y pista antes de la transferencia.",
+            "independent_oracle": "Los tres registros comparten mes y año. Los días son 15 para el acuerdo, 22 para Gracias y 28 para Tegucigalpa. Orden creciente 15 < 22 < 28.",
+            "transfer": "IH-01-T",
+            "review": "Ofrecer volver al paso que distingue la categoría confundida.",
+            "progress": "Persistir solo la posición por revisión. Comprobar recarga y retorno sin transferir la respuesta.",
+            "hypothesis": "Separar acción y contexto antes de decidir reduce confusiones entre fechas, documentos y causas.",
+            "indicator": "Medir si identifica el dato que justifica su conclusión en una transferencia inédita. Sin medición empírica todavía.",
+            "representation": "Secuencia textual con fecha, lugar y acción en cada entrada.",
+            "representation_limit": "Textos breves con atribución. No imitan la tipografía ni contienen imágenes del archivo.",
+            "sequence_rationale": "Introducir una relación antes de combinar dos. Retirar los apoyos y observar una decisión nueva.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Leer fechas completas y reconocer Guatemala y Honduras en el contexto regional.",
+                "depth": "Reconocimiento",
+                "provenance": "PHUMA p. impresa 37. La operación de detectar ubicación histórica impropia se transfiere a fechas y acciones explícitas.",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "El 15 de septiembre de 1821 se acordó en Guatemala declarar la independencia y convocar representación de las provincias. El envío y la recepción de la noticia ocurrieron después y en fechas distintas según la población.",
+                "depth": "Comprensión",
+                "provenance": "en-pliegos, agca-acta"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "En cada ficha, separar emisor, lugar, fecha y acción. Alinear las fichas por fecha sin sustituir la acción que registra cada una.",
+                "depth": "Aplicación guiada",
+                "provenance": "IH-01-A"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Ordenar declaraciones, recepción de documentos y organización política por su fecha y alcance.",
+                "depth": "Aplicación",
+                "provenance": "PHUMA p. impresa 37. La operación de detectar ubicación histórica impropia se transfiere a fechas y acciones explícitas."
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "Un inventario del aula registra, sin orden cronológico, los siguientes documentos: constancia de recepción en Tegucigalpa el 28 de septiembre de 1821, constancia de recepción en Gracias el 22 de septiembre de 1821 y acuerdo firmado en Guatemala el 15 de septiembre de 1821. ¿En qué orden deben quedar?",
+                "depth": "Autónoma",
+                "provenance": "IH-01-T"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "foundation",
+                "reason": "Interpretar las etiquetas antes de comparar el contenido.",
+                "provenance": "IH-01"
+              },
+              {
+                "from": "foundation",
+                "to": "bridge",
+                "reason": "En cada ficha, separar emisor, lugar, fecha y acción. Alinear las fichas por fecha sin sustituir la acción que registra cada una.",
+                "provenance": "IH-01"
+              },
+              {
+                "from": "bridge",
+                "to": "objective",
+                "reason": "Sustentar la decisión con el documento u observación aplicable.",
+                "provenance": "IH-01"
+              },
+              {
+                "from": "objective",
+                "to": "transfer",
+                "reason": "Comprobar si la operación se repite con datos nuevos y sin apoyo.",
+                "provenance": "IH-01"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Secuencia textual con fecha, lugar y acción en cada entrada.",
+                "learning": "Ordenar declaraciones, recepción de documentos y organización política por su fecha y alcance.",
+                "cognitive_load": "Cada fila conserva un único actor y acción.",
+                "evidence": "PHUMA p. impresa 37. La operación de detectar ubicación histórica impropia se transfiere a fechas y acciones explícitas.",
+                "accessibility": "Orden de lectura, texto nativo y encabezados en la tabla si se usa.",
+                "cost": "Configurar el organizador SharedReview.",
+                "verifiability": "Comprobar reconocimiento del indicio y retirada del organizador."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Narración breve con anotaciones expandibles que identifican la evidencia.",
+                "learning": "Reconocer la parte del texto que respalda una afirmación.",
+                "cognitive_load": "Mantiene el contexto, con mayor demanda de lectura.",
+                "evidence": "Complemento PAA para justificación desde un pasaje.",
+                "accessibility": "Controles con nombre y foco mediante teclado.",
+                "cost": "Adaptar las tarjetas existentes para revelar anotaciones.",
+                "verifiability": "Comprobar acceso a cada nota y paso al caso inédito."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar con teclas tarjetas de fechas o emparejar cada dato con su función causal.",
+                "learning": "Hacer visible la clasificación antes de elegir una conclusión.",
+                "cognitive_load": "Añade gestión de posición y selección.",
+                "evidence": "Hipótesis de diseño sin evidencia empírica local.",
+                "accessibility": "Alternativa con botones subir y bajar y posición anunciada.",
+                "cost": "Exige validar el control de orden y sus alternativas textuales.",
+                "verifiability": "Comparar la explicación de la regla antes y después de ordenar."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La comparación simultánea permite localizar el dato pertinente sin añadir destreza de manipulación.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Tabular en orden y resolver con Enter. Verificar foco de explicación y regreso.",
+              "screen_reader": "Inspeccionar orden, texto y encabezados. Prueba con lector pendiente.",
+              "mobile": "Comprobar 390 px sin recorte y cada alternativa legible.",
+              "low_bandwidth": "Texto nativo y componentes locales. Sin recursos remotos durante el recorrido."
+            }
+          },
+          {
+            "id": "IH-02-family",
+            "objective_ids": [
+              "IH-02"
+            ],
+            "observable": "Distinguir un acuerdo de emancipación, la separación de México y la constitución de un gobierno federal.",
+            "depth": "Relacionar fecha, tipo de documento y alcance institucional.",
+            "diagnosis": "Una ficha dice que se convocó a las provincias a elegir diputados en 1821. Otra dice que en 1824 se promulgó la Constitución federal. ¿Qué diferencia permiten comprobar?",
+            "recovery": "El acuerdo de 1821 convocó un congreso y dejó decisiones por resolver. El decreto de independencia absoluta de 1823 siguió al período de anexión a México. En 1824 se promulgó la Constitución de la República Federal.",
+            "return_path": "Regresar voluntariamente a Juegos y conservar modo y nivel de origen.",
+            "clarity": "Etiquetar fecha, acción y alcance. Identificar las recreaciones como resúmenes originales.",
+            "feedback": "Afirmar que en 1821 se promulgó la Constitución confunde etapas. Afirmar que en 1824 solo hubo una convocatoria confunde intención con acto realizado. Equiparar una norma federal con una municipal cambia su alcance.",
+            "worked_example": "En 1821 se pidió elegir representantes para deliberar. La solicitud permite inferir que quedaba una decisión institucional pendiente. Una constitución promulgada en 1824 acredita un paso nuevo: fijar normas federales.",
+            "fading": "Permitir consultar el ejemplo en guiado. Retirar organizador y pista antes de la transferencia.",
+            "independent_oracle": "La pregunta exige reglas de gobierno ya promulgadas. A solo anuncia representación. B documenta una separación. C es la única con el acto normativo requerido.",
+            "transfer": "IH-02-T",
+            "review": "Ofrecer volver al paso que distingue la categoría confundida.",
+            "progress": "Persistir solo la posición por revisión. Comprobar recarga y retorno sin transferir la respuesta.",
+            "hypothesis": "Separar acción y contexto antes de decidir reduce confusiones entre fechas, documentos y causas.",
+            "indicator": "Medir si identifica el dato que justifica su conclusión en una transferencia inédita. Sin medición empírica todavía.",
+            "representation": "Tabla de textos breves con año, órgano y alcance. Lectura lineal equivalente.",
+            "representation_limit": "Textos breves con atribución. No imitan la tipografía ni contienen imágenes del archivo.",
+            "sequence_rationale": "Introducir una relación antes de combinar dos. Retirar los apoyos y observar una decisión nueva.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir cuándo se emitió un documento y qué decisión registra.",
+                "depth": "Reconocimiento",
+                "provenance": "La p. impresa 10 distingue en el temario independencia y Federación. El contraste de alcance es un puente didáctico.",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "El acuerdo de 1821 convocó un congreso y dejó decisiones por resolver. El decreto de independencia absoluta de 1823 siguió al período de anexión a México. En 1824 se promulgó la Constitución de la República Federal.",
+                "depth": "Comprensión",
+                "provenance": "agca-acta, se-historia"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Emparejar cada cambio con el documento que puede probarlo. Contrastar una convocatoria con una decisión ya promulgada.",
+                "depth": "Aplicación guiada",
+                "provenance": "IH-02-A"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Distinguir un acuerdo de emancipación, la separación de México y la constitución de un gobierno federal.",
+                "depth": "Aplicación",
+                "provenance": "La p. impresa 10 distingue en el temario independencia y Federación. El contraste de alcance es un puente didáctico."
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "Una sala debe etiquetar tres fichas: A, solicitud de representantes en 1821. B, decisión de separarse formalmente de México en 1823. C, texto de reglas de gobierno federal promulgado en 1824. ¿Qué ficha da evidencia directa de que ya existía una norma federal?",
+                "depth": "Autónoma",
+                "provenance": "IH-02-T"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "foundation",
+                "reason": "Interpretar las etiquetas antes de comparar el contenido.",
+                "provenance": "IH-02"
+              },
+              {
+                "from": "foundation",
+                "to": "bridge",
+                "reason": "Emparejar cada cambio con el documento que puede probarlo. Contrastar una convocatoria con una decisión ya promulgada.",
+                "provenance": "IH-02"
+              },
+              {
+                "from": "bridge",
+                "to": "objective",
+                "reason": "Sustentar la decisión con el documento u observación aplicable.",
+                "provenance": "IH-02"
+              },
+              {
+                "from": "objective",
+                "to": "transfer",
+                "reason": "Comprobar si la operación se repite con datos nuevos y sin apoyo.",
+                "provenance": "IH-02"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Tabla de textos breves con año, órgano y alcance. Lectura lineal equivalente.",
+                "learning": "Distinguir un acuerdo de emancipación, la separación de México y la constitución de un gobierno federal.",
+                "cognitive_load": "Cada fila conserva un único actor y acción.",
+                "evidence": "La p. impresa 10 distingue en el temario independencia y Federación. El contraste de alcance es un puente didáctico.",
+                "accessibility": "Orden de lectura, texto nativo y encabezados en la tabla si se usa.",
+                "cost": "Configurar el organizador SharedReview.",
+                "verifiability": "Comprobar reconocimiento del indicio y retirada del organizador."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Narración breve con anotaciones expandibles que identifican la evidencia.",
+                "learning": "Reconocer la parte del texto que respalda una afirmación.",
+                "cognitive_load": "Mantiene el contexto, con mayor demanda de lectura.",
+                "evidence": "Complemento PAA para justificación desde un pasaje.",
+                "accessibility": "Controles con nombre y foco mediante teclado.",
+                "cost": "Adaptar las tarjetas existentes para revelar anotaciones.",
+                "verifiability": "Comprobar acceso a cada nota y paso al caso inédito."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar con teclas tarjetas de fechas o emparejar cada dato con su función causal.",
+                "learning": "Hacer visible la clasificación antes de elegir una conclusión.",
+                "cognitive_load": "Añade gestión de posición y selección.",
+                "evidence": "Hipótesis de diseño sin evidencia empírica local.",
+                "accessibility": "Alternativa con botones subir y bajar y posición anunciada.",
+                "cost": "Exige validar el control de orden y sus alternativas textuales.",
+                "verifiability": "Comparar la explicación de la regla antes y después de ordenar."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La comparación simultánea permite localizar el dato pertinente sin añadir destreza de manipulación.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Tabular en orden y resolver con Enter. Verificar foco de explicación y regreso.",
+              "screen_reader": "Inspeccionar orden, texto y encabezados. Prueba con lector pendiente.",
+              "mobile": "Comprobar 390 px sin recorte y cada alternativa legible.",
+              "low_bandwidth": "Texto nativo y componentes locales. Sin recursos remotos durante el recorrido."
+            }
+          },
+          {
+            "id": "IH-03-family",
+            "objective_ids": [
+              "IH-03"
+            ],
+            "observable": "Sostener una explicación histórica con dos factores pertinentes y rechazar una causa que el material no demuestra.",
+            "depth": "Integrar dos evidencias y limitar el alcance de la conclusión.",
+            "diagnosis": "Dos resúmenes sobre el período federal señalan desacuerdos sobre reformas y problemas para asegurar aportes de los Estados. ¿Qué explicación reúne los dos hallazgos?",
+            "recovery": "Los desacuerdos sobre reformas y las tensiones entre autoridades federales y estatales dificultaron sostener el pacto. Una fecha de separación registra un resultado y no identifica por sí sola todas sus causas.",
+            "return_path": "Regresar voluntariamente a Juegos y conservar modo y nivel de origen.",
+            "clarity": "Etiquetar fecha, acción y alcance. Identificar las recreaciones como resúmenes originales.",
+            "feedback": "Una explicación solo financiera pierde el desacuerdo político. Atribuir todo al año de salida confunde cronología con causa. Invocar un factor demográfico sin dato añade información.",
+            "worked_example": "Un resumen registra oposición política a reformas. Otro, desacuerdos sobre contribuciones al gobierno federal. La combinación es compatible con dificultades políticas y fiscales para mantener la unión. Los datos no dicen que una sola fecha explique la crisis.",
+            "fading": "Permitir consultar el ejemplo en guiado. Retirar organizador y pista antes de la transferencia.",
+            "independent_oracle": "Comparar el pago completo del día 3 con el inicio previsto del día 5 descarta cuotas impagas ese día. El acta atribuye este aplazamiento a una disputa sobre el permiso. La evidencia se limita al episodio ficticio.",
+            "transfer": "IH-03-T",
+            "review": "Ofrecer volver al paso que distingue la categoría confundida.",
+            "progress": "Persistir solo la posición por revisión. Comprobar recarga y retorno sin transferir la respuesta.",
+            "hypothesis": "Separar acción y contexto antes de decidir reduce confusiones entre fechas, documentos y causas.",
+            "indicator": "Medir si identifica el dato que justifica su conclusión en una transferencia inédita. Sin medición empírica todavía.",
+            "representation": "Dos tarjetas breves con evidencias diferentes y un renglón que limita la atribución.",
+            "representation_limit": "Textos breves con atribución. No imitan la tipografía ni contienen imágenes del archivo.",
+            "sequence_rationale": "Introducir una relación antes de combinar dos. Retirar los apoyos y observar una decisión nueva.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir antecedente, consecuencia y motivo aducido por una fuente.",
+                "depth": "Reconocimiento",
+                "provenance": "PHUMA p. impresa 51, práctica 14. Lee una síntesis de causas posibles y selecciona el factor que mejor explica el proceso. Aquí se usan dos indicios originales y un límite explícito.",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Los desacuerdos sobre reformas y las tensiones entre autoridades federales y estatales dificultaron sostener el pacto. Una fecha de separación registra un resultado y no identifica por sí sola todas sus causas.",
+                "depth": "Comprensión",
+                "provenance": "se-historia, ihah-fondos"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Subrayar por separado cada observación que sostiene el mecanismo. Comprobar si la explicación usa ambas y si atribuye una causa ausente.",
+                "depth": "Aplicación guiada",
+                "provenance": "IH-03-A"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Sostener una explicación histórica con dos factores pertinentes y rechazar una causa que el material no demuestra.",
+                "depth": "Aplicación",
+                "provenance": "PHUMA p. impresa 51, práctica 14. Lee una síntesis de causas posibles y selecciona el factor que mejor explica el proceso. Aquí se usan dos indicios originales y un límite explícito."
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "Una cédula de museo atribuye el retraso de una obra federal únicamente a cuotas impagas. En un expediente didáctico ficticio, el libro de cuentas registra que las cuotas se completaron el 3 de mayo. El acta del 5 de mayo, fecha prevista de inicio, dice que se aplazó la obra porque el Estado y la Federación disputaban quién podía firmar el permiso. ¿Qué corrección sustentan los dos registros?",
+                "depth": "Autónoma",
+                "provenance": "IH-03-T"
+              }
+            ],
+            "links": [
+              {
+                "from": "pre",
+                "to": "foundation",
+                "reason": "Interpretar las etiquetas antes de comparar el contenido.",
+                "provenance": "IH-03"
+              },
+              {
+                "from": "foundation",
+                "to": "bridge",
+                "reason": "Subrayar por separado cada observación que sostiene el mecanismo. Comprobar si la explicación usa ambas y si atribuye una causa ausente.",
+                "provenance": "IH-03"
+              },
+              {
+                "from": "bridge",
+                "to": "objective",
+                "reason": "Sustentar la decisión con el documento u observación aplicable.",
+                "provenance": "IH-03"
+              },
+              {
+                "from": "objective",
+                "to": "transfer",
+                "reason": "Comprobar si la operación se repite con datos nuevos y sin apoyo.",
+                "provenance": "IH-03"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Dos tarjetas breves con evidencias diferentes y un renglón que limita la atribución.",
+                "learning": "Sostener una explicación histórica con dos factores pertinentes y rechazar una causa que el material no demuestra.",
+                "cognitive_load": "Cada fila conserva un único actor y acción.",
+                "evidence": "PHUMA p. impresa 51, práctica 14. Lee una síntesis de causas posibles y selecciona el factor que mejor explica el proceso. Aquí se usan dos indicios originales y un límite explícito.",
+                "accessibility": "Orden de lectura, texto nativo y encabezados en la tabla si se usa.",
+                "cost": "Configurar el organizador SharedReview.",
+                "verifiability": "Comprobar reconocimiento del indicio y retirada del organizador."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Narración breve con anotaciones expandibles que identifican la evidencia.",
+                "learning": "Reconocer la parte del texto que respalda una afirmación.",
+                "cognitive_load": "Mantiene el contexto, con mayor demanda de lectura.",
+                "evidence": "Complemento PAA para justificación desde un pasaje.",
+                "accessibility": "Controles con nombre y foco mediante teclado.",
+                "cost": "Adaptar las tarjetas existentes para revelar anotaciones.",
+                "verifiability": "Comprobar acceso a cada nota y paso al caso inédito."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar con teclas tarjetas de fechas o emparejar cada dato con su función causal.",
+                "learning": "Hacer visible la clasificación antes de elegir una conclusión.",
+                "cognitive_load": "Añade gestión de posición y selección.",
+                "evidence": "Hipótesis de diseño sin evidencia empírica local.",
+                "accessibility": "Alternativa con botones subir y bajar y posición anunciada.",
+                "cost": "Exige validar el control de orden y sus alternativas textuales.",
+                "verifiability": "Comparar la explicación de la regla antes y después de ordenar."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La comparación simultánea permite localizar el dato pertinente sin añadir destreza de manipulación.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Tabular en orden y resolver con Enter. Verificar foco de explicación y regreso.",
+              "screen_reader": "Inspeccionar orden, texto y encabezados. Prueba con lector pendiente.",
+              "mobile": "Comprobar 390 px sin recorte y cada alternativa legible.",
+              "low_bandwidth": "Texto nativo y componentes locales. Sin recursos remotos durante el recorrido."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
