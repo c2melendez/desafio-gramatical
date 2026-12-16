@@ -327,6 +327,16 @@ export function productionDispatch(fronts,indexes){
 }
 
 export function loadRepairGroups(front,read=path=>readFileSync(path)){
+ // R233: Vocabulario R2 registers its own individual FAIL decisions; the
+ // existing REVIEW successors route as candidates, never as PASS.
+ if(front.block_id==='ESPANOL-01'&&front.scope?.subtopic==='Vocabulario en contexto'&&front.r233_adjudication_path){
+  const path=front.r233_adjudication_path;
+  need(path==='qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-en-contexto-R2-adjudication.json','unexpected Vocabulario adjudication path');
+  const data=JSON.parse(read(path));
+  need(data.scope===front.block_id&&data.authority==='INDIVIDUAL_ADJUDICATION_NO_NEW_PASS'&&data.summary.new_pass===0&&data.summary.pass===0&&
+   data.records.length===7&&data.records.every(r=>r.decision==='FAIL'&&r.semantic_status==='FAIL'&&r.successor?.status==='REVIEW_NOT_ACTIVE'),'invalid Vocabulario adjudication scope');
+  return [{source:path,kind:'CANDIDATE_REPAIR',records:data.records.map(r=>({id:r.id,previous_sha256:r.content_sha256,candidate_sha256:r.successor.candidate_sha256}))}];
+ }
  // Explicit current pilot only; other fronts need their own repair inventory.
  if(front.block_id!=='MAT-ARIT-01')return [];
  const candidatePath='qa/certification/rdg/evidence/MAT-ARIT-01-R21-candidate-successors.json';
