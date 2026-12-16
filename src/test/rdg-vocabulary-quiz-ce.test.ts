@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { readingPool } from "@/lib/reading";
 import {
   prepareVocabularyQuizRepairs,
@@ -33,7 +34,7 @@ const witnesses = [
       "no se midieron todas las condiciones de estudio doméstico",
       "rechazaron esa conclusión causal",
     ],
-    answer: "Condiciones previas que pueden sesgar la estimación del efecto de las tutorías.",
+    answer: "Factores ajenos a las tutorías que pueden explicar la diferencia.",
   },
   {
     evidence: [
@@ -48,7 +49,7 @@ const witnesses = [
       "verificar procedencia",
       "intereses institucionales del autor",
     ],
-    answer: "El origen comprobable de la fuente, incluida su autoría y su contexto.",
+    answer: "El origen verificable: quién produjo la fuente y cuándo.",
   },
 ] as const;
 
@@ -80,7 +81,16 @@ describe("ADM C/E · Vocabulario en contexto", () => {
       expect(new Set(options).size).toBe(4);
       expect(options.filter((option) => option === witness.answer)).toHaveLength(1);
       expect(options[answer]).toBe(witness.answer);
-      for (const option of options) expect(explanation).toContain(`«${option}»`);
+      for (const [index, option] of options.entries())
+        expect(explanation).toContain(
+          `«${option}» ${index === answer ? "Correcta" : "Incorrecta"}.`,
+        );
+      expect(explanation.match(/» Correcta\./g)).toHaveLength(1);
+      // La clave no se delata por longitud.
+      const longestDistractor = Math.max(
+        ...options.filter((_, i) => i !== answer).map((o) => o.length),
+      );
+      expect(options[answer]!.length - longestDistractor).toBeLessThanOrEqual(3);
       originalDistractors.push(
         ...predecessor.options.filter((_, index) => index !== predecessor.answer),
       );
@@ -141,5 +151,19 @@ describe("ADM C/E · Vocabulario en contexto", () => {
         ),
       ),
     ).toThrow(/drift/);
+  });
+
+  it("R234 registra exactamente las huellas de los siete sucesores corregidos", () => {
+    const file = JSON.parse(
+      readFileSync(
+        "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-en-contexto-R2-successors-r234.json",
+        "utf8",
+      ),
+    );
+    const rows = prepareVocabularyQuizRepairs();
+    expect(file.summary.new_pass).toBe(0);
+    expect(
+      file.records.map((r: { id: string; candidate_sha256: string }) => [r.id, r.candidate_sha256]),
+    ).toEqual(rows.map((r) => [r.id, r.candidate_sha256]));
   });
 });

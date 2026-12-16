@@ -1,0 +1,112 @@
+{
+ "schema": 1,
+ "authority": "CANDIDATE_SUCCESSORS_REVIEW_NO_PASS",
+ "scope": "ESPANOL-01",
+ "subtopic_scope": {
+  "area": "espanol",
+  "topic": "Comprensión lectora",
+  "subtopic": "Vocabulario en contexto"
+ },
+ "repository": "c2melendez/desafio-gramatical",
+ "base_checkout": "5b3b86a88b2eeeb0f56c5a1d755065f2954ab07a",
+ "supersedes_successor_hashes_of": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-en-contexto-R2-adjudication.json",
+ "source": "qa/certification/rdg/vocabulary-quiz-ce.ts",
+ "source_blobs": {
+  "qa/certification/rdg/vocabulary-quiz-ce.ts": "8f423290543081c0d130945b0408e8478e6a2fd26a79366353af598fa943ad3c",
+  "src/lib/reading.ts": "5c22ef01b158d25e402707aabf9a1edc37196fbcf6c7bd3f3e90ff9253da5be0"
+ },
+ "corrections": "C: cada distractor contradice o deja fuera un dato nombrado en el pasaje; la clave no supera en más de 3 caracteres al distractor más largo. E: cada opción tiene su explicación propia, con la evidencia del pasaje y la marca Correcta o Incorrecta.",
+ "summary": {
+  "successors": 7,
+  "semantic_status": "REVIEW",
+  "pass": 0,
+  "new_pass": 0,
+  "active": false
+ },
+ "records": [
+  {
+   "id": "reading-principiante-2-3--quiz",
+   "objective": "VC-03",
+   "predecessor_sha256": "27d31e76c209d133821ab6d926584938f254662bb0a53c6765e365f6d4098776",
+   "predecessor_decision": "FAIL",
+   "previous_candidate_sha256": "eb1142ecc6e8b8204079eabb6724da66646b8ac2260fad67fbc925f5ad30d3d2",
+   "candidate_sha256": "8eeb4dc9fbc64985690a22926a4cd784b6092611861ed00e18e1036ef80ecd9e",
+   "semantic_status": "REVIEW",
+   "answer_index": 3,
+   "key": "Las anotaciones que reúnen los conteos de visitas por puesto."
+  },
+  {
+   "id": "reading-intermedio-3-3--quiz",
+   "objective": "VC-03",
+   "predecessor_sha256": "63e945765c6a0b5b92caa7ca7dc69b19dea3b8193c5c7a3d33b264ea34ba23c2",
+   "predecessor_decision": "FAIL",
+   "previous_candidate_sha256": "1d5d38e42cab1ad70407a5d9be9f48e365b936ad42bf2ccba0c9bc63a9066fc7",
+   "candidate_sha256": "54c133f2d121095d6ec16028809e1bc2a1a8072d26f8b0f6a6ebf99fdf84aee1",
+   "semantic_status": "REVIEW",
+   "answer_index": 2,
+   "key": "Las herramientas utilizadas para medir el rendimiento lector."
+  },
+  {
+   "id": "reading-intermedio-4-3--quiz",
+   "objective": "VC-01",
+   "predecessor_sha256": "08422ace8ce0374b87d98d66c4299446c6931e9940abcc0906f1a240085939b5",
+   "predecessor_decision": "FAIL",
+   "previous_candidate_sha256": "2a91ee55cf695a6aaba10af77cea03d2d6f179ed7efa659b91d69f96c0bd318f",
+   "candidate_sha256": "a4e22935e070ed49cc37dac67bf640aabbe1437906b31592d88267b515bd29bd",
+   "semantic_status": "REVIEW",
+   "answer_index": 1,
+   "key": "La promoción de hábitos de uso responsable del agua."
+  },
+  {
+   "id": "reading-intermedio-5-3--quiz",
+   "objective": "VC-02",
+   "predecessor_sha256": "74172887c2205fee078958035846a9c881380381a802beac0cbfec8d95e348c3",
+   "predecessor_decision": "FAIL",
+   "previous_candidate_sha256": "37754aa940f43a6f63428421104454beb72880f953585d6a94b8e5d793c8154a",
+   "candidate_sha256": "3daf08324aa36f0d602d1fcc7eb373107a90aea71d8bb0102a91d9f07612efbc",
+   "semantic_status": "REVIEW",
+   "answer_index": 0,
+   "key": "Una diferencia entre las fechas que dan dos testimonios."
+  },
+  {
+   "id": "reading-avanzado-6-3--quiz",
+   "objective": "VC-03",
+   "predecessor_sha256": "3adf45f62c2fa981111b5577e75e3f66e9928d998e03266a7895b23813359c96",
+   "predecessor_decision": "FAIL",
+   "previous_candidate_sha256": "b9d6d86b79103c7979b637749fbb8ae1047452eb4b932db701db4e6c42d94449",
+   "candidate_sha256": "87e99f6add5a10bfce335f89d2b9d29259cfb3e68d87826ce7b7aa24ab99071d",
+   "semantic_status": "REVIEW",
+   "answer_index": 3,
+   "key": "Factores ajenos a las tutorías que pueden explicar la diferencia."
+  },
+  {
+   "id": "reading-avanzado-7-3--quiz",
+   "objective": "VC-03",
+   "predecessor_sha256": "a68c79a7490341e58170841675e77baa9474305940e0451911e0ad1582bab5be",
+   "predecessor_decision": "FAIL",
+   "previous_candidate_sha256": "9533fb1eb4dec69c3b3b7cc657547dc9f97049e491c9502d546111377e81d605",
+   "candidate_sha256": "2af6f7ad74e05ccfa6bac6f87a9c13ad34135485a5df98e4c5ad85208b35d6cd",
+   "semantic_status": "REVIEW",
+   "answer_index": 2,
+   "key": "La frecuencia de las inundaciones que efectivamente ocurrieron."
+  },
+  {
+   "id": "reading-avanzado-8-3--quiz",
+   "objective": "VC-03",
+   "predecessor_sha256": "b6e5c4e502321c9c847fa70fb4a1740440676d6562696a72883e12b1aadaa85d",
+   "predecessor_decision": "FAIL",
+   "previous_candidate_sha256": "2a1e490e84560f89404930b34a0b8c86a4531fc1a51988f4bf2e20d017a9b69a",
+   "candidate_sha256": "52ddbb0f862971851f6dcb080154821cb6773331d36572569b48ef671faac693",
+   "semantic_status": "REVIEW",
+   "answer_index": 1,
+   "key": "El origen verificable: quién produjo la fuente y cuándo."
+  }
+ ],
+ "pending": [
+  "Activar los 7 sucesores en el banco",
+  "Congelar la selección R3 con estos hashes",
+  "A–H individual con H observado en la ruta publicada",
+  "reading-avanzado-6-3--quiz cambia el pasaje: decidir si juegos/repaso/examen del mismo pasaje se alinean o se separan"
+ ],
+ "limits": "Sin PASS ni activación. Los predecesores siguen FAIL en R233."
+}

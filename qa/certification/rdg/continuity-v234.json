@@ -1,0 +1,501 @@
+{
+  "policy_version": "8.0",
+  "criteria_revision": "7.11",
+  "observed_base_sha": "5b3b86a88b2eeeb0f56c5a1d755065f2954ab07a",
+  "fronts": [
+    {
+      "block_id": "MAT-ARIT-01",
+      "scope": {
+        "area": "matematicas",
+        "topic": "Aritmética",
+        "subtopic": "Operaciones"
+      },
+      "phase": "P2",
+      "rdg_status": "RDG_READY",
+      "contract_path": "qa/certification/rdg/contracts/MAT-ARIT-01-R4.json",
+      "selection_paths": [
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30-R56-R64-R99.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30-R56-R64-R99-R114-R130-R222.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-03-R56-R64-R99-R114-R130-R222.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R190-R222.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26-R56-R64-R99-R222.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-06-R26-R30-R56-R64-R99.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-07-R26-R30-R56-R64-R99-R141.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-08-R20-R30-R56-R64-R99-R114.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-09-R56-R64-R99-R114.json"
+      ],
+      "ledger_paths": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-OP04-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R15-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R12-R14-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R87-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R107-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R117-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R135-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R144-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R163-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R171-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R190-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R224-pass.json"
+      ],
+      "registered_pass": 450,
+      "selected": 450,
+      "remaining": 0,
+      "next_action": "CERRADO EN ALCANCE C09: conservar los 450 PASS de Juegos, la selección histórica R4 y el recibo bilateral R5 (150 Estudio y 24 Simulacro). Fuera de la cola ordinaria; no readjudicar ni crear candidatos duplicados por cambio de sesión, PR o SHA documental. Reabrir solo IDs/criterios afectados por defecto reproducible o cambio de dependencia con impacto demostrado, con causa y prueba. Mantener publicación por SHA y los estados docente/empírico separados. Continuar Idea principal y los frentes elegibles del README.",
+      "r56_previous_selection_paths": [
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-03.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R26-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-06-R26-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-07-R26-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-08-R20-R30.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-09.json"
+      ],
+      "r60_prior_ledger_paths": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-OP04-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R15-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R12-R14-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json"
+      ],
+      "r64_previous_selection_paths": [
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-01-R20-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-02-R20-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-03-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-04-R26-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-05-R26-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-06-R26-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-07-R26-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-08-R20-R30-R56.json",
+        "qa/certification/rdg/selections/MAT-ARIT-01-R4-09-R56.json"
+      ],
+      "r64_repair_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R64-successors.json",
+      "r63_repair_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R63-reconciled.json",
+      "r87_prior_ledger_paths": [
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-OP04-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R15-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R12-R14-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-v79-R27-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R33-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R35-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R44-pass.json",
+        "qa/certification/rdg/evidence/MAT-ARIT-01-R60-pass.json"
+      ],
+      "r99_selection_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R99-adjudicated.json",
+      "r114_selection_path": "src/lib/math-operations-r114-activation.ts",
+      "r130_selection_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R130-activation.json",
+      "r141_selection_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R141-activation.json",
+      "r222_selection_path": "qa/certification/rdg/evidence/MAT-ARIT-01-R216-successor-selection.json",
+      "c09": "PASS",
+      "c09_integral_receipt": {
+        "authority": "E1_C09_BILATERAL_REVIEW_DECISION",
+        "decision": "PASS",
+        "scope": "MAT-ARIT-01",
+        "route_revision": "5",
+        "route_contract": "qa/certification/rdg/contracts/MAT-ARIT-01-R5.json",
+        "games": {
+          "pass": 450,
+          "checkout": "02d3dce6e4e2be3549010f5063070c8c3f719e37",
+          "ci_run": 47064805265,
+          "render_deploy": "dep-dc8i9ucs728c7386pf40",
+          "historical_selection_contract": "qa/certification/rdg/contracts/MAT-ARIT-01-R4.json"
+        },
+        "study": {
+          "pass": 150,
+          "retained": 105,
+          "successors": 45,
+          "receipt_repository": "c2melendez/academia-paa-phuma",
+          "receipt_path": "qa/certification/evidence/ADM-MAT-ARIT-01-estudio-native-admissions.json",
+          "receipt_commit": "d23ed928051eb512f9914a5d8ed8e6cf80c847ff",
+          "receipt_pr": 125,
+          "content_checkout": "3ea92cbbec02558a7bd6f5e371e8e9df814fb2e5",
+          "content_ci_run": 47061921490,
+          "content_render_deploy": "dep-dc8i0n49v7es73dt4p1g"
+        },
+        "simulacro": {
+          "pass": 24,
+          "receipt_path": "qa/certification/evidence/ADM-MAT-ARIT-01-simulacro-native-admissions.json",
+          "global_exam_enabled": false
+        },
+        "bilateral": {
+          "run": 47065568497,
+          "job": 144111570630,
+          "conclusion": "success",
+          "artifact": 15699182353,
+          "artifact_sha256": "ebd22ca255153ba70f62b43074a83eff382a8d9c101685ecca0b008ff9fe7c2c",
+          "observed_play": "f334c39f01528d94daf690a3e94859cbff90823d",
+          "observed_sim": "aef11a44f0453333745c840b450326ef9142fde5",
+          "play_current_delta": [
+            "src/test/stem-rational-pilot.test.ts"
+          ],
+          "sim_current_delta": [
+            ".github/workflows/r54-bilateral.yml",
+            "scripts/adm-operations-c09-current.mjs",
+            "tests/adm-operations-c09-current.test.js"
+          ],
+          "signals": 0,
+          "counts": {
+            "games": 450,
+            "study": 150,
+            "simulacro": 24,
+            "repaso_stimuli": 46
+          },
+          "coverage_by_level": {
+            "study": [
+              35,
+              5,
+              5,
+              5
+            ],
+            "simulacro": [
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "objectives": [
+            "OP-01",
+            "OP-02",
+            "OP-03",
+            "OP-04"
+          ]
+        },
+        "new_pass": 0,
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN",
+        "limits": "Positive scoped C09 decision from executed complete current pair observation. No new PASS, no transfer, no full exam activation, no claim of student efficacy. Merge only after receipt publication and applicable CI verified; preserve old P2 selection for macro accounting."
+      }
+    },
+    {
+      "block_id": "ESPANOL-01",
+      "scope": {
+        "area": "espanol",
+        "topic": "Comprensión lectora",
+        "subtopic": "Idea principal"
+      },
+      "phase": "P1",
+      "rdg_status": "RDG_READY",
+      "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json",
+      "next_action": "Siguiente prioridad de cierre: consumir RDG_READY y el Repaso vigente; reconciliar candidatos/PR de Play y PAA, congelar la selección P2 faltante y adjudicar por ID/hash, con cobertura C09 y publicación propias. No reiniciar Operaciones o Célula. Primera ola compartida con Proporciones en PAA; en paralelo elegible, revisar/integrar PR #426 de Fracciones/Porcentajes como preparación curricular, sin contar candidatos como PASS.",
+      "contract_path": "qa/certification/rdg/contracts/ESPANOL-01-R205.json"
+    },
+    {
+      "block_id": "NATURALES-01",
+      "scope": {
+        "area": "naturales",
+        "topic": "Biología",
+        "subtopic": "Célula"
+      },
+      "phase": "P2",
+      "rdg_status": "RDG_READY",
+      "plan_path": "qa/certification/rdg/plans/NATURALES-01-Celula.json",
+      "next_action": "CERRADO EN ALCANCE C09: conservar 450 Juegos, 150 Estudio (146 adjudicados más cuatro previos) y 18 Simulacro (seis adjudicados más doce previos), los recibos bilaterales y la revalidación CE01. Publicado en Play; fuera de la cola ordinaria, sin repetir adjudicación ni producir candidatos duplicados. Reabrir solo IDs/criterios afectados por defecto reproducible o cambio de dependencia con impacto demostrado. Una publicación posterior pendiente se resuelve sin revocar el cierre C09 registrado; docente/empírico y examen global conservan estados propios. Continuar Idea principal y los frentes elegibles del README.",
+      "contract_path": "qa/certification/rdg/contracts/NATURALES-01-R205.json",
+      "selection_paths": [
+        "qa/certification/rdg/selections/NATURALES-01-CE01.json",
+        "qa/certification/rdg/selections/NATURALES-01-R230.json"
+      ],
+      "r205_selection_path": "qa/certification/rdg/selections/NATURALES-01-R205.json",
+      "ledger_paths": [
+        "qa/certification/rdg/evidence/NATURALES-01-R210-pass.json",
+        "qa/certification/rdg/evidence/NATURALES-01-R230-pass.json",
+        "qa/certification/rdg/evidence/NATURALES-01-CE01-pass.json"
+      ],
+      "registered_pass": 450,
+      "selected": 450,
+      "remaining": 0,
+      "c09": "PASS",
+      "r229_selection_path": "qa/certification/rdg/selections/NATURALES-01-R230.json",
+      "r230_publication": {
+        "published_sha": "14ece4c77f1634f5fc248b96552416a673746b49",
+        "production_ci": 47110972178,
+        "render_deploy": "dep-dc8mf397lnhs73et71dg",
+        "new_pass": 75
+      },
+      "ce01_admission_path": "qa/certification/rdg/evidence/NATURALES-01-CE01-pass.json",
+      "ce01_publication": {
+        "published_sha": "a645884157cf27dfc50549b2516f95aad1094aba",
+        "production_ci": 47230269166,
+        "render_deploy": "dep-dc8vu86q1p3s73b81nq0",
+        "replaced": 9,
+        "net_positions": 0
+      },
+      "c09_integral_receipt": {
+        "authority": "E1_C09_BILATERAL_REVIEW_DECISION",
+        "decision": "PASS",
+        "scope": "NATURALES-01",
+        "route_revision": "4",
+        "route_contract": "qa/certification/rdg/contracts/NATURALES-01-R205.json",
+        "games": {
+          "pass": 450,
+          "checkout": "e9be3dfa1a0dc617e3911d554182634ac3a6dc0d",
+          "ci_run": 49210169769,
+          "pages_run": 49210832240,
+          "ce01_revalidated": 9,
+          "ce01_receipt_sha256": "4f34cbc435751dc016653ad2c868fbbda700e1bf2fbe11b0f6bebc4bd0e5b262"
+        },
+        "study": {
+          "pass": 150,
+          "prior_observed": 4,
+          "new_adjudicated": 146
+        },
+        "simulacro": {
+          "pass": 18,
+          "prior_observed": 12,
+          "new_adjudicated": 6,
+          "global_exam_enabled": false
+        },
+        "pages_receipt": {
+          "repository": "c2melendez/academia-paa-phuma",
+          "commit": "724b2fac09c65a816a5d643fdd05194d2c4365a3",
+          "pr": 270,
+          "path": "qa/certification/evidence/ADM-NATURALES-01-c09-pages-e1.json",
+          "sha256": "c00690d212da4c99af42c05d258f547c3a6d3959c13afd8fdab62dd0f44263b9",
+          "checkout": "0eb0aa0fbc41e4279889eebc6078c2a05ff84546",
+          "ci_run": 49209512023,
+          "pages_run": 49211377700
+        },
+        "bilateral": {
+          "run": 49200995543,
+          "artifact": 16711894549,
+          "conclusion": "success",
+          "observed_play": "5566cdf1a7d753e06b17ffa113208b034b092af0",
+          "objectives": [
+            {
+              "id": "CE-01",
+              "study": [
+                10,
+                10,
+                10
+              ],
+              "exam": [
+                2,
+                1,
+                1
+              ],
+              "transfer": [
+                "CE-T1",
+                "CE-T5-R4"
+              ]
+            },
+            {
+              "id": "CE-02",
+              "study": [
+                10,
+                10,
+                10
+              ],
+              "exam": [
+                1,
+                1,
+                1
+              ],
+              "transfer": [
+                "CE-T2"
+              ]
+            },
+            {
+              "id": "CE-03",
+              "study": [
+                20,
+                20,
+                20
+              ],
+              "exam": [
+                2,
+                2,
+                2
+              ],
+              "transfer": [
+                "CE-T3",
+                "CE-T6-R4"
+              ]
+            },
+            {
+              "id": "CE-04",
+              "study": [
+                10,
+                10,
+                10
+              ],
+              "exam": [
+                1,
+                2,
+                2
+              ],
+              "transfer": [
+                "CE-T4-R4"
+              ]
+            }
+          ]
+        },
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN",
+        "new_pass": 0
+      }
+    },
+    {
+      "block_id": "MATEMATICAS-01",
+      "scope": {
+        "area": "matematicas",
+        "topic": "Aritmética",
+        "subtopic": "Proporciones"
+      },
+      "phase": "P1",
+      "rdg_status": "RDG_READY",
+      "plan_path": "qa/certification/rdg/plans/MATEMATICAS-01-Proporciones.json",
+      "contract_path": "qa/certification/rdg/contracts/MATEMATICAS-01-Proporciones-R2.json",
+      "next_action": "Estudio PAA: 150 PASS vigentes publicados en 8eb994d0 (PR-07 reconciliado; ver paa_study_admission_receipt). No readjudicar. Pendiente: 24 exclusivos de Simulacro (ocho por nivel), PC/PF bidireccional, G-REPASO y C09; recuperar PR #230 de PAA y los 15 candidatos PR-02–06 de Play reutilizando A–G por ID/hash, sin duplicar.",
+      "c09": "OPEN",
+      "paa_study_admission_receipt": {
+        "repository": "c2melendez/academia-paa-phuma",
+        "bank_role": "estudio",
+        "scope": "MATEMATICAS-01-PROPORCIONES",
+        "e1_path": "qa/certification/evidence/ADM-MATEMATICAS-01-PROPORCIONES-estudio-publication-e1.json",
+        "pr": 282,
+        "merged_checkout": "8eb994d0daa26873a6a73df3a466acc78dab0f16",
+        "ci": {
+          "run": 49647676930,
+          "event": "push",
+          "conclusion": "success",
+          "validate_job": 152911504706,
+          "browser_job": 152911505121
+        },
+        "pages": {
+          "run": 49650653245,
+          "conclusion": "success",
+          "build_job": 152922200147,
+          "deploy_job": 152929974611,
+          "artifact": 16933745471,
+          "artifact_digest": "sha256:7109ed51074ab2f6d6b083a8544e7d36007522f723c9ffc7f83ea23d472fd09b",
+          "marker": "8eb994d0daa26873a6a73df3a466acc78dab0f16"
+        },
+        "live_asset_sha256_equal_to_e1": {
+          "data/approvedProportions.js": "a93aa057519cbe514c7f1a6d80376c90a715a192547621216645f73f71c2d992",
+          "data/questionBank.js": "f46e54d5b4f9fb66673cfffe49376192aff8c5c79b3c2c1a046861d77c782848",
+          "src/main.js": "e75615957ebae6f0b0ef6addea82833886f50eacc281099def3f6ede0cf335f5",
+          "data/contractualPublished.js": "803f88a14d1e7093eae4b497241366d20db57b82aec9ac1a2425252f994fac4d"
+        },
+        "native_test": "tests/adm-revision-docente-local.test.js 5/5 en 8eb994d0",
+        "admitted_ids": [
+          "adm-estudio-proporciones-basico-pago-entrega",
+          "adm-estudio-proporciones-intermedio-precio-unitario-rebajado",
+          "adm-estudio-proporciones-avanzado-bonificacion-y-rebaja"
+        ],
+        "study": {
+          "inventory": 150,
+          "semantic_pass": 150,
+          "retained": 147,
+          "successor_semantic_pass": 3,
+          "per_level": 50
+        },
+        "net_pass_delta": 0,
+        "note": "Tres sucesores sustituyen a tres predecesores retirados solo del selector de Estudio: PASS vigentes publicados 150 (antes observados 147); altas netas 0. Sin unión exclusiva, C09, Simulacro ni aval docente/empírico."
+      }
+    },
+    {
+      "block_id": "MATEMATICAS-01",
+      "scope": {
+        "area": "matematicas",
+        "topic": "Aritmética",
+        "subtopic": "Fracciones"
+      },
+      "phase": "P1",
+      "rdg_status": "RDG_READY",
+      "plan_path": "qa/certification/rdg/plans/MATEMATICAS-01-Fracciones.json",
+      "contract_path": "qa/certification/rdg/contracts/MATEMATICAS-01-Fracciones-R2.json",
+      "next_action": "Consumir Repaso publicado y 150 candidatos de Estudio R208 existentes en PAA. Reconciliar selección y PC/PF, G→H→E→F por familia, conservar REVIEW hasta admisión individual y publicación. No regenerar lote.",
+      "c09": "OPEN"
+    },
+    {
+      "block_id": "MATEMATICAS-01",
+      "scope": {
+        "area": "matematicas",
+        "topic": "Aritmética",
+        "subtopic": "Porcentajes"
+      },
+      "phase": "P1",
+      "rdg_status": "RDG_READY",
+      "plan_path": "qa/certification/rdg/plans/MATEMATICAS-01-Porcentajes.json",
+      "contract_path": "qa/certification/rdg/contracts/MATEMATICAS-01-Porcentajes-R2.json",
+      "next_action": "Consumir Repaso publicado y 150 candidatos de Estudio R207 existentes en PAA. Reutilizar las reparaciones de distractores ya integradas, reconciliar selección y PC/PF, G→H→E→F. Mantener REVIEW hasta admisión y publicación.",
+      "c09": "OPEN"
+    },
+    {
+      "block_id": "ESPANOL-01",
+      "scope": {
+        "area": "espanol",
+        "topic": "Comprensión lectora",
+        "subtopic": "Inferencias"
+      },
+      "phase": "P1",
+      "rdg_status": "RDG_READY",
+      "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Inferencias.json",
+      "contract_path": "qa/certification/rdg/contracts/ESPANOL-01-Inferencias-R1.json",
+      "next_action": "Recuperar candidatos existentes y cotejar estímulos y objetivos del Repaso antes de congelar selección. Reutilizar evidencia M4 exacta; completar los criterios individuales, PC/PF y C09 sin duplicación.",
+      "c09": "OPEN"
+    },
+    {
+      "block_id": "ESPANOL-01",
+      "scope": {
+        "area": "espanol",
+        "topic": "Comprensión lectora",
+        "subtopic": "Lectura crítica"
+      },
+      "phase": "P1",
+      "rdg_status": "RDG_READY",
+      "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Lectura-critica.json",
+      "contract_path": "qa/certification/rdg/contracts/ESPANOL-01-Lectura-critica-R1.json",
+      "next_action": "Reconciliar candidatos de Play y la reparación visual de PAA #253 con su integración STEM #254 antes de producir. Conservar identidad, fuentes, objetivos y juicio por ID/hash; completar los criterios afectados y PC/PF.",
+      "c09": "OPEN"
+    },
+    {
+      "block_id": "NATURALES-01",
+      "scope": {
+        "area": "naturales",
+        "topic": "Biología",
+        "subtopic": "Genética"
+      },
+      "phase": "P1",
+      "rdg_status": "RDG_READY",
+      "plan_path": "qa/certification/rdg/plans/NATURALES-01-Genetica.json",
+      "contract_path": "qa/certification/rdg/contracts/NATURALES-01-Genetica-R1.json",
+      "next_action": "Reutilizar Repaso y candidatos de Genética ya existentes. Reconciliar los seis candidatos independientes de PAA #43 y el lote Estudio con objetivos, oráculos y familias; no inferir rol reservado ni PASS de la publicación técnica.",
+      "c09": "OPEN"
+    },
+    {
+      "block_id": "ESPANOL-01",
+      "scope": {
+        "area": "espanol",
+        "topic": "Comprensión lectora",
+        "subtopic": "Vocabulario en contexto"
+      },
+      "phase": "P2",
+      "rdg_status": "RDG_READY",
+      "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Vocabulario-en-contexto.json",
+      "contract_path": "qa/certification/rdg/contracts/ESPANOL-01-Vocabulario-en-contexto-R2.json",
+      "next_action": "R234: los 7 sucesores REVIEW se corrigieron contra sus pasajes (C: distractores con datos del texto y sin pista de longitud; E: explicación por opción con Correcta/Incorrecta). Los predecesores siguen FAIL (R233) y no hay PASS. Siguiente: activar los 7 sucesores, congelar la selección R3, adjudicar A–H por ID con H observado y verificar CI y Pages exactos. Antes de activar avanzado-6, decidir cómo alinear juegos/repaso/examen del mismo pasaje.",
+      "c09": "OPEN",
+      "selection_paths": [
+        "qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R2-base-quiz.json"
+      ],
+      "ledger_paths": [],
+      "registered_pass": 0,
+      "selected": 7,
+      "remaining": 7,
+      "r233_adjudication_path": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-en-contexto-R2-adjudication.json",
+      "r234_successor_path": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-en-contexto-R2-successors-r234.json"
+    }
+  ],
+  "notes": "R231 conserva las 450 posiciones de Célula y el cierre C09 bilateral de sus cuatro objetivos. Observación 2026-12-14: Operaciones y Célula tienen 450 admisiones Play vigentes y reutilizables cada uno; los recibos existentes conservan 150/24 y 150/18 en Estudio/Simulacro, respectivamente. Célula integró 146 Estudio y seis Simulacro pendientes; no volver a sumarlos como nuevas admisiones. Play publicado en 3ab4429edb24d2245ec53becc9eea8e3fefb8498, CI 49333616966 y Pages 49334839526 SUCCESS, marcador coincidente. Cierres fuera de cola ordinaria: solo reabrir alcance con defecto reproducible o dependencia afectada demostrada; no por cambio de sesión, PR o SHA documental. Preservar recibos, IDs/hash y evidencia compatible. Separar una publicación posterior pendiente de adjudicación, y mantener autoridad docente/empírica y habilitación global del examen independientes. Primera ola de siguientes cierres: Idea principal y Proporciones según elegibilidad; recuperar el PR #426 de Fracciones/Porcentajes como preparación curricular. El candidato vincula las 15 familias R208 de Fracciones y las 15 R207 de Porcentajes a fundamentos y transferencias; verificar CI y Pages del SHA integrado antes de acreditar las entradas visibles. Después verificar PC/PF y adjudicar por ID/hash en los bancos nativos; los 300 reactivos cotejados conservan REVIEW. Después recuperar Lectura crítica y Genética sin duplicar lotes. Ver README para fuentes, límites y orden de continuidad. Esta reconciliación documental no crea PASS. R232: recuperar en el despachador las seis rutas RDG_READY omitidas y la selección nativa R2 de Vocabulario con su excepción de dependencia. Mantener Idea principal, Operaciones y Célula byte-equivalentes como objetos; los cierres C09 no se reabren. No hay nuevos PASS, selección inventada, activación de banco ni autorización de publicación derivada del ruteo. Cinco frentes es un objetivo operativo de tareas elegibles, no cinco admisiones semánticas ni concurrencia demostrada. La revisión prioriza expedientes existentes, evidencia por impacto y excepciones aisladas. R233 (base f5f2902b): Proporciones Estudio PAA registra 150 PASS vigentes publicados en 8eb994d0 (CI 49647676930, Pages 49650653245, marcador coincidente, activos en vivo iguales al E1); altas netas 0 porque los tres sucesores reemplazan predecesores. Vocabulario R2: 7 decisiones individuales FAIL (C/E) sobre predecesores, sin PASS; sucesores REVIEW enrutados como candidatos por loadRepairGroups. Sin cambios en Operaciones, Célula, Idea principal ni C09. R234 (base 5b3b86a8): se corrigen los 7 sucesores de Vocabulario R2; nuevas huellas en evidence/…-successors-r234.json, con cadena verificada contra R233. Sin PASS ni activación."
+}
