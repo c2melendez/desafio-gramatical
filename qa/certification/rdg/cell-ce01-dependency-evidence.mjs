@@ -102,6 +102,19 @@ export function observeCE01NodeIdentity(bytes,input){
   matching_models:proof.records.length,new_pass:0,reuse_authorized:false,publication_authorized:false};
 }
 
+// Scoped comparison against the reviewed main queue, not a replacement
+// for missing source pins in the older adjudication. Always run the oracle
+// again for retained assertions. Never inherit the original first decision.
+export function currentCellGraph(imports,files,runtime){
+ if(modelHash(imports)!=='51751cb2dbce89003d6eb4f8d72aedb2e9df18a15bfe7fdf382a805f52226699'||
+    modelHash(files)!=='f1fb0b7596f22971e470e6b1fecf9dd35c3412b15dbc9ec08f4f11ada2c3a7d2'||
+    !/^[a-f0-9]{64}$/.test(runtime))return null;
+ return {checkout:'0411fec7fca321739f16202e230770d3e68a987f',run:50111209417,job:154508616928,attempt:1,
+  artifact:17142878201,sha256:'1a8d5da3a0940c38e16fd9af998d2ce3416aae850eb6f0621d63eaab7465c319',
+  same_runtime:runtime==='7fc148c74b8d623b3a5328cea239e324c2bb866c2d01db83362f1902eb4939bc',
+  reuse_authorized:false,new_pass:0};
+}
+
 async function observeCellCE01(){
  // Run in a clean process so previously loaded inventory modules cannot hide
  // dependency edges. Observe imports through the native TypeScript resolver.
@@ -158,7 +171,7 @@ async function observeCellCE01(){
   candidates.push(...classification.cellCE01ClassificationCandidates(level));
  }
  need(candidates.length===historical.size&&new Set(candidates.map(row=>row.id)).size===historical.size,'unexpected CE01 cohort');
- const records=bound?candidates.map(row=>{
+ const recheck=row=>{
   const entry=historical.get(row.id),item=live.get(row.id);
   const reviewedSuccessor=row.id===provider.CE01_HELD_ID?provider.cellCE01HeldRepair().successor:row.successor;
   need(entry&&item&&modelHash(item)===entry.successor&&modelHash(reviewedSuccessor)===entry.successor&&
@@ -170,7 +183,8 @@ async function observeCellCE01(){
    'CE01 retained claims differ from independent predecessor check');
   return {id:row.id,content_sha256:entry.successor,historical_first_claim:'EXACT_REVIEWED_IDENTITY',
    independently_rechecked_claims:retained.length,retained_decisions_sha256:modelHash(retained)};
- }):[];
+ };
+ const records=bound?candidates.map(recheck):[];
  let currentRevalidation=null,nodeIdentity=null;
  try{
   const observed=readFileSync(currentReceiptPath);
@@ -182,7 +196,12 @@ async function observeCellCE01(){
  }catch(error){
   if(error.code!=='ENOENT')throw error;
  }
- return {authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',scope:'NATURALES-01',criterion:'B',checkout,
+ const runtime=observedCriterionRuntime();
+ const reference=nodeIdentity&&reviewInputs.every(p=>readFileSync(p).equals(atCheckout(p)))?
+  currentCellGraph(graph,files,runtime):null;
+ const fresh=reference?{reference,criterion:'B',scope:'RETAINED_ASSERTIONS_ONLY',
+  records:bound?records:candidates.map(recheck)}:null;
+ return {fresh_recheck:fresh,authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',scope:'NATURALES-01',criterion:'B',checkout,
   checkout_status:!bound?'UNBOUND':producerBound?'CI_CHECKOUT_MATCH':'LOCAL_CHECKOUT_MATCH',
   producer:producerBound?{repository:env.GITHUB_REPOSITORY,run_id:env.GITHUB_RUN_ID,attempt:env.GITHUB_RUN_ATTEMPT,job:env.GITHUB_JOB}:null,
   historical_receipt_blob:blob(bytes),runtime_sha256:observedCriterionRuntime(),roots,imports:graph,files,

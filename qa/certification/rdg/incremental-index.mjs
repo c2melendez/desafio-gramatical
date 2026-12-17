@@ -686,6 +686,10 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
      '--import','./scripts/ts-resolve.mjs','qa/certification/rdg/cell-ce01-dependency-evidence.mjs'
     ],{encoding:'utf8'}));
     const current=new Map(cell.entries.map(row=>[row.id,row.live_content_sha256]));
+    const fresh=evidence.fresh_recheck?.records??[];
+    need(new Set(fresh.map(r=>r.id)).size===fresh.length&&
+     fresh.every(r=>r.independently_rechecked_claims===2&&current.get(r.id)===r.content_sha256),
+     'CE01 fresh recheck differs from live index');
     need(evidence.checkout===inventory.sha&&evidence.records.every(row=>current.get(row.id)===row.content_sha256),
      'CE01 dependency report differs from live index');
     cell_ce01_dependency_evidence=evidence;
