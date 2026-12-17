@@ -63,7 +63,13 @@ export function ReadingDetective({item,report,next,isLast}:GameProps<ReadingChal
   {!checked?<button onClick={check} disabled={!done} className="tile w-full bg-primary text-primary-foreground disabled:opacity-40">{done?"Comprobar las tres afirmaciones":"Clasifica las tres afirmaciones"}</button>:<NextButton onClick={next} isLast={isLast}/>}
  </div>;
 }
+// Keep model indices for grading and feedback. Only presentation varies by round.
+function useChoiceOrder(options:readonly string[]){
+ const [order]=useState(()=>shuffle(options.map((_,i)=>i)));
+ return order;
+}
 function SourceInference({item,report,next,isLast,contrast}:GameProps<ReadingChallenge>&{contrast:SourceContrast}){
+ const order=useChoiceOrder(contrast.options);
  const [tasks]=useState(()=>sourceQuestions(item.question,contrast.options).map(t=>({...t,choices:shuffle(t.choices)})));
  const [answers,setAnswers]=useState(["","",""]);
  const [locked,setLocked]=useState(false);
@@ -93,9 +99,9 @@ function SourceInference({item,report,next,isLast,contrast}:GameProps<ReadingCha
    onClick={()=>setLocked(true)}>Confirmar las tres elecciones</button>:
    <div className="grid gap-3">
     <h2 tabIndex={-1} ref={el=>{if(el&&pick===null)el.focus();}} className="text-lg font-bold">¿Qué combinación recoge los tres significados?</h2>
-    {contrast.options.map((choice,i)=><button key={i} disabled={pick!==null} onClick={()=>choose(i)}
+    {order.map(i=><button key={i} disabled={pick!==null} onClick={()=>choose(i)}
      className={`tile text-left ${pick===null?"bg-card":i===item.answer?"bg-success-soft":i===pick?"bg-destructive-soft":"bg-muted"}`}>
-     {pick!==null&&i===item.answer?"Combinación correcta · ":pick===i?"✗ ":""}{choice}
+     {pick!==null&&i===item.answer?"Combinación correcta · ":pick===i?"✗ ":""}{contrast.options[i]}
     </button>)}
    </div>}
   {pick!==null&&result&&<div className="space-y-3">
@@ -114,12 +120,7 @@ export function ReadingInference({item,report,next,isLast}:GameProps<ReadingChal
  return <SingleInference item={item} report={report} next={next} isLast={isLast}/>;
 }
 function SingleInference({item,report,next,isLast}:GameProps<ReadingChallenge|MainIdeaChoiceCase|InferenceChoiceCase|CriticalChoiceCase|NewReadingChoice|AnalysisChoice|CompareChoice|FigurativeChoiceCase>){
- const [order]=useState(()=>{
-  const indices=item.options.map((_,i)=>i);
-  const vocabularyBase=item.subtopic==="Vocabulario en contexto"&&
-    /^reading-(?:principiante-2|intermedio-[3-5]|avanzado-[6-8])-3--quiz$/.test(item.id);
-  return item.id.startsWith("reading-main-quiz-v1-")||vocabularyBase?shuffle(indices):indices;
- });
+ const order=useChoiceOrder(item.options);
  const [pick,setPick]=useState<number|null>(null);
  const choose=(i:number)=>{
   if(pick!==null)return;
