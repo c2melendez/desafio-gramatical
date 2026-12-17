@@ -1,3 +1,4 @@
+import {gradeSources,sourceQuestions,type SourceContrast} from "@/lib/vocabulary-source-check";
 import {useState} from "react";
 import {NextButton} from "./Feedback";
 import {LearningFeedback} from "./LearningFeedback";
@@ -62,7 +63,57 @@ export function ReadingDetective({item,report,next,isLast}:GameProps<ReadingChal
   {!checked?<button onClick={check} disabled={!done} className="tile w-full bg-primary text-primary-foreground disabled:opacity-40">{done?"Comprobar las tres afirmaciones":"Clasifica las tres afirmaciones"}</button>:<NextButton onClick={next} isLast={isLast}/>}
  </div>;
 }
+function SourceInference({item,report,next,isLast,contrast}:GameProps<ReadingChallenge>&{contrast:SourceContrast}){
+ const [tasks]=useState(()=>sourceQuestions(item.question,contrast.options).map(t=>({...t,choices:shuffle(t.choices)})));
+ const [answers,setAnswers]=useState(["","",""]);
+ const [locked,setLocked]=useState(false);
+ const [pick,setPick]=useState<number|null>(null);
+ const result=pick===null?null:gradeSources(answers,pick,contrast,item.answer);
+ const describe=(i:number)=>answers.map((a,j)=>"ABC"[j]+": "+a).join(" · ")+" | Elección final: "+contrast.options[i];
+ const expected=contrast.options[item.answer];
+ const choose=(i:number)=>{
+  if(!locked||pick!==null)return;
+  setPick(i);
+  const {correct}=gradeSources(answers,i,contrast,item.answer);
+  report(correct,correct?undefined:{prompt:item.question,given:describe(i),correct:expected,exp:contrast.explanation});
+ };
+ return <div className="space-y-5">
+  <Passage item={item}/>
+  <h2 className="text-xl font-black">Elige un significado por fuente</h2>
+  <p>Comprueba cada elección en su texto. Al confirmarlas quedarán fijas. Para acertar necesitas las tres y la combinación final.</p>
+  {tasks.map(({prompt,choices},j)=><fieldset key={j} disabled={locked} className="min-w-0 space-y-2">
+   <legend className="font-bold">Fuente {"ABC"[j]} · {prompt}</legend>
+   {choices.map(value=><label key={value} className="flex items-start gap-3 rounded-lg border p-3 bg-card">
+    <input type="radio" className="mt-1 shrink-0" name={item.id+"-"+j} checked={answers[j]===value}
+     onChange={()=>setAnswers(prev=>prev.map((v,k)=>k===j?value:v))}/>
+    <span>{value}</span>
+   </label>)}
+  </fieldset>)}
+  {!locked?<button className="tile bg-primary text-primary-foreground disabled:opacity-50" disabled={!answers.every(Boolean)}
+   onClick={()=>setLocked(true)}>Confirmar las tres elecciones</button>:
+   <div className="grid gap-3">
+    <h2 tabIndex={-1} ref={el=>{if(el&&pick===null)el.focus();}} className="text-lg font-bold">¿Qué combinación recoge los tres significados?</h2>
+    {contrast.options.map((choice,i)=><button key={i} disabled={pick!==null} onClick={()=>choose(i)}
+     className={`tile text-left ${pick===null?"bg-card":i===item.answer?"bg-success-soft":i===pick?"bg-destructive-soft":"bg-muted"}`}>
+     {pick!==null&&i===item.answer?"Combinación correcta · ":pick===i?"✗ ":""}{choice}
+    </button>)}
+   </div>}
+  {pick!==null&&result&&<div className="space-y-3">
+   <LearningFeedback correct={result.correct} subtopic={item.subtopic}
+    title={result.errors.length?"Revisa tu elección inicial en "+result.errors.join(", ")+".":pick!==item.answer?"Las tres elecciones son correctas. Revisa la combinación final.":undefined}
+    selected={describe(pick)} expected={expected} explanation={contrast.explanation}/>
+   <NextButton onClick={next} isLast={isLast}/>
+  </div>}
+ </div>;
+}
 export function ReadingInference({item,report,next,isLast}:GameProps<ReadingChallenge|MainIdeaChoiceCase|InferenceChoiceCase|CriticalChoiceCase|NewReadingChoice|AnalysisChoice|CompareChoice|FigurativeChoiceCase>){
+ if("sourceContrast" in item&&item.sourceContrast){
+  if(item.id.startsWith("m2-"))return <SingleInference item={{...item,...item.sourceContrast}} report={report} next={next} isLast={isLast}/>;
+  return <SourceInference item={item} contrast={item.sourceContrast} report={report} next={next} isLast={isLast}/>;
+ }
+ return <SingleInference item={item} report={report} next={next} isLast={isLast}/>;
+}
+function SingleInference({item,report,next,isLast}:GameProps<ReadingChallenge|MainIdeaChoiceCase|InferenceChoiceCase|CriticalChoiceCase|NewReadingChoice|AnalysisChoice|CompareChoice|FigurativeChoiceCase>){
  const [pick,setPick]=useState<number|null>(null);
  const choose=(i:number)=>{
   if(pick!==null)return;

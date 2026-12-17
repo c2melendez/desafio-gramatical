@@ -1,0 +1,1668 @@
+{
+  "criteria_revision": "7.11",
+  "scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Vocabulario en contexto"
+  },
+  "source": "Guía pre-U UNAH 2026 pp. 6 y 13. Lexicología y sustitución contextual.",
+  "M4": {
+    "checkout": "98cf74ec2d6517fb7b3eb37f7471911eefd99f34",
+    "run": 49974429104,
+    "job": 154043347437,
+    "artifact": 17079653768,
+    "sha256": "d7c31aefd1a2a27eeae2a16b73fa697aa44dfab257b5500a37de27a92bf8c528"
+  },
+  "PAA": {
+    "sha": "66c6872e8da533be647f3084f0a603618bf62d69",
+    "bank": 989,
+    "exact_id_passage_or_option_matches": 0
+  },
+  "records": [
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-2",
+      "content_hash": "b8a191ef37a9dc48c8e2db09b3add0270d343c29725c09cd6944ef0d99cd5fe1",
+      "objective_ids": [
+        "VC-04",
+        "VC-03"
+      ],
+      "sourceIds": [
+        "reading-principiante-1-3--quiz",
+        "reading-principiante-2-3--quiz"
+      ],
+      "PC": "Aplicar la pista local y sustituir sin alterar el sentido en dos pasajes sin ayuda. Transferencia de VC-04/VC-03 a observación de cuatro semanas y conteos por puesto.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Interpretar en contexto por sustitución y contraste de observación de cuatro semanas y conteos por puesto."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de durante y el dato que falta para sumar identifica una sola pareja entre cuatro."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Cruce completo con igual longitud y frecuencia. Descartar intervalo entre riegos e inscripción."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Las etiquetas A y B separan los referentes de observación de cuatro semanas y conteos por puesto."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación recupera durante y el dato que falta para sumar y justifica las dos acepciones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "principiante por acciones concretas al resolver observación de cuatro semanas y conteos por puesto."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada. Se deben resolver ambas decisiones sobre observación de cuatro semanas y conteos por puesto en esta pareja de fuentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Lectura y elección de observación de cuatro semanas y conteos por puesto con explicación y avance en los ocho recorridos M4."
+        }
+      },
+      "decision": "APTO",
+      "paths": [
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-2",
+          "content_sha256": "03599f74cdd2a34b45d0123c3d2435495c7412a2c7e604ee54d2481803965347",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-2",
+          "content_sha256": "03599f74cdd2a34b45d0123c3d2435495c7412a2c7e604ee54d2481803965347",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "visible_sha256": "03599f74cdd2a34b45d0123c3d2435495c7412a2c7e604ee54d2481803965347"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-3",
+      "content_hash": "757866a973a4efe753ecf6ef1f444edf555c5388fd3907211315eaece283bfc9",
+      "objective_ids": [
+        "VC-03"
+      ],
+      "sourceIds": [
+        "reading-principiante-2-3--quiz",
+        "vocab-quiz-0"
+      ],
+      "PC": "Aplicar la pista local y sustituir sin alterar el sentido en dos pasajes sin ayuda. Transferencia de VC-03 a conteos de visitas y banco como asiento.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Interpretar en contexto por sustitución y contraste de conteos de visitas y banco como asiento."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de sumar visitas y sentarse a comer identifica una sola pareja entre cuatro."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Cruce completo con igual longitud y frecuencia. Descartar inscripción y entidad financiera."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Las etiquetas A y B separan los referentes de conteos de visitas y banco como asiento."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación recupera sumar visitas y sentarse a comer y justifica las dos acepciones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "principiante por acciones concretas al resolver conteos de visitas y banco como asiento."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada. Se deben resolver ambas decisiones sobre conteos de visitas y banco como asiento en esta pareja de fuentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Lectura y elección de conteos de visitas y banco como asiento con explicación y avance en los ocho recorridos M4."
+        }
+      },
+      "decision": "APTO",
+      "paths": [
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-3",
+          "content_sha256": "91afb736904be1b149d23f39d562bcddfa41d790462de96875d5197ecf54a227",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-3",
+          "content_sha256": "91afb736904be1b149d23f39d562bcddfa41d790462de96875d5197ecf54a227",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "visible_sha256": "91afb736904be1b149d23f39d562bcddfa41d790462de96875d5197ecf54a227"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-1",
+      "content_hash": "7e74325b5830c58058531447dab32c057823c43c2a590e3eeb0b41e84d19054f",
+      "objective_ids": [
+        "VC-02",
+        "VC-01"
+      ],
+      "sourceIds": [
+        "reading-intermedio-5-3--quiz",
+        "vocab-quiz-8"
+      ],
+      "PC": "Aplicar la pista local y sustituir sin alterar el sentido en dos pasajes sin ayuda. Transferencia de VC-02/VC-01 a diferencia de fechas y brevedad sin pérdida.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Interpretar en contexto por sustitución y contraste de diferencia de fechas y brevedad sin pérdida."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de fechas de testimonios y petición de evitar repeticiones identifica una sola pareja entre cuatro."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Cruce completo con igual longitud y frecuencia. Descartar atribuir el desacuerdo a otros datos o suprimir lo necesario."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Las etiquetas A y B separan los referentes de diferencia de fechas y brevedad sin pérdida."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación recupera fechas de testimonios y petición de evitar repeticiones y justifica las dos acepciones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "intermedio por precisión léxica en dos situaciones al resolver diferencia de fechas y brevedad sin pérdida."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada. Se deben resolver ambas decisiones sobre diferencia de fechas y brevedad sin pérdida en esta pareja de fuentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Lectura y elección de diferencia de fechas y brevedad sin pérdida con explicación y avance en los ocho recorridos M4."
+        }
+      },
+      "decision": "APTO",
+      "paths": [
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-1",
+          "content_sha256": "8281fad7fd60d10cd8af30bf3d2110dd4b932df4684c0e617d0b86525c64b710",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-1",
+          "content_sha256": "8281fad7fd60d10cd8af30bf3d2110dd4b932df4684c0e617d0b86525c64b710",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "visible_sha256": "8281fad7fd60d10cd8af30bf3d2110dd4b932df4684c0e617d0b86525c64b710"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-12",
+      "content_hash": "d3317cb19fb44162e9fc5c767bd3f7b325cf3270476af966d8fcfb993d497b25",
+      "objective_ids": [
+        "VC-05",
+        "VC-03"
+      ],
+      "sourceIds": [
+        "vocab-quiz-17",
+        "reading-intermedio-3-3--quiz"
+      ],
+      "PC": "Aplicar la pista local y sustituir sin alterar el sentido en dos pasajes sin ayuda. Transferencia de VC-05/VC-03 a resultado revisable e instrumentos de medición.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Interpretar en contexto por sustitución y contraste de resultado revisable e instrumentos de medición."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de revisión pendiente y puntos obtenidos identifica una sola pareja entre cuatro."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Cruce completo con igual longitud y frecuencia. Descartar rechazo definitivo o confusión con el reparto."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Las etiquetas A y B separan los referentes de resultado revisable e instrumentos de medición."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación recupera revisión pendiente y puntos obtenidos y justifica las dos acepciones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "intermedio por precisión léxica en dos situaciones al resolver resultado revisable e instrumentos de medición."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada. Se deben resolver ambas decisiones sobre resultado revisable e instrumentos de medición en esta pareja de fuentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Lectura y elección de resultado revisable e instrumentos de medición con explicación y avance en los ocho recorridos M4."
+        }
+      },
+      "decision": "APTO",
+      "paths": [
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-12",
+          "content_sha256": "c5bc499f972fdf88e081a0f0e50846e8eaf8f1261648ad80711ec32f1aaecf47",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-12",
+          "content_sha256": "c5bc499f972fdf88e081a0f0e50846e8eaf8f1261648ad80711ec32f1aaecf47",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "visible_sha256": "c5bc499f972fdf88e081a0f0e50846e8eaf8f1261648ad80711ec32f1aaecf47"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-13",
+      "content_hash": "e5742321dcbbfc0d22b36d075706314d4a897c9161a5b5193104f170cb4793bb",
+      "objective_ids": [
+        "VC-04",
+        "VC-01"
+      ],
+      "sourceIds": [
+        "vocab-quiz-18",
+        "reading-intermedio-4-3--quiz"
+      ],
+      "PC": "Aplicar la pista local y sustituir sin alterar el sentido en dos pasajes sin ayuda. Transferencia de VC-04/VC-01 a revisión exhaustiva y cambio de hábitos.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Interpretar en contexto por sustitución y contraste de revisión exhaustiva y cambio de hábitos."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de total de documentos y propósito de la campaña identifica una sola pareja entre cuatro."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Cruce completo con igual longitud y frecuencia. Descartar muestreo parcial o registro de consumos."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Las etiquetas A y B separan los referentes de revisión exhaustiva y cambio de hábitos."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación recupera total de documentos y propósito de la campaña y justifica las dos acepciones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "intermedio por precisión léxica en dos situaciones al resolver revisión exhaustiva y cambio de hábitos."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada. Se deben resolver ambas decisiones sobre revisión exhaustiva y cambio de hábitos en esta pareja de fuentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Lectura y elección de revisión exhaustiva y cambio de hábitos con explicación y avance en los ocho recorridos M4."
+        }
+      },
+      "decision": "APTO",
+      "paths": [
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-13",
+          "content_sha256": "48750589f7232798be71697f80daaaa1860bfa300d17620a62c87990820173fb",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-13",
+          "content_sha256": "48750589f7232798be71697f80daaaa1860bfa300d17620a62c87990820173fb",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "visible_sha256": "48750589f7232798be71697f80daaaa1860bfa300d17620a62c87990820173fb"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-14",
+      "content_hash": "f96a0dd1c20ce912455cc1c58d5b6a8cde936d061801829fe13fd81a292f39f5",
+      "objective_ids": [
+        "VC-03",
+        "VC-02"
+      ],
+      "sourceIds": [
+        "reading-intermedio-3-3--quiz",
+        "vocab-quiz-7"
+      ],
+      "PC": "Aplicar la pista local y sustituir sin alterar el sentido en dos pasajes sin ayuda. Transferencia de VC-03/VC-02 a medición lectora y ambigüedad.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Interpretar en contexto por sustitución y contraste de medición lectora y ambigüedad."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de puntajes e interpretaciones distintas de la consigna identifica una sola pareja entre cuatro."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Cruce completo con igual longitud y frecuencia. Descartar asignación de grupos o lista de respuestas."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Las etiquetas A y B separan los referentes de medición lectora y ambigüedad."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación recupera puntajes e interpretaciones distintas de la consigna y justifica las dos acepciones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "intermedio por precisión léxica en dos situaciones al resolver medición lectora y ambigüedad."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada. Se deben resolver ambas decisiones sobre medición lectora y ambigüedad en esta pareja de fuentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Lectura y elección de medición lectora y ambigüedad con explicación y avance en los ocho recorridos M4."
+        }
+      },
+      "decision": "APTO",
+      "paths": [
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-14",
+          "content_sha256": "7ce517be721bbdcc7a9b7d1d9e042644d894f8920e7ba53da71a8c54b2278632",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-14",
+          "content_sha256": "7ce517be721bbdcc7a9b7d1d9e042644d894f8920e7ba53da71a8c54b2278632",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "visible_sha256": "7ce517be721bbdcc7a9b7d1d9e042644d894f8920e7ba53da71a8c54b2278632"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-15",
+      "content_hash": "996a9c06d3ac9a5fd36802d63cb2a6662fd6b5947d3bb44d4954a69c30e98fa9",
+      "objective_ids": [
+        "VC-01"
+      ],
+      "sourceIds": [
+        "reading-intermedio-4-3--quiz",
+        "vocab-quiz-8"
+      ],
+      "PC": "Aplicar la pista local y sustituir sin alterar el sentido en dos pasajes sin ayuda. Transferencia de VC-01 a uso responsable del agua y concisión.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Interpretar en contexto por sustitución y contraste de uso responsable del agua y concisión."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de propósito de la campaña y petición de abreviar identifica una sola pareja entre cuatro."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Cruce completo con igual longitud y frecuencia. Descartar conteo de consumo o pérdida de contenido."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Las etiquetas A y B separan los referentes de uso responsable del agua y concisión."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación recupera propósito de la campaña y petición de abreviar y justifica las dos acepciones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "intermedio por precisión léxica en dos situaciones al resolver uso responsable del agua y concisión."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada. Se deben resolver ambas decisiones sobre uso responsable del agua y concisión en esta pareja de fuentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Lectura y elección de uso responsable del agua y concisión con explicación y avance en los ocho recorridos M4."
+        }
+      },
+      "decision": "APTO",
+      "paths": [
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-15",
+          "content_sha256": "0055451d135478af26ccc5bd498e1e3c928cbe98aaec9a6612f26aaa9deb277c",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-15",
+          "content_sha256": "0055451d135478af26ccc5bd498e1e3c928cbe98aaec9a6612f26aaa9deb277c",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "visible_sha256": "0055451d135478af26ccc5bd498e1e3c928cbe98aaec9a6612f26aaa9deb277c"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-16",
+      "content_hash": "d7fa503dd7732bfd74508f13e16ccdc1edd6ff2f8781f378b6f63d38b7a3147e",
+      "objective_ids": [
+        "VC-02",
+        "VC-03"
+      ],
+      "sourceIds": [
+        "reading-intermedio-5-3--quiz",
+        "vocab-quiz-9"
+      ],
+      "PC": "Aplicar la pista local y sustituir sin alterar el sentido en dos pasajes sin ayuda. Transferencia de VC-02/VC-03 a discordancia de fechas y sentido implícito.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Interpretar en contexto por sustitución y contraste de discordancia de fechas y sentido implícito."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de fechas distintas y conducta del personaje identifica una sola pareja entre cuatro."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Cruce completo con igual longitud y frecuencia. Descartar confundir el dato discrepante o exigir declaración literal."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Las etiquetas A y B separan los referentes de discordancia de fechas y sentido implícito."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación recupera fechas distintas y conducta del personaje y justifica las dos acepciones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "intermedio por precisión léxica en dos situaciones al resolver discordancia de fechas y sentido implícito."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada. Se deben resolver ambas decisiones sobre discordancia de fechas y sentido implícito en esta pareja de fuentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Lectura y elección de discordancia de fechas y sentido implícito con explicación y avance en los ocho recorridos M4."
+        }
+      },
+      "decision": "APTO",
+      "paths": [
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-16",
+          "content_sha256": "db97b13ed3b1e46149f1715345bfa77f2a7da0e3a7ff7f0feaf24261f39c8294",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-16",
+          "content_sha256": "db97b13ed3b1e46149f1715345bfa77f2a7da0e3a7ff7f0feaf24261f39c8294",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "visible_sha256": "db97b13ed3b1e46149f1715345bfa77f2a7da0e3a7ff7f0feaf24261f39c8294"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-5",
+      "content_hash": "f534d1bd72ab1190cef76c8581028217b9145a290fd305cb446e0af56a35b4b7",
+      "objective_ids": [
+        "VC-03",
+        "VC-05"
+      ],
+      "sourceIds": [
+        "vocab-quiz-34",
+        "reading-avanzado-6-3--quiz"
+      ],
+      "PC": "Aplicar la pista local y sustituir sin alterar el sentido en dos pasajes sin ayuda. Transferencia de VC-03/VC-05 a alusión literaria y factores de confusión.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Interpretar en contexto por sustitución y contraste de alusión literaria y factores de confusión."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de leyenda previa y medias iniciales diferentes identifica una sola pareja entre cuatro."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Cruce completo con igual longitud y frecuencia. Descartar ignorar la relación entre obras o dar por probada la causalidad."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Las etiquetas A y B separan los referentes de alusión literaria y factores de confusión."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación recupera leyenda previa y medias iniciales diferentes y justifica las dos acepciones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver alusión literaria y factores de confusión."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada. Se deben resolver ambas decisiones sobre alusión literaria y factores de confusión en esta pareja de fuentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Lectura y elección de alusión literaria y factores de confusión con explicación y avance en los ocho recorridos M4."
+        }
+      },
+      "decision": "APTO",
+      "paths": [
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-5",
+          "content_sha256": "31ade8edac2fcb7212914a19c4eb25964587ed7805f75b36336230aa112aeb97",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-5",
+          "content_sha256": "31ade8edac2fcb7212914a19c4eb25964587ed7805f75b36336230aa112aeb97",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "visible_sha256": "31ade8edac2fcb7212914a19c4eb25964587ed7805f75b36336230aa112aeb97"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-6",
+      "content_hash": "d401f9a0b106c7616edcf31b08450ae2280757faa32dedbf996e92498f2e4456",
+      "objective_ids": [
+        "VC-01",
+        "VC-02"
+      ],
+      "sourceIds": [
+        "vocab-quiz-35",
+        "reading-avanzado-7-3--quiz"
+      ],
+      "PC": "Aplicar la pista local y sustituir sin alterar el sentido en dos pasajes sin ayuda. Transferencia de VC-01/VC-02 a paráfrasis e incidencia real.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Interpretar en contexto por sustitución y contraste de paráfrasis e incidencia real."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de conservación de la idea y distinción entre reportes e inundaciones identifica una sola pareja entre cuatro."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Cruce completo con igual longitud y frecuencia. Descartar alterar la tesis o equiparar avisos y sucesos."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Las etiquetas A y B separan los referentes de paráfrasis e incidencia real."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación recupera conservación de la idea y distinción entre reportes e inundaciones y justifica las dos acepciones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver paráfrasis e incidencia real."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada. Se deben resolver ambas decisiones sobre paráfrasis e incidencia real en esta pareja de fuentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Lectura y elección de paráfrasis e incidencia real con explicación y avance en los ocho recorridos M4."
+        }
+      },
+      "decision": "APTO",
+      "paths": [
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-6",
+          "content_sha256": "a51c3f1d28da3a6a0d5a45ffdb11e347af8366458b162b1d14935fc8fba2a516",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-6",
+          "content_sha256": "a51c3f1d28da3a6a0d5a45ffdb11e347af8366458b162b1d14935fc8fba2a516",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "visible_sha256": "a51c3f1d28da3a6a0d5a45ffdb11e347af8366458b162b1d14935fc8fba2a516"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-7",
+      "content_hash": "5b73a1b69f727ec4a445bc6fb0223c18c277ddb4c16bc853742d25cdeeb5184c",
+      "objective_ids": [
+        "VC-03"
+      ],
+      "sourceIds": [
+        "reading-avanzado-6-3--quiz",
+        "vocab-quiz-19"
+      ],
+      "PC": "Aplicar la pista local y sustituir sin alterar el sentido en dos pasajes sin ayuda. Transferencia de VC-03 a confusores y polisemia.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Interpretar en contexto por sustitución y contraste de confusores y polisemia."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de desigualdad inicial y relación entre cuerpo y río identifica una sola pareja entre cuatro."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Cruce completo con igual longitud y frecuencia. Descartar atribución causal única o sentidos sin vínculo."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Las etiquetas A y B separan los referentes de confusores y polisemia."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación recupera desigualdad inicial y relación entre cuerpo y río y justifica las dos acepciones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver confusores y polisemia."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada. Se deben resolver ambas decisiones sobre confusores y polisemia en esta pareja de fuentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Lectura y elección de confusores y polisemia con explicación y avance en los ocho recorridos M4."
+        }
+      },
+      "decision": "APTO",
+      "paths": [
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-7",
+          "content_sha256": "2d84144c8bba059e9e26d38e4abeea0d71a36a0c06f4336b2ca72132cc27a2d5",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-7",
+          "content_sha256": "2d84144c8bba059e9e26d38e4abeea0d71a36a0c06f4336b2ca72132cc27a2d5",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "visible_sha256": "2d84144c8bba059e9e26d38e4abeea0d71a36a0c06f4336b2ca72132cc27a2d5"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-8",
+      "content_hash": "0b916fe8c21b500cce620069235b09ecd6661c3453ef144d3eff6baa37c81029",
+      "objective_ids": [
+        "VC-02",
+        "VC-03"
+      ],
+      "sourceIds": [
+        "reading-avanzado-7-3--quiz",
+        "vocab-quiz-20"
+      ],
+      "PC": "Aplicar la pista local y sustituir sin alterar el sentido en dos pasajes sin ayuda. Transferencia de VC-02/VC-03 a frecuencia real y connotación.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Interpretar en contexto por sustitución y contraste de frecuencia real y connotación."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de inundaciones reales y esperanza evocada identifica una sola pareja entre cuatro."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Cruce completo con igual longitud y frecuencia. Descartar confundir registros con hechos o reducir la asociación a la literalidad."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Las etiquetas A y B separan los referentes de frecuencia real y connotación."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación recupera inundaciones reales y esperanza evocada y justifica las dos acepciones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver frecuencia real y connotación."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada. Se deben resolver ambas decisiones sobre frecuencia real y connotación en esta pareja de fuentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Lectura y elección de frecuencia real y connotación con explicación y avance en los ocho recorridos M4."
+        }
+      },
+      "decision": "APTO",
+      "paths": [
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-8",
+          "content_sha256": "1866d4c84f5aeda2c7283e666fe6948144d9e377491f4a8b422a209e306caddb",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-8",
+          "content_sha256": "1866d4c84f5aeda2c7283e666fe6948144d9e377491f4a8b422a209e306caddb",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "visible_sha256": "1866d4c84f5aeda2c7283e666fe6948144d9e377491f4a8b422a209e306caddb"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-9",
+      "content_hash": "03e12dd3221ee1be6bbf8e7d6c2605bb68e719e7328c04fdd91ceced8d46e01c",
+      "objective_ids": [
+        "VC-03"
+      ],
+      "sourceIds": [
+        "reading-avanzado-8-3--quiz",
+        "vocab-quiz-21"
+      ],
+      "PC": "Aplicar la pista local y sustituir sin alterar el sentido en dos pasajes sin ayuda. Transferencia de VC-03 a origen verificable y sentido denotativo.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Interpretar en contexto por sustitución y contraste de origen verificable y sentido denotativo."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de anonimato sin fecha y referencia al objeto físico identifica una sola pareja entre cuatro."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Cruce completo con igual longitud y frecuencia. Descartar confundir origen con contenido o añadir evocaciones."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Las etiquetas A y B separan los referentes de origen verificable y sentido denotativo."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación recupera anonimato sin fecha y referencia al objeto físico y justifica las dos acepciones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver origen verificable y sentido denotativo."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada. Se deben resolver ambas decisiones sobre origen verificable y sentido denotativo en esta pareja de fuentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Lectura y elección de origen verificable y sentido denotativo con explicación y avance en los ocho recorridos M4."
+        }
+      },
+      "decision": "APTO",
+      "paths": [
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-9",
+          "content_sha256": "6ab3dc16c0e604b2a588a0cf6dfd4d6863a7f91606d949436bf1edf27df6dde0",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-9",
+          "content_sha256": "6ab3dc16c0e604b2a588a0cf6dfd4d6863a7f91606d949436bf1edf27df6dde0",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "visible_sha256": "6ab3dc16c0e604b2a588a0cf6dfd4d6863a7f91606d949436bf1edf27df6dde0"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-24",
+      "content_hash": "64eeed9812ce0145183c5889b3138fa08ec3bff6e5864811d5b862dc2601b7c3",
+      "objective_ids": [
+        "VC-03"
+      ],
+      "sourceIds": [
+        "vocab-quiz-33",
+        "reading-avanzado-6-3--quiz"
+      ],
+      "PC": "Aplicar la pista local y sustituir sin alterar el sentido en dos pasajes sin ayuda. Transferencia de VC-03 a desfase histórico y explicación alternativa.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Interpretar en contexto por sustitución y contraste de desfase histórico y explicación alternativa."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de batalla antigua y diferencias previas identifica una sola pareja entre cuatro."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Cruce completo con igual longitud y frecuencia. Descartar ignorar el marco temporal o atribuirlo todo a tutorías."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Las etiquetas A y B separan los referentes de desfase histórico y explicación alternativa."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación recupera batalla antigua y diferencias previas y justifica las dos acepciones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver desfase histórico y explicación alternativa."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada. Se deben resolver ambas decisiones sobre desfase histórico y explicación alternativa en esta pareja de fuentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Lectura y elección de desfase histórico y explicación alternativa con explicación y avance en los ocho recorridos M4."
+        }
+      },
+      "decision": "APTO",
+      "paths": [
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-24",
+          "content_sha256": "dbc71fc2d5dfc842c8a69915e6228766ce062c9de44a617660585f4358f3b30e",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-24",
+          "content_sha256": "dbc71fc2d5dfc842c8a69915e6228766ce062c9de44a617660585f4358f3b30e",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "visible_sha256": "dbc71fc2d5dfc842c8a69915e6228766ce062c9de44a617660585f4358f3b30e"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-25",
+      "content_hash": "b86bbf9dc9e321f1a601425504f96323600351611836ad437692d154a3b6cf99",
+      "objective_ids": [
+        "VC-03",
+        "VC-02"
+      ],
+      "sourceIds": [
+        "vocab-quiz-34",
+        "reading-avanzado-7-3--quiz"
+      ],
+      "PC": "Aplicar la pista local y sustituir sin alterar el sentido en dos pasajes sin ayuda. Transferencia de VC-03/VC-02 a intertextualidad e incidencia.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Interpretar en contexto por sustitución y contraste de intertextualidad e incidencia."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de relación con la leyenda y sucesos efectivamente ocurridos identifica una sola pareja entre cuatro."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Cruce completo con igual longitud y frecuencia. Descartar omitir el vínculo literario o medir solo avisos."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Las etiquetas A y B separan los referentes de intertextualidad e incidencia."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación recupera relación con la leyenda y sucesos efectivamente ocurridos y justifica las dos acepciones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver intertextualidad e incidencia."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada. Se deben resolver ambas decisiones sobre intertextualidad e incidencia en esta pareja de fuentes."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Lectura y elección de intertextualidad e incidencia con explicación y avance en los ocho recorridos M4."
+        }
+      },
+      "decision": "APTO",
+      "paths": [
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-25",
+          "content_sha256": "59b679ca5c987b0ab83b2bfe3a12b45e222f56449e743e511bb6aaf04929ddea",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-25",
+          "content_sha256": "59b679ca5c987b0ab83b2bfe3a12b45e222f56449e743e511bb6aaf04929ddea",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "visible_sha256": "59b679ca5c987b0ab83b2bfe3a12b45e222f56449e743e511bb6aaf04929ddea"
+    }
+  ]
+}

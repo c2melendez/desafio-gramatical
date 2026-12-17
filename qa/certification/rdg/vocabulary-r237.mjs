@@ -1,7 +1,7 @@
 // Ajustes editoriales de las composiciones. No se sustituyen los ítems base.
 import {project} from './vocabulary-r236.mjs';
 import {vocabularyQuizHash as hash} from './vocabulary-quiz-ce.ts';
-import {readingPool} from '../../../src/lib/reading.ts';
+import {readingSeedPool as readingPool} from '../../../src/lib/reading.ts';
 import {m2ReadingPool} from '../../../src/lib/m2-reading.ts';
 import {m3ReadingPool} from '../../../src/lib/m3-reading.ts';
 
