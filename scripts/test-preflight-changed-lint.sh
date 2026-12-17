@@ -20,7 +20,7 @@ chmod +x bin/bunx
 export PATH="$tmp/bin:$PATH" QA_ARGS="$tmp/args"
 commit() { git add "$1"; git commit -qm change; }
 plan() { bash "$script" "$1" --plan; }
-printf 'docs\n' >> README.md
+printf 'base\r\n' > README.md
 commit README.md
 [[ $(plan "$base") == none ]]
 bash "$script" "$base"
@@ -69,7 +69,22 @@ printf 'lock fixture\n' > nested/bun.lock
 commit nested/bun.lock
 [[ $(plan "$base") == full ]]
 base=$(git rev-parse HEAD)
-printf 'docs only\n' >> README.md
+printf 'base\n' > README.md
 commit README.md
 [[ $(plan "$base") == none ]]
 echo 'PASS preflight planning: docs, source, config, missing base and nested config'
+
+base=$(git rev-parse HEAD)
+printf 'contract change\n' >> README.md
+commit README.md
+[[ $(plan "$base") == full ]]
+for input in PROMPT.md index.json source.pdf oracle.py; do
+  base=$(git rev-parse HEAD)
+  printf 'changed\n' > "$input"
+  commit "$input"
+  [[ $(plan "$base") == full ]]
+  printf 'export const drift = true;\n' >> renamed.mjs
+  commit renamed.mjs
+  [[ $(plan "$base") == full ]]
+done
+echo 'PASS full preflight for substantive README, contract, index, source, oracle and mixed changes'
