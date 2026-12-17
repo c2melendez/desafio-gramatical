@@ -48,6 +48,18 @@ for(const [engineName,engine] of [['chromium',chromium],['firefox',firefox]]){
    // RDG first vertical slice: verify the actual optional flow on both real engines and viewports.
    const reviewPath='/?area=matematicas&tema=Aritm%C3%A9tica&subtema=Operaciones&modo=construir&nivel=avanzado';
    await page.goto(BASE+reviewPath,{waitUntil:'load'});
+   // Reuse the loaded selector. Inventory and pedagogical approval are independent.
+   const coverage=page.getByRole('region',{name:'Cobertura del banco de ejercicios'});
+   const progress=coverage.getByRole('progressbar');
+   await progress.waitFor({state:'visible'});
+   const inventory=(await coverage.innerText()).match(/(\d+)\s*\/\s*(\d+)\s+ejercicios registrados/);
+   check(!!inventory,'Cobertura muestra cantidad y meta');
+   const available=Number(inventory?.[1]),target=Number(inventory?.[2]);
+   check(target>0 && Number(await progress.getAttribute('aria-valuemax'))===target &&
+    Number(await progress.getAttribute('aria-valuenow'))===Math.min(available,target),'Progreso accesible consistente');
+   const summary=await coverage.innerText();
+   check(summary.includes('Meta de cantidad alcanzada')===(available>=target) &&
+    !summary.includes('Falta revisión pedagógica y completar'),'Cobertura distingue cantidad de revisión');
    const rdg=page.getByRole('link',{name:/Modo Repaso/});
    await rdg.focus(); await page.keyboard.press('Enter');
    await page.getByRole('heading',{name:'Modo Repaso: Operaciones'}).waitFor({state:'visible'});
