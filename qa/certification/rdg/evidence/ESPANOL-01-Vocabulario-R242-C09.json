@@ -1,0 +1,479 @@
+{
+  "block": "ESPANOL-01",
+  "scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Vocabulario en contexto"
+  },
+  "contract": "qa/certification/rdg/contracts/ESPANOL-01-Vocabulario-en-contexto-R2.json",
+  "status": "OPEN",
+  "mode": "quiz",
+  "local_scope": "Juegos, selección única, 15 M2 y 21 M3. El vínculo local no certifica los demás ejercicios ni los otros dos bancos.",
+  "source": "Guía pre-U UNAH 2026 pp. 6 y 13",
+  "procedure": "Ubicar la palabra, localizar la pista, sustituir, comprobar el alcance y conservar la certeza. Aplicar por separado en cada fuente antes de integrar.",
+  "objectives": [
+    {
+      "objective": "VC-01",
+      "lesson": "VC-A1",
+      "concept": "Reconocer una reformulación",
+      "transfer": "VC-T1",
+      "cells": [
+        {
+          "level": "principiante",
+          "family": "m2",
+          "ids": []
+        },
+        {
+          "level": "principiante",
+          "family": "m3",
+          "ids": []
+        },
+        {
+          "level": "intermedio",
+          "family": "m2",
+          "ids": [
+            "m2-reading-vocabulario-en-contexto-quiz-intermedio-1",
+            "m2-reading-vocabulario-en-contexto-quiz-intermedio-13",
+            "m2-reading-vocabulario-en-contexto-quiz-intermedio-15"
+          ]
+        },
+        {
+          "level": "intermedio",
+          "family": "m3",
+          "ids": [
+            "m3-reading-vocabulario-en-contexto-quiz-intermedio-10",
+            "m3-reading-vocabulario-en-contexto-quiz-intermedio-11",
+            "m3-reading-vocabulario-en-contexto-quiz-intermedio-12",
+            "m3-reading-vocabulario-en-contexto-quiz-intermedio-13"
+          ]
+        },
+        {
+          "level": "avanzado",
+          "family": "m2",
+          "ids": [
+            "m2-reading-vocabulario-en-contexto-quiz-avanzado-6"
+          ]
+        },
+        {
+          "level": "avanzado",
+          "family": "m3",
+          "ids": [
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-2",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-19",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-22"
+          ]
+        }
+      ],
+      "paa_references": [
+        "espanol-basico-12",
+        "espanol-basico-13"
+      ]
+    },
+    {
+      "objective": "VC-02",
+      "lesson": "VC-A2",
+      "concept": "Interpretar el contraste",
+      "transfer": "VC-T2",
+      "cells": [
+        {
+          "level": "principiante",
+          "family": "m2",
+          "ids": []
+        },
+        {
+          "level": "principiante",
+          "family": "m3",
+          "ids": []
+        },
+        {
+          "level": "intermedio",
+          "family": "m2",
+          "ids": [
+            "m2-reading-vocabulario-en-contexto-quiz-intermedio-1",
+            "m2-reading-vocabulario-en-contexto-quiz-intermedio-14",
+            "m2-reading-vocabulario-en-contexto-quiz-intermedio-16"
+          ]
+        },
+        {
+          "level": "intermedio",
+          "family": "m3",
+          "ids": [
+            "m3-reading-vocabulario-en-contexto-quiz-intermedio-9",
+            "m3-reading-vocabulario-en-contexto-quiz-intermedio-11",
+            "m3-reading-vocabulario-en-contexto-quiz-intermedio-12",
+            "m3-reading-vocabulario-en-contexto-quiz-intermedio-14"
+          ]
+        },
+        {
+          "level": "avanzado",
+          "family": "m2",
+          "ids": [
+            "m2-reading-vocabulario-en-contexto-quiz-avanzado-6",
+            "m2-reading-vocabulario-en-contexto-quiz-avanzado-8",
+            "m2-reading-vocabulario-en-contexto-quiz-avanzado-25"
+          ]
+        },
+        {
+          "level": "avanzado",
+          "family": "m3",
+          "ids": [
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-1",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-2",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-4",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-5",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-20",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-21",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-23",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-24",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-25"
+          ]
+        }
+      ],
+      "paa_references": [
+        "espanol-basico-14",
+        "espanol-intermedio-13",
+        "espanol-avanzado-12"
+      ]
+    },
+    {
+      "objective": "VC-03",
+      "lesson": "VC-A3",
+      "concept": "Elegir entre acepciones",
+      "transfer": "VC-T3",
+      "cells": [
+        {
+          "level": "principiante",
+          "family": "m2",
+          "ids": [
+            "m2-reading-vocabulario-en-contexto-quiz-principiante-2",
+            "m2-reading-vocabulario-en-contexto-quiz-principiante-3"
+          ]
+        },
+        {
+          "level": "principiante",
+          "family": "m3",
+          "ids": [
+            "m3-reading-vocabulario-en-contexto-quiz-principiante-1",
+            "m3-reading-vocabulario-en-contexto-quiz-principiante-2",
+            "m3-reading-vocabulario-en-contexto-quiz-principiante-3"
+          ]
+        },
+        {
+          "level": "intermedio",
+          "family": "m2",
+          "ids": [
+            "m2-reading-vocabulario-en-contexto-quiz-intermedio-12",
+            "m2-reading-vocabulario-en-contexto-quiz-intermedio-14",
+            "m2-reading-vocabulario-en-contexto-quiz-intermedio-16"
+          ]
+        },
+        {
+          "level": "intermedio",
+          "family": "m3",
+          "ids": [
+            "m3-reading-vocabulario-en-contexto-quiz-intermedio-9",
+            "m3-reading-vocabulario-en-contexto-quiz-intermedio-10",
+            "m3-reading-vocabulario-en-contexto-quiz-intermedio-12",
+            "m3-reading-vocabulario-en-contexto-quiz-intermedio-13",
+            "m3-reading-vocabulario-en-contexto-quiz-intermedio-14"
+          ]
+        },
+        {
+          "level": "avanzado",
+          "family": "m2",
+          "ids": [
+            "m2-reading-vocabulario-en-contexto-quiz-avanzado-5",
+            "m2-reading-vocabulario-en-contexto-quiz-avanzado-7",
+            "m2-reading-vocabulario-en-contexto-quiz-avanzado-8",
+            "m2-reading-vocabulario-en-contexto-quiz-avanzado-9",
+            "m2-reading-vocabulario-en-contexto-quiz-avanzado-24",
+            "m2-reading-vocabulario-en-contexto-quiz-avanzado-25"
+          ]
+        },
+        {
+          "level": "avanzado",
+          "family": "m3",
+          "ids": [
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-1",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-2",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-3",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-4",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-5",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-19",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-20",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-21",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-22",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-23",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-24",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-25"
+          ]
+        }
+      ],
+      "paa_references": [
+        "spanish-editorial-intermedio-9",
+        "espanol-intermedio-14"
+      ]
+    },
+    {
+      "objective": "VC-04",
+      "lesson": "VC-A4",
+      "concept": "Conservar el alcance de una palabra",
+      "transfer": "VC-T4",
+      "cells": [
+        {
+          "level": "principiante",
+          "family": "m2",
+          "ids": [
+            "m2-reading-vocabulario-en-contexto-quiz-principiante-2"
+          ]
+        },
+        {
+          "level": "principiante",
+          "family": "m3",
+          "ids": [
+            "m3-reading-vocabulario-en-contexto-quiz-principiante-1",
+            "m3-reading-vocabulario-en-contexto-quiz-principiante-2"
+          ]
+        },
+        {
+          "level": "intermedio",
+          "family": "m2",
+          "ids": [
+            "m2-reading-vocabulario-en-contexto-quiz-intermedio-13"
+          ]
+        },
+        {
+          "level": "intermedio",
+          "family": "m3",
+          "ids": [
+            "m3-reading-vocabulario-en-contexto-quiz-intermedio-9",
+            "m3-reading-vocabulario-en-contexto-quiz-intermedio-11"
+          ]
+        },
+        {
+          "level": "avanzado",
+          "family": "m2",
+          "ids": []
+        },
+        {
+          "level": "avanzado",
+          "family": "m3",
+          "ids": []
+        }
+      ],
+      "paa_references": [
+        "espanol-basico-15",
+        "espanol-intermedio-15",
+        "espanol-avanzado-14",
+        "espanol-avanzado-15"
+      ]
+    },
+    {
+      "objective": "VC-05",
+      "lesson": "VC-A5",
+      "concept": "Distinguir una hipótesis de una confirmación",
+      "transfer": "VC-T5",
+      "cells": [
+        {
+          "level": "principiante",
+          "family": "m2",
+          "ids": []
+        },
+        {
+          "level": "principiante",
+          "family": "m3",
+          "ids": []
+        },
+        {
+          "level": "intermedio",
+          "family": "m2",
+          "ids": [
+            "m2-reading-vocabulario-en-contexto-quiz-intermedio-12"
+          ]
+        },
+        {
+          "level": "intermedio",
+          "family": "m3",
+          "ids": [
+            "m3-reading-vocabulario-en-contexto-quiz-intermedio-10"
+          ]
+        },
+        {
+          "level": "avanzado",
+          "family": "m2",
+          "ids": [
+            "m2-reading-vocabulario-en-contexto-quiz-avanzado-5"
+          ]
+        },
+        {
+          "level": "avanzado",
+          "family": "m3",
+          "ids": [
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-1",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-19",
+            "m3-reading-vocabulario-en-contexto-quiz-avanzado-20"
+          ]
+        }
+      ],
+      "paa_references": [
+        "spanish-editorial-avanzado-19",
+        "espanol-intermedio-12",
+        "espanol-avanzado-13"
+      ]
+    }
+  ],
+  "unmapped": [],
+  "remaining": [
+    "Siete Quiz de base pendientes en la selección y seis derivados de la revisión R236 fuera de este alcance.",
+    "Verificar la cobertura del resto de Juegos por ID, nivel y modalidad.",
+    "Conciliar Estudio y Simulacro exclusivo por identidad y verificar PC y PF. No habilitar modelos incompletos."
+  ],
+  "paa": {
+    "checkout": "66c6872e8da533be647f3084f0a603618bf62d69",
+    "authority": "MAP_ONLY_NO_ROLE_NO_PASS",
+    "play_rdg_blob": "5cc2f205994af8ae7ac65f3208d20874dd40915b",
+    "impact": "Desde 458396035c836818a5ae881d7e3f61cc6eea5217 se conserva Repaso, ReviewEntry y SharedReview. En la portada cambian solo el mensaje y el límite del indicador. Cada reparación privada requiere dictamen individual, PF y rol. No contabilizar como Simulacro.",
+    "rows": [
+      {
+        "id": "spanish-editorial-intermedio-9",
+        "level": "intermedio",
+        "hash": "3d4531c5a6ec6730ab9d7e7447a7a1d72009d9a4f976a6f72987acbf7ab9b052",
+        "objective": "VC-03",
+        "lesson": "VC-A3",
+        "transfer": "VC-T3",
+        "reason": "Matizar precisa los límites a la luz de los datos.",
+        "private_successor": null
+      },
+      {
+        "id": "spanish-editorial-avanzado-19",
+        "level": "avanzado",
+        "hash": "025353f648af3dc5574304196a246c5a4aa48492d9772c0a101a95f3beac425a",
+        "objective": "VC-05",
+        "lesson": "VC-A5",
+        "transfer": "VC-T5",
+        "reason": "La provisionalidad impide dar por definitiva la conclusión.",
+        "private_successor": null
+      },
+      {
+        "id": "espanol-basico-12",
+        "level": "basico",
+        "hash": "2a902e82d9e5731570d130edc01985627c1941c3274555092991c572fb048080",
+        "objective": "VC-01",
+        "lesson": "VC-A1",
+        "transfer": "VC-T1",
+        "reason": "La frase sobre las pocas palabras reformula conciso.",
+        "private_successor": null
+      },
+      {
+        "id": "espanol-basico-13",
+        "level": "basico",
+        "hash": "976587f31ec402e7168d28b4af68d020c67ca08214f06be9773d8fae6f68a7b0",
+        "objective": "VC-01",
+        "lesson": "VC-A1",
+        "transfer": "VC-T1",
+        "reason": "Cuidado y constancia explican diligente.",
+        "private_successor": null
+      },
+      {
+        "id": "espanol-basico-14",
+        "level": "basico",
+        "hash": "87f55a673a3c6ef1224f5a26bb64d429dd2974386966674e2f434be04b0cfcea",
+        "objective": "VC-02",
+        "lesson": "VC-A2",
+        "transfer": "VC-T2",
+        "reason": "Datos frente a preferencias.",
+        "private_successor": null
+      },
+      {
+        "id": "espanol-basico-15",
+        "level": "basico",
+        "hash": "a7c12f20a146bf8a94c45854292b2a70243008449c16b5a4883efa1f2896ed3b",
+        "objective": "VC-04",
+        "lesson": "VC-A4",
+        "transfer": "VC-T4",
+        "reason": "La viabilidad depende de contar con recursos.",
+        "private_successor": null
+      },
+      {
+        "id": "espanol-intermedio-12",
+        "level": "intermedio",
+        "hash": "39a9046a795647830fe4dd9bdeda0706e93ef6ea66a415f58519a533f03cce48",
+        "objective": "VC-05",
+        "lesson": "VC-A5",
+        "transfer": "VC-T5",
+        "reason": "La restauración queda pendiente de decisión.",
+        "private_successor": null
+      },
+      {
+        "id": "espanol-intermedio-13",
+        "level": "intermedio",
+        "hash": "6b86cb048fac78cf3b934ef13d1d1634bf8553077f70e2a88b0390d938cabca4",
+        "objective": "VC-02",
+        "lesson": "VC-A2",
+        "transfer": "VC-T2",
+        "reason": "Efectos opuestos entre barrios.",
+        "private_successor": null
+      },
+      {
+        "id": "espanol-intermedio-14",
+        "level": "intermedio",
+        "hash": "790a33f533e0265cac870dd5c6365ac712c3cb719a9d6738c860290c0d0e4695",
+        "objective": "VC-03",
+        "lesson": "VC-A3",
+        "transfer": "VC-T3",
+        "reason": "Aplicar indicadores y publicar resultados sustenta la acepción de objetivo.",
+        "private_successor": "8d0cdf5fbf19ed20cf52945b9078e951a5209f9a78e60e4045123497de76b81f"
+      },
+      {
+        "id": "espanol-intermedio-15",
+        "level": "intermedio",
+        "hash": "5e5992095648144832b8bf6ed98540e84c81ebe5af4acc2d9de094c69775fb27",
+        "objective": "VC-04",
+        "lesson": "VC-A4",
+        "transfer": "VC-T4",
+        "reason": "Comprobar las condiciones antes de extender el horario.",
+        "private_successor": "2eb83094e9d5af07d9b74041838187fa1b808a78f9a8370f9d58c7d48ceff922"
+      },
+      {
+        "id": "espanol-avanzado-12",
+        "level": "avanzado",
+        "hash": "2c29b5a6e5f5a7455a034d484c650efd0c93855fe6b37fbbe36a8cd97aaeb4ad",
+        "objective": "VC-02",
+        "lesson": "VC-A2",
+        "transfer": "VC-T2",
+        "reason": "Oponer la actividad a la ausencia de resultados.",
+        "private_successor": "acdc8e2bb2bcaa81e25ba1346d05db5d00c2f0e427ac2c0c0381b12130f328ed"
+      },
+      {
+        "id": "espanol-avanzado-13",
+        "level": "avanzado",
+        "hash": "a1c57737adc0b0ff1c9a909b5038c6989fc79beeac62564e1763efc1e602d347",
+        "objective": "VC-05",
+        "lesson": "VC-A5",
+        "transfer": "VC-T5",
+        "reason": "Un indicio aún requiere comprobación.",
+        "private_successor": "a21bc0b9e293342ec4c616b534d7643c393d7a088827bd2f0f2eacff635a5bb8"
+      },
+      {
+        "id": "espanol-avanzado-14",
+        "level": "avanzado",
+        "hash": "a7fda55e3a5deda7e8444dda920f62f428f52a3e5c46755494cadc537c1efdf6",
+        "objective": "VC-04",
+        "lesson": "VC-A4",
+        "transfer": "VC-T4",
+        "reason": "Distinguir el criterio verificable de las decisiones de selección.",
+        "private_successor": "628255471421f5f4561691bb581b5bd5c866cea3bdccfdb13a8334f0c62ba428"
+      },
+      {
+        "id": "espanol-avanzado-15",
+        "level": "avanzado",
+        "hash": "fa912b8ce282fc041576192b3d65a651523576f26e00191f00be4609da0e98ca",
+        "objective": "VC-04",
+        "lesson": "VC-A4",
+        "transfer": "VC-T4",
+        "reason": "La viabilidad técnica no determina la financiera.",
+        "private_successor": "0798ab8013a1196a30ce4c3cc867c936fa3c2e255261e66b1c8a8fde4f175093"
+      }
+    ]
+  }
+}
