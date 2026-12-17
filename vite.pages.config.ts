@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
 // Same native projectors used by M4 and the individual candidate tests.
-// Bundle only the 58 review candidates, never a second authored bank.
+// Keep review candidates separate from the selected native reading bank.
 const candidateBatch = execFileSync("bun", ["-e", `
 import {projectProportionsGames} from "./qa/certification/rdg/proportions-game-candidates.mjs";
 import {project as vocabularyProjection} from "./qa/certification/rdg/vocabulary-r236.mjs";
@@ -17,7 +17,7 @@ import {intermediateMainIdeaChoiceCandidates} from "./src/lib/main-idea-intermed
 import {advancedMainIdeaChoiceCandidates} from "./src/lib/main-idea-advanced-choice-repair.ts";
 const proportions=projectProportionsGames().map(r=>r.model);
 const idea=[...basicMainIdeaChoiceCandidates(),...intermediateMainIdeaChoiceCandidates(),...advancedMainIdeaChoiceCandidates()];
-// Solo los siete Quiz en REVIEW. Las alineaciones y composiciones no se publican.
+// Siete Quiz de base en REVIEW, separados de las composiciones.
 const snapshot=JSON.parse(readFileSync("qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json","utf8"));
 const expected=snapshot.records.filter(r=>r.id.endsWith("--quiz"));
 const quiz=vocabularyProjection().filter(r=>r.id.endsWith("--quiz"));
@@ -26,7 +26,18 @@ if(snapshot.active!==false||snapshot.authority!=="REVIEW_NO_PASS"||expected.leng
      expected[i].semantic_status==="REVIEW"&&expected[i].active===false))throw Error("Vocabulary preview drift");
 const vocabulary=quiz.map(r=>r.candidate);
 if(proportions.length!==15||idea.length!==36||vocabulary.length!==7||new Set([...proportions,...idea,...vocabulary].map(r=>r.id)).size!==58)throw Error("Candidate batch drift");
-process.stdout.write(JSON.stringify({proportions,idea,vocabulary}));
+import {readingPool} from "./src/lib/reading.ts";
+import {createHash} from "node:crypto";
+const selected=[240,241].flatMap(r=>JSON.parse(readFileSync("qa/certification/rdg/selections/ESPANOL-01-Vocabulario-R"+r+".json","utf8")).items);
+const contrasts=["principiante","intermedio","avanzado"].flatMap((level,i)=>{
+ const items=readingPool(level,"Vocabulario en contexto","quiz").filter(q=>q.sourceContrast);
+ if(items.length!==[5,12,19][i])throw Error("Vocabulary level drift "+level);
+ return items;
+});
+if(selected.length!==36||new Set(contrasts.map(q=>q.id)).size!==36||
+ !contrasts.every(q=>selected.find(r=>r.id===q.id)?.content_sha256===createHash("sha256").update(JSON.stringify(q)).digest("hex")))
+ throw Error("Vocabulary source contrast drift");
+process.stdout.write(JSON.stringify({proportions,idea,vocabulary,contrasts}));
 `], {encoding:"utf8"});
 
 export default defineConfig({
