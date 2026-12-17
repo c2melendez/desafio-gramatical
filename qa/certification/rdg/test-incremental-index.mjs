@@ -915,6 +915,23 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  assert.equal(report.revalidation,'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT');
  // The prior receipt binds the old manifest. Never project it onto a changed runner.
  assert.equal(report.current_revalidation,null);
+ const {currentCellGraph}=await import('./cell-ce01-dependency-evidence.mjs');
+ const fresh=report.fresh_recheck;
+ assert.equal(fresh.records.length,9);
+ assert.ok(fresh.records.every(r=>r.independently_rechecked_claims===2));
+ assert.equal(fresh.reference.reuse_authorized,false);
+ assert.equal(fresh.reference.new_pass,0);
+ const compare=(g,f)=>currentCellGraph(g,f,report.runtime_sha256);
+ assert.deepEqual(compare(report.imports,report.files),fresh.reference);
+ assert.equal(compare({...report.imports,extra:[]},report.files),null);
+ for(const path of report.missing_historical_bindings){
+  const altered=structuredClone(report.files);
+  altered[path].checkout_sha256='0'.repeat(64);
+  assert.equal(compare(report.imports,altered),null);
+  delete altered[path];
+  assert.equal(compare(report.imports,altered),null);
+ }
+ assert.equal(currentCellGraph(report.imports,report.files,'0'.repeat(64)).same_runtime,false);
  const {observeCurrentCE01Revalidation}=await import('./cell-ce01-dependency-evidence.mjs');
  const receipt=JSON.parse(readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json','utf8'));
  const manifest=execFileSync('git',['show',receipt.checkout+':package.json']);
