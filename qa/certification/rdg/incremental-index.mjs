@@ -548,7 +548,7 @@ export function macroSummary(m){
 // integrados y publicados remain separate; candidates and green CI never add.
 // Reconcile the reviewed pace.py snapshot with live ledger identities. Never
 // count a waiting checkout or infer publication from a complete selection.
-export function cellGamesPace(front,proof){
+export function cellGamesPace(front,proof,pages){
  const review={action:'MEASURE',scope:'NATURALES-01/JUEGOS',published:null,eligible_to_published:null,
   authority:'OBSERVATION_ONLY_NO_DISPATCH',new_pass:0};
  if(!proof||hash(JSON.stringify(proof))!=='355f5e3b16a5eedfea8f11d543338a281ed4e408653aedf0d6ee5ef00a7ac505'||
@@ -556,8 +556,11 @@ export function cellGamesPace(front,proof){
     front.entries.some(r=>r.queue!=='EVIDENCIA_VIGENTE'||r.live_content_sha256!==r.content_sha256))return review;
  const binding=front.entries.map(r=>[r.id,r.content_sha256,r.ledger]).sort();
  if(hash(JSON.stringify(binding))!==proof.receipts.at(-1).accepted_sha256)return review;
- const d=proof.diagnosis;
- return {...review,action:d.decision,signals:d.signals,windows_observed:d.comparable_windows,
+ const verified=pages&&hash(JSON.stringify(pages))==='3336b66faa88aaef1f0982ad9b711a8e3e77ee8d7fc28b743283aa1506f6ccc3'&&
+  hash(JSON.stringify(binding))===pages.accepted_sha256;
+ const d=verified?pages.diagnosis:proof.diagnosis;
+ return {...review,...(verified?{published:pages.pages.at(-1).published,eligible_to_published:1,
+  observed_checkout:d.after_sha,live_verified_now:false}:{}),action:d.decision,signals:d.signals,windows_observed:d.comparable_windows,
   historical_through:d.after_sha,net_semantic_pass:d.net,revoked:d.revoked,integrated:d.accepted_count,
   denominator:d.denominator,active_hours:null,wall_hours:d.wall_hours};
 }
@@ -650,7 +653,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const cell=result.find(f=>f.block_id==='NATURALES-01'&&f.scope.subtopic==='Célula');
   const matrix=JSON.parse(readFileSync('qa/certification/stem-adm-matrix-2026-12-16.json'));
   const proof=matrix.cells.find(c=>c.mechanism==='STEM-08')?.receipts?.cell_games_pace;
-  productivity.cell_games=cellGamesPace(cell,proof);
+  productivity.cell_games=cellGamesPace(cell,proof,matrix.cells.find(c=>c.mechanism==='STEM-08')?.receipts?.cell_games_pages);
   let cell_ce01_dependency_evidence=null;
   if(cell&&checkpoint.fronts.some(f=>f.block_id===cell.block_id&&f.ce01_admission_path)){
    try{

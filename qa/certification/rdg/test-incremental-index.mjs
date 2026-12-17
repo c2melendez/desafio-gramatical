@@ -1681,6 +1681,13 @@ test('STEM-08: complete Cell selection is not a stalled open cohort; invalidate 
  const index=await loadOperationalFront(front);
  const proof=JSON.parse(readFileSync('qa/certification/stem-adm-matrix-2026-12-16.json')).cells.find(c=>c.mechanism==='STEM-08').receipts.cell_games_pace;
  const input={...index,block_id:front.block_id};
+ const pages=JSON.parse(readFileSync('qa/certification/stem-adm-matrix-2026-12-16.json')).cells.find(c=>c.mechanism==='STEM-08').receipts.cell_games_pages;
+ const observed=cellGamesPace(input,proof,pages);
+ assert.equal(observed.published,450);
+ assert.equal(observed.eligible_to_published,1);
+ assert.equal(observed.live_verified_now,false);
+ assert.equal(cellGamesPace(input,proof,{...pages,pages:[]}).published,null);
+ assert.equal(cellGamesPace({...input,entries:input.entries.slice(1)},proof,pages).published,null);
  const result=cellGamesPace(input,proof);
  assert.equal(result.action,'COMPLETE_COHORT');
  assert.equal(result.net_semantic_pass,0);

@@ -198,7 +198,7 @@ test('STEM-07: reject broken Cell provider subdecisions and missing guided links
  const {scienceCE01FullCandidatePool:pool}=await import('../../../src/lib/science-cell-ce01-provider.ts');
  const bytes=readFileSync('qa/certification/rdg/plans/NATURALES-01-Celula.json');
  const projection=cellProviderProjection(bytes,pool);
- assert.deepEqual(projection.checks,{quiz_options:600,construction_choices:1200,classification_statements:450});
+ assert.deepEqual(projection.checks,{quiz_options:600,construction_choices:1200,classification_statements:450,classification_feedback:150});
  for(const mode of ['quiz','construir','clasificar']){
   const corrupt=(...args)=>pool(...args).map(q=>q.mode===mode?{...q,assertions:[],causalFeedback:null}:q);
   assert.throws(()=>cellProviderProjection(bytes,corrupt),/feedback|classification/);
