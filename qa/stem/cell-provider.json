@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "mapping": [
     {
       "objective": "CE-01",
@@ -33,7 +33,8 @@
   "checks": {
     "quiz_options": 600,
     "construction_choices": 1200,
-    "classification_statements": 450
+    "classification_statements": 450,
+    "classification_feedback": 150
   },
   "plan_sha256": "654b6ffca81205c23d50b422207c29728f0451590286143ddf0c4d37ae322dfa",
   "objectives": 4,

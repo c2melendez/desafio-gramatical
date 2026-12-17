@@ -1405,6 +1405,11 @@ test('STEM-07: public Cell capabilities agree with live games and Repaso without
  const plan=readFileSync('qa/certification/rdg/plans/NATURALES-01-Celula.json');
  assert.deepEqual(cellProviderProjection(plan,pool),JSON.parse(readFileSync('qa/stem/cell-provider.json')));
  assert.throws(()=>cellProviderProjection(plan,(...args)=>pool(...args).map(q=>({...q,explanation:''}))),/feedback/);
+ const replaceCause=id=>(...args)=>pool(...args).map(q=>q.id===id?{...q,explanation:'Sin causa.'}:q);
+ const rows=pool('Biología','Célula','principiante','clasificar');
+ const reviewed=new Set(JSON.parse(readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json')).records.map(r=>r.id));
+ assert.throws(()=>cellProviderProjection(plan,replaceCause(rows.find(q=>reviewed.has(q.id)).id)),/CE01 classification feedback drift/);
+ assert.throws(()=>cellProviderProjection(plan,replaceCause(rows.find(q=>!reviewed.has(q.id)).id)),/wrong causal feedback/);
 });
 
 test('Review selector preserves only the exact inventory label change (#464)',async()=>{

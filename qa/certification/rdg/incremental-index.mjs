@@ -1,4 +1,5 @@
 // Incremental index of existing evidence; this does NOT adjudicate or promote any exercise.
+import {assessCellR147} from '../../../src/lib/science-cell-r147-oracle.ts';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
@@ -697,7 +698,13 @@ export function cellProviderProjection(bytes,pool){
   need(guided.length&&guided.every(x=>typeof x==='string'&&x.trim())&&new Set(guided).size===guided.length,'missing guided activity');
   return {objective:id,guided,transfer:route.transfer_tasks.filter(t=>t.objective_ids.includes(id)).length};
  });
- const checks={quiz_options:0,construction_choices:0,classification_statements:0};
+ // The nine CE01 corrections have reviewed model bytes; the remaining
+ // classifications are independently reconstructed from visible observations.
+ const proof=readFileSync(new URL('./evidence/NATURALES-01-CE01-current-revalidation.json',import.meta.url));
+ need(createHash('sha256').update(proof).digest('hex')==='4f34cbc435751dc016653ad2c868fbbda700e1bf2fbe11b0f6bebc4bd0e5b262','unreviewed CE01 evidence');
+ const reviewed=new Map(JSON.parse(proof).records.map(r=>[r.id,r.content_sha256]));
+ const remaining=new Set(reviewed.keys());
+ const checks={quiz_options:0,construction_choices:0,classification_statements:0,classification_feedback:0};
  const feedback=(texts,choices)=>{
   need(Array.isArray(choices)&&choices.length>1&&Array.isArray(texts)&&texts.length===choices.length&&
    Array.from(texts).every(x=>typeof x==='string'&&x.trim()),'missing choice feedback');
@@ -716,13 +723,21 @@ export function cellProviderProjection(bytes,pool){
     for(const [i,step] of row.steps.entries())checks.construction_choices+=feedback(texts[i],step.choices);
    }else{
     need(mode==='clasificar'&&row.assertions.length>0&&Array.from(row.assertions).every(a=>a?.text?.trim()&&typeof a.truth==='boolean'),'invalid classification');
+    if(reviewed.has(row.id)){
+     need(createHash('sha256').update(JSON.stringify(row)).digest('hex')===reviewed.get(row.id),'CE01 classification feedback drift');
+     remaining.delete(row.id);
+    }else{
+     need(assessCellR147(row).oracle_status==='VERIFIED','unverified classification feedback');
+    }
+    checks.classification_feedback++;
     checks.classification_statements+=row.assertions.length;
    }
    seen.add(row.id);families.add(row.family);
   }
   return [mode,level,rows.length];
  });
+ need(remaining.size===0,'missing CE01 classification');
  need(seen.size===450&&coverage.length===9&&new Set(coverage.map(x=>x.slice(0,2).join('/'))).size===9,'Cell coverage drift');
- return {version:2,mapping,checks,plan_sha256:createHash('sha256').update(bytes).digest('hex'),
+ return {version:3,mapping,checks,plan_sha256:createHash('sha256').update(bytes).digest('hex'),
   objectives:objectives.size,families:families.size,feedback:seen.size,coverage};
 }
