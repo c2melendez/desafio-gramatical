@@ -1,6 +1,10 @@
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
+
+// The CE01 DOM matrix exercises 9 models × 8 answers. Keep its pinned
+// source and the default timeout, but do not compete with other jsdom files.
+const ce01 = "src/test/rdg-cell-ce01-classification.test.ts";
 
 export default defineConfig({
   plugins: [react()],
@@ -8,7 +12,16 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
-    include: ["src/**/*.{test,spec}.{ts,tsx}"],
+    projects: [
+      {
+        extends: true,
+        test: { name: "cell-ce01", include: [ce01], sequence: { groupOrder: 0 } },
+      },
+      {
+        extends: true,
+        test: { name: "remaining", include: ["src/**/*.{test,spec}.{ts,tsx}"], exclude: [...configDefaults.exclude, ce01], sequence: { groupOrder: 1 } },
+      },
+    ],
   },
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },
