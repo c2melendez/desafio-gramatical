@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentProps } from "react";
-import { MathExerciseCard } from "@/components/games/MathExerciseCard";
+import { MathExerciseCard, operationChoiceOrder } from "@/components/games/MathExerciseCard";
 import { mathM3R197CandidatePool } from "@/lib/math-m3";
 import type { MathModel } from "@/lib/math-m1";
 
@@ -30,12 +30,34 @@ function distinctErrors(item: Candidate, given: string) {
   return given === item.expected ? [] : [item.optionExplanations?.[given] ?? ""];
 }
 
+// Only presentation changes. Keep the original model for scoring evidence and causal feedback.
+function shuffledChoice(choices: string[], answerIndex: number) {
+  const order = operationChoiceOrder(choices.length);
+  return { choices: order.map((i) => choices[i]), answerIndex: order.indexOf(answerIndex) };
+}
+
+function presentCandidate(item: Candidate): Candidate {
+  if (item.mode === "quiz") {
+    const { choices, answerIndex } = shuffledChoice(item.options, item.answerIndex);
+    return { ...item, options: choices, answerIndex };
+  }
+  if (item.mode === "construir") {
+    const steps = item.steps.map((step) => ({
+      ...step,
+      ...shuffledChoice(step.choices, step.answerIndex),
+    })) as typeof item.steps;
+    return { ...item, steps };
+  }
+  return item;
+}
+
 export function CandidateCard({
   item,
   onResult,
   onNext,
   isLast,
 }: Omit<CardProps, "item"> & { item: Candidate }) {
+  const [presented] = useState(() => presentCandidate(item));
   const [result, setResult] = useState<{ correct: boolean; given: string }>();
   const feedback = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -45,7 +67,7 @@ export function CandidateCard({
   if (!result)
     return (
       <MathExerciseCard
-        item={item}
+        item={presented}
         isLast={isLast}
         onNext={onNext}
         onResult={(correct, given) => {
