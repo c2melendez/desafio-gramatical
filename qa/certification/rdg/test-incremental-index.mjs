@@ -1577,3 +1577,36 @@ test('STEM-06: validate recovered moments before continuing a lease',()=>{
   assert.throws(()=>claimWriter(invalid,{scope:'cell',writer:'B',expectedVersion:invalid.version}),/invalid writer/);
  }
 });
+
+test('STEM-06: recover ownership and version from the same attempt history',()=>{
+ const loc={branch:'main',checkout:'a'.repeat(40)};
+ const initial=createContinuityAttempt({...loc,scope:'cell'});
+ const locked=claimWriter(initial,{scope:'cell',writer:'A',expectedVersion:1,ids:['x'],files:['qa/a']});
+ const first=recordMoment(locked,{...loc,kind:'M1'});
+ const moved={branch:'next',checkout:'b'.repeat(40)};
+ const wait=observeContinuity(JSON.parse(JSON.stringify(first)),moved);
+ assert.equal(wait.version,first.version);
+ const rival={scope:'other',writer:'B',expectedVersion:wait.version,ids:['x']};
+ assert.throws(()=>claimWriter(wait,rival),/owned/);
+ for(const patch of [{writers:{}},{version:8},{history:wait.history.slice(1)},
+  {moments:[{...first.moments[0],branch:'unrelated'}]},{checkout:loc.checkout}]){
+  assert.throws(()=>claimWriter({...wait,...patch},rival),/invalid writer/);
+ }
+ const next=claimWriter(wait,{...rival,ids:['y']});
+ const done=recordMoment(JSON.parse(JSON.stringify(next)),{...moved,kind:'M2'});
+ assert.equal(observeContinuity(done,moved).attempt,initial.attempt);
+});
+
+test('STEM-06: read a shared RDG attempt without treating the diagnostic as ownership',async()=>{
+ const {currentCheckpoint}=await import('./incremental-index.mjs');
+ const path='qa/certification/rdg/continuity-v242.json';
+ const read=checkpoint=>name=>JSON.stringify(name===path?checkpoint:{rdg_continuity:{current_checkpoint:path}});
+ const legacy={fronts:[{}],stem06:{action:'RECOVER_EVIDENCE'}};
+ assert.equal(currentCheckpoint(read(legacy)).continuity_attempt,undefined);
+ const initial=createContinuityAttempt({scope:'ADM-PLAY-RDG',branch:'main',checkout:'a'.repeat(40)});
+ const attempt=claimWriter(initial,{scope:'cell',writer:'A',expectedVersion:1,ids:['x']});
+ const recover=value=>currentCheckpoint(read({...legacy,continuity_attempt:value}));
+ assert.deepEqual(recover(attempt).continuity_attempt,attempt);
+ for(const invalid of [null,{...attempt,writers:{}},{...attempt,scope:'foreign'}])
+  assert.throws(()=>recover(invalid),/invalid RDG continuity attempt/);
+});
