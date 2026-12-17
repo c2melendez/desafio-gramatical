@@ -301,15 +301,12 @@ try{
        const buttons=view.getByRole('button');
        await buttons.nth(3).waitFor();
        const displayed=await buttons.allTextContents();
-       const shuffled=id.startsWith('reading-main-quiz-v1-');
-       if(shuffled){
-        assert.equal(new Set(displayed).size,4,id);
-        assert.deepEqual([...displayed].sort(),[...candidate.options].sort(),id);
-       }else assert.deepEqual(displayed,candidate.options,id);
+       assert.equal(new Set(displayed).size,4,id);
+       assert.deepEqual([...displayed].sort(),[...candidate.options].sort(),id);
        assert.ok((await view.textContent()).includes(candidate.passage),id);
        const fits=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2);
        assert.ok(await fits(),id);
-       await buttons.nth(shuffled?displayed.indexOf(choice):i).press('Enter');
+       await buttons.nth(displayed.indexOf(choice)).press('Enter');
        const feedback=view.getByTestId('learning-feedback');
        await feedback.waitFor();
        const text=await feedback.textContent();
@@ -352,10 +349,12 @@ try{
        await buttons.first().press('Enter');
        await buttons.nth(3).waitFor();
        assert.equal(await view.locator('input:enabled').count(),0);
-       assert.deepEqual(await buttons.allTextContents(),options);
+       const displayed=await buttons.allTextContents();
+       assert.equal(new Set(displayed).size,4,id);
+       assert.deepEqual([...displayed].sort(),[...options].sort(),id);
        assert.equal(await page.locator('body').getAttribute('data-result'),null);
        const option=trial<4?trial:options.indexOf(expected);
-       await buttons.nth(option).press('Enter');
+       await buttons.nth(displayed.indexOf(options[option])).press('Enter');
        const text=await view.getByTestId('learning-feedback').textContent();
        assert.ok(text.includes(expected)&&text.includes(explanation));
        if(trial>=4)assert.ok(text.includes('inicial en '+'ABC'[trial-4]));
