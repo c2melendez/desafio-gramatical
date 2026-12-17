@@ -112,17 +112,35 @@
       "mechanism": "STEM-05",
       "instrument": "qa/certification/rdg/criterion-impact.mjs + incremental-index.mjs + production-batches.mjs",
       "consumer": "RDG 7.11 dossier/planner/dispatch tests",
-      "evidence": "qa/certification/rdg/test-incremental-index.mjs: UI dependency change preserves exact B evidence and reopens only H; historical contracts reject silent dependency shedding; DEP-04 tests pass. Local focused subset excluding preexisting CE01 test: 16/16 PASS, exit 0. CI run 49805723249 verificar job 153449374999 success; artifact phuma-rdg-incremental-work-queue 17003749929; Pages run 49806779919 attempt 2 marker matches checkout.",
+      "evidence": "qa/certification/rdg/test-incremental-index.mjs: UI dependency change preserves exact B evidence and reopens only H; historical contracts reject silent dependency shedding; DEP-04 tests pass. Local focused subset excluding preexisting CE01 test: 16/16 PASS, exit 0. CI run 49805723249 verificar job 153449374999 success; artifact phuma-rdg-incremental-work-queue 17003749929; Pages run 49806779919 attempt 2 marker matches checkout. 2026-12-17 revalidation at main 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f: the previously excluded CE01 test now passes on the clean checkout. CI run 50009095660 verificar job 154154000662 success; step 14 (v7.8.1 PDF integrity and G-ACTION guard, runs test-incremental-index.mjs) success with 134/134 tests, including 'STEM-05 CE01 graph stays unbound until every transitive runtime import has a historical pin' and the CE01 witness cohort test; artifacts phuma-rdg-incremental-work-queue 17095960171 (sha256:c46dab91b5bf2d3cf15d8c07e6e6c40190112a9d81ce3f0ce129952cd8e15285) and m0-auditoria 17095143199; Pages run 50010281035 success and revision-docente.txt = 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f. Local reproduction on the same checkout after bun install --frozen-lockfile: node --import ./scripts/ts-resolve.mjs --test qa/certification/rdg/test-incremental-index.mjs exit 0, 100/100 (11/11 STEM-05). Fresh CE01 producer observation: node --import ./scripts/ts-resolve.mjs qa/certification/rdg/cell-ce01-dependency-evidence.mjs exit 0, checkout 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f, checkout_status UNBOUND, historical_bindings_complete false, 10 missing historical bindings, records 0, current_revalidation null, node_identity matching_models 9 with reuse_authorized false and publication_authorized false; all 18 graph files match the checkout. Positive: unrelated UI change preserves B and reopens only H; negative: unpinned transitive imports, a non-reviewed Node manifest pair (vite 8.1.6 to 8.1.7), byte edits and forged dependency digests all refuse CE01 reuse.",
       "estado_legacy": "IMPLEMENTADO",
       "estado_vigencia": "VIGENTE",
-      "gap": "Preexisting CE01 test failure on clean origin/main (STEM-05 CE01 graph stays unbound until every transitive runtime import has a historical pin) is not caused by this change; CI verificar passed. Historical ADM closure receipt was not recovered; current E1 is used.",
-      "next_action": "SAC 49884833786 job 153730192317 at dbef7d82fa64b804aafabe02df314724a6175b92, M0 17038818954 passed 31/31. Vite 8.1.7 changed only package.json among 25 CE01 dependencies. Three Operations tests failed locally before updating the Node execution pin. Five focused tests now pass. Isolated check retained nine prior rows at 34677c6488a68c91d8f517c0c19498c92f06c1ad and rejected changed inputs. Verify the full checkout in CI, recover fresh CE01 evidence before current reuse and reconcile #457. Zero new PASS.",
+      "gap": "No mechanism residual: the CE01 exclusion recorded on 2026-12-16 no longer applies; CE01 tests pass in CI and locally on 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f. Product residual outside this cell: CE01 evidence reuse stays blocked by design until the 10 transitive imports receive reviewed historical pins and a reviewed Node manifest pair; zero new PASS, no REUSE. Historical ADM closure receipt was not recovered; current E1 is used. The SAC run 49884833786 cited previously concluded failure in job 153730192317 (first failing step: v7.8.1 PDF integrity and G-ACTION guard) on branch adm/stem-revalidation-20261216 and is not used as evidence.",
+      "next_action": "Keep the mechanism; revalidate only if criterion-impact.mjs, incremental-index.mjs, production-batches.mjs, cell-ce01-dependency-evidence.mjs or the dependency contract changes. CE01 reuse requires reviewed historical pins for the 10 missing bindings (product evidence work, not STEM-05). #457 merged 2026-12-16T20:04:02Z and its vite 8.1.7 manifest change is asserted by the CE01 test.",
       "receipts": {
         "current_ci_run": 49805723249,
         "current_ci_job": 153449374999,
         "artifact": 17003749929,
         "current_pages_run": 49806779919,
-        "local_tests": "16/16 PASS excluding preexisting CE01"
+        "local_tests": "16/16 PASS excluding preexisting CE01",
+        "revalidation_checkout": "6f08f7582ebbaa8ce4dafb9a8399583c04e6991f",
+        "revalidation_ci_run": 50009095660,
+        "revalidation_ci_job": 154154000662,
+        "revalidation_preflight_job": 154153844637,
+        "revalidation_artifact": 17095960171,
+        "revalidation_artifact_digest": "sha256:c46dab91b5bf2d3cf15d8c07e6e6c40190112a9d81ce3f0ce129952cd8e15285",
+        "revalidation_pages_run": 50010281035,
+        "revalidation_revision_docente": "6f08f7582ebbaa8ce4dafb9a8399583c04e6991f",
+        "revalidation_local_tests": "test-incremental-index.mjs 100/100, STEM-05 11/11 including CE01",
+        "ce01_observation": {
+          "checkout_status": "UNBOUND",
+          "missing_historical_bindings": 10,
+          "records": 0,
+          "matching_models": 9,
+          "reuse_authorized": false,
+          "publication_authorized": false,
+          "report_sha256": "1b1f497c5bff179c9e90b5db654f7b0b92bfe0c1b011eb09a4b42f01009dd159"
+        }
       }
     },
     {
