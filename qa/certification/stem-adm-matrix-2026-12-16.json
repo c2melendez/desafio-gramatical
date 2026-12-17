@@ -145,18 +145,21 @@
     },
     {
       "mechanism": "STEM-06",
-      "instrument": "qa/certification/rdg/production-batches.mjs (createContinuityAttempt/observeContinuity/recordMoment/claimWriter) + existing native cursor/dispatch",
+      "instrument": "qa/certification/rdg/production-batches.mjs (createContinuityAttempt/observeContinuity/recordMoment/claimWriter) + existing native cursor/dispatch + qa/certification/rdg/continuity-cas.mjs (readSharedAttempt/casClaimWriter/publishCas; CLI claim)",
       "consumer": "QA test and native RDG continuity consumers",
-      "evidence": "Previous scope only. New STEM-06 Play test passes: branch/SHA wait keeps same attempt and two moments; third moment rejected; concurrent writer claim stale/owned rejected; existing dispatch/continuity tests pass. Local focused subset 16/16 PASS; CI run 49805723249 verificar job 153449374999 success; artifact phuma-rdg-incremental-work-queue 17003749929; Pages run 49806779919 attempt 2 marker matches checkout.",
+      "evidence": "E1 2026-12-17. Merged in-memory exclusion (#468/#470) green on main 0cfdf86b: CI run 50012921981 attempt 2 job 154171881622, five STEM-06 continuity tests pass. Cross-process CAS (#474, head 76e767d2): before, two OS processes from one snapshot both accepted id:x (A v2, B v2). After, real Git remote race: exactly 1 CLAIMED / 1 CAS_REJECTED, owner preserved on re-read, disjoint claim stacks on winner, stale observation rejected by non-force push, forged state and unsafe paths fail closed. PR CI run 50018258532 job 154184978123 success, 135/135 tests.",
       "estado_legacy": "IMPLEMENTADO",
       "estado_vigencia": "REVALIDACION_PENDIENTE",
-      "gap": "Overlapping IDs/files under distinct scopes were accepted. In-memory exclusion needs a shared caller snapshot and branch CAS. Independent processes cannot infer leases from a fresh attempt.",
-      "next_action": "Recover attempt from native continuity. Use the same version for competing writers and reconcile PR before integration.",
+      "gap": "Writer exclusion now holds across independent processes sharing a Git branch. No native consumer adopts it yet: the canonical checkpoint continuity-v242.json has no continuity_attempt, and no native writer calls casClaimWriter. Not run between two GitHub runners.",
+      "next_action": "Adopt casClaimWriter in the first native writer that opens a shared attempt on the canonical checkpoint, then verify CAS on main CI.",
       "receipts": {
-        "current_ci_run": 49805723249,
-        "current_ci_job": 153449374999,
-        "artifact": 17003749929,
-        "current_pages_run": 49806779919
+        "current_ci_run": 50012921981,
+        "current_ci_attempt": 2,
+        "current_ci_job": 154171881622,
+        "cas_pr": 474,
+        "cas_pr_head": "76e767d258eb11466041ce98714687a32609453b",
+        "cas_pr_ci_run": 50018258532,
+        "cas_pr_ci_job": 154184978123
       }
     },
     {
