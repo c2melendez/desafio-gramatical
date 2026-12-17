@@ -148,7 +148,7 @@ export function ReadingReconstruct({item,report,next,isLast}:GameProps<ReadingCh
   ? item.order.distractor
   : undefined;
  const pieces=distractor ? [...solution,distractor] : solution;
- const [bank]=useState(()=>distractor ? shuffle([0,1,2,3]) : [2,0,1]);
+ const [bank]=useState(()=>shuffle(pieces.map((_,i)=>i)));
  const ok=checkReadingOrder(solution,sequence);
  const check=()=>{
   if(checked||sequence.length!==solution.length)return;
