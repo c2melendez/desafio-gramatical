@@ -46,17 +46,20 @@ it("GE-02 uses the eligible group as the denominator after conditioning", () => 
 });
 
 import {createHash} from "node:crypto";
-it("Genética: bind each of 17 current tasks and 11 worked examples to the observed G evidence",()=>{
+it("Genética: bind each of 16 current tasks and 11 worked examples to the observed G evidence",()=>{
  const evidence=JSON.parse(readFileSync("qa/certification/rdg/evidence/NATURALES-01-Genetica-R1-pages.json","utf8"));
  const examples=GENETICS_REVIEW.lessons.flatMap(q=>(q.bridge??[]).filter(b=>/ejemplo|combinar|contar|contraste|cruce|probabilidad|comparar|límite|repetir|dos genes/i.test(b.label)&&b.text.length>70).map((b,i)=>({id:q.id+"-BRIDGE-"+i,prompt:b.text})));
  const rows=[...GENETICS_REVIEW.lessons,...GENETICS_REVIEW.transfer,...examples];
- expect(examples).toHaveLength(11);expect(rows).toHaveLength(28);
- // Preserve the 27 R1 receipts. Supplement only the new GE-T9 identity.
- // Play inventory 17080925634 (40500 IDs), PAA Pages 17078223072
- // (2083 distinct ID/prompt pairs), GE-A1..8 and GE-T1..8. See PR #465.
- // Lexical screen only. This does not grant G or inherit R1 publication.
- const observed=[...evidence.G.records];
- expect(observed).toHaveLength(27);
- observed.splice(16,0,{id:"GE-T9",content_sha256:"0460066b3f518b24593af42ab843fa90ade4c2c5cd0c5bf17e164d14cd950466",signals:[]});
- expect(rows.map(q=>({id:q.id,content_sha256:createHash("sha256").update(JSON.stringify(q)).digest("hex"),signals:[]}))).toEqual(observed);
+ expect(examples).toHaveLength(11);expect(rows).toHaveLength(27);
+ expect(rows.map(q=>({id:q.id,content_sha256:createHash("sha256").update(JSON.stringify(q)).digest("hex"),signals:[]}))).toEqual(evidence.G.records);
+});
+
+import {GE_T9,GE_T9_PLAN,GENETICS_TRANSFER_CANDIDATE} from "@/lib/rdg/genetics-transfer-candidate";
+it("keeps GE-T9 separate from the 27 published R1 records",()=>{
+ expect(GENETICS_TRANSFER_CANDIDATE.transfer).toEqual([...GENETICS_REVIEW.transfer,GE_T9]);
+ expect(GE_T9_PLAN.objective_ids).toEqual(["GE-02"]);
+ const [total,upper,mixed]=GE_T9.prompt.match(/\d+/g)!.map(Number);
+ expect(GE_T9_PLAN.solution).toBe(String(2*total-2*upper-mixed));
+ // Incremental lexical screen, Play 17080925634 and PAA 17078223072, PR #465.
+ expect(createHash("sha256").update(JSON.stringify(GE_T9)).digest("hex")).toBe("0460066b3f518b24593af42ab843fa90ade4c2c5cd0c5bf17e164d14cd950466");
 });

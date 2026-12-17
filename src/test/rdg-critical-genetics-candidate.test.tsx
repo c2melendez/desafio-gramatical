@@ -3,6 +3,7 @@ import {cleanup,fireEvent,render,screen,within} from "@testing-library/react";
 import {ReviewActivity} from "@/components/review/SharedReview";
 import {CRITICAL_REVIEW} from "@/lib/rdg/critical-candidate";
 import {GENETICS_REVIEW} from "@/lib/rdg/genetics-candidate";
+import {GENETICS_TRANSFER_CANDIDATE} from "@/lib/rdg/genetics-transfer-candidate";
 import {readingPool} from "@/lib/reading";
 import {scienceM3Pool} from "@/lib/science-m3";
 import {LEVELS,type Mode} from "@/lib/grammar";
@@ -46,7 +47,7 @@ it("LC-T1 contrasta la cifra del acta con las reparaciones terminadas del mismo 
 
 const expected:Record<string,string>={"LC-A1":"La afirmación de que es el espacio más acogedor","LC-A2":"Mediciones comparables de gradas cubiertas y descubiertas en horarios equivalentes","LC-A3":"El anuncio busca persuadir y la selección desconocida limita la generalización","LC-T1":"El registro contradice la cifra del acta: en junio solo constan 4 reparaciones terminadas","LC-T2":"Los tiempos de espera antes y después, con demanda y personal comparables","LC-T3":"La selección de casos y la ausencia de comparación impiden establecer superioridad general","GE-A1":"La información de la región de ADN se transcribe en ARN","GE-A2":"50 %","GE-A3":"El ambiente puede influir en el fenotipo aun con genotipos iguales","GE-A4":"A y O","GE-A5":"Alteración numérica cromosómica","GE-T1":"ARN mensajero","GE-T2":"25 %","GE-T3":"Una comparación directa de las secuencias de ADN relevantes","GE-T4":"A y B","GE-T5":"Secuencia con sustitución; número de cromosomas habitual."};
 Object.assign(expected,{"GE-T9":String(2*18-(2*6+7)),"GE-A6":"B+","GE-A7":"Las hijas XX","GE-A8":"La variante somática se detectó en piel, sin evidencia de transmisión germinal","GE-T6":"A−","GE-T7":"De la madre","GE-T8":"Se observó un cambio de color. Falta comprobar su transmisión."});
-for(const route of [CRITICAL_REVIEW,GENETICS_REVIEW])it(route.title+" R74 every choice, transfer isolation and progressive matrix",()=>{
+for(const route of [CRITICAL_REVIEW,GENETICS_TRANSFER_CANDIDATE])it(route.title+" R74 every choice, transfer isolation and progressive matrix",()=>{
  for(const [transfer,tasks] of [[false,route.lessons],[true,route.transfer]] as const)for(const task of tasks){
   expect(task.answer).toBe(expected[task.id]);expect(new Set(task.options).size).toBe(4);
   for(const option of task.options){
@@ -62,7 +63,7 @@ it("R74 screen transfer prompts against both real local banks",()=>{
  const modes:Mode[]=["clasificar","quiz","construir"];
  const pools=[LEVELS.flatMap(l=>modes.flatMap(m=>readingPool(l,"Lectura crítica",m))),LEVELS.flatMap(l=>modes.flatMap(m=>scienceM3Pool("Biología","Genética",l,m)))];
  const norm=(s:string)=>s.normalize("NFKC").toLocaleLowerCase("es").replace(/\s+/g," ").trim();
- for(const [i,route] of [CRITICAL_REVIEW,GENETICS_REVIEW].entries()){
+ for(const [i,route] of [CRITICAL_REVIEW,GENETICS_TRANSFER_CANDIDATE].entries()){
   const bank=pools[i];expect(bank.length).toBe(450);
   const fields=bank.flatMap(q=>{const r=q as unknown as Record<string,unknown>;return ["prompt","question","passage"].flatMap(k=>typeof r[k]==="string"?[norm(r[k] as string)]:[]);});
   expect(fields.length).toBeGreaterThan(0);for(const t of route.transfer)expect(fields.includes(norm(t.prompt))).toBe(false);
@@ -117,7 +118,7 @@ it.each([
 
 // Reuse the existing Bridge. No new renderer, answer requirement or transfer aid.
 it("Genética: eight visible foundations before response and optional worked examples; transfer remains isolated",()=>{
- expect(GENETICS_REVIEW.lessons).toHaveLength(8);expect(GENETICS_REVIEW.transfer).toHaveLength(9);
+ expect(GENETICS_REVIEW.lessons).toHaveLength(8);expect(GENETICS_REVIEW.transfer).toHaveLength(8);expect(GENETICS_TRANSFER_CANDIDATE.transfer).toHaveLength(9);
  for(const task of GENETICS_REVIEW.lessons){
   expect(task.bridge!.length).toBeGreaterThanOrEqual(5);
   render(<ReviewActivity task={task}/>);

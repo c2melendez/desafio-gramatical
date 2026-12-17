@@ -574,27 +574,6 @@ export const GENETICS_REVIEW:ReviewRoute={
         "Se detectó una variante de ADN. Se comprobó su transmisión.": "No se examinó el ADN para identificar una variante ni la descendencia para comprobar su transmisión.",
         "Se detectó una variante de ADN. Falta comprobar su transmisión.": "La falta de datos de descendencia deja abierta la cuestión de la herencia, pero tampoco se examinó el ADN para identificar una variante."
       }
-    },
-    {
-      "id": "GE-T9",
-      "objectiveIds": [
-        "GE-02"
-      ],
-      "title": "El registro incompleto",
-      "prompt": "En un registro de 18 plantas diploides, 6 tienen genotipo NN y 7 tienen genotipo Nn. Las restantes tienen genotipo nn. ¿Cuántas copias del alelo n hay en las 18 plantas?",
-      "options": [
-        "12",
-        "19",
-        "17",
-        "10"
-      ],
-      "answer": "17",
-      "explanation": "Quedan 18 − 6 − 7 = 5 plantas nn. Cada una aporta dos copias de n y cada Nn aporta una. Las NN no aportan ninguna. En total hay 5 × 2 + 7 = 17 copias de n.",
-      "errors": {
-        "10": "Contaste solo las dos copias de cada planta nn. Las siete Nn también aportan una cada una.",
-        "12": "Contaste las 12 plantas que tienen n. Cada planta nn aporta una segunda copia.",
-        "19": "Contaste las copias de N mayúscula al sumar 6 × 2 + 7. Se pide n minúscula."
-      }
     }
   ],
   "summary": [
