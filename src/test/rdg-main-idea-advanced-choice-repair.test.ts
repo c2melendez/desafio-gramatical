@@ -54,3 +54,22 @@ it("reconciles the complete 36-case choice family once, without claiming PASS or
  expect(all.filter(q=>q.level==="intermedio")).toHaveLength(12);
  expect(all.filter(q=>q.level==="avanzado")).toHaveLength(17);
 });
+
+it("keeps at least two choices after combining both unique-extreme filters",()=>{
+ function retained(options:readonly string[]){
+  const metrics=[options.map(s=>s.length),options.map(s=>s.trim().split(/\s+/).length)];
+  return options.map((_,i)=>metrics.every(a=>a.filter(v=>v===a[i]).length>1 ||
+   (a[i]>Math.min(...a)&&a[i]<Math.max(...a))));
+ }
+ const all=[...basicMainIdeaChoiceCandidates(),...intermediateMainIdeaChoiceCandidates(),...advancedMainIdeaChoiceCandidates()];
+ for(const q of all){
+  const keep=retained(q.options);
+  expect(keep[q.answer],q.id).toBe(true);
+  expect(keep.filter(Boolean).length,q.id).toBeGreaterThanOrEqual(2);
+ }
+ // Previous advanced 21. Each filter alone leaves multiple possibilities.
+ const prior=advancedMainIdeaChoiceCandidates().find(q=>q.id==="reading-main-quiz-v1-avanzado-21")!;
+ const old=[...prior.options];
+ old[0]="La descripción de diferencias entre escalas breves y multidimensionales de bienestar.";
+ expect(retained(old).filter(Boolean)).toHaveLength(1);
+});

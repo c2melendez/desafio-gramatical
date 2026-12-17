@@ -59,7 +59,7 @@ const reviews=[
     ],
     "answer": 3,
     "options": [
-      "La descripción de diferencias entre escalas breves y multidimensionales de bienestar.",
+      "La descripción de las diferencias entre escalas breves y multidimensionales de bienestar.",
       "La integración de puntuaciones de bienestar a partir de instrumentos con nombres semejantes.",
       "La elección de un cuestionario más amplio para sustituir las escalas breves.",
       "La importancia de verificar equivalencia conceptual antes de combinar medidas de bienestar."
@@ -130,7 +130,7 @@ const reviews=[
     "options": [
       "La evaluación contextual de testimonios tardíos mediante comparación documental.",
       "La identificación de discrepancias entre las entrevistas del archivo.",
-      "La selección de testimonios únicamente cuando cuentan con documentos contemporáneos.",
+      "La selección de testimonios únicamente cuando cuentan con documentos de época.",
       "La reconstrucción de una cronología común mediante la coincidencia de recuerdos."
     ],
     "reasons": [
@@ -269,7 +269,7 @@ const reviews=[
       "La elección de la media de todos los registros como única estimación válida.",
       "El registro de la cantidad de observaciones que el equipo retiró antes de calcular el primer promedio.",
       "La necesidad de justificar la eliminación de datos y revisar su efecto en los resultados.",
-      "La mejora de la precisión del promedio mediante la exclusión de los valores más altos de la serie."
+      "La mejora de la precisión del promedio al excluir las observaciones más altas del estudio."
     ],
     "reasons": [
       "El texto exige justificación y evaluación del efecto, no prohíbe toda exclusión válida.",
@@ -381,7 +381,7 @@ const reviews=[
     ],
     "answer": 1,
     "options": [
-      "El efecto de la medida municipal en la asistencia a las bibliotecas puede estimarse a partir de los distritos cuyo promedio anual mejoró.",
+      "El efecto de la medida municipal sobre la asistencia puede estimarse seleccionando los distritos cuyo promedio anual de visitas mejoró.",
       "Los resultados de asistencia a bibliotecas deben interpretarse considerando diferencias entre distritos y selección de participantes.",
       "El estudio de asistencia a bibliotecas documentó cierres temporales en algunos distritos y diferencias de horario en las encuestas voluntarias.",
       "Los horarios de las encuestas explican las diferencias de asistencia entre los distritos estudiados."
