@@ -7,69 +7,206 @@ import { describe, expect, it } from "vitest";
 const helper = "scripts/wait-exact-ci.mjs";
 const sha = "7a28940e2bfcb6ac5db866354b5f338e2a490e75";
 const otherSha = "0".repeat(40);
+const repository = "c2melendez/desafio-gramatical";
 
-function execute(sequence, attempts = sequence.length) {
+type Run = {
+  id: number;
+  run_attempt: number;
+  head_sha: string;
+  head_branch: string;
+  event: string;
+  head_repository: { full_name: string };
+  path: string;
+  workflow_id: number;
+  status: string;
+  conclusion: string | null;
+};
+
+function run(overrides: Record<string, unknown> = {}): Run {
+  return {
+    id: 501,
+    run_attempt: 1,
+    head_sha: sha,
+    head_branch: "main",
+    event: "push",
+    head_repository: { full_name: repository },
+    path: ".github/workflows/ci.yml",
+    workflow_id: 123,
+    status: "completed",
+    conclusion: "success",
+    ...overrides,
+  } as Run;
+}
+
+function job(name: string, overrides: Record<string, unknown> = {}) {
+  return {
+    id: name === "preflight" ? 11 : name === "verificar" ? 12 : 13,
+    name,
+    run_id: 501,
+    run_attempt: 1,
+    head_sha: sha,
+    status: "completed",
+    conclusion: "success",
+    ...overrides,
+  };
+}
+
+function jobsPage(jobs: unknown[], totalCount = jobs.length) {
+  return { total_count: totalCount, jobs };
+}
+
+function execute(
+  sequence: Array<Run | null>,
+  attempts = sequence.length,
+  options: { jobs?: unknown; event?: Record<string, unknown>; env?: Record<string, string> } = {},
+) {
   const root = mkdtempSync(join(tmpdir(), "stem-ci-race-"));
-  const state = join(root, "state");
-  const fakeGh = join(root, "gh");
-  writeFileSync(state, "0");
-  writeFileSync(
-    fakeGh,
-    `#!/usr/bin/env node
+  try {
+    const state = join(root, "state");
+    const fakeGh = join(root, "gh");
+    const eventPath = join(root, "event.json");
+    writeFileSync(state, "0");
+    writeFileSync(eventPath, JSON.stringify({ workflow_run: options.event ?? {} }));
+    writeFileSync(
+      fakeGh,
+      `#!/usr/bin/env node
 import { readFileSync, writeFileSync } from "node:fs";
-const sequence = JSON.parse(process.env.FAKE_GH_SEQUENCE);
+const sequence = JSON.parse(process.env.FAKE_GH_RUNS);
+const endpoint = process.argv.find((arg) => arg.startsWith("repos/")) ?? "";
+if (endpoint.includes("/jobs?")) {
+  console.log(process.env.FAKE_GH_JOBS ?? "");
+  process.exit(0);
+}
 const state = process.env.FAKE_GH_STATE;
 const index = Number(readFileSync(state, "utf8"));
 writeFileSync(state, String(index + 1));
-console.log(sequence[Math.min(index, sequence.length - 1)]);
+console.log(JSON.stringify(sequence[Math.min(index, sequence.length - 1)]));
 `,
-  );
-  chmodSync(fakeGh, 0o755);
+    );
+    chmodSync(fakeGh, 0o755);
 
-  const result = spawnSync(process.execPath, [helper, "ci.yml", sha], {
-    encoding: "utf8",
-    env: {
-      ...process.env,
-      PATH: root + delimiter + process.env.PATH,
-      GITHUB_REPOSITORY: "c2melendez/desafio-gramatical",
-      STEM_CI_WAIT_ATTEMPTS: String(attempts),
-      STEM_CI_WAIT_SECONDS: "0",
-      FAKE_GH_SEQUENCE: JSON.stringify(sequence),
-      FAKE_GH_STATE: state,
-    },
-  });
-  return { ...result, calls: Number(readFileSync(state, "utf8")) };
+    const result = spawnSync(process.execPath, [helper, "ci.yml", sha], {
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        PATH: root + delimiter + process.env.PATH,
+        GITHUB_REPOSITORY: repository,
+        STEM_CI_WAIT_ATTEMPTS: String(attempts),
+        STEM_CI_WAIT_SECONDS: "0",
+        FAKE_GH_RUNS: JSON.stringify(sequence),
+        FAKE_GH_JOBS: options.jobs === undefined ? JSON.stringify(jobsPage([job("preflight"), job("verificar")])) : typeof options.jobs === "string" ? options.jobs : JSON.stringify(options.jobs),
+        FAKE_GH_STATE: state,
+        GITHUB_EVENT_NAME: options.env?.GITHUB_EVENT_NAME ?? "push",
+        GITHUB_EVENT_PATH: eventPath,
+        ...options.env,
+      },
+    });
+    return { ...result, calls: Number(readFileSync(state, "utf8")) };
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 }
 
 describe("STEM ADM · espera acotada del CI exacto para Pages", () => {
-  it("recupera la carrera cuando el CI del mismo SHA termina verde", () => {
+  it("recupera la carrera cuando el CI del mismo SHA termina verde y acredita sus trabajos", () => {
     const result = execute([
-      "",
-      `${sha} in_progress null`,
-      `${sha} completed success`,
+      null,
+      run({ status: "in_progress", conclusion: null }),
+      run(),
     ]);
     expect(result.status).toBe(0);
     expect(result.stdout).toContain(`CI_EXACTO_VERDE ${sha} completed success intento=3`);
+    expect(result.stdout).toContain(`"run":501`);
+    expect(result.stdout).toContain(`"attempt":1`);
+    expect(result.stdout).toContain(`"name":"verificar","id":12`);
     expect(result.calls).toBe(3);
   });
 
   it("falla cerrado si el CI exacto termina rojo", () => {
-    const result = execute([`${sha} completed failure`]);
+    const result = execute([run({ conclusion: "failure" })]);
     expect(result.status).not.toBe(0);
     expect(result.stderr).toContain("CI exacto terminó sin éxito");
   });
 
   it("falla cerrado al agotar la espera acotada", () => {
-    const result = execute([`${sha} in_progress null`], 3);
+    const result = execute([run({ status: "in_progress", conclusion: null })], 3);
     expect(result.status).not.toBe(0);
     expect(result.stderr).toContain("no alcanzó completed/success en 3 intentos");
     expect(result.calls).toBe(3);
   });
 
   it("falla cerrado ante un SHA distinto", () => {
-    const result = execute([`${otherSha} completed success`]);
+    const result = execute([run({ head_sha: otherSha })]);
     expect(result.status).not.toBe(0);
     expect(result.stderr).toContain("CI devolvió SHA distinto");
+  });
+
+  it("rechaza productor de otro evento, rama, repositorio o workflow", () => {
+    for (const bad of [
+      run({ event: "pull_request" }),
+      run({ head_branch: "feature" }),
+      run({ head_repository: { full_name: "other/repo" } }),
+      run({ path: ".github/workflows/deploy.yml" }),
+    ]) {
+      const result = execute([bad]);
+      expect(result.status).not.toBe(0);
+      expect(result.stderr).toContain("identidad de productor distinta");
+    }
+    const unattempted = execute([run({ run_attempt: 0 })]);
+    expect(unattempted.status).not.toBe(0);
+    expect(unattempted.stderr).toContain("sin identidad verificable");
+  });
+
+  it("rechaza trabajos ausentes, duplicados, no exitosos o de otro intento o checkout", () => {
+    const casos: Array<[unknown, RegExp]> = [
+      [jobsPage([job("preflight")]), /trabajo requerido verificar/],
+      [jobsPage([job("preflight"), job("verificar"), job("verificar")]), /trabajo requerido verificar/],
+      [jobsPage([job("preflight"), job("verificar", { conclusion: "failure" })]), /trabajo ajeno o no exitoso/],
+      [jobsPage([job("preflight"), job("verificar", { run_attempt: 2 })]), /trabajo ajeno o no exitoso/],
+      [jobsPage([job("preflight"), job("verificar", { head_sha: otherSha })]), /trabajo ajeno o no exitoso/],
+      [jobsPage([job("preflight"), job("verificar"), job("navegador_m4", { conclusion: "skipped" })]), /trabajo ajeno o no exitoso/],
+      [jobsPage([job("preflight"), job("verificar")], 3), /inventario de trabajos incompleto/],
+      ["no-json", /trabajos con formato inválido/],
+      ["", /trabajos con formato inválido/],
+    ];
+    for (const [jobs, message] of casos) {
+      const result = execute([run()], 1, { jobs });
+      expect(result.status).not.toBe(0);
+      expect(result.stderr).toMatch(message);
+    }
+  });
+
+  it("exige que el evento workflow_run autorizado sea la misma ejecución, intento y checkout", () => {
+    const trigger = {
+      id: 501,
+      run_attempt: 1,
+      head_sha: sha,
+      workflow_id: 123,
+      conclusion: "success",
+      event: "push",
+      head_branch: "main",
+      head_repository: { full_name: repository },
+      path: ".github/workflows/ci.yml",
+    };
+    const ok = execute([run()], 1, { event: trigger, env: { GITHUB_EVENT_NAME: "workflow_run" } });
+    expect(ok.status).toBe(0);
+    for (const bad of [
+      { ...trigger, id: 502 },
+      { ...trigger, run_attempt: 2 },
+      { ...trigger, head_sha: otherSha },
+      { ...trigger, conclusion: "failure" },
+      { ...trigger, event: "pull_request" },
+      { ...trigger, head_branch: "feature" },
+      { ...trigger, head_repository: { full_name: "other/repo" } },
+      { ...trigger, path: ".github/workflows/deploy.yml" },
+    ]) {
+      const result = execute([run()], 1, { event: bad, env: { GITHUB_EVENT_NAME: "workflow_run" } });
+      expect(result.status).not.toBe(0);
+      expect(result.stderr).toContain("evento workflow_run");
+    }
+    const missing = execute([run()], 1, { env: { GITHUB_EVENT_NAME: "workflow_run", GITHUB_EVENT_PATH: "" } });
+    expect(missing.status).not.toBe(0);
+    expect(missing.stderr).toContain("Falta el evento workflow_run");
   });
 });
 
@@ -133,6 +270,7 @@ describe("STEM ADM · revisión realmente servida por Pages", () => {
     );
     expect(workflow).toContain("      - 'scripts/wait-exact-ci.mjs'");
     expect(workflow).toContain("      - 'src/test/wait-exact-ci.test.ts'");
+    expect(workflow).toContain('node scripts/wait-exact-ci.mjs ci.yml "$RELEASE_SHA"');
   });
 
   it("acepta únicamente el marcador del SHA exacto", () => {
