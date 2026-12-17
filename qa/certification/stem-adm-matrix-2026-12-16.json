@@ -415,5 +415,17 @@
     "change": "Seleccionar primero las tres últimas positivas. Medir sin atribuir ritmo si falta una duración. Conservar estancamiento y revocaciones.",
     "verification": "node --import ./scripts/ts-resolve.mjs --test --test-name-pattern=\"STEM-08|STEM-15\" qa/certification/rdg/test-incremental-index.mjs (6/6, exit 0)",
     "next_action": "Recuperar CI por identidad de revisión. Revisar fresh_recheck de CE01 sin reutilizar B histórica. Operaciones R6 y Célula R4 son perfiles estructurales candidatos. Sin nueva campaña ni publicación manual."
+  },
+  "sac_wave_binding_20261217": {
+    "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "checkout": "39f4a460e458db7f69f01e79c4c3e07f423d3115",
+    "run": 50160954062,
+    "job": 154683643316,
+    "attempt": 1,
+    "artifact": 17166472672,
+    "digest": "sha256:f58ad5874e7f60fcddad785aa7409281b51b6b58612e156c819df62d1914d9d9",
+    "cause": "STEM-05/11. El índice aceptaba 8 de 9 sucesores CE01.",
+    "result": "9/9 aceptados como observación, 8/9 rechazados. Dos afirmaciones retenidas por ID. Sin reutilizar B histórica.",
+    "next_action": "Recuperar CI del sucesor y revisar artefacto por checkout. MEASURE_AND_CONTINUE. Coste y horas activas UNKNOWN. Sin publicación por STEM."
   }
 }

@@ -209,6 +209,21 @@ export async function loadFront(front,read=path=>readFileSync(path),inventory=sc
  return indexEvidence({scope:front.scope,manifests,ledgers,dependencies,currentDependencies,currentItems});
 }
 // R231: a material successor must replace, never inherit, its predecessor's PASS.
+// A missing observation stays unknown. A reported recheck must cover
+// exactly the admitted successors, even when the historical graph is unbound.
+export function checkFreshCE01(fresh,current,lineage){
+ if(fresh===null)return;
+ const pending=new Map(lineage.map(row=>[row.id,row.successor]));
+ need(fresh?.criterion==='B'&&fresh.scope==='RETAINED_ASSERTIONS_ONLY'&&
+  fresh.reference?.reuse_authorized===false&&fresh.reference.new_pass===0&&
+  pending.size===lineage.length&&pending.size>0&&Array.isArray(fresh.records)&&
+  fresh.records.length===pending.size&&fresh.records.every(r=>
+   r.independently_rechecked_claims===2&&r.historical_first_claim==='EXACT_REVIEWED_IDENTITY'&&
+   /^[a-f0-9]{64}$/.test(r.retained_decisions_sha256)&&
+   pending.get(r.id)===r.content_sha256&&current.get(r.id)===r.content_sha256&&pending.delete(r.id)),
+  'CE01 fresh recheck differs from live index');
+}
+
 // Keep R205/R210/R230 immutable; only this exact native checkpoint consumes the new receipt.
 async function reconcileCellCE01(front,read,manifests,ledgers,dependencies,currentDependencies,currentItems){
  const path='qa/certification/rdg/evidence/NATURALES-01-CE01-pass.json',oldPath='qa/certification/rdg/selections/NATURALES-01-R205.json',newPath='qa/certification/rdg/selections/NATURALES-01-CE01.json',priorPath='qa/certification/rdg/evidence/NATURALES-01-R210-pass.json';
@@ -690,10 +705,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
      '--import','./scripts/ts-resolve.mjs','qa/certification/rdg/cell-ce01-dependency-evidence.mjs'
     ],{encoding:'utf8'}));
     const current=new Map(cell.entries.map(row=>[row.id,row.live_content_sha256]));
-    const fresh=evidence.fresh_recheck?.records??[];
-    need(new Set(fresh.map(r=>r.id)).size===fresh.length&&
-     fresh.every(r=>r.independently_rechecked_claims===2&&current.get(r.id)===r.content_sha256),
-     'CE01 fresh recheck differs from live index');
+    const admission=checkpoint.fronts.find(f=>f.block_id===cell.block_id&&f.ce01_admission_path);
+    checkFreshCE01(evidence.fresh_recheck,current,JSON.parse(readFileSync(admission.ce01_admission_path)).lineage);
     need(evidence.checkout===inventory.sha&&evidence.records.every(row=>current.get(row.id)===row.content_sha256),
      'CE01 dependency report differs from live index');
     cell_ce01_dependency_evidence=evidence;
