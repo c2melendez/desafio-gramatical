@@ -79,12 +79,6 @@ export function indexEvidence({scope,manifests,ledgers,dependencies,currentDepen
 // Native compressed ledger encoding: decisions are explicit per ID; only the
 // previously adjudicated, pinned individual dossier is reconstructed, never
 // promoted from a family, CI result, or a REVIEW record without a decision.
-// Only the exact reviewed Pages extension may be removed when reproducing
-// the three old Cell receipts. Each caller still checks its original blob pin.
-function prePages(path,bytes){
- if(path!=='qa/certification/rdg/adjudication.mjs'||createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')!=='63fcd6e055b87d5d8ccb2b49af6b3ebec4634f30')return bytes;
- return Buffer.from(bytes.toString().replace(/ \/\/ Pages R241\.[\s\S]*? }else\n/,''));
-}
 export async function readNativeLedger(path,read=path=>readFileSync(path)){
  const data=JSON.parse(read(path));
  if(data.encoding!=='INDIVIDUAL_DECISIONS_WITH_PINNED_DOSSIERS')return data;
@@ -94,7 +88,7 @@ export async function readNativeLedger(path,read=path=>readFileSync(path)){
  need(proof.published_sha==='f64a28a7e06efc74c81b68042ce15b5041b6a7f3'&&proof.production_ci===46949309396&&proof.production_ci_status==='SUCCESS'&&proof.production_ci_job===143705923253&&proof.browser_job===143705922496&&proof.render_deploy==='dep-dc86ismk1f9s739sg9u0'&&proof.render_status==='LIVE_WHEN_OBSERVED'&&proof.pr_ci===46948788000&&proof.pr_ci_status==='SUCCESS'&&proof.review_head==='00f1e69184be77e5bcb889beafb64870fd39517f'&&proof.bilateral_run===46874155375,'unverified publication evidence');
  const required=['qa/certification/rdg/cell-r185-adjudication.ts','qa/certification/rdg/cell-r209-admission.ts','qa/certification/rdg/adjudication.mjs','qa/certification/rdg/selections/NATURALES-01-R205.json','qa/certification/rdg/continuity-v205.json','qa/certification/rdg/evidence/R142-reading-cell-publication-candidate.json','src/lib/science-cell-r205-activation.ts','qa/certification/rdg/contracts/NATURALES-01-R205.json'];
  need(Object.keys(data.source_blob_pins??{}).length===required.length,'incomplete dossier source pins');
- for(const p of required){const bytes=cellHistoricalBlob(p,data.source_blob_pins[p],prePages(p,read(p)));need(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===data.source_blob_pins[p],'stale dossier source '+p);}
+ for(const p of required){const bytes=cellHistoricalBlob(p,data.source_blob_pins[p],read(p));need(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===data.source_blob_pins[p],'stale dossier source '+p);}
  // Keep the pinned historical R209 bytes; the successor may only add the
  // narrowly scoped dependency check. A different modification is rejected.
  const original=read('qa/certification/rdg/cell-r209-admission.ts').toString('utf8');
@@ -113,7 +107,7 @@ async function materializeCellR230(data,read){
  need(data.scope==='NATURALES-01'&&data.status==='NATIVE_PUBLISHED_SEMANTIC_ADMISSION'&&data.criteria_revision==='7.11'&&data.c09==='OPEN'&&data.summary.prior_pass===375&&data.summary.new_pass===75&&data.summary.registered_pass===450&&data.summary.remaining===0,'invalid R230 admission scope');
  need(Object.keys(data.publication_evidence??{}).length===Object.keys(expectedProof).length&&Object.entries(expectedProof).every(([k,v])=>data.publication_evidence[k]===v),'unverified R230 production publication');
  need(Object.keys(data.source_blob_pins??{}).length===Object.keys(expectedPins).length,'incomplete R230 pins');
- for(const [path,pin] of Object.entries(expectedPins)){const raw=prePages(path,read(path)),bytes=path==='qa/certification/rdg/route-scope-compatibility.mjs'?historicalR229Compatibility(raw):cellR229ProviderBytes(path,raw);need(data.source_blob_pins[path]===pin&&createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===pin,'stale R230 source '+path);}
+ for(const [path,pin] of Object.entries(expectedPins)){const raw=read(path),bytes=path==='qa/certification/rdg/route-scope-compatibility.mjs'?historicalR229Compatibility(raw):cellR229ProviderBytes(path,raw);need(data.source_blob_pins[path]===pin&&createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')===pin,'stale R230 source '+path);}
  const manifestPath="qa/certification/rdg/selections/NATURALES-01-R230.json",manifest=JSON.parse(read(manifestPath));
  const front=JSON.parse(read('qa/certification/rdg/continuity-v225.json')).fronts.find(f=>f.block_id==='NATURALES-01');
  need(front.registered_pass===375&&front.ledger_paths.length===1&&manifest.items.length===75,'R230 selection/base');
@@ -135,6 +129,35 @@ async function materializeCellR230(data,read){
  return {...data,records:materializeNativeDecisions(prepared,data.decisions,data.publication_evidence,data.summary).records};
 }
 
+// The historical admission module is pinned by CE01 and accepts Render only.
+// This scoped adapter consumes the same native dossiers and materialized rows.
+function admitVocabularyPages(index,dossiers,records,publication,context){
+  const p=publication;
+  need(context.scope==='ESPANOL-01'&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.11'&&
+   records.every(r=>r.subtema==='Vocabulario en contexto'&&/^m[23]-reading-vocabulario-en-contexto-quiz-/.test(r.id))&&
+   [p.pr_ci,p.production_ci,p.production_ci_job,p.browser_job,p.pages_run,p.pages_build,p.pages_deploy,p.artifact].every(n=>Number.isSafeInteger(n)&&n>0)&&
+   p.pr_ci_status==='SUCCESS'&&p.production_ci_status==='SUCCESS'&&p.build_status==='SUCCESS'&&p.deploy_status==='SUCCESS'&&
+   p.workflow==='pages-docente.yml'&&p.branch==='main'&&p.revision_docente===p.published_sha&&p.published_sha===p.checkout&&
+   [p.published_sha,p.review_head].every(v=>/^[a-f0-9]{40}$/.test(v))&&hex(p.artifact_sha256),'Pages publication proof required');
+  need(dossiers.scope===context.scope&&dossiers.repository===context.repository&&dossiers.criteria_revision===context.criteria_revision,'Pages dossier scope');
+  const byId=new Map(dossiers.records.map(r=>[r.id,r])),entries=new Map(index.entries.map(e=>[e.id,e]));
+  need(byId.size===dossiers.records.length&&entries.size===index.entries.length,'duplicate Pages input');
+  for(const r of records){
+   const d=byId.get(r.id),e=entries.get(r.id);
+   need(e?.queue==='REVISION_SEMANTICA'&&e.content_sha256===r.content_hash&&e.live_content_sha256===r.content_hash&&d?.content_sha256===r.content_hash&&d.live_current,'Pages identity '+r.id);
+   need(d.decision==='SUBMIT_NATIVE_ADJUDICATION'&&[d.pending,d.insufficient,d.conflicts,d.blockers].every(xs=>xs.length===0),'Pages incomplete dossier '+r.id);
+   need(r.area==='espanol'&&r.tema==='Comprensión lectora'&&r.mode==='quiz'&&r.PC&&r.criteria_revision==='7.11'&&d.criteria.B.oracle_status==='VERIFIED'&&r.oraculo_independiente.status==='VERIFIED'&&r.oraculo_independiente.mismatches===0,'Pages oracle '+r.id);
+   need(Object.keys(r.rubric).sort().join('')==='ABCDEFGH'&&Object.entries(r.rubric).every(([k,v])=>{
+    const c=d.criteria[k];
+    return c.status==='ASSESSED_SUFFICIENT'&&c.score===v.score&&c.score>=3&&c.score<=4&&c.reason===v.reason&&v.reason.trim()&&r.criterion_revisions[k]===c.criteria_revision;
+   }),'Pages rubric '+r.id);
+   need(Object.keys(context.dependencies).length===Object.keys(r.dependency_hashes).length&&Object.entries(context.dependencies).every(([k,v])=>r.dependency_hashes[k]===v),'Pages dependencies '+r.id);
+   need(r.evidence_fingerprint.id===r.id&&r.evidence_fingerprint.hash===r.content_hash&&r.evidence_fingerprint.published_sha===p.checkout&&r.evidence_fingerprint.production_ci===p.production_ci&&r.publication_evidence===p,'Pages fingerprint '+r.id);
+   need([r.stimulus,r.respuesta_esperada,r.explicacion_verificada,r.variation_justification].every(v=>typeof v==='string'&&v.trim())&&r.objective_ids.length&&r.evidence_refs.length,'Pages evidence '+r.id);
+  }
+  return {records,new_pass:records.length,prior_pass:index.counts.registered_pass,total_pass:index.counts.registered_pass+records.length};
+}
+
 // Reusable materializer: scope adapters verify immutable source provenance,
 // then the same existing native admission authority decides each explicit ID.
 export function materializeNativeDecisions(prepared,decisions,proof,summary){
@@ -147,7 +170,7 @@ export function materializeNativeDecisions(prepared,decisions,proof,summary){
   seen.add(d.id);
   return {...r,semantic_status:d.decision,technical_status:'PASS',activation_status:'PUBLISHED',activation_required:false,reason_codes:[],publication_evidence:proof,evidence_fingerprint:{...r.evidence_fingerprint,production_ci:proof.production_ci,published_sha:proof.published_sha},decision_basis:proof.provider==='github-pages'?'Individual A-H, CI and exact Pages checkout.':'Individual A-H dossier recovered exactly; explicit decision after matching production CI and Render.',evidence_level:'E1',reviewed_at:proof.observed_at,teacher_status:'PENDING',empirical_status:'NOT_RUN'};
  });
- const admission=admitReviewedRecords(prepared.native_index,prepared.native_dossiers,records,proof,prepared.native_context);
+ const admission=(proof.provider==='github-pages'?admitVocabularyPages:admitReviewedRecords)(prepared.native_index,prepared.native_dossiers,records,proof,prepared.native_context);
  need(admission.new_pass===summary.new_pass&&admission.total_pass===summary.registered_pass,'native admission totals disagree');
  return admission;
 }
@@ -189,7 +212,7 @@ async function reconcileCellCE01(front,read,manifests,ledgers,dependencies,curre
  const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
  need(blob(bytes)==='47c29de2361dfd30a6a6de295fdfe2b5e17dae18','changed CE01 receipt');
  need(data.scope===front.block_id&&data.status==='NATIVE_PUBLISHED_SEMANTIC_ADMISSION'&&data.criteria_revision==='7.11'&&data.c09==='OPEN'&&data.summary.prior_pass===441&&data.summary.new_pass===9&&data.summary.registered_pass===450&&data.summary.net_positions===0,'invalid CE01 decision scope');
- for(const [p,pin] of Object.entries(data.source_blob_pins))need(blob(prePages(p,read(p)))===pin,'stale CE01 source '+p);
+ for(const [p,pin] of Object.entries(data.source_blob_pins))need(blob(read(p))===pin,'stale CE01 source '+p);
  need(data.bilateral.ids===9&&data.bilateral.local_pairs===26&&data.bilateral.external===0&&data.bilateral.reserved===0&&data.activation.changed===9&&data.activation.retained===441,'invalid CE01 observed coverage');
  const byId=new Map(data.lineage.map(x=>[x.id,x])),dossiers=data.dossier,byDossier=new Map(dossiers.records.map(x=>[x.id,x]));
  need(byId.size===9&&byDossier.size===9&&dossiers.counts.SUBMIT_NATIVE_ADJUDICATION===9&&dossiers.new_pass===0,'incomplete CE01 dossiers');
