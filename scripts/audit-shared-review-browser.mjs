@@ -14,7 +14,7 @@ const tmp=mkdtempSync(join(tmpdir(),'rdg-shared-')),bundle=join(tmp,'fixture.js'
 mkdirSync(out,{recursive:true});
 const sha=x=>createHash('sha256').update(x).digest('hex');
 let server;
-const records=[],gameRecords=[],pairRecords=[],successorRecords=[];
+const records=[],gameRecords=[],cardRecords=[],pairRecords=[],successorRecords=[];
 const checkout=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const pairs=JSON.parse(execFileSync('bun',['-e',`
  import {ideaCompositions,resolveVisiblePair} from "./qa/certification/rdg/reading-composition-review.mjs";
@@ -385,12 +385,34 @@ try{
      gameRecords.push({engine,profile,mode:spec.mode,specific_feedback:true,keyboard:true,round_advanced:true,storage_isolated:true,new_pass:0});
      console.log('ADM_PROPORTIONS_GAME_PREVIEW '+JSON.stringify(gameRecords.at(-1)));
     }
+    // One served card per candidate ID, Chromium desktop and mobile.
+    if(engine==='chromium')for(const model of JSON.parse(gameModels)){
+     await page.goto(origin+'/?route=proportions-card&model='+encodeURIComponent(model.id));
+     if(model.mode==='clasificar'){
+      for(const assertion of model.assertions) await page.getByRole('button',{name:assertion.truth?'Verdadero':'Falso',exact:true}).press('Enter');
+     }else if(model.mode==='quiz'){
+      await page.getByRole('button',{name:String(model.options[model.answerIndex]),exact:true}).press('Enter');
+     }else{
+      const {n,d}=model.oracle.intermediate;
+      await page.getByRole('button',{name:String(n/d),exact:true}).press('Enter');
+      await page.getByRole('button',{name:String(model.expected),exact:true}).press('Enter');
+     }
+     const feedback=page.getByRole('region',{name:'Explicación del resultado'});
+     await feedback.getByText(model.feedbackConcept,{exact:false}).waitFor();
+     assert.ok((await feedback.textContent()).includes(model.explanation.split('. ')[0]),model.id);
+     assert.ok(await feedback.evaluate(element=>document.activeElement===element),model.id);
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),model.id);
+     assert.equal(await page.evaluate(()=>localStorage.length),0,model.id);
+     cardRecords.push({id:model.id,mode:model.mode,engine,profile,specific_feedback:true,keyboard:true,focus:true,storage_isolated:true,new_pass:0});
+     console.log('ADM_PROPORTIONS_CARD_H '+JSON.stringify(cardRecords.at(-1)));
+    }
     assert.deepEqual(errors,[]);assert.deepEqual(third,[]);
    }finally{await context.close();}
   }
  }finally{await browser.close();}}
  assert.equal(records.length,specs.length*4);
  assert.equal(gameRecords.length,12);
+ assert.equal(cardRecords.length,15*2);
  assert.equal(pairRecords.length,110);
  assert.equal(successorRecords.length,102);
  console.log('ADM_READING_SUCCESSORS '+JSON.stringify({checkout,ids:51,paths:408,new_pass:0}));
@@ -400,5 +422,5 @@ try{
  'qa/certification/rdg/vocabulary-r237.mjs','qa/certification/rdg/vocabulary-r236.mjs',
  'qa/certification/rdg/vocabulary-quiz-ce.ts','qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json',
  'src/lib/m3-reading.ts','src/lib/reading-vocabulary-block.ts','src/lib/rdg/independence-candidate.ts','src/lib/rdg/connectors-candidate.ts','qa/certification/rdg/plans/ESPANOL-03-Conectores.json','qa/certification/rdg/plans/SOCIALES-01-Independencia.json',entry,'qa/certification/rdg/reading-composition-review.mjs','qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json','src/components/games/ReadingGames.tsx','src/components/games/Feedback.tsx','src/components/games/LearningFeedback.tsx','src/lib/reading.ts','src/lib/m2-reading.ts','scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts','src/routes/matematicas.tsx','qa/certification/rdg/proportions-game-preview.tsx','qa/certification/rdg/proportions-game-candidates.mjs'];
- writeFileSync(join(out,'report.json'),JSON.stringify({authority:'ISOLATED_SHARED_REVIEW_BROWSER_NO_RDG_READY',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),dependencies:Object.fromEntries(paths.map(p=>[p,sha(readFileSync(p))])),stylesheet_sha256:sha(css),records,game_preview:gameRecords,physical_device:false,screen_reader:false,new_pass:0},null,2)+'\n');
+ writeFileSync(join(out,'report.json'),JSON.stringify({authority:'ISOLATED_SHARED_REVIEW_BROWSER_NO_RDG_READY',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),dependencies:Object.fromEntries(paths.map(p=>[p,sha(readFileSync(p))])),stylesheet_sha256:sha(css),records,game_preview:gameRecords,card_h:cardRecords,physical_device:false,screen_reader:false,new_pass:0},null,2)+'\n');
 }finally{if(server)await new Promise(r=>server.close(r));rmSync(tmp,{recursive:true,force:true});}

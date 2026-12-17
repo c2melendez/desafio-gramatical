@@ -30,7 +30,7 @@ function distinctErrors(item: Candidate, given: string) {
   return given === item.expected ? [] : [item.optionExplanations?.[given] ?? ""];
 }
 
-function CandidateCard({
+export function CandidateCard({
   item,
   onResult,
   onNext,
