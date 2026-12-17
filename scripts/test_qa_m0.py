@@ -191,7 +191,7 @@ class RunnerTests(unittest.TestCase):
         workflow=(Path(__file__).resolve().parent.parent/'.github/workflows/ci.yml').read_text()
         block=workflow.split('          failures=0\n',1)[1].split('      - name: Conservar capturas',1)[0]
         body='failures=0\n'+'\n'.join(line[10:] for line in block.splitlines())
-        definition=body.split('audit privacy env',1)[0]
+        definition=body.split('isolated_pid=',1)[0]
         with tempfile.TemporaryDirectory() as tmp:
             # Execute the real workflow aggregation function with controlled failures.
             for fail in (False,True):
@@ -202,11 +202,45 @@ class RunnerTests(unittest.TestCase):
                 self.assertIn('M4_AUDIT_RESULT second exit=0',result.stdout)
         # Validate named required audits, not a brittle fixed count. Additional
         # audits may extend coverage but cannot replace any required audit.
-        labels = [line.split()[1] for line in body.splitlines() if line.startswith('audit ')]
+        labels = [line.split()[1] for line in body.splitlines() if line.lstrip().startswith('audit ')]
         required = {'privacy', 'gameplay', 'spanish', 'reading', 'operations',
                     'cell_fixture', 'cell_public', 'uni_successors', 'shared_review_candidates'}
         self.assertTrue(required.issubset(set(labels)), required - set(labels))
         self.assertEqual(len(labels), len(set(labels)), 'duplicate audit label')
+        # A static label is insufficient. Exercise the real shell in both
+        # capacity modes, including a failed worker and a missing receipt.
+        import os
+        for cpu in (2,4):
+            for fault in ('none','privacy','cell_fixture','missing'):
+                with self.subTest(cpu=cpu,fault=fault), tempfile.TemporaryDirectory() as tmp:
+                    node=Path(tmp)/'node'
+                    node.write_text("""#!/bin/bash
+case "$1" in
+ *audit-cell-r2-browser.mjs) dir=cell-r2 ;;
+ *audit-uni-successors-browser.mjs) [[ "$RDG_CELL_R4_PUBLIC" == 1 ]] && exit 0; dir=uni-successor ;;
+ *audit-shared-review-browser.mjs) dir=shared-candidate ;;
+ *audit-m4-browser-r5.mjs) [[ "$FAULT" == privacy ]] && exit 7; exit 0 ;;
+ *) exit 0 ;;
+esac
+[[ "$FAULT" == missing && "$dir" == uni-successor ]] && exit 0
+mkdir -p "m4-rdg-$dir-evidence"
+echo '{}' > "m4-rdg-$dir-evidence/report.json"
+[[ "$FAULT" == cell_fixture && "$dir" == cell-r2 ]] && exit 7
+exit 0
+""")
+                    node.chmod(0o755)
+                    env={**os.environ,'PATH':tmp+os.pathsep+os.environ['PATH'],'FAULT':fault}
+                    script='nproc(){ echo '+str(cpu)+'; }\n'+body
+                    result=subprocess.run(['bash','-e','-c',script],cwd=tmp,env=env,
+                                          text=True,capture_output=True,timeout=12)
+                    ran=[line.split()[1] for line in result.stdout.splitlines()
+                         if line.startswith('M4_AUDIT_RESULT ')]
+                    self.assertCountEqual(ran,labels)
+                    self.assertEqual(result.returncode,int(fault!='none'),result.stdout)
+                    if fault=='missing':
+                        self.assertIn('Missing isolated M4 receipt',result.stdout)
+                    elif fault!='none':
+                        self.assertIn('M4_AUDIT_RESULT '+fault+' exit=7',result.stdout)
         self.assertIn('exit 1',body)
 
 
