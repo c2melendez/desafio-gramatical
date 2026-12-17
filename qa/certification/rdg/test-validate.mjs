@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {validateArchitecture,validatePlan,validateUniReview,sha} from './validate.mjs';
+import {inspectPlan,validateArchitecture,validatePlan,validateUniReview,sha} from './validate.mjs';
 const schema=n=>JSON.parse(readFileSync(new URL(n+'.schema.json',import.meta.url),'utf8'));
 const schemas={arch:schema('architecture'),plan:schema('plan')},h='a'.repeat(64);
 const scope={area:'fixture',topic:'fixture',subtopic:'fixture'},ctx={catalogHash:h,sourceHash:h,archHash:h,rows:[{...scope,mode:'quiz',level:'principiante'}],documents:[{id:'s',sha256:h,pages:2,role:'official-primary'}]};
@@ -206,4 +206,12 @@ test('STEM-07: reject broken Cell provider subdecisions and missing guided links
  const plan=JSON.parse(bytes);
  plan.route_specs[0].activities[0].id='';
  assert.throws(()=>cellProviderProjection(JSON.stringify(plan),pool),/guided/);
+});
+
+test('STEM-14: ordinary structural validity cannot substitute for explicit UNI evidence',()=>{
+ const {p,a}=fixture();
+ assert.deepEqual([...inspectPlan(p,a,ctx,schemas).values()],[null]);
+ assert.throws(()=>inspectPlan(p,a,ctx,schemas,true),/UNI profile required/);
+ p.route_specs[0].uni_review={policy:'wrong'};
+ assert.throws(()=>inspectPlan(p,a,ctx,schemas),/UNI/);
 });

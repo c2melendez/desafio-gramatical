@@ -83,6 +83,13 @@ export function validateUniReview(r){
 }
 
 export function validatePlan(p,a,ctx,schemas){
+ inspectPlan(p,a,ctx,schemas);
+ return true;
+}
+// One structural pass per plan. Keep an explicit gap for legacy routes;
+// a historical RDG contract is never a substitute for a UNI profile.
+export function inspectPlan(p,a,ctx,schemas,requireUni=false){
+ const profiles=new Map();
  validateArchitecture(a,ctx,schemas);shape(p,schemas.plan);
  need(p.architecture_sha256===ctx.archHash&&p.catalog_sha256===ctx.catalogHash&&p.source_manifest_sha256===ctx.sourceHash,'stale plan inputs');
  const block=a.blocks.find(b=>b.block_id===p.block_id);need(block,'unknown block');
@@ -123,7 +130,7 @@ export function validatePlan(p,a,ctx,schemas){
   }
   unique(r.activities.map(x=>x.id),'activity');
   for(const x of [...r.activities,...r.transfer_tasks,...r.games])need(x.objective_ids.every(id=>objectives.has(id)),'unknown objective');
-  if(r.uni_review)validateUniReview(r);
+  profiles.set(key(r.scope),requireUni||r.uni_review?validateUniReview(r):null);
   const taught=new Set(r.activities.flatMap(x=>x.objective_ids));
   need(equalSets(taught,objectives),'objective without activity');
   const evaluable=r.objectives.filter(o=>['PHUMA','PAA_COMPLEMENT'].includes(o.classification)).map(o=>o.id);
@@ -133,7 +140,7 @@ export function validatePlan(p,a,ctx,schemas){
   const cells=new Set(ctx.rows.filter(x=>key(x)===key(r.scope)).map(x=>JSON.stringify([x.mode,x.level])));
   need(equalSets(unique(r.games.map(x=>JSON.stringify([x.mode,x.level])),'game/level'),cells),'game/level mapping incomplete');
  }
- return true;
+ return profiles;
 }
 // Observe the current checkpoint. Historical publication never certifies HEAD.
 export async function reconcileContinuity({a,ctx,schemas},queue=null,read=readFileSync,index=null){
@@ -170,10 +177,13 @@ export async function reconcileContinuity({a,ctx,schemas},queue=null,read=readFi
   if(!path&&!ready)return row;
   const bytes=read(path),plan=JSON.parse(bytes);
   if(Object.hasOwn(f,'plan_sha256'))need(sha(bytes)===f.plan_sha256,'checkpoint plan hash mismatch');
-  validatePlan(plan,a,ctx,schemas);
+  const profiles=inspectPlan(plan,a,ctx,schemas);
   const route=plan.route_specs.find(r=>scopeKey(r.scope)===scope);
   need(route&&plan.block_id===f.block_id,'wrong plan scope');
   row.plan='STRUCTURAL_ONLY';
+  row.uni_review={plan_path:path,plan_sha256:sha(bytes),contract_path:ready?f.contract_path:null,
+   profile:profiles.get(key(route.scope)),requires_review:!profiles.get(key(route.scope)),
+   authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE'};
   if(f.phase==='P0'){
    row.plan_sha256=sha(bytes);
    row.calibration=route.external_research.status;
@@ -268,8 +278,9 @@ async function main(){
   return;
  }
  if(path==='--architecture'){validateArchitecture(a,ctx,schemas);console.log(JSON.stringify({status:'PASS_STRUCTURAL',path:dir+'architecture.json',sha256:ctx.archHash,scope:'architecture only; no route implemented'}));return;}
- const bytes=readFileSync(path),p=JSON.parse(bytes);validatePlan(p,a,ctx,schemas);
- const uni=process.argv.includes('--uni')?p.route_specs.map(validateUniReview):undefined;
+ const bytes=readFileSync(path),p=JSON.parse(bytes);const strict=process.argv.includes('--uni');
+ const profiles=inspectPlan(p,a,ctx,schemas,strict);
+ const uni=strict?[...profiles.values()]:undefined;
  console.log(JSON.stringify({status:'PASS_STRUCTURAL',path,sha256:sha(bytes),block_id:p.block_id,subtopics:p.route_specs.length,...(uni?{uni}:{}),scope:p.route_scope?'independent subtopic design only; block not certified':'design only; no route or academic certification'}));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)main().catch(e=>{console.error(e.message);process.exitCode=1;});
