@@ -300,11 +300,16 @@ try{
        const view=page.locator('main[data-round="'+(++round)+'"]');
        const buttons=view.getByRole('button');
        await buttons.nth(3).waitFor();
-       assert.deepEqual(await buttons.allTextContents(),candidate.options,id);
+       const displayed=await buttons.allTextContents();
+       const shuffled=id.startsWith('reading-main-quiz-v1-');
+       if(shuffled){
+        assert.equal(new Set(displayed).size,4,id);
+        assert.deepEqual([...displayed].sort(),[...candidate.options].sort(),id);
+       }else assert.deepEqual(displayed,candidate.options,id);
        assert.ok((await view.textContent()).includes(candidate.passage),id);
        const fits=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2);
        assert.ok(await fits(),id);
-       await buttons.nth(i).press('Enter');
+       await buttons.nth(shuffled?displayed.indexOf(choice):i).press('Enter');
        const feedback=view.getByTestId('learning-feedback');
        await feedback.waitFor();
        const text=await feedback.textContent();
