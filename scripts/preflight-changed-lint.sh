@@ -27,6 +27,13 @@ if ! git diff --quiet "$base" HEAD -- eslint.config.js eslint.config.mjs eslint.
   full_lint
   exit
 fi
+# Only a reviewed editorial delta may bypass early lint. Contracts and
+# unknown inputs keep full coverage, including mixed source/data changes.
+if ! git diff --quiet --no-renames "$base" HEAD -- . ':(exclude)*.ts' ':(exclude)*.tsx' ':(exclude)*.js' ':(exclude)*.jsx' ':(exclude)*.mjs' ':(exclude)*.cjs' ':(exclude)README.md' ||
+   ! git diff --quiet --ignore-cr-at-eol "$base" HEAD -- README.md; then
+  full_lint
+  exit
+fi
 # Avoid process substitution: git diff errors must not masquerade as an empty list.
 tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
