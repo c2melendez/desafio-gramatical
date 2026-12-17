@@ -769,15 +769,35 @@ jobs:
             printf 'M4_AUDIT_RESULT %s exit=%s\n' "$label" "$code"
             if [ "$code" -ne 0 ]; then failures=$((failures + 1)); fi
           }
+          # Only fixtures with their own temporary bundle, ephemeral port
+          # and report directory can run beside the shared Wrangler server.
+          isolated_fixtures() {
+            audit cell_fixture env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-cell-r2-browser.mjs
+            audit uni_successors env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-uni-successors-browser.mjs
+            audit shared_review_candidates env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-shared-review-browser.mjs
+            for dir in cell-r2 uni-successor shared-candidate; do
+              if [ ! -s "m4-rdg-$dir-evidence/report.json" ]; then
+                echo "Missing isolated M4 receipt: $dir"
+                failures=$((failures + 1))
+              fi
+            done
+          }
+          isolated_pid=''
+          if (( $(nproc) >= 4 )); then
+            ( isolated_fixtures; exit "$failures" ) &
+            isolated_pid=$!
+          fi
           audit privacy env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-m4-browser-r5.mjs
           audit gameplay env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-game-progression.mjs
           audit spanish env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-spanish-navigation.mjs
           audit reading env RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-rdg-candidates-browser.mjs
           audit operations env RDG_PRODUCTION_ROUTE=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-operations-r5-browser.mjs
-          audit cell_fixture env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-cell-r2-browser.mjs
           audit cell_public env RDG_CELL_R4_PUBLIC=1 M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright M4_BASE_URL=http://127.0.0.1:4173 node scripts/audit-uni-successors-browser.mjs
-          audit uni_successors env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-uni-successors-browser.mjs
-          audit shared_review_candidates env M4_PLAYWRIGHT_ROOT=/tmp/m4-playwright node scripts/audit-shared-review-browser.mjs
+          if [ -n "$isolated_pid" ]; then
+            wait "$isolated_pid" || failures=$((failures + 1))
+          else
+            isolated_fixtures
+          fi
           if [ "$failures" -ne 0 ]; then
             echo "M4 audits failed: $failures"
             cat /tmp/m4-preview.log
