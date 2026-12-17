@@ -38,6 +38,8 @@ function run(overrides: Record<string, unknown> = {}): Run {
   } as Run;
 }
 
+const m4 = "M4 - navegadores reales y privacidad de solicitudes";
+
 function job(name: string, overrides: Record<string, unknown> = {}) {
   return {
     id: name === "preflight" ? 11 : name === "verificar" ? 12 : 13,
@@ -95,7 +97,7 @@ console.log(JSON.stringify(run ? { total_count: 1, workflow_runs: [run] } : { to
         STEM_CI_WAIT_ATTEMPTS: String(attempts),
         STEM_CI_WAIT_SECONDS: "0",
         FAKE_GH_RUNS: JSON.stringify(sequence),
-        FAKE_GH_JOBS: options.jobs === undefined ? JSON.stringify(jobsPage([job("preflight"), job("verificar")])) : typeof options.jobs === "string" ? options.jobs : JSON.stringify(options.jobs),
+        FAKE_GH_JOBS: options.jobs === undefined ? JSON.stringify(jobsPage([job("preflight"), job("verificar"), job(m4)])) : typeof options.jobs === "string" ? options.jobs : JSON.stringify(options.jobs),
         FAKE_GH_STATE: state,
         GITHUB_EVENT_NAME: options.env?.GITHUB_EVENT_NAME ?? "push",
         GITHUB_EVENT_PATH: eventPath,
@@ -120,6 +122,7 @@ describe("STEM ADM · espera acotada del CI exacto para Pages", () => {
     expect(result.stdout).toContain(`"run":501`);
     expect(result.stdout).toContain(`"attempt":1`);
     expect(result.stdout).toContain(`"name":"verificar","id":12`);
+    expect(result.stdout).toContain(`"name":"${m4}","id":13`);
     expect(result.calls).toBe(3);
   });
 
@@ -161,11 +164,14 @@ describe("STEM ADM · espera acotada del CI exacto para Pages", () => {
   it("rechaza trabajos ausentes, duplicados, no exitosos o de otro intento o checkout", () => {
     const cases: Array<[unknown, RegExp]> = [
       [jobsPage([job("preflight")]), /trabajo requerido verificar/],
-      [jobsPage([job("preflight"), job("verificar"), job("verificar")]), /trabajo requerido verificar/],
+      [jobsPage([job("preflight"), job("verificar"), job("verificar", { id: 15 })]), /trabajo requerido verificar/],
       [jobsPage([job("preflight"), job("verificar", { conclusion: "failure" })]), /trabajo ajeno o no exitoso/],
       [jobsPage([job("preflight"), job("verificar", { run_attempt: 2 })]), /trabajo ajeno o no exitoso/],
       [jobsPage([job("preflight"), job("verificar", { head_sha: otherSha })]), /trabajo ajeno o no exitoso/],
       [jobsPage([job("preflight"), job("verificar"), job("navegador_m4", { conclusion: "skipped" })]), /trabajo ajeno o no exitoso/],
+      [jobsPage([job("preflight"), job("verificar")]), /trabajo requerido M4/],
+      [jobsPage([job("preflight"), job("verificar"), job(m4, { id: 12 })]), /identificador de trabajo duplicado/],
+      [jobsPage([job("preflight"), job("verificar"), job(m4), job(m4, { id: 14 })]), /trabajo requerido M4/],
       [jobsPage([job("preflight"), job("verificar")], 3), /inventario de trabajos incompleto/],
       ["no-json", /trabajos con formato inválido/],
       ["", /trabajos con formato inválido/],

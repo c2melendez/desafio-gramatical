@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
 const PENDING = new Set(["queued", "in_progress", "waiting", "pending", "requested"]);
-const REQUIRED_JOBS = ["preflight", "verificar"];
+const REQUIRED_JOBS = ["preflight", "verificar", "M4 - navegadores reales y privacidad de solicitudes"];
 
 function fail(message) {
   throw new Error(message);
@@ -79,6 +79,9 @@ export function verifyProducerJobs(page, run, repository) {
     ) {
       fail(`CI devolvió un trabajo ajeno o no exitoso: ${job?.name ?? "UNKNOWN"} ${job?.conclusion ?? "UNKNOWN"}`);
     }
+  }
+  if (new Set(page.jobs.map((job) => job.id)).size !== page.jobs.length) {
+    fail("CI devolvió un identificador de trabajo duplicado");
   }
   for (const name of REQUIRED_JOBS) {
     const matches = page.jobs.filter((job) => job.name === name);
