@@ -1,73 +1,198 @@
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 
-const [workflow, expectedSha] = process.argv.slice(2);
-const repository = process.env.GITHUB_REPOSITORY;
-const attempts = Number.parseInt(process.env.STEM_CI_WAIT_ATTEMPTS ?? "30", 10);
-const intervalSeconds = Number.parseFloat(process.env.STEM_CI_WAIT_SECONDS ?? "10");
+const PENDING = new Set(["queued", "in_progress", "waiting", "pending", "requested"]);
+const REQUIRED_JOBS = ["preflight", "verificar"];
 
-if (!repository || !/^[^/]+\/[^/]+$/.test(repository)) {
-  throw new Error("GITHUB_REPOSITORY ausente o inválido");
-}
-if (!workflow || !/^[A-Za-z0-9._-]+\.ya?ml$/.test(workflow)) {
-  throw new Error("workflow inválido");
-}
-if (!expectedSha || !/^[0-9a-f]{40}$/.test(expectedSha)) {
-  throw new Error("SHA esperado inválido");
-}
-if (!Number.isInteger(attempts) || attempts < 1 || attempts > 60) {
-  throw new Error("STEM_CI_WAIT_ATTEMPTS fuera de 1..60");
-}
-if (!Number.isFinite(intervalSeconds) || intervalSeconds < 0 || intervalSeconds > 30) {
-  throw new Error("STEM_CI_WAIT_SECONDS fuera de 0..30");
+function fail(message) {
+  throw new Error(message);
 }
 
-const endpoint =
-  `repos/${repository}/actions/workflows/${workflow}/runs?event=push&head_sha=${expectedSha}&per_page=1`;
-let last = "sin run exacto";
+function positiveInteger(value) {
+  return Number.isSafeInteger(value) && value > 0;
+}
 
-for (let attempt = 1; attempt <= attempts; attempt += 1) {
-  let line = "";
+export function parseRun(output) {
+  const text = String(output ?? "").trim();
+  if (!text || text === "null") return null;
+  let run;
   try {
-    line = execFileSync(
-      "gh",
-      [
-        "api",
-        endpoint,
-        "--jq",
-        ".workflow_runs[0] | [.head_sha,.status,.conclusion] | join(\" \")",
-      ],
-      { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
-    ).trim();
-  } catch (error) {
-    last = `consulta fallida: ${error.status ?? "UNKNOWN"}`;
+    run = JSON.parse(text);
+  } catch {
+    fail("CI devolvió una ejecución con formato inválido");
   }
-
-  if (line) {
-    const [sha, status, conclusion] = line.split(/\s+/);
-    last = `${sha ?? "UNKNOWN"} ${status ?? "UNKNOWN"} ${conclusion ?? "UNKNOWN"}`;
-
-    if (sha && sha !== "null" && sha !== expectedSha) {
-      throw new Error(`CI devolvió SHA distinto: ${last}`);
-    }
-    if (sha === expectedSha && status === "completed") {
-      if (conclusion === "success") {
-        console.log(`CI_EXACTO_VERDE ${last} intento=${attempt}`);
-        process.exit(0);
-      }
-      throw new Error(`CI exacto terminó sin éxito: ${last}`);
-    }
+  if (!run || typeof run !== "object" || Array.isArray(run)) {
+    fail("CI devolvió una ejecución inválida");
   }
+  return run;
+}
 
-  if (attempt < attempts && intervalSeconds > 0) {
-    Atomics.wait(
-      new Int32Array(new SharedArrayBuffer(4)),
-      0,
-      0,
-      Math.round(intervalSeconds * 1000),
+export function verifyRunIdentity(run, { repository, workflow, sha }) {
+  if (!positiveInteger(run.id) || !positiveInteger(run.run_attempt)) {
+    fail("CI devolvió una ejecución sin identidad verificable");
+  }
+  if (run.head_sha !== sha) {
+    fail(`CI devolvió SHA distinto: ${run.head_sha ?? "UNKNOWN"} ${run.status ?? "UNKNOWN"} ${run.conclusion ?? "UNKNOWN"}`);
+  }
+  if (
+    run.head_repository?.full_name !== repository ||
+    run.event !== "push" ||
+    run.head_branch !== "main" ||
+    run.path !== `.github/workflows/${workflow}`
+  ) {
+    fail(
+      `CI devolvió identidad de productor distinta: ${run.event ?? "UNKNOWN"} ${run.head_branch ?? "UNKNOWN"} ${run.head_repository?.full_name ?? "UNKNOWN"} ${run.path ?? "UNKNOWN"}`,
     );
   }
+  return run;
 }
 
-throw new Error(
-  `CI exacto no alcanzó completed/success en ${attempts} intentos: ${last}`,
-);
+// Bind the M0 verification to its exact run, attempt, checkout and jobs.
+export function verifyProducerJobs(page, run, repository) {
+  if (!page || !Number.isSafeInteger(page.total_count) || !Array.isArray(page.jobs) || page.total_count !== page.jobs.length) {
+    fail("CI devolvió un inventario de trabajos incompleto");
+  }
+  for (const job of page.jobs) {
+    if (
+      !job ||
+      !positiveInteger(job.id) ||
+      job.run_id !== run.id ||
+      job.run_attempt !== run.run_attempt ||
+      job.head_sha !== run.head_sha ||
+      job.status !== "completed" ||
+      job.conclusion !== "success"
+    ) {
+      fail(`CI devolvió un trabajo ajeno o no exitoso: ${job?.name ?? "UNKNOWN"} ${job?.conclusion ?? "UNKNOWN"}`);
+    }
+  }
+  for (const name of REQUIRED_JOBS) {
+    const matches = page.jobs.filter((job) => job.name === name);
+    if (matches.length !== 1) {
+      fail(`CI no acreditó el trabajo requerido ${name} para ${run.head_sha} intento ${run.run_attempt}`);
+    }
+  }
+  const workflowRepository = run.head_repository?.full_name;
+  if (workflowRepository !== repository) {
+    fail("CI devolvió un repositorio de trabajo distinto");
+  }
+  return { required: REQUIRED_JOBS.map((name) => ({ name, id: page.jobs.find((job) => job.name === name).id })) };
+}
+
+// When Pages starts from workflow_run, the triggering event must be the same
+// completed push execution, never another run, attempt or repository.
+export function verifyTrigger({ eventName, eventPath, run, repository, workflow }) {
+  if (eventName !== "workflow_run") return;
+  if (!eventPath) fail("Falta el evento workflow_run que autorizó Pages");
+  let trigger;
+  try {
+    trigger = JSON.parse(readFileSync(eventPath, "utf8")).workflow_run;
+  } catch {
+    fail("No se pudo leer el evento workflow_run que autorizó Pages");
+  }
+  if (
+    !trigger ||
+    trigger.id !== run.id ||
+    trigger.run_attempt !== run.run_attempt ||
+    trigger.head_sha !== run.head_sha ||
+    trigger.workflow_id !== run.workflow_id ||
+    trigger.conclusion !== "success" ||
+    trigger.event !== "push" ||
+    trigger.head_branch !== "main" ||
+    trigger.head_repository?.full_name !== repository ||
+    trigger.path !== `.github/workflows/${workflow}`
+  ) {
+    fail("CI exacto no coincide con el evento workflow_run que autorizó Pages");
+  }
+}
+
+function readGitHub(path) {
+  return execFileSync("gh", ["api", path], {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+  }).trim();
+}
+
+export function main(argv = process.argv.slice(2), env = process.env) {
+  const [workflow, expectedSha] = argv;
+  const repository = env.GITHUB_REPOSITORY;
+  const attempts = Number.parseInt(env.STEM_CI_WAIT_ATTEMPTS ?? "30", 10);
+  const intervalSeconds = Number.parseFloat(env.STEM_CI_WAIT_SECONDS ?? "10");
+
+  if (!repository || !/^[^/]+\/[^/]+$/.test(repository)) {
+    fail("GITHUB_REPOSITORY ausente o inválido");
+  }
+  if (!workflow || !/^[A-Za-z0-9._-]+\.ya?ml$/.test(workflow)) {
+    fail("workflow inválido");
+  }
+  if (!expectedSha || !/^[0-9a-f]{40}$/.test(expectedSha)) {
+    fail("SHA esperado inválido");
+  }
+  if (!Number.isInteger(attempts) || attempts < 1 || attempts > 60) {
+    fail("STEM_CI_WAIT_ATTEMPTS fuera de 1..60");
+  }
+  if (!Number.isFinite(intervalSeconds) || intervalSeconds < 0 || intervalSeconds > 30) {
+    fail("STEM_CI_WAIT_SECONDS fuera de 0..30");
+  }
+
+  const endpoint =
+    `repos/${repository}/actions/workflows/${workflow}/runs?event=push&branch=main&head_sha=${expectedSha}&per_page=1`;
+  let last = "sin run exacto";
+
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    let output = "";
+    try {
+      output = readGitHub(endpoint);
+    } catch (error) {
+      throw new Error(`consulta de CI fallida: ${error.status ?? "UNKNOWN"}`);
+    }
+
+    const run = parseRun(output);
+    if (run) {
+      const [sha, status, conclusion] = [run.head_sha, run.status, run.conclusion];
+      last = `${sha ?? "UNKNOWN"} ${status ?? "UNKNOWN"} ${conclusion ?? "UNKNOWN"}`;
+      verifyRunIdentity(run, { repository, workflow, sha: expectedSha });
+
+      if (status === "completed") {
+        if (conclusion !== "success") {
+          fail(`CI exacto terminó sin éxito: ${last}`);
+        }
+        const jobsPath = `repos/${repository}/actions/runs/${run.id}/attempts/${run.run_attempt}/jobs?per_page=100`;
+        let jobsOutput = "";
+        try {
+          jobsOutput = readGitHub(jobsPath);
+        } catch (error) {
+          throw new Error(`consulta de trabajos de CI fallida: ${error.status ?? "UNKNOWN"}`);
+        }
+        let page;
+        try {
+          page = JSON.parse(jobsOutput);
+        } catch {
+          fail("CI devolvió trabajos con formato inválido");
+        }
+        const jobs = verifyProducerJobs(page, run, repository);
+        verifyTrigger({ eventName: env.GITHUB_EVENT_NAME, eventPath: env.GITHUB_EVENT_PATH, run, repository, workflow });
+        console.log(`CI_EXACTO_VERDE ${last} intento=${attempt}`);
+        console.log(`CI_EXACTO_RECIBO ${JSON.stringify({ repository, workflow, checkout: run.head_sha, run: run.id, attempt: run.run_attempt, jobs })}`);
+        return run;
+      }
+      if (!PENDING.has(status)) {
+        fail(`CI exacto devolvió un estado no admitido: ${last}`);
+      }
+    }
+
+    if (attempt < attempts && intervalSeconds > 0) {
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, Math.round(intervalSeconds * 1000));
+    }
+  }
+
+  fail(`CI exacto no alcanzó completed/success en ${attempts} intentos: ${last}`);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  try {
+    main();
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}
