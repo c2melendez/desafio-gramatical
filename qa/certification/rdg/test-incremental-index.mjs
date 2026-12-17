@@ -1507,3 +1507,51 @@ test('R241: tres decisiones antes de ver las combinaciones, sin crédito parcial
  assert.deepEqual({before,after,paths,hits},{before:63,after:0,paths:672,hits:21});
  assert.throws(()=>sourceColumns('Fuente A: aislada'));
 });
+
+test('R242: trazabilidad bidireccional y admisión individual con Pages exacta',async()=>{
+ const {prepareVocabulary,verifyPublication}=await import('./vocabulary-r242.mjs');
+ const read=p=>JSON.parse(readFileSync(p));
+ const front=read('qa/certification/rdg/continuity-v242.json').fronts.find(f=>f.r242_path);
+ const receipt=read(front.r242_path),coverage=read(front.r242_c09_path);
+ const prepared=await prepareVocabulary();
+ const records=front.ledger_paths.flatMap(p=>read(p).records);
+ assert.deepEqual(records,verifyPublication(prepared,receipt).records);
+ assert.equal(coverage.status,'OPEN');
+ assert.deepEqual(coverage.unmapped,[]);
+ assert.equal(new Set(coverage.objectives.map(o=>o.objective)).size,5);
+ for(const o of coverage.objectives){
+  assert.ok(o.cells.some(c=>c.ids.length));
+  for(const c of o.cells){
+   const ids=records.filter(r=>r.level===c.level&&r.family===c.family&&r.objective_ids.includes(o.objective)).map(r=>r.id);
+   assert.deepEqual(c.ids,ids);
+  }
+ }
+ for(const r of records)for(const link of r.links){
+  const o=coverage.objectives.find(o=>o.objective===link.objective);
+  assert.equal(o.lesson,link.lesson);
+  assert.equal(o.transfer,link.transfer);
+  assert.ok(o.cells.some(c=>c.level===r.level&&c.family===r.family&&c.ids.includes(r.id)));
+ }
+ for(const mutation of [{revision_docente:'0'.repeat(40)},{deploy_status:'IN_PROGRESS'},{production_ci_status:'FAILURE'},{build_status:'FAILURE'},{provider:'render'}]){
+  assert.throws(()=>verifyPublication(prepared,{...receipt,publication_evidence:{...receipt.publication_evidence,...mutation}}));
+ }
+ const cross=coverage.paa.rows;
+ assert.equal(new Set(cross.map(r=>r.id)).size,14);
+ assert.equal(cross.filter(r=>r.private_successor).length,6);
+ for(const r of cross){
+  const o=coverage.objectives.find(o=>o.objective===r.objective);
+  assert.ok(o.paa_references.includes(r.id));
+  assert.equal(o.lesson,r.lesson);
+  assert.equal(o.transfer,r.transfer);
+ }
+ for(const key of ['content_hash','oracle_status','PC']){
+  const invalid={...prepared,records:structuredClone(prepared.records)};
+  invalid.records.at(-1)[key]='';
+  assert.throws(()=>verifyPublication(invalid,receipt));
+ }
+ const bad=structuredClone(receipt);
+ bad.observations.at(-1).profiles[0].paths.at(-1).correct=true;
+ assert.throws(()=>verifyPublication(prepared,bad));
+ const index=await loadFront(front);
+ assert.deepEqual(index.counts,{selected:43,registered_pass:36,reusable:36,revalidation:0,review:7,new_pass:0});
+});

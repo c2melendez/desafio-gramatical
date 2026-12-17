@@ -1,0 +1,3583 @@
+{
+  "publication_evidence": {
+    "provider": "github-pages",
+    "branch": "main",
+    "workflow": "pages-docente.yml",
+    "review_head": "aeadb284b21c9039f763d3b7941bf074356862e4",
+    "pr_ci": 49984491555,
+    "pr_ci_status": "SUCCESS",
+    "pr_pages_build": 49984491549,
+    "pr_artifact": 17085315981,
+    "published_sha": "a3326dab83d215be3bd13dd41c1d1b56f9b0d2ba",
+    "checkout": "a3326dab83d215be3bd13dd41c1d1b56f9b0d2ba",
+    "production_ci": 49985619934,
+    "production_ci_status": "SUCCESS",
+    "production_ci_job": 154077073408,
+    "browser_job": 154077073532,
+    "artifact": 17085342462,
+    "artifact_sha256": "47a45f4d96259ff5056c3c8a09503f8190c0b2eeb6ba1747e01e4237f6ca434e",
+    "queue_artifact": 17084724155,
+    "queue_sha256": "03fe8a3183d5440ab1cf025e785535a0bc150e421869f9127c078496914e69ed",
+    "pages_run": 49986575305,
+    "pages_build": 154079959728,
+    "pages_deploy": 154080583622,
+    "build_status": "SUCCESS",
+    "deploy_status": "SUCCESS",
+    "revision_docente": "a3326dab83d215be3bd13dd41c1d1b56f9b0d2ba",
+    "observed_at": "2026-12-17T05:49:56Z"
+  },
+  "identity": {
+    "play": "aeadb284b21c9039f763d3b7941bf074356862e4",
+    "paa": "66c6872e8da533be647f3084f0a603618bf62d69",
+    "reading": 3150,
+    "bank": 989,
+    "observations": [
+      {
+        "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-2",
+        "stimulus": "7c8fd4f01f0d8cc3ad596d7f096c38b91c862d4569d1c67a6b1c615c23d0fe7c",
+        "option_set": "2e079730ae0e7bbe32e2de072ee8056d9a511f03d79f0b28d2c1210bcaeaf30f",
+        "collisions": []
+      },
+      {
+        "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-3",
+        "stimulus": "093d84463fe7bddc57de68432e23cafff802dd329f9420067f804ece6cfb7a49",
+        "option_set": "2f123634e1a69b491b59048ed0222a99f490214298bb0c7d5648180501517b1f",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-1",
+        "stimulus": "7e9afea15ce3ea4fbdc8c1c830a51df4e9668bd410f488ccd4a0c074b06ea5b4",
+        "option_set": "15116b9913ec44715d06c678da05564ea16076e2c2960ee55d4eed1a7f3d4952",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-2",
+        "stimulus": "9e8ad67f009f0caa2b192863d079605b97ac3574d85bc39eb590d2c56a10c8b3",
+        "option_set": "c56d05a1f428a55884e8a196f1695a88d6db24912bbb926c90d131aacc390f33",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-3",
+        "stimulus": "285bb7d8df012195c080a2a0f4bea5511d8ce333bc59fbc7d33f9b5a80e5d268",
+        "option_set": "ec7bcb0dfad20de49f5eda58fe240ec92a8970372a3a885ddafd31bddcd1de3f",
+        "collisions": []
+      },
+      {
+        "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-1",
+        "stimulus": "ed1659eb9470b13ad306978597a1bb02208b809beaaf033b2ad8b3873143da66",
+        "option_set": "4a6efcdbcb98ebbaa64e9d35fb6865e81e55ce486c613a913a8caa3bef681dc1",
+        "collisions": []
+      },
+      {
+        "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-12",
+        "stimulus": "a592e6b30aeb99f3a9506cb8ba3f1c0c958b4234bfba39ce74b76ba09bc12db0",
+        "option_set": "aa895f9340bc131c08b37dade72b2021f0766ae83cbafc3913ce733972215800",
+        "collisions": []
+      },
+      {
+        "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-13",
+        "stimulus": "956c848b7102cf3f11fa9c06287d3edeb4e52c7531ef64b21eea8a2dd586d31a",
+        "option_set": "6b67103532aec1d9028e59eefd50dd189a5dd9f72e9d1b4472565b84952f1dda",
+        "collisions": []
+      },
+      {
+        "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-14",
+        "stimulus": "51e7dcd39ac311b35e1bf3a78201337cd4c66eef10dc58a3d70a4924559f5aef",
+        "option_set": "6208496c15435122346e8afbb0b5bdd1c5e7a26f960321849c6f391dad3e7335",
+        "collisions": []
+      },
+      {
+        "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-15",
+        "stimulus": "53b4eb2d80dc4e1e7d04e025d926ff53c1cbaa6c1dc94513d8027c0e4c2be111",
+        "option_set": "fffd59f151a48de4fd9e7bdc0910c3e60424b8ee6766707188e8fff2e3cc4ec4",
+        "collisions": []
+      },
+      {
+        "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-16",
+        "stimulus": "2896931b1041361fc131ccb1995a0f2d236379b15584a1460470992d65fce9d4",
+        "option_set": "9d91aa39794e973d984a4fbf20971f8380f05da80780162fe4d0d774b142b782",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-9",
+        "stimulus": "1d68c1449b707e2e2e71939aa75b15e4c8cff4182319d57963cfac8c0433ce28",
+        "option_set": "3351b435dd6d3d9fd146e5223159d5952053b9b292eefdc934a13848098d471f",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-10",
+        "stimulus": "0aa8893b3304b7bc901988b09d3c2031cc409d0f405561093d49bf18bbb3563f",
+        "option_set": "545c88c3915d3c7464e069f5ef66d64cedc441628f9a61c17e4389f260c3dc00",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-11",
+        "stimulus": "3edad461f988ed2b7efe769e935e17a718f3e29df49c5f431d4f72c4b13248cf",
+        "option_set": "d31699623a8ef5bd9dc08541b17f12baa6ca4c9b9e95811c7a438d7faf2d53d5",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-12",
+        "stimulus": "9e5fdb2ae13c9761082bedb006469f86952490adc3e3e0aeb894b294fcfb2ebf",
+        "option_set": "61af4bce05c04c10cf1cf8f9835d9e8af207462bca0b978bbc3f8b811f6fd810",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-13",
+        "stimulus": "380a4a6dde40647e4efa53ac0d52058554098192adcfe52266e68cbbbfa1d8a7",
+        "option_set": "82acfcad50ccb783ca9b7da4ae70b7b39dce3823bfc573d85b1fb5c1dd5b82ba",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-14",
+        "stimulus": "371bb536142f89ef7eca20b5b8fad7c85a5ccd6f430a0e9a208fc7cf1a701d54",
+        "option_set": "50e1298b8f42902f510c6c9dbf5940bf27aae1ed32e5e937daf066fabba2907b",
+        "collisions": []
+      },
+      {
+        "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-5",
+        "stimulus": "168d40fe2f42dbf0cd532f835d7617202719bbc45464bc5c02fc4c1146d41e45",
+        "option_set": "3a3a7a9538d5aa20dbf777db3059fd3e294a03663b1c78da85bb926373cbeacd",
+        "collisions": []
+      },
+      {
+        "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-6",
+        "stimulus": "6073e14cebd605e5656b8691e201d456798f889d2d4c1d00ffc6fb11545bd3dd",
+        "option_set": "d37f7199ee136179bae72e7d1c53c46cca9f64e04ec9d41275c9353a82459430",
+        "collisions": []
+      },
+      {
+        "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-7",
+        "stimulus": "002ac6e0188a13adb778ad41f3613303d47ea9729ac988480488b26475bfc57a",
+        "option_set": "f11f06cb1546b251d6ae65bd8f7775bce48bf43cf7862ee31ea8c2455803e3ce",
+        "collisions": []
+      },
+      {
+        "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-8",
+        "stimulus": "09c74433ab6d04e4617499486143ce8b892ad1d80e09228c7dae1c3b9cc796dc",
+        "option_set": "6e73f296f6f09187bfefbeaecc9812749a680dfe51460b1cc51bbd4cce82c58c",
+        "collisions": []
+      },
+      {
+        "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-9",
+        "stimulus": "c5551bb1705883488b71d613ec542584247b87afe13e7097ce6b264b2a60c258",
+        "option_set": "29471d44f7752cd45c1c262405c5259b42ed45e6a91c5c0ece35f32cc6259f02",
+        "collisions": []
+      },
+      {
+        "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-24",
+        "stimulus": "936fc6decf13f124913b6f446adce57393482f7260a7d70a04bf2bca338a3cbe",
+        "option_set": "65116d1b1e1c121f247b88d9905a8976cf878201c36311c2d830e25f464b9190",
+        "collisions": []
+      },
+      {
+        "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-25",
+        "stimulus": "92098b44cedc0a8755371ea5bf2c224c9e1603aff27ec631fa65e05e18c70614",
+        "option_set": "83312b92325b0ef82d51862e278e1f55b72e8ddd85130f60a195f53b86a2d1ba",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-1",
+        "stimulus": "f0c31a1b1fe8df8e9b2a6befad5c1f74db1960218ad8d10f689eadb20c86c22e",
+        "option_set": "3ad24cf68774a916d81d35d79503a78f4ecd47ec9d44ebdfd4c9d1e94634eab2",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-2",
+        "stimulus": "ec169aaa241f17a5e1b67b4d333202246cc065373336bb756d33ed7c47c8f09d",
+        "option_set": "e6e08c55bcef68febea42a338ab8d460b1084eddd5ff083e713767855cdcb536",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-3",
+        "stimulus": "f70a45a155df68f181576e830321f06e13d4e952c8ecfabcc34788b6042a1cd1",
+        "option_set": "04d0356aa7d7245007286faa643a69d0ef691997e1e484344289a8e7efea7ac1",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-4",
+        "stimulus": "7772be8159c88bad822e0428169cf6062f1b09350c77c2d1995ea49ec625052a",
+        "option_set": "5ed625332c434a3862e0f8e7ec8a6cea46568abd442a6c30e500da6209c3b14a",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-5",
+        "stimulus": "5004e93d44ba03ecd6ad3855162fe896eca3e69502e7945cb8108b697875b5dd",
+        "option_set": "7afdce093b25176b149e7a1a5468d1b6493a97cb064d9439c810dc7f2d3d3d6f",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-19",
+        "stimulus": "a0bc362b9ba4db50b7a385ac77b80d76b76cff79412e655788e3c2959321b898",
+        "option_set": "e427c35823ddc93ce7eeb8cfc2e1719e0a4782edb4c7ffbfb1eef4f371409906",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-20",
+        "stimulus": "f7fdc3b337c2835bb85d9bb932bb2ea0373feb63521dbada14750589910e0efc",
+        "option_set": "f29ab3db6113f04a19eb551c6e9ee52d4dd76abc613899a43ed59da76049b879",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-21",
+        "stimulus": "188a7f24b70ef9655680bea7e46b271a3df03f55ece9225777a60577ec674b44",
+        "option_set": "897a13a42543b878f15520fa123917cda03834ae2452b8da5dbeff983ddefa4a",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-22",
+        "stimulus": "1aaa3f3df2c7e814fbc2062c81a745ecde34de1b9bb2c15a9d505407a68cc1ad",
+        "option_set": "ab9c141aad944db46d072a19ae7105ec142e79230849706437d311c29acdb038",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-23",
+        "stimulus": "0424829a2a2f8ea0685741f7894c8140b7d0eba01048d3d9dc9d48df8c3d9016",
+        "option_set": "3aea9e3491ebd4774d470e78c6bd37f3ef611cbff06e7bf196041b2ea3b9aa0e",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-24",
+        "stimulus": "528f694eda3d29c044d1f60c80ab4ba190b61abe055e6914535afe408fe62a2e",
+        "option_set": "1014a8b9a0aac2cd26fd3724124539c803d67bb712e2ba8ce0fab368571ef961",
+        "collisions": []
+      },
+      {
+        "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-25",
+        "stimulus": "f86886721e5a3194813b00e865953c902ad411f4eee9d4067e09be05e1152cd2",
+        "option_set": "bcbc804575a6433de0d474a8c20bb919db71d3d1843b0243d0a8202040c82d97",
+        "collisions": []
+      }
+    ]
+  },
+  "browser_checkout": "a3326dab83d215be3bd13dd41c1d1b56f9b0d2ba",
+  "queue_checkout": "a3326dab83d215be3bd13dd41c1d1b56f9b0d2ba",
+  "observations": [
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-2",
+      "content_sha256": "b8a191ef37a9dc48c8e2db09b3add0270d343c29725c09cd6944ef0d99cd5fe1",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-3",
+      "content_sha256": "757866a973a4efe753ecf6ef1f444edf555c5388fd3907211315eaece283bfc9",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-1",
+      "content_sha256": "7e74325b5830c58058531447dab32c057823c43c2a590e3eeb0b41e84d19054f",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-12",
+      "content_sha256": "d3317cb19fb44162e9fc5c767bd3f7b325cf3270476af966d8fcfb993d497b25",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-13",
+      "content_sha256": "e5742321dcbbfc0d22b36d075706314d4a897c9161a5b5193104f170cb4793bb",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-14",
+      "content_sha256": "f96a0dd1c20ce912455cc1c58d5b6a8cde936d061801829fe13fd81a292f39f5",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-15",
+      "content_sha256": "996a9c06d3ac9a5fd36802d63cb2a6662fd6b5947d3bb44d4954a69c30e98fa9",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-16",
+      "content_sha256": "d7fa503dd7732bfd74508f13e16ccdc1edd6ff2f8781f378b6f63d38b7a3147e",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-5",
+      "content_sha256": "f534d1bd72ab1190cef76c8581028217b9145a290fd305cb446e0af56a35b4b7",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-6",
+      "content_sha256": "d401f9a0b106c7616edcf31b08450ae2280757faa32dedbf996e92498f2e4456",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-7",
+      "content_sha256": "5b73a1b69f727ec4a445bc6fb0223c18c277ddb4c16bc853742d25cdeeb5184c",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-8",
+      "content_sha256": "0b916fe8c21b500cce620069235b09ecd6661c3453ef144d3eff6baa37c81029",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-9",
+      "content_sha256": "03e12dd3221ee1be6bbf8e7d6c2605bb68e719e7328c04fdd91ceced8d46e01c",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-24",
+      "content_sha256": "64eeed9812ce0145183c5889b3138fa08ec3bff6e5864811d5b862dc2601b7c3",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-25",
+      "content_sha256": "b86bbf9dc9e321f1a601425504f96323600351611836ad437692d154a3b6cf99",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-1",
+      "content_sha256": "83f96d0119d67d113b18425b165fcbff13e0cb21fb51dd5cf6e0aa59a4f0e45f",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-2",
+      "content_sha256": "fd4a96690715cefa17adb78f8b3356ef7b354467ce1762ddba9d8985b8c1ead6",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-3",
+      "content_sha256": "a0d2257cf83fb48b8c36432a3b6864213d982b9db65b5c06787b6a14b303484f",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-9",
+      "content_sha256": "ee08ea00ff29c99906c4e482b67ca79aa9e7bfc0e3ea967d2096e1a388034880",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-10",
+      "content_sha256": "44f6014a6587f72f2516f44243512ac4fa61e35cd43ac5f062df77a8d229c7d7",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-11",
+      "content_sha256": "025ba995a64d83b863f53e70a883ceb11b8b417156314fbaee8647f7494ebc50",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-12",
+      "content_sha256": "902ee04f85b048c6d8f7c3af7917dadfd5e7a7db8b23280e7ba118fbb323fa69",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-13",
+      "content_sha256": "94a9b297e055b6c6aa3aae2f90a4378c694fa1e436b0d19b34daecaf5446f997",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-14",
+      "content_sha256": "f5d6992189825b906c9343f586c7cd79e689fa51b3710f30a56b9e30e5d76b51",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-1",
+      "content_sha256": "9838ca52ea94ff4bfbc008e8b0c8b6bf2c10d962e4782871d2dbf768065a80f3",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-2",
+      "content_sha256": "80f69d43ab8157d5d46f5cf84cbfbd28acef2ce2b3751187106ce69509846a79",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-3",
+      "content_sha256": "e26f7e1473519d4cc067984c68b7604cf78bdbd3529d1c7e56ea996b9265697d",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-4",
+      "content_sha256": "88e2f68df449daecb02ab0cb9f0c100f5f7203be7f5e0ed143febcab6f81df9d",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-5",
+      "content_sha256": "b57f51f8e998e786d70da929e0df131f587696ec7bb821643ced77435968f816",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-19",
+      "content_sha256": "51c59d0a244ff9298fcf528674e092044055b52cf9a104783a09ef3db62be1db",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-20",
+      "content_sha256": "de45ab89eddaa97c18ff53fad2b4fef4782ca37cdd1a9b43c97eb358b1d5e4a9",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-21",
+      "content_sha256": "c8beab5b0b0bc525d967ae5d2f27b1fbe6bb7539baa706f94a80d6513c69c93c",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-22",
+      "content_sha256": "97dbd7f8f7827bd044b885ce5794eca496b998fa2712a44808938cd97066ae95",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-23",
+      "content_sha256": "60ed7ad52452f7742518f53625232022caf3b2c0afd85602cdd3a0dbf9ca6928",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-24",
+      "content_sha256": "1386aeddf4ff5753cfe4d35a17813e80599c2dcb56280699d61e72e0b594fda4",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-25",
+      "content_sha256": "c80aa827c97db83a929a97c0a6e83443d4eb131e22981a67e7b5762656cc161d",
+      "profiles": [
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "incorrectSource": null,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "incorrectSource": null,
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "A",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "B",
+              "correct": false
+            },
+            {
+              "option": 0,
+              "incorrectSource": "C",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-2",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "b8a191ef37a9dc48c8e2db09b3add0270d343c29725c09cd6944ef0d99cd5fe1",
+      "objective_ids": [
+        "VC-04",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-3",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "757866a973a4efe753ecf6ef1f444edf555c5388fd3907211315eaece283bfc9",
+      "objective_ids": [
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-1",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "7e74325b5830c58058531447dab32c057823c43c2a590e3eeb0b41e84d19054f",
+      "objective_ids": [
+        "VC-02",
+        "VC-01"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-12",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "d3317cb19fb44162e9fc5c767bd3f7b325cf3270476af966d8fcfb993d497b25",
+      "objective_ids": [
+        "VC-05",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-13",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "e5742321dcbbfc0d22b36d075706314d4a897c9161a5b5193104f170cb4793bb",
+      "objective_ids": [
+        "VC-04",
+        "VC-01"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-14",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "f96a0dd1c20ce912455cc1c58d5b6a8cde936d061801829fe13fd81a292f39f5",
+      "objective_ids": [
+        "VC-03",
+        "VC-02"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-15",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "996a9c06d3ac9a5fd36802d63cb2a6662fd6b5947d3bb44d4954a69c30e98fa9",
+      "objective_ids": [
+        "VC-01"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-16",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "d7fa503dd7732bfd74508f13e16ccdc1edd6ff2f8781f378b6f63d38b7a3147e",
+      "objective_ids": [
+        "VC-02",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-5",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "f534d1bd72ab1190cef76c8581028217b9145a290fd305cb446e0af56a35b4b7",
+      "objective_ids": [
+        "VC-03",
+        "VC-05"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-6",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "d401f9a0b106c7616edcf31b08450ae2280757faa32dedbf996e92498f2e4456",
+      "objective_ids": [
+        "VC-01",
+        "VC-02"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-7",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "5b73a1b69f727ec4a445bc6fb0223c18c277ddb4c16bc853742d25cdeeb5184c",
+      "objective_ids": [
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-8",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "0b916fe8c21b500cce620069235b09ecd6661c3453ef144d3eff6baa37c81029",
+      "objective_ids": [
+        "VC-02",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-9",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "03e12dd3221ee1be6bbf8e7d6c2605bb68e719e7328c04fdd91ceced8d46e01c",
+      "objective_ids": [
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-24",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "64eeed9812ce0145183c5889b3138fa08ec3bff6e5864811d5b862dc2601b7c3",
+      "objective_ids": [
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-25",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "b86bbf9dc9e321f1a601425504f96323600351611836ad437692d154a3b6cf99",
+      "objective_ids": [
+        "VC-03",
+        "VC-02"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-1",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "83f96d0119d67d113b18425b165fcbff13e0cb21fb51dd5cf6e0aa59a4f0e45f",
+      "objective_ids": [
+        "VC-04",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-2",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "fd4a96690715cefa17adb78f8b3356ef7b354467ce1762ddba9d8985b8c1ead6",
+      "objective_ids": [
+        "VC-04",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-3",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "a0d2257cf83fb48b8c36432a3b6864213d982b9db65b5c06787b6a14b303484f",
+      "objective_ids": [
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-9",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "ee08ea00ff29c99906c4e482b67ca79aa9e7bfc0e3ea967d2096e1a388034880",
+      "objective_ids": [
+        "VC-02",
+        "VC-04",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-10",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "44f6014a6587f72f2516f44243512ac4fa61e35cd43ac5f062df77a8d229c7d7",
+      "objective_ids": [
+        "VC-05",
+        "VC-03",
+        "VC-01"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-11",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "025ba995a64d83b863f53e70a883ceb11b8b417156314fbaee8647f7494ebc50",
+      "objective_ids": [
+        "VC-04",
+        "VC-01",
+        "VC-02"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-12",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "902ee04f85b048c6d8f7c3af7917dadfd5e7a7db8b23280e7ba118fbb323fa69",
+      "objective_ids": [
+        "VC-03",
+        "VC-02",
+        "VC-01"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-13",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "94a9b297e055b6c6aa3aae2f90a4378c694fa1e436b0d19b34daecaf5446f997",
+      "objective_ids": [
+        "VC-01",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-14",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "f5d6992189825b906c9343f586c7cd79e689fa51b3710f30a56b9e30e5d76b51",
+      "objective_ids": [
+        "VC-02",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-1",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "9838ca52ea94ff4bfbc008e8b0c8b6bf2c10d962e4782871d2dbf768065a80f3",
+      "objective_ids": [
+        "VC-03",
+        "VC-05",
+        "VC-02"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-2",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "80f69d43ab8157d5d46f5cf84cbfbd28acef2ce2b3751187106ce69509846a79",
+      "objective_ids": [
+        "VC-01",
+        "VC-02",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-3",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "e26f7e1473519d4cc067984c68b7604cf78bdbd3529d1c7e56ea996b9265697d",
+      "objective_ids": [
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-4",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "88e2f68df449daecb02ab0cb9f0c100f5f7203be7f5e0ed143febcab6f81df9d",
+      "objective_ids": [
+        "VC-02",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-5",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "b57f51f8e998e786d70da929e0df131f587696ec7bb821643ced77435968f816",
+      "objective_ids": [
+        "VC-03",
+        "VC-02"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-19",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "51c59d0a244ff9298fcf528674e092044055b52cf9a104783a09ef3db62be1db",
+      "objective_ids": [
+        "VC-05",
+        "VC-01",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-20",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "de45ab89eddaa97c18ff53fad2b4fef4782ca37cdd1a9b43c97eb358b1d5e4a9",
+      "objective_ids": [
+        "VC-03",
+        "VC-05",
+        "VC-02"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-21",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "c8beab5b0b0bc525d967ae5d2f27b1fbe6bb7539baa706f94a80d6513c69c93c",
+      "objective_ids": [
+        "VC-03",
+        "VC-02"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-22",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "97dbd7f8f7827bd044b885ce5794eca496b998fa2712a44808938cd97066ae95",
+      "objective_ids": [
+        "VC-01",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-23",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "60ed7ad52452f7742518f53625232022caf3b2c0afd85602cdd3a0dbf9ca6928",
+      "objective_ids": [
+        "VC-03",
+        "VC-02"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-24",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "1386aeddf4ff5753cfe4d35a17813e80599c2dcb56280699d61e72e0b594fda4",
+      "objective_ids": [
+        "VC-02",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-25",
+      "decision": "PASS_SEMANTIC",
+      "criteria_revision": "7.11",
+      "content_hash": "c80aa827c97db83a929a97c0a6e83443d4eb131e22981a67e7b5762656cc161d",
+      "objective_ids": [
+        "VC-03",
+        "VC-02"
+      ]
+    }
+  ],
+  "summary": {
+    "new_pass": 36,
+    "prior_pass": 0,
+    "registered_pass": 36
+  }
+}
