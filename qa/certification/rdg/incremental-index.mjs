@@ -1,4 +1,5 @@
 // Incremental index of existing evidence; this does NOT adjudicate or promote any exercise.
+import {assessCellR147} from '../../../src/lib/science-cell-r147-oracle.ts';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
@@ -547,7 +548,7 @@ export function macroSummary(m){
 // integrados y publicados remain separate; candidates and green CI never add.
 // Reconcile the reviewed pace.py snapshot with live ledger identities. Never
 // count a waiting checkout or infer publication from a complete selection.
-export function cellGamesPace(front,proof){
+export function cellGamesPace(front,proof,pages){
  const review={action:'MEASURE',scope:'NATURALES-01/JUEGOS',published:null,eligible_to_published:null,
   authority:'OBSERVATION_ONLY_NO_DISPATCH',new_pass:0};
  if(!proof||hash(JSON.stringify(proof))!=='355f5e3b16a5eedfea8f11d543338a281ed4e408653aedf0d6ee5ef00a7ac505'||
@@ -555,8 +556,11 @@ export function cellGamesPace(front,proof){
     front.entries.some(r=>r.queue!=='EVIDENCIA_VIGENTE'||r.live_content_sha256!==r.content_sha256))return review;
  const binding=front.entries.map(r=>[r.id,r.content_sha256,r.ledger]).sort();
  if(hash(JSON.stringify(binding))!==proof.receipts.at(-1).accepted_sha256)return review;
- const d=proof.diagnosis;
- return {...review,action:d.decision,signals:d.signals,windows_observed:d.comparable_windows,
+ const verified=pages&&hash(JSON.stringify(pages))==='3336b66faa88aaef1f0982ad9b711a8e3e77ee8d7fc28b743283aa1506f6ccc3'&&
+  hash(JSON.stringify(binding))===pages.accepted_sha256;
+ const d=verified?pages.diagnosis:proof.diagnosis;
+ return {...review,...(verified?{published:pages.pages.at(-1).published,eligible_to_published:1,
+  observed_checkout:d.after_sha,live_verified_now:false}:{}),action:d.decision,signals:d.signals,windows_observed:d.comparable_windows,
   historical_through:d.after_sha,net_semantic_pass:d.net,revoked:d.revoked,integrated:d.accepted_count,
   denominator:d.denominator,active_hours:null,wall_hours:d.wall_hours};
 }
@@ -649,7 +653,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const cell=result.find(f=>f.block_id==='NATURALES-01'&&f.scope.subtopic==='Célula');
   const matrix=JSON.parse(readFileSync('qa/certification/stem-adm-matrix-2026-12-16.json'));
   const proof=matrix.cells.find(c=>c.mechanism==='STEM-08')?.receipts?.cell_games_pace;
-  productivity.cell_games=cellGamesPace(cell,proof);
+  productivity.cell_games=cellGamesPace(cell,proof,matrix.cells.find(c=>c.mechanism==='STEM-08')?.receipts?.cell_games_pages);
   let cell_ce01_dependency_evidence=null;
   if(cell&&checkpoint.fronts.some(f=>f.block_id===cell.block_id&&f.ce01_admission_path)){
    try{
@@ -697,7 +701,13 @@ export function cellProviderProjection(bytes,pool){
   need(guided.length&&guided.every(x=>typeof x==='string'&&x.trim())&&new Set(guided).size===guided.length,'missing guided activity');
   return {objective:id,guided,transfer:route.transfer_tasks.filter(t=>t.objective_ids.includes(id)).length};
  });
- const checks={quiz_options:0,construction_choices:0,classification_statements:0};
+ // The nine CE01 corrections have reviewed model bytes; the remaining
+ // classifications are independently reconstructed from visible observations.
+ const proof=readFileSync(new URL('./evidence/NATURALES-01-CE01-current-revalidation.json',import.meta.url));
+ need(createHash('sha256').update(proof).digest('hex')==='4f34cbc435751dc016653ad2c868fbbda700e1bf2fbe11b0f6bebc4bd0e5b262','unreviewed CE01 evidence');
+ const reviewed=new Map(JSON.parse(proof).records.map(r=>[r.id,r.content_sha256]));
+ const remaining=new Set(reviewed.keys());
+ const checks={quiz_options:0,construction_choices:0,classification_statements:0,classification_feedback:0};
  const feedback=(texts,choices)=>{
   need(Array.isArray(choices)&&choices.length>1&&Array.isArray(texts)&&texts.length===choices.length&&
    Array.from(texts).every(x=>typeof x==='string'&&x.trim()),'missing choice feedback');
@@ -716,13 +726,21 @@ export function cellProviderProjection(bytes,pool){
     for(const [i,step] of row.steps.entries())checks.construction_choices+=feedback(texts[i],step.choices);
    }else{
     need(mode==='clasificar'&&row.assertions.length>0&&Array.from(row.assertions).every(a=>a?.text?.trim()&&typeof a.truth==='boolean'),'invalid classification');
+    if(reviewed.has(row.id)){
+     need(createHash('sha256').update(JSON.stringify(row)).digest('hex')===reviewed.get(row.id),'CE01 classification feedback drift');
+     remaining.delete(row.id);
+    }else{
+     need(assessCellR147(row).oracle_status==='VERIFIED','unverified classification feedback');
+    }
+    checks.classification_feedback++;
     checks.classification_statements+=row.assertions.length;
    }
    seen.add(row.id);families.add(row.family);
   }
   return [mode,level,rows.length];
  });
+ need(remaining.size===0,'missing CE01 classification');
  need(seen.size===450&&coverage.length===9&&new Set(coverage.map(x=>x.slice(0,2).join('/'))).size===9,'Cell coverage drift');
- return {version:2,mapping,checks,plan_sha256:createHash('sha256').update(bytes).digest('hex'),
+ return {version:3,mapping,checks,plan_sha256:createHash('sha256').update(bytes).digest('hex'),
   objectives:objectives.size,families:families.size,feedback:seen.size,coverage};
 }

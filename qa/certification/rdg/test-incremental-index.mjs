@@ -1405,6 +1405,11 @@ test('STEM-07: public Cell capabilities agree with live games and Repaso without
  const plan=readFileSync('qa/certification/rdg/plans/NATURALES-01-Celula.json');
  assert.deepEqual(cellProviderProjection(plan,pool),JSON.parse(readFileSync('qa/stem/cell-provider.json')));
  assert.throws(()=>cellProviderProjection(plan,(...args)=>pool(...args).map(q=>({...q,explanation:''}))),/feedback/);
+ const replaceCause=id=>(...args)=>pool(...args).map(q=>q.id===id?{...q,explanation:'Sin causa.'}:q);
+ const rows=pool('Biología','Célula','principiante','clasificar');
+ const reviewed=new Set(JSON.parse(readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json')).records.map(r=>r.id));
+ assert.throws(()=>cellProviderProjection(plan,replaceCause(rows.find(q=>reviewed.has(q.id)).id)),/CE01 classification feedback drift/);
+ assert.throws(()=>cellProviderProjection(plan,replaceCause(rows.find(q=>!reviewed.has(q.id)).id)),/wrong causal feedback/);
 });
 
 test('Review selector preserves only the exact inventory label change (#464)',async()=>{
@@ -1676,6 +1681,13 @@ test('STEM-08: complete Cell selection is not a stalled open cohort; invalidate 
  const index=await loadOperationalFront(front);
  const proof=JSON.parse(readFileSync('qa/certification/stem-adm-matrix-2026-12-16.json')).cells.find(c=>c.mechanism==='STEM-08').receipts.cell_games_pace;
  const input={...index,block_id:front.block_id};
+ const pages=JSON.parse(readFileSync('qa/certification/stem-adm-matrix-2026-12-16.json')).cells.find(c=>c.mechanism==='STEM-08').receipts.cell_games_pages;
+ const observed=cellGamesPace(input,proof,pages);
+ assert.equal(observed.published,450);
+ assert.equal(observed.eligible_to_published,1);
+ assert.equal(observed.live_verified_now,false);
+ assert.equal(cellGamesPace(input,proof,{...pages,pages:[]}).published,null);
+ assert.equal(cellGamesPace({...input,entries:input.entries.slice(1)},proof,pages).published,null);
  const result=cellGamesPace(input,proof);
  assert.equal(result.action,'COMPLETE_COHORT');
  assert.equal(result.net_semantic_pass,0);
