@@ -914,7 +914,9 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  const receipt=JSON.parse(readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json','utf8'));
  const manifest=execFileSync('git',['show',receipt.checkout+':package.json']);
  assert.equal(manifest.toString().replace('"vite": "8.1.6"','"vite": "8.1.7"'),readFileSync('package.json','utf8'));
- const read=path=>path==='package.json'?manifest:readFileSync(path);
+ const workflow='.github/workflows/ci.yml';
+ const historicalCI=execFileSync('git',['show',receipt.checkout+':'+workflow]);
+ const read=path=>path==='package.json'?manifest:path===workflow?historicalCI:readFileSync(path);
  const {scienceCE01FullCandidatePool}=await import('../../../src/lib/science-cell-ce01-provider.ts');
  const {SCIENCE_LEVELS}=await import('../../../src/lib/science-m1.ts');
  const live=new Map(SCIENCE_LEVELS.flatMap(level=>scienceCE01FullCandidatePool('Biología','Célula',level,'clasificar')).map(q=>[q.id,q]));
@@ -942,6 +944,9 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  assert.equal(observeCE01NodeIdentity(bytes,{...current,files:drift}),null);
  const edited=p=>p==='src/lib/science-m3.ts'?Buffer.from('changed'):readFileSync(p);
  assert.equal(observeCE01NodeIdentity(bytes,{...current,read:edited}),null);
+ // Restoring the manifest alone cannot authenticate the M4 successor.
+ const mixed=p=>p===workflow?readFileSync(p):read(p);
+ assert.equal(observeCurrentCE01Revalidation(receipt,{...input,read:mixed,files:bindCellCE01Graph(report.imports,mixed,mixed)}),null);
  const prior=observeCurrentCE01Revalidation(receipt,input);
  assert.equal(prior.records.length,9);
  assert.equal(prior.positions,450);
@@ -1740,4 +1745,13 @@ test('STEM-15: compare three positive windows, never count CI or duplicate time'
  assert.equal(productivityReview({windows,current:row('d',7)}).intervention_required,false);
  for(const current of [row('a',3),{...row('d',3),comparison_scope:'other'},{...row('d',3),active_seconds:0}])
   assert.throws(()=>productivityReview({windows,current}),/Invalid productivity/);
+});
+
+test('M4 isolation preserves only the reviewed direction of the Node observation',async()=>{
+ const {reviewedM4Pair}=await import('./criterion-impact.mjs');
+ const old='6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1';
+ const now='d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4';
+ assert.ok(reviewedM4Pair(old,now));
+ assert.ok(!reviewedM4Pair(now,old));
+ assert.ok(!reviewedM4Pair(old,'0'.repeat(64)));
 });

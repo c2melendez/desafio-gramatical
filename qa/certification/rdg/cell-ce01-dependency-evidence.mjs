@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {registerHooks} from 'node:module';
 import {relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {observedCriterionRuntime,reviewedNodeManifestPair} from './criterion-impact.mjs';
+import {observedCriterionRuntime,reviewedM4Pair,reviewedNodeManifestPair} from './criterion-impact.mjs';
 
 const providerPath='src/lib/science-cell-ce01-provider.ts';
 const oraclePath='src/lib/science-cell-r147-oracle.ts';
@@ -78,7 +78,8 @@ export function observeCE01NodeIdentity(bytes,input){
  if(JSON.stringify(paths)!==JSON.stringify(Object.keys(proof.dependencies).sort()))return null;
  for(const path of paths){
   const actual=hash(read(path));
-  if(actual!==(path==='package.json'?current:proof.dependencies[path]))return null;
+  const expected=path==='package.json'?current:proof.dependencies[path];
+  if(actual!==expected&&!(path==='.github/workflows/ci.yml'&&reviewedM4Pair(expected,actual)))return null;
   if(!reviewInputs.includes(path)&&(files[path]?.sha256!==actual||files[path]?.checkout_sha256!==actual))return null;
  }
  for(const row of proof.records){

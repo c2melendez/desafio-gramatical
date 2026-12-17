@@ -39,6 +39,16 @@ export function reviewedNodeManifestPair(baseline,current){
   current==='5dc473bbad11b9bcef94c6f2f1e9bba8820ce77154f023bc59b100d273f5f27c'&&
   current===operationsExecutionInputs['package.json'];
 }
+// M4 alone changed in #486. The verification job, TS loader and B command
+// are byte-identical. Keep the actual workflow hash in every snapshot.
+export function reviewedM4Pair(before,after){
+ return before===operationsExecutionInputs['.github/workflows/ci.yml']&&
+  after==='d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4';
+}
+function reviewedInput(path,actual){
+ const expected=reviewedOperationsHashes[path];
+ return actual===expected||(path==='.github/workflows/ci.yml'&&reviewedM4Pair(expected,actual));
+}
 const reviewedOperationsHashes={
  ...Object.fromEntries(Object.entries(operationsOracleGraph).map(([path,node])=>[path,node.sha256])),
  ...operationsExecutionInputs
@@ -71,7 +81,7 @@ export function observeOperationsDependencyEvidence(index,bExecution,checkout,re
  const files=Object.fromEntries(operationsOracleInputs.map(path=>{
   const sha256=createHash('sha256').update(read(path)).digest('hex');
   const checkoutSha256=createHash('sha256').update(readAtCheckout(path)).digest('hex');
-  return [path,{sha256,checkout_sha256:checkoutSha256,matches_review:sha256===reviewedOperationsHashes[path]}];
+  return [path,{sha256,checkout_sha256:checkoutSha256,matches_review:reviewedInput(path,sha256)}];
  }));
  const matchesCheckout=Object.values(files).every(file=>file.sha256===file.checkout_sha256);
  const ci=env.GITHUB_ACTIONS==='true';
@@ -163,7 +173,7 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  // Known imports and execution configuration of Operations B are a minimum,
  // not proof of full transitive closure or runtime compatibility.
  const knownOracleCovered=context.scope!=='MAT-ARIT-01'||
-  operationsOracleInputs.every(path=>policy.B.includes(path)&&snapshot[path]===reviewedOperationsHashes[path]);
+  operationsOracleInputs.every(path=>policy.B.includes(path)&&reviewedInput(path,snapshot[path]));
  const completePolicy=knownOracleCovered&&observed.every(([path])=>mappedDependencies.has(path));
  const sameSnapshot=completePolicy&&observed.length>0&&
    observed.length===Object.keys(context.dependencies).length&&
