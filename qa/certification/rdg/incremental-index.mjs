@@ -545,6 +545,22 @@ export function macroSummary(m){
 
 // STEM-08: local productivity view over observed windows. PASS netos,
 // integrados y publicados remain separate; candidates and green CI never add.
+// Reconcile the reviewed pace.py snapshot with live ledger identities. Never
+// count a waiting checkout or infer publication from a complete selection.
+export function cellGamesPace(front,proof){
+ const review={action:'MEASURE',scope:'NATURALES-01/JUEGOS',published:null,eligible_to_published:null,
+  authority:'OBSERVATION_ONLY_NO_DISPATCH',new_pass:0};
+ if(!proof||hash(JSON.stringify(proof))!=='355f5e3b16a5eedfea8f11d543338a281ed4e408653aedf0d6ee5ef00a7ac505'||
+    front?.block_id!=='NATURALES-01'||!Array.isArray(front.entries)||
+    front.entries.some(r=>r.queue!=='EVIDENCIA_VIGENTE'||r.live_content_sha256!==r.content_sha256))return review;
+ const binding=front.entries.map(r=>[r.id,r.content_sha256,r.ledger]).sort();
+ if(hash(JSON.stringify(binding))!==proof.receipts.at(-1).accepted_sha256)return review;
+ const d=proof.diagnosis;
+ return {...review,action:d.decision,signals:d.signals,windows_observed:d.comparable_windows,
+  historical_through:d.after_sha,net_semantic_pass:d.net,revoked:d.revoked,integrated:d.accepted_count,
+  denominator:d.denominator,active_hours:null,wall_hours:d.wall_hours};
+}
+
 export function productivityReview({windows=[],current=null}={}){
  if(current===null&&Array.isArray(windows)&&!windows.length)return {
   authority:'PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS',status:'MEASURE',windows_observed:0,
@@ -630,7 +646,10 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
     operations,operationsModels,criterion_dependency_evidence,!changed.trim()
    );
   }
-  const cell=result.find(f=>f.block_id==='NATURALES-01');
+  const cell=result.find(f=>f.block_id==='NATURALES-01'&&f.scope.subtopic==='Célula');
+  const matrix=JSON.parse(readFileSync('qa/certification/stem-adm-matrix-2026-12-16.json'));
+  const proof=matrix.cells.find(c=>c.mechanism==='STEM-08')?.receipts?.cell_games_pace;
+  productivity.cell_games=cellGamesPace(cell,proof);
   let cell_ce01_dependency_evidence=null;
   if(cell&&checkpoint.fronts.some(f=>f.block_id===cell.block_id&&f.ce01_admission_path)){
    try{
@@ -658,6 +677,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    continuity={authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',checkout:inventory.sha,
     status:'REVIEW_REQUIRED',reason:error.message,new_pass:0};
   }
+  continuity.sac=productivity.cell_games;
   console.error('STEM_PLAY_MACRO '+JSON.stringify(macroSummary(macro)));
   console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,continuity,productivity,criterion_dependency_evidence,cell_ce01_dependency_evidence},null,2));
  }catch(e){console.error(e.message);process.exitCode=1;}

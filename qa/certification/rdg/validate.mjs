@@ -147,6 +147,7 @@ export async function reconcileContinuity({a,ctx,schemas},queue=null,read=readFi
  const catalog=new Set(ctx.rows.map(scopeKey));
  // Derive only missing catalog scopes. A registered front with a bad
  // receipt stays in errors, never in the queue for new design.
+ const blocks=new Map(a.blocks.flatMap(b=>b.subtopics.map(scope=>[scopeKey(scope),b.block_id])));
  const registered=new Set(fronts.map(f=>scopeKey(f.scope)));
  const unregistered_scopes=a.blocks.flatMap(b=>b.subtopics
   .filter(scope=>!registered.has(scopeKey(scope)))
@@ -155,6 +156,7 @@ export async function reconcileContinuity({a,ctx,schemas},queue=null,read=readFi
  const report=await runFronts(fronts,f=>{
   const scope=scopeKey(f.scope);
   need(catalog.has(scope)&&['P0','P1','P2'].includes(f.phase),'unknown phase or scope');
+  need(blocks.get(scope)===f.block_id,'checkpoint block does not own scope');
   const row={scope:f.scope,block_id:f.block_id,phase:f.phase,c09:f.c09??'UNKNOWN',
    plan:'UNKNOWN',route:'UNKNOWN',selection:'NOT_INDEXED',next_action:f.next_action??null};
   const ready=f.rdg_status==='RDG_READY';
