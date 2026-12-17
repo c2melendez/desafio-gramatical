@@ -124,6 +124,12 @@ jobs:
           with sync_playwright() as p:
               browser = p.chromium.launch()
               page = browser.new_page()
+              def round_one(view):
+                  return view.get_by_test_id('game-session-header').get_by_text('1/10', exact=True)
+              # A fraction tile can have the same text as the round indicator.
+              for score, count in [('1/10', 1), ('2/10', 0), ('', 0)]:
+                  page.set_content(f'<header data-testid="game-session-header"><strong>{score}</strong></header><button>1/10</button>')
+                  expect(round_one(page)).to_have_count(count)
               errors = []
               page.on('pageerror', lambda error: errors.append(str(error)))
               page.on('response', lambda response: errors.append(str(response.status) + ' ' + response.url) if response.status >= 400 and response.request.resource_type in ('script','stylesheet') else None)
@@ -214,7 +220,7 @@ jobs:
                           link.click()
                           assert f'/{route}/' in page.url
                           expect(page.get_by_text(f'{scope} · {level_name}', exact=True)).to_be_visible(timeout=20000)
-                          expect(page.get_by_text('1/10', exact=True)).to_be_visible()
+                          expect(round_one(page)).to_be_visible()
                           expect(page.get_by_role('button', name='Reiniciar', exact=True)).to_be_visible()
               # Exhaustive native bank inventory, independent of random ten-round sessions.
               page.goto(base + '?revision-docente=repaso')
