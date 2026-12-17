@@ -3,7 +3,7 @@ import {ReadingInference} from "../src/components/games/ReadingGames";
 import type {ReadingChallenge} from "../src/lib/reading";
 import {createMemoryHistory,createRootRoute,createRouter,RouterProvider} from "@tanstack/react-router";
 import {MathPlaySession} from "../src/routes/matematicas";
-import {createProportionsPreviewProvider,type ProportionsGameCandidate} from "../qa/certification/rdg/proportions-game-preview";
+import {CandidateCard,createProportionsPreviewProvider,type ProportionsGameCandidate} from "../qa/certification/rdg/proportions-game-preview";
 import {createRoot} from "react-dom/client";
 import {SharedReview} from "../src/components/review/SharedReview";
 import {PROPORTIONS_REVIEW} from "../src/lib/rdg/proportions-candidate";
@@ -40,6 +40,11 @@ if(scope==="idea-pair"){
  const root=createRootRoute({component:()=> <MathPlaySession selection={{subtema:"Proporciones",modo:mode,nivel:"intermedio"}} preview={preview}/>});
  const router=createRouter({routeTree:root,history:createMemoryHistory({initialEntries:["/"]})});
  app.render(<RouterProvider router={router}/>);
+}else if(scope==="proportions-card"){
+ // One served exercise card by ID: the same component the game uses.
+ const model=ADM_PROPORTIONS_GAME_MODELS.find(m=>m.id===q.get("model"));
+ if(!model)throw Error("Unknown preview model");
+ app.render(<CandidateCard item={model} isLast={false} onResult={()=>{}} onNext={()=>{document.body.dataset.advanced="1";}}/>);
 }else{
  if(!Object.hasOwn(routes,scope))throw Error("Unknown isolated candidate");
 const route=routes[scope as keyof typeof routes],href="/?"+new URLSearchParams({route:scope});
