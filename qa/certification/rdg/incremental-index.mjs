@@ -7,7 +7,7 @@ import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
 import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts,operationsR126Receipts,operationsR127Receipts,operationsR130Receipts,operationsR134Receipts,operationsR155Receipts,operationsR157Receipts,operationsR159Receipts,validCriterionRevisions,admitReviewedRecords} from './adjudication.mjs';
-import {playBatches,runFronts,scopeKey,nativeAdmissionCandidate,nativeWorkAction,validateWorkQueue} from './production-batches.mjs';
+import {validAttempt,playBatches,runFronts,scopeKey,nativeAdmissionCandidate,nativeWorkAction,validateWorkQueue} from './production-batches.mjs';
 import {executeOperationsB} from './operations-b-executor.mjs';
 import {bindOperationsIndex,observeOperationsDependencyEvidence,observeOperationsBReceipts} from './criterion-impact.mjs';
 import {operationsR138Receipts} from './operations-r138-adjudication.mjs';
@@ -186,6 +186,10 @@ export function currentCheckpoint(read=path=>readFileSync(path)){
  need(typeof path==='string'&&/^qa\/certification\/rdg\/continuity-v\d+\.json$/.test(path),'missing canonical RDG checkpoint pointer');
  const checkpoint=JSON.parse(read(path));
  need(Array.isArray(checkpoint.fronts)&&checkpoint.fronts.length>0,'invalid canonical checkpoint');
+ if(Object.hasOwn(checkpoint,'continuity_attempt')){
+  const attempt=checkpoint.continuity_attempt;
+  need(validAttempt(attempt)&&attempt.scope==='ADM-PLAY-RDG','invalid RDG continuity attempt');
+ }
  return checkpoint;
 }
 export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>liveInventory(scope,null,null,!front.r99_selection_path&&!front.r205_selection_path,front.ce01_admission_path?'CE01':front.r229_selection_path?'R229':front.r222_selection_path?'R222':front.r205_selection_path?'R205':front.r141_selection_path?'R141':front.r130_selection_path?'current':front.r114_selection_path?'R114':'R103')){
