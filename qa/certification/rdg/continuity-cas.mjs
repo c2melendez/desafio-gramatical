@@ -9,7 +9,7 @@ import {mkdtempSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {validAttempt, claimWriter} from './production-batches.mjs';
+import {validAttempt, claimWriter, createContinuityAttempt, scopeKey} from './production-batches.mjs';
 
 const need=(v,m)=>{if(!v)throw Error(m)};
 const SHA40=v=>typeof v==='string'&&/^[a-f0-9]{40}$/.test(v);
@@ -71,6 +71,38 @@ export function casClaimWriter({cwd='.',remote='origin',branch,path,field='conti
  return result.status==='PUBLISHED'?{...result,status:'CLAIMED',version:next.version,attempt:next}:{...result,head:observed.head};
 }
 
+// Explicit native writer. No automatic initialization on a retry or during CI.
+// Read the canonical pointer and the frozen selection from the same parent.
+export async function claimRdgWriter({remote='origin',branch,expectHead,writer,ids,files=[],openFirst=false}={}){
+ need(safeRef(branch)&&SHA40(expectHead)&&Array.isArray(ids)&&ids.length&&new Set(ids).size===ids.length,'invalid RDG claim');
+ const local=git('.',['rev-parse','HEAD']);
+ const tip=git('.',['ls-remote','--refs',remote,'refs/heads/'+branch]).split('\t')[0];
+ if(local!==expectHead||tip!==expectHead)return {status:'CAS_REJECTED',head:tip,expectHead};
+ const read=path=>execFileSync('git',['show',expectHead+':'+path],{maxBuffer:32*1024*1024});
+ const {currentCheckpoint}=await import('./incremental-index.mjs');
+ const {reconcileContinuity,validationInputs}=await import('./validate.mjs');
+ const doc=currentCheckpoint(read);
+ const path=JSON.parse(read('qa/certification/batch-state.json')).rdg_continuity.current_checkpoint;
+ const attempt=doc.continuity_attempt;
+ need(attempt||openFirst===true,'recover shared RDG attempt before claiming');
+ need(!attempt||attempt.moments.length<2,'completed RDG attempt');
+ need(!git('.',['diff','--name-only',expectHead,'--','src/lib','docs','qa/certification/rdg/architecture.json','qa/certification/rdg/plan.schema.json','qa/certification/rdg/architecture.schema.json']),'dirty RDG validation inputs');
+ const report=await reconcileContinuity(await validationInputs(),null,read);
+ const front=doc.fronts.find(f=>{
+  if(f.phase!=='P2'||!report.results.some(r=>scopeKey(r.scope)===scopeKey(f.scope)&&r.selection==='BOUND_MANIFESTS'))return false;
+  const frozen=new Set(f.selection_paths.flatMap(p=>JSON.parse(read(p)).items.map(row=>row.id)));
+  return ids.every(id=>frozen.has(id));
+ });
+ need(front,'IDs outside one verified P2 selection');
+ const claim={scope:scopeKey(front.scope),writer,ids,files};
+ if(attempt)return casClaimWriter({remote,branch,path,expectHead,claim});
+ const initial=createContinuityAttempt({scope:'ADM-PLAY-RDG',checkout:expectHead,branch});
+ const next=claimWriter(initial,{...claim,expectedVersion:initial.version});
+ const text=JSON.stringify({...doc,continuity_attempt:next},null,indentOf(read(path).toString()))+'\n';
+ const result=publishCas({remote,branch,path,parent:expectHead,text,message:'STEM-06 RDG: first shared writer claim'});
+ return result.status==='PUBLISHED'?{...result,status:'CLAIMED',version:next.version}:result;
+}
+
 function cli(argv){
  const args={ids:[],files:[]};
  for(let i=0;i<argv.length;i++){
@@ -84,9 +116,10 @@ function cli(argv){
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
  const [command,...rest]=process.argv.slice(2);
  try{
-  need(command==='claim','usage: node continuity-cas.mjs claim ...');
+  need(['claim','claim-rdg'].includes(command),'expected claim or claim-rdg');
   const a=cli(rest);
-  const r=casClaimWriter({remote:a.remote||'origin',branch:a.branch,path:a.path,expectHead:a['expect-head'],
+  const r=command==='claim-rdg'?await claimRdgWriter({remote:a.remote||'origin',branch:a.branch,
+   expectHead:a['expect-head'],writer:a.writer,ids:a.ids,files:a.files,openFirst:a['open-first']==='true'}):casClaimWriter({remote:a.remote||'origin',branch:a.branch,path:a.path,expectHead:a['expect-head'],
    claim:{scope:a.scope,writer:a.writer,ids:a.ids,files:a.files}});
   console.log(JSON.stringify({status:r.status,head:r.head,version:r.version,reason:r.reason}));
   process.exit(r.status==='CAS_REJECTED'?3:0);

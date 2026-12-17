@@ -1687,3 +1687,32 @@ test('STEM-08: complete Cell selection is not a stalled open cohort; invalidate 
   assert.equal(cellGamesPace({...input,entries},proof).action,'MEASURE');
  }
 });
+
+test('STEM-06: canonical RDG writer checks one real frozen selection before CAS',async()=>{
+ const {execFileSync}=await import('node:child_process');
+ const {mkdtempSync,rmSync}=await import('node:fs');
+ const {tmpdir}=await import('node:os');
+ const {join}=await import('node:path');
+ const {claimRdgWriter}=await import('./continuity-cas.mjs');
+ const {currentCheckpoint}=await import('./incremental-index.mjs');
+ const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+ const root=mkdtempSync(join(tmpdir(),'rdg-cas-'));
+ try{
+  const remote=join(root,'review.git'),branch='isolated',expectHead=git('rev-parse','HEAD');
+  git('clone','--quiet','--bare','--shared','.',remote);
+  git('--git-dir='+remote,'update-ref','refs/heads/'+branch,expectHead);
+  const read=p=>execFileSync('git',['show',expectHead+':'+p]);
+  const before=currentCheckpoint(read);
+  const selected=before.fronts.filter(f=>f.phase==='P2').map(f=>JSON.parse(read(f.selection_paths[0])).items[0].id);
+  const args={remote,branch,expectHead,ids:selected.slice(0,1),writer:'isolated'};
+  if(!before.continuity_attempt)await assert.rejects(claimRdgWriter(args),/recover/);
+  await assert.rejects(claimRdgWriter({...args,ids:selected.slice(0,2),openFirst:true}),/outside/);
+  const result=await claimRdgWriter({...args,openFirst:true});
+  assert.equal(result.status,'CLAIMED');
+  const after=currentCheckpoint(p=>execFileSync('git',['show',result.head+':'+p]));
+  assert.deepEqual(after.fronts,before.fronts);
+  assert.equal(after.continuity_attempt.writers['id:'+selected[0]],args.writer);
+  assert.deepEqual(after.continuity_attempt.moments,before.continuity_attempt?.moments??[]);
+  assert.equal((await claimRdgWriter({...args,writer:'other'})).status,'CAS_REJECTED');
+ }finally{rmSync(root,{recursive:true,force:true});}
+});
