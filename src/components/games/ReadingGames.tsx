@@ -114,6 +114,10 @@ export function ReadingInference({item,report,next,isLast}:GameProps<ReadingChal
  return <SingleInference item={item} report={report} next={next} isLast={isLast}/>;
 }
 function SingleInference({item,report,next,isLast}:GameProps<ReadingChallenge|MainIdeaChoiceCase|InferenceChoiceCase|CriticalChoiceCase|NewReadingChoice|AnalysisChoice|CompareChoice|FigurativeChoiceCase>){
+ const [order]=useState(()=>{
+  const indices=item.options.map((_,i)=>i);
+  return item.id.startsWith("reading-main-quiz-v1-")?shuffle(indices):indices;
+ });
  const [pick,setPick]=useState<number|null>(null);
  const choose=(i:number)=>{
   if(pick!==null)return;
@@ -125,9 +129,9 @@ function SingleInference({item,report,next,isLast}:GameProps<ReadingChallenge|Ma
   <Passage item={item}/>
   <h2 className="text-xl font-black">Verdad o inferencia</h2>
   <p className="font-semibold">{item.question}</p>
-  <div className="grid gap-3">{item.options.map((choice,i)=><button key={i} disabled={pick!==null} onClick={()=>choose(i)}
+  <div className="grid gap-3">{order.map(i=><button key={i} disabled={pick!==null} onClick={()=>choose(i)}
    className={`tile text-left ${pick===null?"bg-card":i===item.answer?"bg-success-soft":i===pick?"bg-destructive-soft":"bg-muted opacity-60"}`}>
-   {pick!==null&&i===item.answer?"✓ ":pick===i?"✗ ":""}{choice}
+   {pick!==null&&i===item.answer?"✓ ":pick===i?"✗ ":""}{item.options[i]}
   </button>)}</div>
   {pick!==null&&<div className="space-y-3" aria-live="polite">
    <LearningFeedback correct={pick===item.answer} subtopic={item.subtopic}

@@ -23,3 +23,24 @@ describe("Idea principal: textos originales y respuesta explicada",()=>{
   expect(report.mock.calls[0][1].correct).toBe(q.options[q.answer]);
  });
 });
+
+it("IP-03 cambia la presentación por ronda sin cambiar el índice evaluado ni los datos",()=>{
+ const item=MAIN_IDEA_CHOICE_CASES[0],before=JSON.stringify(item);
+ const report=vi.fn(),props={item,report,next:vi.fn(),isLast:false};
+ const order=()=>screen.getAllByRole("button").map(button=>button.textContent);
+ const random=vi.spyOn(Math,"random").mockReturnValue(0);
+ try{
+  const view=render(<ReadingInference {...props}/>);
+  const rotated=[...item.options.slice(1),item.options[0]];
+  expect(order()).toEqual(rotated);
+  random.mockReturnValue(0.999);
+  view.rerender(<ReadingInference {...props}/>);
+  expect(order()).toEqual(rotated);
+  fireEvent.click(screen.getByRole("button",{name:item.options[item.answer]}));
+  expect(report).toHaveBeenCalledExactlyOnceWith(true,undefined);
+  view.unmount();
+  render(<ReadingInference {...props}/>);
+  expect(order()).toEqual(item.options);
+  expect(JSON.stringify(item)).toBe(before);
+ }finally{random.mockRestore();}
+});
