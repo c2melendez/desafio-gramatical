@@ -213,7 +213,17 @@ try{
  // The 15 models are injected as a global instead of a --define argument:
  // the JSON exceeds the Windows command-line limit (ENAMETOOLONG, 37 kB).
  const gameModels=execFileSync('bun',['-e','import {projectProportionsGames} from "./qa/certification/rdg/proportions-game-candidates.mjs"; process.stdout.write(JSON.stringify(projectProportionsGames().map(({model})=>model)));'],{encoding:'utf8'});
- assert.equal(JSON.parse(gameModels).length,15);
+ const cardModels=JSON.parse(gameModels);
+ const dossierPath='qa/certification/rdg/evidence/MATEMATICAS-01-Proporciones-Juegos-PR02-PR06-adjudicacion-R244.json';
+ const pins=JSON.parse(readFileSync(dossierPath,'utf8')).records;
+ assert.equal(pins.length,15);
+ assert.equal(new Set(pins.map(r=>r.id)).size,15);
+ assert.deepEqual(cardModels.map(m=>m.id).sort(),pins.map(r=>r.id).sort());
+ for(const model of cardModels){
+  const pin=pins.find(r=>r.id===model.id);
+  assert.equal(model.mode,pin.mode,model.id);
+  assert.equal(sha(JSON.stringify(model)),pin.content_sha256,model.id);
+ }
  assert.equal(spawnSync('bun',['build',entry,'--target=browser','--outfile='+bundle],{stdio:'inherit'}).status,0);
  writeFileSync(bundle,'globalThis.ADM_PROPORTIONS_GAME_MODELS='+gameModels+';\n'+readFileSync(bundle,'utf8'));
  const css=readdirSync('.output/public',{recursive:true}).filter(p=>typeof p==='string'&&p.endsWith('.css')).sort().map(p=>readFileSync(join('.output/public',p),'utf8')).join('\n');assert.ok(css.length);
@@ -406,25 +416,47 @@ try{
      gameRecords.push({engine,profile,mode:spec.mode,specific_feedback:true,keyboard:true,round_advanced:true,storage_isolated:true,new_pass:0});
      console.log('ADM_PROPORTIONS_GAME_PREVIEW '+JSON.stringify(gameRecords.at(-1)));
     }
-    // One served card per candidate ID, Chromium desktop and mobile.
-    if(engine==='chromium')for(const model of JSON.parse(gameModels)){
-     await page.goto(origin+'/?route=proportions-card&model='+encodeURIComponent(model.id));
-     if(model.mode==='clasificar'){
-      for(const assertion of model.assertions) await page.getByRole('button',{name:assertion.truth?'Verdadero':'Falso',exact:true}).press('Enter');
-     }else if(model.mode==='quiz'){
-      await page.getByRole('button',{name:String(model.options[model.answerIndex]),exact:true}).press('Enter');
-     }else{
-      const {n,d}=model.oracle.intermediate;
-      await page.getByRole('button',{name:String(n/d),exact:true}).press('Enter');
-      await page.getByRole('button',{name:String(model.expected),exact:true}).press('Enter');
+    // H only. B is evaluated independently from the stimulus in the pilot.
+    if(engine==='chromium')for(const model of cardModels){
+     const content_sha256=sha(JSON.stringify(model)),paths=[];
+     for(const correct of [true,false]){
+      await page.goto(origin+'/?route=proportions-card&model='+encodeURIComponent(model.id));
+      const received=await page.evaluate(id=>JSON.stringify(globalThis.ADM_PROPORTIONS_GAME_MODELS.find(m=>m.id===id)),model.id);
+      assert.equal(sha(received),content_sha256,model.id);
+      const press=name=>page.getByRole('button',{name:String(name),exact:true}).press('Enter');
+      let cause;
+      if(model.mode==='clasificar'){
+       for(const [i,claim] of model.assertions.entries()){
+        const miss=!correct&&i===1;
+        if(miss)cause=model.assertionExplanations[claim.text];
+        await press(claim.truth!==miss?'Verdadero':'Falso');
+       }
+      }else if(model.mode==='quiz'){
+       const index=(model.answerIndex+Number(!correct))%model.options.length;
+       const choice=model.options[index];
+       if(!correct)cause=model.optionExplanations[choice];
+       await press(choice);
+      }else{
+       const {n,d}=model.oracle.intermediate;
+       const choice=correct?String(n/d):model.steps[0].choices.find(x=>String(x)!==String(n/d));
+       if(!correct)cause=model.stepOptionExplanations[choice];
+       await press(choice);
+       await press(model.expected);
+      }
+      const feedback=page.getByRole('region',{name:'Explicación del resultado'});
+      await feedback.getByText('Concepto o regla: '+model.feedbackConcept,{exact:true}).waitFor();
+      await feedback.getByRole('heading',{name:correct?'¡Correcto!':'Revisa tu respuesta.',exact:true}).waitFor();
+      const text=await feedback.textContent();
+      assert.ok(text.includes(model.prompt)&&text.includes(model.explanation),model.id);
+      if(!correct)assert.ok(cause&&(await feedback.getByRole('listitem').textContent()).includes(cause),model.id);
+      assert.ok(await feedback.evaluate(element=>document.activeElement===element),model.id);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),model.id);
+      await press('Continuar');
+      assert.equal(await page.locator('body').getAttribute('data-advanced'),'1',model.id);
+      assert.equal(await page.evaluate(()=>localStorage.length),0,model.id);
+      paths.push({correct,advanced:true});
      }
-     const feedback=page.getByRole('region',{name:'Explicación del resultado'});
-     await feedback.getByText(model.feedbackConcept,{exact:false}).waitFor();
-     assert.ok((await feedback.textContent()).includes(model.explanation.split('. ')[0]),model.id);
-     assert.ok(await feedback.evaluate(element=>document.activeElement===element),model.id);
-     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),model.id);
-     assert.equal(await page.evaluate(()=>localStorage.length),0,model.id);
-     cardRecords.push({id:model.id,mode:model.mode,engine,profile,specific_feedback:true,keyboard:true,focus:true,storage_isolated:true,new_pass:0});
+     cardRecords.push({id:model.id,content_sha256,mode:model.mode,engine,profile,paths,specific_feedback:true,keyboard:true,focus:true,storage_isolated:true,new_pass:0});
      console.log('ADM_PROPORTIONS_CARD_H '+JSON.stringify(cardRecords.at(-1)));
     }
     assert.deepEqual(errors,[]);assert.deepEqual(third,[]);
@@ -445,7 +477,7 @@ try{
  console.log('ADM_VOCABULARY_BASES '+JSON.stringify({checkout,ids:7,paths:56,new_pass:0}));
  console.log('ADM_READING_SUCCESSORS '+JSON.stringify({checkout,ids:51,paths:408,new_pass:0}));
  console.log('ADM_IP03_M2_BROWSER '+JSON.stringify({checkout,ids:55,paths:440,new_pass:0}));
- const paths=['src/lib/rdg/genetics-transfer-candidate.ts','src/lib/main-idea-choice-cases.ts','src/lib/main-idea-basic-choice-repair.ts',
+ const paths=[dossierPath,'src/components/games/MathExerciseCard.tsx','src/lib/math-m1.ts','src/lib/math-m3.ts','src/lib/rdg/genetics-transfer-candidate.ts','src/lib/main-idea-choice-cases.ts','src/lib/main-idea-basic-choice-repair.ts',
  'src/lib/main-idea-intermediate-choice-repair.ts','src/lib/main-idea-advanced-choice-repair.ts',
  'qa/certification/rdg/vocabulary-r237.mjs','qa/certification/rdg/vocabulary-r236.mjs',
  'qa/certification/rdg/vocabulary-quiz-ce.ts','qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json',
