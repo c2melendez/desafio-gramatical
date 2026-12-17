@@ -167,8 +167,8 @@
       "evidence": "E1 2026-12-17. Merged in-memory exclusion (#468/#470) green on main 0cfdf86b: CI run 50012921981 attempt 2 job 154171881622, five STEM-06 continuity tests pass. Cross-process CAS (#474, head 76e767d2): before, two OS processes from one snapshot both accepted id:x (A v2, B v2). After, real Git remote race: exactly 1 CLAIMED / 1 CAS_REJECTED, owner preserved on re-read, disjoint claim stacks on winner, stale observation rejected by non-force push, forged state and unsafe paths fail closed. PR CI run 50018258532 job 154184978123 success, 135/135 tests.",
       "estado_legacy": "IMPLEMENTADO",
       "estado_vigencia": "REVALIDACION_PENDIENTE",
-      "gap": "Writer exclusion now holds across independent processes sharing a Git branch. No native consumer adopts it yet: the canonical checkpoint continuity-v242.json has no continuity_attempt, and no native writer calls casClaimWriter. Not run between two GitHub runners. P0 without plan accepted a foreign block before checking architecture. Reject the mismatched scope in isolation.",
-      "next_action": "Adopt casClaimWriter in the first native writer that opens a shared attempt on the canonical checkpoint, then verify CAS on main CI.",
+      "gap": "The generic Git writer accepted an arbitrary scope without checking the canonical RDG selection. claim-rdg checks the current pointer, architecture and one frozen P2 manifest group before CAS. No product attempt opened on main. Multi-runner GitHub usage unobserved.",
+      "next_action": "Recover shared state at the exact remote head. Only a first authorized writer with no prior attempt may explicitly open it. Never open a new attempt on wait.",
       "receipts": {
         "current_ci_run": 50012921981,
         "current_ci_attempt": 2,
@@ -185,7 +185,12 @@
         "final_pr_artifact": 17099847146,
         "main_run": 50021406346,
         "main_job": 154195724841,
-        "main_queue": 17100072526
+        "main_queue": 17100072526,
+        "scope_pr": 476,
+        "scope_merge": "6db3d9dd6e253d083e9dd7a4a5333a4cb42217e8",
+        "scope_pr_run": 50023196528,
+        "scope_pr_job": 154201799252,
+        "scope_pr_queue": 17101981060
       }
     },
     {
@@ -196,7 +201,7 @@
       "estado_legacy": "EN_VALIDACION",
       "estado_vigencia": "REVALIDACION_PENDIENTE",
       "gap": "v1 accepted 450 explanations even after removing all per-choice feedback. v2 verifies quiz and construction choices, classification statements and guided links. Classification causal specificity, other plans and runtime portability remain unverified.",
-      "next_action": "Recover v2 on main, verify PAA consumer against objective and guided links. Keep classification feedback separate from per-choice feedback. No C09 or PASS transfer.",
+      "next_action": "Check PAA #301 baseline consumer against this exact provider. Review classification feedback separately without changing content.",
       "receipts": {
         "current_ci_run": 49820572340,
         "current_ci_job": 153501627586,
@@ -205,7 +210,10 @@
         "provider_commit": "ff65703066e2679291258b9b87b91b0027fa0597",
         "pr_run": 50021585672,
         "pr_job": 154196324633,
-        "pr_queue": 17099948662
+        "pr_queue": 17099948662,
+        "main_run": 50022952894,
+        "main_job": 154200968184,
+        "main_artifact": 17100432341
       }
     },
     {
@@ -280,7 +288,10 @@
             "accepted_count": 450,
             "remaining_in_cohort": 0
           }
-        }
+        },
+        "scope_pr_run": 50023196528,
+        "scope_pr_job": 154201799252,
+        "scope_pr_queue": 17101981060
       }
     }
   ]
