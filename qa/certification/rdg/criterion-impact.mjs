@@ -32,6 +32,13 @@ const operationsExecutionInputs={
  // Reviewed Node execution input after the Vite 8.1.7 devDependency update.
  'package.json':'5dc473bbad11b9bcef94c6f2f1e9bba8820ce77154f023bc59b100d273f5f27c'
 };
+// Directional, observation-only equivalence of the two reviewed Node manifests.
+// Only the Vite devDependency changed. Never use this for receipt admission.
+export function reviewedNodeManifestPair(baseline,current){
+ return baseline==='a11661e22db276887cf52bb45365a0aaec62af016c79534b6425f7e6b4c058bf'&&
+  current==='5dc473bbad11b9bcef94c6f2f1e9bba8820ce77154f023bc59b100d273f5f27c'&&
+  current===operationsExecutionInputs['package.json'];
+}
 const reviewedOperationsHashes={
  ...Object.fromEntries(Object.entries(operationsOracleGraph).map(([path,node])=>[path,node.sha256])),
  ...operationsExecutionInputs

@@ -922,6 +922,26 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  const historical=new Map(lineage.map(row=>[row.id,row]));
  const input={files:bindCellCE01Graph(report.imports,read,read),historicalBlob:report.historical_receipt_blob,
   missing:report.missing_historical_bindings,read,live,historical};
+ const {observeCE01NodeIdentity}=await import('./cell-ce01-dependency-evidence.mjs');
+ const {reviewedNodeManifestPair}=await import('./criterion-impact.mjs');
+ const bytes=readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json');
+ const current={...input,files:report.files,read:readFileSync};
+ const nodeOnly=observeCE01NodeIdentity(bytes,current);
+ assert.equal(nodeOnly.matching_models,9);
+ assert.equal(nodeOnly.new_pass,0);
+ assert.equal(nodeOnly.reuse_authorized,false);
+ assert.equal(nodeOnly.publication_authorized,false);
+ assert.deepEqual(report.node_identity,nodeOnly);
+ assert.equal(reviewedNodeManifestPair(nodeOnly.current_manifest,nodeOnly.baseline_manifest),false);
+ assert.equal(reviewedNodeManifestPair(nodeOnly.baseline_manifest,'0'.repeat(64)),false);
+ assert.equal(observeCE01NodeIdentity(Buffer.concat([bytes,Buffer.from(' ')]),current),null);
+ assert.equal(observeCE01NodeIdentity(bytes,{...current,live:new Map()}),null);
+ assert.equal(observeCE01NodeIdentity(bytes,{...current,missing:[]}),null);
+ const drift=structuredClone(report.files);
+ drift['package.json'].checkout_sha256='0'.repeat(64);
+ assert.equal(observeCE01NodeIdentity(bytes,{...current,files:drift}),null);
+ const edited=p=>p==='src/lib/science-m3.ts'?Buffer.from('changed'):readFileSync(p);
+ assert.equal(observeCE01NodeIdentity(bytes,{...current,read:edited}),null);
  const prior=observeCurrentCE01Revalidation(receipt,input);
  assert.equal(prior.records.length,9);
  assert.equal(prior.positions,450);
