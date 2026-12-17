@@ -15,12 +15,27 @@ function positiveInteger(value) {
 export function parseRun(output) {
   const text = String(output ?? "").trim();
   if (!text || text === "null") return null;
-  let run;
+  let payload;
   try {
-    run = JSON.parse(text);
+    payload = JSON.parse(text);
   } catch {
     fail("CI devolvió una ejecución con formato inválido");
   }
+  if (
+    !payload ||
+    typeof payload !== "object" ||
+    Array.isArray(payload) ||
+    !Array.isArray(payload.workflow_runs) ||
+    !Number.isSafeInteger(payload.total_count) ||
+    payload.total_count < 0
+  ) {
+    fail("CI devolvió una ejecución con formato inválido");
+  }
+  if (payload.workflow_runs.length === 0) {
+    if (payload.total_count !== 0) fail("CI devolvió un inventario de ejecuciones incompleto");
+    return null;
+  }
+  const run = payload.workflow_runs[0];
   if (!run || typeof run !== "object" || Array.isArray(run)) {
     fail("CI devolvió una ejecución inválida");
   }

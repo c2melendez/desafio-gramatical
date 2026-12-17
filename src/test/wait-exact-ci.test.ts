@@ -80,7 +80,8 @@ if (endpoint.includes("/jobs?")) {
 const state = process.env.FAKE_GH_STATE;
 const index = Number(readFileSync(state, "utf8"));
 writeFileSync(state, String(index + 1));
-console.log(JSON.stringify(sequence[Math.min(index, sequence.length - 1)]));
+const run = sequence[Math.min(index, sequence.length - 1)];
+console.log(JSON.stringify(run ? { total_count: 1, workflow_runs: [run] } : { total_count: 0, workflow_runs: [] }));
 `,
     );
     chmodSync(fakeGh, 0o755);
@@ -158,7 +159,7 @@ describe("STEM ADM · espera acotada del CI exacto para Pages", () => {
   });
 
   it("rechaza trabajos ausentes, duplicados, no exitosos o de otro intento o checkout", () => {
-    const casos: Array<[unknown, RegExp]> = [
+    const cases: Array<[unknown, RegExp]> = [
       [jobsPage([job("preflight")]), /trabajo requerido verificar/],
       [jobsPage([job("preflight"), job("verificar"), job("verificar")]), /trabajo requerido verificar/],
       [jobsPage([job("preflight"), job("verificar", { conclusion: "failure" })]), /trabajo ajeno o no exitoso/],
@@ -169,7 +170,7 @@ describe("STEM ADM · espera acotada del CI exacto para Pages", () => {
       ["no-json", /trabajos con formato inválido/],
       ["", /trabajos con formato inválido/],
     ];
-    for (const [jobs, message] of casos) {
+    for (const [jobs, message] of cases) {
       const result = execute([run()], 1, { jobs });
       expect(result.status).not.toBe(0);
       expect(result.stderr).toMatch(message);
