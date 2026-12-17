@@ -1,5 +1,6 @@
 // Private review only. Preserve the selected source, all four alternatives and
 // the keyed position. Never change the active pool or inherit an adjudication.
+import {selectFrozen} from '../select-frozen.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
@@ -123,4 +124,51 @@ export function resolveVisiblePair({passage,options}){
  });
  assert.equal(matches.length,1,'ambiguous synthesis '+JSON.stringify(cues));
  return {expected:matches[0],anchors:cues.map(([cue])=>cue)};
+}
+
+// Review-only projection. Keep the selected live predecessors and their
+// objectives intact. Historical M4 rows identify content, never current H.
+export function freezeReadingPreview(idea,vocabulary){
+ const observed=read('evidence/ESPANOL-01-Idea-principal-M4-successors-6f93b47.json').records;
+ const vocab=read('evidence/ESPANOL-01-Vocabulario-R236.json');
+ assert.equal(vocab.active,false);
+ assert.equal(vocab.authority,'REVIEW_NO_PASS');
+ function freeze(name,items,subject,size){
+  const base=read('selections/'+name+'.json');
+  const scope=base.subtopic_scope;
+  assert.equal(base.items.length,size);
+  assert.equal(items.length,size);
+  const rows=items.map(item=>({item,row:{...scope,subtopic:item.subtopic,level:item.level,mode:'quiz'}}));
+  const live=['principiante','intermedio','avanzado'].flatMap(level=>
+   readingPool(level,scope.subtopic,'quiz').map(item=>({item,row:{...scope,level,mode:'quiz'}})));
+  const prior=selectFrozen(live,base,hash);
+  const pins=base.items.map(({id,content_sha256,objective_ids},i)=>{
+   if(subject==='IP')assert.deepEqual(objective_ids,['IP-03'],id);
+   else assert.ok(objective_ids.length===1&&['VC-01','VC-02','VC-03'].includes(objective_ids[0]),id);
+   assert.equal(items[i].id,id,'preview order');
+   assert.equal(items[i].level,prior[i].row.level,id);
+   let next;
+   if(subject==='IP'){
+    const profiles=observed.filter(r=>r.id===id);
+    assert.deepEqual(profiles.map(r=>r.profile).sort(),['desktop','mobile'],id);
+    assert.equal(profiles[0].content_sha256,profiles[1].content_sha256,id);
+    next=profiles[0].content_sha256;
+   }else{
+    const matches=vocab.records.filter(r=>r.id===id);
+    assert.equal(matches.length,1,id);
+    const [pin]=matches;
+    assert.equal(pin.predecessor_sha256,content_sha256,id);
+    assert.equal(pin.active,false,id);
+    assert.equal(pin.semantic_status,'REVIEW',id);
+    next=pin.candidate_sha256;
+   }
+   assert.notEqual(next,content_sha256,id);
+   return {id,objective_ids,content_sha256:next};
+  });
+  return selectFrozen(rows,{...base,items:pins},hash).map(r=>r.item);
+ }
+ return {
+  idea:freeze('ESPANOL-01-Idea-principal-R205-quiz',idea,'IP',36),
+  vocabulary:freeze('ESPANOL-01-Vocabulario-en-contexto-R2-base-quiz',vocabulary,'VC',7)
+ };
 }

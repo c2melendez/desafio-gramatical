@@ -1839,3 +1839,26 @@ test('STEM-05 CE01 rejects partial, foreign and repeated fresh observations',asy
   assert.throws(()=>check(copy),/fresh recheck/);
  }
 });
+
+test('Pages conserva los 43 sucesores de lectura por identidad sin sustituir las selecciones activas',async()=>{
+ const {freezeReadingPreview}=await import('./reading-composition-review.mjs');
+ const {project}=await import('./vocabulary-r236.mjs');
+ const {basicMainIdeaChoiceCandidates}=await import('../../../src/lib/main-idea-basic-choice-repair.ts');
+ const {intermediateMainIdeaChoiceCandidates}=await import('../../../src/lib/main-idea-intermediate-choice-repair.ts');
+ const {advancedMainIdeaChoiceCandidates}=await import('../../../src/lib/main-idea-advanced-choice-repair.ts');
+ const {readingPool}=await import('../../../src/lib/reading.ts');
+ const idea=[...basicMainIdeaChoiceCandidates(),...intermediateMainIdeaChoiceCandidates(),...advancedMainIdeaChoiceCandidates()];
+ const vocabulary=project().filter(r=>r.id.endsWith('--quiz')).map(r=>r.candidate);
+ assert.deepEqual(freezeReadingPreview(idea,vocabulary),{idea,vocabulary});
+ for(const rows of [idea,vocabulary]){
+  const verify=changed=>rows===idea?freezeReadingPreview(changed,vocabulary):freezeReadingPreview(idea,changed);
+  const [first,second,...rest]=rows;
+  const predecessor=readingPool(first.level,first.subtopic,'quiz').find(q=>q.id===first.id);
+  assert.ok(predecessor);
+  assert.throws(()=>verify([predecessor,second,...rest]),/Hash obsoleto/);
+  assert.throws(()=>verify([{...first,explanation:first.explanation+'!'},second,...rest]),/Hash obsoleto/);
+  assert.throws(()=>verify([second,first,...rest]),/preview order/);
+  assert.throws(()=>verify([second,second,...rest]),/preview order/);
+  assert.throws(()=>verify(rows.slice(1)),assert.AssertionError);
+ }
+});
