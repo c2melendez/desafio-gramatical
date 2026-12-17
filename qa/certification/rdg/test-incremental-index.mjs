@@ -1405,3 +1405,19 @@ test('STEM-07: public Cell capabilities agree with live games and Repaso without
  assert.deepEqual(cellProviderProjection(plan,pool),JSON.parse(readFileSync('qa/stem/cell-provider.json')));
  assert.throws(()=>cellProviderProjection(plan,(...args)=>pool(...args).map(q=>({...q,explanation:''}))),/feedback/);
 });
+
+test('Review selector preserves only the exact inventory label change (#464)',async()=>{
+ const {scopedReviewDependency,OLD_ROUTE,OPERATIONS_R5_INDEX_SHA}=await import('./route-scope-compatibility.mjs');
+ const path='src/routes/index.tsx',actual=readFileSync(path);
+ const sha=b=>createHash('sha256').update(b).digest('hex');
+ for(const [scope,expected] of [['ESPANOL-01',OLD_ROUTE],['NATURALES-01',OLD_ROUTE],
+   ['MAT-ARIT-01',OPERATIONS_R5_INDEX_SHA],['ESPANOL-01','ec6ff34858babcd38944fc53430b64e495c9d287ca091d177771f0988428717b']]){
+  const read=b=>scopedReviewDependency(scope,path,expected,()=>b);
+  assert.equal(sha(read(actual)),expected);
+  for(const token of ['return <selectedCandidate.Preview','<CellReviewR4','availableCount>=targetCount']){
+   const mutated=Buffer.from(actual.toString().replace(token,'altered'));
+   assert.notDeepEqual(mutated,actual);
+   assert.notEqual(sha(read(mutated)),expected);
+  }
+ }
+});

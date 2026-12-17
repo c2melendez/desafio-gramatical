@@ -24,14 +24,19 @@ for(const [engineName,engine] of [['chromium',chromium],['firefox',firefox]]){
   for(const [profile,viewport] of [['desktop',{width:1365,height:768}],['mobile',{width:390,height:844}]]){
    const touchProfile=engineName==='chromium'&&profile==='mobile';
    const context=await browser.newContext({viewport,locale:'es-HN',reducedMotion:'reduce',deviceScaleFactor:1,hasTouch:touchProfile});
-   const page=await context.newPage();
+   // Independent route probes must not race a pending Firefox navigation.
    const thirdParty=[],pageErrors=[],httpErrors=[];
-   page.on('request',req=>{const url=req.url();if(/^https?:/.test(url)&&new URL(url).origin!==origin)thirdParty.push(url);});
-   page.on('pageerror',err=>pageErrors.push(String(err.message).slice(0,200)));
-   page.on('response',res=>{if(res.status()>=400&&new URL(res.url()).origin===origin)httpErrors.push({status:res.status(),url:res.url()});});
+   const newProbe=async()=>{
+    const page=await context.newPage();
+    page.on('request',req=>{const url=req.url();if(/^https?:/.test(url)&&new URL(url).origin!==origin)thirdParty.push(url);});
+    page.on('pageerror',err=>pageErrors.push(String(err.message).slice(0,200)));
+    page.on('response',res=>{if(res.status()>=400&&new URL(res.url()).origin===origin)httpErrors.push({status:res.status(),url:res.url()});});
+    return page;
+   };
    const checks=[];
    const check=(condition,label)=>{checks.push({label,pass:Boolean(condition)});if(!condition)issues.push(engineName+'/'+profile+': '+label);};
    for(const [name,route] of targets){
+    const page=await newProbe();
     const resp=await page.goto(BASE+route,{waitUntil:'load',timeout:40000});
     await page.locator('main').first().waitFor({state:'visible',timeout:20000});
     check(resp?.status()===200,name+' responde HTTP 200');
@@ -46,6 +51,7 @@ for(const [engineName,engine] of [['chromium',chromium],['firefox',firefox]]){
     }
    }
    // RDG first vertical slice: verify the actual optional flow on both real engines and viewports.
+   const page=await newProbe();
    const reviewPath='/?area=matematicas&tema=Aritm%C3%A9tica&subtema=Operaciones&modo=construir&nivel=avanzado';
    await page.goto(BASE+reviewPath,{waitUntil:'load'});
    // Reuse the loaded selector. Inventory and pedagogical approval are independent.
