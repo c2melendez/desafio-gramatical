@@ -955,6 +955,22 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  const prior=observeCurrentCE01Revalidation(receipt,input);
  assert.equal(prior.records.length,9);
  assert.equal(prior.positions,450);
+ for(const alter of [
+  p=>{p.ci.job=1;},p=>{p.ci.queue_sha256='0'.repeat(64);},p=>{p.pages.run=1;},
+  p=>{p.checkout=p.pages.checkout='0'.repeat(40);},p=>{p.repository='foreign';},
+  p=>{p.records[0].scores[0]=p.records[0].scores[0]===4?3:4;},
+ ]){
+  const foreign=structuredClone(receipt);
+  alter(foreign);
+  assert.equal(observeCurrentCE01Revalidation(foreign,input),null);
+  const replaced=path=>path.endsWith('CE01-current-revalidation.json')?Buffer.from(JSON.stringify(foreign)):read(path);
+  assert.equal(observeCurrentCE01Revalidation(foreign,{...input,read:replaced}),null);
+ }
+ const absent=path=>{
+  if(path.endsWith('CE01-current-revalidation.json'))throw Object.assign(Error('missing'),{code:'ENOENT'});
+  return read(path);
+ };
+ assert.equal(observeCurrentCE01Revalidation(receipt,{...input,read:absent}),null);
  assert.equal(prior.new_pass,0);
  assert.ok(prior.records.every(row=>row.oracle_status==='VERIFIED'&&row.ui_paths===8));
  assert.equal(observeCurrentCE01Revalidation(receipt,{...input,files:report.files,read:readFileSync}),null);

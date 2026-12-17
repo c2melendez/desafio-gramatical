@@ -1,5 +1,6 @@
 // Observe the resolved runtime inputs for the nine CE01 classification rows.
 // The historical receipt stays the authority for the reviewed first claim.
+import {isDeepStrictEqual} from 'node:util';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
@@ -13,6 +14,7 @@ const oraclePath='src/lib/science-cell-r147-oracle.ts';
 const roots=[providerPath,oraclePath];
 const receiptPath='qa/certification/rdg/evidence/NATURALES-01-CE01-pass.json';
 const currentReceiptPath='qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json';
+const reviewedReceiptDigest='4f34cbc435751dc016653ad2c868fbbda700e1bf2fbe11b0f6bebc4bd0e5b262';
 const runnerInputs=['scripts/ts-resolve.mjs','.github/workflows/ci.yml','package.json'];
 const reviewInputs=['src/test/rdg-cell-ce01-classification.test.ts','src/test/rdg-cell-r2-c09-bidirectional.test.ts',
  'src/test/rdg-uni-bridge-successors.test.tsx','src/components/games/ScienceExerciseCard.tsx',
@@ -41,6 +43,16 @@ export function cellCE01HistoricalBindingCoverage(graph,sourceBlobPins,files){
 // Keep the historical claim unbound. A reviewed current checkout can carry
 // independent revalidation of the same active identities.
 export function observeCurrentCE01Revalidation(proof,{files,historical,live,historicalBlob,missing,read=readFileSync}){
+ // Bind the submitted object to the same reviewed bytes as the Node
+ // projection before checking the full graph. Valid-looking run IDs or
+ // self-consistent checkout fields are not evidence of provenance.
+ let bytes;
+ try{bytes=read(currentReceiptPath);}catch(error){
+  if(error.code==='ENOENT')return null;
+  throw error;
+ }
+ if(!(typeof bytes==='string'||Buffer.isBuffer(bytes))||hash(bytes)!==reviewedReceiptDigest||
+    !isDeepStrictEqual(proof,JSON.parse(bytes)))return null;
  const dependencies=[...Object.keys(files),...reviewInputs].sort();
  if(proof.schema!==1||proof.scope!=='NATURALES-01'||proof.authority!=='NATIVE_CE01_CURRENT_REVALIDATION_NO_NEW_PASS'||
     proof.historical_receipt_blob!==historicalBlob||proof.new_pass!==0||
@@ -69,7 +81,7 @@ export function observeCurrentCE01Revalidation(proof,{files,historical,live,hist
 
 // Separate projection. The full receipt still requires strict equality above.
 export function observeCE01NodeIdentity(bytes,input){
- if(hash(bytes)!=='4f34cbc435751dc016653ad2c868fbbda700e1bf2fbe11b0f6bebc4bd0e5b262')return null;
+ if(hash(bytes)!==reviewedReceiptDigest)return null;
  const proof=JSON.parse(bytes),{files,live,historical,historicalBlob,missing,read=readFileSync}=input;
  const baseline=proof.dependencies['package.json'],current=files['package.json']?.sha256;
  if(!reviewedNodeManifestPair(baseline,current)||historicalBlob!==proof.historical_receipt_blob||
