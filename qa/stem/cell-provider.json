@@ -1,5 +1,40 @@
 {
-  "version": 1,
+  "version": 2,
+  "mapping": [
+    {
+      "objective": "CE-01",
+      "guided": [
+        "CE-A1"
+      ],
+      "transfer": 1
+    },
+    {
+      "objective": "CE-02",
+      "guided": [
+        "CE-A2"
+      ],
+      "transfer": 1
+    },
+    {
+      "objective": "CE-03",
+      "guided": [
+        "CE-A3"
+      ],
+      "transfer": 1
+    },
+    {
+      "objective": "CE-04",
+      "guided": [
+        "CE-A4"
+      ],
+      "transfer": 1
+    }
+  ],
+  "checks": {
+    "quiz_options": 600,
+    "construction_choices": 1200,
+    "classification_statements": 450
+  },
   "plan_sha256": "654b6ffca81205c23d50b422207c29728f0451590286143ddf0c4d37ae322dfa",
   "objectives": 4,
   "families": 105,

@@ -189,3 +189,18 @@ test('STEM-06 distinguishes recovered P0, missing scopes and isolated plan drift
  const legacy={...p0[0]};delete legacy.plan_origin;delete legacy.plan_sha256;
  assert.equal((await observe([legacy])).results[0].plan,'STRUCTURAL_ONLY');
 });
+
+test('STEM-07: reject broken Cell provider subdecisions and missing guided links',async()=>{
+ const {cellProviderProjection}=await import('./incremental-index.mjs');
+ const {scienceCE01FullCandidatePool:pool}=await import('../../../src/lib/science-cell-ce01-provider.ts');
+ const bytes=readFileSync('qa/certification/rdg/plans/NATURALES-01-Celula.json');
+ const projection=cellProviderProjection(bytes,pool);
+ assert.deepEqual(projection.checks,{quiz_options:600,construction_choices:1200,classification_statements:450});
+ for(const mode of ['quiz','construir','clasificar']){
+  const corrupt=(...args)=>pool(...args).map(q=>q.mode===mode?{...q,assertions:[],causalFeedback:null}:q);
+  assert.throws(()=>cellProviderProjection(bytes,corrupt),/feedback|classification/);
+ }
+ const plan=JSON.parse(bytes);
+ plan.route_specs[0].activities[0].id='';
+ assert.throws(()=>cellProviderProjection(JSON.stringify(plan),pool),/guided/);
+});

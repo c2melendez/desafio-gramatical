@@ -671,17 +671,38 @@ export function cellProviderProjection(bytes,pool){
  need(objectives.size===4&&route.activities.every(a=>a.feedback)&&
   [...objectives].every(id=>[route.activities,route.transfer_tasks,route.games].every(rows=>
    rows.some(row=>row.objective_ids.includes(id)))),'incomplete Cell mapping');
+ // Export only curricular links and counts. No prompts, answers or item IDs.
+ const mapping=Array.from(objectives,id=>{
+  const guided=route.activities.filter(a=>a.objective_ids.includes(id)).map(a=>a.id).sort();
+  need(guided.length&&guided.every(x=>typeof x==='string'&&x.trim())&&new Set(guided).size===guided.length,'missing guided activity');
+  return {objective:id,guided,transfer:route.transfer_tasks.filter(t=>t.objective_ids.includes(id)).length};
+ });
+ const checks={quiz_options:0,construction_choices:0,classification_statements:0};
+ const feedback=(texts,choices)=>{
+  need(Array.isArray(choices)&&choices.length>1&&Array.isArray(texts)&&texts.length===choices.length&&
+   Array.from(texts).every(x=>typeof x==='string'&&x.trim()),'missing choice feedback');
+  return texts.length;
+ };
  const coverage=route.games.map(({level,mode})=>{
   const rows=pool('Biología','Célula',level,mode);
   need(rows.length===({principiante:30,intermedio:50,avanzado:70})[level],'Cell capacity drift');
   for(const row of rows){
    need(row.id&&!seen.has(row.id)&&row.level===level&&row.mode===mode&&row.family&&
     typeof row.explanation==='string'&&row.explanation.trim(),'invalid Cell provider or feedback');
+   if(mode==='quiz')checks.quiz_options+=feedback(row.causalFeedback?.optionExplanations,row.options);
+   else if(mode==='construir'){
+    const texts=row.causalFeedback?.stepOptionExplanations;
+    need(Array.isArray(texts)&&row.steps.length>0&&texts.length===row.steps.length,'missing step feedback');
+    for(const [i,step] of row.steps.entries())checks.construction_choices+=feedback(texts[i],step.choices);
+   }else{
+    need(mode==='clasificar'&&row.assertions.length>0&&Array.from(row.assertions).every(a=>a?.text?.trim()&&typeof a.truth==='boolean'),'invalid classification');
+    checks.classification_statements+=row.assertions.length;
+   }
    seen.add(row.id);families.add(row.family);
   }
   return [mode,level,rows.length];
  });
  need(seen.size===450&&coverage.length===9&&new Set(coverage.map(x=>x.slice(0,2).join('/'))).size===9,'Cell coverage drift');
- return {version:1,plan_sha256:createHash('sha256').update(bytes).digest('hex'),
+ return {version:2,mapping,checks,plan_sha256:createHash('sha256').update(bytes).digest('hex'),
   objectives:objectives.size,families:families.size,feedback:seen.size,coverage};
 }

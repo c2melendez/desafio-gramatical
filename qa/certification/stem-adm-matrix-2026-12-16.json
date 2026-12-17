@@ -28,7 +28,24 @@
     "pages_run": 49821948306,
     "pages_build_job": 153506428146,
     "pages_deploy_job": 153507517499,
-    "revision_docente": "7b0cd745aabec9eb2cbdaddfbe51d6321c5d02fb"
+    "revision_docente": "7b0cd745aabec9eb2cbdaddfbe51d6321c5d02fb",
+    "transversal_observation": {
+      "run": 49969027896,
+      "job": 154022427177,
+      "artifact": 17076334399,
+      "checkout": "1a1e4f1f70024d51caa21e8a745230e912f54e44",
+      "states": {
+        "STEM-01": "IMPLEMENTADO — VIGENTE",
+        "STEM-02": "PARCIAL",
+        "STEM-03": "PARCIAL",
+        "STEM-04": "IMPLEMENTADO — VIGENTE",
+        "STEM-05": "PARCIAL",
+        "STEM-06": "PARCIAL",
+        "STEM-07": "PARCIAL",
+        "STEM-08": "PARCIAL"
+      },
+      "authority": "HISTORICAL_OBSERVATION_ONLY"
+    }
   },
   "cells": [
     {
@@ -159,7 +176,13 @@
         "cas_pr": 474,
         "cas_pr_head": "76e767d258eb11466041ce98714687a32609453b",
         "cas_pr_ci_run": 50018258532,
-        "cas_pr_ci_job": 154184978123
+        "cas_pr_ci_job": 154184978123,
+        "merge": "e6aa34ed8a3c73384acc30a3d15e6f5bb92dc2d0",
+        "final_pr_head": "56da015e86f3913fe2ff53546e2fb4a1416c8031",
+        "final_pr_checkout": "277c2ce947b354fb11a03f7985b5980bc6f96e39",
+        "final_pr_run": 50019821533,
+        "final_pr_job": 154190297382,
+        "final_pr_artifact": 17099847146
       }
     },
     {
@@ -169,12 +192,13 @@
       "evidence": "Previous scope only. qa/stem/STEM-07.md documents SharedReview candidate limited to textual overlap and no RDG_READY/PASS. Investigated PAA scripts/adm-cell-r246-play-export.mjs, scripts/adm-cell-focused-screen.mjs, qa/certification/cell-current-parity.mjs and cell-c09-adjudication.mjs: they use real Play providers through a copied fingerprint-only export pinned to historical checkouts (6971ec44.../5566cdf1...) for historical Cell bilateral evidence, not a stable routine cross-repo contract. No stable wired PAA consumption of Play shared route/validator is verified.",
       "estado_legacy": "EN_VALIDACION",
       "estado_vigencia": "REVALIDACION_PENDIENTE",
-      "gap": "Cell metadata only. Owner-authorized public aggregate, no third-party code redistribution or license grant. Full shared engine portability and other families unverified. No bilateral closure.",
-      "next_action": "Check exact Play provider digest and PAA consumption against native CI and retained C09. Keep raw items, keys and decisions local.",
+      "gap": "v1 accepted 450 explanations even after removing all per-choice feedback. v2 verifies quiz and construction choices, classification statements and guided links. Classification causal specificity, other plans and runtime portability remain unverified.",
+      "next_action": "Recover v2 on main, verify PAA consumer against objective and guided links. Keep classification feedback separate from per-choice feedback. No C09 or PASS transfer.",
       "receipts": {
         "current_ci_run": 49820572340,
         "current_ci_job": 153501627586,
-        "current_pages_run": 49821948306
+        "current_pages_run": 49821948306,
+        "provider_v2_sha256": "0a4cf2601e9ed483e167801782857a2742a9d7bfba62f1cddb356d14683e190b"
       }
     },
     {
