@@ -14,7 +14,7 @@ const tmp=mkdtempSync(join(tmpdir(),'rdg-shared-')),bundle=join(tmp,'fixture.js'
 mkdirSync(out,{recursive:true});
 const sha=x=>createHash('sha256').update(x).digest('hex');
 let server;
-const records=[],gameRecords=[],pairRecords=[];
+const records=[],gameRecords=[],pairRecords=[],successorRecords=[];
 const checkout=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const pairs=JSON.parse(execFileSync('bun',['-e',`
  import {ideaCompositions,resolveVisiblePair} from "./qa/certification/rdg/reading-composition-review.mjs";
@@ -22,6 +22,109 @@ const pairs=JSON.parse(execFileSync('bun',['-e',`
  process.stdout.write(JSON.stringify(pairs.map(r=>({...r,...resolveVisiblePair(r.candidate)}))));
 `],{encoding:'utf8',maxBuffer:4*1024*1024}));
 assert.equal(pairs.length,55);
+// Private successors, not the 36 live selections. Identify each meaning from
+// passage evidence before comparing the UI. Never infer it from a keyed index.
+const reviewed=JSON.parse(execFileSync('bun',['-e',`
+ import {basicMainIdeaChoiceCandidates as basic} from "./src/lib/main-idea-basic-choice-repair.ts";
+ import {intermediateMainIdeaChoiceCandidates as intermediate} from "./src/lib/main-idea-intermediate-choice-repair.ts";
+ import {advancedMainIdeaChoiceCandidates as advanced} from "./src/lib/main-idea-advanced-choice-repair.ts";
+ import {reviewVocabularyWords,reviewOrchardAgreement} from "./qa/certification/rdg/vocabulary-r237.mjs";
+ import {readFileSync} from "node:fs";
+ const input=JSON.parse(readFileSync("qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json"));
+ const items=(await reviewVocabularyWords(input)).filter(r=>r.id.startsWith("m2-")).map(r=>
+  (r.candidate.sourceIds.includes("reading-principiante-1-3--quiz")?reviewOrchardAgreement(r):r).candidate);
+ process.stdout.write(JSON.stringify([...basic(),...intermediate(),...advanced(),...items]));
+`],{encoding:'utf8',maxBuffer:4*1024*1024}));
+const ideaCues=[
+ ['cuántas visitas reciben','biblioteca y el registro'],
+ ['comparar las condiciones','comparación de condiciones'],
+ ['solucionado para siempre','posible continuidad'],
+ ['no se anunció otra edición','compartir lecturas'],
+ ['limpieza y mantenimiento','cuidado de las fuentes'],
+ ['enriquecen la memoria local','testimonios diversos'],
+ ['anunció una inspección','gestionar una solución'],
+ ['misma definición','cambio de medición'],
+ ['puntos de referencia comunes','límites de los mapas'],
+ ['hechos verificables','comunicación responsable'],
+ ['préstamos por estación','indicadores comparables'],
+ ['procedencia de cada fuente','distinta procedencia'],
+ ['comparar días equivalentes','cambios simultáneos y días'],
+ ['espera y las conexiones','traslado, espera'],
+ ['controlando el agua','controlar variables'],
+ ['entrevistas presenciales','límites de la muestra'],
+ ['evitó culpar sin pruebas','cautela al atribuir'],
+ ['correcciones realizadas','corrección transparente'],
+ ['comprobarse con documentos','memorias comunitarias'],
+ ['armonizar el indicador','definir de forma equivalente'],
+ ['sesgo de abandono','se pierde parte'],
+ ['constructos comparables','equivalencia conceptual'],
+ ['ambas medidas','atribuir resultados'],
+ ['ordenar las regiones','diferencias demográficas'],
+ ['memoria oral','testimonios tardíos'],
+ ['condiciones podrían explicar','heterogeneidad entre grupos'],
+ ['comparar instrumentos','capacidad de detección'],
+ ['energía consumida por día','reducción monetaria'],
+ ['apoyar inferencias causales','resultados y diseños'],
+ ['formularios equivalentes','definiciones y preguntas'],
+ ['exclusión selectiva','eliminación de datos'],
+ ['estimación condicionada','naturaleza condicional'],
+ ['incidentes comprobados','detección y las condiciones'],
+ ['seguir evaluando los gastos','beneficios, costos'],
+ ['abiertas las discrepancias','coincidencias y desacuerdos'],
+ ['única medida municipal','asistencia a bibliotecas deben']
+];
+const vocabularyCues=[
+ ['Durante cuatro semanas registraron','semanas consecutivas de observación'],
+ ['falta reunir los registros','conteos de visitas'],
+ ['se sentó en un banco','asiento para varias'],
+ ['fechas diferentes','diferencia entre las fechas'],
+ ['evitara repetir antecedentes','pocas palabras'],
+ ['pendientes de revisión','no es definitivo'],
+ ['promedio pasó de 60','medir el rendimiento'],
+ ['documentos y registros disponibles','todos los aspectos'],
+ ['campañas de sensibilización','promoción de hábitos'],
+ ['respuestas distintas','más de una interpretación'],
+ ['mediante sus acciones','se da a entender'],
+ ['leyenda anterior','relaciones entre textos'],
+ ['medias iniciales distintas','Factores ajenos'],
+ ['sin modificar su idea','conserva el sentido'],
+ ['inundaciones reales','frecuencia de las inundaciones'],
+ ['corporal y de un río','varios significados'],
+ ['connotación de esperanza','asociación subjetiva'],
+ ['resumen anónimo sin fecha','origen verificable'],
+ ['objeto físico','significado directo'],
+ ['batalla antigua','época distinta']
+];
+function visibleMeaning(passage,options){
+ const parts=passage.split('\n\nLECTURA B — ');
+ const cues=parts.length===1?ideaCues:vocabularyCues;
+ const targets=parts.map(text=>{
+  const matches=cues.filter(([anchor])=>text.includes(anchor));
+  assert.equal(matches.length,1,text.slice(0,80));
+  return matches[0][1];
+ });
+ const hits=options.filter(option=>{
+  const cols=option.split('; lectura B: ');
+  return cols.length===parts.length&&targets.every((target,i)=>cols[i].includes(target));
+ });
+ assert.equal(hits.length,1,passage.slice(0,80));
+ return hits[0];
+}
+const pins=JSON.parse(readFileSync('qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json')).order_review.teacher_successors;
+const successors=reviewed.map(candidate=>{
+ const {id,passage,options}=candidate;
+ const expected=visibleMeaning(passage,options);
+ assert.equal(options[candidate.answer],expected,id);
+ assert.throws(()=>visibleMeaning('',options));
+ assert.throws(()=>visibleMeaning(passage,[...options,expected]));
+ const content_sha256=sha(JSON.stringify(candidate));
+ if(!id.startsWith('m2-'))assert.equal(pins.find(p=>p.id===id)?.content_sha256,content_sha256,id);
+ return {id,candidate,expected,content_sha256};
+});
+assert.equal(successors.length,51);
+assert.equal(new Set(successors.map(r=>r.id)).size,51);
+assert.equal(successors.filter(r=>r.id.startsWith('m2-reading-vocabulario-en-contexto-')).length,15);
+
 // Independently reviewed visible solutions for the actual candidate stimuli.
 // This oracle is not imported from the candidate or from its answer fields.
 const specs=[
@@ -128,7 +231,7 @@ try{
      await page.goto(origin+'/?route=idea-pair');
      page.setDefaultTimeout(6000);
      let round=0;
-     for(const {id,content_sha256,candidate,expected} of pairs){
+     for(const {id,content_sha256,candidate,expected} of [...pairs,...successors]){
       const paths=[];
       for(const [i,choice] of candidate.options.entries()){
        await page.evaluate(item=>window.dispatchEvent(new CustomEvent('idea-pair',{detail:item})),candidate);
@@ -153,10 +256,12 @@ try{
        assert.equal(await page.locator('body').getAttribute('data-advanced'),String(round),id);
        paths.push({option:i,correct:choice===expected});
       }
-      pairRecords.push({id,content_sha256,engine,version:browser.version(),profile,viewport,paths});
-      writeFileSync(join(out,'idea-pairs.json'),JSON.stringify({checkout,records:pairRecords,new_pass:0}));
+      const historical=id.startsWith('m2-reading-idea-principal-');
+      const records=historical?pairRecords:successorRecords;
+      records.push({id,content_sha256,engine,version:browser.version(),profile,viewport,paths});
+      writeFileSync(join(out,historical?'idea-pairs.json':'reading-successors.json'),JSON.stringify({checkout,records,new_pass:0}));
      }
-     assert.equal(round,220);
+     assert.equal(round,220+204);
      assert.equal(await page.evaluate(()=>localStorage.length),0);
      page.setDefaultTimeout(30000);
     }
@@ -182,7 +287,13 @@ try{
  assert.equal(records.length,specs.length*4);
  assert.equal(gameRecords.length,12);
  assert.equal(pairRecords.length,110);
+ assert.equal(successorRecords.length,102);
+ console.log('ADM_READING_SUCCESSORS '+JSON.stringify({checkout,ids:51,paths:408,new_pass:0}));
  console.log('ADM_IP03_M2_BROWSER '+JSON.stringify({checkout,ids:55,paths:440,new_pass:0}));
- const paths=['src/lib/rdg/independence-candidate.ts','src/lib/rdg/connectors-candidate.ts','qa/certification/rdg/plans/ESPANOL-03-Conectores.json','qa/certification/rdg/plans/SOCIALES-01-Independencia.json',entry,'qa/certification/rdg/reading-composition-review.mjs','qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json','src/components/games/ReadingGames.tsx','src/components/games/Feedback.tsx','src/components/games/LearningFeedback.tsx','src/lib/reading.ts','src/lib/m2-reading.ts','scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts','src/routes/matematicas.tsx','qa/certification/rdg/proportions-game-preview.tsx','qa/certification/rdg/proportions-game-candidates.mjs'];
+ const paths=['src/lib/main-idea-choice-cases.ts','src/lib/main-idea-basic-choice-repair.ts',
+ 'src/lib/main-idea-intermediate-choice-repair.ts','src/lib/main-idea-advanced-choice-repair.ts',
+ 'qa/certification/rdg/vocabulary-r237.mjs','qa/certification/rdg/vocabulary-r236.mjs',
+ 'qa/certification/rdg/vocabulary-quiz-ce.ts','qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json',
+ 'src/lib/m3-reading.ts','src/lib/reading-vocabulary-block.ts','src/lib/rdg/independence-candidate.ts','src/lib/rdg/connectors-candidate.ts','qa/certification/rdg/plans/ESPANOL-03-Conectores.json','qa/certification/rdg/plans/SOCIALES-01-Independencia.json',entry,'qa/certification/rdg/reading-composition-review.mjs','qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json','src/components/games/ReadingGames.tsx','src/components/games/Feedback.tsx','src/components/games/LearningFeedback.tsx','src/lib/reading.ts','src/lib/m2-reading.ts','scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts','src/routes/matematicas.tsx','qa/certification/rdg/proportions-game-preview.tsx','qa/certification/rdg/proportions-game-candidates.mjs'];
  writeFileSync(join(out,'report.json'),JSON.stringify({authority:'ISOLATED_SHARED_REVIEW_BROWSER_NO_RDG_READY',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),dependencies:Object.fromEntries(paths.map(p=>[p,sha(readFileSync(p))])),stylesheet_sha256:sha(css),records,game_preview:gameRecords,physical_device:false,screen_reader:false,new_pass:0},null,2)+'\n');
 }finally{if(server)await new Promise(r=>server.close(r));rmSync(tmp,{recursive:true,force:true});}
