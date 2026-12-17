@@ -1821,3 +1821,21 @@ test('STEM-15: missing active time cannot silently select an older baseline',()=
  assert.equal(check(row('i',7)).rate_action,'CONTINUE');
  assert.equal(check(row('i',7,null)).rate_action,'MEASURE_AND_CONTINUE');
 });
+
+test('STEM-05 CE01 rejects partial, foreign and repeated fresh observations',async()=>{
+ const {checkFreshCE01}=await import('./incremental-index.mjs');
+ const {lineage}=JSON.parse(readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-pass.json'));
+ const current=new Map(lineage.map(r=>[r.id,r.successor]));
+ current.set('other','a'.repeat(64));
+ const fresh={criterion:'B',scope:'RETAINED_ASSERTIONS_ONLY',reference:{reuse_authorized:false,new_pass:0},
+  records:lineage.map(r=>({id:r.id,content_sha256:r.successor,independently_rechecked_claims:2,
+   historical_first_claim:'EXACT_REVIEWED_IDENTITY',retained_decisions_sha256:'b'.repeat(64)}))};
+ const check=f=>checkFreshCE01(f,current,lineage);
+ check(null);check(fresh);
+ for(const mutate of [f=>f.records.pop(),f=>f.records=[],f=>f.records[0]=f.records[1],
+  f=>Object.assign(f.records[0],{id:'other',content_sha256:current.get('other')}),
+  f=>f.reference.reuse_authorized=true,f=>f.criterion='A',f=>f.records[0].retained_decisions_sha256='']){
+  const copy=structuredClone(fresh);mutate(copy);
+  assert.throws(()=>check(copy),/fresh recheck/);
+ }
+});
