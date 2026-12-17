@@ -1669,3 +1669,21 @@ test('STEM-06 CAS: independent processes cannot both claim the same writer scope
   assert.equal(g(c,'rev-list','--count','refs/stem-cas/observed'),'4');
  }finally{rmSync(root,{recursive:true,force:true})}
 });
+
+test('STEM-08: complete Cell selection is not a stalled open cohort; invalidate the scoped observation on drift',async()=>{
+ const {cellGamesPace,currentCheckpoint,loadOperationalFront}=await import('./incremental-index.mjs');
+ const front=currentCheckpoint().fronts.find(f=>f.scope.subtopic==='Célula');
+ const index=await loadOperationalFront(front);
+ const proof=JSON.parse(readFileSync('qa/certification/stem-adm-matrix-2026-12-16.json')).cells.find(c=>c.mechanism==='STEM-08').receipts.cell_games_pace;
+ const input={...index,block_id:front.block_id};
+ const result=cellGamesPace(input,proof);
+ assert.equal(result.action,'COMPLETE_COHORT');
+ assert.equal(result.net_semantic_pass,0);
+ assert.equal(result.published,null);
+ assert.deepEqual(cellGamesPace(input,proof),result);
+ assert.equal(cellGamesPace(input,{...proof,receipts:[]}).action,'MEASURE');
+ for(const edit of [{queue:'REVIEW'},{live_content_sha256:h},{ledger:'different'}]){
+  const entries=[{...input.entries[0],...edit},...input.entries.slice(1)];
+  assert.equal(cellGamesPace({...input,entries},proof).action,'MEASURE');
+ }
+});

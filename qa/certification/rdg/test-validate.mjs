@@ -129,6 +129,9 @@ test('STEM-06 reconciles scoped native gates and isolates mismatched evidence',a
  const c=JSON.parse(readFileSync(vocab.contract_path));
  const p0={block_id:vocab.block_id,scope:vocab.scope,phase:'P0'};
  const initial=await observe([p0,idea]);
+ const wrong=await observe([{...p0,block_id:'NATURALES-01'},idea]);
+ assert.equal(wrong.errors.length,1);
+ assert.deepEqual(wrong.results.map(r=>r.scope),[idea.scope]);
  assert.equal(initial.results[0].plan,'UNKNOWN');
  assert.equal(initial.results[0].route,'UNKNOWN');
  assert.equal(initial.results[1].publication,'HISTORICAL_ONLY');

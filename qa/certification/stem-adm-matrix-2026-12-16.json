@@ -30,15 +30,15 @@
     "pages_deploy_job": 153507517499,
     "revision_docente": "7b0cd745aabec9eb2cbdaddfbe51d6321c5d02fb",
     "transversal_observation": {
-      "run": 49969027896,
-      "job": 154022427177,
-      "artifact": 17076334399,
-      "checkout": "1a1e4f1f70024d51caa21e8a745230e912f54e44",
+      "run": 50021667543,
+      "job": 154196428089,
+      "artifact": 17101011918,
+      "checkout": "e6aa34ed8a3c73384acc30a3d15e6f5bb92dc2d0",
       "states": {
         "STEM-01": "IMPLEMENTADO — VIGENTE",
         "STEM-02": "PARCIAL",
         "STEM-03": "PARCIAL",
-        "STEM-04": "IMPLEMENTADO — VIGENTE",
+        "STEM-04": "REVALIDACIÓN PENDIENTE",
         "STEM-05": "PARCIAL",
         "STEM-06": "PARCIAL",
         "STEM-07": "PARCIAL",
@@ -167,7 +167,7 @@
       "evidence": "E1 2026-12-17. Merged in-memory exclusion (#468/#470) green on main 0cfdf86b: CI run 50012921981 attempt 2 job 154171881622, five STEM-06 continuity tests pass. Cross-process CAS (#474, head 76e767d2): before, two OS processes from one snapshot both accepted id:x (A v2, B v2). After, real Git remote race: exactly 1 CLAIMED / 1 CAS_REJECTED, owner preserved on re-read, disjoint claim stacks on winner, stale observation rejected by non-force push, forged state and unsafe paths fail closed. PR CI run 50018258532 job 154184978123 success, 135/135 tests.",
       "estado_legacy": "IMPLEMENTADO",
       "estado_vigencia": "REVALIDACION_PENDIENTE",
-      "gap": "Writer exclusion now holds across independent processes sharing a Git branch. No native consumer adopts it yet: the canonical checkpoint continuity-v242.json has no continuity_attempt, and no native writer calls casClaimWriter. Not run between two GitHub runners.",
+      "gap": "Writer exclusion now holds across independent processes sharing a Git branch. No native consumer adopts it yet: the canonical checkpoint continuity-v242.json has no continuity_attempt, and no native writer calls casClaimWriter. Not run between two GitHub runners. P0 without plan accepted a foreign block before checking architecture. Reject the mismatched scope in isolation.",
       "next_action": "Adopt casClaimWriter in the first native writer that opens a shared attempt on the canonical checkpoint, then verify CAS on main CI.",
       "receipts": {
         "current_ci_run": 50012921981,
@@ -182,7 +182,10 @@
         "final_pr_checkout": "277c2ce947b354fb11a03f7985b5980bc6f96e39",
         "final_pr_run": 50019821533,
         "final_pr_job": 154190297382,
-        "final_pr_artifact": 17099847146
+        "final_pr_artifact": 17099847146,
+        "main_run": 50021406346,
+        "main_job": 154195724841,
+        "main_queue": 17100072526
       }
     },
     {
@@ -198,7 +201,11 @@
         "current_ci_run": 49820572340,
         "current_ci_job": 153501627586,
         "current_pages_run": 49821948306,
-        "provider_v2_sha256": "0a4cf2601e9ed483e167801782857a2742a9d7bfba62f1cddb356d14683e190b"
+        "provider_v2_sha256": "0a4cf2601e9ed483e167801782857a2742a9d7bfba62f1cddb356d14683e190b",
+        "provider_commit": "ff65703066e2679291258b9b87b91b0027fa0597",
+        "pr_run": 50021585672,
+        "pr_job": 154196324633,
+        "pr_queue": 17099948662
       }
     },
     {
@@ -208,13 +215,72 @@
       "evidence": "Previous scope only. New STEM-08 Play test passes: net/integrated/published separated; candidates/green CI never add; two windows without advance require intervention; policy sentinel CI step exists with advisory artifact. Local focused subset 16/16 PASS; CI run 49805723249 verificar job 153449374999 success; artifact phuma-rdg-incremental-work-queue 17003749929 and stem-policy-drift 17003347926; Pages run 49806779919 attempt 2 marker matches checkout.",
       "estado_legacy": "IMPLEMENTADO",
       "estado_vigencia": "REVALIDACION_PENDIENTE",
-      "gap": "Both native observations previously emitted literal zeros. Integrated or published counts masked zero net gain. Missing comparable windows remain unknown. No time saving measured.",
-      "next_action": "Supply comparable native productivity_observations, measure eligible cohort conversion and review SAC intervention.",
+      "gap": "The reviewed Cell Games cohort is full. Active time, costs and conversion to verified Pages for other eligible cohorts remain unknown.",
+      "next_action": "Do not diagnose stagnation for a complete cohort. Recover exact Pages and comparable admissions for open scopes. Re-measure changed identities.",
       "receipts": {
         "current_ci_run": 49805723249,
         "current_ci_job": 153449374999,
         "artifact": 17003749929,
-        "current_pages_run": 49806779919
+        "current_pages_run": 49806779919,
+        "cell_games_pace": {
+          "receipts": [
+            {
+              "run": 50009095660,
+              "job": 154154000662,
+              "artifact": 17095960171,
+              "observed": "2026-12-17T08:26:37Z",
+              "digest": "sha256:c46dab91b5bf2d3cf15d8c07e6e6c40190112a9d81ce3f0ce129952cd8e15285",
+              "checkout": "6f08f7582ebbaa8ce4dafb9a8399583c04e6991f",
+              "accepted_sha256": "cb8887b7eaaef3632cda504a4446b75a13c133780f6be9415e7cf0e522f70a18"
+            },
+            {
+              "run": 50012921981,
+              "job": 154171881622,
+              "artifact": 17097218137,
+              "observed": "2026-12-17T08:56:31Z",
+              "digest": "sha256:23c07891a4ecdba5aaf5fb55a196c144f650bc35875dcabc409c1ea84261ad19",
+              "checkout": "0cfdf86b325e67a321959b6d50fe6fe13a3f9643",
+              "accepted_sha256": "cb8887b7eaaef3632cda504a4446b75a13c133780f6be9415e7cf0e522f70a18"
+            },
+            {
+              "run": 50021406346,
+              "job": 154195724841,
+              "artifact": 17100072526,
+              "observed": "2026-12-17T09:35:26Z",
+              "digest": "sha256:8b5f3d71f1242942e73a13a6566a0451faf5ca1438dd4ddce0a438112629890f",
+              "checkout": "e6aa34ed8a3c73384acc30a3d15e6f5bb92dc2d0",
+              "accepted_sha256": "cb8887b7eaaef3632cda504a4446b75a13c133780f6be9415e7cf0e522f70a18"
+            }
+          ],
+          "diagnosis": {
+            "line": "ADM",
+            "scope": "NATURALES-01/JUEGOS",
+            "repository": "c2melendez/desafio-gramatical",
+            "criterion": "PASS_SEMANTIC",
+            "cohort_sha256": "6ae0a6dffd2dccac6cabbfd6fe858f49978b53e300b6687ffe2a662eb6b62ad0",
+            "denominator": 450,
+            "before_sha": "0cfdf86b325e67a321959b6d50fe6fe13a3f9643",
+            "after_sha": "e6aa34ed8a3c73384acc30a3d15e6f5bb92dc2d0",
+            "start": "2026-12-17T08:56:31Z",
+            "end": "2026-12-17T09:35:26Z",
+            "evidence_ref": "17097218137 -> 17100072526",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 1.0,
+            "wall_hours": 0.6486111111111111,
+            "rate_wall": 0.0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "COMPLETE_COHORT",
+            "comparable_windows": 2,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 450,
+            "remaining_in_cohort": 0
+          }
+        }
       }
     }
   ]
