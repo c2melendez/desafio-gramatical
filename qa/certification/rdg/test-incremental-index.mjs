@@ -1410,7 +1410,9 @@ test('Review selector preserves only the exact inventory label change (#464)',as
  const {scopedReviewDependency,OLD_ROUTE,OPERATIONS_R5_INDEX_SHA}=await import('./route-scope-compatibility.mjs');
  const path='src/routes/index.tsx',actual=readFileSync(path);
  const sha=b=>createHash('sha256').update(b).digest('hex');
- for(const [scope,expected] of [['ESPANOL-01',OLD_ROUTE],['NATURALES-01',OLD_ROUTE],
+ const published='f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b';
+ for(const [scope,expected] of [['ESPANOL-01',published],['MATEMATICAS-01',published],['NATURALES-01',published],
+   ['ESPANOL-01',OLD_ROUTE],['NATURALES-01',OLD_ROUTE],
    ['MAT-ARIT-01',OPERATIONS_R5_INDEX_SHA],['ESPANOL-01','ec6ff34858babcd38944fc53430b64e495c9d287ca091d177771f0988428717b']]){
   const read=b=>scopedReviewDependency(scope,path,expected,()=>b);
   assert.equal(sha(read(actual)),expected);

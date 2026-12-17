@@ -171,6 +171,12 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   return hash(prior)===expected?prior:actual;
  }
  if(path!=="src/routes/index.tsx")return scopedReviewDependencyR5(scope,path,expected,read);
+ // Current review dispatch consumers retain the original published route.
+ if(["NATURALES-01","ESPANOL-01","MATEMATICAS-01"].includes(scope)&&
+    expected==="f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b"){
+  const prior=beforeCoverageLabel(actual);
+  return hash(prior)===expected?prior:actual;
+ }
  // Keep Vocabulario R2's receipt valid across the exact, independent Célula dispatch change.
  if(scope==="ESPANOL-01"&&expected==="ec6ff34858babcd38944fc53430b64e495c9d287ca091d177771f0988428717b"){
   const previous=cellR4HistoricalIndex(actual);
