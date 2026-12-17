@@ -19,6 +19,6 @@ it("R222 reconciles real runtime, exact successor manifests and 439 native PASS 
  for(const q of current)expect(hash(q)).toBe(expected.get(q.id));
  for(const q of changed)expect(evaluateVisibleB(q).status).toBe("VERIFIED");
  const idx=await loadFront(front);expect(idx.counts).toMatchObject({selected:450,registered_pass:439,reusable:439,revalidation:0,review:11,new_pass:0});
- const route=readFileSync("src/routes/matematicas.tsx","utf8");expect(route).toContain("const pool=preview?.pool??mathM3R197CandidatePool;");expect(route).toContain("Object.hasOwn(R173_PREDECESSORS,item.id)?MathExerciseCardR181:MathExerciseCard");
+ const route=readFileSync("src/routes/matematicas.tsx","utf8");expect(route).toContain("const pool=preview?.pool??mathProportionsActivationPool;");expect(route).toContain("Object.hasOwn(R173_PREDECESSORS,item.id)?MathExerciseCardR181:PROPORTIONS_SUCCESSORS.has(item.id)?ProportionsCandidateCard:MathExerciseCard");
  console.log("ADM_OPERACIONES_R222 "+JSON.stringify({selected:450,preserved:439,successors:11,oracle_verified:11,semantic_pass:0,activation_proposed:true}));
 },120000);
