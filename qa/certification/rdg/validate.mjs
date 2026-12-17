@@ -72,6 +72,10 @@ export function validateUniReview(r){
   const alternatives=unique(p.alternatives.map(x=>x.id),'UNI alternative');
   need(p.alternatives.some(x=>x.simulation===false),'UNI non-simulation alternative');
   for(const a of p.alternatives){need(typeof a.simulation==='boolean','UNI simulation flag');meaningful(a.design,'UNI alternative design');for(const f of UNI_CRITERIA)meaningful(a[f],'UNI alternative '+f);}
+  // Count descriptions within this family only. Extra aliases cannot
+  // replace a design, and this check does not judge pedagogical quality.
+  const designs=new Set(p.alternatives.map(a=>a.design.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase()));
+  need(designs.size>=3,'UNI distinct designs required');
   need(alternatives.has(p.selected),'UNI selected alternative');meaningful(p.selection_reason,'UNI design rationale');
   need(Array.isArray(p.research_ids)&&p.research_ids.length&&p.research_ids.every(x=>research.has(x)),'UNI research mapping');
   need(Array.isArray(p.sequence)&&equalSets(unique(p.sequence,'UNI phase'),new Set(UNI_PHASES)),'UNI phase coverage');

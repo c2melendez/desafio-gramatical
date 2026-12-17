@@ -215,3 +215,17 @@ test('STEM-14: ordinary structural validity cannot substitute for explicit UNI e
  p.route_specs[0].uni_review={policy:'wrong'};
  assert.throws(()=>inspectPlan(p,a,ctx,schemas),/UNI/);
 });
+
+test('UNI: tres identificadores de un mismo diseño no son tres alternativas',()=>{
+ const plan=JSON.parse(readFileSync('qa/certification/rdg/plans/NATURALES-01-Celula-R3-UNI-candidate.json','utf8'));
+ const route=plan.route_specs[0],family=route.uni_review.profiles[0];
+ const [a,b,c]=family.alternatives;
+ assert.equal(validateUniReview(route).profiles,4);
+ const alias={...a,id:c.id,design:'  '+a.design.toUpperCase().normalize('NFD').replaceAll(' ','  ')+' '};
+ family.alternatives=[a,b,alias];
+ assert.throws(()=>validateUniReview(route),/UNI distinct designs/);
+ family.alternatives=[a,b,c,{...alias,id:'extra'}];
+ assert.equal(validateUniReview(route).profiles,4);
+ family.alternatives=[a,b,c].map(x=>({...x,simulation:true}));
+ assert.throws(()=>validateUniReview(route),/UNI non-simulation/);
+});
