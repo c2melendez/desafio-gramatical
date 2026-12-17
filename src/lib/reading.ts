@@ -1,3 +1,5 @@
+import {vocabularyM3} from "./vocabulary-quiz-m3";
+import type {SourceContrast} from "./vocabulary-source-check";
 import {vocabularyM2} from "./vocabulary-quiz-m2";
 import {m2ReadingPool} from "./m2-reading";
 import {m3ReadingPool} from "./m3-reading";
@@ -21,6 +23,7 @@ export type ReadingSubtopic = typeof READING_SUBTOPICS[number];
 export type EvidenceTag="explicit"|"inference"|"unsupported";
 export const EVIDENCE_LABEL:Record<EvidenceTag,string>={explicit:"Dato explícito",inference:"Inferencia razonable",unsupported:"No sustentado"};
 export type ReadingChallenge={
+ sourceContrast?:SourceContrast;
  id:string;level:Level;subtopic:ReadingSubtopic;title:string;passage:string;
  claims:{text:string;tag:EvidenceTag;explanation:string}[];
  question:string;options:[string,string,string,string];answer:number;explanation:string;
@@ -284,7 +287,10 @@ export function migrateReadingState(state:RotationState,ids:readonly string[],mo
 export function readingPool(level:Level,subtopic:ReadingSubtopic,mode:Mode):ReadingItem[]{
  const items=readingSeedPool(level,subtopic,mode);
  if(mode!=="quiz"||subtopic!=="Vocabulario en contexto")return items;
- return items.map(item=>vocabularyM2[item.id]?{...item,...vocabularyM2[item.id]} as ReadingItem:item);
+ return items.map(item=>{
+  const patch=vocabularyM2[item.id]??vocabularyM3[item.id];
+  return patch?{...item,...patch} as ReadingItem:item;
+ });
 }
 export function readingItems(level:Level,subtopic:ReadingSubtopic,mode:Mode):ReadingItem[]{
  const items=readingPool(level,subtopic,mode);

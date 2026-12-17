@@ -1,0 +1,1157 @@
+{
+  "criteria_revision": "7.11",
+  "scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Vocabulario en contexto"
+  },
+  "source": "Guía pre-U UNAH 2026 pp. 6 y 13. Lexicología y sustitución contextual.",
+  "SAC": {
+    "before": "63 deducciones de columna omitida por eliminación",
+    "after": "0 omisiones aceptadas de 63. Una ruta correcta de 32 por ID. Se mantienen las combinaciones originales de referencia y se evalúa sourceContrast.",
+    "residual": "La respuesta observable es obligatoria. No se infiere que la persona haya leído."
+  },
+  "profiles": "Ancho CSS, ID, recorridos y versión Chromium local. Cuatro combinaciones y tres fallos aislados con combinación correcta. Revalidar en M4.",
+  "records": [
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-1",
+      "content_hash": "83f96d0119d67d113b18425b165fcbff13e0cb21fb51dd5cf6e0aa59a4f0e45f",
+      "objective_ids": [
+        "VC-04",
+        "VC-03"
+      ],
+      "sourceIds": [
+        "reading-principiante-0-3--quiz",
+        "reading-principiante-1-3--quiz",
+        "reading-principiante-2-3--quiz"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-04/VC-03 a total de tardes, duración del seguimiento y conteo de visitas.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto total de tardes, duración del seguimiento y conteo de visitas."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de cambio de dos a cinco, registro de altura y falta de datos de física determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al sumar cinco al horario anterior."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para total de tardes, duración del seguimiento y conteo de visitas."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica cambio de dos a cinco, registro de altura y falta de datos de física."
+        },
+        "F": {
+          "score": 3,
+          "reason": "principiante por acciones cotidianas observables al resolver total de tardes, duración del seguimiento y conteo de visitas."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre total de tardes, duración del seguimiento y conteo de visitas. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de total de tardes, duración del seguimiento y conteo de visitas en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-principiante-1 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-principiante-1 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-2",
+      "content_hash": "fd4a96690715cefa17adb78f8b3356ef7b354467ce1762ddba9d8985b8c1ead6",
+      "objective_ids": [
+        "VC-04",
+        "VC-03"
+      ],
+      "sourceIds": [
+        "reading-principiante-1-3--quiz",
+        "reading-principiante-2-3--quiz",
+        "vocab-quiz-0"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-04/VC-03 a duración, conteos y acepción de banco.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto duración, conteos y acepción de banco."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de registro durante cuatro semanas, suma de visitas y acción de sentarse determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al confundir el período observado con la pausa entre riegos."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para duración, conteos y acepción de banco."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica registro durante cuatro semanas, suma de visitas y acción de sentarse."
+        },
+        "F": {
+          "score": 3,
+          "reason": "principiante por acciones cotidianas observables al resolver duración, conteos y acepción de banco."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre duración, conteos y acepción de banco. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de duración, conteos y acepción de banco en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-principiante-2 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-principiante-2 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-3",
+      "content_hash": "a0d2257cf83fb48b8c36432a3b6864213d982b9db65b5c06787b6a14b303484f",
+      "objective_ids": [
+        "VC-03"
+      ],
+      "sourceIds": [
+        "reading-principiante-2-3--quiz",
+        "vocab-quiz-0",
+        "vocab-quiz-1"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-03 a registro, asiento y vegetal.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto registro, asiento y vegetal."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de conteo por puesto, sentarse y trasplantar a una maceta determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al elegir las acepciones financiera e industrial."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para registro, asiento y vegetal."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica conteo por puesto, sentarse y trasplantar a una maceta."
+        },
+        "F": {
+          "score": 3,
+          "reason": "principiante por acciones cotidianas observables al resolver registro, asiento y vegetal."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre registro, asiento y vegetal. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de registro, asiento y vegetal en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-principiante-3 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-principiante-3 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-9",
+      "content_hash": "ee08ea00ff29c99906c4e482b67ca79aa9e7bfc0e3ea967d2096e1a388034880",
+      "objective_ids": [
+        "VC-02",
+        "VC-04",
+        "VC-03"
+      ],
+      "sourceIds": [
+        "vocab-quiz-16",
+        "vocab-quiz-18",
+        "reading-intermedio-3-3--quiz"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-02/VC-04/VC-03 a literalidad, alcance exhaustivo y medición.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto literalidad, alcance exhaustivo y medición."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de exclusión de metáforas, documentos disponibles y puntajes lectores determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al confundir totalidad con muestra."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para literalidad, alcance exhaustivo y medición."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica exclusión de metáforas, documentos disponibles y puntajes lectores."
+        },
+        "F": {
+          "score": 3,
+          "reason": "intermedio por precisión de términos en tres situaciones al resolver literalidad, alcance exhaustivo y medición."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre literalidad, alcance exhaustivo y medición. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de literalidad, alcance exhaustivo y medición en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-intermedio-9 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-intermedio-9 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-10",
+      "content_hash": "44f6014a6587f72f2516f44243512ac4fa61e35cd43ac5f062df77a8d229c7d7",
+      "objective_ids": [
+        "VC-05",
+        "VC-03",
+        "VC-01"
+      ],
+      "sourceIds": [
+        "vocab-quiz-17",
+        "reading-intermedio-3-3--quiz",
+        "reading-intermedio-4-3--quiz"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-05/VC-03/VC-01 a provisionalidad, medición y cambio de hábitos.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto provisionalidad, medición y cambio de hábitos."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de revisión pendiente, puntos de lectura y campaña de agua determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al equiparar provisional con rechazado."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para provisionalidad, medición y cambio de hábitos."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica revisión pendiente, puntos de lectura y campaña de agua."
+        },
+        "F": {
+          "score": 3,
+          "reason": "intermedio por precisión de términos en tres situaciones al resolver provisionalidad, medición y cambio de hábitos."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre provisionalidad, medición y cambio de hábitos. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de provisionalidad, medición y cambio de hábitos en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-intermedio-10 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-intermedio-10 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-11",
+      "content_hash": "025ba995a64d83b863f53e70a883ceb11b8b417156314fbaee8647f7494ebc50",
+      "objective_ids": [
+        "VC-04",
+        "VC-01",
+        "VC-02"
+      ],
+      "sourceIds": [
+        "vocab-quiz-18",
+        "reading-intermedio-4-3--quiz",
+        "reading-intermedio-5-3--quiz"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-04/VC-01/VC-02 a totalidad, sensibilización y discrepancia.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto totalidad, sensibilización y discrepancia."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de revisión integral, hábitos de consumo y fechas incompatibles determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al confundir concienciación con registro numérico."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para totalidad, sensibilización y discrepancia."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica revisión integral, hábitos de consumo y fechas incompatibles."
+        },
+        "F": {
+          "score": 3,
+          "reason": "intermedio por precisión de términos en tres situaciones al resolver totalidad, sensibilización y discrepancia."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre totalidad, sensibilización y discrepancia. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de totalidad, sensibilización y discrepancia en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-intermedio-11 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-intermedio-11 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-12",
+      "content_hash": "902ee04f85b048c6d8f7c3af7917dadfd5e7a7db8b23280e7ba118fbb323fa69",
+      "objective_ids": [
+        "VC-03",
+        "VC-02",
+        "VC-01"
+      ],
+      "sourceIds": [
+        "reading-intermedio-3-3--quiz",
+        "vocab-quiz-7",
+        "vocab-quiz-8"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-03/VC-02/VC-01 a medición, ambigüedad y concisión.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto medición, ambigüedad y concisión."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de puntajes, lecturas de la consigna y supresión de repeticiones determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al equiparar múltiples interpretaciones con una lista pedida."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para medición, ambigüedad y concisión."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica puntajes, lecturas de la consigna y supresión de repeticiones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "intermedio por precisión de términos en tres situaciones al resolver medición, ambigüedad y concisión."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre medición, ambigüedad y concisión. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de medición, ambigüedad y concisión en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-intermedio-12 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-intermedio-12 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-13",
+      "content_hash": "94a9b297e055b6c6aa3aae2f90a4378c694fa1e436b0d19b34daecaf5446f997",
+      "objective_ids": [
+        "VC-01",
+        "VC-03"
+      ],
+      "sourceIds": [
+        "reading-intermedio-4-3--quiz",
+        "vocab-quiz-8",
+        "vocab-quiz-9"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-01/VC-03 a conciencia, brevedad y significado implícito.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto conciencia, brevedad y significado implícito."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de cambio de hábitos, evitar reiteraciones y conducta reveladora determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al equiparar brevedad con pérdida de información."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para conciencia, brevedad y significado implícito."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica cambio de hábitos, evitar reiteraciones y conducta reveladora."
+        },
+        "F": {
+          "score": 3,
+          "reason": "intermedio por precisión de términos en tres situaciones al resolver conciencia, brevedad y significado implícito."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre conciencia, brevedad y significado implícito. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de conciencia, brevedad y significado implícito en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-intermedio-13 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-intermedio-13 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-14",
+      "content_hash": "f5d6992189825b906c9343f586c7cd79e689fa51b3710f30a56b9e30e5d76b51",
+      "objective_ids": [
+        "VC-02",
+        "VC-03"
+      ],
+      "sourceIds": [
+        "reading-intermedio-5-3--quiz",
+        "vocab-quiz-9",
+        "vocab-quiz-10"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-02/VC-03 a discrepancia, inferencia y contraste.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto discrepancia, inferencia y contraste."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de fechas divergentes, acciones y cotejo de versiones determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al dar por explícito lo inferido de actos."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para discrepancia, inferencia y contraste."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica fechas divergentes, acciones y cotejo de versiones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "intermedio por precisión de términos en tres situaciones al resolver discrepancia, inferencia y contraste."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre discrepancia, inferencia y contraste. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de discrepancia, inferencia y contraste en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-intermedio-14 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-intermedio-14 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-1",
+      "content_hash": "9838ca52ea94ff4bfbc008e8b0c8b6bf2c10d962e4782871d2dbf768065a80f3",
+      "objective_ids": [
+        "VC-03",
+        "VC-05",
+        "VC-02"
+      ],
+      "sourceIds": [
+        "vocab-quiz-34",
+        "reading-avanzado-6-3--quiz",
+        "reading-avanzado-7-3--quiz"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-03/VC-05/VC-02 a intertextualidad, confusión causal e incidencia.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto intertextualidad, confusión causal e incidencia."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de alusión a la leyenda, medias iniciales y sucesos reales determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al atribuir el resultado exclusivamente al tratamiento."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para intertextualidad, confusión causal e incidencia."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica alusión a la leyenda, medias iniciales y sucesos reales."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver intertextualidad, confusión causal e incidencia."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre intertextualidad, confusión causal e incidencia. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de intertextualidad, confusión causal e incidencia en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-avanzado-1 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-avanzado-1 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-2",
+      "content_hash": "80f69d43ab8157d5d46f5cf84cbfbd28acef2ce2b3751187106ce69509846a79",
+      "objective_ids": [
+        "VC-01",
+        "VC-02",
+        "VC-03"
+      ],
+      "sourceIds": [
+        "vocab-quiz-35",
+        "reading-avanzado-7-3--quiz",
+        "reading-avanzado-8-3--quiz"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-01/VC-02/VC-03 a paráfrasis, incidencia y origen documental.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto paráfrasis, incidencia y origen documental."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de idea preservada, inundaciones y anonimato sin fecha determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al contar reportes como eventos reales."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para paráfrasis, incidencia y origen documental."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica idea preservada, inundaciones y anonimato sin fecha."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver paráfrasis, incidencia y origen documental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre paráfrasis, incidencia y origen documental. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de paráfrasis, incidencia y origen documental en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-avanzado-2 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-avanzado-2 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-3",
+      "content_hash": "e26f7e1473519d4cc067984c68b7604cf78bdbd3529d1c7e56ea996b9265697d",
+      "objective_ids": [
+        "VC-03"
+      ],
+      "sourceIds": [
+        "reading-avanzado-6-3--quiz",
+        "vocab-quiz-19",
+        "vocab-quiz-20"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-03 a confusores, polisemia y connotación.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto confusores, polisemia y connotación."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de medias previas, relación cuerpo y río, esperanza asociada determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al atribuir a la intervención diferencias iniciales."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para confusores, polisemia y connotación."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica medias previas, relación cuerpo y río, esperanza asociada."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver confusores, polisemia y connotación."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre confusores, polisemia y connotación. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de confusores, polisemia y connotación en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-avanzado-3 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-avanzado-3 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-4",
+      "content_hash": "88e2f68df449daecb02ab0cb9f0c100f5f7203be7f5e0ed143febcab6f81df9d",
+      "objective_ids": [
+        "VC-02",
+        "VC-03"
+      ],
+      "sourceIds": [
+        "reading-avanzado-7-3--quiz",
+        "vocab-quiz-20",
+        "vocab-quiz-21"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-02/VC-03 a incidencia, connotación y denotación.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto incidencia, connotación y denotación."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de eventos reales, esperanza evocada y referencia física determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al intercambiar sentido directo y asociación cultural."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para incidencia, connotación y denotación."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica eventos reales, esperanza evocada y referencia física."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver incidencia, connotación y denotación."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre incidencia, connotación y denotación. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de incidencia, connotación y denotación en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-avanzado-4 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-avanzado-4 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-5",
+      "content_hash": "b57f51f8e998e786d70da929e0df131f587696ec7bb821643ced77435968f816",
+      "objective_ids": [
+        "VC-03",
+        "VC-02"
+      ],
+      "sourceIds": [
+        "reading-avanzado-8-3--quiz",
+        "vocab-quiz-21",
+        "vocab-quiz-22"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-03/VC-02 a procedencia, denotación y ambivalencia.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto procedencia, denotación y ambivalencia."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de autoría ausente, objeto físico y entusiasmo con recelo determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al confundir una valoración doble con una única reacción."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para procedencia, denotación y ambivalencia."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica autoría ausente, objeto físico y entusiasmo con recelo."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver procedencia, denotación y ambivalencia."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre procedencia, denotación y ambivalencia. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de procedencia, denotación y ambivalencia en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-avanzado-5 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-avanzado-5 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-19",
+      "content_hash": "51c59d0a244ff9298fcf528674e092044055b52cf9a104783a09ef3db62be1db",
+      "objective_ids": [
+        "VC-05",
+        "VC-01",
+        "VC-03"
+      ],
+      "sourceIds": [
+        "vocab-quiz-32",
+        "vocab-quiz-35",
+        "reading-avanzado-6-3--quiz"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-05/VC-01/VC-03 a certeza verbal, paráfrasis y confusión causal.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto certeza verbal, paráfrasis y confusión causal."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de ausencia de dudas, reformulación fiel y medias iniciales determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al tomar el tono categórico como prueba."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para certeza verbal, paráfrasis y confusión causal."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica ausencia de dudas, reformulación fiel y medias iniciales."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver certeza verbal, paráfrasis y confusión causal."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre certeza verbal, paráfrasis y confusión causal. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de certeza verbal, paráfrasis y confusión causal en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-avanzado-19 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-avanzado-19 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-20",
+      "content_hash": "de45ab89eddaa97c18ff53fad2b4fef4782ca37cdd1a9b43c97eb358b1d5e4a9",
+      "objective_ids": [
+        "VC-03",
+        "VC-05",
+        "VC-02"
+      ],
+      "sourceIds": [
+        "vocab-quiz-33",
+        "reading-avanzado-6-3--quiz",
+        "reading-avanzado-7-3--quiz"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-03/VC-05/VC-02 a anacronismo, confusores e incidencia.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto anacronismo, confusores e incidencia."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de batalla antigua, diferencias previas e inundaciones reales determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al confundir registro con ocurrencia."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para anacronismo, confusores e incidencia."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica batalla antigua, diferencias previas e inundaciones reales."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver anacronismo, confusores e incidencia."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre anacronismo, confusores e incidencia. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de anacronismo, confusores e incidencia en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-avanzado-20 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-avanzado-20 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-21",
+      "content_hash": "c8beab5b0b0bc525d967ae5d2f27b1fbe6bb7539baa706f94a80d6513c69c93c",
+      "objective_ids": [
+        "VC-03",
+        "VC-02"
+      ],
+      "sourceIds": [
+        "vocab-quiz-34",
+        "reading-avanzado-7-3--quiz",
+        "reading-avanzado-8-3--quiz"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-03/VC-02 a alusión, frecuencia efectiva y procedencia.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto alusión, frecuencia efectiva y procedencia."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de leyenda anterior, inundaciones y resumen sin fecha determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al confundir descripción y origen."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para alusión, frecuencia efectiva y procedencia."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica leyenda anterior, inundaciones y resumen sin fecha."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver alusión, frecuencia efectiva y procedencia."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre alusión, frecuencia efectiva y procedencia. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de alusión, frecuencia efectiva y procedencia en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-avanzado-21 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-avanzado-21 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-22",
+      "content_hash": "97dbd7f8f7827bd044b885ce5794eca496b998fa2712a44808938cd97066ae95",
+      "objective_ids": [
+        "VC-01",
+        "VC-03"
+      ],
+      "sourceIds": [
+        "vocab-quiz-35",
+        "reading-avanzado-8-3--quiz",
+        "vocab-quiz-19"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-01/VC-03 a paráfrasis, autoría y polisemia.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto paráfrasis, autoría y polisemia."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de idea conservada, anonimato y relación entre acepciones determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al tomar copia literal por reformulación."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para paráfrasis, autoría y polisemia."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica idea conservada, anonimato y relación entre acepciones."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver paráfrasis, autoría y polisemia."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre paráfrasis, autoría y polisemia. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de paráfrasis, autoría y polisemia en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-avanzado-22 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-avanzado-22 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-23",
+      "content_hash": "60ed7ad52452f7742518f53625232022caf3b2c0afd85602cdd3a0dbf9ca6928",
+      "objective_ids": [
+        "VC-03",
+        "VC-02"
+      ],
+      "sourceIds": [
+        "reading-avanzado-6-3--quiz",
+        "vocab-quiz-20",
+        "vocab-quiz-21"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-03/VC-02 a confusión causal, connotación y denotación.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto confusión causal, connotación y denotación."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de medias iniciales, esperanza y objeto físico determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al intercambiar evocación y referencia literal."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para confusión causal, connotación y denotación."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica medias iniciales, esperanza y objeto físico."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver confusión causal, connotación y denotación."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre confusión causal, connotación y denotación. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de confusión causal, connotación y denotación en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-avanzado-23 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-avanzado-23 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-24",
+      "content_hash": "1386aeddf4ff5753cfe4d35a17813e80599c2dcb56280699d61e72e0b594fda4",
+      "objective_ids": [
+        "VC-02",
+        "VC-03"
+      ],
+      "sourceIds": [
+        "reading-avanzado-7-3--quiz",
+        "vocab-quiz-21",
+        "vocab-quiz-22"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-02/VC-03 a incidencia, significado directo y ambivalencia.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto incidencia, significado directo y ambivalencia."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de inundaciones, objeto físico y reacciones contrapuestas determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al equiparar el conteo de avisos con hechos."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para incidencia, significado directo y ambivalencia."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica inundaciones, objeto físico y reacciones contrapuestas."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver incidencia, significado directo y ambivalencia."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre incidencia, significado directo y ambivalencia. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de incidencia, significado directo y ambivalencia en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-avanzado-24 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-avanzado-24 7 143.0.7499.0"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-25",
+      "content_hash": "c80aa827c97db83a929a97c0a6e83443d4eb131e22981a67e7b5762656cc161d",
+      "objective_ids": [
+        "VC-03",
+        "VC-02"
+      ],
+      "sourceIds": [
+        "reading-avanzado-8-3--quiz",
+        "vocab-quiz-22",
+        "vocab-quiz-23"
+      ],
+      "PC": "Sustituir cada término y comprobar el sentido por pistas locales antes de integrar. Transferencia sin ayuda de VC-03/VC-02 a origen, ambivalencia y causa subyacente.",
+      "oracle_status": "VERIFIED",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "Precisar en contexto origen, ambivalencia y causa subyacente."
+        },
+        "B": {
+          "score": 4,
+          "reason": "La evidencia de resumen anónimo, oposición emocional y explicación de síntomas determina las tres elecciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Contrastes equiparados en longitud y frecuencia. Error plausible al confundir síntoma y fundamento."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Tres consignas rotuladas y una síntesis para origen, ambivalencia y causa subyacente."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La devolución distingue la fuente fallida y explica resumen anónimo, oposición emocional y explicación de síntomas."
+        },
+        "F": {
+          "score": 3,
+          "reason": "avanzado por distinciones abstractas entre dominios al resolver origen, ambivalencia y causa subyacente."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada con tres compromisos independientes sobre origen, ambivalencia y causa subyacente. Ninguna pareja autoriza crédito."
+        },
+        "H": {
+          "score": 3,
+          "reason": "Elecciones, bloqueo, devolución y avance de origen, ambivalencia y causa subyacente en catorce recorridos Chromium."
+        }
+      },
+      "decision": "APTO",
+      "profiles": [
+        "390 m3-reading-vocabulario-en-contexto-quiz-avanzado-25 7 143.0.7499.0",
+        "1365 m3-reading-vocabulario-en-contexto-quiz-avanzado-25 7 143.0.7499.0"
+      ]
+    }
+  ]
+}

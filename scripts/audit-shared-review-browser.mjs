@@ -124,6 +124,44 @@ const successors=reviewed.map(candidate=>{
 assert.equal(successors.length,51);
 assert.equal(new Set(successors.map(r=>r.id)).size,51);
 assert.equal(successors.filter(r=>r.id.startsWith('m2-reading-vocabulario-en-contexto-')).length,15);
+const contrasts=JSON.parse(execFileSync('bun',['-e',`
+ import {readingPool} from "./src/lib/reading.ts";
+ const items=["principiante","intermedio","avanzado"].flatMap(level=>readingPool(level,"Vocabulario en contexto","quiz")).filter(q=>q.sourceContrast);
+ process.stdout.write(JSON.stringify(items));
+`],{encoding:'utf8',maxBuffer:4*1024*1024}));
+const triples=contrasts.filter(q=>q.id.startsWith('m3-'));
+const livePairs=contrasts.filter(q=>q.id.startsWith('m2-'));
+assert.equal(livePairs.length,15);
+for(const q of livePairs){
+ const record=successors.find(x=>x.id===q.id);
+ const {sourceContrast,...base}=q;
+ assert.deepEqual({...base,...sourceContrast},record.candidate);
+ record.runtime=q;
+ record.content_sha256=sha(JSON.stringify(q));
+}
+assert.equal(new Set(triples.map(q=>q.id)).size,21);
+const thirdCues=[...vocabularyCues,
+ ['de dos a cinco tardes','cinco tardes semanales en lugar de dos'],
+ ['trasplantó la planta','ser vivo vegetal'],
+ ['no como metáfora','sentido exacto de las palabras'],
+ ['ambas versiones de los hechos','comparar elementos'],
+ ['entre entusiasmo y desconfianza','valoraciones opuestas'],
+ ['no admitía dudas','modo categórico'],
+ ['explicaba los síntomas','presente como fundamento']
+];
+function solveThree(passage,options){
+ const parts=passage.split(/FUENTE [ABC]\n/).slice(1);
+ assert.equal(parts.length,3);
+ const targets=parts.map(part=>{
+  const matches=thirdCues.filter(([cue])=>part.includes(cue));
+  assert.equal(matches.length,1,part.slice(0,70));
+  return matches[0][1];
+ });
+ const hits=options.filter(s=>targets.every((target,j)=>s.split(/; Fuente [BC]: /)[j].includes(target)));
+ assert.equal(hits.length,1);
+ return hits[0];
+}
+const tripleRecords=[];
 
 // Independently reviewed visible solutions for the actual candidate stimuli.
 // This oracle is not imported from the candidate or from its answer fields.
@@ -252,10 +290,10 @@ try{
      await page.goto(origin+'/?route=idea-pair');
      page.setDefaultTimeout(6000);
      let round=0;
-     for(const {id,content_sha256,candidate,expected} of [...pairs,...successors]){
+     for(const {id,content_sha256,candidate,expected,runtime} of [...pairs,...successors]){
       const paths=[];
       for(const [i,choice] of candidate.options.entries()){
-       await page.evaluate(item=>window.dispatchEvent(new CustomEvent('idea-pair',{detail:item})),candidate);
+       await page.evaluate(item=>window.dispatchEvent(new CustomEvent('idea-pair',{detail:item})),runtime??candidate);
        const view=page.locator('main[data-round="'+(++round)+'"]');
        const buttons=view.getByRole('button');
        await buttons.nth(3).waitFor();
@@ -283,6 +321,49 @@ try{
       writeFileSync(join(out,historical?'idea-pairs.json':'reading-successors.json'),JSON.stringify({checkout,records,new_pass:0}));
      }
      assert.equal(round,220+204);
+     for(const candidate of triples){
+      const {id,sourceContrast:{options,explanation}}=candidate;
+      const expected=solveThree(candidate.passage,options);
+      assert.equal(expected,options[candidate.answer],id);
+      assert.throws(()=>solveThree('',options));
+      assert.throws(()=>solveThree(candidate.passage,[...options,expected]));
+      const key=expected.slice(10).split(/; Fuente [BC]: /),paths=[];
+      for(let trial=0;trial<7;trial++){
+       await page.evaluate(item=>window.dispatchEvent(new CustomEvent('idea-pair',{detail:item})),candidate);
+       const view=page.locator('main[data-round="'+(++round)+'"]');
+       const buttons=view.getByRole('button');
+       await view.locator('input').nth(5).waitFor();
+       assert.equal(await buttons.count(),1);
+       for(let j=0;j<3;j++){
+        assert.ok(await buttons.first().isDisabled());
+        const field=view.locator('fieldset').nth(j);
+        const i=(await field.locator('label').allTextContents()).indexOf(key[j]);
+        assert.ok(i===0||i===1);
+        await field.locator('input').nth(trial===4+j?1-i:i).press('Space');
+       }
+       await buttons.first().press('Enter');
+       await buttons.nth(3).waitFor();
+       assert.equal(await view.locator('input:enabled').count(),0);
+       assert.deepEqual(await buttons.allTextContents(),options);
+       assert.equal(await page.locator('body').getAttribute('data-result'),null);
+       const option=trial<4?trial:options.indexOf(expected);
+       await buttons.nth(option).press('Enter');
+       const text=await view.getByTestId('learning-feedback').textContent();
+       assert.ok(text.includes(expected)&&text.includes(explanation));
+       if(trial>=4)assert.ok(text.includes('inicial en '+'ABC'[trial-4]));
+       const correct=trial===options.indexOf(expected);
+       assert.equal(await page.locator('body').getAttribute('data-result'),String(correct));
+       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+       const next=view.getByRole('button',{name:/Siguiente/});
+       assert.ok(await next.evaluate(el=>el===document.activeElement));
+       await next.press('Enter');
+       assert.equal(await page.locator('body').getAttribute('data-advanced'),String(round));
+       paths.push({option,incorrectSource:trial<4?null:'ABC'[trial-4],correct});
+      }
+      tripleRecords.push({id,content_sha256:sha(JSON.stringify(candidate)),engine,version:browser.version(),profile,viewport,paths});
+     }
+     assert.equal(round,220+204+147);
+     writeFileSync(join(out,'vocabulary-triples.json'),JSON.stringify({checkout,records:tripleRecords,new_pass:0}));
      assert.equal(await page.evaluate(()=>localStorage.length),0);
      page.setDefaultTimeout(30000);
     }

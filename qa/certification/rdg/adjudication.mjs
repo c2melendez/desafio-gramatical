@@ -186,6 +186,16 @@ export function operationsReceipts(context,read=path=>readFileSync(path)){
  * independently established; the local function cannot authenticate remote CI. */
 export function admitReviewedRecords(index,dossiers,records,publication,context){
  need(['7.9','7.10','7.11'].includes(context.criteria_revision)&&dossiers.criteria_revision===context.criteria_revision&&dossiers.scope===context.scope&&dossiers.repository===context.repository&&Array.isArray(records)&&records.length>0,'invalid native admission scope');
+ // Pages R241. Preserve the historical Render branch for prior receipts.
+ if(publication.provider==='github-pages'){
+  const p=publication;
+  need(context.scope==='ESPANOL-01'&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.11'&&
+   records.every(r=>r.subtema==='Vocabulario en contexto'&&/^m[23]-reading-vocabulario-en-contexto-quiz-/.test(r.id))&&
+   [p.pr_ci,p.production_ci,p.production_ci_job,p.browser_job,p.pages_run,p.pages_build,p.pages_deploy,p.artifact].every(n=>Number.isSafeInteger(n)&&n>0)&&
+   p.pr_ci_status==='SUCCESS'&&p.production_ci_status==='SUCCESS'&&p.build_status==='SUCCESS'&&p.deploy_status==='SUCCESS'&&
+   p.workflow==='pages-docente.yml'&&p.branch==='main'&&p.revision_docente===p.published_sha&&p.published_sha===p.checkout&&
+   [p.published_sha,p.review_head].every(v=>/^[a-f0-9]{40}$/.test(v))&&hex(p.artifact_sha256),'Pages publication proof required');
+ }else
  need(publication.production_ci_status==='SUCCESS'&&publication.render_status==='LIVE_WHEN_OBSERVED'&&/^[a-f0-9]{40}$/.test(publication.published_sha)&&Number.isSafeInteger(publication.production_ci)&&publication.production_ci>0&&text(publication.render_deploy)&&publication.pr_ci_status==='SUCCESS'&&/^[a-f0-9]{40}$/.test(publication.review_head)&&Number.isSafeInteger(publication.pr_ci)&&publication.pr_ci>0,'publication proof required');
  const indexed=new Map(index.entries.map(e=>[e.id,e])),assessed=new Map(dossiers.records.map(r=>[r.id,r])),seen=new Set();
  need(indexed.size===index.entries.length&&assessed.size===dossiers.records.length,'duplicate native admission input');

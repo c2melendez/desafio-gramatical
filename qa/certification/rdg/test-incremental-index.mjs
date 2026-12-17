@@ -1445,14 +1445,16 @@ test('R240: solo quince sustituciones exactas en 450 plazas, M4 y PC por ID',asy
    if(JSON.stringify(q)!==JSON.stringify(models.get(q.id)))changed.push(q.id);
   }
  }
- assert.deepEqual(changed.sort(),rows.map(r=>r.id).sort());
+ assert.deepEqual(changed.filter(id=>id.startsWith('m2-')).sort(),rows.map(r=>r.id).sort());
+ assert.equal(changed.filter(id=>!id.startsWith('m2-')).length,21);
  for(const r of rows){
   const {id,candidate:q,candidate_sha256:h}=r.candidate.sourceIds.includes('reading-principiante-1-3--quiz')?reviewOrchardAgreement(r):r;
-  assert.deepEqual(models.get(id),q);
-  assert.equal(current.get(id),h);
+  const {sourceContrast,...base}=models.get(id);
+  assert.deepEqual({...base,...sourceContrast},q);
   const d=records.find(x=>x.id===id);
-  assert.equal(d.content_hash,h);
-  assert.deepEqual(selected.find(x=>x.id===id),{id,content_sha256:h,objective_ids:d.objective_ids});
+  assert.equal(d.visible_sha256,h);
+  assert.equal(d.content_hash,current.get(id));
+  assert.deepEqual(selected.find(x=>x.id===id),{id,content_sha256:d.content_hash,objective_ids:d.objective_ids});
   assert.deepEqual(verifyVocabularyWords(q).omittable,[]);
   assert.equal(d.oracle_status,'VERIFIED');
   assert.ok(d.PC&&d.objective_ids.length);
@@ -1464,4 +1466,44 @@ test('R240: solo quince sustituciones exactas en 450 plazas, M4 y PC por ID',asy
    assert.deepEqual(p.paths,q.options.map((_,option)=>({option,correct:option===q.answer})));
   }
  }
+});
+
+test('R241: tres decisiones antes de ver las combinaciones, sin crédito parcial',async()=>{
+ const {readingPool,readingSeedPool}=await import('../../../src/lib/reading.ts');
+ const {sourceColumns,sourceQuestions,gradeSources}=await import('../../../src/lib/vocabulary-source-check.ts');
+ const {reviewVocabularyWords,reviewOrchardAgreement}=await import('./vocabulary-r237.mjs');
+ const read=p=>JSON.parse(readFileSync(p));
+ const front=read('qa/certification/rdg/continuity-v240.json').fronts.find(f=>f.r240_path);
+ const rows=(await reviewVocabularyWords(read(front.r236_path))).filter(x=>x.id.startsWith('m3-'));
+ const delivered=new Map();
+ for(const level of ['principiante','intermedio','avanzado']){
+  const seed=readingSeedPool(level,front.scope.subtopic,'quiz');
+  for(const item of readingPool(level,front.scope.subtopic,'quiz')){
+   if(item.sourceContrast&&item.id.startsWith("m3-"))delivered.set(item.id,item);
+   else if(!item.id.startsWith('m2-'))assert.deepEqual(item,seed.find(s=>s.id===item.id));
+  }
+ }
+ assert.equal(delivered.size,21);
+ let before=0,after=0,paths=0,hits=0;
+ for(const row of rows){
+  const {candidate:q,observed}=row.candidate.sourceIds.includes('reading-principiante-1-3--quiz')?reviewOrchardAgreement(row):row;
+  before+=observed.omittable.length;
+  const {sourceContrast:c,...item}=delivered.get(q.id);
+  assert.deepEqual({...item,...c},q);
+  const tasks=sourceQuestions(item.question,c.options),key=sourceColumns(c.options[item.answer]);
+  for(let i=0;i<3;i++){
+   assert.equal(tasks[i].choices.length,2);
+   const omitted=key.with(i,'');
+   if(gradeSources(omitted,item.answer,c,item.answer).correct)after++;
+   assert.deepEqual(gradeSources(key.with(i,tasks[i].choices.find(x=>x!==key[i])),item.answer,c,item.answer),{errors:['ABC'[i]],correct:false});
+  }
+  for(let mask=0;mask<8;mask++)for(let choice=0;choice<4;choice++){
+   const answers=tasks.map((t,j)=>t.choices[(mask>>j)&1]);
+   const result=gradeSources(answers,choice,c,item.answer);
+   assert.equal(result.correct,choice===item.answer&&answers.every((x,j)=>x===key[j]));
+   paths++;if(result.correct)hits++;
+  }
+ }
+ assert.deepEqual({before,after,paths,hits},{before:63,after:0,paths:672,hits:21});
+ assert.throws(()=>sourceColumns('Fuente A: aislada'));
 });

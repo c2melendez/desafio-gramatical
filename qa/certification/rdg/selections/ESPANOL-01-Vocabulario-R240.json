@@ -62,7 +62,7 @@
   "items": [
     {
       "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-2",
-      "content_sha256": "03599f74cdd2a34b45d0123c3d2435495c7412a2c7e604ee54d2481803965347",
+      "content_sha256": "b8a191ef37a9dc48c8e2db09b3add0270d343c29725c09cd6944ef0d99cd5fe1",
       "objective_ids": [
         "VC-04",
         "VC-03"
@@ -70,14 +70,14 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-3",
-      "content_sha256": "91afb736904be1b149d23f39d562bcddfa41d790462de96875d5197ecf54a227",
+      "content_sha256": "757866a973a4efe753ecf6ef1f444edf555c5388fd3907211315eaece283bfc9",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-1",
-      "content_sha256": "8281fad7fd60d10cd8af30bf3d2110dd4b932df4684c0e617d0b86525c64b710",
+      "content_sha256": "7e74325b5830c58058531447dab32c057823c43c2a590e3eeb0b41e84d19054f",
       "objective_ids": [
         "VC-02",
         "VC-01"
@@ -85,7 +85,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-12",
-      "content_sha256": "c5bc499f972fdf88e081a0f0e50846e8eaf8f1261648ad80711ec32f1aaecf47",
+      "content_sha256": "d3317cb19fb44162e9fc5c767bd3f7b325cf3270476af966d8fcfb993d497b25",
       "objective_ids": [
         "VC-05",
         "VC-03"
@@ -93,7 +93,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-13",
-      "content_sha256": "48750589f7232798be71697f80daaaa1860bfa300d17620a62c87990820173fb",
+      "content_sha256": "e5742321dcbbfc0d22b36d075706314d4a897c9161a5b5193104f170cb4793bb",
       "objective_ids": [
         "VC-04",
         "VC-01"
@@ -101,7 +101,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-14",
-      "content_sha256": "7ce517be721bbdcc7a9b7d1d9e042644d894f8920e7ba53da71a8c54b2278632",
+      "content_sha256": "f96a0dd1c20ce912455cc1c58d5b6a8cde936d061801829fe13fd81a292f39f5",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -109,14 +109,14 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-15",
-      "content_sha256": "0055451d135478af26ccc5bd498e1e3c928cbe98aaec9a6612f26aaa9deb277c",
+      "content_sha256": "996a9c06d3ac9a5fd36802d63cb2a6662fd6b5947d3bb44d4954a69c30e98fa9",
       "objective_ids": [
         "VC-01"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-16",
-      "content_sha256": "db97b13ed3b1e46149f1715345bfa77f2a7da0e3a7ff7f0feaf24261f39c8294",
+      "content_sha256": "d7fa503dd7732bfd74508f13e16ccdc1edd6ff2f8781f378b6f63d38b7a3147e",
       "objective_ids": [
         "VC-02",
         "VC-03"
@@ -124,7 +124,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-5",
-      "content_sha256": "31ade8edac2fcb7212914a19c4eb25964587ed7805f75b36336230aa112aeb97",
+      "content_sha256": "f534d1bd72ab1190cef76c8581028217b9145a290fd305cb446e0af56a35b4b7",
       "objective_ids": [
         "VC-03",
         "VC-05"
@@ -132,7 +132,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-6",
-      "content_sha256": "a51c3f1d28da3a6a0d5a45ffdb11e347af8366458b162b1d14935fc8fba2a516",
+      "content_sha256": "d401f9a0b106c7616edcf31b08450ae2280757faa32dedbf996e92498f2e4456",
       "objective_ids": [
         "VC-01",
         "VC-02"
@@ -140,14 +140,14 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-7",
-      "content_sha256": "2d84144c8bba059e9e26d38e4abeea0d71a36a0c06f4336b2ca72132cc27a2d5",
+      "content_sha256": "5b73a1b69f727ec4a445bc6fb0223c18c277ddb4c16bc853742d25cdeeb5184c",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-8",
-      "content_sha256": "1866d4c84f5aeda2c7283e666fe6948144d9e377491f4a8b422a209e306caddb",
+      "content_sha256": "0b916fe8c21b500cce620069235b09ecd6661c3453ef144d3eff6baa37c81029",
       "objective_ids": [
         "VC-02",
         "VC-03"
@@ -155,21 +155,21 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-9",
-      "content_sha256": "6ab3dc16c0e604b2a588a0cf6dfd4d6863a7f91606d949436bf1edf27df6dde0",
+      "content_sha256": "03e12dd3221ee1be6bbf8e7d6c2605bb68e719e7328c04fdd91ceced8d46e01c",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-24",
-      "content_sha256": "dbc71fc2d5dfc842c8a69915e6228766ce062c9de44a617660585f4358f3b30e",
+      "content_sha256": "64eeed9812ce0145183c5889b3138fa08ec3bff6e5864811d5b862dc2601b7c3",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-25",
-      "content_sha256": "59b679ca5c987b0ab83b2bfe3a12b45e222f56449e743e511bb6aaf04929ddea",
+      "content_sha256": "b86bbf9dc9e321f1a601425504f96323600351611836ad437692d154a3b6cf99",
       "objective_ids": [
         "VC-03",
         "VC-02"
