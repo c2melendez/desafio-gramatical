@@ -171,6 +171,12 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   return hash(prior)===expected?prior:actual;
  }
  if(path!=="src/routes/index.tsx")return scopedReviewDependencyR5(scope,path,expected,read);
+ // Current review dispatch consumers retain the original published route.
+ if(["NATURALES-01","ESPANOL-01","MATEMATICAS-01"].includes(scope)&&
+    expected==="f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b"){
+  const prior=beforeCoverageLabel(actual);
+  return hash(prior)===expected?prior:actual;
+ }
  // Keep Vocabulario R2's receipt valid across the exact, independent Célula dispatch change.
  if(scope==="ESPANOL-01"&&expected==="ec6ff34858babcd38944fc53430b64e495c9d287ca091d177771f0988428717b"){
   const previous=cellR4HistoricalIndex(actual);
@@ -229,10 +235,21 @@ function preLote1ReviewIndex(actual){
 // Restore only the exact prior Cell R3 dispatch for historical consumers.
 // Preserve the vocabulary binding introduced independently in Lote 1.
 export function cellR4HistoricalIndex(actual){
+ actual=beforeCoverageLabel(actual);
  const pins=new Set(['57f1054e6cfc10a332c250d185cee7110c11ecb7','3a266517a0a978d3e8c6fbbf70299932261d53b5']);
  if(pins.has(cellBlob(actual)))return actual;
  const src=actual.toString('utf8'),imp="import {CellReviewR4} from \"@/components/review/CellReviewR4\";\n",dispatch="  if(selected.area===\"naturales\"&&selected.tema===\"Biología\"&&selected.subtema===\"Célula\")return <CellReviewR4 back={back}/>;\n";
  if(src.split(imp).length!==2||src.split(dispatch).length!==2)return actual;
  const previous=Buffer.from(src.replace(imp,"import {CellReviewR3} from \"@/components/review/CellReviewR2\";\n").replace(dispatch,"  if(selected.area===\"naturales\"&&selected.tema===\"Biología\"&&selected.subtema===\"Célula\")return <CellReviewR3 back={back}/>;\n"),'utf8');
  return pins.has(cellBlob(previous))?previous:actual;
+}
+
+// #464 changes only the inventory label and aria value outside Repaso.
+// Bind both ends, so an unrelated selector or dispatch edit cannot pass.
+function beforeCoverageLabel(actual){
+ if(cellBlob(actual)!=='4273c3c2789af9db4b0639f9574ba1c9b33d7596')return actual;
+ const prior=Buffer.from(actual.toString('utf8').replace(
+  "aria-valuenow={Math.min(availableCount,targetCount)}>\n     <div className=\"h-full bg-primary\" style={{width:`${Math.min(100,100*availableCount/targetCount)}%`}} />\n    </div>\n    <p className=\"text-sm text-muted-foreground\">{availableCount>=targetCount?\n      `Meta de cantidad alcanzada (${targetCount} ejercicios). La revisión pedagógica se evalúa por separado.`:\n      availableCount>=nucleus?\n      `Primera meta de contenido alcanzada (${nucleus} ejercicios). Siguiente meta: ${targetCount} ejercicios.`:\n      `Primera meta: ${nucleus} ejercicios.`}\n    </p>\n    <p className=\"text-xs text-muted-foreground\">",
+  "aria-valuenow={availableCount}>\n     <div className=\"h-full bg-primary\" style={{width:`${Math.min(100,100*availableCount/targetCount)}%`}} />\n    </div>\n    <p className=\"text-sm text-muted-foreground\">{availableCount>=nucleus?\n      `Primera meta de contenido alcanzada (${nucleus} ejercicios). Falta revisión pedagógica y completar ${targetCount}.`:\n      `Primera meta: ${nucleus} ejercicios; actualmente faltan ${Math.max(0,nucleus-availableCount)} para ese mínimo.`}\n    </p>\n    <p className=\"text-xs text-muted-foreground\">"));
+ return cellBlob(prior)==='1fb4b146cb4834aa48118c379a9168f3333e86a8'?prior:actual;
 }

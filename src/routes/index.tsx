@@ -161,12 +161,14 @@ function Home() {
      <p className="text-sm font-bold">{availableCount} / {targetCount} ejercicios registrados</p>
     </div>
     <div className="h-3 overflow-hidden rounded-full bg-muted border border-foreground" role="progressbar"
-     aria-label="Progreso hacia la meta de contenido" aria-valuemin={0} aria-valuemax={targetCount} aria-valuenow={availableCount}>
+     aria-label="Progreso hacia la meta de contenido" aria-valuemin={0} aria-valuemax={targetCount} aria-valuenow={Math.min(availableCount,targetCount)}>
      <div className="h-full bg-primary" style={{width:`${Math.min(100,100*availableCount/targetCount)}%`}} />
     </div>
-    <p className="text-sm text-muted-foreground">{availableCount>=nucleus?
-      `Primera meta de contenido alcanzada (${nucleus} ejercicios). Falta revisión pedagógica y completar ${targetCount}.`:
-      `Primera meta: ${nucleus} ejercicios; actualmente faltan ${Math.max(0,nucleus-availableCount)} para ese mínimo.`}
+    <p className="text-sm text-muted-foreground">{availableCount>=targetCount?
+      `Meta de cantidad alcanzada (${targetCount} ejercicios). La revisión pedagógica se evalúa por separado.`:
+      availableCount>=nucleus?
+      `Primera meta de contenido alcanzada (${nucleus} ejercicios). Siguiente meta: ${targetCount} ejercicios.`:
+      `Primera meta: ${nucleus} ejercicios.`}
     </p>
     <p className="text-xs text-muted-foreground">Los escenarios compartidos entre mecánicas se cuentan por juego, pero no equivalen a problemas totalmente independientes. Esta cifra indica cantidad, no certificación del contenido.</p>
    </section>

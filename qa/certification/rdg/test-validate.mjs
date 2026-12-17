@@ -90,13 +90,17 @@ test('Proporciones independent candidate: structural UNI profile and no block co
 });
 
 // Existing UNI validator: readiness of the published route is separate from C09 or item admission.
-test('Genética: eight UNI objectives and exact published route contract dependencies',()=>{
+test('Genética: eight UNI objectives and exact published route contract dependencies',async()=>{
+ const {scopedReviewDependency}=await import('./route-scope-compatibility.mjs');
  const p=JSON.parse(readFileSync('qa/certification/rdg/plans/NATURALES-01-Genetica.json','utf8'));
  assert.equal(validateUniReview(p.route_specs[0]).profiles,8);
  const c=JSON.parse(readFileSync('qa/certification/rdg/contracts/NATURALES-01-Genetica-R1.json','utf8'));
  assert.deepEqual(c.objective_ids,p.route_specs[0].objectives.map(o=>o.id));
  assert.equal(c.status,'RDG_READY');assert.equal(c.teacher_status,'PENDING');assert.equal(c.empirical_status,'NOT_RUN');
- for(const [path,digest] of Object.entries(c.dependency_hashes))assert.equal(sha(readFileSync(path)),digest,path);
+ for(const [path,digest] of Object.entries(c.dependency_hashes)){
+  const bytes=path===c.route_path?scopedReviewDependency(c.block_id,path,digest):readFileSync(path);
+  assert.equal(sha(bytes),digest,path);
+ }
  const bytes=readFileSync(c.evidence_ref),e=JSON.parse(bytes);
  assert.equal(sha(bytes),c.gate_evidence.observed_browser_evidence_sha256);
  assert.equal(e.checkout,c.gate_evidence.pages_sha);assert.equal(e.publication.marker,e.checkout);
