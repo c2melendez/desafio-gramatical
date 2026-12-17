@@ -375,6 +375,14 @@
           "objective_ids": [
             "GE-08"
           ]
+        },
+        {
+          "prompt": "En un registro de 18 plantas diploides, 6 tienen genotipo NN y 7 tienen genotipo Nn. Las restantes tienen genotipo nn. ¿Cuántas copias del alelo n hay en las 18 plantas?",
+          "solution": "17",
+          "oracle": "De las 36 copias, 6 × 2 + 7 = 19 son N. Las otras 17 son n. Contar individuos con n produce 12, no la cantidad de copias.",
+          "objective_ids": [
+            "GE-02"
+          ]
         }
       ],
       "games": [

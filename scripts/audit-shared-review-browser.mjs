@@ -146,7 +146,7 @@ const specs=[
  {scope:'inference',title:'Inferencias',prefix:'IN',guided:['El grupo probablemente no verá esa función','La humedad dificultó que las piezas estuvieran listas','El sistema nuevo pudo contribuir, pero no se aisló su efecto'],transfer:['Nuria probablemente busca algo que olvidó','Dependía de información que todavía no estaba disponible','El horario pudo ayudar, pero la gratuidad también pudo influir']},
  {scope:'critical',title:'Lectura crítica',prefix:'LC',guided:['La afirmación de que es el espacio más acogedor','Mediciones comparables de gradas cubiertas y descubiertas en horarios equivalentes','El anuncio busca persuadir y la selección desconocida limita la generalización'],transfer:['El registro contradice la cifra del acta: en junio solo constan 4 reparaciones terminadas','Los tiempos de espera antes y después, con demanda y personal comparables','La selección de casos y la ausencia de comparación impiden establecer superioridad general']},
  {scope:'vocabulary',title:'Vocabulario en contexto',prefix:'VC',guided:['Pérdida','Breve','Nivel del edificio','La intervención se puede deshacer donde se conserva el barniz original','Como fecha posible, pendiente de comprobación'],transfer:['Cambiar la fecha','A intervalos','Grupo organizado para colaborar','Las correas de los relojes de la serie L pueden sustituirse entre sí','Guardar semillas es una posibilidad que aún requiere pruebas']},
- {scope:'genetics',title:'Genética',prefix:'GE',guided:['La información de la región de ADN se transcribe en ARN','50 %','El ambiente puede influir en el fenotipo aun con genotipos iguales','A y O','Alteración numérica cromosómica','B+','Las hijas XX','La variante somática se detectó en piel, sin evidencia de transmisión germinal'],transfer:['ARN mensajero','25 %','Una comparación directa de las secuencias de ADN relevantes','A y B','Secuencia con sustitución; número de cromosomas habitual.','A−','De la madre','Se observó un cambio de color. Falta comprobar su transmisión.']}
+ {scope:'genetics',title:'Genética',prefix:'GE',guided:['La información de la región de ADN se transcribe en ARN','50 %','El ambiente puede influir en el fenotipo aun con genotipos iguales','A y O','Alteración numérica cromosómica','B+','Las hijas XX','La variante somática se detectó en piel, sin evidencia de transmisión germinal'],transfer:['ARN mensajero','25 %','Una comparación directa de las secuencias de ADN relevantes','A y B','Secuencia con sustitución; número de cromosomas habitual.','A−','De la madre','Se observó un cambio de color. Falta comprobar su transmisión.','17']}
 ];
 specs.push({scope:'connectors',title:'Conectores',prefix:'CN',
   guided:['Cedió el soporte. Por eso se desprendió el rótulo.','Sin embargo','En la ruta norte se registraron menos retrasos, pero no hay datos para comparar con la sur.'],
@@ -193,6 +193,24 @@ try{
       await page.locator('#task-IH-T'+(i+1)).waitFor();
       assert.equal(await feedback.count(),0);
       assert.ok(await btn('Comprobar').isDisabled());
+     }
+     if(spec.scope==='genetics'&&i===8){
+      // Independent count by complement. Distinguish plants from allele copies.
+      const expected=2*18-(2*6+7);
+      assert.equal(key,String(expected));
+      for(const [option,cause] of [['12','12 plantas'],['19','N mayúscula'],['10','siete Nn']]){
+       await group.getByRole('button',{name:option,exact:true}).press('Enter');
+       await btn('Comprobar').press('Enter');
+       await feedback.getByText(cause,{exact:false}).waitFor();
+       assert.equal(await btn('Intentar de nuevo').count(),0);
+       await page.reload();
+       await page.locator('#task-GE-T9').waitFor();
+       assert.equal(await bridge.count(),0);
+       assert.equal(await btn('Necesito una pista').count(),0);
+       assert.equal(await feedback.count(),0);
+       assert.ok(await btn('Comprobar').isDisabled());
+      }
+      console.log('ADM_GE_T9_DISTRACTORS '+JSON.stringify({engine,profile,checked:3}));
      }
      if(spec.scope==='connectors'&&i===0){
       // Both versions preserve causation. Only one follows the requested order.
