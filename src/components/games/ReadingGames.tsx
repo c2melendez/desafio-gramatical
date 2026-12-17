@@ -116,7 +116,9 @@ export function ReadingInference({item,report,next,isLast}:GameProps<ReadingChal
 function SingleInference({item,report,next,isLast}:GameProps<ReadingChallenge|MainIdeaChoiceCase|InferenceChoiceCase|CriticalChoiceCase|NewReadingChoice|AnalysisChoice|CompareChoice|FigurativeChoiceCase>){
  const [order]=useState(()=>{
   const indices=item.options.map((_,i)=>i);
-  return item.id.startsWith("reading-main-quiz-v1-")?shuffle(indices):indices;
+  const vocabularyBase=item.subtopic==="Vocabulario en contexto"&&
+    /^reading-(?:principiante-2|intermedio-[3-5]|avanzado-[6-8])-3--quiz$/.test(item.id);
+  return item.id.startsWith("reading-main-quiz-v1-")||vocabularyBase?shuffle(indices):indices;
  });
  const [pick,setPick]=useState<number|null>(null);
  const choose=(i:number)=>{
