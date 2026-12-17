@@ -1,3 +1,4 @@
+import {vocabularyM2} from "./vocabulary-quiz-m2";
 import {m2ReadingPool} from "./m2-reading";
 import {m3ReadingPool} from "./m3-reading";
 import type {Level,Mode} from "./grammar";
@@ -227,7 +228,7 @@ export const READING_BANK:ReadingChallenge[]=SEEDS.flatMap((seed,seedIndex)=>REA
  };
 }));
 export type ReadingItem=ReadingChallenge|MainIdeaChoiceCase|MainIdeaDetectiveCase|MainIdeaReconstructCase|InferenceDetectiveCase|InferenceChoiceCase|InferenceReconstructCase|CriticalDetectiveCase|CriticalChoiceCase|CriticalReconstructCase|NewReadingDetective|NewReadingChoice|NewReadingReconstruct|AnalysisDetective|AnalysisChoice|AnalysisReconstruct|CompareDetective|CompareChoice|CompareReconstruct|FigurativeDetectiveCase|FigurativeChoiceCase|FigurativeReconstructCase;
-export function readingPool(level:Level,subtopic:ReadingSubtopic,mode:Mode):ReadingItem[]{
+export function readingSeedPool(level:Level,subtopic:ReadingSubtopic,mode:Mode):ReadingItem[]{
  if(!READING_SUBTOPICS.includes(subtopic))return [];
  const items:ReadingItem[]=READING_BANK.filter(q=>q.level===level&&q.subtopic===subtopic).map(q=>({...q,id:q.id+"--"+mode}));
  if(subtopic==="Idea principal"){
@@ -279,6 +280,11 @@ export function migrateReadingState(state:RotationState,ids:readonly string[],mo
   valid.has(old+"--"+mode)?old+"--"+mode:null;
  const mapIds=(xs:string[])=>[...new Set(xs.map(convert).filter((x):x is string=>x!==null))];
  return {version:1,seen:mapIds(state.seen),incorrect:mapIds(state.incorrect),last:mapIds(state.last)};
+}
+export function readingPool(level:Level,subtopic:ReadingSubtopic,mode:Mode):ReadingItem[]{
+ const items=readingSeedPool(level,subtopic,mode);
+ if(mode!=="quiz"||subtopic!=="Vocabulario en contexto")return items;
+ return items.map(item=>vocabularyM2[item.id]?{...item,...vocabularyM2[item.id]} as ReadingItem:item);
 }
 export function readingItems(level:Level,subtopic:ReadingSubtopic,mode:Mode):ReadingItem[]{
  const items=readingPool(level,subtopic,mode);

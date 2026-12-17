@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { m2ReadingPool } from "../../../src/lib/m2-reading.ts";
-import { readingPool } from "../../../src/lib/reading.ts";
+import { readingSeedPool as readingPool } from "../../../src/lib/reading.ts";
 
 // Play #380 freezes these seven Quiz predecessors. Guide PHUMA 2026, PDF pp. 6 and 13.
 // This QA projection preserves the active bank. It produces REVIEW successors only.

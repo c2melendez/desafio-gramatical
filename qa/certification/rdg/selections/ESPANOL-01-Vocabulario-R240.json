@@ -1,0 +1,179 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-01",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Vocabulario en contexto"
+  },
+  "rdg_contract": {
+    "schema_version": "7.8",
+    "block_id": "ESPANOL-01",
+    "revision": "2",
+    "status": "RDG_READY",
+    "subtopic_scope": {
+      "area": "espanol",
+      "topic": "Comprensión lectora",
+      "subtopic": "Vocabulario en contexto"
+    },
+    "route_path": "src/routes/index.tsx",
+    "route_sha256": "ec6ff34858babcd38944fc53430b64e495c9d287ca091d177771f0988428717b",
+    "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Vocabulario-en-contexto.json",
+    "plan_sha256": "ae30852e41d3ff5c3f28f5eb1f0040e610729422caaf9b926141f39daf25f808",
+    "data_path": "src/lib/rdg/vocabulary-candidate.ts",
+    "data_sha256": "53244e9d8ce60db0d6916ca845db04d63cff515023b5862c48ae00d0b5ac4d34",
+    "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+    "dependency_hashes": {
+      "src/routes/index.tsx": "ec6ff34858babcd38944fc53430b64e495c9d287ca091d177771f0988428717b",
+      "qa/certification/rdg/plans/ESPANOL-01-Vocabulario-en-contexto.json": "ae30852e41d3ff5c3f28f5eb1f0040e610729422caaf9b926141f39daf25f808",
+      "src/lib/rdg/vocabulary-candidate.ts": "53244e9d8ce60db0d6916ca845db04d63cff515023b5862c48ae00d0b5ac4d34",
+      "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+      "src/components/review/ReviewEntry.tsx": "21f885e476d73d497eb9cdb3175d1299e8288dcfd4bb7256aa363a9aaed46584",
+      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+      "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+      "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+    },
+    "objective_ids": [
+      "VC-01",
+      "VC-02",
+      "VC-03",
+      "VC-04",
+      "VC-05"
+    ],
+    "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-en-contexto-R2-pages.json",
+    "readiness_limit": "Repaso técnico publicado en GitHub Pages. C09 sigue abierto. Sin aval docente, medición empírica ni PASS de bancos.",
+    "teacher_status": "PENDING",
+    "empirical_status": "NOT_RUN",
+    "gate_evidence": {
+      "ci_run": 48620947580,
+      "ci": "SUCCESS",
+      "tested_sha": "080c152e9a43fcb958675854cf0944e670b8839a",
+      "head_sha": "080c152e9a43fcb958675854cf0944e670b8839a",
+      "event": "push",
+      "browser_artifact": 16442741296,
+      "browser_artifact_sha256": "9741ee958a1c85ef4d4d6760811389de791eca68064aea3e4dcc77bf019917ce",
+      "pages_run": 48622178914,
+      "pages_deploy_job": 149424009150,
+      "pages": "LIVE_WHEN_OBSERVED",
+      "pages_sha": "080c152e9a43fcb958675854cf0944e670b8839a"
+    }
+  },
+  "items": [
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-2",
+      "content_sha256": "03599f74cdd2a34b45d0123c3d2435495c7412a2c7e604ee54d2481803965347",
+      "objective_ids": [
+        "VC-04",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-3",
+      "content_sha256": "91afb736904be1b149d23f39d562bcddfa41d790462de96875d5197ecf54a227",
+      "objective_ids": [
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-1",
+      "content_sha256": "8281fad7fd60d10cd8af30bf3d2110dd4b932df4684c0e617d0b86525c64b710",
+      "objective_ids": [
+        "VC-02",
+        "VC-01"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-12",
+      "content_sha256": "c5bc499f972fdf88e081a0f0e50846e8eaf8f1261648ad80711ec32f1aaecf47",
+      "objective_ids": [
+        "VC-05",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-13",
+      "content_sha256": "48750589f7232798be71697f80daaaa1860bfa300d17620a62c87990820173fb",
+      "objective_ids": [
+        "VC-04",
+        "VC-01"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-14",
+      "content_sha256": "7ce517be721bbdcc7a9b7d1d9e042644d894f8920e7ba53da71a8c54b2278632",
+      "objective_ids": [
+        "VC-03",
+        "VC-02"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-15",
+      "content_sha256": "0055451d135478af26ccc5bd498e1e3c928cbe98aaec9a6612f26aaa9deb277c",
+      "objective_ids": [
+        "VC-01"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-16",
+      "content_sha256": "db97b13ed3b1e46149f1715345bfa77f2a7da0e3a7ff7f0feaf24261f39c8294",
+      "objective_ids": [
+        "VC-02",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-5",
+      "content_sha256": "31ade8edac2fcb7212914a19c4eb25964587ed7805f75b36336230aa112aeb97",
+      "objective_ids": [
+        "VC-03",
+        "VC-05"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-6",
+      "content_sha256": "a51c3f1d28da3a6a0d5a45ffdb11e347af8366458b162b1d14935fc8fba2a516",
+      "objective_ids": [
+        "VC-01",
+        "VC-02"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-7",
+      "content_sha256": "2d84144c8bba059e9e26d38e4abeea0d71a36a0c06f4336b2ca72132cc27a2d5",
+      "objective_ids": [
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-8",
+      "content_sha256": "1866d4c84f5aeda2c7283e666fe6948144d9e377491f4a8b422a209e306caddb",
+      "objective_ids": [
+        "VC-02",
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-9",
+      "content_sha256": "6ab3dc16c0e604b2a588a0cf6dfd4d6863a7f91606d949436bf1edf27df6dde0",
+      "objective_ids": [
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-24",
+      "content_sha256": "dbc71fc2d5dfc842c8a69915e6228766ce062c9de44a617660585f4358f3b30e",
+      "objective_ids": [
+        "VC-03"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-25",
+      "content_sha256": "59b679ca5c987b0ab83b2bfe3a12b45e222f56449e743e511bb6aaf04929ddea",
+      "objective_ids": [
+        "VC-03",
+        "VC-02"
+      ]
+    }
+  ]
+}
