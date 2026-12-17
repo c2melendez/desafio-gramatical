@@ -1728,3 +1728,16 @@ test('STEM-06: canonical RDG writer checks one real frozen selection before CAS'
   assert.equal((await claimRdgWriter({...args,writer:'other'})).status,'CAS_REJECTED');
  }finally{rmSync(root,{recursive:true,force:true});}
 });
+
+test('STEM-15: compare three positive windows, never count CI or duplicate time',()=>{
+ const row=(window_id,n)=>({window_id,comparison_scope:'cell/one-bank/reviewed',net_semantic_pass:n,
+  active_seconds:1800,integrated:0,published:0,ci_green:50});
+ const windows=[row('a',10),row('b',12),row('c',9)];
+ const report=productivityReview({windows,current:row('d',6)});
+ assert.equal(report.net_pass_per_active_hour,12);
+ assert.equal(report.prior_positive_median,20);
+ assert.equal(report.intervention_required,true);
+ assert.equal(productivityReview({windows,current:row('d',7)}).intervention_required,false);
+ for(const current of [row('a',3),{...row('d',3),comparison_scope:'other'},{...row('d',3),active_seconds:0}])
+  assert.throws(()=>productivityReview({windows,current}),/Invalid productivity/);
+});
