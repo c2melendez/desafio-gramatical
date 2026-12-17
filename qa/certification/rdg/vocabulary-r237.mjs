@@ -301,3 +301,19 @@ export async function reviewVocabularyWords(r236){
    semantic_status:'REVIEW',active:false,candidate};
  });
 }
+
+// Private successor only. Retain the literal figure used in the reading bank.
+const orchardSource='reading-principiante-1-3--quiz';
+const priorClause='La docente escribió que esta actividad «sembraron curiosidad» entre los estudiantes.';
+const revisedClause='La docente escribió que los experimentos «sembraron curiosidad» entre los estudiantes.';
+export function reviewOrchardAgreement(row){
+ const {candidate:q,id,candidate_sha256:prior}=row;
+ need(q.id===id&&hash(q)===prior&&row.active===false&&row.semantic_status==='REVIEW',id);
+ const index=q.sourceIds.indexOf(orchardSource);
+ const label=id.startsWith('m3-')?'FUENTE '+'ABC'[index]+'\n':'LECTURA '+'ABC'[index]+' — ';
+ need(index>=0&&q.passage.split(priorClause).length===2&&!q.passage.includes(revisedClause),id);
+ need(q.passage.split(label)[1]?.split('\n\n')[0].includes(priorClause),id);
+ const candidate={...q,passage:q.passage.replace(priorClause,revisedClause)};
+ return {id,prior,candidate_sha256:hash(candidate),observed:verifyVocabularyWords(candidate),
+  semantic_status:'REVIEW',active:false,candidate};
+}

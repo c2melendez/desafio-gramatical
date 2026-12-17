@@ -322,3 +322,32 @@ it('R237: conserva anclas y orden al retirar extremos por palabras',async()=>{
  }
  assert.equal(seen.size,36);assert.equal(changed,35);
 });
+
+it('R237: concordancia del huerto sin cambiar la figura ni las decisiones',async()=>{
+ const {default:assert}=await import('node:assert/strict');
+ const {reviewVocabularyWords,reviewOrchardAgreement}=await import('../../qa/certification/rdg/vocabulary-r237.mjs');
+ const input=JSON.parse(readFileSync('qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json','utf8'));
+ const rows=await reviewVocabularyWords(input);
+ const touched=[];
+ for(const row of rows){
+  if(!row.candidate.sourceIds.includes('reading-principiante-1-3--quiz')){
+   assert.throws(()=>reviewOrchardAgreement(row));
+   continue;
+  }
+  const next=reviewOrchardAgreement(row);
+  assert.equal(next.prior,row.candidate_sha256);
+  assert.equal(next.candidate_sha256,vocabularyQuizHash(next.candidate));
+  assert.deepEqual(next.candidate,{...row.candidate,passage:row.candidate.passage.replace(
+   'esta actividad «sembraron curiosidad»','los experimentos «sembraron curiosidad»')});
+  assert.notEqual(next.prior,next.candidate_sha256);
+  assert.deepEqual(next.observed,row.observed);
+  assert.equal(next.semantic_status,'REVIEW');
+  assert.equal(next.active,false);
+  assert.throws(()=>reviewOrchardAgreement(next));
+  assert.throws(()=>reviewOrchardAgreement({...row,candidate_sha256:row.prior}));
+  assert.throws(()=>reviewOrchardAgreement({...row,active:true}));
+  touched.push(row.id);
+  console.log('ADM_R237_HUERTO '+JSON.stringify({id:next.id,prior:next.prior,hash:next.candidate_sha256,new_pass:0}));
+ }
+ assert.deepEqual(touched.sort(),['m2','m3','m3'].map((m,i)=>m+'-reading-vocabulario-en-contexto-quiz-principiante-'+(i===1?1:2)));
+});
