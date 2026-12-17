@@ -45,7 +45,7 @@ it("LC-T1 contrasta la cifra del acta con las reparaciones terminadas del mismo 
 });
 
 const expected:Record<string,string>={"LC-A1":"La afirmación de que es el espacio más acogedor","LC-A2":"Mediciones comparables de gradas cubiertas y descubiertas en horarios equivalentes","LC-A3":"El anuncio busca persuadir y la selección desconocida limita la generalización","LC-T1":"El registro contradice la cifra del acta: en junio solo constan 4 reparaciones terminadas","LC-T2":"Los tiempos de espera antes y después, con demanda y personal comparables","LC-T3":"La selección de casos y la ausencia de comparación impiden establecer superioridad general","GE-A1":"La información de la región de ADN se transcribe en ARN","GE-A2":"50 %","GE-A3":"El ambiente puede influir en el fenotipo aun con genotipos iguales","GE-A4":"A y O","GE-A5":"Alteración numérica cromosómica","GE-T1":"ARN mensajero","GE-T2":"25 %","GE-T3":"Una comparación directa de las secuencias de ADN relevantes","GE-T4":"A y B","GE-T5":"Secuencia con sustitución; número de cromosomas habitual."};
-Object.assign(expected,{"GE-A6":"B+","GE-A7":"Las hijas XX","GE-A8":"La variante somática se detectó en piel, sin evidencia de transmisión germinal","GE-T6":"A−","GE-T7":"De la madre","GE-T8":"Se observó un cambio de color. Falta comprobar su transmisión."});
+Object.assign(expected,{"GE-T9":String(2*18-(2*6+7)),"GE-A6":"B+","GE-A7":"Las hijas XX","GE-A8":"La variante somática se detectó en piel, sin evidencia de transmisión germinal","GE-T6":"A−","GE-T7":"De la madre","GE-T8":"Se observó un cambio de color. Falta comprobar su transmisión."});
 for(const route of [CRITICAL_REVIEW,GENETICS_REVIEW])it(route.title+" R74 every choice, transfer isolation and progressive matrix",()=>{
  for(const [transfer,tasks] of [[false,route.lessons],[true,route.transfer]] as const)for(const task of tasks){
   expect(task.answer).toBe(expected[task.id]);expect(new Set(task.options).size).toBe(4);
@@ -117,7 +117,7 @@ it.each([
 
 // Reuse the existing Bridge. No new renderer, answer requirement or transfer aid.
 it("Genética: eight visible foundations before response and optional worked examples; transfer remains isolated",()=>{
- expect(GENETICS_REVIEW.lessons).toHaveLength(8);expect(GENETICS_REVIEW.transfer).toHaveLength(8);
+ expect(GENETICS_REVIEW.lessons).toHaveLength(8);expect(GENETICS_REVIEW.transfer).toHaveLength(9);
  for(const task of GENETICS_REVIEW.lessons){
   expect(task.bridge!.length).toBeGreaterThanOrEqual(5);
   render(<ReviewActivity task={task}/>);
