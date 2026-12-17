@@ -8,8 +8,6 @@ import {mathTopic,MATH_SUBTOPICS,MATH_MODES,type MathModel} from "@/lib/math-m1"
 import {mathM3R197CandidatePool} from "@/lib/math-m3";
 import {R173_PREDECESSORS} from "@/lib/math-operations-r173-candidate";
 import {MathExerciseCardR181} from "@/components/games/MathExerciseCardR181";
-import {mathProportionsActivationPool,PROPORTIONS_SUCCESSORS} from "@/lib/math-proportions-r244-activation";
-import {ProportionsCandidateCard} from "@/components/games/ProportionsCandidateCard";
 import {gameNames} from "@/lib/phuma-catalog";
 import {studyReturn} from "@/lib/study-context";
 import {GameSessionHeader,ROUNDS_PER_GAME} from "@/components/games/GameSessionHeader";
@@ -55,7 +53,7 @@ export function MathPlaySession({selection:{subtema,modo,nivel},preview}:{
  const advanced=useRef(-1);
  const attemptId=useRef("");
  const previewRotations=useRef(new Map<string,RotationState>());
- const pool=preview?.pool??mathProportionsActivationPool;
+ const pool=preview?.pool??mathM3R197CandidatePool;
  useEffect(()=>{
   const bank=pool(topic,subtema,nivel,modo),key=rotationKey("matematicas",topic,subtema,modo,nivel);
   const rotation=preview?(previewRotations.current.get(key)??emptyRotation()):readRotation(key,bank.map(x=>x.id));
@@ -113,7 +111,7 @@ export function MathPlaySession({selection:{subtema,modo,nivel},preview}:{
   </main>;
  }
  const item=items[index];
- const Card=preview?.Card??(Object.hasOwn(R173_PREDECESSORS,item.id)?MathExerciseCardR181:PROPORTIONS_SUCCESSORS.has(item.id)?ProportionsCandidateCard:MathExerciseCard);
+ const Card=preview?.Card??(Object.hasOwn(R173_PREDECESSORS,item.id)?MathExerciseCardR181:MathExerciseCard);
  return <main id="contenido-principal" tabIndex={-1} className="mx-auto max-w-2xl px-4 py-5 space-y-5">
   <GameSessionHeader context={`${subtema} · ${levelName}`} title={title} round={index+1} score={score}
    streak={streak} onRestart={()=>setRun(x=>x+1)} returnTo={returnTo}/>
