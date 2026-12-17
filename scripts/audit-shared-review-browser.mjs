@@ -24,17 +24,34 @@ const pairs=JSON.parse(execFileSync('bun',['-e',`
 assert.equal(pairs.length,55);
 // Private successors, not the 36 live selections. Identify each meaning from
 // passage evidence before comparing the UI. Never infer it from a keyed index.
-const reviewed=JSON.parse(execFileSync('bun',['-e',`
+const {reviewed,bases}=JSON.parse(execFileSync('bun',['-e',`
  import {basicMainIdeaChoiceCandidates as basic} from "./src/lib/main-idea-basic-choice-repair.ts";
  import {intermediateMainIdeaChoiceCandidates as intermediate} from "./src/lib/main-idea-intermediate-choice-repair.ts";
  import {advancedMainIdeaChoiceCandidates as advanced} from "./src/lib/main-idea-advanced-choice-repair.ts";
+ import {project,contrast} from "./qa/certification/rdg/vocabulary-r236.mjs";
  import {reviewVocabularyWords,reviewOrchardAgreement} from "./qa/certification/rdg/vocabulary-r237.mjs";
  import {readFileSync} from "node:fs";
  const input=JSON.parse(readFileSync("qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json"));
  const items=(await reviewVocabularyWords(input)).filter(r=>r.id.startsWith("m2-")).map(r=>
   (r.candidate.sourceIds.includes("reading-principiante-1-3--quiz")?reviewOrchardAgreement(r):r).candidate);
- process.stdout.write(JSON.stringify([...basic(),...intermediate(),...advanced(),...items]));
+ const bases=project().filter(r=>r.id.endsWith("--quiz")).map(row=>{
+  const {candidate,candidate_sha256,id}=row;
+  const pin=input.records.find(r=>r.id===id);
+  if(!pin||pin.active!==false||pin.semantic_status!=="REVIEW"||pin.candidate_sha256!==candidate_sha256)
+   throw Error("Vocabulary candidate drift "+id);
+  return {id,candidate,content_sha256:candidate_sha256,expected:contrast(candidate).meaning};
+ });
+ process.stdout.write(JSON.stringify({reviewed:[...basic(),...intermediate(),...advanced(),...items],bases}));
 `],{encoding:'utf8',maxBuffer:4*1024*1024}));
+// Check the seven actual Pages candidates separately from the historical 51.
+assert.equal(bases.length,7);
+const baseIds=new Set(bases.map(r=>r.id)),baseRecords=[];
+assert.equal(baseIds.size,7);
+for(const {id,candidate,expected,content_sha256} of bases){
+ assert.equal(candidate.id,id);
+ assert.equal(sha(JSON.stringify(candidate)),content_sha256,id);
+ assert.equal(candidate.options.filter(s=>s===expected).length,1,id);
+}
 const ideaCues=[
  ['cuántas visitas reciben','biblioteca y el registro'],
  ['comparar las condiciones','comparación de condiciones'],
@@ -293,7 +310,7 @@ try{
      await page.goto(origin+'/?route=idea-pair');
      page.setDefaultTimeout(6000);
      let round=0;
-     for(const {id,content_sha256,candidate,expected,runtime} of [...pairs,...successors]){
+     for(const {id,content_sha256,candidate,expected,runtime} of [...pairs,...successors,...bases]){
       const paths=[];
       for(const [i,choice] of candidate.options.entries()){
        await page.evaluate(item=>window.dispatchEvent(new CustomEvent('idea-pair',{detail:item})),runtime??candidate);
@@ -321,11 +338,11 @@ try{
        paths.push({option:i,correct:choice===expected});
       }
       const historical=id.startsWith('m2-reading-idea-principal-');
-      const records=historical?pairRecords:successorRecords;
+      const records=baseIds.has(id)?baseRecords:historical?pairRecords:successorRecords;
       records.push({id,content_sha256,engine,version:browser.version(),profile,viewport,paths});
-      writeFileSync(join(out,historical?'idea-pairs.json':'reading-successors.json'),JSON.stringify({checkout,records,new_pass:0}));
+      writeFileSync(join(out,baseIds.has(id)?'vocabulary-bases.json':historical?'idea-pairs.json':'reading-successors.json'),JSON.stringify({checkout,records,new_pass:0}));
      }
-     assert.equal(round,220+204);
+     assert.equal(round,220+204+28);
      for(const candidate of triples){
       const {id,sourceContrast:{options,explanation}}=candidate;
       const expected=solveThree(candidate.passage,options);
@@ -369,7 +386,7 @@ try{
       }
       tripleRecords.push({id,content_sha256:sha(JSON.stringify(candidate)),engine,version:browser.version(),profile,viewport,paths});
      }
-     assert.equal(round,220+204+147);
+     assert.equal(round,220+204+28+147);
      writeFileSync(join(out,'vocabulary-triples.json'),JSON.stringify({checkout,records:tripleRecords,new_pass:0}));
      assert.equal(await page.evaluate(()=>localStorage.length),0);
      page.setDefaultTimeout(30000);
@@ -419,6 +436,13 @@ try{
  assert.equal(cardRecords.length,15*2);
  assert.equal(pairRecords.length,110);
  assert.equal(successorRecords.length,102);
+ assert.equal(baseRecords.length,14);
+ for(const id of baseIds){
+  const rows=baseRecords.filter(r=>r.id===id);
+  assert.deepEqual(rows.map(r=>r.profile).sort(),['desktop','mobile'],id);
+  for(const row of rows)assert.equal(row.paths.filter(x=>x.correct).length,1,id);
+ }
+ console.log('ADM_VOCABULARY_BASES '+JSON.stringify({checkout,ids:7,paths:56,new_pass:0}));
  console.log('ADM_READING_SUCCESSORS '+JSON.stringify({checkout,ids:51,paths:408,new_pass:0}));
  console.log('ADM_IP03_M2_BROWSER '+JSON.stringify({checkout,ids:55,paths:440,new_pass:0}));
  const paths=['src/lib/rdg/genetics-transfer-candidate.ts','src/lib/main-idea-choice-cases.ts','src/lib/main-idea-basic-choice-repair.ts',
