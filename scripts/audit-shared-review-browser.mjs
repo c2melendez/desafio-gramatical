@@ -193,9 +193,12 @@ specs.push({scope:'connectors',title:'Conectores',prefix:'CN',
   guided:['Cedió el soporte. Por eso se desprendió el rótulo.','Sin embargo','En la ruta norte se registraron menos retrasos, pero no hay datos para comparar con la sur.'],
   transfer:['El marco se hinchó. Por eso se bloqueó la puerta.','La guía se instaló para reducir las peticiones. Sin embargo, el registro mostró un aumento.','En el sector alto se registraron menos averías. Sin embargo, los datos disponibles no permiten extender el resultado al sector bajo.']});
 try{
+ // The 15 models are injected as a global instead of a --define argument:
+ // the JSON exceeds the Windows command-line limit (ENAMETOOLONG, 37 kB).
  const gameModels=execFileSync('bun',['-e','import {projectProportionsGames} from "./qa/certification/rdg/proportions-game-candidates.mjs"; process.stdout.write(JSON.stringify(projectProportionsGames().map(({model})=>model)));'],{encoding:'utf8'});
  assert.equal(JSON.parse(gameModels).length,15);
- assert.equal(spawnSync('bun',['build',entry,'--target=browser','--outfile='+bundle,'--define','ADM_PROPORTIONS_GAME_MODELS='+gameModels],{stdio:'inherit'}).status,0);
+ assert.equal(spawnSync('bun',['build',entry,'--target=browser','--outfile='+bundle],{stdio:'inherit'}).status,0);
+ writeFileSync(bundle,'globalThis.ADM_PROPORTIONS_GAME_MODELS='+gameModels+';\n'+readFileSync(bundle,'utf8'));
  const css=readdirSync('.output/public',{recursive:true}).filter(p=>typeof p==='string'&&p.endsWith('.css')).sort().map(p=>readFileSync(join('.output/public',p),'utf8')).join('\n');assert.ok(css.length);
  server=createServer((req,res)=>{const path=new URL(req.url,'http://localhost').pathname;if(path==='/fixture.js'){res.setHeader('Content-Type','text/javascript');res.end(readFileSync(bundle));}else if(path==='/style.css'){res.setHeader('Content-Type','text/css');res.end(css);}else if(path==='/'){res.setHeader('Content-Type','text/html; charset=utf-8');res.end('<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><div id="app"></div><script type="module" src="/fixture.js"></script></html>');}else{res.statusCode=404;res.end();}});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
