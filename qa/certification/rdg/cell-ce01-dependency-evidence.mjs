@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {registerHooks} from 'node:module';
 import {relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {observedCriterionRuntime} from './criterion-impact.mjs';
+import {observedCriterionRuntime,reviewedNodeManifestPair} from './criterion-impact.mjs';
 
 const providerPath='src/lib/science-cell-ce01-provider.ts';
 const oraclePath='src/lib/science-cell-r147-oracle.ts';
@@ -65,6 +65,28 @@ export function observeCurrentCE01Revalidation(proof,{files,historical,live,hist
  }
  return {authority:proof.authority,checkout:proof.checkout,ci_run:proof.ci.run,pages_run:proof.pages.run,
   records:proof.records,positions:proof.suite.positions,new_pass:0};
+}
+
+// Separate projection. The full receipt still requires strict equality above.
+export function observeCE01NodeIdentity(bytes,input){
+ if(hash(bytes)!=='4f34cbc435751dc016653ad2c868fbbda700e1bf2fbe11b0f6bebc4bd0e5b262')return null;
+ const proof=JSON.parse(bytes),{files,live,historical,historicalBlob,missing,read=readFileSync}=input;
+ const baseline=proof.dependencies['package.json'],current=files['package.json']?.sha256;
+ if(!reviewedNodeManifestPair(baseline,current)||historicalBlob!==proof.historical_receipt_blob||
+    JSON.stringify(missing)!==JSON.stringify(proof.missing_historical_bindings))return null;
+ const paths=[...Object.keys(files),...reviewInputs].sort();
+ if(JSON.stringify(paths)!==JSON.stringify(Object.keys(proof.dependencies).sort()))return null;
+ for(const path of paths){
+  const actual=hash(read(path));
+  if(actual!==(path==='package.json'?current:proof.dependencies[path]))return null;
+  if(!reviewInputs.includes(path)&&(files[path]?.sha256!==actual||files[path]?.checkout_sha256!==actual))return null;
+ }
+ for(const row of proof.records){
+  const item=live.get(row.id);
+  if(!item||modelHash(item)!==row.content_sha256||historical.get(row.id)?.successor!==row.content_sha256)return null;
+ }
+ return {authority:'NODE_IDENTITY_OBSERVATION_ONLY',baseline_manifest:baseline,current_manifest:current,
+  matching_models:proof.records.length,new_pass:0,reuse_authorized:false,publication_authorized:false};
 }
 
 async function observeCellCE01(){
@@ -136,13 +158,13 @@ async function observeCellCE01(){
   return {id:row.id,content_sha256:entry.successor,historical_first_claim:'EXACT_REVIEWED_IDENTITY',
    independently_rechecked_claims:retained.length,retained_decisions_sha256:modelHash(retained)};
  }):[];
- let currentRevalidation=null;
+ let currentRevalidation=null,nodeIdentity=null;
  try{
   const observed=readFileSync(currentReceiptPath);
   if(!ci||observed.equals(atCheckout(currentReceiptPath))){
-   currentRevalidation=observeCurrentCE01Revalidation(JSON.parse(observed),{
-    files,historical,live,historicalBlob:blob(bytes),missing,
-   });
+   const input={files,historical,live,historicalBlob:blob(bytes),missing};
+   currentRevalidation=observeCurrentCE01Revalidation(JSON.parse(observed),input);
+   if(checkoutMatches&&(!ci||producerBound))nodeIdentity=observeCE01NodeIdentity(observed,input);
   }
  }catch(error){
   if(error.code!=='ENOENT')throw error;
@@ -152,7 +174,7 @@ async function observeCellCE01(){
   producer:producerBound?{repository:env.GITHUB_REPOSITORY,run_id:env.GITHUB_RUN_ID,attempt:env.GITHUB_RUN_ATTEMPT,job:env.GITHUB_JOB}:null,
   historical_receipt_blob:blob(bytes),runtime_sha256:observedCriterionRuntime(),roots,imports:graph,files,
   historical_bindings_complete:historicalBindings.complete,missing_historical_bindings:missing,records,
-  revalidation:'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT',current_revalidation:currentRevalidation};
+  revalidation:'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT',current_revalidation:currentRevalidation,node_identity:nodeIdentity};
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
  console.log(JSON.stringify(await observeCellCE01()));
