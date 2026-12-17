@@ -148,6 +148,9 @@ const specs=[
  {scope:'vocabulary',title:'Vocabulario en contexto',prefix:'VC',guided:['Pérdida','Breve','Nivel del edificio','La intervención se puede deshacer donde se conserva el barniz original','Como fecha posible, pendiente de comprobación'],transfer:['Cambiar la fecha','A intervalos','Grupo organizado para colaborar','Las correas de los relojes de la serie L pueden sustituirse entre sí','Guardar semillas es una posibilidad que aún requiere pruebas']},
  {scope:'genetics',title:'Genética',prefix:'GE',guided:['La información de la región de ADN se transcribe en ARN','50 %','El ambiente puede influir en el fenotipo aun con genotipos iguales','A y O','Alteración numérica cromosómica','B+','Las hijas XX','La variante somática se detectó en piel, sin evidencia de transmisión germinal'],transfer:['ARN mensajero','25 %','Una comparación directa de las secuencias de ADN relevantes','A y B','Secuencia con sustitución; número de cromosomas habitual.','A−','De la madre','Se observó un cambio de color. Falta comprobar su transmisión.']}
 ];
+const genetics=specs.find(s=>s.scope==='genetics');
+assert.equal(genetics.transfer.length,8);
+specs.push({...genetics,scope:'geneticsNext',transfer:[...genetics.transfer,'17']});
 specs.push({scope:'connectors',title:'Conectores',prefix:'CN',
   guided:['Cedió el soporte. Por eso se desprendió el rótulo.','Sin embargo','En la ruta norte se registraron menos retrasos, pero no hay datos para comparar con la sur.'],
   transfer:['El marco se hinchó. Por eso se bloqueó la puerta.','La guía se instaló para reducir las peticiones. Sin embargo, el registro mostró un aumento.','En el sector alto se registraron menos averías. Sin embargo, los datos disponibles no permiten extender el resultado al sector bajo.']});
@@ -193,6 +196,24 @@ try{
       await page.locator('#task-IH-T'+(i+1)).waitFor();
       assert.equal(await feedback.count(),0);
       assert.ok(await btn('Comprobar').isDisabled());
+     }
+     if(spec.scope==='geneticsNext'&&i===8){
+      // Independent count by complement. Distinguish plants from allele copies.
+      const expected=2*18-(2*6+7);
+      assert.equal(key,String(expected));
+      for(const [option,cause] of [['12','12 plantas'],['19','N mayúscula'],['10','siete Nn']]){
+       await group.getByRole('button',{name:option,exact:true}).press('Enter');
+       await btn('Comprobar').press('Enter');
+       await feedback.getByText(cause,{exact:false}).waitFor();
+       assert.equal(await btn('Intentar de nuevo').count(),0);
+       await page.reload();
+       await page.locator('#task-GE-T9').waitFor();
+       assert.equal(await bridge.count(),0);
+       assert.equal(await btn('Necesito una pista').count(),0);
+       assert.equal(await feedback.count(),0);
+       assert.ok(await btn('Comprobar').isDisabled());
+      }
+      console.log('ADM_GE_T9_DISTRACTORS '+JSON.stringify({engine,profile,checked:3}));
      }
      if(spec.scope==='connectors'&&i===0){
       // Both versions preserve causation. Only one follows the requested order.
@@ -290,7 +311,7 @@ try{
  assert.equal(successorRecords.length,102);
  console.log('ADM_READING_SUCCESSORS '+JSON.stringify({checkout,ids:51,paths:408,new_pass:0}));
  console.log('ADM_IP03_M2_BROWSER '+JSON.stringify({checkout,ids:55,paths:440,new_pass:0}));
- const paths=['src/lib/main-idea-choice-cases.ts','src/lib/main-idea-basic-choice-repair.ts',
+ const paths=['src/lib/rdg/genetics-transfer-candidate.ts','src/lib/main-idea-choice-cases.ts','src/lib/main-idea-basic-choice-repair.ts',
  'src/lib/main-idea-intermediate-choice-repair.ts','src/lib/main-idea-advanced-choice-repair.ts',
  'qa/certification/rdg/vocabulary-r237.mjs','qa/certification/rdg/vocabulary-r236.mjs',
  'qa/certification/rdg/vocabulary-quiz-ce.ts','qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json',

@@ -53,3 +53,13 @@ it("Genética: bind each of 16 current tasks and 11 worked examples to the obser
  expect(examples).toHaveLength(11);expect(rows).toHaveLength(27);
  expect(rows.map(q=>({id:q.id,content_sha256:createHash("sha256").update(JSON.stringify(q)).digest("hex"),signals:[]}))).toEqual(evidence.G.records);
 });
+
+import {GE_T9,GE_T9_PLAN,GENETICS_TRANSFER_CANDIDATE} from "@/lib/rdg/genetics-transfer-candidate";
+it("keeps GE-T9 separate from the 27 published R1 records",()=>{
+ expect(GENETICS_TRANSFER_CANDIDATE.transfer).toEqual([...GENETICS_REVIEW.transfer,GE_T9]);
+ expect(GE_T9_PLAN.objective_ids).toEqual(["GE-02"]);
+ const [total,upper,mixed]=GE_T9.prompt.match(/\d+/g)!.map(Number);
+ expect(GE_T9_PLAN.solution).toBe(String(2*total-2*upper-mixed));
+ // Incremental lexical screen, Play 17080925634 and PAA 17078223072, PR #465.
+ expect(createHash("sha256").update(JSON.stringify(GE_T9)).digest("hex")).toBe("0460066b3f518b24593af42ab843fa90ade4c2c5cd0c5bf17e164d14cd950466");
+});
