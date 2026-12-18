@@ -625,13 +625,17 @@
       "mechanism": "STEM-14",
       "instrument": "profile/plan/validate + consumer baseline",
       "consumer": "desafio-gramatical contrato/perfil/consumidor",
-      "evidence": "Los instrumentos existen; falta plan/perfil/productor/consumidor exacto fresco.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Integridad sustantiva no cerrada.",
-      "next_action": "Resolver plan/SHA y ejecutar validador/baseline nativo aplicable.",
+      "evidence": "Native --uni validator suite passed 28/28 at Play: missing profile, stale source, incomplete catalog, missing transfer, accessibility, C09 dispatch and ordinary structural validity negatives are rejected; C09 and RDG remain separated.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Structural/profile validity is verified for the Play plans/consumer scope; it does not grant learning, RDG_READY, product PASS or publication.",
+      "next_action": "Revalidate only if plan/profile/route/consumer contract or PAA dependency changes.",
       "receipts": {
-        "current_head": "da6463fed776eeb949302a16f059b41074bff832"
+        "test": "qa/certification/rdg/test-validate.mjs",
+        "pass": 28,
+        "fail": 0,
+        "scope": "UNI profile, plan, route and C09 separation",
+        "paa_consumption": "verified by PAA scoped C09/PC/PF suite"
       }
     },
     {
