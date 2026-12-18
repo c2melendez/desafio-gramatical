@@ -123,8 +123,14 @@ export function verifyTrigger({ eventName, eventPath, run, repository, workflow 
   }
 }
 
-function readGitHub(path) {
-  return execFileSync("gh", ["api", path], {
+function readGitHub(path, env = process.env) {
+  const ghBin = env.GH_PATH ?? "gh";
+  const args = ghBin.endsWith(".mjs") || ghBin.endsWith(".js")
+    ? [process.execPath, ghBin, "api", path]
+    : [ghBin, "api", path];
+  const cmd = ghBin.endsWith(".mjs") || ghBin.endsWith(".js") ? process.execPath : ghBin;
+  const cmdArgs = ghBin.endsWith(".mjs") || ghBin.endsWith(".js") ? [ghBin, "api", path] : ["api", path];
+  return execFileSync(cmd, cmdArgs, {
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
   }).trim();
@@ -159,7 +165,7 @@ export function main(argv = process.argv.slice(2), env = process.env) {
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     let output = "";
     try {
-      output = readGitHub(endpoint);
+      output = readGitHub(endpoint, env);
     } catch (error) {
       throw new Error(`consulta de CI fallida: ${error.status ?? "UNKNOWN"}`);
     }
@@ -177,7 +183,7 @@ export function main(argv = process.argv.slice(2), env = process.env) {
         const jobsPath = `repos/${repository}/actions/runs/${run.id}/attempts/${run.run_attempt}/jobs?per_page=100`;
         let jobsOutput = "";
         try {
-          jobsOutput = readGitHub(jobsPath);
+          jobsOutput = readGitHub(jobsPath, env);
         } catch (error) {
           throw new Error(`consulta de trabajos de CI fallida: ${error.status ?? "UNKNOWN"}`);
         }
@@ -206,7 +212,8 @@ export function main(argv = process.argv.slice(2), env = process.env) {
   fail(`CI exacto no alcanzó completed/success en ${attempts} intentos: ${last}`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+import { pathToFileURL } from "node:url";
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     main();
   } catch (error) {

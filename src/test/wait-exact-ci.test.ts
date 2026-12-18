@@ -65,14 +65,14 @@ function execute(
   const root = mkdtempSync(join(tmpdir(), "stem-ci-race-"));
   try {
     const state = join(root, "state");
-    const fakeGh = join(root, "gh");
+    const fakeGh = join(root, "gh-script.mjs");
     const eventPath = join(root, "event.json");
     writeFileSync(state, "0");
     writeFileSync(eventPath, JSON.stringify({ workflow_run: options.event ?? {} }));
+    const fakeGhScript = join(root, "gh-script.mjs");
     writeFileSync(
-      fakeGh,
-      `#!/usr/bin/env node
-import { readFileSync, writeFileSync } from "node:fs";
+      fakeGhScript,
+      `import { readFileSync, writeFileSync } from "node:fs";
 const sequence = JSON.parse(process.env.FAKE_GH_RUNS);
 const endpoint = process.argv.find((arg) => arg.startsWith("repos/")) ?? "";
 if (endpoint.includes("/jobs?")) {
@@ -86,6 +86,19 @@ const run = sequence[Math.min(index, sequence.length - 1)];
 console.log(JSON.stringify(run ? { total_count: 1, workflow_runs: [run] } : { total_count: 0, workflow_runs: [] }));
 `,
     );
+    writeFileSync(fakeGh, `import { readFileSync, writeFileSync } from "node:fs";
+const sequence = JSON.parse(process.env.FAKE_GH_RUNS);
+const endpoint = process.argv.find((arg) => arg.startsWith("repos/")) ?? "";
+if (endpoint.includes("/jobs?")) {
+  console.log(process.env.FAKE_GH_JOBS ?? "");
+  process.exit(0);
+}
+const state = process.env.FAKE_GH_STATE;
+const index = Number(readFileSync(state, "utf8"));
+writeFileSync(state, String(index + 1));
+const run = sequence[Math.min(index, sequence.length - 1)];
+console.log(JSON.stringify(run ? { total_count: 1, workflow_runs: [run] } : { total_count: 0, workflow_runs: [] }));
+`);
     chmodSync(fakeGh, 0o755);
 
     const result = spawnSync(process.execPath, [helper, "ci.yml", sha], {
@@ -102,6 +115,7 @@ console.log(JSON.stringify(run ? { total_count: 1, workflow_runs: [run] } : { to
         GITHUB_EVENT_NAME: options.env?.GITHUB_EVENT_NAME ?? "push",
         GITHUB_EVENT_PATH: eventPath,
         ...options.env,
+        GH_PATH: fakeGh,
       },
     });
     return { ...result, calls: Number(readFileSync(state, "utf8")) };
