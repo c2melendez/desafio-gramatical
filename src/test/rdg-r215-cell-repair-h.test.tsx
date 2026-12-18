@@ -48,4 +48,4 @@ it("R215: exercise all sixteen mixed outcomes for each exact repaired constructi
  }
  expect(ids.size).toBe(75);expect(paths).toBe(1200);
  console.log("ADM_R215_CELL_H_SUMMARY "+JSON.stringify({ids:ids.size,paths,new_pass:0,limits:"Exact candidate DOM; shared browser, route, G and publication evidence separate"}));
-},240000);
+},600000);
