@@ -427,5 +427,94 @@
     "cause": "STEM-05/11. El índice aceptaba 8 de 9 sucesores CE01.",
     "result": "9/9 aceptados como observación, 8/9 rechazados. Dos afirmaciones retenidas por ID. Sin reutilizar B histórica.",
     "next_action": "Recuperar CI del sucesor y revisar artefacto por checkout. MEASURE_AND_CONTINUE. Coste y horas activas UNKNOWN. Sin publicación por STEM."
+  },
+  "stem_09_15_observations_20261217": {
+    "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "scope": "Observaciones compatibles STEM-09..STEM-15. Sin PASS, sin neto semántico y sin reutilización.",
+    "checkout": "da6463fed776eeb949302a16f059b41074bff832",
+    "run": 50175017212,
+    "pages_run": 50176152324,
+    "revision_docente": "da6463fed776eeb949302a16f059b41074bff832",
+    "compatibility": "Los lectores nativos (qa/certification/rdg/incremental-index.mjs, test-incremental-index.mjs) consumen solo cells STEM-01..08 y checkpoint. Este bloque se añade como observación compatible sin tocar cells, enums, checkpoint ni continuidad.",
+    "metrics": "PASS netos 0; productivity status MEASURE, windows_observed 0, net_semantic_pass null, new_pass 0; horas activas y coste UNKNOWN; UNKNOWN no es cero.",
+    "mechanisms": {
+      "STEM-09": {
+        "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+        "state": "OBSERVED_CAUSE_ONLY",
+        "cause": "El recibo exacto de CI para Pages no verificaba ejecución, intento, trabajos M4 ni el inventario workflow_runs; el recibo podía omitir M4 o aceptar una lectura de ronda incompleta.",
+        "instrument": "scripts/wait-exact-ci.mjs; src/test/wait-exact-ci.test.ts; .github/workflows/pages-docente.yml",
+        "consumer": "jobs build y deploy de pages-docente.yml mediante node scripts/wait-exact-ci.mjs ci.yml <SHA>",
+        "evidence": "PR #491 (1b81619; a47dc3d, cac4f38), PR #492 (fe35bcb; 9834bd8, 64d36b5), PR #494 (6409a1f; b40e87b REQUIRED_JOBS con M4 y rechazo de job duplicado; b541ac5 aislamiento de lectura de ronda)",
+        "verification": "CI run 50175017212 success en da6463f (preflight 154732758825, verificar 154733175376, M4 154733175392). Pages run 50176152324 success (build 154736684001 22:45:40-22:46:52 UTC; deploy 154737452116 22:47:16-22:47:29 UTC). El log de build registra CI_EXACTO_RECIBO con checkout da6463f, run 50175017212, attempt 1 y 13/13 pruebas de src/test/wait-exact-ci.test.ts en Pages; revision-docente.txt público verificado igual a da6463f. En Windows local el test POSIX no es ejecutable (shim gh no ejecutable): 11 fallos y 2 pasos; se cita CI ubuntu.",
+        "residual": "Sin PASS ni reutilización de producto; la evidencia local Windows no acredita el test POSIX; el recibo cubre solo el SHA exacto observado.",
+        "next_action": "Conservar el recibo por SHA exacto y actualizar REQUIRED_JOBS y pruebas si cambia el productor; siguiente hecho: publicar siguiente head elegible y verificar recibo y marcador."
+      },
+      "STEM-10": {
+        "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+        "state": "OBSERVED_CAUSE_ONLY",
+        "cause": "El preflight de cambios podía no ejecutar lint completo en cambios de contratos, fuentes o mixtos; el impacto de M4 por criterio no quedaba aislado.",
+        "instrument": "scripts/preflight-changed-lint.sh; scripts/test-preflight-changed-lint.sh; qa/certification/rdg/criterion-impact.mjs",
+        "consumer": "job preflight de .github/workflows/ci.yml y verificar (M4) del mismo workflow",
+        "evidence": "PR #497 (22dfbf8; c28a0cd amplía preflight a contratos, fuentes y mixtos con prueba), PR #486 (cba5e16; 638d8fb aísla impacto de M4 y recibo CE01 en criterion-impact.mjs)",
+        "verification": "CI run 50175017212 preflight job 154732758825 success con pasos \"Determine early lint scope before installing dependencies\", \"Install locked dependencies for early lint\" y \"Reject source errors before expensive certification and browser jobs\" (22:39:34-22:39:53 UTC); verificar job 154733175376 success. En Windows local bash scripts/test-preflight-changed-lint.sh falló por entorno CRLF/LF, no se cita como PASS local.",
+        "residual": "Sin PASS de producto; la cobertura de selección se observa por CI; falta medición comparada de duración y cobertura del selector.",
+        "next_action": "MEASURE_AND_CONTINUE: comparar selección frente a ejecución amplia cuando existan ventanas comparables; conservar cobertura amplia ante duda."
+      },
+      "STEM-11": {
+        "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+        "state": "OBSERVED_CAUSE_ONLY",
+        "cause": "Ventanas positivas sin duración podían desplazar la mediana de ritmo; el orden de lotes no era total y estable, y la partición exacta CE01 no se verificaba por identidad en el índice.",
+        "instrument": "qa/certification/rdg/incremental-index.mjs; qa/certification/rdg/production-batches.mjs; qa/certification/rdg/test-incremental-index.mjs",
+        "consumer": "incremental-index.mjs (cola y lotes) y verificar/M0 de ci.yml",
+        "evidence": "PR #488 (56c6442; 6e15b0d valida ventanas sin duración y separa conversiones con orden estable), PR #496 (9e59d0d; af0706f verifica partición exacta CE01), PR #493 (1757f37; 307ff00 conserva ventana positiva sin reloj en SAC)",
+        "verification": "CI run 50175017212 verificar 154733175376 success; local en da6463f: node --import ./scripts/ts-resolve.mjs --test --test-name-pattern=\"STEM-0[89]|STEM-1[0-5]\" qa/certification/rdg/test-incremental-index.mjs qa/certification/rdg/test-validate.mjs -> 7/7 pass exit 0",
+        "residual": "Sin PASS; la partición sintética solo acredita esa función; no hubo adjudicación de producto en esta ventana.",
+        "next_action": "Aplicar el orden estable y la partición exacta en el siguiente lote adjudicable; medir intervenciones y tiempo por ID."
+      },
+      "STEM-12": {
+        "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+        "state": "OBSERVED_CAUSE_ONLY",
+        "cause": "Los recorridos M4 con fixtures propios compartían servidor y estado, y el agregador no ensayaba fallos y recibos en ambos modos de capacidad.",
+        "instrument": ".github/workflows/ci.yml (agregador M4); scripts/test_qa_m0.py",
+        "consumer": "job M4 - navegadores reales y privacidad de solicitudes (154733175392) de ci.yml",
+        "evidence": "PR #486 (cba5e16; b4a7eea aísla fixtures M4 manteniendo las 9 auditorías y sus recibos; 532232f prueba el agregador en ambos modos con fallos y recibos faltantes; 638d8fb aísla impacto M4)",
+        "verification": "CI run 50175017212 job M4 154733175392 success 22:39:55-22:45:15 UTC; job verificar 154733175376 success con las auditorías M4 del workflow y scripts/test_qa_m0.py dentro del runner M0; artefactos M4 del run 50175017212: m4-first-party-privacy 17173150901, m4-runtime-storage-pwa 17173575390, sociales-corte-integral 17173605002.",
+        "residual": "Sin PASS; tiempo de pared, runner acumulado y coste UNKNOWN; no se observó inestabilidad en este run.",
+        "next_action": "Conservar paralelismo nativo aislado y recuperar solo particiones compatibles pendientes; medir tiempo de pared en ventanas comparables."
+      },
+      "STEM-13": {
+        "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+        "state": "NO_EVIDENCED_INTERVENTION_OBSERVED",
+        "cause": "Sin causa e intervención específica STEM-13 evidenciada en Play en esta ventana: los workflows de Play no usan compuertas por head_ref histórico; el trabajo de alcance de controles (preflight, criterion-impact) está etiquetado STEM-05/10/12.",
+        "instrument": "N/A en Play; revisión de .github/workflows/ci.yml y .github/workflows/pages-docente.yml en da6463f",
+        "consumer": "N/A",
+        "evidence": "Commits revisados de la ventana: c28a0cd (STEM-10), 638d8fb (STEM-05/12), af0706f (STEM-05/11); sin commit etiquetado STEM-13 en 7b0cd74..da6463f",
+        "verification": "Observación de ausencia basada en git log y workflows; no se fabrica PASS ni prueba.",
+        "residual": "Celda STEM-13 Play sin cierre ni causa observada; los estados históricos STEM-01..08 no se modifican.",
+        "next_action": "Vigilar si aparece un consumidor de linaje u obligación en Play y entonces registrar causa con prueba positiva y negativa."
+      },
+      "STEM-14": {
+        "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+        "state": "OBSERVED_CAUSE_ONLY",
+        "cause": "El perfil UNI podía confundirse entre rutas (plan y componente) y tres alias de diseño podían completar las tres alternativas exigidas.",
+        "instrument": "qa/certification/rdg/validate.mjs; qa/certification/rdg/incremental-index.mjs; qa/certification/rdg/test-validate.mjs; qa/certification/rdg/test-incremental-index.mjs",
+        "consumer": "validate.mjs --uni y perfil declarado por ruta; PAA consume el perfil validado por Play",
+        "evidence": "PR #485 (c674c4c; 3c2007a distingue perfil UNI por ruta inspectPlan/validateUniReview), PR #495 (39f4a46; 709411c exige >=3 diseños normalizados distintos en validateUniReview), PR #319 PAA (f51c310; 052bc84 enlaza perfil con validador y componente activo)",
+        "verification": "CI run 50175017212 verificar 154733175376 success (incluye qa/certification/rdg/test-validate.mjs y test-incremental-index.mjs); local filtrado STEM-14 UNI strictness incluido en 7/7 pass exit 0",
+        "residual": "La validación estructural no concede APROBAR_DISEÑO ni PASS pedagógico; el perfil UNI debe seguir consumiéndose en PAA.",
+        "next_action": "Conservar lectura histórica y el consumo explícito en PAA; probar perfil ausente o incompleto en próximos cambios del validador."
+      },
+      "STEM-15": {
+        "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+        "state": "OBSERVED_CAUSE_ONLY",
+        "cause": "SAC omitía una ventana positiva sin reloj y no distinguía conversiones comparables; la matriz no exponía observación compatible de 09-15.",
+        "instrument": "qa/certification/rdg/incremental-index.mjs; qa/certification/rdg/production-batches.mjs; qa/certification/stem-adm-matrix-2026-12-16.json",
+        "consumer": "observador SAC (productivityReview/cellGamesPace) en incremental-index.mjs y consumidores de matriz",
+        "evidence": "PR #485 (3c2007a ritmo comparable en SAC), PR #488 (6e15b0d ventanas sin duración), PR #493 (307ff00 ventana positiva sin reloj; añade sac_observation_20261217)",
+        "verification": "Índice local en da6463f (_obs/now-play-index.json): macro denominator 40500, inventory_positions 40500, unique_inventory_ids 40500, subtopics_observed 2 de 90, status UNKNOWN, confirmed_minimum 936, remaining_upper_bound 39564, new_pass 0; continuity cell_games published 450/450, windows_observed 3, live_verified_now false, new_pass 0; productivity status MEASURE, windows_observed 0, net_semantic_pass null, new_pass 0.",
+        "residual": "PASS netos 0; horas activas, coste y tiempo hasta publicación UNKNOWN; célula viva no verificada en esta ventana.",
+        "next_action": "MEASURE_AND_CONTINUE; sin nueva producción mientras existan lotes adjudicables; recuperar el siguiente lote adjudicable (Lectura 43 sucesores revisados en PR #499; Idea principal M2 en PAA PR #320)."
+      }
+    }
   }
 }
