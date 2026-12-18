@@ -127,7 +127,7 @@ it("R192 checks every mixed construction outcome and independent correctness aga
  }
  expect(ids).toBe(150);expect(paths).toBe(2400);
  console.log("ADM_R192_CELL "+JSON.stringify({ids,paths,new_pass:0,limits:"DOM causal correctness; not full E/H/RDG"}));
-},600000);
+},240000);
 
 it("R193 verifies the repaired respiration/fotosynthesis distinction for each affected quiz successor",()=>{
  let affected=0;
@@ -185,4 +185,4 @@ it("R201 exercises shared focus, one score event and continuation for every exac
  }
  expect(hashes.size).toBe(450);expect(routes).toBe(900);
  console.log("ADM_R201_CELL_H_SUMMARY "+JSON.stringify({ids:450,paths:routes,new_pass:0,limitations:"Candidate DOM; real browser, route, privacy and publication evidence required separately"}));
-},600000);
+},240000);
