@@ -14,7 +14,7 @@
     ]
   },
   "checkpoint": {
-    "checkout": "7b0cd745aabec9eb2cbdaddfbe51d6321c5d02fb",
+    "checkout": "da6463fed776eeb949302a16f059b41074bff832",
     "ci_run": 49820572340,
     "ci_jobs": {
       "preflight": 153501503297,
@@ -134,7 +134,17 @@
       "gap": "No functional residual. causal_saved_seconds is null; no time saving is claimed. Coordinator audit was not rerun in this window.",
       "next_action": "Preserve 276 files and 889 tests. Investigate any future CE01 latency.",
       "receipts": {
-        "isolation_main": {"checkout":"88be4425ffe5200e6318b811116b27861827d6e6","ci":50030662799,"job":154227420951,"m0":17104681910,"browser":154227421087,"m4":17104272709,"paths":144,"pages":50031848630,"deploy":154232222432},
+        "isolation_main": {
+          "checkout": "88be4425ffe5200e6318b811116b27861827d6e6",
+          "ci": 50030662799,
+          "job": 154227420951,
+          "m0": 17104681910,
+          "browser": 154227421087,
+          "m4": 17104272709,
+          "paths": 144,
+          "pages": 50031848630,
+          "deploy": 154232222432
+        },
         "m0_recovery_run": 50028884969,
         "m0_recovery_job": 154221431741,
         "m0_recovery_artifact": 17104640944,
@@ -162,7 +172,25 @@
       "gap": "No mechanism residual: the CE01 exclusion recorded on 2026-12-16 no longer applies; CE01 tests pass in CI and locally on 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f. Product residual outside this cell: CE01 evidence reuse stays blocked by design until the 10 transitive imports receive reviewed historical pins and a reviewed Node manifest pair; zero new PASS, no REUSE. Historical ADM closure receipt was not recovered; current E1 is used. The SAC run 49884833786 cited previously concluded failure in job 153730192317 (first failing step: v7.8.1 PDF integrity and G-ACTION guard) on branch adm/stem-revalidation-20261216 and is not used as evidence.",
       "next_action": "Keep the mechanism; revalidate only if criterion-impact.mjs, incremental-index.mjs, production-batches.mjs, cell-ce01-dependency-evidence.mjs or the dependency contract changes. CE01 reuse requires reviewed historical pins for the 10 missing bindings (product evidence work, not STEM-05). #457 merged 2026-12-16T20:04:02Z and its vite 8.1.7 manifest change is asserted by the CE01 test.",
       "receipts": {
-        "review_50033873912": {"source":{"repository":"c2melendez/desafio-gramatical","checkout":"9ee7b0b19aaa6baed0860779de3b1fb356e2ba9c","run":50033873912,"job":154238476111,"attempt":1,"artifact":17105552742,"digest":"sha256:1fbb49ece9b5bd70d5becb46eae6864808fd2513766c4e261a2532ff715f4d95","command":"node --import ./scripts/ts-resolve.mjs --test qa/certification/test-select-frozen.mjs qa/certification/rdg/test-validate.mjs qa/certification/rdg/test-incremental-index.mjs","exit":0},"criterion":"B","scope":"CE01","matching_models":9,"checkout_status":"UNBOUND","revalidation":"FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT","reuse_authorized":false},
+        "review_50033873912": {
+          "source": {
+            "repository": "c2melendez/desafio-gramatical",
+            "checkout": "9ee7b0b19aaa6baed0860779de3b1fb356e2ba9c",
+            "run": 50033873912,
+            "job": 154238476111,
+            "attempt": 1,
+            "artifact": 17105552742,
+            "digest": "sha256:1fbb49ece9b5bd70d5becb46eae6864808fd2513766c4e261a2532ff715f4d95",
+            "command": "node --import ./scripts/ts-resolve.mjs --test qa/certification/test-select-frozen.mjs qa/certification/rdg/test-validate.mjs qa/certification/rdg/test-incremental-index.mjs",
+            "exit": 0
+          },
+          "criterion": "B",
+          "scope": "CE01",
+          "matching_models": 9,
+          "checkout_status": "UNBOUND",
+          "revalidation": "FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT",
+          "reuse_authorized": false
+        },
         "m4_run": 50028884969,
         "m4_browser": 17104921632,
         "exact_pages": 50030282003,
@@ -201,7 +229,23 @@
       "gap": "Verified for the native frozen P2 selection and Git CAS in isolated remotes. No product claim, no multi-runner GitHub lease inferred.",
       "next_action": "Recover shared state at the exact remote head. Only a first authorized writer with no prior attempt may explicitly open it. Never open a new attempt on wait.",
       "receipts": {
-        "review_50033873912": {"source":{"repository":"c2melendez/desafio-gramatical","checkout":"9ee7b0b19aaa6baed0860779de3b1fb356e2ba9c","run":50033873912,"job":154238476111,"attempt":1,"artifact":17105552742,"digest":"sha256:1fbb49ece9b5bd70d5becb46eae6864808fd2513766c4e261a2532ff715f4d95","command":"node --import ./scripts/ts-resolve.mjs --test qa/certification/test-select-frozen.mjs qa/certification/rdg/test-validate.mjs qa/certification/rdg/test-incremental-index.mjs","exit":0},"registered":14,"queue_checked":true,"errors":0,"next":"Recover exact branch and frozen selection before claiming. No product lease."},
+        "review_50033873912": {
+          "source": {
+            "repository": "c2melendez/desafio-gramatical",
+            "checkout": "9ee7b0b19aaa6baed0860779de3b1fb356e2ba9c",
+            "run": 50033873912,
+            "job": 154238476111,
+            "attempt": 1,
+            "artifact": 17105552742,
+            "digest": "sha256:1fbb49ece9b5bd70d5becb46eae6864808fd2513766c4e261a2532ff715f4d95",
+            "command": "node --import ./scripts/ts-resolve.mjs --test qa/certification/test-select-frozen.mjs qa/certification/rdg/test-validate.mjs qa/certification/rdg/test-incremental-index.mjs",
+            "exit": 0
+          },
+          "registered": 14,
+          "queue_checked": true,
+          "errors": 0,
+          "next": "Recover exact branch and frozen selection before claiming. No product lease."
+        },
         "rdg_merge": "1e9e2bdccd9a75d43bdafe717c804ad3a2e6eefb",
         "rdg_run": 50028884969,
         "rdg_job": 154221431741,
@@ -331,8 +375,95 @@
       "gap": "Cell teacher bundle only. Active time, cost and savings unknown. No new PASS or C09.",
       "next_action": "Recheck the next deployed bundle independently. Suppress history on mismatch.",
       "receipts": {
-        "review_50033873912": {"source":{"repository":"c2melendez/desafio-gramatical","checkout":"9ee7b0b19aaa6baed0860779de3b1fb356e2ba9c","run":50033873912,"job":154238476111,"attempt":1,"artifact":17105552742,"digest":"sha256:1fbb49ece9b5bd70d5becb46eae6864808fd2513766c4e261a2532ff715f4d95","command":"node --import ./scripts/ts-resolve.mjs --test qa/certification/test-select-frozen.mjs qa/certification/rdg/test-validate.mjs qa/certification/rdg/test-incremental-index.mjs","exit":0},"scope":"NATURALES-01/JUEGOS","m0_artifact":17105949118,"m0_digest":"sha256:741ddc8711b214b6461b15c53e17cc64a4cbbce54202e6a789a8ce2beaa0ddad","stage_seconds_sum":261.27,"executed_stages":29,"shared_obligations":2,"causal_saved_seconds":null,"curricular_active_hours":null,"historical_through":"88be4425ffe5200e6318b811116b27861827d6e6","windows":3,"net_semantic_pass":0,"integrated":450,"published":450,"eligible_to_published":1,"live_verified_now":false,"next":"MEASURE comparable active intervals and baseline before attributing savings. Keep partial build distinct from historical Pages."},
-        "cell_games_pages": {"diagnosis":{"line":"ADM","scope":"NATURALES-01/JUEGOS","repository":"c2melendez/desafio-gramatical","criterion":"PASS_SEMANTIC","cohort_sha256":"6ae0a6dffd2dccac6cabbfd6fe858f49978b53e300b6687ffe2a662eb6b62ad0","denominator":450,"before_sha":"1e9e2bdccd9a75d43bdafe717c804ad3a2e6eefb","after_sha":"88be4425ffe5200e6318b811116b27861827d6e6","start":"2026-12-17T10:17:24Z","end":"2026-12-17T10:26:54Z","evidence_ref":"17104186135 -> 17105286023","added":0,"revoked":0,"net":0,"coverage":1,"wall_hours":0.15833333333333333,"rate_wall":0,"rate_active":null,"baseline":null,"rate_basis":"rate_wall","signals":[],"decision":"COMPLETE_COHORT","comparable_windows":3,"history_boundary":"START_OF_HISTORY","accepted_count":450,"remaining_in_cohort":0},"accepted_sha256":"cb8887b7eaaef3632cda504a4446b75a13c133780f6be9415e7cf0e522f70a18","model_pairs_sha256":"14a11b3296546ae6a1872abaaa43401eff97607eafd1422bb675b15641047bfc","pages":[{"checkout":"1e9e2bdccd9a75d43bdafe717c804ad3a2e6eefb","ci":50028884969,"job":154221431741,"queue":17104186135,"queue_digest":"sha256:617ddc718359ad9c5756bcb2e3ba9945338c86a3ea749eff26f0653e7aad3108","pages":50030282003,"deploy":154226799250,"artifact":17104412040,"digest":"sha256:d3190b91e34bbf1879a12dcc5ca8bdfb9e7f844fac53b3d23cf4299f59884445","published":450,"marker_verified":true},{"checkout":"88be4425ffe5200e6318b811116b27861827d6e6","ci":50030662799,"job":154227420951,"queue":17105286023,"queue_digest":"sha256:126d1f0fe704760f3e71503c8086919da82198d5f172c5fa185bd2cb4e370105","pages":50031848630,"deploy":154232222432,"artifact":17105290807,"digest":"sha256:0e4ffe244a8fa803d13d0c2eddc19001b8ba09865a4f3a3c43074e405813b2c5","published":450,"marker_verified":true}]},
+        "review_50033873912": {
+          "source": {
+            "repository": "c2melendez/desafio-gramatical",
+            "checkout": "9ee7b0b19aaa6baed0860779de3b1fb356e2ba9c",
+            "run": 50033873912,
+            "job": 154238476111,
+            "attempt": 1,
+            "artifact": 17105552742,
+            "digest": "sha256:1fbb49ece9b5bd70d5becb46eae6864808fd2513766c4e261a2532ff715f4d95",
+            "command": "node --import ./scripts/ts-resolve.mjs --test qa/certification/test-select-frozen.mjs qa/certification/rdg/test-validate.mjs qa/certification/rdg/test-incremental-index.mjs",
+            "exit": 0
+          },
+          "scope": "NATURALES-01/JUEGOS",
+          "m0_artifact": 17105949118,
+          "m0_digest": "sha256:741ddc8711b214b6461b15c53e17cc64a4cbbce54202e6a789a8ce2beaa0ddad",
+          "stage_seconds_sum": 261.27,
+          "executed_stages": 29,
+          "shared_obligations": 2,
+          "causal_saved_seconds": null,
+          "curricular_active_hours": null,
+          "historical_through": "88be4425ffe5200e6318b811116b27861827d6e6",
+          "windows": 3,
+          "net_semantic_pass": 0,
+          "integrated": 450,
+          "published": 450,
+          "eligible_to_published": 1,
+          "live_verified_now": false,
+          "next": "MEASURE comparable active intervals and baseline before attributing savings. Keep partial build distinct from historical Pages."
+        },
+        "cell_games_pages": {
+          "diagnosis": {
+            "line": "ADM",
+            "scope": "NATURALES-01/JUEGOS",
+            "repository": "c2melendez/desafio-gramatical",
+            "criterion": "PASS_SEMANTIC",
+            "cohort_sha256": "6ae0a6dffd2dccac6cabbfd6fe858f49978b53e300b6687ffe2a662eb6b62ad0",
+            "denominator": 450,
+            "before_sha": "1e9e2bdccd9a75d43bdafe717c804ad3a2e6eefb",
+            "after_sha": "88be4425ffe5200e6318b811116b27861827d6e6",
+            "start": "2026-12-17T10:17:24Z",
+            "end": "2026-12-17T10:26:54Z",
+            "evidence_ref": "17104186135 -> 17105286023",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 1,
+            "wall_hours": 0.15833333333333333,
+            "rate_wall": 0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "COMPLETE_COHORT",
+            "comparable_windows": 3,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 450,
+            "remaining_in_cohort": 0
+          },
+          "accepted_sha256": "cb8887b7eaaef3632cda504a4446b75a13c133780f6be9415e7cf0e522f70a18",
+          "model_pairs_sha256": "14a11b3296546ae6a1872abaaa43401eff97607eafd1422bb675b15641047bfc",
+          "pages": [
+            {
+              "checkout": "1e9e2bdccd9a75d43bdafe717c804ad3a2e6eefb",
+              "ci": 50028884969,
+              "job": 154221431741,
+              "queue": 17104186135,
+              "queue_digest": "sha256:617ddc718359ad9c5756bcb2e3ba9945338c86a3ea749eff26f0653e7aad3108",
+              "pages": 50030282003,
+              "deploy": 154226799250,
+              "artifact": 17104412040,
+              "digest": "sha256:d3190b91e34bbf1879a12dcc5ca8bdfb9e7f844fac53b3d23cf4299f59884445",
+              "published": 450,
+              "marker_verified": true
+            },
+            {
+              "checkout": "88be4425ffe5200e6318b811116b27861827d6e6",
+              "ci": 50030662799,
+              "job": 154227420951,
+              "queue": 17105286023,
+              "queue_digest": "sha256:126d1f0fe704760f3e71503c8086919da82198d5f172c5fa185bd2cb4e370105",
+              "pages": 50031848630,
+              "deploy": 154232222432,
+              "artifact": 17105290807,
+              "digest": "sha256:0e4ffe244a8fa803d13d0c2eddc19001b8ba09865a4f3a3c43074e405813b2c5",
+              "published": 450,
+              "marker_verified": true
+            }
+          ]
+        },
         "observation_run": 50028884969,
         "observation_job": 154221431741,
         "observation_queue": 17104186135,
@@ -385,9 +516,9 @@
             "added": 0,
             "revoked": 0,
             "net": 0,
-            "coverage": 1.0,
+            "coverage": 1,
             "wall_hours": 0.6486111111111111,
-            "rate_wall": 0.0,
+            "rate_wall": 0,
             "rate_active": null,
             "baseline": null,
             "rate_basis": "rate_wall",
@@ -402,6 +533,100 @@
         "scope_pr_run": 50023196528,
         "scope_pr_job": 154201799252,
         "scope_pr_queue": 17101981060
+      }
+    },
+    {
+      "mechanism": "STEM-09",
+      "instrument": "wait-exact-ci + CI/Pages exact checkout",
+      "consumer": "desafio-gramatical CI/build/Pages",
+      "evidence": "El instrumento existe; no hay recibo 09 específico positivo/negativo en el HEAD actual.",
+      "estado_legacy": "PENDIENTE",
+      "estado_vigencia": "NO_VERIFICADO",
+      "gap": "Reutilización entre etapas sin E1 09 aislada.",
+      "next_action": "Recuperar run/job/attempt/artifact y probar checkout, intento y artefacto incorrectos.",
+      "receipts": {
+        "current_head": "da6463fed776eeb949302a16f059b41074bff832"
+      }
+    },
+    {
+      "mechanism": "STEM-10",
+      "instrument": "policy_sentinel.py + criterion-impact/index",
+      "consumer": "desafio-gramatical selector de impacto",
+      "evidence": "El instrumento existe y el producto tiene suites nativas; falta caso mixto fresco con cobertura completa.",
+      "estado_legacy": "PENDIENTE",
+      "estado_vigencia": "NO_VERIFICADO",
+      "gap": "Selección editorial/contrato/fuente/oráculo no cerrada.",
+      "next_action": "Ejecutar positivo editorial y negativos funcionales por alcance.",
+      "receipts": {
+        "current_head": "da6463fed776eeb949302a16f059b41074bff832"
+      }
+    },
+    {
+      "mechanism": "STEM-11",
+      "instrument": "production-batches.mjs + continuity cursor",
+      "consumer": "desafio-gramatical M1/M2",
+      "evidence": "Los instrumentos existen; falta recibo fresco de partición, adjudicación individual y CAS.",
+      "estado_legacy": "PENDIENTE",
+      "estado_vigencia": "NO_VERIFICADO",
+      "gap": "Lote y adjudicación individual no certificados en esta ventana.",
+      "next_action": "Recuperar M1/M2/CAS exactos y probar 450/450/1, duplicado, colisión y recuperación.",
+      "receipts": {
+        "current_head": "da6463fed776eeb949302a16f059b41074bff832"
+      }
+    },
+    {
+      "mechanism": "STEM-12",
+      "instrument": "native CI/browser workflows",
+      "consumer": "desafio-gramatical pruebas/campañas",
+      "evidence": "Los workflows separan trabajos; falta comparación de pared/cola/runner y interferencia.",
+      "estado_legacy": "PENDIENTE",
+      "estado_vigencia": "NO_VERIFICADO",
+      "gap": "Paralelismo seguro sin medición comparable.",
+      "next_action": "Recuperar ventana equivalente y probar trabajador/partición fallida.",
+      "receipts": {
+        "current_head": "da6463fed776eeb949302a16f059b41074bff832"
+      }
+    },
+    {
+      "mechanism": "STEM-13",
+      "instrument": "incremental-index/continuity branch-SHA",
+      "consumer": "desafio-gramatical ramas sucesoras",
+      "evidence": "Los controles exactos existen; falta recibo de sucesor al HEAD actual.",
+      "estado_legacy": "PENDIENTE",
+      "estado_vigencia": "NO_VERIFICADO",
+      "gap": "Linaje y activación sucesora no cerrados.",
+      "next_action": "Recuperar CI sucesora y probar rama renombrada, recibo ajeno y SHA stale.",
+      "receipts": {
+        "current_head": "da6463fed776eeb949302a16f059b41074bff832"
+      }
+    },
+    {
+      "mechanism": "STEM-14",
+      "instrument": "profile/plan/validate + consumer baseline",
+      "consumer": "desafio-gramatical contrato/perfil/consumidor",
+      "evidence": "Los instrumentos existen; falta plan/perfil/productor/consumidor exacto fresco.",
+      "estado_legacy": "PENDIENTE",
+      "estado_vigencia": "NO_VERIFICADO",
+      "gap": "Integridad sustantiva no cerrada.",
+      "next_action": "Resolver plan/SHA y ejecutar validador/baseline nativo aplicable.",
+      "receipts": {
+        "current_head": "da6463fed776eeb949302a16f059b41074bff832"
+      }
+    },
+    {
+      "mechanism": "STEM-15",
+      "instrument": "pace/native observations",
+      "consumer": "desafio-gramatical productividad/SAC",
+      "evidence": "Las estructuras existen; faltan ventanas comparables y horas activas.",
+      "estado_legacy": "PENDIENTE",
+      "estado_vigencia": "NO_VERIFICADO",
+      "gap": "PASS neto, conversión y ahorro desconocidos.",
+      "next_action": "MEASURE_AND_CONTINUE con observaciones revisadas.",
+      "receipts": {
+        "current_head": "da6463fed776eeb949302a16f059b41074bff832",
+        "active_hours": "UNKNOWN",
+        "saved_seconds": "UNKNOWN",
+        "cost": "UNKNOWN"
       }
     }
   ],

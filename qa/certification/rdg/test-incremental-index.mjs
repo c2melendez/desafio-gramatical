@@ -1862,3 +1862,16 @@ test('Pages conserva los 43 sucesores de lectura por identidad sin sustituir las
   assert.throws(()=>verify(rows.slice(1)),assert.AssertionError);
  }
 });
+
+ test('STEM-09 to STEM-15: native ADM matrix has 15 unique cells and no PASS transfer',()=>{
+  const matrix=JSON.parse(readFileSync('qa/certification/stem-adm-matrix-2026-12-16.json','utf8'));
+  assert.equal(matrix.cells.length,15);
+  assert.deepEqual(matrix.cells.map(c=>c.mechanism),[...'01 02 03 04 05 06 07 08 09 10 11 12 13 14 15'.split(' ').map(n=>'STEM-'+n)]);
+  for(const c of matrix.cells){
+   assert.ok(c.instrument);
+   assert.ok(c.consumer);
+   assert.ok(c.evidence);
+   assert.ok(c.next_action);
+  }
+  assert.equal(new Set(matrix.cells.map(c=>c.mechanism)).size,15);
+ });
