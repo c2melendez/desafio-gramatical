@@ -1,6 +1,8 @@
 // One candidate audit for the shared routes. Reuse the M4 browser install, compiled CSS,
 // native SharedReview and original stimuli. No public navigation or semantic PASS.
 import assert from 'node:assert/strict';
+import {selectFrozen} from '../qa/certification/select-frozen.mjs';
+import {scopedReviewDependency} from '../qa/certification/rdg/route-scope-compatibility.mjs';
 import {createServer} from 'node:http';
 import {mkdtempSync,readFileSync,readdirSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
 import {join,resolve} from 'node:path';
@@ -212,18 +214,44 @@ specs.push({scope:'connectors',title:'Conectores',prefix:'CN',
 try{
  // The 15 models are injected as a global instead of a --define argument:
  // the JSON exceeds the Windows command-line limit (ENAMETOOLONG, 37 kB).
- const gameModels=execFileSync('bun',['-e','import {projectProportionsGames} from "./qa/certification/rdg/proportions-game-candidates.mjs"; process.stdout.write(JSON.stringify(projectProportionsGames().map(({model})=>model)));'],{encoding:'utf8'});
- const cardModels=JSON.parse(gameModels);
+ const projection=JSON.parse(execFileSync('bun',['-e',`
+  import {projectProportionsGames} from "./qa/certification/rdg/proportions-game-candidates.mjs";
+  import {PROPORTIONS_REVIEW as route} from "./src/lib/rdg/proportions-candidate.ts";
+  const rows=projectProportionsGames().map(row=>({
+   ...row,transfers:route.transfer.filter(t=>t.objectiveIds.includes(row.objective)).map(t=>t.id)
+  }));
+  process.stdout.write(JSON.stringify(rows));
+ `],{encoding:'utf8'}));
  const dossierPath='qa/certification/rdg/evidence/MATEMATICAS-01-Proporciones-Juegos-PR02-PR06-adjudicacion-R244.json';
- const pins=JSON.parse(readFileSync(dossierPath,'utf8')).records;
- assert.equal(pins.length,15);
- assert.equal(new Set(pins.map(r=>r.id)).size,15);
- assert.deepEqual(cardModels.map(m=>m.id).sort(),pins.map(r=>r.id).sort());
- for(const model of cardModels){
-  const pin=pins.find(r=>r.id===model.id);
-  assert.equal(model.mode,pin.mode,model.id);
-  assert.equal(sha(JSON.stringify(model)),pin.content_sha256,model.id);
+ const dossier=JSON.parse(readFileSync(dossierPath,'utf8'));
+ const contractPath='qa/certification/rdg/contracts/MATEMATICAS-01-Proporciones-R2.json';
+ assert.equal(dossier.contract_ref,contractPath);
+ const bytes=readFileSync(contractPath);
+ assert.equal(sha(bytes),dossier.contract_sha256);
+ const contract=JSON.parse(bytes);
+ for(const [path,expected] of Object.entries(contract.dependency_hashes)){
+  assert.equal(sha(scopedReviewDependency(contract.block_id,path,expected)),expected,path);
  }
+ // Freeze the isolated selection from the reviewed dossier, never from the generator.
+ const pins=dossier.records;
+ assert.equal(pins.length,15);
+ assert.equal(projection.length,pins.length);
+ const order=projection.map(({model,...source})=>({
+  item:model,row:{area:dossier.scope.area,topic:model.topic,subtopic:model.subtopic},source
+ }));
+ const manifest={subtopic_scope:dossier.scope,rdg_contract:contract,
+  items:pins.map(({id,content_sha256,objective})=>({id,content_sha256,objective_ids:[objective]}))};
+ const selected=selectFrozen(order,manifest,item=>sha(JSON.stringify(item)));
+ const cardModels=selected.map(({item,source},i)=>{
+  const pin=pins[i];
+  assert.equal(source.id,item.id);
+  assert.ok(source.transfers.includes(pin.c09.transfer),item.id);
+  assert.equal(source.previous_hash,pin.previous_live_hash,item.id);
+  assert.deepEqual([item.mode,item.level,source.objective,source.lesson],
+   [pin.mode,pin.level,pin.objective,pin.c09.lesson],item.id);
+  return item;
+ });
+ const gameModels=JSON.stringify(cardModels);
  assert.equal(spawnSync('bun',['build',entry,'--target=browser','--outfile='+bundle],{stdio:'inherit'}).status,0);
  writeFileSync(bundle,'globalThis.ADM_PROPORTIONS_GAME_MODELS='+gameModels+';\n'+readFileSync(bundle,'utf8'));
  const css=readdirSync('.output/public',{recursive:true}).filter(p=>typeof p==='string'&&p.endsWith('.css')).sort().map(p=>readFileSync(join('.output/public',p),'utf8')).join('\n');assert.ok(css.length);
@@ -477,7 +505,8 @@ try{
  console.log('ADM_VOCABULARY_BASES '+JSON.stringify({checkout,ids:7,paths:56,new_pass:0}));
  console.log('ADM_READING_SUCCESSORS '+JSON.stringify({checkout,ids:51,paths:408,new_pass:0}));
  console.log('ADM_IP03_M2_BROWSER '+JSON.stringify({checkout,ids:55,paths:440,new_pass:0}));
- const paths=[dossierPath,'src/components/games/MathExerciseCard.tsx','src/lib/math-m1.ts','src/lib/math-m3.ts','src/lib/rdg/genetics-transfer-candidate.ts','src/lib/main-idea-choice-cases.ts','src/lib/main-idea-basic-choice-repair.ts',
+ const paths=[dossierPath,contractPath,...Object.keys(contract.dependency_hashes),
+ 'qa/certification/select-frozen.mjs','qa/certification/rdg/route-scope-compatibility.mjs','src/components/games/MathExerciseCard.tsx','src/lib/math-m1.ts','src/lib/math-m3.ts','src/lib/rdg/genetics-transfer-candidate.ts','src/lib/main-idea-choice-cases.ts','src/lib/main-idea-basic-choice-repair.ts',
  'src/lib/main-idea-intermediate-choice-repair.ts','src/lib/main-idea-advanced-choice-repair.ts',
  'qa/certification/rdg/vocabulary-r237.mjs','qa/certification/rdg/vocabulary-r236.mjs',
  'qa/certification/rdg/vocabulary-quiz-ce.ts','qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json',
