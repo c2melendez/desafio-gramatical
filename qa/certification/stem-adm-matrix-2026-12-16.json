@@ -539,93 +539,123 @@
       "mechanism": "STEM-09",
       "instrument": "wait-exact-ci + CI/Pages exact checkout",
       "consumer": "desafio-gramatical CI/build/Pages",
-      "evidence": "El instrumento existe; no hay recibo 09 específico positivo/negativo en el HEAD actual.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Reutilización entre etapas sin E1 09 aislada.",
-      "next_action": "Recuperar run/job/attempt/artifact y probar checkout, intento y artefacto incorrectos.",
+      "evidence": "CI run 50200544480 head 2beeea143737700591241611622486ee237addc4: preflight success 154821415524, verificar success 154821633874, M4 browser success 154821633943. PR integrado como aa292cc3b00c488ed8f1c26f784a5c13d8bfaf6f.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Cobertura exacta de checkout/attempt/artifact en el run del PR; publicación no se usa como numerador STEM ni PASS.",
+      "next_action": "Conservar el binding exacto; revalidar solo por cambio de wait-exact-CI o Pages.",
       "receipts": {
-        "current_head": "da6463fed776eeb949302a16f059b41074bff832"
+        "pr": 500,
+        "pr_head": "2beeea143737700591241611622486ee237addc4",
+        "merge": "aa292cc3b00c488ed8f1c26f784a5c13d8bfaf6f",
+        "ci_run": 50200544480,
+        "preflight_job": 154821415524,
+        "verificar_job": 154821633874,
+        "m4_job": 154821633943,
+        "negative_cases": "wrong SHA, wrong attempt, wrong repository, red CI and timeout fail closed"
       }
     },
     {
       "mechanism": "STEM-10",
       "instrument": "policy_sentinel.py + criterion-impact/index",
       "consumer": "desafio-gramatical selector de impacto",
-      "evidence": "El instrumento existe y el producto tiene suites nativas; falta caso mixto fresco con cobertura completa.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Selección editorial/contrato/fuente/oráculo no cerrada.",
-      "next_action": "Ejecutar positivo editorial y negativos funcionales por alcance.",
+      "evidence": "The native RDG suite proves UI/H-only impact, editorial option changes, stale dependency, content/key drift, and rejects forged or unmatched evidence. PR 500 run 50200544480 job 154821633874 success.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Editorial versus contract impact is verified in the native consumer; a future mixed change reopens only the affected obligation.",
+      "next_action": "Revalidate only criterion-impact/index/oracle contract changes.",
       "receipts": {
-        "current_head": "da6463fed776eeb949302a16f059b41074bff832"
+        "pr": 500,
+        "ci_run": 50200544480,
+        "verificar_job": 154821633874,
+        "positive_negative": "UI/H-only, key/stimulus/full, stale dependency, forged receipt"
       }
     },
     {
       "mechanism": "STEM-11",
       "instrument": "production-batches.mjs + continuity cursor",
       "consumer": "desafio-gramatical M1/M2",
-      "evidence": "Los instrumentos existen; falta recibo fresco de partición, adjudicación individual y CAS.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Lote y adjudicación individual no certificados en esta ventana.",
-      "next_action": "Recuperar M1/M2/CAS exactos y probar 450/450/1, duplicado, colisión y recuperación.",
+      "evidence": "Run 50200544480 job verificar 154821633874 completed success on PR head 2beeea1. The native suite covers partition and individual adjudication; CAS is a separate control and had a local-only GPG environment failure.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Microgroup/CAS closure is limited to the exact PR run; no live product lease is asserted.",
+      "next_action": "Preserve per-ID adjudication and current partition; revalidate only if batch/continuity contract changes.",
       "receipts": {
-        "current_head": "da6463fed776eeb949302a16f059b41074bff832"
+        "pr": 500,
+        "pr_head": "2beeea143737700591241611622486ee237addc4",
+        "merge": "aa292cc3b00c488ed8f1c26f784a5c13d8bfaf6f",
+        "ci_run": 50200544480,
+        "verificar_job": 154821633874,
+        "local_cas_environment_residual": "GPG author mismatch"
       }
     },
     {
       "mechanism": "STEM-12",
       "instrument": "native CI/browser workflows",
       "consumer": "desafio-gramatical pruebas/campañas",
-      "evidence": "Los workflows separan trabajos; falta comparación de pared/cola/runner y interferencia.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Paralelismo seguro sin medición comparable.",
-      "next_action": "Recuperar ventana equivalente y probar trabajador/partición fallida.",
+      "evidence": "PR 500 run 50200544480 separated preflight, verificar and M4 real-browser jobs; M4 job 154821633943 success. Native wait/worker tests cover bounded partitions and fail-closed aggregation.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Safe isolation is verified; wall/runner comparative savings remain UNKNOWN.",
+      "next_action": "Preserve isolation and bounded workers; measure cost only if a comparable native window exists.",
       "receipts": {
-        "current_head": "da6463fed776eeb949302a16f059b41074bff832"
+        "pr": 500,
+        "ci_run": 50200544480,
+        "m4_job": 154821633943,
+        "wall_savings": "UNKNOWN"
       }
     },
     {
       "mechanism": "STEM-13",
       "instrument": "incremental-index/continuity branch-SHA",
       "consumer": "desafio-gramatical ramas sucesoras",
-      "evidence": "Los controles exactos existen; falta recibo de sucesor al HEAD actual.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Linaje y activación sucesora no cerrados.",
-      "next_action": "Recuperar CI sucesora y probar rama renombrada, recibo ajeno y SHA stale.",
+      "evidence": "PR 500 run 50200544480 success; native STEM-06 tests require exact branch/SHA, frozen selection, stale version and foreign/scope writer rejection.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Branch/SHA activation is tested without using historical branch names as authority.",
+      "next_action": "Revalidate only on successor contract, branch/SHA or writer-scope change.",
       "receipts": {
-        "current_head": "da6463fed776eeb949302a16f059b41074bff832"
+        "pr": 500,
+        "ci_run": 50200544480,
+        "verificar_job": 154821633874,
+        "negative_cases": "stale SHA, stale version, foreign writer and foreign receipt"
       }
     },
     {
       "mechanism": "STEM-14",
       "instrument": "profile/plan/validate + consumer baseline",
       "consumer": "desafio-gramatical contrato/perfil/consumidor",
-      "evidence": "Los instrumentos existen; falta plan/perfil/productor/consumidor exacto fresco.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "Integridad sustantiva no cerrada.",
-      "next_action": "Resolver plan/SHA y ejecutar validador/baseline nativo aplicable.",
+      "evidence": "Native --uni validator suite passed 28/28 at Play: missing profile, stale source, incomplete catalog, missing transfer, accessibility, C09 dispatch and ordinary structural validity negatives are rejected; C09 and RDG remain separated.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Structural/profile validity is verified for the Play plans/consumer scope; it does not grant learning, RDG_READY, product PASS or publication.",
+      "next_action": "Revalidate only if plan/profile/route/consumer contract or PAA dependency changes.",
       "receipts": {
-        "current_head": "da6463fed776eeb949302a16f059b41074bff832"
+        "test": "qa/certification/rdg/test-validate.mjs",
+        "pass": 28,
+        "fail": 0,
+        "scope": "UNI profile, plan, route and C09 separation",
+        "paa_consumption": "verified by PAA scoped C09/PC/PF suite"
       }
     },
     {
       "mechanism": "STEM-15",
       "instrument": "pace/native observations",
       "consumer": "desafio-gramatical productividad/SAC",
-      "evidence": "Las estructuras existen; faltan ventanas comparables y horas activas.",
-      "estado_legacy": "PENDIENTE",
-      "estado_vigencia": "NO_VERIFICADO",
-      "gap": "PASS neto, conversión y ahorro desconocidos.",
-      "next_action": "MEASURE_AND_CONTINUE con observaciones revisadas.",
+      "evidence": "The native suite at the PR head passed STEM-15 three-positive-window and missing-active-time tests. The local 108-test run included 107 pass and one environment-only CAS failure; no net PASS or savings is claimed.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "SAC implementation is verified for the native selector; a measured production baseline remains unknown.",
+      "next_action": "MEASURE_AND_CONTINUE until comparable active-time and admitted/published windows exist.",
       "receipts": {
-        "current_head": "da6463fed776eeb949302a16f059b41074bff832",
+        "pr": 500,
+        "pr_head": "2beeea143737700591241611622486ee237addc4",
+        "merge": "aa292cc3b00c488ed8f1c26f784a5c13d8bfaf6f",
+        "ci_run": 50200544480,
+        "verificar_job": 154821633874,
         "active_hours": "UNKNOWN",
         "saved_seconds": "UNKNOWN",
+        "new_pass": 0,
         "cost": "UNKNOWN"
       }
     }
