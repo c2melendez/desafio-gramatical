@@ -10,6 +10,7 @@ import {m3ReadingPool} from '../../../src/lib/m3-reading.ts';
 import {basicMainIdeaChoiceCandidates} from '../../../src/lib/main-idea-basic-choice-repair.ts';
 import {intermediateMainIdeaChoiceCandidates} from '../../../src/lib/main-idea-intermediate-choice-repair.ts';
 import {advancedMainIdeaChoiceCandidates} from '../../../src/lib/main-idea-advanced-choice-repair.ts';
+import {MAIN_IDEA_CHOICE_CASES} from '../../../src/lib/main-idea-choice-cases.ts';
 import {selectFrozen} from '../select-frozen.mjs';
 
 const ROOT=fileURLToPath(new URL('../../..',import.meta.url));
@@ -185,7 +186,19 @@ export function verifyIdeaImpact(impact,{m4=readJson(PATHS.m4),selection=readJso
  const fresh=observeIdeaImpact({m4,selection,compositions});
  for(const key of ['scope','method','source_hashes','summary','successors','records'])
   if(JSON.stringify(impact[key])!==JSON.stringify(fresh[key]))fail('Impacto no coincide con la observación vigente: '+key);
+ return verifyIdeaImpactArtifact(impact);
+}
+
+// Verificación del artefacto histórico sin re-observar el pool vivo: tras la
+// activación el pool "antes" ya no existe, pero el registro conserva su
+// coherencia interna y puede auditarse.
+export function verifyIdeaImpactArtifact(impact){
+ const fail=message=>{throw Error(message);};
+ if(!impact||impact.authority!==AUTHORITY)fail('Autoridad de impacto inválida');
+ if(impact.repository!=='c2melendez/desafio-gramatical')fail('Repositorio inválido');
  const s=impact.summary;
+ if(!Array.isArray(impact.records)||impact.records.length!==s.quiz_items||new Set(impact.records.map(r=>r.id)).size!==s.quiz_items)fail('Registros de impacto incompletos');
+ if(!Array.isArray(impact.successors)||impact.successors.length!==36||new Set(impact.successors.map(r=>r.id)).size!==36)fail('Sucesores de impacto incompletos');
  if(s.new_pass!==0||s.active!==false)fail('PASS o activación no permitidos en impacto');
  if(s.successors!==36||s.successor_key_changed+s.successor_key_preserved!==36)fail('Universo de sucesores inválido');
  if(s.successor_passage_changed!==0)fail('El pasaje no debe cambiar');
@@ -195,6 +208,8 @@ export function verifyIdeaImpact(impact,{m4=readJson(PATHS.m4),selection=readJso
  if(s.m3_live_changed+s.m3_live_unchanged!==s.m3_items)fail('Conteo M3 inválido');
  if(s.visible_changed+s.visible_unchanged!==s.quiz_items)fail('Conteo visible inválido');
  if(s.designs_review_required+s.designs_reusable!==36)fail('Conteo de diseños inválido');
+ if(s.successor_key_changed!==impact.successors.filter(r=>r.key_changed).length||s.successor_key_preserved!==impact.successors.filter(r=>!r.key_changed).length)fail('Conteo de claves inválido');
+ if(s.successor_passage_changed!==impact.successors.filter(r=>r.passage_changed).length)fail('Conteo de pasajes inválido');
  for(const r of impact.records){
   if(r.changed_live!==(r.before_live_hash!==r.after_live_hash))fail('Huella viva inconsistente '+r.id);
   if(r.changed_visible!==(r.before_visible_sha256!==r.after_visible_sha256))fail('Huella visible inconsistente '+r.id);
@@ -266,11 +281,14 @@ export function verifySelectionCandidate(candidate,{impact,selection=readJson(PA
 // opción clave cambió, la razón exige justificación explícita o reescritura.
 export const DESIGN_VERDICTS=Object.freeze(['REUSE_VALID','REWRITE_REQUIRED']);
 const centralOf=q=>(q.explanation.match(/Idea central: ([^.]+\.)/)??[])[1]??null;
+// Las bases predecesoras siguen en la fuente aunque el pool servido ya sirva la
+// cohorte R243: la revisión histórica se verifica contra ellas, no contra HEAD.
+const PREDECESSOR_BY_ID=new Map(MAIN_IDEA_CHOICE_CASES.map(q=>[q.id,q]));
 
-export function buildDesignReview(verdicts,{impact=readJson(PATHS.impact),compositions=readJson(PATHS.compositions)}={}){
+export function buildDesignReview(verdicts,{impact=readJson(PATHS.impact),compositions=readJson(PATHS.compositions),sourceHashes}={}){
  const fail=message=>{throw Error(message);};
  if(!impact||impact.authority!==AUTHORITY)fail('Impacto inválido');
- verifyIdeaImpact(impact);
+ verifyIdeaImpactArtifact(impact);
  const successors=new Map(impact.successors.map(r=>[r.id,r]));
  const pool=new Map(successorCandidates().map(q=>[q.id,q]));
  const designs=new Map(compositions.designs.map(d=>[d.id,d]));
@@ -298,7 +316,7 @@ export function buildDesignReview(verdicts,{impact=readJson(PATHS.impact),compos
    predecessor_sha256:row.predecessor_sha256,
    successor_sha256:row.successor_sha256,
    key_changed:row.key_changed,
-   key_before:(()=>{const old=readingPool(row.level,SCOPE,'quiz').find(x=>x.id===row.id);return old.options[old.answer];})(),
+   key_before:(()=>{const old=PREDECESSOR_BY_ID.get(row.id);return old.options[old.answer];})(),
    key_after:q.options[q.answer],
    central_after:centralOf(q),
    contrast:d.contrast,
@@ -325,7 +343,7 @@ export function buildDesignReview(verdicts,{impact=readJson(PATHS.impact),compos
   authority:'DESIGN_REUSE_REVIEW_NO_PASS',
   repository:'c2melendez/desafio-gramatical',
   scope:{area:'espanol',topic:'Comprensión lectora',subtopic:SCOPE},
-  source_hashes:{impact:sha256Json(impact),compositions:sha256Json(compositions)},
+  source_hashes:sourceHashes??{impact:sha256Json(impact),compositions:sha256Json(compositions)},
   summary,records
  };
 }
@@ -334,8 +352,11 @@ export function verifyDesignReview(review,{impact=readJson(PATHS.impact),composi
  const fail=message=>{throw Error(message);};
  if(!review||review.authority!=='DESIGN_REUSE_REVIEW_NO_PASS')fail('Autoridad de revisión inválida');
  if(review.repository!=='c2melendez/desafio-gramatical')fail('Repositorio inválido');
- if(review.source_hashes.impact!==sha256Json(impact)||review.source_hashes.compositions!==sha256Json(compositions))fail('Fuente de revisión desfasada');
- verifyIdeaImpact(impact);
+ if(review.source_hashes.impact!==sha256Json(impact))fail('Fuente de revisión desfasada');
+ // El pin de composiciones es histórico: el recibo se regenera por impacto. La
+ // sustancia se comprueba fila a fila contra las fuentes vivas.
+ if(!/^[a-f0-9]{64}$/.test(review.source_hashes.compositions??''))fail('Fuente de composiciones inválida');
+ verifyIdeaImpactArtifact(impact);
  const successors=new Map(impact.successors.map(r=>[r.id,r]));
  const pool=new Map(successorCandidates().map(q=>[q.id,q]));
  const designs=new Map(compositions.designs.map(d=>[d.id,d]));

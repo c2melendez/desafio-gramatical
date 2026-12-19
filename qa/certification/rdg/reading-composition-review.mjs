@@ -7,6 +7,7 @@ import {readFileSync} from 'node:fs';
 import {readingPool} from '../../../src/lib/reading.ts';
 import {m2ReadingPool} from '../../../src/lib/m2-reading.ts';
 import {m3ReadingPool} from '../../../src/lib/m3-reading.ts';
+import {MAIN_IDEA_CHOICE_CASES} from '../../../src/lib/main-idea-choice-cases.ts';
 
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const read=name=>JSON.parse(readFileSync('qa/certification/rdg/'+name,'utf8'));
@@ -141,7 +142,11 @@ export function freezeReadingPreview(idea,vocabulary){
   const rows=items.map(item=>({item,row:{...scope,subtopic:item.subtopic,level:item.level,mode:'quiz'}}));
   const live=['principiante','intermedio','avanzado'].flatMap(level=>
    readingPool(level,scope.subtopic,'quiz').map(item=>({item,row:{...scope,level,mode:'quiz'}})));
-  const prior=selectFrozen(live,base,hash);
+  // La vista previa se define sobre las predecesoras de R205: el pool servido puede
+  // haber activado una cohorte R243, pero la identidad histórica sigue en la fuente.
+  const historical=new Map(MAIN_IDEA_CHOICE_CASES.map(q=>[q.id,q]));
+  const baseline=subject==='IP'?live.map(x=>({...x,item:historical.get(x.item.id)??x.item})):live;
+  const prior=selectFrozen(baseline,base,hash);
   const pins=base.items.map(({id,content_sha256,objective_ids},i)=>{
    if(subject==='IP')assert.deepEqual(objective_ids,['IP-03'],id);
    else assert.ok(objective_ids.length===1&&['VC-01','VC-02','VC-03'].includes(objective_ids[0]),id);

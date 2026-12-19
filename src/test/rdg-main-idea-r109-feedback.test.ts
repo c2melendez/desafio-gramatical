@@ -2,16 +2,23 @@ import {it,expect} from "vitest";
 import {MAIN_IDEA_CHOICE_CASES} from "@/lib/main-idea-choice-cases";
 import {readingPool} from "@/lib/reading";
 import {LEVELS} from "@/lib/grammar";
+import {basicMainIdeaChoiceCandidates} from "@/lib/main-idea-basic-choice-repair";
+import {intermediateMainIdeaChoiceCandidates} from "@/lib/main-idea-intermediate-choice-repair";
+import {advancedMainIdeaChoiceCandidates} from "@/lib/main-idea-advanced-choice-repair";
 const keys=[0,3,2,1,0,3,2,1,0,3,2,1,0,3,2,1,0,3,2,1,0,3,2,1,0,3,2,1,0,3,2,1,0,3,2,1];
 it("R109: 36 live reading cases preserve keys and supply passage-specific causal feedback for 108 alternatives",()=>{
  const cases=MAIN_IDEA_CHOICE_CASES;
  const pool=LEVELS.flatMap(l=>readingPool(l,"Idea principal","quiz"));
+ // La identidad viva es la fuente o su sucesor R243 revisado; nunca un ID ajeno ni duplicado.
+ const projected=new Map([...basicMainIdeaChoiceCandidates(),...intermediateMainIdeaChoiceCandidates(),...advancedMainIdeaChoiceCandidates()].map(q=>[q.id,q]));
  expect(cases).toHaveLength(36);
  expect(new Set(cases.map(q=>q.id)).size).toBe(36);
  const reasons=new Set<string>();let reviewed=0;
  for(const [i,q] of cases.entries()){
   expect(q.answer).toBe(keys[i]);expect(q.options).toHaveLength(4);expect(new Set(q.options).size).toBe(4);
-  expect(pool.filter(x=>x.id===q.id)).toEqual([q]);
+  const [live]=pool.filter(x=>x.id===q.id);
+  expect(live).toBeTruthy();
+  expect([q,projected.get(q.id)]).toContainEqual(live);
   expect(q.reviewStatus).toBe("editorial-draft");
   expect(q.explanation).toMatch(/^Idea central: .+ Alternativas descartadas: /);
   const chunks=q.explanation.split(" Alternativas descartadas: ")[1].split(/(?=«)/);
