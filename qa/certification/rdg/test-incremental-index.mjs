@@ -1,4 +1,5 @@
 import test from 'node:test';
+import './test-r251-impact.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {indexEvidence,loadFront,prioritizePending,loadRepairGroups,macroProjection,macroSummary,productionDispatch} from './incremental-index.mjs';
@@ -2000,3 +2001,4 @@ test('R251 expediente A–H por ID coincide con H y rechaza PASS, activación, c
  bad=clone(); bad.records[2].PF='PENDIENTE';
  assert.throws(()=>verifyR251Dossier(bad,{rows,frozen,m4}),/PF de Juegos/);
 });
+
