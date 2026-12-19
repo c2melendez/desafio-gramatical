@@ -1,0 +1,2421 @@
+{
+  "records": [
+    {
+      "id": "reading-main-quiz-v1-avanzado-19",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "avanzado",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "d99ade132144eae5813afbfa97b143d4372a47c1213fd3de1e0b2514d47d1ad0",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La necesidad de definir de forma equivalente un indicador antes de comparar tasas.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La comparación del abandono según el tiemp / La identificación de diferencias entre los / La evaluación del desempeño de los program) con causa propia: El tiempo de ausencia es solo una de las definiciones; el problema es ; Describe la discrepancia, pero omite la condición propuesta para compa; Las tasas no permiten juzgar desempeño mientras las definiciones sean ; la clave no es la más larga (delta -2) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: Los umbrales de un mes y de no retorno al año siguiente miden fenómenos distintos; armonizarlos permite comparar. Alternativas descartadas: «La comparación del abandono según el tiempo de ausencia de cada g"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel avanzado: síntesis con matiz conceptual y límites de atribución; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio d99ade132144)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-avanzado-19",
+        "hash": "d99ade132144eae5813afbfa97b143d4372a47c1213fd3de1e0b2514d47d1ad0",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 50522852983,
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+      },
+      "stimulus": "Dos programas escolares publicaron tasas de abandono diferentes. Uno contaba ausencias superiores a un mes y otro solo casos sin retorno al año siguiente. Una investigadora explicó que esas definiciones no medían exactamente el mismo fenómeno y propuso armonizar el indicador antes de comparar programas.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La necesidad de definir de forma equivalente un indicador antes de comparar tasas.",
+      "explicacion_verificada": "Idea central: Los umbrales de un mes y de no retorno al año siguiente miden fenómenos distintos; armonizarlos permite comparar. Alternativas descartadas: «La comparación del abandono según el tiempo de ausencia de cada grupo.»: El tiempo de ausencia es solo una de las definiciones; el problema es que los criterios no son equivalentes. «La identificación de diferencias entre los plazos usados para registrar el abandono.»: Describe la discrepancia, pero omite la condición propuesta para comparar. «La evaluación del desempeño de los programas a partir de sus tasas publicadas.»: Las tasas no permiten juzgar desempeño mientras las definiciones sean diferentes.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio d99ade132144).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La necesidad de definir de forma equivalente un indicador antes de comparar tasas.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+        "pr_ci": 50521972748,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "production_ci": 50522852983,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 155892000136,
+        "browser_job": 155892000122,
+        "artifact": 17323886855,
+        "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+        "queue_artifact": 17324090869,
+        "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+        "pages_run": 50523526061,
+        "pages_build": 155893926904,
+        "pages_deploy": 155894414461,
+        "pages_artifact": 17324166487,
+        "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "observed_at": "2026-12-19T18:32:25.303Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-19T18:32:25.303Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-20",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "avanzado",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "b2bbce9984f3cd2803e1cb785c6c4fdddaab580977e568dee6f8309bb1f9d9a2",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La dificultad de interpretar resultados de tutorías cuando se pierde parte de la muestra.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La mejora registrada entre los ochenta alu / La estimación del efecto del programa a pa / La explicación de los abandonos a partir d) con causa propia: Es un hallazgo parcial que no recoge la limitación de la muestra; Los resultados de quienes permanecieron no bastan para estimar el efec; No se investigaron los resultados de quienes abandonaron ni las razone; la clave no es la más larga (delta 0) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: La mejora se observa entre quienes continuaron; la pérdida de cuarenta participantes puede sesgar la interpretación. Alternativas descartadas: «La mejora registrada entre los ochenta alumnos que completaron"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel avanzado: síntesis con matiz conceptual y límites de atribución; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio b2bbce9984f3)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-avanzado-20",
+        "hash": "b2bbce9984f3cd2803e1cb785c6c4fdddaab580977e568dee6f8309bb1f9d9a2",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 50522852983,
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+      },
+      "stimulus": "Un programa de tutorías comenzó con ciento veinte alumnos, pero cuarenta no completaron la medición final. Entre quienes continuaron aparecieron mejoras. Los investigadores advirtieron que las personas ausentes podían diferir de las restantes y solicitaron estudiar el sesgo de abandono.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La dificultad de interpretar resultados de tutorías cuando se pierde parte de la muestra.",
+      "explicacion_verificada": "Idea central: La mejora se observa entre quienes continuaron; la pérdida de cuarenta participantes puede sesgar la interpretación. Alternativas descartadas: «La mejora registrada entre los ochenta alumnos que completaron la evaluación de tutorías.»: Es un hallazgo parcial que no recoge la limitación de la muestra. «La estimación del efecto del programa a partir de los alumnos que permanecieron.»: Los resultados de quienes permanecieron no bastan para estimar el efecto sin examinar el sesgo. «La explicación de los abandonos a partir de los resultados finales de los participantes.»: No se investigaron los resultados de quienes abandonaron ni las razones de su salida.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio b2bbce9984f3).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La dificultad de interpretar resultados de tutorías cuando se pierde parte de la muestra.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+        "pr_ci": 50521972748,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "production_ci": 50522852983,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 155892000136,
+        "browser_job": 155892000122,
+        "artifact": 17323886855,
+        "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+        "queue_artifact": 17324090869,
+        "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+        "pages_run": 50523526061,
+        "pages_build": 155893926904,
+        "pages_deploy": 155894414461,
+        "pages_artifact": 17324166487,
+        "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "observed_at": "2026-12-19T18:32:25.303Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-19T18:32:25.303Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-21",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "avanzado",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "f1af6ff9470268fcebfcde2d204e0cf74806be7b2bc7bf6fdc37901ef91bd852",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La importancia de verificar equivalencia conceptual antes de combinar medidas de bienestar.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La descripción de las diferencias entre es / La integración de puntuaciones de bienesta / La elección de un cuestionario más amplio ) con causa propia: Describe las herramientas, pero no la condición conceptual que interes; El nombre compartido no garantiza que se mida el mismo constructo; No se recomienda sustituir instrumentos; primero se examina lo que mid; la clave no es la más larga (delta -1) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: La combinación de puntuaciones requiere comprobar que las escalas evalúan constructos comparables. Alternativas descartadas: «La descripción de las diferencias entre escalas breves y multidimensionales de b"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel avanzado: síntesis con matiz conceptual y límites de atribución; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio f1af6ff94702)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-avanzado-21",
+        "hash": "f1af6ff9470268fcebfcde2d204e0cf74806be7b2bc7bf6fdc37901ef91bd852",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 50522852983,
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+      },
+      "stimulus": "Una revisión reunió estudios que llamaban bienestar a fenómenos medidos con instrumentos distintos. Unos usaban una escala breve y otros evaluaban varias dimensiones. Antes de producir una puntuación global, el equipo examinó si los cuestionarios medían constructos comparables.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La importancia de verificar equivalencia conceptual antes de combinar medidas de bienestar.",
+      "explicacion_verificada": "Idea central: La combinación de puntuaciones requiere comprobar que las escalas evalúan constructos comparables. Alternativas descartadas: «La descripción de las diferencias entre escalas breves y multidimensionales de bienestar.»: Describe las herramientas, pero no la condición conceptual que interesa a la revisión. «La integración de puntuaciones de bienestar a partir de instrumentos con nombres semejantes.»: El nombre compartido no garantiza que se mida el mismo constructo. «La elección de un cuestionario más amplio para sustituir las escalas breves.»: No se recomienda sustituir instrumentos; primero se examina lo que miden.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio f1af6ff94702).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La importancia de verificar equivalencia conceptual antes de combinar medidas de bienestar.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+        "pr_ci": 50521972748,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "production_ci": 50522852983,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 155892000136,
+        "browser_job": 155892000122,
+        "artifact": 17323886855,
+        "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+        "queue_artifact": 17324090869,
+        "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+        "pages_run": 50523526061,
+        "pages_build": 155893926904,
+        "pages_deploy": 155894414461,
+        "pages_artifact": 17324166487,
+        "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "observed_at": "2026-12-19T18:32:25.303Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-19T18:32:25.303Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-22",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "avanzado",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "be158e09138063c0f932137d9cffcd9dc952ba7665f8d6731bcf5a8eecbad845",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La cautela necesaria para atribuir resultados cuando existen cambios simultáneos.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La valoración de las becas de transporte m / La comparación de efectos de horarios en e / La descripción de las dos medidas que coin) con causa propia: La coincidencia temporal no aísla el efecto de las becas; El texto no estima por separado el efecto de horarios; pide contextos ; Enumera los cambios, pero no la advertencia causal que estructura el t; la clave no es la más larga (delta -4) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: Becas y horarios cambian a la vez; se necesita un contraste comparable antes de atribuir causas. Alternativas descartadas: «La valoración de las becas de transporte mediante el aumento posterior de asistenc"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel avanzado: síntesis con matiz conceptual y límites de atribución; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio be158e091380)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-avanzado-22",
+        "hash": "be158e09138063c0f932137d9cffcd9dc952ba7665f8d6731bcf5a8eecbad845",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 50522852983,
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+      },
+      "stimulus": "Una ciudad amplió becas de transporte mientras varias escuelas cambiaban sus horarios. La asistencia aumentó después y un boletín atribuyó toda la mejora a las becas. El equipo evaluador advirtió que ambas medidas podían intervenir y solicitó comparar contextos similares antes de inferir causalidad.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La cautela necesaria para atribuir resultados cuando existen cambios simultáneos.",
+      "explicacion_verificada": "Idea central: Becas y horarios cambian a la vez; se necesita un contraste comparable antes de atribuir causas. Alternativas descartadas: «La valoración de las becas de transporte mediante el aumento posterior de asistencia.»: La coincidencia temporal no aísla el efecto de las becas. «La comparación de efectos de horarios en escuelas con becas.»: El texto no estima por separado el efecto de horarios; pide contextos comparables. «La descripción de las dos medidas que coincidieron con el aumento de asistencia.»: Enumera los cambios, pero no la advertencia causal que estructura el texto.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio be158e091380).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La cautela necesaria para atribuir resultados cuando existen cambios simultáneos.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+        "pr_ci": 50521972748,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "production_ci": 50522852983,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 155892000136,
+        "browser_job": 155892000122,
+        "artifact": 17323886855,
+        "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+        "queue_artifact": 17324090869,
+        "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+        "pages_run": 50523526061,
+        "pages_build": 155893926904,
+        "pages_deploy": 155894414461,
+        "pages_artifact": 17324166487,
+        "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "observed_at": "2026-12-19T18:32:25.303Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-19T18:32:25.303Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-23",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "avanzado",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "5a7eabd0e300dad372240f28c7c027d3faedb5e220a600b62d8a7dcbabe4cbeb",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La comparación de tasas sanitarias condicionada por diferencias demográficas y metodológicas.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La comparación del desempeño sanitario de  / La identificación de diferencias en edades / La clasificación de regiones según el prom) con causa propia: Además de la edad, las definiciones de consulta afectan la comparabili; Enumera factores, pero no explica su importancia para comparar desempe; Combinar o clasificar tasas brutas sin examinar los factores contradic; la clave no es la más larga (delta -1) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: El informe propone examinar población y definición antes de ordenar regiones o combinar tasas. Alternativas descartadas: «La comparación del desempeño sanitario de ambas regiones ajustando las tasas solo po"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel avanzado: síntesis con matiz conceptual y límites de atribución; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 5a7eabd0e300)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-avanzado-23",
+        "hash": "5a7eabd0e300dad372240f28c7c027d3faedb5e220a600b62d8a7dcbabe4cbeb",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 50522852983,
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+      },
+      "stimulus": "Dos regiones exhibieron tasas de atención médica que parecían muy diferentes. Los analistas descubrieron variaciones en la estructura de edades y en las definiciones de consulta. El informe propuso examinar ambos factores antes de ordenar las regiones por desempeño o combinar promedios.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La comparación de tasas sanitarias condicionada por diferencias demográficas y metodológicas.",
+      "explicacion_verificada": "Idea central: El informe propone examinar población y definición antes de ordenar regiones o combinar tasas. Alternativas descartadas: «La comparación del desempeño sanitario de ambas regiones ajustando las tasas solo por la edad.»: Además de la edad, las definiciones de consulta afectan la comparabilidad. «La identificación de diferencias en edades y definiciones de consulta de ambas regiones.»: Enumera factores, pero no explica su importancia para comparar desempeño. «La clasificación de regiones según el promedio de sus tasas.»: Combinar o clasificar tasas brutas sin examinar los factores contradice la cautela del informe.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 5a7eabd0e300).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La comparación de tasas sanitarias condicionada por diferencias demográficas y metodológicas.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+        "pr_ci": 50521972748,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "production_ci": 50522852983,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 155892000136,
+        "browser_job": 155892000122,
+        "artifact": 17323886855,
+        "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+        "queue_artifact": 17324090869,
+        "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+        "pages_run": 50523526061,
+        "pages_build": 155893926904,
+        "pages_deploy": 155894414461,
+        "pages_artifact": 17324166487,
+        "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "observed_at": "2026-12-19T18:32:25.303Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-19T18:32:25.303Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-24",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "avanzado",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "fc2b342a2d8bdd531f51f0afa870299042d53c3cbedd539f5a7b4aa3c50abde4",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La evaluación contextual de testimonios tardíos mediante comparación documental.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La identificación de discrepancias entre l / La selección de testimonios únicamente cua / La reconstrucción de una cronología común ) con causa propia: Es un hallazgo que motiva la revisión de las fuentes, no la finalidad ; La falta de documentos no se toma como motivo de exclusión automática; Las discrepancias se investigan, y el texto no confirma una cronología; la clave no es la más larga (delta 0) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: La procedencia y corroboración permiten valorar la memoria oral sin descartarla automáticamente. Alternativas descartadas: «La identificación de discrepancias entre las entrevistas del archivo.»: Es un hall"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel avanzado: síntesis con matiz conceptual y límites de atribución; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio fc2b342a2d8b)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-avanzado-24",
+        "hash": "fc2b342a2d8bdd531f51f0afa870299042d53c3cbedd539f5a7b4aa3c50abde4",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 50522852983,
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+      },
+      "stimulus": "Un archivo recibió entrevistas realizadas décadas después de un conflicto local. Varias personas recordaban fechas diferentes y algunas narraciones carecían de documentos de respaldo. Los historiadores registraron su procedencia y buscaron corroboración sin descartar automáticamente la memoria oral.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La evaluación contextual de testimonios tardíos mediante comparación documental.",
+      "explicacion_verificada": "Idea central: La procedencia y corroboración permiten valorar la memoria oral sin descartarla automáticamente. Alternativas descartadas: «La identificación de discrepancias entre las entrevistas del archivo.»: Es un hallazgo que motiva la revisión de las fuentes, no la finalidad completa. «La selección de testimonios únicamente cuando cuentan con documentos de época.»: La falta de documentos no se toma como motivo de exclusión automática. «La reconstrucción de una cronología común mediante la coincidencia de recuerdos.»: Las discrepancias se investigan, y el texto no confirma una cronología común.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio fc2b342a2d8b).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La evaluación contextual de testimonios tardíos mediante comparación documental.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+        "pr_ci": 50521972748,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "production_ci": 50522852983,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 155892000136,
+        "browser_job": 155892000122,
+        "artifact": 17323886855,
+        "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+        "queue_artifact": 17324090869,
+        "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+        "pages_run": 50523526061,
+        "pages_build": 155893926904,
+        "pages_deploy": 155894414461,
+        "pages_artifact": 17324166487,
+        "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "observed_at": "2026-12-19T18:32:25.303Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-19T18:32:25.303Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-25",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "avanzado",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "069b7f7957ca5e2dd88ddd321c0f7619ecb02e3797f5a5a6fa9a68bce970c23f",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La interpretación de una mejora media junto con la heterogeneidad entre grupos.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La identificación de escuelas que no mejor / La valoración del éxito del programa a par / La explicación de las diferencias entre es) con causa propia: Describe un subconjunto, no la relación entre promedio y variación; El promedio positivo no demuestra progreso uniforme ni elimina las lim; Estudiar las causas es un plan futuro, no una explicación ya obtenida; la clave no es la más larga (delta -8) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: El promedio y los resultados por grupos se presentan conjuntamente para evitar generalizar. Alternativas descartadas: «La identificación de escuelas que no mejoraron sus resultados de lectura.»: Describe un"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel avanzado: síntesis con matiz conceptual y límites de atribución; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 069b7f7957ca)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-avanzado-25",
+        "hash": "069b7f7957ca5e2dd88ddd321c0f7619ecb02e3797f5a5a6fa9a68bce970c23f",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 50522852983,
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+      },
+      "stimulus": "Una evaluación de lectura halló una mejora media positiva, pero ciertas escuelas no mostraron avances. En lugar de comunicar un éxito uniforme, los autores publicaron resultados por grupos y señalaron limitaciones metodológicas. Planean estudiar qué condiciones podrían explicar las diferencias observadas.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La interpretación de una mejora media junto con la heterogeneidad entre grupos.",
+      "explicacion_verificada": "Idea central: El promedio y los resultados por grupos se presentan conjuntamente para evitar generalizar. Alternativas descartadas: «La identificación de escuelas que no mejoraron sus resultados de lectura.»: Describe un subconjunto, no la relación entre promedio y variación. «La valoración del éxito del programa a partir de la mejora media general.»: El promedio positivo no demuestra progreso uniforme ni elimina las limitaciones. «La explicación de las diferencias entre escuelas mediante sus condiciones particulares.»: Estudiar las causas es un plan futuro, no una explicación ya obtenida.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 069b7f7957ca).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La interpretación de una mejora media junto con la heterogeneidad entre grupos.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+        "pr_ci": 50521972748,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "production_ci": 50522852983,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 155892000136,
+        "browser_job": 155892000122,
+        "artifact": 17323886855,
+        "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+        "queue_artifact": 17324090869,
+        "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+        "pages_run": 50523526061,
+        "pages_build": 155893926904,
+        "pages_deploy": 155894414461,
+        "pages_artifact": 17324166487,
+        "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "observed_at": "2026-12-19T18:32:25.303Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-19T18:32:25.303Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-26",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "avanzado",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "224d918ffacab6baf6e4f3cbb68f43768e0dcc2b09dc1c4a90e2255700b56689",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La necesidad de separar cambios reales de cambios en la capacidad de detección.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La atribución del incremento de contaminac / La comparación de instrumentos como medio  / La instalación de sensores nuevos y el inc) con causa propia: La columna hace esa atribución sin pruebas adicionales; La comparación puede aclarar diferencias de detección; no garantiza un; Describe la sucesión de hechos, pero no el problema de interpretar el ; la clave no es la más larga (delta -19) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: El registro puede aumentar por mayor sensibilidad; se deben distinguir detección y fenómeno real. Alternativas descartadas: «La atribución del incremento de contaminación a la expansión de las fábricas.»: L"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel avanzado: síntesis con matiz conceptual y límites de atribución; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 224d918ffaca)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-avanzado-26",
+        "hash": "224d918ffacab6baf6e4f3cbb68f43768e0dcc2b09dc1c4a90e2255700b56689",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 50522852983,
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+      },
+      "stimulus": "Una ciudad instaló sensores nuevos y después registró más episodios de contaminación. El equipo reconoció que una parte del aumento podría deberse a mayor capacidad de detección y propuso comparar instrumentos. Una columna había atribuido cada episodio a nuevas fábricas sin pruebas adicionales.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La necesidad de separar cambios reales de cambios en la capacidad de detección.",
+      "explicacion_verificada": "Idea central: El registro puede aumentar por mayor sensibilidad; se deben distinguir detección y fenómeno real. Alternativas descartadas: «La atribución del incremento de contaminación a la expansión de las fábricas.»: La columna hace esa atribución sin pruebas adicionales. «La comparación de instrumentos como medio para confirmar el aumento de emisiones.»: La comparación puede aclarar diferencias de detección; no garantiza un aumento real. «La instalación de sensores nuevos y el incremento posterior de episodios registrados en la ciudad.»: Describe la sucesión de hechos, pero no el problema de interpretar el registro.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 224d918ffaca).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La necesidad de separar cambios reales de cambios en la capacidad de detección.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+        "pr_ci": 50521972748,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "production_ci": 50522852983,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 155892000136,
+        "browser_job": 155892000122,
+        "artifact": 17323886855,
+        "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+        "queue_artifact": 17324090869,
+        "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+        "pages_run": 50523526061,
+        "pages_build": 155893926904,
+        "pages_deploy": 155894414461,
+        "pages_artifact": 17324166487,
+        "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "observed_at": "2026-12-19T18:32:25.303Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-19T18:32:25.303Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-27",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "avanzado",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "b714bccd2b77e7dad0888d30c2707dc0f84c47e5ada9e6907f46b60ecebbdb51",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La diferencia entre una reducción monetaria y una mejora energética demostrada.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La evaluación del ahorro de edificios a pa / La identificación de tarifas reducidas y c / La medición de eficiencia mediante el gast) con causa propia: El precio es solo un factor y no mide por sí solo consumo o eficiencia; Son factores relevantes, pero no recoge el criterio de evaluación prop; El gasto total depende de precio y duración del uso, además de la ener; la clave no es la más larga (delta -5) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: Tarifas y días de operación cambian; comparar energía por día ayuda a evaluar consumo real. Alternativas descartadas: «La evaluación del ahorro de edificios a partir del cambio en las tarifas eléctricas.»: "
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel avanzado: síntesis con matiz conceptual y límites de atribución; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio b714bccd2b77)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-avanzado-27",
+        "hash": "b714bccd2b77e7dad0888d30c2707dc0f84c47e5ada9e6907f46b60ecebbdb51",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 50522852983,
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+      },
+      "stimulus": "Un informe mostró que bajó el gasto eléctrico de edificios públicos después de una remodelación. También disminuyeron las tarifas y algunos edificios cerraron varias semanas. Para medir eficiencia real, el equipo decidió comparar unidades de energía consumida por día de funcionamiento.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La diferencia entre una reducción monetaria y una mejora energética demostrada.",
+      "explicacion_verificada": "Idea central: Tarifas y días de operación cambian; comparar energía por día ayuda a evaluar consumo real. Alternativas descartadas: «La evaluación del ahorro de edificios a partir del cambio en las tarifas eléctricas.»: El precio es solo un factor y no mide por sí solo consumo o eficiencia. «La identificación de tarifas reducidas y cierres temporales de edificios.»: Son factores relevantes, pero no recoge el criterio de evaluación propuesto. «La medición de eficiencia mediante el gasto total después de la remodelación.»: El gasto total depende de precio y duración del uso, además de la energía consumida.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio b714bccd2b77).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La diferencia entre una reducción monetaria y una mejora energética demostrada.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+        "pr_ci": 50521972748,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "production_ci": 50522852983,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 155892000136,
+        "browser_job": 155892000122,
+        "artifact": 17323886855,
+        "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+        "queue_artifact": 17324090869,
+        "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+        "pages_run": 50523526061,
+        "pages_build": 155893926904,
+        "pages_deploy": 155894414461,
+        "pages_artifact": 17324166487,
+        "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "observed_at": "2026-12-19T18:32:25.303Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-19T18:32:25.303Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-28",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "avanzado",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "56a81906c095f165a68f1ddcf55d50383d6f9cb8cba5acc80782368694137558",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «Una síntesis crítica que compara resultados y diseños antes de extraer conclusiones.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La incorporación de artículos con resultad / La estimación de la eficacia del método a  / La clasificación de todos los estudios com) con causa propia: Describe la inclusión de estudios, no el propósito de examinar su fuer; Contar resultados favorables no reemplaza el análisis metodológico; El texto distingue hallazgos que permiten asociación de los que podría; la clave no es la más larga (delta -9) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: La síntesis integra resultados, diseños y criterios para distinguir asociación de inferencia causal. Alternativas descartadas: «La incorporación de artículos con resultados favorables y desfavorables.»: Des"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel avanzado: síntesis con matiz conceptual y límites de atribución; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 56a81906c095)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-avanzado-28",
+        "hash": "56a81906c095f165a68f1ddcf55d50383d6f9cb8cba5acc80782368694137558",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 50522852983,
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+      },
+      "stimulus": "Una revisión reunió artículos con resultados favorables y desfavorables sobre un método de enseñanza. En vez de omitir estudios discrepantes, los autores analizaron los diseños y criterios de cada trabajo. La síntesis distinguió qué hallazgos permitían asociaciones y cuáles podían apoyar inferencias causales.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "Una síntesis crítica que compara resultados y diseños antes de extraer conclusiones.",
+      "explicacion_verificada": "Idea central: La síntesis integra resultados, diseños y criterios para distinguir asociación de inferencia causal. Alternativas descartadas: «La incorporación de artículos con resultados favorables y desfavorables.»: Describe la inclusión de estudios, no el propósito de examinar su fuerza inferencial. «La estimación de la eficacia del método a partir del balance de resultados positivos.»: Contar resultados favorables no reemplaza el análisis metodológico. «La clasificación de todos los estudios como evidencia de asociación sin considerar su diseño.»: El texto distingue hallazgos que permiten asociación de los que podrían sustentar causalidad.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 56a81906c095).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «Una síntesis crítica que compara resultados y diseños antes de extraer conclusiones.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+        "pr_ci": 50521972748,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "production_ci": 50522852983,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 155892000136,
+        "browser_job": 155892000122,
+        "artifact": 17323886855,
+        "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+        "queue_artifact": 17324090869,
+        "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+        "pages_run": 50523526061,
+        "pages_build": 155893926904,
+        "pages_deploy": 155894414461,
+        "pages_artifact": 17324166487,
+        "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "observed_at": "2026-12-19T18:32:25.303Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-19T18:32:25.303Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-29",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "avanzado",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "ebc4b55342279cd7fdc7d23dff81162cf9c1e962b05f081fbd2518f42b2f7127",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «El efecto de las definiciones y preguntas sobre la comparación de encuestas.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La descripción de las dos clases de materi / La estimación de hábitos nacionales combin / La evaluación de la exactitud de las encue) con causa propia: Identifica qué preguntan, pero no por qué afecta la comparación; Las conductas medidas difieren; combinarlas sin equivalencia puede con; Una diferencia no prueba que una encuesta sea inexacta cuando miden co; la clave no es la más larga (delta -13) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: Novelas por placer y materiales obligatorios son hábitos diferentes; se requieren preguntas equivalentes. Alternativas descartadas: «La descripción de las dos clases de materiales de lectura incluidas en lo"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel avanzado: síntesis con matiz conceptual y límites de atribución; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio ebc4b5534227)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-avanzado-29",
+        "hash": "ebc4b55342279cd7fdc7d23dff81162cf9c1e962b05f081fbd2518f42b2f7127",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 50522852983,
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+      },
+      "stimulus": "Dos encuestas sobre hábitos de lectura dieron resultados distintos. Una preguntaba por novelas leídas por placer y otra por materiales escolares obligatorios. Los investigadores detectaron que las preguntas medían conductas diferentes y pidieron formularios equivalentes antes de comparar los porcentajes nacionales.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "El efecto de las definiciones y preguntas sobre la comparación de encuestas.",
+      "explicacion_verificada": "Idea central: Novelas por placer y materiales obligatorios son hábitos diferentes; se requieren preguntas equivalentes. Alternativas descartadas: «La descripción de las dos clases de materiales de lectura incluidas en los formularios.»: Identifica qué preguntan, pero no por qué afecta la comparación. «La estimación de hábitos nacionales combinando ambos porcentajes.»: Las conductas medidas difieren; combinarlas sin equivalencia puede confundir resultados. «La evaluación de la exactitud de las encuestas según la diferencia entre sus porcentajes.»: Una diferencia no prueba que una encuesta sea inexacta cuando miden conductas distintas.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio ebc4b5534227).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «El efecto de las definiciones y preguntas sobre la comparación de encuestas.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+        "pr_ci": 50521972748,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "production_ci": 50522852983,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 155892000136,
+        "browser_job": 155892000122,
+        "artifact": 17323886855,
+        "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+        "queue_artifact": 17324090869,
+        "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+        "pages_run": 50523526061,
+        "pages_build": 155893926904,
+        "pages_deploy": 155894414461,
+        "pages_artifact": 17324166487,
+        "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "observed_at": "2026-12-19T18:32:25.303Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-19T18:32:25.303Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-30",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "avanzado",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "dc80e89006642d398466ceea01252b07a91d2d1f9acb28e24fa757fd13e80a07",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La necesidad de justificar la eliminación de datos y revisar su efecto en los resultados.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La elección de la media de todos los regis / El registro de la cantidad de observacione / La mejora de la precisión del promedio al ) con causa propia: El texto exige justificación y evaluación del efecto, no prohíbe toda ; Documentar cuántos datos se retiraron es un paso, no el principio gene; La exclusión inicial no fue explicada; no se demuestra que mejore la e; la clave no es la más larga (delta -13) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: Recalcular con todos los datos permite valorar el impacto de una exclusión selectiva. Alternativas descartadas: «La elección de la media de todos los registros como única estimación válida.»: El texto exige"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel avanzado: síntesis con matiz conceptual y límites de atribución; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio dc80e8900664)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-avanzado-30",
+        "hash": "dc80e89006642d398466ceea01252b07a91d2d1f9acb28e24fa757fd13e80a07",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 50522852983,
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+      },
+      "stimulus": "Antes de calcular un promedio, un equipo retiró las observaciones más altas sin explicar por qué. Después de una revisión, documentó la cantidad retirada y calculó nuevamente la media con todos los registros. El informe destacó que una exclusión selectiva puede modificar las estimaciones.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La necesidad de justificar la eliminación de datos y revisar su efecto en los resultados.",
+      "explicacion_verificada": "Idea central: Recalcular con todos los datos permite valorar el impacto de una exclusión selectiva. Alternativas descartadas: «La elección de la media de todos los registros como única estimación válida.»: El texto exige justificación y evaluación del efecto, no prohíbe toda exclusión válida. «El registro de la cantidad de observaciones que el equipo retiró antes de calcular el primer promedio.»: Documentar cuántos datos se retiraron es un paso, no el principio general. «La mejora de la precisión del promedio al excluir las observaciones más altas del estudio.»: La exclusión inicial no fue explicada; no se demuestra que mejore la estimación.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio dc80e8900664).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La necesidad de justificar la eliminación de datos y revisar su efecto en los resultados.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+        "pr_ci": 50521972748,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "production_ci": 50522852983,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 155892000136,
+        "browser_job": 155892000122,
+        "artifact": 17323886855,
+        "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+        "queue_artifact": 17324090869,
+        "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+        "pages_run": 50523526061,
+        "pages_build": 155893926904,
+        "pages_deploy": 155894414461,
+        "pages_artifact": 17324166487,
+        "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "observed_at": "2026-12-19T18:32:25.303Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-19T18:32:25.303Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-31",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "avanzado",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "8ef974c7194c58a99e1d02b1e0851a06af44ed2fdb2b89febb8285af29ea112a",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La naturaleza condicional de las proyecciones de población y su incertidumbre.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La comparación de tres escenarios para ide / La descripción de los supuestos migratorio / La estimación de habitantes futuros como r) con causa propia: Los escenarios dependen de supuestos inciertos y no fijan una única ci; Los supuestos son componentes del método, no su implicación central; El comunicado subraya precisamente la dependencia de los supuestos; la clave no es la más larga (delta -7) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: Las proyecciones son estimaciones bajo supuestos, no un recuento de población futura observada. Alternativas descartadas: «La comparación de tres escenarios para identificar una cifra de población definitiv"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel avanzado: síntesis con matiz conceptual y límites de atribución; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 8ef974c7194c)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-avanzado-31",
+        "hash": "8ef974c7194c58a99e1d02b1e0851a06af44ed2fdb2b89febb8285af29ea112a",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 50522852983,
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+      },
+      "stimulus": "Un organismo calculó proyecciones demográficas bajo tres escenarios migratorios. Las cifras dependían de supuestos sobre natalidad, movilidad y permanencia. El comunicado explicó que una predicción es una estimación condicionada y no equivale a contar hoy habitantes del futuro.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La naturaleza condicional de las proyecciones de población y su incertidumbre.",
+      "explicacion_verificada": "Idea central: Las proyecciones son estimaciones bajo supuestos, no un recuento de población futura observada. Alternativas descartadas: «La comparación de tres escenarios para identificar una cifra de población definitiva.»: Los escenarios dependen de supuestos inciertos y no fijan una única cifra. «La descripción de los supuestos migratorios, de natalidad y permanencia.»: Los supuestos son componentes del método, no su implicación central. «La estimación de habitantes futuros como recuento independiente de los supuestos.»: El comunicado subraya precisamente la dependencia de los supuestos.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 8ef974c7194c).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La naturaleza condicional de las proyecciones de población y su incertidumbre.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+        "pr_ci": 50521972748,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "production_ci": 50522852983,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 155892000136,
+        "browser_job": 155892000122,
+        "artifact": 17323886855,
+        "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+        "queue_artifact": 17324090869,
+        "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+        "pages_run": 50523526061,
+        "pages_build": 155893926904,
+        "pages_deploy": 155894414461,
+        "pages_artifact": 17324166487,
+        "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "observed_at": "2026-12-19T18:32:25.303Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-19T18:32:25.303Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-32",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "avanzado",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "c84c5948bc70786a890f1b17863671ba8ef4dfb46fcdc476d7f52190fcee7457",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La interpretación de avisos de riesgo considerando la detección y las condiciones.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La descripción de la línea de emergencias  / La estimación de una tendencia de incendio / La atribución del aumento de avisos a las ) con causa propia: Recoge cambios operativos, pero no el problema de interpretar avisos; El registro de avisos no equivale necesariamente al número de incendio; El calor es una posible condición, pero no se aisló su efecto; la clave no es la más larga (delta -2) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: Avisos, incidentes comprobados y condiciones de detección deben distinguirse antes de inferir tendencias o causas. Alternativas descartadas: «La descripción de la línea de emergencias y las nuevas brigadas "
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel avanzado: síntesis con matiz conceptual y límites de atribución; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio c84c5948bc70)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-avanzado-32",
+        "hash": "c84c5948bc70786a890f1b17863671ba8ef4dfb46fcdc476d7f52190fcee7457",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 50522852983,
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+      },
+      "stimulus": "Tras abrir una línea de emergencias, un municipio recibió más avisos de incendios. Durante el mismo período hubo semanas calurosas y nuevas brigadas vecinales. Los técnicos plantearon distinguir avisos de incidentes comprobados antes de señalar una tendencia real y atribuir causas.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La interpretación de avisos de riesgo considerando la detección y las condiciones.",
+      "explicacion_verificada": "Idea central: Avisos, incidentes comprobados y condiciones de detección deben distinguirse antes de inferir tendencias o causas. Alternativas descartadas: «La descripción de la línea de emergencias y las nuevas brigadas vecinales.»: Recoge cambios operativos, pero no el problema de interpretar avisos. «La estimación de una tendencia de incendios a partir del número de avisos recibidos.»: El registro de avisos no equivale necesariamente al número de incendios confirmados. «La atribución del aumento de avisos a las semanas calurosas del período.»: El calor es una posible condición, pero no se aisló su efecto.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio c84c5948bc70).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La interpretación de avisos de riesgo considerando la detección y las condiciones.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+        "pr_ci": 50521972748,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "production_ci": 50522852983,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 155892000136,
+        "browser_job": 155892000122,
+        "artifact": 17323886855,
+        "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+        "queue_artifact": 17324090869,
+        "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+        "pages_run": 50523526061,
+        "pages_build": 155893926904,
+        "pages_deploy": 155894414461,
+        "pages_artifact": 17324166487,
+        "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "observed_at": "2026-12-19T18:32:25.303Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-19T18:32:25.303Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-33",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "avanzado",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "99915ac8a8a9f5817ee15dd3a8705fd67fa3e00be7dd2c3c8369f3231997d9be",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La necesidad de integrar beneficios, costos y límites antes de ampliar un programa.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La descripción de los gastos de transporte / La ampliación del programa basada en los b / La postergación de cualquier ampliación ha) con causa propia: Enumera costos, pero omite beneficios, resultados pendientes y decisió; La recomendación incluye costos y limitaciones, no solo beneficios; Se propone ampliar primero en zonas comparables y continuar la evaluac; la clave no es la más larga (delta 0) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: El informe considera beneficios y costos conocidos, reconoce lo no medido y recomienda expansión gradual. Alternativas descartadas: «La descripción de los gastos de transporte, materiales y personal de las "
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel avanzado: síntesis con matiz conceptual y límites de atribución; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 99915ac8a8a9)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-avanzado-33",
+        "hash": "99915ac8a8a9f5817ee15dd3a8705fd67fa3e00be7dd2c3c8369f3231997d9be",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 50522852983,
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+      },
+      "stimulus": "Una comisión analizó un programa de becas y documentó beneficios en acceso a talleres. También reunió costos de transporte, materiales y personal, además de resultados aún no medidos. La recomendación fue ampliar primero en zonas comparables y seguir evaluando los gastos y limitaciones.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La necesidad de integrar beneficios, costos y límites antes de ampliar un programa.",
+      "explicacion_verificada": "Idea central: El informe considera beneficios y costos conocidos, reconoce lo no medido y recomienda expansión gradual. Alternativas descartadas: «La descripción de los gastos de transporte, materiales y personal de las becas.»: Enumera costos, pero omite beneficios, resultados pendientes y decisión de expansión. «La ampliación del programa basada en los beneficios ya registrados en los talleres.»: La recomendación incluye costos y limitaciones, no solo beneficios. «La postergación de cualquier ampliación hasta medir la totalidad de los efectos.»: Se propone ampliar primero en zonas comparables y continuar la evaluación, no postergar toda ampliación.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 99915ac8a8a9).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La necesidad de integrar beneficios, costos y límites antes de ampliar un programa.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+        "pr_ci": 50521972748,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "production_ci": 50522852983,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 155892000136,
+        "browser_job": 155892000122,
+        "artifact": 17323886855,
+        "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+        "queue_artifact": 17324090869,
+        "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+        "pages_run": 50523526061,
+        "pages_build": 155893926904,
+        "pages_deploy": 155894414461,
+        "pages_artifact": 17324166487,
+        "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "observed_at": "2026-12-19T18:32:25.303Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-19T18:32:25.303Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-34",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "avanzado",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "7c395f3a5bea25a513ab67b0e959e2393dda271ce622a8efdb0940406548f957",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La integración cuidadosa de fuentes históricas que contienen coincidencias y desacuerdos.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La reconstrucción de los participantes del / La elección de la carta contemporánea como / La identificación del lugar compartido por) con causa propia: Los relatos coinciden en lugar, no en participantes; no se resuelve es; Se explica la procedencia de cada fuente, sin declarar una versión def; El lugar es un dato compartido, pero no sintetiza el método de integra; la clave no es la más larga (delta -3) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: Se integran orígenes, coincidencias y discrepancias sin cerrar lo que aún no puede corroborarse. Alternativas descartadas: «La reconstrucción de los participantes del hecho a partir de las coincidencias doc"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel avanzado: síntesis con matiz conceptual y límites de atribución; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 7c395f3a5bea)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-avanzado-34",
+        "hash": "7c395f3a5bea25a513ab67b0e959e2393dda271ce622a8efdb0940406548f957",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 50522852983,
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+      },
+      "stimulus": "Un comité comparó una carta de la época, una entrevista posterior y un resumen sin autor sobre un hecho comunitario. Los tres documentos coincidían en el lugar pero diferían en participantes. La síntesis explicó cada origen y mantuvo abiertas las discrepancias que todavía no podían resolverse.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La integración cuidadosa de fuentes históricas que contienen coincidencias y desacuerdos.",
+      "explicacion_verificada": "Idea central: Se integran orígenes, coincidencias y discrepancias sin cerrar lo que aún no puede corroborarse. Alternativas descartadas: «La reconstrucción de los participantes del hecho a partir de las coincidencias documentales.»: Los relatos coinciden en lugar, no en participantes; no se resuelve esa discrepancia. «La elección de la carta contemporánea como versión definitiva del acontecimiento.»: Se explica la procedencia de cada fuente, sin declarar una versión definitiva. «La identificación del lugar compartido por los tres relatos del acontecimiento.»: El lugar es un dato compartido, pero no sintetiza el método de integración.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 7c395f3a5bea).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La integración cuidadosa de fuentes históricas que contienen coincidencias y desacuerdos.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+        "pr_ci": 50521972748,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "production_ci": 50522852983,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 155892000136,
+        "browser_job": 155892000122,
+        "artifact": 17323886855,
+        "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+        "queue_artifact": 17324090869,
+        "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+        "pages_run": 50523526061,
+        "pages_build": 155893926904,
+        "pages_deploy": 155894414461,
+        "pages_artifact": 17324166487,
+        "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "observed_at": "2026-12-19T18:32:25.303Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-19T18:32:25.303Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-35",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "avanzado",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "4cb8450faf6d6a5a63fcc4436718dd1d04cf6186b405af605b905d838a466831",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «Los resultados de asistencia a bibliotecas deben interpretarse considerando diferencias entre distritos y selección de participantes.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (El efecto de la medida municipal sobre la  / El estudio de asistencia a bibliotecas doc / Los horarios de las encuestas explican las) con causa propia: La muestra voluntaria y las diferencias de distritos no permiten aisla; Enumera condiciones, pero no la recomendación interpretativa; Se registraron horarios distintos, pero no se demostró que expliquen p; la clave no es la más larga (delta -10) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: Los resultados por distrito y la selección de participantes limitan la generalización y la atribución causal. Alternativas descartadas: «El efecto de la medida municipal sobre la asistencia puede estimarse "
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel avanzado: síntesis con matiz conceptual y límites de atribución; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 4cb8450faf6d)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-avanzado-35",
+        "hash": "4cb8450faf6d6a5a63fcc4436718dd1d04cf6186b405af605b905d838a466831",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 50522852983,
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+      },
+      "stimulus": "Una investigación sobre asistencia a bibliotecas observó que algunos distritos mejoraron su promedio anual, aunque otros sufrieron cierres temporales. Las encuestas fueron voluntarias y registraron horarios diferentes. Los autores recomendaron describir cada distrito por separado y reconocer que la muestra no permite atribuir las mejoras a una única medida municipal.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "Los resultados de asistencia a bibliotecas deben interpretarse considerando diferencias entre distritos y selección de participantes.",
+      "explicacion_verificada": "Idea central: Los resultados por distrito y la selección de participantes limitan la generalización y la atribución causal. Alternativas descartadas: «El efecto de la medida municipal sobre la asistencia puede estimarse seleccionando los distritos cuyo promedio anual de visitas mejoró.»: La muestra voluntaria y las diferencias de distritos no permiten aislar el efecto municipal. «El estudio de asistencia a bibliotecas documentó cierres temporales en algunos distritos y diferencias de horario en las encuestas voluntarias.»: Enumera condiciones, pero no la recomendación interpretativa. «Los horarios de las encuestas explican las diferencias de asistencia entre los distritos estudiados.»: Se registraron horarios distintos, pero no se demostró que expliquen por sí solos las diferencias.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 4cb8450faf6d).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «Los resultados de asistencia a bibliotecas deben interpretarse considerando diferencias entre distritos y selección de participantes.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+        "pr_ci": 50521972748,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "production_ci": 50522852983,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 155892000136,
+        "browser_job": 155892000122,
+        "artifact": 17323886855,
+        "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+        "queue_artifact": 17324090869,
+        "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+        "pages_run": 50523526061,
+        "pages_build": 155893926904,
+        "pages_deploy": 155894414461,
+        "pages_artifact": 17324166487,
+        "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+        "observed_at": "2026-12-19T18:32:25.303Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-19T18:32:25.303Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    }
+  ],
+  "new_pass": 17,
+  "prior_pass": 0,
+  "total_pass": 17
+}

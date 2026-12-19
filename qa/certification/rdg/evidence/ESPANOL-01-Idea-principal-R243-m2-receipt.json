@@ -1,0 +1,1129 @@
+{
+  "schema": 1,
+  "authority": "NATIVE_PUBLISHED_SEMANTIC_ADMISSION",
+  "scope": "ESPANOL-01",
+  "subtopic": "Idea principal",
+  "browser_checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+  "queue_checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+  "identity": {
+    "play": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+    "observations": [
+      {
+        "id": "reading-main-quiz-v1-avanzado-19",
+        "content_sha256": "d99ade132144eae5813afbfa97b143d4372a47c1213fd3de1e0b2514d47d1ad0"
+      },
+      {
+        "id": "reading-main-quiz-v1-avanzado-20",
+        "content_sha256": "b2bbce9984f3cd2803e1cb785c6c4fdddaab580977e568dee6f8309bb1f9d9a2"
+      },
+      {
+        "id": "reading-main-quiz-v1-avanzado-21",
+        "content_sha256": "f1af6ff9470268fcebfcde2d204e0cf74806be7b2bc7bf6fdc37901ef91bd852"
+      },
+      {
+        "id": "reading-main-quiz-v1-avanzado-22",
+        "content_sha256": "be158e09138063c0f932137d9cffcd9dc952ba7665f8d6731bcf5a8eecbad845"
+      },
+      {
+        "id": "reading-main-quiz-v1-avanzado-23",
+        "content_sha256": "5a7eabd0e300dad372240f28c7c027d3faedb5e220a600b62d8a7dcbabe4cbeb"
+      },
+      {
+        "id": "reading-main-quiz-v1-avanzado-24",
+        "content_sha256": "fc2b342a2d8bdd531f51f0afa870299042d53c3cbedd539f5a7b4aa3c50abde4"
+      },
+      {
+        "id": "reading-main-quiz-v1-avanzado-25",
+        "content_sha256": "069b7f7957ca5e2dd88ddd321c0f7619ecb02e3797f5a5a6fa9a68bce970c23f"
+      },
+      {
+        "id": "reading-main-quiz-v1-avanzado-26",
+        "content_sha256": "224d918ffacab6baf6e4f3cbb68f43768e0dcc2b09dc1c4a90e2255700b56689"
+      },
+      {
+        "id": "reading-main-quiz-v1-avanzado-27",
+        "content_sha256": "b714bccd2b77e7dad0888d30c2707dc0f84c47e5ada9e6907f46b60ecebbdb51"
+      },
+      {
+        "id": "reading-main-quiz-v1-avanzado-28",
+        "content_sha256": "56a81906c095f165a68f1ddcf55d50383d6f9cb8cba5acc80782368694137558"
+      },
+      {
+        "id": "reading-main-quiz-v1-avanzado-29",
+        "content_sha256": "ebc4b55342279cd7fdc7d23dff81162cf9c1e962b05f081fbd2518f42b2f7127"
+      },
+      {
+        "id": "reading-main-quiz-v1-avanzado-30",
+        "content_sha256": "dc80e89006642d398466ceea01252b07a91d2d1f9acb28e24fa757fd13e80a07"
+      },
+      {
+        "id": "reading-main-quiz-v1-avanzado-31",
+        "content_sha256": "8ef974c7194c58a99e1d02b1e0851a06af44ed2fdb2b89febb8285af29ea112a"
+      },
+      {
+        "id": "reading-main-quiz-v1-avanzado-32",
+        "content_sha256": "c84c5948bc70786a890f1b17863671ba8ef4dfb46fcdc476d7f52190fcee7457"
+      },
+      {
+        "id": "reading-main-quiz-v1-avanzado-33",
+        "content_sha256": "99915ac8a8a9f5817ee15dd3a8705fd67fa3e00be7dd2c3c8369f3231997d9be"
+      },
+      {
+        "id": "reading-main-quiz-v1-avanzado-34",
+        "content_sha256": "7c395f3a5bea25a513ab67b0e959e2393dda271ce622a8efdb0940406548f957"
+      },
+      {
+        "id": "reading-main-quiz-v1-avanzado-35",
+        "content_sha256": "4cb8450faf6d6a5a63fcc4436718dd1d04cf6186b405af605b905d838a466831"
+      }
+    ]
+  },
+  "h_evidence": {
+    "run": 50522852983,
+    "job": 155892000122,
+    "artifact": 17323872715,
+    "artifact_digest": "sha256:d58e2dcd46e13421211667367b3b9067c82065ef7d31a9802b6f513d0aa5fa09",
+    "artifact_name": "m4-real-browser-privacy-accessibility",
+    "reading_successors_sha256": "a5e2336ceeb2ba364dfea7690b30e0552d845ebc1d6fb4a3c4fbffe2df1d2f68",
+    "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c"
+  },
+  "publication_evidence": {
+    "provider": "github-pages",
+    "branch": "main",
+    "workflow": "pages-docente.yml",
+    "review_head": "df6aa3a359e6f26b2a80a102f3ce09387eae0217",
+    "pr_ci": 50521972748,
+    "pr_ci_status": "SUCCESS",
+    "published_sha": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+    "checkout": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+    "production_ci": 50522852983,
+    "production_ci_status": "SUCCESS",
+    "production_ci_job": 155892000136,
+    "browser_job": 155892000122,
+    "artifact": 17323886855,
+    "artifact_sha256": "1992cf777a50f13adfd2c5db249bf4310b9a42b770467adafeace11b0806a85e",
+    "queue_artifact": 17324090869,
+    "queue_sha256": "055b1f2814334a9315f0d4dd4cf5e8fed5c228720f27598e240a00d3c59d13c0",
+    "pages_run": 50523526061,
+    "pages_build": 155893926904,
+    "pages_deploy": 155894414461,
+    "pages_artifact": 17324166487,
+    "pages_artifact_sha256": "3abc5f6c824101fa3be433882f59e442b01c013fd21a8b10ffa5b807b1e5a312",
+    "build_status": "SUCCESS",
+    "deploy_status": "SUCCESS",
+    "revision_docente": "9b5a1256aaab64988f3e61c04644522965e2d95c",
+    "observed_at": "2026-12-19T18:32:25.303Z"
+  },
+  "observations": [
+    {
+      "id": "reading-main-quiz-v1-avanzado-19",
+      "content_sha256": "d99ade132144eae5813afbfa97b143d4372a47c1213fd3de1e0b2514d47d1ad0",
+      "profiles": [
+        {
+          "profile": "desktop",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "profile": "mobile",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-20",
+      "content_sha256": "b2bbce9984f3cd2803e1cb785c6c4fdddaab580977e568dee6f8309bb1f9d9a2",
+      "profiles": [
+        {
+          "profile": "desktop",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "profile": "mobile",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-21",
+      "content_sha256": "f1af6ff9470268fcebfcde2d204e0cf74806be7b2bc7bf6fdc37901ef91bd852",
+      "profiles": [
+        {
+          "profile": "desktop",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "profile": "mobile",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-22",
+      "content_sha256": "be158e09138063c0f932137d9cffcd9dc952ba7665f8d6731bcf5a8eecbad845",
+      "profiles": [
+        {
+          "profile": "desktop",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "profile": "mobile",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-23",
+      "content_sha256": "5a7eabd0e300dad372240f28c7c027d3faedb5e220a600b62d8a7dcbabe4cbeb",
+      "profiles": [
+        {
+          "profile": "desktop",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "profile": "mobile",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-24",
+      "content_sha256": "fc2b342a2d8bdd531f51f0afa870299042d53c3cbedd539f5a7b4aa3c50abde4",
+      "profiles": [
+        {
+          "profile": "desktop",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "profile": "mobile",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-25",
+      "content_sha256": "069b7f7957ca5e2dd88ddd321c0f7619ecb02e3797f5a5a6fa9a68bce970c23f",
+      "profiles": [
+        {
+          "profile": "desktop",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "profile": "mobile",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-26",
+      "content_sha256": "224d918ffacab6baf6e4f3cbb68f43768e0dcc2b09dc1c4a90e2255700b56689",
+      "profiles": [
+        {
+          "profile": "desktop",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "profile": "mobile",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-27",
+      "content_sha256": "b714bccd2b77e7dad0888d30c2707dc0f84c47e5ada9e6907f46b60ecebbdb51",
+      "profiles": [
+        {
+          "profile": "desktop",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "profile": "mobile",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-28",
+      "content_sha256": "56a81906c095f165a68f1ddcf55d50383d6f9cb8cba5acc80782368694137558",
+      "profiles": [
+        {
+          "profile": "desktop",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "profile": "mobile",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-29",
+      "content_sha256": "ebc4b55342279cd7fdc7d23dff81162cf9c1e962b05f081fbd2518f42b2f7127",
+      "profiles": [
+        {
+          "profile": "desktop",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "profile": "mobile",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-30",
+      "content_sha256": "dc80e89006642d398466ceea01252b07a91d2d1f9acb28e24fa757fd13e80a07",
+      "profiles": [
+        {
+          "profile": "desktop",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "profile": "mobile",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-31",
+      "content_sha256": "8ef974c7194c58a99e1d02b1e0851a06af44ed2fdb2b89febb8285af29ea112a",
+      "profiles": [
+        {
+          "profile": "desktop",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "profile": "mobile",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-32",
+      "content_sha256": "c84c5948bc70786a890f1b17863671ba8ef4dfb46fcdc476d7f52190fcee7457",
+      "profiles": [
+        {
+          "profile": "desktop",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "profile": "mobile",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-33",
+      "content_sha256": "99915ac8a8a9f5817ee15dd3a8705fd67fa3e00be7dd2c3c8369f3231997d9be",
+      "profiles": [
+        {
+          "profile": "desktop",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "profile": "mobile",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-34",
+      "content_sha256": "7c395f3a5bea25a513ab67b0e959e2393dda271ce622a8efdb0940406548f957",
+      "profiles": [
+        {
+          "profile": "desktop",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "profile": "mobile",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-35",
+      "content_sha256": "4cb8450faf6d6a5a63fcc4436718dd1d04cf6186b405af605b905d838a466831",
+      "profiles": [
+        {
+          "profile": "desktop",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "profile": "mobile",
+          "engine": "chromium",
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "reading-main-quiz-v1-avanzado-19",
+      "decision": "PASS_SEMANTIC",
+      "content_hash": "d99ade132144eae5813afbfa97b143d4372a47c1213fd3de1e0b2514d47d1ad0",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "criteria_revision": "7.11"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-20",
+      "decision": "PASS_SEMANTIC",
+      "content_hash": "b2bbce9984f3cd2803e1cb785c6c4fdddaab580977e568dee6f8309bb1f9d9a2",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "criteria_revision": "7.11"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-21",
+      "decision": "PASS_SEMANTIC",
+      "content_hash": "f1af6ff9470268fcebfcde2d204e0cf74806be7b2bc7bf6fdc37901ef91bd852",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "criteria_revision": "7.11"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-22",
+      "decision": "PASS_SEMANTIC",
+      "content_hash": "be158e09138063c0f932137d9cffcd9dc952ba7665f8d6731bcf5a8eecbad845",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "criteria_revision": "7.11"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-23",
+      "decision": "PASS_SEMANTIC",
+      "content_hash": "5a7eabd0e300dad372240f28c7c027d3faedb5e220a600b62d8a7dcbabe4cbeb",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "criteria_revision": "7.11"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-24",
+      "decision": "PASS_SEMANTIC",
+      "content_hash": "fc2b342a2d8bdd531f51f0afa870299042d53c3cbedd539f5a7b4aa3c50abde4",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "criteria_revision": "7.11"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-25",
+      "decision": "PASS_SEMANTIC",
+      "content_hash": "069b7f7957ca5e2dd88ddd321c0f7619ecb02e3797f5a5a6fa9a68bce970c23f",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "criteria_revision": "7.11"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-26",
+      "decision": "PASS_SEMANTIC",
+      "content_hash": "224d918ffacab6baf6e4f3cbb68f43768e0dcc2b09dc1c4a90e2255700b56689",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "criteria_revision": "7.11"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-27",
+      "decision": "PASS_SEMANTIC",
+      "content_hash": "b714bccd2b77e7dad0888d30c2707dc0f84c47e5ada9e6907f46b60ecebbdb51",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "criteria_revision": "7.11"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-28",
+      "decision": "PASS_SEMANTIC",
+      "content_hash": "56a81906c095f165a68f1ddcf55d50383d6f9cb8cba5acc80782368694137558",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "criteria_revision": "7.11"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-29",
+      "decision": "PASS_SEMANTIC",
+      "content_hash": "ebc4b55342279cd7fdc7d23dff81162cf9c1e962b05f081fbd2518f42b2f7127",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "criteria_revision": "7.11"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-30",
+      "decision": "PASS_SEMANTIC",
+      "content_hash": "dc80e89006642d398466ceea01252b07a91d2d1f9acb28e24fa757fd13e80a07",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "criteria_revision": "7.11"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-31",
+      "decision": "PASS_SEMANTIC",
+      "content_hash": "8ef974c7194c58a99e1d02b1e0851a06af44ed2fdb2b89febb8285af29ea112a",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "criteria_revision": "7.11"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-32",
+      "decision": "PASS_SEMANTIC",
+      "content_hash": "c84c5948bc70786a890f1b17863671ba8ef4dfb46fcdc476d7f52190fcee7457",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "criteria_revision": "7.11"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-33",
+      "decision": "PASS_SEMANTIC",
+      "content_hash": "99915ac8a8a9f5817ee15dd3a8705fd67fa3e00be7dd2c3c8369f3231997d9be",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "criteria_revision": "7.11"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-34",
+      "decision": "PASS_SEMANTIC",
+      "content_hash": "7c395f3a5bea25a513ab67b0e959e2393dda271ce622a8efdb0940406548f957",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "criteria_revision": "7.11"
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-35",
+      "decision": "PASS_SEMANTIC",
+      "content_hash": "4cb8450faf6d6a5a63fcc4436718dd1d04cf6186b405af605b905d838a466831",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "criteria_revision": "7.11"
+    }
+  ],
+  "summary": {
+    "prior_pass": 0,
+    "new_pass": 17,
+    "registered_pass": 17
+  }
+}
