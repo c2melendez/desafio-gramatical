@@ -1,0 +1,73 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {prepareIdea,verifyPublication,PATHS,ideaFront} from './main-idea-r243-admission.mjs';
+
+const receipt=JSON.parse(readFileSync(PATHS.receipt,'utf8'));
+const pass=JSON.parse(readFileSync(PATHS.admission,'utf8'));
+// Reconstruye el estado previo a la admisión para verificar el recibo histórico.
+const preAdmission=()=>{const f=ideaFront();return {...f,ledger_paths:[],registered_pass:0,remaining:36};};
+
+test('R243 admisión nativa: 17 sucesores con Pages exacto, 19 pendientes y sin transferencia',async()=>{
+ const prepared=await prepareIdea({front:preAdmission()});
+ assert.equal(prepared.records.length,17);
+ assert.equal(prepared.pending.length,19);
+ assert.equal(new Set(prepared.records.map(r=>r.id)).size,17);
+ assert.deepEqual(prepared.pending,prepared.pending.slice().sort());
+ for(const r of prepared.records){
+  assert.equal(r.subtema,'Idea principal');
+  assert.equal(r.mode,'quiz');
+  assert.deepEqual(r.objective_ids,['IP-03']);
+  assert.equal(r.PF,'NO_APLICA_JUEGOS');
+  assert.equal(r.oracle_status,'VERIFIED');
+  assert.equal(r.semantic_status,'REVIEW');
+  assert.deepEqual(r.links.map(x=>x.objective),['IP-03']);
+  assert.ok(r.links[0].lesson&&r.links[0].transfer);
+  assert.equal(Object.keys(r.rubric).sort().join(''),'ABCDEFGH');
+  assert.ok(Object.values(r.rubric).every(c=>c.score>=3));
+ }
+ const admission=verifyPublication(prepared,receipt);
+ assert.deepEqual(admission,pass);
+ assert.equal(admission.new_pass,17);
+ assert.equal(admission.prior_pass,0);
+ assert.equal(admission.total_pass,17);
+ assert.ok(admission.records.every(r=>r.semantic_status==='PASS_SEMANTIC'&&r.technical_status==='PASS'&&r.evidence_level==='E1'));
+ assert.ok(admission.records.every(r=>r.teacher_status==='PENDING'&&r.empirical_status==='NOT_RUN'));
+});
+
+test('R243 admisión nativa: rechaza publicación desfasada, huella, perfiles, decisión y H ajenos',async()=>{
+ const prepared=await prepareIdea({front:preAdmission()});
+ const clone=()=>structuredClone(receipt);
+ let bad=clone();bad.publication_evidence.published_sha='0'.repeat(40);
+ assert.throws(()=>verifyPublication(prepared,bad));
+ bad=clone();bad.publication_evidence.provider='render';
+ assert.throws(()=>verifyPublication(prepared,bad));
+ bad=clone();bad.publication_evidence.deploy_status='FAILURE';
+ assert.throws(()=>verifyPublication(prepared,bad));
+ bad=clone();bad.publication_evidence.revision_docente='1'.repeat(40);
+ assert.throws(()=>verifyPublication(prepared,bad));
+ bad=clone();bad.observations[0].content_sha256='0'.repeat(64);
+ assert.throws(()=>verifyPublication(prepared,bad));
+ bad=clone();bad.observations[0].profiles.pop();
+ assert.throws(()=>verifyPublication(prepared,bad));
+ bad=clone();bad.observations[0].profiles[0].engine='firefox';
+ assert.throws(()=>verifyPublication(prepared,bad));
+ bad=clone();bad.observations[0].profiles[0].paths[0].correct=!bad.observations[0].profiles[0].paths[0].correct;
+ assert.throws(()=>verifyPublication(prepared,bad));
+ bad=clone();bad.decisions.pop();
+ assert.throws(()=>verifyPublication(prepared,bad));
+ bad=clone();bad.decisions[0].decision='REVIEW';
+ assert.throws(()=>verifyPublication(prepared,bad));
+ bad=clone();bad.decisions[0].content_hash='0'.repeat(64);
+ assert.throws(()=>verifyPublication(prepared,bad));
+ bad=clone();bad.summary.new_pass=18;
+ assert.throws(()=>verifyPublication(prepared,bad));
+ bad=clone();bad.summary.prior_pass=1;
+ assert.throws(()=>verifyPublication(prepared,bad));
+ bad=clone();bad.identity.observations[0].content_sha256='0'.repeat(64);
+ assert.throws(()=>verifyPublication(prepared,bad),/identidad/);
+ bad=clone();bad.h_evidence.checkout='1'.repeat(40);
+ assert.throws(()=>verifyPublication(prepared,bad),/H de otro checkout/);
+ bad=clone();bad.h_evidence.artifact_digest='sha256:zz';
+ assert.throws(()=>verifyPublication(prepared,bad));
+});
