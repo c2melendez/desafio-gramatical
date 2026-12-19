@@ -1,0 +1,882 @@
+{
+  "schema_version": "1.0",
+  "authority": "IMPACT_OBSERVED_NO_PASS_NO_ACTIVATION",
+  "repository": "c2melendez/desafio-gramatical",
+  "scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Vocabulario en contexto"
+  },
+  "method": "simulated_live_seed_recomposition_with_existing_R240_R241_patches",
+  "source_hashes": {
+    "r236": "198e6849f7b3e7bd70fa305695fde3f09c1412dffb1153f6c4bb1dfb8b3ab568",
+    "r240": "fd42f5ae7d5449b639a0e47a179bf8b82c9f6f059dc2f30bd605636e0afd32da",
+    "r241": "6b70dd56179bf2781680e0d9385c19b782276820d8fd4b4be13880623240f8e0",
+    "r242_m2": "af9126e5acf03801ecb8e743faaff345e8a85aa0508bcb0d7b27028238afc4f5",
+    "r242_m3": "a86f5587b41c29a4297600566d190fb13f0778bfac8e67d35cc54c4f71170790"
+  },
+  "summary": {
+    "quiz_items": 150,
+    "m2_items": 55,
+    "m3_items": 50,
+    "base_items": 45,
+    "baseline_reproduced": 150,
+    "r242_ledger_matched": 36,
+    "admitted": 36,
+    "admitted_m2": 15,
+    "admitted_m3": 21,
+    "edited_roots": 5,
+    "coincident_roots": 2,
+    "base_live_changed": 5,
+    "admitted_live_changed": 29,
+    "admitted_live_unchanged": 7,
+    "admitted_visible_changed": 0,
+    "admitted_visible_unchanged": 36,
+    "all_quiz_live_changed": 34,
+    "new_pass": 0,
+    "active": false
+  },
+  "base_successors": [
+    {
+      "id": "reading-avanzado-6-3--quiz",
+      "r236_sha256": "9c66c787edd6ee4a1d2a04cd7ed2567ca6415797ed5ebbec95faa71269863b04",
+      "r251_sha256": "a709dcab88f5efc155b6961ca6beace06590039c6d57155b2ec612fb417be2cf",
+      "before_live_hash": "3adf45f62c2fa981111b5577e75e3f66e9928d998e03266a7895b23813359c96",
+      "after_live_hash": "a709dcab88f5efc155b6961ca6beace06590039c6d57155b2ec612fb417be2cf",
+      "changed": true
+    },
+    {
+      "id": "reading-avanzado-7-3--quiz",
+      "r236_sha256": "2af6f7ad74e05ccfa6bac6f87a9c13ad34135485a5df98e4c5ad85208b35d6cd",
+      "r251_sha256": "705597bca2f1b438e98998a9a2e58c99210be4fc36eb9b20d3a237293993305e",
+      "before_live_hash": "a68c79a7490341e58170841675e77baa9474305940e0451911e0ad1582bab5be",
+      "after_live_hash": "705597bca2f1b438e98998a9a2e58c99210be4fc36eb9b20d3a237293993305e",
+      "changed": true
+    },
+    {
+      "id": "reading-intermedio-3-3--quiz",
+      "r236_sha256": "54c133f2d121095d6ec16028809e1bc2a1a8072d26f8b0f6a6ebf99fdf84aee1",
+      "r251_sha256": "b147d6c3a99e241a4ed518072e6cabdea2cefed0e62ea8eb5a1d88e8e31cc79c",
+      "before_live_hash": "63e945765c6a0b5b92caa7ca7dc69b19dea3b8193c5c7a3d33b264ea34ba23c2",
+      "after_live_hash": "b147d6c3a99e241a4ed518072e6cabdea2cefed0e62ea8eb5a1d88e8e31cc79c",
+      "changed": true
+    },
+    {
+      "id": "reading-intermedio-4-3--quiz",
+      "r236_sha256": "a4e22935e070ed49cc37dac67bf640aabbe1437906b31592d88267b515bd29bd",
+      "r251_sha256": "af127b81eab2a044e3bd29c75037fbbb8de4e07cda97ff40e6b605541052fa7f",
+      "before_live_hash": "08422ace8ce0374b87d98d66c4299446c6931e9940abcc0906f1a240085939b5",
+      "after_live_hash": "af127b81eab2a044e3bd29c75037fbbb8de4e07cda97ff40e6b605541052fa7f",
+      "changed": true
+    },
+    {
+      "id": "reading-principiante-2-3--quiz",
+      "r236_sha256": "8eeb4dc9fbc64985690a22926a4cd784b6092611861ed00e18e1036ef80ecd9e",
+      "r251_sha256": "55f51d4572f0d01eaeeba2c44e9f137adaff1fa3e733150196373b8e8db15205",
+      "before_live_hash": "27d31e76c209d133821ab6d926584938f254662bb0a53c6765e365f6d4098776",
+      "after_live_hash": "55f51d4572f0d01eaeeba2c44e9f137adaff1fa3e733150196373b8e8db15205",
+      "changed": true
+    }
+  ],
+  "coincident_roots": [
+    {
+      "id": "reading-avanzado-8-3--quiz",
+      "r236_sha256": "cd1403a567de8819b478f2180cc4f229eee1081eca56c5588257275af97cbfef",
+      "r251_sha256": "cd1403a567de8819b478f2180cc4f229eee1081eca56c5588257275af97cbfef",
+      "before_live_hash": "b6e5c4e502321c9c847fa70fb4a1740440676d6562696a72883e12b1aadaa85d",
+      "after_live_hash": "b6e5c4e502321c9c847fa70fb4a1740440676d6562696a72883e12b1aadaa85d",
+      "changed": false
+    },
+    {
+      "id": "reading-intermedio-5-3--quiz",
+      "r236_sha256": "f7b57247639bfd16ae26eb5514664efb6a02edd7a0934a8b82330d6e703ef0f0",
+      "r251_sha256": "f7b57247639bfd16ae26eb5514664efb6a02edd7a0934a8b82330d6e703ef0f0",
+      "before_live_hash": "74172887c2205fee078958035846a9c881380381a802beac0cbfec8d95e348c3",
+      "after_live_hash": "74172887c2205fee078958035846a9c881380381a802beac0cbfec8d95e348c3",
+      "changed": false
+    }
+  ],
+  "records": [
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-24",
+      "mode": "M2",
+      "level": "avanzado",
+      "sources": [
+        "vocab-quiz-33",
+        "reading-avanzado-6-3--quiz"
+      ],
+      "touched_roots": [
+        "reading-avanzado-6-3--quiz"
+      ],
+      "before_live_hash": "64eeed9812ce0145183c5889b3138fa08ec3bff6e5864811d5b862dc2601b7c3",
+      "after_live_hash": "01784f8cc21d214ddeb638e1da2a8ddd4551078b87628b736b7460de560140a2",
+      "changed_live": true,
+      "before_visible_sha256": "dbc71fc2d5dfc842c8a69915e6228766ce062c9de44a617660585f4358f3b30e",
+      "after_visible_sha256": "dbc71fc2d5dfc842c8a69915e6228766ce062c9de44a617660585f4358f3b30e",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-25",
+      "mode": "M2",
+      "level": "avanzado",
+      "sources": [
+        "vocab-quiz-34",
+        "reading-avanzado-7-3--quiz"
+      ],
+      "touched_roots": [
+        "reading-avanzado-7-3--quiz"
+      ],
+      "before_live_hash": "b86bbf9dc9e321f1a601425504f96323600351611836ad437692d154a3b6cf99",
+      "after_live_hash": "ee25e8fad2cd247150b2762afb348dc5dd90cfad8f94b451827895faf95e16c9",
+      "changed_live": true,
+      "before_visible_sha256": "59b679ca5c987b0ab83b2bfe3a12b45e222f56449e743e511bb6aaf04929ddea",
+      "after_visible_sha256": "59b679ca5c987b0ab83b2bfe3a12b45e222f56449e743e511bb6aaf04929ddea",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-5",
+      "mode": "M2",
+      "level": "avanzado",
+      "sources": [
+        "vocab-quiz-34",
+        "reading-avanzado-6-3--quiz"
+      ],
+      "touched_roots": [
+        "reading-avanzado-6-3--quiz"
+      ],
+      "before_live_hash": "f534d1bd72ab1190cef76c8581028217b9145a290fd305cb446e0af56a35b4b7",
+      "after_live_hash": "d8af621375fd9b2826fe00d20afeffb3da6bb8f8672a5199c8e09e54a6aad282",
+      "changed_live": true,
+      "before_visible_sha256": "31ade8edac2fcb7212914a19c4eb25964587ed7805f75b36336230aa112aeb97",
+      "after_visible_sha256": "31ade8edac2fcb7212914a19c4eb25964587ed7805f75b36336230aa112aeb97",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-6",
+      "mode": "M2",
+      "level": "avanzado",
+      "sources": [
+        "vocab-quiz-35",
+        "reading-avanzado-7-3--quiz"
+      ],
+      "touched_roots": [
+        "reading-avanzado-7-3--quiz"
+      ],
+      "before_live_hash": "d401f9a0b106c7616edcf31b08450ae2280757faa32dedbf996e92498f2e4456",
+      "after_live_hash": "48c03d4bad93c23eb8532e17fb24af833565edbe50bb412500160ca32d9b89d7",
+      "changed_live": true,
+      "before_visible_sha256": "a51c3f1d28da3a6a0d5a45ffdb11e347af8366458b162b1d14935fc8fba2a516",
+      "after_visible_sha256": "a51c3f1d28da3a6a0d5a45ffdb11e347af8366458b162b1d14935fc8fba2a516",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-7",
+      "mode": "M2",
+      "level": "avanzado",
+      "sources": [
+        "reading-avanzado-6-3--quiz",
+        "vocab-quiz-19"
+      ],
+      "touched_roots": [
+        "reading-avanzado-6-3--quiz"
+      ],
+      "before_live_hash": "5b73a1b69f727ec4a445bc6fb0223c18c277ddb4c16bc853742d25cdeeb5184c",
+      "after_live_hash": "d296ca27926910e597803d7549c7a092aa2ab8091307bc66c3cdfcef050ee8ae",
+      "changed_live": true,
+      "before_visible_sha256": "2d84144c8bba059e9e26d38e4abeea0d71a36a0c06f4336b2ca72132cc27a2d5",
+      "after_visible_sha256": "2d84144c8bba059e9e26d38e4abeea0d71a36a0c06f4336b2ca72132cc27a2d5",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-8",
+      "mode": "M2",
+      "level": "avanzado",
+      "sources": [
+        "reading-avanzado-7-3--quiz",
+        "vocab-quiz-20"
+      ],
+      "touched_roots": [
+        "reading-avanzado-7-3--quiz"
+      ],
+      "before_live_hash": "0b916fe8c21b500cce620069235b09ecd6661c3453ef144d3eff6baa37c81029",
+      "after_live_hash": "c40e9ff1a2ad22d8b691963844051cf2bd76116ec2ed943160d7337ca0b2407f",
+      "changed_live": true,
+      "before_visible_sha256": "1866d4c84f5aeda2c7283e666fe6948144d9e377491f4a8b422a209e306caddb",
+      "after_visible_sha256": "1866d4c84f5aeda2c7283e666fe6948144d9e377491f4a8b422a209e306caddb",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-9",
+      "mode": "M2",
+      "level": "avanzado",
+      "sources": [
+        "reading-avanzado-8-3--quiz",
+        "vocab-quiz-21"
+      ],
+      "touched_roots": [],
+      "before_live_hash": "03e12dd3221ee1be6bbf8e7d6c2605bb68e719e7328c04fdd91ceced8d46e01c",
+      "after_live_hash": "03e12dd3221ee1be6bbf8e7d6c2605bb68e719e7328c04fdd91ceced8d46e01c",
+      "changed_live": false,
+      "before_visible_sha256": "6ab3dc16c0e604b2a588a0cf6dfd4d6863a7f91606d949436bf1edf27df6dde0",
+      "after_visible_sha256": "6ab3dc16c0e604b2a588a0cf6dfd4d6863a7f91606d949436bf1edf27df6dde0",
+      "changed_visible": false,
+      "changed_fields": []
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-1",
+      "mode": "M2",
+      "level": "intermedio",
+      "sources": [
+        "reading-intermedio-5-3--quiz",
+        "vocab-quiz-8"
+      ],
+      "touched_roots": [],
+      "before_live_hash": "7e74325b5830c58058531447dab32c057823c43c2a590e3eeb0b41e84d19054f",
+      "after_live_hash": "7e74325b5830c58058531447dab32c057823c43c2a590e3eeb0b41e84d19054f",
+      "changed_live": false,
+      "before_visible_sha256": "8281fad7fd60d10cd8af30bf3d2110dd4b932df4684c0e617d0b86525c64b710",
+      "after_visible_sha256": "8281fad7fd60d10cd8af30bf3d2110dd4b932df4684c0e617d0b86525c64b710",
+      "changed_visible": false,
+      "changed_fields": []
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-12",
+      "mode": "M2",
+      "level": "intermedio",
+      "sources": [
+        "vocab-quiz-17",
+        "reading-intermedio-3-3--quiz"
+      ],
+      "touched_roots": [
+        "reading-intermedio-3-3--quiz"
+      ],
+      "before_live_hash": "d3317cb19fb44162e9fc5c767bd3f7b325cf3270476af966d8fcfb993d497b25",
+      "after_live_hash": "856f31fc9697751609f02d4a0a7f909d1cea2aca12d0236722a1fc61a9bed95a",
+      "changed_live": true,
+      "before_visible_sha256": "c5bc499f972fdf88e081a0f0e50846e8eaf8f1261648ad80711ec32f1aaecf47",
+      "after_visible_sha256": "c5bc499f972fdf88e081a0f0e50846e8eaf8f1261648ad80711ec32f1aaecf47",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-13",
+      "mode": "M2",
+      "level": "intermedio",
+      "sources": [
+        "vocab-quiz-18",
+        "reading-intermedio-4-3--quiz"
+      ],
+      "touched_roots": [
+        "reading-intermedio-4-3--quiz"
+      ],
+      "before_live_hash": "e5742321dcbbfc0d22b36d075706314d4a897c9161a5b5193104f170cb4793bb",
+      "after_live_hash": "f3bb6ca2728083fd77bde4bb1abc28a06742c3192f921add623241be02a306ff",
+      "changed_live": true,
+      "before_visible_sha256": "48750589f7232798be71697f80daaaa1860bfa300d17620a62c87990820173fb",
+      "after_visible_sha256": "48750589f7232798be71697f80daaaa1860bfa300d17620a62c87990820173fb",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-14",
+      "mode": "M2",
+      "level": "intermedio",
+      "sources": [
+        "reading-intermedio-3-3--quiz",
+        "vocab-quiz-7"
+      ],
+      "touched_roots": [
+        "reading-intermedio-3-3--quiz"
+      ],
+      "before_live_hash": "f96a0dd1c20ce912455cc1c58d5b6a8cde936d061801829fe13fd81a292f39f5",
+      "after_live_hash": "e440199036ee6175fbc0e31545d2e977c57c496f89fb5626ed073d09c25e54ed",
+      "changed_live": true,
+      "before_visible_sha256": "7ce517be721bbdcc7a9b7d1d9e042644d894f8920e7ba53da71a8c54b2278632",
+      "after_visible_sha256": "7ce517be721bbdcc7a9b7d1d9e042644d894f8920e7ba53da71a8c54b2278632",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-15",
+      "mode": "M2",
+      "level": "intermedio",
+      "sources": [
+        "reading-intermedio-4-3--quiz",
+        "vocab-quiz-8"
+      ],
+      "touched_roots": [
+        "reading-intermedio-4-3--quiz"
+      ],
+      "before_live_hash": "996a9c06d3ac9a5fd36802d63cb2a6662fd6b5947d3bb44d4954a69c30e98fa9",
+      "after_live_hash": "1d7f6678666fa57900ee6c8053a8c269f372739dbf2fb8810fa914457beaa306",
+      "changed_live": true,
+      "before_visible_sha256": "0055451d135478af26ccc5bd498e1e3c928cbe98aaec9a6612f26aaa9deb277c",
+      "after_visible_sha256": "0055451d135478af26ccc5bd498e1e3c928cbe98aaec9a6612f26aaa9deb277c",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-16",
+      "mode": "M2",
+      "level": "intermedio",
+      "sources": [
+        "reading-intermedio-5-3--quiz",
+        "vocab-quiz-9"
+      ],
+      "touched_roots": [],
+      "before_live_hash": "d7fa503dd7732bfd74508f13e16ccdc1edd6ff2f8781f378b6f63d38b7a3147e",
+      "after_live_hash": "d7fa503dd7732bfd74508f13e16ccdc1edd6ff2f8781f378b6f63d38b7a3147e",
+      "changed_live": false,
+      "before_visible_sha256": "db97b13ed3b1e46149f1715345bfa77f2a7da0e3a7ff7f0feaf24261f39c8294",
+      "after_visible_sha256": "db97b13ed3b1e46149f1715345bfa77f2a7da0e3a7ff7f0feaf24261f39c8294",
+      "changed_visible": false,
+      "changed_fields": []
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-2",
+      "mode": "M2",
+      "level": "principiante",
+      "sources": [
+        "reading-principiante-1-3--quiz",
+        "reading-principiante-2-3--quiz"
+      ],
+      "touched_roots": [
+        "reading-principiante-2-3--quiz"
+      ],
+      "before_live_hash": "b8a191ef37a9dc48c8e2db09b3add0270d343c29725c09cd6944ef0d99cd5fe1",
+      "after_live_hash": "b6d73eb93d78f0981c7f0d6fcd472dc5f6724df5e5b3fae25e0625d11eb1db75",
+      "changed_live": true,
+      "before_visible_sha256": "03599f74cdd2a34b45d0123c3d2435495c7412a2c7e604ee54d2481803965347",
+      "after_visible_sha256": "03599f74cdd2a34b45d0123c3d2435495c7412a2c7e604ee54d2481803965347",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-3",
+      "mode": "M2",
+      "level": "principiante",
+      "sources": [
+        "reading-principiante-2-3--quiz",
+        "vocab-quiz-0"
+      ],
+      "touched_roots": [
+        "reading-principiante-2-3--quiz"
+      ],
+      "before_live_hash": "757866a973a4efe753ecf6ef1f444edf555c5388fd3907211315eaece283bfc9",
+      "after_live_hash": "a065e81159dedff0b3bb7d53c91e2956e65313bb86cb7e092fb45aa15e728aa8",
+      "changed_live": true,
+      "before_visible_sha256": "91afb736904be1b149d23f39d562bcddfa41d790462de96875d5197ecf54a227",
+      "after_visible_sha256": "91afb736904be1b149d23f39d562bcddfa41d790462de96875d5197ecf54a227",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-1",
+      "mode": "M3",
+      "level": "avanzado",
+      "sources": [
+        "vocab-quiz-34",
+        "reading-avanzado-6-3--quiz",
+        "reading-avanzado-7-3--quiz"
+      ],
+      "touched_roots": [
+        "reading-avanzado-6-3--quiz",
+        "reading-avanzado-7-3--quiz"
+      ],
+      "before_live_hash": "9838ca52ea94ff4bfbc008e8b0c8b6bf2c10d962e4782871d2dbf768065a80f3",
+      "after_live_hash": "79a207a9bec2c9182e114fc7dbe9b834d9c718c8f38a350e51b280ced4383a48",
+      "changed_live": true,
+      "before_visible_sha256": "9d7d5e6afbfceb4a58ca41e44a9ebb5afc6ab61f343050140d0789982a9e6710",
+      "after_visible_sha256": "9d7d5e6afbfceb4a58ca41e44a9ebb5afc6ab61f343050140d0789982a9e6710",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-19",
+      "mode": "M3",
+      "level": "avanzado",
+      "sources": [
+        "vocab-quiz-32",
+        "vocab-quiz-35",
+        "reading-avanzado-6-3--quiz"
+      ],
+      "touched_roots": [
+        "reading-avanzado-6-3--quiz"
+      ],
+      "before_live_hash": "51c59d0a244ff9298fcf528674e092044055b52cf9a104783a09ef3db62be1db",
+      "after_live_hash": "6e044a9667dd84b66627b39a6db995d2375ead8e4794fb0230892a9b8f775246",
+      "changed_live": true,
+      "before_visible_sha256": "efe6a59df9b6cc9fd37bde84518bf334bab5304dd0111459a5715255ee3498d0",
+      "after_visible_sha256": "efe6a59df9b6cc9fd37bde84518bf334bab5304dd0111459a5715255ee3498d0",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-2",
+      "mode": "M3",
+      "level": "avanzado",
+      "sources": [
+        "vocab-quiz-35",
+        "reading-avanzado-7-3--quiz",
+        "reading-avanzado-8-3--quiz"
+      ],
+      "touched_roots": [
+        "reading-avanzado-7-3--quiz"
+      ],
+      "before_live_hash": "80f69d43ab8157d5d46f5cf84cbfbd28acef2ce2b3751187106ce69509846a79",
+      "after_live_hash": "6d404c564658b62258bb41236abc2145fa222cc8faef942886d9e33f766fb9a7",
+      "changed_live": true,
+      "before_visible_sha256": "db2f9170fda3b9fe700cbd69a53ef235c6e9816dee016c286988ae1759627021",
+      "after_visible_sha256": "db2f9170fda3b9fe700cbd69a53ef235c6e9816dee016c286988ae1759627021",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-20",
+      "mode": "M3",
+      "level": "avanzado",
+      "sources": [
+        "vocab-quiz-33",
+        "reading-avanzado-6-3--quiz",
+        "reading-avanzado-7-3--quiz"
+      ],
+      "touched_roots": [
+        "reading-avanzado-6-3--quiz",
+        "reading-avanzado-7-3--quiz"
+      ],
+      "before_live_hash": "de45ab89eddaa97c18ff53fad2b4fef4782ca37cdd1a9b43c97eb358b1d5e4a9",
+      "after_live_hash": "ac99db4371e38c45e9b3e40545115a6031910ebcfa1ed69c93d5607b575bb37a",
+      "changed_live": true,
+      "before_visible_sha256": "3a3bc9d7057f6dcb60c99f184ec040e55738045cc08cfe2c7992056fac1c507a",
+      "after_visible_sha256": "3a3bc9d7057f6dcb60c99f184ec040e55738045cc08cfe2c7992056fac1c507a",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-21",
+      "mode": "M3",
+      "level": "avanzado",
+      "sources": [
+        "vocab-quiz-34",
+        "reading-avanzado-7-3--quiz",
+        "reading-avanzado-8-3--quiz"
+      ],
+      "touched_roots": [
+        "reading-avanzado-7-3--quiz"
+      ],
+      "before_live_hash": "c8beab5b0b0bc525d967ae5d2f27b1fbe6bb7539baa706f94a80d6513c69c93c",
+      "after_live_hash": "d9563c983aa98e242ea0f5236b0edcc148646d0b9ac863950521309576109ac2",
+      "changed_live": true,
+      "before_visible_sha256": "13a09b43b9b79ff71b7b86f53395704d73454ce76c4462dcd88821897415e3f6",
+      "after_visible_sha256": "13a09b43b9b79ff71b7b86f53395704d73454ce76c4462dcd88821897415e3f6",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-22",
+      "mode": "M3",
+      "level": "avanzado",
+      "sources": [
+        "vocab-quiz-35",
+        "reading-avanzado-8-3--quiz",
+        "vocab-quiz-19"
+      ],
+      "touched_roots": [],
+      "before_live_hash": "97dbd7f8f7827bd044b885ce5794eca496b998fa2712a44808938cd97066ae95",
+      "after_live_hash": "97dbd7f8f7827bd044b885ce5794eca496b998fa2712a44808938cd97066ae95",
+      "changed_live": false,
+      "before_visible_sha256": "d9e82383ba40579cb2f9654a2bf5686de70969cae9db671a0114d8c3c0a04414",
+      "after_visible_sha256": "d9e82383ba40579cb2f9654a2bf5686de70969cae9db671a0114d8c3c0a04414",
+      "changed_visible": false,
+      "changed_fields": []
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-23",
+      "mode": "M3",
+      "level": "avanzado",
+      "sources": [
+        "reading-avanzado-6-3--quiz",
+        "vocab-quiz-20",
+        "vocab-quiz-21"
+      ],
+      "touched_roots": [
+        "reading-avanzado-6-3--quiz"
+      ],
+      "before_live_hash": "60ed7ad52452f7742518f53625232022caf3b2c0afd85602cdd3a0dbf9ca6928",
+      "after_live_hash": "9b115aa96cbb6777d50c37113e791a842b242f1f6d7a6e587ae38bec7a60df7a",
+      "changed_live": true,
+      "before_visible_sha256": "3dac149ffd1e34badc3125dc114c992db07a9832b39847e7b0a0aac467229ef2",
+      "after_visible_sha256": "3dac149ffd1e34badc3125dc114c992db07a9832b39847e7b0a0aac467229ef2",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-24",
+      "mode": "M3",
+      "level": "avanzado",
+      "sources": [
+        "reading-avanzado-7-3--quiz",
+        "vocab-quiz-21",
+        "vocab-quiz-22"
+      ],
+      "touched_roots": [
+        "reading-avanzado-7-3--quiz"
+      ],
+      "before_live_hash": "1386aeddf4ff5753cfe4d35a17813e80599c2dcb56280699d61e72e0b594fda4",
+      "after_live_hash": "6528e254402630b6b884cecae15cf6538f1c700718b2bd4e089a6e6fbe0af65d",
+      "changed_live": true,
+      "before_visible_sha256": "9bb3e1b2ca5ed45e9a4389112c9e50c3079aa4adec783f0115ac65a369b26308",
+      "after_visible_sha256": "9bb3e1b2ca5ed45e9a4389112c9e50c3079aa4adec783f0115ac65a369b26308",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-25",
+      "mode": "M3",
+      "level": "avanzado",
+      "sources": [
+        "reading-avanzado-8-3--quiz",
+        "vocab-quiz-22",
+        "vocab-quiz-23"
+      ],
+      "touched_roots": [],
+      "before_live_hash": "c80aa827c97db83a929a97c0a6e83443d4eb131e22981a67e7b5762656cc161d",
+      "after_live_hash": "c80aa827c97db83a929a97c0a6e83443d4eb131e22981a67e7b5762656cc161d",
+      "changed_live": false,
+      "before_visible_sha256": "50d70d77d29a0ee04151fbb4e6b512dbf35137b4ac7746bed2a7bca16aa6b85f",
+      "after_visible_sha256": "50d70d77d29a0ee04151fbb4e6b512dbf35137b4ac7746bed2a7bca16aa6b85f",
+      "changed_visible": false,
+      "changed_fields": []
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-3",
+      "mode": "M3",
+      "level": "avanzado",
+      "sources": [
+        "reading-avanzado-6-3--quiz",
+        "vocab-quiz-19",
+        "vocab-quiz-20"
+      ],
+      "touched_roots": [
+        "reading-avanzado-6-3--quiz"
+      ],
+      "before_live_hash": "e26f7e1473519d4cc067984c68b7604cf78bdbd3529d1c7e56ea996b9265697d",
+      "after_live_hash": "19b5aa9c292fe70069949d0a2726abf9c7ed6b274a8c4e86c98f9c097a80015e",
+      "changed_live": true,
+      "before_visible_sha256": "0c58ea43b85ad0764c58f32a5389221b010ef0e01eb5799e15bb952e28e64840",
+      "after_visible_sha256": "0c58ea43b85ad0764c58f32a5389221b010ef0e01eb5799e15bb952e28e64840",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-4",
+      "mode": "M3",
+      "level": "avanzado",
+      "sources": [
+        "reading-avanzado-7-3--quiz",
+        "vocab-quiz-20",
+        "vocab-quiz-21"
+      ],
+      "touched_roots": [
+        "reading-avanzado-7-3--quiz"
+      ],
+      "before_live_hash": "88e2f68df449daecb02ab0cb9f0c100f5f7203be7f5e0ed143febcab6f81df9d",
+      "after_live_hash": "ff8dd0eb3359af9316146466757ccf4c7fbae0a94a1766ab3492c9bf8951e783",
+      "changed_live": true,
+      "before_visible_sha256": "dbf517032af80c387ffc6a52e33d707fc3c48784f0868c16feb42b775a2d9466",
+      "after_visible_sha256": "dbf517032af80c387ffc6a52e33d707fc3c48784f0868c16feb42b775a2d9466",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-5",
+      "mode": "M3",
+      "level": "avanzado",
+      "sources": [
+        "reading-avanzado-8-3--quiz",
+        "vocab-quiz-21",
+        "vocab-quiz-22"
+      ],
+      "touched_roots": [],
+      "before_live_hash": "b57f51f8e998e786d70da929e0df131f587696ec7bb821643ced77435968f816",
+      "after_live_hash": "b57f51f8e998e786d70da929e0df131f587696ec7bb821643ced77435968f816",
+      "changed_live": false,
+      "before_visible_sha256": "4ee2faecc0c0ea90dca224774a3819b19d9cc28b1133bebc184b0e569bb93f54",
+      "after_visible_sha256": "4ee2faecc0c0ea90dca224774a3819b19d9cc28b1133bebc184b0e569bb93f54",
+      "changed_visible": false,
+      "changed_fields": []
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-10",
+      "mode": "M3",
+      "level": "intermedio",
+      "sources": [
+        "vocab-quiz-17",
+        "reading-intermedio-3-3--quiz",
+        "reading-intermedio-4-3--quiz"
+      ],
+      "touched_roots": [
+        "reading-intermedio-3-3--quiz",
+        "reading-intermedio-4-3--quiz"
+      ],
+      "before_live_hash": "44f6014a6587f72f2516f44243512ac4fa61e35cd43ac5f062df77a8d229c7d7",
+      "after_live_hash": "87132eb6a6618f99cc0864cf4f65b4b7f3c958abc4bf436029c4f55895dfdddf",
+      "changed_live": true,
+      "before_visible_sha256": "138f93324f56f2861c4d7051362e1b0a320cf118eb849180cebf1735cf619a2a",
+      "after_visible_sha256": "138f93324f56f2861c4d7051362e1b0a320cf118eb849180cebf1735cf619a2a",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-11",
+      "mode": "M3",
+      "level": "intermedio",
+      "sources": [
+        "vocab-quiz-18",
+        "reading-intermedio-4-3--quiz",
+        "reading-intermedio-5-3--quiz"
+      ],
+      "touched_roots": [
+        "reading-intermedio-4-3--quiz"
+      ],
+      "before_live_hash": "025ba995a64d83b863f53e70a883ceb11b8b417156314fbaee8647f7494ebc50",
+      "after_live_hash": "fce9cd88d5834edf64d388c11b48dd8947a10e6b44419a52fdee74ad35b4f455",
+      "changed_live": true,
+      "before_visible_sha256": "0da2f4da15ff02b9143c1b9af4556b6ebd5da589c961c996df1605ecb71630f5",
+      "after_visible_sha256": "0da2f4da15ff02b9143c1b9af4556b6ebd5da589c961c996df1605ecb71630f5",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-12",
+      "mode": "M3",
+      "level": "intermedio",
+      "sources": [
+        "reading-intermedio-3-3--quiz",
+        "vocab-quiz-7",
+        "vocab-quiz-8"
+      ],
+      "touched_roots": [
+        "reading-intermedio-3-3--quiz"
+      ],
+      "before_live_hash": "902ee04f85b048c6d8f7c3af7917dadfd5e7a7db8b23280e7ba118fbb323fa69",
+      "after_live_hash": "0af423a06b30620d1d970c15abb931f29df2f938fc96fee53e1ba22a2f34277b",
+      "changed_live": true,
+      "before_visible_sha256": "30521450763f78480b26e4b52a8fb9b5f1a425963c18f4a745e741e8db44850d",
+      "after_visible_sha256": "30521450763f78480b26e4b52a8fb9b5f1a425963c18f4a745e741e8db44850d",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-13",
+      "mode": "M3",
+      "level": "intermedio",
+      "sources": [
+        "reading-intermedio-4-3--quiz",
+        "vocab-quiz-8",
+        "vocab-quiz-9"
+      ],
+      "touched_roots": [
+        "reading-intermedio-4-3--quiz"
+      ],
+      "before_live_hash": "94a9b297e055b6c6aa3aae2f90a4378c694fa1e436b0d19b34daecaf5446f997",
+      "after_live_hash": "08398677a0bdee77cbd435e33f4f89e02746484e18914ff8d60517c795539c86",
+      "changed_live": true,
+      "before_visible_sha256": "a293378b3827d9a3e5372b8a60d936306b5429d27efb56ddcec88612ea97a756",
+      "after_visible_sha256": "a293378b3827d9a3e5372b8a60d936306b5429d27efb56ddcec88612ea97a756",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-14",
+      "mode": "M3",
+      "level": "intermedio",
+      "sources": [
+        "reading-intermedio-5-3--quiz",
+        "vocab-quiz-9",
+        "vocab-quiz-10"
+      ],
+      "touched_roots": [],
+      "before_live_hash": "f5d6992189825b906c9343f586c7cd79e689fa51b3710f30a56b9e30e5d76b51",
+      "after_live_hash": "f5d6992189825b906c9343f586c7cd79e689fa51b3710f30a56b9e30e5d76b51",
+      "changed_live": false,
+      "before_visible_sha256": "7a56cb662781af1fda9390d21c658f5d66f300868328ff5d644c77cc7bb665e0",
+      "after_visible_sha256": "7a56cb662781af1fda9390d21c658f5d66f300868328ff5d644c77cc7bb665e0",
+      "changed_visible": false,
+      "changed_fields": []
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-9",
+      "mode": "M3",
+      "level": "intermedio",
+      "sources": [
+        "vocab-quiz-16",
+        "vocab-quiz-18",
+        "reading-intermedio-3-3--quiz"
+      ],
+      "touched_roots": [
+        "reading-intermedio-3-3--quiz"
+      ],
+      "before_live_hash": "ee08ea00ff29c99906c4e482b67ca79aa9e7bfc0e3ea967d2096e1a388034880",
+      "after_live_hash": "1f0f6dc5c2776b02b79af72fc542f42083c632abebdfcc7c0e99530056e59121",
+      "changed_live": true,
+      "before_visible_sha256": "cfc93335109f4b43a48036a54a76d19786b535c1b19500b7bf52102f904dc6db",
+      "after_visible_sha256": "cfc93335109f4b43a48036a54a76d19786b535c1b19500b7bf52102f904dc6db",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-1",
+      "mode": "M3",
+      "level": "principiante",
+      "sources": [
+        "reading-principiante-0-3--quiz",
+        "reading-principiante-1-3--quiz",
+        "reading-principiante-2-3--quiz"
+      ],
+      "touched_roots": [
+        "reading-principiante-2-3--quiz"
+      ],
+      "before_live_hash": "83f96d0119d67d113b18425b165fcbff13e0cb21fb51dd5cf6e0aa59a4f0e45f",
+      "after_live_hash": "583e092ee8ff5e1878f8216f9ec88a920084cd7ca0a5c5c77b63f58c4bbc20e6",
+      "changed_live": true,
+      "before_visible_sha256": "55570d738ea7b00b8e7c6c50be332370aeab50bae3b3f2a91e68e52928b858cc",
+      "after_visible_sha256": "55570d738ea7b00b8e7c6c50be332370aeab50bae3b3f2a91e68e52928b858cc",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-2",
+      "mode": "M3",
+      "level": "principiante",
+      "sources": [
+        "reading-principiante-1-3--quiz",
+        "reading-principiante-2-3--quiz",
+        "vocab-quiz-0"
+      ],
+      "touched_roots": [
+        "reading-principiante-2-3--quiz"
+      ],
+      "before_live_hash": "fd4a96690715cefa17adb78f8b3356ef7b354467ce1762ddba9d8985b8c1ead6",
+      "after_live_hash": "3318ab454c5d56c1f0cd35fbe79378f2566ab6bece72d4b8c4ba50bd9f1191d2",
+      "changed_live": true,
+      "before_visible_sha256": "56ea591f9a941fce3db43467621a5505c0bda5e573e20bb63578670ff5aceec4",
+      "after_visible_sha256": "56ea591f9a941fce3db43467621a5505c0bda5e573e20bb63578670ff5aceec4",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-3",
+      "mode": "M3",
+      "level": "principiante",
+      "sources": [
+        "reading-principiante-2-3--quiz",
+        "vocab-quiz-0",
+        "vocab-quiz-1"
+      ],
+      "touched_roots": [
+        "reading-principiante-2-3--quiz"
+      ],
+      "before_live_hash": "a0d2257cf83fb48b8c36432a3b6864213d982b9db65b5c06787b6a14b303484f",
+      "after_live_hash": "810f6efebe652ca78995f4cf8b4365402077e76c5a114f887948339ee27db7af",
+      "changed_live": true,
+      "before_visible_sha256": "0218b9140db7df78f45beb57b55bcab369a385951b6cb1294c38f45c704bcf2f",
+      "after_visible_sha256": "0218b9140db7df78f45beb57b55bcab369a385951b6cb1294c38f45c704bcf2f",
+      "changed_visible": false,
+      "changed_fields": [
+        "explanation",
+        "options"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "authority": "PREVIEW_ONLY_NO_ACTIVATION_NO_PASS",
+  "repository": "c2melendez/desafio-gramatical",
+  "scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Vocabulario en contexto"
+  },
+  "block_id": "ESPANOL-01",
+  "selection_baseline": "3fe7aaa379a18948363ce5a5ae73c765e86eb7f0",
+  "impact_path": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R251-impact.json",
+  "impact_sha256": "bf58ed70d1fce8a54cdbab0e3600264172c869a494432c3df48418aaa0965f57",
+  "proposed_selection_paths": [
+    "qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R3-base-quiz-candidate.json",
+    "qa/certification/rdg/selections/ESPANOL-01-Vocabulario-R3-M2-candidate.json",
+    "qa/certification/rdg/selections/ESPANOL-01-Vocabulario-R3-M3-candidate.json"
+  ],
+  "applied": false,
+  "manifests": [
+    {
+      "path": "qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R3-base-quiz-candidate.json",
+      "sha256": "e43e55974f7ad7ecd2e64b74b510222ccb882482833c81fa4fa0580cf7cc2e3d",
+      "previous_selection": "qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R2-base-quiz.json",
+      "items": 7,
+      "changed_items": 5
+    },
+    {
+      "path": "qa/certification/rdg/selections/ESPANOL-01-Vocabulario-R3-M2-candidate.json",
+      "sha256": "7c632bec0a4f9934bfbc5c4b9e7f996c696bff4a1748b7f823a09331c2dc4dd7",
+      "previous_selection": "qa/certification/rdg/selections/ESPANOL-01-Vocabulario-R240.json",
+      "items": 15,
+      "changed_items": 12
+    },
+    {
+      "path": "qa/certification/rdg/selections/ESPANOL-01-Vocabulario-R3-M3-candidate.json",
+      "sha256": "9d862ebdf00b8fe5c342e175a6602db25a6565dd80b99c56668622a7abdc388f",
+      "previous_selection": "qa/certification/rdg/selections/ESPANOL-01-Vocabulario-R241.json",
+      "items": 21,
+      "changed_items": 17
+    }
+  ],
+  "summary": {
+    "selected": 43,
+    "entries_live_changed": 34,
+    "entries_live_preserved": 9,
+    "base_successors_updated": 5,
+    "base_coincident_preserved": 2,
+    "m2_updated": 12,
+    "m3_updated": 17,
+    "visible_hashes_changed": 0,
+    "new_pass": 0,
+    "active": false
+  },
+  "affected": {
+    "ids_live_changed": [
+      "m2-reading-vocabulario-en-contexto-quiz-avanzado-24",
+      "m2-reading-vocabulario-en-contexto-quiz-avanzado-25",
+      "m2-reading-vocabulario-en-contexto-quiz-avanzado-5",
+      "m2-reading-vocabulario-en-contexto-quiz-avanzado-6",
+      "m2-reading-vocabulario-en-contexto-quiz-avanzado-7",
+      "m2-reading-vocabulario-en-contexto-quiz-avanzado-8",
+      "m2-reading-vocabulario-en-contexto-quiz-intermedio-12",
+      "m2-reading-vocabulario-en-contexto-quiz-intermedio-13",
+      "m2-reading-vocabulario-en-contexto-quiz-intermedio-14",
+      "m2-reading-vocabulario-en-contexto-quiz-intermedio-15",
+      "m2-reading-vocabulario-en-contexto-quiz-principiante-2",
+      "m2-reading-vocabulario-en-contexto-quiz-principiante-3",
+      "m3-reading-vocabulario-en-contexto-quiz-avanzado-1",
+      "m3-reading-vocabulario-en-contexto-quiz-avanzado-19",
+      "m3-reading-vocabulario-en-contexto-quiz-avanzado-2",
+      "m3-reading-vocabulario-en-contexto-quiz-avanzado-20",
+      "m3-reading-vocabulario-en-contexto-quiz-avanzado-21",
+      "m3-reading-vocabulario-en-contexto-quiz-avanzado-23",
+      "m3-reading-vocabulario-en-contexto-quiz-avanzado-24",
+      "m3-reading-vocabulario-en-contexto-quiz-avanzado-3",
+      "m3-reading-vocabulario-en-contexto-quiz-avanzado-4",
+      "m3-reading-vocabulario-en-contexto-quiz-intermedio-10",
+      "m3-reading-vocabulario-en-contexto-quiz-intermedio-11",
+      "m3-reading-vocabulario-en-contexto-quiz-intermedio-12",
+      "m3-reading-vocabulario-en-contexto-quiz-intermedio-13",
+      "m3-reading-vocabulario-en-contexto-quiz-intermedio-9",
+      "m3-reading-vocabulario-en-contexto-quiz-principiante-1",
+      "m3-reading-vocabulario-en-contexto-quiz-principiante-2",
+      "m3-reading-vocabulario-en-contexto-quiz-principiante-3"
+    ],
+    "ids_live_unchanged": [
+      "m2-reading-vocabulario-en-contexto-quiz-avanzado-9",
+      "m2-reading-vocabulario-en-contexto-quiz-intermedio-1",
+      "m2-reading-vocabulario-en-contexto-quiz-intermedio-16",
+      "m3-reading-vocabulario-en-contexto-quiz-avanzado-22",
+      "m3-reading-vocabulario-en-contexto-quiz-avanzado-25",
+      "m3-reading-vocabulario-en-contexto-quiz-avanzado-5",
+      "m3-reading-vocabulario-en-contexto-quiz-intermedio-14"
+    ]
+  },
+  "pending": [
+    "H y rúbrica de los 5 sucesores base: expediente R251 REVIEW_NO_PASS; H visible solo en M4 aislado, falta ruta pública de Juegos y decisión nativa antes de PASS o activación.",
+    "H y rúbrica de las 29 composiciones M2/M3 afectadas: la huella visible no cambia (36/36), pero cambia content_hash nativo por el nivel superior crudo options+explanation; decidir si la evidencia A–H/H se conserva por huella visible o exige revalidación; no transferir PASS.",
+    "Las 7 composiciones M2/M3 no afectadas conservan su huella; los 2 bases coincidentes siguen sin activar y conservan la huella R2.",
+    "No cablear estos candidatos en selection_paths ni actualizar ledger_paths o registered_pass hasta completar el gate; el validador nativo rechazaría sus huellas contra el pool vivo actual."
+  ],
+  "decisions": {
+    "pass": 0,
+    "activation": false,
+    "ledger_updated": false,
+    "selection_paths_updated": false
+  }
+}
