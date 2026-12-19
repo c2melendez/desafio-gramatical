@@ -346,6 +346,7 @@ export function verifyDesignReview(review,{impact=readJson(PATHS.impact),composi
   if(r.predecessor_sha256!==s.predecessor_sha256||r.successor_sha256!==s.successor_sha256)fail('Huella de revisión no coincide: '+r.id);
   if(r.key_changed!==s.key_changed)fail('Cambio de clave no coincide: '+r.id);
   if(r.key_after!==q.options[q.answer])fail('Clave sucesora no coincide: '+r.id);
+  if(r.central_after!==centralOf(q))fail('Idea central no coincide: '+r.id);
   if(r.contrast!==d.contrast||r.contrast_in_options!==q.options.includes(d.contrast))fail('Contraste no coincide: '+r.id);
   if(r.contrast_in_options)fail('Contraste en opciones: '+r.id);
   if(r.reason_before!==d.reason)fail('Razón previa no coincide: '+r.id);
