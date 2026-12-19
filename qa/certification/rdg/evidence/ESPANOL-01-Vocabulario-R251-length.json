@@ -1,0 +1,422 @@
+{
+ "authority": "REVIEW_ONLY_NO_ADMISSION",
+ "scope": "Vocabulario en contexto",
+ "active": false,
+ "new_pass": 0,
+ "baseline": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json",
+ "sac": {
+  "finding": "Elegir la alternativa de longitud única extrema acertaba 5 de 7 Quiz base (4 más larga, 1 más corta).",
+  "action": "Reescribir solo distractores con anclas del pasaje, sin relleno ni cambio de clave, hasta eliminar extremos únicos por caracteres y palabras.",
+  "before": 5,
+  "after": 0
+ },
+ "pending": "H visible por nueva huella, PC y rúbrica A–H individual antes de adjudicar. Activar arrastra las composiciones M2/M3 que leen la base.",
+ "records": [
+  {
+   "id": "reading-principiante-2-3--quiz",
+   "r236_sha256": "8eeb4dc9fbc64985690a22926a4cd784b6092611861ed00e18e1036ef80ecd9e",
+   "candidate_sha256": "55f51d4572f0d01eaeeba2c44e9f137adaff1fa3e733150196373b8e8db15205",
+   "term": "registros",
+   "changed": [
+    {
+     "before": "Una valoración de las actividades escrita por un visitante.",
+     "after": "Una valoración personal de las actividades escrita por un visitante.",
+     "reason": "Recupera «apreciación personal» del pasaje."
+    }
+   ],
+   "baseline": {
+    "chars": {
+     "values": [
+      57,
+      59,
+      56,
+      61
+     ],
+     "longest": true,
+     "shortest": false
+    },
+    "words": {
+     "values": [
+      9,
+      9,
+      10,
+      10
+     ],
+     "longest": false,
+     "shortest": false
+    }
+   },
+   "observed": {
+    "chars": {
+     "values": [
+      57,
+      68,
+      56,
+      61
+     ],
+     "longest": false,
+     "shortest": false
+    },
+    "words": {
+     "values": [
+      9,
+      10,
+      10,
+      10
+     ],
+     "longest": false,
+     "shortest": false
+    }
+   },
+   "semantic_status": "REVIEW",
+   "active": false
+  },
+  {
+   "id": "reading-intermedio-3-3--quiz",
+   "r236_sha256": "54c133f2d121095d6ec16028809e1bc2a1a8072d26f8b0f6a6ebf99fdf84aee1",
+   "candidate_sha256": "b147d6c3a99e241a4ed518072e6cabdea2cefed0e62ea8eb5a1d88e8e31cc79c",
+   "term": "instrumentos",
+   "changed": [
+    {
+     "before": "Los reportes sobre cuántos estudiantes dejaron los clubes.",
+     "after": "Los reportes sobre cuántos estudiantes abandonaron los clubes.",
+     "reason": "Recupera «tasas de abandono» del pasaje."
+    }
+   ],
+   "baseline": {
+    "chars": {
+     "values": [
+      51,
+      57,
+      61,
+      58
+     ],
+     "longest": true,
+     "shortest": false
+    },
+    "words": {
+     "values": [
+      9,
+      8,
+      8,
+      8
+     ],
+     "longest": false,
+     "shortest": false
+    }
+   },
+   "observed": {
+    "chars": {
+     "values": [
+      51,
+      57,
+      61,
+      62
+     ],
+     "longest": false,
+     "shortest": false
+    },
+    "words": {
+     "values": [
+      9,
+      8,
+      8,
+      8
+     ],
+     "longest": false,
+     "shortest": false
+    }
+   },
+   "semantic_status": "REVIEW",
+   "active": false
+  },
+  {
+   "id": "reading-intermedio-4-3--quiz",
+   "r236_sha256": "a4e22935e070ed49cc37dac67bf640aabbe1437906b31592d88267b515bd29bd",
+   "candidate_sha256": "af127b81eab2a044e3bd29c75037fbbb8de4e07cda97ff40e6b605541052fa7f",
+   "term": "sensibilización",
+   "changed": [
+    {
+     "before": "La comunicación del descenso de consumo una vez medido.",
+     "after": "El anuncio de un descenso de consumo ya medido.",
+     "reason": "Conserva la confusión entre campaña y anuncio de resultados."
+    }
+   ],
+   "baseline": {
+    "chars": {
+     "values": [
+      58,
+      52,
+      57,
+      55
+     ],
+     "longest": false,
+     "shortest": true
+    },
+    "words": {
+     "values": [
+      10,
+      9,
+      10,
+      9
+     ],
+     "longest": false,
+     "shortest": false
+    }
+   },
+   "observed": {
+    "chars": {
+     "values": [
+      58,
+      52,
+      57,
+      47
+     ],
+     "longest": false,
+     "shortest": false
+    },
+    "words": {
+     "values": [
+      10,
+      9,
+      10,
+      9
+     ],
+     "longest": false,
+     "shortest": false
+    }
+   },
+   "semantic_status": "REVIEW",
+   "active": false
+  },
+  {
+   "id": "reading-intermedio-5-3--quiz",
+   "r236_sha256": "f7b57247639bfd16ae26eb5514664efb6a02edd7a0934a8b82330d6e703ef0f0",
+   "candidate_sha256": "f7b57247639bfd16ae26eb5514664efb6a02edd7a0934a8b82330d6e703ef0f0",
+   "term": "discrepancia",
+   "changed": [],
+   "baseline": {
+    "chars": {
+     "values": [
+      56,
+      60,
+      56,
+      61
+     ],
+     "longest": false,
+     "shortest": false
+    },
+    "words": {
+     "values": [
+      9,
+      10,
+      8,
+      10
+     ],
+     "longest": false,
+     "shortest": false
+    }
+   },
+   "observed": {
+    "chars": {
+     "values": [
+      56,
+      60,
+      56,
+      61
+     ],
+     "longest": false,
+     "shortest": false
+    },
+    "words": {
+     "values": [
+      9,
+      10,
+      8,
+      10
+     ],
+     "longest": false,
+     "shortest": false
+    }
+   },
+   "semantic_status": "REVIEW",
+   "active": false
+  },
+  {
+   "id": "reading-avanzado-6-3--quiz",
+   "r236_sha256": "9c66c787edd6ee4a1d2a04cd7ed2567ca6415797ed5ebbec95faa71269863b04",
+   "candidate_sha256": "a709dcab88f5efc155b6961ca6beace06590039c6d57155b2ec612fb417be2cf",
+   "term": "confusores",
+   "changed": [
+    {
+     "before": "Cambios de puntaje medidos al terminar el periodo de tutorías.",
+     "after": "Cambios de puntaje medidos al terminar el periodo de tutorías voluntarias.",
+     "reason": "Recupera «tutorías voluntarias» del pasaje."
+    }
+   ],
+   "baseline": {
+    "chars": {
+     "values": [
+      62,
+      55,
+      59,
+      65
+     ],
+     "longest": true,
+     "shortest": false
+    },
+    "words": {
+     "values": [
+      10,
+      10,
+      10,
+      10
+     ],
+     "longest": false,
+     "shortest": false
+    }
+   },
+   "observed": {
+    "chars": {
+     "values": [
+      74,
+      55,
+      59,
+      65
+     ],
+     "longest": false,
+     "shortest": false
+    },
+    "words": {
+     "values": [
+      11,
+      10,
+      10,
+      10
+     ],
+     "longest": false,
+     "shortest": false
+    }
+   },
+   "semantic_status": "REVIEW",
+   "active": false
+  },
+  {
+   "id": "reading-avanzado-7-3--quiz",
+   "r236_sha256": "2af6f7ad74e05ccfa6bac6f87a9c13ad34135485a5df98e4c5ad85208b35d6cd",
+   "candidate_sha256": "705597bca2f1b438e98998a9a2e58c99210be4fc36eb9b20d3a237293993305e",
+   "term": "incidencia",
+   "changed": [
+    {
+     "before": "La proporción de viviendas ubicadas cerca de la desembocadura.",
+     "after": "La proporción de viviendas construidas cerca de la desembocadura.",
+     "reason": "Conserva el factor urbano como confusión."
+    },
+    {
+     "before": "La intensidad con que llovió durante los años de observación.",
+     "after": "La intensidad de la lluvia registrada cada año.",
+     "reason": "Conserva la lluvia intensa como confusión."
+    }
+   ],
+   "baseline": {
+    "chars": {
+     "values": [
+      60,
+      62,
+      63,
+      61
+     ],
+     "longest": true,
+     "shortest": false
+    },
+    "words": {
+     "values": [
+      10,
+      9,
+      8,
+      10
+     ],
+     "longest": false,
+     "shortest": true
+    }
+   },
+   "observed": {
+    "chars": {
+     "values": [
+      60,
+      65,
+      63,
+      47
+     ],
+     "longest": false,
+     "shortest": false
+    },
+    "words": {
+     "values": [
+      10,
+      9,
+      8,
+      8
+     ],
+     "longest": false,
+     "shortest": false
+    }
+   },
+   "semantic_status": "REVIEW",
+   "active": false
+  },
+  {
+   "id": "reading-avanzado-8-3--quiz",
+   "r236_sha256": "cd1403a567de8819b478f2180cc4f229eee1081eca56c5588257275af97cbfef",
+   "candidate_sha256": "cd1403a567de8819b478f2180cc4f229eee1081eca56c5588257275af97cbfef",
+   "term": "procedencia",
+   "changed": [],
+   "baseline": {
+    "chars": {
+     "values": [
+      53,
+      56,
+      58,
+      51
+     ],
+     "longest": false,
+     "shortest": false
+    },
+    "words": {
+     "values": [
+      11,
+      9,
+      8,
+      10
+     ],
+     "longest": false,
+     "shortest": false
+    }
+   },
+   "observed": {
+    "chars": {
+     "values": [
+      53,
+      56,
+      58,
+      51
+     ],
+     "longest": false,
+     "shortest": false
+    },
+    "words": {
+     "values": [
+      11,
+      9,
+      8,
+      10
+     ],
+     "longest": false,
+     "shortest": false
+    }
+   },
+   "semantic_status": "REVIEW",
+   "active": false
+  }
+ ]
+}
