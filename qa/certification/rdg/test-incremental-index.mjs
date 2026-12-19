@@ -1197,12 +1197,16 @@ test('R238: selección IP-03 por hash y separación de Vocabulario en ESPANOL-01
  const {createHash}=await import('node:crypto');
  const hash=item=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
  const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v238.json'));
+ const {MAIN_IDEA_CHOICE_CASES}=await import('../../../src/lib/main-idea-choice-cases.ts');
+ // Reconstruye el pool del corte v238 para las bases de Idea principal: la
+ // activación R243 cambió el pool vivo, no la identidad histórica del test.
+ const historical=new Map(MAIN_IDEA_CHOICE_CASES.map(q=>[q.id,q]));
  const fronts=checkpoint.fronts.filter(f=>f.block_id==='ESPANOL-01'&&f.phase==='P2');
  const indexes=[];
  for(const f of fronts){
   const manifest=JSON.parse(readFileSync(f.selection_paths[0]));
   const rows=['principiante','intermedio','avanzado'].flatMap(level=>
-   readingPool(level,f.scope.subtopic,'quiz').map(item=>({item,row:{...f.scope,level,mode:'quiz'}})));
+   readingPool(level,f.scope.subtopic,'quiz').map(item=>({item:historical.get(item.id)??item,row:{...f.scope,level,mode:'quiz'}})));
   const inventory=new Map(rows.map(({item})=>[item.id,hash(item)]));
   const index=await loadFront(f,undefined,()=>inventory);
   assert.deepEqual(index.stale_dependencies,[]);
@@ -1236,7 +1240,7 @@ test('IP-03: contraste privado de las 105 composiciones sin sustituir sus fuente
  const designs=new Map(receipt.designs.map(p=>[p.id,p]));
  assert.equal(designs.size,45);
  assert.equal(receipt.designs.length,45);
- const selected=JSON.parse(readFileSync('qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R205-quiz.json'));
+ const selected=JSON.parse(readFileSync('qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R243-quiz.json'));
  for(const item of selected.items)assert.equal(designs.get(item.id).content_sha256,item.content_sha256);
  const records=[],used=new Set();
  const shortest={m2:[],m3:[]};
@@ -1855,7 +1859,8 @@ test('Pages conserva los 43 sucesores de lectura por identidad sin sustituir las
  for(const rows of [idea,vocabulary]){
   const verify=changed=>rows===idea?freezeReadingPreview(changed,vocabulary):freezeReadingPreview(idea,changed);
   const [first,second,...rest]=rows;
-  const predecessor=readingPool(first.level,first.subtopic,'quiz').find(q=>q.id===first.id);
+  const {MAIN_IDEA_CHOICE_CASES}=await import('../../../src/lib/main-idea-choice-cases.ts');
+  const predecessor=rows===idea?MAIN_IDEA_CHOICE_CASES.find(q=>q.id===first.id):readingPool(first.level,first.subtopic,'quiz').find(q=>q.id===first.id);
   assert.ok(predecessor);
   assert.throws(()=>verify([predecessor,second,...rest]),/Hash obsoleto/);
   assert.throws(()=>verify([{...first,explanation:first.explanation+'!'},second,...rest]),/Hash obsoleto/);

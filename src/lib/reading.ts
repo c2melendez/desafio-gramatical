@@ -5,6 +5,15 @@ import {m2ReadingPool} from "./m2-reading";
 import {m3ReadingPool} from "./m3-reading";
 import type {Level,Mode} from "./grammar";
 import {MAIN_IDEA_CHOICE_CASES,type MainIdeaChoiceCase} from "./main-idea-choice-cases";
+import {basicMainIdeaChoiceCandidates} from "./main-idea-basic-choice-repair";
+import {intermediateMainIdeaChoiceCandidates} from "./main-idea-intermediate-choice-repair";
+import {advancedMainIdeaChoiceCandidates} from "./main-idea-advanced-choice-repair";
+// R243: proyección revisada de los sucesores docentes sobre el pool Quiz servido.
+// Cohorte activada: 17 sucesores avanzados que preservan la opción clave y, por tanto,
+// el oráculo privado de contraste. Los 19 restantes cambian la clave y el oráculo debe
+// rediseñarse editorialmente antes de activarlos. Las predecesoras no se reescriben.
+const MAIN_IDEA_SUCCESSOR_IDS=new Set(["reading-main-quiz-v1-avanzado-19","reading-main-quiz-v1-avanzado-20","reading-main-quiz-v1-avanzado-21","reading-main-quiz-v1-avanzado-22","reading-main-quiz-v1-avanzado-23","reading-main-quiz-v1-avanzado-24","reading-main-quiz-v1-avanzado-25","reading-main-quiz-v1-avanzado-26","reading-main-quiz-v1-avanzado-27","reading-main-quiz-v1-avanzado-28","reading-main-quiz-v1-avanzado-29","reading-main-quiz-v1-avanzado-30","reading-main-quiz-v1-avanzado-31","reading-main-quiz-v1-avanzado-32","reading-main-quiz-v1-avanzado-33","reading-main-quiz-v1-avanzado-34","reading-main-quiz-v1-avanzado-35"]);
+const MAIN_IDEA_SUCCESSORS=new Map([...basicMainIdeaChoiceCandidates(),...intermediateMainIdeaChoiceCandidates(),...advancedMainIdeaChoiceCandidates()].filter(q=>MAIN_IDEA_SUCCESSOR_IDS.has(q.id)).map(q=>[q.id,q]));
 import {MAIN_IDEA_DETECTIVE_CASES,type MainIdeaDetectiveCase} from "./main-idea-detective-cases";
 import {MAIN_IDEA_RECONSTRUCT_CASES,type MainIdeaReconstructCase} from "./main-idea-reconstruct-cases";
 import {INFERENCE_DETECTIVE_CASES,type InferenceDetectiveCase} from "./inference-detective-cases";
@@ -235,7 +244,7 @@ export function readingSeedPool(level:Level,subtopic:ReadingSubtopic,mode:Mode):
  if(!READING_SUBTOPICS.includes(subtopic))return [];
  const items:ReadingItem[]=READING_BANK.filter(q=>q.level===level&&q.subtopic===subtopic).map(q=>({...q,id:q.id+"--"+mode}));
  if(subtopic==="Idea principal"){
-  if(mode==="quiz")items.push(...MAIN_IDEA_CHOICE_CASES.filter(q=>q.level===level));
+  if(mode==="quiz")items.push(...MAIN_IDEA_CHOICE_CASES.filter(q=>q.level===level).map(q=>MAIN_IDEA_SUCCESSORS.get(q.id)??q));
   if(mode==="clasificar")items.push(...MAIN_IDEA_DETECTIVE_CASES.filter(q=>q.level===level));
   if(mode==="construir")items.push(...MAIN_IDEA_RECONSTRUCT_CASES.filter(q=>q.level===level));
  }

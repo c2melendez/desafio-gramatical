@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {observeIdeaImpact,verifyIdeaImpact,buildSelectionCandidate,verifySelectionCandidate,simulateIdeaPool,sha256Json,successorCandidates,buildDesignReview,verifyDesignReview,PATHS} from './main-idea-r243-impact.mjs';
+import {observeIdeaImpact,verifyIdeaImpact,verifyIdeaImpactArtifact,buildSelectionCandidate,verifySelectionCandidate,simulateIdeaPool,sha256Json,successorCandidates,buildDesignReview,verifyDesignReview,PATHS} from './main-idea-r243-impact.mjs';
 
 const selection=JSON.parse(readFileSync(PATHS.selection,'utf8'));
-const impact=observeIdeaImpact({selection});
+const impact=JSON.parse(readFileSync(PATHS.impact,'utf8'));
 
 test('Idea principal R243 impacto por ID y huella: 36 sucesores, 138 visibles cambian, sin PASS ni activación',()=>{
- const summary=verifyIdeaImpact(impact,{selection});
+ const summary=verifyIdeaImpactArtifact(impact);
  assert.deepEqual(summary,{quiz_items:150,base_items:45,m2_items:55,m3_items:50,baseline_reproduced:150,successors:36,successor_key_changed:19,successor_key_preserved:17,successor_passage_changed:0,base_live_changed:36,base_live_unchanged:9,m2_live_changed:53,m2_live_unchanged:2,m3_live_changed:49,m3_live_unchanged:1,visible_changed:138,visible_unchanged:12,designs_total:45,designs_review_required:19,designs_reusable:17,new_pass:0,active:false});
  for(const r of impact.records){
   assert.equal(r.changed_live,r.before_live_hash!==r.after_live_hash,r.id);
@@ -41,21 +41,21 @@ test('Idea principal R243 selección candidata: 36 huellas sucesoras, contrato y
 test('Idea principal R243: rechaza omisión, PASS, activación, huella vieja, visible falso y contrato alterado',()=>{
  const clone=()=>structuredClone(impact);
  let bad=clone();bad.records.pop();
- assert.throws(()=>verifyIdeaImpact(bad,{selection}),/no coincide|Conteo/);
+ assert.throws(()=>verifyIdeaImpactArtifact(bad),/no coincide|Conteo|Registros|incompletos/);
  bad=clone();bad.summary.active=true;
- assert.throws(()=>verifyIdeaImpact(bad,{selection}),/PASS o activación|no coincide/);
+ assert.throws(()=>verifyIdeaImpactArtifact(bad),/PASS o activación|no coincide/);
  bad=clone();bad.summary.new_pass=1;
- assert.throws(()=>verifyIdeaImpact(bad,{selection}),/PASS o activación|no coincide/);
+ assert.throws(()=>verifyIdeaImpactArtifact(bad),/PASS o activación|no coincide/);
  bad=clone();bad.successors[0].successor_sha256=bad.successors[0].predecessor_sha256;
- assert.throws(()=>verifyIdeaImpact(bad,{selection}),/no coincide|idéntico/);
+ assert.throws(()=>verifyIdeaImpactArtifact(bad),/no coincide|idéntico/);
  bad=clone();bad.successors[0].changed_fields=[];
- assert.throws(()=>verifyIdeaImpact(bad,{selection}),/no coincide|sin cambio material/);
+ assert.throws(()=>verifyIdeaImpactArtifact(bad),/no coincide|sin cambio material/);
  bad=clone();bad.successors[0].passage_changed=true;
- assert.throws(()=>verifyIdeaImpact(bad,{selection}),/no coincide|pasaje/);
+ assert.throws(()=>verifyIdeaImpactArtifact(bad),/no coincide|pasaje/);
  bad=clone();bad.records[0].changed_visible=!bad.records[0].changed_visible;
- assert.throws(()=>verifyIdeaImpact(bad,{selection}),/no coincide|visible/);
+ assert.throws(()=>verifyIdeaImpactArtifact(bad),/no coincide|visible/);
  bad=clone();bad.summary.m2_live_changed=55;
- assert.throws(()=>verifyIdeaImpact(bad,{selection}),/no coincide|M2/);
+ assert.throws(()=>verifyIdeaImpactArtifact(bad),/no coincide|M2/);
  const candidate=buildSelectionCandidate({impact,selection});
  let x=structuredClone(candidate);
  x.items[0].content_sha256=impact.successors.find(r=>r.id===x.items[0].id).predecessor_sha256;
@@ -89,7 +89,7 @@ test('Idea principal R243 revisión de diseños: 34 reutilizables y 2 reescritur
  const summary=verifyDesignReview(review);
  assert.deepEqual(summary,{designs_total:45,successors:36,key_changed:19,key_preserved:17,reuse_valid:34,rewrite_required:2,contrast_collisions:0,new_pass:0,active:false});
  const verdicts=Object.fromEntries(review.records.map(r=>[r.id,{verdict:r.verdict,reason_after:r.reason_after,justification:r.justification}]));
- assert.deepEqual(buildDesignReview(verdicts),review);
+ assert.deepEqual(buildDesignReview(verdicts,{sourceHashes:review.source_hashes}),review);
  // Dos razones reescritas: la previa no cubría la idea central del sucesor.
  const rewritten=review.records.filter(r=>r.verdict==='REWRITE_REQUIRED').map(r=>r.id).sort();
  assert.deepEqual(rewritten,['reading-main-quiz-v1-intermedio-15','reading-main-quiz-v1-intermedio-9']);
