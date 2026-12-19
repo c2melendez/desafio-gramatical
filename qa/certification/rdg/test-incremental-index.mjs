@@ -1875,3 +1875,34 @@ test('Pages conserva los 43 sucesores de lectura por identidad sin sustituir las
   }
   assert.equal(new Set(matrix.cells.map(c=>c.mechanism)).size,15);
  });
+
+test('R251 retira la señal de longitud de los siete Quiz base sin tocar claves ni activar',async()=>{
+ const {projectR251,receipt,apply,measure,edits}=await import('./vocabulary-r251.mjs');
+ const {contrast}=await import('./vocabulary-r236.mjs');
+ const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v242.json'));
+ const front=checkpoint.fronts.find(f=>f.scope.subtopic==='Vocabulario en contexto');
+ const baseline=JSON.parse(readFileSync(front.r236_path));
+ const snapshot=JSON.parse(readFileSync(front.r251_path));
+ assert.deepEqual(receipt(),snapshot);
+ assert.deepEqual({active:snapshot.active,new_pass:snapshot.new_pass,before:snapshot.sac.before,after:snapshot.sac.after},{active:false,new_pass:0,before:5,after:0});
+ const rows=projectR251(baseline);
+ const prior=new Map(baseline.records.filter(r=>r.contrast).map(r=>[r.id,r]));
+ assert.equal(rows.length,7);
+ for(const r of rows){
+  const c=r.candidate,b=prior.get(r.id);
+  assert.equal(r.r236_sha256,b.candidate_sha256,r.id);
+  assert.equal(r.semantic_status,'REVIEW');
+  assert.equal(r.active,false);
+  assert.equal(c.options[c.answer],b.contrast.meaning,r.id);
+  assert.equal(r.candidate_sha256===b.candidate_sha256,!(r.id in edits),r.id);
+  const m=measure(c);
+  for(const unit of ['chars','words'])assert.deepEqual([m[unit].longest,m[unit].shortest],[false,false],r.id+unit);
+  // Negativos: la clave no se puede reescribir y la señal previa sigue detectable.
+  assert.throws(()=>apply(c,[[c.options[c.answer],'x',null]]),/distractor ausente/);
+  assert.throws(()=>contrast({...c,answer:(c.answer+1)%4}),/Respuesta/);
+ }
+ assert.equal(rows.filter(r=>{const m=r.baseline;return m.chars.longest||m.chars.shortest||m.words.longest||m.words.shortest;}).length,5);
+ const drift={...baseline,records:baseline.records.map(r=>r.contrast?{...r,candidate_sha256:'0'.repeat(64)}:r)};
+ assert.throws(()=>projectR251(drift),/deriva R236/);
+ assert.throws(()=>projectR251({...baseline,records:baseline.records.slice(1)}),/incompleta/);
+});

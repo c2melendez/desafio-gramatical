@@ -492,7 +492,7 @@
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Vocabulario-en-contexto.json",
       "contract_path": "qa/certification/rdg/contracts/ESPANOL-01-Vocabulario-en-contexto-R2.json",
-      "next_action": "R242 · PR #466 a3326dab83d215be3bd13dd41c1d1b56f9b0d2ba, CI 49985619934 verificar 154077073408, M4 154077073532 artefacto 17085342462, cola 17084724155, Pages 49986575305 build 154079959728 deploy 154080583622. 15 M2 y 21 M3 por identidad. Conservar el linaje literal C02 y comprobar por separado las elecciones visibles. En M3 cualquier pareja permitía deducir la tercera columna. Mantener decisiones independientes bloqueadas y negativos por fuente. Recuperar primero las siete bases en REVIEW y después los seis derivados de R236. Cruzar las demás plazas de Juegos, Estudio y Simulacro con el mapa local de C09. Docente PENDING, empírico NOT_RUN. M2 tras #499, M4 17188471301 de 3f1f8c8b4a592d7a81e90024058087f873c2af9e. vocabulary-bases.json coincide por huella con los siete Quiz de R236 en escritorio y móvil, 56 elecciones y una correcta por perfil e ID. Resolver PC y rúbrica de cada sucesor antes de activar. No extender a Clasificar ni Construir.",
+      "next_action": "R242 · PR #466 a3326dab83d215be3bd13dd41c1d1b56f9b0d2ba, CI 49985619934 verificar 154077073408, M4 154077073532 artefacto 17085342462, cola 17084724155, Pages 49986575305 build 154079959728 deploy 154080583622. 15 M2 y 21 M3 por identidad. Conservar el linaje literal C02 y comprobar por separado las elecciones visibles. En M3 cualquier pareja permitía deducir la tercera columna. Mantener decisiones independientes bloqueadas y negativos por fuente. Recuperar primero las siete bases en REVIEW y después los seis derivados de R236. Cruzar las demás plazas de Juegos, Estudio y Simulacro con el mapa local de C09. Docente PENDING, empírico NOT_RUN. M2 tras #499, M4 17188471301 de 3f1f8c8b4a592d7a81e90024058087f873c2af9e. vocabulary-bases.json coincide por huella con los siete Quiz de R236 en escritorio y móvil, 56 elecciones y una correcta por perfil e ID. Resolver PC y rúbrica de cada sucesor antes de activar. No extender a Clasificar ni Construir. SAC R251 (19-dic-2026) sobre main 2db57eb05680ca66077de4b50419c66cc622cd84: en los siete Quiz base de R236 la clave era la alternativa de longitud única extrema en 5 de 7 (4 más larga, 1 más corta). Se reescriben solo seis distractores de cinco bases con anclas del pasaje, sin cambiar clave, pasaje ni feedback de la clave; 0 de 7 con extremo único por caracteres o palabras. Cinco huellas nuevas; intermedio-5 y avanzado-8 conservan la de R236. Recuperar H visible por las nuevas huellas y resolver PC y rúbrica A–H por ID antes de adjudicar. Sin PASS ni activación.",
       "c09": "OPEN",
       "selection_paths": [
         "qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R2-base-quiz.json",
@@ -515,7 +515,8 @@
       "r241_selection_path": "qa/certification/rdg/selections/ESPANOL-01-Vocabulario-R241.json",
       "r241_path": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R241.json",
       "r242_path": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R242-receipt.json",
-      "r242_c09_path": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R242-C09.json"
+      "r242_c09_path": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R242-C09.json",
+      "r251_path": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R251-length.json"
     },
     {
       "block_id": "SOCIALES-01",
