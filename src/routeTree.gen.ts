@@ -10,12 +10,28 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BlandasRouteImport } from './routes/blandas'
 import { Route as HistorialRouteImport } from './routes/historial'
 import { Route as JugarRouteImport } from './routes/jugar'
+import { Route as LaboratorioEstadisticaRouteImport } from './routes/laboratorio-estadistica'
+import { Route as LaboratorioEstadisticaIiRouteImport } from './routes/laboratorio-estadistica-ii'
+import { Route as LaboratorioFuncionesRouteImport } from './routes/laboratorio-funciones'
+import { Route as LaboratorioFuncionesIiRouteImport } from './routes/laboratorio-funciones-ii'
+import { Route as LaboratorioGeometriaRouteImport } from './routes/laboratorio-geometria'
+import { Route as LecturaRouteImport } from './routes/lectura'
+import { Route as MatematicasRouteImport } from './routes/matematicas'
+import { Route as NaturalesRouteImport } from './routes/naturales'
+import { Route as RedaccionRouteImport } from './routes/redaccion'
+import { Route as SocialesRouteImport } from './routes/sociales'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlandasRoute = BlandasRouteImport.update({
+  id: '/blandas',
+  path: '/blandas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HistorialRoute = HistorialRouteImport.update({
@@ -28,35 +44,173 @@ const JugarRoute = JugarRouteImport.update({
   path: '/jugar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LaboratorioEstadisticaRoute = LaboratorioEstadisticaRouteImport.update({
+  id: '/laboratorio-estadistica',
+  path: '/laboratorio-estadistica',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LaboratorioEstadisticaIiRoute =
+  LaboratorioEstadisticaIiRouteImport.update({
+    id: '/laboratorio-estadistica-ii',
+    path: '/laboratorio-estadistica-ii',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LaboratorioFuncionesRoute = LaboratorioFuncionesRouteImport.update({
+  id: '/laboratorio-funciones',
+  path: '/laboratorio-funciones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LaboratorioFuncionesIiRoute = LaboratorioFuncionesIiRouteImport.update({
+  id: '/laboratorio-funciones-ii',
+  path: '/laboratorio-funciones-ii',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LaboratorioGeometriaRoute = LaboratorioGeometriaRouteImport.update({
+  id: '/laboratorio-geometria',
+  path: '/laboratorio-geometria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LecturaRoute = LecturaRouteImport.update({
+  id: '/lectura',
+  path: '/lectura',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MatematicasRoute = MatematicasRouteImport.update({
+  id: '/matematicas',
+  path: '/matematicas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NaturalesRoute = NaturalesRouteImport.update({
+  id: '/naturales',
+  path: '/naturales',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RedaccionRoute = RedaccionRouteImport.update({
+  id: '/redaccion',
+  path: '/redaccion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SocialesRoute = SocialesRouteImport.update({
+  id: '/sociales',
+  path: '/sociales',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/blandas': typeof BlandasRoute
   '/historial': typeof HistorialRoute
   '/jugar': typeof JugarRoute
+  '/laboratorio-estadistica': typeof LaboratorioEstadisticaRoute
+  '/laboratorio-estadistica-ii': typeof LaboratorioEstadisticaIiRoute
+  '/laboratorio-funciones': typeof LaboratorioFuncionesRoute
+  '/laboratorio-funciones-ii': typeof LaboratorioFuncionesIiRoute
+  '/laboratorio-geometria': typeof LaboratorioGeometriaRoute
+  '/lectura': typeof LecturaRoute
+  '/matematicas': typeof MatematicasRoute
+  '/naturales': typeof NaturalesRoute
+  '/redaccion': typeof RedaccionRoute
+  '/sociales': typeof SocialesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/blandas': typeof BlandasRoute
   '/historial': typeof HistorialRoute
   '/jugar': typeof JugarRoute
+  '/laboratorio-estadistica': typeof LaboratorioEstadisticaRoute
+  '/laboratorio-estadistica-ii': typeof LaboratorioEstadisticaIiRoute
+  '/laboratorio-funciones': typeof LaboratorioFuncionesRoute
+  '/laboratorio-funciones-ii': typeof LaboratorioFuncionesIiRoute
+  '/laboratorio-geometria': typeof LaboratorioGeometriaRoute
+  '/lectura': typeof LecturaRoute
+  '/matematicas': typeof MatematicasRoute
+  '/naturales': typeof NaturalesRoute
+  '/redaccion': typeof RedaccionRoute
+  '/sociales': typeof SocialesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/blandas': typeof BlandasRoute
   '/historial': typeof HistorialRoute
   '/jugar': typeof JugarRoute
+  '/laboratorio-estadistica': typeof LaboratorioEstadisticaRoute
+  '/laboratorio-estadistica-ii': typeof LaboratorioEstadisticaIiRoute
+  '/laboratorio-funciones': typeof LaboratorioFuncionesRoute
+  '/laboratorio-funciones-ii': typeof LaboratorioFuncionesIiRoute
+  '/laboratorio-geometria': typeof LaboratorioGeometriaRoute
+  '/lectura': typeof LecturaRoute
+  '/matematicas': typeof MatematicasRoute
+  '/naturales': typeof NaturalesRoute
+  '/redaccion': typeof RedaccionRoute
+  '/sociales': typeof SocialesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/historial' | '/jugar'
+  fullPaths:
+    | '/'
+    | '/blandas'
+    | '/historial'
+    | '/jugar'
+    | '/laboratorio-estadistica'
+    | '/laboratorio-estadistica-ii'
+    | '/laboratorio-funciones'
+    | '/laboratorio-funciones-ii'
+    | '/laboratorio-geometria'
+    | '/lectura'
+    | '/matematicas'
+    | '/naturales'
+    | '/redaccion'
+    | '/sociales'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/historial' | '/jugar'
-  id: '__root__' | '/' | '/historial' | '/jugar'
+  to:
+    | '/'
+    | '/blandas'
+    | '/historial'
+    | '/jugar'
+    | '/laboratorio-estadistica'
+    | '/laboratorio-estadistica-ii'
+    | '/laboratorio-funciones'
+    | '/laboratorio-funciones-ii'
+    | '/laboratorio-geometria'
+    | '/lectura'
+    | '/matematicas'
+    | '/naturales'
+    | '/redaccion'
+    | '/sociales'
+  id:
+    | '__root__'
+    | '/'
+    | '/blandas'
+    | '/historial'
+    | '/jugar'
+    | '/laboratorio-estadistica'
+    | '/laboratorio-estadistica-ii'
+    | '/laboratorio-funciones'
+    | '/laboratorio-funciones-ii'
+    | '/laboratorio-geometria'
+    | '/lectura'
+    | '/matematicas'
+    | '/naturales'
+    | '/redaccion'
+    | '/sociales'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BlandasRoute: typeof BlandasRoute
   HistorialRoute: typeof HistorialRoute
   JugarRoute: typeof JugarRoute
+  LaboratorioEstadisticaRoute: typeof LaboratorioEstadisticaRoute
+  LaboratorioEstadisticaIiRoute: typeof LaboratorioEstadisticaIiRoute
+  LaboratorioFuncionesRoute: typeof LaboratorioFuncionesRoute
+  LaboratorioFuncionesIiRoute: typeof LaboratorioFuncionesIiRoute
+  LaboratorioGeometriaRoute: typeof LaboratorioGeometriaRoute
+  LecturaRoute: typeof LecturaRoute
+  MatematicasRoute: typeof MatematicasRoute
+  NaturalesRoute: typeof NaturalesRoute
+  RedaccionRoute: typeof RedaccionRoute
+  SocialesRoute: typeof SocialesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -66,6 +220,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blandas': {
+      id: '/blandas'
+      path: '/blandas'
+      fullPath: '/blandas'
+      preLoaderRoute: typeof BlandasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/historial': {
@@ -82,13 +243,94 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JugarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/laboratorio-estadistica': {
+      id: '/laboratorio-estadistica'
+      path: '/laboratorio-estadistica'
+      fullPath: '/laboratorio-estadistica'
+      preLoaderRoute: typeof LaboratorioEstadisticaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/laboratorio-estadistica-ii': {
+      id: '/laboratorio-estadistica-ii'
+      path: '/laboratorio-estadistica-ii'
+      fullPath: '/laboratorio-estadistica-ii'
+      preLoaderRoute: typeof LaboratorioEstadisticaIiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/laboratorio-funciones': {
+      id: '/laboratorio-funciones'
+      path: '/laboratorio-funciones'
+      fullPath: '/laboratorio-funciones'
+      preLoaderRoute: typeof LaboratorioFuncionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/laboratorio-funciones-ii': {
+      id: '/laboratorio-funciones-ii'
+      path: '/laboratorio-funciones-ii'
+      fullPath: '/laboratorio-funciones-ii'
+      preLoaderRoute: typeof LaboratorioFuncionesIiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/laboratorio-geometria': {
+      id: '/laboratorio-geometria'
+      path: '/laboratorio-geometria'
+      fullPath: '/laboratorio-geometria'
+      preLoaderRoute: typeof LaboratorioGeometriaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lectura': {
+      id: '/lectura'
+      path: '/lectura'
+      fullPath: '/lectura'
+      preLoaderRoute: typeof LecturaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/matematicas': {
+      id: '/matematicas'
+      path: '/matematicas'
+      fullPath: '/matematicas'
+      preLoaderRoute: typeof MatematicasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/naturales': {
+      id: '/naturales'
+      path: '/naturales'
+      fullPath: '/naturales'
+      preLoaderRoute: typeof NaturalesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/redaccion': {
+      id: '/redaccion'
+      path: '/redaccion'
+      fullPath: '/redaccion'
+      preLoaderRoute: typeof RedaccionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sociales': {
+      id: '/sociales'
+      path: '/sociales'
+      fullPath: '/sociales'
+      preLoaderRoute: typeof SocialesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BlandasRoute: BlandasRoute,
   HistorialRoute: HistorialRoute,
   JugarRoute: JugarRoute,
+  LaboratorioEstadisticaRoute: LaboratorioEstadisticaRoute,
+  LaboratorioEstadisticaIiRoute: LaboratorioEstadisticaIiRoute,
+  LaboratorioFuncionesRoute: LaboratorioFuncionesRoute,
+  LaboratorioFuncionesIiRoute: LaboratorioFuncionesIiRoute,
+  LaboratorioGeometriaRoute: LaboratorioGeometriaRoute,
+  LecturaRoute: LecturaRoute,
+  MatematicasRoute: MatematicasRoute,
+  NaturalesRoute: NaturalesRoute,
+  RedaccionRoute: RedaccionRoute,
+  SocialesRoute: SocialesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
