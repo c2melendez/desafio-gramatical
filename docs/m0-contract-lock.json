@@ -1,14 +1,14 @@
 {
-  "version": 51,
-  "scope": "ADM · Vocabulario en contexto, dos y tres fuentes",
-  "baseline_main": "9d8e238253998803fa9b4b86a4617bae33570751",
+  "version": 52,
+  "scope": "ADM · Idea principal R243, cohorte de 17 sucesores con clave preservada",
+  "baseline_main": "99ada6254226cacba64dc1da555f8acf67ada347",
   "hash_algorithm": "git-blob-sha1",
   "files": {
     "src/lib/phuma-catalog.ts": "059cc139787d59d6342f4a5bd3a9214fc8b338ac",
     "src/lib/coverage.ts": "4f08416a6f8bcc78b26af48234e0f54ae8d5d82d",
     "src/lib/rotation.ts": "67db478e704c3d2326eda1f2281166d126febb07",
     "src/lib/grammar.ts": "767f866b55e6ca7143590511b4ca29172592e63f",
-    "src/lib/reading.ts": "4bf646b1f4d0bf226e134e49b3b63f8f8ad436cf",
+    "src/lib/reading.ts": "0eadc3889d931ed5ae54b06d5793db12a859a466",
     "src/lib/writing.ts": "623c4d4c2429fd340a52359a80a44dcc83425094",
     "src/routes/index.tsx": "4273c3c2789af9db4b0639f9574ba1c9b33d7596",
     "src/routes/jugar.tsx": "a1e4f4e2fad6cd392c901a145d32743bb38cac04",
@@ -22,6 +22,6 @@
     "src/lib/soft-route.ts": "d132088ba75bcddb353b8da840d6a3f00f49aaa5"
   },
   "notes": "Hash de archivo no equivale a comprobación pedagógica ni de compatibilidad de UI. Cambios posteriores exigen actualizar lock tras ejecutar los controles.",
-  "change_note": "PR #466. Solo el proveedor de Lectura modifica el contrato. Comparación de 450 posiciones, 36 contrastes por ID, 672 recorridos M3 y linaje C02 sin bloqueos. Mantener las 15 referencias restantes y verificar de nuevo M0 y M4. Sin transferencia de PASS.",
-  "previous_baseline": "1a1e4f1f70024d51caa21e8a745230e912f54e44"
+  "change_note": "PR #512. La proyección R243 activa 17 sucesores avanzados de Idea principal sin reescribir las predecesoras. Oráculo privado de contraste: 55 M2 y 50 M3 resueltos; índice nativo 36 REVISION; M4 nativo del SHA de PR y M0 completo. Los 19 sucesores restantes cambian la opción clave y quedan REVIEW. Sin PASS ni admisión.",
+  "previous_baseline": "9d8e238253998803fa9b4b86a4617bae33570751"
 }
