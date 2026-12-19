@@ -1,0 +1,329 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-01",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Idea principal"
+  },
+  "rdg_contract": {
+    "schema_version": "7.8",
+    "block_id": "ESPANOL-01",
+    "revision": "205",
+    "status": "RDG_READY",
+    "subtopic_scope": {
+      "area": "espanol",
+      "topic": "Comprensión lectora",
+      "subtopic": "Idea principal"
+    },
+    "route_path": "src/components/review/ReadingCellCandidateShell.tsx",
+    "route_sha256": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+    "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json",
+    "plan_sha256": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d",
+    "data_path": "src/lib/rdg/reading-cell-candidates.ts",
+    "data_sha256": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+    "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+    "dependency_hashes": {
+      "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+      "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+      "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+      "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
+      "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+      "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+      "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+      "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+      "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+      "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+      "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+      "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+    },
+    "objective_ids": [
+      "IP-01",
+      "IP-02",
+      "IP-03"
+    ],
+    "evidence_ref": "qa/certification/rdg/evidence/R205-reading-cell-publication.json",
+    "readiness_limit": "Repaso individual; sin lector de pantalla/dispositivo físico, aval docente ni validación empírica. C09 abierto; no PASS.",
+    "teacher_status": "PENDING",
+    "empirical_status": "NOT_RUN",
+    "gate_evidence": {
+      "ci_run": 46873925406,
+      "ci": "SUCCESS",
+      "tested_sha": "02aec82a70136ccc3db6f4ac1bec380759158ba9",
+      "head_sha": "02aec82a70136ccc3db6f4ac1bec380759158ba9",
+      "event": "push",
+      "jobs": [
+        143435032366,
+        143435032668
+      ],
+      "browser_artifact": 15600985538,
+      "browser_artifact_sha256": "501da68ec6f59ee3a5aa3fda487002f2b3dd1cbe3675a0f8e67c466ea2a76325",
+      "render_deploy": "dep-dc808g67bikc73d9rpv0",
+      "render": "LIVE_WHEN_OBSERVED",
+      "render_sha": "02aec82a70136ccc3db6f4ac1bec380759158ba9",
+      "bilateral_run": 46874155375,
+      "bilateral_job": 143435828586,
+      "bilateral": "SUCCESS",
+      "limits": "Repaso individual; sin lector de pantalla/dispositivo físico, aval docente ni validación empírica. C09 abierto; no PASS."
+    }
+  },
+  "items": [
+    {
+      "id": "reading-main-quiz-v1-principiante-0",
+      "content_sha256": "7add6ca6fb08a18397095136a7694b574990eaff15de7b6aca3884af9f4a54f0",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-1",
+      "content_sha256": "f12c64405f69a0d0b492311fc6d5465325fa310ecd3aa8997162daf7f44cb5f7",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-2",
+      "content_sha256": "c96dc12e95c9d16dfcedfb9c8eb8c193595a4c29b828dc0923316f9dc236fe5d",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-3",
+      "content_sha256": "d196082a6e3470b6086fdcf0792c74c3df8f1b6330375b7ee09b573847a60c57",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-4",
+      "content_sha256": "72aaa6dbc49da08fb94ccea436b65688fff556583a6348751684daf64c373649",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-5",
+      "content_sha256": "ba82fbfd6a863281fc3eaa402389a13d8962bff02c99a776f29d294babe4e7a6",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-6",
+      "content_sha256": "bfa2b9849f26d1a9a53995ba6933d60e7298ec22eb23911ba909eb67d2ed9985",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-7",
+      "content_sha256": "ac47ce8b6588b88944648a64064bebf1ae9bfb6e9cb60dd1a68a44bf496891eb",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-8",
+      "content_sha256": "ef457bf51bf65adab6d5d56aa412279bd48dbde84b967ea3f08ac0b67d615d2d",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-9",
+      "content_sha256": "7826e47cba90d7826938ac689769f3847bf43de51221321ab3d315a6b682ca81",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-10",
+      "content_sha256": "0e03cd394225ea3886a1e8bd216246bdb64bae5df09b858ec10643647ebcdb23",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-11",
+      "content_sha256": "f0131686c3ad23bf206d133afef152e0262cc2aae86275feddf1e1f89b2636a5",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-12",
+      "content_sha256": "94a182293b38aab6ef8bc08131df03dd0c92cbb754ac1fb782f2a647d6816f4d",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-13",
+      "content_sha256": "3fe93d5e3080b1343c55e52ae8d4946edf1d3b77e9efa0ed66851b03df5161c6",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-14",
+      "content_sha256": "6e4ae5814cd2c1b41b9525844c5a0babee5e1ae5a05f99b1b464eed101e53ec3",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-15",
+      "content_sha256": "691aee18fdc78ca7cdb4f80e4d14161ab37f2b4460aff9fbf42941786d19c14f",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-16",
+      "content_sha256": "a7b392040a308d04d6d6cad1b3c2c68e06195ddf75583eaab216c23a1952dace",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-17",
+      "content_sha256": "471460904ceecdeb920fab243ced08f240eec9bb0141fa0d9ac850c2cdad886e",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-18",
+      "content_sha256": "9887422e1d6f1d131c327ef61af14b32b57055cf1f75ca344abcf01c0032c1e7",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-19",
+      "content_sha256": "d99ade132144eae5813afbfa97b143d4372a47c1213fd3de1e0b2514d47d1ad0",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-20",
+      "content_sha256": "b2bbce9984f3cd2803e1cb785c6c4fdddaab580977e568dee6f8309bb1f9d9a2",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-21",
+      "content_sha256": "f1af6ff9470268fcebfcde2d204e0cf74806be7b2bc7bf6fdc37901ef91bd852",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-22",
+      "content_sha256": "be158e09138063c0f932137d9cffcd9dc952ba7665f8d6731bcf5a8eecbad845",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-23",
+      "content_sha256": "5a7eabd0e300dad372240f28c7c027d3faedb5e220a600b62d8a7dcbabe4cbeb",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-24",
+      "content_sha256": "fc2b342a2d8bdd531f51f0afa870299042d53c3cbedd539f5a7b4aa3c50abde4",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-25",
+      "content_sha256": "069b7f7957ca5e2dd88ddd321c0f7619ecb02e3797f5a5a6fa9a68bce970c23f",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-26",
+      "content_sha256": "224d918ffacab6baf6e4f3cbb68f43768e0dcc2b09dc1c4a90e2255700b56689",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-27",
+      "content_sha256": "b714bccd2b77e7dad0888d30c2707dc0f84c47e5ada9e6907f46b60ecebbdb51",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-28",
+      "content_sha256": "56a81906c095f165a68f1ddcf55d50383d6f9cb8cba5acc80782368694137558",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-29",
+      "content_sha256": "ebc4b55342279cd7fdc7d23dff81162cf9c1e962b05f081fbd2518f42b2f7127",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-30",
+      "content_sha256": "dc80e89006642d398466ceea01252b07a91d2d1f9acb28e24fa757fd13e80a07",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-31",
+      "content_sha256": "8ef974c7194c58a99e1d02b1e0851a06af44ed2fdb2b89febb8285af29ea112a",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-32",
+      "content_sha256": "c84c5948bc70786a890f1b17863671ba8ef4dfb46fcdc476d7f52190fcee7457",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-33",
+      "content_sha256": "99915ac8a8a9f5817ee15dd3a8705fd67fa3e00be7dd2c3c8369f3231997d9be",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-34",
+      "content_sha256": "7c395f3a5bea25a513ab67b0e959e2393dda271ce622a8efdb0940406548f957",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-35",
+      "content_sha256": "4cb8450faf6d6a5a63fcc4436718dd1d04cf6186b405af605b905d838a466831",
+      "objective_ids": [
+        "IP-03"
+      ]
+    }
+  ],
+  "batch_id": "ESPANOL-01-Idea-principal-R205-quiz-R243-preview",
+  "selection_baseline": "6e4c9b89984741f396657177458d10a077fd2c92a05ff77c5cd88ba449e982dc",
+  "previous_selection": "qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R205-quiz.json",
+  "impact_sha256": "77adc1986aa09e8c6cffcf29ebd289e4f1ba7b190ef8bf46e30f654a2cae3262"
+}
