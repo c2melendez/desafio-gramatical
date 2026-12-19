@@ -1906,3 +1906,97 @@ test('R251 retira la señal de longitud de los siete Quiz base sin tocar claves 
  assert.throws(()=>projectR251(drift),/deriva R236/);
  assert.throws(()=>projectR251({...baseline,records:baseline.records.slice(1)}),/incompleta/);
 });
+
+test('R251 H visible recuperada del M4 coincide por huella y rechaza omisión, duplicado, activación y cruce de huellas',async()=>{
+ const {verifyR251M4}=await import('./vocabulary-r251-m4.mjs');
+ const {projectR251}=await import('./vocabulary-r251.mjs');
+ const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v242.json'));
+ const front=checkpoint.fronts.find(f=>f.scope.subtopic==='Vocabulario en contexto');
+ const baseline=JSON.parse(readFileSync(front.r236_path));
+ const frozen=JSON.parse(readFileSync(front.r251_path));
+ const evidence=JSON.parse(readFileSync(front.r251_m4_path));
+ const rows=projectR251(baseline);
+ assert.deepEqual(verifyR251M4(evidence,{rows,frozen}),{successors:5,successor_rows:10,successor_choices:40,base_rows:14,base_choices:56,coincident_ids:2,candidates_with_h:7,counted_once:7,new_pass:0,active:false});
+ assert.deepEqual(evidence.candidates.coincident.map(x=>x.id),['reading-intermedio-5-3--quiz','reading-avanzado-8-3--quiz']);
+ for(const c of evidence.candidates.coincident)for(const r of evidence.witness.base.records.filter(x=>x.id===c.id))assert.equal(r.content_sha256,c.candidate_sha256);
+ assert.equal(new Set(evidence.witness.successors.records.map(r=>r.id)).size,5);
+ const clone=()=>structuredClone(evidence);
+ // Omisión y duplicado.
+ let bad=clone(); bad.witness.successors.records.pop();
+ assert.throws(()=>verifyR251M4(bad,{rows,frozen}),/incompleto/);
+ bad=clone(); bad.witness.successors.records[1]={...bad.witness.successors.records[0]};
+ assert.throws(()=>verifyR251M4(bad,{rows,frozen}),/duplicado/);
+ // Activación en evidencia, testigo, R251 congelada o candidato.
+ for(const mutate of [e=>{e.active=true;},e=>{e.new_pass=1;},e=>{e.witness.successors.new_pass=1;}]){
+  bad=clone(); mutate(bad);
+  assert.throws(()=>verifyR251M4(bad,{rows,frozen}),/Activación|activación/);
+ }
+ assert.throws(()=>verifyR251M4(evidence,{rows,frozen:{...frozen,active:true}}),/R251 ausente o activa/);
+ assert.throws(()=>verifyR251M4(evidence,{rows:rows.map(r=>({...r,active:true})),frozen}),/Activación en candidato/);
+ // Cruce de huellas: vieja R236 en sucesor, nueva R251 en base y huella ajena.
+ const changed=evidence.candidates.successors[0];
+ bad=clone(); bad.witness.successors.records.find(r=>r.id===changed.id).content_sha256=changed.r236_sha256;
+ assert.throws(()=>verifyR251M4(bad,{rows,frozen}),/Huella no corresponde successors/);
+ bad=clone(); bad.witness.base.records.find(r=>r.id===changed.id).content_sha256=changed.candidate_sha256;
+ assert.throws(()=>verifyR251M4(bad,{rows,frozen}),/Huella no corresponde base/);
+ bad=clone(); bad.witness.successors.records.find(r=>r.id===changed.id).content_sha256='0'.repeat(64);
+ assert.throws(()=>verifyR251M4(bad,{rows,frozen}),/Huella no corresponde successors/);
+ // Un sucesor con huella coincidente no se admite en el testigo de sucesores.
+ bad=clone(); const coin=bad.candidates.coincident[0],slot=bad.witness.successors.records[0];
+ const baseCoin=bad.witness.base.records.find(r=>r.id===coin.id&&r.profile===slot.profile);
+ bad.witness.successors.records[0]={...baseCoin};
+ assert.throws(()=>verifyR251M4(bad,{rows,frozen}),/no esperado/);
+ // Clave visible incorrecta y procedencia alterada.
+ bad=clone(); const rec=bad.witness.successors.records[0];
+ const wrongIndex=(rec.paths.findIndex(p=>p.correct)+1)%4;
+ rec.paths=rec.paths.map((p,i)=>({...p,correct:i===wrongIndex}));
+ assert.throws(()=>verifyR251M4(bad,{rows,frozen}),/Clave visible/);
+ bad=clone(); bad.provenance.checkout='0'.repeat(40);
+ assert.throws(()=>verifyR251M4(bad,{rows,frozen}),/Procedencia M4/);
+});
+
+test('R251 expediente A–H por ID coincide con H y rechaza PASS, activación, criterio bajo, huella, H o PC alterados',async()=>{
+ const {verifyR251Dossier}=await import('./vocabulary-r251-dossier.mjs');
+ const {verifyR251M4}=await import('./vocabulary-r251-m4.mjs');
+ const {projectR251}=await import('./vocabulary-r251.mjs');
+ const {createHash}=await import('node:crypto');
+ const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v242.json'));
+ const front=checkpoint.fronts.find(f=>f.scope.subtopic==='Vocabulario en contexto');
+ const baseline=JSON.parse(readFileSync(front.r236_path));
+ const frozen=JSON.parse(readFileSync(front.r251_path));
+ const m4=JSON.parse(readFileSync(front.r251_m4_path));
+ const dossier=JSON.parse(readFileSync(front.r251_adjudication_path));
+ const rows=projectR251(baseline);
+ assert.deepEqual(verifyR251Dossier(dossier,{rows,frozen,m4}),{adjudicated:5,rubric_sufficient:5,pass:0,fail:0,review:5,new_pass:0,active:false});
+ assert.ok(dossier.records.every(r=>r.criteria_scores==='33333333'&&Object.values(r.rubric).every(c=>c.score>=3)));
+ assert.ok(dossier.records.every(r=>r.decision==='REVIEW_NO_PASS'&&r.semantic_status==='REVIEW'&&r.PF==='NO_APLICA_JUEGOS'&&r.teacher_status==='PENDING'&&r.empirical_status==='NOT_RUN'));
+ assert.ok(dossier.records.find(r=>r.id==='reading-avanzado-6-3--quiz').rubric.A.reason.includes('selección R2 lista este ID como VC-01'));
+ for(const [path,hash] of Object.entries(dossier.source_blobs))assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),hash,path);
+ assert.equal(verifyR251Dossier(dossier,{rows,frozen,m4}).rubric_sufficient,verifyR251M4(m4,{rows,frozen}).successors);
+ const clone=()=>structuredClone(dossier);
+ let bad=clone(); bad.records.pop();
+ assert.throws(()=>verifyR251Dossier(bad,{rows,frozen,m4}),/Inventario|IDs/);
+ // Criterio bajo o ausente.
+ bad=clone(); bad.records[0].rubric.C.score=2; bad.records[0].criteria_scores='33233333';
+ assert.throws(()=>verifyR251Dossier(bad,{rows,frozen,m4}),/Criterio insuficiente/);
+ bad=clone(); delete bad.records[0].rubric.H;
+ assert.throws(()=>verifyR251Dossier(bad,{rows,frozen,m4}),/Rúbrica incompleta/);
+ // PASS, activación y resumen alterado.
+ for(const mutate of [d=>{d.records[0].decision='APTO';},d=>{d.records[0].semantic_status='PASS';},d=>{d.records[0].active=true;}]){
+  bad=clone(); mutate(bad);
+  assert.throws(()=>verifyR251Dossier(bad,{rows,frozen,m4}),/Decisión no permitida/);
+ }
+ for(const mutate of [d=>{d.summary.new_pass=1;},d=>{d.summary.pass=1;},d=>{d.summary.active=true;}]){
+  bad=clone(); mutate(bad);
+  assert.throws(()=>verifyR251Dossier(bad,{rows,frozen,m4}),/PASS o activación/);
+ }
+ // Huella, H, PC y PF.
+ bad=clone(); bad.records[0].content_sha256='0'.repeat(64);
+ assert.throws(()=>verifyR251Dossier(bad,{rows,frozen,m4}),/Huella del expediente/);
+ bad=clone(); bad.records[1].m4_paths[0].paths[2].correct=false;
+ assert.throws(()=>verifyR251Dossier(bad,{rows,frozen,m4}),/H del expediente/);
+ bad=clone(); bad.records[2].PC='';
+ assert.throws(()=>verifyR251Dossier(bad,{rows,frozen,m4}),/PC ausente/);
+ bad=clone(); bad.records[2].PF='PENDIENTE';
+ assert.throws(()=>verifyR251Dossier(bad,{rows,frozen,m4}),/PF de Juegos/);
+});

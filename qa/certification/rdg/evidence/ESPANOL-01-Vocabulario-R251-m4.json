@@ -1,0 +1,817 @@
+{
+  "schema": 1,
+  "authority": "RECOVERED_M4_VISIBLE_WITNESS_NO_PASS",
+  "scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Vocabulario en contexto"
+  },
+  "repository": "c2melendez/desafio-gramatical",
+  "candidate_evidence": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R251-length.json",
+  "provenance": {
+    "workflow_run": 50439644074,
+    "job": 155632778494,
+    "job_name": "M4 - navegadores reales y privacidad de solicitudes",
+    "job_conclusion": "success",
+    "artifact_id": 17290645111,
+    "artifact_name": "m4-real-browser-privacy-accessibility",
+    "artifact_digest": "sha256:9ba36140dc9f86d0fb87a2cbc4e7568d4a22eb571a08d12abc55a795f49fb894",
+    "checkout": "8be58645449cff59d14327a950b6c0eca0250ea0",
+    "report_authority": "ISOLATED_SHARED_REVIEW_BROWSER_NO_RDG_READY",
+    "files": {
+      "m4-rdg-shared-candidate-evidence/report.json": "a62a61d4a686589bbab96bbf44d4be7a2e841bf4c7f6c8207491fb6c6eeedeb2",
+      "m4-rdg-shared-candidate-evidence/vocabulary-r251.json": "a6988e45ac3d9022bac1ff4553ec11d424a06fec51f48486823dcf07ca63a483",
+      "m4-rdg-shared-candidate-evidence/vocabulary-bases.json": "c6e0ec3d6db86a07b84de96553107280cf9dd465a06171f96a9e67ef7ccfb19f"
+    },
+    "audit_script_sha256": "1a0e4b94eb0ba3e6c56248c01273d21fd3a88283b1c6e8a462b5b8400a45896e"
+  },
+  "active": false,
+  "new_pass": 0,
+  "candidates": {
+    "successors": [
+      {
+        "id": "reading-principiante-2-3--quiz",
+        "r236_sha256": "8eeb4dc9fbc64985690a22926a4cd784b6092611861ed00e18e1036ef80ecd9e",
+        "candidate_sha256": "55f51d4572f0d01eaeeba2c44e9f137adaff1fa3e733150196373b8e8db15205",
+        "key_index": 3
+      },
+      {
+        "id": "reading-intermedio-3-3--quiz",
+        "r236_sha256": "54c133f2d121095d6ec16028809e1bc2a1a8072d26f8b0f6a6ebf99fdf84aee1",
+        "candidate_sha256": "b147d6c3a99e241a4ed518072e6cabdea2cefed0e62ea8eb5a1d88e8e31cc79c",
+        "key_index": 2
+      },
+      {
+        "id": "reading-intermedio-4-3--quiz",
+        "r236_sha256": "a4e22935e070ed49cc37dac67bf640aabbe1437906b31592d88267b515bd29bd",
+        "candidate_sha256": "af127b81eab2a044e3bd29c75037fbbb8de4e07cda97ff40e6b605541052fa7f",
+        "key_index": 1
+      },
+      {
+        "id": "reading-avanzado-6-3--quiz",
+        "r236_sha256": "9c66c787edd6ee4a1d2a04cd7ed2567ca6415797ed5ebbec95faa71269863b04",
+        "candidate_sha256": "a709dcab88f5efc155b6961ca6beace06590039c6d57155b2ec612fb417be2cf",
+        "key_index": 3
+      },
+      {
+        "id": "reading-avanzado-7-3--quiz",
+        "r236_sha256": "2af6f7ad74e05ccfa6bac6f87a9c13ad34135485a5df98e4c5ad85208b35d6cd",
+        "candidate_sha256": "705597bca2f1b438e98998a9a2e58c99210be4fc36eb9b20d3a237293993305e",
+        "key_index": 2
+      }
+    ],
+    "coincident": [
+      {
+        "id": "reading-intermedio-5-3--quiz",
+        "r236_sha256": "f7b57247639bfd16ae26eb5514664efb6a02edd7a0934a8b82330d6e703ef0f0",
+        "candidate_sha256": "f7b57247639bfd16ae26eb5514664efb6a02edd7a0934a8b82330d6e703ef0f0",
+        "key_index": 0
+      },
+      {
+        "id": "reading-avanzado-8-3--quiz",
+        "r236_sha256": "cd1403a567de8819b478f2180cc4f229eee1081eca56c5588257275af97cbfef",
+        "candidate_sha256": "cd1403a567de8819b478f2180cc4f229eee1081eca56c5588257275af97cbfef",
+        "key_index": 1
+      }
+    ]
+  },
+  "witness": {
+    "successors": {
+      "source": "m4-rdg-shared-candidate-evidence/vocabulary-r251.json",
+      "sha256": "a6988e45ac3d9022bac1ff4553ec11d424a06fec51f48486823dcf07ca63a483",
+      "checkout": "8be58645449cff59d14327a950b6c0eca0250ea0",
+      "new_pass": 0,
+      "records": [
+        {
+          "id": "reading-principiante-2-3--quiz",
+          "content_sha256": "55f51d4572f0d01eaeeba2c44e9f137adaff1fa3e733150196373b8e8db15205",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "reading-intermedio-3-3--quiz",
+          "content_sha256": "b147d6c3a99e241a4ed518072e6cabdea2cefed0e62ea8eb5a1d88e8e31cc79c",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "reading-intermedio-4-3--quiz",
+          "content_sha256": "af127b81eab2a044e3bd29c75037fbbb8de4e07cda97ff40e6b605541052fa7f",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "reading-avanzado-6-3--quiz",
+          "content_sha256": "a709dcab88f5efc155b6961ca6beace06590039c6d57155b2ec612fb417be2cf",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "reading-avanzado-7-3--quiz",
+          "content_sha256": "705597bca2f1b438e98998a9a2e58c99210be4fc36eb9b20d3a237293993305e",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "reading-principiante-2-3--quiz",
+          "content_sha256": "55f51d4572f0d01eaeeba2c44e9f137adaff1fa3e733150196373b8e8db15205",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "reading-intermedio-3-3--quiz",
+          "content_sha256": "b147d6c3a99e241a4ed518072e6cabdea2cefed0e62ea8eb5a1d88e8e31cc79c",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "reading-intermedio-4-3--quiz",
+          "content_sha256": "af127b81eab2a044e3bd29c75037fbbb8de4e07cda97ff40e6b605541052fa7f",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "reading-avanzado-6-3--quiz",
+          "content_sha256": "a709dcab88f5efc155b6961ca6beace06590039c6d57155b2ec612fb417be2cf",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "reading-avanzado-7-3--quiz",
+          "content_sha256": "705597bca2f1b438e98998a9a2e58c99210be4fc36eb9b20d3a237293993305e",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    "base": {
+      "source": "m4-rdg-shared-candidate-evidence/vocabulary-bases.json",
+      "sha256": "c6e0ec3d6db86a07b84de96553107280cf9dd465a06171f96a9e67ef7ccfb19f",
+      "checkout": "8be58645449cff59d14327a950b6c0eca0250ea0",
+      "new_pass": 0,
+      "records": [
+        {
+          "id": "reading-principiante-2-3--quiz",
+          "content_sha256": "8eeb4dc9fbc64985690a22926a4cd784b6092611861ed00e18e1036ef80ecd9e",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "reading-intermedio-3-3--quiz",
+          "content_sha256": "54c133f2d121095d6ec16028809e1bc2a1a8072d26f8b0f6a6ebf99fdf84aee1",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "reading-intermedio-4-3--quiz",
+          "content_sha256": "a4e22935e070ed49cc37dac67bf640aabbe1437906b31592d88267b515bd29bd",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "reading-intermedio-5-3--quiz",
+          "content_sha256": "f7b57247639bfd16ae26eb5514664efb6a02edd7a0934a8b82330d6e703ef0f0",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "reading-avanzado-6-3--quiz",
+          "content_sha256": "9c66c787edd6ee4a1d2a04cd7ed2567ca6415797ed5ebbec95faa71269863b04",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "reading-avanzado-7-3--quiz",
+          "content_sha256": "2af6f7ad74e05ccfa6bac6f87a9c13ad34135485a5df98e4c5ad85208b35d6cd",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "reading-avanzado-8-3--quiz",
+          "content_sha256": "cd1403a567de8819b478f2180cc4f229eee1081eca56c5588257275af97cbfef",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "desktop",
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "reading-principiante-2-3--quiz",
+          "content_sha256": "8eeb4dc9fbc64985690a22926a4cd784b6092611861ed00e18e1036ef80ecd9e",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "reading-intermedio-3-3--quiz",
+          "content_sha256": "54c133f2d121095d6ec16028809e1bc2a1a8072d26f8b0f6a6ebf99fdf84aee1",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "reading-intermedio-4-3--quiz",
+          "content_sha256": "a4e22935e070ed49cc37dac67bf640aabbe1437906b31592d88267b515bd29bd",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "reading-intermedio-5-3--quiz",
+          "content_sha256": "f7b57247639bfd16ae26eb5514664efb6a02edd7a0934a8b82330d6e703ef0f0",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": true
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "reading-avanzado-6-3--quiz",
+          "content_sha256": "9c66c787edd6ee4a1d2a04cd7ed2567ca6415797ed5ebbec95faa71269863b04",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "reading-avanzado-7-3--quiz",
+          "content_sha256": "2af6f7ad74e05ccfa6bac6f87a9c13ad34135485a5df98e4c5ad85208b35d6cd",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": false
+            },
+            {
+              "option": 2,
+              "correct": true
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "reading-avanzado-8-3--quiz",
+          "content_sha256": "cd1403a567de8819b478f2180cc4f229eee1081eca56c5588257275af97cbfef",
+          "engine": "chromium",
+          "version": "141.0.7390.37",
+          "profile": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "paths": [
+            {
+              "option": 0,
+              "correct": false
+            },
+            {
+              "option": 1,
+              "correct": true
+            },
+            {
+              "option": 2,
+              "correct": false
+            },
+            {
+              "option": 3,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "method": {
+    "route": "/?route=idea-pair (vista aislada de revisión; no es la ruta pública Juegos)",
+    "checks": [
+      "Cuatro opciones distintas visibles, iguales a candidate.options, y pasaje visible",
+      "Sin desbordamiento horizontal en escritorio 1365x768 y móvil 390x844",
+      "Feedback de cada elección con el sentido esperado y candidate.explanation; incluye la opción elegida si es incorrecta",
+      "body[data-result] coincide con la corrección de la opción",
+      "Foco en Siguiente y avance de ronda verificado con data-advanced"
+    ]
+  },
+  "summary": {
+    "successors": 5,
+    "successor_rows": 10,
+    "successor_choices": 40,
+    "base_rows": 14,
+    "base_choices": 56,
+    "coincident_ids": 2,
+    "candidates_with_h": 7,
+    "counted_once": 7,
+    "new_pass": 0,
+    "active": false
+  },
+  "limits": "H visible del componente compartido en ruta aislada de revisión (checkout 8be5864), no de la ruta pública Juegos. physical_device y screen_reader false en el reporte M4. Una correcta por perfil e ID. No acredita B, C, E ni PC; sin PASS semántico, sin activación y sin cambio de selección. Las dos huellas coincidentes conservan el testigo de base R236 y se cuentan una sola vez. Docente PENDING; empírico NOT_RUN.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN"
+}
