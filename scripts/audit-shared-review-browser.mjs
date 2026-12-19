@@ -177,6 +177,21 @@ for(const q of livePairs){
  record.content_sha256=sha(JSON.stringify(q));
 }
 assert.equal(new Set(triples.map(q=>q.id)).size,21);
+// R3 (observation only): the 29 admitted compositions whose live hash changes when the five
+// R251 base successors are activated. Recomposed by the native pool code, never activated.
+const r3=JSON.parse(execFileSync('bun',['-e',`
+ import {simulateLivePool} from "./qa/certification/rdg/vocabulary-r251-impact.mjs";
+ import {projectR251} from "./qa/certification/rdg/vocabulary-r251.mjs";
+ const rows=projectR251();
+ const ov=new Map(rows.filter(r=>r.candidate_sha256!==r.r236_sha256).map(r=>[r.id,r.candidate]));
+ const before=new Map(simulateLivePool(new Map()).map(x=>[x.live.id,x.live]));
+ const out=simulateLivePool(ov).map(x=>x.live).filter(l=>l.sourceContrast&&JSON.stringify(before.get(l.id))!==JSON.stringify(l));
+ process.stdout.write(JSON.stringify(out));
+`],{encoding:'utf8',maxBuffer:8*1024*1024}));
+const r3m2=r3.filter(q=>q.id.startsWith('m2-')),r3m3=r3.filter(q=>q.id.startsWith('m3-'));
+assert.equal(r3m2.length,12);assert.equal(r3m3.length,17);
+const r3ById=new Map(r3.map(q=>[q.id,sha(JSON.stringify(q))]));
+const r3Records=[],r3TripleRecords=[];
 const thirdCues=[...vocabularyCues,
  ['de dos a cinco tardes','cinco tardes semanales en lugar de dos'],
  ['trasplantó la planta','ser vivo vegetal'],
@@ -366,7 +381,15 @@ try{
      await page.goto(origin+'/?route=idea-pair');
      page.setDefaultTimeout(6000);
      let round=0;
-     for(const {id,content_sha256,candidate,expected,runtime} of [...pairs,...successors,...bases,...revised]){
+     const r3Pairs=r3m2.map(q=>{
+ const prior=successors.find(x=>x.id===q.id),{sourceContrast,...base}=q;
+ assert.ok(prior,q.id);
+ const candidate={...base,...sourceContrast};
+ // Same oracle as the live pair (reviewed from the stimulus); the key text must survive intact.
+ assert.equal(candidate.options.filter(s=>s===prior.expected).length,1,q.id);
+ return {id:q.id,candidate,expected:prior.expected,runtime:q,content_sha256:r3ById.get(q.id)};
+});
+     for(const {id,content_sha256,candidate,expected,runtime} of [...pairs,...successors,...bases,...revised,...r3Pairs]){
       const paths=[];
       for(const [i,choice] of candidate.options.entries()){
        await page.evaluate(item=>window.dispatchEvent(new CustomEvent('idea-pair',{detail:item})),runtime??candidate);
@@ -395,12 +418,13 @@ try{
       }
       const historical=id.startsWith('m2-reading-idea-principal-');
       const successor=revisionById.get(id)===content_sha256;
-      const records=successor?revisedRecords:baseIds.has(id)?baseRecords:historical?pairRecords:successorRecords;
+      const isR3=r3ById.get(id)===content_sha256;
+      const records=isR3?r3Records:successor?revisedRecords:baseIds.has(id)?baseRecords:historical?pairRecords:successorRecords;
       records.push({id,content_sha256,engine,version:browser.version(),profile,viewport,paths});
-      writeFileSync(join(out,successor?'vocabulary-r251.json':baseIds.has(id)?'vocabulary-bases.json':historical?'idea-pairs.json':'reading-successors.json'),JSON.stringify({checkout,records,new_pass:0}));
+      writeFileSync(join(out,isR3?'vocabulary-r3-compositions.json':successor?'vocabulary-r251.json':baseIds.has(id)?'vocabulary-bases.json':historical?'idea-pairs.json':'reading-successors.json'),JSON.stringify({checkout,records,new_pass:0}));
      }
-     assert.equal(round,220+204+28+4*revised.length);
-     for(const candidate of triples){
+     assert.equal(round,220+204+28+4*revised.length+4*r3Pairs.length);
+     for(const candidate of [...triples,...r3m3]){
       const {id,sourceContrast:{options,explanation}}=candidate;
       const expected=solveThree(candidate.passage,options);
       assert.equal(expected,options[candidate.answer],id);
@@ -441,10 +465,11 @@ try{
        assert.equal(await page.locator('body').getAttribute('data-advanced'),String(round));
        paths.push({option,incorrectSource:trial<4?null:'ABC'[trial-4],correct});
       }
-      tripleRecords.push({id,content_sha256:sha(JSON.stringify(candidate)),engine,version:browser.version(),profile,viewport,paths});
+      (r3ById.get(id)===sha(JSON.stringify(candidate))?r3TripleRecords:tripleRecords).push({id,content_sha256:sha(JSON.stringify(candidate)),engine,version:browser.version(),profile,viewport,paths});
      }
-     assert.equal(round,220+204+28+4*revised.length+147);
+     assert.equal(round,220+204+28+4*revised.length+4*r3Pairs.length+7*(triples.length+r3m3.length));
      writeFileSync(join(out,'vocabulary-triples.json'),JSON.stringify({checkout,records:tripleRecords,new_pass:0}));
+     writeFileSync(join(out,'vocabulary-r3-triples.json'),JSON.stringify({checkout,records:r3TripleRecords,new_pass:0}));
      assert.equal(await page.evaluate(()=>localStorage.length),0);
      page.setDefaultTimeout(30000);
     }
@@ -524,6 +549,17 @@ try{
    assert.equal(row.paths.filter(x=>x.correct).length,1,id);
   }
  }
+ assert.equal(r3Records.length,2*r3m2.length);
+ assert.equal(r3TripleRecords.length,2*r3m3.length);
+ for(const q of r3){
+  const rows=[...r3Records,...r3TripleRecords].filter(r=>r.id===q.id&&r.content_sha256===r3ById.get(q.id));
+  assert.deepEqual(rows.map(r=>r.profile).sort(),['desktop','mobile'],q.id);
+  for(const row of rows){
+   assert.deepEqual(row.paths.map(x=>x.option).slice(0,4),[0,1,2,3],q.id);
+   assert.equal(row.paths.filter(x=>x.correct).length,1,q.id);
+  }
+ }
+ console.log('ADM_VOCABULARY_R3_COMPOSITIONS '+JSON.stringify({checkout,ids:r3.length,m2:r3m2.length,m3:r3m3.length,new_pass:0}));
  console.log('ADM_VOCABULARY_R251 '+JSON.stringify({checkout,ids:revised.length,paths:8*revised.length,new_pass:0}));
  assert.equal(baseRecords.length,14);
  for(const id of baseIds){
@@ -537,7 +573,7 @@ try{
  const paths=[dossierPath,contractPath,...Object.keys(contract.dependency_hashes),
  'qa/certification/select-frozen.mjs','qa/certification/rdg/route-scope-compatibility.mjs','src/components/games/MathExerciseCard.tsx','src/lib/math-m1.ts','src/lib/math-m3.ts','src/lib/rdg/genetics-transfer-candidate.ts','src/lib/main-idea-choice-cases.ts','src/lib/main-idea-basic-choice-repair.ts',
  'src/lib/main-idea-intermediate-choice-repair.ts','src/lib/main-idea-advanced-choice-repair.ts',
- 'qa/certification/rdg/vocabulary-r251.mjs','qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R251-length.json',
+ 'qa/certification/rdg/vocabulary-r251.mjs','qa/certification/rdg/vocabulary-r251-impact.mjs','qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R251-length.json',
  'qa/certification/rdg/vocabulary-r237.mjs','qa/certification/rdg/vocabulary-r236.mjs',
  'qa/certification/rdg/vocabulary-quiz-ce.ts','qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json',
  'src/lib/m3-reading.ts','src/lib/reading-vocabulary-block.ts','src/lib/rdg/independence-candidate.ts','src/lib/rdg/connectors-candidate.ts','qa/certification/rdg/plans/ESPANOL-03-Conectores.json','qa/certification/rdg/plans/SOCIALES-01-Independencia.json',entry,'qa/certification/rdg/reading-composition-review.mjs','qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json','src/components/games/ReadingGames.tsx','src/components/games/Feedback.tsx','src/components/games/LearningFeedback.tsx','src/lib/reading.ts','src/lib/m2-reading.ts','scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts','src/routes/matematicas.tsx','qa/certification/rdg/proportions-game-preview.tsx','qa/certification/rdg/proportions-game-candidates.mjs'];
