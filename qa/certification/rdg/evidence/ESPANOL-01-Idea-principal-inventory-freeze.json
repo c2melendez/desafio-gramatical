@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "authority": "INVENTORY_FREEZE_NO_PASS",
+  "scope": "ESPANOL-01 Idea principal",
+  "frozen_at": "2026-12-19T19:37:01.752Z",
+  "selection_count": 36,
+  "selection_ids": [
+    {
+      "id": "reading-main-quiz-v1-principiante-0",
+      "hash": "5a7129ac7c35cf4e3acc443b6aadb2f7934d6ec78a6c780dabf09d168e4c0fd7",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-1",
+      "hash": "6682c927c19fe937279abc07f9f6710a7cb280a47fcc12417e1be401a5537b58",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-2",
+      "hash": "e67b54e714f6977528f1df402ecb648426dd014d5b52651782d925a5f2d763c8",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-3",
+      "hash": "3c7e5273b831391a23d0c206a4be1c8f5477858d47a353b735bfb911444ce7ff",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-4",
+      "hash": "188f36d2bc36f1c2dcc3b19d6e4457ca0e041f6e86f37926a25ff4d39577e0a4",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-5",
+      "hash": "f8bfe3c4a37b20c68328b68e0700c3e94a957095d9a68d2fe1798433b82b1e5c",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-6",
+      "hash": "68ecc3cfbed13548f206d29ae00b7c6b381dc1ea7dcfccb879b3321d574face4",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-7",
+      "hash": "5abd7047702609f53626430a776a616b3e2a65350579fcf9b1885614349901a3",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-8",
+      "hash": "d205bb94565b6e772eb9eb5aff061884e4650d71c77d611b71ff91939ba133ba",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-9",
+      "hash": "97562a9f13a25048f58c15126953d585a14e98ee6b8090100018994dbc2679e5",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-10",
+      "hash": "ca5becff2af8604ce29a5895fcdc3647542f6983c71612cf16812e042ea91379",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-11",
+      "hash": "2e8efdb39bd0056ac4df6457bf5691e2769285cb2dfb5bd008a042024f3e4a32",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-12",
+      "hash": "2ddc466e40cf3851fd1abb961972d6840018c6691821bc4722cd70819e79f716",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-13",
+      "hash": "644acd373f03b7c6df5390e177005860e86a52fea0b8c32519bb9afa38858597",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-14",
+      "hash": "b9cb6d4fb43992c7d7476469ecb62c5dd87363ee47a0c46b1883721ddfefebcb",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-15",
+      "hash": "d8350af1491553d6f0a6ed583d813d6711c37151f9bf0078f0b6fa53247ec84f",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-16",
+      "hash": "8fa29c5900c4d79398f8e9e139458006e4761ab85c1ba27af0034721cd943a0e",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-17",
+      "hash": "4552bcddae0a3e6b1169c05a2956cb8d64dd71a9f7329b56a0bf8de52247b72b",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-18",
+      "hash": "4315d7b17c6b6d02d76904334f6a64e218cfb520bdba70824dd50d43c29c5254",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-19",
+      "hash": "e098cd0b68e942be6408561d50011057e75ab3c0eea0c837f88d9eae929e6322",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-20",
+      "hash": "7822a3ff4ba3cf9be1fcb36e433cea24f2cd9ab5746196e6f01fa0d3dc0cfcf3",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-21",
+      "hash": "1dd3ffd3e13f327440d650d6347b0d09fe366a9234cef474eee833e6c63e88e4",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-22",
+      "hash": "4a4f16e23d6631801c3efc56cda7b3293da466603b6f44e2cb50a3f9bd236b2a",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-23",
+      "hash": "c283632f10bffd57121580ea8c040513b3e2225bddd8982c4ba6acc77da259b1",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-24",
+      "hash": "bc6d431b2431959d32679c544ca6fb3e49e203226127c6a3b9c724d04c76794a",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-25",
+      "hash": "f59f000fecc9e026ca744d130d18f2e376f25c05ec99710f7226a6aad99435ff",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-26",
+      "hash": "58b162cfa66c4c231bc8f01783aaacda2f16e3712926b6805d11e2d53b05244d",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-27",
+      "hash": "6bbacb4d0241afd607fedf43d1e0a54fbf6ec245c98c0ff8348ea0f7c67b39c1",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-28",
+      "hash": "a6d088f60f43ad517c4ae76011421b8957a2298c3f4323488ede8516aef9b5f0",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-29",
+      "hash": "cb12a111077ee38ddd4b77ba46a9186ef7692061adf1b995678acdb98ba90633",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-30",
+      "hash": "1296015c212768494a09ba72cdff7d7cc2599ca8a066f01aef3d959f29f5e4c0",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-31",
+      "hash": "793771597f661480992d8496561298f4c08ff7640d19aff43ea86b486828933f",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-32",
+      "hash": "ef45c170a23ed76e628bac52abee7215a48eb9187d99603cef0f5a44a11f55e7",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-33",
+      "hash": "82a6d3c6746b878a28ed7f0a7f3f72446f6fa22b4f17ac50041ab4432712cb31",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-34",
+      "hash": "c5efae3139c5a5002d8a90d5f59f8b47e404ed991822bd158873d7ae5bca5c60",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-quiz-v1-avanzado-35",
+      "hash": "f169553d79193108dce2df6dfb11384e8647583ad1b9f10008b35d49fd32203d",
+      "objective_ids": [
+        "IP-03"
+      ]
+    }
+  ],
+  "m4_successor_count": 51,
+  "m4_successor_ids": [
+    "reading-main-quiz-v1-principiante-0",
+    "reading-main-quiz-v1-principiante-1",
+    "reading-main-quiz-v1-principiante-2",
+    "reading-main-quiz-v1-principiante-3",
+    "reading-main-quiz-v1-principiante-4",
+    "reading-main-quiz-v1-principiante-5",
+    "reading-main-quiz-v1-principiante-6",
+    "reading-main-quiz-v1-intermedio-7",
+    "reading-main-quiz-v1-intermedio-8",
+    "reading-main-quiz-v1-intermedio-9",
+    "reading-main-quiz-v1-intermedio-10",
+    "reading-main-quiz-v1-intermedio-11",
+    "reading-main-quiz-v1-intermedio-12",
+    "reading-main-quiz-v1-intermedio-13",
+    "reading-main-quiz-v1-intermedio-14",
+    "reading-main-quiz-v1-intermedio-15",
+    "reading-main-quiz-v1-intermedio-16",
+    "reading-main-quiz-v1-intermedio-17",
+    "reading-main-quiz-v1-intermedio-18",
+    "reading-main-quiz-v1-avanzado-19",
+    "reading-main-quiz-v1-avanzado-20",
+    "reading-main-quiz-v1-avanzado-21",
+    "reading-main-quiz-v1-avanzado-22",
+    "reading-main-quiz-v1-avanzado-23",
+    "reading-main-quiz-v1-avanzado-24",
+    "reading-main-quiz-v1-avanzado-25",
+    "reading-main-quiz-v1-avanzado-26",
+    "reading-main-quiz-v1-avanzado-27",
+    "reading-main-quiz-v1-avanzado-28",
+    "reading-main-quiz-v1-avanzado-29",
+    "reading-main-quiz-v1-avanzado-30",
+    "reading-main-quiz-v1-avanzado-31",
+    "reading-main-quiz-v1-avanzado-32",
+    "reading-main-quiz-v1-avanzado-33",
+    "reading-main-quiz-v1-avanzado-34",
+    "reading-main-quiz-v1-avanzado-35",
+    "m2-reading-vocabulario-en-contexto-quiz-principiante-2",
+    "m2-reading-vocabulario-en-contexto-quiz-principiante-3",
+    "m2-reading-vocabulario-en-contexto-quiz-intermedio-1",
+    "m2-reading-vocabulario-en-contexto-quiz-intermedio-12",
+    "m2-reading-vocabulario-en-contexto-quiz-intermedio-13",
+    "m2-reading-vocabulario-en-contexto-quiz-intermedio-14",
+    "m2-reading-vocabulario-en-contexto-quiz-intermedio-15",
+    "m2-reading-vocabulario-en-contexto-quiz-intermedio-16",
+    "m2-reading-vocabulario-en-contexto-quiz-avanzado-5",
+    "m2-reading-vocabulario-en-contexto-quiz-avanzado-6",
+    "m2-reading-vocabulario-en-contexto-quiz-avanzado-7",
+    "m2-reading-vocabulario-en-contexto-quiz-avanzado-8",
+    "m2-reading-vocabulario-en-contexto-quiz-avanzado-9",
+    "m2-reading-vocabulario-en-contexto-quiz-avanzado-24",
+    "m2-reading-vocabulario-en-contexto-quiz-avanzado-25"
+  ],
+  "new_pass": 0
+}
