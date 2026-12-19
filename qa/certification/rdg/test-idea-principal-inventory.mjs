@@ -9,8 +9,14 @@ test('Idea principal R243 inventario: 450 plazas, 9 celdas, 0 duplicados, 36 sel
   assert.deepEqual(verifyInventory(inventory), {
     cells: 9, positions: 450, unique_ids: 450, id_duplicates: 0,
     exact_hash_groups: 0, stimulus_groups: 0, target: 450,
-    selected: 36, admitted: 17, pending: 414, new_pass: 0, active: false
+    selected: 36, admitted: 17, pending: 414,
+    objectives_selected: {'IP-01': 0, 'IP-02': 0, 'IP-03': 36},
+    new_pass: 0, active: false
   });
+  // C09 bidireccional observado: Repaso enseña IP-01..03 y el banco seleccionado solo evalúa IP-03.
+  assert.deepEqual(inventory.c09.taught, ['IP-01', 'IP-02', 'IP-03']);
+  assert.deepEqual(inventory.c09.gap, ['IP-01', 'IP-02']);
+  assert.equal(inventory.c09.status, 'OPEN');
   // Reproducible en cualquier checkout: solo la procedencia del checkout difiere.
   const fresh = observeInventory();
   assert.deepEqual({...inventory, checkout: fresh.checkout}, fresh);
@@ -43,6 +49,10 @@ test('Idea principal R243 inventario: rechaza omisión, duplicado, PASS, activac
   assert.throws(() => verifyInventory(bad), /Selección o admisión|Conteos/);
   bad = clone(); bad.records[0].content_sha256 = 'zz';
   assert.throws(() => verifyInventory(bad), /Huella/);
+  bad = clone(); bad.c09.status = 'CLOSED';
+  assert.throws(() => verifyInventory(bad), /C09 no puede cerrarse/);
+  bad = clone(); bad.c09.evaluated['IP-03'] = 0;
+  assert.throws(() => verifyInventory(bad), /Evaluación C09/);
   // La comparación fresca detecta un hash alterado aunque tenga formato válido.
   bad = clone(); bad.records[0].content_sha256 = '0'.repeat(64);
   const fresh = observeInventory();

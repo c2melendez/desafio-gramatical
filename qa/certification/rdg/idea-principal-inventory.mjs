@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {coverageRows, CONTENT_TARGET} from '../../../src/lib/coverage.ts';
 import {pool} from '../../../scripts/inventory-items.mjs';
+import {MAIN_IDEA_REVIEW} from '../../../src/lib/rdg/main-idea-review.ts';
 
 const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
 export const PATHS = Object.freeze({
@@ -37,6 +38,7 @@ export function observeInventory({
   if (selected.size !== 36) throw Error('Selección R243 incompleta');
   const admitted = new Set(admission.records.map(x => x.id));
   if (admitted.size !== 17 || [...admitted].some(id => !selected.has(id))) throw Error('Admisión R243 inválida');
+  const selectionById = new Map(selection.items.map(x => [x.id, x]));
   const records = [];
   for (const level of LEVELS) {
     for (const mode of MODES) {
@@ -51,6 +53,7 @@ export function observeInventory({
           stimulus_key: stimulusKey(item),
           kind: item.sourceIds?.length ? 'M' + item.sourceIds.length : 'BASE',
           source_ids: item.sourceIds ?? [],
+          objective_ids: selectionById.get(item.id)?.objective_ids ?? [],
           selected: selected.has(item.id),
           admitted: admitted.has(item.id)
         });
@@ -70,8 +73,7 @@ export function observeInventory({
   }
   const hashGroups = [...byHash.values()].filter(g => g.length > 1).map(g => g.sort()).sort((a, b) => a[0].localeCompare(b[0]));
   const stimulusGroups = [...byStimulus.values()].filter(g => g.length > 1).map(g => g.sort()).sort((a, b) => a[0].localeCompare(b[0]));
-  const cells = rows.map(r => {
-    const cell = records.filter(x => x.mode === r.mode && x.level === r.level);
+  const cells = rows.map(r => {    const cell = records.filter(x => x.mode === r.mode && x.level === r.level);
     return {
       mode: r.mode, level: r.level, target: CONTENT_TARGET[r.level],
       positions: cell.length,
@@ -80,6 +82,17 @@ export function observeInventory({
       modes_kinds: [...new Set(cell.map(x => x.kind))].sort()
     };
   }).sort((a, b) => a.mode.localeCompare(b.mode) || LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
+  const taught = [...MAIN_IDEA_REVIEW.objectives];
+  if (taught.join() !== 'IP-01,IP-02,IP-03') throw Error('Objetivos enseñados por Repaso distintos de IP-01..03');
+  const evaluated = Object.fromEntries(taught.map(objective => [objective, records.filter(r => r.selected && r.objective_ids.includes(objective)).length]));
+  const c09 = {
+    authority: 'C09_OBSERVATION_ONLY_NO_PASS',
+    taught,
+    evaluated,
+    gap: taught.filter(objective => evaluated[objective] === 0),
+    status: 'OPEN',
+    detail: 'C09 bidireccional: lo enseñado sin evaluación queda en brecha; no sustituye la admisión de los reactivos.'
+  };
   return {
     schema_version: '1.0',
     authority: AUTHORITY,
@@ -92,6 +105,7 @@ export function observeInventory({
       mechanism: 'scripts/adm-r140-play-export.mjs (Play) + scripts/adm-r140-bilateral-g.mjs (PAA)',
       detail: 'La exclusividad frente a Estudio y Simulacro exige extraer y reconciliar ambos bancos reales en PAA; este inventario no la declara.'
     },
+    c09,
     summary: {
       cells: cells.length,
       positions,
@@ -103,6 +117,7 @@ export function observeInventory({
       selected: records.filter(x => x.selected).length,
       admitted: records.filter(x => x.admitted).length,
       pending: positions - records.filter(x => x.selected).length,
+      objectives_selected: evaluated,
       new_pass: 0,
       active: false
     },
@@ -126,6 +141,14 @@ export function verifyInventory(inventory) {
   if (s.selected !== 36 || s.admitted !== 17) fail('Selección o admisión no coinciden con R243');
  if (inventory.records.filter(r => r.selected).length !== s.selected || inventory.records.filter(r => r.admitted).length !== s.admitted) fail('Conteos de selección o admisión no coinciden con los registros');
   if (s.pending !== s.positions - s.selected) fail('Pendientes no coinciden');
+  const c09 = inventory.c09;
+  if (!c09 || c09.authority !== 'C09_OBSERVATION_ONLY_NO_PASS') fail('C09 ausente');
+  if (c09.taught.join() !== 'IP-01,IP-02,IP-03') fail('Objetivos enseñados inválidos');
+  const evaluated = Object.fromEntries(c09.taught.map(o => [o, inventory.records.filter(r => r.selected && r.objective_ids.includes(o)).length]));
+  if (JSON.stringify(evaluated) !== JSON.stringify(c09.evaluated)) fail('Evaluación C09 no coincide con la selección');
+  if (JSON.stringify(c09.gap) !== JSON.stringify(c09.taught.filter(o => evaluated[o] === 0))) fail('Brecha C09 no coincide');
+  if (c09.status === 'CLOSED' && c09.gap.length > 0) fail('C09 no puede cerrarse con objetivos enseñados sin evaluación');
+  if (JSON.stringify(s.objectives_selected) !== JSON.stringify(evaluated)) fail('Resumen de objetivos no coincide');
   const perMode = MODES.map(m => inventory.records.filter(r => r.mode === m).length);
   if (perMode.some(n => n !== 150)) fail('Cada modalidad debe tener 150 posiciones');
   for (const level of LEVELS) if (inventory.records.filter(r => r.level === level).length !== 3 * CONTENT_TARGET[level]) fail('Nivel incompleto: ' + level);

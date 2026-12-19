@@ -7,7 +7,7 @@
     "topic": "Comprensión lectora",
     "subtopic": "Idea principal"
   },
-  "checkout": "a4f6009680cbff6febf9cc6f1cd56f17a75b0637",
+  "checkout": "04f20d9641df92628b1b09ad1d4fd670391896b9",
   "target": {
     "per_cell": {
       "principiante": 30,
@@ -21,6 +21,25 @@
     "mechanism": "scripts/adm-r140-play-export.mjs (Play) + scripts/adm-r140-bilateral-g.mjs (PAA)",
     "detail": "La exclusividad frente a Estudio y Simulacro exige extraer y reconciliar ambos bancos reales en PAA; este inventario no la declara."
   },
+  "c09": {
+    "authority": "C09_OBSERVATION_ONLY_NO_PASS",
+    "taught": [
+      "IP-01",
+      "IP-02",
+      "IP-03"
+    ],
+    "evaluated": {
+      "IP-01": 0,
+      "IP-02": 0,
+      "IP-03": 36
+    },
+    "gap": [
+      "IP-01",
+      "IP-02"
+    ],
+    "status": "OPEN",
+    "detail": "C09 bidireccional: lo enseñado sin evaluación queda en brecha; no sustituye la admisión de los reactivos."
+  },
   "summary": {
     "cells": 9,
     "positions": 450,
@@ -32,6 +51,11 @@
     "selected": 36,
     "admitted": 17,
     "pending": 414,
+    "objectives_selected": {
+      "IP-01": 0,
+      "IP-02": 0,
+      "IP-03": 36
+    },
     "new_pass": 0,
     "active": false
   },
@@ -166,6 +190,7 @@
       "stimulus_key": "2d6433d7624c91ba5f7e073f1c9406908b3857650c41f723b7fc930c7e45fdc3",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -178,6 +203,7 @@
       "stimulus_key": "6498d026093b25f91f23c26f34edec9ccfc8232184b2f919d91a7832df7d715c",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -190,6 +216,7 @@
       "stimulus_key": "941da0cdd4e5d734ce9d91249cd7044072cf0429bb25217a1f05f5ea05a39c5b",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -202,6 +229,7 @@
       "stimulus_key": "29b0c9b69481a5d831a512dc44013b78b4d4b480a255cb4c32d8f3f87f5b7862",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -214,6 +242,7 @@
       "stimulus_key": "cea8b1fef5fdb5026c82f5393f0adf54c8f3487cf2cc12034567e6ba0ee9b1df",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -226,6 +255,7 @@
       "stimulus_key": "84f0879f8fdf209ec054a7a9c5b5f45e4afe1b91e9fda167d0759bcf58fe4e62",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -238,6 +268,7 @@
       "stimulus_key": "a05435149d2559ae6651b80bdfc0f5c8c7b14f38482fc9aa70b119a0afe0160b",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -250,6 +281,7 @@
       "stimulus_key": "fbfb5fb369bdc75a7e4e28187472ab7e17bd13b0f5716c01b68add1001a6f1f0",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -262,6 +294,7 @@
       "stimulus_key": "585309e798b8eee7adcc4f55c655705162e853aa04163172028612d31db65d93",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -274,6 +307,7 @@
       "stimulus_key": "5de34dbd8af5ca9029483acc75c735eb5da10c6024e55041dcd550403682e37f",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -289,6 +323,7 @@
         "reading-principiante-0-0--clasificar",
         "reading-principiante-1-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -304,6 +339,7 @@
         "reading-principiante-1-0--clasificar",
         "reading-principiante-2-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -319,6 +355,7 @@
         "reading-principiante-2-0--clasificar",
         "reading-main-detective-v1-principiante-0"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -334,6 +371,7 @@
         "reading-main-detective-v1-principiante-0",
         "reading-main-detective-v1-principiante-1"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -349,6 +387,7 @@
         "reading-main-detective-v1-principiante-1",
         "reading-main-detective-v1-principiante-2"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -364,6 +403,7 @@
         "reading-main-detective-v1-principiante-2",
         "reading-main-detective-v1-principiante-3"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -379,6 +419,7 @@
         "reading-main-detective-v1-principiante-3",
         "reading-main-detective-v1-principiante-4"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -394,6 +435,7 @@
         "reading-main-detective-v1-principiante-4",
         "reading-main-detective-v1-principiante-5"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -409,6 +451,7 @@
         "reading-main-detective-v1-principiante-5",
         "reading-main-detective-v1-principiante-6"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -424,6 +467,7 @@
         "reading-main-detective-v1-principiante-6",
         "reading-principiante-0-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -440,6 +484,7 @@
         "reading-principiante-1-0--clasificar",
         "reading-principiante-2-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -456,6 +501,7 @@
         "reading-principiante-2-0--clasificar",
         "reading-main-detective-v1-principiante-0"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -472,6 +518,7 @@
         "reading-main-detective-v1-principiante-0",
         "reading-main-detective-v1-principiante-1"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -488,6 +535,7 @@
         "reading-main-detective-v1-principiante-1",
         "reading-main-detective-v1-principiante-2"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -504,6 +552,7 @@
         "reading-main-detective-v1-principiante-2",
         "reading-main-detective-v1-principiante-3"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -520,6 +569,7 @@
         "reading-main-detective-v1-principiante-3",
         "reading-main-detective-v1-principiante-4"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -536,6 +586,7 @@
         "reading-main-detective-v1-principiante-4",
         "reading-main-detective-v1-principiante-5"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -552,6 +603,7 @@
         "reading-main-detective-v1-principiante-5",
         "reading-main-detective-v1-principiante-6"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -568,6 +620,7 @@
         "reading-main-detective-v1-principiante-6",
         "reading-principiante-0-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -584,6 +637,7 @@
         "reading-principiante-0-0--clasificar",
         "reading-principiante-1-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -596,6 +650,7 @@
       "stimulus_key": "a1d93bb9f55ff7c9309d0832fac2f44e99a4ca6e003bfb456a75cc019383fc2b",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -608,6 +663,7 @@
       "stimulus_key": "ace07077e42a7ae25625c5c9f6df877c9202214710e41faef230ef05b708bdf2",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -620,6 +676,7 @@
       "stimulus_key": "27089efae70c937071607e7466ddfb72d383b70a6906ba0a442f9ce072488141",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -632,6 +689,9 @@
       "stimulus_key": "68571b3ebf2ddf108c99b4e086a1089c39c354eb2d8372f3cefe524a921488a6",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -644,6 +704,9 @@
       "stimulus_key": "304f859a1cd2da3cb0b00897b145e0e646218a5c83e36834cde36d9ffa1513e0",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -656,6 +719,9 @@
       "stimulus_key": "f12187e7302c2472fb26101749d8f1f122369621928043059922298a4650ec40",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -668,6 +734,9 @@
       "stimulus_key": "ca6818e50ba2862ce2a4777397bd5f74c1296007960cf44ce20ea6e731b2a8e7",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -680,6 +749,9 @@
       "stimulus_key": "73aaef3e3f9d90409db1ad93ce36c2fa04c6a637d1ddd83169a4c35f77b3135e",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -692,6 +764,9 @@
       "stimulus_key": "2fcc35bd761e86ccba6d4880401c49f17a78318b463f52d12d6f222ffbeed7a2",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -704,6 +779,9 @@
       "stimulus_key": "9bc19abe443d5273fb150a4a6e1852e15c1426a237b2c81575f62ab4a51e79d2",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -719,6 +797,7 @@
         "reading-principiante-0-0--quiz",
         "reading-principiante-1-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -734,6 +813,7 @@
         "reading-principiante-1-0--quiz",
         "reading-principiante-2-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -749,6 +829,7 @@
         "reading-principiante-2-0--quiz",
         "reading-main-quiz-v1-principiante-0"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -764,6 +845,7 @@
         "reading-main-quiz-v1-principiante-0",
         "reading-main-quiz-v1-principiante-1"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -779,6 +861,7 @@
         "reading-main-quiz-v1-principiante-1",
         "reading-main-quiz-v1-principiante-2"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -794,6 +877,7 @@
         "reading-main-quiz-v1-principiante-2",
         "reading-main-quiz-v1-principiante-3"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -809,6 +893,7 @@
         "reading-main-quiz-v1-principiante-3",
         "reading-main-quiz-v1-principiante-4"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -824,6 +909,7 @@
         "reading-main-quiz-v1-principiante-4",
         "reading-main-quiz-v1-principiante-5"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -839,6 +925,7 @@
         "reading-main-quiz-v1-principiante-5",
         "reading-main-quiz-v1-principiante-6"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -854,6 +941,7 @@
         "reading-main-quiz-v1-principiante-6",
         "reading-principiante-0-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -870,6 +958,7 @@
         "reading-principiante-1-0--quiz",
         "reading-principiante-2-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -886,6 +975,7 @@
         "reading-principiante-2-0--quiz",
         "reading-main-quiz-v1-principiante-0"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -902,6 +992,7 @@
         "reading-main-quiz-v1-principiante-0",
         "reading-main-quiz-v1-principiante-1"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -918,6 +1009,7 @@
         "reading-main-quiz-v1-principiante-1",
         "reading-main-quiz-v1-principiante-2"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -934,6 +1026,7 @@
         "reading-main-quiz-v1-principiante-2",
         "reading-main-quiz-v1-principiante-3"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -950,6 +1043,7 @@
         "reading-main-quiz-v1-principiante-3",
         "reading-main-quiz-v1-principiante-4"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -966,6 +1060,7 @@
         "reading-main-quiz-v1-principiante-4",
         "reading-main-quiz-v1-principiante-5"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -982,6 +1077,7 @@
         "reading-main-quiz-v1-principiante-5",
         "reading-main-quiz-v1-principiante-6"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -998,6 +1094,7 @@
         "reading-main-quiz-v1-principiante-6",
         "reading-principiante-0-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1014,6 +1111,7 @@
         "reading-principiante-0-0--quiz",
         "reading-principiante-1-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1026,6 +1124,7 @@
       "stimulus_key": "5e3e460f4fbe5fa5873e525dd73475fcb95217ba7e780bd42def89fcd7220ce1",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1038,6 +1137,7 @@
       "stimulus_key": "604b1d1b745b96f6023b85f0032eb5e3d9768c852a731d270c549a370607bc2d",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1050,6 +1150,7 @@
       "stimulus_key": "794bde7726ff9af95b88623510528a44048ca28af7799ee016a43b8918e22ee9",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1062,6 +1163,7 @@
       "stimulus_key": "dce4c52874a59193f848104aaea42a4439556856635c8f027051132cb2a03f92",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1074,6 +1176,7 @@
       "stimulus_key": "1790d9e2a6080ee9fe47bdde4cd03ba62af7ae73b7a23a23623ea8f224fa0e68",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1086,6 +1189,7 @@
       "stimulus_key": "d1c30daf0a26ad718bbb9d2eb9db6dd47ed346143a2a3826ffde04df283fa105",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1098,6 +1202,7 @@
       "stimulus_key": "da7d84f7a65afa6ecc451f81fff7a34cf1378f91510c70cc4d28d2ad5025923d",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1110,6 +1215,7 @@
       "stimulus_key": "c16f0bc3274b00a5c6ccd259063ba8007751f2f498e2b8e52e03a0101121332b",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1122,6 +1228,7 @@
       "stimulus_key": "ae5913d6ccc2ab92b60f376e44b988a335c22326609ab6f25d9df23197d6f53c",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1134,6 +1241,7 @@
       "stimulus_key": "b1a14a7b8ef075d53ba3f20bc4f4c766c204b8c2126f297032b7366d586805dd",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1149,6 +1257,7 @@
         "reading-principiante-0-0--construir",
         "reading-principiante-1-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1164,6 +1273,7 @@
         "reading-principiante-1-0--construir",
         "reading-principiante-2-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1179,6 +1289,7 @@
         "reading-principiante-2-0--construir",
         "reading-main-reconstruct-v1-principiante-0"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1194,6 +1305,7 @@
         "reading-main-reconstruct-v1-principiante-0",
         "reading-main-reconstruct-v1-principiante-1"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1209,6 +1321,7 @@
         "reading-main-reconstruct-v1-principiante-1",
         "reading-main-reconstruct-v1-principiante-2"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1224,6 +1337,7 @@
         "reading-main-reconstruct-v1-principiante-2",
         "reading-main-reconstruct-v1-principiante-3"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1239,6 +1353,7 @@
         "reading-main-reconstruct-v1-principiante-3",
         "reading-main-reconstruct-v1-principiante-4"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1254,6 +1369,7 @@
         "reading-main-reconstruct-v1-principiante-4",
         "reading-main-reconstruct-v1-principiante-5"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1269,6 +1385,7 @@
         "reading-main-reconstruct-v1-principiante-5",
         "reading-main-reconstruct-v1-principiante-6"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1284,6 +1401,7 @@
         "reading-main-reconstruct-v1-principiante-6",
         "reading-principiante-0-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1300,6 +1418,7 @@
         "reading-principiante-1-0--construir",
         "reading-principiante-2-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1316,6 +1435,7 @@
         "reading-principiante-2-0--construir",
         "reading-main-reconstruct-v1-principiante-0"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1332,6 +1452,7 @@
         "reading-main-reconstruct-v1-principiante-0",
         "reading-main-reconstruct-v1-principiante-1"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1348,6 +1469,7 @@
         "reading-main-reconstruct-v1-principiante-1",
         "reading-main-reconstruct-v1-principiante-2"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1364,6 +1486,7 @@
         "reading-main-reconstruct-v1-principiante-2",
         "reading-main-reconstruct-v1-principiante-3"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1380,6 +1503,7 @@
         "reading-main-reconstruct-v1-principiante-3",
         "reading-main-reconstruct-v1-principiante-4"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1396,6 +1520,7 @@
         "reading-main-reconstruct-v1-principiante-4",
         "reading-main-reconstruct-v1-principiante-5"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1412,6 +1537,7 @@
         "reading-main-reconstruct-v1-principiante-5",
         "reading-main-reconstruct-v1-principiante-6"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1428,6 +1554,7 @@
         "reading-main-reconstruct-v1-principiante-6",
         "reading-principiante-0-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1444,6 +1571,7 @@
         "reading-principiante-0-0--construir",
         "reading-principiante-1-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1456,6 +1584,7 @@
       "stimulus_key": "26b021b3831e4dfda5c68656ab4f0225eb55ebb53ba1ee33d075dbf43a1c425a",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1468,6 +1597,7 @@
       "stimulus_key": "235278a1cf72e60a814ff0a05b8b9b6a20eb104aa84491ee2eb01a240eaa3163",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1480,6 +1610,7 @@
       "stimulus_key": "7d7b1ba58d0d30da4aa0ffff59b7d768928c374d43108683917f455874c36d32",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1492,6 +1623,7 @@
       "stimulus_key": "6c27cb3c3af1c200171dded620d0d5e0661c1a043d17bc52f8e297e09f08cce6",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1504,6 +1636,7 @@
       "stimulus_key": "cbe95f229f1c5b982b2f774340103ffa3309148557858b9e33ecec2ad73bfb09",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1516,6 +1649,7 @@
       "stimulus_key": "21404aae1003806821c08e964c78aa6b66b6a62d47091212970ce4885996b108",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1528,6 +1662,7 @@
       "stimulus_key": "d8d0f156a2c46654e46ffdec0680bb8b2a3c7ab712bdca81b2346b70afb18905",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1540,6 +1675,7 @@
       "stimulus_key": "8e35772d4bc30ec30dd6cc28559d06cc434ce53e74f3c652a639a2243faa4135",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1552,6 +1688,7 @@
       "stimulus_key": "fba5be9864e8030b30eda02afb0c28204f7716e5e6234d27e833d2080c2b8057",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1564,6 +1701,7 @@
       "stimulus_key": "ee5f3eabbec9b4f6aaa11870d7c1c746399b0c1496553af4c45a51386eee5ff0",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1576,6 +1714,7 @@
       "stimulus_key": "6801ebd50f4976a1cba6db41d80f87732f8f116ba966140f259ed67b43a5d81e",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1588,6 +1727,7 @@
       "stimulus_key": "97734ee7e207fa402f96b627a20b87adf4fc9a657028201680fc262938af519f",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1600,6 +1740,7 @@
       "stimulus_key": "87daf4f9108cd2668d8400db9ffb2bcf55a0630719e2906a40d507041b2bb0f2",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1612,6 +1753,7 @@
       "stimulus_key": "20798175f97bd657dc0c7ef2aee0853994b802369c438ce60bb6c8604118301d",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1624,6 +1766,7 @@
       "stimulus_key": "efd65bbda3d5e35bdca90531e85dabe953fb774e6a37f1fe93cd909015e984cf",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1639,6 +1782,7 @@
         "reading-intermedio-5-0--clasificar",
         "reading-main-detective-v1-intermedio-8"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1654,6 +1798,7 @@
         "reading-main-detective-v1-intermedio-7",
         "reading-main-detective-v1-intermedio-9"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1669,6 +1814,7 @@
         "reading-main-detective-v1-intermedio-8",
         "reading-main-detective-v1-intermedio-10"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1684,6 +1830,7 @@
         "reading-main-detective-v1-intermedio-9",
         "reading-main-detective-v1-intermedio-11"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1699,6 +1846,7 @@
         "reading-main-detective-v1-intermedio-10",
         "reading-main-detective-v1-intermedio-12"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1714,6 +1862,7 @@
         "reading-main-detective-v1-intermedio-11",
         "reading-main-detective-v1-intermedio-13"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1729,6 +1878,7 @@
         "reading-main-detective-v1-intermedio-12",
         "reading-main-detective-v1-intermedio-14"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1744,6 +1894,7 @@
         "reading-main-detective-v1-intermedio-13",
         "reading-main-detective-v1-intermedio-15"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1759,6 +1910,7 @@
         "reading-main-detective-v1-intermedio-14",
         "reading-main-detective-v1-intermedio-16"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1774,6 +1926,7 @@
         "reading-main-detective-v1-intermedio-15",
         "reading-main-detective-v1-intermedio-17"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1789,6 +1942,7 @@
         "reading-main-detective-v1-intermedio-16",
         "reading-main-detective-v1-intermedio-18"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1804,6 +1958,7 @@
         "reading-main-detective-v1-intermedio-17",
         "reading-intermedio-3-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1819,6 +1974,7 @@
         "reading-main-detective-v1-intermedio-18",
         "reading-intermedio-4-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1834,6 +1990,7 @@
         "reading-intermedio-3-0--clasificar",
         "reading-main-detective-v1-intermedio-7"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1849,6 +2006,7 @@
         "reading-intermedio-4-0--clasificar",
         "reading-main-detective-v1-intermedio-8"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1864,6 +2022,7 @@
         "reading-intermedio-5-0--clasificar",
         "reading-main-detective-v1-intermedio-9"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1879,6 +2038,7 @@
         "reading-main-detective-v1-intermedio-7",
         "reading-main-detective-v1-intermedio-10"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1894,6 +2054,7 @@
         "reading-main-detective-v1-intermedio-8",
         "reading-main-detective-v1-intermedio-11"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1909,6 +2070,7 @@
         "reading-main-detective-v1-intermedio-9",
         "reading-main-detective-v1-intermedio-12"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1924,6 +2086,7 @@
         "reading-main-detective-v1-intermedio-10",
         "reading-main-detective-v1-intermedio-13"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1940,6 +2103,7 @@
         "reading-main-detective-v1-intermedio-10",
         "reading-main-detective-v1-intermedio-11"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1956,6 +2120,7 @@
         "reading-main-detective-v1-intermedio-11",
         "reading-main-detective-v1-intermedio-12"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1972,6 +2137,7 @@
         "reading-main-detective-v1-intermedio-12",
         "reading-main-detective-v1-intermedio-13"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -1988,6 +2154,7 @@
         "reading-main-detective-v1-intermedio-13",
         "reading-main-detective-v1-intermedio-14"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2004,6 +2171,7 @@
         "reading-main-detective-v1-intermedio-14",
         "reading-main-detective-v1-intermedio-15"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2020,6 +2188,7 @@
         "reading-main-detective-v1-intermedio-15",
         "reading-main-detective-v1-intermedio-16"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2036,6 +2205,7 @@
         "reading-main-detective-v1-intermedio-16",
         "reading-main-detective-v1-intermedio-17"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2052,6 +2222,7 @@
         "reading-main-detective-v1-intermedio-17",
         "reading-main-detective-v1-intermedio-18"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2068,6 +2239,7 @@
         "reading-main-detective-v1-intermedio-18",
         "reading-intermedio-3-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2084,6 +2256,7 @@
         "reading-intermedio-3-0--clasificar",
         "reading-intermedio-4-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2100,6 +2273,7 @@
         "reading-intermedio-4-0--clasificar",
         "reading-intermedio-5-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2116,6 +2290,7 @@
         "reading-main-detective-v1-intermedio-7",
         "reading-main-detective-v1-intermedio-8"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2132,6 +2307,7 @@
         "reading-main-detective-v1-intermedio-8",
         "reading-main-detective-v1-intermedio-9"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2148,6 +2324,7 @@
         "reading-main-detective-v1-intermedio-9",
         "reading-main-detective-v1-intermedio-10"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2164,6 +2341,7 @@
         "reading-main-detective-v1-intermedio-10",
         "reading-main-detective-v1-intermedio-11"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2176,6 +2354,7 @@
       "stimulus_key": "70b9f76097206b2e960b9d6dd8aaf49465d3a7125841a95064d05978558fe9c3",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2188,6 +2367,7 @@
       "stimulus_key": "c99c7525553e96c39a53f23525e077fff99a60ae3b7b1ca8c11f7df924ddd1ca",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2200,6 +2380,7 @@
       "stimulus_key": "12ae13c2fdaaf4e348b4b08f38945e2fc22170dc13180e90b4f7ad947fa4a4b4",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2212,6 +2393,9 @@
       "stimulus_key": "396da6416ae6ef0b074610d826b1ef334def27663849c3dd8493f60da1bc722e",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -2224,6 +2408,9 @@
       "stimulus_key": "633f70ccd28fd96966bdb974231f1bbd6362dd12d77a49b664bd7f5733474c02",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -2236,6 +2423,9 @@
       "stimulus_key": "0dafd86524875c508d60b4bfdeb0b86aeae1be5b687a17db993c411bec83bc21",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -2248,6 +2438,9 @@
       "stimulus_key": "23593528564b2be457f3202848947fe77e8d935ad1e6fe591913a2badd5d1937",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -2260,6 +2453,9 @@
       "stimulus_key": "dc35b06d300e084c3fa01ef410d5f43e5c6b93844253876699ebef98dffde1f1",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -2272,6 +2468,9 @@
       "stimulus_key": "0508e5168994d5e7b243646bfc0c497e237c21855cb51dc1a249409c5db3e6a9",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -2284,6 +2483,9 @@
       "stimulus_key": "b126afe0d3c2d280097eda8b4dfe08ffde8a553ff54fd1deb19db1e40fcc9804",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -2296,6 +2498,9 @@
       "stimulus_key": "130340fbe7a7b1e4307b0fe6ab7e7148972385a5854db8635652b2f714dfbff2",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -2308,6 +2513,9 @@
       "stimulus_key": "d811fa8ff3a2d347dee5bf7ec3b098c9e7edd0e5e5bc56b8d58e42e13bdd644e",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -2320,6 +2528,9 @@
       "stimulus_key": "ed6a445639aaefd1cef80bc4bf9f74f02dcbf47e87f173cfac4a73218638e3be",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -2332,6 +2543,9 @@
       "stimulus_key": "b328f2125ee4892cdb625cca8881e7c51bc8d8a74e48753447e42d3856be8489",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -2344,6 +2558,9 @@
       "stimulus_key": "4647f27a72fce57e73738c91dccdb1bfcd5824c603a936c6b6f772a8e6e27353",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": false
     },
@@ -2359,6 +2576,7 @@
         "reading-intermedio-5-0--quiz",
         "reading-main-quiz-v1-intermedio-8"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2374,6 +2592,7 @@
         "reading-main-quiz-v1-intermedio-7",
         "reading-main-quiz-v1-intermedio-9"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2389,6 +2608,7 @@
         "reading-main-quiz-v1-intermedio-8",
         "reading-main-quiz-v1-intermedio-10"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2404,6 +2624,7 @@
         "reading-main-quiz-v1-intermedio-9",
         "reading-main-quiz-v1-intermedio-11"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2419,6 +2640,7 @@
         "reading-main-quiz-v1-intermedio-10",
         "reading-main-quiz-v1-intermedio-12"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2434,6 +2656,7 @@
         "reading-main-quiz-v1-intermedio-11",
         "reading-main-quiz-v1-intermedio-13"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2449,6 +2672,7 @@
         "reading-main-quiz-v1-intermedio-12",
         "reading-main-quiz-v1-intermedio-14"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2464,6 +2688,7 @@
         "reading-main-quiz-v1-intermedio-13",
         "reading-main-quiz-v1-intermedio-15"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2479,6 +2704,7 @@
         "reading-main-quiz-v1-intermedio-14",
         "reading-main-quiz-v1-intermedio-16"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2494,6 +2720,7 @@
         "reading-main-quiz-v1-intermedio-15",
         "reading-main-quiz-v1-intermedio-17"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2509,6 +2736,7 @@
         "reading-main-quiz-v1-intermedio-16",
         "reading-main-quiz-v1-intermedio-18"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2524,6 +2752,7 @@
         "reading-main-quiz-v1-intermedio-17",
         "reading-intermedio-3-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2539,6 +2768,7 @@
         "reading-main-quiz-v1-intermedio-18",
         "reading-intermedio-4-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2554,6 +2784,7 @@
         "reading-intermedio-3-0--quiz",
         "reading-main-quiz-v1-intermedio-7"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2569,6 +2800,7 @@
         "reading-intermedio-4-0--quiz",
         "reading-main-quiz-v1-intermedio-8"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2584,6 +2816,7 @@
         "reading-intermedio-5-0--quiz",
         "reading-main-quiz-v1-intermedio-9"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2599,6 +2832,7 @@
         "reading-main-quiz-v1-intermedio-7",
         "reading-main-quiz-v1-intermedio-10"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2614,6 +2848,7 @@
         "reading-main-quiz-v1-intermedio-8",
         "reading-main-quiz-v1-intermedio-11"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2629,6 +2864,7 @@
         "reading-main-quiz-v1-intermedio-9",
         "reading-main-quiz-v1-intermedio-12"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2644,6 +2880,7 @@
         "reading-main-quiz-v1-intermedio-10",
         "reading-main-quiz-v1-intermedio-13"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2660,6 +2897,7 @@
         "reading-main-quiz-v1-intermedio-10",
         "reading-main-quiz-v1-intermedio-11"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2676,6 +2914,7 @@
         "reading-main-quiz-v1-intermedio-11",
         "reading-main-quiz-v1-intermedio-12"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2692,6 +2931,7 @@
         "reading-main-quiz-v1-intermedio-12",
         "reading-main-quiz-v1-intermedio-13"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2708,6 +2948,7 @@
         "reading-main-quiz-v1-intermedio-13",
         "reading-main-quiz-v1-intermedio-14"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2724,6 +2965,7 @@
         "reading-main-quiz-v1-intermedio-14",
         "reading-main-quiz-v1-intermedio-15"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2740,6 +2982,7 @@
         "reading-main-quiz-v1-intermedio-15",
         "reading-main-quiz-v1-intermedio-16"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2756,6 +2999,7 @@
         "reading-main-quiz-v1-intermedio-16",
         "reading-main-quiz-v1-intermedio-17"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2772,6 +3016,7 @@
         "reading-main-quiz-v1-intermedio-17",
         "reading-main-quiz-v1-intermedio-18"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2788,6 +3033,7 @@
         "reading-main-quiz-v1-intermedio-18",
         "reading-intermedio-3-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2804,6 +3050,7 @@
         "reading-intermedio-3-0--quiz",
         "reading-intermedio-4-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2820,6 +3067,7 @@
         "reading-intermedio-4-0--quiz",
         "reading-intermedio-5-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2836,6 +3084,7 @@
         "reading-main-quiz-v1-intermedio-7",
         "reading-main-quiz-v1-intermedio-8"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2852,6 +3101,7 @@
         "reading-main-quiz-v1-intermedio-8",
         "reading-main-quiz-v1-intermedio-9"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2868,6 +3118,7 @@
         "reading-main-quiz-v1-intermedio-9",
         "reading-main-quiz-v1-intermedio-10"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2884,6 +3135,7 @@
         "reading-main-quiz-v1-intermedio-10",
         "reading-main-quiz-v1-intermedio-11"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2896,6 +3148,7 @@
       "stimulus_key": "0d5cce6ac749ba612651d1983f4245470400b3a4efcc4ba085c9a78737e21a03",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2908,6 +3161,7 @@
       "stimulus_key": "74d67e7a6e37b3d48f6cb31d9ad1052f1eb93a2abcb17aa96bdfe5cf2fdfa7ad",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2920,6 +3174,7 @@
       "stimulus_key": "2e4327cb69994386fff4aa2d6a0bf0770dc7f830b06db294812cff4cde8b22ab",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2932,6 +3187,7 @@
       "stimulus_key": "0295419b373e44dd7d3f6254721c7d479321106e4ef12badf064eb9d28297517",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2944,6 +3200,7 @@
       "stimulus_key": "2cc2894cc392d70322be451132aaee507e4ae3d7d1028c82bb2164225bef1b41",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2956,6 +3213,7 @@
       "stimulus_key": "96eb353cf83c4dc78619810666f278fd1892ea450ec92bcd165ba5ebce1f2662",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2968,6 +3226,7 @@
       "stimulus_key": "3f3ee54420baa0d2421d2ccff80eae38d5624445bd11a6eee730dc746af55a7a",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2980,6 +3239,7 @@
       "stimulus_key": "770b2e4e31d6dbb38e5123fe8854a61a00f2a5c559d61a9e69fbb2a4cc1e16e9",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -2992,6 +3252,7 @@
       "stimulus_key": "968bf5f047a601a3f0bae304a567fc2f89eca271f423ab0dcbdd526e7e729be5",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3004,6 +3265,7 @@
       "stimulus_key": "d73d3fad00e276f3a11f7423e5f4e91a973e7570aaa0637b8e6d9cb1c5c89e0d",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3016,6 +3278,7 @@
       "stimulus_key": "32a923566501198ecca8d6efd7edd3f84c5cfe9049f7fea14cb1ae35cbf60116",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3028,6 +3291,7 @@
       "stimulus_key": "03a1e5321fcf17f5d93bdcb037423dde5a96222c794a1513442e8839b51b62f9",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3040,6 +3304,7 @@
       "stimulus_key": "040ef0bf2eaf41bf87e79b27671565a3b6f66f71a7ebcb8cc86b3097c74020c0",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3052,6 +3317,7 @@
       "stimulus_key": "16e823e051fecbf27c936c5ba2c13e7e64fbc9e4a961a587de26e1785efc606a",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3064,6 +3330,7 @@
       "stimulus_key": "92f753f4d01be3d04a985d5be8a194e9fbb7adf15936acd496d93335a0815699",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3079,6 +3346,7 @@
         "reading-intermedio-5-0--construir",
         "reading-main-reconstruct-v1-intermedio-8"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3094,6 +3362,7 @@
         "reading-main-reconstruct-v1-intermedio-7",
         "reading-main-reconstruct-v1-intermedio-9"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3109,6 +3378,7 @@
         "reading-main-reconstruct-v1-intermedio-8",
         "reading-main-reconstruct-v1-intermedio-10"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3124,6 +3394,7 @@
         "reading-main-reconstruct-v1-intermedio-9",
         "reading-main-reconstruct-v1-intermedio-11"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3139,6 +3410,7 @@
         "reading-main-reconstruct-v1-intermedio-10",
         "reading-main-reconstruct-v1-intermedio-12"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3154,6 +3426,7 @@
         "reading-main-reconstruct-v1-intermedio-11",
         "reading-main-reconstruct-v1-intermedio-13"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3169,6 +3442,7 @@
         "reading-main-reconstruct-v1-intermedio-12",
         "reading-main-reconstruct-v1-intermedio-14"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3184,6 +3458,7 @@
         "reading-main-reconstruct-v1-intermedio-13",
         "reading-main-reconstruct-v1-intermedio-15"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3199,6 +3474,7 @@
         "reading-main-reconstruct-v1-intermedio-14",
         "reading-main-reconstruct-v1-intermedio-16"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3214,6 +3490,7 @@
         "reading-main-reconstruct-v1-intermedio-15",
         "reading-main-reconstruct-v1-intermedio-17"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3229,6 +3506,7 @@
         "reading-main-reconstruct-v1-intermedio-16",
         "reading-main-reconstruct-v1-intermedio-18"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3244,6 +3522,7 @@
         "reading-main-reconstruct-v1-intermedio-17",
         "reading-intermedio-3-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3259,6 +3538,7 @@
         "reading-main-reconstruct-v1-intermedio-18",
         "reading-intermedio-4-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3274,6 +3554,7 @@
         "reading-intermedio-3-0--construir",
         "reading-main-reconstruct-v1-intermedio-7"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3289,6 +3570,7 @@
         "reading-intermedio-4-0--construir",
         "reading-main-reconstruct-v1-intermedio-8"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3304,6 +3586,7 @@
         "reading-intermedio-5-0--construir",
         "reading-main-reconstruct-v1-intermedio-9"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3319,6 +3602,7 @@
         "reading-main-reconstruct-v1-intermedio-7",
         "reading-main-reconstruct-v1-intermedio-10"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3334,6 +3618,7 @@
         "reading-main-reconstruct-v1-intermedio-8",
         "reading-main-reconstruct-v1-intermedio-11"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3349,6 +3634,7 @@
         "reading-main-reconstruct-v1-intermedio-9",
         "reading-main-reconstruct-v1-intermedio-12"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3364,6 +3650,7 @@
         "reading-main-reconstruct-v1-intermedio-10",
         "reading-main-reconstruct-v1-intermedio-13"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3380,6 +3667,7 @@
         "reading-main-reconstruct-v1-intermedio-10",
         "reading-main-reconstruct-v1-intermedio-11"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3396,6 +3684,7 @@
         "reading-main-reconstruct-v1-intermedio-11",
         "reading-main-reconstruct-v1-intermedio-12"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3412,6 +3701,7 @@
         "reading-main-reconstruct-v1-intermedio-12",
         "reading-main-reconstruct-v1-intermedio-13"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3428,6 +3718,7 @@
         "reading-main-reconstruct-v1-intermedio-13",
         "reading-main-reconstruct-v1-intermedio-14"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3444,6 +3735,7 @@
         "reading-main-reconstruct-v1-intermedio-14",
         "reading-main-reconstruct-v1-intermedio-15"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3460,6 +3752,7 @@
         "reading-main-reconstruct-v1-intermedio-15",
         "reading-main-reconstruct-v1-intermedio-16"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3476,6 +3769,7 @@
         "reading-main-reconstruct-v1-intermedio-16",
         "reading-main-reconstruct-v1-intermedio-17"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3492,6 +3786,7 @@
         "reading-main-reconstruct-v1-intermedio-17",
         "reading-main-reconstruct-v1-intermedio-18"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3508,6 +3803,7 @@
         "reading-main-reconstruct-v1-intermedio-18",
         "reading-intermedio-3-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3524,6 +3820,7 @@
         "reading-intermedio-3-0--construir",
         "reading-intermedio-4-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3540,6 +3837,7 @@
         "reading-intermedio-4-0--construir",
         "reading-intermedio-5-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3556,6 +3854,7 @@
         "reading-main-reconstruct-v1-intermedio-7",
         "reading-main-reconstruct-v1-intermedio-8"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3572,6 +3871,7 @@
         "reading-main-reconstruct-v1-intermedio-8",
         "reading-main-reconstruct-v1-intermedio-9"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3588,6 +3888,7 @@
         "reading-main-reconstruct-v1-intermedio-9",
         "reading-main-reconstruct-v1-intermedio-10"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3604,6 +3905,7 @@
         "reading-main-reconstruct-v1-intermedio-10",
         "reading-main-reconstruct-v1-intermedio-11"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3616,6 +3918,7 @@
       "stimulus_key": "f151c478a6347f1ff9347ba9e1bbffd23557ed65bd16ebc472d6b6259d309a8d",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3628,6 +3931,7 @@
       "stimulus_key": "d6aa1dcc6ffc93ce21c854fcde61305a1f87d020a96ed8935221d202079c1bf8",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3640,6 +3944,7 @@
       "stimulus_key": "9b485d31d8ee53f907ab6086587ef34b0c0d0cc7420dc23503bca47322c78b16",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3652,6 +3957,7 @@
       "stimulus_key": "403f529757c8892410cf4cca9bf471e2f87570625c85838188e5afd36e26b8b0",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3664,6 +3970,7 @@
       "stimulus_key": "ae2f1dc20b28fe6869f1ccc5731ac0eb2a97ff5d1272db1e679984eb647e6a46",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3676,6 +3983,7 @@
       "stimulus_key": "591c4e26743262946688c29bfb4eafda2f96b61cf36724c263897492004bdc17",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3688,6 +3996,7 @@
       "stimulus_key": "2af530ac759859cf34640fc1b0ef04132962042de85b45bc593fe906622cf42e",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3700,6 +4009,7 @@
       "stimulus_key": "84a2d31257535e7fb51c89b428da43dc25eea0428c49a9755a7689f8085b5e63",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3712,6 +4022,7 @@
       "stimulus_key": "c5f43bef50c7f6b7e87b3406745ff50f6f8d0dc9f47dc39c5ff7dfc7b93c80c3",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3724,6 +4035,7 @@
       "stimulus_key": "8c67aba09eb3409987f06b58db23de9a25d19a180c4541c236ae364bf9060225",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3736,6 +4048,7 @@
       "stimulus_key": "0f09a1a344cd3dff5da0acbbce2e7f33433bf1304c044f483270659f863b4a90",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3748,6 +4061,7 @@
       "stimulus_key": "dcaa0022153f8a86c153d819f1a8ce32f7eb4707c1a3353fe1b7e481070dd685",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3760,6 +4074,7 @@
       "stimulus_key": "2942c6f3fa80d57b5a7ad308615a6b40150f212db089aa8830dfea49f7424679",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3772,6 +4087,7 @@
       "stimulus_key": "573d92a65749e57605627071fb997db4b0173bd70bdd9ea03d8e695cf4149c43",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3784,6 +4100,7 @@
       "stimulus_key": "d474e86d4904be641d84e12c07621863a2006c86405e65f779ee2be5e2ec57f3",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3796,6 +4113,7 @@
       "stimulus_key": "62079d1801554b341466d0db6be425ca7e8ba8bbf8473213b6404b82776ef21c",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3808,6 +4126,7 @@
       "stimulus_key": "3351a9b2a039496fcef3dac81b47f2c6ea3014a11ca06fc7db10c1ea8c2cdddb",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3820,6 +4139,7 @@
       "stimulus_key": "d87ad53f7a82cd2192840b18fb0926de11ab8c8a318dc1dfb27040ec043a65db",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3832,6 +4152,7 @@
       "stimulus_key": "899b0d6b747dc81c8c2839c61e4ab83a5a931ee0e095df978d705d768997c857",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3844,6 +4165,7 @@
       "stimulus_key": "e5ab496771607f27aa2a1a668973275eb3d8764e2ea6d934b4606cfe04080899",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3859,6 +4181,7 @@
         "reading-main-detective-v1-avanzado-30",
         "reading-main-detective-v1-avanzado-32"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3874,6 +4197,7 @@
         "reading-main-detective-v1-avanzado-31",
         "reading-main-detective-v1-avanzado-33"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3889,6 +4213,7 @@
         "reading-main-detective-v1-avanzado-32",
         "reading-main-detective-v1-avanzado-34"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3904,6 +4229,7 @@
         "reading-main-detective-v1-avanzado-33",
         "reading-main-detective-v1-avanzado-35"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3919,6 +4245,7 @@
         "reading-main-detective-v1-avanzado-34",
         "reading-avanzado-6-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3934,6 +4261,7 @@
         "reading-main-detective-v1-avanzado-35",
         "reading-avanzado-7-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3949,6 +4277,7 @@
         "reading-avanzado-6-0--clasificar",
         "reading-main-detective-v1-avanzado-19"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3964,6 +4293,7 @@
         "reading-avanzado-7-0--clasificar",
         "reading-main-detective-v1-avanzado-20"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3979,6 +4309,7 @@
         "reading-avanzado-8-0--clasificar",
         "reading-main-detective-v1-avanzado-21"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -3994,6 +4325,7 @@
         "reading-main-detective-v1-avanzado-19",
         "reading-main-detective-v1-avanzado-22"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4009,6 +4341,7 @@
         "reading-main-detective-v1-avanzado-20",
         "reading-main-detective-v1-avanzado-23"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4024,6 +4357,7 @@
         "reading-main-detective-v1-avanzado-21",
         "reading-main-detective-v1-avanzado-24"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4039,6 +4373,7 @@
         "reading-main-detective-v1-avanzado-22",
         "reading-main-detective-v1-avanzado-25"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4054,6 +4389,7 @@
         "reading-main-detective-v1-avanzado-23",
         "reading-main-detective-v1-avanzado-26"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4069,6 +4405,7 @@
         "reading-main-detective-v1-avanzado-24",
         "reading-main-detective-v1-avanzado-27"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4084,6 +4421,7 @@
         "reading-main-detective-v1-avanzado-25",
         "reading-main-detective-v1-avanzado-28"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4099,6 +4437,7 @@
         "reading-main-detective-v1-avanzado-26",
         "reading-main-detective-v1-avanzado-29"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4114,6 +4453,7 @@
         "reading-main-detective-v1-avanzado-27",
         "reading-main-detective-v1-avanzado-30"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4129,6 +4469,7 @@
         "reading-main-detective-v1-avanzado-28",
         "reading-main-detective-v1-avanzado-31"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4144,6 +4485,7 @@
         "reading-main-detective-v1-avanzado-29",
         "reading-main-detective-v1-avanzado-32"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4159,6 +4501,7 @@
         "reading-main-detective-v1-avanzado-30",
         "reading-main-detective-v1-avanzado-33"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4174,6 +4517,7 @@
         "reading-main-detective-v1-avanzado-31",
         "reading-main-detective-v1-avanzado-34"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4189,6 +4533,7 @@
         "reading-main-detective-v1-avanzado-32",
         "reading-main-detective-v1-avanzado-35"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4204,6 +4549,7 @@
         "reading-main-detective-v1-avanzado-33",
         "reading-avanzado-6-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4219,6 +4565,7 @@
         "reading-main-detective-v1-avanzado-34",
         "reading-avanzado-7-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4235,6 +4582,7 @@
         "reading-avanzado-6-0--clasificar",
         "reading-avanzado-7-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4251,6 +4599,7 @@
         "reading-avanzado-7-0--clasificar",
         "reading-avanzado-8-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4267,6 +4616,7 @@
         "reading-main-detective-v1-avanzado-19",
         "reading-main-detective-v1-avanzado-20"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4283,6 +4633,7 @@
         "reading-main-detective-v1-avanzado-20",
         "reading-main-detective-v1-avanzado-21"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4299,6 +4650,7 @@
         "reading-main-detective-v1-avanzado-21",
         "reading-main-detective-v1-avanzado-22"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4315,6 +4667,7 @@
         "reading-main-detective-v1-avanzado-22",
         "reading-main-detective-v1-avanzado-23"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4331,6 +4684,7 @@
         "reading-main-detective-v1-avanzado-23",
         "reading-main-detective-v1-avanzado-24"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4347,6 +4701,7 @@
         "reading-main-detective-v1-avanzado-24",
         "reading-main-detective-v1-avanzado-25"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4363,6 +4718,7 @@
         "reading-main-detective-v1-avanzado-25",
         "reading-main-detective-v1-avanzado-26"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4379,6 +4735,7 @@
         "reading-main-detective-v1-avanzado-26",
         "reading-main-detective-v1-avanzado-27"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4395,6 +4752,7 @@
         "reading-main-detective-v1-avanzado-27",
         "reading-main-detective-v1-avanzado-28"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4411,6 +4769,7 @@
         "reading-main-detective-v1-avanzado-28",
         "reading-main-detective-v1-avanzado-29"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4427,6 +4786,7 @@
         "reading-main-detective-v1-avanzado-29",
         "reading-main-detective-v1-avanzado-30"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4443,6 +4803,7 @@
         "reading-main-detective-v1-avanzado-30",
         "reading-main-detective-v1-avanzado-31"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4459,6 +4820,7 @@
         "reading-main-detective-v1-avanzado-31",
         "reading-main-detective-v1-avanzado-32"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4475,6 +4837,7 @@
         "reading-main-detective-v1-avanzado-32",
         "reading-main-detective-v1-avanzado-33"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4491,6 +4854,7 @@
         "reading-main-detective-v1-avanzado-33",
         "reading-main-detective-v1-avanzado-34"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4507,6 +4871,7 @@
         "reading-main-detective-v1-avanzado-34",
         "reading-main-detective-v1-avanzado-35"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4523,6 +4888,7 @@
         "reading-main-detective-v1-avanzado-35",
         "reading-avanzado-6-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4539,6 +4905,7 @@
         "reading-avanzado-6-0--clasificar",
         "reading-avanzado-7-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4555,6 +4922,7 @@
         "reading-avanzado-7-0--clasificar",
         "reading-avanzado-8-0--clasificar"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4571,6 +4939,7 @@
         "reading-avanzado-8-0--clasificar",
         "reading-main-detective-v1-avanzado-19"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4587,6 +4956,7 @@
         "reading-main-detective-v1-avanzado-20",
         "reading-main-detective-v1-avanzado-21"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4603,6 +4973,7 @@
         "reading-main-detective-v1-avanzado-21",
         "reading-main-detective-v1-avanzado-22"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4619,6 +4990,7 @@
         "reading-main-detective-v1-avanzado-22",
         "reading-main-detective-v1-avanzado-23"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4631,6 +5003,7 @@
       "stimulus_key": "9d2c982b3665165866a2b3cdb251312797ac146b2b44fdfee68f5c1360ec87c4",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4643,6 +5016,7 @@
       "stimulus_key": "405fddac272ce5edda741a2c029f8546ba3bce5890bc52f2fae7db82e23ddee9",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4655,6 +5029,7 @@
       "stimulus_key": "04d5a0640a600ad96b32b146fd2c50cbf96fd9d968194c0df6ef6ac65a18cdd1",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4667,6 +5042,9 @@
       "stimulus_key": "6f8d853862946044370ebf0122461d34eee0e89b471da37961d29a77314e878f",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": true
     },
@@ -4679,6 +5057,9 @@
       "stimulus_key": "bb329c49a0d03e89c66452ed3a0eb22e97894463d7364134d6a585c087a6b4f7",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": true
     },
@@ -4691,6 +5072,9 @@
       "stimulus_key": "c6dc503cf74f63169c0728590b2e5352f08cddc008f54b7feac64af1e1f82679",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": true
     },
@@ -4703,6 +5087,9 @@
       "stimulus_key": "6abe49838007e2b76c3e48f8811ca8476df990c41d2321d07b8ee69cbd9c182b",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": true
     },
@@ -4715,6 +5102,9 @@
       "stimulus_key": "6baa871c6a03e2d16b527b11560b8cdb5e888afe42592cb07ea030edc35b94fe",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": true
     },
@@ -4727,6 +5117,9 @@
       "stimulus_key": "55977280e7b9495b193a04c236d118b2fa6807765ccc2ce20dc4cf7c7f22483d",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": true
     },
@@ -4739,6 +5132,9 @@
       "stimulus_key": "55575ca77674a578041f9ebab0dcdfd39e1566206a95c21c226ef2ccdc3f6595",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": true
     },
@@ -4751,6 +5147,9 @@
       "stimulus_key": "41e8d920be3bdde78689e3b7853893c6eab3d96986fbf716506104cf6e951528",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": true
     },
@@ -4763,6 +5162,9 @@
       "stimulus_key": "4ac00474c7a7b1f6255f5b70dfca1fad4a143e0f460051e788c82f5b50127ea9",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": true
     },
@@ -4775,6 +5177,9 @@
       "stimulus_key": "6e4dd09615408f33d14245bfe61b7ad8e4c22031e1fe5cf4528e6f38450fe6ad",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": true
     },
@@ -4787,6 +5192,9 @@
       "stimulus_key": "1135e49f8ecee6ea01e9f09492b6797652575f33a30d7883e6183422301a8258",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": true
     },
@@ -4799,6 +5207,9 @@
       "stimulus_key": "c33d7f17e3b66e481ea1d48a82fb0e8ce1bb97643cdf538c28ffc30be319e84d",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": true
     },
@@ -4811,6 +5222,9 @@
       "stimulus_key": "05521a2007a14670e811e9296c71ee3290150c8155d08ac9ff961bd7eac724b3",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": true
     },
@@ -4823,6 +5237,9 @@
       "stimulus_key": "3c9f2bd1d6f74c5f997b4eab714fa3e1bda4c60bc7d3846013819bbda6aa1b09",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": true
     },
@@ -4835,6 +5252,9 @@
       "stimulus_key": "bcaa9646c557bf3ba43c66e638008bc785b0e7d9067c4b954a4addb45e674809",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": true
     },
@@ -4847,6 +5267,9 @@
       "stimulus_key": "8764342d45b493b5384573bb94eb30c677d15801cc3571192d26d74d4a3f2824",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": true
     },
@@ -4859,6 +5282,9 @@
       "stimulus_key": "cd40759fa4043a7ff2adf05cbc1cf1517a93f790bc5be085488f62bdc79d6897",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [
+        "IP-03"
+      ],
       "selected": true,
       "admitted": true
     },
@@ -4874,6 +5300,7 @@
         "reading-main-quiz-v1-avanzado-30",
         "reading-main-quiz-v1-avanzado-32"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4889,6 +5316,7 @@
         "reading-main-quiz-v1-avanzado-31",
         "reading-main-quiz-v1-avanzado-33"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4904,6 +5332,7 @@
         "reading-main-quiz-v1-avanzado-32",
         "reading-main-quiz-v1-avanzado-34"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4919,6 +5348,7 @@
         "reading-main-quiz-v1-avanzado-33",
         "reading-main-quiz-v1-avanzado-35"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4934,6 +5364,7 @@
         "reading-main-quiz-v1-avanzado-34",
         "reading-avanzado-6-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4949,6 +5380,7 @@
         "reading-main-quiz-v1-avanzado-35",
         "reading-avanzado-7-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4964,6 +5396,7 @@
         "reading-avanzado-6-0--quiz",
         "reading-main-quiz-v1-avanzado-19"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4979,6 +5412,7 @@
         "reading-avanzado-7-0--quiz",
         "reading-main-quiz-v1-avanzado-20"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -4994,6 +5428,7 @@
         "reading-avanzado-8-0--quiz",
         "reading-main-quiz-v1-avanzado-21"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5009,6 +5444,7 @@
         "reading-main-quiz-v1-avanzado-19",
         "reading-main-quiz-v1-avanzado-22"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5024,6 +5460,7 @@
         "reading-main-quiz-v1-avanzado-20",
         "reading-main-quiz-v1-avanzado-23"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5039,6 +5476,7 @@
         "reading-main-quiz-v1-avanzado-21",
         "reading-main-quiz-v1-avanzado-24"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5054,6 +5492,7 @@
         "reading-main-quiz-v1-avanzado-22",
         "reading-main-quiz-v1-avanzado-25"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5069,6 +5508,7 @@
         "reading-main-quiz-v1-avanzado-23",
         "reading-main-quiz-v1-avanzado-26"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5084,6 +5524,7 @@
         "reading-main-quiz-v1-avanzado-24",
         "reading-main-quiz-v1-avanzado-27"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5099,6 +5540,7 @@
         "reading-main-quiz-v1-avanzado-25",
         "reading-main-quiz-v1-avanzado-28"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5114,6 +5556,7 @@
         "reading-main-quiz-v1-avanzado-26",
         "reading-main-quiz-v1-avanzado-29"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5129,6 +5572,7 @@
         "reading-main-quiz-v1-avanzado-27",
         "reading-main-quiz-v1-avanzado-30"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5144,6 +5588,7 @@
         "reading-main-quiz-v1-avanzado-28",
         "reading-main-quiz-v1-avanzado-31"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5159,6 +5604,7 @@
         "reading-main-quiz-v1-avanzado-29",
         "reading-main-quiz-v1-avanzado-32"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5174,6 +5620,7 @@
         "reading-main-quiz-v1-avanzado-30",
         "reading-main-quiz-v1-avanzado-33"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5189,6 +5636,7 @@
         "reading-main-quiz-v1-avanzado-31",
         "reading-main-quiz-v1-avanzado-34"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5204,6 +5652,7 @@
         "reading-main-quiz-v1-avanzado-32",
         "reading-main-quiz-v1-avanzado-35"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5219,6 +5668,7 @@
         "reading-main-quiz-v1-avanzado-33",
         "reading-avanzado-6-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5234,6 +5684,7 @@
         "reading-main-quiz-v1-avanzado-34",
         "reading-avanzado-7-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5250,6 +5701,7 @@
         "reading-avanzado-6-0--quiz",
         "reading-avanzado-7-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5266,6 +5718,7 @@
         "reading-avanzado-7-0--quiz",
         "reading-avanzado-8-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5282,6 +5735,7 @@
         "reading-main-quiz-v1-avanzado-19",
         "reading-main-quiz-v1-avanzado-20"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5298,6 +5752,7 @@
         "reading-main-quiz-v1-avanzado-20",
         "reading-main-quiz-v1-avanzado-21"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5314,6 +5769,7 @@
         "reading-main-quiz-v1-avanzado-21",
         "reading-main-quiz-v1-avanzado-22"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5330,6 +5786,7 @@
         "reading-main-quiz-v1-avanzado-22",
         "reading-main-quiz-v1-avanzado-23"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5346,6 +5803,7 @@
         "reading-main-quiz-v1-avanzado-23",
         "reading-main-quiz-v1-avanzado-24"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5362,6 +5820,7 @@
         "reading-main-quiz-v1-avanzado-24",
         "reading-main-quiz-v1-avanzado-25"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5378,6 +5837,7 @@
         "reading-main-quiz-v1-avanzado-25",
         "reading-main-quiz-v1-avanzado-26"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5394,6 +5854,7 @@
         "reading-main-quiz-v1-avanzado-26",
         "reading-main-quiz-v1-avanzado-27"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5410,6 +5871,7 @@
         "reading-main-quiz-v1-avanzado-27",
         "reading-main-quiz-v1-avanzado-28"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5426,6 +5888,7 @@
         "reading-main-quiz-v1-avanzado-28",
         "reading-main-quiz-v1-avanzado-29"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5442,6 +5905,7 @@
         "reading-main-quiz-v1-avanzado-29",
         "reading-main-quiz-v1-avanzado-30"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5458,6 +5922,7 @@
         "reading-main-quiz-v1-avanzado-30",
         "reading-main-quiz-v1-avanzado-31"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5474,6 +5939,7 @@
         "reading-main-quiz-v1-avanzado-31",
         "reading-main-quiz-v1-avanzado-32"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5490,6 +5956,7 @@
         "reading-main-quiz-v1-avanzado-32",
         "reading-main-quiz-v1-avanzado-33"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5506,6 +5973,7 @@
         "reading-main-quiz-v1-avanzado-33",
         "reading-main-quiz-v1-avanzado-34"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5522,6 +5990,7 @@
         "reading-main-quiz-v1-avanzado-34",
         "reading-main-quiz-v1-avanzado-35"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5538,6 +6007,7 @@
         "reading-main-quiz-v1-avanzado-35",
         "reading-avanzado-6-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5554,6 +6024,7 @@
         "reading-avanzado-6-0--quiz",
         "reading-avanzado-7-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5570,6 +6041,7 @@
         "reading-avanzado-7-0--quiz",
         "reading-avanzado-8-0--quiz"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5586,6 +6058,7 @@
         "reading-avanzado-8-0--quiz",
         "reading-main-quiz-v1-avanzado-19"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5602,6 +6075,7 @@
         "reading-main-quiz-v1-avanzado-20",
         "reading-main-quiz-v1-avanzado-21"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5618,6 +6092,7 @@
         "reading-main-quiz-v1-avanzado-21",
         "reading-main-quiz-v1-avanzado-22"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5634,6 +6109,7 @@
         "reading-main-quiz-v1-avanzado-22",
         "reading-main-quiz-v1-avanzado-23"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5646,6 +6122,7 @@
       "stimulus_key": "e0100884af13336eee6715f90bf955fa81a12006718de533362897a15a932511",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5658,6 +6135,7 @@
       "stimulus_key": "32496e9154f79a95443c4c30f9b6bcd987798a21ef7cee8fb90cfd242e6c3102",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5670,6 +6148,7 @@
       "stimulus_key": "1d468a49b6c9e41178a56e44db30dfea5ec1c4a7e83b2d0d0b7f8437c5dbd342",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5682,6 +6161,7 @@
       "stimulus_key": "9c62493478b28d642f508f741f3d8bff4382f1c7af86504652f8a042dbffdc3d",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5694,6 +6174,7 @@
       "stimulus_key": "6301f59bc1a2ad0a01cb250ec151290d8a310b40c0d3ca3bbc7bf77bf1a16a65",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5706,6 +6187,7 @@
       "stimulus_key": "de4c2ff6e15ab5f362ad315b5ea04e8334c50779c05516d5a37edbc74e719ddf",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5718,6 +6200,7 @@
       "stimulus_key": "725800c9c65adf4b2e37563bc65223516925f7edc8b0fe9e2c68584d4ec7b312",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5730,6 +6213,7 @@
       "stimulus_key": "9d245c021e6f57ef6e64cdfbf6018cf831e84d5f59d202aed76a8bc07ed99298",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5742,6 +6226,7 @@
       "stimulus_key": "0921cbaa7a6bcbe982aa168b08fc6113286be5421cf4fb9746a19eb147808335",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5754,6 +6239,7 @@
       "stimulus_key": "17f19c79923867c087a0ccdff016d332ba0b6f8f83409cc20f6b9cefad5748d6",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5766,6 +6252,7 @@
       "stimulus_key": "7f88cc6dc73c5d9ada55e4bdca0fa74266a7b4798979590ab088714bab1ac6f8",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5778,6 +6265,7 @@
       "stimulus_key": "4a7074ba178acdf01322645ef373b5306a7114b6bd23298b1527b4f7afdd72ee",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5790,6 +6278,7 @@
       "stimulus_key": "f0e73a3f1b955bc9caf299cb7077aaeb3d9d1ded33fbc52311666e542a79ffbe",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5802,6 +6291,7 @@
       "stimulus_key": "b23f59d2d7cee3a7cc6f682f23f9029e82e836423d10bcac04ac6acff4e14fce",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5814,6 +6304,7 @@
       "stimulus_key": "8ba98af950fbf1cbb191ab8d605dff69a7aa03d96127d59b5986273fc7b707e7",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5826,6 +6317,7 @@
       "stimulus_key": "7b5dda468213b0dc0dad35c17ea0d41414507005c03a53febd582797bbb34c5e",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5838,6 +6330,7 @@
       "stimulus_key": "374b3a7b8a62b0e68f22b47f73d808f4ca2f23526bffb946f5c85ded88a892de",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5850,6 +6343,7 @@
       "stimulus_key": "3a710074df3eb1332fcb5a0db31dbb6d4b4245baa7612796262d4536864bd4c2",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5862,6 +6356,7 @@
       "stimulus_key": "ebbc8aa64ecf75904e19a8fd96bbb4c56d5337e9bdcb4bee3725910df83d54a2",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5874,6 +6369,7 @@
       "stimulus_key": "633f9d646f630577c53a35804e5bb2902ca895f7ed2ec032082585db2bcf880e",
       "kind": "BASE",
       "source_ids": [],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5889,6 +6385,7 @@
         "reading-main-reconstruct-v1-avanzado-30",
         "reading-main-reconstruct-v1-avanzado-32"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5904,6 +6401,7 @@
         "reading-main-reconstruct-v1-avanzado-31",
         "reading-main-reconstruct-v1-avanzado-33"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5919,6 +6417,7 @@
         "reading-main-reconstruct-v1-avanzado-32",
         "reading-main-reconstruct-v1-avanzado-34"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5934,6 +6433,7 @@
         "reading-main-reconstruct-v1-avanzado-33",
         "reading-main-reconstruct-v1-avanzado-35"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5949,6 +6449,7 @@
         "reading-main-reconstruct-v1-avanzado-34",
         "reading-avanzado-6-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5964,6 +6465,7 @@
         "reading-main-reconstruct-v1-avanzado-35",
         "reading-avanzado-7-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5979,6 +6481,7 @@
         "reading-avanzado-6-0--construir",
         "reading-main-reconstruct-v1-avanzado-19"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -5994,6 +6497,7 @@
         "reading-avanzado-7-0--construir",
         "reading-main-reconstruct-v1-avanzado-20"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6009,6 +6513,7 @@
         "reading-avanzado-8-0--construir",
         "reading-main-reconstruct-v1-avanzado-21"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6024,6 +6529,7 @@
         "reading-main-reconstruct-v1-avanzado-19",
         "reading-main-reconstruct-v1-avanzado-22"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6039,6 +6545,7 @@
         "reading-main-reconstruct-v1-avanzado-20",
         "reading-main-reconstruct-v1-avanzado-23"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6054,6 +6561,7 @@
         "reading-main-reconstruct-v1-avanzado-21",
         "reading-main-reconstruct-v1-avanzado-24"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6069,6 +6577,7 @@
         "reading-main-reconstruct-v1-avanzado-22",
         "reading-main-reconstruct-v1-avanzado-25"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6084,6 +6593,7 @@
         "reading-main-reconstruct-v1-avanzado-23",
         "reading-main-reconstruct-v1-avanzado-26"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6099,6 +6609,7 @@
         "reading-main-reconstruct-v1-avanzado-24",
         "reading-main-reconstruct-v1-avanzado-27"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6114,6 +6625,7 @@
         "reading-main-reconstruct-v1-avanzado-25",
         "reading-main-reconstruct-v1-avanzado-28"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6129,6 +6641,7 @@
         "reading-main-reconstruct-v1-avanzado-26",
         "reading-main-reconstruct-v1-avanzado-29"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6144,6 +6657,7 @@
         "reading-main-reconstruct-v1-avanzado-27",
         "reading-main-reconstruct-v1-avanzado-30"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6159,6 +6673,7 @@
         "reading-main-reconstruct-v1-avanzado-28",
         "reading-main-reconstruct-v1-avanzado-31"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6174,6 +6689,7 @@
         "reading-main-reconstruct-v1-avanzado-29",
         "reading-main-reconstruct-v1-avanzado-32"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6189,6 +6705,7 @@
         "reading-main-reconstruct-v1-avanzado-30",
         "reading-main-reconstruct-v1-avanzado-33"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6204,6 +6721,7 @@
         "reading-main-reconstruct-v1-avanzado-31",
         "reading-main-reconstruct-v1-avanzado-34"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6219,6 +6737,7 @@
         "reading-main-reconstruct-v1-avanzado-32",
         "reading-main-reconstruct-v1-avanzado-35"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6234,6 +6753,7 @@
         "reading-main-reconstruct-v1-avanzado-33",
         "reading-avanzado-6-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6249,6 +6769,7 @@
         "reading-main-reconstruct-v1-avanzado-34",
         "reading-avanzado-7-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6265,6 +6786,7 @@
         "reading-avanzado-6-0--construir",
         "reading-avanzado-7-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6281,6 +6803,7 @@
         "reading-avanzado-7-0--construir",
         "reading-avanzado-8-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6297,6 +6820,7 @@
         "reading-main-reconstruct-v1-avanzado-19",
         "reading-main-reconstruct-v1-avanzado-20"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6313,6 +6837,7 @@
         "reading-main-reconstruct-v1-avanzado-20",
         "reading-main-reconstruct-v1-avanzado-21"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6329,6 +6854,7 @@
         "reading-main-reconstruct-v1-avanzado-21",
         "reading-main-reconstruct-v1-avanzado-22"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6345,6 +6871,7 @@
         "reading-main-reconstruct-v1-avanzado-22",
         "reading-main-reconstruct-v1-avanzado-23"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6361,6 +6888,7 @@
         "reading-main-reconstruct-v1-avanzado-23",
         "reading-main-reconstruct-v1-avanzado-24"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6377,6 +6905,7 @@
         "reading-main-reconstruct-v1-avanzado-24",
         "reading-main-reconstruct-v1-avanzado-25"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6393,6 +6922,7 @@
         "reading-main-reconstruct-v1-avanzado-25",
         "reading-main-reconstruct-v1-avanzado-26"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6409,6 +6939,7 @@
         "reading-main-reconstruct-v1-avanzado-26",
         "reading-main-reconstruct-v1-avanzado-27"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6425,6 +6956,7 @@
         "reading-main-reconstruct-v1-avanzado-27",
         "reading-main-reconstruct-v1-avanzado-28"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6441,6 +6973,7 @@
         "reading-main-reconstruct-v1-avanzado-28",
         "reading-main-reconstruct-v1-avanzado-29"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6457,6 +6990,7 @@
         "reading-main-reconstruct-v1-avanzado-29",
         "reading-main-reconstruct-v1-avanzado-30"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6473,6 +7007,7 @@
         "reading-main-reconstruct-v1-avanzado-30",
         "reading-main-reconstruct-v1-avanzado-31"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6489,6 +7024,7 @@
         "reading-main-reconstruct-v1-avanzado-31",
         "reading-main-reconstruct-v1-avanzado-32"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6505,6 +7041,7 @@
         "reading-main-reconstruct-v1-avanzado-32",
         "reading-main-reconstruct-v1-avanzado-33"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6521,6 +7058,7 @@
         "reading-main-reconstruct-v1-avanzado-33",
         "reading-main-reconstruct-v1-avanzado-34"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6537,6 +7075,7 @@
         "reading-main-reconstruct-v1-avanzado-34",
         "reading-main-reconstruct-v1-avanzado-35"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6553,6 +7092,7 @@
         "reading-main-reconstruct-v1-avanzado-35",
         "reading-avanzado-6-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6569,6 +7109,7 @@
         "reading-avanzado-6-0--construir",
         "reading-avanzado-7-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6585,6 +7126,7 @@
         "reading-avanzado-7-0--construir",
         "reading-avanzado-8-0--construir"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6601,6 +7143,7 @@
         "reading-avanzado-8-0--construir",
         "reading-main-reconstruct-v1-avanzado-19"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6617,6 +7160,7 @@
         "reading-main-reconstruct-v1-avanzado-20",
         "reading-main-reconstruct-v1-avanzado-21"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6633,6 +7177,7 @@
         "reading-main-reconstruct-v1-avanzado-21",
         "reading-main-reconstruct-v1-avanzado-22"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     },
@@ -6649,6 +7194,7 @@
         "reading-main-reconstruct-v1-avanzado-22",
         "reading-main-reconstruct-v1-avanzado-23"
       ],
+      "objective_ids": [],
       "selected": false,
       "admitted": false
     }
