@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {observeIdeaImpact,verifyIdeaImpact,buildSelectionCandidate,verifySelectionCandidate,simulateIdeaPool,sha256Json,successorCandidates,PATHS} from './main-idea-r243-impact.mjs';
+import {observeIdeaImpact,verifyIdeaImpact,buildSelectionCandidate,verifySelectionCandidate,simulateIdeaPool,sha256Json,successorCandidates,buildDesignReview,verifyDesignReview,PATHS} from './main-idea-r243-impact.mjs';
 
 const selection=JSON.parse(readFileSync(PATHS.selection,'utf8'));
 const impact=observeIdeaImpact({selection});
@@ -82,4 +82,39 @@ test('Idea principal R243: el detector reacciona a un cambio material de un suce
  assert.ok(material.length>0,'el detector debe reaccionar a un cambio material');
  assert.ok(material.every(r=>r.id===row.id||r.sources.includes(row.id)));
  assert.ok(material.length<=impact.summary.quiz_items);
+});
+
+test('Idea principal R243 revisión de diseños: 34 reutilizables y 2 reescrituras, sin PASS ni activación',()=>{
+ const review=JSON.parse(readFileSync(PATHS.designReview,'utf8'));
+ const summary=verifyDesignReview(review);
+ assert.deepEqual(summary,{designs_total:45,successors:36,key_changed:19,key_preserved:17,reuse_valid:34,rewrite_required:2,contrast_collisions:0,new_pass:0,active:false});
+ const verdicts=Object.fromEntries(review.records.map(r=>[r.id,{verdict:r.verdict,reason_after:r.reason_after,justification:r.justification}]));
+ assert.deepEqual(buildDesignReview(verdicts),review);
+ // Dos razones reescritas: la previa no cubría la idea central del sucesor.
+ const rewritten=review.records.filter(r=>r.verdict==='REWRITE_REQUIRED').map(r=>r.id).sort();
+ assert.deepEqual(rewritten,['reading-main-quiz-v1-intermedio-15','reading-main-quiz-v1-intermedio-9']);
+ for(const r of review.records.filter(r=>r.verdict==='REUSE_VALID'&&r.key_changed))assert.ok(r.justification.length>=30,r.id);
+ for(const r of review.records.filter(r=>!r.key_changed))assert.equal(r.reason_after,r.reason_before,r.id);
+ // Negativos.
+ const clone=()=>structuredClone(review);
+ let bad=clone();bad.records.pop();
+ assert.throws(()=>verifyDesignReview(bad),/incompletas/);
+ bad=clone();bad.records.push(bad.records[0]);
+ assert.throws(()=>verifyDesignReview(bad),/inválidos|Huella|incompletas/);
+ bad=clone();bad.records[0].successor_sha256=bad.records[0].predecessor_sha256;
+ assert.throws(()=>verifyDesignReview(bad),/Huella/);
+ bad=clone();const reuse=bad.records.find(r=>r.verdict==='REUSE_VALID'&&r.key_changed);reuse.reason_after=reuse.reason_after+' alterada';
+ assert.throws(()=>verifyDesignReview(bad),/razón alterada/);
+ bad=clone();const rw=bad.records.find(r=>r.verdict==='REWRITE_REQUIRED');rw.reason_after=rw.reason_before;
+ assert.throws(()=>verifyDesignReview(bad),/Reescritura/);
+ bad=clone();bad.records[0].contrast_in_options=true;
+ assert.throws(()=>verifyDesignReview(bad),/Contraste/);
+ bad=clone();bad.summary.new_pass=1;
+ assert.throws(()=>verifyDesignReview(bad),/PASS o activación/);
+ bad=clone();bad.summary.active=true;
+ assert.throws(()=>verifyDesignReview(bad),/PASS o activación/);
+ bad=clone();bad.summary.rewrite_required=3;
+ assert.throws(()=>verifyDesignReview(bad),/Resumen/);
+ const goodVerdicts=Object.fromEntries(review.records.map(r=>[r.id,{verdict:r.verdict,reason_after:r.reason_after,justification:r.justification}]));
+ assert.throws(()=>buildDesignReview({...goodVerdicts,'reading-main-quiz-v1-avanzado-19':{verdict:'REWRITE_REQUIRED',reason_after:'Otra razón completamente distinta.',justification:'Cambio la clave sin que exista cambio de clave material.'}}),/Clave preservada/);
 });

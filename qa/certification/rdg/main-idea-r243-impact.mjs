@@ -23,6 +23,7 @@ export const PATHS=Object.freeze({
  selection:SELECTIONS+'ESPANOL-01-Idea-principal-R205-quiz.json',
  selectionCandidate:SELECTIONS+'ESPANOL-01-Idea-principal-R243-quiz-candidate.json',
  impact:EVIDENCE+'ESPANOL-01-Idea-principal-R243-impact.json',
+ designReview:EVIDENCE+'ESPANOL-01-Idea-principal-R243-design-review.json',
  contract:'qa/certification/rdg/contracts/ESPANOL-01-R205.json'
 });
 export const SCOPE='Idea principal';
@@ -258,6 +259,117 @@ export function verifySelectionCandidate(candidate,{impact,selection=readJson(PA
  const resolved=selectFrozen(live,candidate,sha256Json);
  if(JSON.stringify(resolved.map(x=>x.item.id))!==JSON.stringify(candidate.items.map(i=>i.id)))fail('Selección congelada no resuelve los IDs');
  return {items:resolved.length,changed:resolved.filter((x,i)=>x.item.content_sha256!==selection.items[i].content_sha256).length,active_selection_untouched:JSON.stringify(selection.items.map(i=>i.content_sha256))===JSON.stringify(readJson(PATHS.selection).items.map(i=>i.content_sha256))};
+}
+
+// Revisión de reutilización de los 36 diseños de composición. Un diseño conserva
+// razón y contraste solo si ambos siguen siendo válidos para el sucesor; si la
+// opción clave cambió, la razón exige justificación explícita o reescritura.
+export const DESIGN_VERDICTS=Object.freeze(['REUSE_VALID','REWRITE_REQUIRED']);
+const centralOf=q=>(q.explanation.match(/Idea central: ([^.]+\.)/)??[])[1]??null;
+
+export function buildDesignReview(verdicts,{impact=readJson(PATHS.impact),compositions=readJson(PATHS.compositions)}={}){
+ const fail=message=>{throw Error(message);};
+ if(!impact||impact.authority!==AUTHORITY)fail('Impacto inválido');
+ verifyIdeaImpact(impact);
+ const successors=new Map(impact.successors.map(r=>[r.id,r]));
+ const pool=new Map(successorCandidates().map(q=>[q.id,q]));
+ const designs=new Map(compositions.designs.map(d=>[d.id,d]));
+ if(successors.size!==36||Object.keys(verdicts).length!==36)fail('Revisión de diseños incompleta');
+ const records=impact.successors.map(row=>{
+  const q=pool.get(row.id),d=designs.get(row.id);
+  if(!q||!d)fail('Sucesor o diseño ausente: '+row.id);
+  if(sha256Json(q)!==row.successor_sha256)fail('Sucesor no coincide con el impacto: '+row.id);
+  const given=verdicts[row.id];
+  if(!given||!DESIGN_VERDICTS.includes(given.verdict))fail('Veredicto ausente o inválido: '+row.id);
+  const contrast_in_options=q.options.includes(d.contrast);
+  if(contrast_in_options)fail('El contraste colisiona con las opciones: '+row.id);
+  const reason_after=given.reason_after??d.reason;
+  if(!row.key_changed&&given.verdict!=='REUSE_VALID')fail('Clave preservada no admite reescritura: '+row.id);
+  if(given.verdict==='REUSE_VALID'){
+   if(reason_after!==d.reason)fail('REUSE_VALID no puede cambiar la razón: '+row.id);
+   if(row.key_changed&&String(given.justification??'').trim().length<30)fail('REUSE_VALID con clave cambiada exige justificación: '+row.id);
+  }else{
+   if(!row.key_changed)fail('REWRITE sin cambio de clave: '+row.id);
+   if(typeof reason_after!=='string'||!reason_after.trim()||reason_after===d.reason)fail('REWRITE exige razón nueva: '+row.id);
+   if(String(given.justification??'').trim().length<30)fail('REWRITE exige justificación: '+row.id);
+  }
+  return {
+   id:row.id,level:row.level,
+   predecessor_sha256:row.predecessor_sha256,
+   successor_sha256:row.successor_sha256,
+   key_changed:row.key_changed,
+   key_before:(()=>{const old=readingPool(row.level,SCOPE,'quiz').find(x=>x.id===row.id);return old.options[old.answer];})(),
+   key_after:q.options[q.answer],
+   central_after:centralOf(q),
+   contrast:d.contrast,
+   contrast_in_options,
+   reason_before:d.reason,
+   reason_after,
+   verdict:given.verdict,
+   justification:String(given.justification??'').trim()
+  };
+ }).sort((a,b)=>a.id.localeCompare(b.id));
+ const summary={
+  designs_total:compositions.designs.length,
+  successors:records.length,
+  key_changed:records.filter(r=>r.key_changed).length,
+  key_preserved:records.filter(r=>!r.key_changed).length,
+  reuse_valid:records.filter(r=>r.verdict==='REUSE_VALID').length,
+  rewrite_required:records.filter(r=>r.verdict==='REWRITE_REQUIRED').length,
+  contrast_collisions:records.filter(r=>r.contrast_in_options).length,
+  new_pass:0,
+  active:false
+ };
+ return {
+  schema_version:'1.0',
+  authority:'DESIGN_REUSE_REVIEW_NO_PASS',
+  repository:'c2melendez/desafio-gramatical',
+  scope:{area:'espanol',topic:'Comprensión lectora',subtopic:SCOPE},
+  source_hashes:{impact:sha256Json(impact),compositions:sha256Json(compositions)},
+  summary,records
+ };
+}
+
+export function verifyDesignReview(review,{impact=readJson(PATHS.impact),compositions=readJson(PATHS.compositions)}={}){
+ const fail=message=>{throw Error(message);};
+ if(!review||review.authority!=='DESIGN_REUSE_REVIEW_NO_PASS')fail('Autoridad de revisión inválida');
+ if(review.repository!=='c2melendez/desafio-gramatical')fail('Repositorio inválido');
+ if(review.source_hashes.impact!==sha256Json(impact)||review.source_hashes.compositions!==sha256Json(compositions))fail('Fuente de revisión desfasada');
+ verifyIdeaImpact(impact);
+ const successors=new Map(impact.successors.map(r=>[r.id,r]));
+ const pool=new Map(successorCandidates().map(q=>[q.id,q]));
+ const designs=new Map(compositions.designs.map(d=>[d.id,d]));
+ if(!Array.isArray(review.records)||review.records.length!==36)fail('Filas de revisión incompletas');
+ if(new Set(review.records.map(r=>r.id)).size!==36||review.records.some(r=>!successors.has(r.id)))fail('IDs de revisión inválidos');
+ for(const r of review.records){
+  const s=successors.get(r.id),q=pool.get(r.id),d=designs.get(r.id);
+  if(r.predecessor_sha256!==s.predecessor_sha256||r.successor_sha256!==s.successor_sha256)fail('Huella de revisión no coincide: '+r.id);
+  if(r.key_changed!==s.key_changed)fail('Cambio de clave no coincide: '+r.id);
+  if(r.key_after!==q.options[q.answer])fail('Clave sucesora no coincide: '+r.id);
+  if(r.central_after!==centralOf(q))fail('Idea central no coincide: '+r.id);
+  if(r.contrast!==d.contrast||r.contrast_in_options!==q.options.includes(d.contrast))fail('Contraste no coincide: '+r.id);
+  if(r.contrast_in_options)fail('Contraste en opciones: '+r.id);
+  if(r.reason_before!==d.reason)fail('Razón previa no coincide: '+r.id);
+  if(!DESIGN_VERDICTS.includes(r.verdict))fail('Veredicto inválido: '+r.id);
+  if(!r.key_changed&&r.verdict!=='REUSE_VALID')fail('Reescritura sin cambio de clave: '+r.id);
+  if(r.verdict==='REUSE_VALID'){
+   if(r.reason_after!==d.reason)fail('Reutilización con razón alterada: '+r.id);
+   if(r.key_changed&&r.justification.length<30)fail('Reutilización sin justificación: '+r.id);
+  }else{
+   if(!r.key_changed||!r.reason_after.trim()||r.reason_after===d.reason||r.justification.length<30)fail('Reescritura incompleta: '+r.id);
+  }
+ }
+ const counts={
+  key_changed:review.records.filter(r=>r.key_changed).length,
+  key_preserved:review.records.filter(r=>!r.key_changed).length,
+  reuse_valid:review.records.filter(r=>r.verdict==='REUSE_VALID').length,
+  rewrite_required:review.records.filter(r=>r.verdict==='REWRITE_REQUIRED').length,
+  contrast_collisions:review.records.filter(r=>r.contrast_in_options).length
+ };
+ for(const [k,v] of Object.entries(counts))if(review.summary[k]!==v)fail('Resumen de revisión no coincide: '+k);
+ if(review.summary.designs_total!==compositions.designs.length||review.summary.successors!==36)fail('Universo de revisión inválido');
+ if(review.summary.new_pass!==0||review.summary.active!==false)fail('PASS o activación no permitidos');
+ return review.summary;
 }
 
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
