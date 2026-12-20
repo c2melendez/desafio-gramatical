@@ -1,0 +1,243 @@
+// Private R197 overlay. Keep the live IDs, sessions and prior hashes intact.
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mathM3R197CandidatePool, mathStimulusSignature } from "../../../src/lib/math-m3.ts";
+import { MATH_LEVELS, MATH_MODES } from "../../../src/lib/math-m1.ts";
+import { FRACTIONS_REVIEW } from "../../../src/lib/rdg/arithmetic-pilots.ts";
+const hash = (x) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
+
+// Each decision specifies the correct quantity and three distinct error routes.
+function design(f, n, s) {
+  const k = s + 2,
+    d = 2 * k + 1;
+  if (f === 1) {
+    const a = n * k,
+      b = (2 * n + 1) * k;
+    return [
+      `De ${b} semillas germinaron ${a}. ¿Cuál es el numerador de la fracción irreducible que germinó?`,
+      ["Máximo común divisor de ambas cantidades", k, a, b, b - a],
+      [
+        "La parte no es el divisor común.",
+        "El total no divide la parte.",
+        "La diferencia no divide ambas cantidades.",
+      ],
+      [n, 2 * n + 1, n + 1, a],
+      ["Elegiste el denominador.", "Contaste las que no germinaron.", "No redujiste el numerador."],
+      "Divide parte y total por su máximo común divisor.",
+      `${a}/${b} = ${n}/${2 * n + 1}`,
+    ];
+  }
+  if (f === 2) {
+    const a = k,
+      b = k + 2,
+      x = a * n,
+      y = b * n;
+    return [
+      `Dos depósitos de ${d * n} litros cada uno están llenos a ${a}/${d} y ${b}/${d}. ¿Cuántos litros más contiene el segundo?`,
+      ["Litros que representa una parte de la capacidad", n, d, x, d * n],
+      [
+        "El denominador cuenta partes, no litros.",
+        "Calculaste todo el primer contenido.",
+        "Faltó dividir la capacidad.",
+      ],
+      [y - x, y, x, x + y],
+      ["Diste solo el segundo volumen.", "Diste solo el primero.", "Sumaste en lugar de comparar."],
+      "Con la misma capacidad, resta las partes y multiplica por los litros de cada parte.",
+      `(${b} − ${a}) × ${n} = ${y - x} L`,
+    ];
+  }
+  if (f === 3) {
+    const a = (k + 1) * n,
+      b = k * (n + 1),
+      x = k * n,
+      y = (k - 1) * (n + 1);
+    return [
+      `Un taller revisa ${k}/${k + 1} de ${a} piezas y otro ${k - 1}/${k} de ${b} piezas. ¿Cuántas piezas más revisa el primero?`,
+      ["Piezas revisadas por el primer taller", x, n, a, y],
+      ["Solo hallaste una parte.", "Usaste el lote completo.", "Usaste el segundo taller."],
+      [x - y, x, y, x + y],
+      [
+        "Falta descontar el segundo conteo.",
+        "Es el segundo conteo.",
+        "Calculaste el total revisado.",
+      ],
+      "Aplica cada fracción a su propio lote antes de restar.",
+      `${x} − ${y} = ${x - y} piezas`,
+    ];
+  }
+  if (f === 4) {
+    const a = n * k + 1,
+      b = n + 2,
+      x = a + k * b;
+    return [
+      `Se mezclan ${a}/${k * d} L y ${b}/${d} L. ¿Cuántas porciones de 1/${k * d} L se obtienen?`,
+      ["Porciones que aporta el segundo volumen", k * b, b, d, k],
+      [
+        "Falta convertir a porciones más pequeñas.",
+        "Usaste el denominador.",
+        "Convertiste solo una unidad del numerador.",
+      ],
+      [x, a + b, a, k * b],
+      [
+        "Sumaste numeradores de unidades diferentes.",
+        "Omitiste el segundo volumen.",
+        "Omitiste el primero.",
+      ],
+      "Expresa los dos volúmenes en la unidad de la porción.",
+      `${a} + ${k} × ${b} = ${x} porciones`,
+    ];
+  }
+  if (f === 5) {
+    const total = k * (k + 1) * n,
+      x = (k - 1) * (k + 1) * n,
+      y = k * (k - 1) * n;
+    return [
+      `De ${total} metros se usa 1/${k} del total y luego 1/${k + 1} del resto. ¿Cuántos metros quedan?`,
+      ["Metros después del primer uso", x, total / k, total, total / (k + 1)],
+      [
+        "Es lo usado, no el resto.",
+        "No descontaste el primer uso.",
+        "Aplicaste la segunda fracción al total.",
+      ],
+      [y, x, x - total / (k + 1), x / (k + 1)],
+      [
+        "Omitiste el segundo uso.",
+        "Usaste la base inicial dos veces.",
+        "Calculaste solo el segundo uso.",
+      ],
+      "Cada consumo reduce la base del siguiente.",
+      `${total} × ${k - 1}/${k} = ${x} m. Quedan ${x} × ${k}/${k + 1} = ${y} m`,
+    ];
+  }
+  const total = d * k * n,
+    x = (k - 1) * d * n,
+    y = (k - 1) * (k + 1) * n;
+  return [
+    `Una finca dedica ${k - 1}/${k} de ${total} m² a cultivos. De esa zona, ${k + 1}/${d} se dedica al maíz. ¿Cuántos metros cuadrados ocupa el maíz?`,
+    ["Área cultivada en metros cuadrados", x, total / k, total, total - x / d],
+    [
+      "Calculaste solo una parte.",
+      "Tomaste toda la finca.",
+      "Descontaste una fracción de la zona cultivada a la finca completa.",
+    ],
+    [y, x, (total / d) * (k + 1), x - y],
+    [
+      "Falta hallar la parte de maíz.",
+      "Aplicaste la segunda fracción al área total.",
+      "Elegiste los demás cultivos.",
+    ],
+    "Para hallar una fracción de otra, multiplica ambas por el total.",
+    `${total} × ${k - 1}/${k} × ${k + 1}/${d} = ${y} m²`,
+  ];
+}
+function choice(values, reasons, offset) {
+  assert.equal(new Set(values).size, 4, JSON.stringify(values));
+  assert.ok(values.every(Number.isSafeInteger));
+  const choices = values.map(String);
+  const j = offset % 4;
+  return {
+    choices: [...choices.slice(j), ...choices.slice(0, j)],
+    answerIndex: (4 - j) % 4,
+    feedback: Object.fromEntries(reasons.map((why, i) => [choices[i + 1], why])),
+  };
+}
+
+export function projectFractionsGames() {
+  const rows = [],
+    seen = new Set();
+  for (const [l, level] of MATH_LEVELS.entries())
+    for (const [m, mode] of MATH_MODES.entries()) {
+      const bank = mathM3R197CandidatePool("Aritmética", "Fracciones", level, mode);
+      for (const [i, base] of bank.entries()) {
+        const f = 1 + (i % 6),
+          objective = "FR-0" + f;
+        const lesson = FRACTIONS_REVIEW.lessons.find((x) => x.objectiveIds.includes(objective));
+        const transfer = FRACTIONS_REVIEW.transfer.find((x) => x.objectiveIds.includes(objective));
+        assert.ok(lesson && transfer);
+        const s = l + 1,
+          n = [8, 23, 57][l] + Math.floor(i / 6) * 3 + m;
+        const [prompt, [label, ...step], stepWhy, result, why, feedbackConcept, formula] = design(
+          f,
+          n,
+          s,
+        );
+        const entropy = hash([base.id, prompt]);
+        const first = choice(step, stepWhy, parseInt(entropy[0], 16));
+        const last = choice(result, why, parseInt(entropy[1], 16));
+        const assertions = [],
+          assertionExplanations = {};
+        if (mode === "clasificar")
+          for (let j = 0; j < 3; j++) {
+            // Different data for each decision, never the negation of a preceding claim.
+            const [question, , , values, errors, rule, worked] = design(
+              f,
+              n + j * ([5, 9, 12][l] * 3),
+              s,
+            );
+            const bit = parseInt(entropy[2 + j], 16);
+            const idx = bit % 2 === 0 ? 0 : 1 + (bit % 3);
+            const text = question + " Respuesta propuesta: " + values[idx] + ".";
+            assertions.push({ text, truth: idx === 0 });
+            assertionExplanations[text] = [idx ? errors[idx - 1] : "", rule, worked]
+              .filter(Boolean)
+              .join(" ");
+          }
+        const model = {
+          ...base,
+          source: "GUIA-PRE-U-UNAH-2026:p6",
+          family: objective,
+          operation: lesson.title,
+          prompt:
+            mode === "clasificar"
+              ? "Evalúa los tres casos independientes. Cada uno tiene sus propios datos."
+              : prompt,
+          expected: String(result[0]),
+          formula,
+          feedbackConcept,
+          explanation: feedbackConcept + " " + formula + ".",
+          assertions,
+          assertionExplanations,
+          options: last.choices,
+          answerIndex: last.answerIndex,
+          optionExplanations: last.feedback,
+          stepOptionExplanations: first.feedback,
+          steps: [
+            { label, choices: first.choices, answerIndex: first.answerIndex },
+            { label: "Resultado final", choices: last.choices, answerIndex: last.answerIndex },
+          ],
+          oracle: {
+            kind: "Fracciones",
+            inputs: [f, n, s],
+            answer: { n: result[0], d: 1 },
+            intermediate: { n: step[0], d: 1 },
+          },
+        };
+        if (mode === "clasificar") {
+          model.prompt = "Evalúa cada respuesta con los datos de su propio caso.";
+          model.explanation = Object.values(assertionExplanations).join(" ");
+          model.formula =
+            "Resultados por caso: " +
+            assertions.map((_, j) => design(f, n + j * ([5, 9, 12][l] * 3), s)[3][0]).join(", ");
+        }
+        for (const text of mode === "clasificar"
+          ? assertions.map((a) => a.text.split(" Respuesta propuesta")[0])
+          : [prompt]) {
+          const key = mathStimulusSignature({ prompt: text });
+          assert.ok(!seen.has(key), key);
+          seen.add(key);
+        }
+        rows.push({
+          id: base.id,
+          previous_hash: hash(base),
+          candidate_hash: hash(model),
+          objective,
+          lesson: lesson.id,
+          transfer: transfer.id,
+          status: "REVIEW",
+          model,
+        });
+      }
+    }
+  assert.equal(new Set(rows.map((r) => r.id)).size, 450);
+  return rows;
+}
