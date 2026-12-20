@@ -5,11 +5,21 @@ import { QueryClient } from "@tanstack/react-query";
 import { routeTree } from "@/routeTree.gen";
 import { readingPool } from "@/lib/reading";
 import { EVIDENCE_LABEL } from "@/lib/reading";
+import type { EvidenceTag, ReadingItem } from "@/lib/reading";
 import { clearHistory, loadHistory } from "@/lib/grammar";
 import type { Level, Mode } from "@/lib/grammar";
 
 const LEVEL: Level = "principiante";
 const MODES: Mode[] = ["clasificar", "quiz", "construir"];
+
+type StudyItem = {
+  id: string;
+  sourceContrast?: { options: readonly string[] };
+  options?: readonly string[];
+  answer?: number;
+  order?: { parts: readonly string[] };
+  claims?: readonly { tag: EvidenceTag }[];
+};
 
 beforeEach(() => {
   localStorage.clear();
@@ -26,10 +36,10 @@ async function mountMode(mode: Mode) {
   render(<RouterProvider router={router} />);
 }
 
-function findCurrentItem(pool: any[]) {
+function findCurrentItem(pool: StudyItem[]): StudyItem {
   const btnTexts = Array.from(document.querySelectorAll("button")).map((b) => b.textContent?.trim() ?? "");
   // Option-text match (quiz/clasificar): require >= 2 hits.
-  let best: any = null;
+  let best: StudyItem | null = null;
   let bestCount = 0;
   for (const x of pool) {
     const opts = x.sourceContrast ? x.sourceContrast.options : x.options;
@@ -42,7 +52,7 @@ function findCurrentItem(pool: any[]) {
   }
   if (best && bestCount >= 2) return best;
   // Reconstruct: match by order.parts (>= 1 hit).
-  let bestP: any = null;
+  let bestP: StudyItem | null = null;
   let bestPCount = 0;
   for (const x of pool) {
     if (!Array.isArray(x.order?.parts)) continue;
@@ -59,18 +69,18 @@ function findCurrentItem(pool: any[]) {
 describe("Idea principal — Estudio: partida completa, historial y reanudación", () => {
   for (const mode of MODES) {
     it(`${mode}: 10 rondas, guarda historial y avanza la rotación (reanudación)`, async () => {
-      const pool = readingPool(LEVEL, "Idea principal", mode) as any[];
+      const pool = readingPool(LEVEL, "Idea principal", mode) as unknown as StudyItem[];
 
       await mountMode(mode);
       await screen.findByTestId("game-session-header");
 
       for (let i = 0; i < 10; i++) {
         await waitFor(() => expect(screen.getByText(`${i + 1}/10`)).toBeInTheDocument());
-        const item: any = findCurrentItem(pool);
+        const item = findCurrentItem(pool);
 
         if (mode === "clasificar") {
           const groups = screen.getAllByRole("group", { name: /Clasificación/ });
-          item.claims.forEach((claim: any, idx: number) => {
+          item.claims?.forEach((claim, idx: number) => {
             const group = groups[idx];
             const btn = Array.from(group.querySelectorAll("button")).find(
               (b) => b.textContent === EVIDENCE_LABEL[claim.tag],
@@ -79,11 +89,11 @@ describe("Idea principal — Estudio: partida completa, historial y reanudación
           });
           fireEvent.click(screen.getByRole("button", { name: "Comprobar las tres afirmaciones" }));
         } else if (mode === "quiz") {
-          const correct = item.options[item.answer];
+          const correct = item.options?.[item.answer ?? 0];
           const btn = screen.getAllByRole("button").find((b) => b.textContent?.trim() === String(correct).trim());
           if (btn) fireEvent.click(btn);
         } else {
-          const solution: string[] = item.order.parts;
+          const solution: readonly string[] = item.order?.parts ?? [];
           for (const part of solution) {
             const btn =
               screen.getAllByRole("button").find((b) => b.textContent?.trim() === part.trim()) ??

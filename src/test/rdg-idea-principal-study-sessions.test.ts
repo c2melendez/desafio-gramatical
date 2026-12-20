@@ -16,9 +16,9 @@ describe("Idea principal — flujo de Estudio: 5 sesiones de 10 ítems inéditos
   for (const mode of MODES) {
     for (const level of LEVELS) {
       it(`${mode} · ${level}: 5 sesiones de 10, sin repetición dentro de sesión`, () => {
-        const pool = readingPool(level as any, "Idea principal" as any, mode as any);
+        const pool = readingPool(level, "Idea principal", mode);
         expect(pool.length).toBeGreaterThanOrEqual(30);
-        const ids = pool.map((x: any) => x.id);
+        const ids = pool.map((x) => x.id);
         expect(new Set(ids).size).toBe(ids.length);
 
         const firstSession = new Map(ids.map((id) => [id, -1]));
@@ -28,9 +28,9 @@ describe("Idea principal — flujo de Estudio: 5 sesiones de 10 ítems inéditos
           let state = emptyRotation();
           const random = randomFrom(seed);
           for (let session = 0; session < 5; session++) {
-            const next = selectRotation(pool as any, state, 10, random);
+            const next = selectRotation(pool, state, 10, random);
             expect(next).toHaveLength(10);
-            expect(new Set(next.map((x: any) => x.id)).size).toBe(10);
+            expect(new Set(next.map((x) => x.id)).size).toBe(10);
 
             if (session < novelSessionsPossible) {
               for (const { id } of next) {
