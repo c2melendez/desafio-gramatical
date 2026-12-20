@@ -229,3 +229,8 @@ test('UNI: tres identificadores de un mismo diseño no son tres alternativas',()
  family.alternatives=[a,b,c].map(x=>({...x,simulation:true}));
  assert.throws(()=>validateUniReview(route),/UNI non-simulation/);
 });
+
+test('Fracciones independent candidate: structural UNI profile and no block completion claim',()=>{
+ const result=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','qa/certification/rdg/validate.mjs','qa/certification/rdg/plans/MATEMATICAS-01-Fracciones.json','--uni'],{encoding:'utf8'}));
+ assert.equal(result.status,'PASS_STRUCTURAL');assert.equal(result.subtopics,1);assert.equal(result.uni[0].profiles,6);
+});

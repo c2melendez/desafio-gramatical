@@ -5,16 +5,21 @@ import {
   projectFractionsGames,
   projectRankedFractions,
   projectVisibleFractions,
+  projectVariedFractions,
 } from "../../qa/certification/rdg/fractions-game-candidates.mjs";
 import { reviewFractions } from "../../qa/certification/rdg/fractions-game-review.mjs";
 import type { ProportionsGameCandidate as Candidate } from "../../qa/certification/rdg/proportions-game-preview";
 
 const rows = projectFractionsGames();
-const models: Candidate[] = rows.map(({ model }: { model: Candidate }) => model);
+const models: Candidate[] = rows.map(
+  ({ model }: { model: Candidate }) => model,
+);
 const { Card, pool } = preview(models);
 it("Fracciones: preserva el inventario y rechaza una respuesta alterada por ID", () => {
   const { plan, inventory } = reviewFractions(rows);
-  expect(inventory).toBe("e8f48c0e1cfbd4103d588266abf75bb5b9c44ffbf7536c9471cd26ab92ee4aed");
+  expect(inventory).toBe(
+    "e8f48c0e1cfbd4103d588266abf75bb5b9c44ffbf7536c9471cd26ab92ee4aed",
+  );
   expect(plan.new_pass).toBe(0);
   expect(plan.batches).toHaveLength(6);
   const patterns = new Set(
@@ -31,15 +36,26 @@ it("Fracciones: muestra la causa después de decidir, por objetivo, nivel y modo
     if (scopes.has(scope)) continue;
     scopes.add(scope);
     expect(
-      pool(item.topic, item.subtopic, item.level, item.mode).find((x) => x.id === item.id),
+      pool(item.topic, item.subtopic, item.level, item.mode).find(
+        (x) => x.id === item.id,
+      ),
     ).toBe(item);
     for (const wrong of [false, true]) {
       const onResult = vi.fn();
-      render(<Card item={item} onResult={onResult} onNext={() => {}} isLast={false} />);
+      render(
+        <Card
+          item={item}
+          onResult={onResult}
+          onNext={() => {}}
+          isLast={false}
+        />,
+      );
       const select = (name: string) =>
         fireEvent.click(screen.getByRole("button", { name, exact: true }));
       let cause: string | undefined;
-      expect(screen.queryByRole("region", { name: "Explicación del resultado" })).toBeNull();
+      expect(
+        screen.queryByRole("region", { name: "Explicación del resultado" }),
+      ).toBeNull();
       if (item.mode === "clasificar") {
         for (const [i, a] of item.assertions.entries()) {
           select(a.truth !== (wrong && i === 1) ? "Verdadero" : "Falso");
@@ -51,16 +67,24 @@ it("Fracciones: muestra la causa después de decidir, por objetivo, nivel y modo
             ? [{ choices: item.options, answerIndex: item.answerIndex }]
             : item.steps;
         for (const [i, step] of steps.entries()) {
-          const v = step.choices[(step.answerIndex + Number(wrong && i === 0)) % 4]!;
+          const v =
+            step.choices[(step.answerIndex + Number(wrong && i === 0)) % 4]!;
           if (i === 0)
             cause = (
-              item.mode === "quiz" ? item.optionExplanations : item.stepOptionExplanations
+              item.mode === "quiz"
+                ? item.optionExplanations
+                : item.stepOptionExplanations
             )?.[v];
           select(v);
         }
       }
-      expect(onResult).toHaveBeenCalledExactlyOnceWith(!wrong, expect.any(String));
-      const explanation = screen.getByRole("region", { name: "Explicación del resultado" });
+      expect(onResult).toHaveBeenCalledExactlyOnceWith(
+        !wrong,
+        expect.any(String),
+      );
+      const explanation = screen.getByRole("region", {
+        name: "Explicación del resultado",
+      });
       expect(explanation).toHaveFocus();
       expect(explanation).toHaveTextContent(item.feedbackConcept);
       if (wrong) {
@@ -76,7 +100,9 @@ it("Fracciones: muestra la causa después de decidir, por objetivo, nivel y modo
 const prior = projectRankedFractions(rows);
 const next = projectVisibleFractions(prior);
 const ranked: Candidate[] = next.map((r: { model: Candidate }) => r.model);
-const repaired = preview(ranked);
+const varied = projectVariedFractions(next);
+const current: Candidate[] = varied.map((r: { model: Candidate }) => r.model);
+const repaired = preview(current);
 
 function ranks(items: Candidate[]) {
   const groups = new Map<string, Set<number>>();
@@ -87,7 +113,9 @@ function ranks(items: Candidate[]) {
       const key = [item.family, item.level, item.mode, i].join("/");
       const set = groups.get(key) ?? new Set<number>();
       set.add(
-        step.choices.filter((x) => Number(x) < Number(step.choices[step.answerIndex])).length,
+        step.choices.filter(
+          (x) => Number(x) < Number(step.choices[step.answerIndex]),
+        ).length,
       );
       groups.set(key, set);
     }
@@ -121,7 +149,7 @@ for (const mode of ["quiz", "clasificar", "construir"] as const)
   it(
     "Fracciones: selector, foco y causas por ID en " + mode,
     () => {
-      const items = ranked.filter((q) => q.mode === mode);
+      const items = current.filter((q) => q.mode === mode);
       expect(items).toHaveLength(150);
       for (const item of items) {
         expect(
@@ -139,16 +167,21 @@ for (const mode of ["quiz", "clasificar", "construir"] as const)
           const result = vi.fn(),
             advance = vi.fn();
           const { container } = render(
-            <repaired.Card item={item} onNext={advance} onResult={result} isLast={false} />,
+            <repaired.Card
+              item={item}
+              onNext={advance}
+              onResult={result}
+              isLast={false}
+            />,
           );
           const feedback = () =>
             container.querySelector('[aria-label="Explicación del resultado"]');
           let cause: string | undefined;
           for (const [i, value] of answers.entries()) {
             expect(feedback()).toBeNull();
-            const target = Array.from(container.querySelectorAll("button")).find(
-              (b) => (b.textContent === value) === (wrong !== i),
-            )!;
+            const target = Array.from(
+              container.querySelectorAll("button"),
+            ).find((b) => (b.textContent === value) === (wrong !== i))!;
             if (i === wrong)
               cause =
                 mode === "clasificar"
@@ -158,7 +191,10 @@ for (const mode of ["quiz", "clasificar", "construir"] as const)
                       : item.optionExplanations)?.[target.textContent!];
             fireEvent.click(target);
           }
-          expect(result).toHaveBeenCalledExactlyOnceWith(wrong === -1, expect.any(String));
+          expect(result).toHaveBeenCalledExactlyOnceWith(
+            wrong === -1,
+            expect.any(String),
+          );
           expect(feedback()).toHaveFocus();
           expect(feedback()).toHaveTextContent(item.feedbackConcept);
           expect(feedback()).not.toHaveTextContent(/undefined|NaN/);
@@ -183,8 +219,9 @@ it("Fracciones: elimina la longitud única de la respuesta sin tocar al resto", 
       q.steps.some(
         (step, i) =>
           (i === 1 || q.mode === "construir") &&
-          step.choices.filter((v) => v.length === step.choices[step.answerIndex]!.length).length ===
-            1,
+          step.choices.filter(
+            (v) => v.length === step.choices[step.answerIndex]!.length,
+          ).length === 1,
       )
     );
   }
@@ -198,4 +235,38 @@ it("Fracciones: elimina la longitud única de la respuesta sin tocar al resto", 
     }
   }
   expect(affected).toBe(84);
+});
+
+it("Fracciones: evita acertar el MCD por nivel en Construir", () => {
+  function requireVariation(items: Candidate[]) {
+    for (const level of ["principiante", "intermedio", "avanzado"]) {
+      const group = items.filter(
+        (q) =>
+          q.level === level && q.mode === "construir" && q.family === "FR-01",
+      );
+      const keys = group.map(
+        (q) => q.steps[0]!.choices[q.steps[0]!.answerIndex],
+      );
+      expect(new Set(keys).size).toBeGreaterThan(1);
+    }
+  }
+  expect(() => requireVariation(ranked)).toThrow();
+  requireVariation(current);
+  ranks(current);
+  expect(reviewFractions(varied).inventory).toBe(
+    "3dfbb3cb270991afa9297f3dd86d588de7c4bdeb39e9af169e12342cdac41742",
+  );
+  for (const [i, q] of current.entries()) {
+    if (q.mode !== "construir" || q.family !== "FR-01")
+      expect(q).toBe(ranked[i]);
+    else {
+      expect(q.expected).toBe(ranked[i]!.expected);
+      for (const step of q.steps)
+        expect(
+          step.choices.filter(
+            (v) => v.length === step.choices[step.answerIndex]!.length,
+          ).length,
+        ).toBeGreaterThan(1);
+    }
+  }
 });
