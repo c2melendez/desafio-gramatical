@@ -75,8 +75,8 @@ function Home() {
  if(selected.repaso){
   const back=<Link to="/" search={{area:selected.area,tema:selected.tema,subtema:selected.subtema,modo:selected.modo,nivel:selected.nivel}} className="tile inline-block bg-card">← Volver a los juegos</Link>;
   if(selected.area==="espanol"&&selected.tema==="Comprensión lectora"&&selected.subtema==="Idea principal")return <ReadingCellCandidateShell selection={selected} back={back}/>;
-  if(supportsReview(selected.area,selected.tema,selected.subtema))return <OperationsReviewR5 back={back}/>;
   if(selected.area==="naturales"&&selected.tema==="Biología"&&selected.subtema==="Célula")return <CellReviewR4 back={back}/>;
+  if(supportsReview(selected.area,selected.tema,selected.subtema))return <OperationsReviewR5 back={back}/>;
   const selectedCandidate = reviewCandidateFor(selected);
   if(selectedCandidate)return <selectedCandidate.Preview back={back} context="student"/>;
  }
