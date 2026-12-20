@@ -1,22 +1,22 @@
 {
   "authority": "ROUTE_RDG_READY_ONLY_NO_SEMANTIC_PASS",
   "gate": {
-    "ci_run": 50658137836,
+    "ci_run": 50671172379,
     "ci": "SUCCESS",
-    "tested_sha": "ac3c87e0289029cca00fe2e963e7b1ad28df8b9a",
-    "head_sha": "ac3c87e0289029cca00fe2e963e7b1ad28df8b9a",
+    "tested_sha": "c205d225c1421236185ef4a2fd963707706d86ea",
+    "head_sha": "c205d225c1421236185ef4a2fd963707706d86ea",
     "event": "push",
     "jobs": [
-      156314655931,
-      156314781855,
-      156314781856
+      156358652434,
+      156358653456,
+      156358653890
     ],
     "browser_artifact": null,
-    "pages_run": 50658863669,
-    "pages_deploy_job": 156317522397,
+    "pages_run": 50672862174,
+    "pages_deploy_job": 156361419469,
     "pages": "LIVE_WHEN_OBSERVED",
-    "pages_sha": "ac3c87e0289029cca00fe2e963e7b1ad28df8b9a",
-    "revision_docente": "ac3c87e0289029cca00fe2e963e7b1ad28df8b9a",
+    "pages_sha": "c205d225c1421236185ef4a2fd963707706d86ea",
+    "revision_docente": "c205d225c1421236185ef4a2fd963707706d86ea",
     "bilateral": "NOT_RUN",
     "limits": "Repaso individual con plan UNI; sin lector de pantalla/dispositivo físico, aval docente ni validación empírica. C09 abierto; no PASS."
   },
