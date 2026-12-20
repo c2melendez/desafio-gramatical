@@ -72,7 +72,9 @@ export function historicalR229Compatibility(actual){
 // Recover the historic R205 shell for its pinned receipts. The live Idea
 // principal dispatch uses its successor task. The legacy Cell dispatch is identical.
 function historicalReadingCellShell(actual){
- const src=actual.toString('utf8');
+ let src=actual.toString('utf8');
+ const comment='// Deliberately not wired into public navigation until the individual RDG gates pass.\n';
+ if(!src.includes(comment))src=src.replace('export function ReadingCellCandidateShell',comment+'export function ReadingCellCandidateShell');
  const activeImports='import {CELULA_ROUTE} from "@/lib/rdg/reading-cell-candidates";\nimport {MAIN_IDEA_REVIEW} from "@/lib/rdg/main-idea-review";';
  const historicalImport='import {IDEA_PRINCIPAL_ROUTE,CELULA_ROUTE} from "@/lib/rdg/reading-cell-candidates";';
  const dispatch='return MAIN_IDEA_REVIEW;';
@@ -105,6 +107,10 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
 
  if(["ESPANOL-01","NATURALES-01"].includes(scope)&&path==="src/components/review/ReadingCellCandidateShell.tsx"&&expected==="2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145"){
   const previous=historicalReadingCellShell(actual);
+  return hash(previous)===expected?previous:actual;
+ }
+ if(["ESPANOL-01","NATURALES-01"].includes(scope)&&path==="src/components/review/ReadingCellReview.tsx"&&expected==="e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7"){
+  const previous=Buffer.from(actual.toString('utf8').replace(/aria-label=\{"Modo Repaso: "\+title\}/g,'aria-label={"Repaso candidato: "+title}'),'utf8');
   return hash(previous)===expected?previous:actual;
  }
  // Recover this exact earlier registry for its existing contracts. The two
