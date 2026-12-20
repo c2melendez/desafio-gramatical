@@ -287,6 +287,28 @@ jobs:
               assert len(candidate_ids) == 58
               assert page.evaluate('JSON.stringify(localStorage)') == before
               print('ADM_TEACHER_CANDIDATES: 58 exact review IDs, native feedback, no history or semantic PASS')
+              page.get_by_label('Subtema', exact=True).select_option('Fracciones · candidatos')
+              fractions = set()
+              for level, count in [('principiante',30),('intermedio',50),('avanzado',70)]:
+                  page.get_by_label('Nivel', exact=True).select_option(level)
+                  for mode in ['clasificar','quiz','construir']:
+                      page.get_by_label('Modalidad', exact=True).select_option(mode)
+                      expect(page.get_by_text('Candidato en REVIEW', exact=False)).to_be_visible()
+                      selector = page.get_by_label('Reactivo por ID')
+                      expect(selector.locator('option')).to_have_count(count)
+                      ids = {v.split('. ',1)[1] for v in selector.locator('option').all_text_contents()}
+                      assert len(ids) == count and not ids.intersection(fractions | all_ids | candidate_ids)
+                      fractions.update(ids)
+                      for index in (0, count-1):
+                          selector.select_option(str(index))
+                          exercise = page.get_by_role('region', name='Ejercicio matemático')
+                          for _ in range({'clasificar':3,'construir':2,'quiz':1}[mode]):
+                              exercise.get_by_role('button').first.press('Enter')
+                          expect(page.get_by_role('region', name='Explicación del resultado')).to_be_focused()
+                          page.get_by_role('button', name='Reintentar reactivo', exact=True).click()
+                          expect(exercise).to_be_visible()
+              assert len(fractions) == 450 and page.evaluate('JSON.stringify(localStorage)') == before
+              print('ADM_FRACTIONS_REVIEW: 450 IDs, 9 strata, 18 keyboard paths, no history or admission')
               print('ADM_TEACHER_GAME_REVIEW: 1350 unique native IDs, 27 strata, direct navigation; no semantic PASS')
               assert not errors, errors
               browser.close()

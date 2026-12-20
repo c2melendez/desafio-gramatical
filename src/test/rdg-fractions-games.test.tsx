@@ -4,6 +4,7 @@ import { createProportionsPreviewProvider as preview } from "../../qa/certificat
 import {
   projectFractionsGames,
   projectRankedFractions,
+  projectVisibleFractions,
 } from "../../qa/certification/rdg/fractions-game-candidates.mjs";
 import { reviewFractions } from "../../qa/certification/rdg/fractions-game-review.mjs";
 import type { ProportionsGameCandidate as Candidate } from "../../qa/certification/rdg/proportions-game-preview";
@@ -72,7 +73,8 @@ it("Fracciones: muestra la causa después de decidir, por objetivo, nivel y modo
   expect(scopes.size).toBe(54);
 }, 60000);
 
-const next = projectRankedFractions(rows);
+const prior = projectRankedFractions(rows);
+const next = projectVisibleFractions(prior);
 const ranked: Candidate[] = next.map((r: { model: Candidate }) => r.model);
 const repaired = preview(ranked);
 
@@ -97,6 +99,9 @@ it("Fracciones: detecta el rango fijo de R2 y conserva los estímulos y las clas
   expect(() => ranks(models)).toThrow();
   ranks(ranked);
   expect(reviewFractions(next).inventory).toBe(
+    "a8a210123bdc666c848a13fccdd9028c3bfa8141a2fcd784c0fafe1a9dc08d49",
+  );
+  expect(reviewFractions(prior).inventory).toBe(
     "c33062524902e33817206fec67ca9dd3a016835c89680bf3b8153c4b82f6bf9a",
   );
   for (const [i, q] of ranked.entries()) {
@@ -169,3 +174,28 @@ for (const mode of ["quiz", "clasificar", "construir"] as const)
     },
     60000,
   );
+
+it("Fracciones: elimina la longitud única de la respuesta sin tocar al resto", () => {
+  let affected = 0;
+  function cue(q: Candidate) {
+    return (
+      q.mode !== "clasificar" &&
+      q.steps.some(
+        (step, i) =>
+          (i === 1 || q.mode === "construir") &&
+          step.choices.filter((v) => v.length === step.choices[step.answerIndex]!.length).length ===
+            1,
+      )
+    );
+  }
+  for (const [i, q] of ranked.entries()) {
+    expect(cue(q)).toBe(false);
+    if (!cue(prior[i].model)) expect(next[i]).toBe(prior[i]);
+    else {
+      affected++;
+      expect(next[i].r3_hash).toBe(prior[i].candidate_hash);
+      expect(next[i].candidate_hash).not.toBe(prior[i].candidate_hash);
+    }
+  }
+  expect(affected).toBe(84);
+});

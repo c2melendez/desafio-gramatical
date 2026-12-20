@@ -382,3 +382,64 @@ export function projectRankedFractions(rows = projectFractionsGames()) {
     return { ...row, r2_hash: row.candidate_hash, candidate_hash: hash(model), model };
   });
 }
+
+// A unique digit count can reveal a quantity even after shuffling and rank
+// balancing. Keep the frozen R3 projection available for replay.
+export function projectVisibleFractions(rows = projectRankedFractions()) {
+  return rows.map((row) => {
+    const q = row.model;
+    if (q.mode === "clasificar") return row;
+    function adjust(step, first, reasons) {
+      const answer = step.choices[step.answerIndex];
+      if (step.choices.filter((v) => v.length === answer.length).length > 1) return [step, reasons];
+      const [f, n, s] = q.oracle.inputs;
+      const k = s + 2;
+      const [, [, ...early], earlyWhy, late, lateWhy] = design(f, n, s);
+      const errors = (first ? early : late)
+        .slice(1)
+        .map((v, i) => [v, (first ? earlyWhy : lateWhy)[i]]);
+      errors.push(...additionalErrors(q.oracle.inputs, first));
+      if (f === 3 && !first)
+        errors.push(
+          [n, "Usaste el tamaño de parte del primer lote en ambos talleres."],
+          [n + 1, "Diste el tamaño de una parte del segundo lote."],
+        );
+      if (f === 2 && first)
+        errors.push([n + 2, "Sumaste la diferencia de numeradores al volumen de una parte."]);
+      if (f === 4 && !first)
+        errors.push([
+          2 * k * n + 1,
+          "Al convertir el segundo volumen omitiste dos unidades de su numerador.",
+        ]);
+      const matching = errors.filter(
+        ([v]) => String(v).length === answer.length && v !== Number(answer) && v > 0,
+      );
+      assert.ok(matching.length, q.id);
+      const [v, why] = matching[parseInt(hash(q.id)[1], 16) % matching.length];
+      const indexes = step.choices.map((_, i) => i).filter((i) => i !== step.answerIndex);
+      const side = indexes.filter(
+        (i) => Number(step.choices[i]) < Number(answer) === v < Number(answer),
+      );
+      const candidates = side.length ? side : indexes;
+      const i = candidates[parseInt(hash(q.id)[2], 16) % candidates.length];
+      const feedback = { ...reasons };
+      delete feedback[step.choices[i]];
+      feedback[v] = why;
+      return [{ ...step, choices: step.choices.with(i, String(v)) }, feedback];
+    }
+    const [first, start] =
+      q.mode === "construir"
+        ? adjust(q.steps[0], true, q.stepOptionExplanations)
+        : [q.steps[0], q.stepOptionExplanations];
+    const [last, end] = adjust(q.steps[1], false, q.optionExplanations);
+    if (first === q.steps[0] && last === q.steps[1]) return row;
+    const model = {
+      ...q,
+      steps: [first, last],
+      options: last.choices,
+      optionExplanations: end,
+      stepOptionExplanations: start,
+    };
+    return { ...row, r3_hash: row.candidate_hash, candidate_hash: hash(model), model };
+  });
+}

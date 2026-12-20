@@ -16,6 +16,13 @@ import {readFileSync} from "node:fs";
 import {basicMainIdeaChoiceCandidates} from "./src/lib/main-idea-basic-choice-repair.ts";
 import {intermediateMainIdeaChoiceCandidates} from "./src/lib/main-idea-intermediate-choice-repair.ts";
 import {advancedMainIdeaChoiceCandidates} from "./src/lib/main-idea-advanced-choice-repair.ts";
+import {projectVisibleFractions} from "./qa/certification/rdg/fractions-game-candidates.mjs";
+const reviewed=projectVisibleFractions();
+const inventory=reviewed.map(({id,previous_hash,candidate_hash,objective,lesson,transfer})=>[id,previous_hash,candidate_hash,objective,lesson,transfer]);
+if(reviewed.length!==450||new Set(reviewed.map(r=>r.id)).size!==450||
+ reviewed.some(r=>r.status!=="REVIEW"||r.model.subtopic!=="Fracciones")||
+ createHash("sha256").update(JSON.stringify(inventory)).digest("hex")!=="a8a210123bdc666c848a13fccdd9028c3bfa8141a2fcd784c0fafe1a9dc08d49")throw Error("Fraction preview drift");
+const fractions=reviewed.map(r=>r.model);
 const proportions=projectProportionsGames().map(r=>r.model);
 const ideaModels=[...basicMainIdeaChoiceCandidates(),...intermediateMainIdeaChoiceCandidates(),...advancedMainIdeaChoiceCandidates()];
 // Siete Quiz de base en REVIEW, separados de las composiciones.
@@ -38,8 +45,8 @@ const contrasts=["principiante","intermedio","avanzado"].flatMap((level,i)=>{
 if(selected.length!==36||new Set(contrasts.map(q=>q.id)).size!==36||
  !contrasts.every(q=>selected.find(r=>r.id===q.id)?.content_sha256===createHash("sha256").update(JSON.stringify(q)).digest("hex")))
  throw Error("Vocabulary source contrast drift");
-process.stdout.write(JSON.stringify({proportions,idea,vocabulary,contrasts}));
-`], {encoding:"utf8"});
+process.stdout.write(JSON.stringify({fractions,proportions,idea,vocabulary,contrasts}));
+`], {encoding:"utf8",maxBuffer:4*1024*1024});
 
 export default defineConfig({
   base: "/desafio-gramatical/",
