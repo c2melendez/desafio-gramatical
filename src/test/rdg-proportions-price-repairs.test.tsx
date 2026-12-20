@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import { vi, expect, it } from "vitest";
 import { createHash } from "node:crypto";
+import { emptyRotation, parseRotation, recordRotation, selectRotation } from "@/lib/rotation";
 import { mathM3R197CandidatePool } from "@/lib/math-m3";
 import { MATH_LEVELS, MATH_MODES } from "@/lib/math-m1";
 import {
@@ -161,4 +162,59 @@ it("rejects a fixed numeric rank even when button positions vary", () => {
     item.options = step.choices;
   }
   expect(() => checkRanks(mutant)).toThrow();
+});
+
+it("preserves exposure, correction and ten-round selection for all 450 reviewed identities", () => {
+  const pins = new Map(rows.map((r) => [r.id, r]));
+  const ids = (pool: readonly { id: string }[]) => pool.map((q) => q.id);
+  const observed = new Set<string>();
+  for (const level of MATH_LEVELS) {
+    for (const mode of MATH_MODES) {
+      const active = mathM3R197CandidatePool("Aritmética", "Proporciones", level, mode);
+      const staged = preview.pool("Aritmética", "Proporciones", level, mode);
+      const size = { principiante: 30, intermedio: 50, avanzado: 70 }[level];
+      const verifyPool = (bank: typeof staged) => {
+        expect(bank).toHaveLength(size);
+        expect(ids(bank)).toEqual(ids(active));
+        bank.forEach((q, i) => {
+          const pin = pins.get(q.id)!;
+          expect(hash(active[i])).toBe(pin.previous_hash);
+          expect(hash(q)).toBe(pin.candidate_hash);
+          expect(pin.candidate_hash).not.toBe(pin.previous_hash);
+        });
+      };
+      verifyPool(staged);
+      // A missing preview item silently falls back to the active item with the same ID.
+      const incomplete = createProportionsPreviewProvider(
+        candidates.filter((q) => q.id !== active[0]!.id),
+      ).pool("Aritmética", "Proporciones", level, mode);
+      expect(ids(incomplete)).toEqual(ids(active));
+      expect(() => verifyPool(incomplete)).toThrow();
+      expect(() => verifyPool(staged.slice(1))).toThrow();
+      expect(() => selectRotation([...staged, staged[0]!], emptyRotation(), 10)).toThrow();
+      for (const draw of [0.01, 0.43, 0.91]) {
+        let history = emptyRotation();
+        const pick = (pool: typeof staged) => selectRotation(pool, history, 10, () => draw);
+        for (let game = 0; game < size / 10; game++) {
+          const initial = structuredClone(history);
+          const group = pick(staged);
+          expect(group).toHaveLength(10);
+          expect(ids(group)).toEqual(ids(pick(active)));
+          expect(history).toEqual(initial);
+          for (const q of group) {
+            expect(history.seen).not.toContain(q.id);
+            observed.add(q.id);
+            history = recordRotation(history, q.id, game !== 0 || q !== group[0]);
+          }
+          expect(parseRotation(JSON.stringify(history), ids(active))).toEqual(history);
+        }
+        expect(history.seen).toHaveLength(size);
+        const retry = pick(staged);
+        expect(retry[0]!.id).toBe(history.incorrect[0]);
+        expect(retry.every((q) => !history.last.includes(q.id))).toBe(true);
+        expect(recordRotation(history, retry[0]!.id, true).incorrect).toEqual([]);
+      }
+    }
+  }
+  expect(observed).toEqual(new Set(pins.keys()));
 });
