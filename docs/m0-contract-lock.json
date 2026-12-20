@@ -1,14 +1,14 @@
 {
-  "version": 52,
-  "scope": "ADM · Idea principal R243, cohorte de 17 sucesores con clave preservada",
-  "baseline_main": "99ada6254226cacba64dc1da555f8acf67ada347",
+  "version": 53,
+  "scope": "ADM · Vocabulario en contexto R251, cinco sucesores base servidos en el pool Quiz",
+  "baseline_main": "e793663d973e2810a942f3086b2e4f8caa0384ea",
   "hash_algorithm": "git-blob-sha1",
   "files": {
     "src/lib/phuma-catalog.ts": "059cc139787d59d6342f4a5bd3a9214fc8b338ac",
     "src/lib/coverage.ts": "4f08416a6f8bcc78b26af48234e0f54ae8d5d82d",
     "src/lib/rotation.ts": "67db478e704c3d2326eda1f2281166d126febb07",
     "src/lib/grammar.ts": "767f866b55e6ca7143590511b4ca29172592e63f",
-    "src/lib/reading.ts": "0eadc3889d931ed5ae54b06d5793db12a859a466",
+    "src/lib/reading.ts": "b106d56d2b9107843c993ea2880436470867666e",
     "src/lib/writing.ts": "623c4d4c2429fd340a52359a80a44dcc83425094",
     "src/routes/index.tsx": "4273c3c2789af9db4b0639f9574ba1c9b33d7596",
     "src/routes/jugar.tsx": "a1e4f4e2fad6cd392c901a145d32743bb38cac04",
