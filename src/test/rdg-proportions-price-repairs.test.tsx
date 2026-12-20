@@ -129,3 +129,36 @@ for (const level of MATH_LEVELS)
     },
     60000,
   );
+
+function checkRanks(models: ProportionsGameCandidate[]) {
+  const groups = new Map<string, Set<number>>();
+  for (const item of models) {
+    if (item.mode === "clasificar") continue;
+    for (const [step, data] of item.steps.entries()) {
+      if (step === 0 && item.mode === "quiz") continue;
+      const key = [item.level, item.mode, step].join("/");
+      const values = data.choices.map(Number);
+      const target = values[data.answerIndex]!;
+      const ranks = groups.get(key) ?? new Set<number>();
+      ranks.add(values.filter((v) => v < target).length);
+      groups.set(key, ranks);
+      expect(values.filter((v) => Number.isInteger(v) === Number.isInteger(target)).length)
+        .toBeGreaterThan(1);
+    }
+  }
+  expect(groups.size).toBe(9);
+  for (const ranks of groups.values()) expect(ranks.size).toBe(4);
+}
+
+it("rejects a fixed numeric rank even when button positions vary", () => {
+  const models = repaired.map(({ model }) => model);
+  checkRanks(models);
+  const mutant = structuredClone(models);
+  for (const item of mutant) {
+    if (item.mode !== "quiz" || item.level !== "principiante") continue;
+    const step = item.steps[1]!;
+    step.choices = step.choices.map((_, i) => String(1 + ((4 + i - step.answerIndex) % 4)));
+    item.options = step.choices;
+  }
+  expect(() => checkRanks(mutant)).toThrow();
+});
