@@ -79,7 +79,11 @@ export const OPERATIONS_ROUTE = {
  ] as readonly ReviewTask[]
 } as const;
 <<<<<<< HEAD
+<<<<<<< HEAD
 export function supportsReview(area:string,topic:string,subtopic:string){return area==="matematicas"&&topic==="Aritmética"&&subtopic==="Operaciones";}
 =======
 export function supportsReview(area:string,topic:string,subtopic:string){return (area==="matematicas"&&topic==="Aritmética"&&subtopic==="Operaciones")||(area==="espanol"&&topic==="Comprensión lectora"&&subtopic==="Idea principal")||(area==="naturales"&&topic==="Biología"&&subtopic==="Célula");}
 >>>>>>> 52e476f (ADM Célula: marcar Célula como supportsReview)
+=======
+export function supportsReview(area:string,topic:string,subtopic:string){return area==="matematicas"&&topic==="Aritmética"&&subtopic==="Operaciones";}
+>>>>>>> 632f803 (Revertir sobrecarga de supportsReview; mantener ramas explícitas)

@@ -13,7 +13,11 @@ for(const s of selections)it(s.subtema+" candidate shell preserves contextual re
  for(const link of screen.getAllByRole("link",{name:"Volver a los juegos"}))expect(link).toHaveAttribute("href",href);
  expect(JSON.stringify(localStorage)).toBe(before);
  expect(resolveReviewCandidate({...s,subtema:"Operaciones"})).toBeNull();
+<<<<<<< HEAD
  expect(supportsReview(s.area,s.tema,s.subtema)).toBe(s.subtema==="Idea principal");
+=======
+ expect(supportsReview(s.area,s.tema,s.subtema)).toBe(false);
+>>>>>>> 632f803 (Revertir sobrecarga de supportsReview; mantener ramas explícitas)
 });
 
 const idea = selections[0];
