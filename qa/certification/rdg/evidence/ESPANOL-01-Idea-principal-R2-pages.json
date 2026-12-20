@@ -1,0 +1,78 @@
+{
+  "authority": "ROUTE_RDG_READY_ONLY_NO_SEMANTIC_PASS",
+  "gate": {
+    "ci_run": 50658137836,
+    "ci": "SUCCESS",
+    "tested_sha": "ac3c87e0289029cca00fe2e963e7b1ad28df8b9a",
+    "head_sha": "ac3c87e0289029cca00fe2e963e7b1ad28df8b9a",
+    "event": "push",
+    "jobs": [
+      156314655931,
+      156314781855,
+      156314781856
+    ],
+    "browser_artifact": null,
+    "pages_run": 50658863669,
+    "pages_deploy_job": 156317522397,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "ac3c87e0289029cca00fe2e963e7b1ad28df8b9a",
+    "revision_docente": "ac3c87e0289029cca00fe2e963e7b1ad28df8b9a",
+    "bilateral": "NOT_RUN",
+    "limits": "Repaso individual con plan UNI; sin lector de pantalla/dispositivo físico, aval docente ni validación empírica. C09 abierto; no PASS."
+  },
+  "source": "qa/certification/rdg/evidence/R205-reading-cell-publication.json",
+  "scopes": [
+    {
+      "area": "espanol",
+      "topic": "Comprensión lectora",
+      "subtopic": "Idea principal"
+    }
+  ],
+  "browser_results": [
+    {
+      "route": "reading",
+      "engine": "chromium",
+      "profile": "desktop",
+      "activities": 6,
+      "lab": 4,
+      "transfer": 3,
+      "status": "PASS"
+    },
+    {
+      "route": "reading",
+      "engine": "chromium",
+      "profile": "mobile",
+      "activities": 6,
+      "lab": 4,
+      "transfer": 3,
+      "status": "PASS"
+    },
+    {
+      "route": "reading",
+      "engine": "firefox",
+      "profile": "desktop",
+      "activities": 6,
+      "lab": 4,
+      "transfer": 3,
+      "status": "PASS"
+    },
+    {
+      "route": "reading",
+      "engine": "firefox",
+      "profile": "mobile",
+      "activities": 6,
+      "lab": 4,
+      "transfer": 3,
+      "status": "PASS"
+    }
+  ],
+  "transfer_ids": [
+    "IP-T1",
+    "IP-T2",
+    "IP-T3"
+  ],
+  "candidate_ids": 375,
+  "c09": "OPEN",
+  "semantic_pass": 0,
+  "revision_note": "R2 vincula el plan UNI (0078c94b86cb) y main-idea-review.ts; conserva R205 como historia."
+}

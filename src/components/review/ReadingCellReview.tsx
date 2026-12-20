@@ -18,12 +18,12 @@ export function ReadingCellReview({route}:{route:Route}){
  useEffect(()=>{if(moveFocus.current){moveFocus.current=false;headingRef.current?.focus()}},[index]);
  const restart=()=>{if(index===0)headingRef.current?.focus();else moveFocus.current=true;setIndex(0);setShown(0);setChosen(null);setScore(0);setDecision(null)};
  const title=route.id===IDEA_PRINCIPAL_ROUTE.id?"Idea principal":"Célula";
- if(!task)return <section aria-label={"Repaso candidato: "+title}><h2 ref={headingRef} tabIndex={-1}>Transferencia completada</h2><p role="status">Aciertos de transferencia: {score} de {route.transfer.length}</p><button onClick={restart}>Reiniciar repaso</button></section>;
+ if(!task)return <section aria-label={"Modo Repaso: "+title}><h2 ref={headingRef} tabIndex={-1}>Transferencia completada</h2><p role="status">Aciertos de transferencia: {score} de {route.transfer.length}</p><button onClick={restart}>Reiniciar repaso</button></section>;
  const bridge=guided?(task.bridge??[]):[];
  const discovery=guided?DISCOVERY[task.id]:undefined;
  const revealed=!guided||shown===bridge.length;
  const ready=revealed&&(!discovery||decision===discovery[2]);
- return <section aria-label={"Repaso candidato: "+title} className="space-y-4">
+ return <section aria-label={"Modo Repaso: "+title} className="space-y-4">
   <h2 className="text-xl font-bold">{title} · {guided?"Descubrimiento guiado":"Transferencia inédita"}</h2>
   <p aria-live="polite">Actividad {index+1} de {tasks.length}</p><progress aria-label="Avance del repaso" value={index} max={tasks.length}/>
   {guided&&route.id===CELULA_ROUTE.id&&<><CellFoundationMap/><CellApplicationLab/></>}
