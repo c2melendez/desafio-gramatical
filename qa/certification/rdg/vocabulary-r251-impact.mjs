@@ -5,7 +5,8 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {projectR251} from './vocabulary-r251.mjs';
-import {readingPool} from '../../../src/lib/reading.ts';
+// Tras la activación R251 la línea base es el pool servido antes de activar.
+import {historicalReadingPool as readingPool} from './vocabulary-r251-activation.mjs';
 import {m2ReadingPool} from '../../../src/lib/m2-reading.ts';
 import {m3ReadingPool} from '../../../src/lib/m3-reading.ts';
 import {vocabularyM2} from '../../../src/lib/vocabulary-quiz-m2.ts';

@@ -1,5 +1,6 @@
 // Private review only. Preserve the selected source, all four alternatives and
 // the keyed position. Never change the active pool or inherit an adjudication.
+import {historicalReadingPool} from './vocabulary-r251-activation.mjs';
 import {selectFrozen} from '../select-frozen.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -145,7 +146,9 @@ export function freezeReadingPreview(idea,vocabulary){
   // La vista previa se define sobre las predecesoras de R205: el pool servido puede
   // haber activado una cohorte R243, pero la identidad histórica sigue en la fuente.
   const historical=new Map(MAIN_IDEA_CHOICE_CASES.map(q=>[q.id,q]));
-  const baseline=subject==='IP'?live.map(x=>({...x,item:historical.get(x.item.id)??x.item})):live;
+  // R251 activó cinco bases de Vocabulario; la selección R2 sigue fijando sus predecesoras.
+  const vocabHistorical=new Map(['principiante','intermedio','avanzado'].flatMap(level=>historicalReadingPool(level,scope.subtopic,'quiz').map(q=>[q.id,q])));
+  const baseline=subject==='IP'?live.map(x=>({...x,item:historical.get(x.item.id)??x.item})):live.map(x=>({...x,item:vocabHistorical.get(x.item.id)??x.item}));
   const prior=selectFrozen(baseline,base,hash);
   const pins=base.items.map(({id,content_sha256,objective_ids},i)=>{
    if(subject==='IP')assert.deepEqual(objective_ids,['IP-03'],id);

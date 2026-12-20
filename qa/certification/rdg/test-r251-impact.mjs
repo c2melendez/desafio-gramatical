@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {observeR251Impact,verifyR251Impact,simulateLivePool,sha256Json} from './vocabulary-r251-impact.mjs';
 import {verifyR3Preview,buildR3Preview,PATHS,stringifyJson} from './vocabulary-r251-r3.mjs';
 import {projectR251} from './vocabulary-r251.mjs';
+import {verifyR251Activation,observeR251Activation} from './vocabulary-r251-activation.mjs';
 
 test('R251 impacto nativo por ID y huella: 36 admitidos, 29 content_hash cambian, 0 visible; R3 preview sin PASS ni activación',()=>{
  const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v242.json'));
@@ -56,9 +57,11 @@ test('R251 impacto nativo por ID y huella: 36 admitidos, 29 content_hash cambian
   assert.equal(entry.sha256,createHash('sha256').update(stringifyJson(cur)).digest('hex'));
   assert.equal(entry.sha256,createHash('sha256').update(readFileSync(PATHS[key+'_candidate'])).digest('hex'));
  }
- // selections activas y continuidad no cableadas.
- assert.deepEqual(front.selection_paths,[PATHS.base_previous,PATHS.m2_previous,PATHS.m3_previous]);
- assert.ok(preview.proposed_selection_paths.every(p=>!front.selection_paths.includes(p)));
+ // R251 activación: solo la selección base R3 queda cableada; M2/M3 conservan R240/R241
+ // porque las composiciones admitidas no cambian en el pool servido.
+ assert.deepEqual(front.selection_paths,[PATHS.base_candidate,PATHS.m2_previous,PATHS.m3_previous]);
+ assert.ok(preview.proposed_selection_paths.filter(p=>p!==PATHS.base_candidate).every(p=>!front.selection_paths.includes(p)));
+ assert.deepEqual(verifyR251Activation(JSON.parse(readFileSync(front.r251_activation_path))),{quiz_items:150,activated:5,coincident_not_activated:2,base_unchanged:40,m2_unchanged:55,m3_unchanged:50,admitted_compositions_changed:0,new_pass:0,registered_pass:36});
  assert.equal(front.registered_pass,36);assert.equal(front.selected,43);assert.equal(front.remaining,7);
  assert.equal(preview.applied,false);
  assert.deepEqual(preview.decisions,{pass:0,activation:false,ledger_updated:false,selection_paths_updated:false});
@@ -102,4 +105,29 @@ test('R251 impacto nativo por ID y huella: 36 admitidos, 29 content_hash cambian
  assert.throws(()=>verifyR3Preview(x.preview,{manifests:x.manifests,impact,rows}),/no coincide/);
  x=clone();x.preview.pending=x.preview.pending.filter(t=>!t.includes('H y rúbrica'));
  assert.throws(()=>verifyR3Preview(x.preview,{manifests:x.manifests,impact,rows}),/no coincide|Pendientes/);
+});
+
+test('R251 activación: cinco bases servidas, composiciones intactas, sin PASS ni admisión',async()=>{
+ const {readingPool}=await import('../../../src/lib/reading.ts');
+ const record=JSON.parse(readFileSync('qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R251-activation.json'));
+ const impact=JSON.parse(readFileSync('qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R251-impact.json'));
+ const selection=JSON.parse(readFileSync(PATHS.base_candidate));
+ assert.deepEqual(observeR251Activation({impact,selection}),record);
+ assert.deepEqual(record.not_activated,['reading-avanzado-8-3--quiz','reading-intermedio-5-3--quiz']);
+ const served=new Map(['principiante','intermedio','avanzado'].flatMap(l=>readingPool(l,'Vocabulario en contexto','quiz').map(q=>[q.id,sha256Json(q)])));
+ for(const r of impact.records)assert.equal(served.get(r.id),r.before_live_hash,r.id);
+ for(const a of record.activated)assert.equal(served.get(a.id),impact.base_successors.find(b=>b.id===a.id).after_live_hash,a.id);
+ // Negativos: selección con predecesora, recibo con PASS o admisión, cohorte ampliada.
+ const stale=structuredClone(selection);
+ stale.items.find(i=>i.id===record.activated[0].id).content_sha256=record.activated[0].predecessor_sha256;
+ assert.throws(()=>observeR251Activation({impact,selection:stale}),/no apunta al sucesor/);
+ const coinc=structuredClone(selection);
+ coinc.items.find(i=>i.id===record.not_activated[0]).content_sha256='0'.repeat(64);
+ assert.throws(()=>observeR251Activation({impact,selection:coinc}),/coincidente alterada/);
+ for(const mutate of [r=>{r.summary.new_pass=1;},r=>{r.decisions.admission=true;},r=>{r.activated.pop();},r=>{r.authority='PASS';}]){
+  const bad=structuredClone(record);mutate(bad);
+  assert.throws(()=>verifyR251Activation(bad,{impact,selection}),/Autoridad|no coincide|PASS/);
+ }
+ const ghost=structuredClone(impact);ghost.base_successors[0].after_live_hash='0'.repeat(64);
+ assert.throws(()=>observeR251Activation({impact:ghost,selection}),/no coincide con R251/);
 });

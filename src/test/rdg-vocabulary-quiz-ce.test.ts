@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { readingPool } from "@/lib/reading";
+import { readingPool, readingSeedPool } from "@/lib/reading";
+import { VOCABULARY_R251_SUCCESSORS } from "@/lib/vocabulary-quiz-r251";
 import {
   AVANZADO_6_PASSAGE,
   prepareAvanzado6M2Alignments,
@@ -57,7 +58,17 @@ const witnesses = [
 ] as const;
 
 const levels = ["principiante", "intermedio", "avanzado"] as const;
-const live = () => levels.flatMap((level) => readingPool(level, "Vocabulario en contexto", "quiz"));
+// R251 sirve cinco sucesores base; estas reparaciones parten de las predecesoras históricas.
+const R251_IDS = new Set(VOCABULARY_R251_SUCCESSORS.map(({ id }) => id));
+const live = () =>
+  levels.flatMap((level) => {
+    const seed = new Map(
+      readingSeedPool(level, "Vocabulario en contexto", "quiz").map((q) => [q.id, q]),
+    );
+    return readingPool(level, "Vocabulario en contexto", "quiz").map((q) =>
+      R251_IDS.has(q.id) ? seed.get(q.id)! : q,
+    );
+  });
 
 describe("ADM C/E · Vocabulario en contexto", () => {
   it("reconstruye siete respuestas y confronta cada opción con el pasaje", () => {

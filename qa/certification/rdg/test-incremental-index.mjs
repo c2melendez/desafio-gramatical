@@ -1040,7 +1040,8 @@ test('ESPANOL-01 keeps Idea principal independent of the seven Vocabulario Quiz'
  const contract=JSON.parse(readFileSync(contract_path));
  const idea=JSON.parse(readFileSync('qa/certification/rdg/continuity-v237.json')).fronts.find(f=>f.scope.subtopic==='Idea principal');
  const vocab={block_id:contract.block_id,scope:contract.subtopic_scope,phase:'P2',rdg_status:contract.status,contract_path,
-  selection_paths:['qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R2-base-quiz.json'],ledger_paths:[]};
+  // R251: la selección base vigente fija los cinco sucesores servidos.
+  selection_paths:['qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R3-base-quiz-candidate.json'],ledger_paths:[]};
  const live=await loadOperationalFront(vocab);
  assert.deepEqual(live.stale_dependencies,[]);
  assert.equal(live.counts.revalidation,0);assert.equal(live.counts.review,7);
@@ -1201,12 +1202,14 @@ test('R238: selección IP-03 por hash y separación de Vocabulario en ESPANOL-01
  // Reconstruye el pool del corte v238 para las bases de Idea principal: la
  // activación R243 cambió el pool vivo, no la identidad histórica del test.
  const historical=new Map(MAIN_IDEA_CHOICE_CASES.map(q=>[q.id,q]));
+ // R251 activó cinco bases de Vocabulario después del corte v238.
+ const {historicalReadingPool:vocabHistorical}=await import('./vocabulary-r251-activation.mjs');
  const fronts=checkpoint.fronts.filter(f=>f.block_id==='ESPANOL-01'&&f.phase==='P2');
  const indexes=[];
  for(const f of fronts){
   const manifest=JSON.parse(readFileSync(f.selection_paths[0]));
   const rows=['principiante','intermedio','avanzado'].flatMap(level=>
-   readingPool(level,f.scope.subtopic,'quiz').map(item=>({item:historical.get(item.id)??item,row:{...f.scope,level,mode:'quiz'}})));
+   vocabHistorical(level,f.scope.subtopic,'quiz').map(item=>({item:historical.get(item.id)??item,row:{...f.scope,level,mode:'quiz'}})));
   const inventory=new Map(rows.map(({item})=>[item.id,hash(item)]));
   const index=await loadFront(f,undefined,()=>inventory);
   assert.deepEqual(index.stale_dependencies,[]);
@@ -1500,7 +1503,10 @@ test('R240: solo quince sustituciones exactas en 450 plazas, M4 y PC por ID',asy
   }
  }
  assert.deepEqual(changed.filter(id=>id.startsWith('m2-')).sort(),rows.map(r=>r.id).sort());
- assert.equal(changed.filter(id=>!id.startsWith('m2-')).length,21);
+ // R251: las cinco bases activadas difieren del semilla; las 21 M3 siguen igual.
+ const {R251_ACTIVE_IDS}=await import('./vocabulary-r251-activation.mjs');
+ assert.deepEqual(changed.filter(id=>R251_ACTIVE_IDS.includes(id)).sort(),[...R251_ACTIVE_IDS]);
+ assert.equal(changed.filter(id=>!id.startsWith('m2-')&&!R251_ACTIVE_IDS.includes(id)).length,21);
  for(const r of rows){
   const {id,candidate:q,candidate_sha256:h}=r.candidate.sourceIds.includes('reading-principiante-1-3--quiz')?reviewOrchardAgreement(r):r;
   const {sourceContrast,...base}=models.get(id);
@@ -1524,6 +1530,8 @@ test('R240: solo quince sustituciones exactas en 450 plazas, M4 y PC por ID',asy
 
 test('R241: tres decisiones antes de ver las combinaciones, sin crédito parcial',async()=>{
  const {readingPool,readingSeedPool}=await import('../../../src/lib/reading.ts');
+ const {VOCABULARY_R251_SUCCESSORS}=await import('../../../src/lib/vocabulary-quiz-r251.ts');
+ const R251_SERVED=new Map(VOCABULARY_R251_SUCCESSORS.map(q=>[q.id,q]));
  const {sourceColumns,sourceQuestions,gradeSources}=await import('../../../src/lib/vocabulary-source-check.ts');
  const {reviewVocabularyWords,reviewOrchardAgreement}=await import('./vocabulary-r237.mjs');
  const read=p=>JSON.parse(readFileSync(p));
@@ -1534,6 +1542,7 @@ test('R241: tres decisiones antes de ver las combinaciones, sin crédito parcial
   const seed=readingSeedPool(level,front.scope.subtopic,'quiz');
   for(const item of readingPool(level,front.scope.subtopic,'quiz')){
    if(item.sourceContrast&&item.id.startsWith("m3-"))delivered.set(item.id,item);
+   else if(R251_SERVED.has(item.id))assert.deepEqual(item,R251_SERVED.get(item.id));
    else if(!item.id.startsWith('m2-'))assert.deepEqual(item,seed.find(s=>s.id===item.id));
   }
  }
@@ -1860,7 +1869,8 @@ test('Pages conserva los 43 sucesores de lectura por identidad sin sustituir las
   const verify=changed=>rows===idea?freezeReadingPreview(changed,vocabulary):freezeReadingPreview(idea,changed);
   const [first,second,...rest]=rows;
   const {MAIN_IDEA_CHOICE_CASES}=await import('../../../src/lib/main-idea-choice-cases.ts');
-  const predecessor=rows===idea?MAIN_IDEA_CHOICE_CASES.find(q=>q.id===first.id):readingPool(first.level,first.subtopic,'quiz').find(q=>q.id===first.id);
+  const {historicalReadingPool}=await import('./vocabulary-r251-activation.mjs');
+  const predecessor=rows===idea?MAIN_IDEA_CHOICE_CASES.find(q=>q.id===first.id):historicalReadingPool(first.level,first.subtopic,'quiz').find(q=>q.id===first.id);
   assert.ok(predecessor);
   assert.throws(()=>verify([predecessor,second,...rest]),/Hash obsoleto/);
   assert.throws(()=>verify([{...first,explanation:first.explanation+'!'},second,...rest]),/Hash obsoleto/);

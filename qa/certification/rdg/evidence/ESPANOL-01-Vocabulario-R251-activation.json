@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "authority": "ACTIVATED_REVIEW_NO_PASS",
+  "repository": "c2melendez/desafio-gramatical",
+  "scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Vocabulario en contexto",
+    "mode": "quiz"
+  },
+  "method": "served_pool_override_after_seed_composition",
+  "impact_sha256": "c908f9084e569e10b9e9ad221024f279f7768f8fb28c68d25d887fc575d4742c",
+  "selection_path": "qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R3-base-quiz-candidate.json",
+  "selection_sha256": "ad0820392177fe26f5d1cc6799d1a6ea8c6ef76d5e8be1eaa7f10f7798ec50bb",
+  "summary": {
+    "quiz_items": 150,
+    "activated": 5,
+    "coincident_not_activated": 2,
+    "base_unchanged": 40,
+    "m2_unchanged": 55,
+    "m3_unchanged": 50,
+    "admitted_compositions_changed": 0,
+    "new_pass": 0,
+    "registered_pass": 36
+  },
+  "activated": [
+    {
+      "id": "reading-avanzado-6-3--quiz",
+      "level": "avanzado",
+      "predecessor_sha256": "3adf45f62c2fa981111b5577e75e3f66e9928d998e03266a7895b23813359c96",
+      "served_sha256": "a709dcab88f5efc155b6961ca6beace06590039c6d57155b2ec612fb417be2cf",
+      "key_index_preserved": true
+    },
+    {
+      "id": "reading-avanzado-7-3--quiz",
+      "level": "avanzado",
+      "predecessor_sha256": "a68c79a7490341e58170841675e77baa9474305940e0451911e0ad1582bab5be",
+      "served_sha256": "705597bca2f1b438e98998a9a2e58c99210be4fc36eb9b20d3a237293993305e",
+      "key_index_preserved": true
+    },
+    {
+      "id": "reading-intermedio-3-3--quiz",
+      "level": "intermedio",
+      "predecessor_sha256": "63e945765c6a0b5b92caa7ca7dc69b19dea3b8193c5c7a3d33b264ea34ba23c2",
+      "served_sha256": "b147d6c3a99e241a4ed518072e6cabdea2cefed0e62ea8eb5a1d88e8e31cc79c",
+      "key_index_preserved": true
+    },
+    {
+      "id": "reading-intermedio-4-3--quiz",
+      "level": "intermedio",
+      "predecessor_sha256": "08422ace8ce0374b87d98d66c4299446c6931e9940abcc0906f1a240085939b5",
+      "served_sha256": "af127b81eab2a044e3bd29c75037fbbb8de4e07cda97ff40e6b605541052fa7f",
+      "key_index_preserved": true
+    },
+    {
+      "id": "reading-principiante-2-3--quiz",
+      "level": "principiante",
+      "predecessor_sha256": "27d31e76c209d133821ab6d926584938f254662bb0a53c6765e365f6d4098776",
+      "served_sha256": "55f51d4572f0d01eaeeba2c44e9f137adaff1fa3e733150196373b8e8db15205",
+      "key_index_preserved": true
+    }
+  ],
+  "not_activated": [
+    "reading-avanzado-8-3--quiz",
+    "reading-intermedio-5-3--quiz"
+  ],
+  "decisions": {
+    "pass": 0,
+    "admission": false,
+    "ledger_updated": false,
+    "c09": "OPEN"
+  },
+  "pending": [
+    "H en la ruta servida publicada (Pages exacta) por ID y perfil para las cinco bases activadas",
+    "Admisión individual por ID con evidencia de Pages exacta; el adaptador de admisión de Vocabulario solo acepta IDs m2/m3",
+    "Resolver objective_ids de reading-avanzado-6-3--quiz (VC-01 en la selección, VC-03 en expedientes previos) antes de admitir",
+    "Adjudicar las dos bases coincidentes intermedio-5 y avanzado-8",
+    "Juegos, Repaso y Examen de avanzado-6 siguen con el pasaje anterior",
+    "C09 OPEN; revisión docente PENDING; empírica NOT_RUN"
+  ]
+}

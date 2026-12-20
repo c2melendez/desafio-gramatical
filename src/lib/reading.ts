@@ -1,6 +1,7 @@
 import {vocabularyM3} from "./vocabulary-quiz-m3";
 import type {SourceContrast} from "./vocabulary-source-check";
 import {vocabularyM2} from "./vocabulary-quiz-m2";
+import {VOCABULARY_R251_SUCCESSORS} from "./vocabulary-quiz-r251";
 import {m2ReadingPool} from "./m2-reading";
 import {m3ReadingPool} from "./m3-reading";
 import type {Level,Mode} from "./grammar";
@@ -293,10 +294,16 @@ export function migrateReadingState(state:RotationState,ids:readonly string[],mo
  const mapIds=(xs:string[])=>[...new Set(xs.map(convert).filter((x):x is string=>x!==null))];
  return {version:1,seen:mapIds(state.seen),incorrect:mapIds(state.incorrect),last:mapIds(state.last)};
 }
+const VOCABULARY_R251_BY_ID=new Map<string,ReadingItem>(VOCABULARY_R251_SUCCESSORS.map(q=>[q.id,q]));
 export function readingPool(level:Level,subtopic:ReadingSubtopic,mode:Mode):ReadingItem[]{
  const items=readingSeedPool(level,subtopic,mode);
  if(mode!=="quiz"||subtopic!=="Vocabulario en contexto")return items;
+ // R251: los sucesores base se sirven aquí, después de componer M2/M3 en el pool
+ // semilla. Así las composiciones admitidas conservan su huella y el semilla sigue
+ // siendo la fuente histórica de las proyecciones de QA.
  return items.map(item=>{
+  const successor=VOCABULARY_R251_BY_ID.get(item.id);
+  if(successor)return successor;
   const patch=vocabularyM2[item.id]??vocabularyM3[item.id];
   return patch?{...item,...patch} as ReadingItem:item;
  });
