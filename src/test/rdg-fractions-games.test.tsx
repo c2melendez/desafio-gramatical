@@ -1,7 +1,10 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { createProportionsPreviewProvider as preview } from "../../qa/certification/rdg/proportions-game-preview";
-import { projectFractionsGames } from "../../qa/certification/rdg/fractions-game-candidates.mjs";
+import {
+  projectFractionsGames,
+  projectRankedFractions,
+} from "../../qa/certification/rdg/fractions-game-candidates.mjs";
 import { reviewFractions } from "../../qa/certification/rdg/fractions-game-review.mjs";
 import type { ProportionsGameCandidate as Candidate } from "../../qa/certification/rdg/proportions-game-preview";
 
@@ -68,3 +71,101 @@ it("Fracciones: muestra la causa después de decidir, por objetivo, nivel y modo
   }
   expect(scopes.size).toBe(54);
 }, 60000);
+
+const next = projectRankedFractions(rows);
+const ranked: Candidate[] = next.map((r: { model: Candidate }) => r.model);
+const repaired = preview(ranked);
+
+function ranks(items: Candidate[]) {
+  const groups = new Map<string, Set<number>>();
+  for (const item of items) {
+    if (item.mode === "clasificar") continue;
+    for (const [i, step] of item.steps.entries()) {
+      if (i === 0 && item.mode === "quiz") continue;
+      const key = [item.family, item.level, item.mode, i].join("/");
+      const set = groups.get(key) ?? new Set<number>();
+      set.add(
+        step.choices.filter((x) => Number(x) < Number(step.choices[step.answerIndex])).length,
+      );
+      groups.set(key, set);
+    }
+  }
+  expect(groups.size).toBe(54);
+  for (const group of groups.values()) expect(group.size).toBeGreaterThan(1);
+}
+it("Fracciones: detecta el rango fijo de R2 y conserva los estímulos y las clasificaciones", () => {
+  expect(() => ranks(models)).toThrow();
+  ranks(ranked);
+  expect(reviewFractions(next).inventory).toBe(
+    "c33062524902e33817206fec67ca9dd3a016835c89680bf3b8153c4b82f6bf9a",
+  );
+  for (const [i, q] of ranked.entries()) {
+    const old = models[i]!;
+    expect([q.id, q.prompt, q.expected, q.family]).toEqual([
+      old.id,
+      old.prompt,
+      old.expected,
+      old.family,
+    ]);
+    if (q.mode === "clasificar") expect(q).toBe(old);
+    else expect(next[i].r2_hash).toBe(rows[i].candidate_hash);
+  }
+});
+
+for (const mode of ["quiz", "clasificar", "construir"] as const)
+  it(
+    "Fracciones: selector, foco y causas por ID en " + mode,
+    () => {
+      const items = ranked.filter((q) => q.mode === mode);
+      expect(items).toHaveLength(150);
+      for (const item of items) {
+        expect(
+          repaired
+            .pool(item.topic, item.subtopic, item.level, item.mode)
+            .find((x) => x.id === item.id),
+        ).toBe(item);
+        const answers =
+          mode === "clasificar"
+            ? item.assertions.map((a) => (a.truth ? "Verdadero" : "Falso"))
+            : mode === "quiz"
+              ? [item.expected]
+              : item.steps.map((s) => s.choices[s.answerIndex]!);
+        for (let wrong = -1; wrong < answers.length; wrong++) {
+          const result = vi.fn(),
+            advance = vi.fn();
+          const { container } = render(
+            <repaired.Card item={item} onNext={advance} onResult={result} isLast={false} />,
+          );
+          const feedback = () =>
+            container.querySelector('[aria-label="Explicación del resultado"]');
+          let cause: string | undefined;
+          for (const [i, value] of answers.entries()) {
+            expect(feedback()).toBeNull();
+            const target = Array.from(container.querySelectorAll("button")).find(
+              (b) => (b.textContent === value) === (wrong !== i),
+            )!;
+            if (i === wrong)
+              cause =
+                mode === "clasificar"
+                  ? item.assertionExplanations?.[item.assertions[i]!.text]
+                  : (mode === "construir" && i === 0
+                      ? item.stepOptionExplanations
+                      : item.optionExplanations)?.[target.textContent!];
+            fireEvent.click(target);
+          }
+          expect(result).toHaveBeenCalledExactlyOnceWith(wrong === -1, expect.any(String));
+          expect(feedback()).toHaveFocus();
+          expect(feedback()).toHaveTextContent(item.feedbackConcept);
+          expect(feedback()).not.toHaveTextContent(/undefined|NaN/);
+          if (wrong !== -1) {
+            expect(cause).toBeTruthy();
+            expect(feedback()).toHaveTextContent(cause!);
+          }
+          fireEvent.click(container.querySelector("button")!);
+          expect(advance).toHaveBeenCalledTimes(1);
+          cleanup();
+        }
+      }
+    },
+    60000,
+  );

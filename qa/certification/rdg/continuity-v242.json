@@ -426,7 +426,7 @@
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/MATEMATICAS-01-Fracciones.json",
       "contract_path": "qa/certification/rdg/contracts/MATEMATICAS-01-Fracciones-R2.json",
-      "next_action": "Consumir Repaso publicado y 150 candidatos de Estudio R208 existentes en PAA. Reconciliar selección y PC/PF, G→H→E→F por familia, conservar REVIEW hasta admisión individual y publicación. No regenerar lote.",
+      "next_action": "20-dic-2026 · M2 de #520, excepción material C. Base 1f4c4003c9c18380eee39881a1acbceb736c1767. R2 daba una posición numérica fija en 54/54 grupos por familia, nivel, modalidad y paso. projectRankedFractions en fractions-game-candidates.mjs conserva R2 y los 150 Clasificar, cambia alternativas y causas en Quiz y Construir sin cambiar estímulos, resultados ni IDs. Inventario R3 c33062524902e33817206fec67ca9dd3a016835c89680bf3b8153c4b82f6bf9a. Vitest rdg-fractions-games local 6/6, 1350 recorridos, 0/54 grupos fijos. Recuperar CI, cotejar G y PC y adjudicar individualmente R3 antes de activar. PAA #333 integrado 6dc94bea0b21fe4e367e1b08042e87f14bfed404, CI 50648575441. Verificar Pages del sucesor #334 y completar PF de R208. Mantener 29 decisiones pendientes de publicación del par separadas de los 121 restantes y de Simulacro. Sin PASS nuevo.",
       "c09": "OPEN"
     },
     {
