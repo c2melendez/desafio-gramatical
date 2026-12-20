@@ -1,10 +1,14 @@
 // Private R197 overlay. Keep the live IDs, sessions and prior hashes intact.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mathM3R197CandidatePool, mathStimulusSignature } from "../../../src/lib/math-m3.ts";
+import {
+  mathM3R197CandidatePool,
+  mathStimulusSignature,
+} from "../../../src/lib/math-m3.ts";
 import { MATH_LEVELS, MATH_MODES } from "../../../src/lib/math-m1.ts";
 import { FRACTIONS_REVIEW } from "../../../src/lib/rdg/arithmetic-pilots.ts";
-const hash = (x) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
+const hash = (x) =>
+  createHash("sha256").update(JSON.stringify(x)).digest("hex");
 
 // Each decision specifies the correct quantity and three distinct error routes.
 function design(f, n, s) {
@@ -22,7 +26,11 @@ function design(f, n, s) {
         "La diferencia no divide ambas cantidades.",
       ],
       [n, 2 * n + 1, n + 1, a],
-      ["Elegiste el denominador.", "Contaste las que no germinaron.", "No redujiste el numerador."],
+      [
+        "Elegiste el denominador.",
+        "Contaste las que no germinaron.",
+        "No redujiste el numerador.",
+      ],
       "Divide parte y total por su máximo común divisor.",
       `${a}/${b} = ${n}/${2 * n + 1}`,
     ];
@@ -41,7 +49,11 @@ function design(f, n, s) {
         "Faltó dividir la capacidad.",
       ],
       [y - x, y, x, x + y],
-      ["Diste solo el segundo volumen.", "Diste solo el primero.", "Sumaste en lugar de comparar."],
+      [
+        "Diste solo el segundo volumen.",
+        "Diste solo el primero.",
+        "Sumaste en lugar de comparar.",
+      ],
       "Con la misma capacidad, resta las partes y multiplica por los litros de cada parte.",
       `(${b} − ${a}) × ${n} = ${y - x} L`,
     ];
@@ -54,7 +66,11 @@ function design(f, n, s) {
     return [
       `Un taller revisa ${k}/${k + 1} de ${a} piezas y otro ${k - 1}/${k} de ${b} piezas. ¿Cuántas piezas más revisa el primero?`,
       ["Piezas revisadas por el primer taller", x, n, a, y],
-      ["Solo hallaste una parte.", "Usaste el lote completo.", "Usaste el segundo taller."],
+      [
+        "Solo hallaste una parte.",
+        "Usaste el lote completo.",
+        "Usaste el segundo taller.",
+      ],
       [x - y, x, y, x + y],
       [
         "Falta descontar el segundo conteo.",
@@ -138,29 +154,53 @@ function choice(values, reasons, offset) {
   return {
     choices: [...choices.slice(j), ...choices.slice(0, j)],
     answerIndex: (4 - j) % 4,
-    feedback: Object.fromEntries(reasons.map((why, i) => [choices[i + 1], why])),
+    feedback: Object.fromEntries(
+      reasons.map((why, i) => [choices[i + 1], why]),
+    ),
   };
 }
 
-export function projectFractionsGames() {
+export function projectFractionsGames(varyDivisor = false) {
   const rows = [],
     seen = new Set();
   for (const [l, level] of MATH_LEVELS.entries())
     for (const [m, mode] of MATH_MODES.entries()) {
-      const bank = mathM3R197CandidatePool("Aritmética", "Fracciones", level, mode);
+      const bank = mathM3R197CandidatePool(
+        "Aritmética",
+        "Fracciones",
+        level,
+        mode,
+      );
       for (const [i, base] of bank.entries()) {
         const f = 1 + (i % 6),
           objective = "FR-0" + f;
-        const lesson = FRACTIONS_REVIEW.lessons.find((x) => x.objectiveIds.includes(objective));
-        const transfer = FRACTIONS_REVIEW.transfer.find((x) => x.objectiveIds.includes(objective));
-        assert.ok(lesson && transfer);
-        const s = l + 1,
-          n = [8, 23, 57][l] + Math.floor(i / 6) * 3 + m;
-        const [prompt, [label, ...step], stepWhy, result, why, feedbackConcept, formula] = design(
-          f,
-          n,
-          s,
+        const lesson = FRACTIONS_REVIEW.lessons.find((x) =>
+          x.objectiveIds.includes(objective),
         );
+        const transfer = FRACTIONS_REVIEW.transfer.find((x) =>
+          x.objectiveIds.includes(objective),
+        );
+        assert.ok(lesson && transfer);
+        // Only the first step of Construir FR-01 asks for a GCD.
+        const divisors = [
+          [4, 3, 6, 5, 8],
+          [9, 6, 8, 12, 5, 14, 7, 15, 6],
+          [12, 18, 15, 8, 21, 16, 9, 14, 20, 24, 25, 27],
+        ];
+        const s =
+            varyDivisor && mode === "construir" && f === 1
+              ? divisors[l][Math.floor(i / 6)] - 2
+              : l + 1,
+          n = [8, 23, 57][l] + Math.floor(i / 6) * 3 + m;
+        const [
+          prompt,
+          [label, ...step],
+          stepWhy,
+          result,
+          why,
+          feedbackConcept,
+          formula,
+        ] = design(f, n, s);
         const entropy = hash([base.id, prompt]);
         const first = choice(step, stepWhy, parseInt(entropy[0], 16));
         const last = choice(result, why, parseInt(entropy[1], 16));
@@ -176,9 +216,14 @@ export function projectFractionsGames() {
             );
             const bit = parseInt(entropy[2 + j], 16);
             const idx = bit % 2 === 0 ? 0 : 1 + (bit % 3);
-            const text = question + " Respuesta propuesta: " + values[idx] + ".";
+            const text =
+              question + " Respuesta propuesta: " + values[idx] + ".";
             assertions.push({ text, truth: idx === 0 });
-            assertionExplanations[text] = [idx ? errors[idx - 1] : "", rule, worked]
+            assertionExplanations[text] = [
+              idx ? errors[idx - 1] : "",
+              rule,
+              worked,
+            ]
               .filter(Boolean)
               .join(" ");
           }
@@ -203,7 +248,11 @@ export function projectFractionsGames() {
           stepOptionExplanations: first.feedback,
           steps: [
             { label, choices: first.choices, answerIndex: first.answerIndex },
-            { label: "Resultado final", choices: last.choices, answerIndex: last.answerIndex },
+            {
+              label: "Resultado final",
+              choices: last.choices,
+              answerIndex: last.answerIndex,
+            },
           ],
           oracle: {
             kind: "Fracciones",
@@ -213,11 +262,14 @@ export function projectFractionsGames() {
           },
         };
         if (mode === "clasificar") {
-          model.prompt = "Evalúa cada respuesta con los datos de su propio caso.";
+          model.prompt =
+            "Evalúa cada respuesta con los datos de su propio caso.";
           model.explanation = Object.values(assertionExplanations).join(" ");
           model.formula =
             "Resultados por caso: " +
-            assertions.map((_, j) => design(f, n + j * ([5, 9, 12][l] * 3), s)[3][0]).join(", ");
+            assertions
+              .map((_, j) => design(f, n + j * ([5, 9, 12][l] * 3), s)[3][0])
+              .join(", ");
         }
         for (const text of mode === "clasificar"
           ? assertions.map((a) => a.text.split(" Respuesta propuesta")[0])
@@ -251,7 +303,10 @@ function additionalErrors([f, n, s], first) {
     return first
       ? [
           [1, "Uno divide ambas cantidades, pero hay un divisor común mayor."],
-          [k - 1, "Restaste una unidad al divisor sin comprobar la divisibilidad."],
+          [
+            k - 1,
+            "Restaste una unidad al divisor sin comprobar la divisibilidad.",
+          ],
         ]
       : [
           [k, "Diste el divisor común en vez del numerador simplificado."],
@@ -261,26 +316,47 @@ function additionalErrors([f, n, s], first) {
   if (f === 2)
     return first
       ? [
-          [2, "Contaste las partes de diferencia en vez de los litros por parte."],
-          [k, "Usaste el numerador del primer depósito como volumen de una parte."],
+          [
+            2,
+            "Contaste las partes de diferencia en vez de los litros por parte.",
+          ],
+          [
+            k,
+            "Usaste el numerador del primer depósito como volumen de una parte.",
+          ],
           [2 * n, "Calculaste dos partes en lugar de una."],
         ]
       : [
           [n, "Calculaste el volumen de una sola parte."],
           [2, "Restaste los numeradores sin convertir la diferencia a litros."],
-          [d, "Confundiste el número de partes de la capacidad con la diferencia en litros."],
+          [
+            d,
+            "Confundiste el número de partes de la capacidad con la diferencia en litros.",
+          ],
         ];
   if (f === 3)
     return first
       ? [
           [k, "Contaste partes sin calcular las piezas de cada parte."],
-          [k * (n + 1), "Aplicaste el numerador del primer taller al tamaño de parte del segundo."],
-          [k * n + 1, "Incluiste una pieza adicional al contar los grupos completos."],
+          [
+            k * (n + 1),
+            "Aplicaste el numerador del primer taller al tamaño de parte del segundo.",
+          ],
+          [
+            k * n + 1,
+            "Incluiste una pieza adicional al contar los grupos completos.",
+          ],
         ]
       : [
-          [1, "Comparaste los numeradores sin tener en cuenta los tamaños de lote."],
+          [
+            1,
+            "Comparaste los numeradores sin tener en cuenta los tamaños de lote.",
+          ],
           [k - 1, "Contaste las partes revisadas en el segundo taller."],
-          [n - k, "Restaste los tamaños de lote en vez de las piezas revisadas."],
+          [
+            n - k,
+            "Restaste los tamaños de lote en vez de las piezas revisadas.",
+          ],
         ];
   if (f === 4)
     return first
@@ -301,25 +377,46 @@ function additionalErrors([f, n, s], first) {
             n * k + 1 + d * (n + 2),
             "Convertiste el segundo numerador usando el denominador original.",
           ],
-          [n * k + 1 + k * d * (n + 2), "Trataste el segundo numerador como litros enteros."],
+          [
+            n * k + 1 + k * d * (n + 2),
+            "Trataste el segundo numerador como litros enteros.",
+          ],
         ];
   if (f === 5)
     return first
       ? [
-          [k * k * n, "Aplicaste la fracción del segundo consumo en lugar de la primera."],
+          [
+            k * k * n,
+            "Aplicaste la fracción del segundo consumo en lugar de la primera.",
+          ],
           [k * (k - 1) * n, "Descontaste ya los dos consumos."],
-          [(k + 1) * (k + 1) * n, "Sumaste el primer uso en vez de descontarlo."],
+          [
+            (k + 1) * (k + 1) * n,
+            "Sumaste el primer uso en vez de descontarlo.",
+          ],
         ]
       : [
-          [k * (k + 1) * n, "Conservaste la longitud inicial sin descontar los usos."],
-          [k * k * n, "Solo descontaste el segundo consumo sobre la longitud inicial."],
+          [
+            k * (k + 1) * n,
+            "Conservaste la longitud inicial sin descontar los usos.",
+          ],
+          [
+            k * k * n,
+            "Solo descontaste el segundo consumo sobre la longitud inicial.",
+          ],
           [(k + 1) * n, "Diste la longitud del primer uso."],
         ];
   return first
     ? [
         [(k - 1) * (k + 1) * n, "Calculaste solo el área de maíz."],
-        [(k - 1) * k * n, "Calculaste solo la superficie de los demás cultivos."],
-        [d * k * n - n, "Restaste solo una de las subdivisiones del área sin cultivar."],
+        [
+          (k - 1) * k * n,
+          "Calculaste solo la superficie de los demás cultivos.",
+        ],
+        [
+          d * k * n - n,
+          "Restaste solo una de las subdivisiones del área sin cultivar.",
+        ],
       ]
     : [
         [(k - 1) * n, "Calculaste una sola parte de la zona cultivada."],
@@ -343,11 +440,15 @@ export function projectRankedFractions(rows = projectFractionsGames()) {
     function vary(step, first) {
       const reasons = first ? q.stepOptionExplanations : q.optionExplanations;
       const answer = Number(step.choices[step.answerIndex]);
-      const pool = new Map(Object.entries(reasons).map(([v, why]) => [Number(v), why]));
+      const pool = new Map(
+        Object.entries(reasons).map(([v, why]) => [Number(v), why]),
+      );
       for (const [v, why] of additionalErrors(q.oracle.inputs, first))
         if (!pool.has(v) && v !== answer && v > 0) pool.set(v, why);
       const seed = (id) => hash([id, first, "rank"]);
-      const index = [...peers].sort((a, b) => seed(a).localeCompare(seed(b))).indexOf(q.id);
+      const index = [...peers]
+        .sort((a, b) => seed(a).localeCompare(seed(b)))
+        .indexOf(q.id);
       const ordered = [...pool].sort(([a], [b]) =>
         hash([first, a, q.id]).localeCompare(hash([first, b, q.id])),
       );
@@ -359,7 +460,9 @@ export function projectRankedFractions(rows = projectFractionsGames()) {
       const count = min + (index % (max - min + 1));
       const selected = [...low.slice(0, count), ...high.slice(0, 3 - count)];
       // Never group distractors by size on screen.
-      selected.sort(([a], [b]) => hash([q.id, a]).localeCompare(hash([q.id, b])));
+      selected.sort(([a], [b]) =>
+        hash([q.id, a]).localeCompare(hash([q.id, b])),
+      );
       const next = choice(
         [answer, ...selected.map(([v]) => v)],
         selected.map(([, why]) => why),
@@ -370,7 +473,9 @@ export function projectRankedFractions(rows = projectFractionsGames()) {
     }
     const [last, feedback] = vary(q.steps[1], false);
     const [first, start] =
-      q.mode === "construir" ? vary(q.steps[0], true) : [q.steps[0], q.stepOptionExplanations];
+      q.mode === "construir"
+        ? vary(q.steps[0], true)
+        : [q.steps[0], q.stepOptionExplanations];
     const model = {
       ...q,
       steps: [first, last],
@@ -379,6 +484,99 @@ export function projectRankedFractions(rows = projectFractionsGames()) {
       optionExplanations: feedback,
       stepOptionExplanations: start,
     };
-    return { ...row, r2_hash: row.candidate_hash, candidate_hash: hash(model), model };
+    return {
+      ...row,
+      r2_hash: row.candidate_hash,
+      candidate_hash: hash(model),
+      model,
+    };
+  });
+}
+
+// A unique digit count can reveal a quantity even after shuffling and rank
+// balancing. Keep the frozen R3 projection available for replay.
+export function projectVisibleFractions(rows = projectRankedFractions()) {
+  return rows.map((row) => {
+    const q = row.model;
+    if (q.mode === "clasificar") return row;
+    function adjust(step, first, reasons) {
+      const answer = step.choices[step.answerIndex];
+      if (step.choices.filter((v) => v.length === answer.length).length > 1)
+        return [step, reasons];
+      const [f, n, s] = q.oracle.inputs;
+      const k = s + 2;
+      const [, [, ...early], earlyWhy, late, lateWhy] = design(f, n, s);
+      const errors = (first ? early : late)
+        .slice(1)
+        .map((v, i) => [v, (first ? earlyWhy : lateWhy)[i]]);
+      errors.push(...additionalErrors(q.oracle.inputs, first));
+      if (f === 3 && !first)
+        errors.push(
+          [n, "Usaste el tamaño de parte del primer lote en ambos talleres."],
+          [n + 1, "Diste el tamaño de una parte del segundo lote."],
+        );
+      if (f === 2 && first)
+        errors.push([
+          n + 2,
+          "Sumaste la diferencia de numeradores al volumen de una parte.",
+        ]);
+      if (f === 4 && !first)
+        errors.push([
+          2 * k * n + 1,
+          "Al convertir el segundo volumen omitiste dos unidades de su numerador.",
+        ]);
+      const matching = errors.filter(
+        ([v]) =>
+          String(v).length === answer.length && v !== Number(answer) && v > 0,
+      );
+      assert.ok(matching.length, q.id);
+      const [v, why] = matching[parseInt(hash(q.id)[1], 16) % matching.length];
+      const indexes = step.choices
+        .map((_, i) => i)
+        .filter((i) => i !== step.answerIndex);
+      const side = indexes.filter(
+        (i) => Number(step.choices[i]) < Number(answer) === v < Number(answer),
+      );
+      const candidates = side.length ? side : indexes;
+      const i = candidates[parseInt(hash(q.id)[2], 16) % candidates.length];
+      const feedback = { ...reasons };
+      delete feedback[step.choices[i]];
+      feedback[v] = why;
+      return [{ ...step, choices: step.choices.with(i, String(v)) }, feedback];
+    }
+    const [first, start] =
+      q.mode === "construir"
+        ? adjust(q.steps[0], true, q.stepOptionExplanations)
+        : [q.steps[0], q.stepOptionExplanations];
+    const [last, end] = adjust(q.steps[1], false, q.optionExplanations);
+    if (first === q.steps[0] && last === q.steps[1]) return row;
+    const model = {
+      ...q,
+      steps: [first, last],
+      options: last.choices,
+      optionExplanations: end,
+      stepOptionExplanations: start,
+    };
+    return {
+      ...row,
+      r3_hash: row.candidate_hash,
+      candidate_hash: hash(model),
+      model,
+    };
+  });
+}
+
+// Preserve the frozen R4 projection and all unaffected row identities.
+export function projectVariedFractions(rows = projectVisibleFractions()) {
+  const varied = projectVisibleFractions(
+    projectRankedFractions(projectFractionsGames(true)),
+  );
+  return rows.map((row, i) => {
+    const successor = varied[i];
+    assert.equal(row.id, successor.id);
+    if (row.candidate_hash === successor.candidate_hash) return row;
+    assert.equal(row.model.family, "FR-01");
+    assert.equal(row.model.mode, "construir");
+    return { ...successor, r4_hash: row.candidate_hash };
   });
 }
