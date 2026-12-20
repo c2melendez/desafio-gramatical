@@ -16,6 +16,7 @@ const tmp=mkdtempSync(join(tmpdir(),'rdg-shared-')),bundle=join(tmp,'fixture.js'
 mkdirSync(out,{recursive:true});
 const sha=x=>createHash('sha256').update(x).digest('hex');
 let server;
+const priceRecords=[];
 const records=[],gameRecords=[],cardRecords=[],pairRecords=[],successorRecords=[];
 const checkout=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const pairs=JSON.parse(execFileSync('bun',['-e',`
@@ -284,6 +285,12 @@ try{
    [pin.mode,pin.level,pin.objective,pin.c09.lesson],item.id);
   return item;
  });
+ const priceSource='qa/certification/rdg/proportions-price-repairs.mjs';
+ const prices=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','--input-type=module','-e',`
+  import {projectPriceRepairs} from './qa/certification/rdg/proportions-price-repairs.mjs';
+  process.stdout.write(JSON.stringify(projectPriceRepairs().filter(r=>r.objective==='PR-01'||r.objective==='PR-07')));
+ `],{encoding:'utf8',maxBuffer:8*1024*1024}));
+ assert.equal(prices.length,435);
  const gameModels=JSON.stringify(cardModels);
  assert.equal(spawnSync('bun',['build',entry,'--target=browser','--outfile='+bundle],{stdio:'inherit'}).status,0);
  writeFileSync(bundle,'globalThis.ADM_PROPORTIONS_GAME_MODELS='+gameModels+';\n'+readFileSync(bundle,'utf8'));
@@ -531,6 +538,63 @@ try{
      cardRecords.push({id:model.id,content_sha256,mode:model.mode,engine,profile,paths,specific_feedback:true,keyboard:true,focus:true,storage_isolated:true,new_pass:0});
      console.log('ADM_PROPORTIONS_CARD_H '+JSON.stringify(cardRecords.at(-1)));
     }
+    if(engine==='chromium'){
+     // Serve one isolated entry per viewport. Each path mounts a fresh keyed
+     // card. Use actual DOM buttons and check the reported score and cause.
+     await page.goto(origin+'/?route=price-repair');
+     for(let start=0;start<prices.length;start+=15){
+      const group=prices.slice(start,start+15);
+      const observed=await page.evaluate(async ({models,start})=>{
+       const wait=async test=>{
+        const until=performance.now()+5000;
+        while(!test()){
+         if(performance.now()>until)throw Error('price review stalled at '+document.querySelector('main')?.dataset.round);
+         await new Promise(resolve=>setTimeout(resolve,0));
+        }
+       };
+       let round=start*2;
+       const result=[];
+       for(const model of models){
+        for(const correct of [true,false]){
+         ++round;
+         window.dispatchEvent(new CustomEvent('price-repair',{detail:model}));
+         await wait(()=>document.querySelector('main')?.dataset.round===String(round));
+         const main=document.querySelector('main');
+         if(main.querySelector('h2')?.textContent!==model.prompt)throw Error('prompt '+model.id);
+         const answers=model.mode==='clasificar'?model.assertions.map(c=>c.truth?'Verdadero':'Falso'):
+          model.mode==='quiz'?[model.expected]:model.steps.map(s=>s.choices[s.answerIndex]);
+         let cause;
+         for(const [i,value] of answers.entries()){
+          const buttons=[...main.querySelectorAll('button')];
+          const miss=!correct&&i===0;
+          const choice=buttons.find(b=>(b.textContent===value)!==miss);
+          if(!choice)throw Error('choice '+model.id);
+          if(miss)cause=model.mode==='clasificar'?model.assertionExplanations[model.assertions[i].text]:
+           (model.mode==='quiz'?model.optionExplanations:model.stepOptionExplanations)[choice.textContent];
+          if(document.documentElement.scrollWidth>innerWidth+2)throw Error('layout '+model.id);
+          choice.click();
+          if(i+1<answers.length)await wait(()=>main.textContent.includes(model.mode==='clasificar'?'Afirmación '+(i+2)+' de 3':'paso 2 de 2'));
+         }
+         const region=()=>main.querySelector('[aria-label="Explicación del resultado"]');
+         await wait(()=>region()&&region()===document.activeElement);
+         if(document.body.dataset.result!==String(correct)||!region().textContent.includes(model.explanation)||
+            (!correct&&(!cause||!region().querySelector('li')?.textContent.includes(cause)))||
+            document.documentElement.scrollWidth>innerWidth+2)throw Error('feedback '+model.id);
+         main.querySelector('button').click();
+         await wait(()=>document.body.dataset.advanced===String(round));
+        }
+        result.push(model.id);
+       }
+       if(localStorage.length)throw Error('price review storage');
+       return result;
+      },{models:group.map(r=>r.model),start});
+      assert.deepEqual(observed,group.map(r=>r.id));
+      for(const {model,...row} of group){
+       assert.equal(sha(JSON.stringify(model)),row.candidate_hash);
+       priceRecords.push({...row,profile,engine,paths:2,mode:model.mode,level:model.level,new_pass:0});
+      }
+     }
+    }
     assert.deepEqual(errors,[]);assert.deepEqual(third,[]);
    }finally{await context.close();}
   }
@@ -538,6 +602,10 @@ try{
  assert.equal(records.length,specs.length*4);
  assert.equal(gameRecords.length,12);
  assert.equal(cardRecords.length,15*2);
+ assert.equal(priceRecords.length,435*2);
+ for(const r of prices)assert.deepEqual(priceRecords.filter(p=>p.id===r.id).map(p=>p.profile).sort(),['desktop','mobile']);
+ writeFileSync(join(out,'proportions-price-repairs.json'),JSON.stringify({checkout,records:priceRecords,new_pass:0}));
+ console.log('ADM_PRICE_REPAIRS '+JSON.stringify({checkout,ids:435,paths:1740,activation:false,new_pass:0}));
  assert.equal(pairRecords.length,110);
  assert.equal(successorRecords.length,102);
  assert.equal(revisedRecords.length,2*revised.length);
@@ -570,7 +638,7 @@ try{
  console.log('ADM_VOCABULARY_BASES '+JSON.stringify({checkout,ids:7,paths:56,new_pass:0}));
  console.log('ADM_READING_SUCCESSORS '+JSON.stringify({checkout,ids:51,paths:408,new_pass:0}));
  console.log('ADM_IP03_M2_BROWSER '+JSON.stringify({checkout,ids:55,paths:440,new_pass:0}));
- const paths=[dossierPath,contractPath,...Object.keys(contract.dependency_hashes),
+ const paths=[priceSource,dossierPath,contractPath,...Object.keys(contract.dependency_hashes),
  'qa/certification/select-frozen.mjs','qa/certification/rdg/route-scope-compatibility.mjs','src/components/games/MathExerciseCard.tsx','src/lib/math-m1.ts','src/lib/math-m3.ts','src/lib/rdg/genetics-transfer-candidate.ts','src/lib/main-idea-choice-cases.ts','src/lib/main-idea-basic-choice-repair.ts',
  'src/lib/main-idea-intermediate-choice-repair.ts','src/lib/main-idea-advanced-choice-repair.ts',
  'qa/certification/rdg/vocabulary-r251.mjs','qa/certification/rdg/vocabulary-r251-impact.mjs','qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R251-length.json',

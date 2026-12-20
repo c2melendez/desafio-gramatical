@@ -19,7 +19,19 @@ const routes={geneticsNext:GENETICS_TRANSFER_CANDIDATE,independence:INDEPENDENCE
 const q=new URLSearchParams(location.search),scope=q.get("route")??"";
 const app=createRoot(document.getElementById("app")!);
 
-if(scope==="idea-pair"){
+if(scope==="price-repair"){
+ let round=0;
+ window.addEventListener("price-repair",event=>{
+  const item=(event as CustomEvent<ProportionsGameCandidate>).detail;
+  const current=++round;
+  delete document.body.dataset.result;
+  app.render(<main key={current} data-round={current}>
+   <CandidateCard item={item} isLast={false}
+    onResult={ok=>document.body.dataset.result=String(ok)}
+    onNext={()=>{document.body.dataset.advanced=String(current)}}/>
+  </main>);
+ });
+}else if(scope==="idea-pair"){
  // Private M4 fixture. No preview route or test data in the public application.
  let round=0;
  window.addEventListener("idea-pair",event=>{
