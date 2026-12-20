@@ -78,4 +78,4 @@ export const OPERATIONS_ROUTE = {
  {"id":"T29","objectiveIds":["OP-04"],"title":"Raíz y fracciones con producto","prompt":"Calcula √(25/196) + 3 × (2/7) − 9/14. Simplifica.","options":["4/7","0","17/14","−1/7"],"answer":"4/7","explanation":"La raíz principal es 5/14. El producto es 6/7 = 12/14. Al combinar, (5 + 12 − 9)/14 = 8/14 = 4/7.","errors":{"0":"Omitiste el factor 3: (5 + 4 − 9)/14 = 0.","17/14":"Omitiste la resta final: (5 + 12)/14 = 17/14.","−1/7":"Invertiste el signo de la raíz: (−5 + 12 − 9)/14 = −2/14."}}
  ] as readonly ReviewTask[]
 } as const;
-export function supportsReview(area:string,topic:string,subtopic:string){return area==="matematicas"&&topic==="Aritmética"&&subtopic==="Operaciones";}
+export function supportsReview(area:string,topic:string,subtopic:string){return (area==="matematicas"&&topic==="Aritmética"&&subtopic==="Operaciones")||(area==="espanol"&&topic==="Comprensión lectora"&&subtopic==="Idea principal");}
