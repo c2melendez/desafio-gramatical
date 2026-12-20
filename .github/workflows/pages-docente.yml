@@ -6,6 +6,8 @@ on:
       - 'scripts/wait-exact-ci.mjs'
       - 'src/test/wait-exact-ci.test.ts'
       - 'vite.pages.config.ts'
+      - 'qa/certification/rdg/proportions-price-repairs.mjs'
+      - 'qa/certification/rdg/proportions-game-preview.tsx'
       - 'src/routes/__root.tsx'
       - 'src/pages-client.tsx'
       - 'src/components/review/ReviewEntry.tsx'
@@ -226,6 +228,7 @@ jobs:
               page.goto(base + '?revision-docente=repaso')
               page.get_by_role('link', name='Revisar todos los reactivos de Juegos por ID').click()
               expect(page.get_by_role('heading', name='Revisión integral de Juegos')).to_be_visible(timeout=20000)
+              proportion_ids = {}
               all_ids = set()
               for scope in ['Operaciones','Célula','Proporciones']:
                   page.get_by_label('Subtema', exact=True).select_option(scope)
@@ -239,6 +242,8 @@ jobs:
                           options = selector.locator('option').all_text_contents()
                           ids = {x.split('. ',1)[1] for x in options}
                           assert len(ids) == count and not ids.intersection(all_ids)
+                          if scope == 'Proporciones':
+                              proportion_ids[level, mode] = ids
                           all_ids.update(ids)
                           selector.select_option(str(count-1))
                           expect(page.get_by_text(f'Reactivo {count} de {count}', exact=True)).to_be_visible()
@@ -252,7 +257,9 @@ jobs:
               before = page.evaluate('JSON.stringify(localStorage)')
               candidate_ids = set()
               candidate_strata = [
-                  ('Proporciones · candidatos','intermedio',mode,5) for mode in ('clasificar','quiz','construir')
+                  ('Proporciones · candidatos',level,mode,count)
+                  for level,count in [('principiante',30),('intermedio',50),('avanzado',70)]
+                  for mode in ('clasificar','quiz','construir')
               ] + [
                   (scope,level,'quiz',count)
                   for scope,counts in [('Idea principal · candidatos',(7,12,17)),('Vocabulario en contexto · candidatos',(1,3,3))]
@@ -267,6 +274,9 @@ jobs:
                   expect(selector.locator('option')).to_have_count(count)
                   ids = [v.split('. ',1)[1] for v in selector.locator('option').all_text_contents()]
                   assert len(set(ids)) == count and not candidate_ids.intersection(ids)
+                  if scope.startswith('Proporciones'):
+                      assert set(ids) == proportion_ids[level, mode]
+                      expect(page.get_by_text(f'{count} de {count} reactivos previstos · IDs únicos')).to_be_visible()
                   candidate_ids.update(ids)
                   for index in range(count):
                       selector.select_option(str(index))
@@ -284,9 +294,9 @@ jobs:
                           # The native Quiz card has four answer buttons after the direct navigation controls.
                           page.get_by_role('main').locator('div.grid.gap-3').last.get_by_role('button').first.press('Enter')
                           expect(page.get_by_test_id('learning-feedback')).to_be_visible()
-              assert len(candidate_ids) == 58
+              assert len(candidate_ids) == 493
               assert page.evaluate('JSON.stringify(localStorage)') == before
-              print('ADM_TEACHER_CANDIDATES: 58 exact review IDs, native feedback, no history or semantic PASS')
+              print('ADM_TEACHER_CANDIDATES: 493 exact review IDs (450 Proporciones, 43 reading), native feedback, no history or semantic PASS')
               page.get_by_label('Subtema', exact=True).select_option('Fracciones · candidatos')
               fractions = set()
               for level, count in [('principiante',30),('intermedio',50),('avanzado',70)]:
