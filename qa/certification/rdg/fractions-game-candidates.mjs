@@ -241,3 +241,144 @@ export function projectFractionsGames() {
   assert.equal(new Set(rows.map((r) => r.id)).size, 450);
   return rows;
 }
+
+// Keep the R2 provider reproducible for the bilateral screen. Vary the numeric
+// rank independently of the UI permutation, as in proportions-price-repairs.
+function additionalErrors([f, n, s], first) {
+  const k = s + 2,
+    d = 2 * k + 1;
+  if (f === 1)
+    return first
+      ? [
+          [1, "Uno divide ambas cantidades, pero hay un divisor común mayor."],
+          [k - 1, "Restaste una unidad al divisor sin comprobar la divisibilidad."],
+        ]
+      : [
+          [k, "Diste el divisor común en vez del numerador simplificado."],
+          [1, "Dividiste la parte por sí misma, aunque no divide al total."],
+          [n - 1, "Descontaste un grupo de semillas de más al dividir."],
+        ];
+  if (f === 2)
+    return first
+      ? [
+          [2, "Contaste las partes de diferencia en vez de los litros por parte."],
+          [k, "Usaste el numerador del primer depósito como volumen de una parte."],
+          [2 * n, "Calculaste dos partes en lugar de una."],
+        ]
+      : [
+          [n, "Calculaste el volumen de una sola parte."],
+          [2, "Restaste los numeradores sin convertir la diferencia a litros."],
+          [d, "Confundiste el número de partes de la capacidad con la diferencia en litros."],
+        ];
+  if (f === 3)
+    return first
+      ? [
+          [k, "Contaste partes sin calcular las piezas de cada parte."],
+          [k * (n + 1), "Aplicaste el numerador del primer taller al tamaño de parte del segundo."],
+          [k * n + 1, "Incluiste una pieza adicional al contar los grupos completos."],
+        ]
+      : [
+          [1, "Comparaste los numeradores sin tener en cuenta los tamaños de lote."],
+          [k - 1, "Contaste las partes revisadas en el segundo taller."],
+          [n - k, "Restaste los tamaños de lote en vez de las piezas revisadas."],
+        ];
+  if (f === 4)
+    return first
+      ? [
+          [
+            d * (n + 2),
+            "Multiplicaste por el denominador original en vez del factor de conversión.",
+          ],
+          [k * d * (n + 2), "Tomaste el numerador por litros enteros."],
+          [k * (n + 2) + 1, "Incluiste una porción del primer volumen."],
+        ]
+      : [
+          [
+            (n * k + 1 + n + 2) * k,
+            "Convertiste también el primer volumen, ya expresado en porciones.",
+          ],
+          [
+            n * k + 1 + d * (n + 2),
+            "Convertiste el segundo numerador usando el denominador original.",
+          ],
+          [n * k + 1 + k * d * (n + 2), "Trataste el segundo numerador como litros enteros."],
+        ];
+  if (f === 5)
+    return first
+      ? [
+          [k * k * n, "Aplicaste la fracción del segundo consumo en lugar de la primera."],
+          [k * (k - 1) * n, "Descontaste ya los dos consumos."],
+          [(k + 1) * (k + 1) * n, "Sumaste el primer uso en vez de descontarlo."],
+        ]
+      : [
+          [k * (k + 1) * n, "Conservaste la longitud inicial sin descontar los usos."],
+          [k * k * n, "Solo descontaste el segundo consumo sobre la longitud inicial."],
+          [(k + 1) * n, "Diste la longitud del primer uso."],
+        ];
+  return first
+    ? [
+        [(k - 1) * (k + 1) * n, "Calculaste solo el área de maíz."],
+        [(k - 1) * k * n, "Calculaste solo la superficie de los demás cultivos."],
+        [d * k * n - n, "Restaste solo una de las subdivisiones del área sin cultivar."],
+      ]
+    : [
+        [(k - 1) * n, "Calculaste una sola parte de la zona cultivada."],
+        [k * n, "Dividiste toda la finca por el segundo denominador."],
+        [d * k * n, "Usaste toda la finca sin aplicar las dos fracciones."],
+      ];
+}
+
+export function projectRankedFractions(rows = projectFractionsGames()) {
+  const groups = new Map();
+  for (const { model: q } of rows) {
+    if (q.mode === "clasificar") continue;
+    const key = [q.level, q.mode, q.family].join("/");
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(q.id);
+  }
+  return rows.map((row) => {
+    const q = row.model;
+    if (q.mode === "clasificar") return row;
+    const peers = groups.get([q.level, q.mode, q.family].join("/"));
+    function vary(step, first) {
+      const reasons = first ? q.stepOptionExplanations : q.optionExplanations;
+      const answer = Number(step.choices[step.answerIndex]);
+      const pool = new Map(Object.entries(reasons).map(([v, why]) => [Number(v), why]));
+      for (const [v, why] of additionalErrors(q.oracle.inputs, first))
+        if (!pool.has(v) && v !== answer && v > 0) pool.set(v, why);
+      const seed = (id) => hash([id, first, "rank"]);
+      const index = [...peers].sort((a, b) => seed(a).localeCompare(seed(b))).indexOf(q.id);
+      const ordered = [...pool].sort(([a], [b]) =>
+        hash([first, a, q.id]).localeCompare(hash([first, b, q.id])),
+      );
+      const low = ordered.filter(([v]) => v < answer);
+      const high = ordered.filter(([v]) => v > answer);
+      const min = Math.max(0, 3 - high.length),
+        max = Math.min(3, low.length);
+      assert.ok(max > min);
+      const count = min + (index % (max - min + 1));
+      const selected = [...low.slice(0, count), ...high.slice(0, 3 - count)];
+      // Never group distractors by size on screen.
+      selected.sort(([a], [b]) => hash([q.id, a]).localeCompare(hash([q.id, b])));
+      const next = choice(
+        [answer, ...selected.map(([v]) => v)],
+        selected.map(([, why]) => why),
+        parseInt(hash([first, q.id])[0], 16),
+      );
+      const { feedback, ...options } = next;
+      return [{ ...step, ...options }, feedback];
+    }
+    const [last, feedback] = vary(q.steps[1], false);
+    const [first, start] =
+      q.mode === "construir" ? vary(q.steps[0], true) : [q.steps[0], q.stepOptionExplanations];
+    const model = {
+      ...q,
+      steps: [first, last],
+      options: last.choices,
+      answerIndex: last.answerIndex,
+      optionExplanations: feedback,
+      stepOptionExplanations: start,
+    };
+    return { ...row, r2_hash: row.candidate_hash, candidate_hash: hash(model), model };
+  });
+}
