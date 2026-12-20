@@ -37,6 +37,33 @@ function alternatives(correct, errors, seed) {
   return { choices, answerIndex, reasons: Object.fromEntries(reasons) };
 }
 
+// Vary numeric rank independently of button order. Keep the original
+// errors first within each side of the solution when they fit.
+function rankedErrors(correct, errors, id, part) {
+  const below = index(id, part + "-rank") % 4;
+  const distinct = new Map();
+  for (const [amount, cause] of errors)
+    if (amount > 0 && amount !== correct && !distinct.has(amount)) distinct.set(amount, cause);
+  const pool = [...distinct];
+  // A unique whole (or fractional) value can reveal the answer too.
+  // Prefer a feasible neighbouring rank over inventing impossible amounts.
+  const sameFormat = ([value]) => Boolean(value % 100) === Boolean(correct % 100);
+  for (let offset = 0; offset < 4; offset++) {
+    const low = (below + offset) % 4;
+    const smaller = pool.filter(([v]) => v < correct);
+    const larger = pool.filter(([v]) => v > correct);
+    if (smaller.length < low || larger.length < 3 - low) continue;
+    const selected = [...smaller.slice(0, low), ...larger.slice(0, 3 - low)];
+    if (!selected.some(sameFormat)) {
+      if (low && smaller.some(sameFormat)) selected[low - 1] = smaller.find(sameFormat);
+      else if (low < 3 && larger.some(sameFormat)) selected[2] = larger.find(sameFormat);
+      else continue;
+    }
+    return selected;
+  }
+  assert.fail(id + " " + part);
+}
+
 function repair(base, seen) {
   const { level, id } = base;
   const [units, total, requested] = base.prompt.match(/\d+/g).map(Number);
@@ -101,10 +128,20 @@ function repair(base, seen) {
     [(paid + 1) * rate, "Contaste una unidad de más al multiplicar."],
     [(paid + 2) * rate, "Incluiste dos unidades adicionales."],
   ];
-  const final = alternatives(result, errors, index(id, "bill"));
-  const first = alternatives(
-    rate,
-    [
+  const billing = base.mode === "clasificar" ? errors : rankedErrors(result, [
+    ...errors,
+    [result - 100, "Falta un lempira en el total. Revisa el producto del precio por las unidades cobradas."],
+    [result + 100, "Sumaste un lempira de más al importe. Revisa el producto del precio por las unidades cobradas."],
+    [result - rate, "Omitiste una unidad al calcular el importe."],
+    [result - 2 * rate, "Calculaste el importe de dos unidades menos de las cobradas."],
+    [Math.round((result * units) / (units + 1)), "Al obtener el precio unitario contaste una unidad de más en el lote de referencia."],
+    [Math.round((result * units) / (units + 2)), "Dividiste el costo del lote entre dos unidades más de las que contiene."],
+    [result * 2, "Contaste dos veces el importe del pedido."],
+    [result + unit, "Agregaste al importe una unidad a precio original."],
+    [(paid + units) * rate, "Incluiste también el lote de referencia en las unidades cobradas."],
+  ], id, "bill");
+  const final = alternatives(result, billing, index(id, "bill"));
+  const unitErrors = [
       ...(percent
         ? [
             [unit, "Falta descontar la rebaja."],
@@ -120,9 +157,19 @@ function repair(base, seen) {
       [unit * 2, "Calculaste el precio inicial de un par."],
       [unit * 3, "Calculaste el precio inicial de tres unidades."],
       [unit * 5, "Calculaste el precio inicial de cinco unidades."],
-    ],
-    index(id, "rate"),
-  );
+  ];
+  const pricing = base.mode !== "construir" ? unitErrors : rankedErrors(rate, [
+    ...unitErrors,
+    [rate - 100, "Tu precio por unidad queda un lempira por debajo del valor calculado. Comprueba la división y la condición del pedido."],
+    [rate + 100, "Tu precio por unidad supera en un lempira el valor calculado. Comprueba la división y la condición del pedido."],
+    ...[1, 2, 3, 4].map((extra) => [
+      Math.round((rate * units) / (units + extra)),
+      `Dividiste el importe del lote entre ${units + extra} unidades. El lote tiene ${units}.`,
+    ]),
+    [rate * 2, "Calculaste el importe de dos unidades cobradas."],
+    [rate * 3, "Calculaste el importe de tres unidades cobradas."],
+  ], id, "rate");
+  const first = alternatives(rate, pricing, index(id, "rate"));
   const mask = index(id, "claims") % 8;
   const reasons = {};
   const claim = (bit, label, value, wrong, why) => {
@@ -225,7 +272,7 @@ export function projectPriceRepairs() {
   const lineage = rows.map(({ model, ...record }) => record);
   assert.equal(
     hash(lineage),
-    "97d95b6415591a0503b2240ee46e4329a9a459172be3b0620ec7c68fcaaea252",
+    "52d8e3dc2a55ba56cde1682fea8148b11248c7ec9e388ca722332dc7b4fd76a6",
     "price projection drift",
   );
   return rows;
