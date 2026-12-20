@@ -46,10 +46,9 @@ export function TeacherGameReview(){
     : {kind:"science" as const,rows:scienceCE01FullCandidatePool(selected.topic,selected.name,level,mode)};
  },[scope,level,mode]);
  const reviewing=pool.kind==="proportions-candidate"||pool.kind==="reading-candidate";
- const target=scope==="Fracciones · candidatos"?levels.find(x=>x.value===level)!.target:scope===vocabularyScope?({principiante:5,intermedio:12,avanzado:19})[level]:reviewing?(scope==="Proporciones · candidatos"?5:scope==="Idea principal · candidatos"?({principiante:7,intermedio:12,avanzado:17})[level]:({principiante:1,intermedio:3,avanzado:3})[level]):levels.find(x=>x.value===level)!.target;
+ const target=pool.kind==="proportions-candidate"?levels.find(x=>x.value===level)!.target:scope===vocabularyScope?({principiante:5,intermedio:12,avanzado:19})[level]:reviewing?(scope==="Idea principal · candidatos"?({principiante:7,intermedio:12,avanzado:17})[level]:({principiante:1,intermedio:3,avanzado:3})[level]):levels.find(x=>x.value===level)!.target;
  function selectScope(next:ReviewScope){
   setScope(next);
-  if(next==="Proporciones · candidatos")setLevel("intermedio");
   if(next===vocabularyScope||next==="Idea principal · candidatos"||next==="Vocabulario en contexto · candidatos")setMode("quiz");
   choose(0);
  }
@@ -61,10 +60,10 @@ export function TeacherGameReview(){
  const cardKey=(item?.id??"empty")+":"+revision;
  return <main id="contenido-principal" className="mx-auto max-w-3xl px-4 py-6 space-y-5">
   <h1 className="text-3xl font-black">Revisión integral de Juegos</h1>
-  <p>Recorre cada reactivo del banco de juego utilizado por la aplicación, sin selección aleatoria. Puedes probar sus alternativas y volver a cualquier ID. La revisión conserva el historial del estudiante y no concede certificación. En Vocabulario, elige «dos y tres fuentes» para recorrer los 36 ejercicios por nivel. En Fracciones puedes revisar 450 candidatos por nivel y modalidad. Los demás lotes conservan sus 58 candidatos. Esta vista no sustituye el banco activo.</p>
+  <p>Recorre cada reactivo del banco de juego utilizado por la aplicación, sin selección aleatoria. Puedes probar sus alternativas y volver a cualquier ID. La revisión conserva el historial del estudiante y no concede certificación. En Vocabulario, elige «dos y tres fuentes» para recorrer los 36 ejercicios por nivel. En Fracciones y Proporciones puedes revisar 450 candidatos por subtema. Filtra por nivel y modalidad. Elige «Proporciones · candidatos» para ver las correcciones de los mismos ID del banco activo. Esta vista no sustituye el banco activo.</p>
   <div className="grid gap-3 sm:grid-cols-3">
    <label className="block" htmlFor="teacher-scope">Subtema<select id="teacher-scope" aria-label="Subtema" className="tile block w-full bg-card" value={scope} onChange={e=>selectScope(e.target.value as ReviewScope)}>{teacherGameScopes.map(s=><option key={s.name} value={s.name}>{s.name}</option>)}{batch.contrasts.length>0&&<option value={vocabularyScope}>{vocabularyScope}</option>}{batch.fractions.length>0&&<option value="Fracciones · candidatos">Fracciones · candidatos</option>}{batch.proportions.length>0&&candidateScopes.map(s=><option key={s} value={s}>{s}</option>)}</select></label>
-   <label className="block" htmlFor="teacher-level">Nivel<select id="teacher-level" aria-label="Nivel" className="tile block w-full bg-card" value={level} onChange={e=>{setLevel(e.target.value as Level);choose(0);}}>{levels.map(l=><option key={l.value} value={l.value} disabled={scope==="Proporciones · candidatos"&&l.value!=="intermedio"}>{l.label}</option>)}</select></label>
+   <label className="block" htmlFor="teacher-level">Nivel<select id="teacher-level" aria-label="Nivel" className="tile block w-full bg-card" value={level} onChange={e=>{setLevel(e.target.value as Level);choose(0);}}>{levels.map(l=><option key={l.value} value={l.value}>{l.label}</option>)}</select></label>
    <label className="block" htmlFor="teacher-mode">Modalidad<select id="teacher-mode" aria-label="Modalidad" className="tile block w-full bg-card" value={mode} onChange={e=>{setMode(e.target.value as Mode);choose(0);}}>{modes.map(m=><option key={m.value} value={m.value} disabled={(scope===vocabularyScope||scope==="Idea principal · candidatos"||scope==="Vocabulario en contexto · candidatos")&&m.value!=="quiz"}>{m.label}</option>)}</select></label>
   </div>
   {reviewing&&<p role="note" className="rounded-lg border p-3">Candidato en REVIEW · sin admisión, puntuación ni historial.</p>}

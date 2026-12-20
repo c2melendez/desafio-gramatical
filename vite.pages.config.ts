@@ -10,7 +10,7 @@ import { execFileSync } from "node:child_process";
 // Keep review candidates separate from the selected native reading bank.
 const candidateBatch = execFileSync("bun", ["-e", `
 import {freezeReadingPreview} from "./qa/certification/rdg/reading-composition-review.mjs";
-import {projectProportionsGames} from "./qa/certification/rdg/proportions-game-candidates.mjs";
+import {projectPriceRepairs} from "./qa/certification/rdg/proportions-price-repairs.mjs";
 import {project as vocabularyProjection} from "./qa/certification/rdg/vocabulary-r236.mjs";
 import {readFileSync} from "node:fs";
 import {basicMainIdeaChoiceCandidates} from "./src/lib/main-idea-basic-choice-repair.ts";
@@ -23,7 +23,11 @@ if(reviewed.length!==450||new Set(reviewed.map(r=>r.id)).size!==450||
  reviewed.some(r=>r.status!=="REVIEW"||r.model.subtopic!=="Fracciones")||
  createHash("sha256").update(JSON.stringify(inventory)).digest("hex")!=="3dfbb3cb270991afa9297f3dd86d588de7c4bdeb39e9af169e12342cdac41742")throw Error("Fraction preview drift");
 const fractions=reviewed.map(r=>r.model);
-const proportions=projectProportionsGames().map(r=>r.model);
+// The native projector pins all 450 predecessors, including the 15 R244 witnesses.
+const prices=projectPriceRepairs();
+if(prices.length!==450||prices.some(r=>r.status!=="REVIEW"||r.model.subtopic!=="Proporciones"||r.id!==r.model.id))
+ throw Error("Proportions preview drift");
+const proportions=prices.map(r=>r.model);
 const ideaModels=[...basicMainIdeaChoiceCandidates(),...intermediateMainIdeaChoiceCandidates(),...advancedMainIdeaChoiceCandidates()];
 // Siete Quiz de base en REVIEW, separados de las composiciones.
 const snapshot=JSON.parse(readFileSync("qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json","utf8"));
@@ -33,7 +37,7 @@ if(snapshot.active!==false||snapshot.authority!=="REVIEW_NO_PASS"||expected.leng
    !quiz.every((r,i)=>r.id===expected[i].id&&r.candidate_sha256===expected[i].candidate_sha256&&
      expected[i].semantic_status==="REVIEW"&&expected[i].active===false))throw Error("Vocabulary preview drift");
 const {idea,vocabulary}=freezeReadingPreview(ideaModels,quiz.map(r=>r.candidate));
-if(proportions.length!==15||idea.length!==36||vocabulary.length!==7||new Set([...proportions,...idea,...vocabulary].map(r=>r.id)).size!==58)throw Error("Candidate batch drift");
+if(idea.length!==36||vocabulary.length!==7||new Set([...fractions,...proportions,...idea,...vocabulary].map(r=>r.id)).size!==943)throw Error("Candidate batch drift");
 import {readingPool} from "./src/lib/reading.ts";
 import {createHash} from "node:crypto";
 const selected=[240,241].flatMap(r=>JSON.parse(readFileSync("qa/certification/rdg/selections/ESPANOL-01-Vocabulario-R"+r+".json","utf8")).items);
