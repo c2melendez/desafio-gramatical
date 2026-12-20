@@ -4,7 +4,7 @@ import {OperationsReviewR5} from "@/components/review/OperationsReviewR5";
 import {ReadingCellCandidateShell,resolveReviewCandidate} from "@/components/review/ReadingCellCandidateShell";
 import {CellReviewR4} from "@/components/review/CellReviewR4";
 import {reviewCandidateFor} from "@/components/review/ReviewEntry";
-import {supportsReview} from "@/lib/rdg/operations";
+import {supportsReview} from "@/lib/rdg/review-support";
 import {achievementKey,loadAchievements} from "@/lib/perfect-achievements";
 import {PerfectBadge} from "@/components/games/PerfectBadge";
 import { LEVELS, LEVEL_LABEL, type Level, type Mode } from "@/lib/grammar";
