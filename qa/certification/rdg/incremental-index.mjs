@@ -89,8 +89,55 @@ export function indexEvidence({scope,manifests,ledgers,dependencies,currentDepen
 // Native compressed ledger encoding: decisions are explicit per ID; only the
 // previously adjudicated, pinned individual dossier is reconstructed, never
 // promoted from a family, CI result, or a REVIEW record without a decision.
+const proportionsLedger='qa/certification/rdg/evidence/MATEMATICAS-01-Proporciones-P2-pass.json';
+// Replay the signed-off decisions only. A newly generated queue cannot admit itself.
+function materializeProportions(data,read){
+ const p=data.publication_evidence;
+ need(p.provider==='github-pages'&&p.revision_docente===p.published_sha&&p.published_sha==='17c712216eb8e886f73da321bcd6ee9b6a6efcc6'&&
+  [p.pr_ci_status,p.production_ci_status,p.build_status,p.deploy_status].every(x=>x==='SUCCESS'),'Proporciones Pages');
+ const pinned=(path,pin)=>{
+  const bytes=read(path);
+  need(hash(bytes)===pin,'Proporciones source drift '+path);
+  return JSON.parse(bytes);
+ };
+ const manifest=pinned('qa/certification/rdg/selections/MATEMATICAS-01-Proporciones-R2.json',data.selection_sha256);
+ const selected=new Map(manifest.items.map(x=>[x.id,x])),review=new Map(),positions=new Set();
+ for(const [path,pin] of Object.entries(data.source_pins)){
+  const source=pinned(path,pin);
+  for(const row of source.records??source){
+   need(!review.has(row.id),'duplicate Proporciones dossier');
+   review.set(row.id,{row,path});
+  }
+ }
+ need(data.decisions.length===450&&selected.size===450&&review.size===450,'Proporciones coverage');
+ const records=data.decisions.map(([id,content_hash,scores,semantic_status,pos])=>{
+  const item=selected.get(id),source=review.get(id),q=source?.row;
+  need(selected.delete(id)&&review.delete(id)&&item.content_sha256===content_hash&&q.content_sha256===content_hash&&
+   item.objective_ids.length===1&&item.objective_ids[0]===q.objective&&q.c09.status==='VERIFIED_PLAY_LINK'&&
+   semantic_status==='PASS_SEMANTIC'&&q.criteria.B.oracle_status==='VERIFIED'&&
+   Number.isInteger(pos)&&pos>0&&pos<=450&&!positions.has(pos),'Proporciones identity '+id);
+  positions.add(pos);
+  const rubric={},criterion_revisions={};
+  for(const [i,key] of [...'ABCDEFGH'].entries()){
+   const c=q.criteria[key];
+   need(c.status==='ASSESSED_SUFFICIENT'&&[3,4].includes(c.score)&&String(c.score)===scores[i]&&c.reason.trim()&&c.evidence_ref,'Proporciones criterion '+id+key);
+   rubric[key]={score:c.score,reason:c.reason};criterion_revisions[key]=data.criteria_revision;
+  }
+  return {id,content_hash,semantic_status,criteria_revision:data.criteria_revision,criterion_revisions,rubric,
+   area:'matematicas',tema:'Aritmética',subtema:'Proporciones',level:q.level,mode:q.mode,objective_ids:item.objective_ids,PC:q.c09,
+   teacher_status:data.teacher_status,empirical_status:data.empirical_status,reason_codes:[],oracle_status:q.criteria.B.oracle_status,
+   dependency_hashes:manifest.rdg_contract.dependency_hashes,evidence_refs:[source.path],publication_evidence:p,
+   evidence_fingerprint:{id,hash:content_hash,published_sha:p.published_sha,production_ci:p.production_ci,round_position:pos}};
+ });
+ return {...data,records};
+}
+
 export async function readNativeLedger(path,read=path=>readFileSync(path)){
- const data=JSON.parse(read(path));
+ const bytes=read(path),data=JSON.parse(bytes);
+ if(path===proportionsLedger){
+  need(hash(bytes)==='fb41779a5e43c75814a91b0e156903236253009befa90a6f9359ee21de89b823','Proporciones admission drift');
+  return materializeProportions(data,read);
+ }
  if(data.encoding!=='INDIVIDUAL_DECISIONS_WITH_PINNED_DOSSIERS')return data;
  if(path==="qa/certification/rdg/evidence/NATURALES-01-R230-pass.json")return materializeCellR230(data,read);
  need(path==='qa/certification/rdg/evidence/NATURALES-01-R210-pass.json'&&data.scope==='NATURALES-01'&&data.status==='NATIVE_PUBLISHED_SEMANTIC_ADMISSION'&&data.criteria_revision==='7.11','unsupported native ledger encoding');

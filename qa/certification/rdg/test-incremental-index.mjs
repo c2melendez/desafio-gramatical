@@ -2023,3 +2023,18 @@ test('Proporciones Pages: la selección exige identidad, decisión, objetivo y c
   assert.throws(()=>selectProportions(rows,m));
  }
 });
+
+test('Proporciones P2: las decisiones exactas requieren los expedientes publicados',async()=>{
+ const {readNativeLedger}=await import('./incremental-index.mjs');
+ const path='qa/certification/rdg/evidence/MATEMATICAS-01-Proporciones-P2-pass.json';
+ const data=await readNativeLedger(path);
+ assert.equal(data.records.length,450);
+ assert.equal(new Set(data.records.map(r=>r.id)).size,450);
+ assert.equal(data.c09,'OPEN');
+ for(const change of [d=>d.decisions.pop(),d=>d.decisions[0][1]='0'.repeat(64),d=>d.publication_evidence.deploy_status='FAIL']){
+  const d=JSON.parse(readFileSync(path));change(d);
+  await assert.rejects(readNativeLedger(path,k=>k===path?JSON.stringify(d):readFileSync(k)),/admission drift/);
+ }
+ const source=Object.keys(data.source_pins)[0];
+ await assert.rejects(readNativeLedger(path,k=>k===source?'[]':readFileSync(k)),/source drift/);
+});
