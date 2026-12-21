@@ -1,2 +1,2 @@
-export function notation(text: string): {raw: string; math?: string}[];
-export function typeset(span: HTMLSpanElement, math: string): void;
+export function notation(text: string): {raw: string; math?: string; tex?: string}[];
+export function typeset(span: HTMLSpanElement, tex: string): void;

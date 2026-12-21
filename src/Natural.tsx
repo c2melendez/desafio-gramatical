@@ -5,6 +5,6 @@ export function natural(text: string | undefined) {
   if (!text) return text;
   const parts = notation(text);
   if (!parts.some(part => part.math)) return text;
-  return parts.map(({raw,math},i) => math ?
-    <span key={i} data-adm92="" ref={node => { if (node) typeset(node,math); }}>{raw}</span> : raw);
+  return parts.map(({raw,tex},i) => tex ?
+    <span key={i} data-adm92="" ref={node => { if (node) typeset(node,tex); }}>{raw}</span> : raw);
 }
