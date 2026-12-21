@@ -2038,3 +2038,50 @@ test('Proporciones P2: las decisiones exactas requieren los expedientes publicad
  const source=Object.keys(data.source_pins)[0];
  await assert.rejects(readNativeLedger(path,k=>k===source?'[]':readFileSync(k)),/source drift/);
 });
+
+test('C09 Proporciones | cobertura bilateral por familia, nivel, objetivo e identidad',async()=>{
+ const {readNativeLedger}=await import('./incremental-index.mjs');
+ const {projectPriceRepairs}=await import('./proportions-price-repairs.mjs');
+ const read=p=>JSON.parse(readFileSync(p));
+ const front=read(read('qa/certification/batch-state.json').rdg_continuity.current_checkpoint).fronts.find(f=>f.scope.subtopic==='Proporciones');
+ const plan=read(front.plan_path).route_specs[0];
+ const {records}=await readNativeLedger(front.ledger_paths[0]);
+ const byId=new Map(records.map(x=>[x.id,x]));
+ const games=projectPriceRepairs();
+ const {createHash}=await import('node:crypto');
+ const sha=x=>createHash('sha256').update(x).digest('hex');
+ const check=r=>{
+  assert.equal(front.c09,'PASS');assert.equal(r.decision,'PASS');
+  assert.equal(sha(readFileSync(front.plan_path)),r.play.plan_sha256);
+  assert.equal(r.play.games_index,sha(JSON.stringify(records.map(x=>[x.id,x.content_hash]).sort((a,b)=>a[0]<b[0]?-1:1))));
+  assert.equal(r.paa.pages.marker,r.paa.checkout);assert.equal(r.paa.ci.checkout,r.paa.checkout);
+  assert.equal(r.paa.pages.conclusion,'success');assert.equal(r.paa.ci.conclusion,'success');
+  assert.deepEqual([games.length,r.study,r.exam.length,new Set(r.exam.map(q=>q.id)).size],[450,150,24,24]);
+  assert.equal(r.full_exam_enabled,false);assert.equal(r.teacher_status,'PENDING');assert.equal(r.empirical_status,'NOT_RUN');
+  assert.deepEqual(r.coverage.map(m=>m.objective),plan.objectives.map(o=>o.id));
+  const counts=[0,0,0];
+  for(const m of r.coverage){
+   assert.ok(plan.activities.find(t=>t.id===m.lesson).objective_ids.includes(m.objective));
+   assert.equal(m.transfer,'PR-T'+Number(m.objective.slice(-2)));
+   const local=games.filter(x=>x.objective===m.objective),remote=r.exam.filter(x=>x.objective===m.objective);
+   for(const x of local){
+    const rec=byId.get(x.id);
+    assert.equal(rec.content_hash,x.candidate_hash);assert.ok(rec.objective_ids.includes(m.objective));
+    assert.equal(x.lesson,m.lesson);assert.equal(x.transfer,m.transfer);
+    assert.ok(m.profiles[0].families.includes(x.model.mode+' / '+x.model.operation));
+   }
+   for(const x of remote)assert.match(x.content_hash,/^[a-f0-9]{64}$/);
+   for(const [i,level] of ['basico','intermedio','avanzado'].entries()){
+    assert.equal(m.profiles[0].counts[i],local.filter(x=>x.model.level===(i?level:'principiante')).length);
+    assert.equal(m.profiles[2].counts[i],remote.filter(x=>x.level===level).length);
+    assert.ok(m.profiles[2].counts[i]>0);
+   }
+   m.profiles.forEach((p,i)=>{assert.ok(p.families.length&&p.counts.some(n=>n>0));counts[i]+=p.counts.reduce((a,b)=>a+b,0)});
+  }
+  assert.deepEqual(counts,[450,150,24]);
+ };
+ check(front.c09_integral_receipt);
+ for(const change of [r=>r.coverage.pop(),r=>r.exam.pop(),r=>r.exam[0].objective='PR-06',r=>r.coverage[0].lesson='PR-A2',r=>r.paa.pages.marker='0'.repeat(40)]){
+  const r=structuredClone(front.c09_integral_receipt);change(r);assert.throws(()=>check(r));
+ }
+});
