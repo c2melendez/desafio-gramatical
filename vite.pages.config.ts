@@ -27,7 +27,9 @@ const fractions=reviewed.map(r=>r.model);
 const prices=projectPriceRepairs();
 if(prices.length!==450||prices.some(r=>r.status!=="REVIEW"||r.model.subtopic!=="Proporciones"||r.id!==r.model.id))
  throw Error("Proportions preview drift");
-const proportions=prices.map(r=>r.model);
+import {reviewedProportions} from "./qa/certification/rdg/proportions-selection.mjs";
+import {indexEvidence} from "./qa/certification/rdg/incremental-index.mjs";
+const proportions=reviewedProportions(prices,indexEvidence);
 const ideaModels=[...basicMainIdeaChoiceCandidates(),...intermediateMainIdeaChoiceCandidates(),...advancedMainIdeaChoiceCandidates()];
 // Siete Quiz de base en REVIEW, separados de las composiciones.
 const snapshot=JSON.parse(readFileSync("qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json","utf8"));
