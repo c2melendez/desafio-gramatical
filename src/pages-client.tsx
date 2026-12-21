@@ -58,7 +58,7 @@ function ReviewPortal() {
           </section>
           <section aria-labelledby="reactivos-docentes" className="space-y-2">
             <h2 id="reactivos-docentes" className="text-2xl font-black">Estudio y Simulacro</h2>
-            <p>Los tres subtemas con cierre C09 reúnen 516 reactivos. Operaciones y Proporciones tienen 150 de Estudio y 24 de Simulacro cada uno. Célula tiene 150 de Estudio y 18 de Simulacro. El inventario docente de 816 incluye además 300 de Estudio de Fracciones y Porcentajes. El portal de destino informa su inventario publicado. Acceso público temporal sin clave ni registro, según autorización del responsable. Los reactivos y sus soluciones serán consultables durante la revisión docente. No es un examen contractual de 120 preguntas.</p>
+            <p>Revisión prevista de 492 reactivos: 150 de Estudio y 24 de Simulacro de Operaciones; 150 de Estudio y 18 de Simulacro de Célula; 150 de Estudio de Proporciones. El portal de destino informa su inventario publicado. Acceso público temporal sin clave ni registro, según autorización del responsable. Los reactivos y sus soluciones serán consultables durante la revisión docente. No es un examen contractual de 120 preguntas.</p>
             <a className="tile block bg-card p-4" href="https://c2melendez.github.io/academia-paa-phuma/src/revision-docente.html">Abrir revisión docente de Estudio y Simulacro</a>
           </section>
           <a className="underline" href={base}>Abrir aplicación general de Juegos</a>

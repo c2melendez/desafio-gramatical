@@ -1,4 +1,3 @@
-import {natural} from "@/Natural";
 import {useEffect,useRef,useState} from "react";
 import type {ScienceItem} from "@/lib/science-m1";
 import {LearningFeedback} from "./LearningFeedback";
@@ -39,12 +38,12 @@ export function ScienceExerciseCard({item,onResult,onNext,isLast,areaLabel="Cien
  }
  return <section className="card-ink bg-card p-5 space-y-4" aria-label={`Ejercicio de ${areaLabel}`}>
   <p className="text-xs font-bold uppercase tracking-wide text-primary">{item.subtopic} · {item.mode==="quiz"?"Selección":item.mode==="clasificar"?"Clasificación":"Construcción"}</p>
-  <h2 ref={promptFocus} tabIndex={-1} className="text-xl font-black leading-relaxed">{natural(item.prompt)}</h2>
+  <h2 ref={promptFocus} tabIndex={-1} className="text-xl font-black leading-relaxed">{item.prompt}</h2>
   {item.mode==="clasificar"&&!finished&&<div className="space-y-3">
    <p className="text-sm text-muted-foreground">Evalúa las tres afirmaciones. Forman una sola ronda.</p>
    <div ref={decisionFocus} tabIndex={-1} role="group" aria-label={`Afirmación ${choices.length+1} de 3`} className="card-ink bg-background p-4">
     <p className="font-bold text-sm">Afirmación {choices.length+1} de 3</p>
-    <p>{natural(item.assertions[choices.length].text)}</p>
+    <p>{item.assertions[choices.length].text}</p>
    </div>
    <div className="grid grid-cols-2 gap-2">
     <button className="tile bg-card" onClick={()=>answer(0)}>Verdadero</button>
@@ -54,13 +53,13 @@ export function ScienceExerciseCard({item,onResult,onNext,isLast,areaLabel="Cien
   {item.mode==="quiz"&&!finished&&<div className="space-y-3">
    <p className="text-sm text-muted-foreground">Elige la única descripción que corresponde al caso.</p>
    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">{item.options.map((v,i)=>
-    <button key={i} onClick={()=>answer(i)} className="tile bg-card text-left">{natural(v)}</button>)}</div>
+    <button key={i} onClick={()=>answer(i)} className="tile bg-card text-left">{v}</button>)}</div>
   </div>}
   {item.mode==="construir"&&!finished&&<div className="space-y-3">
    <p className="text-sm text-muted-foreground">Construye una explicación en dos pasos. Ambos son necesarios para acertar.</p>
-   <h3 className="font-bold">{natural(item.steps[choices.length].label)} · paso {choices.length+1} de 2</h3>
+   <h3 className="font-bold">{item.steps[choices.length].label} · paso {choices.length+1} de 2</h3>
    <div ref={decisionFocus} tabIndex={-1} role="group" aria-label={`Alternativas del paso ${choices.length+1} de 2`} className="grid grid-cols-1 sm:grid-cols-2 gap-2">{item.steps[choices.length].choices.map((v,i)=>
-    <button key={i} onClick={()=>answer(i)} className="tile bg-card text-left">{natural(v)}</button>)}</div>
+    <button key={i} onClick={()=>answer(i)} className="tile bg-card text-left">{v}</button>)}</div>
   </div>}
   {finished&&<div ref={feedbackFocus} tabIndex={-1} role="group" aria-label="Resultado y continuación" className="space-y-3">
    <LearningFeedback correct={correct} subtopic={item.subtopic} selected={given} expected={expected}

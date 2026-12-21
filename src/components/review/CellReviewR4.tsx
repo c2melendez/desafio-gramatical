@@ -1,4 +1,3 @@
-import {natural} from "@/Natural";
 // R4 successor: reuse R3 implementation and data; historical hash-bound R2/R3 remains unchanged until native successor activation.
 import {useEffect,useRef,useState,type ReactNode} from "react";
 import type {ReviewTask} from "@/lib/rdg/operations";
@@ -204,8 +203,8 @@ function ChapterIntro({chapter,visual=false}:{chapter:Chapter;visual?:boolean}){
   <CellAnatomyExplorer initialModel={chapter.id==="CE-02"?"bacteria":chapter.id==="CE-04"?"vegetal":"animal"}/>
   <CellWorkedExample objective={chapter.id}/>
   <LearningBridge objectiveIds={[chapter.id]}/>
-  <h3 className="font-bold">Ahora descubre</h3><p>{natural(q.context)}</p><p className="font-semibold">{natural(q.question)}</p>
-  <div role="group" aria-label="Descubrimiento guiado" className="grid gap-2">{q.options.map((o,i)=><button key={o} className={tile} aria-pressed={prediction===i} onClick={()=>setPrediction(i)}>{natural(o)}</button>)}</div>
+  <h3 className="font-bold">Ahora descubre</h3><p>{q.context}</p><p className="font-semibold">{q.question}</p>
+  <div role="group" aria-label="Descubrimiento guiado" className="grid gap-2">{q.options.map((o,i)=><button key={o} className={tile} aria-pressed={prediction===i} onClick={()=>setPrediction(i)}>{o}</button>)}</div>
   {prediction!==null&&<p role="status">{prediction===q.answer?"Correcto. ":"Revisa el modelo. "}{q.feedback[prediction]}</p>}
   {(chapter.id==="CE-02"||chapter.id==="CE-04")&&<CellComparison objective={chapter.id} visual/>}
   <p>Cuando comprendas la relación, continúa a las actividades. Puedes volver al dibujo en cualquier momento.</p>
@@ -214,7 +213,7 @@ function ChapterIntro({chapter,visual=false}:{chapter:Chapter;visual?:boolean}){
  return <section className="card-ink bg-card p-4 space-y-3" aria-label="Objetivo y fundamentos">
  <h2 className="text-xl font-black">{chapter.title}</h2><p><strong>Meta:</strong> {chapter.goal}</p>
  <h3 className="font-bold">Comprueba lo que ya sabes</h3><p>{d[0]}</p>
- <div role="group" aria-label="Diagnóstico no punitivo" className="grid gap-2">{d[1].map((o,i)=><button key={o} className={tile} aria-pressed={prediction===i} onClick={()=>setPrediction(i)}>{natural(o)}</button>)}</div>
+ <div role="group" aria-label="Diagnóstico no punitivo" className="grid gap-2">{d[1].map((o,i)=><button key={o} className={tile} aria-pressed={prediction===i} onClick={()=>setPrediction(i)}>{o}</button>)}</div>
  {prediction!==null&&<p role="status">{d[3][prediction]} {prediction===d[2]?"Puedes continuar o revisar los fundamentos.":"Revisa los fundamentos si necesitas apoyo; puedes volver cuando quieras."}</p>}
  <button className={tile} aria-expanded={help} onClick={()=>setHelp(x=>!x)}>{help?"Ocultar fundamentos":"Consultar fundamentos y reglas"}</button>
  {help&&<div className="space-y-2"><p>{chapter.foundation}</p><ol className="list-decimal pl-5 space-y-1">{chapter.rules.map(rule=><li key={rule}>{rule}</li>)}</ol></div>}
@@ -228,23 +227,23 @@ function Guided({task,transfer,options,onChecked,onRetry,visual=false}:{task:Rev
  useEffect(()=>{if(checked)feedback.current?.focus()},[checked]);
  const bridge=task.bridge??[],d=DISCOVERY[task.id],guide=visual&&!transfer?CELL_R3_GUIDES[task.id]:undefined;
  return <section className="card-ink bg-card p-4 space-y-3" aria-label={transfer?"Transferencia autónoma":"Actividad guiada"}>
- <h2 className="text-xl font-black">{task.title}</h2>{visual&&!transfer&&task.prompt.includes("¿")?<><p><strong>Situación:</strong> {natural(task.prompt.slice(0,task.prompt.indexOf("¿")).trim())}</p><p className="font-semibold">{natural(task.prompt.slice(task.prompt.indexOf("¿")))}</p></>:<p>{natural(task.prompt)}</p>}
+ <h2 className="text-xl font-black">{task.title}</h2>{visual&&!transfer&&task.prompt.includes("¿")?<><p><strong>Situación:</strong> {task.prompt.slice(0,task.prompt.indexOf("¿")).trim()}</p><p className="font-semibold">{task.prompt.slice(task.prompt.indexOf("¿"))}</p></>:<p>{task.prompt}</p>}
  <p>{transfer?"Resuelve sin ayuda. La explicación se muestra después de comprobar.":visual?"Explora los apoyos si lo necesitas. Después elige y comprueba tu respuesta.":"1. Predice una respuesta antes de consultar apoyos."}</p>
  {visual&&!transfer&&task.id==="CE-R2-APP-0"&&<TissueComparison/>}
  {visual&&!transfer&&<LearningBridge objectiveIds={task.objectiveIds}/>}
  {visual&&!transfer&&(task.objectiveIds.includes("CE-03")||task.objectiveIds.includes("CE-04"))&&<CellMicroBridges key={task.objectiveIds.includes("CE-03")?"CE-03":"CE-04"} objective={task.objectiveIds.includes("CE-03")?"CE-03":"CE-04"}/>}
  {guide&&<section aria-label="Comprender la consigna" className="rounded border p-3"><p><strong>Qué observar:</strong> {guide[0]}</p><details><summary className="cursor-pointer min-h-11">Aclarar vocabulario</summary><p>{guide[1]}</p></details></section>}
  {visual&&!transfer&&<details className="rounded border p-2"><summary className="cursor-pointer min-h-11">Consultar el modelo celular</summary><CellAnatomyExplorer initialModel={task.objectiveIds.includes("CE-04")?"vegetal":"animal"}/></details>}
- <div role="group" aria-label="Respuestas" className="grid gap-2">{options.map(o=><button key={o} className={tile} aria-pressed={choice===o} disabled={checked} onClick={()=>{setChoice(o);setPredicted(true)}}>{natural(o)}</button>)}</div>
+ <div role="group" aria-label="Respuestas" className="grid gap-2">{options.map(o=><button key={o} className={tile} aria-pressed={choice===o} disabled={checked} onClick={()=>{setChoice(o);setPredicted(true)}}>{o}</button>)}</div>
  {!transfer&&(visual||predicted)&&!checked&&<section aria-label="Exploración voluntaria" className="space-y-2">
  <h3 className="font-bold">{visual?"Apoyos para comprender":"2. Explora si necesitas apoyo"}</h3>
  {bridge.length>0&&<><button className={tile} disabled={step===bridge.length} onClick={()=>setStep(n=>n+1)}>Revelar siguiente relación</button>
- {step>0&&<><ReviewConceptDiagram taskId={task.id} shown={step}/><ol className="space-y-1">{bridge.slice(0,step).map(s=><li key={s.label}><strong>{s.label}:</strong> {natural(s.text)}</li>)}</ol></>}</>}
+ {step>0&&<><ReviewConceptDiagram taskId={task.id} shown={step}/><ol className="space-y-1">{bridge.slice(0,step).map(s=><li key={s.label}><strong>{s.label}:</strong> {s.text}</li>)}</ol></>}</>}
  <button className={tile} aria-expanded={hint} onClick={()=>setHint(v=>!v)}>{hint?"Ocultar pista":"Necesito una pista"}</button>
  {hint&&<p>{guide?.[2]??task.hint??d?.[0]??"Relaciona la estructura con el proceso observado y descarta las inferencias que exceden la evidencia."}</p>}
  </section>}
  {!checked?<button className="tile bg-primary text-primary-foreground" disabled={!choice} onClick={()=>{setChecked(true);onChecked()}}>Comprobar</button>:<>
- <div ref={feedback} tabIndex={-1} role="status" className="rounded border border-foreground p-3"><strong>{choice===task.answer?"Correcto":"Reconsidera la evidencia"}</strong>{choice!==task.answer&&<p>{natural(task.errors[choice])}</p>}<p>{natural(task.explanation)}</p></div>
+ <div ref={feedback} tabIndex={-1} role="status" className="rounded border border-foreground p-3"><strong>{choice===task.answer?"Correcto":"Reconsidera la evidencia"}</strong>{choice!==task.answer&&<p>{task.errors[choice]}</p>}<p>{task.explanation}</p></div>
  {!transfer&&<button className={tile} onClick={()=>{setChecked(false);setChoice("");setPredicted(false);setHint(false);setStep(0);onRetry()}}>Intentar de nuevo</button>}
  </>}
  </section>;
