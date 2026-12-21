@@ -44,6 +44,8 @@ window.probe=async games=>{
    }
  }
  const mathGames=ids.size;
+ const mathByTopic={};
+ for(const [topic,q] of games)if(ids.has(q.id))(mathByTopic[topic]??=[]).push(q.id);
  ids.clear();
  const stages=[...PROPORTIONS_REVIEW.lessons.map(task=>({kind:'lesson',task})),
    ...PROPORTIONS_REVIEW.transfer.map(task=>({kind:'transfer',task}))];
@@ -65,5 +67,9 @@ window.probe=async games=>{
  }
  const bytes=new TextEncoder().encode(JSON.stringify(snapshots));
  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
- return {games:games.length,lessons,transfer,mathGames,mathReview:ids.size,paths,hash,new_pass:0};
+ for(const topic of Object.keys(mathByTopic)){
+   const data=new TextEncoder().encode(JSON.stringify(mathByTopic[topic].sort()));
+   mathByTopic[topic]=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');
+ }
+ return {mathByTopic,games:games.length,lessons,transfer,mathGames,mathReview:ids.size,paths,hash,new_pass:0};
 };

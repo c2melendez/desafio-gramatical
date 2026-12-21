@@ -5,6 +5,20 @@ import {execFileSync} from 'node:child_process';
 import {scienceCE01FullCandidatePool} from '../src/lib/science-cell-ce01-provider.ts';
 import {mathM3R197CandidatePool} from '../src/lib/math-m3.ts';
 import {projectPriceRepairs} from '../qa/certification/rdg/proportions-price-repairs.mjs';
+import {notation} from '../src/notation.mjs';
+function mathSignal(q){
+  function scan(x){
+    if(typeof x==='string'){
+      const parts=notation(x);
+      assert.equal(parts.map(p=>p.raw).join(''),x,q.id);
+      return parts.some(p=>p.math);
+    }
+    return !!x&&typeof x==='object'&&Object.values(x).map(scan).some(Boolean);
+  }
+  return scan([q.prompt,q.explanation,q.formula,q.assertions,q.assertionExplanations,q.steps,
+    q.options,q.optionExplanations,q.stepOptionExplanations,q.feedbackConcept,q.causalFeedback]);
+}
+const byId=([a],[b])=>a<b?-1:a>b?1:0;
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const digest=x=>sha(JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?
  Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v));
@@ -33,13 +47,18 @@ for(const [name,spec] of Object.entries(topics)){
  const selections=front.selection_paths.flatMap(p=>read(p).items);
  const ids=new Map(selections.map(q=>[q.id,q]));
  assert.equal(selections.length,items.length);
- const index=[],coverage={};
+ const index=[],coverage={},families=[],math=[];
  for(const q of items){
    const sel=ids.get(q.id);
    assert(ids.delete(q.id),q.id);
    const hash=sha(JSON.stringify(q));
    assert.equal(hash,sel.content_sha256,q.id);
-   for(const id of sel.objective_ids){
+   // The historical index preserves repeated tags. Coverage counts distinct IDs.
+   const objectivesForGame=[...new Set(sel.objective_ids)].sort();
+   assert(objectivesForGame.length && q.operation,q.id);
+   families.push([q.id,q.operation,q.level,objectivesForGame]);
+   if(mathSignal(q))math.push(q.id);
+   for(const id of objectivesForGame){
      assert(objectives[id]?.lessons.length && objectives[id].transfer_positions.length);
      coverage[id]=(coverage[id]??0)+1;
    }
@@ -47,7 +66,8 @@ for(const [name,spec] of Object.entries(topics)){
    games.push([name,q]);
  }
  assert.equal(ids.size,0);
- assert.deepEqual({size:index.length,index:digest(index.sort(([a],[b])=>a<b?-1:1)),coverage},spec.banks.juegos);
+ assert.deepEqual({size:index.length,index:digest(index.sort(byId)),coverage,
+   family_level_index:digest(families.sort(byId)),math_ids:digest(math.sort())},spec.banks.juegos);
 }
 assert.equal(new Set(games.map(([,q])=>q.id)).size,1350);
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(games));

@@ -40,7 +40,9 @@ try{
  const after=await check();
  console.log('ADM92_PLAY_BROWSER',JSON.stringify({before,after}));
  assert.equal(before.hash,after.hash);
- assert(after.mathGames>0&&after.mathReview>0&&after.transfer>0);
+ const {topics}=JSON.parse(readFileSync('qa/certification/adm92-c09.json'));
+ assert.deepEqual(after.mathByTopic,Object.fromEntries(Object.entries(topics).map(([name,t])=>[name,t.banks.juegos.math_ids])));
+ assert.deepEqual([after.games,after.lessons,after.transfer,after.mathReview,after.paths],[1350,46,30,55,2776]);
  writeFileSync('m4-rdg-shared-candidate-evidence/adm92.json',JSON.stringify({checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),before,after})+'\n');
 }finally{
  await browser.close();
