@@ -1,0 +1,69 @@
+import {mkdtempSync,rmSync,readFileSync,writeFileSync,copyFileSync,cpSync,symlinkSync,appendFileSync,mkdirSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {tmpdir} from 'node:os';
+import {execFileSync} from 'node:child_process';
+import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const {chromium}=await import(pathToFileURL(resolve(process.env.M4_PLAYWRIGHT_ROOT??'/tmp/m4-playwright','node_modules/playwright/index.mjs')).href);
+const cwd=mkdtempSync(join(tmpdir(),'adm92-'));
+const run=(cmd,args)=>execFileSync(cmd,args,{cwd,stdio:'inherit'});
+const browser=await chromium.launch();
+try{
+ const native=join(cwd,'native.json');
+ const models=join(cwd,'games.json');
+ execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','scripts/adm92-c09.mjs',models,native],{stdio:'inherit'});
+ const games=JSON.parse(readFileSync(models));
+ cpSync('src',join(cwd,'src'),{recursive:true});
+ symlinkSync(resolve('node_modules'),join(cwd,'node_modules'),'dir');
+ mkdirSync(join(cwd,'qa/certification/rdg'),{recursive:true});
+ for(const f of ['tsconfig.json','qa/certification/rdg/proportions-game-preview.tsx'])copyFileSync(f,join(cwd,f));
+ copyFileSync('scripts/probe-adm92.tsx',join(cwd,'probe.tsx'));
+ // Test private lesson components in a disposable copy, with unchanged logic.
+ for(const file of ['OperationsReviewR6','CellReviewR4'])appendFileSync(join(cwd,'src/components/review',file+'.tsx'),'\nexport {Guided};\n');
+ async function check(){
+   run('bun',['build','probe.tsx','--target=browser','--outfile=probe.js']);
+   const page=await browser.newPage({viewport:{width:390,height:844}});
+   const errors=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   await page.route('**/*',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="es"><body><div id="app"></div></body></html>'}));
+   await page.goto('http://127.0.0.1/');
+   // Both bundles must receive the same permutations.
+   await page.evaluate(()=>{let seed=92;Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);});
+   await page.addScriptTag({path:join(cwd,'probe.js'),type:'module'});
+   await page.waitForFunction(()=>typeof window.probe==='function');
+   const report=await page.evaluate(data=>window.probe(data),games);
+   await page.close();
+   assert.deepEqual(errors,[]);
+   return report;
+ }
+ const before=await check();
+ run('git',['apply',resolve('qa/certification/adm92-preview.patch')]);
+ const after=await check();
+ assert.deepEqual(after.observations,before.observations);
+ const historical=JSON.parse(readFileSync(native));
+ assert.equal(historical.length,after.observations.length);
+ const rows=historical.map((e,i)=>{
+   const observation=after.observations[i];
+   assert.equal(e.id,observation.id);
+   return {...e,paths:observation.paths,visible_hash:observation.hash};
+ });
+ delete before.observations;
+ delete after.observations;
+ const paths=[...readFileSync('qa/certification/adm92-preview.patch','utf8').matchAll(/^\+\+\+ b\/(.+)$/gm)].map(m=>m[1]);
+ const dependencies=Object.fromEntries([...paths,'src/Natural.tsx','src/notation.mjs','src/vendor/temml.mjs'].map(path=>{
+   const sha=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
+   return [path,{original:sha(path),candidate:sha(join(cwd,path))}];
+ }));
+ console.log('ADM92_PLAY_BROWSER',JSON.stringify({before,after}));
+ assert.equal(before.hash,after.hash);
+ assert.equal(before.reflow.tasks,14);
+ assert.deepEqual(after.reflow,{tasks:14,overflow:[]});
+ const {topics}=JSON.parse(readFileSync('qa/certification/adm92-c09.json'));
+ assert.deepEqual(after.mathByTopic,Object.fromEntries(Object.entries(topics).map(([name,t])=>[name,t.banks.juegos.math_ids])));
+ assert.deepEqual([after.games,after.lessons,after.transfer,after.mathReview,after.paths],[1350,46,30,55,6826]);
+ writeFileSync('m4-rdg-shared-candidate-evidence/adm92.json',JSON.stringify({checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),before,after,dependencies,rows,new_pass:0})+'\n');
+}finally{
+ await browser.close();
+ rmSync(cwd,{recursive:true,force:true});
+}

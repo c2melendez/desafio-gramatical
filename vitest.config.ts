@@ -16,6 +16,15 @@ export default defineConfig({
     projects: [
       {
         extends: true,
+        test: {
+          name: "cell-heavy",
+          include: ["src/test/rdg-r215-cell-repair-h.test.tsx", "src/test/rdg-cell-r177-feedback.test.tsx"],
+          fileParallelism: false,
+          sequence: { groupOrder: 2 },
+        },
+      },
+      {
+        extends: true,
         test: { name: "cell-ce01", include: [ce01], sequence: { groupOrder: 0 } },
       },
       {
