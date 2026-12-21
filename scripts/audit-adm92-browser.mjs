@@ -3,14 +3,16 @@ import {join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 const {chromium}=await import(pathToFileURL(resolve(process.env.M4_PLAYWRIGHT_ROOT??'/tmp/m4-playwright','node_modules/playwright/index.mjs')).href);
 const cwd=mkdtempSync(join(tmpdir(),'adm92-'));
 const run=(cmd,args)=>execFileSync(cmd,args,{cwd,stdio:'inherit'});
 const browser=await chromium.launch();
 try{
+ const native=join(cwd,'native.json');
  const models=join(cwd,'games.json');
- execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','scripts/adm92-c09.mjs',models],{stdio:'inherit'});
+ execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','scripts/adm92-c09.mjs',models,native],{stdio:'inherit'});
  const games=JSON.parse(readFileSync(models));
  cpSync('src',join(cwd,'src'),{recursive:true});
  symlinkSync(resolve('node_modules'),join(cwd,'node_modules'),'dir');
@@ -38,12 +40,27 @@ try{
  const before=await check();
  run('git',['apply',resolve('qa/certification/adm92-preview.patch')]);
  const after=await check();
+ assert.deepEqual(after.observations,before.observations);
+ const historical=JSON.parse(readFileSync(native));
+ assert.equal(historical.length,after.observations.length);
+ const rows=historical.map((e,i)=>{
+   const observation=after.observations[i];
+   assert.equal(e.id,observation.id);
+   return {...e,paths:observation.paths,visible_hash:observation.hash};
+ });
+ delete before.observations;
+ delete after.observations;
+ const paths=[...readFileSync('qa/certification/adm92-preview.patch','utf8').matchAll(/^\+\+\+ b\/(.+)$/gm)].map(m=>m[1]);
+ const dependencies=Object.fromEntries([...paths,'src/Natural.tsx','src/notation.mjs','src/vendor/temml.mjs'].map(path=>{
+   const sha=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
+   return [path,{original:sha(path),candidate:sha(join(cwd,path))}];
+ }));
  console.log('ADM92_PLAY_BROWSER',JSON.stringify({before,after}));
  assert.equal(before.hash,after.hash);
  const {topics}=JSON.parse(readFileSync('qa/certification/adm92-c09.json'));
  assert.deepEqual(after.mathByTopic,Object.fromEntries(Object.entries(topics).map(([name,t])=>[name,t.banks.juegos.math_ids])));
- assert.deepEqual([after.games,after.lessons,after.transfer,after.mathReview,after.paths],[1350,46,30,55,2776]);
- writeFileSync('m4-rdg-shared-candidate-evidence/adm92.json',JSON.stringify({checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),before,after})+'\n');
+ assert.deepEqual([after.games,after.lessons,after.transfer,after.mathReview,after.paths],[1350,46,30,55,6826]);
+ writeFileSync('m4-rdg-shared-candidate-evidence/adm92.json',JSON.stringify({checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),before,after,dependencies,rows,new_pass:0})+'\n');
 }finally{
  await browser.close();
  rmSync(cwd,{recursive:true,force:true});

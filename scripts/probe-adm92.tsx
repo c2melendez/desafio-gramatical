@@ -11,16 +11,41 @@ import {Guided as Cell,CELL_R4_STAGES} from '@/components/review/CellReviewR4';
 import {ReviewActivity} from '@/components/review/SharedReview';
 import {PROPORTIONS_REVIEW} from '@/lib/rdg/proportions-candidate';
 
+// Decode the rendered DOM independently of the TeX templates. Unknown structures fail closed.
+function verifyMath(host,id){
+ const decode=node=>{
+   const children=[...node.children].map(decode);
+   switch(node.localName){
+     case 'math': case 'mrow': case 'mpadded':return children.join('');
+     case 'mspace':return '';
+     case 'mn': case 'mo': case 'mi': case 'mtext':return node.textContent;
+     case 'msqrt':return '√'+children.join('');
+     case 'mfrac':case 'msup':case 'msub':
+       if(children.length===2)return children.join({mfrac:'/',msup:'^',msub:'_'}[node.localName]);
+   }
+   throw Error(id+' unexpected MathML '+node.localName);
+ };
+ const normalize=s=>s.replace(/\s/gu,'').replaceAll('−','-');
+ const source=normalize(host.textContent).replaceAll('²','^2').replaceAll('³','^3')
+   .replace(/^(CO|O|H)[₂2]/,'$1_2');
+ const root=host.shadowRoot;
+ const math=root.querySelectorAll('[aria-hidden=true] math');
+ if(math.length!==1 || root.querySelectorAll('slot').length!==1 ||
+    root.querySelector('slot').assignedNodes().map(n=>n.textContent).join('')!==host.textContent ||
+    normalize(decode(math[0]))!==source)throw Error(id+' MathML mismatch '+source+' '+root.innerHTML);
+}
+
 window.probe=async games=>{
  const host=document.getElementById('app'),root=createRoot(host);
  const mount=element=>flushSync(()=>root.render(element));
  const click=el=>flushSync(()=>el.click());
  const buttons=()=>Array.from(host.querySelectorAll('button'));
- const ids=new Set(), snapshots=[];
+ const ids=new Set(), snapshots=[],observations=[];
  let paths=0,lessons=0,transfer=0;
  function capture(id){
    for(const span of host.querySelectorAll('[data-adm92]')){
      if(!span.shadowRoot?.querySelector('[aria-hidden=true] math')||!span.shadowRoot.querySelector('slot'))throw Error(id+' math');
+     verifyMath(span,id);
      ids.add(id);
    }
    snapshots.push(host.textContent);
@@ -30,18 +55,35 @@ window.probe=async games=>{
      Object.hasOwn(R173_PREDECESSORS,q.id)?MathExerciseCardR181:MathExerciseCard;
    const choices=q.mode==='clasificar'?q.assertions.map(x=>x.truth?'Verdadero':'Falso'):
      q.mode==='construir'?q.steps.map(x=>x.choices[x.answerIndex]):[q.options[q.answerIndex]];
-   for(const success of [true,false]){
+   // Correct path and every single wrong choice at each independent decision.
+   const alternatives=q.mode==='clasificar'?choices.map(()=>['Verdadero','Falso']):
+     q.mode==='construir'?q.steps.map(s=>s.choices):[q.options];
+   const attempts=[choices,...alternatives.flatMap((opts,i)=>opts.filter(v=>v!==choices[i])
+     .map(v=>choices.map((key,j)=>i===j?v:key)))];
+   const start=snapshots.length;
+   for(const attempt of attempts){
+     const success=attempt===choices;
+     let next=0;
      const result=[];
-     mount(<Card key={++paths} item={q} onResult={ok=>result.push(ok)} isLast onNext={()=>{}}/>);
-     for(const [i,answer] of choices.entries()){
+     mount(<Card key={++paths} item={q} onResult={ok=>result.push(ok)} isLast onNext={()=>next++}/>);
+     for(const [i,answer] of attempt.entries()){
+       if(topic==='Célula' && (i===0?document.activeElement!==host.querySelector('h2'):
+          !host.contains(document.activeElement)||document.activeElement.getAttribute('role')!=='group'))throw Error(q.id+' decision focus');
+       if(host.querySelector('[aria-label="Resultado y continuación"]'))throw Error(q.id+' early result');
        capture(q.id);
-       const button=buttons().find(b=>(b.textContent===answer)===(success||i!==0));
-       if(!button||result.length)throw Error(q.id+' step '+i);
+       const button=buttons().find(b=>b.textContent===answer);
+       if(buttons().some(b=>b.textContent==='Ver resultados')||next||!button||result.length)throw Error(q.id+' step '+i);
        click(button);
      }
      if(result.length!==1||result[0]!==success)throw Error(q.id+' scoring');
      capture(q.id);
+     if(topic==='Célula' && document.activeElement?.getAttribute('aria-label')!=='Resultado y continuación')throw Error(q.id+' focus');
+     click(buttons().find(b=>b.textContent==='Ver resultados'));
+     if(next!==1||result.length!==1)throw Error(q.id+' continuation');
    }
+   const bytes=new TextEncoder().encode(JSON.stringify(snapshots.slice(start)));
+   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+   observations.push({id:q.id,paths:attempts.length,hash});
  }
  const mathGames=ids.size;
  const mathByTopic={};
@@ -71,5 +113,5 @@ window.probe=async games=>{
    const data=new TextEncoder().encode(JSON.stringify(mathByTopic[topic].sort()));
    mathByTopic[topic]=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');
  }
- return {mathByTopic,games:games.length,lessons,transfer,mathGames,mathReview:ids.size,paths,hash,new_pass:0};
+ return {observations,mathByTopic,games:games.length,lessons,transfer,mathGames,mathReview:ids.size,paths,hash,new_pass:0};
 };

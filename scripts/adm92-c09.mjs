@@ -1,3 +1,5 @@
+import {currentCheckpoint,loadOperationalFront} from '../qa/certification/rdg/incremental-index.mjs';
+import {evaluateVisibleB} from '../qa/certification/rdg/operations-b-executor.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -24,7 +26,8 @@ const digest=x=>sha(JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArr
  Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v));
 const read=p=>JSON.parse(readFileSync(p));
 const {topics}=read('qa/certification/adm92-c09.json');
-const {fronts}=read('qa/certification/rdg/continuity-v242.json');
+const {fronts}=currentCheckpoint();
+const evidence=[];
 const games=[];
 for(const [name,spec] of Object.entries(topics)){
  const front=fronts.find(f=>f.scope.subtopic===name);
@@ -44,6 +47,11 @@ for(const [name,spec] of Object.entries(topics)){
  if(name==='Proporciones')items.push(...projectPriceRepairs().map(x=>x.model));
  else for(const level of ['principiante','intermedio','avanzado'])for(const mode of ['clasificar','quiz','construir'])
    items.push(...(name==='Célula'?scienceCE01FullCandidatePool('Biología',name,level,mode):mathM3R197CandidatePool('Aritmética',name,level,mode)));
+ // Read historical authority on the unpatched checkout only. A candidate
+ // changes presentation and has its own H observation, never a copied PASS.
+ const native=await loadOperationalFront(front);
+ const records=new Map(native.entries.map(e=>[e.id,e]));
+ assert.equal(records.size,items.length);
  const selections=front.selection_paths.flatMap(p=>read(p).items);
  const ids=new Map(selections.map(q=>[q.id,q]));
  assert.equal(selections.length,items.length);
@@ -53,6 +61,17 @@ for(const [name,spec] of Object.entries(topics)){
    assert(ids.delete(q.id),q.id);
    const hash=sha(JSON.stringify(q));
    assert.equal(hash,sel.content_sha256,q.id);
+   const e=records.get(q.id);
+   assert.equal(e.queue,'EVIDENCIA_VIGENTE',q.id);
+   assert.equal(e.live_content_sha256,hash,q.id);
+   assert.equal(e.content_sha256,hash,q.id);
+   assert(e.ledger && !e.reasons.length,q.id);
+   if(name==='Operaciones'){
+     const b=evaluateVisibleB(q,{currentConstruction:true,currentResidual:true});
+     assert.equal(b.status,'VERIFIED',q.id+' '+b.reason);
+   }
+   evidence.push({id:q.id,hash,ledger:e.ledger,manifest:e.manifest,plan:spec.plan_sha256,
+     B:name==='Operaciones'?'VISIBLE_ORACLE_VERIFIED':'NATIVE_VERIFIED',candidate:'REVIEW'});
    // The historical index preserves repeated tags. Coverage counts distinct IDs.
    const objectivesForGame=[...new Set(sel.objective_ids)].sort();
    assert(objectivesForGame.length && q.operation,q.id);
@@ -71,4 +90,6 @@ for(const [name,spec] of Object.entries(topics)){
 }
 assert.equal(new Set(games.map(([,q])=>q.id)).size,1350);
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(games));
+if(process.argv[3])writeFileSync(process.argv[3],JSON.stringify(evidence));
+console.log('ADM92_NATIVE_PLAY',{native:evidence.length,visibleB:evidence.filter(r=>r.B==='VISIBLE_ORACLE_VERIFIED').length,new_pass:0});
 console.log('ADM92_C09_PLAY',games.length);
