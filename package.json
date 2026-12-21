@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "vitest run",
+    "test": "vitest run && vitest run --config vitest.heavy.config.ts",
     "test:watch": "vitest",
     "audit:content": "bun run scripts/audit-content.ts"
   },
