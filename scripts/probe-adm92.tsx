@@ -29,7 +29,7 @@ function verifyMath(host,id){
  const source=normalize(host.textContent).replaceAll('²','^2').replaceAll('³','^3')
    .replace(/^(CO|O|H)[₂2]/,'$1_2');
  const root=host.shadowRoot;
- const math=root.querySelectorAll('[aria-hidden=true] math');
+ const math=root.querySelectorAll('[aria-hidden=true][inert] math');
  if(math.length!==1 || root.querySelectorAll('slot').length!==1 ||
     root.querySelector('slot').assignedNodes().map(n=>n.textContent).join('')!==host.textContent ||
     normalize(decode(math[0]))!==source)throw Error(id+' MathML mismatch '+source+' '+root.innerHTML);
