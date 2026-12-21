@@ -57,6 +57,8 @@ try{
  }));
  console.log('ADM92_PLAY_BROWSER',JSON.stringify({before,after}));
  assert.equal(before.hash,after.hash);
+ assert.equal(before.reflow.tasks,14);
+ assert.deepEqual(after.reflow,{tasks:14,overflow:[]});
  const {topics}=JSON.parse(readFileSync('qa/certification/adm92-c09.json'));
  assert.deepEqual(after.mathByTopic,Object.fromEntries(Object.entries(topics).map(([name,t])=>[name,t.banks.juegos.math_ids])));
  assert.deepEqual([after.games,after.lessons,after.transfer,after.mathReview,after.paths],[1350,46,30,55,6826]);

@@ -8,7 +8,7 @@ import {R173_PREDECESSORS} from '@/lib/math-operations-r173-candidate';
 import {CandidateCard} from './qa/certification/rdg/proportions-game-preview';
 import {Guided as Ops,R6_STAGES} from '@/components/review/OperationsReviewR6';
 import {Guided as Cell,CELL_R4_STAGES} from '@/components/review/CellReviewR4';
-import {ReviewActivity} from '@/components/review/SharedReview';
+import {ReviewActivity,SharedReview} from '@/components/review/SharedReview';
 import {PROPORTIONS_REVIEW} from '@/lib/rdg/proportions-candidate';
 
 // Decode the rendered DOM independently of the TeX templates. Unknown structures fail closed.
@@ -113,5 +113,24 @@ window.probe=async games=>{
    const data=new TextEncoder().encode(JSON.stringify(mathByTopic[topic].sort()));
    mathByTopic[topic]=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');
  }
- return {observations,mathByTopic,games:games.length,lessons,transfer,mathGames,mathReview:ids.size,paths,hash,new_pass:0};
+ // The baseline and preview use the same 390 px viewport. At 200% zoom
+ // the task text has 127 CSS pixels after the page and card gutters.
+ const reflow={tasks:0,overflow:[]};
+ const css=document.createElement('style');
+ css.textContent='body{margin:0;zoom:2} #app main{padding:0 16px;font:16px sans-serif} #app main>section{padding:0 18px} #app h2{font:bold 24px sans-serif} #app section>p{font:bold 18px sans-serif}';
+ document.head.append(css);
+ mount(<SharedReview route={PROPORTIONS_REVIEW} back={<a href="/">Salir</a>}/>);
+ const sequence=[...PROPORTIONS_REVIEW.lessons,null,...PROPORTIONS_REVIEW.transfer];
+ for(const [i,task] of sequence.entries()){
+   if(task){
+     const title=document.getElementById('task-'+task.id);
+     const prompt=title?.parentElement?.querySelector(':scope > p');
+     if(!title||!prompt||prompt.textContent!==task.prompt||prompt.clientWidth!==127)throw Error(task.id+' narrow layout');
+     if([title,prompt].some(el=>el.scrollWidth>el.clientWidth+1))reflow.overflow.push(task.id);
+     reflow.tasks++;
+   }
+   if(i+1<sequence.length)click(buttons().find(b=>b.textContent==='Siguiente'));
+ }
+ css.remove();
+ return {reflow,observations,mathByTopic,games:games.length,lessons,transfer,mathGames,mathReview:ids.size,paths,hash,new_pass:0};
 };
