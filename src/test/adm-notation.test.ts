@@ -1,3 +1,7 @@
+import {vi} from "vitest";
+import {natural} from "../Natural";
+import {createElement} from "react";
+import {render} from "@testing-library/react";
 import {expect,it} from "vitest";
 import {notation} from "../notation.mjs";
 import {readFileSync} from "node:fs";
@@ -15,5 +19,33 @@ it("consumes the immutable ADM 9.2 revision exactly once per local entry",()=>{
   for(const file of ["PROMPT_EJECUTOR_REPOSITORIO.md","docs/Sistema_modulos_Academia_PHUMA_Play_v7_6.md"]){
     const refs=[...readFileSync(file,"utf8").matchAll(/Academia_Play\/blob\/([^/]+)\/sistema-maestro\/stem\/v2\.2\/PROMPT_ADM\.md/g)];
     expect(refs.map(r=>r[1])).toEqual(["8b571dc16ec8e5d478b83da072f26a9d22174495"]);
+  }
+});
+
+it("keeps scales distinct from times and preserves factor order",()=>{
+  expect(notation("Hora 10:30")).toEqual([{raw:"Hora 10:30"}]);
+  for(const raw of ["escala 1:2500","razón 3:4","operarios × horas","11(x + 5) − 6 = 5x + 115"]){
+    const parts=notation(raw);
+    expect(parts.map(p=>p.raw).join("")).toBe(raw);
+    expect(parts.some(p=>p.math)).toBe(true);
+  }
+});
+
+it("keeps option identity and one accessible text while the visual math changes",()=>{
+  const choose=vi.fn();
+  const option=(text:string)=>createElement("button",{onClick:()=>choose(text)},natural(text));
+  vi.stubGlobal("MathMLElement",globalThis.MathMLElement??Element);
+  try {
+    const view=render(option("1/2"));
+    const button=view.getByRole("button",{name:"1/2"});
+    expect(button.querySelector("[data-adm92]")?.shadowRoot?.querySelector("mfrac")).toBeTruthy();
+    button.click();
+    expect(choose).toHaveBeenCalledWith("1/2");
+    view.rerender(option("CO₂"));
+    expect(button.textContent).toBe("CO₂");
+    expect(button.querySelector("[data-adm92]")?.shadowRoot?.querySelector("msub")).toBeTruthy();
+    view.unmount();
+  } finally {
+    vi.unstubAllGlobals();
   }
 });
