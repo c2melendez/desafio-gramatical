@@ -16,6 +16,7 @@ const vocabularyScope="Vocabulario en contexto · dos y tres fuentes";
 type ReviewScope=TeacherGameScope|CandidateScope|typeof vocabularyScope;
 declare const ADM_TEACHER_CANDIDATE_BATCH:{fractions:readonly ProportionsGameCandidate[];proportions:readonly ProportionsGameCandidate[];idea:readonly ReadingCandidate[];vocabulary:readonly ReadingCandidate[];contrasts:readonly ReadingCandidate[]};
 const batch=typeof ADM_TEACHER_CANDIDATE_BATCH==="undefined"?{fractions:[],proportions:[],idea:[],vocabulary:[],contrasts:[]}:ADM_TEACHER_CANDIDATE_BATCH;
+const selectedProportions=createProportionsPreviewProvider(batch.proportions);
 const MathCandidateCard=createProportionsPreviewProvider([...batch.proportions,...batch.fractions]).Card;
 const candidateScopes:CandidateScope[]=["Proporciones · candidatos","Idea principal · candidatos","Vocabulario en contexto · candidatos"];
 
@@ -40,6 +41,8 @@ export function TeacherGameReview(){
     const rows=scope==="Idea principal · candidatos"?batch.idea:batch.vocabulary;
     return {kind:"reading-candidate" as const,rows:mode==="quiz"?rows.filter(q=>q.level===level):[]};
    }
+   if(scope==="Proporciones"&&batch.proportions.length)
+    return {kind:"selected-proportions" as const,rows:selectedProportions.pool("Aritmética",scope,level,mode)};
    const selected=teacherGameScopes.find(s=>s.name===scope)!;
    return selected.kind==="math"
     ? {kind:"math" as const,rows:mathM3R197CandidatePool(selected.topic,selected.name,level,mode)}
@@ -60,7 +63,7 @@ export function TeacherGameReview(){
  const cardKey=(item?.id??"empty")+":"+revision;
  return <main id="contenido-principal" className="mx-auto max-w-3xl px-4 py-6 space-y-5">
   <h1 className="text-3xl font-black">Revisión integral de Juegos</h1>
-  <p>Recorre cada reactivo del banco de juego utilizado por la aplicación, sin selección aleatoria. Puedes probar sus alternativas y volver a cualquier ID. La revisión conserva el historial del estudiante y no concede certificación. En Vocabulario, elige «dos y tres fuentes» para recorrer los 36 ejercicios por nivel. En Fracciones y Proporciones puedes revisar 450 candidatos por subtema. Filtra por nivel y modalidad. Elige «Proporciones · candidatos» para ver las correcciones de los mismos ID del banco activo. Esta vista no sustituye el banco activo.</p>
+  <p>Recorre cada reactivo del banco de juego utilizado por la aplicación, sin selección aleatoria. Puedes probar sus alternativas y volver a cualquier ID. La revisión conserva el historial del estudiante y no concede certificación. En Vocabulario, elige «dos y tres fuentes» para recorrer los 36 ejercicios por nivel. En Fracciones y Proporciones puedes revisar 450 candidatos por subtema. Filtra por nivel y modalidad. Elige «Proporciones · candidatos» para contrastar las mismas fichas de la sesión docente sin modificar el historial.</p>
   <div className="grid gap-3 sm:grid-cols-3">
    <label className="block" htmlFor="teacher-scope">Subtema<select id="teacher-scope" aria-label="Subtema" className="tile block w-full bg-card" value={scope} onChange={e=>selectScope(e.target.value as ReviewScope)}>{teacherGameScopes.map(s=><option key={s.name} value={s.name}>{s.name}</option>)}{batch.contrasts.length>0&&<option value={vocabularyScope}>{vocabularyScope}</option>}{batch.fractions.length>0&&<option value="Fracciones · candidatos">Fracciones · candidatos</option>}{batch.proportions.length>0&&candidateScopes.map(s=><option key={s} value={s}>{s}</option>)}</select></label>
    <label className="block" htmlFor="teacher-level">Nivel<select id="teacher-level" aria-label="Nivel" className="tile block w-full bg-card" value={level} onChange={e=>{setLevel(e.target.value as Level);choose(0);}}>{levels.map(l=><option key={l.value} value={l.value}>{l.label}</option>)}</select></label>
@@ -78,6 +81,7 @@ export function TeacherGameReview(){
     <button className="tile bg-card" disabled={index===pool.rows.length-1} onClick={()=>choose(index+1)}>Siguiente reactivo</button>
    </div>
    {done?<p role="status">Fin del estrato. Puedes volver a cualquier reactivo o seleccionar otro nivel o modalidad.</p>:
+    pool.kind==="selected-proportions"?<selectedProportions.Card key={cardKey} item={pool.rows[index]} onResult={()=>{}} onNext={advance} isLast={index===pool.rows.length-1}/>:
     pool.kind==="proportions-candidate"?<MathCandidateCard key={cardKey} item={pool.rows[index]} onResult={()=>{}} onNext={advance} isLast={index===pool.rows.length-1}/>:
     (pool.kind==="reading-contrast"||pool.kind==="reading-candidate")?<ReadingInference key={cardKey} item={pool.rows[index]} report={()=>{}} next={advance} isLast={index===pool.rows.length-1}/>:
     pool.kind==="math"?(Object.hasOwn(R173_PREDECESSORS,pool.rows[index].id)

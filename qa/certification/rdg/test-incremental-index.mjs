@@ -2008,3 +2008,18 @@ test('R251 expediente A–H por ID coincide con H y rechaza PASS, activación, c
  assert.throws(()=>verifyR251Dossier(bad,{rows,frozen,m4}),/PF de Juegos/);
 });
 
+
+test('Proporciones Pages: la selección exige identidad, decisión, objetivo y cobertura completa',async()=>{
+ const {selectProportions,selection}=await import('./proportions-selection.mjs');
+ const {projectPriceRepairs}=await import('./proportions-price-repairs.mjs');
+ const rows=projectPriceRepairs(),manifest=JSON.parse(readFileSync(selection));
+ assert.equal(selectProportions(rows,manifest).length,450);
+ for(const mutate of [
+  m=>m.items.pop(),m=>m.items[0]=m.items[1],m=>m.items[0].content_sha256=rows[0].previous_hash,
+  m=>m.items[0].objective_ids=['PR-06'],m=>m.items[0].decision='REVIEW'
+ ]){
+  const m=structuredClone(manifest);
+  mutate(m);
+  assert.throws(()=>selectProportions(rows,m));
+ }
+});

@@ -15,6 +15,12 @@ import {MathExerciseCard} from "@/components/games/MathExerciseCard";
 import {rotationKey,readRotation,selectRotation,recordRotation,writeRotation,emptyRotation,type RotationState} from "@/lib/rotation";
 import {selectOperationsRotation} from "@/lib/operations-rotation";
 
+import {createProportionsPreviewProvider,type ProportionsGameCandidate} from "../../qa/certification/rdg/proportions-game-preview";
+// Pages only. Keep the scoring/history path separate from the isolated M4 preview.
+declare const ADM_TEACHER_CANDIDATE_BATCH: {proportions: ProportionsGameCandidate[]};
+const selected = typeof ADM_TEACHER_CANDIDATE_BATCH === "undefined" ? undefined
+ : createProportionsPreviewProvider(ADM_TEACHER_CANDIDATE_BATCH.proportions);
+
 export const Route=createFileRoute("/matematicas")({
  validateSearch:(s:Record<string,unknown>):{subtema:string;modo:Mode;nivel:Level}=>({
   subtema:MATH_SUBTOPICS.includes(s.subtema as string)?s.subtema as string:"Operaciones",
@@ -53,17 +59,19 @@ export function MathPlaySession({selection:{subtema,modo,nivel},preview}:{
  const advanced=useRef(-1);
  const attemptId=useRef("");
  const previewRotations=useRef(new Map<string,RotationState>());
+ const active = !preview && subtema==="Proporciones" ? selected : undefined;
  const pool=preview?.pool??mathM3R197CandidatePool;
+ const sessionPool=active?.pool??pool;
  useEffect(()=>{
-  const bank=pool(topic,subtema,nivel,modo),key=rotationKey("matematicas",topic,subtema,modo,nivel);
+  const bank=sessionPool(topic,subtema,nivel,modo),key=rotationKey("matematicas",topic,subtema,modo,nivel);
   const rotation=preview?(previewRotations.current.get(key)??emptyRotation()):readRotation(key,bank.map(x=>x.id));
   const chosen=(subtema==="Operaciones"?selectOperationsRotation:selectRotation)(bank,rotation,ROUNDS_PER_GAME,preview?.random);
   ledger.current=emptyLedger();advanced.current=-1;attemptId.current=newAttemptId();
   setItems(chosen);setIndex(0);setCorrect(0);setTotal(0);setScore(0);setStreak(0);setBest(0);setMistakes([]);setFinished(false);
- },[topic,subtema,nivel,modo,run,pool,preview]);
+ },[topic,subtema,nivel,modo,run,sessionPool,preview]);
  const report=(ok:boolean,given:string)=>{
   if(!items||total>index)return;
-  const item=items[index],bank=pool(topic,subtema,nivel,modo),key=rotationKey("matematicas",topic,subtema,modo,nivel);
+  const item=items[index],bank=sessionPool(topic,subtema,nivel,modo),key=rotationKey("matematicas",topic,subtema,modo,nivel);
   const updated=recordRound(ledger.current,{id:item.id,correct:ok});
   if(updated===ledger.current)return;
   ledger.current=updated;
@@ -111,7 +119,7 @@ export function MathPlaySession({selection:{subtema,modo,nivel},preview}:{
   </main>;
  }
  const item=items[index];
- const Card=preview?.Card??(Object.hasOwn(R173_PREDECESSORS,item.id)?MathExerciseCardR181:MathExerciseCard);
+ const Card=preview?.Card??active?.Card??(Object.hasOwn(R173_PREDECESSORS,item.id)?MathExerciseCardR181:MathExerciseCard);
  return <main id="contenido-principal" tabIndex={-1} className="mx-auto max-w-2xl px-4 py-5 space-y-5">
   <GameSessionHeader context={`${subtema} · ${levelName}`} title={title} round={index+1} score={score}
    streak={streak} onRestart={()=>setRun(x=>x+1)} returnTo={returnTo}/>
