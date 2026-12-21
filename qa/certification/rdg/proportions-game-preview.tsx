@@ -1,3 +1,4 @@
+import {natural} from "@/Natural";
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { MathExerciseCard, operationChoiceOrder } from "@/components/games/MathExerciseCard";
 import { mathM3R197CandidatePool } from "@/lib/math-m3";
@@ -87,20 +88,20 @@ export function CandidateCard({
         className={`space-y-2 rounded-lg border-2 p-4 ${result.correct ? "bg-success-soft" : "bg-destructive-soft"}`}
       >
         <h2 className="font-bold">{result.correct ? "¡Correcto!" : "Revisa tu respuesta."}</h2>
-        <p>{item.prompt}</p>
+        <p>{natural(item.prompt)}</p>
         <p>
-          <strong>Concepto o regla:</strong> {item.feedbackConcept}
+          <strong>Concepto o regla:</strong> {natural(item.feedbackConcept)}
         </p>
         {!result.correct && (
           <ul>
             {distinctErrors(item, result.given).map((error) => (
-              <li key={error}>{error}</li>
+              <li key={error}>{natural(error)}</li>
             ))}
           </ul>
         )}
-        <p>{item.explanation}</p>
+        <p>{natural(item.explanation)}</p>
         <p>
-          <strong>Procedimiento:</strong> {item.formula}
+          <strong>Procedimiento:</strong> {natural(item.formula)}
         </p>
       </section>
       <button

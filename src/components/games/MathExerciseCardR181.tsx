@@ -1,3 +1,4 @@
+import {natural} from "@/Natural";
 // Candidate UI revision, intentionally isolated until successor activation.
 // Keep the R157 production component byte-identical for historical receipts.
 import {useState} from "react";
@@ -88,12 +89,12 @@ export function MathExerciseCardR181({item,onResult,onNext,isLast}:{
  const presented=selection?(orders[item.mode==="construir"?choices.length:0]??selection.map((_,i)=>i)).map(index=>({index,value:selection[index]})):[];
  return <section className="card-ink bg-card p-5 space-y-4" aria-label="Ejercicio matemático">
   <p className="text-xs font-bold uppercase tracking-wide text-primary">{item.subtopic} · {item.mode==="quiz"?"Selección":item.mode==="clasificar"?"Clasificación":"Construcción"}</p>
-  <h2 className="text-xl font-black leading-relaxed">{independentClaims?"Clasifica las tres afirmaciones independientes.":item.prompt}</h2>
+  <h2 className="text-xl font-black leading-relaxed">{independentClaims?"Clasifica las tres afirmaciones independientes.":natural(item.prompt)}</h2>
   {item.visual&&<MathVisualStimulus visual={item.visual}/> }
   {item.mode==="clasificar"&&!complete&&<div className="space-y-4">
    <p className="text-sm text-muted-foreground">{independentClaims?"Evalúa cada expresión por separado. Las tres decisiones forman una sola ronda.":r173Claims?"Usa los datos del ejercicio para la afirmación sobre el resultado solicitado; resuelve por separado los otros dos cálculos. Las tres decisiones forman una sola ronda.":transferClaim?"Usa los datos del ejercicio para las dos afirmaciones relacionadas; la expresión de otro cálculo se resuelve por separado. Las tres decisiones forman una sola ronda.":"Evalúa cada afirmación con los datos del ejercicio. Las tres decisiones forman una sola ronda."}</p>
    <div className="card-ink bg-background p-4"><p className="text-sm font-bold">Afirmación {choices.length+1} de 3</p>
-    <p className="mt-2">{item.assertions[choices.length].text}</p></div>
+    <p className="mt-2">{natural(item.assertions[choices.length].text)}</p></div>
    <div className="grid grid-cols-2 gap-2">
     <button className="tile bg-card" onClick={()=>answer(0)}>Verdadero</button>
     <button className="tile bg-card" onClick={()=>answer(1)}>Falso</button>
@@ -101,15 +102,15 @@ export function MathExerciseCardR181({item,onResult,onNext,isLast}:{
   </div>}
   {item.mode==="construir"&&!complete&&<div className="space-y-3">
    <p className="text-sm text-muted-foreground">Completa dos decisiones del procedimiento. Ambas deben ser correctas para acertar la ronda.</p>
-   <h3 className="font-bold">{item.steps[choices.length].label} · paso {choices.length+1} de 2</h3>
+   <h3 className="font-bold">{natural(item.steps[choices.length].label)} · paso {choices.length+1} de 2</h3>
    <div className="grid grid-cols-2 gap-2">
-    {presented.map(({value,index})=><button key={index} onClick={()=>answer(index)} className="tile bg-card text-center">{value}</button>)}
+    {presented.map(({value,index})=><button key={index} onClick={()=>answer(index)} className="tile bg-card text-center">{natural(value)}</button>)}
    </div>
   </div>}
   {item.mode==="quiz"&&!complete&&<div className="space-y-3">
    <p className="text-sm text-muted-foreground">Elige el resultado que satisface el enunciado.</p>
    <div className="grid grid-cols-2 gap-2">{presented.map(({value,index})=>
-    <button key={index} onClick={()=>answer(index)} className="tile bg-card">{value}</button>)}</div>
+    <button key={index} onClick={()=>answer(index)} className="tile bg-card">{natural(value)}</button>)}</div>
   </div>}
   {complete&&<div className="space-y-3">
    <LearningFeedback correct={correct} subtopic={item.subtopic} selected={given} expected={expected}
