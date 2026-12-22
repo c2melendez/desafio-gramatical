@@ -88,7 +88,7 @@ function reviewOperations(rows,items,original,previous,run,ctx){
  const groups=new Map(), assessed=[];
  for(const d of previous.records){
   if(!d.pending.includes('F')&&!d.pending.includes('G'))continue;
-  assert.deepEqual(d.pending,['F','G','H']);
+  assert.deepEqual(d.pending,observedH?['F','G']:['F','G','H']);
   const x=rows.get(d.id),q=visible.get(d.id);
   assert.equal(x.criteria_revision,'7.9');
   assert.equal(x.content_hash,sha(JSON.stringify(q)));
@@ -115,7 +115,7 @@ function reviewOperations(rows,items,original,previous,run,ctx){
  assert.equal(groups.size,Object.keys(pins).length);
  for(const [name,list] of groups)assert.deepEqual([list.length,sha(JSON.stringify(list.sort(byId)))],pins[name],name);
  const revised=run([...original,...assessed]);
- assert(revised.records.every(r=>r.pending.join('')==='H'&&!r.conflicts.length&&!r.insufficient.length));
+ assert(revised.records.every(r=>r.pending.join('')===(observedH?'':'H')&&!r.conflicts.length&&!r.insufficient.length));
  for(const k of ['F','G']){
   const lost=run([...original,...assessed.map(r=>r.criterion===k?{...r,content_sha256:'0'.repeat(64)}:r)]);
   assert.equal(lost.records.filter(r=>r.pending.includes(k)).length,assessed.length/2);
@@ -157,7 +157,38 @@ function physicalScope(report){
  }
  return scopes;
 }
+// M4 is a browser observation. A physical follow-up is tracked separately.
+// Reuse the existing driver only at the reviewed source versions.
+const mandate='e6a8b504050cfc3818e4a6a7b150a5ebf0d73f8d';
+function validateTechnical(report){
+ assert.deepEqual(report.defects??[],[]);
+ assert.equal(report.new_pass,0);
+ assert.equal(report.before.hash,report.after.hash);
+ assert.match(report.after.hash,/^[a-f0-9]{64}$/);
+ assert.deepEqual(report.after.reflow,{tasks:14,overflow:[]});
+ assert.deepEqual([report.after.games,report.after.lessons,report.after.transfer,report.after.paths],[1350,46,30,6826]);
+ assert.deepEqual(report.after.mathByTopic,Object.fromEntries(Object.entries(topics).map(([k,t])=>[k,t.banks.juegos.math_ids])));
+ const files=[...readFileSync('qa/certification/adm92-preview.patch','utf8').matchAll(/^\+\+\+ b\/(.+)$/gm)].map(m=>m[1]);
+ assert.deepEqual(Object.keys(report.dependencies).sort(),[...files,'src/Natural.tsx','src/notation.mjs','src/vendor/temml.mjs'].sort());
+ for(const [file,v] of Object.entries(report.dependencies)){
+   assert.equal(sha(readFileSync(file)),v.original);
+   assert.match(v.candidate,/^[a-f0-9]{64}$/);
+ }
+ for(const [topic,scope] of Object.entries(report.coverage)){
+   const visible=report.rows.filter(r=>r.plan===topics[topic].plan_sha256).map(r=>[r.id,r.visible_hash,r.paths]);
+   assert.equal(visible.length,450);
+   assert.equal(sha(JSON.stringify(visible.sort(byId))),scope.visible_index);
+ }
+ assert.deepEqual(Object.keys(report.coverage).sort(),Object.keys(topics).sort());
+}
 if(observedH){
+ assert.equal(sha(readFileSync('scripts/audit-adm92-browser.mjs')),'88abc2c679e22257a360e0566e8526d25d3fecdc003efbafe71d4115467b73ef');
+ assert.equal(sha(readFileSync('scripts/probe-adm92.tsx')),'4515252e4d275abb5e5bfa09095cf03115d673ecfc206c2b8299239ebbf891d5');
+ assert.equal(sha(readFileSync('qa/certification/adm92-preview.patch')),'55e32cf069f031cc6943dcc48ff3ba94d4acddba1e8a723ff8437dafcfc84b3d');
+ validateTechnical(observedH);
+ assert.throws(()=>validateTechnical({...observedH,defects:['focus']}));
+ assert.throws(()=>validateTechnical({...observedH,after:{...observedH.after,paths:0}}));
+ assert.throws(()=>validateTechnical({...observedH,coverage:{}}));
  assert.equal(observedH.checkout,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());
  assert.equal(observations.size,1350);
  const scopes=physicalScope(observedH);
@@ -186,8 +217,9 @@ async function reviewContent(front,native,items){
    return {...e,queue:'REVISION_SEMANTICA'};
  });
  const receipts=[];
+ const contextH=new Map();
  if(front.scope.subtopic==='Proporciones'){
-   for(const r of proportionsReceipts(ctx))if(r.criterion!=='H')receipts.push(r);
+   for(const r of proportionsReceipts(ctx))if(r.criterion==='H')contextH.set(r.id,r);else receipts.push(r);
  }else{
    const sources=new Map();
    for(const path of new Set(entries.map(e=>e.ledger))){
@@ -209,6 +241,7 @@ async function reviewContent(front,native,items){
      assert.equal(ce?row.content_sha256:row.content_hash,e.content_sha256);
      if(ce)assert.equal(row.decision,'SUBMIT_NATIVE_ADJUDICATION');
      else for(const [p,h] of Object.entries(ctx.dependencies))assert.equal(row.dependency_hashes[p],h);
+     contextH.set(e.id,ce?row.criteria.H:row.rubric.H);
      for(const k of 'ABCDEFG'){
        const c=ce?row.criteria[k]:row.rubric[k];
        const revision=ce?c.criteria_revision:row.criterion_revisions?.[k]??row.criteria_revision;
@@ -233,12 +266,15 @@ async function reviewContent(front,native,items){
      assert.match(r.visible_hash,/^[a-f0-9]{64}$/);
      assert.equal(r.paths,r.H.mode==='construir'?7:4);
      assert(r.id.includes('-'+r.H.mode+'-'));
+     const context=contextH.get(e.id);
+     assert(context.score>=3&&context.reason.trim(),e.id);
+     assert.equal(r.plan,topics[front.scope.subtopic].plan_sha256);
      return {id:e.id,receipt_id:e.id+'/9.2/H/'+r.visible_hash,content_sha256:r.hash,
        repository:ctx.repository,scope:ctx.scope,criteria_revision:ctx.criteria_revision,
-       dependencies:ctx.dependencies,kind:'SUBCHECK',criterion:'H',
+       dependencies:ctx.dependencies,kind:'INDIVIDUAL_CRITERION',criterion:'H',score:3,
        source_ref:'m4-rdg-shared-candidate-evidence/adm92.json#'+r.id,source_sha256:sha(JSON.stringify(r)),
        reason:[r.H.component,r.H.mode,r.paths+' recorridos con texto y corrección conservados',
-         'Selección en Chromium. Acceso físico pendiente por componente.',r.H.version].join(' / ')};
+         'Chromium, foco, teclado, toque emulado, representación y recuperación. Pruebas físicas complementarias sin acreditar.',r.H.version,mandate,context.reason].join(' / ')};
    });
    const stale=run(checks.map((r,i)=>({...r,content_sha256:checks[(i+1)%checks.length].content_sha256})));
    assert(stale.records.every(r=>r.criteria.H.evidence.length===0));
@@ -251,25 +287,26 @@ async function reviewContent(front,native,items){
 
  for(const row of result.records){
    if(observedH){
-     assert.equal(row.criteria.H.status,'PARTIAL');
+     assert.equal(row.criteria.H.status,'ASSESSED_SUFFICIENT');
      assert.equal(row.criteria.H.evidence.length,1);
-     assert.equal(row.criteria.H.evidence[0].kind,'SUBCHECK');
-     assert.equal(row.criteria.H.score,null);
+     assert.equal(row.criteria.H.evidence[0].kind,'INDIVIDUAL_CRITERION');
+     assert.equal(row.criteria.H.score,3);
    }
-   assert.equal(row.decision,'COMPLETE_CRITERIA');
+   assert.equal(row.decision,observedH?'SUBMIT_NATIVE_ADJUDICATION':'COMPLETE_CRITERIA');
    assert.equal(row.semantic_status,'REVIEW');
    assert.equal(row.criteria.B.oracle_status,'VERIFIED');
-   assert(row.pending.includes('H')&&!row.insufficient.length&&!row.conflicts.length);
+   assert.deepEqual(row.pending,observedH?[]:['H']);
+   assert(!row.insufficient.length&&!row.conflicts.length);
    // A 7.9 F/G receipt may be stale under 7.11. Report it, never upgrade it.
    assert(row.pending.every(k=>'FGH'.includes(k)));
 
  }
- if(front.scope.subtopic==='Proporciones')assert(result.records.every(r=>r.pending.join('')==='H'));
+ if(front.scope.subtopic==='Proporciones')assert(result.records.every(r=>r.pending.join('')===(observedH?'':'H')));
  const wrong=receipts.map(r=>r.criterion==='B'?{...r,content_sha256:'0'.repeat(64)}:r);
  assert(run(wrong).records.every(r=>r.pending.includes('B')));
  assert(run(receipts.filter(r=>r.criterion!=='A')).records.every(r=>r.pending.includes('A')));
  console.log('ADM92_NATIVE_CONTENT',front.scope.subtopic,JSON.stringify(result.records.reduce((a,r)=>{
-   const key=r.pending.join('');a[key]=(a[key]??0)+1;return a;
+   const key=r.pending.join('')||'SUBMIT_NATIVE_ADJUDICATION';a[key]=(a[key]??0)+1;return a;
  },{})),'new_pass=0');
 
 }
@@ -339,7 +376,7 @@ for(const [name,spec] of Object.entries(topics)){
 assert.equal(new Set(games.map(([,q])=>q.id)).size,1350);
 if(observedH){
  assert.equal(observations.size,0);
- console.log('ADM92_H_NATIVE_SUBCHECK',observedH.rows.length,'mutants rejected, physical pending, new_pass=0');
+ console.log('ADM92_H_TECHNICAL_READY',observedH.rows.length,'76 review activities, physical complementary, native adjudication required, new_pass=0');
 }else if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(games));
 if(!observedH&&process.argv[3])writeFileSync(process.argv[3],JSON.stringify(evidence));
 console.log('ADM92_NATIVE_PLAY',{native:evidence.length,visibleB:evidence.filter(r=>r.B==='VISIBLE_ORACLE_VERIFIED').length,new_pass:0});
