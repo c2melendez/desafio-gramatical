@@ -62,6 +62,7 @@ window.probe=async games=>{
  const ids=new Set(), snapshots=[],observations=[];
  let paths=0,lessons=0,transfer=0;
  function capture(id){
+   choiceOnly(host,id);
    for(const span of host.querySelectorAll('[data-adm92]')){
      if(!span.shadowRoot?.querySelector('[aria-hidden=true] math')||!span.shadowRoot.querySelector('slot'))throw Error(id+' math');
      verifyMath(span,id);
@@ -103,7 +104,8 @@ window.probe=async games=>{
    }
    const bytes=new TextEncoder().encode(JSON.stringify(snapshots.slice(start)));
    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-   observations.push({id:q.id,paths:attempts.length,hash});
+   if(!['quiz','construir','clasificar'].includes(q.mode))throw Error('Unknown response mode');
+   observations.push({id:q.id,paths:attempts.length,hash,mode:q.mode,production:'NO_APLICA'});
  }
  const mathGames=ids.size;
  const mathByTopic={};
@@ -145,6 +147,7 @@ window.probe=async games=>{
        mount(<Review key={'audit-'+task.id+'-'+i} task={task} transfer={transfer}
          options={task.options} visual onChecked={()=>{}} onRetry={()=>{}}/>);
        const answers=()=>Array.from(host.querySelectorAll('[aria-label="Respuestas"] button'));
+       choiceOnly(host,task.id);
        const confirm=()=>buttons().find(b=>b.textContent==='Comprobar');
        if(!confirm()?.disabled||answers().some(b=>b.disabled||b.getAttribute('aria-pressed')==='true'))
          throw Error(task.id+' stale choice');
@@ -171,7 +174,7 @@ window.probe=async games=>{
      }
      const bytes=new TextEncoder().encode(JSON.stringify(traces));
      const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-     reviewChecks.push({id:task.id,kind,paths:traces.length,digest});
+     reviewChecks.push({id:task.id,kind,production:'NO_APLICA',paths:traces.length,digest});
    }
  }
  if(reviewChecks.length!==76)throw Error('Incomplete review');
@@ -197,3 +200,19 @@ window.probe=async games=>{
  css.remove();
  return {reviewChecks,reflow,observations,mathByTopic,games:games.length,lessons,transfer,mathGames,mathReview:ids.size,paths,hash,new_pass:0};
 };
+
+// Scope the exemption to a rendered choice surface. A new editable control
+// requires a new review even when an old ID or bank role was reused.
+function choiceOnly(root,id){
+ const editor='textarea, input:not([type=hidden]):not([type=button]):not([type=radio]):not([type=checkbox]):not([type=submit]), [contenteditable]:not([contenteditable=false]), [role=textbox], [role=combobox], math-field';
+ if(root.querySelector(editor))throw Error(id+' production requires separate H review');
+}
+{
+ const fixture=document.createElement('section');
+ for(const html of ['<input>','<textarea></textarea>','<math-field></math-field>','<span contenteditable></span>']){
+  fixture.innerHTML=html;
+  let rejected=false;
+  try{choiceOnly(fixture,'control')}catch{rejected=true}
+  if(!rejected)throw Error('editor accepted as selection');
+ }
+}
