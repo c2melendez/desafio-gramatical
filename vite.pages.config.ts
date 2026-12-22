@@ -1,3 +1,4 @@
+import {admPresentation} from "./scripts/adm92-pages.mjs";
 // Static teacher-review build: no server hydration or server runtime.
 import { defineConfig } from "vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
@@ -58,7 +59,7 @@ export default defineConfig({
   base: "/desafio-gramatical/",
   define: { "import.meta.env.VITE_PAGES_REVIEW": JSON.stringify("true"), ADM_TEACHER_CANDIDATE_BATCH: candidateBatch },
   resolve: { tsconfigPaths: true, alias: {"@":fileURLToPath(new URL("./src",import.meta.url))} },
-  plugins: [tanstackRouter({ target: "react", autoCodeSplitting: true }), tailwindcss(), viteReact()],
+  plugins: [admPresentation(), tanstackRouter({ target: "react", autoCodeSplitting: true }), tailwindcss(), viteReact()],
   build: {
     outDir: "pages-dist",
     emptyOutDir: true,
