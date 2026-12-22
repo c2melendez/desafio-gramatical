@@ -126,6 +126,15 @@ function reviewOperations(rows,items,original,previous,run,ctx){
  return revised;
 }
 
+// The browser supplies evidence only after comparison against the unpatched view.
+const observedH=process.argv[4]?read(process.argv[4]):null;
+const observations=new Map(observedH?.rows.map(x=>[x.id,x]));
+if(observedH){
+ assert.equal(observedH.checkout,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());
+ assert.equal(observations.size,1350);
+ assert.equal(observedH.rows.length,observations.size);
+ assert.equal(observedH.dependencies['src/notation.mjs'].original,sha(readFileSync('src/notation.mjs')));
+}
 async function reviewContent(front,native,items){
  const rows=new Map();
  const {current:ctx}=currentAdjudicationContexts(front.block_id,read(front.contract_path).dependency_hashes);
@@ -170,12 +179,42 @@ async function reviewContent(front,native,items){
    }
  }
  const run=rows=>assembleDossiers({entries},rows,ctx);
+ if(observedH){
+   const checks=entries.map(e=>{
+     const r=observations.get(e.id);
+     assert(observations.delete(e.id));
+     assert.equal(r.hash,e.content_sha256);
+     assert.equal(r.H.status,'PARTIAL');
+     assert.equal(r.H.production,'NO_APLICA');
+     assert.deepEqual(r.H.physical,['navigation','touch','screen_reader']);
+     assert.equal(r.H.version,observedH.bundle);
+     assert.match(r.H.version,/^[a-f0-9]{64}$/);
+     assert.match(r.visible_hash,/^[a-f0-9]{64}$/);
+     assert.equal(r.paths,r.H.mode==='construir'?7:4);
+     assert(r.id.includes('-'+r.H.mode+'-'));
+     return {id:e.id,receipt_id:e.id+'/9.2/H/'+r.visible_hash,content_sha256:r.hash,
+       repository:ctx.repository,scope:ctx.scope,criteria_revision:ctx.criteria_revision,
+       dependencies:ctx.dependencies,kind:'SUBCHECK',criterion:'H',
+       source_ref:'m4-rdg-shared-candidate-evidence/adm92.json#'+r.id,source_sha256:sha(JSON.stringify(r)),
+       reason:[r.H.component,r.H.mode,r.paths+' recorridos con texto y corrección conservados',
+         'Selección en Chromium. Acceso físico pendiente por componente.',r.H.version].join(' / ')};
+   });
+   const stale=run(checks.map((r,i)=>({...r,content_sha256:checks[(i+1)%checks.length].content_sha256})));
+   assert(stale.records.every(r=>r.criteria.H.evidence.length===0));
+   receipts.push(...checks);
+ }
  const initial=run(receipts);
  const result=front.scope.subtopic==='Operaciones'?reviewOperations(rows,items,receipts,initial,run,ctx):initial;
  assert.equal(result.new_pass,0);
  assert.equal(result.publication_authorized,false);
 
  for(const row of result.records){
+   if(observedH){
+     assert.equal(row.criteria.H.status,'PARTIAL');
+     assert.equal(row.criteria.H.evidence.length,1);
+     assert.equal(row.criteria.H.evidence[0].kind,'SUBCHECK');
+     assert.equal(row.criteria.H.score,null);
+   }
    assert.equal(row.decision,'COMPLETE_CRITERIA');
    assert.equal(row.semantic_status,'REVIEW');
    assert.equal(row.criteria.B.oracle_status,'VERIFIED');
@@ -257,7 +296,10 @@ for(const [name,spec] of Object.entries(topics)){
    family_level_index:digest(families.sort(byId)),math_ids:digest(math.sort())},spec.banks.juegos);
 }
 assert.equal(new Set(games.map(([,q])=>q.id)).size,1350);
-if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(games));
-if(process.argv[3])writeFileSync(process.argv[3],JSON.stringify(evidence));
+if(observedH){
+ assert.equal(observations.size,0);
+ console.log('ADM92_H_NATIVE_SUBCHECK',observedH.rows.length,'mutants rejected, physical pending, new_pass=0');
+}else if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(games));
+if(!observedH&&process.argv[3])writeFileSync(process.argv[3],JSON.stringify(evidence));
 console.log('ADM92_NATIVE_PLAY',{native:evidence.length,visibleB:evidence.filter(r=>r.B==='VISIBLE_ORACLE_VERIFIED').length,new_pass:0});
 console.log('ADM92_C09_PLAY',games.length);

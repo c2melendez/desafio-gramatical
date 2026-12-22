@@ -123,7 +123,7 @@ window.probe=async games=>{
    const bytes=new TextEncoder().encode(JSON.stringify(snapshots.slice(start)));
    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
    if(!['quiz','construir','clasificar'].includes(q.mode))throw Error('Unknown response mode');
-   observations.push({id:q.id,paths:attempts.length,hash,mode:q.mode,production:'NO_APLICA'});
+   observations.push({id:q.id,component:topic==='Proporciones'?'CandidateCard':topic==='Célula'?'ScienceExerciseCard':Card===MathExerciseCardR181?'MathExerciseCardR181':'MathExerciseCard',paths:attempts.length,hash,mode:q.mode,production:'NO_APLICA'});
  }
  const mathGames=ids.size;
  const mathByTopic={};
@@ -192,7 +192,7 @@ window.probe=async games=>{
      }
      const bytes=new TextEncoder().encode(JSON.stringify(traces));
      const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-     reviewChecks.push({id:task.id,kind,production:'NO_APLICA',paths:traces.length,digest});
+     reviewChecks.push({id:task.id,component:Review===ReviewActivity?'ReviewActivity':Review===Ops?'OperationsReviewR6':'CellReviewR4',kind,production:'NO_APLICA',paths:traces.length,digest});
    }
  }
  if(reviewChecks.length!==76)throw Error('Incomplete review');
