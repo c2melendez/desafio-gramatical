@@ -18,7 +18,7 @@ it("retains source and never interprets arbitrary TeX or HTML",()=>{
 it("consumes the immutable ADM 9.2 revision exactly once per local entry",()=>{
   for(const file of ["PROMPT_EJECUTOR_REPOSITORIO.md","docs/Sistema_modulos_Academia_PHUMA_Play_v7_6.md"]){
     const refs=[...readFileSync(file,"utf8").matchAll(/Academia_Play\/blob\/([^/]+)\/sistema-maestro\/stem\/v2\.2\/PROMPT_ADM\.md/g)];
-    expect(refs.map(r=>r[1])).toEqual(["8b571dc16ec8e5d478b83da072f26a9d22174495"]);
+    expect(refs.map(r=>r[1])).toEqual(["d0243b23062501f4843d465c1993882016d3919c"]);
   }
 });
 
@@ -48,4 +48,13 @@ it("keeps option identity and one accessible text while the visual math changes"
   } finally {
     vi.unstubAllGlobals();
   }
+});
+
+it("groups only explicitly scoped fractional roots and preserves the fallback",()=>{
+  const raw="√(9/289)";
+  const parts=notation(raw);
+  expect(parts.map(p=>p.raw)).toEqual([raw]);
+  expect(parts[0].math).toMatch(/<msqrt>[\s\S]*<mfrac>[\s\S]*<\/mfrac>[\s\S]*<\/msqrt>/);
+  expect(notation(raw,()=>{throw Error("offline")})).toEqual([{raw}]);
+  expect(notation("√9/289")).toEqual([{raw:"√9/289"}]);
 });
