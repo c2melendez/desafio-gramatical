@@ -21,9 +21,16 @@ try{
  copyFileSync('scripts/probe-adm92.tsx',join(cwd,'probe.tsx'));
  // Test private lesson components in a disposable copy, with unchanged logic.
  for(const file of ['OperationsReviewR6','CellReviewR4'])appendFileSync(join(cwd,'src/components/review',file+'.tsx'),'\nexport {Guided};\n');
- async function check(){
+ async function check(interactive=false){
    run('bun',['build','probe.tsx','--target=browser','--outfile=probe.js']);
-   const page=await browser.newPage({viewport:{width:390,height:844}});
+   const page=await browser.newPage({hasTouch:true,viewport:{width:390,height:844}});
+   const inputs={Enter:0,Space:0,tap:0};
+   if(interactive)await page.exposeFunction('admInput',async(kind,x,y)=>{
+     assert(Object.hasOwn(inputs,kind));
+     if(kind==='tap')await page.touchscreen.tap(x,y);
+     else await page.keyboard.press(kind);
+     inputs[kind]++;
+   });
    const errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    await page.route('**/*',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="es"><body><div id="app"></div></body></html>'}));
@@ -33,13 +40,19 @@ try{
    await page.addScriptTag({path:join(cwd,'probe.js'),type:'module'});
    await page.waitForFunction(()=>typeof window.probe==='function');
    const report=await page.evaluate(data=>window.probe(data),games);
+   if(interactive){
+     const decisions=games.reduce((n,[,q])=>n+(q.mode==='quiz'?1:q.mode==='clasificar'?q.assertions.length:q.steps.length),0);
+     assert.equal(inputs.Enter+inputs.Space+inputs.tap,decisions+report.reviewChecks.length*2);
+     assert(Object.values(inputs).every(n=>n>0));
+     console.log('ADM92_H_DRIVER',decisions,'game decisions',report.reviewChecks.length*2,'review actions',inputs,'Chromium emulation only');
+   }
    await page.close();
    assert.deepEqual(errors,[]);
    return report;
  }
  const before=await check();
  run('git',['apply',resolve('qa/certification/adm92-preview.patch')]);
- const after=await check();
+ const after=await check(true);
  assert.deepEqual(after.observations,before.observations);
  assert.deepEqual(after.reviewChecks,before.reviewChecks);
  const reviewChecks=after.reviewChecks;
