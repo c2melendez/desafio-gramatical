@@ -204,12 +204,18 @@ window.probe=async games=>{
 // Scope the exemption to a rendered choice surface. A new editable control
 // requires a new review even when an old ID or bank role was reused.
 function choiceOnly(root,id){
- const editor='textarea, input:not([type=hidden]):not([type=button]):not([type=radio]):not([type=checkbox]):not([type=submit]), [contenteditable]:not([contenteditable=false]), [role=textbox], [role=combobox], math-field';
+ const editor='textarea, input:not([type=range]):not([type=hidden]):not([type=button]):not([type=radio]):not([type=checkbox]):not([type=submit]), [contenteditable]:not([contenteditable=false]), [role=textbox], [role=combobox], math-field';
+ // El puente de Célula permite explorar nueve valores discretos sin escritura.
+ for(const slider of root.querySelectorAll('input[type=range]')){
+  if(!id.startsWith('CE-')||slider.min!=='0'||slider.max!=='40'||slider.step!=='5'||
+     !slider.labels?.length||!slider.labels[0].textContent.includes('Aporte mitocondrial'))
+   throw Error(id+' unknown slider');
+ }
  if(root.querySelector(editor))throw Error(id+' production requires separate H review');
 }
 {
  const fixture=document.createElement('section');
- for(const html of ['<input>','<textarea></textarea>','<math-field></math-field>','<span contenteditable></span>']){
+ for(const html of ['<input>','<input type="range">','<input type="number">','<textarea></textarea>','<math-field></math-field>','<span contenteditable></span>']){
   fixture.innerHTML=html;
   let rejected=false;
   try{choiceOnly(fixture,'control')}catch{rejected=true}
