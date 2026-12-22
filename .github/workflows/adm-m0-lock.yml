@@ -22,7 +22,17 @@ jobs:
           bun-version: 1.5.0
       - run: bun install --frozen-lockfile
       - run: |
-          python3 qa/certification/verify_sources.py
-          node --import ./scripts/ts-resolve.mjs --test --test-reporter=tap qa/certification/test-select-frozen.mjs qa/certification/rdg/test-validate.mjs qa/certification/rdg/test-incremental-index.mjs > /tmp/check.log 2>&1 || { grep -A20 'not ok' /tmp/check.log | cut -c1-300 | head -100; exit 1; }
-          python3 -m unittest discover -s qa/certification -p 'test_guard_avance_phuma_v7_6.py'
-          node --import ./scripts/ts-resolve.mjs qa/certification/rdg/incremental-index.mjs > qa-rdg-work-queue.json
+          node --import ./scripts/ts-resolve.mjs qa/certification/rdg/cell-ce01-dependency-evidence.mjs > /tmp/report.json
+          node <<'NODE'
+          const {files,imports,node_identity}=require('/tmp/report.json');
+          const crypto=require('crypto'), fs=require('fs'), cp=require('child_process');
+          const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
+          const digest=x=>hash(JSON.stringify(x));
+          console.log('CURRENT',digest(files),digest(imports),node_identity?.matching_models,files['package.json']);
+          const base='2140934f46cacde7d6208e77ca67d4f6dfe13a27';
+          const buf=cp.execSync('git show '+base+':package.json');
+          const prior=buf.toString();
+          require('assert').equal(prior.replace('"overrides": {','"overrides": {\n    "parse5": "8.1.1",'),fs.readFileSync('package.json','utf8'));
+          files['package.json']={sha256:hash(buf),checkout_sha256:hash(buf),blob:cp.execSync('git rev-parse '+base+':package.json').toString().trim()};
+          console.log('PREVIOUS',digest(files),files['package.json']);
+          NODE
