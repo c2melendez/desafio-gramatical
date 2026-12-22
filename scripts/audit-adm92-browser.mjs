@@ -48,13 +48,19 @@ try{
    'recovered',after.mathGames+after.mathReview,'new_pass=0');
  delete after.reviewChecks;
  delete before.reviewChecks;
+ assert(reviewChecks.every(x=>x.production==='NO_APLICA'));
  const historical=JSON.parse(readFileSync(native));
  assert.equal(historical.length,after.observations.length);
  const rows=historical.map((e,i)=>{
    const observation=after.observations[i];
    assert.equal(e.id,observation.id);
-   return {...e,paths:observation.paths,visible_hash:observation.hash};
+   assert.equal(observation.production,'NO_APLICA');
+   assert(e.id.includes('-'+observation.mode+'-'));
+   return {...e,paths:observation.paths,visible_hash:observation.hash,
+    H:{status:'PARTIAL',mode:observation.mode,production:observation.production,
+     physical:['navigation','touch','screen_reader'],revision:'d0243b23062501f4843d465c1993882016d3919c'}};
  });
+ console.log('ADM92_H_CHOICE_ONLY',rows.length,reviewChecks.length,'production=NO_APLICA physical=PENDING new_pass=0');
  delete before.observations;
  delete after.observations;
  const paths=[...readFileSync('qa/certification/adm92-preview.patch','utf8').matchAll(/^\+\+\+ b\/(.+)$/gm)].map(m=>m[1]);
