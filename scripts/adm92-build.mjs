@@ -14,13 +14,18 @@ export function amsSurface(source) {
   const parts=notation(sample);
   assert.deepEqual(parts.filter(p=>p.math).map(p=>p.raw),['a:b','a/(a+b)','2:5','1:3']);
   assert.match(parts.find(p=>p.raw==='a/(a+b)').math,/<mfrac>/);
-  for(const [text,tag] of [['√(4/25) − (3/5 − 1/5)','msqrt'],['(−2)²','msup'],['CO₂','msub'],['42 × 2/7 = 12','mfrac'],['(3−1)/(2×4)','mfrac'],['escala 1:n','mo'],['32 %','mi']]){
+  for(const [text,tag] of [['√(4/25) − (3/5 − 1/5)','msqrt'],['(−2)²','msup'],['CO₂','msub'],['NAD⁺','msup'],['42 × 2/7 = 12','mfrac'],['(3−1)/(2×4)','mfrac'],['escala 1:n','mo'],['32 %','mi']]){
     const p=notation(text);
     assert.equal(p.map(v=>v.raw).join(''),text);
     assert(p.some(v=>v.math?.includes('<'+tag)),text);
     const failed=notation(text,()=>{throw Error('offline')});
     assert.deepEqual(failed,[{raw:text}]);
   }
+  const long='(11 − 5) × x = 115 − 6 − 5 × 11';
+  const terms=notation(long);
+  assert.equal(terms.map(t=>t.raw).join(''),long);
+  assert(terms.filter(t=>t.tex).length>1);
+  assert(terms.some(t=>t.raw==='(11 − 5)' && t.math));
   for(const s of ['hora 12:30','fecha 7/11','2026/12/22','x/12/34','√2/3','12.5/4/2','ADN','ATP','3 cm'])
     assert.deepEqual(notation(s),[{raw:s}]);
   return source.slice(0,start)+body+'\n'+source.slice(end);
