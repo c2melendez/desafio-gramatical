@@ -107,7 +107,9 @@ export function observeCE01NodeIdentity(bytes,input){
 // again for retained assertions. Never inherit the original first decision.
 export function currentCellGraph(imports,files,runtime){
  if(modelHash(imports)!=='51751cb2dbce89003d6eb4f8d72aedb2e9df18a15bfe7fdf382a805f52226699'||
-    modelHash(files)!=='f1fb0b7596f22971e470e6b1fecf9dd35c3412b15dbc9ec08f4f11ada2c3a7d2'||
+    // Run 50935176281: only package.json changed (jsdom parser override).
+    // The import graph and historical receipt remain pinned independently.
+    modelHash(files)!=='e3ed9bb4244da39aad09e3e819ab413e1411cfd11b5537e0bf8c8064585d5b8a'||
     !/^[a-f0-9]{64}$/.test(runtime))return null;
  return {checkout:'0411fec7fca321739f16202e230770d3e68a987f',run:50111209417,job:154508616928,attempt:1,
   artifact:17142878201,sha256:'1a8d5da3a0940c38e16fd9af998d2ce3416aae850eb6f0621d63eaab7465c319',
