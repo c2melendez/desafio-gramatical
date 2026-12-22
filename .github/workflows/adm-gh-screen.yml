@@ -1,0 +1,46 @@
+name: ADM G - índices de contraste
+on:
+  push:
+    branches: [adm/run-20261221-1850-gh]
+permissions:
+  contents: read
+jobs:
+  fingerprints:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: 413e15a9d04bea7a56412016a41c81f112edc86e
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: |
+          node --import ./scripts/ts-resolve.mjs scripts/adm92-c09.mjs "$RUNNER_TEMP/games.json"
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import assert from 'node:assert/strict';
+          const games=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/games.json'));
+          const hash=s=>createHash('sha256').update(s).digest('hex');
+          const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[−–—]/g,'-').replace(/\s+/g,' ').trim();
+          const fields=(x)=>typeof x==='string'?[x]:Array.isArray(x)?x.flatMap(fields):x&&typeof x==='object'?Object.entries(x).filter(([k])=>!/feedback|explanation|answer|correct|choices|options|truth/i.test(k)).flatMap(([,v])=>fields(v)):[];
+          const rows=games.map(([topic,q])=>{
+            const strings=fields([q.prompt,q.formula,q.assertions,q.steps]).map(norm).filter(Boolean);
+            assert(strings.length);
+            return {id:q.id,topic,mode:q.mode,hash:hash(JSON.stringify(q)),fields:strings.map(s=>[hash(s),hash(s.replace(/\d+(?:[.,]\d+)?/g,'#')),s.split(' ').length])};
+          });
+          assert.equal(new Set(rows.map(x=>x.id)).size,1350);
+          fs.writeFileSync('adm92-fields.json',JSON.stringify(rows));
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adm92-g-fields
+          path: adm92-fields.json
+          retention-days: 7
