@@ -59,11 +59,52 @@ try{
  assert.equal(before.hash,after.hash);
  assert.equal(before.reflow.tasks,14);
  assert.deepEqual(after.reflow,{tasks:14,overflow:[]});
+ const coverage=checkCoverage(rows,JSON.parse(readFileSync('qa/certification/adm92-c09.json')).topics,readFileSync);
  const {topics}=JSON.parse(readFileSync('qa/certification/adm92-c09.json'));
  assert.deepEqual(after.mathByTopic,Object.fromEntries(Object.entries(topics).map(([name,t])=>[name,t.banks.juegos.math_ids])));
  assert.deepEqual([after.games,after.lessons,after.transfer,after.mathReview,after.paths],[1350,46,30,55,6826]);
- writeFileSync('m4-rdg-shared-candidate-evidence/adm92.json',JSON.stringify({checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),before,after,dependencies,rows,new_pass:0})+'\n');
+ writeFileSync('m4-rdg-shared-candidate-evidence/adm92.json',JSON.stringify({checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),before,after,dependencies,coverage,rows,new_pass:0})+'\n');
 }finally{
  await browser.close();
  rmSync(cwd,{recursive:true,force:true});
+}
+
+// C09: compare M4 observations with each selected ID, not only global totals.
+// Peer manifest at academia-paa-phuma 67ab5f844ae452dbbbed49409d633561918b19d7.
+function checkCoverage(rows,topics,read){
+ const sha=value=>createHash('sha256').update(value).digest('hex');
+ assert.equal(sha(read('qa/certification/adm92-c09.json')),'13073d4840c3999ad7a575a7d5f52a98844835ff7aaa6e6e4b9ed3000253cb8e');
+ const remaining=new Map(rows.map(r=>[r.id,r]));
+ assert.equal(remaining.size,rows.length);
+ const {fronts}=JSON.parse(read('qa/certification/rdg/continuity-v242.json'));
+ const coverage={};
+ for(const [topic,spec] of Object.entries(topics)){
+  const front=fronts.find(f=>f.scope.subtopic===topic);
+  const index=[],visible=[],strata={};
+  for(const manifest of front.selection_paths){
+   for(const q of JSON.parse(read(manifest)).items){
+    const r=remaining.get(q.id);
+    assert(remaining.delete(q.id),q.id);
+    assert.equal(r.hash,q.content_sha256,q.id);
+    assert.equal(r.plan,spec.plan_sha256,q.id);
+    assert.match(r.visible_hash,/^[a-f0-9]{64}$/);
+    const [,mode,level]=q.id.match(/-(clasificar|quiz|construir)-(principiante|intermedio|avanzado)-\d+$/u);
+    assert.equal(r.paths,mode==='construir'?7:4,q.id);
+    const key=mode+'-'+level;
+    strata[key]=(strata[key]??0)+1;
+    index.push([q.id,r.hash,level,[...q.objective_ids].sort()]);
+    visible.push([q.id,r.visible_hash,r.paths]);
+   }
+  }
+  assert.equal(Object.keys(strata).length,9);
+  for(const mode of ['clasificar','quiz','construir']){
+   assert.deepEqual(['principiante','intermedio','avanzado'].map(l=>strata[mode+'-'+l]),[30,50,70]);
+  }
+  const byId=([a],[b])=>a<b?-1:a>b?1:0;
+  assert.equal(sha(JSON.stringify(index.sort(byId))),spec.banks.juegos.index,topic);
+  coverage[topic]={strata,paths:visible.reduce((n,r)=>n+r[2],0),
+   visible_index:sha(JSON.stringify(visible.sort(byId))),new_pass:0};
+ }
+ assert.equal(remaining.size,0);
+ return coverage;
 }

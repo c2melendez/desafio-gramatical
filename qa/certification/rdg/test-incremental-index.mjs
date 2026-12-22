@@ -937,7 +937,11 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  const {observeCurrentCE01Revalidation}=await import('./cell-ce01-dependency-evidence.mjs');
  const receipt=JSON.parse(readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json','utf8'));
  const manifest=execFileSync('git',['show',receipt.checkout+':package.json']);
- assert.equal(manifest.toString().replace('"vite": "8.1.6"','"vite": "8.1.7"'),readFileSync('package.json','utf8'));
+ // Retain the exact CE01 baseline. Only the Vite patch and the audited jsdom parser pin differ.
+ const expectedManifest=manifest.toString()
+  .replace('"vite": "8.1.6"','"vite": "8.1.7"')
+  .replace('"overrides": {','"overrides": {\n    "parse5": "8.1.1",');
+ assert.equal(expectedManifest,readFileSync('package.json','utf8'));
  const workflow='.github/workflows/ci.yml';
  const historicalCI=execFileSync('git',['show',receipt.checkout+':'+workflow]);
  const read=path=>path==='package.json'?manifest:path===workflow?historicalCI:readFileSync(path);

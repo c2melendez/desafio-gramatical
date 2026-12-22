@@ -29,14 +29,14 @@ const operationsOracleGraph={
 const operationsExecutionInputs={
  'scripts/ts-resolve.mjs':'ded81c46fa24e13a9d6fa153b3ad934a7428b209ca08e712983be8c6767ab23a',
  '.github/workflows/ci.yml':'6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1',
- // Reviewed Node execution input after the Vite 8.1.7 devDependency update.
- 'package.json':'5dc473bbad11b9bcef94c6f2f1e9bba8820ce77154f023bc59b100d273f5f27c'
+ // Reviewed Node execution input with Vite 8.1.7 and the jsdom-only parse5 8.1.1 override.
+ 'package.json':'745698910a5f8334be367a584363300d064bc574009901a80a3f450f6c2ff556'
 };
 // Directional, observation-only equivalence of the two reviewed Node manifests.
-// Only the Vite devDependency changed. Never use this for receipt admission.
+// The Node oracle imports neither the Vite builder nor the jsdom parser. Never use this for receipt admission.
 export function reviewedNodeManifestPair(baseline,current){
  return baseline==='a11661e22db276887cf52bb45365a0aaec62af016c79534b6425f7e6b4c058bf'&&
-  current==='5dc473bbad11b9bcef94c6f2f1e9bba8820ce77154f023bc59b100d273f5f27c'&&
+  current==='745698910a5f8334be367a584363300d064bc574009901a80a3f450f6c2ff556'&&
   current===operationsExecutionInputs['package.json'];
 }
 // M4 alone changed in #486. The verification job, TS loader and B command
