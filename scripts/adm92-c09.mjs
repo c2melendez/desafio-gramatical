@@ -33,7 +33,101 @@ const {fronts}=currentCheckpoint();
 
 // Reopen only the candidate presentation in memory. The selected records
 // and the admission ledger remain immutable. Never synthesize a current score.
-async function reviewContent(front,native){
+
+// Segunda lectura ADM 7.11 de los estímulos seleccionados en 96725eb6.
+// El índice fija qué razones individuales y qué versiones fueron revisadas.
+// Cada decisión requiere el oráculo visible, la progresión y la rotación propias.
+function reviewOperations(rows,items,original,previous,run,ctx){
+ const pins={
+  "raiz": [
+    21,
+    "c5eee0de9dbf051de9d0b25b26485d0e16e0a3a6a559e061c5725db8c3a85279"
+  ],
+  "radical": [
+    30,
+    "d8d986b9c79d9fa796efa4c2789f54c8c2915435454a8f63db60221acaede7dc"
+  ],
+  "modelo": [
+    44,
+    "509fe7739ab8a53139794d682febbf8e2bf7b7774ce40cc1f8bf6659beb535a8"
+  ],
+  "orden": [
+    42,
+    "f6affefbb3e4f0e661c442f7126bae213e584dfbb57cf92d68712af546d8e2a8"
+  ],
+  "signos": [
+    7,
+    "0784377ea0b226b4b884f91cd64a11486206dd86c3dfcae3602c50ab58b14f53"
+  ],
+  "cambio": [
+    23,
+    "86594c543d844fc65b36cbf09dcb667f813f19e6668a35b3a95ef0f4e434c60a"
+  ],
+  "anidada": [
+    52,
+    "467aa3f368c8d0191b1e057e96063f3e07c420cb89475bc852305ab52655fa71"
+  ],
+  "inversa": [
+    67,
+    "94221ae548a34c2925b6bbc5c3149479ee3d4345ee8a5f5b909720ce8b115c7d"
+  ]
+};
+ const progression={
+  signos:'Interpretar desplazamientos o signos sin reconstruir un dato oculto.',
+  orden:'Aplicar directamente la precedencia o una agrupación con los operandos dados.',
+  raiz:'Combinar la raíz principal con otra operación y conservar la unidad numérica.',
+  cambio:'Actualizar dos componentes antes de evaluar la expresión solicitada.',
+  modelo:'Distinguir cantidades de grupos y unidades al construir el cálculo contextual.',
+  inversa:'Aislar el dato oculto y comprobar por sustitución la igualdad completa.',
+  radical:'Coordinar una raíz con varias operaciones respetando signos y agrupación.',
+  anidada:'Conservar el alcance de la resta al combinar resultados de expresiones agrupadas.'
+ };
+ const classify=x=>x.nivel==='principiante'?(/ascensor|−\(−|Calcula −/.test(x.stimulus.split('\n')[0])?'signos':'orden'):x.nivel==='intermedio'?x.stimulus.startsWith('Calcula')?'raiz':/aumenta|disminuye|reduce/.test(x.stimulus.split('\n')[0])?'cambio':'modelo':x.stimulus.includes('□')?'inversa':x.stimulus.includes('√')?'radical':'anidada';
+ const visible=new Map(items.map(q=>[q.id,q]));
+ const key=x=>x.stimulus.normalize('NFC').toLowerCase().replace(/[−–]/g,'-').replace(/\s+/g,'').split('¿')[0];
+ const groups=new Map(), assessed=[];
+ for(const d of previous.records){
+  if(!d.pending.includes('F')&&!d.pending.includes('G'))continue;
+  assert.deepEqual(d.pending,['F','G','H']);
+  const x=rows.get(d.id),q=visible.get(d.id);
+  assert.equal(x.criteria_revision,'7.9');
+  assert.equal(x.content_hash,sha(JSON.stringify(q)));
+  assert.equal(evaluateVisibleB(q,{currentConstruction:true,currentResidual:true}).status,'VERIFIED');
+  assert.equal(q.level,x.nivel);
+  assert.equal(q.mode,x.modalidad);
+  assert.equal([...rows.values()].filter(y=>key(y)===key(x)).length,1);
+  assert(/sesi[oó]n|ronda|rotaci|partida|selector|distribu|aparici|celda|escenarios/i.test(x.rubric.G.reason));
+  const group=classify(x);
+  if(!groups.has(group))groups.set(group,[]);
+  groups.get(group).push([x.id,x.content_hash,x.nivel,x.modalidad,x.stimulus,x.pagina_seccion,x.rubric.F.reason,x.rubric.G.reason]);
+  for(const k of ['G','F']){
+   const old=original.find(r=>r.id===d.id&&r.criterion===k);
+   assert.equal(old.criteria_revision,'7.9');
+   assert.equal(old.score,3);
+   assert.equal(old.reason,x.rubric[k].reason);
+   const finding=k==='F'?progression[group]:
+    'Consolidación paramétrica. Se recalcula con los datos indicados, sin duplicar la tarea completa. Mantener la rotación documentada y separar la transferencia.';
+   assessed.push({...old,receipt_id:d.id+'/adm92/'+k,criteria_revision:ctx.criteria_revision,
+    source_ref:'scripts/adm92-c09.mjs',source_sha256:sha(readFileSync('scripts/adm92-c09.mjs')),
+    reason:[x.pagina_seccion,x.nivel,x.modalidad,q.operation,x.stimulus,finding,old.reason,old.source_ref,old.source_sha256].join(' | ')});
+  }
+ }
+ assert.equal(groups.size,Object.keys(pins).length);
+ for(const [name,list] of groups)assert.deepEqual([list.length,sha(JSON.stringify(list.sort(byId)))],pins[name],name);
+ const revised=run([...original,...assessed]);
+ assert(revised.records.every(r=>r.pending.join('')==='H'&&!r.conflicts.length&&!r.insufficient.length));
+ for(const k of ['F','G']){
+  const lost=run([...original,...assessed.map(r=>r.criterion===k?{...r,content_sha256:'0'.repeat(64)}:r)]);
+  assert.equal(lost.records.filter(r=>r.pending.includes(k)).length,assessed.length/2);
+ }
+ assert.equal(revised.new_pass,0);
+ assert.equal(revised.publication_authorized,false);
+ console.log('ADM92_OP_FG',assessed.length/2,'individual reviews');
+ return revised;
+}
+
+async function reviewContent(front,native,items){
+ const rows=new Map();
  const {current:ctx}=currentAdjudicationContexts(front.block_id,read(front.contract_path).dependency_hashes);
  const entries=native.entries.map(e=>{
    assert.equal(e.queue,'EVIDENCIA_VIGENTE');
@@ -61,6 +155,7 @@ async function reviewContent(front,native){
    for(const e of entries){
      const {ce,source_sha256,byId}=sources.get(e.ledger);
      const row=byId.get(e.id);
+     rows.set(e.id,row);
      assert.equal(ce?row.content_sha256:row.content_hash,e.content_sha256);
      if(ce)assert.equal(row.decision,'SUBMIT_NATIVE_ADJUDICATION');
      else for(const [p,h] of Object.entries(ctx.dependencies))assert.equal(row.dependency_hashes[p],h);
@@ -75,7 +170,8 @@ async function reviewContent(front,native){
    }
  }
  const run=rows=>assembleDossiers({entries},rows,ctx);
- const result=run(receipts);
+ const initial=run(receipts);
+ const result=front.scope.subtopic==='Operaciones'?reviewOperations(rows,items,receipts,initial,run,ctx):initial;
  assert.equal(result.new_pass,0);
  assert.equal(result.publication_authorized,false);
 
@@ -88,6 +184,7 @@ async function reviewContent(front,native){
    assert(row.pending.every(k=>'FGH'.includes(k)));
 
  }
+ if(front.scope.subtopic==='Proporciones')assert(result.records.every(r=>r.pending.join('')==='H'));
  const wrong=receipts.map(r=>r.criterion==='B'?{...r,content_sha256:'0'.repeat(64)}:r);
  assert(run(wrong).records.every(r=>r.pending.includes('B')));
  assert(run(receipts.filter(r=>r.criterion!=='A')).records.every(r=>r.pending.includes('A')));
@@ -120,7 +217,7 @@ for(const [name,spec] of Object.entries(topics)){
  // Read historical authority on the unpatched checkout only. A candidate
  // changes presentation and has its own H observation, never a copied PASS.
  const native=await loadOperationalFront(front);
- await reviewContent(front,native);
+ await reviewContent(front,native,items);
  const records=new Map(native.entries.map(e=>[e.id,e]));
  assert.equal(records.size,items.length);
  const selections=front.selection_paths.flatMap(p=>read(p).items);
