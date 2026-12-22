@@ -32,15 +32,19 @@ export function admPresentation(amsSurface){
 
   // Keep the original admissions reproducible. Only the teacher build
   // consumes these extra views. No question provider or key is rewritten.
+  const r5='src/components/review/OperationsReviewR5.tsx';
+  const student=readFileSync(r5);
+  assert.equal(hash(student),'f98f49dbbabd2289192e648a21e8bd6d9e24f106d479e0390edfb81cb227f455',r5);
+  writeFileSync(resolve(root,r5),student);
   const bridge='src/components/review/LearningBridge.tsx';
   const base=readFileSync(bridge);
   assert.equal(hash(base),'a6ac132fd0fac95ed61bcecdb6630170c5cd9987696fd2733bceb5d57f2c3476',bridge);
   writeFileSync(resolve(root,bridge),base);
   execFileSync('git',['apply',resolve('scripts/adm92-fields.patch')],{cwd:root});
-  for(const name of ['OperationsReviewR6','CellReviewR4','SharedReview','LearningBridge']){
+  for(const name of ['OperationsReviewR5','OperationsReviewR6','CellReviewR4','SharedReview','LearningBridge']){
    const path='src/components/review/'+name+'.tsx';
    const updated=readFileSync(resolve(root,path),'utf8');
-   assert.notEqual(updated,files.get(path)??base.toString(),name);
+   assert.notEqual(updated,files.get(path)??(path===r5?student:base).toString(),name);
    files.set(path,updated);
   }
   const grammar='src/notation.mjs';
