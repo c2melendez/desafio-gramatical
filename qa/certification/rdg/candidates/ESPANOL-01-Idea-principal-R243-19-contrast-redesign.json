@@ -29,8 +29,8 @@
   {
    "id": "reading-main-quiz-v1-principiante-1",
    "content_sha256": "f12c64405f69a0d0b492311fc6d5465325fa310ecd3aa8997162daf7f44cb5f7",
-   "contrast": "La observación del crecimiento y el riego diario de las macetas del salón.",
-   "reason": "El texto pide comparar condiciones; no afirma que el riego diario sea la causa de las diferencias."
+   "contrast": "La observación del crecimiento y el riego diario como única causa posible.",
+   "reason": "El texto pide comparar condiciones; no afirma que el riego diario sea la única causa de las diferencias."
   },
   {
    "id": "reading-main-quiz-v1-principiante-2",
@@ -107,13 +107,13 @@
   {
    "id": "reading-main-quiz-v1-intermedio-14",
    "content_sha256": "6e4ae5814cd2c1b41b9525844c5a0babee5e1ae5a05f99b1b464eed101e53ec3",
-   "contrast": "La necesidad de medir la luz del club y atribuir el crecimiento a una sola causa.",
+   "contrast": "La necesidad de medir la luz recibida y atribuir el crecimiento a una sola causa.",
    "reason": "También variaba el riego; el grupo propuso repetir el ensayo controlando el agua."
   },
   {
    "id": "reading-main-quiz-v1-intermedio-15",
    "content_sha256": "691aee18fdc78ca7cdb4f80e4d14161ab37f2b4460aff9fbf42941786d19c14f",
-   "contrast": "La interpretación de preferencias de lectura como si representaran a todos los lectores de la escuela.",
+   "contrast": "La interpretación de preferencias lectoras como si representaran a todos los lectores de la comunidad.",
    "reason": "Solo respondieron seguidores de redes; faltan quienes no usan internet."
   },
   {
