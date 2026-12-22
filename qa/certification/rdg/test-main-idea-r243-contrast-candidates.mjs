@@ -1,0 +1,39 @@
+// Reglas del contraste privado rediseñado para los 19 sucesores pendientes de R243.
+// El archivo es candidato: no se aplica al recibo ni se cablea en el banco servido.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {basicMainIdeaChoiceCandidates} from '../../../src/lib/main-idea-basic-choice-repair.ts';
+import {intermediateMainIdeaChoiceCandidates} from '../../../src/lib/main-idea-intermediate-choice-repair.ts';
+import {readingPool} from '../../../src/lib/reading.ts';
+
+const path='qa/certification/rdg/candidates/ESPANOL-01-Idea-principal-R243-19-contrast-redesign.json';
+const file=JSON.parse(readFileSync(path));
+const live=new Map([...basicMainIdeaChoiceCandidates(),...intermediateMainIdeaChoiceCandidates()].map(q=>[q.id,q]));
+const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+const served=['principiante','intermedio','avanzado'].flatMap(level=>readingPool(level,'Idea principal','quiz'));
+
+test('contraste 19: es candidato y cubre los 19 ID pendientes',()=>{
+ assert.equal(file.summary.active,false);
+ assert.equal(file.summary.new_pass,0);
+ assert.deepEqual(file.designs.map(r=>r.id).sort(),[...live.keys()].sort());
+});
+
+test('contraste 19: cada alternativa mide igual que la clave y no repite una opción',()=>{
+ for(const row of file.designs){
+  const q=live.get(row.id),key=q.options[q.answer];
+  assert.equal(row.content_sha256,hash(q),'huella desfasada '+row.id);
+  assert.equal(row.contrast.length,key.length,row.id+' no mide igual que la clave');
+  assert.ok(!q.options.includes(row.contrast),row.id+' repite una opción');
+  assert.ok(!q.passage.includes(row.contrast),row.id+' copia el pasaje');
+  assert.ok(row.reason.trim(),row.id+' no explica el descarte');
+ }
+});
+
+// Los 19 comparten ID con su predecesora: lo que no debe servirse es su contenido
+// de sucesor, así que la comprobación va por huella y no por ID.
+test('contraste 19: ninguna huella de sucesor se sirve',()=>{
+ const hashes=new Set(file.designs.map(r=>r.content_sha256));
+ assert.equal(served.filter(item=>hashes.has(hash(item))).length,0,'una huella de sucesor ya se sirve');
+});

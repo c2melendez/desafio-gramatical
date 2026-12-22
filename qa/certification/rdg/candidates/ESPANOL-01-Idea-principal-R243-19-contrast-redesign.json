@@ -1,0 +1,138 @@
+{
+ "schema_version": "1.0",
+ "authority": "CONTRAST_REDESIGN_CANDIDATE_NO_PASS",
+ "repository": "c2melendez/desafio-gramatical",
+ "scope": {
+  "area": "espanol",
+  "topic": "Comprensión lectora",
+  "subtopic": "Idea principal"
+ },
+ "source_hashes": {
+  "basic_repair": "4afa19e81cb960ee3ce708ab207cd50ca6d46d88b8533238188e1816ba1edfc8",
+  "intermediate_repair": "23cc9f8033404cc554c54ad97354f18d76dab8a4f9365833bd76d31e91f455f0",
+  "impact": "d3eb61e3ebb1460f5dddb5ef4b6d1fa362fb68efef2930537cbc3ca424d05342"
+ },
+ "m4_checkout": "3f1f8c8b4a592d7a81e90024058087f873c2af9e",
+ "limits": "El contraste es una alternativa falsa de la misma longitud que la clave y la razón explica su descarte en el pasaje del sucesor. No se aplica al recibo de composiciones ni se cablea en el banco servido: necesita publicación, testigo M4 del mismo checkout y admisión M2 antes de usarse.",
+ "summary": {
+  "designs_total": 19,
+  "new_pass": 0,
+  "active": false
+ },
+ "designs": [
+  {
+   "id": "reading-main-quiz-v1-principiante-0",
+   "content_sha256": "7add6ca6fb08a18397095136a7694b574990eaff15de7b6aca3884af9f4a54f0",
+   "contrast": "La ampliación del horario de la biblioteca y la compra de cuadernos.",
+   "reason": "La encargada no prometió libros nuevos: el texto habla de tardes adicionales y de registrar visitas."
+  },
+  {
+   "id": "reading-main-quiz-v1-principiante-1",
+   "content_sha256": "f12c64405f69a0d0b492311fc6d5465325fa310ecd3aa8997162daf7f44cb5f7",
+   "contrast": "La observación del crecimiento y el riego diario de las macetas del patio.",
+   "reason": "El texto pide comparar condiciones; no afirma que el riego diario sea la causa de las diferencias."
+  },
+  {
+   "id": "reading-main-quiz-v1-principiante-2",
+   "content_sha256": "c96dc12e95c9d16dfcedfb9c8eb8c193595a4c29b828dc0923316f9dc236fe5d",
+   "contrast": "La colaboración vecinal en la limpieza y la solución definitiva.",
+   "reason": "La organización no fijó calendario y el informe no asegura que el problema quedara resuelto."
+  },
+  {
+   "id": "reading-main-quiz-v1-principiante-3",
+   "content_sha256": "d196082a6e3470b6086fdcf0792c74c3df8f1b6330375b7ee09b573847a60c57",
+   "contrast": "El intercambio de libros usados como actividad que se repetirá cada año.",
+   "reason": "Ninguna edición futura está anunciada: solo algunos estudiantes recomendaron ampliar el intercambio."
+  },
+  {
+   "id": "reading-main-quiz-v1-principiante-4",
+   "content_sha256": "72aaa6dbc49da08fb94ccea436b65688fff556583a6348751684daf64c373649",
+   "contrast": "La mejora del acceso al agua durante el recreo y sin limpieza o revisiones.",
+   "reason": "La dirección aclaró que las fuentes nuevas necesitarán limpieza y mantenimiento periódico."
+  },
+  {
+   "id": "reading-main-quiz-v1-principiante-5",
+   "content_sha256": "ba82fbfd6a863281fc3eaa402389a13d8962bff02c99a776f29d294babe4e7a6",
+   "contrast": "La recopilación de testimonios diversos que representa a toda la comunidad local.",
+   "reason": "La curadora advirtió que los testimonios no representan la experiencia de todas las familias."
+  },
+  {
+   "id": "reading-main-quiz-v1-principiante-6",
+   "content_sha256": "bfa2b9849f26d1a9a53995ba6933d60e7298ec22eb23911ba909eb67d2ed9985",
+   "contrast": "La documentación de dificultades de acceso escolar y la reparación ya agendada.",
+   "reason": "La municipalidad anunció una inspección, pero no había fecha definida para reparar la vía."
+  },
+  {
+   "id": "reading-main-quiz-v1-intermedio-7",
+   "content_sha256": "ac47ce8b6588b88944648a64064bebf1ae9bfb6e9cb60dd1a68a44bf496891eb",
+   "contrast": "La interpretación del aumento de visitas achacado a un mayor interés del público.",
+   "reason": "La diferencia puede venir del cambio de registro: antes no se contaban las excursiones escolares."
+  },
+  {
+   "id": "reading-main-quiz-v1-intermedio-8",
+   "content_sha256": "ef457bf51bf65adab6d5d56aa412279bd48dbde84b967ea3f08ac0b67d615d2d",
+   "contrast": "La comparación histórica del crecimiento urbano estimado con mapas de distinta escala.",
+   "reason": "Las escalas distintas y las zonas sin registro limitan qué superficies se pueden calcular."
+  },
+  {
+   "id": "reading-main-quiz-v1-intermedio-9",
+   "content_sha256": "7826e47cba90d7826938ac689769f3847bf43de51221321ab3d315a6b682ca81",
+   "contrast": "El taller de radio del colegio que demostró que dos fuentes dan fechas distintas sin revisar a fondo.",
+   "reason": "Los estudiantes consultaron documentos y corrigieron el guion al detectar fechas distintas."
+  },
+  {
+   "id": "reading-main-quiz-v1-intermedio-10",
+   "content_sha256": "0e03cd394225ea3886a1e8bd216246bdb64bae5df09b858ec10643647ebcdb23",
+   "contrast": "La interpretación del uso de bicicletas según la cantidad total de viajes por sectores.",
+   "reason": "El centro tenía más bicicletas y más población; faltan préstamos comparables por estación."
+  },
+  {
+   "id": "reading-main-quiz-v1-intermedio-11",
+   "content_sha256": "f0131686c3ad23bf206d133afef152e0262cc2aae86275feddf1e1f89b2636a5",
+   "contrast": "La exposición que muestra las costumbres de una generación con una foto familiar del barrio.",
+   "reason": "La curadora propone explicar la procedencia y evitar que una sola imagen generalice."
+  },
+  {
+   "id": "reading-main-quiz-v1-intermedio-12",
+   "content_sha256": "94a182293b38aab6ef8bc08131df03dd0c92cbb754ac1fb782f2a647d6816f4d",
+   "contrast": "La evaluación del descenso de consumo atribuido solo al cambio de lámparas durante el mes.",
+   "reason": "Vacaciones y charlas coincidieron con el descenso; se piden días equivalentes antes de atribuirlo."
+  },
+  {
+   "id": "reading-main-quiz-v1-intermedio-13",
+   "content_sha256": "3fe93d5e3080b1343c55e52ae8d4946edf1d3b77e9efa0ed66851b03df5161c6",
+   "contrast": "La ruta más corta al hospital por tener menos minutos de viaje en total.",
+   "reason": "La espera y las conexiones pueden anular la ventaja del traslado más corto."
+  },
+  {
+   "id": "reading-main-quiz-v1-intermedio-14",
+   "content_sha256": "6e4ae5814cd2c1b41b9525844c5a0babee5e1ae5a05f99b1b464eed101e53ec3",
+   "contrast": "La necesidad de medir la luz del aula y atribuir el crecimiento a una sola causa.",
+   "reason": "También variaba el riego; el grupo propuso repetir el ensayo controlando el agua."
+  },
+  {
+   "id": "reading-main-quiz-v1-intermedio-15",
+   "content_sha256": "691aee18fdc78ca7cdb4f80e4d14161ab37f2b4460aff9fbf42941786d19c14f",
+   "contrast": "La interpretación de preferencias lectoras como si representaran a todos los lectores de las escuelas.",
+   "reason": "Solo respondieron seguidores de redes; faltan quienes no usan internet."
+  },
+  {
+   "id": "reading-main-quiz-v1-intermedio-16",
+   "content_sha256": "a7b392040a308d04d6d6cad1b3c2c68e06195ddf75583eaab216c23a1952dace",
+   "contrast": "El seguimiento de la turbidez del agua y la sospecha de una causa natural.",
+   "reason": "No se investigaron todas las fuentes de sedimentos y el comunicado evitó culpar sin pruebas."
+  },
+  {
+   "id": "reading-main-quiz-v1-intermedio-17",
+   "content_sha256": "471460904ceecdeb920fab243ced08f240eec9bb0141fa0d9ac850c2cdad886e",
+   "contrast": "La verificación y la corrección transparente de datos recién después de imprimir.",
+   "reason": "Las actas se consultaron antes de imprimir para resolver nombres duplicados y el marcador."
+  },
+  {
+   "id": "reading-main-quiz-v1-intermedio-18",
+   "content_sha256": "9887422e1d6f1d131c327ef61af14b32b57055cf1f75ca344abcf01c0032c1e7",
+   "contrast": "La publicación de una versión común de ese pasado por coincidir en los personajes del relato.",
+   "reason": "Coinciden personajes pero difieren fechas; quedan detalles por comprobar con documentos."
+  }
+ ]
+}
