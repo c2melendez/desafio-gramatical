@@ -1,3 +1,6 @@
+import {currentAdjudicationContexts,readNativeLedger} from '../qa/certification/rdg/incremental-index.mjs';
+import {assembleDossiers} from '../qa/certification/rdg/adjudication.mjs';
+import {proportionsReceipts} from '../qa/certification/rdg/proportions-selection.mjs';
 import {currentCheckpoint,loadOperationalFront} from '../qa/certification/rdg/incremental-index.mjs';
 import {evaluateVisibleB} from '../qa/certification/rdg/operations-b-executor.mjs';
 import assert from 'node:assert/strict';
@@ -27,6 +30,73 @@ const digest=x=>sha(JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArr
 const read=p=>JSON.parse(readFileSync(p));
 const {topics}=read('qa/certification/adm92-c09.json');
 const {fronts}=currentCheckpoint();
+
+// Reopen only the candidate presentation in memory. The selected records
+// and the admission ledger remain immutable. Never synthesize a current score.
+async function reviewContent(front,native){
+ const {current:ctx}=currentAdjudicationContexts(front.block_id,read(front.contract_path).dependency_hashes);
+ const entries=native.entries.map(e=>{
+   assert.equal(e.queue,'EVIDENCIA_VIGENTE',e.id);
+   assert.equal(e.live_content_sha256,e.content_sha256,e.id);
+   assert(!e.reasons.length&&e.ledger);
+   return {...e,queue:'REVISION_SEMANTICA'};
+ });
+ const receipts=[];
+ if(front.scope.subtopic==='Proporciones'){
+   for(const r of proportionsReceipts(ctx))if(r.criterion!=='H')receipts.push(r);
+ }else{
+   const sources=new Map();
+   for(const path of new Set(entries.map(e=>e.ledger))){
+     const source_sha256=sha(readFileSync(path));
+     const ce=path===front.ce01_admission_path;
+     const records=ce?read(path).dossier.records:(await readNativeLedger(path)).records;
+     const byId=new Map();
+     for(const row of records){
+       if(!ce&&row.semantic_status!=='PASS_SEMANTIC')continue;
+       assert(!byId.has(row.id),row.id);
+       byId.set(row.id,row);
+     }
+     sources.set(path,{source_sha256,byId,ce});
+   }
+   for(const e of entries){
+     const {ce,source_sha256,byId}=sources.get(e.ledger);
+     const row=byId.get(e.id);
+     assert.equal(ce?row.content_sha256:row.content_hash,e.content_sha256,e.id);
+     if(ce)assert.equal(row.decision,'SUBMIT_NATIVE_ADJUDICATION');
+     else for(const [p,h] of Object.entries(ctx.dependencies))assert.equal(row.dependency_hashes[p],h,e.id);
+     for(const k of 'ABCDEFG'){
+       const c=ce?row.criteria[k]:row.rubric[k];
+       const revision=ce?c.criteria_revision:row.criterion_revisions?.[k]??row.criteria_revision;
+       receipts.push({id:e.id,receipt_id:e.id+'/'+k,content_sha256:e.content_sha256,
+         repository:ctx.repository,scope:ctx.scope,criteria_revision:revision,dependencies:ctx.dependencies,
+         kind:'INDIVIDUAL_CRITERION',criterion:k,source_ref:e.ledger,source_sha256,
+         score:c.score,reason:c.reason,...(k==='B'?{oracle_status:ce?c.oracle_status:row.oracle_status}:{})});
+     }
+   }
+ }
+ const run=rows=>assembleDossiers({entries},rows,ctx);
+ const result=run(receipts);
+ assert.equal(result.new_pass,0);
+ assert.equal(result.publication_authorized,false);
+ const checks=new Map();
+ for(const row of result.records){
+   assert.equal(row.decision,'COMPLETE_CRITERIA',row.id);
+   assert.equal(row.semantic_status,'REVIEW');
+   assert.equal(row.criteria.B.oracle_status,'VERIFIED');
+   assert(row.pending.includes('H')&&!row.insufficient.length&&!row.conflicts.length);
+   // A 7.9 F/G receipt may be stale under 7.11. Report it, never upgrade it.
+   assert(row.pending.every(k=>'FGH'.includes(k)),row.id);
+   checks.set(row.id,{pending:row.pending,review_digest:digest(row)});
+ }
+ const wrong=receipts.map(r=>r.criterion==='B'?{...r,content_sha256:'0'.repeat(64)}:r);
+ assert(run(wrong).records.every(r=>r.pending.includes('B')));
+ assert(run(receipts.filter(r=>r.criterion!=='A')).records.every(r=>r.pending.includes('A')));
+ console.log('ADM92_NATIVE_CONTENT',front.scope.subtopic,JSON.stringify(result.records.reduce((a,r)=>{
+   const key=r.pending.join('');a[key]=(a[key]??0)+1;return a;
+ },{})),'new_pass=0');
+ return checks;
+}
+
 const evidence=[];
 const games=[];
 for(const [name,spec] of Object.entries(topics)){
@@ -50,6 +120,7 @@ for(const [name,spec] of Object.entries(topics)){
  // Read historical authority on the unpatched checkout only. A candidate
  // changes presentation and has its own H observation, never a copied PASS.
  const native=await loadOperationalFront(front);
+ const checks=await reviewContent(front,native);
  const records=new Map(native.entries.map(e=>[e.id,e]));
  assert.equal(records.size,items.length);
  const selections=front.selection_paths.flatMap(p=>read(p).items);
@@ -71,7 +142,7 @@ for(const [name,spec] of Object.entries(topics)){
      assert.equal(b.status,'VERIFIED',q.id+' '+b.reason);
    }
    evidence.push({id:q.id,hash,ledger:e.ledger,manifest:e.manifest,plan:spec.plan_sha256,
-     B:name==='Operaciones'?'VISIBLE_ORACLE_VERIFIED':'NATIVE_VERIFIED',candidate:'REVIEW'});
+     B:name==='Operaciones'?'VISIBLE_ORACLE_VERIFIED':'NATIVE_VERIFIED',candidate:'REVIEW',...checks.get(q.id)});
    // The historical index preserves repeated tags. Coverage counts distinct IDs.
    const objectivesForGame=[...new Set(sel.objective_ids)].sort();
    assert(objectivesForGame.length && q.operation,q.id);
