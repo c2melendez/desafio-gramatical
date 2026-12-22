@@ -53,6 +53,7 @@ try{
  const before=await check();
  run('git',['apply',resolve('qa/certification/adm92-preview.patch')]);
  const after=await check(true);
+ const bundle=createHash('sha256').update(readFileSync(join(cwd,'probe.js'))).digest('hex');
  assert.deepEqual(after.observations,before.observations);
  assert.deepEqual(after.reviewChecks,before.reviewChecks);
  const reviewChecks=after.reviewChecks;
@@ -70,7 +71,7 @@ try{
    assert.equal(observation.production,'NO_APLICA');
    assert(e.id.includes('-'+observation.mode+'-'));
    return {...e,paths:observation.paths,visible_hash:observation.hash,
-    H:{status:'PARTIAL',mode:observation.mode,production:observation.production,
+    H:{status:'PARTIAL',component:observation.component,version:bundle,mode:observation.mode,production:observation.production,
      physical:['navigation','touch','screen_reader'],revision:'d0243b23062501f4843d465c1993882016d3919c'}};
  });
  console.log('ADM92_H_CHOICE_ONLY',rows.length,reviewChecks.length,'production=NO_APLICA physical=PENDING new_pass=0');
@@ -89,7 +90,18 @@ try{
  const {topics}=JSON.parse(readFileSync('qa/certification/adm92-c09.json'));
  assert.deepEqual(after.mathByTopic,Object.fromEntries(Object.entries(topics).map(([name,t])=>[name,t.banks.juegos.math_ids])));
  assert.deepEqual([after.games,after.lessons,after.transfer,after.mathReview,after.paths],[1350,46,30,55,6826]);
- writeFileSync('m4-rdg-shared-candidate-evidence/adm92.json',JSON.stringify({checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),before,after,dependencies,coverage,reviewChecks,rows,new_pass:0})+'\n');
+ const physical={};
+ for(const item of [...rows,...reviewChecks]){
+   const component=item.H?.component??item.component;
+   assert(['CandidateCard','ScienceExerciseCard','MathExerciseCardR181','MathExerciseCard','ReviewActivity','OperationsReviewR6','CellReviewR4'].includes(component));
+   physical[component]??={version:bundle,pending:['navigation','touch','screen_reader'],count:0};
+   physical[component].count++;
+ }
+ assert.equal(Object.values(physical).reduce((n,r)=>n+r.count,0),1426);
+ console.log('ADM92_H_COMPONENTS',JSON.stringify(Object.fromEntries(Object.entries(physical).map(([k,v])=>[k,v.count]))));
+ const receipt='m4-rdg-shared-candidate-evidence/adm92.json';
+ writeFileSync(receipt,JSON.stringify({physical,bundle,checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),before,after,dependencies,coverage,reviewChecks,rows,new_pass:0})+'\n');
+ execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','scripts/adm92-c09.mjs',models,native,receipt],{stdio:'inherit'});
 }finally{
  await browser.close();
  rmSync(cwd,{recursive:true,force:true});
