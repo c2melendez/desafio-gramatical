@@ -58,6 +58,24 @@ window.probe=async games=>{
  const host=document.getElementById('app'),root=createRoot(host);
  const mount=element=>flushSync(()=>root.render(element));
  const click=el=>flushSync(()=>el.click());
+ // Resolve the target in the browser. Only input coordinates and the
+ // event kind cross the driver boundary. No answer table is exported.
+ let serial=0;
+ async function drive(el,id){
+   if(!window.admInput){click(el);return;}
+   if(!el||el.disabled||el.tabIndex<0||!el.textContent.trim())throw Error(id+' inactive control');
+   el.focus();
+   if(document.activeElement!==el)throw Error(id+' focus rejected');
+   el.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
+   const rect=el.getBoundingClientRect();
+   const x=rect.left+rect.width/2,y=rect.top+rect.height/2;
+   const input=['Enter','Space','tap'][serial++%3];
+   if(input==='tap'&&!el.contains(document.elementFromPoint(x,y)))throw Error(id+' blocked touch');
+   let trusted=0;
+   el.addEventListener('click',e=>{if(e.isTrusted)trusted++},{once:true});
+   await window.admInput(input,x,y);
+   if(trusted!==1)throw Error(id+' missing browser action '+input);
+ }
  const buttons=()=>Array.from(host.querySelectorAll('button'));
  const ids=new Set(), snapshots=[],observations=[];
  let paths=0,lessons=0,transfer=0;
@@ -94,7 +112,7 @@ window.probe=async games=>{
        capture(q.id);
        const button=buttons().find(b=>b.textContent===answer);
        if(buttons().some(b=>b.textContent==='Ver resultados')||next||!button||result.length)throw Error(q.id+' step '+i);
-       click(button);
+       if(success)await drive(button,q.id);else click(button);
      }
      if(result.length!==1||result[0]!==success)throw Error(q.id+' scoring');
      capture(q.id);
@@ -124,8 +142,8 @@ window.probe=async games=>{
      if(independent&&buttons().some(b=>/pista|revelar|explorar/i.test(b.textContent)))throw Error(task.id+' aid');
      const answers=Array.from(host.querySelectorAll('[aria-label="Respuestas"] button'));
      if(JSON.stringify(answers.map(b=>b.textContent))!==JSON.stringify(task.options))throw Error(task.id+' options');
-     click(answers[0]);
-     click(buttons().find(b=>b.textContent==='Comprobar'));
+     await drive(answers[0],task.id);
+     await drive(buttons().find(b=>b.textContent==='Comprobar'),task.id);
      capture(task.id);
    }
  }
