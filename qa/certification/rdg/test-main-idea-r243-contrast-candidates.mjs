@@ -10,6 +10,11 @@ import {readingPool} from '../../../src/lib/reading.ts';
 
 const path='qa/certification/rdg/candidates/ESPANOL-01-Idea-principal-R243-19-contrast-redesign.json';
 const file=JSON.parse(readFileSync(path));
+const sources={
+ basic_repair:'src/lib/main-idea-basic-choice-repair.ts',
+ intermediate_repair:'src/lib/main-idea-intermediate-choice-repair.ts',
+ impact:'qa/certification/rdg/main-idea-r243-impact.mjs'
+};
 const live=new Map([...basicMainIdeaChoiceCandidates(),...intermediateMainIdeaChoiceCandidates()].map(q=>[q.id,q]));
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const served=['principiante','intermedio','avanzado'].flatMap(level=>readingPool(level,'Idea principal','quiz'));
@@ -18,6 +23,16 @@ test('contraste 19: es candidato y cubre los 19 ID pendientes',()=>{
  assert.equal(file.summary.active,false);
  assert.equal(file.summary.new_pass,0);
  assert.deepEqual(file.designs.map(r=>r.id).sort(),[...live.keys()].sort());
+});
+
+// Las huellas declaradas atan el expediente a los archivos que lo sostienen:
+// si un reparador cambia, el candidato queda desfasado y este test lo dice.
+test('contraste 19: las huellas de origen siguen vigentes',()=>{
+ for(const [key,source] of Object.entries(sources)){
+  const bytes=createHash('sha256').update(readFileSync(source)).digest('hex');
+  assert.equal(file.source_hashes[key],bytes,'huella de origen desfasada: '+key);
+ }
+ assert.equal(file.m4_checkout,'3f1f8c8b4a592d7a81e90024058087f873c2af9e');
 });
 
 test('contraste 19: cada alternativa mide igual que la clave y no repite una opción',()=>{
