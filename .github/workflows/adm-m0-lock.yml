@@ -12,27 +12,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
+          ref: a1fa32637d9211d426fbf132f6c3f729698a37a3
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.5.0
+      - run: bun install --frozen-lockfile
       - run: |
-          npm view parse5 version
-          npm view parse5@7 version
-          npm view parse5@8.1.1 dependencies dist.integrity
-          node -e 'const fs=require("fs"); const f="package.json";fs.writeFileSync(f,fs.readFileSync(f,"utf8").replace("\"overrides\": {","\"overrides\": {\n    \"parse5\": \"8.1.1\","))'
-          bun install --ignore-scripts --lockfile-only
-          git diff --stat
-          git diff bun.lock | grep -E '^[+-].*(parse5|entities)' | cut -c1-260
-      - uses: actions/upload-artifact@v4
-        with:
-          name: adm-m0-lock
-          path: |
-            bun.lock
-            package.json
-      - run: |
-          bun install --ignore-scripts --frozen-lockfile
-          node -e 'const {JSDOM}=require("jsdom");require("node:assert").equal(new JSDOM("<p>Hola</p>").window.document.querySelector("p").textContent,"Hola")'
-          bun audit
+          python3 qa/certification/verify_sources.py
+          node --import ./scripts/ts-resolve.mjs --test --test-reporter=tap qa/certification/test-select-frozen.mjs qa/certification/rdg/test-validate.mjs qa/certification/rdg/test-incremental-index.mjs > /tmp/check.log 2>&1 || { grep -A20 'not ok' /tmp/check.log | cut -c1-300 | head -100; exit 1; }
+          python3 -m unittest discover -s qa/certification -p 'test_guard_avance_phuma_v7_6.py'
+          node --import ./scripts/ts-resolve.mjs qa/certification/rdg/incremental-index.mjs > qa-rdg-work-queue.json
