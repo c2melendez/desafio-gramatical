@@ -41,6 +41,13 @@ try{
  run('git',['apply',resolve('qa/certification/adm92-preview.patch')]);
  const after=await check();
  assert.deepEqual(after.observations,before.observations);
+ assert.deepEqual(after.reviewChecks,before.reviewChecks);
+ const reviewChecks=after.reviewChecks;
+ assert.equal(reviewChecks.filter(x=>x.kind==='transfer').length,30);
+ console.log('ADM92_REVIEW_OPTIONS',reviewChecks.length,reviewChecks.reduce((n,x)=>n+x.paths,0),
+   'recovered',after.mathGames+after.mathReview,'new_pass=0');
+ delete after.reviewChecks;
+ delete before.reviewChecks;
  const historical=JSON.parse(readFileSync(native));
  assert.equal(historical.length,after.observations.length);
  const rows=historical.map((e,i)=>{
@@ -63,7 +70,7 @@ try{
  const {topics}=JSON.parse(readFileSync('qa/certification/adm92-c09.json'));
  assert.deepEqual(after.mathByTopic,Object.fromEntries(Object.entries(topics).map(([name,t])=>[name,t.banks.juegos.math_ids])));
  assert.deepEqual([after.games,after.lessons,after.transfer,after.mathReview,after.paths],[1350,46,30,55,6826]);
- writeFileSync('m4-rdg-shared-candidate-evidence/adm92.json',JSON.stringify({checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),before,after,dependencies,coverage,rows,new_pass:0})+'\n');
+ writeFileSync('m4-rdg-shared-candidate-evidence/adm92.json',JSON.stringify({checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),before,after,dependencies,coverage,reviewChecks,rows,new_pass:0})+'\n');
 }finally{
  await browser.close();
  rmSync(cwd,{recursive:true,force:true});

@@ -35,6 +35,25 @@ function verifyMath(host,id){
     normalize(decode(math[0]))!==source)throw Error(id+' MathML mismatch '+source+' '+root.innerHTML);
 }
 
+import {notation,typeset} from './src/notation.mjs';
+// Exercise the real error path on a mounted formula once per version.
+// Keep the source and focus intact, then recover with the original grammar.
+function recoverFormula(span,id,notation,typeset){
+ const raw=span.textContent, root=span.shadowRoot, focus=document.activeElement;
+ const tex=notation(raw.includes(':')?'razón '+raw:raw).find(p=>p.raw===raw)?.tex;
+ if(!tex||!root)throw Error(id+' missing grammar');
+ const prior=root.innerHTML;
+ typeset(span,'{');
+ const slot=root.querySelector('slot');
+ if(root.children.length!==1||!slot||slot.parentNode!==root||
+    slot.assignedNodes().map(n=>n.textContent).join('')!==raw||
+    root.querySelector('math')||span.textContent!==raw)throw Error(id+' fallback');
+ typeset(span,tex);
+ verifyMath(span,id);
+ if(root.innerHTML!==prior||span.textContent!==raw||document.activeElement!==focus)
+   throw Error(id+' recovery');
+}
+
 window.probe=async games=>{
  const host=document.getElementById('app'),root=createRoot(host);
  const mount=element=>flushSync(()=>root.render(element));
@@ -46,6 +65,7 @@ window.probe=async games=>{
    for(const span of host.querySelectorAll('[data-adm92]')){
      if(!span.shadowRoot?.querySelector('[aria-hidden=true] math')||!span.shadowRoot.querySelector('slot'))throw Error(id+' math');
      verifyMath(span,id);
+     if(!ids.has(id))recoverFormula(span,id,notation,typeset);
      ids.add(id);
    }
    snapshots.push(host.textContent);
@@ -113,6 +133,49 @@ window.probe=async games=>{
    const data=new TextEncoder().encode(JSON.stringify(mathByTopic[topic].sort()));
    mathByTopic[topic]=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');
  }
+ // Separate from the historical single-choice snapshots and denominator.
+ const reviewChecks=[];
+ for(const [Review,route] of [[ReviewActivity,stages],[Ops,R6_STAGES],[Cell,CELL_R4_STAGES]]){
+   for(const {kind,task} of route){
+     if(kind==='chapter')continue;
+     const transfer=kind==='transfer', traces=[];
+     if(new Set(task.options).size!==task.options.length||!task.options.includes(task.answer))
+       throw Error(task.id+' decision domain');
+     for(const [i,value] of task.options.entries()){
+       mount(<Review key={'audit-'+task.id+'-'+i} task={task} transfer={transfer}
+         options={task.options} visual onChecked={()=>{}} onRetry={()=>{}}/>);
+       const answers=()=>Array.from(host.querySelectorAll('[aria-label="Respuestas"] button'));
+       const confirm=()=>buttons().find(b=>b.textContent==='Comprobar');
+       if(!confirm()?.disabled||answers().some(b=>b.disabled||b.getAttribute('aria-pressed')==='true'))
+         throw Error(task.id+' stale choice');
+       const initial=host.textContent;
+       if(transfer&&host.querySelector('[aria-label="Descubrimiento"],[data-correct],[data-answer]'))
+         throw Error(task.id+' transfer hint');
+       // Change the selection before submitting.
+       click(answers()[(i+1)%task.options.length]);
+       click(answers()[i]);
+       if(confirm()?.disabled||answers().filter(b=>b.getAttribute('aria-pressed')==='true').length!==1||
+          answers()[i].getAttribute('aria-pressed')!=='true'||
+          (transfer&&host.textContent.replace('✓ ','')!==initial.replace('✓ ','')))
+         throw Error(task.id+' pending choice');
+       click(confirm());
+       const status=host.querySelector('[role="status"][tabindex="-1"],[data-testid="review-feedback"]');
+       const success=value===task.answer;
+       if(!status||confirm()||!status.textContent.includes(task.explanation)||
+          /^(Correcto|¡Bien razonado!)/u.test(status.textContent)!==success||
+          (!success&&(!task.errors[value]||!status.textContent.includes(task.errors[value])))||
+          (transfer&&buttons().some(b=>/Intentar de nuevo|pista|revelar/i.test(b.textContent))))
+         throw Error(task.id+' feedback '+i);
+       for(const span of host.querySelectorAll('[data-adm92]'))verifyMath(span,task.id);
+       traces.push([initial,host.textContent]);
+     }
+     const bytes=new TextEncoder().encode(JSON.stringify(traces));
+     const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+     reviewChecks.push({id:task.id,kind,paths:traces.length,digest});
+   }
+ }
+ if(reviewChecks.length!==76)throw Error('Incomplete review');
+ 
  // The baseline and preview use the same 390 px viewport. At 200% zoom
  // the task text has 127 CSS pixels after the page and card gutters.
  const reflow={tasks:0,overflow:[]};
@@ -132,5 +195,5 @@ window.probe=async games=>{
    if(i+1<sequence.length)click(buttons().find(b=>b.textContent==='Siguiente'));
  }
  css.remove();
- return {reflow,observations,mathByTopic,games:games.length,lessons,transfer,mathGames,mathReview:ids.size,paths,hash,new_pass:0};
+ return {reviewChecks,reflow,observations,mathByTopic,games:games.length,lessons,transfer,mathGames,mathReview:ids.size,paths,hash,new_pass:0};
 };
