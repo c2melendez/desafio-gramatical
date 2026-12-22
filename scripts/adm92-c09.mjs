@@ -302,6 +302,23 @@ async function reviewContent(front,native,items){
 
  }
  if(front.scope.subtopic==='Proporciones')assert(result.records.every(r=>r.pending.join('')===(observedH?'':'H')));
+ if(observedH){
+   // Revalidate only existing admissions. Match the reviewed identity set
+   // independently of browser execution order. Never add a second PASS.
+   const topic=front.scope.subtopic;
+   const reviewed=read('qa/certification/adm92-pages.json');
+   const visible=new Map(observedH.rows.map(r=>[r.id,r]));
+   const decisions=result.records.map(d=>{
+     const r=visible.get(d.id);
+     assert.equal(r.hash,d.content_sha256);
+     assert(d.live_current&&!d.blockers.length&&d.decision==='SUBMIT_NATIVE_ADJUDICATION');
+     assert([...('ABCDEFGH')].every(k=>[3,4].includes(d.criteria[k].score)));
+     return [d.id,sha(JSON.stringify([r.id,r.hash,r.visible_hash,r.plan,r.paths,r.H.component]))];
+   }).sort(byId);
+   assert.equal(decisions.length,450);
+   assert.equal(sha(JSON.stringify(decisions)),reviewed.retained[topic]);
+   console.log('ADM92_RETAIN_NATIVE',topic,decisions.length,reviewed.retained[topic],'new_pass=0');
+ }
  const wrong=receipts.map(r=>r.criterion==='B'?{...r,content_sha256:'0'.repeat(64)}:r);
  assert(run(wrong).records.every(r=>r.pending.includes('B')));
  assert(run(receipts.filter(r=>r.criterion!=='A')).records.every(r=>r.pending.includes('A')));
