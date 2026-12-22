@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {prepareIdea,verifyPublication,PATHS,ideaFront} from './main-idea-r243-admission.mjs';
+import {successorCandidates,sha256Json} from './main-idea-r243-impact.mjs';
+import {readingPool} from '../../../src/lib/reading.ts';
 
 const receipt=JSON.parse(readFileSync(PATHS.receipt,'utf8'));
 const pass=JSON.parse(readFileSync(PATHS.admission,'utf8'));
@@ -70,4 +72,20 @@ test('R243 admisión nativa: rechaza publicación desfasada, huella, perfiles, d
  assert.throws(()=>verifyPublication(prepared,bad),/H de otro checkout/);
  bad=clone();bad.h_evidence.artifact_digest='sha256:zz';
  assert.throws(()=>verifyPublication(prepared,bad));
+});
+
+// El banco servido solo entrega la cohorte admitida. Los 19 restantes conservan su
+// predecesora: su contraste privado no está rediseñado y no tienen H de Pages.
+test('R243 banco servido: los 17 admitidos se sirven por huella y los 19 pendientes conservan la predecesora',()=>{
+ const candidates=new Map(successorCandidates().map(q=>[q.id,q]));
+ const items=['principiante','intermedio','avanzado']
+  .flatMap(level=>readingPool(level,'Idea principal','quiz'))
+  .filter(item=>candidates.has(item.id));
+ const served=items.filter(item=>sha256Json(item)===sha256Json(candidates.get(item.id)));
+ const pending=items.filter(item=>!served.includes(item));
+ assert.equal(items.length,36,'los 36 sucesores deben estar en el banco servido');
+ assert.equal(served.length,17,'solo la cohorte admitida se sirve con su huella de sucesor');
+ assert.equal(pending.length,19,'los 19 pendientes conservan la huella de su predecesora');
+ assert.ok(served.every(item=>item.level==='avanzado'),'la cohorte admitida es la de avanzados');
+ assert.ok(pending.every(item=>item.level!=='avanzado'),'los pendientes son básicos e intermedios');
 });
