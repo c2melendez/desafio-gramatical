@@ -23,13 +23,13 @@
   {
    "id": "reading-main-quiz-v1-principiante-0",
    "content_sha256": "7add6ca6fb08a18397095136a7694b574990eaff15de7b6aca3884af9f4a54f0",
-   "contrast": "La ampliación del horario de la biblioteca y la compra de cuadernos.",
-   "reason": "La encargada no prometió libros nuevos: el texto habla de tardes adicionales y de registrar visitas."
+   "contrast": "La ampliación del horario de la biblioteca y el aumento de personal.",
+   "reason": "La encargada no prometió nuevo personal: el cambio responde a solicitudes y solo se registrarán visitas."
   },
   {
    "id": "reading-main-quiz-v1-principiante-1",
    "content_sha256": "f12c64405f69a0d0b492311fc6d5465325fa310ecd3aa8997162daf7f44cb5f7",
-   "contrast": "La observación del crecimiento y el riego diario de las macetas del patio.",
+   "contrast": "La observación del crecimiento y el riego diario de las macetas del salón.",
    "reason": "El texto pide comparar condiciones; no afirma que el riego diario sea la causa de las diferencias."
   },
   {
@@ -65,7 +65,7 @@
   {
    "id": "reading-main-quiz-v1-intermedio-7",
    "content_sha256": "ac47ce8b6588b88944648a64064bebf1ae9bfb6e9cb60dd1a68a44bf496891eb",
-   "contrast": "La interpretación del aumento de visitas achacado a un mayor interés del público.",
+   "contrast": "La interpretación del aumento de visitas, atribuido al mayor interés del público.",
    "reason": "La diferencia puede venir del cambio de registro: antes no se contaban las excursiones escolares."
   },
   {
@@ -77,7 +77,7 @@
   {
    "id": "reading-main-quiz-v1-intermedio-9",
    "content_sha256": "7826e47cba90d7826938ac689769f3847bf43de51221321ab3d315a6b682ca81",
-   "contrast": "El taller de radio del colegio que demostró que dos fuentes dan fechas distintas sin revisar a fondo.",
+   "contrast": "El taller de radio del colegio que publicó fechas distintas sobre un evento, sin revisar las fuentes.",
    "reason": "Los estudiantes consultaron documentos y corrigieron el guion al detectar fechas distintas."
   },
   {
@@ -107,19 +107,19 @@
   {
    "id": "reading-main-quiz-v1-intermedio-14",
    "content_sha256": "6e4ae5814cd2c1b41b9525844c5a0babee5e1ae5a05f99b1b464eed101e53ec3",
-   "contrast": "La necesidad de medir la luz del aula y atribuir el crecimiento a una sola causa.",
+   "contrast": "La necesidad de medir la luz del club y atribuir el crecimiento a una sola causa.",
    "reason": "También variaba el riego; el grupo propuso repetir el ensayo controlando el agua."
   },
   {
    "id": "reading-main-quiz-v1-intermedio-15",
    "content_sha256": "691aee18fdc78ca7cdb4f80e4d14161ab37f2b4460aff9fbf42941786d19c14f",
-   "contrast": "La interpretación de preferencias lectoras como si representaran a todos los lectores de las escuelas.",
+   "contrast": "La interpretación de preferencias de lectura como si representaran a todos los lectores de la escuela.",
    "reason": "Solo respondieron seguidores de redes; faltan quienes no usan internet."
   },
   {
    "id": "reading-main-quiz-v1-intermedio-16",
    "content_sha256": "a7b392040a308d04d6d6cad1b3c2c68e06195ddf75583eaab216c23a1952dace",
-   "contrast": "El seguimiento de la turbidez del agua y la sospecha de una causa natural.",
+   "contrast": "El seguimiento de la turbidez del río y la atribución a una causa natural.",
    "reason": "No se investigaron todas las fuentes de sedimentos y el comunicado evitó culpar sin pruebas."
   },
   {
