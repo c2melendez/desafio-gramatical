@@ -36,8 +36,8 @@ const {fronts}=currentCheckpoint();
 async function reviewContent(front,native){
  const {current:ctx}=currentAdjudicationContexts(front.block_id,read(front.contract_path).dependency_hashes);
  const entries=native.entries.map(e=>{
-   assert.equal(e.queue,'EVIDENCIA_VIGENTE',e.id);
-   assert.equal(e.live_content_sha256,e.content_sha256,e.id);
+   assert.equal(e.queue,'EVIDENCIA_VIGENTE');
+   assert.equal(e.live_content_sha256,e.content_sha256);
    assert(!e.reasons.length&&e.ledger);
    return {...e,queue:'REVISION_SEMANTICA'};
  });
@@ -53,7 +53,7 @@ async function reviewContent(front,native){
      const byId=new Map();
      for(const row of records){
        if(!ce&&row.semantic_status!=='PASS_SEMANTIC')continue;
-       assert(!byId.has(row.id),row.id);
+       assert(!byId.has(row.id));
        byId.set(row.id,row);
      }
      sources.set(path,{source_sha256,byId,ce});
@@ -61,9 +61,9 @@ async function reviewContent(front,native){
    for(const e of entries){
      const {ce,source_sha256,byId}=sources.get(e.ledger);
      const row=byId.get(e.id);
-     assert.equal(ce?row.content_sha256:row.content_hash,e.content_sha256,e.id);
+     assert.equal(ce?row.content_sha256:row.content_hash,e.content_sha256);
      if(ce)assert.equal(row.decision,'SUBMIT_NATIVE_ADJUDICATION');
-     else for(const [p,h] of Object.entries(ctx.dependencies))assert.equal(row.dependency_hashes[p],h,e.id);
+     else for(const [p,h] of Object.entries(ctx.dependencies))assert.equal(row.dependency_hashes[p],h);
      for(const k of 'ABCDEFG'){
        const c=ce?row.criteria[k]:row.rubric[k];
        const revision=ce?c.criteria_revision:row.criterion_revisions?.[k]??row.criteria_revision;
@@ -78,15 +78,15 @@ async function reviewContent(front,native){
  const result=run(receipts);
  assert.equal(result.new_pass,0);
  assert.equal(result.publication_authorized,false);
- const checks=new Map();
+
  for(const row of result.records){
-   assert.equal(row.decision,'COMPLETE_CRITERIA',row.id);
+   assert.equal(row.decision,'COMPLETE_CRITERIA');
    assert.equal(row.semantic_status,'REVIEW');
    assert.equal(row.criteria.B.oracle_status,'VERIFIED');
    assert(row.pending.includes('H')&&!row.insufficient.length&&!row.conflicts.length);
    // A 7.9 F/G receipt may be stale under 7.11. Report it, never upgrade it.
-   assert(row.pending.every(k=>'FGH'.includes(k)),row.id);
-   checks.set(row.id,{pending:row.pending,review_digest:digest(row)});
+   assert(row.pending.every(k=>'FGH'.includes(k)));
+
  }
  const wrong=receipts.map(r=>r.criterion==='B'?{...r,content_sha256:'0'.repeat(64)}:r);
  assert(run(wrong).records.every(r=>r.pending.includes('B')));
@@ -94,7 +94,7 @@ async function reviewContent(front,native){
  console.log('ADM92_NATIVE_CONTENT',front.scope.subtopic,JSON.stringify(result.records.reduce((a,r)=>{
    const key=r.pending.join('');a[key]=(a[key]??0)+1;return a;
  },{})),'new_pass=0');
- return checks;
+
 }
 
 const evidence=[];
@@ -120,7 +120,7 @@ for(const [name,spec] of Object.entries(topics)){
  // Read historical authority on the unpatched checkout only. A candidate
  // changes presentation and has its own H observation, never a copied PASS.
  const native=await loadOperationalFront(front);
- const checks=await reviewContent(front,native);
+ await reviewContent(front,native);
  const records=new Map(native.entries.map(e=>[e.id,e]));
  assert.equal(records.size,items.length);
  const selections=front.selection_paths.flatMap(p=>read(p).items);
@@ -142,7 +142,7 @@ for(const [name,spec] of Object.entries(topics)){
      assert.equal(b.status,'VERIFIED',q.id+' '+b.reason);
    }
    evidence.push({id:q.id,hash,ledger:e.ledger,manifest:e.manifest,plan:spec.plan_sha256,
-     B:name==='Operaciones'?'VISIBLE_ORACLE_VERIFIED':'NATIVE_VERIFIED',candidate:'REVIEW',...checks.get(q.id)});
+     B:name==='Operaciones'?'VISIBLE_ORACLE_VERIFIED':'NATIVE_VERIFIED',candidate:'REVIEW'});
    // The historical index preserves repeated tags. Coverage counts distinct IDs.
    const objectivesForGame=[...new Set(sel.objective_ids)].sort();
    assert(objectivesForGame.length && q.operation,q.id);
