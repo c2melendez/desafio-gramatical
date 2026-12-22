@@ -129,9 +129,50 @@ function reviewOperations(rows,items,original,previous,run,ctx){
 // The browser supplies evidence only after comparison against the unpatched view.
 const observedH=process.argv[4]?read(process.argv[4]):null;
 const observations=new Map(observedH?.rows.map(x=>[x.id,x]));
+// Reviewed routing only, from the M4 comparison in Actions 50973340953.
+// Bind scope independently of counts. Never reuse a physical observation
+// across builds or treat browser input as a device receipt.
+function physicalScope(report){
+ const pending=['navigation','touch','screen_reader'];
+ const roster=[],groups=new Map(),ids=new Set();
+ function bind(id,component,action,paths,view,content){
+   assert(!ids.has(id));
+   ids.add(id);
+   assert.match(view,/^[a-f0-9]{64}$/);
+   roster.push([id,component,action,paths]);
+   if(!groups.has(component))groups.set(component,[]);
+   groups.get(component).push(digest([report.bundle,component,id,action,paths,view,content]));
+ }
+ for(const r of report.rows)bind(r.id,r.H.component,r.H.mode,r.paths,r.visible_hash,r.hash);
+ for(const r of report.reviewChecks){
+   assert.equal(r.production,'NO_APLICA');
+   bind(r.id,r.component,r.kind,r.paths,r.digest,null);
+ }
+ assert.equal(digest(roster.sort()),'2e5d20eea0433f31284d393dfd3f0a2ff1e97e597957c8f997ea095279e67d3a','changed activity routing');
+ assert.deepEqual(Object.keys(report.physical).sort(),[...groups.keys()].sort());
+ const scopes=[];
+ for(const [component,bindings] of groups){
+   assert.deepEqual(report.physical[component],{version:report.bundle,pending,count:bindings.length});
+   scopes.push([component,bindings.length,digest(bindings.sort())]);
+ }
+ return scopes;
+}
 if(observedH){
  assert.equal(observedH.checkout,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());
  assert.equal(observations.size,1350);
+ const scopes=physicalScope(observedH);
+ const swapped=structuredClone(observedH);
+ const a=swapped.reviewChecks.find(r=>r.component==='ReviewActivity');
+ const b=swapped.reviewChecks.find(r=>r.component==='CellReviewR4');
+ [a.component,b.component]=[b.component,a.component];
+ assert.throws(()=>physicalScope(swapped),/changed activity routing/);
+ const stale=structuredClone(observedH);
+ stale.physical.CandidateCard.version='expired';
+ assert.throws(()=>physicalScope(stale));
+ const missing=structuredClone(observedH);
+ missing.physical.ReviewActivity.pending.pop();
+ assert.throws(()=>physicalScope(missing));
+ for(const scope of scopes)console.log('ADM92_PHYSICAL_SCOPE',...scope,'physical=PENDING new_pass=0');
  assert.equal(observedH.rows.length,observations.size);
  assert.equal(observedH.dependencies['src/notation.mjs'].original,sha(readFileSync('src/notation.mjs')));
 }
