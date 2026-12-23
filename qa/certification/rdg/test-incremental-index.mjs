@@ -4,6 +4,7 @@ import './test-r251-impact.mjs';
 import './test-main-idea-r243-remaining.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {indexEvidence,loadFront,prioritizePending,loadRepairGroups,macroProjection,macroSummary,productionDispatch} from './incremental-index.mjs';
 const h='a'.repeat(64),other='b'.repeat(64),scope={area:'fixture',topic:'fixture',subtopic:'fixture'};
 const fixture=()=>({scope,manifests:[{path:'s',data:{subtopic_scope:scope,items:[{id:'x',content_sha256:h},{id:'y',content_sha256:other}]}}],ledgers:[{path:'l',data:{records:[{id:'x',area:'fixture',tema:'fixture',subtema:'fixture',content_hash:h,semantic_status:'PASS_SEMANTIC',criteria_revision:'7.9',oracle_status:'VERIFIED',rubric:Object.fromEntries([... 'ABCDEFGH'].map(k=>[k,{score:3,reason:'fixture'}])),reason_codes:[],dependency_hashes:{p:h},evidence_fingerprint:{id:'x',hash:h}}]}}],dependencies:{p:h},currentDependencies:{p:h},currentItems:new Map([['x',h],['y',other]])});
@@ -1089,6 +1090,27 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  const {reviewedNodeManifestPair}=await import('./criterion-impact.mjs');
  const bytes=readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json');
  const current={...input,files:report.files,read:readFileSync};
+ const proof=JSON.parse(bytes),sha256=value=>createHash('sha256').update(value).digest('hex');
+ const reviewInputs=['src/test/rdg-cell-ce01-classification.test.ts','src/test/rdg-cell-r2-c09-bidirectional.test.ts',
+  'src/test/rdg-uni-bridge-successors.test.tsx','src/components/games/ScienceExerciseCard.tsx',
+  'src/components/games/LearningFeedback.tsx','src/routes/naturales.tsx','scripts/inventory-items.mjs'];
+ const {reviewedM4Pair}=await import('./criterion-impact.mjs');
+ assert.equal(report.historical_receipt_blob,proof.historical_receipt_blob);
+ assert.deepEqual(report.missing_historical_bindings,proof.missing_historical_bindings);
+ assert.deepEqual([...Object.keys(current.files),...reviewInputs].sort(),Object.keys(proof.dependencies).sort());
+ assert.ok(reviewedNodeManifestPair(proof.dependencies['package.json'],current.files['package.json'].sha256));
+ for(const path of Object.keys(proof.dependencies)){
+  const actual=sha256(readFileSync(path));
+  const expected=path==='package.json'?current.files[path].sha256:proof.dependencies[path];
+  if(path==='.github/workflows/ci.yml')assert.ok(reviewedM4Pair(expected,actual));
+  else assert.equal(actual,expected,path);
+  if(!reviewInputs.includes(path))assert.equal(current.files[path]?.checkout_sha256,actual,path);
+ }
+ for(const row of proof.records){
+  assert.ok(live.has(row.id));
+  assert.equal(sha256(JSON.stringify(live.get(row.id))),row.content_sha256,row.id);
+  assert.equal(historical.get(row.id)?.successor,row.content_sha256,row.id);
+ }
  const nodeOnly=observeCE01NodeIdentity(bytes,current);
  assert.equal(nodeOnly.matching_models,9);
  assert.equal(nodeOnly.new_pass,0);
