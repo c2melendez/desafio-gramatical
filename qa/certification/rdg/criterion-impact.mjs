@@ -266,7 +266,7 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
     scope:context.scope,dependency_only:dependencyOnly,
     compatible_review_candidates:compatible,
     revalidation_candidates:criteria.filter(k=>!compatible.includes(k)),
-    native_decision:row.decision,stale_receipt_count:row.stale_receipts.length,
+    native_decision:nativeById?.get(row.id)?.decision??row.decision,stale_receipt_count:row.stale_receipts.length,
     criterion_evidence:evidenceById.get(row.id),
     authority:'ADVISORY_ONLY_NO_PASS_NO_REUSE'};
  });
