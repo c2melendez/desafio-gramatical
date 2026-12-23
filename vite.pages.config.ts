@@ -18,14 +18,14 @@ import {readFileSync} from "node:fs";
 import {basicMainIdeaChoiceCandidates} from "./src/lib/main-idea-basic-choice-repair.ts";
 import {intermediateMainIdeaChoiceCandidates} from "./src/lib/main-idea-intermediate-choice-repair.ts";
 import {advancedMainIdeaChoiceCandidates} from "./src/lib/main-idea-advanced-choice-repair.ts";
-import {projectVariedFractions} from "./qa/certification/rdg/fractions-game-candidates.mjs";
+import {projectFractionFeedback} from "./qa/certification/rdg/fractions-game-candidates.mjs";
 import {verifyFractionLinks} from "./qa/certification/rdg/fractions-game-review.mjs";
-const reviewed=projectVariedFractions();
+const reviewed=projectFractionFeedback();
 verifyFractionLinks(reviewed);
 const inventory=reviewed.map(({id,previous_hash,candidate_hash,objective,lesson,transfer})=>[id,previous_hash,candidate_hash,objective,lesson,transfer]);
 if(reviewed.length!==450||new Set(reviewed.map(r=>r.id)).size!==450||
  reviewed.some(r=>r.status!=="REVIEW"||r.model.subtopic!=="Fracciones")||
- createHash("sha256").update(JSON.stringify(inventory)).digest("hex")!=="3dfbb3cb270991afa9297f3dd86d588de7c4bdeb39e9af169e12342cdac41742")throw Error("Fraction preview drift");
+ createHash("sha256").update(JSON.stringify(inventory)).digest("hex")!=="c91162e3e70f08e19be1fd45b303791f4a763731a219a263f375063d16e459dc")throw Error("Fraction preview drift");
 const fractions=reviewed.map(r=>r.model);
 // The native projector pins all 450 predecessors, including the 15 R244 witnesses.
 const prices=projectPriceRepairs();

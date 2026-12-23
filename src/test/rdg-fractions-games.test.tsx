@@ -6,6 +6,7 @@ import {
   projectRankedFractions,
   projectVisibleFractions,
   projectVariedFractions,
+  projectFractionFeedback,
 } from "../../qa/certification/rdg/fractions-game-candidates.mjs";
 import { reviewFractions, verifyFractionLinks } from "../../qa/certification/rdg/fractions-game-review.mjs";
 import type { ProportionsGameCandidate as Candidate } from "../../qa/certification/rdg/proportions-game-preview";
@@ -102,7 +103,35 @@ const next = projectVisibleFractions(prior);
 const ranked: Candidate[] = next.map((r: { model: Candidate }) => r.model);
 const varied = projectVariedFractions(next);
 const current: Candidate[] = varied.map((r: { model: Candidate }) => r.model);
-const repaired = preview(current);
+const revised = projectFractionFeedback(varied);
+const reviewModels: Candidate[] = revised.map((r: { model: Candidate }) => r.model);
+const repaired = preview(reviewModels);
+
+it("Fracciones: distingue el numerador del complemento y preserva cada decisión", () => {
+  expect(reviewFractions(revised).inventory).toBe(
+    "c91162e3e70f08e19be1fd45b303791f4a763731a219a263f375063d16e459dc",
+  );
+  const changed = { quiz: 0, construir: 0, clasificar: 0 };
+  for (const [i, q] of reviewModels.entries()) {
+    const old = current[i]!;
+    if (q === old) continue;
+    changed[q.mode]++;
+    expect(revised[i].r5_hash).toBe(varied[i].candidate_hash);
+    expect(q).toEqual({
+      ...old, explanation: q.explanation, assertionExplanations: q.assertionExplanations,
+      optionExplanations: q.optionExplanations,
+    });
+    const visible = q.mode === "clasificar" ? q.assertionExplanations : q.optionExplanations;
+    expect(JSON.stringify(visible)).toContain("no germinaron. Al simplificar");
+    expect(JSON.stringify(visible)).not.toContain("Contaste las que no germinaron.");
+    expect(q.explanation).not.toContain("Contaste las que no germinaron.");
+  }
+  expect(changed).toEqual({ quiz: 16, construir: 16, clasificar: 11 });
+  const quiz = structuredClone(varied.find((r: { model: Candidate }) =>
+    r.model.mode === "quiz" && r.model.family === "FR-01"));
+  quiz.model.optionExplanations[quiz.model.expected] = "Contaste las que no germinaron.";
+  expect(() => projectFractionFeedback([quiz])).toThrow(/invalid complement numerator/);
+});
 
 function ranks(items: Candidate[]) {
   const groups = new Map<string, Set<number>>();
@@ -149,7 +178,7 @@ for (const mode of ["quiz", "clasificar", "construir"] as const)
   it(
     "Fracciones: selector, foco y causas por ID en " + mode,
     () => {
-      const items = current.filter((q) => q.mode === mode);
+      const items = reviewModels.filter((q) => q.mode === mode);
       expect(items).toHaveLength(150);
       for (const item of items) {
         expect(
