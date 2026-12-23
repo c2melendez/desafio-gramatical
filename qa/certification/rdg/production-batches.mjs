@@ -111,7 +111,7 @@ export function playBatches(index,queue,dossiers,models=new Map(),criterionRevie
    // Use full revalidation unless the explicit review proved narrower impact.
    const liveContentHold=Array.isArray(e.reasons)&&(
     e.reasons.includes('LIVE_ID_MISSING')||
-    (e.reasons.includes('LIVE_CONTENT_CHANGED')&&e.live_current!==false));
+    (e.reasons.includes('LIVE_CONTENT_CHANGED')&&e.live_content_sha256===e.content_sha256));
    missing=liveContentHold?[]:(scopedReview.has(r.id)?scopedReview.get(r.id):r.pending);
   }
   else if(q.action==='RECONCILIAR_CANDIDATO'){stage='RECONCILE_CANDIDATE';missing=[];}
