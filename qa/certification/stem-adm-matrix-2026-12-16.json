@@ -771,5 +771,202 @@
         "next_action": "MEASURE_AND_CONTINUE; sin nueva producción mientras existan lotes adjudicables; recuperar el siguiente lote adjudicable (Lectura 43 sucesores revisados en PR #499; Idea principal M2 en PAA PR #320)."
       }
     }
+  },
+  "stem_revalidation_20261223": {
+    "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH",
+    "mandates_read": {
+      "stem": "Academia_Play 2a44997644edd703ef9003ce2e3a2e170d899dc0 sistema-maestro/stem/v2.2/PROMPT_MAESTRO.md blob 9d51faebfd4384e48a45d92dbbb5e9ada18c7552 + adenda 2.0/ampliación 9.2 aportada por el propietario 2026-12-23",
+      "adm": "Academia_Play 2a44997644edd703ef9003ce2e3a2e170d899dc0 sistema-maestro/stem/v2.2/PROMPT_ADM.md blob 06f3158e20195cfeb69a3dc8c5fba82aecfefc80 (incluye amsmath y decisión H del 22-dic; el adjunto del 21-dic es predecesor)"
+    },
+    "policy": "VIGENCIA-STEM-001: cambio de HEAD/SHA no es defecto; revalidación selectiva solo de instrumentos modificados desde el cierre; sin reaudit de celdas sin cambio.",
+    "closure_commit": "a35a2bd4507fac3675db99862a702093a79b6e62",
+    "observed_head": "96648ed3c9bcdef4857269dccfd9b963ba0e6bab",
+    "ci": "{\"ci_run\":51268381244,\"conclusion\":\"success\",\"event\":\"push\"}",
+    "pages": "{\"pages_run\":51269573669,\"conclusion\":\"success\",\"revision_docente_served\":\"96648ed3c9bcdef4857269dccfd9b963ba0e6bab\",\"checked_at\":\"2026-12-23T07:35Z\"}",
+    "local_e1": {
+      "checkout": "96648ed3c9bcdef4857269dccfd9b963ba0e6bab",
+      "commands": [
+        {
+          "cmd": "node --import ./scripts/ts-resolve.mjs --test qa/certification/test-select-frozen.mjs qa/certification/rdg/test-validate.mjs qa/certification/rdg/test-incremental-index.mjs",
+          "exit": 0,
+          "tests": 159,
+          "fail": 0
+        },
+        {
+          "cmd": "npx vitest run src/test/wait-exact-ci.test.ts src/test/rdg-cell-ce01-classification.test.ts",
+          "exit": 0,
+          "tests": 25,
+          "fail": 0
+        },
+        {
+          "cmd": "bash scripts/test-preflight-changed-lint.sh",
+          "exit": 0
+        }
+      ],
+      "env": "Linux sandbox, node v24, bun install --frozen-lockfile"
+    },
+    "cells": {
+      "STEM-01": {
+        "estado_legacy_previo": "IMPLEMENTADO",
+        "estado_vigencia_previo": "VIGENTE",
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "SELECTIVE_REVALIDATION_PASSED",
+        "changed_instruments": [
+          "qa/certification/rdg/incremental-index.mjs (+128/-4: e1171dd, 010b096, d902115, 4e10bcd, c2c6fe7; producto, sin cambio de enrutado/adjudicación)"
+        ],
+        "residual": "Equivalence demonstrated for the post-closure changes; reader/schema/pin adaptation to v2.2 in Academia_Play remains pending implementation per the 16-dic directive and does not block vigencia. No product PASS.",
+        "next_action": "Reconcile the v2.2 reader/schema/pins in authorized scope; keep the STEM-01 mechanism unchanged and do not reopen without a material change."
+      },
+      "STEM-02": {
+        "estado_legacy_previo": "IMPLEMENTADO",
+        "estado_vigencia_previo": "VIGENTE",
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
+        "changed_instruments": [],
+        "residual": "Verified scope: Play visible B/Operations and selected science oracles. The eight Simulacro scoring models are PAA scope and are covered in the PAA cell. Full family coverage was not re-audited in this window.",
+        "next_action": "Keep per-family key-free oracles; extend only when a new family is added."
+      },
+      "STEM-03": {
+        "estado_legacy_previo": "IMPLEMENTADO",
+        "estado_vigencia_previo": "VIGENTE",
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
+        "changed_instruments": [],
+        "residual": "No functional residual. Pages attempt 1 failed in the browser step; attempt 2 succeeded. Structural similarity remains a signal only.",
+        "next_action": "Watch browser-step flakiness; do not change the index without a material change."
+      },
+      "STEM-04": {
+        "estado_legacy_previo": "IMPLEMENTADO",
+        "estado_vigencia_previo": "VIGENTE",
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
+        "changed_instruments": [],
+        "residual": "No functional residual. causal_saved_seconds is null; no time saving is claimed. Coordinator audit was not rerun in this window.",
+        "next_action": "Preserve 276 files and 889 tests. Investigate any future CE01 latency."
+      },
+      "STEM-05": {
+        "estado_legacy_previo": "IMPLEMENTADO",
+        "estado_vigencia_previo": "VIGENTE",
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "SELECTIVE_REVALIDATION_PASSED",
+        "changed_instruments": [
+          "incremental-index.mjs",
+          "criterion-impact.mjs (413e15a: pin package.json parse5)",
+          "cell-ce01-dependency-evidence.mjs (413e15a: pin files)"
+        ],
+        "residual": "No mechanism residual: the CE01 exclusion recorded on 2026-12-16 no longer applies; CE01 tests pass in CI and locally on 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f. Product residual outside this cell: CE01 evidence reuse stays blocked by design until the 10 transitive imports receive reviewed historical pins and a reviewed Node manifest pair; zero new PASS, no REUSE. Historical ADM closure receipt was not recovered; current E1 is used. The SAC run 49884833786 cited previously concluded failure in job 153730192317 (first failing step: v7.8.1 PDF integrity and G-ACTION guard) on branch adm/stem-revalidation-20261216 and is not used as evidence.",
+        "next_action": "Keep the mechanism; revalidate only if criterion-impact.mjs, incremental-index.mjs, production-batches.mjs, cell-ce01-dependency-evidence.mjs or the dependency contract changes. CE01 reuse requires reviewed historical pins for the 10 missing bindings (product evidence work, not STEM-05). #457 merged 2026-12-16T20:04:02Z and its vite 8.1.7 manifest change is asserted by the CE01 test."
+      },
+      "STEM-06": {
+        "estado_legacy_previo": "IMPLEMENTADO",
+        "estado_vigencia_previo": "VIGENTE",
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
+        "changed_instruments": [],
+        "residual": "Verified for the native frozen P2 selection and Git CAS in isolated remotes. No product claim, no multi-runner GitHub lease inferred.",
+        "next_action": "Recover shared state at the exact remote head. Only a first authorized writer with no prior attempt may explicitly open it. Never open a new attempt on wait."
+      },
+      "STEM-07": {
+        "estado_legacy_previo": "IMPLEMENTADO",
+        "estado_vigencia_previo": "VIGENTE",
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "SELECTIVE_REVALIDATION_PASSED",
+        "changed_instruments": [
+          "incremental-index.mjs"
+        ],
+        "residual": "Limited to the aggregate Cell guided-link contract. Private packages, owner-authorized metadata only. No engine redistribution, UI equivalence, other routes, keys, product PASS, C09, publication or cross-repository rights.",
+        "next_action": "Recheck affected links on changes to the plan, pool, R147, CE01 models, provider bytes, Study records, consumer or test environment. Reject mismatched revisions. Preserve independent decisions."
+      },
+      "STEM-08": {
+        "estado_legacy_previo": "IMPLEMENTADO",
+        "estado_vigencia_previo": "VIGENTE",
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "SELECTIVE_REVALIDATION_PASSED",
+        "changed_instruments": [
+          "incremental-index.mjs"
+        ],
+        "residual": "Cell teacher bundle only. Active time, cost and savings unknown. No new PASS or C09.",
+        "next_action": "Recheck the next deployed bundle independently. Suppress history on mismatch."
+      },
+      "STEM-09": {
+        "estado_legacy_previo": "IMPLEMENTADO",
+        "estado_vigencia_previo": "VIGENTE",
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "SELECTIVE_REVALIDATION_PASSED",
+        "changed_instruments": [
+          "scripts/wait-exact-ci.mjs (46c1524: multiplataforma)",
+          ".github/workflows/pages-docente.yml (12f7591, 067425c: vista docente)"
+        ],
+        "residual": "Cobertura exacta de checkout/attempt/artifact en el run del PR; publicación no se usa como numerador STEM ni PASS.",
+        "next_action": "Conservar el binding exacto; revalidar solo por cambio de wait-exact-CI o Pages."
+      },
+      "STEM-10": {
+        "estado_legacy_previo": "IMPLEMENTADO",
+        "estado_vigencia_previo": "VIGENTE",
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "SELECTIVE_REVALIDATION_PASSED",
+        "changed_instruments": [
+          "criterion-impact.mjs"
+        ],
+        "residual": "Editorial versus contract impact is verified in the native consumer; a future mixed change reopens only the affected obligation.",
+        "next_action": "Revalidate only criterion-impact/index/oracle contract changes."
+      },
+      "STEM-11": {
+        "estado_legacy_previo": "IMPLEMENTADO",
+        "estado_vigencia_previo": "VIGENTE",
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
+        "changed_instruments": [],
+        "residual": "Microgroup/CAS closure is limited to the exact PR run; no live product lease is asserted.",
+        "next_action": "Preserve per-ID adjudication and current partition; revalidate only if batch/continuity contract changes."
+      },
+      "STEM-12": {
+        "estado_legacy_previo": "IMPLEMENTADO",
+        "estado_vigencia_previo": "VIGENTE",
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
+        "changed_instruments": [],
+        "residual": "Safe isolation is verified; wall/runner comparative savings remain UNKNOWN.",
+        "next_action": "Preserve isolation and bounded workers; measure cost only if a comparable native window exists."
+      },
+      "STEM-13": {
+        "estado_legacy_previo": "IMPLEMENTADO",
+        "estado_vigencia_previo": "VIGENTE",
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
+        "changed_instruments": [],
+        "residual": "Branch/SHA activation is tested without using historical branch names as authority.",
+        "next_action": "Revalidate only on successor contract, branch/SHA or writer-scope change."
+      },
+      "STEM-14": {
+        "estado_legacy_previo": "IMPLEMENTADO",
+        "estado_vigencia_previo": "VIGENTE",
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
+        "changed_instruments": [],
+        "residual": "Structural/profile validity is verified for the Play plans/consumer scope; it does not grant learning, RDG_READY, product PASS or publication.",
+        "next_action": "Revalidate only if plan/profile/route/consumer contract or PAA dependency changes."
+      },
+      "STEM-15": {
+        "estado_legacy_previo": "IMPLEMENTADO",
+        "estado_vigencia_previo": "VIGENTE",
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
+        "changed_instruments": [],
+        "residual": "SAC implementation is verified for the native selector; a measured production baseline remains unknown.",
+        "next_action": "MEASURE_AND_CONTINUE until comparable active-time and admitted/published windows exist."
+      }
+    },
+    "counts": {
+      "V": 15,
+      "N": 0,
+      "U": 0,
+      "P": 0,
+      "base_01_08": "8/8",
+      "extension_09_15": "7/7"
+    },
+    "metrics": "PASS netos STEM: no aplica; productivity UNKNOWN; UNKNOWN no es cero.",
+    "coordinator_gap": "Academia_Play implementation_audit.py reconcile_adm exige HEAD==ADM_REVIEW (e8cad8d4/02889ab9) y cells==STEM-01..08; con 15 celdas y main avanzado devuelve REVIEW. Fuera del alcance de escritura ADM (solo registro de coordinación). Decisión reservada al propietario.",
+    "writer": "ADM STEM executor, chat a7e34e55, sin lease de producto"
   }
 }
