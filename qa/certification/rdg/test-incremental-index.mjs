@@ -516,16 +516,42 @@ test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without p
  const result=planCriterionImpact(index,receipts,context,readDependency),row=result.records.find(e=>e.id==='y');
  assert.deepEqual(row.compatible_review_candidates,[...'ABCDEFG']);assert.deepEqual(row.revalidation_candidates,['H']);
  assert.equal(row.native_decision,'REVALIDATE');assert.equal(result.new_pass,0);assert.equal(result.publication_authorized,false);
+ assert.equal(result.reuse_authorized,false);
+ const evidence=result.criterion_evidence_index.find(e=>e.id==='y').criteria;
+ assert.deepEqual(Object.keys(evidence),[...'ABCDEFGH']);
+ for(const k of 'ABCDEFG'){
+  assert.equal(evidence[k].status,'BOUND_7.11');
+  assert.match(evidence[k].content_sha256,/^[a-f0-9]{64}$/);
+  assert.match(evidence[k].source_sha256,/^[a-f0-9]{64}$/);
+  assert.match(evidence[k].dependency_sha256,/^[a-f0-9]{64}$/);
+  assert.match(evidence[k].evidence_sha256,/^[a-f0-9]{64}$/);
+ }
+ assert.equal(evidence.H.status,'STALE_7.11');
+ assert.equal(evidence.H.source_sha256,null);
+ assert.equal(result.criterion_evidence_index_sha256.length,64);
  // Refreshing receipt hashes alone does not prove the invalidated criterion ran.
  const refreshed=receipts.map(r=>r.criterion==='H'?{...r,source_sha256:context.dependencies.ui,dependencies:Object.fromEntries(context.criterion_dependencies.H.map(p=>[p,context.dependencies[p]]))}:r);
  const refreshedDossiers=assembleDossiers(index,refreshed,context);
  assert.equal(refreshedDossiers.records.find(r=>r.id==='y').criteria.H.status,'ASSESSED_SUFFICIENT');
  const refreshedImpact=planCriterionImpact(index,refreshed,context,readDependency,refreshedDossiers.records);
  assert.deepEqual(refreshedImpact.records.find(r=>r.id==='y').revalidation_candidates,['H']);
- const refreshedBatch=playBatches(index,prioritizePending(index,[]),refreshedDossiers,new Map(),{receipts:refreshed,context,readDependency}).batches.find(b=>b.items.some(i=>i.id==='y'));
+ const refreshedBatches=playBatches(index,prioritizePending(index,[]),refreshedDossiers,new Map(),{receipts:refreshed,context,readDependency});
+ const refreshedBatch=refreshedBatches.batches.find(b=>b.items.some(i=>i.id==='y'));
  assert.deepEqual(refreshedBatch.criteria,['H']);
+ assert.ok(refreshedBatches.criterion_impact);
+ assert.equal(refreshedBatches.criterion_impact.new_pass,0);
+ assert.equal(refreshedBatches.criterion_impact.reuse_authorized,false);
+ const refreshedEvidence=refreshedBatches.criterion_impact.criterion_evidence_index.find(e=>e.id==='y').criteria;
+ assert.equal(refreshedEvidence.H.status,'BOUND_7.11');
+ assert.match(refreshedEvidence.H.evidence_sha256,/^[a-f0-9]{64}$/);
  const legacy=receipts.map(r=>({...r,criteria_revision:'7.10',dependencies:x.dependencies}));
- assert.equal(planCriterionImpact(index,legacy,context,readDependency).compatible_review_candidates,0);
+ const legacyImpact=planCriterionImpact(index,legacy,context,readDependency);
+ assert.equal(legacyImpact.compatible_review_candidates,0);
+ const legacyA=legacyImpact.criterion_evidence_index.find(e=>e.id==='y').criteria.A;
+ assert.equal(legacyA.status,'HISTORICAL_ONLY');
+ assert.deepEqual(legacyA.historical_revisions,['7.10']);
+ assert.equal(legacyA.source_sha256,null);
+ assert.equal(legacyA.evidence_sha256,null);
  const bad=receipts.map(r=>r.criterion==='B'?{...r,source_sha256:other}:r);
  assert.throws(()=>planCriterionImpact(index,bad,context,readDependency),/source not bound/);
  for(const [path,expected] of [['source',['A','H']],['oracle',['B','H']],['runtime',['B','H']]]){
@@ -539,6 +565,25 @@ test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without p
  const unclassified=structuredClone(index);
  unclassified.entries[1].changed_dependencies.push('unclassified');
  assert.equal(planCriterionImpact(unclassified,receipts,context,readDependency).compatible_review_candidates,0);
+});
+
+test('STEM-05: production context binds per-criterion hashes conservatively when no reviewed map exists',async()=>{
+ const {bindCriterionImpactContext,planCriterionImpact}=await import('./criterion-impact.mjs');
+ const {x,context,receipts,readDependency}=reviewedCriterionFixture();
+ const index=indexEvidence(x);
+ const unscoped={...context};delete unscoped.criterion_dependencies;
+ const bound=bindCriterionImpactContext(index,unscoped);
+ assert.equal(bound.criterion_dependency_policy_mode,'BROAD_ALL_CURRENT_DEPENDENCIES');
+ assert.equal(bound.criterion_dependency_policy_complete,true);
+ const paths=Object.keys(index.current_dependency_hashes).sort();
+ for(const k of 'ABCDEFGH')assert.deepEqual(bound.criterion_dependencies[k],paths);
+ const impact=planCriterionImpact(index,receipts,bound,readDependency);
+ assert.equal(impact.new_pass,0);assert.equal(impact.reuse_authorized,false);
+ const y=impact.criterion_evidence_index.find(e=>e.id==='y');
+ assert.equal(y.criteria.A.status,'STALE_7.11');
+ assert.equal(y.criteria.A.source_sha256,null);
+ assert.match(y.criteria.A.dependency_sha256,/^[a-f0-9]{64}$/);
+ assert.equal(y.criteria.A.evidence_sha256,null);
 });
 
 test('DEP-04: additional declared receipt inputs cannot be refreshed or dropped to evade impact',async()=>{
