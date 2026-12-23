@@ -34,7 +34,7 @@ const records=bank.flatMap(q=>(q.mode==='clasificar'?q.assertions.map(a=>task(a.
   visual_sha256:sha(JSON.stringify(q.visual??null)),
   stimulus_sha256:sha(stimulusKey(visible)),
   structural_sha256:sha(String(structuralSignal({...visible,familyId:familyKey(q)})??'')),
-  expression_signals:expressions(s).map(x=>({exact:sha(x),structure:sha(x.replace(/\d+/g,'#')}))
+  expression_signals:expressions(s).map(x=>({exact:sha(x),structure:sha(x.replace(/\d+/g,'#'))}))
  };
 }));
 if(records.filter(r=>r.r64_transfer).length!==51)throw Error('missing R64 transfer');
