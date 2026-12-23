@@ -49,11 +49,14 @@ export function reviewedM4Pair(before,after){
 }
 export function reviewedStem05TestPair(before,after){
  // Reviewed 2026-12-23: Pages-only ADM workflow. The exact variant removes
- // the retired Render probe and adds the R243 contrast guard; the B executor
- // command, job identity, runner and runtime inputs remain unchanged.
+ // the retired Render probe, adds the R243 contrast guard, scopes STEM-05
+ // preflight tests to their two suites, and gates main-only evidence archives
+ // to main pushes. The B executor command, job identity, runner and runtime
+ // inputs remain unchanged.
  return before==='d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4'&&
   ['9abad4e6d438533f798ce1a81b8e376ef771a18cadeaf78a7e324be0853de1bd',
-   'c9ca65331fe00acbb499f5942f290441c4031bac3f1f8b900a6b0262055a977c'].includes(after);
+   'c9ca65331fe00acbb499f5942f290441c4031bac3f1f8b900a6b0262055a977c',
+   '89329a97685ba3a36ae939d5d673acba32b19c7abe50a4410cd7816a8d14f087'].includes(after);
 }
 function reviewedInput(path,actual){
  const expected=reviewedOperationsHashes[path];
