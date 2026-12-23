@@ -41,11 +41,13 @@ export function reviewedNodeManifestPair(baseline,current){
   current==='745698910a5f8334be367a584363300d064bc574009901a80a3f450f6c2ff556'&&
   current===operationsExecutionInputs['package.json'];
 }
-// M4 alone changed in #486. The verification job, TS loader and B command
-// are byte-identical. Keep the actual workflow hash in every snapshot.
+// The M4 browser job is byte-identical to the reviewed main job. The exact
+// Pages-only ADM workflow variant changes only preflight/verification and
+// main-only evidence archiving; it does not alter M4 runtime or browser inputs.
 export function reviewedM4Pair(before,after){
  return before===operationsExecutionInputs['.github/workflows/ci.yml']&&
-  after==='d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4';
+  ['d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4',
+   '89329a97685ba3a36ae939d5d673acba32b19c7abe50a4410cd7816a8d14f087'].includes(after);
 }
 export function reviewedStem05TestPair(before,after){
  // Reviewed 2026-12-23: Pages-only ADM workflow. The exact variant removes
