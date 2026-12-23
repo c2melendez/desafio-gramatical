@@ -1,4 +1,21 @@
-# STEM-03 — medición PHUMA M0
+# STEM-03 · Identidad bilateral · Play
+
+**Parcial · 23 de diciembre de 2026**
+Corte de main `c174f978e12b5db6a96597c8c9fb95c5cf0951f7`.
+
+El [PR #387 de PAA](https://github.com/c2melendez/academia-paa-phuma/pull/387) sigue en borrador. Se distinguió la rama `72c439284606e72bb7df38dfc836b221bfe5c059` de la fusión de prueba `ca11028a4abaec22bf6e71e91d3b7e98bdda79cb`, ambas con árbol `765e6e8048ace5846875469f746dee8e270f5607`. Play exportó desde `d7752290712349c88c48d266cc5e3bc9d251f003`. Hasta el corte revisado solo cambiaron la ficha y el panel de Play.
+
+Se reprodujeron byte por byte `play-visible.json`, `paa-stimulus-index.json`, `r54-result.json` y `preventive-result.json` con los comandos del workflow bilateral. Pasaron 16 pruebas. Play aportó 450 IDs y 750 decisiones. La muestra comparada de PAA fue de 30 ítems. Hubo cero pares materiales, una señal de expresión exacta y 77 estructurales. El índice completo de PAA contiene 1.042 preguntas y 270 juegos. Revisar 172 pares, 608 candidatos G de preguntas y 3.645 de juegos. Resolver aparte el fallo R128 antes de considerar la integración.
+
+## Recibos verificados
+
+- [stem03-bilateral-identity · ejecución 51444068094, trabajo 158968610860](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51444068094/job/158968610860) · [ZIP 17709891019](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51444068094/artifacts/17709891019) · SHA-256 `79b1c20dca4d620c0110ef188c378129f652284435e34b3d4ca29c59caa611d0`
+
+Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
+
+## Historial anterior
+
+### STEM-03 — medición PHUMA M0
 Cinco ejecuciones push exitosas congeladas en phuma-ci-observations.json: 313 s en Vitest externo, 680 s en M0 completo, 27 s en instalación/compilación de navegador. Las dos ejecuciones internas de Vitest y las dos de mutaciones críticas tienen comandos iguales; todavía no se ha verificado igualdad de entradas ni efectos intermedios. El observador lee el informe real M0, exige checkout, contrato de etapa, tiempos, salida y código de retorno, conserva los dos orígenes y reporta REVIEW/DIAGNOSE. No omite pruebas, no altera los 31 controles obligatorios ni el verificador M0. El informe se adjunta al artefacto existente. Próxima decisión: comprobar huellas efectivas y efectos de los pasos intermedios antes de permitir reutilización. No asumir que el tiempo mínimo equivale a ahorro logrado.
 
 ## STEM-04 — consolidación acotada de Vitest dentro de M0
@@ -33,4 +50,3 @@ El artefacto registra:
 Las pruebas positivas/negativas, los índices PAA, la exportación Play, la comparación bilateral y la pantalla preventiva fueron SUCCESS. El workflow histórico R54 conserva su contenido original; su ejecución previa falló después en la compuerta R128 (`incomplete individual admission adm-r128-operaciones-basico-0-0`), por lo que se aisló STEM-03 en un workflow dedicado en lugar de modificar esa huella histórica. El test general y STEM-05 del mismo checkout también fueron SUCCESS. La validación general y el comparador completo permanecen en FAILURE por `incomplete individual admission adm-r128-operaciones-basico-0-0` (48 fallos de validación); no es un fallo del workflow enfocado STEM-03.
 
 **Estado:** Parcial, no PASS. PAA aún no está integrado en `main`; permanecen pendientes la revisión individual de los 172 pares, 608 candidatos G del banco, 3.645 candidatos G de juegos y 77 señales estructurales. `semantic_pass=0`, `new_pass=0`, `reuse_authorized=false`, `publication_authorized=false`. Sin publicación ni cambios de contenido, R128, A–H, claves, cupos o exclusividad.
-
