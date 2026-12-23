@@ -27,7 +27,7 @@ const receipts=entries.map((entry,i)=>{
 });
 const index={entries,current_dependency_hashes:dependencies};
 const context={repository:'c2melendez/desafio-gramatical',scope:'STEM05-SOURCE-TEST',
- criteria_revision:'7.11',dependencies,criterion_dependencies:policy};
+ criteria_revision:'7.11',dependencies,criterion_dependencies:policy,criterion_dependency_policy_complete:true,criterion_dependency_policy_mode:'EXACT_TEST_FIXTURE'};
 const readDependency=path=>bytes.get(path);
 const plan=(readSource=readDependency)=>planCriterionImpact(index,receipts,context,readDependency,undefined,readSource);
 const criterion=(result,id)=>result.criterion_evidence_index.find(row=>row.id===id).criteria.A;
