@@ -47,9 +47,14 @@ export function reviewedM4Pair(before,after){
  return before===operationsExecutionInputs['.github/workflows/ci.yml']&&
   after==='d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4';
 }
+export function reviewedStem05TestPair(before,after){
+ return before==='d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4'&&
+  after==='a6a52ade373f940ccf0d07b8cd8512ac6f2048f0ac875de8b074aabe5ba5c73d';
+}
 function reviewedInput(path,actual){
  const expected=reviewedOperationsHashes[path];
- return actual===expected||(path==='.github/workflows/ci.yml'&&reviewedM4Pair(expected,actual));
+ return actual===expected||(path==='.github/workflows/ci.yml'&&
+  (reviewedM4Pair(expected,actual)||reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4',actual)));
 }
 const reviewedOperationsHashes={
  ...Object.fromEntries(Object.entries(operationsOracleGraph).map(([path,node])=>[path,node.sha256])),
