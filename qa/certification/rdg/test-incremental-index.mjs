@@ -553,7 +553,7 @@ test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without p
  assert.equal(legacyA.source_sha256,null);
  assert.equal(legacyA.evidence_sha256,null);
  const bad=receipts.map(r=>r.criterion==='B'?{...r,source_sha256:other}:r);
- assert.throws(()=>planCriterionImpact(index,bad,context,readDependency),/source not bound/);
+ assert.throws(()=>planCriterionImpact(index,bad,context,readDependency),/source hash mismatch/);
  for(const [path,expected] of [['source',['A','H']],['oracle',['B','H']],['runtime',['B','H']]]){
   const changed={...current,[path]:'changed bytes'};
   const dependencies={...context.dependencies,[path]:digest(changed[path])};
@@ -565,6 +565,27 @@ test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without p
  const unclassified=structuredClone(index);
  unclassified.entries[1].changed_dependencies.push('unclassified');
  assert.equal(planCriterionImpact(unclassified,receipts,context,readDependency).compatible_review_candidates,0);
+});
+
+test('DEP-04 binds source bytes even when the receipt source is outside route dependencies',async()=>{
+ const {planCriterionImpact}=await import('./criterion-impact.mjs');
+ const {x,context,receipts,readDependency,digest}=reviewedCriterionFixture();
+ const index=indexEvidence(x);
+ const sourceRef='qa/certification/rdg/selections/ADM-external-source.json';
+ const sourceBytes='frozen independent evidence source';
+ const sourceHash=digest(sourceBytes);
+ const external=receipts.map(r=>r.criterion==='A'?{...r,source_ref:sourceRef,source_sha256:sourceHash}:r);
+ const read=path=>path===sourceRef?sourceBytes:readDependency(path);
+ const result=planCriterionImpact(index,external,context,read);
+ assert.equal(result.new_pass,0);
+ const evidence=result.criterion_evidence_index.find(row=>row.id==='y').criteria.A;
+ assert.equal(evidence.source_ref,sourceRef);
+ assert.equal(evidence.source_sha256,sourceHash);
+ const bad=external.map(r=>r.criterion==='A'?{...r,source_sha256:other}:r);
+ assert.throws(()=>planCriterionImpact(index,bad,context,read),/source hash mismatch/);
+ assert.throws(()=>planCriterionImpact(index,external,context,path=>path===sourceRef?'changed bytes':readDependency(path)),/source hash mismatch/);
+ const unsafe=external.map(r=>r.criterion==='A'?{...r,source_ref:'../../outside.json'}:r);
+ assert.throws(()=>planCriterionImpact(index,unsafe,context,read),/invalid scoped receipt source/);
 });
 
 test('STEM-05: production context binds per-criterion hashes conservatively when no reviewed map exists',async()=>{

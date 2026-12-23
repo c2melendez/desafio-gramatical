@@ -11,6 +11,7 @@ const need=(ok,message)=>{if(!ok)throw Error(message)};
 const hex=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
 const jsonSha256=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const own=(x,k)=>Object.hasOwn(x,k);
+const safeEvidencePath=p=>typeof p==='string'&&p.trim()===p&&p.length>0&&!p.startsWith('/')&&!p.includes('\\')&&p.split('/').every(x=>x&&x!=='.'&&x!=='..');
 // Reviewed local imports of the visible B executor. Both oracle leaves use
 // only built-ins. The workflow, resolver and package mode define execution;
 // the caller supplies the visible model, bound separately by content hash.
@@ -200,9 +201,9 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  // Require exact source binding for new scoped receipts; evidence without it
  // is not eligible for this optimization. Preserve the native legacy path.
  for(const r of scopedReceipts){
-  need(r.dependencies&&own(r.dependencies,r.source_ref)&&
-       r.dependencies[r.source_ref]===r.source_sha256,
-       'scoped receipt source not bound to its own dependency hash');
+  need(safeEvidencePath(r.source_ref)&&hex(r.source_sha256),'invalid scoped receipt source');
+  need(createHash('sha256').update(readDependency(r.source_ref)).digest('hex')===r.source_sha256,
+       'scoped receipt source hash mismatch');
  }
  const assembled=assembleDossiers(index,scopedReceipts,context);
  need(assembled.new_pass===0&&assembled.publication_authorized===false,'unexpected promotion');
