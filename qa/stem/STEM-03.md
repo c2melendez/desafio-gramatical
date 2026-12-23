@@ -20,9 +20,9 @@ DC-06/09 — integración #359, b0cc5f97004687e3bc3e8b6304f1bb16834b1fd2, push 4
 
 ## ADM — identidad bilateral STEM-03 (2026-12-23)
 
-El exportador R52 de Play quedó integrado en `main` por PR #559, merge commit `250570aacd51db659ed1eef6f1b8c7ed3b976b85`. El checkout actual de Play usado por el consumidor bilateral es `e8e87529e9caea1ab09b069899151702fb90df8b`; produjo 450 IDs y 750 decisiones, con identidad de estímulo, prompt, visual y estructura.
+El exportador R52 de Play quedó integrado en `main` por PR #559, merge commit `250570aacd51db659ed1eef6f1b8c7ed3b976b85`. El checkout actual de Play usado por el consumidor bilateral es `d7752290712349c88c48d266cc5e3bc9d251f003`; produjo 450 IDs y 750 decisiones, con identidad de estímulo, prompt, visual y estructura.
 
-PAA continúa el mismo trabajo en PR draft #387, rama `adm/stem03-bilateral-reconciled-20261223`, head `9bd5fd7f70d5e1134572218404f2db7ae9e6ac5d`, sobre base `1072b4748aab71a0a8e7dfd884155e3b2c5e4dfe`. El workflow enfocado `stem03-bilateral.yml` terminó SUCCESS: run `51443615276`, job `158967055182`, checkout PAA `b23d20dbab096d5289bda29a439bb1601152e89d`, artefacto `17709089524`, digest `sha256:d000e8f2e9b609798b24f4cdd9b715ac660339b69f9e412ab03f62ba3a842efa`.
+PAA continúa el mismo trabajo en PR draft #387, rama `adm/stem03-bilateral-reconciled-20261223`, head `72c439284606e72bb7df38dfc836b221bfe5c059`, sobre base `1072b4748aab71a0a8e7dfd884155e3b2c5e4dfe`. El workflow enfocado `stem03-bilateral.yml` terminó SUCCESS: run `51444068094`, job `158968610860`, checkout PAA `ca11028a4abaec22bf6e71e91d3b7e98bdda79cb`, artefacto `17709891019`, digest `sha256:79b1c20dca4d620c0110ef188c378129f652284435e34b3d4ca29c59caa611d0`.
 
 El artefacto registra:
 - PAA preguntas: 1.042 IDs, 931 estímulos distintos, 65 grupos repetidos, 172 decisiones por pares, 608 candidatos G y 195 registros con visual.
@@ -30,7 +30,7 @@ El artefacto registra:
 - Cotejo Play–PAA: 0 pares materiales, 0 prompts compartidos, 0 visuales compartidos, 0 candidatos G; 1 señal de expresión exacta y 77 estructurales, todas en REVIEW.
 - Pantalla local PAA: 1.042 activos y 90 candidatos; 0 holds exactos, 0 IDs con señales locales y 78 candidatos sin familia mapeada.
 
-Las pruebas positivas/negativas, los índices PAA, la exportación Play, la comparación bilateral y la pantalla preventiva fueron SUCCESS. El workflow histórico R54 conserva su contenido original; su ejecución previa falló después en la compuerta R128 (`incomplete individual admission adm-r128-operaciones-basico-0-0`), por lo que se aisló STEM-03 en un workflow dedicado en lugar de modificar esa huella histórica. El test general y STEM-05 del mismo checkout también fueron SUCCESS.
+Las pruebas positivas/negativas, los índices PAA, la exportación Play, la comparación bilateral y la pantalla preventiva fueron SUCCESS. El workflow histórico R54 conserva su contenido original; su ejecución previa falló después en la compuerta R128 (`incomplete individual admission adm-r128-operaciones-basico-0-0`), por lo que se aisló STEM-03 en un workflow dedicado en lugar de modificar esa huella histórica. El test general y STEM-05 del mismo checkout también fueron SUCCESS. La validación general y el comparador completo permanecen en FAILURE por `incomplete individual admission adm-r128-operaciones-basico-0-0` (48 fallos de validación); no es un fallo del workflow enfocado STEM-03.
 
 **Estado:** Parcial, no PASS. PAA aún no está integrado en `main`; permanecen pendientes la revisión individual de los 172 pares, 608 candidatos G del banco, 3.645 candidatos G de juegos y 77 señales estructurales. `semantic_pass=0`, `new_pass=0`, `reuse_authorized=false`, `publication_authorized=false`. Sin publicación ni cambios de contenido, R128, A–H, claves, cupos o exclusividad.
 
