@@ -819,6 +819,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   });
   const result=executed.results;
   if(executed.errors.length){
+   console.error('STEM_FRONT_ERRORS '+JSON.stringify(executed.errors));
    console.log(JSON.stringify({scope:'partial native observations; global validation failed',fronts:result,front_errors:executed.errors,front_timings:executed.timings,macro:null},null,2));
    throw Error('Independent front validation failed; successful observations retained');
   }
