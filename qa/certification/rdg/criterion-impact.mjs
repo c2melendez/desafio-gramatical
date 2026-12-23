@@ -263,7 +263,7 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
     // No authenticated run input is available in this interface yet: fail closed.
     (k!=='B'||(row.criteria[k].oracle_status==='VERIFIED'&&context.scope!=='MAT-ARIT-01'))):[];
   return {id:row.id,content_sha256:row.content_sha256,
-    scope:context.scope,dependency_only:dependencyOnly,
+    scope:context.scope,held_cell_witness:heldCellWitness,dependency_only:dependencyOnly,
     compatible_review_candidates:compatible,
     revalidation_candidates:criteria.filter(k=>!compatible.includes(k)),
     native_decision:nativeById?.get(row.id)?.decision??row.decision,stale_receipt_count:row.stale_receipts.length,
