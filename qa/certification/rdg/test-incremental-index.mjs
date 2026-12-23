@@ -834,11 +834,13 @@ test('STEM-05 accepts only the exact reviewed workflow plus focused-test variant
   'd936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4'));
  assert.ok(reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4',
   '9abad4e6d438533f798ce1a81b8e376ef771a18cadeaf78a7e324be0853de1bd'));
+ assert.ok(reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4',
+  'c9ca65331fe00acbb499f5942f290441c4031bac3f1f8b900a6b0262055a977c'));
  assert.ok(!reviewedStem05TestPair('6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1',
   '9abad4e6d438533f798ce1a81b8e376ef771a18cadeaf78a7e324be0853de1bd'));
  assert.ok(!reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4','0'.repeat(64)));
  const workflow=readFileSync('.github/workflows/ci.yml','utf8');
- const focusedCommand="run: node --import ./scripts/ts-resolve.mjs --test --test-name-pattern='^(DEP-04|STEM-05)'";
+ const focusedCommand="run: node --import ./scripts/ts-resolve.mjs --test --test-name-pattern='^(DEP-04|STEM-05)' qa/certification/rdg/test-criterion-source-binding.mjs qa/certification/rdg/test-incremental-index.mjs";
  assert.ok(workflow.includes(focusedCommand),'focused CI command must be exact and quoted');
  assert.ok(!workflow.includes('(?! CE01 graph stays)'));
 });
@@ -1042,13 +1044,13 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  assert.equal(report.revalidation,'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT');
  // The prior receipt binds the old manifest. Never project it onto a changed runner.
  assert.equal(report.current_revalidation,null);
- const {currentCellGraph}=await import('./cell-ce01-dependency-evidence.mjs');
+ const cellGraphModule=await import('./cell-ce01-dependency-evidence.mjs');
  const fresh=report.fresh_recheck;
  assert.equal(fresh.records.length,9);
  assert.ok(fresh.records.every(r=>r.independently_rechecked_claims===2));
  assert.equal(fresh.reference.reuse_authorized,false);
  assert.equal(fresh.reference.new_pass,0);
- const compare=(g,f)=>currentCellGraph(g,f,report.runtime_sha256);
+ const compare=(g,f)=>cellGraphModule.currentCellGraph(g,f,report.runtime_sha256);
  assert.deepEqual(compare(report.imports,report.files),fresh.reference);
  assert.equal(compare({...report.imports,extra:[]},report.files),null);
  for(const path of report.missing_historical_bindings){
@@ -1058,7 +1060,7 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
   delete altered[path];
   assert.equal(compare(report.imports,altered),null);
  }
- assert.equal(currentCellGraph(report.imports,report.files,'0'.repeat(64)).same_runtime,false);
+ assert.equal(cellGraphModule.currentCellGraph(report.imports,report.files,'0'.repeat(64)).same_runtime,false);
  const {observeCurrentCE01Revalidation}=await import('./cell-ce01-dependency-evidence.mjs');
  const receipt=JSON.parse(readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json','utf8'));
  const manifest=execFileSync('git',['show',receipt.checkout+':package.json']);
