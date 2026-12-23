@@ -514,6 +514,13 @@ test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without p
  const {planCriterionImpact}=await import('./criterion-impact.mjs');
  const {x,context,receipts,readDependency,digest,current}=reviewedCriterionFixture();
  const index=indexEvidence(x);
+ const pendingDossiers=assembleDossiers(index,receipts,context);
+ const pendingRecord=pendingDossiers.records.find(r=>r.id==='y');
+ assert.deepEqual(pendingRecord.pending,['H']);
+ // Without a compatible criterion review, keep the dossier's full pending scope.
+ const unreviewed=playBatches(index,prioritizePending(index,[]),pendingDossiers);
+ const unreviewedBatch=unreviewed.batches.find(b=>b.items.some(i=>i.id==='y'));
+ assert.deepEqual(unreviewedBatch.criteria,pendingRecord.pending);
  const result=planCriterionImpact(index,receipts,context,readDependency),row=result.records.find(e=>e.id==='y');
  assert.deepEqual(row.compatible_review_candidates,[...'ABCDEFG']);assert.deepEqual(row.revalidation_candidates,['H']);
  assert.equal(row.native_decision,'REVALIDATE');assert.equal(result.new_pass,0);assert.equal(result.publication_authorized,false);
