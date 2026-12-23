@@ -1048,10 +1048,11 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  const fresh=report.fresh_recheck;
  assert.equal(fresh.records.length,9);
  assert.ok(fresh.records.every(r=>r.independently_rechecked_claims===2));
- assert.equal(fresh.reference.reuse_authorized,false);
- assert.equal(fresh.reference.new_pass,0);
+ // Fresh per-claim observations are retained, but the aggregate graph remains
+ // unbound until every transitive runtime import has a reviewed historical pin.
+ assert.equal(fresh.reference,null);
  const compare=(g,f)=>cellGraphModule.currentCellGraph(g,f,report.runtime_sha256);
- assert.deepEqual(compare(report.imports,report.files),fresh.reference);
+ assert.equal(compare(report.imports,report.files),null);
  assert.equal(compare({...report.imports,extra:[]},report.files),null);
  for(const path of report.missing_historical_bindings){
   const altered=structuredClone(report.files);
@@ -1060,7 +1061,7 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
   delete altered[path];
   assert.equal(compare(report.imports,altered),null);
  }
- assert.equal(cellGraphModule.currentCellGraph(report.imports,report.files,'0'.repeat(64)).same_runtime,false);
+ assert.equal(cellGraphModule.currentCellGraph(report.imports,report.files,'0'.repeat(64)),null);
  const {observeCurrentCE01Revalidation}=await import('./cell-ce01-dependency-evidence.mjs');
  const receipt=JSON.parse(readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json','utf8'));
  const manifest=execFileSync('git',['show',receipt.checkout+':package.json']);
