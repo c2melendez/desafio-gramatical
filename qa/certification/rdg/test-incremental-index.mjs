@@ -553,7 +553,7 @@ test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without p
  assert.equal(legacyA.source_sha256,null);
  assert.equal(legacyA.evidence_sha256,null);
  const bad=receipts.map(r=>r.criterion==='B'?{...r,source_sha256:other}:r);
- assert.throws(()=>planCriterionImpact(index,bad,context,readDependency),/source not bound/);
+ assert.throws(()=>planCriterionImpact(index,bad,context,readDependency),/source hash mismatch/);
  for(const [path,expected] of [['source',['A','H']],['oracle',['B','H']],['runtime',['B','H']]]){
   const changed={...current,[path]:'changed bytes'};
   const dependencies={...context.dependencies,[path]:digest(changed[path])};
@@ -584,6 +584,8 @@ test('DEP-04 binds source bytes even when the receipt source is outside route de
  const bad=external.map(r=>r.criterion==='A'?{...r,source_sha256:other}:r);
  assert.throws(()=>planCriterionImpact(index,bad,context,read),/source hash mismatch/);
  assert.throws(()=>planCriterionImpact(index,external,context,path=>path===sourceRef?'changed bytes':readDependency(path)),/source hash mismatch/);
+ const forged=external.map(r=>r.criterion==='A'?{...r,dependencies:{...r.dependencies,[sourceRef]:sourceHash}:r);
+ assert.throws(()=>planCriterionImpact(index,forged,context,path=>path===sourceRef?'changed bytes':readDependency(path)),/source hash mismatch/);
  const unsafe=external.map(r=>r.criterion==='A'?{...r,source_ref:'../../outside.json'}:r);
  assert.throws(()=>planCriterionImpact(index,unsafe,context,read),/invalid scoped receipt source/);
 });
