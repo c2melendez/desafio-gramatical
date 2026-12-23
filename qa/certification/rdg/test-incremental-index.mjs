@@ -833,14 +833,14 @@ test('STEM-05 accepts only the exact reviewed workflow plus focused-test variant
  assert.ok(reviewedM4Pair('6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1',
   'd936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4'));
  assert.ok(reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4',
-  '429bcaa99c507b5cef212099538c548a6381541d024be54176357f57ce19bad2'));
+  '9abad4e6d438533f798ce1a81b8e376ef771a18cadeaf78a7e324be0853de1bd'));
  assert.ok(!reviewedStem05TestPair('6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1',
-  '429bcaa99c507b5cef212099538c548a6381541d024be54176357f57ce19bad2'));
+  '9abad4e6d438533f798ce1a81b8e376ef771a18cadeaf78a7e324be0853de1bd'));
  assert.ok(!reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4','0'.repeat(64)));
  const workflow=readFileSync('.github/workflows/ci.yml','utf8');
- const focusedCommand='run: "node --import ./scripts/ts-resolve.mjs --test --test-name-pattern=\\\"^(DEP-04.*|STEM-05(?! CE01 graph stays).*)\\\""';
+ const focusedCommand="run: node --import ./scripts/ts-resolve.mjs --test --test-name-pattern='^(DEP-04|STEM-05)'";
  assert.ok(workflow.includes(focusedCommand),'focused CI command must be exact and quoted');
- assert.ok(!workflow.includes('run: node --import ./scripts/ts-resolve.mjs --test --test-name-pattern='));
+ assert.ok(!workflow.includes('(?! CE01 graph stays)'));
 });
 test('STEM-05 publishes the reviewed Operations graph against the exact checkout and attempt',async()=>{
  const {observeOperationsDependencyEvidence}=await import('./criterion-impact.mjs');
