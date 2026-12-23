@@ -833,9 +833,9 @@ test('STEM-05 accepts only the exact reviewed workflow plus focused-test variant
  assert.ok(reviewedM4Pair('6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1',
   'd936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4'));
  assert.ok(reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4',
-  'a739df1a08ccbe812bd9a4392927ff526c437db6ae5f15cc481299bc8befdb63'));
+  '429bcaa99c507b5cef212099538c548a6381541d024be54176357f57ce19bad2'));
  assert.ok(!reviewedStem05TestPair('6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1',
-  'a739df1a08ccbe812bd9a4392927ff526c437db6ae5f15cc481299bc8befdb63'));
+  '429bcaa99c507b5cef212099538c548a6381541d024be54176357f57ce19bad2'));
  assert.ok(!reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4','0'.repeat(64)));
 });
 test('STEM-05 publishes the reviewed Operations graph against the exact checkout and attempt',async()=>{

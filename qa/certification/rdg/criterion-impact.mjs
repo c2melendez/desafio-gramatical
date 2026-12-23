@@ -49,7 +49,7 @@ export function reviewedM4Pair(before,after){
 }
 export function reviewedStem05TestPair(before,after){
  return before==='d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4'&&
-  after==='a739df1a08ccbe812bd9a4392927ff526c437db6ae5f15cc481299bc8befdb63';
+  after==='429bcaa99c507b5cef212099538c548a6381541d024be54176357f57ce19bad2';
 }
 function reviewedInput(path,actual){
  const expected=reviewedOperationsHashes[path];
