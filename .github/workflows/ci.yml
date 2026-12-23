@@ -164,12 +164,24 @@ jobs:
           python3 -m unittest discover -s qa/certification -p 'test_guard_avance_phuma_v7_6.py' -v
           set -o pipefail
           node --import ./scripts/ts-resolve.mjs qa/certification/rdg/incremental-index.mjs | tee "$GITHUB_WORKSPACE/qa-rdg-work-queue.json"
+      - name: STEM-05 - diagnosticar salida del consumidor incremental
+        if: always()
+        run: |
+          {
+            printf 'PWD=%s\n' "$PWD"
+            printf 'GITHUB_WORKSPACE=%s\n' "$GITHUB_WORKSPACE"
+            printf 'RUNNER_TEMP=%s\n' "$RUNNER_TEMP"
+            ls -la "$GITHUB_WORKSPACE/qa-rdg-work-queue.json" || true
+            find "$GITHUB_WORKSPACE" -maxdepth 5 -name 'qa-rdg-work-queue.json' -type f -ls || true
+          } > "$GITHUB_WORKSPACE/stem05-artifact-debug.txt"
       - name: STEM-05 - conservar cola incremental por ID y hash
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: phuma-rdg-incremental-work-queue
-          path: ${{ github.workspace }}/qa-rdg-work-queue.json
+          path: |
+            ${{ github.workspace }}/qa-rdg-work-queue.json
+            ${{ github.workspace }}/stem05-artifact-debug.txt
           if-no-files-found: error
           retention-days: 30
       - name: R52 - exportar decisiones visibles sin claves
