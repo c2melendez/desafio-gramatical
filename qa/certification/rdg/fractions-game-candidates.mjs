@@ -161,23 +161,28 @@ function choice(values, reasons, offset) {
 }
 
 export function projectFractionsGames(varyDivisor = false) {
+  return projectArithmeticGames({varyDivisor,design,review:FRACTIONS_REVIEW,topic:"Fracciones"});
+}
+
+export function projectArithmeticGames({varyDivisor=false,design,review,topic,profile}) {
   const rows = [],
     seen = new Set();
   for (const [l, level] of MATH_LEVELS.entries())
     for (const [m, mode] of MATH_MODES.entries()) {
       const bank = mathM3R197CandidatePool(
         "Aritmética",
-        "Fracciones",
+        topic,
         level,
         mode,
       );
       for (const [i, base] of bank.entries()) {
-        const f = 1 + (i % 6),
-          objective = "FR-0" + f;
-        const lesson = FRACTIONS_REVIEW.lessons.find((x) =>
+        const cfg = profile?.(l,m,i);
+        const f = cfg?.family ?? 1 + (i % 6),
+          objective = cfg?.objective ?? "FR-0" + f;
+        const lesson = review.lessons.find((x) =>
           x.objectiveIds.includes(objective),
         );
-        const transfer = FRACTIONS_REVIEW.transfer.find((x) =>
+        const transfer = review.transfer.find((x) =>
           x.objectiveIds.includes(objective),
         );
         assert.ok(lesson && transfer);
@@ -191,7 +196,7 @@ export function projectFractionsGames(varyDivisor = false) {
             varyDivisor && mode === "construir" && f === 1
               ? divisors[l][Math.floor(i / 6)] - 2
               : l + 1,
-          n = [8, 23, 57][l] + Math.floor(i / 6) * 3 + m;
+          n = cfg?.n ?? [8, 23, 57][l] + Math.floor(i / 6) * 3 + m;
         const [
           prompt,
           [label, ...step],
@@ -211,11 +216,11 @@ export function projectFractionsGames(varyDivisor = false) {
             // Different data for each decision, never the negation of a preceding claim.
             const [question, , , values, errors, rule, worked] = design(
               f,
-              n + j * ([5, 9, 12][l] * 3),
+              n + j * (cfg?.stride ?? [5, 9, 12][l] * 3),
               s,
             );
             const bit = parseInt(entropy[2 + j], 16);
-            const idx = bit % 2 === 0 ? 0 : 1 + (bit % 3);
+            const idx = (cfg ? (cfg.pattern >> j) & 1 : bit % 2) === 0 ? 0 : 1 + (bit % 3);
             const text =
               question + " Respuesta propuesta: " + values[idx] + ".";
             assertions.push({ text, truth: idx === 0 });
@@ -255,7 +260,7 @@ export function projectFractionsGames(varyDivisor = false) {
             },
           ],
           oracle: {
-            kind: "Fracciones",
+            kind: topic,
             inputs: [f, n, s],
             answer: { n: result[0], d: 1 },
             intermediate: { n: step[0], d: 1 },
@@ -268,7 +273,7 @@ export function projectFractionsGames(varyDivisor = false) {
           model.formula =
             "Resultados por caso: " +
             assertions
-              .map((_, j) => design(f, n + j * ([5, 9, 12][l] * 3), s)[3][0])
+              .map((_, j) => design(f, n + j * (cfg?.stride ?? [5, 9, 12][l] * 3), s)[3][0])
               .join(", ");
         }
         for (const text of mode === "clasificar"
@@ -426,6 +431,9 @@ function additionalErrors([f, n, s], first) {
 }
 
 export function projectRankedFractions(rows = projectFractionsGames()) {
+  return rankArithmeticGames(rows,additionalErrors);
+}
+export function rankArithmeticGames(rows,errors,matchDigits=false){
   const groups = new Map();
   for (const { model: q } of rows) {
     if (q.mode === "clasificar") continue;
@@ -443,7 +451,7 @@ export function projectRankedFractions(rows = projectFractionsGames()) {
       const pool = new Map(
         Object.entries(reasons).map(([v, why]) => [Number(v), why]),
       );
-      for (const [v, why] of additionalErrors(q.oracle.inputs, first))
+      for (const [v, why] of errors(q.oracle.inputs, first, answer))
         if (!pool.has(v) && v !== answer && v > 0) pool.set(v, why);
       const seed = (id) => hash([id, first, "rank"]);
       const index = [...peers]
@@ -459,6 +467,12 @@ export function projectRankedFractions(rows = projectFractionsGames()) {
       assert.ok(max > min);
       const count = min + (index % (max - min + 1));
       const selected = [...low.slice(0, count), ...high.slice(0, 3 - count)];
+      if(matchDigits && !selected.some(([v])=>String(v).length===String(answer).length)){
+        const alt=ordered.find(([v])=>String(v).length===String(answer).length);
+        assert.ok(alt,q.id);
+        const sameSide=selected.findIndex(([v])=>(v<answer)===(alt[0]<answer));
+        selected[sameSide<0?0:sameSide]=alt;
+      }
       // Never group distractors by size on screen.
       selected.sort(([a], [b]) =>
         hash([q.id, a]).localeCompare(hash([q.id, b])),

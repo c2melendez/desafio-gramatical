@@ -28,6 +28,8 @@ if(reviewed.length!==450||new Set(reviewed.map(r=>r.id)).size!==450||
  createHash("sha256").update(JSON.stringify(inventory)).digest("hex")!=="c91162e3e70f08e19be1fd45b303791f4a763731a219a263f375063d16e459dc")throw Error("Fraction preview drift");
 import {reviewedFractions} from "./qa/certification/rdg/fractions-selection.mjs";
 const fractions=reviewedFractions(reviewed,indexEvidence);
+import {reviewedPercentages} from "./qa/certification/rdg/percentages-selection.mjs";
+const percentages=reviewedPercentages(indexEvidence);
 // The native projector pins all 450 predecessors, including the 15 R244 witnesses.
 const prices=projectPriceRepairs();
 if(prices.length!==450||prices.some(r=>r.status!=="REVIEW"||r.model.subtopic!=="Proporciones"||r.id!==r.model.id))
@@ -44,7 +46,7 @@ if(snapshot.active!==false||snapshot.authority!=="REVIEW_NO_PASS"||expected.leng
    !quiz.every((r,i)=>r.id===expected[i].id&&r.candidate_sha256===expected[i].candidate_sha256&&
      expected[i].semantic_status==="REVIEW"&&expected[i].active===false))throw Error("Vocabulary preview drift");
 const {idea,vocabulary}=freezeReadingPreview(ideaModels,quiz.map(r=>r.candidate));
-if(idea.length!==36||vocabulary.length!==7||new Set([...fractions,...proportions,...idea,...vocabulary].map(r=>r.id)).size!==943)throw Error("Candidate batch drift");
+if(idea.length!==36||vocabulary.length!==7||new Set([...percentages,...fractions,...proportions,...idea,...vocabulary].map(r=>r.id)).size!==1393)throw Error("Candidate batch drift");
 import {readingPool} from "./src/lib/reading.ts";
 import {createHash} from "node:crypto";
 const selected=[240,241].flatMap(r=>JSON.parse(readFileSync("qa/certification/rdg/selections/ESPANOL-01-Vocabulario-R"+r+".json","utf8")).items);
@@ -56,8 +58,8 @@ const contrasts=["principiante","intermedio","avanzado"].flatMap((level,i)=>{
 if(selected.length!==36||new Set(contrasts.map(q=>q.id)).size!==36||
  !contrasts.every(q=>selected.find(r=>r.id===q.id)?.content_sha256===createHash("sha256").update(JSON.stringify(q)).digest("hex")))
  throw Error("Vocabulary source contrast drift");
-process.stdout.write(JSON.stringify({fractions,proportions,idea,vocabulary,contrasts}));
-`], {encoding:"utf8",maxBuffer:4*1024*1024});
+process.stdout.write(JSON.stringify({percentages,fractions,proportions,idea,vocabulary,contrasts}));
+`], {encoding:"utf8",maxBuffer:8*1024*1024});
 
 export default defineConfig({
   base: "/desafio-gramatical/",
