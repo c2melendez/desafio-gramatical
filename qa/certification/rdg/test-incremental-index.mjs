@@ -1051,11 +1051,9 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  assert.equal(report.current_revalidation,null);
  const cellGraphModule=await import('./cell-ce01-dependency-evidence.mjs');
  const fresh=report.fresh_recheck;
- assert.equal(fresh.records.length,9);
- assert.ok(fresh.records.every(r=>r.independently_rechecked_claims===2));
- // Fresh per-claim observations are retained, but the aggregate graph remains
- // unbound until every transitive runtime import has a reviewed historical pin.
- assert.equal(fresh.reference,null);
+ // Missing historical pins prevent a fresh aggregate recheck; no graph or
+ // per-claim records may be promoted from an incomplete transitive runtime.
+ assert.equal(fresh,null);
  const compare=(g,f)=>cellGraphModule.currentCellGraph(g,f,report.runtime_sha256);
  assert.equal(compare(report.imports,report.files),null);
  assert.equal(compare({...report.imports,extra:[]},report.files),null);
