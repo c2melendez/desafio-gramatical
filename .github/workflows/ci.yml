@@ -168,7 +168,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: phuma-rdg-incremental-work-queue
-          path: '**/qa-rdg-work-queue.json'
+          path: |
+            qa-rdg-work-queue.json
+            **/qa-rdg-work-queue.json
           if-no-files-found: error
           retention-days: 30
       - name: R52 - exportar decisiones visibles sin claves
