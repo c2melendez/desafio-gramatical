@@ -927,9 +927,15 @@ test('STEM-05 CE01 witness cohort retains full review without independently esta
    const scoped={...index,entries:index.entries.map(e=>e.id==='y'?{...e,id}:e)};
    const rs=receipts.map(r=>({...r,...real,id:r.id==='y'?id:r.id}));
    const dossiers=assembleDossiers(scoped,rs,ctx);
-   const row=planCriterionImpact(scoped,rs,ctx,readDependency,dossiers.records).records.find(r=>r.id===id);
+   const impact=planCriterionImpact(scoped,rs,ctx,readDependency,dossiers.records);
+   const row=impact.records.find(r=>r.id===id);
    assert.deepEqual(row.revalidation_candidates,[...'ABCDEFGH']);
    assert.equal(row.dependency_only,false);
+   assert.equal(row.held_cell_witness,true);
+   const evidence=impact.criterion_evidence_index.find(r=>r.id===id);
+   assert.equal(evidence.held_cell_witness,true);
+   assert.equal(evidence.criteria.A.status,'DEPENDENCY_POLICY_INCOMPLETE');
+   assert.equal(evidence.criteria.A.evidence_sha256,null);
   }
  }
  // Do not transfer the CE01-specific restriction to unrelated IDs.
@@ -937,8 +943,11 @@ test('STEM-05 CE01 witness cohort retains full review without independently esta
  const scoped={...index,entries:index.entries.map(e=>e.id==='y'?{...e,id:otherId}:e)};
  const rs=receipts.map(r=>({...r,...real,id:r.id==='y'?otherId:r.id}));
  const dossiers=assembleDossiers(scoped,rs,ctx);
- const row=planCriterionImpact(scoped,rs,ctx,readDependency,dossiers.records).records.find(r=>r.id===otherId);
+ const impact=planCriterionImpact(scoped,rs,ctx,readDependency,dossiers.records);
+ const row=impact.records.find(r=>r.id===otherId);
  assert.deepEqual(row.revalidation_candidates,['H']);
+ assert.equal(row.held_cell_witness,false);
+ assert.equal(impact.criterion_evidence_index.find(r=>r.id===otherId).held_cell_witness,false);
 });
 
 
