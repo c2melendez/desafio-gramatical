@@ -1062,15 +1062,15 @@
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/MATEMATICAS-01-Porcentajes.json",
       "contract_path": "qa/certification/rdg/contracts/MATEMATICAS-01-Porcentajes-R2.json",
-      "next_action": "M2 · Cotejar los 450 expedientes PC por hash con la cola integrada, Chromium y Pages exacto. Reconciliar Estudio R207 PAA #372 y reservar Simulacro. Fracciones H físico REVIEW. Sin autorización de examen.",
+      "next_action": "M2 · 450 Juegos R2 cotejados por ID en f5971dc6 CI 51315729987, cola 17654864966, Pages 51316923211 deploy 158531514433. PAA R207 cb75b935 Pages 51311484302, 150 posiciones cotejadas. Conciliar integraciones y validar 24 exclusivos de Simulacro por objetivo, nivel y forma. Mantener claves reservadas. H físico sin observación. C09 OPEN, examen desactivado.",
       "c09": "OPEN",
       "selection_paths": [
         "qa/certification/rdg/selections/MATEMATICAS-01-Porcentajes-R2.json"
       ],
-      "ledger_paths": [],
+      "ledger_paths": ["qa/certification/rdg/evidence/MATEMATICAS-01-Porcentajes-P2-pass.json"],
       "selected": 450,
-      "registered_pass": 0,
-      "remaining": 450
+      "registered_pass": 450,
+      "remaining": 0
     },
     {
       "block_id": "ESPANOL-01",
