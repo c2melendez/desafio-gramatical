@@ -209,7 +209,7 @@ jobs:
           node --import ./scripts/ts-resolve.mjs qa/certification/audit-450.mjs > qa-batch-450-summary.json
           cat qa-batch-450-summary.json
       - name: Diagnóstico técnico legado - archivar expedientes individuales
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: academia-certification-batch-450
@@ -230,7 +230,7 @@ jobs:
           node --import ./scripts/ts-resolve.mjs qa/certification/high-impact-review.mjs > qa-high-impact-summary.json
           cat qa-high-impact-summary.json
       - name: Certificación C02-C04 - archivar revisión individual prioritaria
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: academia-spanish-62-high-impact-review
@@ -240,7 +240,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Certificación C02-C04 - archivar reglas verificadas y cola editorial
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: academia-spanish-original-rules-editorial
@@ -253,7 +253,7 @@ jobs:
       - name: Certificación C02 - derivar claves de Español desde fuentes y auditar distractores
         run: node --import ./scripts/ts-resolve.mjs qa/certification/semantic-lineage.mjs > qa-semantic-lineage-summary.json
       - name: Certificación C02 - conservar linaje y alertas editoriales
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: academia-spanish-semantic-lineage
@@ -265,7 +265,7 @@ jobs:
       - name: Certificación C01-C02 - trazabilidad individual y oráculos de Español
         run: node --import ./scripts/ts-resolve.mjs qa/certification/traceability.mjs > qa-spanish-trace-summary.json
       - name: Certificación C01-C02 - conservar 40500 trazas y diagnóstico de Español
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: academia-item-trace-spanish-oracles
@@ -276,7 +276,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Certificación PAA/PHUMA V1 - archivar reporte reproducible
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: academia-exam-certification-v1
@@ -306,7 +306,7 @@ jobs:
       - name: M4 - impedir fuentes externas y telemetría de editor en producción
         run: node scripts/audit-m4-privacy.mjs > m4-privacy-guards.json
       - name: M4 - conservar guardas de privacidad
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: m4-first-party-privacy
@@ -316,7 +316,7 @@ jobs:
       - name: M4 - validar privacidad local, fallbacks e instalabilidad PWA
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-m4-runtime.mjs > m4-runtime-compatibility.json
       - name: M4 - archivar evidencia de compatibilidad y almacenamiento
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: m4-runtime-storage-pwa
@@ -326,7 +326,7 @@ jobs:
       - name: M4 - auditar 40500 posiciones, 810 celdas y cinco áreas
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-m4-global.mjs > m4-global-audit.json
       - name: M4 - archivar matriz técnica transversal
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: m4-global-technical-baseline
@@ -336,7 +336,7 @@ jobs:
       - name: M4 - medir construcción global y memoria real en Node CI
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-m4-performance.mjs > m4-performance.json
       - name: M4 - conservar medición reproducible
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: m4-global-node-performance
@@ -346,7 +346,7 @@ jobs:
       - name: M4 - exigir contratos básicos de accesibilidad
         run: node scripts/audit-m4-accessibility.mjs > m4-accessibility.json
       - name: M4 - guardar auditoría accesible acotada
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: m4-accessibility-contracts
@@ -364,7 +364,7 @@ jobs:
       - name: Auditar independencia operativa de tareas por juego
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-m1-operations.mjs > m1-operation-audit.json
       - name: Conservar evidencia de independencia operativa
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: m1-operaciones-cognitivas
@@ -376,7 +376,7 @@ jobs:
       - name: Auditar progresión cognitiva de los 2970 registros de Matemáticas M1
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-math-m1-cognitive.mjs > matematicas-m1-cognitiva.json
       - name: Conservar matriz de operaciones cognitivas M1
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: matematicas-m1-progresion-cognitiva
@@ -384,7 +384,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Archivar evidencia integral Matemáticas M1
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: matematicas-m1-integral
@@ -394,7 +394,7 @@ jobs:
       - name: Auditar Matemáticas M2 acumulado — 6600 registros, 198 celdas y 3630 nuevos
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-math-m2.mjs > matematicas-m2-integral.json
       - name: Conservar auditoría Matemáticas M2
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: matematicas-m2-integral
@@ -404,7 +404,7 @@ jobs:
       - name: Auditar Matemáticas M3 completo — 9900 registros, 198 celdas y 3300 nuevos
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-math-m3.mjs > matematicas-m3-integral.json
       - name: Conservar auditoría Matemáticas M3 acumulada
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: matematicas-m3-integral
@@ -414,7 +414,7 @@ jobs:
       - name: Auditar Ciencias Naturales M1 — 2565 registros y 171 celdas
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-science-m1.mjs > naturales-m1-integral.json
       - name: Conservar matriz de auditoría Naturales M1
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: naturales-m1-integral
@@ -424,7 +424,7 @@ jobs:
       - name: Auditar Ciencias Naturales M2 — 5700 registros, 171 celdas, preservación de M1
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-science-m2.mjs > naturales-m2-integral.json
       - name: Conservar matriz de auditoría Naturales M2
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: naturales-m2-integral
@@ -434,7 +434,7 @@ jobs:
       - name: Auditar Naturales M3 — 8550 registros y 171 celdas, corte integral
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-science-m3.mjs > naturales-m3-corte.json
       - name: Archivar corte completo de Ciencias Naturales M3
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: naturales-m3-corte
@@ -444,7 +444,7 @@ jobs:
       - name: Auditar Ciencias Sociales M1 — 2700 registros y 180 celdas
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-social-m1.mjs > sociales-m1-integral.json
       - name: Conservar matriz y mutaciones Ciencias Sociales M1
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: sociales-m1-integral
@@ -454,7 +454,7 @@ jobs:
       - name: Auditar Ciencias Sociales M2 — 6000 registros, 180 celdas, preservar M1
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-social-m2.mjs > sociales-m2-integral.json
       - name: Conservar auditoría integral Ciencias Sociales M2
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: sociales-m2-integral
@@ -464,7 +464,7 @@ jobs:
       - name: Auditar Ciencias Sociales M3 y CORTE — subcontrol estructural compartido, mutaciones independientes
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-social-m3.mjs --paired
       - name: Conservar corte completo de Ciencias Sociales M3
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: sociales-m3-corte
@@ -472,7 +472,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Conservar manifiesto de 9000 hashes y matriz del corte de Sociales
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: sociales-corte-integral
@@ -482,7 +482,7 @@ jobs:
       - name: Auditar Habilidades Blandas M1 — 1080 registros, 72 celdas, 576 mutaciones
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-soft-m1.mjs > blandas-m1-integral.json
       - name: Conservar auditoría Habilidades Blandas M1
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: blandas-m1-integral
@@ -492,7 +492,7 @@ jobs:
       - name: Auditar Habilidades Blandas M2 — 2400 registros, 72 celdas, preservar M1 y 720 mutaciones
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-soft-m2.mjs > blandas-m2-integral.json
       - name: Conservar auditoría acumulativa Habilidades Blandas M2
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: blandas-m2-integral
@@ -502,7 +502,7 @@ jobs:
       - name: Auditar Habilidades Blandas M3 y CORTE — subcontrol estructural compartido, mutaciones independientes
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-soft-m3.mjs --paired
       - name: Conservar auditoría acumulativa Habilidades Blandas M3
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: blandas-m3-integral
@@ -510,7 +510,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Conservar manifiesto integral de 3600 hashes y matriz de Blandas
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: blandas-corte-integral
@@ -520,7 +520,7 @@ jobs:
       - name: Auditar claridad, ambigüedad y competencia por ejercicio
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-clarity-competency.mjs > claridad-competencia-espanol.json
       - name: Archivar matriz editorial por ID, tema y subtema
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: claridad-competencia-espanol
@@ -530,7 +530,7 @@ jobs:
       - name: Auditar calidad de retroalimentación de Español
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-feedback-quality.mjs > paridad-retroalimentacion.json
       - name: Archivar auditoría pedagógica de 189 celdas
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: paridad-explicaciones-espanol
@@ -540,7 +540,7 @@ jobs:
       - name: Auditar integralmente M3 y corte completo de Español
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-m3-area.mjs > m3-area-audit.json
       - name: Conservar reporte completo M3 por SHA
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: m3-espanol-corte-integral
@@ -570,7 +570,7 @@ jobs:
       - name: Medir rendimiento y memoria de catálogo M3 completo
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-m3-performance.mjs > m3-performance.json
       - name: Archivar métricas M3 con contexto de ejecución
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: m3-performance
@@ -578,7 +578,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Guardar auditoría reproducible M2
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: m2-auditoria-integral
@@ -588,7 +588,7 @@ jobs:
       - name: Verificar aceptación técnica M1 y déficit en 189 celdas
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-m1-technical-acceptance.mjs > m1-technical-acceptance.json
       - name: Archivar validación de celdas de M1
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: m1-aceptacion-tecnica-189
@@ -598,7 +598,7 @@ jobs:
       - name: Auditar 855 registros M1 contra estímulos fuente
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-m1-source-consistency.mjs > m1-oraculos-855.json
       - name: Archivar oráculos de 855 registros
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: m1-oraculos-855
@@ -608,7 +608,7 @@ jobs:
       - name: Reconciliar independencia y 240 familias de M1
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-m1-families.mjs > m1-family-review.json
       - name: Guardar matriz de familias compartidas
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: m1-familias-240
@@ -618,7 +618,7 @@ jobs:
       - name: Auditar 225 claves M1 con oráculos por fuente y 675 mutantes
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-m1-quiz-oracles.mjs > m1-oraculos-225.json
       - name: Guardar oráculos y prueba negativa M1
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: m1-oraculos-225
@@ -628,7 +628,7 @@ jobs:
       - name: Auditar 270 registros nuevos de Literatura M1
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-m1-literature.mjs > m1-literature-270.json
       - name: Archivar auditoría M1 Literatura
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: m1-literatura-270
@@ -638,7 +638,7 @@ jobs:
       - name: Auditar 405 registros nuevos de M1
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-m1-next.mjs > m1-next-405.json
       - name: Archivar auditoría por ID de 405 registros
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: m1-bloque-405-auditoria
@@ -648,7 +648,7 @@ jobs:
       - name: Auditar núcleo M1 — contenido y claves estructurales
         run: node --import ./scripts/ts-resolve.mjs scripts/audit-m1-nucleus.mjs > m1-nucleus-audit.json
       - name: Archivar auditoría de 180 ejercicios M1
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: m1-nucleo-180-auditoria
@@ -662,7 +662,7 @@ jobs:
           python3 scripts/audit_stem_m0_overlap.py --report m0-evidence.json > m0-stem-overlap.json
           cat m0-stem-overlap.json
       - name: Guardar evidencia M0
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: m0-auditoria
