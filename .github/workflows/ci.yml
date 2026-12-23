@@ -40,7 +40,7 @@ jobs:
         run: bun install --frozen-lockfile
       - name: STEM-05 focused per-ID source and dependency evidence tests
         if: steps.lint_scope.outputs.scope != 'none'
-        run: node --import ./scripts/ts-resolve.mjs --test --test-name-pattern='^(DEP-04 integration: actual queue feeds source-bound 7\.11 planner without promoting any item|STEM-05(?! CE01 graph stays).*)
+        run: node --import ./scripts/ts-resolve.mjs --test --test-name-pattern='^(DEP-04 integration: actual queue feeds source-bound 7\.11 planner without promoting any item|STEM-05(?! CE01 graph stays).*)'
       - name: Reject source errors before expensive certification and browser jobs
         if: steps.lint_scope.outputs.scope != 'none'
         env:
