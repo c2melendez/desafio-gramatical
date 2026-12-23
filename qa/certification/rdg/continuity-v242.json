@@ -1039,15 +1039,17 @@
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/MATEMATICAS-01-Fracciones.json",
       "contract_path": "qa/certification/rdg/contracts/MATEMATICAS-01-Fracciones-R2.json",
-      "next_action": "M2 · #546 CI 51250227462 Pages 51251372183 artefacto 17628877163. R6 cotejado por ID con 450 expedientes R5, 43 devoluciones revalidadas, oráculo desde estímulo, 9 estratos. Reconciliar selección de práctica por SHA y marcador antes de registrar PASS. PAA #369 6ae9c0871837fef04ee1cde32ab1650357ee0cdf CI 51259710750. Simulacro privado 24/24 en 15 formas con auxiliares. No publicar examen ni claves. Mantener REVIEW de almacenamiento de borrador, pruebas físicas, juicio docente y C09 bilateral.",
+      "next_action": "M2 #547 · 450 decisiones R6, CI 51263516437, cola 17633977684. Pages 51265077703, artefacto 17634351661, marcador c63db66d446cbcb5854a8b49ea76af9ea68c7837. 45 partidas Chromium sin repetición. Estudio #370 conserva 150 del selector 6ae9c0871837fef04ee1cde32ab1650357ee0cdf. SAC #371 PAA ffdcc402a2a029443252fa798e874fdf034b780f, CI 51265233342. El borrador ya no serializa preguntas en la proyección local. Ensayo privado de 24 en 15 formas con 1776 auxiliares, 96 elecciones y reanudación. Confirmar Pages exacto del adaptador, H físico, admisión reservada y conciliación bilateral antes de C09. Examen desactivado. Sin aprobación docente ni empírica.",
       "c09": "OPEN",
       "selection_paths": [
         "qa/certification/rdg/selections/MATEMATICAS-01-Fracciones-R2.json"
       ],
-      "ledger_paths": [],
+      "ledger_paths": [
+        "qa/certification/rdg/evidence/MATEMATICAS-01-Fracciones-P2-pass.json"
+      ],
       "selected": 450,
-      "registered_pass": 0,
-      "remaining": 450
+      "registered_pass": 450,
+      "remaining": 0
     },
     {
       "block_id": "MATEMATICAS-01",
