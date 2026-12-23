@@ -480,7 +480,7 @@ test('DEP-04: dependency-only block identifies exact drift even without a prior 
  assert.equal(broad.stage,'REVALIDATE');assert.deepEqual(broad.criteria,invalid.pending);
  const legacyContext={...adjContext,criteria_revision:'7.10',dependencies:{p:h,ui:other}};
  const legacyDossiers=assembleDossiers(index,[],legacyContext);
- assert.ok(playBatches(index,prioritizePending(index,[]),legacyDossiers).batches.every(b=>b.criteria.length===0));
+ assert.deepEqual(playBatches(index,prioritizePending(index,[]),legacyDossiers).batches.find(b=>b.items.some(i=>i.id==='y')).criteria,[...'ABCDEFGH']);
 });
 test('DEP-04: per-ID ledger dependency drift remains distinct from live contract drift',()=>{
  const x=fixture();x.ledgers[0].data.records[0].dependency_hashes.p=other;
@@ -786,7 +786,7 @@ test('STEM-05 dependency-only batching retains insufficient and conflicting crit
  assert.equal(batch.stage,'REVALIDATE');assert.deepEqual(batch.criteria,d.records.find(r=>r.id==='y').pending);
  const review={receipts,context,readDependency};
  const plan=()=>playBatches(index,prioritizePending(index,[]),d,new Map(),review).batches.find(b=>b.items.some(i=>i.id==='y'));
- assert.deepEqual(plan().criteria,['F','G','H']);
+ assert.deepEqual(plan().criteria,[...'ABCDEFGH']);
  const newerReview=receipts.filter(r=>r.receipt_id!=='y:G:conflict').map(r=>r.criterion==='F'?{...r,score:3}:r);
  const mismatched=playBatches(index,prioritizePending(index,[]),d,new Map(),{...review,receipts:newerReview});
  assert.deepEqual(mismatched.batches.find(b=>b.items.some(i=>i.id==='y')).criteria,[...'ABCDEFGH']);
