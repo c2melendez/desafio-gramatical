@@ -9,7 +9,9 @@ import {isDeepStrictEqual} from 'node:util';
 const criteria=[...'ABCDEFGH'];
 const need=(ok,message)=>{if(!ok)throw Error(message)};
 const hex=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
+const jsonSha256=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const own=(x,k)=>Object.hasOwn(x,k);
+const safeEvidencePath=p=>typeof p==='string'&&p.trim()===p&&p.length>0&&!p.startsWith('/')&&!p.includes('\\')&&p.split('/').every(x=>x&&x!=='.'&&x!=='..');
 // Reviewed local imports of the visible B executor. Both oracle leaves use
 // only built-ins. The workflow, resolver and package mode define execution;
 // the caller supplies the visible model, bound separately by content hash.
@@ -39,15 +41,29 @@ export function reviewedNodeManifestPair(baseline,current){
   current==='745698910a5f8334be367a584363300d064bc574009901a80a3f450f6c2ff556'&&
   current===operationsExecutionInputs['package.json'];
 }
-// M4 alone changed in #486. The verification job, TS loader and B command
-// are byte-identical. Keep the actual workflow hash in every snapshot.
+// The M4 browser job is byte-identical to the reviewed main job. The exact
+// Pages-only ADM workflow variant changes only preflight/verification and
+// main-only evidence archiving; it does not alter M4 runtime or browser inputs.
 export function reviewedM4Pair(before,after){
  return before===operationsExecutionInputs['.github/workflows/ci.yml']&&
-  after==='d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4';
+  ['d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4',
+   '89329a97685ba3a36ae939d5d673acba32b19c7abe50a4410cd7816a8d14f087'].includes(after);
+}
+export function reviewedStem05TestPair(before,after){
+ // Reviewed 2026-12-23: Pages-only ADM workflow. The exact variant removes
+ // the retired Render probe, adds the R243 contrast guard, scopes STEM-05
+ // preflight tests to their two suites, and gates main-only evidence archives
+ // to main pushes. The B executor command, job identity, runner and runtime
+ // inputs remain unchanged.
+ return before==='d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4'&&
+  ['9abad4e6d438533f798ce1a81b8e376ef771a18cadeaf78a7e324be0853de1bd',
+   'c9ca65331fe00acbb499f5942f290441c4031bac3f1f8b900a6b0262055a977c',
+   '89329a97685ba3a36ae939d5d673acba32b19c7abe50a4410cd7816a8d14f087'].includes(after);
 }
 function reviewedInput(path,actual){
  const expected=reviewedOperationsHashes[path];
- return actual===expected||(path==='.github/workflows/ci.yml'&&reviewedM4Pair(expected,actual));
+ return actual===expected||(path==='.github/workflows/ci.yml'&&
+  (reviewedM4Pair(expected,actual)||reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4',actual)));
 }
 const reviewedOperationsHashes={
  ...Object.fromEntries(Object.entries(operationsOracleGraph).map(([path,node])=>[path,node.sha256])),
@@ -64,6 +80,24 @@ export function bindOperationsIndex(index,read=readFileSync){
   hashes[path]=digest;
  }
  return {...index,current_dependency_hashes:hashes};
+}
+
+// Bind the existing 7.11 planner to the exact index snapshot. Without a
+// per-criterion map declared in the versioned contract, all current dependencies apply to every
+// criterion: conservative, explicit, and incapable of narrowing on guesswork.
+export function bindCriterionImpactContext(index,context){
+ const snapshot=index.current_dependency_hashes??{};
+ const base=context.dependencies??{};
+ const baseMatches=Object.entries(base).every(([path,expected])=>snapshot[path]===expected);
+ const complete=baseMatches&&Object.keys(snapshot).length>0;
+ const dependencies=complete?snapshot:base;
+ const paths=Object.keys(dependencies).sort();
+ const criterion_dependencies=context.criterion_dependencies??Object.fromEntries(criteria.map(k=>[k,paths]));
+ const mapped=new Set(Object.values(criterion_dependencies).flat());
+ const covers=Object.keys(snapshot).every(path=>mapped.has(path));
+ return {...context,dependencies,criterion_dependencies,
+  criterion_dependency_policy_mode:context.criterion_dependencies?'EXPLICIT_CONTRACT_MAP':'BROAD_ALL_CURRENT_DEPENDENCIES',
+  criterion_dependency_policy_complete:complete&&covers};
 }
 
 // Observed execution identity, not the Node major declared in workflow YAML.
@@ -129,7 +163,55 @@ export function observeOperationsBReceipts(index,models,evidence,inputsMatchChec
  return {...empty,status:'OBSERVED',records,counts};
 }
 
-export function planCriterionImpact(index,receipts,context,readDependency=readFileSync,nativeRecords){
+function criterionEvidenceIndex(rows,receipts,context,staleSourceReceiptIds=new Set(),sourceReadFailures=new Map()){
+ const policy=context.criterion_dependencies??{};
+ return rows.map(row=>{
+  const byCriterion=Object.fromEntries(criteria.map(k=>{
+   const criterionRow=row.criteria?.[k]??{};
+   const evidence=(criterionRow.evidence??[]).filter(e=>e.criteria_revision==='7.11'&&e.kind==='INDIVIDUAL_CRITERION');
+   const paths=[...new Set(policy[k]??[])].sort();
+   const receiptSources=receipts.filter(r=>r.id===row.id&&r.criterion===k&&r.criteria_revision==='7.11'&&
+    safeEvidencePath(r.source_ref)&&!paths.includes(r.source_ref)&&hex(r.source_sha256))
+    .map(r=>({source_ref:r.source_ref,source_sha256:r.source_sha256}));
+   const allSourceHashes=[...new Map([...evidence.filter(e=>typeof e.source_ref==='string'&&hex(e.source_sha256))
+    .map(e=>[`${e.source_ref}\\0${e.source_sha256}`,{source_ref:e.source_ref,source_sha256:e.source_sha256}]),
+    ...receiptSources.map(e=>[`${e.source_ref}\\0${e.source_sha256}`,e])]).values()]
+    .sort((a,b)=>a.source_ref.localeCompare(b.source_ref));
+   const historicalRevisions=[...new Set(receipts.filter(r=>r.id===row.id&&r.criterion===k&&['7.9','7.10'].includes(String(r.criteria_revision)))
+    .map(r=>String(r.criteria_revision)))].sort();
+   const staleReceiptIds=new Set((row.stale_receipts??[]).filter(r=>r.criterion===k).map(r=>r.receipt_id));
+   const staleReceipts=receipts.filter(r=>r.id===row.id&&r.criterion===k&&r.criteria_revision==='7.11'&&
+    (staleReceiptIds.has(r.receipt_id)||staleSourceReceiptIds.has(r.receipt_id)));
+   const source_read_failures=staleReceipts.filter(r=>sourceReadFailures.has(r.receipt_id))
+    .map(r=>({receipt_id:r.receipt_id,code:sourceReadFailures.get(r.receipt_id)}));
+   const sourceHashes=staleReceipts.length?[]:allSourceHashes;
+   const historical_source_hashes=staleReceipts.length?allSourceHashes:[];
+   const dependencyHashes=Object.fromEntries(paths.filter(path=>hex(context.dependencies?.[path]))
+    .map(path=>[path,context.dependencies[path]]));
+   const heldCellWitness=context.scope==='NATURALES-01'&&/^science-m1-biologia-celula-clasificar-(principiante|intermedio|avanzado)-[012]$/.test(row.id);
+   const dependencyComplete=context.criterion_dependency_policy_complete!==false&&!heldCellWitness&&paths.length>0&&Object.keys(dependencyHashes).length===paths.length;
+   const dependency_sha256=paths.length&&Object.keys(dependencyHashes).length?
+    jsonSha256({criterion:k,dependencies:dependencyHashes,missing_paths:paths.filter(path=>!hex(context.dependencies?.[path]))}):null;
+   const source_set_sha256=sourceHashes.length?jsonSha256({sources:sourceHashes}):null;
+   const source_ref=sourceHashes.length===1?sourceHashes[0].source_ref:null;
+   const source_sha256=sourceHashes.length===1?sourceHashes[0].source_sha256:null;
+   const status=!dependencyComplete?'DEPENDENCY_POLICY_INCOMPLETE':
+    staleReceipts.length?'STALE_7_11':
+    evidence.length===0?(historicalRevisions.length?'HISTORICAL_ONLY':'MISSING_7_11'):
+    criterionRow.status==='ASSESSED_SUFFICIENT'&&sourceHashes.length>0?'BOUND_7_11':'REVIEW';
+   const evidence_sha256=evidence.length>0&&staleReceipts.length===0&&dependencyComplete&&hex(row.content_sha256)&&source_set_sha256&&dependency_sha256?
+    jsonSha256({id:row.id,criterion:k,criteria_revision:'7.11',content_sha256:row.content_sha256,source_set_sha256,dependency_sha256}):null;
+   return [k,{criteria_revision:'7.11',status,content_sha256:row.content_sha256,source_ref,source_sha256,source_set_sha256,
+    source_hashes:sourceHashes,historical_source_hashes,dependency_sha256,dependency_paths:paths,evidence_sha256,
+    historical_revisions:historicalRevisions,receipt_count:evidence.length,stale_receipt_count:staleReceipts.length,
+    source_read_failures,source_read_failure_count:source_read_failures.length}];
+  }));
+  const held_cell_witness=context.scope==='NATURALES-01'&&/^science-m1-biologia-celula-clasificar-(principiante|intermedio|avanzado)-[012]$/.test(row.id);
+  return {id:row.id,content_sha256:row.content_sha256,held_cell_witness,criteria:byCriterion};
+ });
+}
+
+export function planCriterionImpact(index,receipts,context,readDependency=readFileSync,nativeRecords,readSource=readDependency){
  const policy=context.criterion_dependencies;
  need(context.criteria_revision==='7.11'&&policy&&Object.keys(policy).sort().join('')==='ABCDEFGH',
    'trusted criterion dependency policy required');
@@ -138,25 +220,40 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
   need(createHash('sha256').update(readDependency(path)).digest('hex')===digest,
     'criterion dependency has changed: '+path);
  }
- // Do not narrow historical receipts or infer scope from their own declarations.
+ // Keep historical 7.9/7.10 receipts in the native ledger path. The 7.11
+ // planner consumes only scoped 7.11 receipts and reports legacy revisions
+ // separately; it never reinterprets them under a new policy.
+ const scopedReceipts=receipts.filter(r=>r.criteria_revision==='7.11');
  // Require exact source binding for new scoped receipts; evidence without it
  // is not eligible for this optimization. Preserve the native legacy path.
- for(const r of receipts){
-  if(r.criteria_revision!=='7.11')continue;
-  need(r.dependencies&&own(r.dependencies,r.source_ref)&&
-       r.dependencies[r.source_ref]===r.source_sha256,
-       'scoped receipt source not bound to its own dependency hash');
+ const staleSourceReceiptIds=new Set(),sourceReadFailures=new Map();
+ for(const r of scopedReceipts){
+  need(safeEvidencePath(r.source_ref)&&hex(r.source_sha256)&&typeof r.receipt_id==='string'&&r.receipt_id.trim(),
+   'invalid scoped receipt source');
+  // The source bytes are authoritative. A mismatch invalidates this receipt
+  // only; it is not silently refreshed from the receipt's self-declared map.
+  if(own(r.dependencies??{},r.source_ref)){
+   need(r.dependencies[r.source_ref]===r.source_sha256,
+     'scoped receipt source not bound to its own dependency hash');
+  }
+  try{
+   const actualSourceHash=createHash('sha256').update(readSource(r.source_ref)).digest('hex');
+   if(actualSourceHash!==r.source_sha256)staleSourceReceiptIds.add(r.receipt_id);
+  }catch(error){
+   staleSourceReceiptIds.add(r.receipt_id);
+   sourceReadFailures.set(r.receipt_id,typeof error?.code==='string'?error.code:'SOURCE_UNAVAILABLE');
+  }
  }
- const assembled=assembleDossiers(index,receipts,context);
+ const assembled=assembleDossiers(index,scopedReceipts,context);
  need(assembled.new_pass===0&&assembled.publication_authorized===false,'unexpected promotion');
- // The reviewed policy is a minimum boundary. A scoped receipt may also
+ // The versioned contract policy is a minimum boundary. A scoped receipt may also
  // declare additional inputs. Preserve that evidence boundary across
  // refreshed or superseding receipts for the same ID/content/criterion.
  // Missing or changed extra inputs cannot be hidden by a fresh hash.
  const receiptDependencies=new Map();
  const indexed=new Map(index.entries.map(entry=>[entry.id,entry]));
- for(const r of receipts){
-  if(r.criteria_revision!=='7.11'||r.content_sha256!==indexed.get(r.id)?.content_sha256)continue;
+ for(const r of scopedReceipts){
+  if(r.content_sha256!==indexed.get(r.id)?.content_sha256)continue;
   if(!receiptDependencies.has(r.id))receiptDependencies.set(r.id,new Map());
   const byCriterion=receiptDependencies.get(r.id);
   if(!byCriterion.has(r.criterion))byCriterion.set(r.criterion,new Set());
@@ -174,11 +271,14 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  // not proof of full transitive closure or runtime compatibility.
  const knownOracleCovered=context.scope!=='MAT-ARIT-01'||
   operationsOracleInputs.every(path=>policy.B.includes(path)&&reviewedInput(path,snapshot[path]));
- const completePolicy=knownOracleCovered&&observed.every(([path])=>mappedDependencies.has(path));
+ const completePolicy=context.criterion_dependency_policy_complete===true&&knownOracleCovered&&observed.every(([path])=>mappedDependencies.has(path));
  const sameSnapshot=completePolicy&&observed.length>0&&
    observed.length===Object.keys(context.dependencies).length&&
    observed.every(([path,digest])=>hex(digest)&&
      own(context.dependencies,path)&&context.dependencies[path]===digest);
+ const evidenceContext={...context,criterion_dependency_policy_complete:completePolicy&&sameSnapshot};
+ const criterion_evidence_index=criterionEvidenceIndex(assembled.records,receipts,evidenceContext,staleSourceReceiptIds,sourceReadFailures);
+ const evidenceById=new Map(criterion_evidence_index.map(row=>[row.id,row.criteria]));
  // CE01's witnessed classification evidence has inputs beyond the R205 route
  // contract. Until a separately reviewed dependency policy and authenticated
  // execution receipt exist, do not narrow these nine individual dossiers.
@@ -197,25 +297,29 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
     // Until independent execution provenance is bound, affected criteria remain work.
     !policy[k].some(path=>changed.includes(path))&&
     [...(receiptDependencies.get(row.id)?.get(k)??[])].every(path=>own(snapshot,path)&&!changed.includes(path))&&
-    row.criteria[k].status==='ASSESSED_SUFFICIENT'&&
+    row.criteria[k].status==='ASSESSED_SUFFICIENT'&&!row.pending.includes(k)&&
     row.criteria[k].evidence.some(v=>v.criteria_revision==='7.11'&&v.kind==='INDIVIDUAL_CRITERION')&&
     (!nativeById||isDeepStrictEqual(native?.criteria?.[k],row.criteria[k]))&&
     // Operations B requires independent run provenance, not a self-reported hash.
     // No authenticated run input is available in this interface yet: fail closed.
     (k!=='B'||(row.criteria[k].oracle_status==='VERIFIED'&&context.scope!=='MAT-ARIT-01'))):[];
   return {id:row.id,content_sha256:row.content_sha256,
-    scope:context.scope,dependency_only:dependencyOnly,
+    scope:context.scope,held_cell_witness:heldCellWitness,dependency_only:dependencyOnly,
     compatible_review_candidates:compatible,
     revalidation_candidates:criteria.filter(k=>!compatible.includes(k)),
-    native_decision:row.decision,stale_receipt_count:row.stale_receipts.length,
+    native_decision:nativeById?.get(row.id)?.decision??row.decision,stale_receipt_count:row.stale_receipts.length,
+    criterion_evidence:evidenceById.get(row.id),
     authority:'ADVISORY_ONLY_NO_PASS_NO_REUSE'};
  });
  const candidates=records.reduce((n,r)=>n+r.compatible_review_candidates.length,0);
  return {authority:'CRITERION_IMPACT_SHADOW_NO_PASS_NO_REUSE',scope:context.scope,
   repository:context.repository,criteria_revision:context.criteria_revision,
+  dependency_policy_mode:context.criterion_dependency_policy_mode??'EXPLICIT_CONTRACT_MAP',
+  dependency_policy_complete:completePolicy&&sameSnapshot,
+  criterion_evidence_index,criterion_evidence_index_sha256:jsonSha256(criterion_evidence_index),
   records,observed_ids:records.length,
   compatible_review_candidates:candidates,
   criterion_revalidation_candidates:records.length*8-candidates,
-  new_pass:0,publication_authorized:false,
-  limitations:'Compatible receipt candidates require local review and all native admission/publication gates. Counts are not measured time savings.'};
+  new_pass:0,reuse_authorized:false,publication_authorized:false,
+  limitations:'7.9/7.10 remain historical. Broad dependency policy preserves full revalidation when no per-criterion contract map exists. Compatible candidates require local review and all native admission/publication gates; counts are not measured time savings.'};
 }

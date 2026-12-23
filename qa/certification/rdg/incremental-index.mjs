@@ -10,7 +10,7 @@ import {sameScope,assertRdgContract} from '../select-frozen.mjs';
 import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts,operationsR126Receipts,operationsR127Receipts,operationsR130Receipts,operationsR134Receipts,operationsR155Receipts,operationsR157Receipts,operationsR159Receipts,validCriterionRevisions,admitReviewedRecords} from './adjudication.mjs';
 import {validAttempt,playBatches,runFronts,scopeKey,nativeAdmissionCandidate,nativeWorkAction,validateWorkQueue} from './production-batches.mjs';
 import {executeOperationsB} from './operations-b-executor.mjs';
-import {bindOperationsIndex,observeOperationsDependencyEvidence,observeOperationsBReceipts} from './criterion-impact.mjs';
+import {bindOperationsIndex,bindCriterionImpactContext,observeOperationsDependencyEvidence,observeOperationsBReceipts} from './criterion-impact.mjs';
 import {operationsR138Receipts} from './operations-r138-adjudication.mjs';
 import {operationsR161Receipts,operationsR166Receipts} from './operations-r161-admission.mjs';
 import {operationsR167Receipts} from './operations-r167-classification-ce.mjs';
@@ -802,14 +802,31 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    const beforeCE=b_execution?assembleDossiers(index,combined,context):initial;
    const classificationCE=f.block_id==='MAT-ARIT-01'?operationsR167Receipts(index,models,historical,beforeCE):[];
    const r223=f.r222_selection_path?operationsR223Receipts(index,models,historical):[];
-   const adjudication=b_execution?assembleDossiers(index,[...combined,...classificationCE,...r223],context):initial;
+   const allReceipts=b_execution?[...combined,...classificationCE,...r223]:prior;
+   const adjudication=b_execution?assembleDossiers(index,allReceipts,context):initial;
    // R161 admitted receipts are now persisted; no repeated generation or log flood.
    need(index.counts.registered_pass===(f.registered_pass??0),'registered ledger and canonical checkpoint disagree');
    const work_queue=prioritizePending(index,loadRepairGroups(f));
-   return {block_id:f.block_id,...index,work_queue,adjudication,b_execution,production_batches:playBatches(index,work_queue,adjudication,models)};
+   const criterionReviewContext=bindCriterionImpactContext(index,context);
+   const readCriterionDependency=path=>{
+    const expected=criterionReviewContext.dependencies[path];
+    return expected
+     ?scopedReviewDependency(f.block_id,path,expected,readFileSync)
+     :readFileSync(path);
+   };
+   const production_batches=playBatches(index,work_queue,adjudication,models,{
+    receipts:allReceipts,context:criterionReviewContext,readDependency:readCriterionDependency,
+    readSource:readFileSync
+   });
+   const criterion_evidence_index=production_batches.criterion_impact?.criterion_evidence_index??[];
+   const criterionEvidenceById=new Map(criterion_evidence_index.map(row=>[row.id,row.criteria]));
+   const indexed={...index,criterion_evidence_index,
+    entries:index.entries.map(entry=>({...entry,criterion_evidence:criterionEvidenceById.get(entry.id)??null}))};
+   return {block_id:f.block_id,...indexed,work_queue,adjudication,b_execution,production_batches};
   });
   const result=executed.results;
   if(executed.errors.length){
+   console.error('STEM_FRONT_ERRORS '+JSON.stringify(executed.errors));
    console.log(JSON.stringify({scope:'partial native observations; global validation failed',fronts:result,front_errors:executed.errors,front_timings:executed.timings,macro:null},null,2));
    throw Error('Independent front validation failed; successful observations retained');
   }

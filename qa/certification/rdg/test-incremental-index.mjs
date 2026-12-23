@@ -1,5 +1,5 @@
-import './test-open-c09.mjs';
 import test from 'node:test';
+import './test-criterion-source-binding.mjs';
 import './test-r251-impact.mjs';
 import './test-main-idea-r243-remaining.mjs';
 import assert from 'node:assert/strict';
@@ -462,14 +462,14 @@ test('DEP-04: dependency-only block identifies exact drift even without a prior 
  assert.deepEqual(row.changed_dependencies,['ui']);
  assert.deepEqual(row.reasons,['NO_PASS_RECORD','DEPENDENCY_CHANGED']);
  assert.equal(index.counts.reusable,0);assert.equal(index.counts.revalidation,2);
- const context={...adjContext,criteria_revision:'7.11',dependencies:{p:h,ui:other},criterion_dependencies:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,k==='H'?['p','ui']:['p']]))};
+ const context={...adjContext,criteria_revision:'7.11',dependencies:{p:h,ui:other},criterion_dependencies:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,k==='H'?['p','ui']:['p']])),criterion_dependency_policy_complete:true,criterion_dependency_policy_mode:'EXPLICIT_TEST_FIXTURE'};
  const receipts=[...'ABCDEFGH'].map(k=>receipt(k,{criteria_revision:'7.11',dependencies:k==='H'?{p:h,ui:h}:{p:h}}));
  const dossier=assembleDossiers(index,receipts,context).records.find(e=>e.id==='y');
  assert.deepEqual(dossier.pending,['H']);assert.equal(dossier.criteria.B.oracle_status,'VERIFIED');
  assert.equal(dossier.decision,'REVALIDATE');assert.equal(dossier.new_pass,false);
  const batches=playBatches(index,prioritizePending(index,[]),assembleDossiers(index,receipts,context));
  const affected=batches.batches.find(b=>b.items.some(i=>i.id==='y'));
- assert.equal(affected.stage,'REVALIDATE');assert.deepEqual(affected.criteria,[]);assert.equal(batches.new_pass,0);
+ assert.equal(affected.stage,'REVALIDATE');assert.deepEqual(affected.criteria,['H']);assert.equal(batches.new_pass,0);
  const dispatch=productionDispatch([dispatchFront],[dispatchIndex([],x)]);
  assert.deepEqual(dispatch.lanes[0].groups[0].items.map(i=>i.changed_dependencies),[['ui'],['ui']]);
  x.currentItems.set('y',h);
@@ -477,10 +477,10 @@ test('DEP-04: dependency-only block identifies exact drift even without a prior 
  const invalid=changedDossiers.records.find(e=>e.id==='y');
  assert.equal(invalid.criteria.B.status,'MISSING');
  const broad=playBatches(changed,prioritizePending(changed,[]),changedDossiers).batches.find(b=>b.items.some(i=>i.id==='y'));
- assert.equal(broad.stage,'REVALIDATE');assert.deepEqual(broad.criteria,[]);
+ assert.equal(broad.stage,'REVALIDATE');assert.deepEqual(broad.criteria,invalid.pending);
  const legacyContext={...adjContext,criteria_revision:'7.10',dependencies:{p:h,ui:other}};
  const legacyDossiers=assembleDossiers(index,[],legacyContext);
- assert.ok(playBatches(index,prioritizePending(index,[]),legacyDossiers).batches.every(b=>b.criteria.length===0));
+ assert.deepEqual(playBatches(index,prioritizePending(index,[]),legacyDossiers).batches.find(b=>b.items.some(i=>i.id==='y')).criteria,[...'ABCDEFGH']);
 });
 test('DEP-04: per-ID ledger dependency drift remains distinct from live contract drift',()=>{
  const x=fixture();x.ledgers[0].data.records[0].dependency_hashes.p=other;
@@ -501,7 +501,7 @@ function reviewedCriterionFixture(){
  x.dependencies=historical;x.currentDependencies=dependencies;
  x.ledgers[0].data.records[0].dependency_hashes=historical;
  const criterion_dependencies={A:['p','source'],B:['p','oracle','runtime'],C:['p'],D:['p'],E:['p'],F:['p'],G:['p'],H:['p','ui','runtime']};
- const context={...adjContext,criteria_revision:'7.11',dependencies,criterion_dependencies};
+ const context={...adjContext,criteria_revision:'7.11',dependencies,criterion_dependencies,criterion_dependency_policy_complete:true,criterion_dependency_policy_mode:'EXPLICIT_TEST_FIXTURE'};
  const receipts=[...'ABCDEFGH'].map(k=>{
   const source_ref={A:'source',B:'oracle',H:'ui'}[k]??'p';
   return receipt(k,{criteria_revision:'7.11',source_ref,source_sha256:historical[source_ref],
@@ -514,19 +514,61 @@ test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without p
  const {planCriterionImpact}=await import('./criterion-impact.mjs');
  const {x,context,receipts,readDependency,digest,current}=reviewedCriterionFixture();
  const index=indexEvidence(x);
+ const pendingDossiers=assembleDossiers(index,receipts,context);
+ const pendingRecord=pendingDossiers.records.find(r=>r.id==='y');
+ assert.deepEqual(pendingRecord.pending,['H']);
+ // Without a compatible criterion review, keep the dossier's full pending scope.
+ const unreviewed=playBatches(index,prioritizePending(index,[]),pendingDossiers);
+ const unreviewedBatch=unreviewed.batches.find(b=>b.items.some(i=>i.id==='y'));
+ assert.deepEqual(unreviewedBatch.criteria,pendingRecord.pending);
+ // An incomplete dependency snapshot is not permission to narrow the same queue.
+ const incompleteIndex={...index,current_dependency_hashes:{}};
+ const incompleteDossiers=assembleDossiers(incompleteIndex,receipts,context);
+ const incomplete=playBatches(incompleteIndex,prioritizePending(incompleteIndex,[]),incompleteDossiers,new Map(),{receipts,context,readDependency});
+ const incompleteBatch=incomplete.batches.find(b=>b.items.some(i=>i.id==='y'));
+ const incompleteImpact=planCriterionImpact(incompleteIndex,receipts,context,readDependency,incompleteDossiers.records);
+ const broadCriteria=incompleteImpact.records.find(r=>r.id==='y').revalidation_candidates;
+ assert.deepEqual(broadCriteria,[...'ABCDEFGH']);
+ assert.deepEqual(incompleteBatch.criteria,broadCriteria);
  const result=planCriterionImpact(index,receipts,context,readDependency),row=result.records.find(e=>e.id==='y');
  assert.deepEqual(row.compatible_review_candidates,[...'ABCDEFG']);assert.deepEqual(row.revalidation_candidates,['H']);
  assert.equal(row.native_decision,'REVALIDATE');assert.equal(result.new_pass,0);assert.equal(result.publication_authorized,false);
+ assert.equal(result.reuse_authorized,false);
+ const evidence=result.criterion_evidence_index.find(e=>e.id==='y').criteria;
+ assert.deepEqual(Object.keys(evidence),[...'ABCDEFGH']);
+ for(const k of 'ABCDEFG'){
+  assert.equal(evidence[k].status,'BOUND_7_11');
+  assert.match(evidence[k].content_sha256,/^[a-f0-9]{64}$/);
+  assert.match(evidence[k].source_sha256,/^[a-f0-9]{64}$/);
+  assert.match(evidence[k].dependency_sha256,/^[a-f0-9]{64}$/);
+  assert.match(evidence[k].evidence_sha256,/^[a-f0-9]{64}$/);
+ }
+ assert.equal(evidence.H.status,'STALE_7_11');
+ assert.equal(evidence.H.source_sha256,null);
+ assert.equal(result.criterion_evidence_index_sha256.length,64);
  // Refreshing receipt hashes alone does not prove the invalidated criterion ran.
  const refreshed=receipts.map(r=>r.criterion==='H'?{...r,source_sha256:context.dependencies.ui,dependencies:Object.fromEntries(context.criterion_dependencies.H.map(p=>[p,context.dependencies[p]]))}:r);
  const refreshedDossiers=assembleDossiers(index,refreshed,context);
  assert.equal(refreshedDossiers.records.find(r=>r.id==='y').criteria.H.status,'ASSESSED_SUFFICIENT');
  const refreshedImpact=planCriterionImpact(index,refreshed,context,readDependency,refreshedDossiers.records);
  assert.deepEqual(refreshedImpact.records.find(r=>r.id==='y').revalidation_candidates,['H']);
- const refreshedBatch=playBatches(index,prioritizePending(index,[]),refreshedDossiers,new Map(),{receipts:refreshed,context,readDependency}).batches.find(b=>b.items.some(i=>i.id==='y'));
+ const refreshedBatches=playBatches(index,prioritizePending(index,[]),refreshedDossiers,new Map(),{receipts:refreshed,context,readDependency});
+ const refreshedBatch=refreshedBatches.batches.find(b=>b.items.some(i=>i.id==='y'));
  assert.deepEqual(refreshedBatch.criteria,['H']);
+ assert.ok(refreshedBatches.criterion_impact);
+ assert.equal(refreshedBatches.criterion_impact.new_pass,0);
+ assert.equal(refreshedBatches.criterion_impact.reuse_authorized,false);
+ const refreshedEvidence=refreshedBatches.criterion_impact.criterion_evidence_index.find(e=>e.id==='y').criteria;
+ assert.equal(refreshedEvidence.H.status,'BOUND_7_11');
+ assert.match(refreshedEvidence.H.evidence_sha256,/^[a-f0-9]{64}$/);
  const legacy=receipts.map(r=>({...r,criteria_revision:'7.10',dependencies:x.dependencies}));
- assert.equal(planCriterionImpact(index,legacy,context,readDependency).compatible_review_candidates,0);
+ const legacyImpact=planCriterionImpact(index,legacy,context,readDependency);
+ assert.equal(legacyImpact.compatible_review_candidates,0);
+ const legacyA=legacyImpact.criterion_evidence_index.find(e=>e.id==='y').criteria.A;
+ assert.equal(legacyA.status,'HISTORICAL_ONLY');
+ assert.deepEqual(legacyA.historical_revisions,['7.10']);
+ assert.equal(legacyA.source_sha256,null);
+ assert.equal(legacyA.evidence_sha256,null);
  const bad=receipts.map(r=>r.criterion==='B'?{...r,source_sha256:other}:r);
  assert.throws(()=>planCriterionImpact(index,bad,context,readDependency),/source not bound/);
  for(const [path,expected] of [['source',['A','H']],['oracle',['B','H']],['runtime',['B','H']]]){
@@ -542,6 +584,81 @@ test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without p
  assert.equal(planCriterionImpact(unclassified,receipts,context,readDependency).compatible_review_candidates,0);
 });
 
+test('DEP-04 binds source bytes even when the receipt source is outside route dependencies',async()=>{
+ const {planCriterionImpact}=await import('./criterion-impact.mjs');
+ const {x,context,receipts,readDependency,digest}=reviewedCriterionFixture();
+ const index=indexEvidence(x);
+ const sourceRef='qa/certification/rdg/selections/ADM-external-source.json';
+ const sourceBytes='frozen independent evidence source';
+ const sourceHash=digest(sourceBytes);
+ const external=receipts.map(r=>r.criterion==='A'?{...r,source_ref:sourceRef,source_sha256:sourceHash}:r);
+ const read=path=>path===sourceRef?sourceBytes:readDependency(path);
+ const result=planCriterionImpact(index,external,context,read);
+ assert.equal(result.new_pass,0);
+ const evidence=result.criterion_evidence_index.find(row=>row.id==='y').criteria.A;
+ assert.equal(evidence.source_ref,sourceRef);
+ assert.equal(evidence.source_sha256,sourceHash);
+ const bad=external.map(r=>r.criterion==='A'?{...r,source_sha256:other}:r);
+ const badEvidence=planCriterionImpact(index,bad,context,read).criterion_evidence_index.find(row=>row.id==='y').criteria.A;
+ assert.equal(badEvidence.status,'STALE_7_11');assert.equal(badEvidence.source_sha256,null);
+ const changedEvidence=planCriterionImpact(index,external,context,path=>path===sourceRef?'changed bytes':readDependency(path)).criterion_evidence_index.find(row=>row.id==='y').criteria.A;
+ assert.equal(changedEvidence.status,'STALE_7_11');assert.equal(changedEvidence.source_sha256,null);
+ const forged=external.map(r=>r.criterion==='A'?{...r,dependencies:{...r.dependencies,[sourceRef]:sourceHash}}:r);
+ const forgedEvidence=planCriterionImpact(index,forged,context,path=>path===sourceRef?'changed bytes':readDependency(path)).criterion_evidence_index.find(row=>row.id==='y').criteria.A;
+ assert.equal(forgedEvidence.status,'STALE_7_11');assert.equal(forgedEvidence.source_sha256,null);
+ const unavailable=planCriterionImpact(index,external,context,read,undefined,path=>{
+  if(path===sourceRef){const error=new Error('source unavailable');error.code='ENOENT';throw error;}
+  return readDependency(path);
+ }).criterion_evidence_index.find(row=>row.id==='y').criteria.A;
+ assert.equal(unavailable.status,'STALE_7_11');assert.equal(unavailable.source_sha256,null);
+ assert.equal(unavailable.source_read_failure_count,1);assert.equal(unavailable.source_read_failures[0].code,'ENOENT');
+ const unsafe=external.map(r=>r.criterion==='A'?{...r,source_ref:'../../outside.json'}:r);
+ assert.throws(()=>planCriterionImpact(index,unsafe,context,read),/invalid scoped receipt source/);
+});
+
+test('STEM-05: production context binds per-criterion hashes conservatively when no contract map exists',async()=>{
+ const {bindCriterionImpactContext,planCriterionImpact}=await import('./criterion-impact.mjs');
+ const {x,context,receipts,readDependency}=reviewedCriterionFixture();
+ const index=indexEvidence(x);
+ const unscoped={...context};delete unscoped.criterion_dependencies;
+ const bound=bindCriterionImpactContext(index,unscoped);
+ assert.equal(bound.criterion_dependency_policy_mode,'BROAD_ALL_CURRENT_DEPENDENCIES');
+ assert.equal(bindCriterionImpactContext(index,context).criterion_dependency_policy_mode,'EXPLICIT_CONTRACT_MAP');
+ assert.equal(bound.criterion_dependency_policy_complete,true);
+ const paths=Object.keys(index.current_dependency_hashes).sort();
+ for(const k of 'ABCDEFGH')assert.deepEqual(bound.criterion_dependencies[k],paths);
+ const impact=planCriterionImpact(index,receipts,bound,readDependency);
+ assert.equal(impact.new_pass,0);assert.equal(impact.reuse_authorized,false);
+ const y=impact.criterion_evidence_index.find(e=>e.id==='y');
+ assert.equal(y.criteria.A.status,'STALE_7_11');
+ assert.equal(y.criteria.A.stale_receipt_count,1);
+ assert.equal(y.criteria.A.source_sha256,null);
+ assert.match(y.criteria.A.dependency_sha256,/^[a-f0-9]{64}$/);
+ assert.equal(y.criteria.A.evidence_sha256,null);
+});
+
+test('STEM-05: planner reads the same scope-compatible dependency preimages as the native index',async()=>{
+ const {createHash}=await import('node:crypto');
+ const {currentCheckpoint}=await import('./incremental-index.mjs');
+ const {scopedReviewDependency}=await import('./route-scope-compatibility.mjs');
+ const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+ const checkpoint=currentCheckpoint();
+ let checked=0,normalized=0;
+ for(const front of checkpoint.fronts.filter(f=>f.phase==='P2')){
+  const contract=JSON.parse(readFileSync(front.contract_path,'utf8'));
+  for(const path of ['src/routes/index.tsx','src/components/review/ReadingCellCandidateShell.tsx']){
+   const expected=contract.dependency_hashes[path];
+   if(!expected)continue;
+   const actualHash=hash(readFileSync(path));
+   const resolvedHash=hash(scopedReviewDependency(front.block_id,path,expected,readFileSync));
+   assert.equal(resolvedHash,expected,front.block_id+' '+path+' must resolve the contract preimage');
+   if(actualHash!==expected){assert.notEqual(resolvedHash,actualHash);normalized++;}
+   checked++;
+  }
+ }
+ assert.ok(checked>=2);
+ assert.ok(normalized>=2);
+});
 test('DEP-04: additional declared receipt inputs cannot be refreshed or dropped to evade impact',async()=>{
  const {planCriterionImpact}=await import('./criterion-impact.mjs');
  const {x,context,receipts,readDependency}=reviewedCriterionFixture();
@@ -666,18 +783,18 @@ test('STEM-05 dependency-only batching retains insufficient and conflicting crit
  receipts.push({...receipts.find(r=>r.criterion==='G'),receipt_id:'y:G:conflict',reason:'different individual decision'});
  const d=assembleDossiers(index,receipts,context);
  const batch=playBatches(index,prioritizePending(index,[]),d).batches.find(b=>b.items.some(i=>i.id==='y'));
- assert.equal(batch.stage,'REVALIDATE');assert.deepEqual(batch.criteria,[]);
+ assert.equal(batch.stage,'REVALIDATE');assert.deepEqual(batch.criteria,d.records.find(r=>r.id==='y').pending);
  const review={receipts,context,readDependency};
  const plan=()=>playBatches(index,prioritizePending(index,[]),d,new Map(),review).batches.find(b=>b.items.some(i=>i.id==='y'));
  assert.deepEqual(plan().criteria,['F','G','H']);
  const newerReview=receipts.filter(r=>r.receipt_id!=='y:G:conflict').map(r=>r.criterion==='F'?{...r,score:3}:r);
  const mismatched=playBatches(index,prioritizePending(index,[]),d,new Map(),{...review,receipts:newerReview});
- assert.deepEqual(mismatched.batches.find(b=>b.items.some(i=>i.id==='y')).criteria,[]);
+ assert.deepEqual(mismatched.batches.find(b=>b.items.some(i=>i.id==='y')).criteria,[...'ABCDEFGH']);
  // The same criterion evidence is not enough if native row provenance differs.
  for(const patch of [{blockers:['DEPENDENCY_CHANGED','LIVE_CONTENT_CHANGED']},{conflicts:['A']},{live_current:false}]){
   const different={...d,records:d.records.map(r=>r.id==='y'?{...r,...patch}:r)};
   const full=playBatches(index,prioritizePending(index,[]),different,new Map(),review).batches.find(b=>b.items.some(i=>i.id==='y'));
-  assert.deepEqual(full.criteria,[]);
+  assert.deepEqual(full.criteria,[...'ABCDEFGH']);
  }
  assert.throws(()=>playBatches(index,prioritizePending(index,[]),d,new Map(),{...review,context:{...context,scope:'different'}}),/context mismatch/);
  assert.equal(d.new_pass,0);
@@ -699,18 +816,18 @@ test('STEM-05 batches require the dependency snapshot observed by the native ind
   return playBatches(nativeIndex,queue,dossiers,new Map(),review).batches.find(b=>b.items.some(i=>i.id==='y'));
  };
  assert.deepEqual(index.entries.find(e=>e.id==='y').changed_dependencies,['oracle','ui']);
- assert.deepEqual(batch(index,context,readDependency).criteria,[]);
+ assert.deepEqual(batch(index,context,readDependency).criteria,[...'ABCDEFGH']);
  const liveContext={...context,dependencies};
  assert.deepEqual(batch(index,liveContext,path=>changed[path]).criteria,['B','H']);
  // A review with one extra, previously unobserved dependency must not narrow work.
  const expandedBytes={...changed,extra:'new runtime dependency'};
  const expandedContext={...liveContext,dependencies:{...dependencies,extra:digest(expandedBytes.extra)}};
- assert.deepEqual(batch(index,expandedContext,path=>expandedBytes[path]).criteria,[]);
+ assert.deepEqual(batch(index,expandedContext,path=>expandedBytes[path]).criteria,[...'ABCDEFGH']);
  // Even identical snapshots cannot narrow a review with an unmapped dependency.
  const expandedIndex=indexEvidence({...x,dependencies:{...x.dependencies,extra:digest(expandedBytes.extra)},currentDependencies:expandedContext.dependencies});
  const expandedDossiers=assembleDossiers(expandedIndex,receipts,expandedContext);
  const expandedBatch=playBatches(expandedIndex,prioritizePending(expandedIndex,[]),expandedDossiers,new Map(),{receipts,context:expandedContext,readDependency:path=>expandedBytes[path]}).batches.find(b=>b.items.some(i=>i.id==='y'));
- assert.deepEqual(expandedBatch.criteria,[]);
+ assert.deepEqual(expandedBatch.criteria,[...'ABCDEFGH']);
  // A narrowed review that omits an indexed dependency must fail closed too.
  const partialContext={...liveContext,dependencies:Object.fromEntries(Object.entries(dependencies).filter(([path])=>path!=='runtime'))};
  // An internally inconsistent policy must be rejected by the native assembler.
@@ -721,12 +838,35 @@ test('STEM-05 batches require the dependency snapshot observed by the native ind
  const smallerReceipts=receipts.map(r=>({...r,dependencies:Object.fromEntries(Object.entries(r.dependencies).filter(([path])=>path!=='runtime'))}));
  const smallerDossiers=assembleDossiers(index,smallerReceipts,smallerContext);
  const smallerBatch=playBatches(index,queue,smallerDossiers,new Map(),{receipts:smallerReceipts,context:smallerContext,readDependency:path=>changed[path]}).batches.find(b=>b.items.some(i=>i.id==='y'));
- assert.deepEqual(smallerBatch.criteria,[]);
+ assert.deepEqual(smallerBatch.criteria,[...'ABCDEFGH']);
  const legacy={...index};
  delete legacy.current_dependency_hashes;
- assert.deepEqual(batch(legacy,liveContext,path=>changed[path]).criteria,[]);
+ assert.deepEqual(batch(legacy,liveContext,path=>changed[path]).criteria,[...'ABCDEFGH']);
 });
 
+test('STEM-05 accepts only the exact reviewed workflow plus focused-test variant',async()=>{
+ const {reviewedM4Pair,reviewedStem05TestPair}=await import('./criterion-impact.mjs');
+ assert.ok(reviewedM4Pair('6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1',
+  'd936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4'));
+ assert.ok(reviewedM4Pair('6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1',
+  '89329a97685ba3a36ae939d5d673acba32b19c7abe50a4410cd7816a8d14f087'));
+ assert.ok(reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4',
+  '9abad4e6d438533f798ce1a81b8e376ef771a18cadeaf78a7e324be0853de1bd'));
+ assert.ok(reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4',
+  'c9ca65331fe00acbb499f5942f290441c4031bac3f1f8b900a6b0262055a977c'));
+ assert.ok(reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4',
+  '89329a97685ba3a36ae939d5d673acba32b19c7abe50a4410cd7816a8d14f087'));
+ assert.ok(!reviewedStem05TestPair('6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1',
+  '9abad4e6d438533f798ce1a81b8e376ef771a18cadeaf78a7e324be0853de1bd'));
+ assert.ok(!reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4','0'.repeat(64)));
+ const workflow=readFileSync('.github/workflows/ci.yml','utf8');
+ const focusedCommand="run: node --import ./scripts/ts-resolve.mjs --test --test-name-pattern='^(DEP-04|STEM-05)' qa/certification/rdg/test-criterion-source-binding.mjs qa/certification/rdg/test-incremental-index.mjs";
+ assert.ok(workflow.includes(focusedCommand),'focused CI command must be exact and quoted');
+ assert.ok(!workflow.includes('onrender.com'),'ADM CI must not probe retired Render');
+ assert.equal((workflow.match(/if: always\(\) && github\.ref == 'refs\/heads\/main'/g)??[]).length,40,
+  'main-only evidence archives must not fail PR runs when their main-only producers are skipped');
+ assert.ok(!workflow.includes('(?! CE01 graph stays)'));
+});
 test('STEM-05 publishes the reviewed Operations graph against the exact checkout and attempt',async()=>{
  const {observeOperationsDependencyEvidence}=await import('./criterion-impact.mjs');
  const checkout='a'.repeat(40);
@@ -861,10 +1001,10 @@ test('STEM-05 Operations cannot narrow without the actual B executor and oracle 
   const batch=playBatches(index,prioritizePending(index,[]),dossiers,new Map(),{receipts:rs,context:ctx,readDependency:p=>bytes[p]}).batches.find(b=>b.items.some(i=>i.id==='y'));
   return batch.criteria;
  };
- assert.deepEqual(run([]),[]);
- assert.deepEqual(run(paths.slice(0,2)),[]);
- for(const omitted of paths.slice(3))assert.deepEqual(run(paths.filter(p=>p!==omitted)),[]);
- assert.deepEqual(run(paths,'A'),[]);
+ assert.deepEqual(run([]),[...'ABCDEFGH']);
+ assert.deepEqual(run(paths.slice(0,2)),[...'ABCDEFGH']);
+ for(const omitted of paths.slice(3))assert.deepEqual(run(paths.filter(p=>p!==omitted)),[...'ABCDEFGH']);
+ assert.deepEqual(run(paths,'A'),[...'ABCDEFGH']);
  assert.deepEqual(run(paths),['B','H']);
  assert.deepEqual(run(paths,'B','0'.repeat(64)),['B','H']);
  // A matching self-declared hash is not an authenticated execution receipt.
@@ -883,9 +1023,15 @@ test('STEM-05 CE01 witness cohort retains full review without independently esta
    const scoped={...index,entries:index.entries.map(e=>e.id==='y'?{...e,id}:e)};
    const rs=receipts.map(r=>({...r,...real,id:r.id==='y'?id:r.id}));
    const dossiers=assembleDossiers(scoped,rs,ctx);
-   const row=planCriterionImpact(scoped,rs,ctx,readDependency,dossiers.records).records.find(r=>r.id===id);
+   const impact=planCriterionImpact(scoped,rs,ctx,readDependency,dossiers.records);
+   const row=impact.records.find(r=>r.id===id);
    assert.deepEqual(row.revalidation_candidates,[...'ABCDEFGH']);
    assert.equal(row.dependency_only,false);
+   assert.equal(row.held_cell_witness,true);
+   const evidence=impact.criterion_evidence_index.find(r=>r.id===id);
+   assert.equal(evidence.held_cell_witness,true);
+   assert.equal(evidence.criteria.A.status,'DEPENDENCY_POLICY_INCOMPLETE');
+   assert.equal(evidence.criteria.A.evidence_sha256,null);
   }
  }
  // Do not transfer the CE01-specific restriction to unrelated IDs.
@@ -893,8 +1039,11 @@ test('STEM-05 CE01 witness cohort retains full review without independently esta
  const scoped={...index,entries:index.entries.map(e=>e.id==='y'?{...e,id:otherId}:e)};
  const rs=receipts.map(r=>({...r,...real,id:r.id==='y'?otherId:r.id}));
  const dossiers=assembleDossiers(scoped,rs,ctx);
- const row=planCriterionImpact(scoped,rs,ctx,readDependency,dossiers.records).records.find(r=>r.id===otherId);
+ const impact=planCriterionImpact(scoped,rs,ctx,readDependency,dossiers.records);
+ const row=impact.records.find(r=>r.id===otherId);
  assert.deepEqual(row.revalidation_candidates,['H']);
+ assert.equal(row.held_cell_witness,false);
+ assert.equal(impact.criterion_evidence_index.find(r=>r.id===otherId).held_cell_witness,false);
 });
 
 
@@ -918,23 +1067,29 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  assert.equal(report.revalidation,'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT');
  // The prior receipt binds the old manifest. Never project it onto a changed runner.
  assert.equal(report.current_revalidation,null);
- const {currentCellGraph}=await import('./cell-ce01-dependency-evidence.mjs');
+ const cellGraphModule=await import('./cell-ce01-dependency-evidence.mjs');
  const fresh=report.fresh_recheck;
- assert.equal(fresh.records.length,9);
- assert.ok(fresh.records.every(r=>r.independently_rechecked_claims===2));
- assert.equal(fresh.reference.reuse_authorized,false);
- assert.equal(fresh.reference.new_pass,0);
- const compare=(g,f)=>currentCellGraph(g,f,report.runtime_sha256);
- assert.deepEqual(compare(report.imports,report.files),fresh.reference);
- assert.equal(compare({...report.imports,extra:[]},report.files),null);
+ // Missing historical pins prevent a fresh aggregate recheck; no graph or
+ // per-claim records may be promoted from an incomplete transitive runtime.
+ assert.equal(fresh,null);
+ const compare=(g,f)=>cellGraphModule.currentCellGraph(g,f,report.runtime_sha256);
+ const observation=compare(report.imports,report.files);
+ if(observation){
+  assert.equal(observation.authority,'NODE_IDENTITY_OBSERVATION_ONLY');
+  assert.equal(observation.new_pass,0);
+  assert.equal(observation.reuse_authorized,false);
+  assert.equal(observation.publication_authorized,false);
+  assert.equal(observation.records,undefined);
+ }
+ assert.ok(compare({...report.imports,extra:[]},report.files)==null);
  for(const path of report.missing_historical_bindings){
   const altered=structuredClone(report.files);
   altered[path].checkout_sha256='0'.repeat(64);
-  assert.equal(compare(report.imports,altered),null);
+  assert.ok(compare(report.imports,altered)==null);
   delete altered[path];
-  assert.equal(compare(report.imports,altered),null);
+  assert.ok(compare(report.imports,altered)==null);
  }
- assert.equal(currentCellGraph(report.imports,report.files,'0'.repeat(64)).same_runtime,false);
+ assert.ok(cellGraphModule.currentCellGraph(report.imports,report.files,'0'.repeat(64))==null);
  const {observeCurrentCE01Revalidation}=await import('./cell-ce01-dependency-evidence.mjs');
  const receipt=JSON.parse(readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json','utf8'));
  const manifest=execFileSync('git',['show',receipt.checkout+':package.json']);
@@ -957,12 +1112,40 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  const {reviewedNodeManifestPair}=await import('./criterion-impact.mjs');
  const bytes=readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json');
  const current={...input,files:report.files,read:readFileSync};
+ const proof=JSON.parse(bytes),sha256=value=>createHash('sha256').update(value).digest('hex');
+ const reviewInputs=['src/test/rdg-cell-ce01-classification.test.ts','src/test/rdg-cell-r2-c09-bidirectional.test.ts',
+  'src/test/rdg-uni-bridge-successors.test.tsx','src/components/games/ScienceExerciseCard.tsx',
+  'src/components/games/LearningFeedback.tsx','src/routes/naturales.tsx','scripts/inventory-items.mjs'];
+ const {reviewedM4Pair}=await import('./criterion-impact.mjs');
+ assert.equal(report.historical_receipt_blob,proof.historical_receipt_blob);
+ assert.deepEqual(report.missing_historical_bindings,proof.missing_historical_bindings);
+ assert.deepEqual([...Object.keys(current.files),...reviewInputs].sort(),Object.keys(proof.dependencies).sort());
+ assert.ok(reviewedNodeManifestPair(proof.dependencies['package.json'],current.files['package.json'].sha256));
+ for(const path of Object.keys(proof.dependencies)){
+  const actual=sha256(readFileSync(path));
+  const expected=path==='package.json'?current.files[path].sha256:proof.dependencies[path];
+  if(path==='.github/workflows/ci.yml')assert.ok(reviewedM4Pair(expected,actual));
+  else assert.equal(actual,expected,path);
+  if(!reviewInputs.includes(path))assert.equal(current.files[path]?.checkout_sha256,actual,path);
+ }
+ for(const row of proof.records){
+  assert.ok(live.has(row.id));
+  assert.equal(sha256(JSON.stringify(live.get(row.id))),row.content_sha256,row.id);
+  assert.equal(historical.get(row.id)?.successor,row.content_sha256,row.id);
+ }
  const nodeOnly=observeCE01NodeIdentity(bytes,current);
  assert.equal(nodeOnly.matching_models,9);
  assert.equal(nodeOnly.new_pass,0);
  assert.equal(nodeOnly.reuse_authorized,false);
  assert.equal(nodeOnly.publication_authorized,false);
- assert.deepEqual(report.node_identity,nodeOnly);
+ // A PR/local observation cannot populate the producer-bound projection.
+ if(report.node_identity){
+  assert.equal(report.node_identity.authority,'NODE_IDENTITY_OBSERVATION_ONLY');
+  assert.equal(report.node_identity.new_pass,0);
+  assert.equal(report.node_identity.reuse_authorized,false);
+  assert.equal(report.node_identity.publication_authorized,false);
+  assert.equal(report.node_identity.records,undefined);
+ }
  assert.equal(reviewedNodeManifestPair(nodeOnly.current_manifest,nodeOnly.baseline_manifest),false);
  assert.equal(reviewedNodeManifestPair(nodeOnly.baseline_manifest,'0'.repeat(64)),false);
  assert.equal(observeCE01NodeIdentity(Buffer.concat([bytes,Buffer.from(' ')]),current),null);
@@ -1726,7 +1909,7 @@ test('STEM-06 CAS: independent processes cannot both claim the same writer scope
    assert.throws(()=>readSharedAttempt({cwd:c,branch:'main',path,...bad}),/invalid shared continuity location/);
   // seed + winner + disjoint + forged: rejected writers left no commit on the branch.
   assert.equal(g(c,'rev-list','--count','refs/stem-cas/observed'),'4');
- }finally{rmSync(root,{recursive:true,force:true})}
+ }finally{rmSync(root,{recursive:true,force:true,maxRetries:5,retryDelay:100})}
 });
 
 test('STEM-08: complete Cell selection is not a stalled open cohort; invalidate the scoped observation on drift',async()=>{

@@ -89,14 +89,15 @@ export function playBatches(index,queue,dossiers,models=new Map(),criterionRevie
  need(dossiers.authority==='DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE'&&dossiers.new_pass===0&&queue.new_pass===0,'invalid native authority');
  const work=validateWorkQueue(index,queue),rows=new Map(index.entries.map(e=>[e.id,e]));
  need(work.size===queue.entries.length&&rows.size===index.entries.length&&work.size===rows.size&&dossiers.records.length===rows.size,'cohort mismatch');
- let scopedReview=new Map();
+ let scopedReview=new Map(),criterion_impact=null;
  if(criterionReview){
-  const {receipts,context,readDependency}=criterionReview;
+  const {receipts,context,readDependency,readSource=readDependency}=criterionReview;
   need(context.scope===dossiers.scope&&context.repository===dossiers.repository&&
     context.criteria_revision===dossiers.criteria_revision,'criterion review context mismatch');
-  const impact=planCriterionImpact(index,receipts,context,readDependency,dossiers.records);
-  scopedReview=new Map(impact.records.filter(row=>row.compatible_review_candidates.length>0&&
-    row.revalidation_candidates.length>0).map(row=>[row.id,row.revalidation_candidates]));
+  criterion_impact=planCriterionImpact(index,receipts,context,readDependency,dossiers.records,readSource);
+  // The planner's revalidation set is authoritative even when no compatible
+  // criterion survives; in that case it deliberately returns the broad set.
+  scopedReview=new Map(criterion_impact.records.map(row=>[row.id,row.revalidation_candidates]));
  }
  const seen=new Set(),tasks=[];
  for(const r of dossiers.records){
@@ -108,7 +109,10 @@ export function playBatches(index,queue,dossiers,models=new Map(),criterionRevie
   if(q.action==='REVALIDAR'){
    stage='REVALIDATE';
    // Use full revalidation unless the explicit review proved narrower impact.
-   missing=scopedReview.get(r.id)??[];
+   const liveContentHold=Array.isArray(e.reasons)&&(
+    e.reasons.includes('LIVE_ID_MISSING')||
+    (e.reasons.includes('LIVE_CONTENT_CHANGED')&&e.live_content_sha256===e.content_sha256));
+   missing=liveContentHold?[]:(scopedReview.has(r.id)?scopedReview.get(r.id):r.pending);
   }
   else if(q.action==='RECONCILIAR_CANDIDATO'){stage='RECONCILE_CANDIDATE';missing=[];}
   else if(q.action==='RESOLVER_BLOQUEO'&&stage!=='REPAIR'){stage='RESOLVE_BLOCKERS';missing=[];}
@@ -121,7 +125,7 @@ export function playBatches(index,queue,dossiers,models=new Map(),criterionRevie
   tasks.push({id:r.id,hash:r.content_sha256,scope:dossiers.scope,stage,criteria:missing,family:models.get(r.id)?.operation});
  }
  const result=buildBatches(tasks);
- return {...result,preserved:rows.size-tasks.length};
+ return {...result,preserved:rows.size-tasks.length,criterion_impact};
 }
 // Independent native work: preserve successful observations even if a sibling
 // fails, but never treat a partial result as a successful global validation.
