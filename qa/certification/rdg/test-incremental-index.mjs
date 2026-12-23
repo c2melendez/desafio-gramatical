@@ -521,6 +521,12 @@ test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without p
  const unreviewed=playBatches(index,prioritizePending(index,[]),pendingDossiers);
  const unreviewedBatch=unreviewed.batches.find(b=>b.items.some(i=>i.id==='y'));
  assert.deepEqual(unreviewedBatch.criteria,pendingRecord.pending);
+ // An incomplete dependency snapshot is not permission to narrow the same queue.
+ const incompleteIndex={...index,current_dependency_hashes:{}};
+ const incompleteDossiers=assembleDossiers(incompleteIndex,receipts,context);
+ const incomplete=playBatches(incompleteIndex,prioritizePending(incompleteIndex,[]),incompleteDossiers,new Map(),{receipts,context,readDependency});
+ const incompleteBatch=incomplete.batches.find(b=>b.items.some(i=>i.id==='y'));
+ assert.deepEqual(incompleteBatch.criteria,incompleteDossiers.records.find(r=>r.id==='y').pending);
  const result=planCriterionImpact(index,receipts,context,readDependency),row=result.records.find(e=>e.id==='y');
  assert.deepEqual(row.compatible_review_candidates,[...'ABCDEFG']);assert.deepEqual(row.revalidation_candidates,['H']);
  assert.equal(row.native_decision,'REVALIDATE');assert.equal(result.new_pass,0);assert.equal(result.publication_authorized,false);
