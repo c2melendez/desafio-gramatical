@@ -271,7 +271,7 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  // not proof of full transitive closure or runtime compatibility.
  const knownOracleCovered=context.scope!=='MAT-ARIT-01'||
   operationsOracleInputs.every(path=>policy.B.includes(path)&&reviewedInput(path,snapshot[path]));
- const completePolicy=context.criterion_dependency_policy_complete!==false&&knownOracleCovered&&observed.every(([path])=>mappedDependencies.has(path));
+ const completePolicy=context.criterion_dependency_policy_complete===true&&knownOracleCovered&&observed.every(([path])=>mappedDependencies.has(path));
  const sameSnapshot=completePolicy&&observed.length>0&&
    observed.length===Object.keys(context.dependencies).length&&
    observed.every(([path,digest])=>hex(digest)&&
@@ -297,7 +297,7 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
     // Until independent execution provenance is bound, affected criteria remain work.
     !policy[k].some(path=>changed.includes(path))&&
     [...(receiptDependencies.get(row.id)?.get(k)??[])].every(path=>own(snapshot,path)&&!changed.includes(path))&&
-    row.criteria[k].status==='ASSESSED_SUFFICIENT'&&
+    row.criteria[k].status==='ASSESSED_SUFFICIENT'&&!row.pending.includes(k)&&
     row.criteria[k].evidence.some(v=>v.criteria_revision==='7.11'&&v.kind==='INDIVIDUAL_CRITERION')&&
     (!nativeById||isDeepStrictEqual(native?.criteria?.[k],row.criteria[k]))&&
     // Operations B requires independent run provenance, not a self-reported hash.
