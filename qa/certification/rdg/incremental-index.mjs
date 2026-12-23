@@ -808,8 +808,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    need(index.counts.registered_pass===(f.registered_pass??0),'registered ledger and canonical checkpoint disagree');
    const work_queue=prioritizePending(index,loadRepairGroups(f));
    const criterionReviewContext=bindCriterionImpactContext(index,context);
+   const readCriterionDependency=path=>scopedReviewDependency(
+    f.block_id,path,criterionReviewContext.dependencies[path],readFileSync
+   );
    const production_batches=playBatches(index,work_queue,adjudication,models,{
-    receipts:allReceipts,context:criterionReviewContext,readDependency:readFileSync
+    receipts:allReceipts,context:criterionReviewContext,readDependency:readCriterionDependency
    });
    const criterion_evidence_index=production_batches.criterion_impact?.criterion_evidence_index??[];
    const criterionEvidenceById=new Map(criterion_evidence_index.map(row=>[row.id,row.criteria]));

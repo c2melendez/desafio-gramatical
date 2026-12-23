@@ -587,6 +587,28 @@ test('STEM-05: production context binds per-criterion hashes conservatively when
  assert.equal(y.criteria.A.evidence_sha256,null);
 });
 
+test('STEM-05: planner reads the same scope-compatible dependency preimages as the native index',async()=>{
+ const {createHash}=await import('node:crypto');
+ const {currentCheckpoint}=await import('./incremental-index.mjs');
+ const {scopedReviewDependency}=await import('./route-scope-compatibility.mjs');
+ const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+ const checkpoint=currentCheckpoint();
+ let checked=0,normalized=0;
+ for(const front of checkpoint.fronts.filter(f=>f.phase==='P2')){
+  const contract=JSON.parse(readFileSync(front.contract_path,'utf8'));
+  for(const path of ['src/routes/index.tsx','src/components/review/ReadingCellCandidateShell.tsx']){
+   const expected=contract.dependency_hashes[path];
+   if(!expected)continue;
+   const actualHash=hash(readFileSync(path));
+   const resolvedHash=hash(scopedReviewDependency(front.block_id,path,expected,readFileSync));
+   assert.equal(resolvedHash,expected,front.block_id+' '+path+' must resolve the contract preimage');
+   if(actualHash!==expected){assert.notEqual(resolvedHash,actualHash);normalized++;}
+   checked++;
+  }
+ }
+ assert.ok(checked>=2);
+ assert.ok(normalized>=2);
+});
 test('DEP-04: additional declared receipt inputs cannot be refreshed or dropped to evade impact',async()=>{
  const {planCriterionImpact}=await import('./criterion-impact.mjs');
  const {x,context,receipts,readDependency}=reviewedCriterionFixture();
