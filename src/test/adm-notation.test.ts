@@ -18,7 +18,7 @@ it("retains source and never interprets arbitrary TeX or HTML",()=>{
 it("consumes the immutable ADM 9.2 revision exactly once per local entry",()=>{
   for(const file of ["PROMPT_EJECUTOR_REPOSITORIO.md","docs/Sistema_modulos_Academia_PHUMA_Play_v7_6.md"]){
     const refs=[...readFileSync(file,"utf8").matchAll(/Academia_Play\/blob\/([^/]+)\/sistema-maestro\/stem\/v2\.2\/PROMPT_ADM\.md/g)];
-    expect(refs.map(r=>r[1])).toEqual(["69e411c4494f40dc495a443116fef560fff9f149"]);
+    expect(refs.map(r=>r[1])).toEqual(["77c1f541ad09b2dcf390ad5d0d007c21038d85ad"]);
   }
 });
 
