@@ -462,7 +462,7 @@ test('DEP-04: dependency-only block identifies exact drift even without a prior 
  assert.deepEqual(row.changed_dependencies,['ui']);
  assert.deepEqual(row.reasons,['NO_PASS_RECORD','DEPENDENCY_CHANGED']);
  assert.equal(index.counts.reusable,0);assert.equal(index.counts.revalidation,2);
- const context={...adjContext,criteria_revision:'7.11',dependencies:{p:h,ui:other},criterion_dependencies:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,k==='H'?['p','ui']:['p']]))};
+ const context={...adjContext,criteria_revision:'7.11',dependencies:{p:h,ui:other},criterion_dependencies:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,k==='H'?['p','ui']:['p']])),criterion_dependency_policy_complete:true,criterion_dependency_policy_mode:'EXPLICIT_TEST_FIXTURE'};
  const receipts=[...'ABCDEFGH'].map(k=>receipt(k,{criteria_revision:'7.11',dependencies:k==='H'?{p:h,ui:h}:{p:h}}));
  const dossier=assembleDossiers(index,receipts,context).records.find(e=>e.id==='y');
  assert.deepEqual(dossier.pending,['H']);assert.equal(dossier.criteria.B.oracle_status,'VERIFIED');
