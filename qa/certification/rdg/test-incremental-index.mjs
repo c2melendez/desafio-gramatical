@@ -828,6 +828,16 @@ test('STEM-05 batches require the dependency snapshot observed by the native ind
  assert.deepEqual(batch(legacy,liveContext,path=>changed[path]).criteria,[]);
 });
 
+test('STEM-05 accepts only the exact reviewed workflow plus focused-test variant',async()=>{
+ const {reviewedM4Pair,reviewedStem05TestPair}=await import('./criterion-impact.mjs');
+ assert.ok(reviewedM4Pair('6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1',
+  'd936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4'));
+ assert.ok(reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4',
+  'a6a52ade373f940ccf0d07b8cd8512ac6f2048f0ac875de8b074aabe5ba5c73d'));
+ assert.ok(!reviewedStem05TestPair('6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1',
+  'a6a52ade373f940ccf0d07b8cd8512ac6f2048f0ac875de8b074aabe5ba5c73d'));
+ assert.ok(!reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4','0'.repeat(64)));
+});
 test('STEM-05 publishes the reviewed Operations graph against the exact checkout and attempt',async()=>{
  const {observeOperationsDependencyEvidence}=await import('./criterion-impact.mjs');
  const checkout='a'.repeat(40);
