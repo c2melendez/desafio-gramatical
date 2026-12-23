@@ -48,8 +48,12 @@ export function reviewedM4Pair(before,after){
   after==='d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4';
 }
 export function reviewedStem05TestPair(before,after){
+ // Reviewed 2026-12-23: Pages-only ADM workflow. The exact variant removes
+ // the retired Render probe and adds the R243 contrast guard; the B executor
+ // command, job identity, runner and runtime inputs remain unchanged.
  return before==='d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4'&&
-  after==='9abad4e6d438533f798ce1a81b8e376ef771a18cadeaf78a7e324be0853de1bd';
+  ['9abad4e6d438533f798ce1a81b8e376ef771a18cadeaf78a7e324be0853de1bd',
+   'c9ca65331fe00acbb499f5942f290441c4031bac3f1f8b900a6b0262055a977c'].includes(after);
 }
 function reviewedInput(path,actual){
  const expected=reviewedOperationsHashes[path];
