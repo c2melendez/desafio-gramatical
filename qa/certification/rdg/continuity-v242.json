@@ -1035,12 +1035,19 @@
         "topic": "Aritmética",
         "subtopic": "Fracciones"
       },
-      "phase": "P1",
+      "phase": "P2",
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/MATEMATICAS-01-Fracciones.json",
       "contract_path": "qa/certification/rdg/contracts/MATEMATICAS-01-Fracciones-R2.json",
-      "next_action": "22-dic-2026 · M2. Sustituye la cola de 90. Play #545 5e596368c52c1cc21f9ad1ccdae624e60a94a329 CI 51223611356 Pages 51225132197 y PAA #367 15f94e537da68fc3538f5b829cbb0f8d156ab029 CI 51223595281 Pages 51224934392, marcadores exactos. PAA #368 19e60b5c037a7699507b4658bcf1c2a990b41514 integra 128 + 22 expedientes de Estudio REVIEW, 50 por nivel. Verificar CI 51247886991 (validate 158299824987, browser-adm 158299824337), Pages y 600 elecciones antes de acreditar publicación. Play #546 vincula R197 y la revisión por ID. SAC: el verificador individual admitía 450 huellas previas alteradas, ahora rechaza 450/450. R6 corrige 43 explicaciones del numerador complementario (11 Clasificar, 16 Quiz, 16 Construir), conserva 407 y las 450 decisiones de modelo R5. Revalidar E/H y exclusividad por nueva huella, conservar la práctica sin activación. Recuperar 24 privados de Simulacro (paquete ea900a030acbf3bd6391230370dbde04ed5ecb067c9f1cfead9867329a93ff72), forma, selección y correspondencia bilateral. Sin PASS nuevos. Consultar recibos de integración de #546 antes de ejecutar.",
-      "c09": "OPEN"
+      "next_action": "M2 · #546 CI 51250227462 Pages 51251372183 artefacto 17628877163. R6 cotejado por ID con 450 expedientes R5, 43 devoluciones revalidadas, oráculo desde estímulo, 9 estratos. Reconciliar selección de práctica por SHA y marcador antes de registrar PASS. PAA #369 6ae9c0871837fef04ee1cde32ab1650357ee0cdf CI 51259710750. Simulacro privado 24/24 en 15 formas con auxiliares. No publicar examen ni claves. Mantener REVIEW de almacenamiento de borrador, pruebas físicas, juicio docente y C09 bilateral.",
+      "c09": "OPEN",
+      "selection_paths": [
+        "qa/certification/rdg/selections/MATEMATICAS-01-Fracciones-R2.json"
+      ],
+      "ledger_paths": [],
+      "selected": 450,
+      "registered_pass": 0,
+      "remaining": 450
     },
     {
       "block_id": "MATEMATICAS-01",

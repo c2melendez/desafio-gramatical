@@ -26,7 +26,8 @@ const inventory=reviewed.map(({id,previous_hash,candidate_hash,objective,lesson,
 if(reviewed.length!==450||new Set(reviewed.map(r=>r.id)).size!==450||
  reviewed.some(r=>r.status!=="REVIEW"||r.model.subtopic!=="Fracciones")||
  createHash("sha256").update(JSON.stringify(inventory)).digest("hex")!=="c91162e3e70f08e19be1fd45b303791f4a763731a219a263f375063d16e459dc")throw Error("Fraction preview drift");
-const fractions=reviewed.map(r=>r.model);
+import {reviewedFractions} from "./qa/certification/rdg/fractions-selection.mjs";
+const fractions=reviewedFractions(reviewed,indexEvidence);
 // The native projector pins all 450 predecessors, including the 15 R244 witnesses.
 const prices=projectPriceRepairs();
 if(prices.length!==450||prices.some(r=>r.status!=="REVIEW"||r.model.subtopic!=="Proporciones"||r.id!==r.model.id))

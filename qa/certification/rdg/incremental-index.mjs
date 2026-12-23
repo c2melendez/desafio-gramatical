@@ -23,9 +23,9 @@ const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 export async function liveInventory(scope,locations=null,models=null,historical=false,revision='current'){
  const [{coverageRows},{pool}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
  const current=new Map();
- if(!historical&&revision==='current'&&scope.area==='matematicas'&&scope.topic==='Aritmética'&&scope.subtopic==='Proporciones'){
-  const {selectProportions}=await import('./proportions-selection.mjs');
-  for(const item of selectProportions()){
+ if(!historical&&revision==='current'&&scope.area==='matematicas'&&scope.topic==='Aritmética'&&['Proporciones','Fracciones'].includes(scope.subtopic)){
+  const select=scope.subtopic==='Fracciones'?(await import('./fractions-selection.mjs')).selectFractions:(await import('./proportions-selection.mjs')).selectProportions;
+  for(const item of select()){
    current.set(item.id,hash(JSON.stringify(item)));
    locations?.set(item.id,JSON.stringify([item.mode,item.level]));
    models?.set(item.id,item);
@@ -743,6 +743,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    const index=await loadOperationalFront(f,locations,models);
    const {current:context,historical}=currentAdjudicationContexts(f.block_id,JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes);
    const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(historical),...operationsR99Receipts(historical),...operationsR113Receipts(historical),...operationsR126Receipts(historical),...operationsR127Receipts(historical),...operationsR130Receipts(historical),...operationsR134Receipts(historical),...operationsR138Receipts(historical,models),...operationsR155Receipts(index,models,historical)]:
+    f.scope.subtopic==='Fracciones'?(await import('./fractions-selection.mjs')).fractionReceipts(context):
     f.scope.subtopic==='Proporciones'?(await import('./proportions-selection.mjs')).proportionsReceipts(context):[];
    const initial=assembleDossiers(index,prior,context);
    const b_execution=f.block_id==='MAT-ARIT-01'?executeOperationsB(index,models,initial,context):null;
