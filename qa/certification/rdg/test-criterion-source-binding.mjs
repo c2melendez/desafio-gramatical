@@ -40,8 +40,15 @@ test('STEM-05 binds source bytes independently and preserves valid per-ID eviden
  assert.equal(result.publication_authorized,false);
  assert.equal(criterion(result,'id-a').status,'BOUND_7_11');
  assert.equal(criterion(result,'id-b').status,'BOUND_7_11');
- assert.ok(criterion(result,'id-a').evidence_sha256);
- assert.ok(criterion(result,'id-b').evidence_sha256);
+ assert.equal(criterion(result,'id-a').source_ref,'source-a.md');
+ assert.equal(criterion(result,'id-a').source_sha256,dependencies['source-a.md']);
+ assert.equal(criterion(result,'id-b').source_ref,'source-b.md');
+ assert.equal(criterion(result,'id-b').source_sha256,dependencies['source-b.md']);
+ for(const id of ['id-a','id-b']){
+  assert.match(criterion(result,id).dependency_sha256,/^[a-f0-9]{64}$/);
+  assert.match(criterion(result,id).evidence_sha256,/^[a-f0-9]{64}$/);
+  assert.deepEqual(criterion(result,id).dependency_paths,['source-a.md','source-b.md']);
+ }
 });
 
 test('STEM-05 invalidates only the ID whose source bytes changed',()=>{
