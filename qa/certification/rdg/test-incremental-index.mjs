@@ -2119,3 +2119,19 @@ test('Fracciones R6: seleccionar solo decisiones individuales y agotar cada estr
  }
  assert.equal(seen.size,450);
 });
+
+test('Fracciones P2: recuperar las 450 decisiones publicadas y rechazar alteraciones',async()=>{
+ const {currentCheckpoint,readNativeLedger,loadOperationalFront}=await import('./incremental-index.mjs');
+ const f=currentCheckpoint().fronts.find(x=>x.scope.subtopic==='Fracciones');
+ const [path]=f.ledger_paths;
+ const data=await readNativeLedger(path);
+ assert.equal(data.records.length,450);
+ assert.equal(new Set(data.records.map(r=>r.evidence_fingerprint.round_position)).size,450);
+ const {counts}=await loadOperationalFront(f);
+ assert.deepEqual(counts,{selected:450,registered_pass:450,reusable:450,revalidation:0,review:0,new_pass:0});
+ for(const mutate of [d=>d.decisions.pop(),d=>d.decisions[0][2]='33333332',d=>d.publication_evidence.deploy_status='FAIL']){
+  const d=JSON.parse(readFileSync(path));mutate(d);
+  await assert.rejects(readNativeLedger(path,k=>k===path?JSON.stringify(d):readFileSync(k)),/admission drift/);
+ }
+ await assert.rejects(readNativeLedger(path,k=>k===f.selection_paths[0]?'[]':readFileSync(k)),/source drift/);
+});

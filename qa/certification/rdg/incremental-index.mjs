@@ -132,8 +132,44 @@ function materializeProportions(data,read){
  return {...data,records};
 }
 
+const fractionsLedger='qa/certification/rdg/evidence/MATEMATICAS-01-Fracciones-P2-pass.json';
+function materializeFractions(data,read){
+ const path='qa/certification/rdg/selections/MATEMATICAS-01-Fracciones-R2.json';
+ const bytes=read(path),p=data.publication_evidence;
+ need(hash(bytes)===data.selection_sha256,'Fracciones source drift');
+ const manifest=JSON.parse(bytes),items=new Map(manifest.items.map(x=>[x.id,x]));
+ need(p.provider==='github-pages'&&p.published_sha===p.revision_docente&&
+  [p.pr_ci_status,p.production_ci_status,p.build_status,p.deploy_status].every(s=>s==='SUCCESS'),'Fracciones Pages');
+ const positions=new Set();
+ need(items.size===450&&data.decisions.length===items.size,'Fracciones coverage');
+ const records=data.decisions.map(([id,content_hash,scores,semantic_status,pos])=>{
+  const q=items.get(id);
+  need(items.delete(id)&&q.content_sha256===content_hash&&q.decision==='ACTIVATION_APPROVED_PENDING_PUBLICATION'&&
+   q.scores===scores&&/^[34]{8}$/.test(scores)&&q.oracle_status==='VERIFIED'&&semantic_status==='PASS_SEMANTIC'&&
+   Number.isInteger(pos)&&pos>0&&pos<=450&&!positions.has(pos),'Fracciones identity '+id);
+  positions.add(pos);
+  const rubric={},criterion_revisions={};
+  for(const [i,key] of [...'ABCDEFGH'].entries()){
+   need(q.reasons[key].trim(),'Fracciones criterion '+id+key);
+   rubric[key]={score:Number(scores[i]),reason:q.reasons[key]};
+   criterion_revisions[key]=data.criteria_revision;
+  }
+  return {id,content_hash,semantic_status,criteria_revision:data.criteria_revision,criterion_revisions,rubric,
+   area:'matematicas',tema:'Aritmética',subtema:'Fracciones',level:q.level,mode:q.mode,objective_ids:q.objective_ids,
+   PC:{status:'VERIFIED_PLAY_LINK',lesson:q.lesson,transfer:q.transfer},PF:'NO_APLICA_JUEGOS',
+   teacher_status:data.teacher_status,empirical_status:data.empirical_status,reason_codes:[],oracle_status:q.oracle_status,
+   dependency_hashes:manifest.rdg_contract.dependency_hashes,evidence_refs:[path],publication_evidence:p,
+   evidence_fingerprint:{id,hash:content_hash,published_sha:p.published_sha,production_ci:p.production_ci,round_position:pos}};
+ });
+ return {...data,records};
+}
+
 export async function readNativeLedger(path,read=path=>readFileSync(path)){
  const bytes=read(path),data=JSON.parse(bytes);
+ if(path===fractionsLedger){
+  need(hash(bytes)==='57ea9c4853ff7f63f2c148fa82b569aa60c2a627bf6edbf20e4cfd2ee2120ebe','Fracciones admission drift');
+  return materializeFractions(data,read);
+ }
  if(path===proportionsLedger){
   need(hash(bytes)==='fb41779a5e43c75814a91b0e156903236253009befa90a6f9359ee21de89b823','Proporciones admission drift');
   return materializeProportions(data,read);
