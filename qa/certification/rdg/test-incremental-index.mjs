@@ -1,4 +1,5 @@
 import test from 'node:test';
+import './test-criterion-source-binding.mjs';
 import './test-r251-impact.mjs';
 import './test-main-idea-r243-remaining.mjs';
 import assert from 'node:assert/strict';
