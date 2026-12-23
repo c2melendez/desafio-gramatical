@@ -589,17 +589,24 @@ test('DEP-04 binds source bytes even when the receipt source is outside route de
  const forged=external.map(r=>r.criterion==='A'?{...r,dependencies:{...r.dependencies,[sourceRef]:sourceHash}}:r);
  const forgedEvidence=planCriterionImpact(index,forged,context,path=>path===sourceRef?'changed bytes':readDependency(path)).criterion_evidence_index.find(row=>row.id==='y').criteria.A;
  assert.equal(forgedEvidence.status,'STALE_7_11');assert.equal(forgedEvidence.source_sha256,null);
+ const unavailable=planCriterionImpact(index,external,context,read,undefined,path=>{
+  if(path===sourceRef){const error=new Error('source unavailable');error.code='ENOENT';throw error;}
+  return readDependency(path);
+ }).criterion_evidence_index.find(row=>row.id==='y').criteria.A;
+ assert.equal(unavailable.status,'STALE_7_11');assert.equal(unavailable.source_sha256,null);
+ assert.equal(unavailable.source_read_failure_count,1);assert.equal(unavailable.source_read_failures[0].code,'ENOENT');
  const unsafe=external.map(r=>r.criterion==='A'?{...r,source_ref:'../../outside.json'}:r);
  assert.throws(()=>planCriterionImpact(index,unsafe,context,read),/invalid scoped receipt source/);
 });
 
-test('STEM-05: production context binds per-criterion hashes conservatively when no reviewed map exists',async()=>{
+test('STEM-05: production context binds per-criterion hashes conservatively when no contract map exists',async()=>{
  const {bindCriterionImpactContext,planCriterionImpact}=await import('./criterion-impact.mjs');
  const {x,context,receipts,readDependency}=reviewedCriterionFixture();
  const index=indexEvidence(x);
  const unscoped={...context};delete unscoped.criterion_dependencies;
  const bound=bindCriterionImpactContext(index,unscoped);
  assert.equal(bound.criterion_dependency_policy_mode,'BROAD_ALL_CURRENT_DEPENDENCIES');
+ assert.equal(bindCriterionImpactContext(index,context).criterion_dependency_policy_mode,'EXPLICIT_CONTRACT_MAP');
  assert.equal(bound.criterion_dependency_policy_complete,true);
  const paths=Object.keys(index.current_dependency_hashes).sort();
  for(const k of 'ABCDEFGH')assert.deepEqual(bound.criterion_dependencies[k],paths);
