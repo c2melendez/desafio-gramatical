@@ -188,7 +188,10 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
   need(createHash('sha256').update(readDependency(path)).digest('hex')===digest,
     'criterion dependency has changed: '+path);
  }
- // Do not narrow historical receipts or infer scope from their own declarations.
+ // Keep historical 7.9/7.10 receipts in the native ledger path. The 7.11
+ // planner consumes only scoped 7.11 receipts and reports legacy revisions
+ // separately; it never reinterprets them under a new policy.
+ const scopedReceipts=receipts.filter(r=>r.criteria_revision==='7.11');
  // Require exact source binding for new scoped receipts; evidence without it
  // is not eligible for this optimization. Preserve the native legacy path.
  for(const r of scopedReceipts){
@@ -196,10 +199,6 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
        r.dependencies[r.source_ref]===r.source_sha256,
        'scoped receipt source not bound to its own dependency hash');
  }
- // Keep historical 7.9/7.10 receipts in the native ledger path. The 7.11
- // planner consumes only scoped 7.11 receipts and reports legacy revisions
- // separately; it never reinterprets historical evidence under a new policy.
- const scopedReceipts=receipts.filter(r=>r.criteria_revision==='7.11');
  const assembled=assembleDossiers(index,scopedReceipts,context);
  const criterion_evidence_index=criterionEvidenceIndex(assembled.records,receipts,context);
  const evidenceById=new Map(criterion_evidence_index.map(row=>[row.id,row.criteria]));
