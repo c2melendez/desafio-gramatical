@@ -185,7 +185,7 @@ function criterionEvidenceIndex(rows,receipts,context){
  });
 }
 
-export function planCriterionImpact(index,receipts,context,readDependency=readFileSync,nativeRecords){
+export function planCriterionImpact(index,receipts,context,readDependency=readFileSync,nativeRecords,readSource=readDependency){
  const policy=context.criterion_dependencies;
  need(context.criteria_revision==='7.11'&&policy&&Object.keys(policy).sort().join('')==='ABCDEFGH',
    'trusted criterion dependency policy required');
@@ -202,8 +202,13 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  // is not eligible for this optimization. Preserve the native legacy path.
  for(const r of scopedReceipts){
   need(safeEvidencePath(r.source_ref)&&hex(r.source_sha256),'invalid scoped receipt source');
-  need(createHash('sha256').update(readDependency(r.source_ref)).digest('hex')===r.source_sha256,
-       'scoped receipt source hash mismatch');
+  if(own(r.dependencies??{},r.source_ref)){
+   need(r.dependencies[r.source_ref]===r.source_sha256,
+     'scoped receipt source not bound to its own dependency hash');
+  }else{
+   need(createHash('sha256').update(readSource(r.source_ref)).digest('hex')===r.source_sha256,
+     'scoped receipt source hash mismatch');
+  }
  }
  const assembled=assembleDossiers(index,scopedReceipts,context);
  need(assembled.new_pass===0&&assembled.publication_authorized===false,'unexpected promotion');

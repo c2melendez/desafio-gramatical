@@ -553,7 +553,7 @@ test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without p
  assert.equal(legacyA.source_sha256,null);
  assert.equal(legacyA.evidence_sha256,null);
  const bad=receipts.map(r=>r.criterion==='B'?{...r,source_sha256:other}:r);
- assert.throws(()=>planCriterionImpact(index,bad,context,readDependency),/source hash mismatch/);
+ assert.throws(()=>planCriterionImpact(index,bad,context,readDependency),/source not bound/);
  for(const [path,expected] of [['source',['A','H']],['oracle',['B','H']],['runtime',['B','H']]]){
   const changed={...current,[path]:'changed bytes'};
   const dependencies={...context.dependencies,[path]:digest(changed[path])};

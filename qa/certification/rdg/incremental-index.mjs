@@ -815,7 +815,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
      :readFileSync(path);
    };
    const production_batches=playBatches(index,work_queue,adjudication,models,{
-    receipts:allReceipts,context:criterionReviewContext,readDependency:readCriterionDependency
+    receipts:allReceipts,context:criterionReviewContext,readDependency:readCriterionDependency,
+    readSource:readFileSync
    });
    const criterion_evidence_index=production_batches.criterion_impact?.criterion_evidence_index??[];
    const criterionEvidenceById=new Map(criterion_evidence_index.map(row=>[row.id,row.criteria]));

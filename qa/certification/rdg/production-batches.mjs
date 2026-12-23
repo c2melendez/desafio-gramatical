@@ -91,10 +91,10 @@ export function playBatches(index,queue,dossiers,models=new Map(),criterionRevie
  need(work.size===queue.entries.length&&rows.size===index.entries.length&&work.size===rows.size&&dossiers.records.length===rows.size,'cohort mismatch');
  let scopedReview=new Map(),criterion_impact=null;
  if(criterionReview){
-  const {receipts,context,readDependency}=criterionReview;
+  const {receipts,context,readDependency,readSource=readDependency}=criterionReview;
   need(context.scope===dossiers.scope&&context.repository===dossiers.repository&&
     context.criteria_revision===dossiers.criteria_revision,'criterion review context mismatch');
-  criterion_impact=planCriterionImpact(index,receipts,context,readDependency,dossiers.records);
+  criterion_impact=planCriterionImpact(index,receipts,context,readDependency,dossiers.records,readSource);
   scopedReview=new Map(criterion_impact.records.filter(row=>row.compatible_review_candidates.length>0&&
     row.revalidation_candidates.length>0).map(row=>[row.id,row.revalidation_candidates]));
  }
