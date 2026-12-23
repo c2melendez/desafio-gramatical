@@ -13,7 +13,8 @@ import {createProportionsPreviewProvider,type ProportionsGameCandidate} from "..
 type ReadingCandidate=ComponentProps<typeof ReadingInference>["item"];
 type CandidateScope="Fracciones · candidatos"|"Proporciones · candidatos"|"Idea principal · candidatos"|"Vocabulario en contexto · candidatos";
 const vocabularyScope="Vocabulario en contexto · dos y tres fuentes";
-type ReviewScope=TeacherGameScope|CandidateScope|typeof vocabularyScope;
+const arithmeticScopes=["Fracciones","Porcentajes"] as const;
+type ReviewScope=typeof arithmeticScopes[number]|TeacherGameScope|CandidateScope|typeof vocabularyScope;
 declare const ADM_TEACHER_CANDIDATE_BATCH:{fractions:readonly ProportionsGameCandidate[];proportions:readonly ProportionsGameCandidate[];idea:readonly ReadingCandidate[];vocabulary:readonly ReadingCandidate[];contrasts:readonly ReadingCandidate[]};
 const batch=typeof ADM_TEACHER_CANDIDATE_BATCH==="undefined"?{fractions:[],proportions:[],idea:[],vocabulary:[],contrasts:[]}:ADM_TEACHER_CANDIDATE_BATCH;
 const selectedProportions=createProportionsPreviewProvider(batch.proportions);
@@ -43,6 +44,9 @@ export function TeacherGameReview(){
    }
    if(scope==="Proporciones"&&batch.proportions.length)
     return {kind:"selected-proportions" as const,rows:selectedProportions.pool("Aritmética",scope,level,mode)};
+   // Use the active pool independently of the 450 R4 fraction proposals.
+   if(scope==="Fracciones"||scope==="Porcentajes")
+    return {kind:"math" as const,rows:mathM3R197CandidatePool("Aritmética",scope,level,mode)};
    const selected=teacherGameScopes.find(s=>s.name===scope)!;
    return selected.kind==="math"
     ? {kind:"math" as const,rows:mathM3R197CandidatePool(selected.topic,selected.name,level,mode)}
@@ -63,9 +67,9 @@ export function TeacherGameReview(){
  const cardKey=(item?.id??"empty")+":"+revision;
  return <main id="contenido-principal" className="mx-auto max-w-3xl px-4 py-6 space-y-5">
   <h1 className="text-3xl font-black">Revisión integral de Juegos</h1>
-  <p>Recorre cada reactivo del banco de juego utilizado por la aplicación, sin selección aleatoria. Puedes probar sus alternativas y volver a cualquier ID. La revisión conserva el historial del estudiante y no concede certificación. En Vocabulario, elige «dos y tres fuentes» para recorrer los 36 ejercicios por nivel. En Fracciones y Proporciones puedes revisar 450 candidatos por subtema. Filtra por nivel y modalidad. Elige «Proporciones · candidatos» para contrastar las mismas fichas de la sesión docente sin modificar el historial.</p>
+  <p>Recorre cada reactivo del banco de juego utilizado por la aplicación, sin selección aleatoria. Puedes probar sus alternativas y volver a cualquier ID. La revisión conserva el historial del estudiante y no concede certificación. En Vocabulario, elige «dos y tres fuentes» para recorrer los 36 ejercicios por nivel. Fracciones y Porcentajes muestran los juegos de práctica. La opción «Fracciones · candidatos» permite comparar otros 450 ejercicios en revisión. Filtra por nivel y modalidad. Elige «Proporciones · candidatos» para contrastar las mismas fichas de la sesión docente sin modificar el historial.</p>
   <div className="grid gap-3 sm:grid-cols-3">
-   <label className="block" htmlFor="teacher-scope">Subtema<select id="teacher-scope" aria-label="Subtema" className="tile block w-full bg-card" value={scope} onChange={e=>selectScope(e.target.value as ReviewScope)}>{teacherGameScopes.map(s=><option key={s.name} value={s.name}>{s.name}</option>)}{batch.contrasts.length>0&&<option value={vocabularyScope}>{vocabularyScope}</option>}{batch.fractions.length>0&&<option value="Fracciones · candidatos">Fracciones · candidatos</option>}{batch.proportions.length>0&&candidateScopes.map(s=><option key={s} value={s}>{s}</option>)}</select></label>
+   <label className="block" htmlFor="teacher-scope">Subtema<select id="teacher-scope" aria-label="Subtema" className="tile block w-full bg-card" value={scope} onChange={e=>selectScope(e.target.value as ReviewScope)}>{teacherGameScopes.map(s=><option key={s.name} value={s.name}>{s.name}</option>)}{batch.fractions.length>0&&arithmeticScopes.map(s=><option key={s} value={s}>{s}</option>)}{batch.contrasts.length>0&&<option value={vocabularyScope}>{vocabularyScope}</option>}{batch.fractions.length>0&&<option value="Fracciones · candidatos">Fracciones · candidatos</option>}{batch.proportions.length>0&&candidateScopes.map(s=><option key={s} value={s}>{s}</option>)}</select></label>
    <label className="block" htmlFor="teacher-level">Nivel<select id="teacher-level" aria-label="Nivel" className="tile block w-full bg-card" value={level} onChange={e=>{setLevel(e.target.value as Level);choose(0);}}>{levels.map(l=><option key={l.value} value={l.value}>{l.label}</option>)}</select></label>
    <label className="block" htmlFor="teacher-mode">Modalidad<select id="teacher-mode" aria-label="Modalidad" className="tile block w-full bg-card" value={mode} onChange={e=>{setMode(e.target.value as Mode);choose(0);}}>{modes.map(m=><option key={m.value} value={m.value} disabled={(scope===vocabularyScope||scope==="Idea principal · candidatos"||scope==="Vocabulario en contexto · candidatos")&&m.value!=="quiz"}>{m.label}</option>)}</select></label>
   </div>

@@ -4,7 +4,7 @@ import temml from '../src/vendor/temml.mjs';
 
 const number = String.raw`\d{1,9}(?:[.,]\d{1,6})?`;
 const word = 'operarios × horas|recursos × tiempo|tasa × máquinas × horas|total − aporte conocido|Precio por entrada × \\d+ \\+ cargo fijo|\\(Precio \\+ cargo fijo\\) × \\d+|0 ÷ a = 0|a ≠ 0';
-const symbol = String.raw`(?:${number}[xng]?|[xng□]|L +${number}|entrada)`;
+const symbol = String.raw`(?:${number}[xng]?|[xng□]|L +${number}|entrada|S(?==)|p(?= *(?:%|\) *(?:%|/)))|\?(?=/\d)|(?<=\d )L)`;
 const token = String.raw`(?:${symbol}(?![\p{L}\d_])|[()\[\]√²³%]|[+−×÷≥=/]|-|\^\d{1,2})`;
 const atoms = new RegExp(String.raw`(?<![\p{L}\p{N}_/^\\])(?:NAD⁺|CO[₂2]|H[₂2]O|O₂|(?:cm|mm|m)[²³]|${word}|a\/\(a\+b\)|b\/a|a\+b|a:b|1:n|\d{1,9}:\d{1,9}|${token}(?: *${token}){0,80})(?![\p{L}\p{N}_/^²³]|[.,]\d)`,'gu');
 const ratio = /(?:razón(?: entre dos cantidades es| concentrado:agua)?|escala(?: es)?|plano|reparto)\s*$/iu;
@@ -26,7 +26,7 @@ function expression(raw) {
   if (raw === 'NAD⁺') return '\\mathrm{NAD}^{+}';
   if (raw === 'O₂') return '\\mathrm{O}_{2}';
   if (/^(cm|mm|m)[²³]$/.test(raw)) return '\\mathrm{'+raw.slice(0,-1)+'}^{'+(raw.endsWith('²')?'2':'3')+'}';
-  if (!/[+−×÷≥=/√²³^%□-]|\d[xng]/.test(raw) || !/[\d□x]/.test(raw)) return;
+  if (!/[+−×÷≥=/√²³^%□-]|\d[xng]/.test(raw) || !/[\d□xp]/.test(raw)) return;
 
   // Keep parentheses and brackets as written. Slash binds just its two
   // operands. Never extend a radical across an ungrouped fraction.
@@ -47,6 +47,8 @@ function expression(raw) {
       if (!grouped && tokens[i]==='/') throw Error('scope');
       return '\\sqrt{'+arg+'}';
     }
+    // An unknown numerator is part of the stimulus, never a hint or input.
+    if (t==='?' || t==='S' || t==='p') return t;
     if (t==='□') return '\\square ';
     if (t==='entrada') return '\\text{entrada}';
     if (!t || !/^(?:[xng]|(?:L +)?\d+(?:[.,]\d+)?[xng]?)$/.test(t)) throw Error('atom');
@@ -69,6 +71,8 @@ function expression(raw) {
       if (['−','-','+'].includes(tokens[i])) out+=operators[tokens[i++]];
       let term=factor();
       if (tokens[i]==='/') { i++; term='\\dfrac{'+term+'}{'+factor()+'}'; }
+      // Litres follow the entire quantity, outside the denominator.
+      if (tokens[i]==='L') { term+='\\,\\mathrm{L}'; i++; }
       out+=term;
       if (tokens[i]==='(' || tokens[i]==='□') continue;
       if (!Object.hasOwn(operators,tokens[i])) break;
@@ -92,7 +96,7 @@ function lines(raw) {
     if (c===')' || c===']') depth--;
     if (depth || i===start || !/[=+−×÷]/.test(c)) continue;
     const left=raw.slice(start,i).trimEnd();
-    if (!/[0-9□xgn²³%)\]]$/.test(left)) continue;
+    if (!/[0-9□xgnL²³%)\]]$/.test(left)) continue;
     if (c!=='=' && left.length<6) continue;
     chunks.push(left);
     if (raw[i-1]===' ') chunks.push(raw.slice(start+left.length,i));

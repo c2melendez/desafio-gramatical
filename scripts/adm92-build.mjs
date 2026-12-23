@@ -21,6 +21,18 @@ export function amsSurface(source) {
     const failed=notation(text,()=>{throw Error('offline')});
     assert.deepEqual(failed,[{raw:text}]);
   }
+  // PR-A6 and the arithmetic pilots share one renderer across both products.
+  for (const [text,count] of [['2/5 = ?/15',2],['p %',0],['(100 − p) %',0],
+      ['(100 + p)/100',1],['S=2/5+4/8',2],['(1/3 L + 1/6 L)',2]]){
+    const pieces=notation(text);
+    assert.equal(pieces.map(p=>p.raw).join(''),text);
+    assert(pieces.every(p=>p.math || !p.raw.trim()),text);
+    assert.equal(pieces.reduce((n,p)=>n+(p.math?.match(/<mfrac>/g)?.length??0),0),count,text);
+    if (text.includes('?')) assert(pieces[0].math.includes('?'));
+    if (text.includes('L')) assert(!pieces.some(p=>/<mn>\d+<\/mn>[^<]*<mi[^>]*>L<\/mi><\/mfrac>/.test(p.math)));
+  }
+  for(const s of ['¿Cuánto es?', 'Grupo S', '7 L de agua', 'informe de p', 'L 168'])
+    assert.deepEqual(notation(s),[{raw:s}]);
   const long='(11 − 5) × x = 115 − 6 − 5 × 11';
   const terms=notation(long);
   assert.equal(terms.map(t=>t.raw).join(''),long);
