@@ -520,13 +520,13 @@ test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without p
  const evidence=result.criterion_evidence_index.find(e=>e.id==='y').criteria;
  assert.deepEqual(Object.keys(evidence),[...'ABCDEFGH']);
  for(const k of 'ABCDEFG'){
-  assert.equal(evidence[k].status,'BOUND_7.11');
+  assert.equal(evidence[k].status,'BOUND_7_11');
   assert.match(evidence[k].content_sha256,/^[a-f0-9]{64}$/);
   assert.match(evidence[k].source_sha256,/^[a-f0-9]{64}$/);
   assert.match(evidence[k].dependency_sha256,/^[a-f0-9]{64}$/);
   assert.match(evidence[k].evidence_sha256,/^[a-f0-9]{64}$/);
  }
- assert.equal(evidence.H.status,'STALE_7.11');
+ assert.equal(evidence.H.status,'STALE_7_11');
  assert.equal(evidence.H.source_sha256,null);
  assert.equal(result.criterion_evidence_index_sha256.length,64);
  // Refreshing receipt hashes alone does not prove the invalidated criterion ran.
@@ -542,7 +542,7 @@ test('DEP-04 integration: actual queue feeds source-bound 7.11 planner without p
  assert.equal(refreshedBatches.criterion_impact.new_pass,0);
  assert.equal(refreshedBatches.criterion_impact.reuse_authorized,false);
  const refreshedEvidence=refreshedBatches.criterion_impact.criterion_evidence_index.find(e=>e.id==='y').criteria;
- assert.equal(refreshedEvidence.H.status,'BOUND_7.11');
+ assert.equal(refreshedEvidence.H.status,'BOUND_7_11');
  assert.match(refreshedEvidence.H.evidence_sha256,/^[a-f0-9]{64}$/);
  const legacy=receipts.map(r=>({...r,criteria_revision:'7.10',dependencies:x.dependencies}));
  const legacyImpact=planCriterionImpact(index,legacy,context,readDependency);
@@ -580,7 +580,7 @@ test('STEM-05: production context binds per-criterion hashes conservatively when
  const impact=planCriterionImpact(index,receipts,bound,readDependency);
  assert.equal(impact.new_pass,0);assert.equal(impact.reuse_authorized,false);
  const y=impact.criterion_evidence_index.find(e=>e.id==='y');
- assert.equal(y.criteria.A.status,'STALE_7.11');
+ assert.equal(y.criteria.A.status,'MISSING_7_11');
  assert.equal(y.criteria.A.source_sha256,null);
  assert.match(y.criteria.A.dependency_sha256,/^[a-f0-9]{64}$/);
  assert.equal(y.criteria.A.evidence_sha256,null);
