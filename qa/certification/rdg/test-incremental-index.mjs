@@ -580,7 +580,8 @@ test('STEM-05: production context binds per-criterion hashes conservatively when
  const impact=planCriterionImpact(index,receipts,bound,readDependency);
  assert.equal(impact.new_pass,0);assert.equal(impact.reuse_authorized,false);
  const y=impact.criterion_evidence_index.find(e=>e.id==='y');
- assert.equal(y.criteria.A.status,'MISSING_7_11');
+ assert.equal(y.criteria.A.status,'STALE_7_11');
+ assert.equal(y.criteria.A.stale_receipt_count,1);
  assert.equal(y.criteria.A.source_sha256,null);
  assert.match(y.criteria.A.dependency_sha256,/^[a-f0-9]{64}$/);
  assert.equal(y.criteria.A.evidence_sha256,null);

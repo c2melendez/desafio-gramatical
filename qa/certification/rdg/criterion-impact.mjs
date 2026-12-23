@@ -159,7 +159,8 @@ function criterionEvidenceIndex(rows,receipts,context){
     .sort((a,b)=>a.source_ref.localeCompare(b.source_ref));
    const historicalRevisions=[...new Set(receipts.filter(r=>r.id===row.id&&r.criterion===k&&['7.9','7.10'].includes(String(r.criteria_revision)))
     .map(r=>String(r.criteria_revision)))].sort();
-   const staleReceipts=(row.stale_receipts??[]).filter(r=>r.criterion===k&&r.criteria_revision==='7.11');
+   const staleReceiptIds=new Set((row.stale_receipts??[]).filter(r=>r.criterion===k).map(r=>r.receipt_id));
+   const staleReceipts=receipts.filter(r=>r.id===row.id&&r.criterion===k&&r.criteria_revision==='7.11'&&staleReceiptIds.has(r.receipt_id));
    const paths=[...new Set(policy[k]??[])].sort();
    const dependencyHashes=Object.fromEntries(paths.filter(path=>hex(context.dependencies?.[path]))
     .map(path=>[path,context.dependencies[path]]));
