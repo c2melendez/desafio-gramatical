@@ -7,7 +7,7 @@ import {
   projectVisibleFractions,
   projectVariedFractions,
 } from "../../qa/certification/rdg/fractions-game-candidates.mjs";
-import { reviewFractions } from "../../qa/certification/rdg/fractions-game-review.mjs";
+import { reviewFractions, verifyFractionLinks } from "../../qa/certification/rdg/fractions-game-review.mjs";
 import type { ProportionsGameCandidate as Candidate } from "../../qa/certification/rdg/proportions-game-preview";
 
 const rows = projectFractionsGames();
@@ -269,4 +269,15 @@ it("Fracciones: evita acertar el MCD por nivel en Construir", () => {
         ).toBeGreaterThan(1);
     }
   }
+});
+
+it("Fracciones: bloquea contenido obsoleto, identidad duplicada y enlaces huérfanos", () => {
+  const first = varied[0]!;
+  const rest = varied.slice(1);
+  const model = { ...first.model, feedbackConcept: first.model.feedbackConcept + "!" };
+  expect(() => verifyFractionLinks([{ ...first, model }, ...rest])).toThrow(/content drift/);
+  expect(() => verifyFractionLinks([first, ...varied])).toThrow(/duplicate fraction ID/);
+  expect(() => verifyFractionLinks([{ ...first, lesson: "FR-A0" }, ...rest])).toThrow(/lesson drift/);
+  expect(() => verifyFractionLinks([{ ...first, transfer: "FR-T0" }, ...rest])).toThrow(/transfer drift/);
+  expect(() => verifyFractionLinks([{ ...first, objective: "FR-00" }, ...rest])).toThrow(/objective drift/);
 });

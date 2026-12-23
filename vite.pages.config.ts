@@ -19,7 +19,9 @@ import {basicMainIdeaChoiceCandidates} from "./src/lib/main-idea-basic-choice-re
 import {intermediateMainIdeaChoiceCandidates} from "./src/lib/main-idea-intermediate-choice-repair.ts";
 import {advancedMainIdeaChoiceCandidates} from "./src/lib/main-idea-advanced-choice-repair.ts";
 import {projectVariedFractions} from "./qa/certification/rdg/fractions-game-candidates.mjs";
+import {verifyFractionLinks} from "./qa/certification/rdg/fractions-game-review.mjs";
 const reviewed=projectVariedFractions();
+verifyFractionLinks(reviewed);
 const inventory=reviewed.map(({id,previous_hash,candidate_hash,objective,lesson,transfer})=>[id,previous_hash,candidate_hash,objective,lesson,transfer]);
 if(reviewed.length!==450||new Set(reviewed.map(r=>r.id)).size!==450||
  reviewed.some(r=>r.status!=="REVIEW"||r.model.subtopic!=="Fracciones")||

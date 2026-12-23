@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { FRACTIONS_REVIEW } from "../../../src/lib/rdg/arithmetic-pilots.ts";
 import { buildBatches } from "./production-batches.mjs";
 
 // Only visible operands enter the solution. The provider is not imported here.
@@ -80,7 +81,42 @@ export function checkVisible(q) {
     }
   }
 }
+// The inventory pin covers declared hashes. Bind each hash to its actual
+// rendered model and both Repaso nodes before trusting that inventory.
+export function verifyFractionLinks(rows) {
+  const { lessons, transfer } = FRACTIONS_REVIEW;
+  const ids = new Set();
+  const coverage = new Map(lessons.map((lesson) => [lesson.id, new Set()]));
+  const transfers = new Set();
+  const modes = ["quiz", "clasificar", "construir"];
+  const levels = ["principiante", "intermedio", "avanzado"];
+  for (const row of rows) {
+    const { model, objective } = row;
+    assert.ok(!ids.has(row.id), "duplicate fraction ID");
+    ids.add(row.id);
+    assert.equal(model.id, row.id, "fraction identity");
+    assert.equal(model.subtopic, "Fracciones");
+    assert.equal(row.status, "REVIEW");
+    assert.equal(createHash("sha256").update(JSON.stringify(model)).digest("hex"),
+      row.candidate_hash, "fraction content drift");
+    assert.equal(model.family, objective, "fraction objective drift");
+    const guide = lessons.find((node) => node.id === row.lesson);
+    const target = transfer.find((node) => node.id === row.transfer);
+    assert.ok(guide?.objectiveIds.includes(objective), "fraction lesson drift");
+    assert.ok(target?.objectiveIds.includes(objective), "fraction transfer drift");
+    assert.ok(modes.includes(model.mode) && levels.includes(model.level));
+    coverage.get(guide.id).add(model.mode + "/" + model.level);
+    transfers.add(target.id);
+  }
+  assert.equal(ids.size, 450);
+  assert.equal(transfers.size, transfer.length);
+  for (const scopes of coverage.values()) {
+    assert.equal(scopes.size, modes.length * levels.length, "fraction coverage gap");
+  }
+}
+
 export function reviewFractions(rows) {
+  verifyFractionLinks(rows);
   const tasks = [];
   for (const row of rows) {
     checkVisible(row.model);
