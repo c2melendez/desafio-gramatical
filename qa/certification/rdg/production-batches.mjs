@@ -89,13 +89,13 @@ export function playBatches(index,queue,dossiers,models=new Map(),criterionRevie
  need(dossiers.authority==='DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE'&&dossiers.new_pass===0&&queue.new_pass===0,'invalid native authority');
  const work=validateWorkQueue(index,queue),rows=new Map(index.entries.map(e=>[e.id,e]));
  need(work.size===queue.entries.length&&rows.size===index.entries.length&&work.size===rows.size&&dossiers.records.length===rows.size,'cohort mismatch');
- let scopedReview=new Map();
+ let scopedReview=new Map(),criterion_impact=null;
  if(criterionReview){
   const {receipts,context,readDependency}=criterionReview;
   need(context.scope===dossiers.scope&&context.repository===dossiers.repository&&
     context.criteria_revision===dossiers.criteria_revision,'criterion review context mismatch');
-  const impact=planCriterionImpact(index,receipts,context,readDependency,dossiers.records);
-  scopedReview=new Map(impact.records.filter(row=>row.compatible_review_candidates.length>0&&
+  criterion_impact=planCriterionImpact(index,receipts,context,readDependency,dossiers.records);
+  scopedReview=new Map(criterion_impact.records.filter(row=>row.compatible_review_candidates.length>0&&
     row.revalidation_candidates.length>0).map(row=>[row.id,row.revalidation_candidates]));
  }
  const seen=new Set(),tasks=[];
@@ -121,7 +121,7 @@ export function playBatches(index,queue,dossiers,models=new Map(),criterionRevie
   tasks.push({id:r.id,hash:r.content_sha256,scope:dossiers.scope,stage,criteria:missing,family:models.get(r.id)?.operation});
  }
  const result=buildBatches(tasks);
- return {...result,preserved:rows.size-tasks.length};
+ return {...result,preserved:rows.size-tasks.length,criterion_impact};
 }
 // Independent native work: preserve successful observations even if a sibling
 // fails, but never treat a partial result as a successful global validation.
