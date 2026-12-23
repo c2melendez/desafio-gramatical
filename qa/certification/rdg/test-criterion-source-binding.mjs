@@ -38,8 +38,8 @@ test('STEM-05 binds source bytes independently and preserves valid per-ID eviden
  assert.equal(result.new_pass,0);
  assert.equal(result.reuse_authorized,false);
  assert.equal(result.publication_authorized,false);
- assert.equal(criterion(result,'id-a').status,'BOUND_7.11');
- assert.equal(criterion(result,'id-b').status,'BOUND_7.11');
+ assert.equal(criterion(result,'id-a').status,'BOUND_7_11');
+ assert.equal(criterion(result,'id-b').status,'BOUND_7_11');
  assert.ok(criterion(result,'id-a').evidence_sha256);
  assert.ok(criterion(result,'id-b').evidence_sha256);
 });
@@ -47,12 +47,12 @@ test('STEM-05 binds source bytes independently and preserves valid per-ID eviden
 test('STEM-05 invalidates only the ID whose source bytes changed',()=>{
  const result=plan(path=>path==='source-a.md'?Buffer.from('changed source'):readDependency(path));
  const a=criterion(result,'id-a'),b=criterion(result,'id-b');
- assert.equal(a.status,'STALE_7.11');
+ assert.equal(a.status,'STALE_7_11');
  assert.equal(a.stale_receipt_count,1);
  assert.equal(a.source_hashes.length,0);
  assert.equal(a.historical_source_hashes.length,1);
  assert.equal(a.evidence_sha256,null);
- assert.equal(b.status,'BOUND_7.11');
+ assert.equal(b.status,'BOUND_7_11');
  assert.equal(b.stale_receipt_count,0);
  assert.ok(b.evidence_sha256);
  assert.equal(result.new_pass,0);
@@ -64,9 +64,9 @@ test('STEM-05 records unreadable source as stale instead of refreshing its decla
   return readDependency(path);
  });
  const a=criterion(result,'id-a'),b=criterion(result,'id-b');
- assert.equal(a.status,'STALE_7.11');
+ assert.equal(a.status,'STALE_7_11');
  assert.deepEqual(a.source_read_failures,[{receipt_id:'id-a:A:7.11',code:'ENOENT'}]);
  assert.equal(a.source_read_failure_count,1);
- assert.equal(b.status,'BOUND_7.11');
+ assert.equal(b.status,'BOUND_7_11');
  assert.equal(result.new_pass,0);
 });
