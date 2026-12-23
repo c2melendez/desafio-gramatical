@@ -836,12 +836,17 @@ test('STEM-05 accepts only the exact reviewed workflow plus focused-test variant
   '9abad4e6d438533f798ce1a81b8e376ef771a18cadeaf78a7e324be0853de1bd'));
  assert.ok(reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4',
   'c9ca65331fe00acbb499f5942f290441c4031bac3f1f8b900a6b0262055a977c'));
+ assert.ok(reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4',
+  '89329a97685ba3a36ae939d5d673acba32b19c7abe50a4410cd7816a8d14f087'));
  assert.ok(!reviewedStem05TestPair('6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1',
   '9abad4e6d438533f798ce1a81b8e376ef771a18cadeaf78a7e324be0853de1bd'));
  assert.ok(!reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4','0'.repeat(64)));
  const workflow=readFileSync('.github/workflows/ci.yml','utf8');
  const focusedCommand="run: node --import ./scripts/ts-resolve.mjs --test --test-name-pattern='^(DEP-04|STEM-05)' qa/certification/rdg/test-criterion-source-binding.mjs qa/certification/rdg/test-incremental-index.mjs";
  assert.ok(workflow.includes(focusedCommand),'focused CI command must be exact and quoted');
+ assert.ok(!workflow.includes('onrender.com'),'ADM CI must not probe retired Render');
+ assert.equal((workflow.match(/if: always\(\) && github\.ref == 'refs\/heads\/main'/g)??[]).length,40,
+  'main-only evidence archives must not fail PR runs when their main-only producers are skipped');
  assert.ok(!workflow.includes('(?! CE01 graph stays)'));
 });
 test('STEM-05 publishes the reviewed Operations graph against the exact checkout and attempt',async()=>{
