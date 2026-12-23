@@ -37,6 +37,8 @@ concurrency:
 
 jobs:
   build:
+    outputs:
+      publish: ${{ steps.publication_scope.outputs.publish }}
     if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -45,6 +47,48 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ env.RELEASE_SHA }}
+          fetch-depth: 2
+      - name: Determine whether this checkout requires a Pages publication
+        id: publication_scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          is_stem_only_path() {
+            case "$1" in
+              .github/workflows/ci.yml|.github/workflows/pages-docente.yml|.github/workflows/stem-audit.yml|qa/certification/rdg/criterion-impact.mjs|qa/certification/rdg/incremental-index.mjs|qa/certification/rdg/production-batches.mjs|qa/certification/rdg/test-criterion-source-binding.mjs|qa/certification/rdg/test-incremental-index.mjs|src/test/rdg-adaptive-v711.test.ts) return 0 ;;
+              *) return 1 ;;
+            esac
+          }
+          publish_required() {
+            [[ $# -gt 0 ]] || return 0
+            local path
+            for path in "$@"; do is_stem_only_path "$path" || return 0; done
+            return 1
+          }
+          # Positive and negative controls for the publication-scope classifier.
+          if publish_required .github/workflows/ci.yml qa/certification/rdg/criterion-impact.mjs src/test/rdg-adaptive-v711.test.ts; then
+            echo 'STEM-only change incorrectly requires publication' >&2; exit 1
+          fi
+          if ! publish_required src/pages-client.tsx; then
+            echo 'Product change incorrectly skips publication' >&2; exit 1
+          fi
+          if ! publish_required; then echo 'Unknown empty scope must fail closed' >&2; exit 1; fi
+          if [[ "$GITHUB_EVENT_NAME" == 'pull_request' ]]; then
+            publish=false
+          elif [[ "$GITHUB_EVENT_NAME" == 'workflow_dispatch' ]]; then
+            publish=true
+          else
+            parent_count=$(git rev-list --parents -n 1 "$RELEASE_SHA" | awk '{print NF-1}')
+            if [[ "$parent_count" -ne 2 ]]; then
+              publish=true
+            else
+              parent=$(git rev-parse "$RELEASE_SHA^1")
+              mapfile -t changed < <(git diff --name-only "$parent" "$RELEASE_SHA")
+              if publish_required "${changed[@]}"; then publish=true; else publish=false; fi
+            fi
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          printf 'PAGES_PUBLICATION_REQUIRED=%s\\n' "$publish"
       - name: Verificar revisión exacta y CI de main
         if: github.event_name != 'pull_request'
         env:
@@ -324,12 +368,12 @@ jobs:
               browser.close()
           PY
       - name: Preparar artefacto Pages
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && steps.publication_scope.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: pages-dist
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && needs.build.outputs.publish == 'true'
     needs: build
     runs-on: ubuntu-latest
     permissions:
