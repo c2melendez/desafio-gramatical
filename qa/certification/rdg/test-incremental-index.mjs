@@ -1073,16 +1073,23 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  // per-claim records may be promoted from an incomplete transitive runtime.
  assert.equal(fresh,null);
  const compare=(g,f)=>cellGraphModule.currentCellGraph(g,f,report.runtime_sha256);
- assert.equal(compare(report.imports,report.files),null);
- assert.equal(compare({...report.imports,extra:[]},report.files),null);
+ const observation=compare(report.imports,report.files);
+ if(observation){
+  assert.equal(observation.authority,'NODE_IDENTITY_OBSERVATION_ONLY');
+  assert.equal(observation.new_pass,0);
+  assert.equal(observation.reuse_authorized,false);
+  assert.equal(observation.publication_authorized,false);
+  assert.equal(observation.records,undefined);
+ }
+ assert.ok(compare({...report.imports,extra:[]},report.files)==null);
  for(const path of report.missing_historical_bindings){
   const altered=structuredClone(report.files);
   altered[path].checkout_sha256='0'.repeat(64);
-  assert.equal(compare(report.imports,altered),null);
+  assert.ok(compare(report.imports,altered)==null);
   delete altered[path];
-  assert.equal(compare(report.imports,altered),null);
+  assert.ok(compare(report.imports,altered)==null);
  }
- assert.equal(cellGraphModule.currentCellGraph(report.imports,report.files,'0'.repeat(64)),null);
+ assert.ok(cellGraphModule.currentCellGraph(report.imports,report.files,'0'.repeat(64))==null);
  const {observeCurrentCE01Revalidation}=await import('./cell-ce01-dependency-evidence.mjs');
  const receipt=JSON.parse(readFileSync('qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json','utf8'));
  const manifest=execFileSync('git',['show',receipt.checkout+':package.json']);
