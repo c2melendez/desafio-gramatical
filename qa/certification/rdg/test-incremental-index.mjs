@@ -501,7 +501,7 @@ function reviewedCriterionFixture(){
  x.dependencies=historical;x.currentDependencies=dependencies;
  x.ledgers[0].data.records[0].dependency_hashes=historical;
  const criterion_dependencies={A:['p','source'],B:['p','oracle','runtime'],C:['p'],D:['p'],E:['p'],F:['p'],G:['p'],H:['p','ui','runtime']};
- const context={...adjContext,criteria_revision:'7.11',dependencies,criterion_dependencies};
+ const context={...adjContext,criteria_revision:'7.11',dependencies,criterion_dependencies,criterion_dependency_policy_complete:true,criterion_dependency_policy_mode:'EXPLICIT_TEST_FIXTURE'};
  const receipts=[...'ABCDEFGH'].map(k=>{
   const source_ref={A:'source',B:'oracle',H:'ui'}[k]??'p';
   return receipt(k,{criteria_revision:'7.11',source_ref,source_sha256:historical[source_ref],
