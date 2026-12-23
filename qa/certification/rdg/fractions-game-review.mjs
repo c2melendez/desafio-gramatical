@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { mathM3R197CandidatePool } from "../../../src/lib/math-m3.ts";
 import { FRACTIONS_REVIEW } from "../../../src/lib/rdg/arithmetic-pilots.ts";
 import { buildBatches } from "./production-batches.mjs";
 
@@ -90,6 +91,18 @@ export function verifyFractionLinks(rows) {
   const transfers = new Set();
   const modes = ["quiz", "clasificar", "construir"];
   const levels = ["principiante", "intermedio", "avanzado"];
+  // The practice route uses R197. A review model has the same ID but its
+  // own hash. Check the predecessor separately, without activating the overlay.
+  const practice = new Map();
+  for (const level of levels) {
+    for (const mode of modes) {
+      const pool = mathM3R197CandidatePool("Aritmética", "Fracciones", level, mode);
+      for (const item of pool) {
+        assert.ok(!practice.has(item.id), "duplicate practice ID");
+        practice.set(item.id, { item, level, mode });
+      }
+    }
+  }
   for (const row of rows) {
     const { model, objective } = row;
     assert.ok(!ids.has(row.id), "duplicate fraction ID");
@@ -100,6 +113,14 @@ export function verifyFractionLinks(rows) {
     assert.equal(createHash("sha256").update(JSON.stringify(model)).digest("hex"),
       row.candidate_hash, "fraction content drift");
     assert.equal(model.family, objective, "fraction objective drift");
+    const base = practice.get(row.id);
+    assert.ok(base, "missing practice ID");
+    assert.equal(model.topic, "Aritmética", "fraction practice topic");
+    assert.equal(model.level, base.level, "fraction practice level");
+    assert.equal(model.mode, base.mode, "fraction practice mode");
+    assert.equal(createHash("sha256").update(JSON.stringify(base.item)).digest("hex"),
+      row.previous_hash, "fraction practice drift");
+    practice.delete(row.id);
     const guide = lessons.find((node) => node.id === row.lesson);
     const target = transfer.find((node) => node.id === row.transfer);
     assert.ok(guide?.objectiveIds.includes(objective), "fraction lesson drift");
@@ -108,6 +129,7 @@ export function verifyFractionLinks(rows) {
     coverage.get(guide.id).add(model.mode + "/" + model.level);
     transfers.add(target.id);
   }
+  assert.equal(practice.size, 0, "unmatched practice ID");
   assert.equal(ids.size, 450);
   assert.equal(transfers.size, transfer.length);
   for (const scopes of coverage.values()) {

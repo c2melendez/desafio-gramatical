@@ -580,3 +580,41 @@ export function projectVariedFractions(rows = projectVisibleFractions()) {
     return { ...successor, r4_hash: row.candidate_hash };
   });
 }
+
+// R6: the distractor is the reduced numerator of the complement, not a count.
+export function projectFractionFeedback(rows = projectVariedFractions()) {
+  const prior = "Contaste las que no germinaron.";
+  function explain(prompt, value, reason) {
+    if (!reason.startsWith(prior)) return reason;
+    const [, total, part] = /^De (\d+) semillas germinaron (\d+)\./.exec(prompt).map(Number);
+    let a = total, b = part;
+    while (b) [a, b] = [b, a % b];
+    const missing = total - part;
+    assert.equal(Number(value), missing / a, "invalid complement numerator");
+    const text = `De las ${total} semillas, ${missing} no germinaron. Al simplificar ${missing}/${total} obtienes ${value}/${total / a}. Se pide el numerador de las que sí germinaron, ${part / a}.`;
+    return text + reason.slice(prior.length);
+  }
+  return rows.map((row) => {
+    const q = row.model;
+    if (q.family !== "FR-01") return row;
+    const model = structuredClone(q);
+    if (q.mode === "clasificar") {
+      for (const { text } of q.assertions) {
+        const reason = q.assertionExplanations[text];
+        if (!reason.startsWith(prior)) continue;
+        const [, value] = /Respuesta propuesta: (\d+)\.$/.exec(text);
+        const revised = explain(text, value, reason);
+        model.assertionExplanations[text] = revised;
+        model.explanation = model.explanation.replace(reason, revised);
+      }
+    } else {
+      for (const value of q.options) {
+        const reason = q.optionExplanations[value];
+        if (reason) model.optionExplanations[value] = explain(q.prompt, value, reason);
+      }
+    }
+    const candidate_hash = hash(model);
+    if (candidate_hash === row.candidate_hash) return row;
+    return { ...row, r5_hash: row.candidate_hash, model, candidate_hash };
+  });
+}
