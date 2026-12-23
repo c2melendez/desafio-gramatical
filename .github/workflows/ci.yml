@@ -194,6 +194,7 @@ jobs:
       - name: R50 - comprobar reconciliación de sucesores sin activación
         run: node --import ./scripts/ts-resolve.mjs qa/certification/rdg/prepare-r50-selection.mjs
       - name: STEM-05 - conservar cola incremental por ID y hash
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: phuma-rdg-incremental-work-queue
