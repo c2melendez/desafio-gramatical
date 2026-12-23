@@ -109,7 +109,8 @@ export function playBatches(index,queue,dossiers,models=new Map(),criterionRevie
   if(q.action==='REVALIDAR'){
    stage='REVALIDATE';
    // Use full revalidation unless the explicit review proved narrower impact.
-   missing=scopedReview.has(r.id)?scopedReview.get(r.id):r.pending;
+   const dependencyOnlyQueue=Array.isArray(e.reasons)&&e.reasons.length>0&&e.reasons.every(reason=>reason==='DEPENDENCY_CHANGED');
+   missing=dependencyOnlyQueue&&scopedReview.has(r.id)?scopedReview.get(r.id):r.pending;
   }
   else if(q.action==='RECONCILIAR_CANDIDATO'){stage='RECONCILE_CANDIDATE';missing=[];}
   else if(q.action==='RESOLVER_BLOQUEO'&&stage!=='REPAIR'){stage='RESOLVE_BLOCKERS';missing=[];}
