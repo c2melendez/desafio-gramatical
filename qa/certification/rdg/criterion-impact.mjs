@@ -163,14 +163,16 @@ function criterionEvidenceIndex(rows,receipts,context){
    const paths=[...new Set(policy[k]??[])].sort();
    const dependencyHashes=Object.fromEntries(paths.filter(path=>hex(context.dependencies?.[path]))
     .map(path=>[path,context.dependencies[path]]));
-   const dependencyComplete=context.criterion_dependency_policy_complete!==false&&paths.length>0&&Object.keys(dependencyHashes).length===paths.length;
-   const dependency_sha256=dependencyComplete?jsonSha256({criterion:k,dependencies:dependencyHashes}):null;
+   const heldCellWitness=context.scope==='NATURALES-01'&&/^science-m1-biologia-celula-clasificar-(principiante|intermedio|avanzado)-[012]$/.test(row.id);
+   const dependencyComplete=context.criterion_dependency_policy_complete!==false&&!heldCellWitness&&paths.length>0&&Object.keys(dependencyHashes).length===paths.length;
+   const dependency_sha256=paths.length&&Object.keys(dependencyHashes).length?
+    jsonSha256({criterion:k,dependencies:dependencyHashes,missing_paths:paths.filter(path=>!hex(context.dependencies?.[path]))}):null;
    const source_set_sha256=sourceHashes.length?jsonSha256({sources:sourceHashes}):null;
    const source_sha256=sourceHashes.length===1?sourceHashes[0].source_sha256:null;
    const status=!dependencyComplete?'DEPENDENCY_POLICY_INCOMPLETE':
     evidence.length===0?(staleReceipts.length?'STALE_7_11':historicalRevisions.length?'HISTORICAL_ONLY':'MISSING_7_11'):
     criterionRow.status==='ASSESSED_SUFFICIENT'&&sourceHashes.length>0?'BOUND_7_11':'REVIEW';
-   const evidence_sha256=evidence.length>0&&hex(row.content_sha256)&&source_set_sha256&&dependency_sha256?
+   const evidence_sha256=evidence.length>0&&dependencyComplete&&hex(row.content_sha256)&&source_set_sha256&&dependency_sha256?
     jsonSha256({id:row.id,criterion:k,criteria_revision:'7.11',content_sha256:row.content_sha256,source_set_sha256,dependency_sha256}):null;
    return [k,{criteria_revision:'7.11',status,content_sha256:row.content_sha256,source_sha256,source_set_sha256,
     source_hashes:sourceHashes,dependency_sha256,dependency_paths:paths,evidence_sha256,
@@ -202,8 +204,6 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
        'scoped receipt source not bound to its own dependency hash');
  }
  const assembled=assembleDossiers(index,scopedReceipts,context);
- const criterion_evidence_index=criterionEvidenceIndex(assembled.records,receipts,context);
- const evidenceById=new Map(criterion_evidence_index.map(row=>[row.id,row.criteria]));
  need(assembled.new_pass===0&&assembled.publication_authorized===false,'unexpected promotion');
  // The reviewed policy is a minimum boundary. A scoped receipt may also
  // declare additional inputs. Preserve that evidence boundary across
@@ -235,6 +235,9 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
    observed.length===Object.keys(context.dependencies).length&&
    observed.every(([path,digest])=>hex(digest)&&
      own(context.dependencies,path)&&context.dependencies[path]===digest);
+ const evidenceContext={...context,criterion_dependency_policy_complete:completePolicy&&sameSnapshot};
+ const criterion_evidence_index=criterionEvidenceIndex(assembled.records,receipts,evidenceContext);
+ const evidenceById=new Map(criterion_evidence_index.map(row=>[row.id,row.criteria]));
  // CE01's witnessed classification evidence has inputs beyond the R205 route
  // contract. Until a separately reviewed dependency policy and authenticated
  // execution receipt exist, do not narrow these nine individual dossiers.
@@ -271,7 +274,7 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  return {authority:'CRITERION_IMPACT_SHADOW_NO_PASS_NO_REUSE',scope:context.scope,
   repository:context.repository,criteria_revision:context.criteria_revision,
   dependency_policy_mode:context.criterion_dependency_policy_mode??'EXPLICIT_REVIEWED',
-  dependency_policy_complete:context.criterion_dependency_policy_complete!==false,
+  dependency_policy_complete:completePolicy&&sameSnapshot,
   criterion_evidence_index,criterion_evidence_index_sha256:jsonSha256(criterion_evidence_index),
   records,observed_ids:records.length,
   compatible_review_candidates:candidates,
