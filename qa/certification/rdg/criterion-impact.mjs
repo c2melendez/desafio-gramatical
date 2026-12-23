@@ -212,8 +212,7 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
   // only when the native index independently records that exact receipt as stale.
   const actualSourceHash=createHash('sha256').update(readSource(r.source_ref)).digest('hex');
   const indexedRow=index.entries.find(entry=>entry.id===r.id);
-  const independentlyStale=(indexedRow?.stale_receipts??[]).some(stale=>
-   stale.criterion===r.criterion&&stale.receipt_id===r.receipt_id);
+  const independentlyStale=(indexedRow?.stale_receipts??[]).includes(r.receipt_id);
   need(actualSourceHash===r.source_sha256||independentlyStale,
    'scoped receipt source hash mismatch');
   if(own(r.dependencies??{},r.source_ref)){
