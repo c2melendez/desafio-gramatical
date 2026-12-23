@@ -9,6 +9,7 @@ import {isDeepStrictEqual} from 'node:util';
 const criteria=[...'ABCDEFGH'];
 const need=(ok,message)=>{if(!ok)throw Error(message)};
 const hex=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
+const jsonSha256=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const own=(x,k)=>Object.hasOwn(x,k);
 // Reviewed local imports of the visible B executor. Both oracle leaves use
 // only built-ins. The workflow, resolver and package mode define execution;
@@ -64,6 +65,24 @@ export function bindOperationsIndex(index,read=readFileSync){
   hashes[path]=digest;
  }
  return {...index,current_dependency_hashes:hashes};
+}
+
+// Bind the existing 7.11 planner to the exact index snapshot. Without a
+// reviewed per-criterion map, all current dependencies apply to every
+// criterion: conservative, explicit, and incapable of narrowing on guesswork.
+export function bindCriterionImpactContext(index,context){
+ const snapshot=index.current_dependency_hashes??{};
+ const base=context.dependencies??{};
+ const baseMatches=Object.entries(base).every(([path,expected])=>snapshot[path]===expected);
+ const complete=baseMatches&&Object.keys(snapshot).length>0;
+ const dependencies=complete?snapshot:base;
+ const paths=Object.keys(dependencies).sort();
+ const criterion_dependencies=context.criterion_dependencies??Object.fromEntries(criteria.map(k=>[k,paths]));
+ const mapped=new Set(Object.values(criterion_dependencies).flat());
+ const covers=Object.keys(snapshot).every(path=>mapped.has(path));
+ return {...context,dependencies,criterion_dependencies,
+  criterion_dependency_policy_mode:context.criterion_dependencies?'EXPLICIT_REVIEWED':'BROAD_ALL_CURRENT_DEPENDENCIES',
+  criterion_dependency_policy_complete:complete&&covers};
 }
 
 // Observed execution identity, not the Node major declared in workflow YAML.
@@ -129,6 +148,37 @@ export function observeOperationsBReceipts(index,models,evidence,inputsMatchChec
  return {...empty,status:'OBSERVED',records,counts};
 }
 
+function criterionEvidenceIndex(rows,receipts,context){
+ const policy=context.criterion_dependencies??{};
+ return rows.map(row=>{
+  const byCriterion=Object.fromEntries(criteria.map(k=>{
+   const criterionRow=row.criteria?.[k]??{};
+   const evidence=(criterionRow.evidence??[]).filter(e=>e.criteria_revision==='7.11'&&e.kind==='INDIVIDUAL_CRITERION');
+   const sourceHashes=[...new Map(evidence.filter(e=>typeof e.source_ref==='string'&&hex(e.source_sha256))
+    .map(e=>[`${e.source_ref}\\0${e.source_sha256}`,{source_ref:e.source_ref,source_sha256:e.source_sha256}])).values()]
+    .sort((a,b)=>a.source_ref.localeCompare(b.source_ref));
+   const historicalRevisions=[...new Set(receipts.filter(r=>r.id===row.id&&r.criterion===k&&['7.9','7.10'].includes(String(r.criteria_revision)))
+    .map(r=>String(r.criteria_revision)))].sort();
+   const paths=[...new Set(policy[k]??[])].sort();
+   const dependencyHashes=Object.fromEntries(paths.filter(path=>hex(context.dependencies?.[path]))
+    .map(path=>[path,context.dependencies[path]]));
+   const dependencyComplete=context.criterion_dependency_policy_complete!==false&&paths.length>0&&Object.keys(dependencyHashes).length===paths.length;
+   const dependency_sha256=dependencyComplete?jsonSha256({criterion:k,dependencies:dependencyHashes}):null;
+   const source_set_sha256=sourceHashes.length?jsonSha256({sources:sourceHashes}):null;
+   const source_sha256=sourceHashes.length===1?sourceHashes[0].source_sha256:null;
+   const status=!dependencyComplete?'DEPENDENCY_POLICY_INCOMPLETE':
+    evidence.length===0?(historicalRevisions.length?'HISTORICAL_ONLY':'MISSING_7_11'):
+    criterionRow.status==='ASSESSED_SUFFICIENT'&&sourceHashes.length>0?'BOUND_7_11':'REVIEW';
+   const evidence_sha256=hex(row.content_sha256)&&source_set_sha256&&dependency_sha256?
+    jsonSha256({id:row.id,criterion:k,criteria_revision:'7.11',content_sha256:row.content_sha256,source_set_sha256,dependency_sha256}):null;
+   return [k,{criteria_revision:'7.11',status,content_sha256:row.content_sha256,source_sha256,source_set_sha256,
+    source_hashes:sourceHashes,dependency_sha256,dependency_paths:paths,evidence_sha256,
+    historical_revisions:historicalRevisions,receipt_count:evidence.length}];
+  }));
+  return {id:row.id,content_sha256:row.content_sha256,criteria:byCriterion};
+ });
+}
+
 export function planCriterionImpact(index,receipts,context,readDependency=readFileSync,nativeRecords){
  const policy=context.criterion_dependencies;
  need(context.criteria_revision==='7.11'&&policy&&Object.keys(policy).sort().join('')==='ABCDEFGH',
@@ -141,13 +191,18 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  // Do not narrow historical receipts or infer scope from their own declarations.
  // Require exact source binding for new scoped receipts; evidence without it
  // is not eligible for this optimization. Preserve the native legacy path.
- for(const r of receipts){
-  if(r.criteria_revision!=='7.11')continue;
+ for(const r of scopedReceipts){
   need(r.dependencies&&own(r.dependencies,r.source_ref)&&
        r.dependencies[r.source_ref]===r.source_sha256,
        'scoped receipt source not bound to its own dependency hash');
  }
- const assembled=assembleDossiers(index,receipts,context);
+ // Keep historical 7.9/7.10 receipts in the native ledger path. The 7.11
+ // planner consumes only scoped 7.11 receipts and reports legacy revisions
+ // separately; it never reinterprets historical evidence under a new policy.
+ const scopedReceipts=receipts.filter(r=>r.criteria_revision==='7.11');
+ const assembled=assembleDossiers(index,scopedReceipts,context);
+ const criterion_evidence_index=criterionEvidenceIndex(assembled.records,receipts,context);
+ const evidenceById=new Map(criterion_evidence_index.map(row=>[row.id,row.criteria]));
  need(assembled.new_pass===0&&assembled.publication_authorized===false,'unexpected promotion');
  // The reviewed policy is a minimum boundary. A scoped receipt may also
  // declare additional inputs. Preserve that evidence boundary across
@@ -155,8 +210,8 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  // Missing or changed extra inputs cannot be hidden by a fresh hash.
  const receiptDependencies=new Map();
  const indexed=new Map(index.entries.map(entry=>[entry.id,entry]));
- for(const r of receipts){
-  if(r.criteria_revision!=='7.11'||r.content_sha256!==indexed.get(r.id)?.content_sha256)continue;
+ for(const r of scopedReceipts){
+  if(r.content_sha256!==indexed.get(r.id)?.content_sha256)continue;
   if(!receiptDependencies.has(r.id))receiptDependencies.set(r.id,new Map());
   const byCriterion=receiptDependencies.get(r.id);
   if(!byCriterion.has(r.criterion))byCriterion.set(r.criterion,new Set());
@@ -174,7 +229,7 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  // not proof of full transitive closure or runtime compatibility.
  const knownOracleCovered=context.scope!=='MAT-ARIT-01'||
   operationsOracleInputs.every(path=>policy.B.includes(path)&&reviewedInput(path,snapshot[path]));
- const completePolicy=knownOracleCovered&&observed.every(([path])=>mappedDependencies.has(path));
+ const completePolicy=context.criterion_dependency_policy_complete!==false&&knownOracleCovered&&observed.every(([path])=>mappedDependencies.has(path));
  const sameSnapshot=completePolicy&&observed.length>0&&
    observed.length===Object.keys(context.dependencies).length&&
    observed.every(([path,digest])=>hex(digest)&&
@@ -208,14 +263,18 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
     compatible_review_candidates:compatible,
     revalidation_candidates:criteria.filter(k=>!compatible.includes(k)),
     native_decision:row.decision,stale_receipt_count:row.stale_receipts.length,
+    criterion_evidence:evidenceById.get(row.id),
     authority:'ADVISORY_ONLY_NO_PASS_NO_REUSE'};
  });
  const candidates=records.reduce((n,r)=>n+r.compatible_review_candidates.length,0);
  return {authority:'CRITERION_IMPACT_SHADOW_NO_PASS_NO_REUSE',scope:context.scope,
   repository:context.repository,criteria_revision:context.criteria_revision,
+  dependency_policy_mode:context.criterion_dependency_policy_mode??'EXPLICIT_REVIEWED',
+  dependency_policy_complete:context.criterion_dependency_policy_complete!==false,
+  criterion_evidence_index,criterion_evidence_index_sha256:jsonSha256(criterion_evidence_index),
   records,observed_ids:records.length,
   compatible_review_candidates:candidates,
   criterion_revalidation_candidates:records.length*8-candidates,
-  new_pass:0,publication_authorized:false,
-  limitations:'Compatible receipt candidates require local review and all native admission/publication gates. Counts are not measured time savings.'};
+  new_pass:0,reuse_authorized:false,publication_authorized:false,
+  limitations:'7.9/7.10 remain historical. Broad dependency policy preserves full revalidation when no reviewed per-criterion map exists. Compatible candidates require local review and all native admission/publication gates; counts are not measured time savings.'};
 }
