@@ -149,7 +149,7 @@ export function observeOperationsBReceipts(index,models,evidence,inputsMatchChec
  return {...empty,status:'OBSERVED',records,counts};
 }
 
-function criterionEvidenceIndex(rows,receipts,context){
+function criterionEvidenceIndex(rows,receipts,context,staleSourceReceiptIds=new Set()){
  const policy=context.criterion_dependencies??{};
  return rows.map(row=>{
   const byCriterion=Object.fromEntries(criteria.map(k=>{
@@ -159,14 +159,17 @@ function criterionEvidenceIndex(rows,receipts,context){
    const receiptSources=receipts.filter(r=>r.id===row.id&&r.criterion===k&&r.criteria_revision==='7.11'&&
     safeEvidencePath(r.source_ref)&&!paths.includes(r.source_ref)&&hex(r.source_sha256))
     .map(r=>({source_ref:r.source_ref,source_sha256:r.source_sha256}));
-   const sourceHashes=[...new Map([...evidence.filter(e=>typeof e.source_ref==='string'&&hex(e.source_sha256))
+   const allSourceHashes=[...new Map([...evidence.filter(e=>typeof e.source_ref==='string'&&hex(e.source_sha256))
     .map(e=>[`${e.source_ref}\\0${e.source_sha256}`,{source_ref:e.source_ref,source_sha256:e.source_sha256}]),
     ...receiptSources.map(e=>[`${e.source_ref}\\0${e.source_sha256}`,e])]).values()]
     .sort((a,b)=>a.source_ref.localeCompare(b.source_ref));
    const historicalRevisions=[...new Set(receipts.filter(r=>r.id===row.id&&r.criterion===k&&['7.9','7.10'].includes(String(r.criteria_revision)))
     .map(r=>String(r.criteria_revision)))].sort();
    const staleReceiptIds=new Set((row.stale_receipts??[]).filter(r=>r.criterion===k).map(r=>r.receipt_id));
-   const staleReceipts=receipts.filter(r=>r.id===row.id&&r.criterion===k&&r.criteria_revision==='7.11'&&staleReceiptIds.has(r.receipt_id));
+   const staleReceipts=receipts.filter(r=>r.id===row.id&&r.criterion===k&&r.criteria_revision==='7.11'&&
+    (staleReceiptIds.has(r.receipt_id)||staleSourceReceiptIds.has(r.receipt_id)));
+   const sourceHashes=staleReceipts.length?[]:allSourceHashes;
+   const historical_source_hashes=staleReceipts.length?allSourceHashes:[];
    const dependencyHashes=Object.fromEntries(paths.filter(path=>hex(context.dependencies?.[path]))
     .map(path=>[path,context.dependencies[path]]));
    const heldCellWitness=context.scope==='NATURALES-01'&&/^science-m1-biologia-celula-clasificar-(principiante|intermedio|avanzado)-[012]$/.test(row.id);
@@ -177,12 +180,13 @@ function criterionEvidenceIndex(rows,receipts,context){
    const source_ref=sourceHashes.length===1?sourceHashes[0].source_ref:null;
    const source_sha256=sourceHashes.length===1?sourceHashes[0].source_sha256:null;
    const status=!dependencyComplete?'DEPENDENCY_POLICY_INCOMPLETE':
-    evidence.length===0?(staleReceipts.length?'STALE_7_11':historicalRevisions.length?'HISTORICAL_ONLY':'MISSING_7_11'):
+    staleReceipts.length?'STALE_7_11':
+    evidence.length===0?(historicalRevisions.length?'HISTORICAL_ONLY':'MISSING_7_11'):
     criterionRow.status==='ASSESSED_SUFFICIENT'&&sourceHashes.length>0?'BOUND_7_11':'REVIEW';
-   const evidence_sha256=evidence.length>0&&dependencyComplete&&hex(row.content_sha256)&&source_set_sha256&&dependency_sha256?
+   const evidence_sha256=evidence.length>0&&staleReceipts.length===0&&dependencyComplete&&hex(row.content_sha256)&&source_set_sha256&&dependency_sha256?
     jsonSha256({id:row.id,criterion:k,criteria_revision:'7.11',content_sha256:row.content_sha256,source_set_sha256,dependency_sha256}):null;
    return [k,{criteria_revision:'7.11',status,content_sha256:row.content_sha256,source_ref,source_sha256,source_set_sha256,
-    source_hashes:sourceHashes,dependency_sha256,dependency_paths:paths,evidence_sha256,
+    source_hashes:sourceHashes,historical_source_hashes,dependency_sha256,dependency_paths:paths,evidence_sha256,
     historical_revisions:historicalRevisions,receipt_count:evidence.length,stale_receipt_count:staleReceipts.length}];
   }));
   const held_cell_witness=context.scope==='NATURALES-01'&&/^science-m1-biologia-celula-clasificar-(principiante|intermedio|avanzado)-[012]$/.test(row.id);
@@ -205,20 +209,18 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  const scopedReceipts=receipts.filter(r=>r.criteria_revision==='7.11');
  // Require exact source binding for new scoped receipts; evidence without it
  // is not eligible for this optimization. Preserve the native legacy path.
+ const staleSourceReceiptIds=new Set();
  for(const r of scopedReceipts){
-  need(safeEvidencePath(r.source_ref)&&hex(r.source_sha256),'invalid scoped receipt source');
-  // A receipt cannot authenticate its own source hash by repeating it in
-  // dependencies. Read the source bytes on every path. A mismatch is allowed
-  // only when the native index independently records that exact receipt as stale.
-  const actualSourceHash=createHash('sha256').update(readSource(r.source_ref)).digest('hex');
-  const indexedRow=index.entries.find(entry=>entry.id===r.id);
-  const independentlyStale=(indexedRow?.stale_receipts??[]).includes(r.receipt_id);
-  need(actualSourceHash===r.source_sha256||independentlyStale,
-   'scoped receipt source hash mismatch');
+  need(safeEvidencePath(r.source_ref)&&hex(r.source_sha256)&&typeof r.receipt_id==='string'&&r.receipt_id.trim(),
+   'invalid scoped receipt source');
+  // The source bytes are authoritative. A mismatch invalidates this receipt
+  // only; it is not silently refreshed from the receipt's self-declared map.
   if(own(r.dependencies??{},r.source_ref)){
    need(r.dependencies[r.source_ref]===r.source_sha256,
      'scoped receipt source not bound to its own dependency hash');
   }
+  const actualSourceHash=createHash('sha256').update(readSource(r.source_ref)).digest('hex');
+  if(actualSourceHash!==r.source_sha256)staleSourceReceiptIds.add(r.receipt_id);
  }
  const assembled=assembleDossiers(index,scopedReceipts,context);
  need(assembled.new_pass===0&&assembled.publication_authorized===false,'unexpected promotion');
@@ -253,7 +255,7 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
    observed.every(([path,digest])=>hex(digest)&&
      own(context.dependencies,path)&&context.dependencies[path]===digest);
  const evidenceContext={...context,criterion_dependency_policy_complete:completePolicy&&sameSnapshot};
- const criterion_evidence_index=criterionEvidenceIndex(assembled.records,receipts,evidenceContext);
+ const criterion_evidence_index=criterionEvidenceIndex(assembled.records,receipts,evidenceContext,staleSourceReceiptIds);
  const evidenceById=new Map(criterion_evidence_index.map(row=>[row.id,row.criteria]));
  // CE01's witnessed classification evidence has inputs beyond the R205 route
  // contract. Until a separately reviewed dependency policy and authenticated
