@@ -8,6 +8,9 @@ import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
+// Enforce the §9.2 scientific/math rendering sweep in the real Pages build.
+execFileSync("bun", ["scripts/adm92-arithmetic.mjs"], { encoding: "utf8", stdio: "inherit" });
+
 // Same native projectors used by M4 and the individual candidate tests.
 // Keep review candidates separate from the selected native reading bank.
 const candidateBatch = execFileSync("bun", ["-e", `
