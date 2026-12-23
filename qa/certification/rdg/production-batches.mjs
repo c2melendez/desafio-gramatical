@@ -109,9 +109,10 @@ export function playBatches(index,queue,dossiers,models=new Map(),criterionRevie
   if(q.action==='REVALIDAR'){
    stage='REVALIDATE';
    // Use full revalidation unless the explicit review proved narrower impact.
-   const liveContentBlocked=Array.isArray(e.reasons)&&e.reasons.some(reason=>
-    reason==='LIVE_CONTENT_CHANGED'||reason==='LIVE_ID_MISSING');
-   missing=liveContentBlocked?[]:(scopedReview.has(r.id)?scopedReview.get(r.id):r.pending);
+   const liveContentHold=Array.isArray(e.reasons)&&(
+    e.reasons.includes('LIVE_ID_MISSING')||
+    (e.reasons.includes('LIVE_CONTENT_CHANGED')&&e.live_current!==false));
+   missing=liveContentHold?[]:(scopedReview.has(r.id)?scopedReview.get(r.id):r.pending);
   }
   else if(q.action==='RECONCILIAR_CANDIDATO'){stage='RECONCILE_CANDIDATE';missing=[];}
   else if(q.action==='RESOLVER_BLOQUEO'&&stage!=='REPAIR'){stage='RESOLVE_BLOCKERS';missing=[];}
