@@ -1823,7 +1823,7 @@ test('STEM-06 CAS: independent processes cannot both claim the same writer scope
    assert.throws(()=>readSharedAttempt({cwd:c,branch:'main',path,...bad}),/invalid shared continuity location/);
   // seed + winner + disjoint + forged: rejected writers left no commit on the branch.
   assert.equal(g(c,'rev-list','--count','refs/stem-cas/observed'),'4');
- }finally{rmSync(root,{recursive:true,force:true})}
+ }finally{rmSync(root,{recursive:true,force:true,maxRetries:5,retryDelay:100})}
 });
 
 test('STEM-08: complete Cell selection is not a stalled open cohort; invalidate the scoped observation on drift',async()=>{

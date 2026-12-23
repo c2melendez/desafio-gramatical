@@ -155,8 +155,9 @@ function criterionEvidenceIndex(rows,receipts,context){
   const byCriterion=Object.fromEntries(criteria.map(k=>{
    const criterionRow=row.criteria?.[k]??{};
    const evidence=(criterionRow.evidence??[]).filter(e=>e.criteria_revision==='7.11'&&e.kind==='INDIVIDUAL_CRITERION');
+   const paths=[...new Set(policy[k]??[])].sort();
    const receiptSources=receipts.filter(r=>r.id===row.id&&r.criterion===k&&r.criteria_revision==='7.11'&&
-    safeEvidencePath(r.source_ref)&&hex(r.source_sha256))
+    safeEvidencePath(r.source_ref)&&!paths.includes(r.source_ref)&&hex(r.source_sha256))
     .map(r=>({source_ref:r.source_ref,source_sha256:r.source_sha256}));
    const sourceHashes=[...new Map([...evidence.filter(e=>typeof e.source_ref==='string'&&hex(e.source_sha256))
     .map(e=>[`${e.source_ref}\\0${e.source_sha256}`,{source_ref:e.source_ref,source_sha256:e.source_sha256}]),
@@ -166,7 +167,6 @@ function criterionEvidenceIndex(rows,receipts,context){
     .map(r=>String(r.criteria_revision)))].sort();
    const staleReceiptIds=new Set((row.stale_receipts??[]).filter(r=>r.criterion===k).map(r=>r.receipt_id));
    const staleReceipts=receipts.filter(r=>r.id===row.id&&r.criterion===k&&r.criteria_revision==='7.11'&&staleReceiptIds.has(r.receipt_id));
-   const paths=[...new Set(policy[k]??[])].sort();
    const dependencyHashes=Object.fromEntries(paths.filter(path=>hex(context.dependencies?.[path]))
     .map(path=>[path,context.dependencies[path]]));
    const heldCellWitness=context.scope==='NATURALES-01'&&/^science-m1-biologia-celula-clasificar-(principiante|intermedio|avanzado)-[012]$/.test(row.id);
