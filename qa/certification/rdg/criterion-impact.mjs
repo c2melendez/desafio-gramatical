@@ -207,12 +207,18 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
  // is not eligible for this optimization. Preserve the native legacy path.
  for(const r of scopedReceipts){
   need(safeEvidencePath(r.source_ref)&&hex(r.source_sha256),'invalid scoped receipt source');
+  // A receipt cannot authenticate its own source hash by repeating it in
+  // dependencies. Read the source bytes on every path. A mismatch is allowed
+  // only when the native index independently records that exact receipt as stale.
+  const actualSourceHash=createHash('sha256').update(readSource(r.source_ref)).digest('hex');
+  const indexedRow=index.entries.find(entry=>entry.id===r.id);
+  const independentlyStale=(indexedRow?.stale_receipts??[]).some(stale=>
+   stale.criterion===r.criterion&&stale.receipt_id===r.receipt_id);
+  need(actualSourceHash===r.source_sha256||independentlyStale,
+   'scoped receipt source hash mismatch');
   if(own(r.dependencies??{},r.source_ref)){
    need(r.dependencies[r.source_ref]===r.source_sha256,
      'scoped receipt source not bound to its own dependency hash');
-  }else{
-   need(createHash('sha256').update(readSource(r.source_ref)).digest('hex')===r.source_sha256,
-     'scoped receipt source hash mismatch');
   }
  }
  const assembled=assembleDossiers(index,scopedReceipts,context);
