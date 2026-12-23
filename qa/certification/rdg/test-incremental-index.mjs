@@ -1766,7 +1766,7 @@ test('STEM-06: canonical RDG writer checks one real frozen selection before CAS'
   const remote=join(root,'review.git'),branch='isolated',expectHead=git('rev-parse','HEAD');
   git('clone','--quiet','--bare','--shared','.',remote);
   git('--git-dir='+remote,'update-ref','refs/heads/'+branch,expectHead);
-  const read=p=>execFileSync('git',['show',expectHead+':'+p]);
+  const read=p=>execFileSync('git',['show',expectHead+':'+p],{maxBuffer:32*1024*1024});
   const before=currentCheckpoint(read);
   const selected=before.fronts.filter(f=>f.phase==='P2').map(f=>JSON.parse(read(f.selection_paths[0])).items[0].id);
   const args={remote,branch,expectHead,ids:selected.slice(0,1),writer:'isolated'};
@@ -2088,4 +2088,34 @@ test('C09 Proporciones | cobertura bilateral por familia, nivel, objetivo e iden
  for(const change of [r=>r.coverage.pop(),r=>r.exam.pop(),r=>r.exam[0].objective='PR-06',r=>r.coverage[0].lesson='PR-A2',r=>r.paa.pages.marker='0'.repeat(40)]){
   const r=structuredClone(front.c09_integral_receipt);change(r);assert.throws(()=>check(r));
  }
+});
+
+test('Fracciones R6: seleccionar solo decisiones individuales y agotar cada estrato antes de repetir',async()=>{
+ const {selectFractions,reviewedFractions}=await import('./fractions-selection.mjs');
+ const {projectFractionFeedback}=await import('./fractions-game-candidates.mjs');
+ const {emptyRotation,selectRotation,recordRotation}=await import('../../../src/lib/rotation.ts');
+ const rows=projectFractionFeedback(),manifest=JSON.parse(readFileSync('qa/certification/rdg/selections/MATEMATICAS-01-Fracciones-R2.json'));
+ const models=reviewedFractions(rows,indexEvidence);
+ for(const mutate of [m=>m.items.pop(),m=>m.items[0]=m.items[1],m=>m.items[0].scores='33333332',
+  m=>m.items[0].content_sha256=rows[0].previous_hash,m=>m.items[0].oracle_status='REVIEW',
+  m=>m.items[0].objective_ids=['FR-06'],m=>m.items[0].decision='REVIEW']){
+  const m=structuredClone(manifest); mutate(m); assert.throws(()=>selectFractions(rows,m));
+ }
+ const seen=new Set();
+ for(const [level,count] of Object.entries({principiante:30,intermedio:50,avanzado:70})){
+  for(const mode of ['quiz','clasificar','construir']){
+   const pool=models.filter(q=>q.level===level&&q.mode===mode);
+   assert.equal(pool.length,count);
+   let state=emptyRotation();
+   for(let i=0;i<count;i+=10){
+    const game=selectRotation(pool,state,10);
+    assert.equal(game.length,10);
+    for(const q of game){
+     assert(!seen.has(q.id));seen.add(q.id);
+     state=recordRotation(state,q.id,false);
+    }
+   }
+  }
+ }
+ assert.equal(seen.size,450);
 });
