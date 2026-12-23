@@ -95,8 +95,9 @@ export function playBatches(index,queue,dossiers,models=new Map(),criterionRevie
   need(context.scope===dossiers.scope&&context.repository===dossiers.repository&&
     context.criteria_revision===dossiers.criteria_revision,'criterion review context mismatch');
   criterion_impact=planCriterionImpact(index,receipts,context,readDependency,dossiers.records,readSource);
-  scopedReview=new Map(criterion_impact.records.filter(row=>row.compatible_review_candidates.length>0)
-    .map(row=>[row.id,row.revalidation_candidates]));
+  // The planner's revalidation set is authoritative even when no compatible
+  // criterion survives; in that case it deliberately returns the broad set.
+  scopedReview=new Map(criterion_impact.records.map(row=>[row.id,row.revalidation_candidates]));
  }
  const seen=new Set(),tasks=[];
  for(const r of dossiers.records){
