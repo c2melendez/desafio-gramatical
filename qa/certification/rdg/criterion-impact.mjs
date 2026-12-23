@@ -69,7 +69,7 @@ export function bindOperationsIndex(index,read=readFileSync){
 }
 
 // Bind the existing 7.11 planner to the exact index snapshot. Without a
-// reviewed per-criterion map, all current dependencies apply to every
+// per-criterion map declared in the versioned contract, all current dependencies apply to every
 // criterion: conservative, explicit, and incapable of narrowing on guesswork.
 export function bindCriterionImpactContext(index,context){
  const snapshot=index.current_dependency_hashes??{};
