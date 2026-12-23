@@ -22,14 +22,15 @@ const levelKey=level=>level==='principiante'?'basico':level;
 const familyKey=q=>typeof q.familyId==='string'&&q.familyId.trim()?q.familyId:
  typeof q.family==='string'&&q.family.trim()?q.family:null;
 const records=bank.flatMap(q=>(q.mode==='clasificar'?q.assertions.map(a=>task(a.text)):[q.prompt]).map((s,i)=>{
- const visible={...q,prompt:[q.passage,s].filter(Boolean).join(' ')};
+ const visible={...q,prompt:s};
+ const fullVisiblePrompt=[q.passage,s].filter(Boolean).join(' ');
  return {id:q.id,decision:i,level:q.level,level_key:levelKey(q.level),mode:q.mode,
   scope:JSON.stringify([q.area,q.topic,q.subtopic]),family:familyKey(q),
   content_sha256:manifest.get(q.id),
   r64_transfer:repaired.get(q.id)?.assertion.text===q.assertions[i]?.text&&q.mode==='clasificar',
   task_sha256:sha(canonicalPrompt(s)),
   structure_sha256:sha(canonicalPrompt(s).replace(/\d+(?:[.,]\d+)?/g,'#')),
-  prompt_sha256:sha(canonicalPrompt(visible.prompt)),
+  prompt_sha256:sha(canonicalPrompt(fullVisiblePrompt)),
   visual_present:q.visual!==undefined&&q.visual!==null,
   visual_sha256:sha(JSON.stringify(q.visual??null)),
   stimulus_sha256:sha(stimulusKey(visible)),
