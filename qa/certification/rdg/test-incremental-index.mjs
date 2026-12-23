@@ -1766,7 +1766,7 @@ test('STEM-06: canonical RDG writer checks one real frozen selection before CAS'
   const remote=join(root,'review.git'),branch='isolated',expectHead=git('rev-parse','HEAD');
   git('clone','--quiet','--bare','--shared','.',remote);
   git('--git-dir='+remote,'update-ref','refs/heads/'+branch,expectHead);
-  const read=p=>execFileSync('git',['show',expectHead+':'+p]);
+  const read=p=>execFileSync('git',['show',expectHead+':'+p],{maxBuffer:32*1024*1024});
   const before=currentCheckpoint(read);
   const selected=before.fronts.filter(f=>f.phase==='P2').map(f=>JSON.parse(read(f.selection_paths[0])).items[0].id);
   const args={remote,branch,expectHead,ids:selected.slice(0,1),writer:'isolated'};
