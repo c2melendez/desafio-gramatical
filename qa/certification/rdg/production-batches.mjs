@@ -95,8 +95,8 @@ export function playBatches(index,queue,dossiers,models=new Map(),criterionRevie
   need(context.scope===dossiers.scope&&context.repository===dossiers.repository&&
     context.criteria_revision===dossiers.criteria_revision,'criterion review context mismatch');
   criterion_impact=planCriterionImpact(index,receipts,context,readDependency,dossiers.records,readSource);
-  scopedReview=new Map(criterion_impact.records.filter(row=>row.compatible_review_candidates.length>0&&
-    row.revalidation_candidates.length>0).map(row=>[row.id,row.revalidation_candidates]));
+  scopedReview=new Map(criterion_impact.records.filter(row=>row.compatible_review_candidates.length>0)
+    .map(row=>[row.id,row.revalidation_candidates]));
  }
  const seen=new Set(),tasks=[];
  for(const r of dossiers.records){
@@ -108,7 +108,7 @@ export function playBatches(index,queue,dossiers,models=new Map(),criterionRevie
   if(q.action==='REVALIDAR'){
    stage='REVALIDATE';
    // Use full revalidation unless the explicit review proved narrower impact.
-   missing=scopedReview.get(r.id)??[];
+   missing=scopedReview.has(r.id)?scopedReview.get(r.id):r.pending;
   }
   else if(q.action==='RECONCILIAR_CANDIDATO'){stage='RECONCILE_CANDIDATE';missing=[];}
   else if(q.action==='RESOLVER_BLOQUEO'&&stage!=='REPAIR'){stage='RESOLVE_BLOCKERS';missing=[];}
