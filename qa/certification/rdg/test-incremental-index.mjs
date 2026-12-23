@@ -832,6 +832,8 @@ test('STEM-05 accepts only the exact reviewed workflow plus focused-test variant
  const {reviewedM4Pair,reviewedStem05TestPair}=await import('./criterion-impact.mjs');
  assert.ok(reviewedM4Pair('6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1',
   'd936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4'));
+ assert.ok(reviewedM4Pair('6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1',
+  '89329a97685ba3a36ae939d5d673acba32b19c7abe50a4410cd7816a8d14f087'));
  assert.ok(reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4',
   '9abad4e6d438533f798ce1a81b8e376ef771a18cadeaf78a7e324be0853de1bd'));
  assert.ok(reviewedStem05TestPair('d936364deb2e95ecf12aba65949f34f43a7965699e864730c0a53bbf26ce6eb4',
