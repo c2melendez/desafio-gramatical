@@ -2135,3 +2135,20 @@ test('Fracciones P2: recuperar las 450 decisiones publicadas y rechazar alteraci
  }
  await assert.rejects(readNativeLedger(path,k=>k===f.selection_paths[0]?'[]':readFileSync(k)),/source drift/);
 });
+
+test('Porcentajes P2 · reconstrucción por caso, contratos e identidad',async()=>{
+ const {percentages}=await import('./percentages-games.mjs');
+ const {inspect}=await import('./percentages-review.mjs');
+ const {selectPercentages,reviewedPercentages}=await import('./percentages-selection.mjs');
+ const rows=percentages();
+ assert.equal(reviewedPercentages(indexEvidence).length,450);
+ for(const {model:q} of rows){
+  const altered=structuredClone(q);
+  if(q.mode==='clasificar')altered.assertions[1].truth=!altered.assertions[1].truth;
+  else if(q.mode==='construir')altered.steps[0].answerIndex=(q.steps[0].answerIndex+1)%4;
+  else altered.expected='0';
+  assert.throws(()=>inspect(altered));
+ }
+ rows[0].model.options[0]='0';
+ assert.throws(()=>selectPercentages(rows));
+});

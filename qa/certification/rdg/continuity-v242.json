@@ -1058,12 +1058,19 @@
         "topic": "Aritmética",
         "subtopic": "Porcentajes"
       },
-      "phase": "P1",
+      "phase": "P2",
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/MATEMATICAS-01-Porcentajes.json",
       "contract_path": "qa/certification/rdg/contracts/MATEMATICAS-01-Porcentajes-R2.json",
-      "next_action": "Consumir Repaso publicado y 150 candidatos de Estudio R207 existentes en PAA. Reutilizar las reparaciones de distractores ya integradas, reconciliar selección y PC/PF, G→H→E→F. Mantener REVIEW hasta admisión y publicación.",
-      "c09": "OPEN"
+      "next_action": "M2 · Cotejar los 450 expedientes PC por hash con la cola integrada, Chromium y Pages exacto. Reconciliar Estudio R207 PAA #372 y reservar Simulacro. Fracciones H físico REVIEW. Sin autorización de examen.",
+      "c09": "OPEN",
+      "selection_paths": [
+        "qa/certification/rdg/selections/MATEMATICAS-01-Porcentajes-R2.json"
+      ],
+      "ledger_paths": [],
+      "selected": 450,
+      "registered_pass": 0,
+      "remaining": 450
     },
     {
       "block_id": "ESPANOL-01",

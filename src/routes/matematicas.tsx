@@ -17,9 +17,9 @@ import {selectOperationsRotation} from "@/lib/operations-rotation";
 
 import {createProportionsPreviewProvider,type ProportionsGameCandidate} from "../../qa/certification/rdg/proportions-game-preview";
 // Pages only. Keep the scoring/history path separate from the isolated M4 preview.
-declare const ADM_TEACHER_CANDIDATE_BATCH: {proportions: ProportionsGameCandidate[]; fractions: ProportionsGameCandidate[]};
+declare const ADM_TEACHER_CANDIDATE_BATCH: {percentages: ProportionsGameCandidate[]; proportions: ProportionsGameCandidate[]; fractions: ProportionsGameCandidate[]};
 const selected = typeof ADM_TEACHER_CANDIDATE_BATCH === "undefined" ? undefined
- : createProportionsPreviewProvider([...ADM_TEACHER_CANDIDATE_BATCH.proportions,...ADM_TEACHER_CANDIDATE_BATCH.fractions]);
+ : createProportionsPreviewProvider([...ADM_TEACHER_CANDIDATE_BATCH.percentages,...ADM_TEACHER_CANDIDATE_BATCH.proportions,...ADM_TEACHER_CANDIDATE_BATCH.fractions]);
 
 export const Route=createFileRoute("/matematicas")({
  validateSearch:(s:Record<string,unknown>):{subtema:string;modo:Mode;nivel:Level}=>({
@@ -59,7 +59,7 @@ export function MathPlaySession({selection:{subtema,modo,nivel},preview}:{
  const advanced=useRef(-1);
  const attemptId=useRef("");
  const previewRotations=useRef(new Map<string,RotationState>());
- const active = !preview && (subtema==="Proporciones"||subtema==="Fracciones") ? selected : undefined;
+ const active = !preview && (subtema==="Porcentajes"||subtema==="Proporciones"||subtema==="Fracciones") ? selected : undefined;
  const pool=preview?.pool??mathM3R197CandidatePool;
  const sessionPool=active?.pool??pool;
  useEffect(()=>{
