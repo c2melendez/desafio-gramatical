@@ -20,6 +20,21 @@
     "bilateral": "NOT_RUN",
     "limits": "Repaso individual con plan UNI; sin lector de pantalla/dispositivo físico, aval docente ni validación empírica. C09 abierto; no PASS."
   },
+  "checkout": "c205d225c1421236185ef4a2fd963707706d86ea",
+  "head_sha": "c205d225c1421236185ef4a2fd963707706d86ea",
+  "ci": {
+    "run": 50671172379,
+    "status": "SUCCESS",
+    "event": "push",
+    "sha": "c205d225c1421236185ef4a2fd963707706d86ea"
+  },
+  "pages": {
+    "run": 50672862174,
+    "build_job": 156360702792,
+    "deploy_job": 156361419469,
+    "status": "SUCCESS",
+    "sha": "c205d225c1421236185ef4a2fd963707706d86ea"
+  },
   "source": "qa/certification/rdg/evidence/R205-reading-cell-publication.json",
   "scopes": [
     {
