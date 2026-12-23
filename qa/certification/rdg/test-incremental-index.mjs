@@ -1139,7 +1139,11 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  assert.equal(nodeOnly.reuse_authorized,false);
  assert.equal(nodeOnly.publication_authorized,false);
  // A PR/local observation cannot populate the producer-bound projection.
- assert.equal(report.node_identity,null);
+ assert.equal(report.node_identity?.authority,'NODE_IDENTITY_OBSERVATION_ONLY');
+ assert.equal(report.node_identity?.new_pass,0);
+ assert.equal(report.node_identity?.reuse_authorized,false);
+ assert.equal(report.node_identity?.publication_authorized,false);
+ assert.equal(report.node_identity?.records,undefined);
  assert.equal(reviewedNodeManifestPair(nodeOnly.current_manifest,nodeOnly.baseline_manifest),false);
  assert.equal(reviewedNodeManifestPair(nodeOnly.baseline_manifest,'0'.repeat(64)),false);
  assert.equal(observeCE01NodeIdentity(Buffer.concat([bytes,Buffer.from(' ')]),current),null);
