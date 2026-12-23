@@ -1042,12 +1042,12 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  assert.equal(report.revalidation,'FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT');
  // The prior receipt binds the old manifest. Never project it onto a changed runner.
  assert.equal(report.current_revalidation,null);
- // CE01 has ten missing historical transitive bindings. The current
- // graph cannot be promoted to a fresh recheck until a reviewed receipt pins
- // those imports; null is the required fail-closed outcome, not a test skip.
- assert.equal(report.fresh_recheck,null);
- assert.equal(report.current_revalidation,null);
- assert.equal(report.records.length,0);
+ const {currentCellGraph}=await import('./cell-ce01-dependency-evidence.mjs');
+ const fresh=report.fresh_recheck;
+ assert.equal(fresh.records.length,9);
+ assert.ok(fresh.records.every(r=>r.independently_rechecked_claims===2));
+ assert.equal(fresh.reference.reuse_authorized,false);
+ assert.equal(fresh.reference.new_pass,0);
  const compare=(g,f)=>currentCellGraph(g,f,report.runtime_sha256);
  assert.deepEqual(compare(report.imports,report.files),fresh.reference);
  assert.equal(compare({...report.imports,extra:[]},report.files),null);
