@@ -159,6 +159,7 @@ function criterionEvidenceIndex(rows,receipts,context){
     .sort((a,b)=>a.source_ref.localeCompare(b.source_ref));
    const historicalRevisions=[...new Set(receipts.filter(r=>r.id===row.id&&r.criterion===k&&['7.9','7.10'].includes(String(r.criteria_revision)))
     .map(r=>String(r.criteria_revision)))].sort();
+   const staleReceipts=(row.stale_receipts??[]).filter(r=>r.criterion===k&&r.criteria_revision==='7.11');
    const paths=[...new Set(policy[k]??[])].sort();
    const dependencyHashes=Object.fromEntries(paths.filter(path=>hex(context.dependencies?.[path]))
     .map(path=>[path,context.dependencies[path]]));
@@ -167,15 +168,16 @@ function criterionEvidenceIndex(rows,receipts,context){
    const source_set_sha256=sourceHashes.length?jsonSha256({sources:sourceHashes}):null;
    const source_sha256=sourceHashes.length===1?sourceHashes[0].source_sha256:null;
    const status=!dependencyComplete?'DEPENDENCY_POLICY_INCOMPLETE':
-    evidence.length===0?(historicalRevisions.length?'HISTORICAL_ONLY':'MISSING_7_11'):
+    evidence.length===0?(staleReceipts.length?'STALE_7_11':historicalRevisions.length?'HISTORICAL_ONLY':'MISSING_7_11'):
     criterionRow.status==='ASSESSED_SUFFICIENT'&&sourceHashes.length>0?'BOUND_7_11':'REVIEW';
-   const evidence_sha256=hex(row.content_sha256)&&source_set_sha256&&dependency_sha256?
+   const evidence_sha256=evidence.length>0&&hex(row.content_sha256)&&source_set_sha256&&dependency_sha256?
     jsonSha256({id:row.id,criterion:k,criteria_revision:'7.11',content_sha256:row.content_sha256,source_set_sha256,dependency_sha256}):null;
    return [k,{criteria_revision:'7.11',status,content_sha256:row.content_sha256,source_sha256,source_set_sha256,
     source_hashes:sourceHashes,dependency_sha256,dependency_paths:paths,evidence_sha256,
-    historical_revisions:historicalRevisions,receipt_count:evidence.length}];
+    historical_revisions:historicalRevisions,receipt_count:evidence.length,stale_receipt_count:staleReceipts.length}];
   }));
-  return {id:row.id,content_sha256:row.content_sha256,criteria:byCriterion};
+  const held_cell_witness=context.scope==='NATURALES-01'&&/^science-m1-biologia-celula-clasificar-(principiante|intermedio|avanzado)-[012]$/.test(row.id);
+  return {id:row.id,content_sha256:row.content_sha256,held_cell_witness,criteria:byCriterion};
  });
 }
 
