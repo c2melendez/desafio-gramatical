@@ -469,7 +469,7 @@ test('DEP-04: dependency-only block identifies exact drift even without a prior 
  assert.equal(dossier.decision,'REVALIDATE');assert.equal(dossier.new_pass,false);
  const batches=playBatches(index,prioritizePending(index,[]),assembleDossiers(index,receipts,context));
  const affected=batches.batches.find(b=>b.items.some(i=>i.id==='y'));
- assert.equal(affected.stage,'REVALIDATE');assert.deepEqual(affected.criteria,[]);assert.equal(batches.new_pass,0);
+ assert.equal(affected.stage,'REVALIDATE');assert.deepEqual(affected.criteria,['H']);assert.equal(batches.new_pass,0);
  const dispatch=productionDispatch([dispatchFront],[dispatchIndex([],x)]);
  assert.deepEqual(dispatch.lanes[0].groups[0].items.map(i=>i.changed_dependencies),[['ui'],['ui']]);
  x.currentItems.set('y',h);
@@ -477,7 +477,7 @@ test('DEP-04: dependency-only block identifies exact drift even without a prior 
  const invalid=changedDossiers.records.find(e=>e.id==='y');
  assert.equal(invalid.criteria.B.status,'MISSING');
  const broad=playBatches(changed,prioritizePending(changed,[]),changedDossiers).batches.find(b=>b.items.some(i=>i.id==='y'));
- assert.equal(broad.stage,'REVALIDATE');assert.deepEqual(broad.criteria,[]);
+ assert.equal(broad.stage,'REVALIDATE');assert.deepEqual(broad.criteria,invalid.pending);
  const legacyContext={...adjContext,criteria_revision:'7.10',dependencies:{p:h,ui:other}};
  const legacyDossiers=assembleDossiers(index,[],legacyContext);
  assert.ok(playBatches(index,prioritizePending(index,[]),legacyDossiers).batches.every(b=>b.criteria.length===0));
@@ -780,18 +780,18 @@ test('STEM-05 dependency-only batching retains insufficient and conflicting crit
  receipts.push({...receipts.find(r=>r.criterion==='G'),receipt_id:'y:G:conflict',reason:'different individual decision'});
  const d=assembleDossiers(index,receipts,context);
  const batch=playBatches(index,prioritizePending(index,[]),d).batches.find(b=>b.items.some(i=>i.id==='y'));
- assert.equal(batch.stage,'REVALIDATE');assert.deepEqual(batch.criteria,[]);
+ assert.equal(batch.stage,'REVALIDATE');assert.deepEqual(batch.criteria,d.records.find(r=>r.id==='y').pending);
  const review={receipts,context,readDependency};
  const plan=()=>playBatches(index,prioritizePending(index,[]),d,new Map(),review).batches.find(b=>b.items.some(i=>i.id==='y'));
  assert.deepEqual(plan().criteria,['F','G','H']);
  const newerReview=receipts.filter(r=>r.receipt_id!=='y:G:conflict').map(r=>r.criterion==='F'?{...r,score:3}:r);
  const mismatched=playBatches(index,prioritizePending(index,[]),d,new Map(),{...review,receipts:newerReview});
- assert.deepEqual(mismatched.batches.find(b=>b.items.some(i=>i.id==='y')).criteria,[]);
+ assert.deepEqual(mismatched.batches.find(b=>b.items.some(i=>i.id==='y')).criteria,[...'ABCDEFGH']);
  // The same criterion evidence is not enough if native row provenance differs.
  for(const patch of [{blockers:['DEPENDENCY_CHANGED','LIVE_CONTENT_CHANGED']},{conflicts:['A']},{live_current:false}]){
   const different={...d,records:d.records.map(r=>r.id==='y'?{...r,...patch}:r)};
   const full=playBatches(index,prioritizePending(index,[]),different,new Map(),review).batches.find(b=>b.items.some(i=>i.id==='y'));
-  assert.deepEqual(full.criteria,[]);
+  assert.deepEqual(full.criteria,[...'ABCDEFGH']);
  }
  assert.throws(()=>playBatches(index,prioritizePending(index,[]),d,new Map(),{...review,context:{...context,scope:'different'}}),/context mismatch/);
  assert.equal(d.new_pass,0);
@@ -813,18 +813,18 @@ test('STEM-05 batches require the dependency snapshot observed by the native ind
   return playBatches(nativeIndex,queue,dossiers,new Map(),review).batches.find(b=>b.items.some(i=>i.id==='y'));
  };
  assert.deepEqual(index.entries.find(e=>e.id==='y').changed_dependencies,['oracle','ui']);
- assert.deepEqual(batch(index,context,readDependency).criteria,[]);
+ assert.deepEqual(batch(index,context,readDependency).criteria,[...'ABCDEFGH']);
  const liveContext={...context,dependencies};
  assert.deepEqual(batch(index,liveContext,path=>changed[path]).criteria,['B','H']);
  // A review with one extra, previously unobserved dependency must not narrow work.
  const expandedBytes={...changed,extra:'new runtime dependency'};
  const expandedContext={...liveContext,dependencies:{...dependencies,extra:digest(expandedBytes.extra)}};
- assert.deepEqual(batch(index,expandedContext,path=>expandedBytes[path]).criteria,[]);
+ assert.deepEqual(batch(index,expandedContext,path=>expandedBytes[path]).criteria,[...'ABCDEFGH']);
  // Even identical snapshots cannot narrow a review with an unmapped dependency.
  const expandedIndex=indexEvidence({...x,dependencies:{...x.dependencies,extra:digest(expandedBytes.extra)},currentDependencies:expandedContext.dependencies});
  const expandedDossiers=assembleDossiers(expandedIndex,receipts,expandedContext);
  const expandedBatch=playBatches(expandedIndex,prioritizePending(expandedIndex,[]),expandedDossiers,new Map(),{receipts,context:expandedContext,readDependency:path=>expandedBytes[path]}).batches.find(b=>b.items.some(i=>i.id==='y'));
- assert.deepEqual(expandedBatch.criteria,[]);
+ assert.deepEqual(expandedBatch.criteria,[...'ABCDEFGH']);
  // A narrowed review that omits an indexed dependency must fail closed too.
  const partialContext={...liveContext,dependencies:Object.fromEntries(Object.entries(dependencies).filter(([path])=>path!=='runtime'))};
  // An internally inconsistent policy must be rejected by the native assembler.
@@ -835,10 +835,10 @@ test('STEM-05 batches require the dependency snapshot observed by the native ind
  const smallerReceipts=receipts.map(r=>({...r,dependencies:Object.fromEntries(Object.entries(r.dependencies).filter(([path])=>path!=='runtime'))}));
  const smallerDossiers=assembleDossiers(index,smallerReceipts,smallerContext);
  const smallerBatch=playBatches(index,queue,smallerDossiers,new Map(),{receipts:smallerReceipts,context:smallerContext,readDependency:path=>changed[path]}).batches.find(b=>b.items.some(i=>i.id==='y'));
- assert.deepEqual(smallerBatch.criteria,[]);
+ assert.deepEqual(smallerBatch.criteria,[...'ABCDEFGH']);
  const legacy={...index};
  delete legacy.current_dependency_hashes;
- assert.deepEqual(batch(legacy,liveContext,path=>changed[path]).criteria,[]);
+ assert.deepEqual(batch(legacy,liveContext,path=>changed[path]).criteria,[...'ABCDEFGH']);
 });
 
 test('STEM-05 accepts only the exact reviewed workflow plus focused-test variant',async()=>{
@@ -998,10 +998,10 @@ test('STEM-05 Operations cannot narrow without the actual B executor and oracle 
   const batch=playBatches(index,prioritizePending(index,[]),dossiers,new Map(),{receipts:rs,context:ctx,readDependency:p=>bytes[p]}).batches.find(b=>b.items.some(i=>i.id==='y'));
   return batch.criteria;
  };
- assert.deepEqual(run([]),[]);
- assert.deepEqual(run(paths.slice(0,2)),[]);
- for(const omitted of paths.slice(3))assert.deepEqual(run(paths.filter(p=>p!==omitted)),[]);
- assert.deepEqual(run(paths,'A'),[]);
+ assert.deepEqual(run([]),[...'ABCDEFGH']);
+ assert.deepEqual(run(paths.slice(0,2)),[...'ABCDEFGH']);
+ for(const omitted of paths.slice(3))assert.deepEqual(run(paths.filter(p=>p!==omitted)),[...'ABCDEFGH']);
+ assert.deepEqual(run(paths,'A'),[...'ABCDEFGH']);
  assert.deepEqual(run(paths),['B','H']);
  assert.deepEqual(run(paths,'B','0'.repeat(64)),['B','H']);
  // A matching self-declared hash is not an authenticated execution receipt.
