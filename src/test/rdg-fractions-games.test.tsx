@@ -276,6 +276,10 @@ it("Fracciones: bloquea contenido obsoleto, identidad duplicada y enlaces huérf
   const rest = varied.slice(1);
   const model = { ...first.model, feedbackConcept: first.model.feedbackConcept + "!" };
   expect(() => verifyFractionLinks([{ ...first, model }, ...rest])).toThrow(/content drift/);
+  expect(() => verifyFractionLinks([
+    { ...first, previous_hash: varied[1]!.previous_hash }, ...rest,
+  ])).toThrow(/practice drift/);
+  expect(() => verifyFractionLinks(rest)).toThrow(/unmatched practice ID/);
   expect(() => verifyFractionLinks([first, ...varied])).toThrow(/duplicate fraction ID/);
   expect(() => verifyFractionLinks([{ ...first, lesson: "FR-A0" }, ...rest])).toThrow(/lesson drift/);
   expect(() => verifyFractionLinks([{ ...first, transfer: "FR-T0" }, ...rest])).toThrow(/transfer drift/);
