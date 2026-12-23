@@ -155,8 +155,12 @@ function criterionEvidenceIndex(rows,receipts,context){
   const byCriterion=Object.fromEntries(criteria.map(k=>{
    const criterionRow=row.criteria?.[k]??{};
    const evidence=(criterionRow.evidence??[]).filter(e=>e.criteria_revision==='7.11'&&e.kind==='INDIVIDUAL_CRITERION');
-   const sourceHashes=[...new Map(evidence.filter(e=>typeof e.source_ref==='string'&&hex(e.source_sha256))
-    .map(e=>[`${e.source_ref}\\0${e.source_sha256}`,{source_ref:e.source_ref,source_sha256:e.source_sha256}])).values()]
+   const receiptSources=receipts.filter(r=>r.id===row.id&&r.criterion===k&&r.criteria_revision==='7.11'&&
+    safeEvidencePath(r.source_ref)&&hex(r.source_sha256))
+    .map(r=>({source_ref:r.source_ref,source_sha256:r.source_sha256}));
+   const sourceHashes=[...new Map([...evidence.filter(e=>typeof e.source_ref==='string'&&hex(e.source_sha256))
+    .map(e=>[`${e.source_ref}\\0${e.source_sha256}`,{source_ref:e.source_ref,source_sha256:e.source_sha256}]),
+    ...receiptSources.map(e=>[`${e.source_ref}\\0${e.source_sha256}`,e])]).values()]
     .sort((a,b)=>a.source_ref.localeCompare(b.source_ref));
    const historicalRevisions=[...new Set(receipts.filter(r=>r.id===row.id&&r.criterion===k&&['7.9','7.10'].includes(String(r.criteria_revision)))
     .map(r=>String(r.criteria_revision)))].sort();
@@ -170,13 +174,14 @@ function criterionEvidenceIndex(rows,receipts,context){
    const dependency_sha256=paths.length&&Object.keys(dependencyHashes).length?
     jsonSha256({criterion:k,dependencies:dependencyHashes,missing_paths:paths.filter(path=>!hex(context.dependencies?.[path]))}):null;
    const source_set_sha256=sourceHashes.length?jsonSha256({sources:sourceHashes}):null;
+   const source_ref=sourceHashes.length===1?sourceHashes[0].source_ref:null;
    const source_sha256=sourceHashes.length===1?sourceHashes[0].source_sha256:null;
    const status=!dependencyComplete?'DEPENDENCY_POLICY_INCOMPLETE':
     evidence.length===0?(staleReceipts.length?'STALE_7_11':historicalRevisions.length?'HISTORICAL_ONLY':'MISSING_7_11'):
     criterionRow.status==='ASSESSED_SUFFICIENT'&&sourceHashes.length>0?'BOUND_7_11':'REVIEW';
    const evidence_sha256=evidence.length>0&&dependencyComplete&&hex(row.content_sha256)&&source_set_sha256&&dependency_sha256?
     jsonSha256({id:row.id,criterion:k,criteria_revision:'7.11',content_sha256:row.content_sha256,source_set_sha256,dependency_sha256}):null;
-   return [k,{criteria_revision:'7.11',status,content_sha256:row.content_sha256,source_sha256,source_set_sha256,
+   return [k,{criteria_revision:'7.11',status,content_sha256:row.content_sha256,source_ref,source_sha256,source_set_sha256,
     source_hashes:sourceHashes,dependency_sha256,dependency_paths:paths,evidence_sha256,
     historical_revisions:historicalRevisions,receipt_count:evidence.length,stale_receipt_count:staleReceipts.length}];
   }));
