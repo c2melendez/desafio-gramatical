@@ -271,9 +271,37 @@ def assess_stem_receipt(record, run, jobs, artifacts):
     }
 
 
+
+STEM_SOURCE_RE = re.compile(r"^\\|\\s*`([^`]+)`\\s*\\|\\s*`?([0-9a-f]{40})`?\\s*\\|", re.IGNORECASE)
+
+
+def parse_stem_source_line(line, stem_id):
+    """Parse a native E2 path/blob row from a STEM ficha."""
+    match = STEM_SOURCE_RE.match(line.strip())
+    if not match:
+        return None
+    return {"stem_id": stem_id, "path": match.group(1), "declared_blob_sha": match.group(2).lower()}
+
+
+def assess_stem_source(record, payload=None, error=None):
+    """Compare a ficha's Git blob SHA with the same path at the E1 checkout."""
+    actual = payload.get("sha") if payload else None
+    errors = []
+    if error:
+        errors.append(f"source unavailable at E1 checkout: {error}")
+    elif not actual:
+        errors.append("GitHub contents response has no blob SHA")
+    elif actual.lower() != record["declared_blob_sha"]:
+        errors.append("declared blob SHA differs from E1 checkout")
+    return {**record, "actual_blob_sha": actual,
+            "status": "VERIFIED_SOURCE" if not errors else "REVIEW", "errors": errors}
+
+
+
 def audit_stem_receipts():
     """Read existing STEM fichas and verify their linked run/job/artifact metadata."""
     records = []
+    source_records = []
     for stem_id in STEM_RECEIPT_IDS:
         path = f"qa/stem/STEM-{stem_id}.md"
         payload = gh(f"repos/{REPO}/contents/{path}")
@@ -285,6 +313,9 @@ def audit_stem_receipts():
             record = parse_stem_receipt_line(line, stem_id)
             if record:
                 records.append(record)
+            source = parse_stem_source_line(line, stem_id)
+            if source:
+                source_records.append(source)
 
     if not records:
         return ["### Recibos STEM-01/03/04/05/06", "REVIEW: no se encontraron recibos enlazados en las fichas."]
@@ -309,6 +340,27 @@ def audit_stem_receipts():
         results.append(assess_stem_receipt(record, run, jobs, artifacts))
 
     verified = sum(r["status"] == "VERIFIED_METADATA" for r in results)
+    source_results = []
+    for source in source_records:
+        receipt = next((r for r in records
+                        if r["stem_id"] == source["stem_id"] and r["repository"] == REPO), None)
+        if receipt is None:
+            source_results.append(assess_stem_source(
+                source, error="no same-repository E1 receipt found"))
+            continue
+        run = cache[(receipt["repository"], receipt["run_id"])][0]
+        checkout = run.get("head_sha")
+        if not checkout:
+            source_results.append(assess_stem_source(
+                source, error="E1 run has no head_sha"))
+            continue
+        try:
+            payload = gh(f"repos/{REPO}/contents/{source['path']}?ref={checkout}")
+            source_results.append(assess_stem_source(source, payload))
+        except Exception as exc:
+            source_results.append(assess_stem_source(source, error=str(exc)))
+
+    source_verified = sum(r["status"] == "VERIFIED_SOURCE" for r in source_results)
     lines = [
         "### Recibos STEM-01/03/04/05/06",
         f"Metadatos verificados: **{verified}/{len(results)}**. Esta comprobación no concede PASS, REUSE ni integración.",
@@ -329,6 +381,21 @@ def audit_stem_receipts():
             f"| STEM-{result['stem_id']} | {result['label']} | "
             f"[{result['run_id']}]({result['run_url']}) / {result['job_id']} | "
             f"{result['artifact_name'] or result['artifact_id']} | {chr(96)}{sha}{chr(96)} | {status} |"
+        )
+    lines += [
+        "",
+        f"**Huellas E2 verificadas contra checkout E1:** {source_verified}/{len(source_results)}.",
+        "| Mecanismo | Archivo | Blob declarado | Blob en checkout E1 | Estado |",
+        "|---|---|---|---|---|",
+    ]
+    for result in source_results:
+        status = result["status"]
+        if result["errors"]:
+            status += ": " + "; ".join(result["errors"])
+        lines.append(
+            f"| STEM-{result['stem_id']} | `{result['path']}` | "
+            f"`{result['declared_blob_sha'][:12]}` | "
+            f"`{(result.get('actual_blob_sha') or 'UNKNOWN')[:12]}` | {status} |"
         )
     return lines
 
