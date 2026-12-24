@@ -33,9 +33,7 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 
 ## 3. Recibo E1 contrastado
 
-- Run [50200544480](https://github.com/c2melendez/desafio-gramatical/actions/runs/50200544480), evento PR, intento **2**, SUCCESS; rama `stem/adm-matrix-09-15-20261218`, checkout `2beeea143737700591241611622486ee237addc4`.
-- Job `verificar` [154821633874](https://github.com/c2melendez/desafio-gramatical/actions/runs/50200544480/job/154821633874), SUCCESS. Incluye ejecución nativa M0 y exportación del índice de trabajo.
-- Artefacto [phuma-rdg-incremental-work-queue](https://github.com/c2melendez/desafio-gramatical/actions/runs/50200544480/artifacts/17184361160), ID `17184361160`, digest SHA-256 `472c91ad66bd97bce82c27842c3905c68b6713bd8d1af3770a6b57f33d6845d5`.
+- Recibo E1: [Run 50200544480 / job verificar 154821633874](https://github.com/c2melendez/desafio-gramatical/actions/runs/50200544480/job/154821633874) / [artefacto phuma-rdg-incremental-work-queue 17184361160](https://github.com/c2melendez/desafio-gramatical/actions/runs/50200544480/artifacts/17184361160) · intento **2** · SUCCESS · rama `stem/adm-matrix-09-15-20261218` · checkout `2beeea143737700591241611622486ee237addc4` · SHA-256 `472c91ad66bd97bce82c27842c3905c68b6713bd8d1af3770a6b57f33d6845d5`.
 - Este recibo no es de HEAD main actual. Al comparar el checkout E1 con main: `continuity-cas.mjs` conserva blob `3c5c659b...`; `production-batches.mjs`, `incremental-index.mjs`, `criterion-impact.mjs` y `test-incremental-index.mjs` tienen blobs diferentes. La evidencia de ejecución histórica se conserva, pero no verifica esos sucesores.
 
 ## 4. Hallazgos
