@@ -24,6 +24,13 @@ on:
       - ".github/scripts/**"
       - ".github/workflows/stem-audit.yml"
       - "qa/stem/**"
+      - "qa/certification/stem-adm-matrix-2026-12-16.json"
+      - "qa/certification/rdg/**"
+      - ".github/workflows/ci.yml"
+      - ".github/workflows/pages-docente.yml"
+      - "scripts/wait-exact-ci.mjs"
+      - "src/routes/index.tsx"
+      - "src/lib/rdg/review-support.ts"
   schedule:
     - cron: "57 * * * *"
   workflow_dispatch:
