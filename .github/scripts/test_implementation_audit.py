@@ -292,3 +292,21 @@ class StemSourceHashTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Stem02ReceiptScopeTests(unittest.TestCase):
+    def test_stem_02_is_in_audited_receipt_scope(self):
+        self.assertIn("02", audit.STEM_RECEIPT_IDS)
+
+    def test_stem_02_receipt_line_is_parseable(self):
+        line = (
+            "- [verify 159000000001](https://github.com/c2melendez/desafio-gramatical/"
+            "actions/runs/51500000001/job/159000000001) · "
+            "[artifact 17730000001](https://github.com/c2melendez/desafio-gramatical/"
+            "actions/runs/51500000001/artifacts/17730000001) · SHA-256 "
+            "`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`"
+        )
+        record = audit.parse_stem_receipt_line(line, "02")
+        self.assertIsNotNone(record)
+        self.assertEqual(record["stem_id"], "02")
+        self.assertEqual(record["run_id"], 51500000001)
