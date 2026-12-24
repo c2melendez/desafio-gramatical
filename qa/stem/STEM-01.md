@@ -1,9 +1,9 @@
 # STEM-01 · Autoridad e interoperabilidad · Play
 
 **Vigente · 23 de diciembre de 2026**
-Corte de main `c174f978e12b5db6a96597c8c9fb95c5cf0951f7`.
+Corte de main `5bccd62b30ce513bd9cb2e54a35d8e29ea107442`. Corrección local H-01 en árbol de trabajo, sin commit.
 
-Blob del ejecutor `f4c1299eeb98b81412be45413b5394442db64cbb`. [Perfiles canónicos](https://github.com/c2melendez/Academia_Play/tree/15e3c9f37abf35fe599e4bc3cc02adb9c64edb30/sistema-maestro/stem/v2.2) de ADM y STEM.
+Blob del ejecutor `f4c1299eeb98b81412be45413b5394442db64cbb`. [Perfiles canónicos](https://github.com/c2melendez/Academia_Play/tree/8c4c3ef0f56b98d03575b644506885c9c3356fc6/sistema-maestro/stem/v2.2) de ADM y STEM.
 
 El ejecutor local coincide con el lector revisado. El índice llama a `currentAdjudicationContexts` y entrega contexto 7.11 a los siete frentes. Los adaptadores históricos conservan 7.10. Las pruebas de elegibilidad y revisión pasaron junto con los controles que rechazan fuentes alteradas. Mantener separadas la vigencia del contrato y la cobertura de los recibos individuales.
 
@@ -27,7 +27,7 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 | Validador estructural y lectura de perfiles | `qa/certification/rdg/validate.mjs` | `edb17ed102ca22d2b93520e669c9918f0f14fd6d` |
 | Ensamblador de expedientes | `qa/certification/rdg/adjudication.mjs` | `b3f71ec18b2299094229e87221bb2a2013380262` |
 | Planificador de impacto 7.11 | `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` |
-| Auditor de actividad/recibos | `.github/scripts/implementation_audit.py` | `576260f15ad1d8fb2375a93c288a8f29f298b861` |
+| Auditor de actividad/recibos | `.github/scripts/implementation_audit.py` | `6c6b6932a31abe36c4364da173f5c98103d34814` (árbol de trabajo) |
 
 ### Resultado
 
@@ -53,8 +53,16 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 
 `implementation_audit.py` ahora emite en su salida una sección explícita de alcance y límites para STEM-01: verifica identidad de run/job/artefacto y huellas E2 contra el checkout E1 asociado, pero declara que no reconstruye el grafo transitivo, la autoridad del consumidor ni la causalidad de cambios pertinentes/ajenos, y que no concede PASS/REUSE.
 
-- Auditor: [commit `de5d3a130bb2006244200c0f8bc10ad42d0802e4`](https://github.com/c2melendez/desafio-gramatical/commit/de5d3a130bb2006244200c0f8bc10ad42d0802e4) · blob `576260f15ad1d8fb2375a93c288a8f29f298b861`.
+- Auditor: [commit `de5d3a130bb2006244200c0f8bc10ad42d0802e4`](https://github.com/c2melendez/desafio-gramatical/commit/de5d3a130bb2006244200c0f8bc10ad42d0802e4) · blob histórico `576260f15ad1d8fb2375a93c288a8f29f298b861`; blob actual del árbol de trabajo `6c6b6932a31abe36c4364da173f5c98103d34814` (sin commit).
 - Pruebas: [commit `74de065f27cabb87b7a14192b209d01f02b54c1a`](https://github.com/c2melendez/desafio-gramatical/commit/74de065f27cabb87b7a14192b209d01f02b54c1a) · blob `cc63a34bbae140f90838333d5dac007e83c43263`.
 - Estado de validación de esta ampliación: **pendiente de ejecución CI**; los commits de código/pruebas no se presentan como recibo E1 aprobado.
+
+### Hallazgos, recomendaciones y estado (corte local)
+
+- **H-01 · Prueba de regresión STEM-01 con expectativa literal desalineada.** `Stem01AuditScopeTests` exigía la cadena `no concede PASS, REUSE`, pero la nota emitida decía `tampoco concede PASS, REUSE`. La ejecución local falló: 35 pruebas, 1 error. Corregida la redacción del consumidor en `.github/scripts/implementation_audit.py` conservando el mismo límite explícito y la frase esperada. Resultado local posterior: **35/35 pruebas OK**. Estado: **CORREGIDA_CANDIDATA** (validación local); ejecución CI pendiente como recibo E1. No cambia el dictamen ni concede PASS/REUSE.
+- **H-02 · Límites del instrumento auditor.** Verifica metadatos de run/job/artefacto y huellas E2 declaradas, pero no reconstruye el grafo transitivo, la autoridad del consumidor ni la causalidad de cambios pertinentes/ajenos. Estado: **ABIERTA**.
+- **R-01 — Ejecutar CI del auditor corregido y anexar recibo E1.** Estado: **PENDIENTE**.
+- **R-02 — Mantener la revalidación amplia mientras falte el grafo transitivo.** Estado: **PENDIENTE**.
+- **R-03 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
 
 **Dictamen:** implementación estructural existente y coherente con la autoridad local; interoperabilidad integral y pruebas de cambio pertinente/ajeno no quedan cerradas por los recibos examinados. Estado de auditoría: **REVIEW localizado / revalidación pendiente de evidencia E1 específica**. No se revoca ningún cierre histórico de producto.
