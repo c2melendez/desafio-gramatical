@@ -86,6 +86,11 @@ jobs:
             qa/certification/rdg/plan.schema.json
             qa/certification/rdg/criterion-impact.mjs
             qa/certification/rdg/continuity-v242.json
+            qa/certification/rdg/production-batches.mjs
+            qa/certification/rdg/incremental-index.mjs
+            qa/certification/rdg/continuity-cas.mjs
+            qa/certification/rdg/test-incremental-index.mjs
+            qa/certification/rdg/plan.schema.json
             qa/certification/spanish-oracles.mjs
             qa/certification/rdg/visible-operation-oracle.mjs
             qa/certification/rdg/operations-b-executor.mjs
