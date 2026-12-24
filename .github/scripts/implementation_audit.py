@@ -205,6 +205,21 @@ RECEIPT_ARTIFACT_RE = re.compile(
 RECEIPT_SHA_RE = re.compile(r"SHA-256\s+\W*([0-9a-f]{64})", re.IGNORECASE)
 STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "07", "09", "10")
 
+STEM_AUDIT_SCOPE_NOTES = {
+    "01": (
+        "STEM-01: esta auditoría comprueba identidad de run/job/artefacto y compara "
+        "las huellas E2 declaradas con el checkout E1 asociado. No reconstruye por sí "
+        "sola el grafo transitivo, la autoridad del consumidor ni la causalidad de "
+        "cambios pertinentes/ajenos; tampoco concede PASS, REUSE ni aceptación de producto. "
+        "Consultar la ficha STEM-01 y el registro transversal para el dictamen independiente."
+    ),
+}
+
+def stem_audit_scope_notes(stem_ids):
+    """Expose explicit scope limits for mechanisms covered by this receipt auditor."""
+    return [STEM_AUDIT_SCOPE_NOTES[sid] for sid in sorted(set(stem_ids))
+            if sid in STEM_AUDIT_SCOPE_NOTES]
+
 
 def parse_stem_receipt_line(line, stem_id):
     """Parse one ficha line only when run/job and artifact belong together."""
@@ -397,6 +412,9 @@ def audit_stem_receipts():
             f"`{result['declared_blob_sha'][:12]}` | "
             f"`{(result.get('actual_blob_sha') or 'UNKNOWN')[:12]}` | {status} |"
         )
+    scope_notes = stem_audit_scope_notes(r["stem_id"] for r in records)
+    if scope_notes:
+        lines += ["", "### Alcance y límites del auditor", *[f"- {note}" for note in scope_notes]]
     return lines
 
 
