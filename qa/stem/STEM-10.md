@@ -63,7 +63,7 @@ La revisión distingue tres mecanismos que no deben confundirse:
 
 ## Instrumentación y continuidad
 
-Huellas E2 de los lectores actualizados: `.github/scripts/implementation_audit.py` `dab65e4e88337e5853d59cd7a04d134c04e61e1f`; `.github/scripts/test_implementation_audit.py` `9d71cd80a645496b8313c2f0c82885d063c2ab7b`. El lector incluye STEM-10 sin añadir IDs ausentes ni alterar los cierres previos.
+Huellas E2 de los lectores actualizados: `.github/scripts/implementation_audit.py` `dab65e4e88337e5853d59cd7a04d134c04e61e1f`; `.github/scripts/test_implementation_audit.py` `45c550c8daba3492a6bf9b0e6ea9e70fae48d66c`. El lector incluye STEM-10 sin añadir IDs ausentes ni alterar los cierres previos.
 
 El auditor nativo `.github/scripts/implementation_audit.py` incorpora STEM-10 al lector de recibos y huellas; `.github/scripts/test_implementation_audit.py` prueba el parseo del recibo y de la huella E2. No se creó un segundo planificador, ledger, workflow o gate.
 
