@@ -381,5 +381,72 @@ class Stem01AuditScopeTests(unittest.TestCase):
                          audit.stem_audit_scope_notes(["01"]))
         self.assertEqual(audit.stem_audit_scope_notes(["unknown"]), [])
 
+
+class Stem02AuditTests(unittest.TestCase):
+    def test_stem_02_scope_denies_product_acceptance(self):
+        self.assertIn("02", audit.STEM_RECEIPT_IDS)
+        notes = audit.stem_audit_scope_notes(["02"])
+        self.assertEqual(len(notes), 1)
+        self.assertIn("no concede PASS, REUSE", notes[0])
+        self.assertIn("clave almacenada", notes[0])
+
+    def test_revision_lag_and_stored_key_are_detected_without_pass(self):
+        obs = audit.assess_stem02_observation({
+            "continuity_revision": "7.11",
+            "plan_schema_version": "7.8",
+            "batch_policy_revision": "7.9",
+            "oracle_roles": [
+                {"name": "visible-operation-oracle.mjs", "role": "INDEPENDENT_FROM_STIMULUS"},
+                {"name": "spanish-oracles.mjs", "role": "STRUCTURAL_STORED_KEY"},
+            ],
+            "dependency_pins": [{"path": "oracle.mjs", "status": "MATCH"}],
+        })
+        ids = {item["id"] for item in obs["findings"]}
+        self.assertIn("PLAN_SCHEMA_LAG", ids)
+        self.assertIn("BATCH_POLICY_REVISION_LAG", ids)
+        self.assertIn("STORED_KEY_NOT_INDEPENDENT", ids)
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+        self.assertEqual(obs["evidence_validity"], "REVALIDACION_PENDIENTE")
+        self.assertTrue(obs["implementation_observed"])
+
+    def test_aligned_independent_oracle_is_not_flagged_as_lag(self):
+        obs = audit.assess_stem02_observation({
+            "continuity_revision": "7.11",
+            "plan_schema_version": "7.11",
+            "batch_policy_revision": "7.11",
+            "oracle_roles": [{"name": "visible", "role": "INDEPENDENT_FROM_STIMULUS"}],
+            "dependency_pins": [{"path": "a", "status": "EQUIVALENCE_DECLARED"}],
+        })
+        ids = {item["id"] for item in obs["findings"]}
+        self.assertNotIn("PLAN_SCHEMA_LAG", ids)
+        self.assertNotIn("DEPENDENCY_FINGERPRINT_DRIFT", ids)
+        self.assertNotIn("STORED_KEY_NOT_INDEPENDENT", ids)
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+    def test_fingerprint_drift_and_generator_import_are_detected(self):
+        drifted = audit.assess_stem02_observation({
+            "oracle_roles": [{"name": "bad.mjs", "role": "IMPORTS_GENERATOR"}],
+            "dependency_pins": [{"path": "qa/x.mjs", "status": "DRIFT"}],
+        })
+        ids = {item["id"] for item in drifted["findings"]}
+        self.assertIn("DEPENDENCY_FINGERPRINT_DRIFT", ids)
+        self.assertIn("ORACLE_IMPORTS_GENERATOR", ids)
+        self.assertEqual(audit.classify_oracle_text("bad.mjs", "import {build} from './item-generator.mjs'\n"), "IMPORTS_GENERATOR")
+        self.assertEqual(
+            audit.classify_oracle_text("spanish-oracles.mjs", "no certifican veracidad semántica\n"),
+            "STRUCTURAL_STORED_KEY",
+        )
+        self.assertEqual(
+            audit.classify_oracle_text("visible.mjs", "Independent oracle: No generator inputs or stored key.\n"),
+            "INDEPENDENT_FROM_STIMULUS",
+        )
+
+    def test_incomplete_checkout_does_not_invent_a_clean_result(self):
+        obs = audit.observe_play_stem02("/tmp/stem02-absent-play")
+        self.assertEqual(obs["evidence_validity"], "NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE", {item["id"] for item in obs["findings"]})
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+
 if __name__ == "__main__":
     unittest.main()
