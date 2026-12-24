@@ -27,7 +27,7 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 | Validador estructural y lectura de perfiles | `qa/certification/rdg/validate.mjs` | `edb17ed102ca22d2b93520e669c9918f0f14fd6d` |
 | Ensamblador de expedientes | `qa/certification/rdg/adjudication.mjs` | `b3f71ec18b2299094229e87221bb2a2013380262` |
 | Planificador de impacto 7.11 | `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` |
-| Auditor de actividad/recibos | `.github/scripts/implementation_audit.py` | `dab65e4e88337e5853d59cd7a04d134c04e61e1f` |
+| Auditor de actividad/recibos | `.github/scripts/implementation_audit.py` | `576260f15ad1d8fb2375a93c288a8f29f298b861` |
 
 ### Resultado
 
@@ -48,5 +48,13 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 - Dependencia transitiva no declarada o grafo incompleto bloquea REUSE.
 - Autoridad de otro producto, revisión incompatible o recibo de otro checkout se rechaza.
 - Recuperación de recibo compatible no reinicia intento ni produce PASS nuevo.
+
+### Actualización del auditor a partir de este recibo
+
+`implementation_audit.py` ahora emite en su salida una sección explícita de alcance y límites para STEM-01: verifica identidad de run/job/artefacto y huellas E2 contra el checkout E1 asociado, pero declara que no reconstruye el grafo transitivo, la autoridad del consumidor ni la causalidad de cambios pertinentes/ajenos, y que no concede PASS/REUSE.
+
+- Auditor: [commit `de5d3a130bb2006244200c0f8bc10ad42d0802e4`](https://github.com/c2melendez/desafio-gramatical/commit/de5d3a130bb2006244200c0f8bc10ad42d0802e4) · blob `576260f15ad1d8fb2375a93c288a8f29f298b861`.
+- Pruebas: [commit `e0c3c3e100f7712cb2efa9f2da88a6e25a4c4380`](https://github.com/c2melendez/desafio-gramatical/commit/e0c3c3e100f7712cb2efa9f2da88a6e25a4c4380) · blob `e6c86268012dd0b5d48e641951b16bfc85795bf4`.
+- Estado de validación de esta ampliación: **pendiente de ejecución CI**; los commits de código/pruebas no se presentan como recibo E1 aprobado.
 
 **Dictamen:** implementación estructural existente y coherente con la autoridad local; interoperabilidad integral y pruebas de cambio pertinente/ajeno no quedan cerradas por los recibos examinados. Estado de auditoría: **REVIEW localizado / revalidación pendiente de evidencia E1 específica**. No se revoca ningún cierre histórico de producto.
