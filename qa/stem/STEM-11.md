@@ -47,6 +47,7 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 | H11-05 | Drift E1/E2 | Cuatro blobs funcionales/de prueba cambiaron tras el checkout E1. | REVALIDACIÓN PENDIENTE |
 | H11-06 | Desfase de esquema | Continuidad 7.11 frente a `plan.schema.json` 7.8. | REVIEW |
 | H11-07 | Cobertura real de consumidor | No hay recibo E1 actual de main que demuestre ejecución completa de lotes, M1/M2, adjudicación individual y publicación. | NO VERIFICADO |
+| H11-08 | Falso negativo inicial del observador | La primera ejecución exigía un marcador de planner inexistente; el planner real emite `CRITERION_IMPACT_SHADOW_NO_PASS_NO_REUSE`. Se corrigió el token y se añadió una prueba de enlace al fuente nativo. Revalidación de la corrección pendiente. | CORREGIDA_CANDIDATA |
 
 ## 5. Limitaciones
 
@@ -54,7 +55,7 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 - El test de CAS/fixture no sustituye la observación de una reclamación real en la rama compartida.
 - No se midieron tiempo por ID, espera, rendimiento, ahorro o conversión de lotes en esta auditoría.
 - El preflight/selector de lint y el planificador 7.11 de criterios no son el mismo mecanismo que la agrupación STEM-11.
-- La verificación E1 de 18-dic-2026 corresponde a un PR y a intento 2; el auditor previo consultaba siempre el intento 1.
+- La verificación E1 de 18-dic-2026 corresponde a un PR y a intento 2; el auditor previo consultaba siempre el intento 1. La primera observación completa también encontró un falso negativo por un literal esperado incorrecto; el marcador se corrigió en `9c87490` y se añadió prueba que compara el observador con `criterion-impact.mjs`. La ejecución posterior del auditor queda pendiente en run `51657043279`.
 
 ## 6. Recomendaciones y estado
 
@@ -67,6 +68,7 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 | Mantener fallback amplio mientras las dependencias transitivas no estén completas. | VIGENTE COMO LÍMITE |
 | Verificar CAS sobre la rama compartida y rechazos de HEAD/propietario obsoletos. | PENDIENTE |
 | Medir ventanas comparables antes/después para productividad y avance neto. | PENDIENTE |
+| Fijar con prueba la correspondencia del observador con el marcador real del planner 7.11. | CORREGIDA_CANDIDATA; ejecución posterior pendiente |
 
 ## Conformidad operativa transversal
 
