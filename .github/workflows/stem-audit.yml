@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - ".github/scripts/**"
+      - "qa/stem/**"
       - ".github/workflows/stem-audit.yml"
   schedule:
     - cron: "57 * * * *"
@@ -46,7 +47,7 @@ jobs:
         with:
           sparse-checkout: .github/scripts
       - name: Probar regresiones de auditoría STEM
-        run: python3 -m unittest discover -s .github/scripts -p 'test_stem_audit.py' -v
+        run: python3 -m unittest discover -s .github/scripts -p 'test_implementation_audit.py' -v
 
   audit:
     needs: test
@@ -56,11 +57,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: .github/scripts
+          sparse-checkout: |
+            .github/scripts
+            qa/stem
       - name: Auditar ventana
         env:
           GH_TOKEN: ${{ github.token }}
           AUDIT_SINCE: ${{ inputs.since }}
           AUDIT_UNTIL: ${{ inputs.until }}
           AUDIT_POST: ${{ (github.event_name == 'schedule' || inputs.post) && '1' || '0' }}
-        run: python3 .github/scripts/stem_audit.py
+        run: python3 .github/scripts/implementation_audit.py
