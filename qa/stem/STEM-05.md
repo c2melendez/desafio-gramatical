@@ -1,7 +1,7 @@
 # STEM-05 · Evidencia incremental · Play
 
 **Parcial · 24 de diciembre de 2026**
-Corte de main `32c098bb886c1a2b12290c10a7fb7edee6a992fd` (CI del corte en éxito; observación STEM-05 empujada en este corte).
+Corte de main `80f0395b2241576d2f2e811c3804d791060b3f6b` (CI del corte en éxito; observación STEM-05 empujada en este corte).
 
 Ejecuté `node --import ./scripts/ts-resolve.mjs qa/certification/rdg/incremental-index.mjs`; produjo la cola de trabajo por ID y hash sin adjudicar ni promover ejercicios. Pasaron las pruebas de vinculación de bytes por criterio (`test-criterion-source-binding.mjs`) y del índice incremental (`test-incremental-index.mjs`). Conservar la cola generada; no avanza cursor ni concede PASS.
 
@@ -36,7 +36,7 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 | `qa/certification/rdg/plan.schema.json` | `136dd7005e0644ec4c66ac36af7115af022fd2ab` |
 | `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` |
 
-- Los blobs E2 de main coinciden con el checkout E1 `c174f978e12b5db6a96597c8c9fb95c5cf0951f7` del recibo histórico; la evidencia de ejecución se conserva, pero el recibo no es del HEAD actual `32c098bb`.
+- Los blobs E2 de main coinciden con el checkout E1 `c174f978e12b5db6a96597c8c9fb95c5cf0951f7` del recibo histórico; la evidencia de ejecución se conserva, pero el recibo no es del HEAD actual `80f0395b`.
 - Continuidad `criteria_revision: 7.11` frente a `plan.schema.json` con `schema_version: 7.8`: desfase ya registrado en STEM-02 y STEM-11.
 - El planificador 7.11 no referencia recibos STEM-05 ni bytes actuales; solo menciona STEM-05 en su alcance textual.
 - La matriz `qa/certification/stem-adm-matrix-2026-12-16.json` (blob `47deff1bce7670c753c1b7eac860ca70be5b2d28`) declara STEM-05 `IMPLEMENTADO / VIGENTE` con el E1 histórico, no con este HEAD.
@@ -44,16 +44,16 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 ### Recibos contrastados
 
 - **Recibo E1 de la ficha.** Run `51444371861`, job `verificar` `158969963364` en éxito, checkout `c174f978e12b5db6a96597c8c9fb95c5cf0951f7`, evento `push`, intento 1; artefacto `m0-auditoria` `17708538893` no expirado con digest `sha256:e0d9c26f98df76769c98972eb8d7629d93e19ba0ec6daddbaa8f421f9d4f2c7e`, igual al declarado. Artefacto `phuma-rdg-incremental-work-queue` `17710830397` con digest `sha256:b2738883db1f0a0af306e92897ced563acf380461857f7bf502eb51f62fde802`.
-- **CI del corte.** Sobre la punta `32c098bb`: `Auditoría STEM horaria` run `51665319930` en éxito (pruebas job `159704228709`, auditor `159704333527`) y `Verificar Academia PHUMA Play` run `51665046241` en éxito (preflight `159703322768`, M4 navegador `159703531728`, verificar `159703531779`). Son ejecuciones del corte documental; no conceden PASS ni REUSE. La observación local STEM-05 ya tiene ejecución CI propia en este corte.
+- **CI del corte.** Sobre la punta `80f0395b`: `Auditoría STEM horaria` run `51666587018` en éxito (pruebas job `159708442616`, auditor `159708643634`) y `Verificar Academia PHUMA Play` run `51666587045` en éxito (preflight `159708442782`, M4 navegador `159708647943`, verificar `159708648022`). Son ejecuciones del corte documental; no conceden PASS ni REUSE. La observación local STEM-05 ya tiene ejecución CI propia en este corte.
 
 ### Hallazgos
 
 - **H-05-01 · Índice incremental observado.** El índice por ID y hash, la vinculación per-criterio a bytes de fuente, la cola de trabajo y la invocación única en CI están implementados. Estado: **OBSERVADO** (no equivale a PASS).
 - **H-05-02 · El planificador 7.11 no vincula recibos ni bytes STEM-05.** Solo menciona STEM-05 en su alcance textual; no referencia la cola de trabajo ni los bytes actuales. Estado: **ABIERTA**.
 - **H-05-03 · Desfase de esquema 7.11/7.8.** Continuidad 7.11 y `plan.schema.json` 7.8 conviven; ya registrado en STEM-02 y STEM-11. Estado: **ABIERTA**.
-- **H-05-04 · Recibo E1 no es del HEAD.** El E1 es de `c174f978`; las huellas E2 coinciden con main, pero no hay recibo E1 del HEAD `32c098bb`. Estado: **REVALIDACIÓN PENDIENTE**.
+- **H-05-04 · Recibo E1 no es del HEAD.** El E1 es de `c174f978`; las huellas E2 coinciden con main, pero no hay recibo E1 del HEAD `80f0395b`. Estado: **REVALIDACIÓN PENDIENTE**.
 - **H-05-05 · Solapamiento entre workflows sin medición.** Heredado de H-03-01; no hay instrumento ADM que mida pasos repetidos entre workflows. Estado: **ABIERTA** (ya registrado; no es regresión).
-- **H-05-06 · Corte y recibo desactualizados en la ficha.** La ficha citaba corte `c174f978` y recibos del 23 de diciembre. Estado: **CORREGIDA** en esta actualización a `32c098bb`, con CI del corte en éxito y recibo E1 contrastado.
+- **H-05-06 · Corte y recibo desactualizados en la ficha.** La ficha citaba corte `c174f978` y recibos del 23 de diciembre. Estado: **CORREGIDA** en esta actualización a `80f0395b`, con CI del corte en éxito y recibo E1 contrastado.
 
 ### Limitaciones y actualización de los instrumentos auditores
 
