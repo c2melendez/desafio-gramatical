@@ -968,5 +968,163 @@
     "metrics": "PASS netos STEM: no aplica; productivity UNKNOWN; UNKNOWN no es cero.",
     "coordinator_gap": "Academia_Play implementation_audit.py reconcile_adm exige HEAD==ADM_REVIEW (e8cad8d4/02889ab9) y cells==STEM-01..08; con 15 celdas y main avanzado devuelve REVIEW. Fuera del alcance de escritura ADM (solo registro de coordinación). Decisión reservada al propietario.",
     "writer": "ADM STEM executor, chat a7e34e55, sin lease de producto"
+  },
+  "stem_revalidation_20261223_followup": {
+    "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH",
+    "observed_at_utc": "2026-12-24T00:24:35Z",
+    "policy": "VIGENCIA-STEM-001: conservar STEM-01–08; revalidar selectivamente instrumentos 09–15 que cambiaron desde el cierre anterior; un SHA distinto no es regresión; CI/Pages no concede PASS de producto.",
+    "no_pass_transfer": true,
+    "no_product_acceptance": true,
+    "repository": "c2melendez/desafio-gramatical",
+    "previous_revalidation_head": "96648ed3c9bcdef4857269dccfd9b963ba0e6bab",
+    "observed_head": "4d1a35c3af399bcbdd5d8af33ed0e59280305c9b",
+    "compare": {
+      "changed_files_total": 39,
+      "relevant": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/pages-docente.yml",
+        "qa/certification/rdg/criterion-impact.mjs",
+        "qa/certification/rdg/incremental-index.mjs",
+        "qa/certification/rdg/production-batches.mjs",
+        "qa/certification/rdg/test-incremental-index.mjs",
+        "qa/certification/stem-adm-matrix-2026-12-16.json",
+        ".github/scripts/implementation_audit.py",
+        ".github/scripts/test_implementation_audit.py",
+        ".github/workflows/stem-audit.yml"
+      ]
+    },
+    "ci": {
+      "run_id": 51470675855,
+      "run_attempt": 1,
+      "head_sha": "4d1a35c3af399bcbdd5d8af33ed0e59280305c9b",
+      "url": "https://github.com/c2melendez/desafio-gramatical/actions/runs/51470675855",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "preflight",
+          "id": 159058747424,
+          "conclusion": "success"
+        },
+        {
+          "name": "M4 - navegadores reales y privacidad de solicitudes",
+          "id": 159059402717,
+          "conclusion": "success"
+        },
+        {
+          "name": "verificar",
+          "id": 159059402746,
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17722550051,
+          "name": "m0-auditoria",
+          "digest": "sha256:06a84b113126b8615bde0f6b8baf9a4b27f41ad696c44d72583742d5756303a5",
+          "expired": false
+        },
+        {
+          "id": 17721590693,
+          "name": "m4-real-browser-privacy-accessibility",
+          "digest": "sha256:f3151b052910e69a16aadd13ddde8aa65cd5dc3c1e53a60ca84ae77b32c292f3",
+          "expired": false
+        },
+        {
+          "id": 17722395265,
+          "name": "academia-certification-batch-450",
+          "digest": "sha256:bffd5eb84149156a3f5a76dcd9276c799306dc108544e8de93f22865efe872c9",
+          "expired": false
+        },
+        {
+          "id": 17721926955,
+          "name": "phuma-rdg-incremental-work-queue",
+          "digest": "sha256:ee56e61fbcd48c0472465e9eb1f88a9f1e191ce6c54263803102848b7023e660",
+          "expired": false
+        }
+      ]
+    },
+    "pages": {
+      "run_id": 51472304308,
+      "head_sha": "4d1a35c3af399bcbdd5d8af33ed0e59280305c9b",
+      "url": "https://github.com/c2melendez/desafio-gramatical/actions/runs/51472304308",
+      "conclusion": "success",
+      "build_job": 159064267971,
+      "deploy_job": 159065312784,
+      "marker": "PAGES_SHA_VERIFICADO 4d1a35c3af399bcbdd5d8af33ed0e59280305c9b intento=1",
+      "marker_verified": true,
+      "artifact": {
+        "id": 17721382714,
+        "name": "github-pages",
+        "digest": "sha256:a18aa7f167dbe35a253683b280fab9cacb00c6c6bafc8b51873abf0bb076c117",
+        "expired": false
+      }
+    },
+    "mechanisms": {
+      "STEM-09": {
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "SELECTIVE_REVALIDATION_PASSED",
+        "evidence": "CI push, M4 real-browser and Pages build/deploy succeeded for the exact same main SHA; revision-docente marker served the same SHA on attempt 1. Older Pages runs tied to superseded workflow_run SHAs correctly failed closed and are not counted as current failure."
+      },
+      "STEM-10": {
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "SELECTIVE_REVALIDATION_PASSED",
+        "changed_instruments": [
+          "criterion-impact.mjs",
+          "incremental-index.mjs",
+          "test-incremental-index.mjs",
+          "ci.yml"
+        ],
+        "evidence": "Current native run passed R251 impact test (36 admitted, 29 content hashes changed, 0 visible; preview only, no PASS) and the STEM-09–15 matrix invariant. Full native suite retained because test-stage dependency graph is not complete; no unrelated tests were skipped and no selective-runtime savings are claimed."
+      },
+      "STEM-11": {
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "SELECTIVE_REVALIDATION_PASSED",
+        "changed_instruments": [
+          "production-batches.mjs",
+          "incremental-index.mjs"
+        ],
+        "evidence": "Current main run produced the 450-item certification artifact and queue artifact. Inventory observation: 810 cells, 40,500 technical items, 40,500 menu routes; shared inventory execution once in 500 ms is structural-only, not PASS or reuse. Native macro remains UNKNOWN: confirmed minimum 2,303/40,500 across 5/90 observed subtopics."
+      },
+      "STEM-12": {
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "SELECTIVE_REVALIDATION_PASSED",
+        "changed_instruments": [
+          ".github/workflows/ci.yml"
+        ],
+        "evidence": "The current M4 real-browser/privacy job completed successfully and its browser artifact is present; no product acceptance is inferred."
+      },
+      "STEM-13": {
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
+        "changed_instruments": [],
+        "evidence": "PAA's live cell selector is content/scope-based in deploy.yml; the same cell_scope decision controls exclusive-controller/Study tests and artifact upload. Historical branch adm/celula-m2-witness-visible-binding was merged in PR 131 and is not authority. Separate fixed-SHA comparisons in r54-bilateral.yml remain historical candidate evidence, not the live selector."
+      },
+      "STEM-14": {
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
+        "changed_instruments": [],
+        "evidence": "Existing Play --uni structural validation and PAA tracePlayProfiles consumer remain unchanged. Current successor plans are MAT-ARIT-01-R6 (8 profiles) and NATURALES-01-Celula-R4 (4 profiles); PAA checks exact validator, checkout, plan hash, PHUMA/UNAH source pages, contract/dependency hashes and active dispatch. Operations R6 remains REVIEW because the live dispatch is still OperationsReviewR5; no route promotion or PASS. Cell R4 remains structural only."
+      },
+      "STEM-15": {
+        "decision": "IMPLEMENTADO — VIGENTE",
+        "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
+        "changed_instruments": [],
+        "evidence": "No comparable active-time or savings measurement was produced. The current 40,500-item inventory is explicitly UNKNOWN for certification; elapsed_ms=500 is same-process inventory observation only, not a productivity baseline."
+      }
+    },
+    "metrics": {
+      "macro_status": "UNKNOWN",
+      "denominator": 40500,
+      "confirmed_minimum": 2303,
+      "subtopics_observed": 5,
+      "subtopic_target": 90,
+      "inventory_cells": 810,
+      "inventory_items": 40500,
+      "inventory_elapsed_ms": 500,
+      "active_hours": null,
+      "saved_seconds": null,
+      "cost": null
+    },
+    "preserved": "STEM-01–08 remain accredited and unchanged in this observation; all 15 matrix cells remain IMPLEMENTADO/VIGENTE at mechanism level; no product PASS, RDG_READY, admission, C09 activation or reuse is granted."
   }
 }
