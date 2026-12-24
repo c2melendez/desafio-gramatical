@@ -12,7 +12,7 @@ Se contrastó el ensamblador 7.11 y su planificador de impacto, no solo el audit
 - `qa/certification/rdg/adjudication.mjs` acepta revisiones 7.9, 7.10 y 7.11; para 7.11 admite dependencias por criterio A–H, exige que estén declaradas en el contexto y coteja cada recibo con las huellas del contexto. Conserva controles de identidad, alcance, revisión y dependencia.
 - La huella de ejecución revisada de Operaciones B incluye el ejecutor visible, los dos oráculos hoja, el resolver TypeScript, `.github/workflows/ci.yml` y `package.json`. El planificador contiene equivalencias direccionales revisadas para manifiestos Node y variantes específicas del workflow; no son equivalencias universales.
 - `.github/workflows/ci.yml` y `.github/workflows/pages-docente.yml` son obligaciones distintas. La primera no sustituye la construcción/publicación Pages, el verificador del sitio ni la comparación de `revision-docente.txt` servido con el checkout autorizado.
-- El índice de continuidad vigente observado es `qa/certification/rdg/continuity-v242.json`, con `criteria_revision: 7.11`. Su contenido conserva el estado nativo de los frentes; no es recibo de ejecución ni autoridad para saltar controles.
+- El índice de continuidad vigente observado es `qa/certification/rdg/continuity-v242.json`, con `criteria_revision: 7.11`. En contraste, `qa/certification/rdg/plan.schema.json` conserva `schema_version: 7.8`. No se presume que ambos archivos tengan idéntico alcance: es una discrepancia de versión que requiere reconciliar la ruta efectiva del planificador y sus validadores antes de declarar equivalencia de contrato. El índice conserva el estado nativo de los frentes; no es recibo de ejecución ni autoridad para saltar controles.
 
 ## Hallazgos de reutilización
 
