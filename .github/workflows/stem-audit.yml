@@ -11,6 +11,12 @@ on:
       - ".github/scripts/**"
       - "qa/stem/**"
       - ".github/workflows/stem-audit.yml"
+  push:
+    branches: [main]
+    paths:
+      - ".github/scripts/**"
+      - ".github/workflows/stem-audit.yml"
+      - "qa/stem/**"
   schedule:
     - cron: "57 * * * *"
   workflow_dispatch:
