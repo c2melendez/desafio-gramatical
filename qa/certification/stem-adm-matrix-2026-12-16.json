@@ -1122,16 +1122,20 @@
           "route_dispatch": {
             "operations": "OperationsReviewR5",
             "cell": "CellReviewR4",
-            "route_sha256": "794e3f3",
-            "review_support_sha256": "bd7a194"
+            "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+            "review_support_sha256": "bd7a194e5a155ca331e89050338ccebab71919f6d544603ee966b9b2360f3007"
           },
           "native_profiles": {
-            "checkout": "3d99d26d642ede0f92fe1755ab1b37275b4b088d",
-            "validator_sha256": "6c1d73",
+            "source": "Play M4 --uni structural validation",
+            "run_id": 51475040932,
+            "job_id": 159077537244,
+            "checkout": "9f0e665f068ffa8e54d07c0761576f34814f8de9",
+            "validator_sha256": "6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330",
             "structural_profiles": [
               {
                 "id": "MAT-ARIT-01-R6",
                 "count": 8,
+                "plan_sha256": "c11f1346135c90b75ac5a090f95c8ac353b115459758d4c032297b1c39b7845b",
                 "status": "PASS_STRUCTURAL"
               },
               {
@@ -1142,6 +1146,7 @@
               {
                 "id": "NATURALES-01-Celula-R4",
                 "count": 4,
+                "plan_sha256": "19b9c7cb3132bfbcaf9f3e667ae62555f62fb2f48215207ba64badaa139fee97",
                 "status": "PASS_STRUCTURAL"
               }
             ]
@@ -1155,21 +1160,50 @@
             "profiles": [
               {
                 "id": "NATURALES-01-Celula-R4",
+                "dispatcher_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+                "dispatched_component": "src/components/review/CellReviewR4.tsx",
+                "dispatched_sha256": "dc9beff26bdd173c4d54ca435d38a06ff7382b2b488f18981c49aa8aa2adcd81",
                 "same_component": true,
-                "same_plan": false,
+                "bridge_before_prediction": null,
+                "plan_sha256": "19b9c7cb3132bfbcaf9f3e667ae62555f62fb2f48215207ba64badaa139fee97",
+                "profiles": 4,
+                "validator_sha256": "6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330",
+                "pages": [
+                  8,
+                  28,
+                  73
+                ],
+                "contract_sha256": "ee15461fb1d0dfc0e0bf3d9ac8c970f9a455874089562bc434272ae27a6abf35",
                 "impacted": [
                   "src/components/review/CellReviewR4.tsx",
-                  "qa/certification/rdg/plans/NATURALES-01-Celula-R4.json"
+                  "qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json"
                 ],
+                "same_plan": false,
                 "status": "REVIEW",
                 "new_pass": 0
               },
               {
                 "id": "MAT-ARIT-01-R6",
-                "active_dispatch": "OperationsReviewR5",
+                "dispatcher_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+                "dispatched_component": "src/components/review/OperationsReviewR5.tsx",
+                "dispatched_sha256": "f98f49dbbabd2289192e648a21e8bd6d9e24f106d479e0390edfb81cb227f455",
                 "same_component": false,
-                "same_plan": false,
                 "bridge_before_prediction": false,
+                "plan_sha256": "c11f1346135c90b75ac5a090f95c8ac353b115459758d4c032297b1c39b7845b",
+                "profiles": 8,
+                "validator_sha256": "6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330",
+                "pages": [
+                  7,
+                  54,
+                  56,
+                  58,
+                  61
+                ],
+                "contract_sha256": "e024f049558dd13546fef9a59a05f3ecfa6bf55d9bff19ba712ada877c749ffd",
+                "impacted": [],
+                "same_plan": false,
+                "component": "src/components/review/OperationsReviewR6.tsx",
+                "component_sha256": "b2277d8ce4bbded1e1e3d98d688c2155b2f771198d21cabe1631973c1eee7596",
                 "status": "REVIEW",
                 "new_pass": 0
               }
@@ -1237,15 +1271,17 @@
       },
       "route": {
         "path": "src/routes/index.tsx",
-        "git_blob_sha": "6f0e0e"
+        "git_blob_sha": "6f0e0e0252ca8dde8a3247efa90bddeb4f340d1d",
+        "sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705"
       },
       "review_support": {
         "path": "src/lib/rdg/review-support.ts",
-        "git_blob_sha": "4238c3"
+        "git_blob_sha": "4238c3ee1274be28065a0a0b4454df69afa68e7e",
+        "sha256": "bd7a194e5a155ca331e89050338ccebab71919f6d544603ee966b9b2360f3007"
       },
       "contracts": {
-        "qa/certification/rdg/contracts/MAT-ARIT-01-R5.json": "c61a07",
-        "qa/certification/rdg/contracts/NATURALES-01-Celula-R4.json": "26d382"
+        "qa/certification/rdg/contracts/MAT-ARIT-01-R5.json": "c61a07c3236028ab441151b2a788f571c3a97e05",
+        "qa/certification/rdg/contracts/NATURALES-01-Celula-R4.json": "26d382d49b250efb8a390d8403b754cf629f71ce"
       }
     },
     "revalidation_outcome": "STEM-09–15 selectively revalidated; STEM-14 consumer is live and fail-closed; no product PASS or publication inferred.",
