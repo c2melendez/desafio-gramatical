@@ -232,6 +232,15 @@ STEM_AUDIT_SCOPE_NOTES = {
         "aceptación de producto. Verificar metadatos de un recibo histórico no descarta estas "
         "discrepancias."
     ),
+    "04": (
+        "STEM-04: cuando el checkout incluye los archivos nativos, esta auditoría contrasta "
+        "el runner M0 parcial, el verificador independiente de 31 obligaciones, la invocación "
+        "única en CI, la reutilización solo dentro del mismo run con fallback, el vínculo "
+        "STEM-04 en el planificador 7.11 y el desfase de esquema. No ejecuta M0, no mide "
+        "tiempos reales, no atribuye ahorro, no observa solapamiento entre workflows y no "
+        "concede PASS, REUSE ni aceptación de producto. Verificar metadatos de un recibo "
+        "histórico no descarta estas discrepancias."
+    ),
     "11": (
         "STEM-11: contrasta lotes, índice por ID/hash, continuidad M1/M2, CAS, "
         "planificador 7.11 y pruebas nativas. La observación es estática: no demuestra "
@@ -566,6 +575,123 @@ def format_stem03_observation(obs):
     return lines
 
 
+def assess_play_stem04_observation(obs):
+    """Diagnostic STEM-04 contrast for Play. Never grants PASS, REUSE or acceptance."""
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-04; la ausencia de hallazgo no los descarta",
+        })
+    else:
+        checks = (
+            ("runner", "M0_RUNNER_MISSING", "scripts/qa_m0.py no contiene el runner M0 con etapas requeridas"),
+            ("independent_verifier", "INDEPENDENT_VERIFIER_MISSING", "scripts/verify_m0_report.py no verifica las 31 obligaciones y las referencias compartidas"),
+            ("ci_invocation", "NATIVE_RUNNER_NOT_IN_CI", "ci.yml no invoca qa_m0.py una vez ni ejecuta las pruebas del verificador"),
+            ("same_run_reuse_guard", "SAME_RUN_REUSE_GUARD_MISSING", "ci.yml no limita la reutilización al mismo run ni conserva fallback"),
+            ("single_full_regression", "SHARED_EXECUTION_NOT_SINGLE", "el runner no define los pares de regresión y mutación con una sola ejecución"),
+            ("obligations_31", "M0_OBLIGATION_COUNT_MISMATCH", f"el verificador declara {obs.get('required_count')} obligaciones y no 31"),
+        )
+        for key, finding_id, detail in checks:
+            if obs.get(key) is False:
+                findings.append({"id": finding_id, "detail": detail})
+        if obs.get("planner_binds_stem04") is False:
+            findings.append({
+                "id": "PLANNER_NO_STEM04_BINDING",
+                "detail": "criterion-impact 7.11 no vincula evidencia STEM-04",
+            })
+        if obs.get("schema_lag"):
+            findings.append({
+                "id": "PLAN_SCHEMA_LAG",
+                "detail": f"continuidad {obs.get('continuity_revision')} y plan.schema {obs.get('schema_revision')} no son la misma revisión",
+            })
+    required = ("runner", "independent_verifier", "ci_invocation", "same_run_reuse_guard",
+                "single_full_regression", "obligations_31")
+    observed = all(obs.get(k) is True for k in required)
+    return {
+        "mechanism": "STEM-04",
+        "implementation_observed": None if obs.get("checkout_incomplete") else observed,
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_play_stem04(root):
+    """Read the native Play M0 runner, verifier, CI, continuity and planner. No network."""
+    import ast
+    root = Path(root)
+    needed = [
+        "scripts/qa_m0.py",
+        "scripts/verify_m0_report.py",
+        "scripts/m0-checked-inputs.mjs",
+        ".github/workflows/ci.yml",
+        "qa/certification/rdg/criterion-impact.mjs",
+        "qa/certification/rdg/continuity-v242.json",
+        "qa/certification/rdg/plan.schema.json",
+    ]
+    if any(not (root / rel).is_file() for rel in needed):
+        return assess_play_stem04_observation({"checkout_incomplete": True})
+    runner = (root / "scripts/qa_m0.py").read_text(encoding="utf-8")
+    verifier = (root / "scripts/verify_m0_report.py").read_text(encoding="utf-8")
+    ci = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    planner = (root / "qa/certification/rdg/criterion-impact.mjs").read_text(encoding="utf-8")
+    continuity = json.loads((root / "qa/certification/rdg/continuity-v242.json").read_text(encoding="utf-8"))
+    schema_match = re.search(r'"const"\s*:\s*"([^"]+)"', (root / "qa/certification/rdg/plan.schema.json").read_text(encoding="utf-8"))
+    required_count = None
+    try:
+        tree = ast.parse(verifier)
+        for node in tree.body:
+            if isinstance(node, ast.Assign) and any(
+                isinstance(target, ast.Name) and target.id == "REQUIRED" for target in node.targets
+            ):
+                value = ast.literal_eval(node.value)
+                required_count = len(value) if isinstance(value, (set, list, tuple, dict)) else None
+    except Exception:
+        required_count = None
+    continuity_revision = continuity.get("criteria_revision")
+    schema_revision = schema_match.group(1) if schema_match else None
+    return assess_play_stem04_observation({
+        "runner": all(token in runner for token in (
+            "def run_stage", "run_regression_pair", "run_mutation_pair", '"version":3', "timeout = 420")),
+        "independent_verifier": all(token in verifier for token in (
+            "def inspect", "REQUIRED", "shared_execution_from", "--require-closure")),
+        "ci_invocation": (ci.count("scripts/qa_m0.py --output m0-evidence.json") == 1
+                          and "test_verify_m0_report.py" in ci),
+        "same_run_reuse_guard": all(token in ci for token in (
+            "M0_REPORT_REUSE", "M0_REPORT_FALLBACK", "scripts/m0-checked-inputs.mjs")),
+        "single_full_regression": all(token in runner for token in (
+            "run_regression_pair", "run_mutation_pair", "shared_execution_from")),
+        "obligations_31": required_count == 31,
+        "required_count": required_count,
+        "planner_binds_stem04": bool(re.search(r"STEM-04|M0_REPORT|m0-evidence|m0-auditoria|m0-verification|ejecuci[oó]n nativa", planner)),
+        "schema_lag": bool(continuity_revision and schema_revision and continuity_revision != schema_revision),
+        "continuity_revision": continuity_revision,
+        "schema_revision": schema_revision,
+    })
+
+
+def format_stem04_observation(obs):
+    lines = [
+        "### Observación local STEM-04",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-04 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
+
+
 def assess_stem11_observation(obs):
     """Static STEM-11 capability contrast; never authenticates E1 or product acceptance."""
     required = {
@@ -777,6 +903,7 @@ def main():
     receipt_lines = audit_stem_receipts()
     stem02_lines = format_stem02_observation(observe_play_stem02(Path(".")))
     stem03_lines = format_stem03_observation(observe_play_stem03(Path(".")))
+    stem04_lines = format_stem04_observation(observe_play_stem04(Path(".")))
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -817,7 +944,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines)
+    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

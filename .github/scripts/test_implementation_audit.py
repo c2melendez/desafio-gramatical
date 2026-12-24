@@ -518,6 +518,51 @@ class Stem03AuditTests(unittest.TestCase):
         self.assertEqual(self._assess(run={"conclusion": "failure"})["status"], "REVIEW")
 
 
+class Stem04AuditTests(unittest.TestCase):
+    def test_stem_04_scope_denies_product_acceptance(self):
+        self.assertIn("04", audit.STEM_RECEIPT_IDS)
+        notes = audit.stem_audit_scope_notes(["04"])
+        self.assertEqual(len(notes), 1)
+        self.assertIn("no concede PASS, REUSE", notes[0])
+        self.assertIn("planificador 7.11", notes[0])
+
+    def test_missing_m0_controls_are_detected(self):
+        obs = audit.assess_play_stem04_observation({
+            "runner": False, "independent_verifier": False, "ci_invocation": False,
+            "same_run_reuse_guard": False, "single_full_regression": False,
+            "obligations_31": False, "required_count": 30,
+            "planner_binds_stem04": False, "schema_lag": True,
+            "continuity_revision": "7.11", "schema_revision": "7.8",
+        })
+        ids = {item["id"] for item in obs["findings"]}
+        self.assertEqual(ids, {
+            "M0_RUNNER_MISSING", "INDEPENDENT_VERIFIER_MISSING", "NATIVE_RUNNER_NOT_IN_CI",
+            "SAME_RUN_REUSE_GUARD_MISSING", "SHARED_EXECUTION_NOT_SINGLE",
+            "M0_OBLIGATION_COUNT_MISMATCH", "PLANNER_NO_STEM04_BINDING", "PLAN_SCHEMA_LAG",
+        })
+        self.assertFalse(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"], "REVALIDACION_PENDIENTE")
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+    def test_complete_observation_has_no_finding_but_never_accepts(self):
+        obs = audit.assess_play_stem04_observation({
+            "runner": True, "independent_verifier": True, "ci_invocation": True,
+            "same_run_reuse_guard": True, "single_full_regression": True,
+            "obligations_31": True, "required_count": 31,
+            "planner_binds_stem04": True, "schema_lag": False,
+        })
+        self.assertEqual(obs["findings"], [])
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+    def test_incomplete_checkout_does_not_invent_a_clean_result(self):
+        obs = audit.observe_play_stem04("/tmp/stem04-absent-play")
+        self.assertIsNone(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"], "NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE", {item["id"] for item in obs["findings"]})
+        self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
+
+
 if __name__ == "__main__":
     unittest.main()
 

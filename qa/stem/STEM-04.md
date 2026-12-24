@@ -1,7 +1,7 @@
 # STEM-04 · Ejecución proporcional · Play
 
-**Vigente · 23 de diciembre de 2026**
-Corte de main `c174f978e12b5db6a96597c8c9fb95c5cf0951f7`.
+**Parcial · 24 de diciembre de 2026**
+Corte de main `594644f59992e21d3d1c7001d06c2d5380e902f8` (CI del corte en éxito; cambios de esta auditoría pendientes de empujar).
 
 El verificador independiente confirmó **31 de 31 obligaciones** de M0, 29 ejecutadas y dos compartidas, sin omisiones ni fallos. Ocho pruebas del observador de solapamiento pasaron. Para repetir la comprobación desde el ZIP extraído, ejecutar `python scripts/verify_m0_report.py --report m0-evidence.json --sha c174f978e12b5db6a96597c8c9fb95c5cf0951f7 --require-closure`. Un comando repetido exige cotejar entradas y efectos antes de eliminarlo. No se atribuye ahorro temporal.
 
@@ -10,3 +10,67 @@ El verificador independiente confirmó **31 de 31 obligaciones** de M0, 29 ejecu
 - [m0-auditoria · ejecución 51444371861, trabajo 158969963364](https://github.com/c2melendez/desafio-gramatical/actions/runs/51444371861/job/158969963364) · [ZIP 17708538893](https://github.com/c2melendez/desafio-gramatical/actions/runs/51444371861/artifacts/17708538893) · SHA-256 `e0d9c26f98df76769c98972eb8d7629d93e19ba0ec6daddbaa8f421f9d4f2c7e`
 
 Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
+
+## Auditoría independiente STEM-04 · corte 2026-12-24 · Play
+
+**Alcance:** ejecución nativa proporcional dentro de M0 y su verificación independiente. Contrasta índice STEM, huellas de fuente y dependencias, planificador 7.11, consumidores y recibos. Es diagnóstico de trazabilidad: no concede PASS de producto, REUSE ni publicación.
+
+### Alcance real implementado
+
+- **Runner M0 nativo.** `scripts/qa_m0.py` (blob `03532a5bfa15789aab7f4f58c00ec8a091a42c65`) ejecuta 31 obligaciones requeridas y escribe un informe versión 3 con SHA del checkout y estado del árbol. Define dos pares compartidos: `regresion_suite_existente`/`regresion_y_funcional` (`bun run test`) y `mutaciones_m0_integracion_y_progreso`/`mutacion_critica` (script de mutantes). El alias usa `shared_execution_from`, `seconds=0`, el mismo comando y estado, y no repite la ejecución. La suite completa usa un presupuesto de 420 s; el resto, 120 s. Rechaza un destino de informe ya ocupado antes de gastar la suite.
+- **Verificador independiente.** `scripts/verify_m0_report.py` (blob `0a622e36234657aa3b82161676d832f0f84da13f`) declara `REQUIRED` con 31 obligaciones, exige tipo y código correctos para cada PASS, rechaza etapas duplicadas, SHA distinto, referencia compartida mal formada o encadenada, y exige `closure_ready` con `--require-closure`. Pruebas nativas: `scripts/test_qa_m0.py` (blob `dc8c842e35794d3cfd1ed2b85aa6921b9411fcbf`) y `scripts/test_verify_m0_report.py` (blob `30d86498b616c027d552bd3860edb79d9455ab5b`).
+- **Reutilización dentro del mismo run.** `scripts/m0-checked-inputs.mjs` (blob `568b945faf58b94da020e409e9b745405cf23b60`) calcula una huella de entradas reales (bytes, modos, HEAD, Node) y exporta el objeto comprobado solo si la huella anterior y posterior coincide. `.github/workflows/ci.yml` (blob `1e72cab4f95179f7b9e89c27fb13458e2a293a95`) invoca `python3 scripts/qa_m0.py --output m0-evidence.json` una sola vez. Los consumidores publican `M0_REPORT_REUSE` cuando consumen el objeto verificado en el mismo run y `M0_REPORT_FALLBACK` cuando ejecutan el diagnóstico fresco.
+- **Observador de solapamiento M0.** `scripts/audit_stem_m0_overlap.py` (blob `6cad16cabeadb007472a6de84859e832e2a11e7b`) ya audita los pares compartidos; se documenta en [STEM-03](STEM-03.md). No mide solapamiento entre workflows distintos.
+- **Sin observador de solapamiento entre workflows.** No hay instrumento ADM que mida pasos repetidos entre `ci.yml`, `stem-audit.yml` y `pages-docente.yml`.
+
+### Trazabilidad, huellas, dependencias y planificador 7.11
+
+| Archivo (E2 de main) | Blob SHA |
+|---|---|
+| `scripts/qa_m0.py` | `03532a5bfa15789aab7f4f58c00ec8a091a42c65` |
+| `scripts/verify_m0_report.py` | `0a622e36234657aa3b82161676d832f0f84da13f` |
+| `scripts/m0-checked-inputs.mjs` | `568b945faf58b94da020e409e9b745405cf23b60` |
+| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` |
+| `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` |
+| `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` |
+| `qa/certification/rdg/plan.schema.json` | `136dd7005e0644ec4c66ac36af7115af022fd2ab` |
+
+- Los siete blobs de main coinciden con el checkout E1 `c174f978e12b5db6a96597c8c9fb95c5cf0951f7` del recibo de la ficha. La evidencia de ejecución se conserva, pero el recibo no es del HEAD actual.
+- Continuidad `criteria_revision: 7.11` frente a `plan.schema.json` con `schema_version: 7.8`: desfase ya registrado en STEM-02 y STEM-11.
+- El planificador 7.11 `qa/certification/rdg/criterion-impact.mjs` no menciona STEM-04, M0, `m0-evidence` ni `m0-auditoria`. No vincula los recibos de ejecución nativa.
+- La matriz `qa/certification/stem-adm-matrix-2026-12-16.json` (blob `47deff1bce7670c753c1b7eac860ca70be5b2d28`) declara STEM-04 `IMPLEMENTADO / VIGENTE` con el E1 histórico `49805723249`, no con este HEAD.
+
+### Recibos contrastados
+
+- **Recibo E1 de la ficha.** Run `51444371861`, job `verificar` `158969963364` en éxito, checkout `c174f978e12b5db6a96597c8c9fb95c5cf0951f7`, evento `push`, intento 1; artefacto `m0-auditoria` `17708538893` no expirado con digest `sha256:e0d9c26f98df76769c98972eb8d7629d93e19ba0ec6daddbaa8f421f9d4f2c7e`, igual al declarado.
+- **CI del corte.** Sobre la punta `594644f5`: `Auditoría STEM horaria` run `51656678174` en éxito (pruebas job `159675658820`, auditor `159675902272`) y `Verificar Academia PHUMA Play` run `51656678130` en éxito (preflight `159675658907`, M4 navegador `159676124870`, verificar `159676124878`). Son ejecuciones del corte documental; no conceden PASS ni REUSE. La observación local STEM-04 de esta entrada aún no tiene ejecución CI propia.
+
+### Hallazgos
+
+- **H-04-01 · Ejecución nativa proporcional observada.** Runner M0 de 31 obligaciones con 29 ejecuciones reales y dos pares compartidos; verificador independiente que exige 31/31; reutilización acotada al mismo run con fallback. Estado: **OBSERVADO** (no equivale a PASS).
+- **H-04-02 · El planificador 7.11 no vincula STEM-04.** `criterion-impact.mjs` no referencia ejecución nativa ni el recibo M0; la matriz se apoya en el E1 histórico. Estado: **ABIERTA**.
+- **H-04-03 · Desfase de esquema 7.11/7.8.** Continuidad 7.11 y `plan.schema.json` 7.8 conviven; ya registrado en STEM-02 y STEM-11. Estado: **ABIERTA**.
+- **H-04-04 · Recibo E1 no es del HEAD.** El E1 es de `c174f978`; las huellas E2 de los siete archivos coinciden con main, pero no hay recibo E1 del HEAD `594644f5`. Estado: **REVALIDACIÓN PENDIENTE**.
+- **H-04-05 · Solapamiento entre workflows sin medición.** Heredado de H-03-01; no hay instrumento ADM que mida pasos repetidos entre workflows. Estado: **ABIERTA** (ya registrado; no es regresión).
+- **H-04-06 · Corte y recibo desactualizados en la ficha.** La ficha citaba corte `c174f978` y recibos del 23 de diciembre. Estado: **CORREGIDA** en esta actualización a `594644f5`, con CI del corte en éxito y recibo E1 contrastado.
+
+### Limitaciones y actualización de los instrumentos auditores
+
+Antes, `implementation_audit.py` verificaba metadatos de run/job/artefacto y huellas E2 declaradas, pero no contrastaba el runner M0, el verificador de 31 obligaciones, la invocación única en CI, la reutilización con fallback, la prueba nativa ni el vínculo STEM-04 en el planificador 7.11. Un recibo válido podía quedar `VERIFIED_METADATA` sin mostrar estas brechas.
+
+Ahora `implementation_audit.py` emite una **Observación local STEM-04** cuando el checkout incluye `scripts/qa_m0.py`, `scripts/verify_m0_report.py`, `scripts/m0-checked-inputs.mjs`, `.github/workflows/ci.yml`, `qa/certification/rdg/criterion-impact.mjs`, `qa/certification/rdg/continuity-v242.json` y `qa/certification/rdg/plan.schema.json`. Detecta checkout incompleto, runner ausente, verificador ausente, invocación de CI ausente o duplicada, guardia de reutilización ausente, par compartido no único, contador distinto de 31, planificador sin vínculo STEM-04 y desfase de esquema. Separa implementación observada, vigencia de evidencia y aceptación de producto (`NOT_GRANTED`); no concede PASS ni REUSE.
+
+**Pruebas locales:** `test_implementation_audit.py` **53/53 OK**. Las pruebas nuevas cubren alcance sin aceptación, detección de controles ausentes, observación completa sin hallazgos y checkout incompleto sin resultado limpio. La observación local real devuelve: implementación observada `True`; hallazgos `PLANNER_NO_STEM04_BINDING` y `PLAN_SCHEMA_LAG`; vigencia `REVALIDACION_PENDIENTE`; aceptación `NOT_GRANTED`.
+
+### Recomendaciones y estado
+
+- **R-04-01 — Actualizar corte y recibos de la ficha.** Estado: **CUMPLIDA** con esta entrada; sin conceder PASS ni REUSE.
+- **R-04-02 — Incorporar la observación STEM-04 al auditor con pruebas positivas y negativas.** Estado: **CUMPLIDA localmente** (53/53); CI del cambio pendiente al no estar empujado.
+- **R-04-03 — Renovar un E1 del HEAD actual con run, job, artefacto `m0-auditoria` y digest verificables.** Estado: **PENDIENTE**.
+- **R-04-04 — Vincular los recibos STEM-04 al planificador 7.11 o declarar formalmente su exclusión de alcance.** Estado: **PENDIENTE**.
+- **R-04-05 — Reconciliar 7.11/7.8 en esquema, ensamblador y lectores con migración y pruebas.** Estado: **PENDIENTE**.
+- **R-04-06 — Extender el observador de solapamiento a pasos repetidos entre workflows, sin crear ledger paralelo.** Estado: **PENDIENTE** (heredada de R-03-03).
+- **R-04-07 — Mantener las 31 obligaciones, las 29 ejecuciones, el fallback y no atribuir ahorro temporal.** Estado: **VIGENTE como límite de alcance**.
+- **R-04-08 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
+
+**Dictamen:** ejecución nativa proporcional observada en Play con verificador independiente y reutilización acotada; el vínculo 7.11 y la renovación del recibo al HEAD siguen pendientes. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se revoca el cierre histórico de la matriz ni se concede PASS.
