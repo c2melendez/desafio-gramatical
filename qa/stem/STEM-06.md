@@ -28,9 +28,9 @@ Los logs de Play verifican: continuidad tras espera/cambio de SHA sin reiniciar 
 | `qa/certification/rdg/continuity-cas.mjs` | `3c5c659b43eefed4ef6085336c68e422c1900583` |
 | `qa/certification/rdg/production-batches.mjs` | `6fbf42256050a192ad4c60e847b9143521feaf02` |
 | `qa/certification/rdg/incremental-index.mjs` | `300c98c0a8618f053961103bcbc82422c2e02b67` |
-| `qa/certification/rdg/test-incremental-index.mjs` | `29626fbd26eb86c6065d3bb4cdb09d3a45c0b32b` |
+| `qa/certification/rdg/test-incremental-index.mjs` | `29626f17380044f305f4da80f2c66fb44b76daff` |
 | `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` |
-| `qa/certification/batch-state.json` | `45b55c0e2a8bb2c6fce48f34a70bb5e1b6d4f3e2` |
+| `qa/certification/batch-state.json` | `45b55cc310e1f21f3121f22c5fb89a2dbfb3d5dd` |
 
 El checkpoint de `batch-state.json` apunta a `continuity-v242.json`. La prueba valida la ruta de reclamación, pero **esta auditoría no abrió un lease ni reclamó un escritor en el remoto de producción**. La apertura inicial continúa siendo explícita.
 
