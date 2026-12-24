@@ -971,7 +971,7 @@
   },
   "stem_revalidation_20261223_followup": {
     "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH",
-    "observed_at_utc": "2026-12-24T00:56:24Z",
+    "observed_at_utc": "2026-12-24T00:53:13Z",
     "policy": "VIGENCIA-STEM-001: conservar STEM-01–08; revalidar selectivamente instrumentos 09–15 que cambiaron desde el cierre anterior; un SHA distinto no es regresión; CI/Pages no concede PASS de producto.",
     "no_pass_transfer": true,
     "no_product_acceptance": true,
@@ -1025,9 +1025,29 @@
       },
       "artifacts": [
         {
-          "id": 17722659090,
+          "id": 17724015042,
+          "name": "m0-inventario-items",
+          "digest": "sha256:fb8a621254774d57d9d8c76005d72d600c4cd929bf781395b5e50713a58a1843"
+        },
+        {
+          "id": 17723995427,
+          "name": "m1-aceptacion-tecnica-189",
+          "digest": "sha256:2fdfd93f4b00ab5fe662859ca2997b2c55844b6f6385ab696d9ca88131251f7b"
+        },
+        {
+          "id": 17724075167,
+          "name": "m1-oraculos-855",
+          "digest": "sha256:d12630a2ec4b142550f05adeb7b6505740f8f78f33793ff5af6fdae78c90eec1"
+        },
+        {
+          "id": 17723227522,
+          "name": "phuma-rdg-incremental-work-queue",
+          "digest": "sha256:996c67490c6690c6f7535ce2c5a926a1ea75763e10ba2a09d768e2cb5213e8fe"
+        },
+        {
+          "id": 17723585957,
           "name": "m4-real-browser-privacy-accessibility",
-          "digest": "sha256:247713e2ecd476ef2b3145cd1f37a8f87552a56d973e58b72e293d1b53475ee3"
+          "digest": "sha256:46deb7b7f031c677cb9e997b67753c56f15406a7fe2bb039ce13e8338540d504"
         }
       ]
     },
@@ -1055,7 +1075,7 @@
       "STEM-09": {
         "decision": "IMPLEMENTADO — VIGENTE",
         "basis": "SELECTIVE_REVALIDATION_PASSED",
-        "evidence": "CI push, M4 real-browser and Pages build/deploy succeeded for the exact same main SHA; revision-docente marker served the same SHA on attempt 1. Older Pages runs tied to superseded workflow_run SHAs correctly failed closed and are not counted as current failure.",
+        "evidence": "CI preflight and verify jobs succeeded on the exact checkout/attempt. M4 job concluded success, but its full browser report is FAIL due to a Firefox NS_BINDING_ABORTED navigation on the blandas route; Pages is not required for this validation-only delta.",
         "current_evidence": {
           "ci_run": 51475040932,
           "attempt": 2,
@@ -1085,20 +1105,36 @@
         "evidence": "Current main run produced the 450-item certification artifact and queue artifact. Inventory observation: 810 cells, 40,500 technical items, 40,500 menu routes; shared inventory execution once in 500 ms is structural-only, not PASS or reuse. Native macro remains UNKNOWN: confirmed minimum 2,303/40,500 across 5/90 observed subtopics."
       },
       "STEM-12": {
-        "decision": "IMPLEMENTADO — VIGENTE",
-        "basis": "SELECTIVE_REVALIDATION_PASSED",
+        "decision": "REVALIDACIÓN PENDIENTE",
+        "basis": "M4_BROWSER_REPORT_FAIL_REVIEW",
         "changed_instruments": [
           ".github/workflows/ci.yml"
         ],
-        "evidence": "The current M4 real-browser/privacy job completed successfully and its browser artifact is present; no product acceptance is inferred.",
+        "evidence": "The M4 job concluded success and the artifact is present, but the full m4-browser-evidence/report.json has status FAIL due to Firefox page.goto NS_BINDING_ABORTED on the blandas route. All 88 recorded assertions pass, with no third-party requests, HTTP errors or page errors; targeted navigation revalidation is still required. No product PASS.",
         "current_evidence": {
           "M4_run": 51475040932,
           "attempt": 2,
           "job": 159077537244,
           "conclusion": "success",
-          "artifact_id": 17722659090,
-          "artifact_digest": "sha256:247713e2ecd476ef2b3145cd1f37a8f87552a56d973e58b72e293d1b53475ee3",
-          "result": "shared_review_candidates exit=0; browser privacy/accessibility audit passed"
+          "artifact_id": 17723585957,
+          "artifact_digest": "sha256:46deb7b7f031c677cb9e997b67753c56f15406a7fe2bb039ce13e8338540d504",
+          "result": "shared_review_candidates exit=0; browser privacy/accessibility audit passed",
+          "artifact_name": "m4-real-browser-privacy-accessibility",
+          "browser_report": {
+            "status": "FAIL",
+            "artifact_path": "m4-browser-evidence/report.json",
+            "checkout": "3d99d26d642ede0f92fe1755ab1b37275b4b088d",
+            "results": 3,
+            "checks_passed": 88,
+            "checks_failed": 0,
+            "issues": [
+              "firefox: page.goto NS_BINDING_ABORTED on /blandas?subtema=Respeto&modo=quiz&nivel=principiante"
+            ],
+            "third_party_requests": 0,
+            "http_errors": 0,
+            "page_errors": 0,
+            "action": "TARGETED_FIREFOX_NAVIGATION_REVALIDATION"
+          }
         }
       },
       "STEM-13": {
@@ -1129,7 +1165,7 @@
             "source": "Play M4 --uni structural validation",
             "run_id": 51475040932,
             "job_id": 159077537244,
-            "checkout": "9f0e665f068ffa8e54d07c0761576f34814f8de9",
+            "checkout": "3d99d26d642ede0f92fe1755ab1b37275b4b088d",
             "validator_sha256": "6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330",
             "structural_profiles": [
               {
@@ -1149,7 +1185,12 @@
                 "plan_sha256": "19b9c7cb3132bfbcaf9f3e667ae62555f62fb2f48215207ba64badaa139fee97",
                 "status": "PASS_STRUCTURAL"
               }
-            ]
+            ],
+            "artifact_id": 17723585957,
+            "artifact_name": "m4-real-browser-privacy-accessibility",
+            "artifact_digest": "sha256:46deb7b7f031c677cb9e997b67753c56f15406a7fe2bb039ce13e8338540d504",
+            "report_path": "m4-rdg-uni-successor-evidence/report.json",
+            "new_pass": 0
           },
           "consumer_observation": {
             "repo": "c2melendez/academia-paa-phuma",
@@ -1285,6 +1326,56 @@
       }
     },
     "revalidation_outcome": "STEM-09–15 selectively revalidated; STEM-14 consumer is live and fail-closed; no product PASS or publication inferred.",
-    "no_product_pass": true
+    "no_product_pass": true,
+    "receipt_recheck": {
+      "checked_at_utc": "2026-12-24T00:53:13Z",
+      "run_id": 51475040932,
+      "run_attempt": 2,
+      "checkout": "3d99d26d642ede0f92fe1755ab1b37275b4b088d",
+      "run_status": "completed",
+      "run_conclusion": "success",
+      "jobs": {
+        "preflight": {
+          "id": 159077539397,
+          "conclusion": "success"
+        },
+        "M4_real_browser": {
+          "id": 159077537244,
+          "conclusion": "success"
+        },
+        "verify": {
+          "id": 159077540158,
+          "conclusion": "success"
+        }
+      },
+      "artifacts": [
+        {
+          "id": 17724015042,
+          "name": "m0-inventario-items",
+          "digest": "sha256:fb8a621254774d57d9d8c76005d72d600c4cd929bf781395b5e50713a58a1843"
+        },
+        {
+          "id": 17723995427,
+          "name": "m1-aceptacion-tecnica-189",
+          "digest": "sha256:2fdfd93f4b00ab5fe662859ca2997b2c55844b6f6385ab696d9ca88131251f7b"
+        },
+        {
+          "id": 17724075167,
+          "name": "m1-oraculos-855",
+          "digest": "sha256:d12630a2ec4b142550f05adeb7b6505740f8f78f33793ff5af6fdae78c90eec1"
+        },
+        {
+          "id": 17723227522,
+          "name": "phuma-rdg-incremental-work-queue",
+          "digest": "sha256:996c67490c6690c6f7535ce2c5a926a1ea75763e10ba2a09d768e2cb5213e8fe"
+        },
+        {
+          "id": 17723585957,
+          "name": "m4-real-browser-privacy-accessibility",
+          "digest": "sha256:46deb7b7f031c677cb9e997b67753c56f15406a7fe2bb039ce13e8338540d504"
+        }
+      ],
+      "product_pass": false
+    }
   }
 }
