@@ -66,6 +66,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: .github/scripts
+      - name: Validar sintaxis de los instrumentos
+        run: python3 -m py_compile .github/scripts/implementation_audit.py .github/scripts/test_implementation_audit.py
       - name: Probar regresiones de auditoría STEM
         run: python3 -m unittest discover -s .github/scripts -p 'test_implementation_audit.py' -v
 
