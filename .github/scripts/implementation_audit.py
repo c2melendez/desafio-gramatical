@@ -608,7 +608,7 @@ def observe_play_stem11(root):
         "indexing":all(x in index for x in ("indexEvidence","evidence_fingerprint","dependency_hashes")),
         "continuity":all(x in batch for x in ("validAttempt","recordMoment","claimWriter","M1","M2")),
         "cas":all(x in cas for x in ("casClaimWriter","claimRdgWriter","CAS_REJECTED")),
-        "planner":all(x in planner for x in ("planCriterionImpact","7.11","CRITERION_IMPACT_PLANNING_ONLY_NO_PASS")),
+        "planner":all(x in planner for x in ("planCriterionImpact","7.11","CRITERION_IMPACT_SHADOW_NO_PASS_NO_REUSE")),
         "tests":all(x in tests for x in ("buildBatches","901","runFronts","CAS_REJECTED")),
         "no_pass_guard":"WORK_BATCHES_ONLY_NO_PASS_NO_REUSE" in batch and "new_pass:0" in batch,
         "continuity_revision":continuity.get("criteria_revision"),
