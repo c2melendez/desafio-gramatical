@@ -13,3 +13,40 @@ El ejecutor local coincide con el lector revisado. El índice llama a `currentAd
 - [phuma-rdg-incremental-work-queue · ejecución 51444371861, trabajo 158969963364](https://github.com/c2melendez/desafio-gramatical/actions/runs/51444371861/job/158969963364) · [ZIP 17710830397](https://github.com/c2melendez/desafio-gramatical/actions/runs/51444371861/artifacts/17710830397) · SHA-256 `b2738883db1f0a0af306e92897ced563acf380461857f7bf502eb51f62fde802`
 
 Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
+
+
+## Auditoría independiente STEM-01 · corte 2026-12-23
+
+**Alcance:** autoridad/interoperabilidad entre el productor Play, sus instrumentos RDG y el consumidor PAA. Esta revisión contrasta código, continuidad, planificador y huellas; no concede PASS de producto, REUSE ni publicación.
+
+### Fuentes y huellas examinadas
+
+| Elemento | Ruta | Git blob SHA observado |
+|---|---|---|
+| Continuidad RDG / revisión 7.11 | `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` |
+| Validador estructural y lectura de perfiles | `qa/certification/rdg/validate.mjs` | `edb17ed102ca22d2b93520e669c9918f0f14fd6d` |
+| Ensamblador de expedientes | `qa/certification/rdg/adjudication.mjs` | `b3f71ec18b2299094229e87221bb2a2013380262` |
+| Planificador de impacto 7.11 | `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` |
+| Auditor de actividad/recibos | `.github/scripts/implementation_audit.py` | `dab65e4e88337e5853d59cd7a04d134c04e61e1f` |
+
+### Resultado
+
+1. La continuidad declara `criteria_revision=7.11`; el ensamblador conserva las revisiones 7.9/7.10 como historia y valida las nuevas rutas 7.11 sin reinterpretar recibos históricos.
+2. El planificador 7.11 opera en modo consultivo: no escribe ledger, no concede PASS, no autoriza REUSE automático ni omite CI.
+3. La política de dependencias de Operaciones fija hashes para el ejecutor B, dos hojas de oráculo y entradas de ejecución (resolver TypeScript, workflow CI y package.json). `bindOperationsIndex` contrasta esas entradas con el snapshot; el cambio incompatible falla cerrado.
+4. La política A–H requiere mapa de dependencias confiable. Si falta, aplica el conjunto conservador; para Operaciones B mantiene revalidación amplia cuando no existe procedencia autenticada suficiente.
+5. La ficha previa solo afirmaba que el índice distribuía contexto 7.11 a siete frentes. En esta revisión no quedó acreditada una extracción independiente completa del índice y de su grafo transitivo desde el checkout E1. Se conserva como REVIEW localizado, no como regresión.
+
+### Deficiencia del instrumento auditor
+
+`implementation_audit.py` verifica recibos E1 y blobs E2 declarados en fichas, pero no reconstruye por sí mismo el grafo transitivo del productor, la autoridad del consumidor, el contexto 7.11 ni los casos de cambio ajeno/pertinente. Su veredicto de actividad CI no es un dictamen STEM-01. La extensión debe consumir los registros nativos y producir observaciones, sin crear un ledger paralelo ni alterar la adjudicación RDG.
+
+### Pruebas STEM-01 pendientes de recibo E1 específico
+
+- Cambio ajeno al contrato conserva contexto y evidencia.
+- Cambio pertinente de fuente/oráculo/runner invalida únicamente el alcance afectado.
+- Dependencia transitiva no declarada o grafo incompleto bloquea REUSE.
+- Autoridad de otro producto, revisión incompatible o recibo de otro checkout se rechaza.
+- Recuperación de recibo compatible no reinicia intento ni produce PASS nuevo.
+
+**Dictamen:** implementación estructural existente y coherente con la autoridad local; interoperabilidad integral y pruebas de cambio pertinente/ajeno no quedan cerradas por los recibos examinados. Estado de auditoría: **REVIEW localizado / revalidación pendiente de evidencia E1 específica**. No se revoca ningún cierre histórico de producto.
