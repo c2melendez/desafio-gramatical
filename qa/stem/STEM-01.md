@@ -1,7 +1,7 @@
 # STEM-01 · Autoridad e interoperabilidad · Play
 
 **Vigente · 23 de diciembre de 2026**
-Corte de main `78688d344672a857c5a4b6b05aec8e078daa46ac` (punta empujada con H-01; CI E1 en éxito).
+Corte de main `906a465b8361b9c878ee5c0fd11b046950d9d47e` (punta empujada con recibos E1; CI en éxito).
 
 Blob del ejecutor `f4c1299eeb98b81412be45413b5394442db64cbb`. [Perfiles canónicos](https://github.com/c2melendez/Academia_Play/tree/8c4c3ef0f56b98d03575b644506885c9c3356fc6/sistema-maestro/stem/v2.2) de ADM y STEM.
 
@@ -60,12 +60,17 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
   - `Auditoría STEM horaria` · [run 51624398180](https://github.com/c2melendez/desafio-gramatical/actions/runs/51624398180): jobs `test` 159567941605 y `audit` 159568070780.
   - `Revisión docente - GitHub Pages` · [run 51625425013](https://github.com/c2melendez/desafio-gramatical/actions/runs/51625425013) (`workflow_run`): jobs `build` 159571378939 y `deploy` 159572640862.
   El recibo acredita la ejecución CI del auditor corregido y sus pruebas; no concede PASS, REUSE ni publicación.
+- Recibos de CI en la punta `906a465b8361b9c878ee5c0fd11b046950d9d47e` (solo documentación E1; el auditor y sus pruebas no cambian):
+  - `Verificar Academia PHUMA Play` · [run 51629834949](https://github.com/c2melendez/desafio-gramatical/actions/runs/51629834949): jobs `preflight` 159586151202, `verificar` 159586357162 y `M4 - navegadores reales y privacidad de solicitudes` 159586357170.
+  - `Auditoría STEM horaria` · [run 51629835027](https://github.com/c2melendez/desafio-gramatical/actions/runs/51629835027): jobs `test` 159586151529 y `audit` 159586250889.
+  - `Revisión docente - GitHub Pages` · [run 51631291925](https://github.com/c2melendez/desafio-gramatical/actions/runs/51631291925) (`workflow_run`): jobs `build` 159590958045 y `deploy` 159592128197.
+  Todos en éxito. No concede PASS, REUSE ni publicación.
 
 ### Hallazgos, recomendaciones y estado (corte local)
 
 - **H-01 · Prueba de regresión STEM-01 con expectativa literal desalineada.** `Stem01AuditScopeTests` exigía la cadena `no concede PASS, REUSE`, pero la nota emitida decía `tampoco concede PASS, REUSE`. La ejecución local falló: 35 pruebas, 1 error. Corregida la redacción del consumidor en `.github/scripts/implementation_audit.py` conservando el mismo límite explícito y la frase esperada. Resultado local posterior: **35/35 pruebas OK**. Estado: **CORREGIDA**; recibo E1 en [run 51624398248](https://github.com/c2melendez/desafio-gramatical/actions/runs/51624398248) y [run 51624398180](https://github.com/c2melendez/desafio-gramatical/actions/runs/51624398180) sobre checkout `78688d344672a857c5a4b6b05aec8e078daa46ac` (jobs `test` y `audit` en éxito). No cambia el dictamen ni concede PASS/REUSE.
 - **H-02 · Límites del instrumento auditor.** Verifica metadatos de run/job/artefacto y huellas E2 declaradas, pero no reconstruye el grafo transitivo, la autoridad del consumidor ni la causalidad de cambios pertinentes/ajenos. Estado: **ABIERTA**.
-- **R-01 — Ejecutar CI del auditor corregido y anexar recibo E1.** Estado: **CUMPLIDA** — runs 51624398248, 51624398180 y 51625425013 en éxito sobre `78688d34`.
+- **R-01 — Ejecutar CI del auditor corregido y anexar recibo E1.** Estado: **CUMPLIDA** — runs 51624398248, 51624398180 y 51625425013 en éxito sobre `78688d34`; runs 51629834949, 51629835027 y 51631291925 en éxito sobre `906a465b`.
 - **R-02 — Mantener la revalidación amplia mientras falte el grafo transitivo.** Estado: **PENDIENTE**.
 - **R-03 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
 
