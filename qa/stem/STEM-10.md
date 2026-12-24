@@ -25,6 +25,7 @@ La revisión distingue tres mecanismos que no deben confundirse:
 ## Recibo E1 contrastado
 
 - [Run CI 51512932866](https://github.com/c2melendez/desafio-gramatical/actions/runs/51512932866): SUCCESS, intento 1, checkout `f8ba8995c536e171aa9185a45ec55ea6549f0624`.
+- Recibo E1 auditable: [verificar 159198715937](https://github.com/c2melendez/desafio-gramatical/actions/runs/51512932866/job/159198715937) · [m0-inventario 17739105945](https://github.com/c2melendez/desafio-gramatical/actions/runs/51512932866/artifacts/17739105945) · SHA-256 `62acc196681341835d13374c347912d0f308db6577752a31360781aa5345a1f1`. El artefacto pertenece al job M0 del mismo run; no es salida del preflight.
 - [Job preflight 159198422001](https://github.com/c2melendez/desafio-gramatical/actions/runs/51512932866/job/159198422001): SUCCESS. El job ejecutó las pruebas del selector `test-preflight-changed-lint.sh` (26 casos aprobados), con los escenarios de cambios y fallback.
 - [Job verificar 159198715937](https://github.com/c2melendez/desafio-gramatical/actions/runs/51512932866/job/159198715937): SUCCESS; incluye la ejecución nativa M0 y sus verificaciones de cierre.
 - [Artefacto m0-inventario 17739105945](https://github.com/c2melendez/desafio-gramatical/actions/runs/51512932866/artifacts/17739105945) · SHA-256 `62acc196681341835d13374c347912d0f308db6577752a31360781aa5345a1f1`. Es el artefacto de inventario M0 del mismo run; no es una salida producida por el job preflight ni se usa para afirmar selección de regresión.
