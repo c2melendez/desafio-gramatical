@@ -223,6 +223,15 @@ STEM_AUDIT_SCOPE_NOTES = {
         "el grafo transitivo y no concede PASS, REUSE ni aceptación de producto. Verificar metadatos "
         "de un recibo histórico no descarta estas discrepancias."
     ),
+    "03": (
+        "STEM-03: cuando el checkout incluye los archivos nativos, esta auditoría contrasta "
+        "el observador de solapamiento de comandos M0, el consumidor del índice de identidad, su "
+        "integración en CI y la vinculación STEM-03 del planificador 7.11. No ejecuta los comandos "
+        "duplicados, no mide tiempos reales de CI, no detecta por sí sola solapamientos entre "
+        "workflows distintos ni duplicados en bancos no exportados, y no concede PASS, REUSE ni "
+        "aceptación de producto. Verificar metadatos de un recibo histórico no descarta estas "
+        "discrepancias."
+    ),
 }
 
 def stem_audit_scope_notes(stem_ids):
@@ -469,6 +478,88 @@ def format_stem02_observation(obs):
     return lines
 
 
+def assess_stem03_observation(obs):
+    """Diagnostic STEM-03 contrast. Never grants product acceptance or reuse."""
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-03; la ausencia de hallazgo no los descarta",
+        })
+    else:
+        checks = (
+            ("observer_present", "OVERLAP_OBSERVER_MISSING", "no existe el observador nativo de solapamiento de comandos M0"),
+            ("observer_in_ci", "OVERLAP_OBSERVER_NOT_IN_CI", "ci.yml no invoca audit_stem_m0_overlap.py o no adjunta m0-stem-overlap.json"),
+            ("overlap_reuse_disabled", "OVERLAP_REUSE_NOT_DISABLED", "el observador no fija reuse_authorized=false y saved_seconds=0"),
+            ("identity_consumer", "IDENTITY_CONSUMER_MISSING", "el consumidor no publica identity_screen desde identityIndex"),
+            ("planner_binds_stem03", "PLANNER_NO_STEM03_BINDING", "criterion-impact 7.11 no vincula evidencia STEM-03"),
+            ("cross_workflow_observer", "CROSS_WORKFLOW_OVERLAP_UNOBSERVED", "ningún instrumento nativo mide solapamiento entre workflows distintos"),
+        )
+        for key, finding_id, detail in checks:
+            if obs.get(key) is False:
+                findings.append({"id": finding_id, "detail": detail})
+    observed = bool(obs.get("observer_present") and obs.get("identity_consumer"))
+    return {
+        "mechanism": "STEM-03",
+        "implementation_observed": True if observed else (None if obs.get("checkout_incomplete") else False),
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_play_stem03(root):
+    """Read the native Play overlap observer, identity consumer and planner. No network."""
+    root = Path(root)
+    needed = [
+        "scripts/audit_stem_m0_overlap.py",
+        "scripts/qa_m0.py",
+        "scripts/phuma-pair-operations-index.mjs",
+        "scripts/phuma-pair-identity.mjs",
+        ".github/workflows/ci.yml",
+        "qa/certification/rdg/criterion-impact.mjs",
+    ]
+    if any(not (root / rel).is_file() for rel in needed):
+        return assess_stem03_observation({"checkout_incomplete": True})
+    overlap = (root / "scripts/audit_stem_m0_overlap.py").read_text(encoding="utf-8")
+    ci = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    operations = (root / "scripts/phuma-pair-operations-index.mjs").read_text(encoding="utf-8")
+    identity = (root / "scripts/phuma-pair-identity.mjs").read_text(encoding="utf-8")
+    planner = (root / "qa/certification/rdg/criterion-impact.mjs").read_text(encoding="utf-8")
+    others = [p for p in (root / "scripts").glob("*overlap*")
+              if p.name not in {"audit_stem_m0_overlap.py", "test_audit_stem_m0_overlap.py"}]
+    return assess_stem03_observation({
+        "observer_present": "def inspect" in overlap and "M0-nested-commands" in overlap,
+        "observer_in_ci": "audit_stem_m0_overlap.py" in ci and "m0-stem-overlap.json" in ci,
+        "overlap_reuse_disabled": "'reuse_authorized': False" in overlap and "'saved_seconds': 0" in overlap,
+        "identity_consumer": ("identityIndex" in operations and "identity_screen" in operations
+                              and "export function identityIndex" in identity),
+        "planner_binds_stem03": bool(re.search(r"STEM-03|stimulus.?ident|identity_screen|overlap", planner, re.I)),
+        "cross_workflow_observer": bool(others),
+    })
+
+
+def format_stem03_observation(obs):
+    lines = [
+        "### Observación local STEM-03",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-03 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
+
+
 def audit_stem_receipts():
     """Read existing STEM fichas and verify their linked run/job/artifact metadata."""
     records = []
@@ -618,6 +709,7 @@ def main():
     comments = comments_in_window(start, end)
     receipt_lines = audit_stem_receipts()
     stem02_lines = format_stem02_observation(observe_play_stem02(Path(".")))
+    stem03_lines = format_stem03_observation(observe_play_stem03(Path(".")))
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -658,7 +750,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines)
+    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

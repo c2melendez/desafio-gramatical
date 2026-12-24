@@ -93,6 +93,10 @@ jobs:
             scripts/ts-resolve.mjs
             .github/workflows/ci.yml
             package.json
+            scripts/audit_stem_m0_overlap.py
+            scripts/qa_m0.py
+            scripts/phuma-pair-identity.mjs
+            scripts/phuma-pair-operations-index.mjs
       - name: Auditar ventana
         env:
           GH_TOKEN: ${{ github.token }}
