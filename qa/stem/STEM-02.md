@@ -30,7 +30,7 @@ La prueba focalizada histórica cubrió positivos y negativos: reconstrucción d
 ## Recibo E1 histórico
 
 - [CI verificar · run 49805723249 · job 153449374999](https://github.com/c2melendez/desafio-gramatical/actions/runs/49805723249/job/153449374999)
-- [Artefacto phuma-rdg-incremental-work-queue · 17003749929](https://github.com/c2melendez/desafio-gramatical/actions/runs/49805723249/artifacts/17003749929)
+- [Artefacto phuma-rdg-incremental-work-queue · 17003749929](https://github.com/c2melendez/desafio-gramatical/actions/runs/49805723249/artifacts/17003749929) · SHA-256 `5dbacdb3038ad2ece95b1a9f8d8a593f57326e531cd8cbf97fb68530d7831ba2`
 - Checkout de la observación STEM-02 en la matriz bilateral: `eb6f030b092f3213c3377d6c9769204908591964`.
 - Suite focalizada: `16/16 PASS` (registro histórico; no repetida en el corte actual).
 
