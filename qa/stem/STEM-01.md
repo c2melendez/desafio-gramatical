@@ -1,7 +1,7 @@
 # STEM-01 · Autoridad e interoperabilidad · Play
 
 **Vigente · 23 de diciembre de 2026**
-Corte de main `5bccd62b30ce513bd9cb2e54a35d8e29ea107442`. Corrección local H-01 en árbol de trabajo, sin commit.
+Corte de main `40a8bcd50d0a35a12c05ff8fab94e1b192899303` (corrección H-01).
 
 Blob del ejecutor `f4c1299eeb98b81412be45413b5394442db64cbb`. [Perfiles canónicos](https://github.com/c2melendez/Academia_Play/tree/8c4c3ef0f56b98d03575b644506885c9c3356fc6/sistema-maestro/stem/v2.2) de ADM y STEM.
 
@@ -27,7 +27,7 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 | Validador estructural y lectura de perfiles | `qa/certification/rdg/validate.mjs` | `edb17ed102ca22d2b93520e669c9918f0f14fd6d` |
 | Ensamblador de expedientes | `qa/certification/rdg/adjudication.mjs` | `b3f71ec18b2299094229e87221bb2a2013380262` |
 | Planificador de impacto 7.11 | `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` |
-| Auditor de actividad/recibos | `.github/scripts/implementation_audit.py` | `6c6b6932a31abe36c4364da173f5c98103d34814` (árbol de trabajo) |
+| Auditor de actividad/recibos | `.github/scripts/implementation_audit.py` | `6c6b6932a31abe36c4364da173f5c98103d34814` (commit `40a8bcd50d0a35a12c05ff8fab94e1b192899303`) |
 
 ### Resultado
 
@@ -53,7 +53,7 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 
 `implementation_audit.py` ahora emite en su salida una sección explícita de alcance y límites para STEM-01: verifica identidad de run/job/artefacto y huellas E2 contra el checkout E1 asociado, pero declara que no reconstruye el grafo transitivo, la autoridad del consumidor ni la causalidad de cambios pertinentes/ajenos, y que no concede PASS/REUSE.
 
-- Auditor: [commit `de5d3a130bb2006244200c0f8bc10ad42d0802e4`](https://github.com/c2melendez/desafio-gramatical/commit/de5d3a130bb2006244200c0f8bc10ad42d0802e4) · blob histórico `576260f15ad1d8fb2375a93c288a8f29f298b861`; blob actual del árbol de trabajo `6c6b6932a31abe36c4364da173f5c98103d34814` (sin commit).
+- Auditor: [commit `de5d3a130bb2006244200c0f8bc10ad42d0802e4`](https://github.com/c2melendez/desafio-gramatical/commit/de5d3a130bb2006244200c0f8bc10ad42d0802e4) · blob histórico `576260f15ad1d8fb2375a93c288a8f29f298b861`; blob actual `6c6b6932a31abe36c4364da173f5c98103d34814` en commit `40a8bcd50d0a35a12c05ff8fab94e1b192899303`.
 - Pruebas: [commit `74de065f27cabb87b7a14192b209d01f02b54c1a`](https://github.com/c2melendez/desafio-gramatical/commit/74de065f27cabb87b7a14192b209d01f02b54c1a) · blob `cc63a34bbae140f90838333d5dac007e83c43263`.
 - Estado de validación de esta ampliación: **pendiente de ejecución CI**; los commits de código/pruebas no se presentan como recibo E1 aprobado.
 
