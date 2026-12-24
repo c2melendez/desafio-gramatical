@@ -1,0 +1,68 @@
+# STEM-10 — Selección de regresión por impacto · ADM Play
+
+**Corte E1:** 2026-12-24 · **Checkout de ejecución:** `f8ba8995c536e171aa9185a45ec55ea6549f0624` · **Rama:** `main`  
+**Estado heredado del índice:** IMPLEMENTADO — VIGENTE (alcance histórico). **Estado actual contrastado:** PARCIAL · **Vigencia:** REVALIDACIÓN PENDIENTE para selección integral de regresión por impacto.  
+**Autoridad:** STEM v2.2 §12 STEM-10 y perfil ADM v2.2. Esta ficha no concede PASS de producto, adjudicación, publicación ni permiso para omitir CI.
+
+## Alcance revisado y resultado
+
+La revisión distingue tres mecanismos que no deben confundirse:
+
+1. **Preflight de lint por rutas modificadas.** `scripts/preflight-changed-lint.sh` calcula un plan conservador `none / changed / full`. El plan `changed` limita el lint temprano a archivos TypeScript/JavaScript modificados; `none` solo elimina ese lint temprano cuando no hay archivos lintables que revisar; base ausente, diff no confiable, cambios mixtos, datos/contratos/índices/oráculos/configuración o entradas no clasificadas llevan a `full`. `scripts/test-preflight-changed-lint.sh` prueba selección, fallback, cambios mixtos y propagación de fallos.
+2. **Índice y planificador 7.11 por ID/criterio.** `qa/certification/rdg/incremental-index.mjs` compara huellas de contenido, inventario y dependencias; un cambio de fuente/dependencia reabre la evidencia afectada. `qa/certification/rdg/criterion-impact.mjs` planifica candidatos de impacto y devuelve autoridad consultiva `CRITERION_IMPACT_SHADOW_NO_PASS_NO_REUSE`. No selecciona suites CI por rutas ni autoriza saltar pruebas.
+3. **Runner M0.** `scripts/qa_m0.py` conserva las etapas requeridas y ejecuta la suite completa `bun run test`; `run_regression_pair()` comparte una sola ejecución dentro del mismo proceso para dos obligaciones equivalentes. El runner declara expresamente que no hay caché histórica ni reutilización entre jobs. No se debe presentar esa compartición intraproceso como regresión selectiva o reutilización cross-job.
+
+**Dictamen:** Play tiene selección de alcance para lint temprano y selección de evidencia por ID/criterio, pero no una selección integral de regresión que permita omitir etapas M0 en función de archivos modificados. La suite M0 completa permanece obligatoria y se ejecuta. Se conserva el estado histórico heredado sin transferirlo a la implementación actual.
+
+## Índice, fuentes y dependencias
+
+- `qa/certification/rdg/continuity-v242.json` declara `criteria_revision: 7.11`.
+- `qa/certification/rdg/plan.schema.json` conserva `schema_version: 7.8`. La discrepancia se mantiene como REVIEW: antes de ampliar decisiones por impacto debe reconciliarse el contrato/validador efectivo; no se presume equivalencia de versiones.
+- El contrato `qa/certification/rdg/contracts/MAT-ARIT-01-R4.json` declara huellas de dependencias del frente R4. Son huellas locales al contrato, no un grafo global de regresión de todo ADM.
+- El planificador 7.11 valida contexto y dependencias; su salida es consultiva, sin PASS, REUSE ni publicación. No hay una regla que convierta automáticamente un diff de repositorio en omisión de pruebas.
+- El preflight solo gobierna el lint temprano. `.github/workflows/ci.yml` mantiene el runner M0 y los controles posteriores como obligaciones independientes.
+
+## Recibo E1 contrastado
+
+- [Run CI 51512932866](https://github.com/c2melendez/desafio-gramatical/actions/runs/51512932866): SUCCESS, intento 1, checkout `f8ba8995c536e171aa9185a45ec55ea6549f0624`.
+- [Job preflight 159198422001](https://github.com/c2melendez/desafio-gramatical/actions/runs/51512932866/job/159198422001): SUCCESS. El job ejecutó las pruebas del selector `test-preflight-changed-lint.sh` (26 casos aprobados), con los escenarios de cambios y fallback.
+- [Job verificar 159198715937](https://github.com/c2melendez/desafio-gramatical/actions/runs/51512932866/job/159198715937): SUCCESS; incluye la ejecución nativa M0 y sus verificaciones de cierre.
+- [Artefacto m0-inventario 17739105945](https://github.com/c2melendez/desafio-gramatical/actions/runs/51512932866/artifacts/17739105945) · SHA-256 `62acc196681341835d13374c347912d0f308db6577752a31360781aa5345a1f1`. Es el artefacto de inventario M0 del mismo run; no es una salida producida por el job preflight ni se usa para afirmar selección de regresión.
+- Los blobs E2 de los instrumentos relevantes se cotejaron contra el checkout E1 `f8ba8995`; los seis archivos centrales de preflight, runner, CI y planificador conservan el mismo blob que en ese checkout.
+
+## Casos cubiertos y límites
+
+| Caso | Resultado nativo observado | Límite |
+|---|---|---|
+| Archivo lintable modificado | Lint temprano solo sobre el conjunto modificado | No omite M0 |
+| Base ausente / diff no confiable | Fallback a lint completo | Conservador |
+| Contrato, índice, fuente, oráculo o cambio mixto | Fallback amplio | No hay selección parcial de la suite M0 |
+| Cambio de dependencia en índice 7.11 | Evidencia por ID se reabre | No es selección de tests por ruta |
+| Dos obligaciones M0 equivalentes | Una ejecución compartida intraproceso | No es caché ni reutilización entre jobs |
+| Error/timeout de la suite completa | Fallo bloqueante | No se acepta resultado sintético |
+
+**No se acredita** una matriz de mutantes por ruta ni un conjunto mínimo de suites ejecutadas para cada clase de cambio. La ausencia de esa evidencia no es regresión: el sistema conserva fallback completo y no omite controles obligatorios.
+
+## Huellas E2 del checkout E1
+
+| Archivo | Git blob SHA |
+|---|---|
+| `scripts/preflight-changed-lint.sh` | `afee2e13bfc892e099d4a583f1468df061e49051` |
+| `scripts/test-preflight-changed-lint.sh` | `88a5ae0be178e748fd21ddc1acc62c04bce7c21c` |
+| `scripts/qa_m0.py` | `03532a5bfa15789aab7f4f58c00ec8a091a42c65` |
+| `scripts/test_qa_m0.py` | `dc8c842e35794d3cfd1ed2b85aa6921b9411fcbf` |
+| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` |
+| `qa/certification/rdg/incremental-index.mjs` | `300c98c0a8618f053961103bcbc82422c2e02b67` |
+| `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` |
+| `qa/certification/rdg/continuity-v242.json` | `3e571b0a6c7a8cc9fbe4f1c5d18e6b7e3f2e0a0b` |
+| `qa/certification/rdg/plan.schema.json` | `136dd7005e0644ec4c66ac36af7115af022fd2ab` |
+| `qa/certification/rdg/contracts/MAT-ARIT-01-R4.json` | `5ee9548ef620a7b67c3b1c0df8d553360469c283` |
+| `qa/certification/rdg/test-criterion-source-binding.mjs` | `76579f665eca6a2cd2f518b78a2b1c62ebd58d0c` |
+| `qa/certification/rdg/test-incremental-index.mjs` | `29626f17380044f305f4da80f2c66fb44b76daff` |
+
+## Instrumentación y continuidad
+
+El auditor nativo `.github/scripts/implementation_audit.py` incorpora STEM-10 al lector de recibos y huellas; `.github/scripts/test_implementation_audit.py` prueba el parseo del recibo y de la huella E2. No se creó un segundo planificador, ledger, workflow o gate.
+
+**E1 STEM-10:** VERIFIED para el preflight de lint y ejecución M0 del checkout indicado; NO_VERIFICADO para selección integral de suites de regresión por impacto.  
+**Siguiente acción:** reconciliar la versión 7.11/7.8 del esquema y, si se desea reducir la suite M0, aportar una matriz completa de impacto y pruebas de mutación que pruebe cobertura equivalente antes de permitir cualquier omisión.
