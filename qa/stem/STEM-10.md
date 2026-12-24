@@ -54,7 +54,7 @@ La revisión distingue tres mecanismos que no deben confundirse:
 | `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` |
 | `qa/certification/rdg/incremental-index.mjs` | `300c98c0a8618f053961103bcbc82422c2e02b67` |
 | `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` |
-| `qa/certification/rdg/continuity-v242.json` | `3e571b0a6c7a8cc9fbe4f1c5d18e6b7e3f2e0a0b` |
+| `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` |
 | `qa/certification/rdg/plan.schema.json` | `136dd7005e0644ec4c66ac36af7115af022fd2ab` |
 | `qa/certification/rdg/contracts/MAT-ARIT-01-R4.json` | `5ee9548ef620a7b67c3b1c0df8d553360469c283` |
 | `qa/certification/rdg/test-criterion-source-binding.mjs` | `76579f665eca6a2cd2f518b78a2b1c62ebd58d0c` |
