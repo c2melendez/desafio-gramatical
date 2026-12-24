@@ -1,7 +1,7 @@
 # STEM-06 · Continuidad y recuperación · Play
 
 **Parcial · 24 de diciembre de 2026**
-Corte de main `90bff971` (observación STEM-06 añadida en este corte; CI del corte en éxito).
+Corte de main `5d651b11` (observación STEM-06 añadida en este corte; CI del corte en éxito).
 
 ## Auditoría independiente STEM-06 · corte 2026-12-24 · Play
 
@@ -33,7 +33,7 @@ Corte de main `90bff971` (observación STEM-06 añadida en este corte; CI del co
 
 ### Recibos contrastados
 
-- **CI del corte.** Sobre la punta `90bff971`: `Auditoría STEM horaria` run `51666587018` en éxito (pruebas job `159708442616`, auditor `159708643634`) y `Verificar Academia PHUMA Play` run `51666587045` en éxito (preflight `159708442782`, M4 navegador `159708647943`, verificar `159708648022`). Son ejecuciones del corte documental; no conceden PASS ni REUSE.
+- **CI del corte.** Sobre la punta `5d651b11`: `Auditoría STEM horaria` run `51679574931` en éxito (pruebas job `159751439336`, auditor `159751523072`) y `Verificar Academia PHUMA Play` run `51679574969` en éxito (preflight `159751439561`, M4 navegador `159751789220`, verificar `159751789185`). Son ejecuciones del corte documental; no conceden PASS ni REUSE.
 
 ### Hallazgos
 
