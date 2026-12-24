@@ -272,7 +272,7 @@ def assess_stem_receipt(record, run, jobs, artifacts):
 
 
 
-STEM_SOURCE_RE = re.compile(r"^\\|\\s*`([^`]+)`\\s*\\|\\s*`?([0-9a-f]{40})`?\\s*\\|", re.IGNORECASE)
+STEM_SOURCE_RE = re.compile(r"^\|\s*`([^`]+)`\\s*\\|\\s*`?([0-9a-f]{40})`?\\s*\\|", re.IGNORECASE)
 
 
 def parse_stem_source_line(line, stem_id):
