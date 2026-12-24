@@ -54,7 +54,7 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 `implementation_audit.py` ahora emite en su salida una sección explícita de alcance y límites para STEM-01: verifica identidad de run/job/artefacto y huellas E2 contra el checkout E1 asociado, pero declara que no reconstruye el grafo transitivo, la autoridad del consumidor ni la causalidad de cambios pertinentes/ajenos, y que no concede PASS/REUSE.
 
 - Auditor: [commit `de5d3a130bb2006244200c0f8bc10ad42d0802e4`](https://github.com/c2melendez/desafio-gramatical/commit/de5d3a130bb2006244200c0f8bc10ad42d0802e4) · blob `576260f15ad1d8fb2375a93c288a8f29f298b861`.
-- Pruebas: [commit `e0c3c3e100f7712cb2efa9f2da88a6e25a4c4380`](https://github.com/c2melendez/desafio-gramatical/commit/e0c3c3e100f7712cb2efa9f2da88a6e25a4c4380) · blob `e6c86268012dd0b5d48e641951b16bfc85795bf4`.
+- Pruebas: [commit `74de065f27cabb87b7a14192b209d01f02b54c1a`](https://github.com/c2melendez/desafio-gramatical/commit/74de065f27cabb87b7a14192b209d01f02b54c1a) · blob `cc63a34bbae140f90838333d5dac007e83c43263`.
 - Estado de validación de esta ampliación: **pendiente de ejecución CI**; los commits de código/pruebas no se presentan como recibo E1 aprobado.
 
 **Dictamen:** implementación estructural existente y coherente con la autoridad local; interoperabilidad integral y pruebas de cambio pertinente/ajeno no quedan cerradas por los recibos examinados. Estado de auditoría: **REVIEW localizado / revalidación pendiente de evidencia E1 específica**. No se revoca ningún cierre histórico de producto.
