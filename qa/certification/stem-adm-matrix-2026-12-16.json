@@ -971,75 +971,63 @@
   },
   "stem_revalidation_20261223_followup": {
     "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH",
-    "observed_at_utc": "2026-12-24T00:24:35Z",
+    "observed_at_utc": "2026-12-24T00:56:24Z",
     "policy": "VIGENCIA-STEM-001: conservar STEM-01–08; revalidar selectivamente instrumentos 09–15 que cambiaron desde el cierre anterior; un SHA distinto no es regresión; CI/Pages no concede PASS de producto.",
     "no_pass_transfer": true,
     "no_product_acceptance": true,
     "repository": "c2melendez/desafio-gramatical",
     "previous_revalidation_head": "96648ed3c9bcdef4857269dccfd9b963ba0e6bab",
-    "observed_head": "4d1a35c3af399bcbdd5d8af33ed0e59280305c9b",
+    "observed_head": "3d99d26d642ede0f92fe1755ab1b37275b4b088d",
     "compare": {
-      "changed_files_total": 39,
-      "relevant": [
-        ".github/workflows/ci.yml",
-        ".github/workflows/pages-docente.yml",
-        "qa/certification/rdg/criterion-impact.mjs",
-        "qa/certification/rdg/incremental-index.mjs",
-        "qa/certification/rdg/production-batches.mjs",
-        "qa/certification/rdg/test-incremental-index.mjs",
-        "qa/certification/stem-adm-matrix-2026-12-16.json",
+      "base_sha": "96648ed3c9bcdef4857269dccfd9b963ba0e6bab",
+      "head_sha": "3d99d26d642ede0f92fe1755ab1b37275b4b088d",
+      "changed_files_total": 41,
+      "relevant_files": [
+        "PROMPT_EJECUTOR_REPOSITORIO.md",
         ".github/scripts/implementation_audit.py",
         ".github/scripts/test_implementation_audit.py",
-        ".github/workflows/stem-audit.yml"
+        ".github/workflows/ci.yml",
+        ".github/workflows/pages-docente.yml",
+        ".github/workflows/stem-audit.yml",
+        "qa/certification/rdg/architecture.json",
+        "qa/certification/batch-state.json",
+        "qa/certification/rdg/continuity-v242.json",
+        "qa/certification/rdg/contracts/MAT-ARIT-01-R5.json",
+        "qa/certification/rdg/contracts/NATURALES-01-Celula-R4.json",
+        "src/routes/index.tsx",
+        "src/lib/rdg/review-support.ts",
+        "qa/certification/stem-adm-matrix-2026-12-16.json",
+        "qa/stem/Auditoria-STEM-UNI-ADM-SCI.html"
       ]
     },
     "ci": {
-      "run_id": 51470675855,
-      "run_attempt": 1,
-      "head_sha": "4d1a35c3af399bcbdd5d8af33ed0e59280305c9b",
-      "url": "https://github.com/c2melendez/desafio-gramatical/actions/runs/51470675855",
+      "workflow": "ci.yml",
+      "run_id": 51475040932,
+      "run_attempt": 2,
+      "head_sha": "3d99d26d642ede0f92fe1755ab1b37275b4b088d",
       "conclusion": "success",
-      "jobs": [
-        {
-          "name": "preflight",
-          "id": 159058747424,
+      "url": "https://github.com/c2melendez/desafio-gramatical/actions/runs/51475040932",
+      "jobs": {
+        "preflight": {
+          "id": 159077539397,
           "conclusion": "success"
         },
-        {
-          "name": "M4 - navegadores reales y privacidad de solicitudes",
-          "id": 159059402717,
-          "conclusion": "success"
+        "M4_real_browser": {
+          "id": 159077537244,
+          "run_attempt": 2,
+          "conclusion": "success",
+          "result": "M4_AUDIT_RESULT shared_review_candidates exit=0"
         },
-        {
-          "name": "verificar",
-          "id": 159059402746,
+        "verify": {
+          "id": 159077540158,
           "conclusion": "success"
         }
-      ],
+      },
       "artifacts": [
         {
-          "id": 17722550051,
-          "name": "m0-auditoria",
-          "digest": "sha256:06a84b113126b8615bde0f6b8baf9a4b27f41ad696c44d72583742d5756303a5",
-          "expired": false
-        },
-        {
-          "id": 17721590693,
+          "id": 17722659090,
           "name": "m4-real-browser-privacy-accessibility",
-          "digest": "sha256:f3151b052910e69a16aadd13ddde8aa65cd5dc3c1e53a60ca84ae77b32c292f3",
-          "expired": false
-        },
-        {
-          "id": 17722395265,
-          "name": "academia-certification-batch-450",
-          "digest": "sha256:bffd5eb84149156a3f5a76dcd9276c799306dc108544e8de93f22865efe872c9",
-          "expired": false
-        },
-        {
-          "id": 17721926955,
-          "name": "phuma-rdg-incremental-work-queue",
-          "digest": "sha256:ee56e61fbcd48c0472465e9eb1f88a9f1e191ce6c54263803102848b7023e660",
-          "expired": false
+          "digest": "sha256:247713e2ecd476ef2b3145cd1f37a8f87552a56d973e58b72e293d1b53475ee3"
         }
       ]
     },
@@ -1057,13 +1045,24 @@
         "name": "github-pages",
         "digest": "sha256:a18aa7f167dbe35a253683b280fab9cacb00c6c6bafc8b51873abf0bb076c117",
         "expired": false
-      }
+      },
+      "required_for_current_delta": false,
+      "last_published_sha": "4d1a35c3af399bcbdd5d8af33ed0e59280305c9b",
+      "last_verified_run_id": 51472304308,
+      "reason": "El delta actual modifica contratos, validación y evidencia STEM; no cambia assets servidos ni UI. No requiere una nueva publicación Pages."
     },
     "mechanisms": {
       "STEM-09": {
         "decision": "IMPLEMENTADO — VIGENTE",
         "basis": "SELECTIVE_REVALIDATION_PASSED",
-        "evidence": "CI push, M4 real-browser and Pages build/deploy succeeded for the exact same main SHA; revision-docente marker served the same SHA on attempt 1. Older Pages runs tied to superseded workflow_run SHAs correctly failed closed and are not counted as current failure."
+        "evidence": "CI push, M4 real-browser and Pages build/deploy succeeded for the exact same main SHA; revision-docente marker served the same SHA on attempt 1. Older Pages runs tied to superseded workflow_run SHAs correctly failed closed and are not counted as current failure.",
+        "current_evidence": {
+          "ci_run": 51475040932,
+          "attempt": 2,
+          "conclusion": "success",
+          "pages_required": false,
+          "publication_sha": "4d1a35c3af399bcbdd5d8af33ed0e59280305c9b"
+        }
       },
       "STEM-10": {
         "decision": "IMPLEMENTADO — VIGENTE",
@@ -1091,7 +1090,16 @@
         "changed_instruments": [
           ".github/workflows/ci.yml"
         ],
-        "evidence": "The current M4 real-browser/privacy job completed successfully and its browser artifact is present; no product acceptance is inferred."
+        "evidence": "The current M4 real-browser/privacy job completed successfully and its browser artifact is present; no product acceptance is inferred.",
+        "current_evidence": {
+          "M4_run": 51475040932,
+          "attempt": 2,
+          "job": 159077537244,
+          "conclusion": "success",
+          "artifact_id": 17722659090,
+          "artifact_digest": "sha256:247713e2ecd476ef2b3145cd1f37a8f87552a56d973e58b72e293d1b53475ee3",
+          "result": "shared_review_candidates exit=0; browser privacy/accessibility audit passed"
+        }
       },
       "STEM-13": {
         "decision": "IMPLEMENTADO — VIGENTE",
@@ -1102,14 +1110,86 @@
       "STEM-14": {
         "decision": "IMPLEMENTADO — VIGENTE",
         "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
-        "changed_instruments": [],
-        "evidence": "Existing Play --uni structural validation and PAA tracePlayProfiles consumer remain unchanged. Current successor plans are MAT-ARIT-01-R6 (8 profiles) and NATURALES-01-Celula-R4 (4 profiles); PAA checks exact validator, checkout, plan hash, PHUMA/UNAH source pages, contract/dependency hashes and active dispatch. Operations R6 remains REVIEW because the live dispatch is still OperationsReviewR5; no route promotion or PASS. Cell R4 remains structural only."
+        "changed_instruments": [
+          "src/routes/index.tsx",
+          "src/lib/rdg/review-support.ts",
+          "qa/certification/rdg/contracts/MAT-ARIT-01-R5.json",
+          "qa/certification/rdg/contracts/NATURALES-01-Celula-R4.json"
+        ],
+        "evidence": "Existing Play --uni structural validation and PAA tracePlayProfiles consumer remain unchanged. Current successor plans are MAT-ARIT-01-R6 (8 profiles) and NATURALES-01-Celula-R4 (4 profiles); PAA checks exact validator, checkout, plan hash, PHUMA/UNAH source pages, contract/dependency hashes and active dispatch. Operations R6 remains REVIEW because the live dispatch is still OperationsReviewR5; no route promotion or PASS. Cell R4 remains structural only.",
+        "current_evidence": {
+          "status": "IMPLEMENTADO — VIGENTE",
+          "route_dispatch": {
+            "operations": "OperationsReviewR5",
+            "cell": "CellReviewR4",
+            "route_sha256": "794e3f3",
+            "review_support_sha256": "bd7a194"
+          },
+          "native_profiles": {
+            "checkout": "3d99d26d642ede0f92fe1755ab1b37275b4b088d",
+            "validator_sha256": "6c1d73",
+            "structural_profiles": [
+              {
+                "id": "MAT-ARIT-01-R6",
+                "count": 8,
+                "status": "PASS_STRUCTURAL"
+              },
+              {
+                "id": "MATEMATICAS-01-Proporciones",
+                "count": 7,
+                "status": "PASS_STRUCTURAL"
+              },
+              {
+                "id": "NATURALES-01-Celula-R4",
+                "count": 4,
+                "status": "PASS_STRUCTURAL"
+              }
+            ]
+          },
+          "consumer_observation": {
+            "repo": "c2melendez/academia-paa-phuma",
+            "run_id": 51477593367,
+            "validate_job": 159081994284,
+            "artifact_id": 17722498738,
+            "artifact_digest": "sha256:267090e74043d0133b12c70e480de63c28ce79a8b0daef989d7f192d0c5a5217",
+            "profiles": [
+              {
+                "id": "NATURALES-01-Celula-R4",
+                "same_component": true,
+                "same_plan": false,
+                "impacted": [
+                  "src/components/review/CellReviewR4.tsx",
+                  "qa/certification/rdg/plans/NATURALES-01-Celula-R4.json"
+                ],
+                "status": "REVIEW",
+                "new_pass": 0
+              },
+              {
+                "id": "MAT-ARIT-01-R6",
+                "active_dispatch": "OperationsReviewR5",
+                "same_component": false,
+                "same_plan": false,
+                "bridge_before_prediction": false,
+                "status": "REVIEW",
+                "new_pass": 0
+              }
+            ],
+            "promotion": "REVIEW_ONLY_NO_ROUTE_PROMOTION_NO_RDG_READY_NO_PASS"
+          }
+        },
+        "limits": "La validación estructural de perfiles UNI no acredita contenido curricular, C09, RDG_READY ni publicación. El consumidor ADM mantiene REVIEW cuando plan, componente o dispatch no coinciden."
       },
       "STEM-15": {
         "decision": "IMPLEMENTADO — VIGENTE",
         "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
         "changed_instruments": [],
-        "evidence": "No comparable active-time or savings measurement was produced. The current 40,500-item inventory is explicitly UNKNOWN for certification; elapsed_ms=500 is same-process inventory observation only, not a productivity baseline."
+        "evidence": "No comparable active-time or savings measurement was produced. The current 40,500-item inventory is explicitly UNKNOWN for certification; elapsed_ms=500 is same-process inventory observation only, not a productivity baseline.",
+        "current_evidence": {
+          "time_savings": "UNKNOWN",
+          "active_hours": null,
+          "saved_seconds": null,
+          "reason": "No comparable before/after activity window was measured in this revalidation."
+        }
       }
     },
     "metrics": {
@@ -1125,6 +1205,50 @@
       "saved_seconds": null,
       "cost": null
     },
-    "preserved": "STEM-01–08 remain accredited and unchanged in this observation; all 15 matrix cells remain IMPLEMENTADO/VIGENTE at mechanism level; no product PASS, RDG_READY, admission, C09 activation or reuse is granted."
+    "preserved": "STEM-01–08 remain accredited and unchanged in this observation; all 15 matrix cells remain IMPLEMENTADO/VIGENTE at mechanism level; no product PASS, RDG_READY, admission, C09 activation or reuse is granted.",
+    "auditor": {
+      "workflow_run": 51470675911,
+      "head_sha": "4d1a35c3af399bcbdd5d8af33ed0e59280305c9b",
+      "test_job": 159058828231,
+      "audit_job": 159059621543,
+      "conclusion": "success",
+      "receipts": "6/6 VERIFIED_METADATA; no concede PASS, REUSE ni integración."
+    },
+    "source_fingerprints": {
+      "planner_7_11": {
+        "path": "qa/certification/rdg/continuity-v242.json",
+        "git_blob_sha": "3e571d86470957b40647e37a168f014a60ee10db",
+        "criteria_revision": "7.11",
+        "policy_version": "8.0",
+        "observed_base_sha": "a3326d"
+      },
+      "architecture": {
+        "path": "qa/certification/rdg/architecture.json",
+        "git_blob_sha": "d18e8ee378c5f22274d83a216917339cea9caad6",
+        "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+        "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "block_count": 20
+      },
+      "batch_state": {
+        "path": "qa/certification/batch-state.json",
+        "git_blob_sha": "45b55cc310e1f21f3121f22c5fb89a2dbfb3d5dd",
+        "active_plan_path": "qa/certification/rdg/plans/MAT-ARIT-01-R4-candidate.json",
+        "active_plan_sha256": "f37fd2b8dcaa0784009f95eb3062fa8b692a845cad01bbb3ef9c4c73c4bbc237"
+      },
+      "route": {
+        "path": "src/routes/index.tsx",
+        "git_blob_sha": "6f0e0e"
+      },
+      "review_support": {
+        "path": "src/lib/rdg/review-support.ts",
+        "git_blob_sha": "4238c3"
+      },
+      "contracts": {
+        "qa/certification/rdg/contracts/MAT-ARIT-01-R5.json": "c61a07",
+        "qa/certification/rdg/contracts/NATURALES-01-Celula-R4.json": "26d382"
+      }
+    },
+    "revalidation_outcome": "STEM-09–15 selectively revalidated; STEM-14 consumer is live and fail-closed; no product PASS or publication inferred.",
+    "no_product_pass": true
   }
 }
