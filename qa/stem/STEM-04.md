@@ -1,7 +1,7 @@
 # STEM-04 · Ejecución proporcional · Play
 
 **Parcial · 24 de diciembre de 2026**
-Corte de main `594644f59992e21d3d1c7001d06c2d5380e902f8` (CI del corte en éxito; cambios de esta auditoría pendientes de empujar).
+Corte de main `bb8b1ab0a67880d51c3421b539e2f127566c756c` (CI del corte en éxito; observación STEM-04 empujada en este corte).
 
 El verificador independiente confirmó **31 de 31 obligaciones** de M0, 29 ejecutadas y dos compartidas, sin omisiones ni fallos. Ocho pruebas del observador de solapamiento pasaron. Para repetir la comprobación desde el ZIP extraído, ejecutar `python scripts/verify_m0_report.py --report m0-evidence.json --sha c174f978e12b5db6a96597c8c9fb95c5cf0951f7 --require-closure`. Un comando repetido exige cotejar entradas y efectos antes de eliminarlo. No se atribuye ahorro temporal.
 
@@ -43,16 +43,16 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 ### Recibos contrastados
 
 - **Recibo E1 de la ficha.** Run `51444371861`, job `verificar` `158969963364` en éxito, checkout `c174f978e12b5db6a96597c8c9fb95c5cf0951f7`, evento `push`, intento 1; artefacto `m0-auditoria` `17708538893` no expirado con digest `sha256:e0d9c26f98df76769c98972eb8d7629d93e19ba0ec6daddbaa8f421f9d4f2c7e`, igual al declarado.
-- **CI del corte.** Sobre la punta `594644f5`: `Auditoría STEM horaria` run `51656678174` en éxito (pruebas job `159675658820`, auditor `159675902272`) y `Verificar Academia PHUMA Play` run `51656678130` en éxito (preflight `159675658907`, M4 navegador `159676124870`, verificar `159676124878`). Son ejecuciones del corte documental; no conceden PASS ni REUSE. La observación local STEM-04 de esta entrada aún no tiene ejecución CI propia.
+- **CI del corte.** Sobre la punta `bb8b1ab0`: `Auditoría STEM horaria` run `51662888914` en éxito (pruebas job `159696202588`, auditor `159696305889`) y `Verificar Academia PHUMA Play` run `51662888834` en éxito (preflight `159696201712`, M4 navegador `159696440895`, verificar `159696440907`). Son ejecuciones del corte documental; no conceden PASS ni REUSE. La observación local STEM-04 ya tiene ejecución CI propia en este corte.
 
 ### Hallazgos
 
 - **H-04-01 · Ejecución nativa proporcional observada.** Runner M0 de 31 obligaciones con 29 ejecuciones reales y dos pares compartidos; verificador independiente que exige 31/31; reutilización acotada al mismo run con fallback. Estado: **OBSERVADO** (no equivale a PASS).
 - **H-04-02 · El planificador 7.11 no vincula STEM-04.** `criterion-impact.mjs` no referencia ejecución nativa ni el recibo M0; la matriz se apoya en el E1 histórico. Estado: **ABIERTA**.
 - **H-04-03 · Desfase de esquema 7.11/7.8.** Continuidad 7.11 y `plan.schema.json` 7.8 conviven; ya registrado en STEM-02 y STEM-11. Estado: **ABIERTA**.
-- **H-04-04 · Recibo E1 no es del HEAD.** El E1 es de `c174f978`; las huellas E2 de los siete archivos coinciden con main, pero no hay recibo E1 del HEAD `594644f5`. Estado: **REVALIDACIÓN PENDIENTE**.
+- **H-04-04 · Recibo E1 no es del HEAD.** El E1 es de `c174f978`; las huellas E2 de los siete archivos coinciden con main, pero no hay recibo E1 del HEAD `bb8b1ab0`. Estado: **REVALIDACIÓN PENDIENTE**.
 - **H-04-05 · Solapamiento entre workflows sin medición.** Heredado de H-03-01; no hay instrumento ADM que mida pasos repetidos entre workflows. Estado: **ABIERTA** (ya registrado; no es regresión).
-- **H-04-06 · Corte y recibo desactualizados en la ficha.** La ficha citaba corte `c174f978` y recibos del 23 de diciembre. Estado: **CORREGIDA** en esta actualización a `594644f5`, con CI del corte en éxito y recibo E1 contrastado.
+- **H-04-06 · Corte y recibo desactualizados en la ficha.** La ficha citaba corte `c174f978` y recibos del 23 de diciembre. Estado: **CORREGIDA** en esta actualización a `bb8b1ab0`, con CI del corte en éxito y recibo E1 contrastado.
 
 ### Limitaciones y actualización de los instrumentos auditores
 
@@ -60,12 +60,12 @@ Antes, `implementation_audit.py` verificaba metadatos de run/job/artefacto y hue
 
 Ahora `implementation_audit.py` emite una **Observación local STEM-04** cuando el checkout incluye `scripts/qa_m0.py`, `scripts/verify_m0_report.py`, `scripts/m0-checked-inputs.mjs`, `.github/workflows/ci.yml`, `qa/certification/rdg/criterion-impact.mjs`, `qa/certification/rdg/continuity-v242.json` y `qa/certification/rdg/plan.schema.json`. Detecta checkout incompleto, runner ausente, verificador ausente, invocación de CI ausente o duplicada, guardia de reutilización ausente, par compartido no único, contador distinto de 31, planificador sin vínculo STEM-04 y desfase de esquema. Separa implementación observada, vigencia de evidencia y aceptación de producto (`NOT_GRANTED`); no concede PASS ni REUSE.
 
-**Pruebas locales:** `test_implementation_audit.py` **53/53 OK**. Las pruebas nuevas cubren alcance sin aceptación, detección de controles ausentes, observación completa sin hallazgos y checkout incompleto sin resultado limpio. La observación local real devuelve: implementación observada `True`; hallazgos `PLANNER_NO_STEM04_BINDING` y `PLAN_SCHEMA_LAG`; vigencia `REVALIDACION_PENDIENTE`; aceptación `NOT_GRANTED`.
+**Pruebas locales:** `test_implementation_audit.py` **54/54 OK**. Las pruebas nuevas cubren alcance sin aceptación, detección de controles ausentes, observación completa sin hallazgos y checkout incompleto sin resultado limpio. La observación local real devuelve: implementación observada `True`; hallazgos `PLANNER_NO_STEM04_BINDING` y `PLAN_SCHEMA_LAG`; vigencia `REVALIDACION_PENDIENTE`; aceptación `NOT_GRANTED`.
 
 ### Recomendaciones y estado
 
 - **R-04-01 — Actualizar corte y recibos de la ficha.** Estado: **CUMPLIDA** con esta entrada; sin conceder PASS ni REUSE.
-- **R-04-02 — Incorporar la observación STEM-04 al auditor con pruebas positivas y negativas.** Estado: **CUMPLIDA localmente** (53/53); CI del cambio pendiente al no estar empujado.
+- **R-04-02 — Incorporar la observación STEM-04 al auditor con pruebas positivas y negativas.** Estado: **CUMPLIDA** (54/54 en local; CI del corte en éxito).
 - **R-04-03 — Renovar un E1 del HEAD actual con run, job, artefacto `m0-auditoria` y digest verificables.** Estado: **PENDIENTE**.
 - **R-04-04 — Vincular los recibos STEM-04 al planificador 7.11 o declarar formalmente su exclusión de alcance.** Estado: **PENDIENTE**.
 - **R-04-05 — Reconciliar 7.11/7.8 en esquema, ensamblador y lectores con migración y pruebas.** Estado: **PENDIENTE**.
