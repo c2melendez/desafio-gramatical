@@ -290,8 +290,6 @@ class StemSourceHashTests(unittest.TestCase):
         self.assertEqual(result["status"], "REVIEW")
         self.assertIn("unavailable", result["errors"][0])
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class Stem02ReceiptScopeTests(unittest.TestCase):
@@ -310,3 +308,7 @@ class Stem02ReceiptScopeTests(unittest.TestCase):
         self.assertIsNotNone(record)
         self.assertEqual(record["stem_id"], "02")
         self.assertEqual(record["run_id"], 51500000001)
+
+
+if __name__ == "__main__":
+    unittest.main()
