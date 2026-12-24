@@ -1,13 +1,15 @@
 # STEM-09 — Reutilización de evidencia entre etapas · ADM Play
 
 **Corte observado:** 2026-12-23 · **Rama:** `main` · **HEAD observado:** `38f4b09d47a1eae3a5ebfea5dbf4519da19a64f1`  
-**Estado:** PARCIAL · **Vigencia:** REVALIDACIÓN PENDIENTE para cierre STEM-09.  
+**Estado heredado del índice:** IMPLEMENTADO — VIGENTE. **Estado actual contrastado:** PARCIAL · **Vigencia:** REVALIDACIÓN PENDIENTE para el alcance ampliado. Se conserva el antecedente y no se revoca automáticamente; el código vigente debe demostrar el consumo efectivo.  
 **Autoridad:** STEM v2.2 §12 STEM-09 y perfil ADM v2.2. Esta ficha no concede PASS de producto, C09, adjudicación pedagógica, publicación ni permiso para omitir CI.
 
 ## Alcance y flujo real
 
 Se contrastó el ensamblador 7.11 y su planificador de impacto, no solo el auditor horario:
 
+- `scripts/qa_m0.py` es el runner actual de M0. Su `run_regression_pair()` comparte una única ejecución entre dos obligaciones equivalentes dentro del mismo proceso, pero declara explícitamente: “No historical cache, no cross-job reuse, no second execution claim.” Esto no es reutilización transversal entre CI, adjudicación y Pages.
+- `qa/certification/rdg/incremental-index.mjs` conserva huellas de contenido, dependencias y evidencia de publicación por ID; es un índice nativo y no una autorización genérica para saltar ejecuciones.
 - `qa/certification/rdg/criterion-impact.mjs` declara expresamente que usa el ensamblador 7.11 existente. Es planificación consultiva: no escribe ledger, no concede PASS, no ejecuta REUSE automático ni autoriza omitir CI.
 - `qa/certification/rdg/adjudication.mjs` acepta revisiones 7.9, 7.10 y 7.11; para 7.11 admite dependencias por criterio A–H, exige que estén declaradas en el contexto y coteja cada recibo con las huellas del contexto. Conserva controles de identidad, alcance, revisión y dependencia.
 - La huella de ejecución revisada de Operaciones B incluye el ejecutor visible, los dos oráculos hoja, el resolver TypeScript, `.github/workflows/ci.yml` y `package.json`. El planificador contiene equivalencias direccionales revisadas para manifiestos Node y variantes específicas del workflow; no son equivalencias universales.
@@ -24,12 +26,14 @@ Se contrastó el ensamblador 7.11 y su planificador de impacto, no solo el audit
 | Pages | Ninguna equivalencia automática con CI | Build, deploy, verificación del sitio y revisión servida exacta |
 | Publicación | Marcador/revisión del SHA publicado puede reutilizarse solo si el checkout servido es idéntico | Verificación del destino y de la revisión cuando cambie el contenido publicado |
 
-**Resultado:** existe una arquitectura de huellas y equivalencias revisadas en el planificador 7.11, pero el propio planificador prohíbe convertirlas en REUSE automático. La evidencia encontrada no demuestra todavía una cadena E1 completa que pruebe consumo de un recibo STEM-09 una sola vez, con productor, consumidor, primer intento, artefacto/digest y dependencias transitivas, ni el efecto real de omisión selectiva en el consumidor. Por ello el mecanismo queda **PARCIAL**, no IMPLEMENTADO.
+**Resultado:** el índice conserva un antecedente heredado `IMPLEMENTADO — VIGENTE`, pero el código actual de `scripts/qa_m0.py` no realiza reutilización cross-job ni entre CI y Pages; su compartición es intraproceso y local al runner. El planificador 7.11 añade revisión de recibos/dependencias, pero declara autoridad consultiva y no habilita REUSE automático. No se encontró una cadena E1 actual que demuestre consumo único entre productor y consumidor en Play. Se mantiene **PARCIAL / REVALIDACIÓN PENDIENTE** para el alcance actual, sin revocar el estado histórico hasta reconciliar su versión y ámbito.
 
 ## Huellas E2 del consumidor (Git blob SHA en HEAD observado)
 
 | Archivo | Git blob SHA |
 |---|---|
+| `scripts/qa_m0.py` | `03532a5bfa15789aab7f4f58c00ec8a091a42c65` |
+| `qa/certification/rdg/incremental-index.mjs` | `300c98c0a8618f053961103bcbc82422c2e02b67` |
 | `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` |
 | `qa/certification/rdg/adjudication.mjs` | `b3f71ec18b2299094229e87221bb2a2013380262` |
 | `qa/certification/rdg/operations-b-executor.mjs` | `cce73426d05ceba2439c50f954668900eeb2b5ac` |
