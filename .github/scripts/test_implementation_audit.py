@@ -266,5 +266,29 @@ class Stem06ReceiptScopeTests(unittest.TestCase):
         self.assertEqual(record["declared_sha256"],
                          "72bfbff8a3d682b6007dff54a5456fd32664ebff04aa64fc0ee9e345d582d09b")
 
+
+class StemSourceHashTests(unittest.TestCase):
+    def test_parses_native_e2_blob_rows(self):
+        row = "| `qa/certification/rdg/continuity-cas.mjs` | `3c5c659b43eefed4ef6085336c68e422c1900583` |"
+        parsed = audit.parse_stem_source_line(row, "06")
+        self.assertEqual(parsed["stem_id"], "06")
+        self.assertEqual(parsed["path"], "qa/certification/rdg/continuity-cas.mjs")
+        self.assertEqual(parsed["declared_blob_sha"], "3c5c659b43eefed4ef6085336c68e422c1900583")
+
+    def test_e2_blob_must_match_the_exact_e1_checkout(self):
+        record = {"stem_id": "06", "path": "qa/certification/rdg/continuity-cas.mjs",
+                  "declared_blob_sha": "a" * 40}
+        self.assertEqual(audit.assess_stem_source(record, {"sha": "a" * 40})["status"],
+                         "VERIFIED_SOURCE")
+        mismatch = audit.assess_stem_source(record, {"sha": "b" * 40})
+        self.assertEqual(mismatch["status"], "REVIEW")
+        self.assertIn("differs from E1 checkout", mismatch["errors"][0])
+
+    def test_missing_checkout_source_fails_closed(self):
+        record = {"stem_id": "06", "path": "missing.mjs", "declared_blob_sha": "a" * 40}
+        result = audit.assess_stem_source(record, error="404 Not Found")
+        self.assertEqual(result["status"], "REVIEW")
+        self.assertIn("unavailable", result["errors"][0])
+
 if __name__ == "__main__":
     unittest.main()
