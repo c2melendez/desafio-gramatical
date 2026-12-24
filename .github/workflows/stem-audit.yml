@@ -65,7 +65,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: .github/scripts
+          sparse-checkout: |
+            .github/scripts
+            qa/certification/rdg/criterion-impact.mjs
       - name: Validar sintaxis de los instrumentos
         run: python3 -m py_compile .github/scripts/implementation_audit.py .github/scripts/test_implementation_audit.py
       - name: Probar regresiones de auditoría STEM
