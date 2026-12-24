@@ -555,3 +555,12 @@ class Stem11ObservationTests(unittest.TestCase):
         artifact={"id":30,"expired":False,"name":"stem11","digest":None}
         self.assertEqual(audit.assess_stem_receipt(record,run,[job],[artifact])["status"],"VERIFIED_METADATA")
         self.assertEqual(audit.assess_stem_receipt(record,run,[{**job,"run_attempt":1}],[artifact])["status"],"REVIEW")
+
+class Stem11PlannerBindingTests(unittest.TestCase):
+    def test_play_observer_marker_matches_native_711_planner(self):
+        with open("qa/certification/rdg/criterion-impact.mjs", encoding="utf-8") as f:
+            native = f.read()
+        with open(audit.__file__, encoding="utf-8") as f:
+            observer = f.read()
+        self.assertIn("CRITERION_IMPACT_SHADOW_NO_PASS_NO_REUSE", native)
+        self.assertIn('"CRITERION_IMPACT_SHADOW_NO_PASS_NO_REUSE"', observer)
