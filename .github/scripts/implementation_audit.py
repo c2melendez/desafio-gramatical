@@ -241,6 +241,15 @@ STEM_AUDIT_SCOPE_NOTES = {
         "concede PASS, REUSE ni aceptación de producto. Verificar metadatos de un recibo "
         "histórico no descarta estas discrepancias."
     ),
+    "05": (
+        "STEM-05: cuando el checkout incluye los archivos nativos, esta auditoría contrasta "
+        "el índice incremental por ID y hash, la vinculación per-criterio a bytes de fuente, "
+        "el consumidor de la cola de trabajo, la invocación en CI del índice y el vínculo "
+        "STEM-05 en el planificador 7.11. No ejecuta el índice, no revalida criterios "
+        "individualmente, no completa el grafo de dependencias y no concede PASS, REUSE ni "
+        "aceptación de producto. Verificar metadatos de un recibo histórico no descarta "
+        "estas discrepancias."
+    ),
     "11": (
         "STEM-11: contrasta lotes, índice por ID/hash, continuidad M1/M2, CAS, "
         "planificador 7.11 y pruebas nativas. La observación es estática: no demuestra "
@@ -692,6 +701,88 @@ def format_stem04_observation(obs):
     return lines
 
 
+def assess_play_stem05_observation(obs):
+    """Diagnostic STEM-05 contrast for Play. Never grants PASS, REUSE or acceptance."""
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-05; la ausencia de hallazgo no los descarta",
+        })
+    else:
+        checks = (
+            ("incremental_index", "INCREMENTAL_INDEX_MISSING", "incremental-index.mjs no exporta el índice incremental por ID y hash ni la cola de trabajo"),
+            ("source_binding_tests", "SOURCE_BINDING_TESTS_MISSING", "test-criterion-source-binding.mjs no contiene pruebas STEM-05 de bytes por criterio"),
+            ("ci_invocation", "INCREMENTAL_RUNNER_NOT_IN_CI", "ci.yml no invoca incremental-index.mjs ni publica la cola de trabajo"),
+            ("no_pass_guard", "STEM05_PASS_GUARD_MISSING", "el índice no conserva new_pass:0 ni publication_authorized:false"),
+        )
+        for key, finding_id, detail in checks:
+            if obs.get(key) is False:
+                findings.append({"id": finding_id, "detail": detail})
+        if obs.get("planner_binds_stem05") is False:
+            findings.append({
+                "id": "PLANNER_NO_STEM05_BINDING",
+                "detail": "criterion-impact 7.11 no vincula evidencia incremental STEM-05",
+            })
+    required = ("incremental_index", "source_binding_tests", "ci_invocation", "no_pass_guard")
+    observed = all(obs.get(k) is True for k in required)
+    return {
+        "mechanism": "STEM-05",
+        "implementation_observed": None if obs.get("checkout_incomplete") else observed,
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_play_stem05(root):
+    """Read the native Play incremental index, source-binding tests, CI and planner. No network."""
+    root = Path(root)
+    needed = [
+        "qa/certification/rdg/incremental-index.mjs",
+        "qa/certification/rdg/test-criterion-source-binding.mjs",
+        "qa/certification/rdg/criterion-impact.mjs",
+        ".github/workflows/ci.yml",
+    ]
+    if any(not (root / rel).is_file() for rel in needed):
+        return assess_play_stem05_observation({"checkout_incomplete": True})
+    index = (root / "qa/certification/rdg/incremental-index.mjs").read_text(encoding="utf-8")
+    source_tests = (root / "qa/certification/rdg/test-criterion-source-binding.mjs").read_text(encoding="utf-8")
+    ci = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    planner = (root / "qa/certification/rdg/criterion-impact.mjs").read_text(encoding="utf-8")
+    return assess_play_stem05_observation({
+        "incremental_index": all(token in index for token in (
+            "export function indexEvidence", "evidence_fingerprint", "dependency_hashes",
+            "export function prioritizePending", "export function productionDispatch")),
+        "source_binding_tests": ("STEM-05" in source_tests),
+        "ci_invocation": (ci.count("incremental-index.mjs") >= 1
+                          and "phuma-rdg-incremental-work-queue" in ci),
+        "no_pass_guard": ("new_pass:0" in index or "publication_authorized:false" in index),
+        "planner_binds_stem05": bool(re.search(r"STEM-05|incremental|work.queue|per.criterion|per-criterion", planner, re.I)),
+    })
+
+
+def format_stem05_observation(obs):
+    lines = [
+        "### Observación local STEM-05",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-05 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
+
+
 def assess_stem11_observation(obs):
     """Static STEM-11 capability contrast; never authenticates E1 or product acceptance."""
     required = {
@@ -904,6 +995,7 @@ def main():
     stem02_lines = format_stem02_observation(observe_play_stem02(Path(".")))
     stem03_lines = format_stem03_observation(observe_play_stem03(Path(".")))
     stem04_lines = format_stem04_observation(observe_play_stem04(Path(".")))
+    stem05_lines = format_stem05_observation(observe_play_stem05(Path(".")))
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -944,7 +1036,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines)
+    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

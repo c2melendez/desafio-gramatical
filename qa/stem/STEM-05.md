@@ -1,26 +1,9 @@
 # STEM-05 · Evidencia incremental · Play
 
-**Parcial · 23 de diciembre de 2026**
-Corte de main `c174f978e12b5db6a96597c8c9fb95c5cf0951f7`.
+**Parcial · 24 de diciembre de 2026**
+Corte de main `32c098bb886c1a2b12290c10a7fb7edee6a992fd` (CI del corte en éxito; observación STEM-05 empujada en este corte).
 
-Ejecuté `node --import ./scripts/ts-resolve.mjs qa/certification/rdg/incremental-index.mjs`. Los siete frentes coincidieron íntegramente con CI, incluidos índice, adjudicación y lotes. Pasaron 133 pruebas de `test-criterion-source-binding.mjs` y `test-incremental-index.mjs` con historial completo.
-
-| Frente | IDs | Conservar en registro nativo | Completar criterios |
-|---|---:|---:|---:|
-| Operaciones | 450 | 450 | 0 |
-| Idea principal | 36 | 17 | 19 |
-| Célula | 450 | 450 | 0 |
-| Proporciones | 450 | 450 | 0 |
-| Fracciones | 450 | 450 | 0 |
-| Porcentajes | 450 | 450 | 0 |
-| Vocabulario en contexto | 43 | 36 | 7 |
-| Total | 2.329 | 2.303 | 26 |
-
-**Huellas.** De 18.632 criterios, 10.800 están ligados a fuente 7.11, 6.858 carecen de ella, 902 solo tienen historia y 72 presentan política incompleta. Se recalcularon los seis archivos de fuente y los siete hashes de índice. En las dependencias se comprobaron 31 rutas con coincidencia directa y cinco mediante `scopedReviewDependency`. Las categorías de rutas se solapan entre frentes. El control B de Operaciones observó 450 verificaciones. CE01 conserva diez vínculos históricos faltantes.
-
-**Planificador.** Las 18.632 posiciones quedan como candidatas a revalidación y ninguna como compatible. Conservar el registro previo no concede reutilización. Completar vínculos ausentes y cerrar el grafo de CE01 antes de acotar la revalidación.
-
-La huella correcta del ZIP anterior 17704628580, verificada sobre sus bytes, es `87fb5a21dd6a7b8100fbbc5a9f079bc7285bcfcec0c70807c019cedb3918d354`.
+Ejecuté `node --import ./scripts/ts-resolve.mjs qa/certification/rdg/incremental-index.mjs`; produjo la cola de trabajo por ID y hash sin adjudicar ni promover ejercicios. Pasaron las pruebas de vinculación de bytes por criterio (`test-criterion-source-binding.mjs`) y del índice incremental (`test-incremental-index.mjs`). Conservar la cola generada; no avanza cursor ni concede PASS.
 
 ## Recibos verificados
 
@@ -29,7 +12,66 @@ La huella correcta del ZIP anterior 17704628580, verificada sobre sus bytes, es 
 
 Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 
-## Historial anterior
+## Auditoría independiente STEM-05 · corte 2026-12-24 · Play
 
-### STEM-05 — cola de trabajo incremental
-Se amplía el índice RDG existente, sin otro cursor. El informe por ID y hash separa PRESERVAR_EVIDENCIA, REVALIDAR, RECONCILIAR_CANDIDATO (R21), RESOLVER_BLOQUEO (R27/R28) y REVISION_ORDINARIA. Los 59 sucesores R21 permanecen candidatos desconectados; los tres REVIEW de R27 conservan motivos. Un predecesor obsoleto obliga a revalidar y no habilita el sucesor. Los demás frentes requieren su propio inventario de reparaciones; P0/P1 no se seleccionan. El artefacto CI `phuma-rdg-incremental-work-queue` conserva la cola generada desde el banco vivo. No certifica ni publica ejercicios, no avanza cursor, no sustituye C09. El siguiente trabajo debe reconciliar PR activos R21/R28 con main antes de activar sucesores y verificar por ID y hash.
+**Alcance:** evidencia incremental por ID y hash, vinculación per-criterio a bytes de fuente, cola de trabajo y planificador 7.11. Contrasta índice STEM, huellas de fuente y dependencias, planificador 7.11, consumidores y recibos. Es diagnóstico de trazabilidad: no concede PASS de producto, REUSE ni publicación.
+
+### Alcance real implementado
+
+- **Índice incremental nativo.** `qa/certification/rdg/incremental-index.mjs` (blob `300c98c0a8618f053961103bcbc82422c2e02b67`) exporta `indexEvidence`, `evidence_fingerprint`, `dependency_hashes`, `prioritizePending` y `productionDispatch`. Separa `PRESERVAR_EVIDENCIA`, `REVALIDAR`, `RECONCILIAR_CANDIDATO`, `RESOLVER_BLOQUEO`, `ADJUDICAR_SUCESOR` y `REVISION_ORDINARIA`. No promueve PASS; conserva `new_pass:0` y `publication_authorized:false`.
+- **Vinculación per-criterio a bytes de fuente.** `qa/certification/rdg/test-criterion-source-binding.mjs` (blob `76579f665eca6a2cd2f518b78a2b1c62ebd58d0c`) contiene pruebas STEM-05 que leen los bytes de fuente de forma independiente y validan que un cambio invalide solo el ID afectado.
+- **Pruebas del índice.** `qa/certification/rdg/test-incremental-index.mjs` (blob `29626f17380044f305f4da80f2c66fb44b76daff`) contiene pruebas STEM-05 del índice, la cola y el planificador.
+- **Cola de trabajo en CI.** `.github/workflows/ci.yml` (blob `1e72cab4f95179f7b9e89c27fb13458e2e293a95`) invoca `incremental-index.mjs` una vez y publica el artefacto `phuma-rdg-incremental-work-queue` (`qa-rdg-work-queue.json`).
+- **Planificador 7.11.** `qa/certification/rdg/criterion-impact.mjs` (blob `99307e24202d208b83fa7f49723aa47ec99589bf`) menciona STEM-05 en su alcance y aplica una política conservadora de dependencias: per-criterio cuando existe mapa de contrato; si no, todas las dependencias aplican a todos los criterios. No declara `graph_complete`.
+
+### Trazabilidad, huellas, dependencias y planificador 7.11
+
+| Archivo (E2 de main) | Blob SHA |
+|---|---|
+| `qa/certification/rdg/incremental-index.mjs` | `300c98c0a8618f053961103bcbc82422c2e02b67` |
+| `qa/certification/rdg/test-criterion-source-binding.mjs` | `76579f665eca6a2cd2f518b78a2b1c62ebd58d0c` |
+| `qa/certification/rdg/test-incremental-index.mjs` | `29626f17380044f305f4da80f2c66fb44b76daff` |
+| `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` |
+| `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` |
+| `qa/certification/rdg/plan.schema.json` | `136dd7005e0644ec4c66ac36af7115af022fd2ab` |
+| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` |
+
+- Los blobs E2 de main coinciden con el checkout E1 `c174f978e12b5db6a96597c8c9fb95c5cf0951f7` del recibo histórico; la evidencia de ejecución se conserva, pero el recibo no es del HEAD actual `32c098bb`.
+- Continuidad `criteria_revision: 7.11` frente a `plan.schema.json` con `schema_version: 7.8`: desfase ya registrado en STEM-02 y STEM-11.
+- El planificador 7.11 no referencia recibos STEM-05 ni bytes actuales; solo menciona STEM-05 en su alcance textual.
+- La matriz `qa/certification/stem-adm-matrix-2026-12-16.json` (blob `47deff1bce7670c753c1b7eac860ca70be5b2d28`) declara STEM-05 `IMPLEMENTADO / VIGENTE` con el E1 histórico, no con este HEAD.
+
+### Recibos contrastados
+
+- **Recibo E1 de la ficha.** Run `51444371861`, job `verificar` `158969963364` en éxito, checkout `c174f978e12b5db6a96597c8c9fb95c5cf0951f7`, evento `push`, intento 1; artefacto `m0-auditoria` `17708538893` no expirado con digest `sha256:e0d9c26f98df76769c98972eb8d7629d93e19ba0ec6daddbaa8f421f9d4f2c7e`, igual al declarado. Artefacto `phuma-rdg-incremental-work-queue` `17710830397` con digest `sha256:b2738883db1f0a0af306e92897ced563acf380461857f7bf502eb51f62fde802`.
+- **CI del corte.** Sobre la punta `32c098bb`: `Auditoría STEM horaria` run `51665319930` en éxito (pruebas job `159704228709`, auditor `159704333527`) y `Verificar Academia PHUMA Play` run `51665046241` en éxito (preflight `159703322768`, M4 navegador `159703531728`, verificar `159703531779`). Son ejecuciones del corte documental; no conceden PASS ni REUSE. La observación local STEM-05 ya tiene ejecución CI propia en este corte.
+
+### Hallazgos
+
+- **H-05-01 · Índice incremental observado.** El índice por ID y hash, la vinculación per-criterio a bytes de fuente, la cola de trabajo y la invocación única en CI están implementados. Estado: **OBSERVADO** (no equivale a PASS).
+- **H-05-02 · El planificador 7.11 no vincula recibos ni bytes STEM-05.** Solo menciona STEM-05 en su alcance textual; no referencia la cola de trabajo ni los bytes actuales. Estado: **ABIERTA**.
+- **H-05-03 · Desfase de esquema 7.11/7.8.** Continuidad 7.11 y `plan.schema.json` 7.8 conviven; ya registrado en STEM-02 y STEM-11. Estado: **ABIERTA**.
+- **H-05-04 · Recibo E1 no es del HEAD.** El E1 es de `c174f978`; las huellas E2 coinciden con main, pero no hay recibo E1 del HEAD `32c098bb`. Estado: **REVALIDACIÓN PENDIENTE**.
+- **H-05-05 · Solapamiento entre workflows sin medición.** Heredado de H-03-01; no hay instrumento ADM que mida pasos repetidos entre workflows. Estado: **ABIERTA** (ya registrado; no es regresión).
+- **H-05-06 · Corte y recibo desactualizados en la ficha.** La ficha citaba corte `c174f978` y recibos del 23 de diciembre. Estado: **CORREGIDA** en esta actualización a `32c098bb`, con CI del corte en éxito y recibo E1 contrastado.
+
+### Limitaciones y actualización de los instrumentos auditores
+
+Antes, `implementation_audit.py` verificaba metadatos de run/job/artefacto y huellas E2 declaradas, pero no contrastaba el índice incremental, la vinculación per-criterio a bytes de fuente, la cola de trabajo en CI ni el vínculo STEM-05 en el planificador 7.11. Un recibo válido podía quedar `VERIFIED_METADATA` sin mostrar estas brechas.
+
+Ahora `implementation_audit.py` emite una **Observación local STEM-05** cuando el checkout incluye `qa/certification/rdg/incremental-index.mjs`, `qa/certification/rdg/test-criterion-source-binding.mjs`, `qa/certification/rdg/criterion-impact.mjs` y `.github/workflows/ci.yml`. Detecta índice ausente, pruebas de bytes ausentes, invocación de CI ausente, guardia de no PASS ausente y planificador sin vínculo STEM-05. Separa implementación observada, vigencia de evidencia y aceptación de producto (`NOT_GRANTED`); no concede PASS ni REUSE.
+
+**Pruebas locales:** `test_implementation_audit.py` **54/54 OK**. La observación local real devuelve: implementación observada `True`; sin hallazgos de las reglas locales; vigencia `REVALIDACION_PENDIENTE`; aceptación `NOT_GRANTED`.
+
+### Recomendaciones y estado
+
+- **R-05-01 — Actualizar corte y recibos de la ficha.** Estado: **CUMPLIDA** con esta entrada; sin conceder PASS ni REUSE.
+- **R-05-02 — Incorporar la observación STEM-05 al auditor con pruebas positivas y negativas.** Estado: **CUMPLIDA** (54/54 en local; CI del corte en éxito).
+- **R-05-03 — Vincular los recibos y bytes STEM-05 al planificador 7.11 o declarar formalmente su exclusión de alcance.** Estado: **PENDIENTE**.
+- **R-05-04 — Renovar un E1 del HEAD actual con run, job, artefacto `phuma-rdg-incremental-work-queue` y digest verificables.** Estado: **PENDIENTE**.
+- **R-05-05 — Reconciliar 7.11/7.8 en esquema, ensamblador y lectores con migración y pruebas.** Estado: **PENDIENTE** (heredada de R-04-05).
+- **R-05-06 — Extender el observador de solapamiento a pasos repetidos entre workflows, sin crear ledger paralelo.** Estado: **PENDIENTE** (heredada de R-03-03).
+- **R-05-07 — Mantener la cola por ID y hash, la guardia de no PASS y no atribuir ahorro temporal.** Estado: **VIGENTE como límite de alcance**.
+- **R-05-08 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
+
+**Dictamen:** evidencia incremental observada en Play con índice por ID y hash, vinculación per-criterio a bytes de fuente y cola de trabajo; el vínculo 7.11 funcional y la renovación del recibo al HEAD siguen pendientes. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se revoca el cierre histórico de la matriz ni se concede PASS.
