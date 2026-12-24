@@ -5,7 +5,7 @@
 **Vigencia de evidencia:** REVALIDACIÓN PENDIENTE para promover o reutilizar el alcance en el HEAD actual.  
 **Aceptación de producto:** NO CONCEDIDA. No hay PASS nuevo, REUSE, C09 ni publicación.
 
-**Corte:** `main` `bff4900f7153de8ec1dbf848fa1f48b3454ea990` (2026-12-24).  
+**Corte:** `main` `a2682ef6e899685f7e49c51df541dfde8f846683` (2026-12-24). CI de la punta empujada en éxito: `Auditoría STEM horaria` run `51646932996` (test job `159643087210`, audit job `159643332594`, 45/45 pruebas), `Verificar Academia PHUMA Play` run `51646932981` y `Revisión docente - GitHub Pages` run `51648174004`.  
 **Continuidad leída antes del auditor:** `qa/certification/batch-state.json` → `rdg_continuity.current_checkpoint` = `qa/certification/rdg/continuity-v242.json`, `criteria_revision` 7.11.  
 **Índice nativo:** `qa/certification/rdg/incremental-index.mjs` (blob git `300c98c0a8618f053961103bcbc82422c2e02b67`). No se creó otro índice.  
 **Planificador 7.11:** `qa/certification/rdg/criterion-impact.mjs`. No se creó otro planificador.
@@ -48,7 +48,7 @@ Dependencias del contrato `qa/certification/rdg/contracts/MAT-ARIT-01-R4.json` (
 - **H-01 · PLAN_SCHEMA_LAG.** Continuidad 7.11 y `plan.schema.json` const 7.8. Estado: **ABIERTA**. No es por sí solo un defecto del oráculo visible.
 - **H-02 · BATCH_POLICY_REVISION_LAG.** `batch_policy.criteria_revision` 7.9 frente a continuidad 7.11. Estado: **ABIERTA**.
 - **H-03 · STORED_KEY_NOT_INDEPENDENT.** `spanish-oracles.mjs` declara que no certifica veracidad semántica y comprueba que el índice almacenado sea seleccionable. Estado: **ABIERTA** como límite de alcance. No revoca el oráculo de Operaciones.
-- **H-04 · El auditor no veía H-01/H-03.** Estado: **CORREGIDA_CANDIDATA** en `.github/scripts/implementation_audit.py`. Pruebas locales `40/40` OK, incluidas positivas (desfase, clave almacenada, deriva, importación de generador) y negativas (revisiones alineadas y equivalencia declarada no se marcan como deriva). El recibo E1 de CI de este cambio queda pendiente del workflow `stem-audit`. No concede PASS.
+- **H-04 · El auditor no veía H-01/H-03.** Estado: **CORREGIDA_CANDIDATA** en `.github/scripts/implementation_audit.py`. Pruebas locales `45/45` OK, incluidas positivas (desfase, clave almacenada, deriva, importación de generador) y negativas (revisiones alineadas y equivalencia declarada no se marcan como deriva). E1 de CI en la punta `a2682ef6`: run `51646932996`, job `audit` `159643332594` en éxito; el log emite la Observación local STEM-02 con `PLAN_SCHEMA_LAG`, `BATCH_POLICY_REVISION_LAG` y `STORED_KEY_NOT_INDEPENDENT`. No concede PASS.
 - **H-05 · E1 histórico distinto del HEAD.** Los bytes de los oráculos de Operaciones coinciden con los pines, pero la suite no se reejecutó aquí. Estado: **REVALIDACIÓN PENDIENTE**, no regresión demostrada.
 
 ## Recomendaciones
@@ -58,7 +58,7 @@ Dependencias del contrato `qa/certification/rdg/contracts/MAT-ARIT-01-R4.json` (
 | R-01 | Reejecutar positivos y negativos nativos del oráculo visible y del ejecutor B en este checkout y enlazar el artefacto. | PENDIENTE |
 | R-02 | Justificar con prueba de compatibilidad, sin llamar migración, la convivencia 7.8 / 7.9 / 7.11. | PENDIENTE |
 | R-03 | No usar el validador estructural de Español como B VERIFIED ni como oráculo independiente. | VIGENTE como límite |
-| R-04 | Conservar la detección en `implementation_audit.py` y no tratar su salida como aceptación. | CORREGIDA_CANDIDATA; E1 de CI pendiente |
+| R-04 | Conservar la detección en `implementation_audit.py` y no tratar su salida como aceptación. | CORREGIDA_CANDIDATA; E1 de CI en la punta `a2682ef6` (run `51646932996`) |
 | R-05 | No conceder PASS, REUSE ni publicación por esta ficha. | VIGENTE como límite |
 
 ## Filas legibles por el auditor de recibos
