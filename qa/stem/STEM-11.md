@@ -68,6 +68,14 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 | Verificar CAS sobre la rama compartida y rechazos de HEAD/propietario obsoletos. | PENDIENTE |
 | Medir ventanas comparables antes/después para productividad y avance neto. | PENDIENTE |
 
+## Conformidad operativa transversal
+
+- **STEM v2.2:** el mecanismo observado corresponde a STEM-11 y sus prerrequisitos STEM-02/04/05/06/07. La agrupación no adjudica y conserva el ID/hash, los momentos M1/M2 y el escritor por alcance. No se dictaminan mecanismos posteriores.
+- **ADM v2.2:** la preparación por lote no sustituye la rúbrica A–H, B VERIFIED, C09 ni la adjudicación individual. No se transfieren reactivos, claves, PASS o aceptación entre Play y PAA. La publicación sigue limitada a GitHub Pages y sus gates nativos; este recibo no acredita publicación.
+- **UNI v6.1:** solo se toma como referencia de interoperabilidad técnica y aprendizaje activo; no se importan currículos, aprobaciones humanas, laboratorios ni criterios de aceptación universitarios a ADM.
+- **SCI v2.2:** no se trasladan cuotas de runners, umbrales, matrices, gates científicos ni PASS de Lite/Plus. La reutilización técnica exige evidencia y autoridad ADM propias.
+- **Residual:** el código no demuestra una excepción operativa válida a una tercera intervención, ni un lease vivo en la rama compartida. Esos extremos permanecen sin evidencia y no se presumen conformes.
+
 ## 7. Instrumentación, continuidad y dictamen
 
 Auditor nativo: `.github/scripts/implementation_audit.py`; pruebas: `.github/scripts/test_implementation_audit.py`; workflow: `.github/workflows/stem-audit.yml`. El observador ampliado detecta presencia/ausencia de batching, indexación, continuidad, CAS, planificador 7.11, pruebas y guardia no-PASS. No autentica por sí solo el contenido del recibo ni el consumo real.
