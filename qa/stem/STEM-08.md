@@ -14,7 +14,7 @@ Corte de main `f00d784acd20da727e2f22fda34e8391d8515984` (observación STEM-08 a
 - **Pruebas.** `qa/certification/rdg/test-incremental-index.mjs` (blob `29626f17380044f305f4da80f2c66fb44b76daff`) contiene pruebas STEM-08 de productividad.
 - **CI.** `.github/workflows/ci.yml` (blob `1e72cab4f95179f7b9e89c27fb13458e2e293a95`) invoca `policy_sentinel.py` y adjunta `stem-policy-drift.json`.
 - **Alcance.** La vista conserva `PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS`, `new_pass:0` y no cuenta candidatos ni CI verde como PASS.
-- **Planificador 7.11.** `qa/certification/rdg/criterion-impact.mjs` (blob `99307e24202d208b83fa7f49723aa47ec99589bf`) se usa como planificador; no vincula recibos STEM-08 (hallazgo abierto).
+- **Planificador 7.11.** `qa/certification/rdg/criterion-impact.mjs` (blob `99307e24202d208b83fa7f49723aa47ec99589bf`) se usa como planificador; declara STEM-08 fuera del binding del planificador (exclusión de alcance; observación, no PASS/REUSE).
 
 ### Trazabilidad, huellas y dependencias
 
