@@ -1,7 +1,7 @@
 # STEM-07 · Proveedor de Cell y capacidad reutilizada · Play
 
 **Parcial · 24 de diciembre de 2026**
-Corte de main `df00fd48` (observación STEM-07 añadida en este corte; CI del corte en éxito).
+Corte de main `589ec43c` (observación STEM-07 añadida en este corte; CI del corte en éxito).
 
 ## Auditoría independiente STEM-07 · corte 2026-12-24 · Play
 
@@ -29,7 +29,7 @@ Corte de main `df00fd48` (observación STEM-07 añadida en este corte; CI del co
 
 ### Recibos contrastados
 
-- **CI del corte.** Sobre la punta `df00fd48`: las ejecuciones del corte documental (Auditoría STEM horaria y Verificar Academia PHUMA Play) se registran en la ficha STEM-06 para el mismo corte; no conceden PASS ni REUSE.
+- **CI del corte.** Sobre la punta `589ec43c`: `Auditoría STEM horaria` run `51706651953` en éxito (pruebas job `159840555719`, auditor `159840623020`) y `Verificar Academia PHUMA Play` run `51706651995` en éxito (preflight `159840555910`, M4 navegador `159840766193`, verificar `159840766155`). Son ejecuciones del corte documental; no conceden PASS ni REUSE.
 - **Observación local.** `implementation_audit.py` ahora emite la Observación local STEM-07 con reglas positivas y negativas. No ejecuta el consumidor PAA.
 
 ### Hallazgos
