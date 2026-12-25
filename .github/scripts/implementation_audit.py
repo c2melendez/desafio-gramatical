@@ -1047,7 +1047,7 @@ def observe_play_stem08(root):
         "policy_sentinel": ("STEM-08 policy-drift sentinel" in sentinel),
         "productivity_review": ("export function productivityReview" in index),
         "native_tests": ("STEM-08" in tests),
-        "ci_invocation": ("policy_sentinel.py" in ci),
+        "ci_invocation": (ci.count("policy_sentinel.py") >= 1 and "stem-policy-drift" in ci),
         "no_pass_guard": ("PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS" in index),
         "planner_binds_stem08": bool(re.search(r"STEM-08|productivity|policy.sentinel|policy_sentinel", planner, re.I)),
     })
