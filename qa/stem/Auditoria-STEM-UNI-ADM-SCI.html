@@ -153,3 +153,18 @@ for(let id of ['project','status','query'])$(id).oninput=render;$('reset').oncli
 </table>
 <p><b>Auditor.</b> Antes, <code>implementation_audit.py</code> y <code>stem_audit.py</code> verificaban metadatos y huellas E2, pero no la lectura compartida, la publicación CAS, la reclamación del escritor, el intento con M1/M2, el checkpoint ni el cursor. Ahora emiten su Observación local STEM-06 con pruebas positivas y negativas (<b>54/54 OK</b> en Play y <b>53/53 OK</b> en PAA). Play y PAA no detectan hallazgos de las reglas locales. Siguen sin conceder PASS ni REUSE. Fichas: <a href="STEM-06.md">Play</a> y <a href="https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/stem/STEM-06.md">PAA</a>.</p>
 </section>
+
+<section id="stem-07-adm" style="margin:18px 0;padding:18px;background:white;border:1px solid #dae3e5;border-radius:12px">
+<h2>STEM-07 · Capacidad reutilizada del proveedor de Cell · ADM</h2>
+<p><b>Corte 2026-12-24 · Play <code>df00fd48</code> / PAA <code>983578b</code>.</b> Diagnóstico de trazabilidad. No es cierre ni PASS de producto.</p>
+<table>
+<thead><tr><th>Dimensión</th><th>Play <code>df00fd48</code></th><th>PAA <code>983578b</code></th></tr></thead>
+<tbody>
+<tr><td>Implementación observada</td><td>Proyección <code>cellProviderProjection</code> en <code>incremental-index.mjs</code>, archivo <code>qa/stem/cell-provider.json</code> e invocación en CI con cola de trabajo.</td><td>Consumidor read-only <code>observePlayCellProvider</code> en <code>cell-current-parity.mjs</code>, invocación en <code>phuma-pair-baseline.mjs</code> y prueba de ausencia y alteración.</td></tr>
+<tr><td>Trazabilidad</td><td>Los blobs E2 de main coinciden con el recibo histórico de STEM-07. La matriz no declara STEM-07 como cierre. No se acredita reutilización cross-repo.</td><td>Los blobs E2 de main coinciden con el recibo histórico de STEM-07. La matriz no declara STEM-07 como cierre. La observación conserva <code>CAPABILITY_OBSERVATION_ONLY</code>.</td></tr>
+<tr><td>Vigencia</td><td>REVALIDACIÓN PENDIENTE. CI del corte <code>df00fd48</code>: Auditoría STEM horaria y Verificar Academia PHUMA Play, en éxito (observación local con hallazgo <code>PLANNER_NO_STEM07_BINDING</code>).</td><td>REVALIDACIÓN PENDIENTE. CI del corte <code>983578b</code>: Auditoría STEM horaria, R54 y Validate, en éxito (observación local con hallazgo <code>PLANNER_NO_STEM07_BINDING</code>).</td></tr>
+<tr><td>Aceptación de producto</td><td>No concedida.</td><td>No concedida.</td></tr>
+</tbody>
+</table>
+<p><b>Auditor.</b> Antes, <code>implementation_audit.py</code> y <code>stem_audit.py</code> verificaban metadatos y huellas E2, pero no la proyección del proveedor de Cell ni su consumidor read-only. Ahora emiten su Observación local STEM-07 con pruebas positivas y negativas. El planificador 7.11 no vincula STEM-07 en ninguno de los dos repositorios. Siguen sin conceder PASS ni REUSE. Fichas: <a href="STEM-07.md">Play</a> y <a href="https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/stem/STEM-07.md">PAA</a>.</p>
+</section>

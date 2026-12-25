@@ -258,6 +258,14 @@ STEM_AUDIT_SCOPE_NOTES = {
         "PASS, REUSE ni aceptación de producto. Verificar metadatos de un recibo histórico "
         "no descarta estas discrepancias."
     ),
+    "07": (
+        "STEM-07: cuando el checkout incluye los archivos nativos, esta auditoría contrasta "
+        "la proyección del proveedor de Cell, el archivo cell-provider.json, la invocación "
+        "en CI, el alcance de enlaces guiados y el vínculo STEM-07 en el planificador 7.11. "
+        "No ejecuta el consumidor PAA, no acredita reutilización cross-repo, no concede "
+        "PASS, REUSE ni aceptación de producto. Verificar metadatos de un recibo histórico "
+        "no descarta estas discrepancias."
+    ),
     "11": (
         "STEM-11: contrasta lotes, índice por ID/hash, continuidad M1/M2, CAS, "
         "planificador 7.11 y pruebas nativas. La observación es estática: no demuestra "
@@ -885,28 +893,94 @@ def format_stem06_observation(obs):
         lines.append(f"| {finding['id']} | {finding['detail']} |")
     return lines
 
-    """Static STEM-11 capability contrast; never authenticates E1 or product acceptance."""
-    required = {
-        "batching": "BATCH_PLANNER_MISSING",
-        "indexing": "NATIVE_INDEX_MISSING",
-        "continuity": "M1_M2_CONTINUITY_MISSING",
-        "cas": "CAS_WRITER_GUARD_MISSING",
-        "planner": "CRITERION_PLANNER_711_MISSING",
-        "tests": "STEM11_NATIVE_TESTS_MISSING",
-        "no_pass_guard": "BATCH_PASS_GUARD_MISSING",
-    }
+
+def assess_play_stem07_observation(obs):
+    """Diagnostic STEM-07 contrast for Play. Never grants PASS, REUSE or acceptance."""
     findings = []
     if obs.get("checkout_incomplete"):
-        findings.append({"id":"CHECKOUT_INCOMPLETE","detail":"faltan instrumentos nativos STEM-11 en el checkout"})
-    for key, code in required.items():
-        if not obs.get(key):
-            findings.append({"id":code,"detail":key})
-    if obs.get("schema_lag"):
-        findings.append({"id":"PLAN_SCHEMA_LAG","detail":f"continuidad {obs.get('continuity_revision')} vs schema {obs.get('schema_revision')}"})
-    return {"mechanism":"STEM-11",
-            "implementation_observed":None if obs.get("checkout_incomplete") else all(obs.get(k) for k in required),
-            "evidence_validity":"NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
-            "product_acceptance":"NOT_GRANTED","findings":findings}
+        findings.append({
+            "id": "CHECKOUT_INCOMPLETE",
+            "detail": "el checkout del auditor no incluye los archivos nativos de STEM-07; la ausencia de hallazgo no los descarta",
+        })
+    else:
+        checks = (
+            ("incremental_index", "INCREMENTAL_INDEX_MISSING", "incremental-index.mjs no exporta cellProviderProjection"),
+            ("cell_provider", "CELL_PROVIDER_MISSING", "qa/stem/cell-provider.json ausente o vacío"),
+            ("native_tests", "STEM07_NATIVE_TESTS_MISSING", "test-incremental-index.mjs no contiene pruebas STEM-07 del proveedor de Cell"),
+            ("ci_invocation", "STEM07_RUNNER_NOT_IN_CI", "ci.yml no invoca incremental-index.mjs ni publica la cola de trabajo"),
+            ("no_pass_guard", "STEM07_PASS_GUARD_MISSING", "el mecanismo no conserva publication_authorized:false ni el alcance de enlaces guiados"),
+        )
+        for key, finding_id, detail in checks:
+            if obs.get(key) is False:
+                findings.append({"id": finding_id, "detail": detail})
+        if obs.get("planner_binds_stem07") is False:
+            findings.append({
+                "id": "PLANNER_NO_STEM07_BINDING",
+                "detail": "criterion-impact 7.11 no vincula la capacidad reutilizada STEM-07",
+            })
+    required = ("incremental_index", "cell_provider", "native_tests", "ci_invocation", "no_pass_guard")
+    observed = all(obs.get(k) is True for k in required)
+    return {
+        "mechanism": "STEM-07",
+        "implementation_observed": None if obs.get("checkout_incomplete") else observed,
+        "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+        "product_acceptance": "NOT_GRANTED",
+        "findings": findings,
+    }
+
+
+def observe_play_stem07(root):
+    """Read the native Play cell provider projection, JSON, CI and planner. No network."""
+    root = Path(root)
+    needed = [
+        "qa/certification/rdg/incremental-index.mjs",
+        "qa/stem/cell-provider.json",
+        "qa/certification/rdg/test-incremental-index.mjs",
+        ".github/workflows/ci.yml",
+        "qa/certification/rdg/criterion-impact.mjs",
+    ]
+    if any(not (root / rel).is_file() for rel in needed):
+        return assess_play_stem07_observation({"checkout_incomplete": True})
+    index = (root / "qa/certification/rdg/incremental-index.mjs").read_text(encoding="utf-8")
+    provider = (root / "qa/stem/cell-provider.json").read_text(encoding="utf-8")
+    tests = (root / "qa/certification/rdg/test-incremental-index.mjs").read_text(encoding="utf-8")
+    ci = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    planner = (root / "qa/certification/rdg/criterion-impact.mjs").read_text(encoding="utf-8")
+    provider_ok = False
+    try:
+        provider_ok = bool(json.loads(provider))
+    except (ValueError, TypeError):
+        provider_ok = False
+    return assess_play_stem07_observation({
+        "incremental_index": ("export function cellProviderProjection" in index),
+        "cell_provider": provider_ok,
+        "native_tests": ("STEM-07" in tests),
+        "ci_invocation": (ci.count("incremental-index.mjs") >= 1
+                          and "phuma-rdg-incremental-work-queue" in ci),
+        "no_pass_guard": ("publication_authorized:false" in index),
+        "planner_binds_stem07": bool(re.search(r"STEM-07|cell.provider|cell-provider|cellProvider|guided", planner, re.I)),
+    })
+
+
+def format_stem07_observation(obs):
+    lines = [
+        "### Observación local STEM-07",
+        (
+            f"Implementación observada: **{obs['implementation_observed']}**. "
+            f"Vigencia de evidencia: **{obs['evidence_validity']}**. "
+            f"Aceptación de producto: **{obs['product_acceptance']}**. "
+            "Estas tres dimensiones no se sustituyen."
+        ),
+        "",
+    ]
+    if not obs["findings"]:
+        lines.append("Sin discrepancias de las reglas locales STEM-07 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.")
+        return lines
+    lines.append("| Hallazgo | Detalle |")
+    lines.append("|---|---|")
+    for finding in obs["findings"]:
+        lines.append(f"| {finding['id']} | {finding['detail']} |")
+    return lines
 
 
 def assess_stem11_observation(obs):
@@ -1123,6 +1197,7 @@ def main():
     stem04_lines = format_stem04_observation(observe_play_stem04(Path(".")))
     stem05_lines = format_stem05_observation(observe_play_stem05(Path(".")))
     stem06_lines = format_stem06_observation(observe_play_stem06(Path(".")))
+    stem07_lines = format_stem07_observation(observe_play_stem07(Path(".")))
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -1163,7 +1238,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines)
+    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines + [""] + stem07_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

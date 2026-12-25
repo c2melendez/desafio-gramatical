@@ -1,2 +1,54 @@
-# STEM-07: candidato educativo
-Fixture idéntico a [Academia Play, commit c7780d5576b42566b42cb4dd497ce8a400a3c5c4](https://github.com/c2melendez/Academia_Play/blob/c7780d5576b42566b42cb4dd497ce8a400a3c5c4/sistema-maestro/stem/rational-learning-candidate.json), blob df621004d8cb4901eb60d3bc0f4824595285ee60. Consume SharedReview existente, sin modificar rutas R4 ni activar navegación. Veinte rutas de respuesta y controles de ayudas. Contraste de originalidad limitado a coincidencia textual contra el banco seleccionado y lecciones de Operaciones, no contra todo el examen ni equivalencia semántica. No concede RDG_READY o PASS. Pendientes revisión pedagógica, P0, oráculo de distractores y reconciliación de huellas antes de publicación educativa.
+# STEM-07 · Proveedor de Cell y capacidad reutilizada · Play
+
+**Parcial · 24 de diciembre de 2026**
+Corte de main `df00fd48` (observación STEM-07 añadida en este corte; CI del corte en éxito).
+
+## Auditoría independiente STEM-07 · corte 2026-12-24 · Play
+
+**Alcance:** proyección del proveedor de Cell (`cellProviderProjection`), archivo `qa/stem/cell-provider.json`, invocación en CI y alcance de enlaces guiados. Es diagnóstico de trazabilidad: no concede PASS de producto, REUSE ni publicación.
+
+### Alcance real implementado
+
+- **Proyección.** `qa/certification/rdg/incremental-index.mjs` (blob `300c98c0a8618f053961103bcbc82422c2e02b67`) exporta `cellProviderProjection`.
+- **Archivo proveedor.** `qa/stem/cell-provider.json` (blob `959d13be047c94f6d9319ce49f75aea86b942f35`) contiene la proyección revisada (versión 3, 105 familias).
+- **CI.** `.github/workflows/ci.yml` (blob `1e72cab4f95179f7b9e89c27fb13458e2e293a95`) invoca `incremental-index.mjs` y publica la cola de trabajo `phuma-rdg-incremental-work-queue`.
+- **Alcance de enlaces.** La proyección conserva `publication_authorized:false` y el alcance `CELL_STUDY_GUIDED_LINKS_ONLY`; no admite nuevos PASS.
+- **Planificador 7.11.** `qa/certification/rdg/criterion-impact.mjs` (blob `99307e24202d208b83fa7f49723aa47ec99589bf`) se usa como planificador; no vincula recibos STEM-07 (hallazgo abierto).
+
+### Trazabilidad, huellas y dependencias
+
+| Archivo (E2 de main) | Blob SHA |
+|---|---|
+| `qa/certification/rdg/incremental-index.mjs` | `300c98c0a8618f053961103bcbc82422c2e02b67` |
+| `qa/stem/cell-provider.json` | `959d13be047c94f6d9319ce49f75aea86b942f35` |
+| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` |
+| `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` |
+
+- La matriz `qa/certification/stem-adm-matrix-2026-12-16.json` no declara STEM-07 como cierre de producto.
+- No se concede PASS, REUSE ni publicación.
+
+### Recibos contrastados
+
+- **CI del corte.** Sobre la punta `df00fd48`: las ejecuciones del corte documental (Auditoría STEM horaria y Verificar Academia PHUMA Play) se registran en la ficha STEM-06 para el mismo corte; no conceden PASS ni REUSE.
+- **Observación local.** `implementation_audit.py` ahora emite la Observación local STEM-07 con reglas positivas y negativas. No ejecuta el consumidor PAA.
+
+### Hallazgos
+
+- **H-07-01 · Proyección y archivo observados.** `cellProviderProjection` y `cell-provider.json` están implementados y la invocación en CI está presente. Estado: **OBSERVADO** (no equivale a PASS).
+- **H-07-02 · No se ejecuta el consumidor PAA.** La auditoría Play no ejecuta `observePlayCellProvider` ni valida el consumo cross-repo. Estado: **LÍMITE VIGENTE**.
+- **H-07-03 · El planificador 7.11 no vincula STEM-07.** `criterion-impact.mjs` no referencia recibos ni bytes STEM-07. Estado: **ABIERTA** (`PLANNER_NO_STEM07_BINDING`).
+- **H-07-04 · Recibo E1 histórico no es del HEAD.** No hay recibo E1 del HEAD actual para STEM-07. Estado: **REVALIDACIÓN PENDIENTE**.
+
+### Observación local STEM-07
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgo: `PLANNER_NO_STEM07_BINDING` — criterion-impact 7.11 no vincula la capacidad reutilizada STEM-07. Esto no es PASS ni vigencia del HEAD.
+
+### Recomendaciones y estado
+
+- **R-07-01 — Mantener la proyección como capacidad reutilizada, no como admisión.** Estado: **VIGENTE como límite de alcance**.
+- **R-07-02 — No acreditar reutilización cross-repo desde Play.** Estado: **VIGENTE como límite de alcance**.
+- **R-07-03 — Vincular recibos y bytes STEM-07 al planificador 7.11 o declarar su exclusión de alcance.** Estado: **PENDIENTE**.
+- **R-07-04 — Renovar un E1 del HEAD actual con run, job y artefacto verificables.** Estado: **PENDIENTE**.
+- **R-07-05 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
+
+**Dictamen:** capacidad reutilizada observada en Play con proyección y archivo proveedor; la ejecución del consumidor PAA y el vínculo 7.11 siguen pendientes. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se concede PASS ni REUSE.
