@@ -323,3 +323,7 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
   new_pass:0,reuse_authorized:false,publication_authorized:false,
   limitations:'7.9/7.10 remain historical. Broad dependency policy preserves full revalidation when no per-criterion contract map exists. Compatible candidates require local review and all native admission/publication gates; counts are not measured time savings.'};
 }
+
+// STEM-08 scope: productivityReview and policy_sentinel are observation-only.
+// They are intentionally excluded from planner 7.11 binding; no PASS, REUSE or
+// product acceptance. Receipts and bytes remain in qa/stem/STEM-08.md.
