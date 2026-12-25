@@ -168,3 +168,18 @@ for(let id of ['project','status','query'])$(id).oninput=render;$('reset').oncli
 </table>
 <p><b>Auditor.</b> Antes, <code>implementation_audit.py</code> y <code>stem_audit.py</code> verificaban metadatos y huellas E2, pero no la proyección del proveedor de Cell ni su consumidor read-only. Ahora emiten su Observación local STEM-07 con pruebas positivas y negativas. El planificador 7.11 no vincula STEM-07 en ninguno de los dos repositorios. Siguen sin conceder PASS ni REUSE. Fichas: <a href="STEM-07.md">Play</a> y <a href="https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/stem/STEM-07.md">PAA</a>.</p>
 </section>
+
+<section id="stem-08-adm" style="margin:18px 0;padding:18px;background:white;border:1px solid #dae3e5;border-radius:12px">
+<h2>STEM-08 · Productividad verificable y sentinel de restricciones heredadas · ADM</h2>
+<p><b>Corte 2026-12-25 · Play <code>c5f01b4b</code> / PAA <code>5c0aaf13b7c67025b0b27efc17df51977c179703</code>.</b> Diagnóstico de trazabilidad. No es cierre ni PASS de producto.</p>
+<table>
+<thead><tr><th>Dimensión</th><th>Play <code>c5f01b4b</code></th><th>PAA <code>5c0aaf13b7c67025b0b27efc17df51977c179703</code></th></tr></thead>
+<tbody>
+<tr><td>Implementación observada</td><td>Sentinel <code>policy_sentinel.py</code> e invocación en CI con artefacto <code>stem-policy-drift.json</code>; vista <code>productivityReview</code> en <code>incremental-index.mjs</code> y pruebas STEM-08 en <code>test-incremental-index.mjs</code>.</td><td>Vista <code>productivityReview</code> en <code>macro-coverage.mjs</code>, consumidor en <code>phuma-pair-baseline.mjs</code>, sentinel <code>policy_sentinel.py</code> y pruebas STEM-08 en <code>stem-adm-mechanisms.test.js</code>.</td></tr>
+<tr><td>Trazabilidad</td><td>Los blobs E2 de main coinciden con el recibo histórico de STEM-08. La matriz no declara STEM-08 como cierre. No se acredita ahorro ni medición real.</td><td>Los blobs E2 de main coinciden con el recibo histórico de STEM-08. La matriz no declara STEM-08 como cierre. La vista conserva <code>PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS</code>.</td></tr>
+<tr><td>Vigencia</td><td>REVALIDACIÓN PENDIENTE. CI del corte en ejecución (observación local con hallazgo <code>PLANNER_NO_STEM08_BINDING</code>).</td><td>REVALIDACIÓN PENDIENTE. CI del corte en ejecución (observación local con hallazgo <code>PLANNER_NO_STEM08_BINDING</code>).</td></tr>
+<tr><td>Aceptación de producto</td><td>No concedida.</td><td>No concedida.</td></tr>
+</tbody>
+</table>
+<p><b>Auditor.</b> Antes, <code>implementation_audit.py</code> y <code>stem_audit.py</code> verificaban metadatos y huellas E2, pero no el sentinel ni la vista de productividad. Ahora emiten su Observación local STEM-08 con pruebas positivas y negativas. El planificador 7.11 no vincula STEM-08 en ninguno de los dos repositorios. Siguen sin conceder PASS ni REUSE. Fichas: <a href="STEM-08.md">Play</a> y <a href="https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/stem/STEM-08.md">PAA</a>.</p>
+</section>
