@@ -171,13 +171,13 @@ for(let id of ['project','status','query'])$(id).oninput=render;$('reset').oncli
 
 <section id="stem-08-adm" style="margin:18px 0;padding:18px;background:white;border:1px solid #dae3e5;border-radius:12px">
 <h2>STEM-08 · Productividad verificable y sentinel de restricciones heredadas · ADM</h2>
-<p><b>Corte 2026-12-25 · Play <code>c5f01b4b</code> / PAA <code>5c0aaf13b7c67025b0b27efc17df51977c179703</code>.</b> Diagnóstico de trazabilidad. No es cierre ni PASS de producto.</p>
+<p><b>Corte 2026-12-25 · Play <code>f00d784acd20da727e2f22fda34e8391d8515984</code> / PAA <code>5c0aaf13b7c67025b0b27efc17df51977c179703</code>.</b> Diagnóstico de trazabilidad. No es cierre ni PASS de producto.</p>
 <table>
-<thead><tr><th>Dimensión</th><th>Play <code>c5f01b4b</code></th><th>PAA <code>5c0aaf13b7c67025b0b27efc17df51977c179703</code></th></tr></thead>
+<thead><tr><th>Dimensión</th><th>Play <code>f00d784acd20da727e2f22fda34e8391d8515984</code></th><th>PAA <code>5c0aaf13b7c67025b0b27efc17df51977c179703</code></th></tr></thead>
 <tbody>
 <tr><td>Implementación observada</td><td>Sentinel <code>policy_sentinel.py</code> e invocación en CI con artefacto <code>stem-policy-drift.json</code>; vista <code>productivityReview</code> en <code>incremental-index.mjs</code> y pruebas STEM-08 en <code>test-incremental-index.mjs</code>.</td><td>Vista <code>productivityReview</code> en <code>macro-coverage.mjs</code>, consumidor en <code>phuma-pair-baseline.mjs</code>, sentinel <code>policy_sentinel.py</code> y pruebas STEM-08 en <code>stem-adm-mechanisms.test.js</code>.</td></tr>
 <tr><td>Trazabilidad</td><td>Los blobs E2 de main coinciden con el recibo histórico de STEM-08. La matriz no declara STEM-08 como cierre. No se acredita ahorro ni medición real.</td><td>Los blobs E2 de main coinciden con el recibo histórico de STEM-08. La matriz no declara STEM-08 como cierre. La vista conserva <code>PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS</code>.</td></tr>
-<tr><td>Vigencia</td><td>REVALIDACIÓN PENDIENTE. CI del corte en ejecución (observación local con hallazgo <code>PLANNER_NO_STEM08_BINDING</code>).</td><td>REVALIDACIÓN PENDIENTE. CI del corte en ejecución (observación local con hallazgo <code>PLANNER_NO_STEM08_BINDING</code>).</td></tr>
+<tr><td>Vigencia</td><td>REVALIDACIÓN PENDIENTE. CI del corte f00d784acd20da727e2f22fda34e8391d8515984: Auditoría STEM horaria run 51712847422 (audit 159860926163) y Verificar run 51712847438 (verificar 159861066941), en éxito (observación local con hallazgo <code>PLANNER_NO_STEM08_BINDING</code>).</td><td>REVALIDACIÓN PENDIENTE. CI del corte 6a5453a4eb5dff252abe74ff293aa6ddddf665e5: Auditoría STEM horaria run 51712852998 (audit 159860929438), R54 run 51712852960 y Validate run 51712853111 (validate 159860868873), en éxito (observación local con hallazgo <code>PLANNER_NO_STEM08_BINDING</code>).</td></tr>
 <tr><td>Aceptación de producto</td><td>No concedida.</td><td>No concedida.</td></tr>
 </tbody>
 </table>

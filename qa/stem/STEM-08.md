@@ -1,7 +1,7 @@
 # STEM-08 · Productividad verificable y sentinel de restricciones heredadas · Play
 
 **Parcial · 25 de diciembre de 2026**
-Corte de main `c5f01b4b` (observación STEM-08 añadida en este corte; CI del corte pendiente de ejecución).
+Corte de main `f00d784acd20da727e2f22fda34e8391d8515984` (observación STEM-08 añadida en este corte; CI del corte en éxito).
 
 ## Auditoría independiente STEM-08 · corte 2026-12-25 · Play
 
@@ -28,6 +28,9 @@ Corte de main `c5f01b4b` (observación STEM-08 añadida en este corte; CI del co
 
 - La matriz `qa/certification/stem-adm-matrix-2026-12-16.json` no declara STEM-08 como cierre de producto.
 - No se concede PASS, REUSE ni publicación.
+### Recibos contrastados
+
+- **CI del corte.** Sobre la punta `f00d784acd20da727e2f22fda34e8391d8515984`: `Auditoría STEM horaria` run `51712847422` en éxito (pruebas job `159860850343`, auditor `159860926163`) y `Verificar Academia PHUMA Play` run `51712847438` en éxito (preflight `159860850150`, M4 navegador `159861066856`, verificar `159861066941`). Son ejecuciones del corte documental; no conceden PASS ni REUSE.
 
 ### Hallazgos
 
