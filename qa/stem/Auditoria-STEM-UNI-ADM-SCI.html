@@ -183,3 +183,19 @@ for(let id of ['project','status','query'])$(id).oninput=render;$('reset').oncli
 </table>
 <p><b>Auditor.</b> Antes, <code>implementation_audit.py</code> y <code>stem_audit.py</code> verificaban metadatos y huellas E2, pero no el sentinel ni la vista de productividad. Ahora emiten su Observación local STEM-08 con pruebas positivas y negativas. El planificador 7.11 no vincula STEM-08 en ninguno de los dos repositorios. Siguen sin conceder PASS ni REUSE. Fichas: <a href="STEM-08.md">Play</a> y <a href="https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/stem/STEM-08.md">PAA</a>.</p>
 </section>
+
+<section id="stem-09-adm" style="margin:18px 0;padding:18px;background:white;border:1px solid #dae3e5;border-radius:12px">
+<h2>STEM-09 · Reutilización de evidencia entre etapas — auditoría ADM</h2>
+<p><b>Corte 2026-12-25 · Play</b> y <b>PAA</b>. Diagnóstico de trazabilidad. No es cierre ni PASS de producto.</p>
+<table>
+<thead><tr><th>Dimensión</th><th>Play</th><th>PAA</th></tr></thead>
+<tbody>
+<tr><td>Implementación observada</td><td>Runner <code>scripts/qa_m0.py</code> con <code>run_regression_pair</code>; pruebas STEM-09 en <code>test-incremental-index.mjs</code>; invocación en <code>ci.yml</code>; guarda <code>reuse_authorized:false</code> en <code>incremental-index.mjs</code>.</td><td><code>scripts/wait-exact-ci.mjs</code> y pruebas <code>wait-exact-ci.test.js</code> STEM-09; invocación en <code>pages-docente.yml</code>; planificador con <code>graph_complete:false</code>.</td></tr>
+<tr><td>Trazabilidad</td><td>El auditor contrasta el runner, las pruebas, la invocación en CI, la guarda de reutilización y el vínculo STEM-09 del planificador 7.11. No acredita consumo real entre productor y consumidor.</td><td>El auditor contrasta el runner exacto, las pruebas, la invocación en Pages, la guarda <code>reuse_tests</code> y el planificador 7.11. No acredita consumo real del pin sucesor.</td></tr>
+<tr><td>Vigencia</td><td>REVALIDACIÓN PENDIENTE. Observación local STEM-09 sin discrepancias en los archivos presentes.</td><td>REVALIDACIÓN PENDIENTE. Observación local STEM-09 sin discrepancias en los archivos presentes.</td></tr>
+<tr><td>Aceptación de producto</td><td>No concedida.</td><td>No concedida.</td></tr>
+</tbody>
+</table>
+<p><b>Auditor.</b> Se añadió la Observación local STEM-09 en <code>implementation_audit.py</code> y <code>stem_audit.py</code> con pruebas positivas y negativas. El planificador 7.11 sigue sin habilitar REUSE automático. No se concede PASS ni REUSE. Fichas: <a href="STEM-09.md">Play</a> y <a href="https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/stem/STEM-09.md">PAA</a>.</p>
+</section>
+
