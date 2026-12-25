@@ -1,6 +1,6 @@
 # STEM-09 — Reutilización de evidencia entre etapas · ADM Play
 
-**Corte observado:** 2026-12-23 · **Rama:** `main` · **HEAD observado:** `38f4b09d47a1eae3a5ebfea5dbf4519da19a64f1`  
+**Corte observado:** 2026-12-25 · **Rama:** `main` · **HEAD observado:** `2bb2cfbfb2b153bf0c2c05200841d122221b3e81`  
 **Estado heredado del índice:** IMPLEMENTADO — VIGENTE. **Estado actual contrastado:** PARCIAL · **Vigencia:** REVALIDACIÓN PENDIENTE para el alcance ampliado. Se conserva el antecedente y no se revoca automáticamente; el código vigente debe demostrar el consumo efectivo.  
 **Autoridad:** STEM v2.2 §12 STEM-09 y perfil ADM v2.2. Esta ficha no concede PASS de producto, C09, adjudicación pedagógica, publicación ni permiso para omitir CI.
 
@@ -11,6 +11,7 @@ Se contrastó el ensamblador 7.11 y su planificador de impacto, no solo el audit
 - `scripts/qa_m0.py` es el runner actual de M0. Su `run_regression_pair()` comparte una única ejecución entre dos obligaciones equivalentes dentro del mismo proceso, pero declara explícitamente: “No historical cache, no cross-job reuse, no second execution claim.” Esto no es reutilización transversal entre CI, adjudicación y Pages.
 - `qa/certification/rdg/incremental-index.mjs` conserva huellas de contenido, dependencias y evidencia de publicación por ID; es un índice nativo y no una autorización genérica para saltar ejecuciones.
 - `qa/certification/rdg/criterion-impact.mjs` declara expresamente que usa el ensamblador 7.11 existente. Es planificación consultiva: no escribe ledger, no concede PASS, no ejecuta REUSE automático ni autoriza omitir CI.
+- **Planificador 7.11 (alcance).** `qa/certification/rdg/criterion-impact.mjs` se usa como planificador; declara STEM-09 fuera del binding automático de REUSE (exclusión de alcance; `reuse_authorized:false`, `publication_authorized:false`; observación, no PASS/REUSE).
 - `qa/certification/rdg/adjudication.mjs` acepta revisiones 7.9, 7.10 y 7.11; para 7.11 admite dependencias por criterio A–H, exige que estén declaradas en el contexto y coteja cada recibo con las huellas del contexto. Conserva controles de identidad, alcance, revisión y dependencia.
 - La huella de ejecución revisada de Operaciones B incluye el ejecutor visible, los dos oráculos hoja, el resolver TypeScript, `.github/workflows/ci.yml` y `package.json`. El planificador contiene equivalencias direccionales revisadas para manifiestos Node y variantes específicas del workflow; no son equivalencias universales.
 - `.github/workflows/ci.yml` y `.github/workflows/pages-docente.yml` son obligaciones distintas. La primera no sustituye la construcción/publicación Pages, el verificador del sitio ni la comparación de `revision-docente.txt` servido con el checkout autorizado.
@@ -57,6 +58,10 @@ Estas son huellas E2 del HEAD consultado; no se presentan como huellas de un che
 ## Instrumentación y continuidad
 
 El auditor `.github/scripts/implementation_audit.py` debe leer esta ficha y verificar sus recibos/huellas contra E1; sus resultados son metadatos, no adjudicación. Las pruebas correspondientes deben demostrar que STEM-09 se procesa sin alterar los cierres históricos STEM-01–08 ni aceptar IDs o estados desconocidos. No se ha creado ledger, workflow, gate o planificador paralelo.
+
+## Observación local STEM-09
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Sin discrepancias de las reglas locales STEM-09 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.
 
 **E1 STEM-09:** NO_VERIFICADO. No se declara run/job/artefacto ni se inventa un recibo.  
 **Siguiente acción:** producir un recibo auténtico desde el flujo nativo y comprobar consumo/omisión en el consumidor, manteniendo fresca la verificación Pages cuando aplique.
