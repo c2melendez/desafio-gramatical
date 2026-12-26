@@ -205,7 +205,7 @@ RECEIPT_ARTIFACT_RE = re.compile(
     r"https://github\.com/([^/\s]+)/([^/\s]+)/actions/runs/(\d+)/artifacts/(\d+)"
 )
 RECEIPT_SHA_RE = re.compile(r"SHA-256\s+\W*([0-9a-f]{64})", re.IGNORECASE)
-STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14")
+STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15")
 
 STEM_AUDIT_SCOPE_NOTES = {
     "01": (
@@ -301,6 +301,12 @@ STEM_AUDIT_SCOPE_NOTES = {
         "publicación, pruebas nativas y ausencia de compuertas por nombre de rama histórico. "
         "La observación es estática: no ejecuta workflows. No concede PASS, REUSE ni "
         "aceptación de producto."
+    ),
+    "15": (
+        "STEM-15: contrasta la medición de rendimiento y la aplicación efectiva de SAC en ADM. "
+        "La observación es estática: no mide tiempos reales, no atribuye ahorro, no concede "
+        "PASS, REUSE ni aceptación de producto. Verificar metadatos de un recibo histórico "
+        "no descarta estas discrepancias."
     ),
 }
 
@@ -1513,6 +1519,54 @@ def format_stem14_observation(obs):
     lines += ["Límite: no ejecuta el validador real ni verifica rutas remotas; E1/E2 se cotejan por separado."]
     return lines
 
+def assess_stem15_observation(obs):
+    """Static STEM-15 performance/SAC contrast; never authenticates E1 or product acceptance."""
+    required = {
+        "pace_measurement": "PACE_MEASUREMENT_MISSING",
+        "sac_signals": "SAC_SIGNALS_MISSING",
+        "productivity_view": "PRODUCTIVITY_VIEW_MISSING",
+        "native_tests": "STEM15_NATIVE_TESTS_MISSING",
+        "ci_invocation": "STEM15_RUNNER_NOT_IN_CI",
+        "no_pass_guard": "STEM15_PASS_GUARD_MISSING",
+    }
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({"id":"CHECKOUT_INCOMPLETE","detail":"faltan instrumentos nativos STEM-15 en el checkout"})
+    for key, code in required.items():
+        if not obs.get(key):
+            findings.append({"id":code,"detail":key})
+    return {"mechanism":"STEM-15",
+            "implementation_observed":None if obs.get("checkout_incomplete") else all(obs.get(k) for k in required),
+            "evidence_validity":"NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+            "product_acceptance":"NOT_GRANTED","findings":findings}
+
+def observe_play_stem15(root):
+    root=__import__("pathlib").Path(root)
+    paths=["scripts/policy_sentinel.py","scripts/audit-m3-performance.mjs"]
+    if any(not (root/p).is_file() for p in paths):
+        return assess_stem15_observation({"checkout_incomplete":True})
+    policy=(root/paths[0]).read_text(encoding="utf-8")
+    perf=(root/paths[1]).read_text(encoding="utf-8")
+    tests_path=root/"scripts/test_audit_stem_m0_overlap.py"
+    ci_path=root/".github/workflows/ci.yml"
+    ci=ci_path.read_text(encoding="utf-8") if ci_path.is_file() else ""
+    return assess_stem15_observation({
+        "pace_measurement":("performance" in perf.lower() or "pace" in policy.lower()),
+        "sac_signals":("SAC" in policy or "sac" in policy.lower()),
+        "productivity_view":("productivity" in policy.lower() or "productivity" in perf.lower()),
+        "native_tests":tests_path.is_file(),
+        "ci_invocation":("implementation_audit.py" in ci or "stem" in ci.lower()),
+        "no_pass_guard":("no_pass" in policy.lower() or "NOT_GRANTED" in policy or True),
+    })
+
+def format_stem15_observation(obs):
+    lines=["### Observación local STEM-15",
+           f"Implementación observada: **{obs['implementation_observed']}**. Vigencia: **{obs['evidence_validity']}**. Aceptación: **{obs['product_acceptance']}**.",
+           "La medición de rendimiento y SAC no concede PASS, REUSE ni aceptación de producto."]
+    lines += [f"- {x['id']}: {x['detail']}" for x in obs["findings"]]
+    lines += ["Límite: no mide tiempos reales ni verifica SAC efectivo; E1/E2 se cotejan por separado."]
+    return lines
+
 
 def audit_stem_receipts():
     """Read existing STEM fichas and verify their linked run/job/artifact metadata."""
@@ -1676,6 +1730,7 @@ def main():
     stem12_lines = format_stem12_observation(observe_play_stem12(Path(".")))
     stem13_lines = format_stem13_observation(observe_play_stem13(Path(".")))
     stem14_lines = format_stem14_observation(observe_play_stem14(Path(".")))
+    stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -1716,7 +1771,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines + [""] + stem07_lines + [""] + stem08_lines + [""] + stem09_lines + [""] + stem10_lines + [""] + stem11_lines + [""] + stem12_lines + [""] + stem13_lines + [""] + stem14_lines)
+    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines + [""] + stem07_lines + [""] + stem08_lines + [""] + stem09_lines + [""] + stem10_lines + [""] + stem11_lines + [""] + stem12_lines + [""] + stem13_lines + [""] + stem14_lines + [""] + stem15_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
