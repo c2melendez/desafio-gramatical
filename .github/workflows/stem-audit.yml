@@ -98,12 +98,16 @@ jobs:
             qa/certification/rdg/operations-b-executor.mjs
             src/lib/math-operations-r41-visible-oracle.ts
             scripts/ts-resolve.mjs
-            .github/workflows/ci.yml
+            .github/workflows
             package.json
             scripts/audit_stem_m0_overlap.py
             scripts/qa_m0.py
             scripts/phuma-pair-identity.mjs
             scripts/phuma-pair-operations-index.mjs
+            scripts/preflight-changed-lint.sh
+            scripts/test-preflight-changed-lint.sh
+            scripts/wait-exact-ci.mjs
+            src/test/wait-exact-ci.test.ts
       - name: Auditar ventana
         env:
           GH_TOKEN: ${{ github.token }}
