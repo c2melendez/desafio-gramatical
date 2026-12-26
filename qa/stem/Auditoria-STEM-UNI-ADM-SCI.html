@@ -199,3 +199,18 @@ for(let id of ['project','status','query'])$(id).oninput=render;$('reset').oncli
 <p><b>Auditor.</b> Se añadió la Observación local STEM-09 en <code>implementation_audit.py</code> y <code>stem_audit.py</code> con pruebas positivas y negativas. El planificador 7.11 sigue sin habilitar REUSE automático. No se concede PASS ni REUSE. Fichas: <a href="STEM-09.md">Play</a> y <a href="https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/stem/STEM-09.md">PAA</a>.</p>
 </section>
 
+<section id="stem-10-adm" style="margin:18px 0;padding:18px;background:white;border:1px solid #dae3e5;border-radius:12px">
+<h2>STEM-10 · Selección de regresión por impacto — auditoría ADM</h2>
+<p><b>Corte 2026-12-26 · Play</b> y <b>PAA</b>. Diagnóstico de trazabilidad. No es cierre ni PASS de producto.</p>
+<table>
+<thead><tr><th>Dimensión</th><th>Play</th><th>PAA</th></tr></thead>
+<tbody>
+<tr><td>Implementación observada</td><td><code>scripts/preflight-changed-lint.sh</code> con plan conservador none/changed/full; pruebas del selector en <code>test-preflight-changed-lint.sh</code>; invocación en <code>ci.yml</code>; guarda <code>new_pass:0</code>/<code>reuse_authorized:false</code>/<code>publication_authorized:false</code> en <code>criterion-impact.mjs</code>. El runner M0 completo sigue obligatorio.</td><td><code>scripts/qa-module.mjs</code> con <code>cellCandidateScope</code>/<code>resolveCellCandidateScope</code> para la excepción editorial README; pruebas en <code>tests/stem-10-cell-scope.test.js</code>; invocación <code>--cell-scope</code> en <code>deploy.yml</code>; planificador con <code>graph_complete:false</code>.</td></tr>
+<tr><td>Trazabilidad</td><td>El auditor contrasta el selector de preflight, las pruebas, la invocación en CI, la guarda sin PASS y el vínculo STEM-10 del planificador 7.11. No acredita selección integral de suites ni omisión M0.</td><td>El auditor contrasta el selector Cell, las pruebas, la invocación en deploy, la guarda sin PASS y el vínculo STEM-10 del planificador 7.11. El grafo A–H sigue incompleto.</td></tr>
+<tr><td>Vigencia</td><td>REVALIDACIÓN PENDIENTE. Observación local STEM-10 sin discrepancias en los archivos presentes.</td><td>REVALIDACIÓN PENDIENTE. Observación local STEM-10 sin discrepancias en los archivos presentes.</td></tr>
+<tr><td>Aceptación de producto</td><td>No concedida.</td><td>No concedida.</td></tr>
+</tbody>
+</table>
+<p><b>Auditor.</b> Se añadió la Observación local STEM-10 en <code>implementation_audit.py</code> y <code>stem_audit.py</code> con pruebas positivas y negativas. El planificador 7.11 sigue sin habilitar REUSE automático. No se concede PASS ni REUSE. Fichas: <a href="STEM-10.md">Play</a> y <a href="https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/stem/STEM-10.md">PAA</a>.</p>
+</section>
+

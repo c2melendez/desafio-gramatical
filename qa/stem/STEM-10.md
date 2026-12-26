@@ -61,6 +61,10 @@ La revisión distingue tres mecanismos que no deben confundirse:
 | `qa/certification/rdg/test-criterion-source-binding.mjs` | `76579f665eca6a2cd2f518b78a2b1c62ebd58d0c` |
 | `qa/certification/rdg/test-incremental-index.mjs` | `29626f17380044f305f4da80f2c66fb44b76daff` |
 
+## Observación local STEM-10
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Sin discrepancias de las reglas locales STEM-10 en los archivos presentes (selector de preflight, pruebas, invocación en CI, guarda sin PASS y vínculo del planificador 7.11). Esto no es PASS ni vigencia del HEAD; no acredita selección integral de suites ni omisión M0.
+
 ## Instrumentación y continuidad
 
 Huellas E2 de los lectores actualizados: `.github/scripts/implementation_audit.py` `dab65e4e88337e5853d59cd7a04d134c04e61e1f`; `.github/scripts/test_implementation_audit.py` `45c550c8daba3492a6bf9b0e6ea9e70fae48d66c`. El lector incluye STEM-10 sin añadir IDs ausentes ni alterar los cierres previos.
