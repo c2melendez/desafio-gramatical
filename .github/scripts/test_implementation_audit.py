@@ -667,6 +667,44 @@ class Stem11ObservationTests(unittest.TestCase):
         self.assertTrue(any("Recibos STEM" in line for line in lines))
 
 
+class Stem12ObservationTests(unittest.TestCase):
+    def test_stem12_observation_and_scope(self):
+        self.assertIn("12", audit.STEM_RECEIPT_IDS)
+        self.assertIn("No concede PASS", audit.stem_audit_scope_notes(["12"])[0])
+        obs=audit.assess_stem12_observation({"browser_isolation":True,"bounded_concurrency":True,
+             "fail_closed_aggregation":True,"missing_partition_detected":True,
+             "fronts_parallel":True,"native_tests":True,"ci_invocation":True})
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"REVALIDACION_PENDIENTE")
+        self.assertEqual(obs["product_acceptance"],"NOT_GRANTED")
+
+    def test_stem12_detects_missing_controls(self):
+        obs=audit.assess_stem12_observation({"browser_isolation":False,"bounded_concurrency":True,
+             "fail_closed_aggregation":False,"missing_partition_detected":False,
+             "fronts_parallel":True,"native_tests":False,"ci_invocation":True})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertTrue({"BROWSER_ISOLATION_MISSING","FAIL_CLOSED_AGGREGATOR_MISSING",
+                         "PARTITION_OMISSION_UNDETECTED","STEM12_NATIVE_TESTS_MISSING"}.issubset(ids))
+        self.assertFalse(obs["implementation_observed"])
+
+    def test_stem12_schema_lag_and_incomplete_checkout(self):
+        obs=audit.assess_stem12_observation({"browser_isolation":True,"bounded_concurrency":True,
+             "fail_closed_aggregation":True,"missing_partition_detected":True,
+             "fronts_parallel":True,"native_tests":True,"ci_invocation":True,
+             "schema_lag":True,"continuity_revision":"7.11","schema_revision":"7.8"})
+        self.assertIn("PLAN_SCHEMA_LAG",{x["id"] for x in obs["findings"]})
+        missing=audit.observe_play_stem12("/tmp/stem12-absent-play")
+        self.assertIsNone(missing["implementation_observed"])
+        self.assertEqual(missing["evidence_validity"],"NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE",{x["id"] for x in missing["findings"]})
+
+    def test_stem12_detects_missing_ci_invocation(self):
+        obs=audit.assess_stem12_observation({"browser_isolation":True,"bounded_concurrency":True,
+             "fail_closed_aggregation":True,"missing_partition_detected":True,
+             "fronts_parallel":True,"native_tests":True,"ci_invocation":False})
+        self.assertIn("STEM12_RUNNER_NOT_IN_CI",{x["id"] for x in obs["findings"]})
+
+
 class Stem11PlannerBindingTests(unittest.TestCase):
     def test_play_observer_marker_matches_native_711_planner(self):
         with open("qa/certification/rdg/criterion-impact.mjs", encoding="utf-8") as f:

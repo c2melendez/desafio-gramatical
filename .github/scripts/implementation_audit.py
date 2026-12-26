@@ -205,7 +205,7 @@ RECEIPT_ARTIFACT_RE = re.compile(
     r"https://github\.com/([^/\s]+)/([^/\s]+)/actions/runs/(\d+)/artifacts/(\d+)"
 )
 RECEIPT_SHA_RE = re.compile(r"SHA-256\s+\W*([0-9a-f]{64})", re.IGNORECASE)
-STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11")
+STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12")
 
 STEM_AUDIT_SCOPE_NOTES = {
     "01": (
@@ -287,6 +287,13 @@ STEM_AUDIT_SCOPE_NOTES = {
         "planificador 7.11 y pruebas nativas. La observación es estática: no demuestra "
         "consumo real, adjudicación de cada ID, lease vivo ni ahorro. No concede PASS, "
         "REUSE ni aceptación de producto."
+    ),
+    "12": (
+        "STEM-12: contrasta aislamiento de navegadores M4, concurrencia acotada, agregador "
+        "fail-closed, detección de partición faltante, frentes paralelos con Promise.allSettled, "
+        "pruebas nativas e invocación en CI. La observación es estática: no ejecuta navegadores, "
+        "no mide tiempo de pared ni coste, no verifica estabilidad. No concede PASS, REUSE "
+        "ni aceptación de producto."
     ),
 }
 
@@ -1309,6 +1316,69 @@ def format_stem11_observation(obs):
     return lines
 
 
+def assess_stem12_observation(obs):
+    """Static STEM-12 capability contrast; never authenticates E1 or product acceptance."""
+    required = {
+        "browser_isolation": "BROWSER_ISOLATION_MISSING",
+        "bounded_concurrency": "BOUNDED_CONCURRENCY_MISSING",
+        "fail_closed_aggregation": "FAIL_CLOSED_AGGREGATOR_MISSING",
+        "missing_partition_detected": "PARTITION_OMISSION_UNDETECTED",
+        "fronts_parallel": "PARALLEL_FRONTS_MISSING",
+        "native_tests": "STEM12_NATIVE_TESTS_MISSING",
+        "ci_invocation": "STEM12_RUNNER_NOT_IN_CI",
+    }
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({"id":"CHECKOUT_INCOMPLETE","detail":"faltan instrumentos nativos STEM-12 en el checkout"})
+    for key, code in required.items():
+        if not obs.get(key):
+            findings.append({"id":code,"detail":key})
+    if obs.get("schema_lag"):
+        findings.append({"id":"PLAN_SCHEMA_LAG","detail":f"continuidad {obs.get('continuity_revision')} vs schema {obs.get('schema_revision')}"})
+    return {"mechanism":"STEM-12",
+            "implementation_observed":None if obs.get("checkout_incomplete") else all(obs.get(k) for k in required),
+            "evidence_validity":"NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+            "product_acceptance":"NOT_GRANTED","findings":findings}
+
+
+def observe_play_stem12(root):
+    root=Path(root)
+    paths=[".github/workflows/ci.yml",".github/workflows/adm-e2e-matrix.yml",
+           "scripts/qa_m0.py","scripts/test_qa_m0.py",
+           "qa/certification/rdg/production-batches.mjs",
+           "qa/certification/rdg/test-incremental-index.mjs",
+           "qa/certification/rdg/continuity-v242.json",
+           "qa/certification/rdg/plan.schema.json"]
+    if any(not (root/p).is_file() for p in paths):
+        return assess_stem12_observation({"checkout_incomplete":True})
+    ci,matrix,runner,tests,batch,index_tests=[(root/p).read_text(encoding="utf-8") for p in paths[:6]]
+    continuity=json.loads((root/paths[6]).read_text(encoding="utf-8"))
+    schema_text=(root/paths[7]).read_text(encoding="utf-8")
+    schema=re.search(r'"const"\s*:\s*"([^"]+)"',schema_text)
+    return assess_stem12_observation({
+        "browser_isolation":all(x in ci for x in ("isolated_fixtures","M4_PLAYWRIGHT_ROOT","audit-cell-r2-browser.mjs")) and "M4_AUDIT_RESULT" in ci,
+        "bounded_concurrency":all(x in ci for x in ("nproc","isolated_pid")) and "isolated_fixtures" in ci,
+        "fail_closed_aggregation":all(x in ci for x in ("failures=$((failures + 1))","M4_AUDIT_RESULT","exit 1")) and "test_browser_audit_failure_preserves_independent_results_and_fails_job" in tests,
+        "missing_partition_detected":"Missing isolated M4 receipt" in ci and "assertCountEqual(ran,labels)" in tests,
+        "fronts_parallel":all(x in batch for x in ("runFronts","Promise.allSettled","duplicate front")) and "runFronts" in index_tests,
+        "native_tests":"test_browser_audit_failure_preserves_independent_results_and_fails_job" in tests and "duplicate front" in index_tests,
+        "ci_invocation":("python3 scripts/qa_m0.py --output m0-evidence.json" in ci and "test_qa_m0.py" in runner and "navegador_m4" in ci),
+        "continuity_revision":continuity.get("criteria_revision"),
+        "schema_revision":schema.group(1) if schema else None,
+        "schema_lag":bool(schema and continuity.get("criteria_revision")!=schema.group(1)),
+        "advisory_matrix":"ADM browser E2E matrix" in matrix,
+    })
+
+
+def format_stem12_observation(obs):
+    lines=["### Observación local STEM-12",
+           f"Implementación observada: **{obs['implementation_observed']}**. Vigencia: **{obs['evidence_validity']}**. Aceptación: **{obs['product_acceptance']}**.",
+           "El aislamiento y el agregador en código/pruebas no acreditan tiempo de pared, estabilidad ni coste real."]
+    lines += [f"- {x['id']}: {x['detail']}" for x in obs["findings"]]
+    lines += ["Límite: no ejecuta navegadores ni mide coste; E1/E2 se cotejan por separado."]
+    return lines
+
+
 def audit_stem_receipts():
     """Read existing STEM fichas and verify their linked run/job/artifact metadata."""
     records = []
@@ -1329,7 +1399,7 @@ def audit_stem_receipts():
                 source_records.append(source)
 
     if not records:
-        return ["### Recibos STEM-01/02/03/04/05/06/07/08/09/10/11", "REVIEW: no se encontraron recibos enlazados en las fichas."]
+        return ["### Recibos STEM-01/02/03/04/05/06/07/08/09/10/11/12", "REVIEW: no se encontraron recibos enlazados en las fichas."]
 
     cache = {}
     results = []
@@ -1468,6 +1538,7 @@ def main():
     stem09_lines = format_stem09_observation(observe_play_stem09(Path(".")))
     stem10_lines = format_stem10_observation(observe_play_stem10(Path(".")))
     stem11_lines = format_stem11_observation(observe_play_stem11(Path(".")))
+    stem12_lines = format_stem12_observation(observe_play_stem12(Path(".")))
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -1508,7 +1579,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines + [""] + stem07_lines + [""] + stem08_lines + [""] + stem09_lines + [""] + stem10_lines + [""] + stem11_lines)
+    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines + [""] + stem07_lines + [""] + stem08_lines + [""] + stem09_lines + [""] + stem10_lines + [""] + stem11_lines + [""] + stem12_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

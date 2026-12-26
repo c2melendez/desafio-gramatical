@@ -1,0 +1,98 @@
+# STEM-12 — Paralelismo seguro de pruebas y campañas · ADM Play
+
+**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `a805b9fce203eff6db4b32f6d88ee3871707f29c`  
+**Estado histórico del índice 2026-12-16:** `IMPLEMENTADO` / `VIGENTE` para el alcance entonces observado. **Resultado de esta auditoría:** implementación estructural observada; **vigencia actual REVALIDACIÓN PENDIENTE** por drift de E1 histórico frente a los blobs de main y por `PLAN_SCHEMA_LAG` (7.11 vs 7.8).  
+**Aceptación del producto:** NO CONCEDIDA. Esta ficha no concede PASS, C09, adjudicación semántica, publicación ni permiso para omitir CI.
+
+## 1. Alcance real e instrumentos nativos
+
+- `.github/workflows/ci.yml`, job `M4 - navegadores reales y privacidad de solicitudes`: un solo servidor Wrangler sirve el checkout comprado; las auditorías compartidas se ejecutan con `audit()` y un contador `failures`; los fixtures que pueden correr en paralelo (cell-r2, uni-successors, shared-review) se ejecutan en segundo plano con `isolated_fixtures` solo si `nproc >= 4`, con bundle temporal, puerto efímero y reporte propio; cada auditoría imprime `M4_AUDIT_RESULT` y el job falla con `exit 1` si hay algún fallo o falta un recibo `m4-rdg-*-evidence/report.json`.
+- `scripts/test_qa_m0.py`: `test_browser_audit_failure_preserves_independent_results_and_fails_job` ejecuta el agregador real del workflow en los dos modos de capacidad (`cpu=2` y `cpu=4`), con fallos controlados (`none`, `privacy`, `cell_fixture`, `missing`); exige que se ejecuten todas las etiquetas (`assertCountEqual(ran, labels)`), detecta el recibo faltante (`Missing isolated M4 receipt`) y comprueba el código de salida. `test_ci_uses_native_runner_once_and_retains_required_controls` exige una sola invocación de M0 (31 obligaciones), sin repetir `bun run test` ni `bun run build`.
+- `scripts/qa_m0.py`: runner nativo único; la etapa `negativos_runner` ejecuta `python3 -m unittest discover -s scripts -p test_qa_m0.py`, por lo que la prueba del agregador corre dentro de CI en `verificar`.
+- `qa/certification/rdg/production-batches.mjs`: `runFronts()` rechaza frentes duplicados por `scopeKey`, ejecuta con `Promise.allSettled` y conserva resultados parciales sin ocultar rechazos; `qa/certification/rdg/test-incremental-index.mjs` cubre la ejecución en paralelo y el rechazo `duplicate front`. `incremental-index.mjs` y `validate.mjs` consumen `runFronts`.
+- `.github/workflows/adm-e2e-matrix.yml` (advisory): plan `full`/`delta` solo si los blobs exactos de `ci.yml` y los scripts de navegación coinciden; si no, ejecuta `full`. No es un gate requerido y no sustituye M4.
+
+## 2. Índice, planificador 7.11 y huellas
+
+El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blob `47deff1bce7670c753c1b7eac860ca70be5b2d28`); su celda STEM-12 conserva la adjudicación histórica (`IMPLEMENTADO`/`VIGENTE`, PR 500 run 50200544480, M4 job 154821633943, `wall_savings: UNKNOWN`), que no se traslada automáticamente al HEAD actual.
+
+- `qa/certification/rdg/continuity-v242.json` declara `criteria_revision: 7.11` (blob `3e571d86470957b40647e37a168f014a60ee10db`).
+- `qa/certification/rdg/criterion-impact.mjs` (blob `4c0c6c60fa0f8baa006b63ae72ed41801e0d5075`) es el planificador 7.11 consultivo (`CRITERION_IMPACT_SHADOW_NO_PASS_NO_REUSE`); no autoriza omitir gates ni concede PASS/REUSE.
+- `qa/certification/rdg/plan.schema.json` (blob `136dd7005e0644ec4c66ac36af7115af022fd2ab`) mantiene `schema_version: 7.8`: persiste `PLAN_SCHEMA_LAG`.
+- El índice incremental y el planificador no son instrumentos STEM-12; se contrastan como dependencias de trazabilidad. La observación STEM-12 usa el workflow nativo M4, el agregador y las pruebas nativas, no un ledger nuevo.
+
+### Huellas E2 de main (Git blob SHA)
+
+| Archivo | Blob SHA |
+|---|---|
+| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` |
+| `.github/workflows/adm-e2e-matrix.yml` | `e85d884eecb39404085601bae07d5f40c1b2e270` |
+| `scripts/qa_m0.py` | `03532a5bfa15789aab7f4f58c00ec8a091a42c65` |
+| `scripts/test_qa_m0.py` | `dc8c842e35794d3cfd1ed2b85aa6921b9411fcbf` |
+| `qa/certification/rdg/production-batches.mjs` | `6fbf42256050a192ad4c60e847b9143521feaf02` |
+| `qa/certification/rdg/test-incremental-index.mjs` | `29626f17380044f305f4da80f2c66fb44b76daff` |
+| `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` |
+| `qa/certification/rdg/plan.schema.json` | `136dd7005e0644ec4c66ac36af7115af022fd2ab` |
+
+## 3. Recibos E1 contrastados
+
+- Recibo histórico: [Run 50200544480 / job M4 154821633943](https://github.com/c2melendez/desafio-gramatical/actions/runs/50200544480/job/154821633943) · PR 500 · checkout `2beeea143737700591241611622486ee237addc4` · SUCCESS; sin artefacto E1 propio adjunto en la celda histórica; `wall_savings: UNKNOWN`. No verifica los blobs actuales de main.
+- Recibo E1 del corte: [Run 51954145892 / job M4 160632714794](https://github.com/c2melendez/desafio-gramatical/actions/runs/51954145892/job/160632714794) / [artefacto m4-real-browser-privacy-accessibility 17914751413](https://github.com/c2melendez/desafio-gramatical/actions/runs/51954145892/artifacts/17914751413) · intento **1** · SUCCESS · checkout `a805b9fce203eff6db4b32f6d88ee3871707f29c` · SHA-256 `bfc304740a0e89f18eb446838d1645f4628e0b70eceb20e3dafcad475b08d742`.
+- Corte 2026-12-26, HEAD `a805b9fce203eff6db4b32f6d88ee3871707f29c`: [Run Verificar Academia PHUMA Play 51954145892 / job M4 160632714794](https://github.com/c2melendez/desafio-gramatical/actions/runs/51954145892/job/160632714794) · intento 1 · SUCCESS · rama `main` · evento `push` · jobs preflight `160632535673` y verificar `160632714970` en éxito.
+- [Artefacto m4-real-browser-privacy-accessibility 17914751413](https://github.com/c2melendez/desafio-gramatical/actions/runs/51954145892/artifacts/17914751413) · SHA-256 `bfc304740a0e89f18eb446838d1645f4628e0b70eceb20e3dafcad475b08d742`, no expirado. [Artefacto m0-auditoria 17914454190](https://github.com/c2melendez/desafio-gramatical/actions/runs/51954145892/artifacts/17914454190) · SHA-256 `9f96fb01a98b49862dae3ea836863cbe9e58f0eb048c956a3d296fd882db9996`. [Artefacto m0-inventario 17915096028](https://github.com/c2melendez/desafio-gramatical/actions/runs/51954145892/artifacts/17915096028) · SHA-256 `044813f9e29027a220759479663b589105d93aed910a4b10146511c2b0a6bf2b`. [Artefacto phuma-rdg-incremental-work-queue 17914089151](https://github.com/c2melendez/desafio-gramatical/actions/runs/51954145892/artifacts/17914089151) · SHA-256 `3a6981acad57bff35f99b875c0bf71eeb00045f4b48a23d27f595a81cae51282`. [Artefacto stem-policy-drift 17914850760](https://github.com/c2melendez/desafio-gramatical/actions/runs/51954145892/artifacts/17914850760) · SHA-256 `3fe9c38dadd118e55d6c3a4565b7ebbcf65bbda99c917abc32dfedf35c19cb3a`.
+- [Run Auditoría STEM horaria 51954145883 / job test 160632536111](https://github.com/c2melendez/desafio-gramatical/actions/runs/51954145883/job/160632536111) · intento 1 · SUCCESS · job audit `160632710259`; ejecuta 59 pruebas y publica la observación local; sin artefactos. [Run Auditoría STEM horaria 51954145883 / job audit 160632710259](https://github.com/c2melendez/desafio-gramatical/actions/runs/51954145883/job/160632710259) · SUCCESS.
+- [Run Revisión docente - GitHub Pages 51955203803](https://github.com/c2melendez/desafio-gramatical/actions/runs/51955203803) · SUCCESS · evento `workflow_run` sobre `a805b9fc`.
+- Estos recibos documentan el corte y la CI del commit de docs; no conceden PASS, REUSE ni adjudicación. El commit que publica esta ficha y la observación STEM-12 se anota en una sección posterior tras su CI.
+
+## 4. Hallazgos
+
+| ID | Hallazgo | Evidencia / límite | Estado |
+|---|---|---|---|
+| H12-01 | Aislamiento de fixtures M4 | `isolated_fixtures` usa bundle temporal, puerto efímero y reporte `m4-rdg-*-evidence/report.json`; solo corre en paralelo con `nproc >= 4`, con fallback serial. | OBSERVADO |
+| H12-02 | Agregador fail-closed y preservación de resultados hermanos | `audit()` imprime `M4_AUDIT_RESULT` y suma fallos; `test_qa_m0.py` ejecuta el agregador real con `cpu=2/4` y fallos controlados; exige todas las etiquetas y `exit 1`. | OBSERVADO |
+| H12-03 | Detección de partición faltante | El workflow falla con `Missing isolated M4 receipt` si falta `report.json`; la prueba cubre el caso `missing` en ambos modos. | OBSERVADO |
+| H12-04 | Frentes paralelos con rechazo de duplicados | `runFronts()` usa `Promise.allSettled` y rechaza `duplicate front`; `test-incremental-index.mjs` lo cubre. | OBSERVADO |
+| H12-05 | Invocación en CI de la suite nativa | `qa_m0.py` ejecuta `test_qa_m0.py` en `negativos_runner`; `ci.yml` invoca el runner M0 una vez y el job M4. | OBSERVADO |
+| H12-06 | Recuperación de solo particiones compatibles pendientes | Cada ejecución de M4 repite los recorridos y elimina/regenera reportes; no se observa reutilización selectiva de una partición compatible pendiente. El aislamiento evita colisiones, no evita el retrabajo. | LIMITACIÓN ABIERTA |
+| H12-07 | Medición de tiempo de pared, runner acumulado, cola e inestabilidad | No hay ventanas comparables medidas; el histórico registra `wall_savings: UNKNOWN`. La observación no mide coste ni tiempo. | NO VERIFICADO / UNKNOWN |
+| H12-08 | Desfase de esquema 7.11/7.8 | `continuity-v242.json` declara 7.11 y `plan.schema.json` mantiene 7.8; el observador reporta `PLAN_SCHEMA_LAG`. | REVALIDACIÓN PENDIENTE |
+| H12-09 | Drift E1/E2 | El recibo histórico es de `2beeea14` y los blobs de main difieren; el recibo del corte es sobre `a805b9fc`. Renovar E1 sobre cada sucesor que cambie los instrumentos. | REVALIDACIÓN PENDIENTE |
+| H12-10 | Matriz E2E ampliada advisory | `adm-e2e-matrix.yml` solo usa `delta` si coinciden blobs exactos; si no, ejecuta `full`. No es gate y no concede cobertura adicional acreditada. | OBSERVADO / ADVISORY |
+
+## 5. Limitaciones
+
+- El observador es estático: verifica marcadores, estructura y pruebas, no ejecuta navegadores ni el agregador.
+- No se midieron tiempo de pared, runner acumulado, cola ni inestabilidad.
+- La recuperación selectiva de particiones pendientes no está implementada en M4; cada ejecución repite el recorrido.
+- El recibo histórico no verifica los blobs de main; la CI del corte documenta la ejecución, no el consumo de producto ni publicación.
+- No se acredita estabilidad mediante repeticiones comparables.
+- La matriz E2E ampliada es advisory y no sustituye M4.
+
+## 6. Recomendaciones y estado
+
+| Recomendación | Estado |
+|---|---|
+| Incorporar STEM-12 a `implementation_audit.py`, contrastar aislamiento, concurrencia, agregador, frentes y pruebas nativas. | CORREGIDA_CANDIDATA; observación local sin ausencias; pendiente CI del commit que la publica |
+| Hacer explícito el rechazo de duplicados y la preservación de hermanos en la observación y las pruebas. | CORREGIDA_CANDIDATA; pruebas unitarias y CI del corte sin ausencias (run 51954145883) |
+| Renovar E1 sobre el HEAD sucesor cuando cambien los instrumentos. | PARCIAL: recibos del corte sobre `a805b9fc` (run 51954145892, M4 160632714794, artefacto 17914751413); el commit de esta ficha queda pendiente de anotación |
+| Mantener fallback serial si `nproc < 4` y fallback amplio en la matriz advisory. | VIGENTE COMO LÍMITE |
+| Añadir recuperación de solo particiones compatibles pendientes sin ocultar particiones ni reutilizar recibos ajenos. | PENDIENTE |
+| Medir tiempo de pared, runner acumulado, cola e inestabilidad en ventanas comparables. | PENDIENTE |
+| Reconciliar 7.11 con `plan.schema.json` 7.8. | ABIERTA; observador reporta `PLAN_SCHEMA_LAG` |
+
+## Conformidad operativa transversal
+
+- **STEM v2.2:** el mecanismo corresponde a STEM-12 y sus prerrequisitos STEM-02/04/06/07. El paralelismo conserva resultados individuales, no oculta fallos ni particiones faltantes y no adjudica semánticamente. No se dictaminan mecanismos posteriores.
+- **ADM v2.2:** las pruebas y campañas paralelas no sustituyen A–H, B VERIFIED, C09 ni la decisión individual por ID. Se conserva la exclusividad de los bancos y no se transfieren reactivos, claves, PASS o aceptación desde Play. La publicación continúa bajo GitHub Pages y gates nativos.
+- **UNI v6.1:** solo se toma como referencia de interoperabilidad técnica; no se importan currículos, aprobaciones humanas, laboratorios ni criterios de aceptación universitarios a ADM.
+- **SCI v2.2:** no se trasladan cuotas de runners, umbrales, matrices, gates científicos ni PASS de Lite/Plus. La reutilización técnica exige evidencia y autoridad ADM propias.
+
+## 7. Instrumentación, continuidad y dictamen
+
+Auditor nativo: `.github/scripts/implementation_audit.py`; pruebas: `.github/scripts/test_implementation_audit.py`; workflow: `.github/workflows/stem-audit.yml`. El observador ampliado contrasta aislamiento M4, concurrencia acotada, agregador fail-closed, detección de partición faltante, `runFronts`, pruebas nativas e invocación en CI. Su salida se incorpora al cuerpo principal del auditor junto a STEM-02..11. La señal `PLAN_SCHEMA_LAG` conserva la limitación.
+
+**Dictamen STEM-12 Play:** implementación estructural observada; vigencia E1/E2 **REVALIDACIÓN PENDIENTE**; aceptación del producto **NO CONCEDIDA**. Próxima acción: medir tiempo de pared, runner, cola e inestabilidad en ventanas comparables y añadir recuperación selectiva de particiones compatibles pendientes; reconciliar el esquema 7.11/7.8.
+
+## Observación local STEM-12 (2026-12-26)
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgo local: `PLAN_SCHEMA_LAG` (continuidad 7.11 vs schema 7.8). No se reportan ausencias de aislamiento M4, concurrencia acotada, agregador fail-closed, detección de partición faltante, frentes paralelos, pruebas nativas ni invocación CI. Esta observación es estática: no ejecuta navegadores, no mide tiempo de pared ni coste y no concede PASS ni REUSE. La misma observación se ejecutó en CI (run 51954145883, job audit 160632710259, éxito).
