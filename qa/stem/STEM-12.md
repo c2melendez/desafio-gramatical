@@ -1,6 +1,6 @@
 # STEM-12 — Paralelismo seguro de pruebas y campañas · ADM Play
 
-**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `a805b9fce203eff6db4b32f6d88ee3871707f29c`  
+**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `e710e486cace76d6f623fb5011f122c3ca044f75` (observación previa `a805b9fce203eff6db4b32f6d88ee3871707f29c`)  
 **Estado histórico del índice 2026-12-16:** `IMPLEMENTADO` / `VIGENTE` para el alcance entonces observado. **Resultado de esta auditoría:** implementación estructural observada; **vigencia actual REVALIDACIÓN PENDIENTE** por drift de E1 histórico frente a los blobs de main y por `PLAN_SCHEMA_LAG` (7.11 vs 7.8).  
 **Aceptación del producto:** NO CONCEDIDA. Esta ficha no concede PASS, C09, adjudicación semántica, publicación ni permiso para omitir CI.
 
@@ -43,6 +43,14 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 - [Run Auditoría STEM horaria 51954145883 / job test 160632536111](https://github.com/c2melendez/desafio-gramatical/actions/runs/51954145883/job/160632536111) · intento 1 · SUCCESS · job audit `160632710259`; ejecuta 59 pruebas y publica la observación local; sin artefactos. [Run Auditoría STEM horaria 51954145883 / job audit 160632710259](https://github.com/c2melendez/desafio-gramatical/actions/runs/51954145883/job/160632710259) · SUCCESS.
 - [Run Revisión docente - GitHub Pages 51955203803](https://github.com/c2melendez/desafio-gramatical/actions/runs/51955203803) · SUCCESS · evento `workflow_run` sobre `a805b9fc`.
 - Estos recibos documentan el corte y la CI del commit de docs; no conceden PASS, REUSE ni adjudicación. El commit que publica esta ficha y la observación STEM-12 se anota en una sección posterior tras su CI.
+
+## Recibos E1 del commit que publica el observador (2026-12-26)
+
+- Recibo E1: [Run 51959895875 / job M4 160650708426](https://github.com/c2melendez/desafio-gramatical/actions/runs/51959895875/job/160650708426) / [artefacto m4-real-browser-privacy-accessibility 17916732136](https://github.com/c2melendez/desafio-gramatical/actions/runs/51959895875/artifacts/17916732136) · intento **1** · SUCCESS · rama `main` · checkout `e710e486cace76d6f623fb5011f122c3ca044f75` · SHA-256 `a23ef763a14a534590daf4f5a62aba0eddca05a14e0e41666a5efd413570095b`.
+- Run Verificar Academia PHUMA Play [51959895875](https://github.com/c2melendez/desafio-gramatical/actions/runs/51959895875): SUCCESS, intento 1, evento `push`; jobs preflight `160650533767`, M4 `160650708426` y verificar `160650708485`, en éxito. [Artefacto m0-auditoria 17917210884](https://github.com/c2melendez/desafio-gramatical/actions/runs/51959895875/artifacts/17917210884) · SHA-256 `cfeef7e585f54c2cd566271ac4719a89836310cc23e402a563b2bfd0323df764`. [Artefacto m0-inventario 17916946224](https://github.com/c2melendez/desafio-gramatical/actions/runs/51959895875/artifacts/17916946224) · SHA-256 `0b93d8cfd30b201d09a363410030d532f99e60f3b9930ceea1c149294c2e4f69`. [Artefacto phuma-rdg-incremental-work-queue 17916582688](https://github.com/c2melendez/desafio-gramatical/actions/runs/51959895875/artifacts/17916582688) · SHA-256 `1a26012fb9872e555e076435c87213358429ce31098ebd20bf47720aaa70e4bc`.
+- [Run Auditoría STEM horaria 51959895893 / job test 160650534016](https://github.com/c2melendez/desafio-gramatical/actions/runs/51959895893/job/160650534016) · intento 1 · SUCCESS · evento `push` · job audit `160650615306`; ejecuta 63 pruebas, publica la observación local STEM-12 y no adjunta artefactos.
+- Run Revisión docente - GitHub Pages [51960659732](https://github.com/c2melendez/desafio-gramatical/actions/runs/51960659732) iniciado sobre `e710e486`; no confirmado al corte.
+- Estos recibos documentan CI sobre el commit del observador; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE.
 
 ## 4. Hallazgos
 
@@ -95,4 +103,4 @@ Auditor nativo: `.github/scripts/implementation_audit.py`; pruebas: `.github/scr
 
 ## Observación local STEM-12 (2026-12-26)
 
-Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgo local: `PLAN_SCHEMA_LAG` (continuidad 7.11 vs schema 7.8). No se reportan ausencias de aislamiento M4, concurrencia acotada, agregador fail-closed, detección de partición faltante, frentes paralelos, pruebas nativas ni invocación CI. Esta observación es estática: no ejecuta navegadores, no mide tiempo de pared ni coste y no concede PASS ni REUSE. La misma observación se ejecutó en CI (run 51954145883, job audit 160632710259, éxito).
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgo local: `PLAN_SCHEMA_LAG` (continuidad 7.11 vs schema 7.8). No se reportan ausencias de aislamiento M4, concurrencia acotada, agregador fail-closed, detección de partición faltante, frentes paralelos, pruebas nativas ni invocación CI. Esta observación es estática: no ejecuta navegadores, no mide tiempo de pared ni coste y no concede PASS ni REUSE. La misma observación se ejecutó en CI (run 51959895893, job audit 160650615306, éxito).
