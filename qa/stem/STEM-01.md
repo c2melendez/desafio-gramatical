@@ -75,3 +75,16 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 - **R-03 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
 
 **Dictamen:** implementación estructural existente y coherente con la autoridad local; interoperabilidad integral y pruebas de cambio pertinente/ajeno no quedan cerradas por los recibos examinados. Estado de auditoría: **REVIEW localizado / revalidación pendiente de evidencia E1 específica**. No se revoca ningún cierre histórico de producto.
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AP-01
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · REVALIDACIÓN PENDIENTE
+- SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE
+- Huella de la entrada local · `8e384ba74a0bc4f69852b58d73b1012431b30943ee4516dabf7a2582336d2f25`
+- Acción del informe · Verificar compatibilidad de revisión integrada y excepciones
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->

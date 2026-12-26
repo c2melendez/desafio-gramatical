@@ -118,3 +118,16 @@ Auditor nativo: `.github/scripts/implementation_audit.py`; pruebas: `.github/scr
 ## Observación local STEM-11 (2026-12-26)
 
 Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgo local: `PLAN_SCHEMA_LAG` (continuidad 7.11 vs schema 7.8). No se reportan ausencias de batching, índice, continuidad M1/M2, CAS, planificador, pruebas, invocación CI ni guarda sin PASS. Esta observación es estática: no ejecuta lotes, no verifica un lease vivo y no concede PASS ni REUSE. La misma observación se ejecutó en CI (run 51949880713, job audit 160619265369, éxito).
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AP-11
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · IMPLEMENTADO — VIGENTE
+- Huella de la entrada local · `e0ffd9a9b9c9d6efa4b02052ab76a3d603fca1fd4e58467d36658a4c2fe4d546`
+- Acción del informe · Agrupar preparación y conservar decisión individual por ID
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->

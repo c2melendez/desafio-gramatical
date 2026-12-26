@@ -82,3 +82,16 @@ El auditor nativo `.github/scripts/implementation_audit.py` incorpora STEM-10 al
 
 **E1 STEM-10:** VERIFIED para el preflight de lint y ejecución M0 del checkout indicado; NO_VERIFICADO para selección integral de suites de regresión por impacto.  
 **Siguiente acción:** reconciliar la versión 7.11/7.8 del esquema y, si se desea reducir la suite M0, aportar una matriz completa de impacto y pruebas de mutación que pruebe cobertura equivalente antes de permitir cualquier omisión.
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AP-10
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · IMPLEMENTADO — VIGENTE
+- Huella de la entrada local · `9b4669d63b91a1682ab458e82315e3635ed97483325b940ef55538c81577ab8a`
+- Acción del informe · Seleccionar regresión mínima con fallback amplio ante grafo incompleto
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->

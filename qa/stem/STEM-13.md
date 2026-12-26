@@ -125,3 +125,16 @@ Auditor nativo: `.github/scripts/implementation_audit.py`; pruebas: `.github/scr
 ## Observación local STEM-13 (2026-12-26)
 
 Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgo local: `PLAN_SCHEMA_LAG` (continuidad 7.11 vs schema 7.8). No se reportan ausencias de selección por alcance, linaje base/head/primer padre, rechazo de cambios ajenos, restricciones de confianza y publicación, pruebas nativas ni invocación CI; no hay compuertas por nombre de rama histórico en Play. Esta observación es estática: no ejecuta workflows ni ramas remotas y no concede PASS ni REUSE. La misma observación se ejecutó en CI (run 51975511637, job audit 160699935910, éxito, 66 pruebas).
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AP-13
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · IMPLEMENTADO — VIGENTE
+- Huella de la entrada local · `e126be2a12798db133d65506a954bc272a87e8c5e716c79482a517de41f49a49`
+- Acción del informe · Conservar controles por alcance y linaje de rama
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
