@@ -1,6 +1,6 @@
 # STEM-12 — Paralelismo seguro de pruebas y campañas · ADM Play
 
-**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `6aca7c6951e410892b1256b66d783e0e39af598d` (observación previa `e710e486cace76d6f623fb5011f122c3ca044f75`)  
+**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `0a70f670d36bfc2ecb248434d6ac7998af381840` (observación previa `e710e486cace76d6f623fb5011f122c3ca044f75`; anotación previa `6aca7c6951e410892b1256b66d783e0e39af598d`)  
 **Estado histórico del índice 2026-12-16:** `IMPLEMENTADO` / `VIGENTE` para el alcance entonces observado. **Resultado de esta auditoría:** implementación estructural observada; **vigencia actual REVALIDACIÓN PENDIENTE** por drift de E1 histórico frente a los blobs de main y por `PLAN_SCHEMA_LAG` (7.11 vs 7.8).  
 **Aceptación del producto:** NO CONCEDIDA. Esta ficha no concede PASS, C09, adjudicación semántica, publicación ni permiso para omitir CI.
 
@@ -61,6 +61,14 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 - [Run Revisión docente - GitHub Pages 51962010801](https://github.com/c2melendez/desafio-gramatical/actions/runs/51962010801) · SUCCESS · evento `workflow_run` sobre `6aca7c69`; jobs build `160657182345` y deploy `160657750462`; [artefacto github-pages 17916849110](https://github.com/c2melendez/desafio-gramatical/actions/runs/51962010801/artifacts/17916849110) · SHA-256 `468fe03388ebd7cc01497540a10cf566581621289a8c80e83093168c8ef5e508`.
 - Estos recibos documentan CI sobre el commit que anota los recibos en ficha y HTML; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE y `PLAN_SCHEMA_LAG` continúa.
 
+## Recibos E1 del commit que anota los recibos del commit de anotación (2026-12-26)
+
+- Recibo E1: [Run 51964093440 / job M4 160663896077](https://github.com/c2melendez/desafio-gramatical/actions/runs/51964093440/job/160663896077) / [artefacto m4-real-browser-privacy-accessibility 17917789702](https://github.com/c2melendez/desafio-gramatical/actions/runs/51964093440/artifacts/17917789702) · intento **1** · SUCCESS · rama `main` · checkout `0a70f670d36bfc2ecb248434d6ac7998af381840` · SHA-256 `11c75500ebaf1ad5e1386f496d343117890b2f63d2fe76dffb4575a3dba022d0`.
+- Run Verificar Academia PHUMA Play [51964093440](https://github.com/c2melendez/desafio-gramatical/actions/runs/51964093440): SUCCESS, intento 1, evento `push`; jobs preflight `160663755399`, M4 `160663896077` y verificar `160663896122`, en éxito. [Artefacto m0-auditoria 17918750927](https://github.com/c2melendez/desafio-gramatical/actions/runs/51964093440/artifacts/17918750927) · SHA-256 `ff908252cf622ecaf220224ce8f3d091c77293130c8fb81eb2e77b862160b56a`. [Artefacto phuma-rdg-incremental-work-queue 17917469755](https://github.com/c2melendez/desafio-gramatical/actions/runs/51964093440/artifacts/17917469755) · SHA-256 `e3b5a5059868409245b4afcf0909c43f8203d4f643d5b20ca095ea11e2d7a3e4`. [Artefacto stem-policy-drift 17917762865](https://github.com/c2melendez/desafio-gramatical/actions/runs/51964093440/artifacts/17917762865) · SHA-256 `d84f2625a7f47e72f1b6f08a8026e47c7d01fbbf9030f4853e935cc00c866480`. [Artefacto m0-inventario 17918443675](https://github.com/c2melendez/desafio-gramatical/actions/runs/51964093440/artifacts/17918443675) · SHA-256 `b573f395c6ed60dd93e986108d0f06e3dda83b3066557f86a98727ae1432aa8d`.
+- [Run Auditoría STEM horaria 51964093424 / job test 160663755198](https://github.com/c2melendez/desafio-gramatical/actions/runs/51964093424/job/160663755198) · intento 1 · SUCCESS · evento `push` · job audit `160663894017`; ejecuta 63 pruebas, publica la observación local STEM-12 y no adjunta artefactos.
+- [Run Revisión docente - GitHub Pages 51965173458](https://github.com/c2melendez/desafio-gramatical/actions/runs/51965173458) · SUCCESS · evento `workflow_run` sobre `0a70f670`; jobs build `160667151590` y deploy `160667814839`; [artefacto github-pages 17918516923](https://github.com/c2melendez/desafio-gramatical/actions/runs/51965173458/artifacts/17918516923) · SHA-256 `81f31ea86ec310a4cb39f4ff3b5b49c84e6aac732d7ab3316ba418f1f2735143`.
+- Estos recibos documentan CI sobre el commit que anota los recibos del commit de anotación; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE y `PLAN_SCHEMA_LAG` continúa.
+
 ## 4. Hallazgos
 
 | ID | Hallazgo | Evidencia / límite | Estado |
@@ -91,7 +99,7 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 |---|---|
 | Incorporar STEM-12 a `implementation_audit.py`, contrastar aislamiento, concurrencia, agregador, frentes y pruebas nativas. | CORREGIDA_CANDIDATA; observación local sin ausencias; pendiente CI del commit que la publica |
 | Hacer explícito el rechazo de duplicados y la preservación de hermanos en la observación y las pruebas. | CORREGIDA_CANDIDATA; pruebas unitarias y CI del corte sin ausencias (run 51954145883) |
-| Renovar E1 sobre el HEAD sucesor cuando cambien los instrumentos. | PARCIAL: recibos del corte sobre `a805b9fc` (run 51954145892, M4 160632714794, artefacto 17914751413), del observador `e710e486` (run 51959895875) y del commit de anotación `6aca7c69` (run 51961133351); el commit que anota estos recibos queda pendiente de su CI |
+| Renovar E1 sobre el HEAD sucesor cuando cambien los instrumentos. | PARCIAL: recibos del corte sobre `a805b9fc` (run 51954145892, M4 160632714794, artefacto 17914751413), del observador `e710e486` (run 51959895875) y del commit de anotación `6aca7c69` (run 51961133351) y del commit que anota esos recibos `0a70f670` (run 51964093440); los recibos del nuevo commit de publicación quedan pendientes de CI |
 | Mantener fallback serial si `nproc < 4` y fallback amplio en la matriz advisory. | VIGENTE COMO LÍMITE |
 | Añadir recuperación de solo particiones compatibles pendientes sin ocultar particiones ni reutilizar recibos ajenos. | PENDIENTE |
 | Medir tiempo de pared, runner acumulado, cola e inestabilidad en ventanas comparables. | PENDIENTE |
