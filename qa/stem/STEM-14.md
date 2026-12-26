@@ -1,6 +1,6 @@
 # STEM-14 — Integridad de perfiles, contratos y dependencias sustantivas · ADM Play
 
-**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación:** `8337f8adbb92564a00df19b4ebba9fe9eedd8312` (observación inicial)  
+**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `c6ff3d3abaf8712b69ae131171b5162dcccce551` (observación inicial `8337f8adbb92564a00df19b4ebba9fe9eedd8312`)  
 **Estado histórico del índice 2026-12-16:** pendiente de adjudicación para STEM-14. **Resultado de esta auditoría:** implementación estructural observada en Play; vigencia actual REVALIDACIÓN PENDIENTE. Aceptación del producto: NO CONCEDIDA.
 
 ## 1. Alcance real e instrumentos nativos
@@ -16,7 +16,11 @@ El planificador 7.11 y las huellas E2 se contrastan por separado; esta ficha no 
 
 ## 3. Recibos E1 contrastados
 
-Pendientes de verificación CI para el commit que publica este observador.
+- Recibo E1: [Run 51985231888 / job M4 160730863394](https://github.com/c2melendez/desafio-gramatical/actions/runs/51985231888/job/160730863394) / [artefacto m4-real-browser-privacy-accessibility 17926479364](https://github.com/c2melendez/desafio-gramatical/actions/runs/51985231888/artifacts/17926479364) · intento **1** · SUCCESS · rama `main` · checkout `c6ff3d3abaf8712b69ae131171b5162dcccce551` · SHA-256 `7e10088b893a46782061b0070dc12125282dcb03b643fd26d126c8978d2c67c5`.
+- Run Verificar Academia PHUMA Play [51985231888](https://github.com/c2melendez/desafio-gramatical/actions/runs/51985231888): SUCCESS, intento 1, evento `push`; jobs preflight `160730658977`, M4 `160730863394` y verificar `160730863346`, en éxito. [Artefacto m0-auditoria 17927365200](https://github.com/c2melendez/desafio-gramatical/actions/runs/51985231888/artifacts/17927365200) · SHA-256 `9b33270163a89adf6a232451a3c95ce8f3299cfa0e088063f5c23016d8ff47f0`. [Artefacto phuma-rdg-incremental-work-queue 17925829325](https://github.com/c2melendez/desafio-gramatical/actions/runs/51985231888/artifacts/17925829325) · SHA-256 `ae8edba8d4366a2632af84837bd1d43733d739810b1094e934f76f34a2cc60b4`. [Artefacto stem-policy-drift 17926846677](https://github.com/c2melendez/desafio-gramatical/actions/runs/51985231888/artifacts/17926846677) · SHA-256 `d038bcf00aba07e2183ea8200de1cf81e6ce7e7b44aaa850fe27f060dbe6b473`. [Artefacto m0-inventario 17926602268](https://github.com/c2melendez/desafio-gramatical/actions/runs/51985231888/artifacts/17926602268) · SHA-256 `2e7b481c7e0881ec3cf0a0264aa827f5f199b8ddb0e7e9bdee9298697e8f59d4`.
+- [Run Auditoría STEM horaria 51985231898 / job test 160730659207](https://github.com/c2melendez/desafio-gramatical/actions/runs/51985231898/job/160730659207): intento 1 · SUCCESS · evento `push` · job audit `160730725255`; ejecuta 69 pruebas, publica la observación local STEM-14 y no adjunta artefactos.
+- [Run Revisión docente - GitHub Pages 51986243068](https://github.com/c2melendez/desafio-gramatical/actions/runs/51986243068): SUCCESS · evento `workflow_run` sobre `c6ff3d3a`, intento 1; jobs build `160733884243` y deploy `160734724078`, en éxito; [artefacto github-pages 17925849574](https://github.com/c2melendez/desafio-gramatical/actions/runs/51986243068/artifacts/17925849574) · SHA-256 `e530db7507c8e40ff086bb4aeda1a1b9986a67589f795565478acb6a5a9ad89a`.
+- Estos recibos documentan CI sobre el commit que publica el observador STEM-14; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE.
 
 ## 4. Hallazgos
 
