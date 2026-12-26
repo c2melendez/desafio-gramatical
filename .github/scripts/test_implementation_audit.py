@@ -597,9 +597,6 @@ class Stem10ObservationTests(unittest.TestCase):
         self.assertEqual(obs["product_acceptance"], "NOT_GRANTED")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 class Stem11ObservationTests(unittest.TestCase):
     def test_stem11_observation_and_scope(self):
         self.assertIn("11", audit.STEM_RECEIPT_IDS)
@@ -627,6 +624,14 @@ class Stem11ObservationTests(unittest.TestCase):
         self.assertIsNone(missing["implementation_observed"])
         self.assertIn("CHECKOUT_INCOMPLETE",{x["id"] for x in missing["findings"]})
 
+    def test_stem11_detects_missing_ci_invocation_and_planner_binding(self):
+        obs=audit.assess_stem11_observation({"batching":True,"indexing":True,"continuity":True,
+             "cas":True,"planner":True,"tests":True,"no_pass_guard":True,
+             "ci_invocation":False,"planner_binds_stem11":False})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertIn("STEM11_RUNNER_NOT_IN_CI", ids)
+        self.assertIn("PLANNER_NO_STEM11_BINDING", ids)
+
     def test_receipt_assessor_uses_actual_run_attempt(self):
         record={"run_id":10,"job_id":20,"artifact_id":30}
         run={"id":10,"run_attempt":2,"status":"completed","conclusion":"success","head_sha":SHA}
@@ -643,3 +648,7 @@ class Stem11PlannerBindingTests(unittest.TestCase):
             observer = f.read()
         self.assertIn("CRITERION_IMPACT_SHADOW_NO_PASS_NO_REUSE", native)
         self.assertIn('"CRITERION_IMPACT_SHADOW_NO_PASS_NO_REUSE"', observer)
+
+
+if __name__ == "__main__":
+    unittest.main()

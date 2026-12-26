@@ -1259,6 +1259,10 @@ def assess_stem11_observation(obs):
     for key, code in required.items():
         if not obs.get(key):
             findings.append({"id":code,"detail":key})
+    if obs.get("ci_invocation") is False:
+        findings.append({"id":"STEM11_RUNNER_NOT_IN_CI","detail":"ci.yml no ejecuta test-incremental-index.mjs"})
+    if obs.get("planner_binds_stem11") is False:
+        findings.append({"id":"PLANNER_NO_STEM11_BINDING","detail":"production-batches.mjs no consume planCriterionImpact del planificador 7.11"})
     if obs.get("schema_lag"):
         findings.append({"id":"PLAN_SCHEMA_LAG","detail":f"continuidad {obs.get('continuity_revision')} vs schema {obs.get('schema_revision')}"})
     return {"mechanism":"STEM-11",
@@ -1272,12 +1276,13 @@ def observe_play_stem11(root):
     paths=["qa/certification/rdg/production-batches.mjs","qa/certification/rdg/incremental-index.mjs",
            "qa/certification/rdg/continuity-cas.mjs","qa/certification/rdg/criterion-impact.mjs",
            "qa/certification/rdg/test-incremental-index.mjs","qa/certification/rdg/continuity-v242.json",
-           "qa/certification/rdg/plan.schema.json"]
+           "qa/certification/rdg/plan.schema.json",".github/workflows/ci.yml"]
     if any(not (root/p).is_file() for p in paths):
         return assess_stem11_observation({"checkout_incomplete":True})
     batch,index,cas,planner,tests=[(root/p).read_text() for p in paths[:5]]
     continuity=json.loads((root/paths[5]).read_text())
     schema_text=(root/paths[6]).read_text()
+    ci=(root/paths[7]).read_text()
     schema=re.search(r'"const"\s*:\s*"([^"]+)"',schema_text)
     return assess_stem11_observation({
         "batching":all(x in batch for x in ("buildBatches","playBatches","runFronts","limit<=450")),
@@ -1286,6 +1291,8 @@ def observe_play_stem11(root):
         "cas":all(x in cas for x in ("casClaimWriter","claimRdgWriter","CAS_REJECTED")),
         "planner":all(x in planner for x in ("planCriterionImpact","7.11","CRITERION_IMPACT_SHADOW_NO_PASS_NO_REUSE")),
         "tests":all(x in tests for x in ("buildBatches","901","runFronts","CAS_REJECTED")),
+        "ci_invocation":"test-incremental-index.mjs" in ci,
+        "planner_binds_stem11":"planCriterionImpact" in batch,
         "no_pass_guard":"WORK_BATCHES_ONLY_NO_PASS_NO_REUSE" in batch and "new_pass:0" in batch,
         "continuity_revision":continuity.get("criteria_revision"),
         "schema_revision":schema.group(1) if schema else None,
@@ -1404,8 +1411,7 @@ def audit_stem_receipts():
     scope_notes = stem_audit_scope_notes(r["stem_id"] for r in records)
     if scope_notes:
         lines += ["", "### Alcance y límites del auditor", *[f"- {note}" for note in scope_notes]]
-    lines += ["", *format_stem11_observation(observe_play_stem11(Path(".")))]
-    return lines
+
 
 
 def main():
@@ -1460,6 +1466,7 @@ def main():
     stem08_lines = format_stem08_observation(observe_play_stem08(Path(".")))
     stem09_lines = format_stem09_observation(observe_play_stem09(Path(".")))
     stem10_lines = format_stem10_observation(observe_play_stem10(Path(".")))
+    stem11_lines = format_stem11_observation(observe_play_stem11(Path(".")))
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -1500,7 +1507,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines + [""] + stem07_lines + [""] + stem08_lines + [""] + stem09_lines + [""] + stem10_lines)
+    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines + [""] + stem07_lines + [""] + stem08_lines + [""] + stem09_lines + [""] + stem10_lines + [""] + stem11_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
