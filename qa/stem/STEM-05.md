@@ -75,3 +75,15 @@ Ahora `implementation_audit.py` emite una **Observación local STEM-05** cuando 
 - **R-05-08 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
 
 **Dictamen:** evidencia incremental observada en Play con índice por ID y hash, vinculación per-criterio a bytes de fuente y cola de trabajo; el vínculo 7.11 funcional y la renovación del recibo al HEAD siguen pendientes. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se revoca el cierre histórico de la matriz ni se concede PASS.
+<!-- stem-sync:v1 -->
+## Sincronización documental · AP-05
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE
+- Huella de la entrada local · `4782d661d69b7cc7b8c1a87bbdc6d9df3d8d7cd9d65e8d4df5b4d3e396b40798`
+- Acción del informe · WAIT_EXISTING run 51478703304 attempt 1; preservar productor exacto y recuperar su resultado, sin nuevo despacho equivalente; trabajo independiente continúa; Verificar REUSE por criterio y cubrir todas las cohortes
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->

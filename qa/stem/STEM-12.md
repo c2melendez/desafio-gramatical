@@ -129,3 +129,16 @@ Auditor nativo: `.github/scripts/implementation_audit.py`; pruebas: `.github/scr
 ## Observación local STEM-12 (2026-12-26)
 
 Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgo local: `PLAN_SCHEMA_LAG` (continuidad 7.11 vs schema 7.8). No se reportan ausencias de aislamiento M4, concurrencia acotada, agregador fail-closed, detección de partición faltante, frentes paralelos, pruebas nativas ni invocación CI. Esta observación es estática: no ejecuta navegadores, no mide tiempo de pared ni coste y no concede PASS ni REUSE. La misma observación se ejecutó en CI (run 51959895893, job audit 160650615306, éxito).
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AP-12
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · IMPLEMENTADO — VIGENTE
+- Huella de la entrada local · `7b88b937bae37ea2550b2c4e45178497259cec764efa1e82a00016e9193031f8`
+- Acción del informe · Aislar cohorts y salidas sin ocultar fallos
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->

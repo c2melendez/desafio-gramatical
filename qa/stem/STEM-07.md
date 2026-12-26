@@ -52,3 +52,15 @@ Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDI
 - **R-07-05 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
 
 **Dictamen:** capacidad reutilizada observada en Play con proyección y archivo proveedor; la ejecución del consumidor PAA y el vínculo 7.11 siguen pendientes. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se concede PASS ni REUSE.
+<!-- stem-sync:v1 -->
+## Sincronización documental · AP-07
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE
+- Huella de la entrada local · `768659221baaabd04663e2fee4d79a36eb084325d4bcbda783fbdd50189312e8`
+- Acción del informe · Verificar activación real, licencia, adjudicación bilateral
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
