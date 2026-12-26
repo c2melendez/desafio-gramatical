@@ -1,6 +1,6 @@
 # STEM-12 — Paralelismo seguro de pruebas y campañas · ADM Play
 
-**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `0a70f670d36bfc2ecb248434d6ac7998af381840` (observación previa `e710e486cace76d6f623fb5011f122c3ca044f75`; anotación previa `6aca7c6951e410892b1256b66d783e0e39af598d`)  
+**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `ad0cc91f26b7ba41d4dc8b1f73c397e161e570c2` (observación previa `e710e486cace76d6f623fb5011f122c3ca044f75`; anotación previa `0a70f670d36bfc2ecb248434d6ac7998af381840`)  
 **Estado histórico del índice 2026-12-16:** `IMPLEMENTADO` / `VIGENTE` para el alcance entonces observado. **Resultado de esta auditoría:** implementación estructural observada; **vigencia actual REVALIDACIÓN PENDIENTE** por drift de E1 histórico frente a los blobs de main y por `PLAN_SCHEMA_LAG` (7.11 vs 7.8).  
 **Aceptación del producto:** NO CONCEDIDA. Esta ficha no concede PASS, C09, adjudicación semántica, publicación ni permiso para omitir CI.
 
@@ -69,6 +69,14 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 - [Run Revisión docente - GitHub Pages 51965173458](https://github.com/c2melendez/desafio-gramatical/actions/runs/51965173458) · SUCCESS · evento `workflow_run` sobre `0a70f670`; jobs build `160667151590` y deploy `160667814839`; [artefacto github-pages 17918516923](https://github.com/c2melendez/desafio-gramatical/actions/runs/51965173458/artifacts/17918516923) · SHA-256 `81f31ea86ec310a4cb39f4ff3b5b49c84e6aac732d7ab3316ba418f1f2735143`.
 - Estos recibos documentan CI sobre el commit que anota los recibos del commit de anotación; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE y `PLAN_SCHEMA_LAG` continúa.
 
+## Recibos E1 del commit que anota los recibos de anotación (2026-12-26)
+
+- Recibo E1: [Run 51966451894 / job M4 160671345513](https://github.com/c2melendez/desafio-gramatical/actions/runs/51966451894/job/160671345513) / [artefacto m4-real-browser-privacy-accessibility 17919625735](https://github.com/c2melendez/desafio-gramatical/actions/runs/51966451894/artifacts/17919625735) · intento **1** · SUCCESS · rama `main` · checkout `ad0cc91f26b7ba41d4dc8b1f73c397e161e570c2` · SHA-256 `a651d1de87f549ac322c4b491b1c114a18f18f89b9e0b674ab6abf9927453d6f`.
+- Run Verificar Academia PHUMA Play [51966451894](https://github.com/c2melendez/desafio-gramatical/actions/runs/51966451894): SUCCESS, intento 1, evento `push`; jobs preflight `160671196284`, M4 `160671345513` y verificar `160671345490`, en éxito. [Artefacto m0-auditoria 17919587177](https://github.com/c2melendez/desafio-gramatical/actions/runs/51966451894/artifacts/17919587177) · SHA-256 `6e270737016db0d182f7e521c5bb5ab32c2bf597bdb3a19751b7c6680848ce70`. [Artefacto phuma-rdg-incremental-work-queue 17919546368](https://github.com/c2melendez/desafio-gramatical/actions/runs/51966451894/artifacts/17919546368) · SHA-256 `970b0f7ddd5381c4c9cd925a11e099bcc34dc01f516cc30ccc9767ff80f9dc8c`. [Artefacto stem-policy-drift 17919361324](https://github.com/c2melendez/desafio-gramatical/actions/runs/51966451894/artifacts/17919361324) · SHA-256 `00ed688cc94537c1394248088d10b7065e4b42d0dfec9c4b38711fa9efe6aeb3`. [Artefacto m0-inventario 17919002494](https://github.com/c2melendez/desafio-gramatical/actions/runs/51966451894/artifacts/17919002494) · SHA-256 `e8399716ca666b57678d39940b52765607658caeac41d53837de587cbd4eafb2`.
+- [Run Auditoría STEM horaria 51966451913 / job test 160671196382](https://github.com/c2melendez/desafio-gramatical/actions/runs/51966451913/job/160671196382) · intento 1 · SUCCESS · evento `push` · job audit `160671278578`; ejecuta 63 pruebas, publica la observación local STEM-12 y no adjunta artefactos.
+- [Run Revisión docente - GitHub Pages 51967308545](https://github.com/c2melendez/desafio-gramatical/actions/runs/51967308545) · SUCCESS · evento `workflow_run` sobre `ad0cc91f`; jobs build `160673923724` y deploy `160674629006`; [artefacto github-pages 17919212279](https://github.com/c2melendez/desafio-gramatical/actions/runs/51967308545/artifacts/17919212279) · SHA-256 `c7e00c1065626b5e370f1388d49f61656dd2a20aeb59d523325febfa1c42969b`.
+- Estos recibos documentan CI sobre el commit que anota los recibos de anotación; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE y `PLAN_SCHEMA_LAG` continúa.
+
 ## 4. Hallazgos
 
 | ID | Hallazgo | Evidencia / límite | Estado |
@@ -99,7 +107,7 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 |---|---|
 | Incorporar STEM-12 a `implementation_audit.py`, contrastar aislamiento, concurrencia, agregador, frentes y pruebas nativas. | CORREGIDA_CANDIDATA; observación local sin ausencias; pendiente CI del commit que la publica |
 | Hacer explícito el rechazo de duplicados y la preservación de hermanos en la observación y las pruebas. | CORREGIDA_CANDIDATA; pruebas unitarias y CI del corte sin ausencias (run 51954145883) |
-| Renovar E1 sobre el HEAD sucesor cuando cambien los instrumentos. | PARCIAL: recibos del corte sobre `a805b9fc` (run 51954145892, M4 160632714794, artefacto 17914751413), del observador `e710e486` (run 51959895875) y del commit de anotación `6aca7c69` (run 51961133351) y del commit que anota esos recibos `0a70f670` (run 51964093440); los recibos del nuevo commit de publicación quedan pendientes de CI |
+| Renovar E1 sobre el HEAD sucesor cuando cambien los instrumentos. | PARCIAL: recibos del corte sobre `a805b9fc` (run 51954145892, M4 160632714794, artefacto 17914751413), del observador `e710e486` (run 51959895875) y del commit de anotación `6aca7c69` (run 51961133351) del commit que anota esos recibos `0a70f670` (run 51964093440) y del commit que anota los recibos de anotación `ad0cc91f` (run 51966451894); los recibos del nuevo commit de publicación quedan pendientes de CI |
 | Mantener fallback serial si `nproc < 4` y fallback amplio en la matriz advisory. | VIGENTE COMO LÍMITE |
 | Añadir recuperación de solo particiones compatibles pendientes sin ocultar particiones ni reutilizar recibos ajenos. | PENDIENTE |
 | Medir tiempo de pared, runner acumulado, cola e inestabilidad en ventanas comparables. | PENDIENTE |
