@@ -1,6 +1,6 @@
 # STEM-11 — Lotes y adjudicación individual · ADM Play
 
-**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `902d5ac76620dabcfe917a24f1148c36a709393f`  
+**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `b3fb2714d118a387d302ec41101a57fc0ce73d09` (observación previa `902d5ac76620dabcfe917a24f1148c36a709393f`)  
 **Estado histórico del índice 2026-12-16:** `IMPLEMENTADO` / `VIGENTE` para el alcance entonces observado. **Resultado de esta auditoría:** implementación estructural observada; **vigencia actual REVALIDACIÓN PENDIENTE** por drift de fuentes E2 frente al recibo E1 y por `PLAN_SCHEMA_LAG` (7.11 vs 7.8).  
 **Aceptación del producto:** NO CONCEDIDA. Esta ficha no concede PASS, C09, adjudicación semántica, publicación ni permiso para omitir CI.
 
@@ -52,6 +52,12 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 - Run Auditoría STEM horaria [51949300922](https://github.com/c2melendez/desafio-gramatical/actions/runs/51949300922) sobre `d2241953`: FAILURE en el job audit 160617432281 (`can only concatenate list (not "NoneType") to list`), con job test 160617378692 en éxito. La causa fue un `return lines` omitido en `audit_stem_receipts()` al mover la salida STEM-11 a `stem11_lines`. Se corrigió en `902d5ac7` con una prueba de regresión; el run 51949880713 confirma el nuevo resultado.
 - Run Revisión docente - GitHub Pages [51950544096](https://github.com/c2melendez/desafio-gramatical/actions/runs/51950544096): SUCCESS sobre `902d5ac7` (jobs build 160621240420, deploy 160621789694). El run previo [51950008133](https://github.com/c2melendez/desafio-gramatical/actions/runs/51950008133) del mismo HEAD falló en build porque el guard de main exacto se ejecutó con main ya avanzado; no afecta al auditor STEM.
 - Estos recibos documentan CI sobre el HEAD vigente; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE: no se acredita el consumo integral de lotes, M1/M2 ni publicación de producto, y `PLAN_SCHEMA_LAG` continúa.
+
+## Recibos E1 del commit de docs (2026-12-26)
+
+- Run Auditoría STEM horaria [51951907197](https://github.com/c2melendez/desafio-gramatical/actions/runs/51951907197): SUCCESS, intento 1, evento `push`, checkout `b3fb2714d118a387d302ec41101a57fc0ce73d09`. Jobs test 160625471711 y audit 160625563469, en éxito; ejecuta 59 pruebas y publica la observación local STEM-11.
+- Este run no adjunta artefactos: la consulta a `actions/runs/51951907197/artifacts` devuelve lista vacía.
+- Este recibo documenta CI sobre el commit que publica los recibos en ficha y HTML; no concede PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE y `PLAN_SCHEMA_LAG` continúa.
 
 ## 4. Hallazgos
 
@@ -107,7 +113,7 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 
 Auditor nativo: `.github/scripts/implementation_audit.py`; pruebas: `.github/scripts/test_implementation_audit.py`; workflow: `.github/workflows/stem-audit.yml`. El observador ampliado detecta presencia/ausencia de batching, indexación, continuidad, CAS, planificador 7.11, pruebas, invocación en CI, vínculo del planificador y guardia no-PASS. Su salida se incorpora al cuerpo principal del auditor junto a STEM-02..10. No autentica por sí solo el contenido del recibo ni el consumo real.
 
-**Dictamen STEM-11 Play:** implementación estructural observada; vigencia E1/E2 **REVALIDACIÓN PENDIENTE**; aceptación del producto **NO CONCEDIDA**. El commit del auditor ya está publicado y su CI anotado (runs 51949880710 y 51949880713). Próxima acción: reconciliar el contrato de esquema antes de ampliar reutilización y obtener evidencia E1 del consumo integral de lotes.
+**Dictamen STEM-11 Play:** implementación estructural observada; vigencia E1/E2 **REVALIDACIÓN PENDIENTE**; aceptación del producto **NO CONCEDIDA**. El commit del auditor ya está publicado y su CI anotado (runs 51949880710, 51949880713 y 51951907197 sobre `b3fb2714`). Próxima acción: reconciliar el contrato de esquema antes de ampliar reutilización y obtener evidencia E1 del consumo integral de lotes.
 
 ## Observación local STEM-11 (2026-12-26)
 
