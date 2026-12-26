@@ -1,6 +1,6 @@
 # STEM-11 — Lotes y adjudicación individual · ADM Play
 
-**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD:** `0a886307dd144b277e4a5485f0104c27d9ba729a`  
+**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `902d5ac76620dabcfe917a24f1148c36a709393f`  
 **Estado histórico del índice 2026-12-16:** `IMPLEMENTADO` / `VIGENTE` para el alcance entonces observado. **Resultado de esta auditoría:** implementación estructural observada; **vigencia actual REVALIDACIÓN PENDIENTE** por drift de fuentes E2 frente al recibo E1 y por `PLAN_SCHEMA_LAG` (7.11 vs 7.8).  
 **Aceptación del producto:** NO CONCEDIDA. Esta ficha no concede PASS, C09, adjudicación semántica, publicación ni permiso para omitir CI.
 
@@ -41,7 +41,17 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 - Run Verificar Academia PHUMA Play [51905845429](https://github.com/c2melendez/desafio-gramatical/actions/runs/51905845429): SUCCESS, intento 1, checkout `0a886307dd144b277e4a5485f0104c27d9ba729a`. Jobs preflight 160479630803, verificar 160479780564 y M4 160479780586, en éxito.
 - Artefacto m0-inventario [17895911245](https://github.com/c2melendez/desafio-gramatical/actions/runs/51905845429/artifacts/17895911245) · SHA-256 `08aa28a087a55d4a393c70c331d4aee134fd0d6aca472c5dbf951c1186654df5`, no expirado. El run ejecutó `test-incremental-index.mjs` en CI (`ci.yml`).
 - Run Auditoría STEM horaria [51905845374](https://github.com/c2melendez/desafio-gramatical/actions/runs/51905845374): SUCCESS, intento 1. Jobs test 160479630544 y audit 160479694284, en éxito; publica la observación local STEM-11 del auditor.
-- Estos recibos documentan el corte de main; no conceden PASS, REUSE ni adjudicación. El commit local que actualiza el observador STEM-11 requiere push y nuevo CI para sustituir este recibo como evidencia del cambio.
+- Estos recibos documentan el corte de main; no conceden PASS, REUSE ni adjudicación. El commit local que actualiza el observador STEM-11 se publicó después; sus recibos están en la sección siguiente.
+
+## Recibos E1 del commit que publica el observador (2026-12-26)
+
+- Run Verificar Academia PHUMA Play [51949880710](https://github.com/c2melendez/desafio-gramatical/actions/runs/51949880710): SUCCESS, intento 1, checkout `902d5ac76620dabcfe917a24f1148c36a709393f`. Jobs preflight 160619184974, M4 160619351471 y verificar 160619351503, en éxito.
+- Artefacto m0-inventario [17912064940](https://github.com/c2melendez/desafio-gramatical/actions/runs/51949880710/artifacts/17912064940) · SHA-256 `7b0cee01c10f0a3d9424f4a5177ef389dc66b2fcad97e96ed7055b452c0d4326`, no expirado. Artefacto phuma-rdg-incremental-work-queue [17912373877](https://github.com/c2melendez/desafio-gramatical/actions/runs/51949880710/artifacts/17912373877) · SHA-256 `6fbc4a4c012de61beafa928763de4793327a6fdc34d2413df831c55b69c9cdde`, no expirado.
+- Run Auditoría STEM horaria [51949880713](https://github.com/c2melendez/desafio-gramatical/actions/runs/51949880713): SUCCESS, intento 1, checkout `902d5ac76620dabcfe917a24f1148c36a709393f`. Jobs test 160619184919 y audit 160619265369, en éxito; la suite ejecutada suma 59 pruebas.
+- Run Verificar previo del 26-dic sobre `d2241953`: [51949300994](https://github.com/c2melendez/desafio-gramatical/actions/runs/51949300994) SUCCESS (preflight 160617378817, M4 160617523328, verificar 160617523378).
+- Run Auditoría STEM horaria [51949300922](https://github.com/c2melendez/desafio-gramatical/actions/runs/51949300922) sobre `d2241953`: FAILURE en el job audit 160617432281 (`can only concatenate list (not "NoneType") to list`), con job test 160617378692 en éxito. La causa fue un `return lines` omitido en `audit_stem_receipts()` al mover la salida STEM-11 a `stem11_lines`. Se corrigió en `902d5ac7` con una prueba de regresión; el run 51949880713 confirma el nuevo resultado.
+- Run Revisión docente - GitHub Pages [51950544096](https://github.com/c2melendez/desafio-gramatical/actions/runs/51950544096): SUCCESS sobre `902d5ac7` (jobs build 160621240420, deploy 160621789694). El run previo [51950008133](https://github.com/c2melendez/desafio-gramatical/actions/runs/51950008133) del mismo HEAD falló en build porque el guard de main exacto se ejecutó con main ya avanzado; no afecta al auditor STEM.
+- Estos recibos documentan CI sobre el HEAD vigente; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE: no se acredita el consumo integral de lotes, M1/M2 ni publicación de producto, y `PLAN_SCHEMA_LAG` continúa.
 
 ## 4. Hallazgos
 
@@ -55,8 +65,10 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 | H11-06 | Desfase de esquema | Continuidad 7.11 frente a `plan.schema.json` 7.8; el observador local lo detecta como `PLAN_SCHEMA_LAG`. | REVIEW |
 | H11-07 | Cobertura real de consumidor | No hay recibo E1 que demuestre ejecución completa de lotes, M1/M2, adjudicación individual y publicación. Los recibos del corte acreditan CI sobre main, no el consumo integral de lotes. | NO VERIFICADO |
 | H11-08 | Falso negativo inicial del observador | La primera ejecución exigía un marcador de planner inexistente; el planner real emite `CRITERION_IMPACT_SHADOW_NO_PASS_NO_REUSE`. Se corrigió el token y se añadió una prueba de enlace al fuente nativo. Revalidación de la corrección pendiente. | CORREGIDA_CANDIDATA |
-| H11-09 | Cobertura de CI y vínculo del planificador | El observador ahora verifica que `ci.yml` ejecuta `test-incremental-index.mjs` y que `production-batches.mjs` consume `planCriterionImpact`. La observación local no reporta ausencia de esos controles. | CORREGIDA_CANDIDATA; CI pendiente |
-| H11-10 | Pruebas STEM-11 no se ejecutaban en invocación directa | El bloque `unittest.main()` estaba antes de las clases `Stem11*`, por lo que la ejecución directa omitía 6 pruebas. Se movió al final; la suite pasa de 52 a 58 pruebas. | CORREGIDA_CANDIDATA; CI pendiente |
+| H11-09 | Cobertura de CI y vínculo del planificador | El observador ahora verifica que `ci.yml` ejecuta `test-incremental-index.mjs` y que `production-batches.mjs` consume `planCriterionImpact`. La observación local y la de CI (run 51949880713) no reportan ausencia de esos controles. | CORREGIDA_CANDIDATA; CI verificado (run 51949880713) |
+| H11-10 | Pruebas STEM-11 no se ejecutaban en invocación directa | El bloque `unittest.main()` estaba antes de las clases `Stem11*`, por lo que la ejecución directa omitía 6 pruebas. Se movió al final; la suite pasa de 52 a 58 pruebas. | CORREGIDA_CANDIDATA; CI verificado (run 51949880713) |
+| H11-11 | Regresión en el auditor tras mover la salida STEM-11 | El job audit del run 51949300922 falló con `list + NoneType` porque `audit_stem_receipts()` perdió `return lines`. Se restauró en `902d5ac7` y se añadió una prueba de regresión (suite 59). El run 51949880713 termina en éxito. | CORREGIDA; CI verificado (run 51949880713) |
+| H11-12 | Carrera del workflow de Pages con el push de corrección | El run 51950008133 falló en build al exigir main exacto mientras main avanzó a `902d5ac7`; el run 51950544096 sobre `902d5ac7` termina en éxito. | OBSERVADO; no afecta al auditor STEM |
 
 ## 5. Limitaciones
 
@@ -72,16 +84,16 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 
 | Recomendación | Estado |
 |---|---|
-| Incorporar STEM-11 a `implementation_audit.py`, contrastar capacidades nativas y conservar aceptación separada. | CORREGIDA_CANDIDATA; observación local sin ausencias; CI pendiente |
-| Leer el intento real de Actions en vez de fijar `attempts/1/jobs`. | CORREGIDA_CANDIDATA; CI pendiente |
-| Reejecutar el consumidor nativo en main y producir recibo E1 con job, intento, checkout y artefacto/digest exactos. | PARCIAL: recibos CI 51905845429 y 51905845374 sobre main `0a886307`; consumo integral de lotes sigue PENDIENTE |
+| Incorporar STEM-11 a `implementation_audit.py`, contrastar capacidades nativas y conservar aceptación separada. | CORREGIDA_CANDIDATA; observación local y CI sin ausencias (run 51949880713) |
+| Leer el intento real de Actions en vez de fijar `attempts/1/jobs`. | CORREGIDA_CANDIDATA; CI verificado (run 51949880713) |
+| Reejecutar el consumidor nativo en main y producir recibo E1 con job, intento, checkout y artefacto/digest exactos. | PARCIAL: recibos CI 51949880710 y 51949880713 sobre main `902d5ac7`; consumo integral de lotes sigue PENDIENTE |
 | Reconciliar 7.11/7.8 en esquema, ensamblador y lectores con migración y pruebas, sin alterar históricos. | PENDIENTE; observador reporta `PLAN_SCHEMA_LAG` |
 | Mantener fallback amplio mientras las dependencias transitivas no estén completas. | VIGENTE COMO LÍMITE |
 | Verificar CAS sobre la rama compartida y rechazos de HEAD/propietario obsoletos. | PENDIENTE |
 | Medir ventanas comparables antes/después para productividad y avance neto. | PENDIENTE |
-| Fijar con prueba la correspondencia del observador con el marcador real del planner 7.11. | CORREGIDA_CANDIDATA; prueba presente; CI pendiente |
-| Añadir al observador la invocación real en CI y el vínculo `production-batches` → `planCriterionImpact`. | CORREGIDA_CANDIDATA; observación local conforme; CI pendiente |
-| Renovar E1 sobre el commit que actualiza el observador. | PENDIENTE: requiere push y CI |
+| Fijar con prueba la correspondencia del observador con el marcador real del planner 7.11. | CORREGIDA_CANDIDATA; prueba presente; CI verificado (run 51949880713) |
+| Añadir al observador la invocación real en CI y el vínculo `production-batches` → `planCriterionImpact`. | CORREGIDA_CANDIDATA; observación local y CI conformes (run 51949880713) |
+| Renovar E1 sobre el commit que actualiza el observador. | PARCIAL: recibos CI 51949880710 (m0-inventario 17912064940) y 51949880713 sobre `902d5ac7`; consumo integral de lotes sigue PENDIENTE |
 
 ## Conformidad operativa transversal
 
@@ -95,8 +107,8 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 
 Auditor nativo: `.github/scripts/implementation_audit.py`; pruebas: `.github/scripts/test_implementation_audit.py`; workflow: `.github/workflows/stem-audit.yml`. El observador ampliado detecta presencia/ausencia de batching, indexación, continuidad, CAS, planificador 7.11, pruebas, invocación en CI, vínculo del planificador y guardia no-PASS. Su salida se incorpora al cuerpo principal del auditor junto a STEM-02..10. No autentica por sí solo el contenido del recibo ni el consumo real.
 
-**Dictamen STEM-11 Play:** implementación estructural observada; vigencia E1/E2 **REVALIDACIÓN PENDIENTE**; aceptación del producto **NO CONCEDIDA**. Próxima acción: publicar el commit local del auditor, ejecutar CI y anotar su recibo; reconciliar el contrato de esquema antes de ampliar reutilización.
+**Dictamen STEM-11 Play:** implementación estructural observada; vigencia E1/E2 **REVALIDACIÓN PENDIENTE**; aceptación del producto **NO CONCEDIDA**. El commit del auditor ya está publicado y su CI anotado (runs 51949880710 y 51949880713). Próxima acción: reconciliar el contrato de esquema antes de ampliar reutilización y obtener evidencia E1 del consumo integral de lotes.
 
 ## Observación local STEM-11 (2026-12-26)
 
-Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgo local: `PLAN_SCHEMA_LAG` (continuidad 7.11 vs schema 7.8). No se reportan ausencias de batching, índice, continuidad M1/M2, CAS, planificador, pruebas, invocación CI ni guarda sin PASS. Esta observación es estática: no ejecuta lotes, no verifica un lease vivo y no concede PASS ni REUSE.
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgo local: `PLAN_SCHEMA_LAG` (continuidad 7.11 vs schema 7.8). No se reportan ausencias de batching, índice, continuidad M1/M2, CAS, planificador, pruebas, invocación CI ni guarda sin PASS. Esta observación es estática: no ejecuta lotes, no verifica un lease vivo y no concede PASS ni REUSE. La misma observación se ejecutó en CI (run 51949880713, job audit 160619265369, éxito).
