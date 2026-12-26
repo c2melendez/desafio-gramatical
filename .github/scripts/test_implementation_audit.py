@@ -640,6 +640,33 @@ class Stem11ObservationTests(unittest.TestCase):
         self.assertEqual(audit.assess_stem_receipt(record,run,[job],[artifact])["status"],"VERIFIED_METADATA")
         self.assertEqual(audit.assess_stem_receipt(record,run,[{**job,"run_attempt":1}],[artifact])["status"],"REVIEW")
 
+    def test_audit_stem_receipts_returns_lines(self):
+        import base64
+        markdown = (
+            "- [verificar 159000000010](https://github.com/acme/paa/actions/runs/101/job/202) "
+            "· [artifact 303](https://github.com/acme/paa/actions/runs/101/artifacts/303) "
+            "· SHA-256 " + chr(96) + "a" * 64 + chr(96) + "\n"
+            "| `scripts/qa_m0.py` | `" + "b" * 40 + "` |\n"
+        )
+        encoded = base64.b64encode(markdown.encode()).decode()
+        def fake_gh(path, *args, **kwargs):
+            if "contents" in path:
+                return {"encoding": "base64", "content": encoded}
+            return {"id": 101, "run_attempt": 1, "status": "completed",
+                    "conclusion": "success", "head_sha": "b" * 40,
+                    "event": "push", "html_url": "https://example/run"}
+        def fake_collection(path, field, **kwargs):
+            if field == "jobs":
+                return [{"id": 202, "run_id": 101, "run_attempt": 1,
+                         "status": "completed", "conclusion": "success", "head_sha": "b" * 40}]
+            return [{"id": 303, "name": "stem", "expired": False}]
+        with patch.object(audit, "gh", side_effect=fake_gh), \
+             patch.object(audit, "collection", side_effect=fake_collection):
+            lines = audit.audit_stem_receipts()
+        self.assertIsInstance(lines, list)
+        self.assertTrue(any("Recibos STEM" in line for line in lines))
+
+
 class Stem11PlannerBindingTests(unittest.TestCase):
     def test_play_observer_marker_matches_native_711_planner(self):
         with open("qa/certification/rdg/criterion-impact.mjs", encoding="utf-8") as f:

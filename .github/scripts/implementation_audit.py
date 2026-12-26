@@ -1411,6 +1411,7 @@ def audit_stem_receipts():
     scope_notes = stem_audit_scope_notes(r["stem_id"] for r in records)
     if scope_notes:
         lines += ["", "### Alcance y límites del auditor", *[f"- {note}" for note in scope_notes]]
+    return lines
 
 
 
