@@ -65,6 +65,15 @@ La revisión distingue tres mecanismos que no deben confundirse:
 
 Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Sin discrepancias de las reglas locales STEM-10 en los archivos presentes (selector de preflight, pruebas, invocación en CI, guarda sin PASS y vínculo del planificador 7.11). Esto no es PASS ni vigencia del HEAD; no acredita selección integral de suites ni omisión M0.
 
+## Recibos E1 del corte STEM-10 (2026-12-26)
+
+- Run Verificar Academia PHUMA Play [51904320005](https://github.com/c2melendez/desafio-gramatical/actions/runs/51904320005): SUCCESS, intento 1, checkout `9477309482234fcfa3ca3cf156cd60c3c851c885`. Jobs preflight 160474804782, verificar 160474931789 y M4 160474931864, en éxito.
+- Artefacto m0-inventario [17895106811](https://github.com/c2melendez/desafio-gramatical/actions/runs/51904320005/artifacts/17895106811) · SHA-256 `1f83a6389e6ff0d78c65c87dc150540b0a7978520b17e9538ce4c7f7d8d45ae9`, no expirado.
+- Run Auditoría STEM horaria [51904320015](https://github.com/c2melendez/desafio-gramatical/actions/runs/51904320015): SUCCESS, intento 1. Jobs test 160474804690 y audit 160474857431, en éxito.
+- Run Revisión docente - GitHub Pages [51905289116](https://github.com/c2melendez/desafio-gramatical/actions/runs/51905289116): SUCCESS, intento 1.
+
+Estos recibos documentan la ejecución del corte; no conceden PASS ni acreditan selección integral de suites.
+
 ## Instrumentación y continuidad
 
 Huellas E2 de los lectores actualizados: `.github/scripts/implementation_audit.py` `dab65e4e88337e5853d59cd7a04d134c04e61e1f`; `.github/scripts/test_implementation_audit.py` `45c550c8daba3492a6bf9b0e6ea9e70fae48d66c`. El lector incluye STEM-10 sin añadir IDs ausentes ni alterar los cierres previos.
