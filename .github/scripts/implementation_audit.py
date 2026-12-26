@@ -205,7 +205,7 @@ RECEIPT_ARTIFACT_RE = re.compile(
     r"https://github\.com/([^/\s]+)/([^/\s]+)/actions/runs/(\d+)/artifacts/(\d+)"
 )
 RECEIPT_SHA_RE = re.compile(r"SHA-256\s+\W*([0-9a-f]{64})", re.IGNORECASE)
-STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12")
+STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13")
 
 STEM_AUDIT_SCOPE_NOTES = {
     "01": (
@@ -294,6 +294,13 @@ STEM_AUDIT_SCOPE_NOTES = {
         "pruebas nativas e invocación en CI. La observación es estática: no ejecuta navegadores, "
         "no mide tiempo de pared ni coste, no verifica estabilidad. No concede PASS, REUSE "
         "ni aceptación de producto."
+    ),
+    "13": (
+        "STEM-13: contrasta selección de controles por alcance y contenido, linaje exacto "
+        "base/head/primer padre, rechazo de cambios ajenos, restricciones de confianza y "
+        "publicación, pruebas nativas y ausencia de compuertas por nombre de rama histórico. "
+        "La observación es estática: no ejecuta workflows. No concede PASS, REUSE ni "
+        "aceptación de producto."
     ),
 }
 
@@ -1379,6 +1386,75 @@ def format_stem12_observation(obs):
     return lines
 
 
+def assess_stem13_observation(obs):
+    """Static STEM-13 scope/lineage control contrast; never authenticates E1 or product acceptance."""
+    required = {
+        "scope_selection": "SCOPE_SELECTION_MISSING",
+        "lineage_binding": "LINEAGE_BINDING_MISSING",
+        "foreign_change_rejection": "FOREIGN_CHANGE_REJECTION_MISSING",
+        "native_tests": "STEM13_NATIVE_TESTS_MISSING",
+        "trusted_publication": "TRUSTED_PUBLICATION_GUARD_MISSING",
+        "ci_invocation": "STEM13_RUNNER_NOT_IN_CI",
+    }
+    findings = []
+    if obs.get("checkout_incomplete"):
+        findings.append({"id":"CHECKOUT_INCOMPLETE","detail":"faltan instrumentos nativos STEM-13 en el checkout"})
+    for key, code in required.items():
+        if not obs.get(key):
+            findings.append({"id":code,"detail":key})
+    if obs.get("branch_name_gate"):
+        findings.append({"id":"BRANCH_NAME_GATE","detail":"compuertas por nombre de rama histórico: " + ", ".join(obs.get("branch_gate_files") or ["no listadas"])})
+    if obs.get("schema_lag"):
+        findings.append({"id":"PLAN_SCHEMA_LAG","detail":f"continuidad {obs.get('continuity_revision')} vs schema {obs.get('schema_revision')}"})
+    return {"mechanism":"STEM-13",
+            "implementation_observed":None if obs.get("checkout_incomplete") else all(obs.get(k) for k in required),
+            "evidence_validity":"NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
+            "product_acceptance":"NOT_GRANTED","findings":findings}
+
+
+def observe_play_stem13(root):
+    root=Path(root)
+    paths=[".github/workflows/ci.yml",".github/workflows/pages-docente.yml",
+           "scripts/preflight-changed-lint.sh","scripts/test-preflight-changed-lint.sh",
+           "scripts/wait-exact-ci.mjs","src/test/wait-exact-ci.test.ts",
+           "qa/certification/rdg/criterion-impact.mjs",
+           "qa/certification/rdg/production-batches.mjs",
+           "qa/certification/rdg/test-incremental-index.mjs",
+           "qa/certification/rdg/continuity-v242.json",
+           "qa/certification/rdg/plan.schema.json"]
+    if any(not (root/p).is_file() for p in paths):
+        return assess_stem13_observation({"checkout_incomplete":True})
+    ci,pages,preflight,preflight_tests,wait_ci,wait_tests,planner,batch,index_tests=[(root/p).read_text(encoding="utf-8") for p in paths[:9]]
+    continuity=json.loads((root/paths[9]).read_text(encoding="utf-8"))
+    schema_text=(root/paths[10]).read_text(encoding="utf-8")
+    schema=re.search(r'"const"\s*:\s*"([^"]+)"',schema_text)
+    workflows=root/".github/workflows"
+    branch_gate_files=sorted(p.name for p in workflows.glob("*.yml")
+                             if "head_ref ==" in p.read_text(encoding="utf-8"))
+    return assess_stem13_observation({
+        "scope_selection":all(x in preflight for x in ("--plan","full_lint","rev-parse --verify --quiet","git diff --quiet")) and "preflight-changed-lint.sh" in ci and all(x in planner for x in ("planCriterionImpact","source_ref")),
+        "lineage_binding":all(x in batch for x in ("observeContinuity","last.checkout===state.checkout","last.branch===state.branch")) and "head_sha" in wait_ci and "run_attempt" in wait_ci and "head_branch == 'main'" in pages and "head_repository.full_name == github.repository" in pages,
+        "foreign_change_rejection":all(x in index_tests for x in ("foreign","two ordinary moments","invalid shared continuity attempt","stale")),
+        "native_tests":all(x in preflight_tests for x in ("PASS full preflight","missing base")) and all(x in wait_tests for x in ("sin identidad verificable","trabajo ajeno o no exitoso")) and "STEM-06 Play: branch/SHA wait keeps attempt" in index_tests,
+        "trusted_publication":all(x in pages for x in ("workflow_run","conclusion == 'success'","event == 'push'","head_branch == 'main'","head_repository.full_name == github.repository","wait-exact-ci.mjs")),
+        "ci_invocation":("preflight-changed-lint.sh" in ci and "test-preflight-changed-lint.sh" in ci and "test-incremental-index.mjs" in ci and "wait-exact-ci.mjs" in pages),
+        "branch_name_gate":bool(branch_gate_files),
+        "branch_gate_files":branch_gate_files,
+        "continuity_revision":continuity.get("criteria_revision"),
+        "schema_revision":schema.group(1) if schema else None,
+        "schema_lag":bool(schema and continuity.get("criteria_revision")!=schema.group(1)),
+    })
+
+
+def format_stem13_observation(obs):
+    lines=["### Observación local STEM-13",
+           f"Implementación observada: **{obs['implementation_observed']}**. Vigencia: **{obs['evidence_validity']}**. Aceptación: **{obs['product_acceptance']}**.",
+           "La selección por alcance y el linaje en código/pruebas no conceden evidencia ni autorizan omitir controles."]
+    lines += [f"- {x['id']}: {x['detail']}" for x in obs["findings"]]
+    lines += ["Límite: no ejecuta workflows ni verifica ramas remotas; E1/E2 se cotejan por separado."]
+    return lines
+
+
 def audit_stem_receipts():
     """Read existing STEM fichas and verify their linked run/job/artifact metadata."""
     records = []
@@ -1399,7 +1475,7 @@ def audit_stem_receipts():
                 source_records.append(source)
 
     if not records:
-        return ["### Recibos STEM-01/02/03/04/05/06/07/08/09/10/11/12", "REVIEW: no se encontraron recibos enlazados en las fichas."]
+        return ["### Recibos STEM-01/02/03/04/05/06/07/08/09/10/11/12/13", "REVIEW: no se encontraron recibos enlazados en las fichas."]
 
     cache = {}
     results = []
@@ -1443,7 +1519,7 @@ def audit_stem_receipts():
 
     source_verified = sum(r["status"] == "VERIFIED_SOURCE" for r in source_results)
     lines = [
-        "### Recibos STEM-01/02/03/04/05/06/07/08/09/10/11",
+        "### Recibos STEM-01/02/03/04/05/06/07/08/09/10/11/12/13",
         f"Metadatos verificados: **{verified}/{len(results)}**. Esta comprobación no concede PASS, REUSE ni integración.",
         "",
         "| Mecanismo | Recibo | Run / job | Artefacto | SHA checkout | Estado |",
@@ -1539,6 +1615,7 @@ def main():
     stem10_lines = format_stem10_observation(observe_play_stem10(Path(".")))
     stem11_lines = format_stem11_observation(observe_play_stem11(Path(".")))
     stem12_lines = format_stem12_observation(observe_play_stem12(Path(".")))
+    stem13_lines = format_stem13_observation(observe_play_stem13(Path(".")))
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
@@ -1579,7 +1656,7 @@ def main():
             L.append(f"- {c['created_at']} · {c['user']['login']} · {c['html_url']}")
     L += ["", "_Generado por `.github/workflows/stem-audit.yml`. Solo cuenta lo que GitHub registra en la ventana; "
           "pruebas locales del agente y recibos anteriores no aparecen aquí por diseño._"]
-    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines + [""] + stem07_lines + [""] + stem08_lines + [""] + stem09_lines + [""] + stem10_lines + [""] + stem11_lines + [""] + stem12_lines)
+    body = "\n".join(L + [""] + receipt_lines + [""] + stem02_lines + [""] + stem03_lines + [""] + stem04_lines + [""] + stem05_lines + [""] + stem06_lines + [""] + stem07_lines + [""] + stem08_lines + [""] + stem09_lines + [""] + stem10_lines + [""] + stem11_lines + [""] + stem12_lines + [""] + stem13_lines)
 
     print(body)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

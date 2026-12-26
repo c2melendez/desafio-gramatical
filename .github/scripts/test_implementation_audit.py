@@ -705,6 +705,43 @@ class Stem12ObservationTests(unittest.TestCase):
         self.assertIn("STEM12_RUNNER_NOT_IN_CI",{x["id"] for x in obs["findings"]})
 
 
+class Stem13ObservationTests(unittest.TestCase):
+    def test_stem13_observation_and_scope(self):
+        self.assertIn("13", audit.STEM_RECEIPT_IDS)
+        self.assertIn("No concede PASS", audit.stem_audit_scope_notes(["13"])[0])
+        obs=audit.assess_stem13_observation({"scope_selection":True,"lineage_binding":True,
+             "foreign_change_rejection":True,"native_tests":True,
+             "trusted_publication":True,"ci_invocation":True,"branch_name_gate":False})
+        self.assertTrue(obs["implementation_observed"])
+        self.assertEqual(obs["evidence_validity"],"REVALIDACION_PENDIENTE")
+        self.assertEqual(obs["product_acceptance"],"NOT_GRANTED")
+        self.assertEqual(obs["findings"],[])
+
+    def test_stem13_detects_missing_controls(self):
+        obs=audit.assess_stem13_observation({"scope_selection":False,"lineage_binding":False,
+             "foreign_change_rejection":False,"native_tests":False,
+             "trusted_publication":False,"ci_invocation":False})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertTrue({"SCOPE_SELECTION_MISSING","LINEAGE_BINDING_MISSING",
+                         "FOREIGN_CHANGE_REJECTION_MISSING","STEM13_NATIVE_TESTS_MISSING",
+                         "TRUSTED_PUBLICATION_GUARD_MISSING","STEM13_RUNNER_NOT_IN_CI"}.issubset(ids))
+        self.assertFalse(obs["implementation_observed"])
+
+    def test_stem13_branch_name_gate_schema_lag_and_incomplete_checkout(self):
+        obs=audit.assess_stem13_observation({"scope_selection":True,"lineage_binding":True,
+             "foreign_change_rejection":True,"native_tests":True,
+             "trusted_publication":True,"ci_invocation":True,"branch_name_gate":True,
+             "branch_gate_files":["legacy.yml"],"schema_lag":True,
+             "continuity_revision":"7.11","schema_revision":"7.8"})
+        ids={x["id"] for x in obs["findings"]}
+        self.assertIn("BRANCH_NAME_GATE",ids)
+        self.assertIn("PLAN_SCHEMA_LAG",ids)
+        missing=audit.observe_play_stem13("/tmp/stem13-absent-play")
+        self.assertIsNone(missing["implementation_observed"])
+        self.assertEqual(missing["evidence_validity"],"NO_VERIFICADO")
+        self.assertIn("CHECKOUT_INCOMPLETE",{x["id"] for x in missing["findings"]})
+
+
 class Stem11PlannerBindingTests(unittest.TestCase):
     def test_play_observer_marker_matches_native_711_planner(self):
         with open("qa/certification/rdg/criterion-impact.mjs", encoding="utf-8") as f:
