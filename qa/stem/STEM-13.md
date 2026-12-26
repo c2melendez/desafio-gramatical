@@ -1,6 +1,6 @@
 # STEM-13 — Activación de controles por obligación y linaje · ADM Play
 
-**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `6122fddbfe6820025690917c5a62b0c1aa0eab53` (observación previa `fd18cda6190afdbd30610bbfc0bd670b667404b2`; publicación previa `68c9bf2f61c7804ebab1422268e87d9cbbb4b2aa`)  
+**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `3378137f88add0d14d0cf9a4736febb105879f55` (observación previa `fd18cda6190afdbd30610bbfc0bd670b667404b2`; anotación previa `6122fddbfe6820025690917c5a62b0c1aa0eab53`)  
 **Estado histórico del índice 2026-12-16:** `IMPLEMENTADO` / `VIGENTE` para el alcance entonces observado. **Resultado de esta auditoría:** implementación estructural observada; **vigencia actual REVALIDACIÓN PENDIENTE** por drift de E1 histórico frente a los blobs de main y por `PLAN_SCHEMA_LAG` (7.11 vs 7.8).  
 **Aceptación del producto:** NO CONCEDIDA. Esta ficha no concede PASS, C09, adjudicación semántica, publicación ni permiso para omitir CI.
 
@@ -61,6 +61,14 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 - [Run Revisión docente - GitHub Pages 51978465303](https://github.com/c2melendez/desafio-gramatical/actions/runs/51978465303) · SUCCESS · evento `workflow_run` sobre `6122fddb`; jobs build `160709186494` y deploy `160709913457`, en éxito; [artefacto github-pages 17923564493](https://github.com/c2melendez/desafio-gramatical/actions/runs/51978465303/artifacts/17923564493) · SHA-256 `36250974d3dcf89253c611822daf1722907232e20725abcfb48eca4e3208848b`.
 - Estos recibos documentan CI sobre el commit que anota los recibos en ficha y HTML; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE y `PLAN_SCHEMA_LAG` continúa.
 
+## Recibos E1 del commit que anota los recibos de anotación (2026-12-26)
+
+- Recibo E1: [Run 51979138794 / job M4 160711583630](https://github.com/c2melendez/desafio-gramatical/actions/runs/51979138794/job/160711583630) / [artefacto m4-real-browser-privacy-accessibility 17923404488](https://github.com/c2melendez/desafio-gramatical/actions/runs/51979138794/artifacts/17923404488) · intento **1** · SUCCESS · rama `main` · checkout `3378137f88add0d14d0cf9a4736febb105879f55` · SHA-256 `0a1703bb3f737c9f598b9a030a829d9b4676af82f4622df60e744a94372d772f`.
+- Run Verificar Academia PHUMA Play [51979138794](https://github.com/c2melendez/desafio-gramatical/actions/runs/51979138794): SUCCESS, intento 1, evento `push`; jobs preflight `160711343650`, M4 `160711583630` y verificar `160711583745`, en éxito. [Artefacto m0-auditoria 17924422015](https://github.com/c2melendez/desafio-gramatical/actions/runs/51979138794/artifacts/17924422015) · SHA-256 `f599cac8ce5e0d39ab28a05e0c7e69434873931c43e64fcb5ba22ba9bc5d0f26`. [Artefacto phuma-rdg-incremental-work-queue 17924236790](https://github.com/c2melendez/desafio-gramatical/actions/runs/51979138794/artifacts/17924236790) · SHA-256 `a0f532411810021a4148c6ffc1c7b96d984d2dc615c6fd405cf794908d47c7f9`. [Artefacto stem-policy-drift 17923759673](https://github.com/c2melendez/desafio-gramatical/actions/runs/51979138794/artifacts/17923759673) · SHA-256 `38ca18ef2dd7e72b0901b14702b629f5c5e52e3b5047b5a60ca9fd327606235e`. [Artefacto m0-inventario 17923429227](https://github.com/c2melendez/desafio-gramatical/actions/runs/51979138794/artifacts/17923429227) · SHA-256 `6ea320781577b4c0ffd08501baa4cc4a93f266ef9649c5ae49f27ec7a1113bd5`.
+- [Run Auditoría STEM horaria 51979138855 / job test 160711343647](https://github.com/c2melendez/desafio-gramatical/actions/runs/51979138855/job/160711343647) · intento 1 · SUCCESS · evento `push` · job audit `160711513450`; ejecuta 66 pruebas, publica la observación local STEM-13 y no adjunta artefactos.
+- [Run Revisión docente - GitHub Pages 51980086563](https://github.com/c2melendez/desafio-gramatical/actions/runs/51980086563) · SUCCESS · evento `workflow_run` sobre `3378137f`, intento 1; jobs build `160714296927` y deploy `160715212065`, en éxito; [artefacto github-pages 17924795817](https://github.com/c2melendez/desafio-gramatical/actions/runs/51980086563/artifacts/17924795817) · SHA-256 `4bcbdf4584945426fdc433ec72926d78121477f6c919932b4d3fce4e2b46afac`.
+- Estos recibos documentan CI sobre el commit que anota los recibos de anotación en ficha y HTML; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE y `PLAN_SCHEMA_LAG` continúa.
+
 ## 4. Hallazgos
 
 | ID | Hallazgo | Evidencia / límite | Estado |
@@ -89,7 +97,7 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 | Incorporar STEM-13 a `implementation_audit.py`, contrastar selección por alcance, linaje exacto, rechazo de cambios ajenos, restricciones de confianza/publicación y ausencia de compuertas por nombre de rama. | CORREGIDA_CANDIDATA; observación local sin ausencias salvo `PLAN_SCHEMA_LAG`; pendiente CI del commit que la publica |
 | Mantener la decisión de alcance y linaje en prueba, recibo y publicación sin usar el nombre de rama como autoridad. | OBSERVADO en Play; `preflight` y `wait-exact-ci` fallan cerrados |
 | Demostrar ejecución real en una rama sucesora, cambio ajeno, cambio indirecto y recibo ausente en entorno permitido. | PARCIAL: cubierto por pruebas nativas; falta ejecución real de sucesor en CI |
-| Renovar E1 sobre el HEAD sucesor cuando cambien los instrumentos. | PARCIAL: recibo histórico del PR 500; recibos del observador `fd18cda6` (run 51975511670, M4 160700043405, artefacto 17923096157) y del commit de anotación `6122fddb` (run 51977514363, M4 160706338163, artefacto 17924280526) anotados; recibos del nuevo commit de anotación pendientes de CI |
+| Renovar E1 sobre el HEAD sucesor cuando cambien los instrumentos. | PARCIAL: recibo histórico del PR 500; recibos del observador `fd18cda6` (run 51975511670, M4 160700043405, artefacto 17923096157), del commit de anotación `6122fddb` (run 51977514363, M4 160706338163, artefacto 17924280526) y del commit que anota esos recibos `3378137f` (run 51979138794, M4 160711583630, artefacto 17923404488) anotados; recibos del nuevo commit de anotación pendientes de CI |
 | Reconciliar 7.11 con `plan.schema.json` 7.8. | ABIERTA; observador reporta `PLAN_SCHEMA_LAG` |
 
 ## Conformidad operativa transversal
