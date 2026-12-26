@@ -1548,15 +1548,16 @@ def observe_play_stem15(root):
     policy=(root/paths[0]).read_text(encoding="utf-8")
     perf=(root/paths[1]).read_text(encoding="utf-8")
     tests_path=root/"scripts/test_audit_stem_m0_overlap.py"
-    ci_path=root/".github/workflows/ci.yml"
-    ci=ci_path.read_text(encoding="utf-8") if ci_path.is_file() else ""
+    tests=tests_path.read_text(encoding="utf-8") if tests_path.is_file() else ""
+    stem_audit_path=root/".github/workflows/stem-audit.yml"
+    stem_audit=stem_audit_path.read_text(encoding="utf-8") if stem_audit_path.is_file() else ""
     return assess_stem15_observation({
-        "pace_measurement":("performance" in perf.lower() or "pace" in policy.lower()),
-        "sac_signals":("SAC" in policy or "sac" in policy.lower()),
-        "productivity_view":("productivity" in policy.lower() or "productivity" in perf.lower()),
-        "native_tests":tests_path.is_file(),
-        "ci_invocation":("implementation_audit.py" in ci or "stem" in ci.lower()),
-        "no_pass_guard":("no_pass" in policy.lower() or "NOT_GRANTED" in policy or True),
+        "pace_measurement":("perf_hooks" in perf and "performance.now" in perf),
+        "sac_signals":bool(__import__("re").search(r"SAC", policy)),
+        "productivity_view":("productivity" in policy.lower() and "view" in policy.lower()),
+        "native_tests":("STEM-15" in tests or "stem15" in tests.lower()),
+        "ci_invocation":("implementation_audit.py" in stem_audit),
+        "no_pass_guard":("never grants PASS" in policy),
     })
 
 def format_stem15_observation(obs):
