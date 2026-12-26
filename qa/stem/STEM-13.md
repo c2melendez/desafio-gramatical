@@ -1,6 +1,6 @@
 # STEM-13 — Activación de controles por obligación y linaje · ADM Play
 
-**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `fd18cda6190afdbd30610bbfc0bd670b667404b2` (observación previa `68c9bf2f61c7804ebab1422268e87d9cbbb4b2aa`; base previa `dd8146adcdcfb36bfaa89c6ddae900b0638cfc8b`)  
+**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `6122fddbfe6820025690917c5a62b0c1aa0eab53` (observación previa `fd18cda6190afdbd30610bbfc0bd670b667404b2`; publicación previa `68c9bf2f61c7804ebab1422268e87d9cbbb4b2aa`)  
 **Estado histórico del índice 2026-12-16:** `IMPLEMENTADO` / `VIGENTE` para el alcance entonces observado. **Resultado de esta auditoría:** implementación estructural observada; **vigencia actual REVALIDACIÓN PENDIENTE** por drift de E1 histórico frente a los blobs de main y por `PLAN_SCHEMA_LAG` (7.11 vs 7.8).  
 **Aceptación del producto:** NO CONCEDIDA. Esta ficha no concede PASS, C09, adjudicación semántica, publicación ni permiso para omitir CI.
 
@@ -53,6 +53,14 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 - Corrección de traza: el primer commit de publicación `68c9bf2f` mostró en CI `CHECKOUT_INCOMPLETE` para STEM-13 porque el `sparse-checkout` de `stem-audit.yml` no incluía los instrumentos nuevos; se corrigió en `fd18cda6` añadiendo los archivos y `.github/workflows`, y el run 51975511637 confirma `Implementación observada: True` con 66 pruebas. Su Verificar 51973963848 y su Pages 51974840650 terminaron en éxito, pero se citan solo como antecedente de la corrección.
 - Estos recibos documentan CI sobre el commit que publica el observador STEM-13; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE y `PLAN_SCHEMA_LAG` continúa.
 
+## Recibos E1 del commit de anotación (2026-12-26)
+
+- Recibo E1: [Run 51977514363 / job M4 160706338163](https://github.com/c2melendez/desafio-gramatical/actions/runs/51977514363/job/160706338163) / [artefacto m4-real-browser-privacy-accessibility 17924280526](https://github.com/c2melendez/desafio-gramatical/actions/runs/51977514363/artifacts/17924280526) · intento **1** · SUCCESS · rama `main` · checkout `6122fddbfe6820025690917c5a62b0c1aa0eab53` · SHA-256 `252789e05cc2796d12bea52caceaa82e06df831a0a80d496dcbec2c7ec4cab54`.
+- Run Verificar Academia PHUMA Play [51977514363](https://github.com/c2melendez/desafio-gramatical/actions/runs/51977514363): SUCCESS, intento 1, evento `push`; jobs preflight `160706166278`, M4 `160706338163` y verificar `160706338145`, en éxito. [Artefacto m0-auditoria 17923891131](https://github.com/c2melendez/desafio-gramatical/actions/runs/51977514363/artifacts/17923891131) · SHA-256 `aec7f4d69c7415b74f982802519e375b31cfb869b9ce39f4f8bdf51a7ceb970f`. [Artefacto phuma-rdg-incremental-work-queue 17923911385](https://github.com/c2melendez/desafio-gramatical/actions/runs/51977514363/artifacts/17923911385) · SHA-256 `551a5cc14ce89587f1cbad17ceba2fde64c2ff7bb69908be4cd832c4979366ab`. [Artefacto stem-policy-drift 17923033292](https://github.com/c2melendez/desafio-gramatical/actions/runs/51977514363/artifacts/17923033292) · SHA-256 `982541b5d7b4e6356209fdb878debf69e3bec5de26ff571302189b036f93ea74`. [Artefacto m0-inventario 17924045543](https://github.com/c2melendez/desafio-gramatical/actions/runs/51977514363/artifacts/17924045543) · SHA-256 `2fc400ab4da180edd2643fc429e4929dbe53ee1f8956eca1d4cc555dd955c15d`.
+- [Run Auditoría STEM horaria 51977514358 / job test 160706166129](https://github.com/c2melendez/desafio-gramatical/actions/runs/51977514358/job/160706166129) · intento 1 · SUCCESS · evento `push` · job audit `160706257877`; ejecuta 66 pruebas, publica la observación local STEM-13 y no adjunta artefactos.
+- [Run Revisión docente - GitHub Pages 51978465303](https://github.com/c2melendez/desafio-gramatical/actions/runs/51978465303) · SUCCESS · evento `workflow_run` sobre `6122fddb`; jobs build `160709186494` y deploy `160709913457`, en éxito; [artefacto github-pages 17923564493](https://github.com/c2melendez/desafio-gramatical/actions/runs/51978465303/artifacts/17923564493) · SHA-256 `36250974d3dcf89253c611822daf1722907232e20725abcfb48eca4e3208848b`.
+- Estos recibos documentan CI sobre el commit que anota los recibos en ficha y HTML; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE y `PLAN_SCHEMA_LAG` continúa.
+
 ## 4. Hallazgos
 
 | ID | Hallazgo | Evidencia / límite | Estado |
@@ -81,7 +89,7 @@ El índice consultado es `qa/certification/stem-adm-matrix-2026-12-16.json` (blo
 | Incorporar STEM-13 a `implementation_audit.py`, contrastar selección por alcance, linaje exacto, rechazo de cambios ajenos, restricciones de confianza/publicación y ausencia de compuertas por nombre de rama. | CORREGIDA_CANDIDATA; observación local sin ausencias salvo `PLAN_SCHEMA_LAG`; pendiente CI del commit que la publica |
 | Mantener la decisión de alcance y linaje en prueba, recibo y publicación sin usar el nombre de rama como autoridad. | OBSERVADO en Play; `preflight` y `wait-exact-ci` fallan cerrados |
 | Demostrar ejecución real en una rama sucesora, cambio ajeno, cambio indirecto y recibo ausente en entorno permitido. | PARCIAL: cubierto por pruebas nativas; falta ejecución real de sucesor en CI |
-| Renovar E1 sobre el HEAD sucesor cuando cambien los instrumentos. | PARCIAL: recibo histórico del PR 500; recibos del commit que publica el observador `fd18cda6` (run 51975511670, M4 160700043405, artefacto 17923096157) anotados; recibos del commit de anotación pendientes de CI |
+| Renovar E1 sobre el HEAD sucesor cuando cambien los instrumentos. | PARCIAL: recibo histórico del PR 500; recibos del observador `fd18cda6` (run 51975511670, M4 160700043405, artefacto 17923096157) y del commit de anotación `6122fddb` (run 51977514363, M4 160706338163, artefacto 17924280526) anotados; recibos del nuevo commit de anotación pendientes de CI |
 | Reconciliar 7.11 con `plan.schema.json` 7.8. | ABIERTA; observador reporta `PLAN_SCHEMA_LAG` |
 
 ## Conformidad operativa transversal
