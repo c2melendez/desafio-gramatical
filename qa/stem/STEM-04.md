@@ -136,3 +136,13 @@ H-04-02 · R-04-02/04 · El auditor aceptaba una mención de M0 sin consumo. Aho
 H-04-03 · R-04-05 · Sin ahorro causal medido. Revalidar ante cambios del contrato, productor o pruebas. El esquema de plan 7.8 no sustituye los criterios 7.11. H-04-05 · R-04-06 · conservar la medición por pareja de [STEM-03](STEM-03.md) y sus dos obligaciones. Sin traslado entre consumidores. SAC sin ventanas comparables para medir ahorro. Δ 0 ID. Sin PASS, REUSE ni publicación de producto.
 
 **Próxima acción** AP-04 · Comprobar en contract QA la huella del informe M0 en la cola de main, el ZIP nativo y los controles de mutación. Si difieren, revisar el alcance completo. Consultar el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html) para el cierre transversal posterior a esta revisión.
+
+### AP-04 · 27-dic-2026 · 12:02 Honduras · verificación integrada
+
+**IMPLEMENTADO — VIGENTE** en main `44bdc40af1e5bb6df5dd760c81dbc5383f0d7e17`. El [informe de Academia_Play](https://github.com/c2melendez/Academia_Play/actions/runs/52148880414/artifacts/17991487220) en 9455d14c confirmó el contrato y los dos controles. Sin rutas pendientes para AP-04.
+
+[M0 integrado](https://github.com/c2melendez/desafio-gramatical/actions/runs/52146924981/job/161248816820) · [ZIP 17991501618](https://github.com/c2melendez/desafio-gramatical/actions/runs/52146924981/artifacts/17991501618) · SHA-256 `c55b61457f27771eb43132112cffa2ae51ed68723bf8be146e28239479266c55`
+
+H-04-01/02/04/06 y R-04-01 a 04 verificados en el alcance. La [cola 7.11](https://github.com/c2melendez/desafio-gramatical/actions/runs/52146924981/artifacts/17990314625) y el ZIP coinciden en la huella del informe. Se conservan 2.329 ID, 31 obligaciones y 29 ejecuciones. H-04-03/05 y R-04-05/06 mantienen la distinción de versiones y el control entre workflows. Sin nuevos PASS ni REUSE.
+
+**Próxima acción** AP-04 · Revisar si cambia el ejecutor, sus entradas o el contrato. Conservar el control amplio ante evidencia incompleta y esperar la proyección programada de la ficha.
