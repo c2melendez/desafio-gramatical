@@ -136,3 +136,9 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Auditor de entrada](https://github.com/c2melendez/desafio-gramatical/actions/runs/52040913529/job/160909251209) · 1 metadatos verificados, 0 huellas verificadas y 0 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_23243356. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia PARCIAL en 1a6416b6. Se conserva el historial local. Sin nueva aceptación.
 
 **Próxima acción** 26-dic-2026 · AP-03 · main 23243356 · REVIEW. Δ 0 cierres. Identidad bilateral parcial. Recuperar #387 PAA, fallos 51444068046 y 51444068315. Sin transferencia.
+
+### AP-03 · 26-dic-2026 · 617a6d78
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024390/job/160929002115) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_617a6d78. Tras #570, 1 metadatos y 0 huellas verificadas, 0 filas REVIEW. H-03-03 · #387 recuperado. R143 fija dos scripts. Verificar corrección candidata con R54 y admisión completa. Δ 0 cierres. Sin PASS ni REUSE.
+
+[Índice R52](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024411/artifacts/17950612761) · PAA #387 f830bd35 · R54 52047517537 y bilateral 52047517500 superados. Play R52 17950612761 y 17709891019 iguales salvo checkout. 450 ID Play, 30 PAA en Operaciones. Sin extrapolación. Verificar árbol integrado.

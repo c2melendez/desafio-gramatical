@@ -130,3 +130,11 @@ Cabeza 9441469be50f3b55bf65a9fa0f5243152eca00b4 · revisión de integración del
 python -m unittest discover -s .github/scripts · Stem05SourceBindingTests · 6 fallos antes, 79 pruebas correctas después. E1 acredita la entrada. Confirmar el parche con el auditor de main. Las filas antiguas ambiguas requieren cotejo individual.
 
 **Próxima acción** 26-dic-2026 · AP-05 · main 23243356 · REVIEW. Δ 0 cierres. H-05-04 · R-05-03 abierta. El primer E1 podía atribuir E2 a otro SHA. Corrección candidata en 01/05. Exigir referencia por artefacto si hay varios SHA. Confirmar la salida integrada.
+
+### AP-05 · 26-dic-2026 · 617a6d78
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024390/job/160929002115) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_617a6d78. Tras #570, 5 metadatos y 3 huellas verificadas, 7 filas REVIEW. H-05-04 · lector E2 integrado. R-05-03 pendiente por fuentes incompletas. Δ 0 cierres. Sin PASS ni REUSE.
+
+[Cola E1](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024411/artifacts/17949974604) · H-05-02 / R-05-03 · CORREGIDA_CANDIDATA en cell-ce01-dependency-evidence.mjs e incremental-index.mjs. Grafo exacto de 18 archivos verificado, igual en 17948407446 y 17949974604. La referencia antigua devolvía null. Nueva observación de las dos afirmaciones conservadas por ID solo en verificar, con productor, oráculo y entorno exactos. Control local de 9 ID y 18 afirmaciones, 20 negativos de entorno, importación y huellas. Mantener fresh_recheck agregado nulo y primera afirmación sin nueva adjudicación. Verificar node_identity.retained_assertions en el ZIP de main y conservar el control amplio.
+
+REVIEW · stem_sync.py bloqueado en UNI STEM-02, blob 85e6dd6c0c4fa10daa623627290b1152a44540f9, byte 0xf3 en posición 86. Coordinador UNI debe revisar codificación y restaurar bloque UTF-8. Recalcular las 75 celdas con SINCRONIZACION.md. Conservar HTML anterior y corte 51479359723.

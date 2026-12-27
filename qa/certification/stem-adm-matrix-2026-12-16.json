@@ -1958,5 +1958,329 @@
         "net_pass": 0
       }
     }
+  },
+  "stem_revalidation_20261226_617a6d78": {
+    "date": "2026-12-26",
+    "project": "ADM",
+    "checkout": "617a6d78b5441c5fee02f1be500f335169da99d3",
+    "branch": "main",
+    "authority": "STEM y ADM v2.2 @8c4c3ef0f56b98d03575b644506885c9c3356fc6",
+    "previous": "stem_revalidation_20261226_23243356",
+    "audit": {
+      "run": 52047024390,
+      "job": 160929002115,
+      "path": ".github/scripts/implementation_audit.py",
+      "observed": "26 VERIFIED_METADATA, 47 VERIFIED_SOURCE, 46 REVIEW"
+    },
+    "coordinator": {
+      "run": 51479359723,
+      "artifact": 17724688023,
+      "observation": 17724513275,
+      "policy": 17723444290,
+      "checkout": "1a6416b63b77b7d98051a39a529c6f2fa296784d",
+      "branch": "main",
+      "contract": "INTEROPERABILITY_VERIFIED",
+      "reconciliation": "MATCHED",
+      "current": false,
+      "adm_reconciliation": "REVIEW"
+    },
+    "sync": "REVIEW · stem_sync.py bloqueado en UNI STEM-02, blob 85e6dd6c0c4fa10daa623627290b1152a44540f9, byte 0xf3 en posición 86. Coordinador UNI debe revisar codificación y restaurar bloque UTF-8. Recalcular las 75 celdas con SINCRONIZACION.md. Conservar HTML anterior y corte 51479359723.",
+    "pace": "MEASURE_AND_CONTINUE · SAC_WINDOW_REVIEW. pace.py MEASURE, sin ventanas comparables, coste y conversión UNKNOWN.",
+    "mechanisms": {
+      "STEM-01": {
+        "cell": "AP-01",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "617a6d78b5441c5fee02f1be500f335169da99d3",
+        "branch": "main",
+        "decision": "E2 por artefacto E1 integrado. Mantener REVIEW donde falta checkout unívoco.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "REVALIDACIÓN PENDIENTE",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 5,
+          "verified": 2,
+          "reviews": 8
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_23243356.mechanisms.STEM-01"
+      },
+      "STEM-02": {
+        "cell": "AP-02",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "617a6d78b5441c5fee02f1be500f335169da99d3",
+        "branch": "main",
+        "decision": "Sin cambio de implementación. Conservar pendiente y acción del corte anterior.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 3,
+          "reviews": 1
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_23243356.mechanisms.STEM-02"
+      },
+      "STEM-03": {
+        "cell": "AP-03",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "617a6d78b5441c5fee02f1be500f335169da99d3",
+        "branch": "main",
+        "decision": "PAA #387 f830bd35 · R54 52047517537 y bilateral 52047517500 superados. Play R52 17950612761 y 17709891019 iguales salvo checkout. 450 ID Play, 30 PAA en Operaciones. Sin extrapolación. Verificar árbol integrado.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "PARCIAL",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 0,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_23243356.mechanisms.STEM-03"
+      },
+      "STEM-04": {
+        "cell": "AP-04",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "617a6d78b5441c5fee02f1be500f335169da99d3",
+        "branch": "main",
+        "decision": "Sin cambio de implementación. Conservar pendiente y acción del corte anterior.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "REVALIDACIÓN PENDIENTE",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 7,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_23243356.mechanisms.STEM-04"
+      },
+      "STEM-05": {
+        "cell": "AP-05",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "617a6d78b5441c5fee02f1be500f335169da99d3",
+        "branch": "main",
+        "decision": "H-05-02 / R-05-03 · CORREGIDA_CANDIDATA en cell-ce01-dependency-evidence.mjs e incremental-index.mjs. Grafo exacto de 18 archivos verificado, igual en 17948407446 y 17949974604. La referencia antigua devolvía null. Nueva observación de las dos afirmaciones conservadas por ID solo en verificar, con productor, oráculo y entorno exactos. Control local de 9 ID y 18 afirmaciones, 20 negativos de entorno, importación y huellas. Mantener fresh_recheck agregado nulo y primera afirmación sin nueva adjudicación. Verificar node_identity.retained_assertions en el ZIP de main y conservar el control amplio.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "PARCIAL",
+        "audit_input": {
+          "metadata": 5,
+          "verified": 3,
+          "reviews": 7
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_23243356.mechanisms.STEM-05"
+      },
+      "STEM-06": {
+        "cell": "AP-06",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "617a6d78b5441c5fee02f1be500f335169da99d3",
+        "branch": "main",
+        "decision": "Sin cambio de implementación. Conservar pendiente y acción del corte anterior.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 7
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_23243356.mechanisms.STEM-06"
+      },
+      "STEM-07": {
+        "cell": "AP-07",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "617a6d78b5441c5fee02f1be500f335169da99d3",
+        "branch": "main",
+        "decision": "Sin cambio de implementación. Conservar pendiente y acción del corte anterior.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 4
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_23243356.mechanisms.STEM-07"
+      },
+      "STEM-08": {
+        "cell": "AP-08",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "617a6d78b5441c5fee02f1be500f335169da99d3",
+        "branch": "main",
+        "decision": "Sin cambio de implementación. Conservar pendiente y acción del corte anterior.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 5
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_23243356.mechanisms.STEM-08"
+      },
+      "STEM-09": {
+        "cell": "AP-09",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "617a6d78b5441c5fee02f1be500f335169da99d3",
+        "branch": "main",
+        "decision": "Sin cambio de implementación. Conservar pendiente y acción del corte anterior.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 10
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_23243356.mechanisms.STEM-09"
+      },
+      "STEM-10": {
+        "cell": "AP-10",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "617a6d78b5441c5fee02f1be500f335169da99d3",
+        "branch": "main",
+        "decision": "Sin cambio de implementación. Conservar pendiente y acción del corte anterior.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 12,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_23243356.mechanisms.STEM-10"
+      },
+      "STEM-11": {
+        "cell": "AP-11",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "617a6d78b5441c5fee02f1be500f335169da99d3",
+        "branch": "main",
+        "decision": "Sin cambio de implementación. Conservar pendiente y acción del corte anterior.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 1,
+          "reviews": 4
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_23243356.mechanisms.STEM-11"
+      },
+      "STEM-12": {
+        "cell": "AP-12",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "617a6d78b5441c5fee02f1be500f335169da99d3",
+        "branch": "main",
+        "decision": "Sin cambio de implementación. Conservar pendiente y acción del corte anterior.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 5,
+          "verified": 8,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_23243356.mechanisms.STEM-12"
+      },
+      "STEM-13": {
+        "cell": "AP-13",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "617a6d78b5441c5fee02f1be500f335169da99d3",
+        "branch": "main",
+        "decision": "Sin cambio de implementación. Conservar pendiente y acción del corte anterior.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 4,
+          "verified": 11,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_23243356.mechanisms.STEM-13"
+      },
+      "STEM-14": {
+        "cell": "AP-14",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "617a6d78b5441c5fee02f1be500f335169da99d3",
+        "branch": "main",
+        "decision": "Sin cambio de implementación. Conservar pendiente y acción del corte anterior.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 2,
+          "verified": 0,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_23243356.mechanisms.STEM-14"
+      },
+      "STEM-15": {
+        "cell": "AP-15",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "617a6d78b5441c5fee02f1be500f335169da99d3",
+        "branch": "main",
+        "decision": "MEASURE_AND_CONTINUE · SAC_WINDOW_REVIEW. pace.py MEASURE, sin ventanas comparables, coste y conversión UNKNOWN.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_23243356.mechanisms.STEM-15"
+      }
+    },
+    "e1": {
+      "run": 52047024411,
+      "job": 160929091506,
+      "artifact": 17949974604,
+      "sha256": "6c12429e9607e5fe23214821049db8163ddd9f1f3239940325d7821a876b6b8f",
+      "command": "node --import ./scripts/ts-resolve.mjs qa/certification/rdg/incremental-index.mjs",
+      "exit": 0
+    },
+    "queue": "2329 → 2329. fronts y dispatch idénticos frente a 17948407446. Célula CE01, B histórico UNBOUND, diez vínculos ausentes. Sin despacho ni adjudicación."
   }
 }
