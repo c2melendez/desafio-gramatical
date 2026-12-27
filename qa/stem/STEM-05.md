@@ -154,3 +154,25 @@ H-05-04 · Procedencia E1 y E2 del productor. La auditoría se cita por separado
 | `qa/certification/rdg/cell-ce01-dependency-evidence.mjs` | `26da6dd7cac1f99d0bf2f6f01c889856f779b36e` | E1=17951598727 |
 | `qa/certification/rdg/incremental-index.mjs` | `3206da09ba03fa1cbdc867c67be2cb346e03774d` | E1=17951598727 |
 | `qa/certification/rdg/test-incremental-index.mjs` | `067ffc8e28b68c03e5522eefbf4bd8b46782904d` | E1=17951598727 |
+
+### AP-05 · 27-dic-2026 · ADM · vigencia de evidencia
+
+Main `5c0418c5133bc4f4e5c783d9a601ac11805a4593` · STEM y ADM v2.2 · Academia_Play 9455d14c · [índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_05.
+
+[Productor 7.11](https://github.com/c2melendez/desafio-gramatical/actions/runs/52150633715/job/161260790585) · [ZIP 17993165044](https://github.com/c2melendez/desafio-gramatical/actions/runs/52150633715/artifacts/17993165044) · intento 1 · SHA-256 `45083ef5324be15efacbc986b3aac575923633923c4eaa1f7e6a4ff810c38727`
+
+| Entrada observada | Blob Git | Recibo |
+|---|---|---|
+| `qa/certification/rdg/criterion-impact.mjs` | `373801bf5ea791131fe7c4b583e4ef88c5d07799` | E1=17993165044 |
+| `qa/certification/rdg/incremental-index.mjs` | `5f141c825255ad2dc0775cf940ce9832bffb8bdd` | E1=17993165044 |
+| `qa/certification/rdg/test-incremental-index.mjs` | `c6a628f8cadeb5ed8668f85d41da826cafbb2459` | E1=17993165044 |
+| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` | E1=17993165044 |
+| `qa/certification/rdg/cell-ce01-dependency-evidence.mjs` | `26da6dd7cac1f99d0bf2f6f01c889856f779b36e` | E1=17993165044 |
+| `qa/certification/rdg/production-batches.mjs` | `6fbf42256050a192ad4c60e847b9143521feaf02` | E1=17993165044 |
+| `qa/certification/rdg/test-criterion-source-binding.mjs` | `76579f665eca6a2cd2f518b78a2b1c62ebd58d0c` | E1=17993165044 |
+
+H-05-01/02 · R-05-02/03 · 2.329 ID en siete frentes. 10.800 criterios con fuente vinculada, 6.858 ausentes, 902 históricos y 72 con política incompleta. La comparación conserva el baseline admitido. Lee los bytes de fuente, contrasta A–H por ID y la huella del conjunto de dependencias. En `qa/certification/rdg/test-incremental-index.mjs` y `.github/scripts/test_implementation_audit.py` se prueban sustituciones, duplicados, referencias caducadas y desconexión del consumidor. Corrección candidata hasta comprobar E1 integrado.
+
+H-05-03 · R-05-05 · Célula B conserva diez vínculos históricos ausentes. Las 18 afirmaciones observadas no adjudican la primera. 7.8 identifica el esquema del plan y 7.11 los criterios. H-05-05 · R-05-06 · mantener las mediciones de STEM-03 y M0. Sin ventanas SAC comparables ni ahorro atribuido. R-05-07/08 · Δ 0 ID, sin PASS ni REUSE.
+
+**Próxima acción** H-05-04/06 · R-05-01/04 · Cotejar la salida stem05 con el ZIP integrado y sus controles. Mantener revisión amplia ante fuentes o dependencias incompletas. Recuperar ejecuciones equivalentes. Consultar el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html) para la verificación transversal. Proyección automática pendiente.

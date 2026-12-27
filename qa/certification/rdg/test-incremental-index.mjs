@@ -2459,3 +2459,31 @@ test('STEM-04: bind native M0 and reject stale, partial or substituted obligatio
   assert.equal(run(bad).dispatch_authorized,false);
  }
 });
+
+import {createHash as stem05Crypto} from 'node:crypto';
+
+import {planStem05Review} from './criterion-impact.mjs';
+test('STEM-05: compare sources and dependencies without granting reuse',()=>{
+ const checkout='b'.repeat(40);
+ const h='a'.repeat(64);
+ const sha=value=>stem05Crypto('sha256').update(JSON.stringify(value)).digest('hex');
+ const row={id:'id',content_sha256:h,live_content_sha256:h,criteria:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,
+  {criteria_revision:'7.11',content_sha256:h,dependency_sha256:h,status:'MISSING_7_11',source_hashes:[],source_set_sha256:null}]))};
+ const front={entries:[row],criterion_evidence_index:[row],current_dependency_hashes:{test:h}};
+ const reference={repository:'c2melendez/desafio-gramatical',checkout:'5c0418c5133bc4f4e5c783d9a601ac11805a4593',reference:{artifact:123,sha256:'45083ef5324be15efacbc986b3aac575923633923c4eaa1f7e6a4ff810c38727'},
+  groups:[Object.fromEntries([...'ABCDEFGH'].map(k=>[k,sha([['id',h,h,'MISSING_7_11',null,[]]])]))],
+  dependency_sha256:sha([[['test',h]]])};
+ const run=(f=front,r=reference)=>planStem05Review(checkout,[f],()=>JSON.stringify({stem_revalidation_20261227_05:r}));
+ assert.equal(run().reason,'MATCHED_WITH_RESIDUALS');
+ assert.equal(run().reuse_authorized,false);
+ assert.equal(run().decision,'REVIEW_FULL_NATIVE_SCOPE');
+ assert.equal(run(front,{...reference,dependency_sha256:h}).reason,'DEPENDENCY_CHANGED');
+ assert.deepEqual(run(front,{...reference,groups:[{...reference.groups[0],B:h}]}).changed,[[0,'B']]);
+ assert.equal(run(front,{...reference,checkout:checkout.replace(/b/g,'c')}).reason,'INVALID_OR_MISSING_EVIDENCE');
+ for(const change of [f=>f.entries=[],f=>delete f.criterion_evidence_index[0].criteria.H,
+  f=>{f.entries.push(row);f.criterion_evidence_index.push(row)},
+  f=>f.criterion_evidence_index[0].criteria.A.source_hashes.push({source_ref:'test',source_sha256:h})]){
+  const f=structuredClone(front);change(f);
+  assert.equal(run(f).reason,'INVALID_OR_MISSING_EVIDENCE');
+ }
+});

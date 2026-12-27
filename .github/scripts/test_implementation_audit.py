@@ -1027,6 +1027,14 @@ class Native04Tests(unittest.TestCase):
             self.assertEqual(audit.source_checkout(src, rows), expected)
 
 
+    def test_native05_consumer(self):
+        planner = "export function planStem05Review( cache.get(p)===h REVIEW_FULL_NATIVE_SCOPE"
+        call = "stem05:planStem05Review(inventory.sha,result)"
+        self.assertTrue(audit.stem05_binding(planner, call))
+        self.assertFalse(audit.stem05_binding("STEM-05", call))
+        self.assertFalse(audit.stem05_binding(planner, "incremental"))
+        self.assertFalse(audit.stem05_binding(planner.replace("===h", "!==h"), call))
+
     def test_native04_wrong_producer(self):
         row = dict(stem_id="04", repository=audit.REPO, run_id=1, job_id=2,
                    artifact_id=3, declared_sha256="a"*64)
