@@ -113,3 +113,20 @@ Cabeza 9441469be50f3b55bf65a9fa0f5243152eca00b4 · revisión de integración del
 [Trabajo 160903451576](https://github.com/c2melendez/desafio-gramatical/actions/runs/52039052629/job/160903451576) · [ZIP 17947499128](https://github.com/c2melendez/desafio-gramatical/actions/runs/52039052629/artifacts/17947499128) · SHA-256 `fb2594bc5edfb387fb36afdcdc0e7e17e5ef1a70688f91d64f978b47c08abe71`
 
 **Próxima acción** 26-dic-2026 · AP-05 · main 2ec58c71 · REVIEW. H-05-04 · procedencia E1 integrada. R-05-03 pendiente. 2329 entradas y despacho idénticos. CE01 B sigue UNBOUND, diez vínculos históricos ausentes. Revalidar con fuentes actuales.
+
+
+### ADM · AP-05 · 26-dic-2026 · 23243356
+
+[Auditor de entrada](https://github.com/c2melendez/desafio-gramatical/actions/runs/52040913529/job/160909251209) · 4 metadatos verificados, 7 huellas verificadas y 0 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_23243356. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia PARCIAL en 1a6416b6. Se conserva el historial local. Sin nueva aceptación.
+
+[phuma-rdg-incremental-work-queue](https://github.com/c2melendez/desafio-gramatical/actions/runs/52040913509/job/160909346156) · [ZIP 17948407446](https://github.com/c2melendez/desafio-gramatical/actions/runs/52040913509/artifacts/17948407446) · SHA-256 `9deee026468ce26d652728b8ceded31fe749bf856842d4f9e9a217fdad8d8895`
+
+| Fuente observada | Blob Git | Artefacto |
+|---|---|---|
+| `qa/certification/rdg/incremental-index.mjs` | `300c98c0a8618f053961103bcbc82422c2e02b67` | E1=17948407446 |
+| `qa/certification/rdg/criterion-impact.mjs` | `4c0c6c60fa0f8baa006b63ae72ed41801e0d5075` | E1=17948407446 |
+| `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` | E1=17948407446 |
+
+python -m unittest discover -s .github/scripts · Stem05SourceBindingTests · 6 fallos antes, 79 pruebas correctas después. E1 acredita la entrada. Confirmar el parche con el auditor de main. Las filas antiguas ambiguas requieren cotejo individual.
+
+**Próxima acción** 26-dic-2026 · AP-05 · main 23243356 · REVIEW. Δ 0 cierres. H-05-04 · R-05-03 abierta. El primer E1 podía atribuir E2 a otro SHA. Corrección candidata en 01/05. Exigir referencia por artefacto si hay varios SHA. Confirmar la salida integrada.

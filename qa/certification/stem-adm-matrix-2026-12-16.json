@@ -1644,5 +1644,319 @@
         "acceptance": "NOT_GRANTED"
       }
     }
+  },
+  "stem_revalidation_20261226_23243356": {
+    "date": "2026-12-26",
+    "project": "ADM",
+    "checkout": "23243356c744873f441dadcc79b7e04e71d5623d",
+    "branch": "main",
+    "authority": "STEM y ADM v2.2 @8c4c3ef0f56b98d03575b644506885c9c3356fc6",
+    "previous": "stem_revalidation_20261226_2ec58c71",
+    "audit": {
+      "run": 52040913529,
+      "job": 160909251209,
+      "observed": "24/24 · E2 57/88",
+      "path": ".github/scripts/implementation_audit.py"
+    },
+    "e1": {
+      "run": 52040913509,
+      "job": 160909346156,
+      "artifact": 17948407446,
+      "sha256": "9deee026468ce26d652728b8ceded31fe749bf856842d4f9e9a217fdad8d8895"
+    },
+    "source_blobs": {
+      ".github/scripts/implementation_audit.py": "fbf2194256a8cc3472daced42d485bd4dec97801",
+      ".github/workflows/stem-audit.yml": "2f4d918082a0ab74daf7537f124ddf26e3c1acdc",
+      "qa/certification/rdg/incremental-index.mjs": "300c98c0a8618f053961103bcbc82422c2e02b67",
+      "qa/certification/rdg/criterion-impact.mjs": "4c0c6c60fa0f8baa006b63ae72ed41801e0d5075",
+      "qa/certification/rdg/continuity-v242.json": "3e571d86470957b40647e37a168f014a60ee10db"
+    },
+    "queue": "Cola y despacho idénticos por ID y hash a 17947499128, 2329 entradas en 7 frentes. CE01 B sin vínculo actual. Fracciones conserva 450 Juegos.",
+    "pace": "M3 17949095536, 9450 ID en 66 ms. Célula Juegos 450/450 histórico, sin verificación en vivo. MEASURE_AND_CONTINUE. Cero ventanas macro comparables, faltan horas activas y conversión actual. Ahorro y ritmo UNKNOWN.",
+    "coordinator": {
+      "run": 51479359723,
+      "artifact": 17724688023,
+      "observation": 17724513275,
+      "policy": 17723444290,
+      "checkout": "1a6416b63b77b7d98051a39a529c6f2fa296784d",
+      "branch": "main",
+      "contract": "INTEROPERABILITY_VERIFIED",
+      "reconciliation": "MATCHED",
+      "current": false
+    },
+    "tests": "python -m unittest discover -s .github/scripts · Stem05SourceBindingTests · 6 fallos antes, 79 pruebas correctas después",
+    "sync": "Proyección pendiente en desafio-gramatical/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html. Recuperar metadatos originales completos del run y los cinco árboles. Ejecutar stem_sync.py y comprobar diferencia vacía.",
+    "mechanisms": {
+      "STEM-01": {
+        "cell": "AP-01",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "23243356c744873f441dadcc79b7e04e71d5623d",
+        "branch": "main",
+        "decision": "26-dic-2026 · AP-01 · main 23243356 · REVIEW. Δ 0 cierres. H-05-04 · R-05-03 abierta. El primer E1 podía atribuir E2 a otro SHA. Corrección candidata en 01/05. Exigir referencia por artefacto si hay varios SHA. Confirmar la salida integrada.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "REVALIDACIÓN PENDIENTE",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 4,
+          "verified": 8,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-02": {
+        "cell": "AP-02",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "23243356c744873f441dadcc79b7e04e71d5623d",
+        "branch": "main",
+        "decision": "26-dic-2026 · AP-02 · main 23243356 · REVIEW. Δ 0 cierres. Keep per-family key-free oracles; extend only when a new family is added.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 3,
+          "reviews": 1
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-03": {
+        "cell": "AP-03",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "23243356c744873f441dadcc79b7e04e71d5623d",
+        "branch": "main",
+        "decision": "26-dic-2026 · AP-03 · main 23243356 · REVIEW. Δ 0 cierres. Identidad bilateral parcial. Recuperar #387 PAA, fallos 51444068046 y 51444068315. Sin transferencia.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "PARCIAL",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 0,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-04": {
+        "cell": "AP-04",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "23243356c744873f441dadcc79b7e04e71d5623d",
+        "branch": "main",
+        "decision": "26-dic-2026 · AP-04 · main 23243356 · REVIEW. Δ 0 cierres. Conservar ejecución M0 y cobertura. Pendiente medición de solapamiento entre workflows.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "REVALIDACIÓN PENDIENTE",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 7,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-05": {
+        "cell": "AP-05",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "23243356c744873f441dadcc79b7e04e71d5623d",
+        "branch": "main",
+        "decision": "26-dic-2026 · AP-05 · main 23243356 · REVIEW. Δ 0 cierres. H-05-04 · R-05-03 abierta. El primer E1 podía atribuir E2 a otro SHA. Corrección candidata en 01/05. Exigir referencia por artefacto si hay varios SHA. Confirmar la salida integrada.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "PARCIAL",
+        "audit_input": {
+          "metadata": 4,
+          "verified": 7,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-06": {
+        "cell": "AP-06",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "23243356c744873f441dadcc79b7e04e71d5623d",
+        "branch": "main",
+        "decision": "26-dic-2026 · AP-06 · main 23243356 · REVIEW. Δ 0 cierres. Cola y despacho idénticos por ID y hash a 17947499128, 2329 entradas en 7 frentes. CE01 B sin vínculo actual. Fracciones conserva 450 Juegos.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 7
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-07": {
+        "cell": "AP-07",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "23243356c744873f441dadcc79b7e04e71d5623d",
+        "branch": "main",
+        "decision": "26-dic-2026 · AP-07 · main 23243356 · REVIEW. Δ 0 cierres. Recheck affected links on changes to the plan, pool, R147, CE01 models, provider bytes, Study records, consumer or test environment. Reject mismatched revisions. Preserve independent decisions.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 4
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-08": {
+        "cell": "AP-08",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "23243356c744873f441dadcc79b7e04e71d5623d",
+        "branch": "main",
+        "decision": "26-dic-2026 · AP-08 · main 23243356 · REVIEW. Δ 0 cierres. M3 17949095536, 9450 ID en 66 ms. Célula Juegos 450/450 histórico, sin verificación en vivo. MEASURE_AND_CONTINUE. Cero ventanas macro comparables, faltan horas activas y conversión actual. Ahorro y ritmo UNKNOWN.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 5
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-09": {
+        "cell": "AP-09",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "23243356c744873f441dadcc79b7e04e71d5623d",
+        "branch": "main",
+        "decision": "26-dic-2026 · AP-09 · main 23243356 · REVIEW. Δ 0 cierres. CI correcta. Sin nuevo deploy acreditado. Conservar comprobación de alcance mixto y marcador exacto.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 10
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-10": {
+        "cell": "AP-10",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "23243356c744873f441dadcc79b7e04e71d5623d",
+        "branch": "main",
+        "decision": "26-dic-2026 · AP-10 · main 23243356 · REVIEW. Δ 0 cierres. Revalidate only criterion-impact/index/oracle contract changes. H-09-ADM-PAGES · publicación indebida por metadatos STEM. Corrección candidata en publication_scope. Verificar alcance y deploy omitido en main.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 12,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-11": {
+        "cell": "AP-11",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "23243356c744873f441dadcc79b7e04e71d5623d",
+        "branch": "main",
+        "decision": "26-dic-2026 · AP-11 · main 23243356 · REVIEW. Δ 0 cierres. Cola y despacho idénticos por ID y hash a 17947499128, 2329 entradas en 7 frentes. CE01 B sin vínculo actual. Fracciones conserva 450 Juegos. Mantener particiones y escritor.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 1,
+          "reviews": 4
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-12": {
+        "cell": "AP-12",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "23243356c744873f441dadcc79b7e04e71d5623d",
+        "branch": "main",
+        "decision": "26-dic-2026 · AP-12 · main 23243356 · REVIEW. Δ 0 cierres. Preserve isolation and bounded workers; measure cost only if a comparable native window exists.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 5,
+          "verified": 8,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-13": {
+        "cell": "AP-13",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "23243356c744873f441dadcc79b7e04e71d5623d",
+        "branch": "main",
+        "decision": "26-dic-2026 · AP-13 · main 23243356 · REVIEW. Δ 0 cierres. Revalidate only on successor contract, branch/SHA or writer-scope change.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 4,
+          "verified": 11,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-14": {
+        "cell": "AP-14",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "23243356c744873f441dadcc79b7e04e71d5623d",
+        "branch": "main",
+        "decision": "26-dic-2026 · AP-14 · main 23243356 · REVIEW. Δ 0 cierres. Revalidate only if plan/profile/route/consumer contract or PAA dependency changes.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 2,
+          "verified": 0,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-15": {
+        "cell": "AP-15",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "23243356c744873f441dadcc79b7e04e71d5623d",
+        "branch": "main",
+        "decision": "26-dic-2026 · AP-15 · main 23243356 · REVIEW. Δ 0 cierres. M3 17949095536, 9450 ID en 66 ms. Célula Juegos 450/450 histórico, sin verificación en vivo. MEASURE_AND_CONTINUE. Cero ventanas macro comparables, faltan horas activas y conversión actual. Ahorro y ritmo UNKNOWN.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      }
+    }
   }
 }
