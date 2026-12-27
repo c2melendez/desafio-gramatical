@@ -25,15 +25,15 @@ Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 
 ### Trazabilidad, huellas, dependencias y planificador 7.11
 
-| Archivo (E2 de main) | Blob SHA |
-|---|---|
-| `scripts/qa_m0.py` | `03532a5bfa15789aab7f4f58c00ec8a091a42c65` |
-| `scripts/verify_m0_report.py` | `0a622e36234657aa3b82161676d832f0f84da13f` |
-| `scripts/m0-checked-inputs.mjs` | `568b945faf58b94da020e409e9b745405cf23b60` |
-| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` |
-| `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` |
-| `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` |
-| `qa/certification/rdg/plan.schema.json` | `136dd7005e0644ec4c66ac36af7115af022fd2ab` |
+| Archivo (E2 de main) | Blob SHA | Recibo |
+|---|---|---|
+| `scripts/qa_m0.py` | `03532a5bfa15789aab7f4f58c00ec8a091a42c65` | E1=17708538893 |
+| `scripts/verify_m0_report.py` | `0a622e36234657aa3b82161676d832f0f84da13f` | E1=17708538893 |
+| `scripts/m0-checked-inputs.mjs` | `568b945faf58b94da020e409e9b745405cf23b60` | E1=17708538893 |
+| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` | E1=17708538893 |
+| `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` | E1=17708538893 |
+| `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` | E1=17708538893 |
+| `qa/certification/rdg/plan.schema.json` | `136dd7005e0644ec4c66ac36af7115af022fd2ab` | E1=17708538893 |
 
 - Los siete blobs de main coinciden con el checkout E1 `c174f978e12b5db6a96597c8c9fb95c5cf0951f7` del recibo de la ficha. La evidencia de ejecución se conserva, pero el recibo no es del HEAD actual.
 - Continuidad `criteria_revision: 7.11` frente a `plan.schema.json` con `schema_version: 7.8`: desfase ya registrado en STEM-02 y STEM-11.
@@ -110,3 +110,29 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 1 metadatos y 7 huellas verificadas, 0 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AP-04 · eeb5a056 · Conservar ejecución nativa y recibos del corte previo. No omitir controles por coincidencia de comando.
+
+### AP-04 · 27-dic-2026 · ejecución nativa ADM
+
+Main `2c5560efd5e0c5ce8bb41aaf94fb809edee87203` · STEM y ADM v2.2 · Academia_Play 8a9a8934 · [índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_04_2c5560ef.
+
+H-04-01/04/06 · R-04-01/03. 31 obligaciones, 29 ejecuciones y dos referencias compartidas con verificación independiente. El intento 2 recuperó M4. El ZIP de M0 se produjo antes del reintento. Para procedencia sin mezclar intentos se conserva además el productor de 658c7bd8. El [ZIP de entrada](https://github.com/c2melendez/desafio-gramatical/actions/runs/52141801297/artifacts/17989487133) conserva el informe original de M0. La matriz registra su digest y separa la recuperación de M4.
+
+[M0 · 161221090132](https://github.com/c2melendez/desafio-gramatical/actions/runs/52138268130/job/161221090132) · [ZIP 17987873436](https://github.com/c2melendez/desafio-gramatical/actions/runs/52138268130/artifacts/17987873436) · SHA-256 `9fe4a35090d074db2d575aeef5636ba656a32dd5b1e517f5e9ce126b75f67cd3`
+
+| Fuente previa al cambio | Blob SHA | Recibo |
+|---|---|---|
+| `scripts/qa_m0.py` | `03532a5bfa15789aab7f4f58c00ec8a091a42c65` | E1=17987873436 |
+| `scripts/verify_m0_report.py` | `0a622e36234657aa3b82161676d832f0f84da13f` | E1=17987873436 |
+| `scripts/m0-checked-inputs.mjs` | `568b945faf58b94da020e409e9b745405cf23b60` | E1=17987873436 |
+| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` | E1=17987873436 |
+| `qa/certification/rdg/criterion-impact.mjs` | `7382e080cc22bd5b50bb7b5c8ab20b748f8645b0` | E1=17987873436 |
+| `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` | E1=17987873436 |
+| `qa/certification/rdg/plan.schema.json` | `136dd7005e0644ec4c66ac36af7115af022fd2ab` | E1=17987873436 |
+| `scripts/test_qa_m0.py` | `dc8c842e35794d3cfd1ed2b85aa6921b9411fcbf` | E1=17987873436 |
+| `scripts/test_verify_m0_report.py` | `30d86498b616c027d552bd3860edb79d9455ab5b` | E1=17987873436 |
+
+H-04-02 · R-04-02/04 · El auditor aceptaba una mención de M0 sin consumo. Ahora contrasta el productor, su artefacto y la referencia explícita de cada huella. La cola registra el informe de su propio checkout. Sin informe válido, la decisión es REVIEW_FULL_NATIVE_SCOPE. Las pruebas de `qa/certification/rdg/test-incremental-index.mjs` y `.github/scripts/test_implementation_audit.py` cambian el SHA, el productor, las etapas o su origen. Corrección candidata hasta comprobar la ejecución integrada.
+
+H-04-03 · R-04-05 · Sin ahorro causal medido. Revalidar ante cambios del contrato, productor o pruebas. El esquema de plan 7.8 no sustituye los criterios 7.11. H-04-05 · R-04-06 · conservar la medición por pareja de [STEM-03](STEM-03.md) y sus dos obligaciones. Sin traslado entre consumidores. SAC sin ventanas comparables para medir ahorro. Δ 0 ID. Sin PASS, REUSE ni publicación de producto.
+
+**Próxima acción** AP-04 · Comprobar en contract QA la huella del informe M0 en la cola de main, el ZIP nativo y los controles de mutación. Si difieren, revisar el alcance completo. Consultar el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html) para el cierre transversal posterior a esta revisión.
