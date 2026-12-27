@@ -81,8 +81,8 @@ Ahora `implementation_audit.py` emite una **Observación local STEM-05** cuando 
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
-- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · 26-dic-2026 · AP-05 · main b829d3eb · REVIEW. H-05-04 / R-05-03 · corrección candidata de identidad E1. CE01 B UNBOUND, sin fresh_recheck. Revisar grafo y runtime de los nueve sucesores. Operaciones B CI_CHECKOUT_MATCH se conserva. Pruebas del auditor en éxito. Auditor programado omitido en PR.
-- Huella de la entrada local · `37c7aac78c85a7efc3163e9ae8dc547d44ee24cb59c7e2c8c58d53a64940c4aa`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · 26-dic-2026 · AP-05 · main 2ec58c71 · REVIEW. H-05-04 · procedencia E1 integrada. R-05-03 pendiente. 2329 entradas y despacho idénticos. CE01 B sigue UNBOUND, diez vínculos históricos ausentes. Revalidar con fuentes actuales.
+- Huella de la entrada local · `1aa72d27d3e177f2d5b2fbcc05948e711ba9da1c0960eabb621167c5ca5fcabd`
 - Acción del informe · WAIT_EXISTING run 51478703304 attempt 1; preservar productor exacto y recuperar su resultado, sin nuevo despacho equivalente; trabajo independiente continúa; Verificar REUSE por criterio y cubrir todas las cohortes
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -105,3 +105,11 @@ H-05-02 · Tres pruebas de fuente superadas con node --test qa/certification/rdg
 Cabeza 9441469be50f3b55bf65a9fa0f5243152eca00b4 · revisión de integración del PR 342b997533840747041d785bd127852734e60e45. Pruebas del auditor en éxito. Auditor programado omitido en PR. Sin transferencia al siguiente SHA.
 
 **Próxima acción** Pruebas del auditor en éxito. Auditor programado omitido en PR.
+
+### Contraste tras integración · AP-05 · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52039052501/job/160903309531) · 23/23 metadatos, 57/88 huellas en el conjunto de fichas. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_2ec58c71. Vigencia pendiente. Sin aceptación de producto.
+
+[Trabajo 160903451576](https://github.com/c2melendez/desafio-gramatical/actions/runs/52039052629/job/160903451576) · [ZIP 17947499128](https://github.com/c2melendez/desafio-gramatical/actions/runs/52039052629/artifacts/17947499128) · SHA-256 `fb2594bc5edfb387fb36afdcdc0e7e17e5ef1a70688f91d64f978b47c08abe71`
+
+**Próxima acción** 26-dic-2026 · AP-05 · main 2ec58c71 · REVIEW. H-05-04 · procedencia E1 integrada. R-05-03 pendiente. 2329 entradas y despacho idénticos. CE01 B sigue UNBOUND, diez vínculos históricos ausentes. Revalidar con fuentes actuales.

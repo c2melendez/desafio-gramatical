@@ -1589,5 +1589,60 @@
       "result": "Pruebas del auditor en éxito. Auditor programado omitido en PR.",
       "artifact": null
     }
+  },
+  "stem_revalidation_20261226_2ec58c71": {
+    "checkout": "2ec58c713fac090515249486272c081889a6e2e4",
+    "branch": "main",
+    "authority": "ADM/STEM v2.2 @8c4c3ef0f56b98d03575b644506885c9c3356fc6",
+    "audit": {
+      "run": 52039052501,
+      "job": 160903309531,
+      "observed": "23/23 metadatos, 57/88 huellas"
+    },
+    "e1": {
+      "run": 52039052629,
+      "job": 160903451576,
+      "artifact": 17947499128,
+      "sha256": "fb2594bc5edfb387fb36afdcdc0e7e17e5ef1a70688f91d64f978b47c08abe71"
+    },
+    "candidate_sha256": {
+      ".github/scripts/implementation_audit.py": "32fe0518816ddcf8033d8ec432d6f563b6328ce7dae208a258006f669b2cfd46",
+      "qa/certification/rdg/incremental-index.mjs": "e3b955f7e932d4366542d11eaaec33d80cb9c3a59aee569f8ea18e2cafd7682c",
+      "qa/certification/rdg/test-incremental-index.mjs": "2823b6a2eb427783dfe2ce76d56fb72850a78aa75b4d574c581893581b1ed868"
+    },
+    "pace": "MEASURE_AND_CONTINUE · sin ventanas macro compatibles. El intervalo técnico de 1862 s del coordinador (17725256248) no es tiempo pedagógico activo.",
+    "sync": "Conservar las 45 celdas ajenas. Reconciliar dos huellas UNI con el coordinador y renovar informe sobre los SHA de integración.",
+    "mechanisms": {
+      "STEM-05": {
+        "cell": "AP-05",
+        "consumer": "c2melendez/desafio-gramatical",
+        "decision": "26-dic-2026 · AP-05 · main 2ec58c71 · REVIEW. H-05-04 · procedencia E1 integrada. R-05-03 pendiente. 2329 entradas y despacho idénticos. CE01 B sigue UNBOUND, diez vínculos históricos ausentes. Revalidar con fuentes actuales.",
+        "branch": "main",
+        "checkout": "2ec58c713fac090515249486272c081889a6e2e4",
+        "planner": "7.11 amplio · sin nuevo REUSE",
+        "net_pass": 0,
+        "acceptance": "NOT_GRANTED"
+      },
+      "STEM-09": {
+        "cell": "AP-09",
+        "consumer": "c2melendez/desafio-gramatical",
+        "decision": "26-dic-2026 · AP-09 · main 2ec58c71 · REVIEW. H-09-ADM-PAGES · filtro integrado. Verificar omisión del deploy para cambios exclusivos STEM y mantener build y controles mixtos.",
+        "branch": "main",
+        "checkout": "2ec58c713fac090515249486272c081889a6e2e4",
+        "planner": "7.11 amplio · sin nuevo REUSE",
+        "net_pass": 0,
+        "acceptance": "NOT_GRANTED"
+      },
+      "STEM-15": {
+        "cell": "AP-15",
+        "consumer": "c2melendez/desafio-gramatical",
+        "decision": "26-dic-2026 · AP-15 · main 2ec58c71 · REVIEW. H15-03 · el lector buscaba SAC con caracteres de retroceso y productividad fuera del consumidor. Corrección candidata. Revalidar la lectura de productivityReview, intervención y conversión. MEASURE_AND_CONTINUE. Cero ventanas macro comparables.",
+        "branch": "main",
+        "checkout": "2ec58c713fac090515249486272c081889a6e2e4",
+        "planner": "7.11 amplio · sin nuevo REUSE",
+        "net_pass": 0,
+        "acceptance": "NOT_GRANTED"
+      }
+    }
   }
 }

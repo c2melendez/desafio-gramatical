@@ -1555,24 +1555,38 @@ def assess_stem15_observation(obs):
             "product_acceptance":"NOT_GRANTED","findings":findings}
 
 def observe_play_stem15(root):
-    root=__import__("pathlib").Path(root)
-    paths=["scripts/policy_sentinel.py","scripts/audit-m3-performance.mjs"]
-    if any(not (root/p).is_file() for p in paths):
-        return assess_stem15_observation({"checkout_incomplete":True})
-    policy=(root/paths[0]).read_text(encoding="utf-8")
-    perf=(root/paths[1]).read_text(encoding="utf-8")
-    tests_path=root/"scripts/test_audit_stem_m0_overlap.py"
-    tests=tests_path.read_text(encoding="utf-8") if tests_path.is_file() else ""
-    stem_audit_path=root/".github/workflows/stem-audit.yml"
-    stem_audit=stem_audit_path.read_text(encoding="utf-8") if stem_audit_path.is_file() else ""
-    return assess_stem15_observation({
-        "pace_measurement":("perf_hooks" in perf and "performance.now" in perf),
-        "sac_signals":bool(__import__("re").search(r"SAC", policy)),
-        "productivity_view":("productivity" in policy.lower() and "view" in policy.lower()),
-        "native_tests":("STEM-15" in tests or "stem15" in tests.lower()),
-        "ci_invocation":("implementation_audit.py" in stem_audit),
-        "no_pass_guard":("never grants PASS" in policy),
+    """Observe the native producer and caller. A rate field is not a measured window."""
+    root = Path(root)
+    inputs = (root / "qa/certification/rdg/incremental-index.mjs", root / "qa/certification/rdg/incremental-index.mjs",
+              root / "qa/certification/rdg/test-incremental-index.mjs", root / ".github/workflows/ci.yml")
+    if not all(p.is_file() for p in inputs):
+        return assess_stem15_observation({"checkout_incomplete": True})
+    producer, caller, tests, workflow = (p.read_text(encoding="utf-8") for p in inputs)
+    linked = "productivityReview(" in caller and ".productivity_observations)" in caller
+    obs = assess_stem15_observation({
+        "pace_measurement": linked and all(k in producer for k in
+            ("net_pass_per_active_hour", "prior_positive_median", "MEASURE_AND_CONTINUE")),
+        "sac_signals": linked and "cellGamesPace(" in caller and
+            "intervention_required:status==='INTERVENTION_REQUIRED'" in producer,
+        "productivity_view": linked and all(k in producer for k in
+            ("net_semantic_pass", "eligible_to_admitted", "integrated:", "published:", "eligible_to_published")),
+        "native_tests": all(k in tests for k in
+            ("productivityReview(", "INTERVENTION_REQUIRED", "Invalid productivity")),
+        "ci_invocation": "incremental-index.mjs" in workflow,
+        "no_pass_guard": all(k in producer for k in
+            ("PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS", "candidates_included_in_pass:false",
+             "ci_green_included_in_pass:false", "new_pass:0")),
     })
+    m3 = root / "scripts/audit-m3-performance.mjs"
+    perf = m3.read_text(encoding="utf-8") if m3.is_file() else ""
+    if not ("perf_hooks" in perf and "performance.now" in perf):
+        obs["findings"].append({"id": "M3_TIMER_REVIEW", "detail": "revisar temporizador M3 por separado"})
+    # The static inputs establish capability only. Neither a browser timer
+    # nor the presence of a producer authenticates a comparable SAC window.
+    obs["findings"].append({"id": "SAC_WINDOW_REVIEW",
+                            "detail": "contrastar ventanas, cohorte, criterio y SHA con el recibo nativo y pace.py"})
+    return obs
+
 
 def format_stem15_observation(obs):
     lines=["### Observación local STEM-15",
