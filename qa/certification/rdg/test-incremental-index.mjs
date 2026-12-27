@@ -2387,3 +2387,23 @@ test('STEM-02 visible B: novel stimuli, option permutations and stale keys',()=>
   }
  }
 });
+
+import {planStem03Overlap} from './criterion-impact.mjs';
+test('STEM-03: bind workflow obligations to checkout and inventory',()=>{
+ const run=(rows,read)=>planStem03Overlap('a'.repeat(40),rows,read);
+ const item={id:'one',content_sha256:'b'.repeat(64)};
+ const receipt=run([item,{...item,id:'two'}]);
+ assert.equal(receipt.decision,'KEEP_DISTINCT_OBLIGATIONS');
+ assert.equal(receipt.repeated_content_groups,1);
+ assert.equal(new Set(receipt.jobs.map(j=>j.obligation)).size,2);
+ assert.equal(receipt.reuse_authorized,false);
+ assert.equal(receipt.new_pass,0);
+ assert.throws(()=>run([item,item]),/identity/);
+ assert.throws(()=>run([{...item,content_sha256:'stale'}]),/identity/);
+ assert.notEqual(run([item]).inventory_sha256,run([{...item,id:'other'}]).inventory_sha256);
+ for(const path of [".github/workflows/ci.yml", ".github/workflows/pages-docente.yml", "scripts/phuma-pair-identity.mjs", "scripts/phuma-pair-operations-index.mjs", "scripts/audit_stem_m0_overlap.py"]){
+  const changed=run([item],p=>p===path?'changed':readFileSync(p));
+  assert.equal(changed.decision,'REVIEW');
+  assert.deepEqual(changed.changed,[path]);
+ }
+});

@@ -150,3 +150,14 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Productor STEM-03](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986198/job/160935420656) · [ZIP 17951089730](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986198/artifacts/17951089730) · SHA-256 `2384027e708e126742958cbc7d6a17d705062a89158db3c7588de1e2bedb0a01`
 
 **Próxima acción** AP-03 · eeb5a056 · H-03-04 · PAA #387 integrado. El exportador R52 de Play conserva 450 ID de Operaciones. Falta cubrir otros ámbitos y vincular el planificador local. No transferir la prueba PAA.
+
+### AP-03 · 27-dic-2026 · ADM · main `3f5fa7a9aa8a88588872f90a56c4051b27b5f3d0`
+
+[Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_03_3f5fa7a9 · STEM/ADM v2.2, Academia_Play d4609206. [Cola E1 de entrada](https://github.com/c2melendez/desafio-gramatical/actions/runs/52129913968/artifacts/17984387133) · 2329 ID. [Bilateral integrado](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52125878961/artifacts/17982319483).
+
+CI 52125619256/161180571792 y Pages 52126432370/161182975324 en 3c4c4581 ejecutaron bun install --frozen-lockfile en entornos aislados. R52 17983958531 conserva los 450 registros del bilateral 17982319483. Conservar ambos controles. La identidad bilateral cubre Operaciones (450 Play, 30 PAA). Siguen en revisión 172 pares, 608 y 3645 candidatos G y 77 señales estructurales históricas. Sin adjudicación automática.
+
+- H-03-01 y H-03-02 · R-03-02/03/04 · corrección candidata. La detección por nombre podía admitir un archivo vacío. El auditor coteja las fuentes y los pasos de dos jobs del mismo SHA e intento. El planificador registra ID y contenido, entorno, comando, entradas, efectos y obligación. Un resultado declarado no prueba ejecución. Una huella distinta exige REVIEW. H-03-03 de Play corresponde al observador de PAA, sin transferencia. H-03-04 y H-03-05 · R-03-01/05 resueltas en el alcance de #387 y la actualización de recibos.
+- Pruebas en .github/scripts/test_implementation_audit.py, qa/certification/rdg/test-incremental-index.mjs. Cambios de ID, dependencia, SHA, intento, paso duplicado y omitido. Decisión 7.11 KEEP_DISTINCT_OBLIGATIONS. SAC sin ventanas comparables para esta pareja. Δ 0 ID. R-03-06 vigente. Sin PASS, REUSE, ahorro ni publicación autorizada.
+
+**Próxima acción** AP-03 · Contrastar el recibo stem03 de la cola integrada, sus huellas y las dos pruebas con contract QA. Revalidar solo la pareja afectada si cambia una dependencia. Proyección programada pendiente.
