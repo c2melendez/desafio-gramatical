@@ -185,9 +185,15 @@ Conclusión: las pruebas nativas ejecutan mutaciones de dependencia pertinente y
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · REVALIDACIÓN PENDIENTE
 - SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
-- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE
-- Huella de la entrada local · `8e384ba74a0bc4f69852b58d73b1012431b30943ee4516dabf7a2582336d2f25`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AP-01 · main b829d3eb · REVIEW. Δ 0. H-02 y R-02/R-04 abiertos. Preservar recibo 49342449249/16784303847 y verificar procedencia por criterio.
+- Huella de la entrada local · `df25cdfa9369eb0501f5b6f46c8eb1805753a9fde3bc8c09e1c13c9df8ccaa47`
 - Acción del informe · Verificar compatibilidad de revisión integrada y excepciones
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
 <!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AP-01 · 26-dic-2026 · b829d3eb
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_b829d3eb · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AP-01 · main b829d3eb · REVIEW. Δ 0. H-02 y R-02/R-04 abiertos. Preservar recibo 49342449249/16784303847 y verificar procedencia por criterio.
