@@ -298,7 +298,8 @@
         "scope_merge": "6db3d9dd6e253d083e9dd7a4a5333a4cb42217e8",
         "scope_pr_run": 50023196528,
         "scope_pr_job": 154201799252,
-        "scope_pr_queue": 17101981060
+        "scope_pr_queue": 17101981060,
+        "continuity_20261227": "stem_revalidation_20261227_06"
       }
     },
     {
@@ -3095,5 +3096,54 @@
       ".github/scripts/test_implementation_audit.py"
     ],
     "sync": "Pendiente de proyección automática"
+  },
+  "stem_revalidation_20261227_06": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "main",
+    "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "mandate": "STEM/ADM v2.2 · Academia_Play f56dcb39",
+    "revision": "7.11",
+    "reference": {
+      "checkout": "7abec3dbddb4b3b9723bfe5cbaf06a3b255a188a",
+      "run": 52158015448,
+      "job": 161284331271,
+      "artifact": 17995289225,
+      "attempt": 1,
+      "sha256": "0b00a6f05d833be516e3f746102a9ffd2882899c585dc716d56919651045656d"
+    },
+    "source_blobs": {
+      ".github/scripts/implementation_audit.py": "05fe6236f68149befb9be4a8edd5e7d10295abbf",
+      ".github/scripts/test_implementation_audit.py": "7604c84fe7821bc313c64c11a68e9b31644f0eda",
+      ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
+      "qa/certification/batch-state.json": "45b55cc310e1f21f3121f22c5fb89a2dbfb3d5dd",
+      "qa/certification/rdg/continuity-cas.mjs": "3c5c659b43eefed4ef6085336c68e422c1900583",
+      "qa/certification/rdg/continuity-v242.json": "3e571d86470957b40647e37a168f014a60ee10db",
+      "qa/certification/rdg/criterion-impact.mjs": "6e2f397753f422a3062496b74be2df94fb57a181",
+      "qa/certification/rdg/incremental-index.mjs": "00c38a849007f717f37bc7d2cd378870edbd9f6d",
+      "qa/certification/rdg/production-batches.mjs": "6fbf42256050a192ad4c60e847b9143521feaf02",
+      "qa/certification/rdg/test-incremental-index.mjs": "7736634ee33364284273142840fd9be070676ef4"
+    },
+    "projection": {
+      "inventory": "2d5ee411aaae70452ad9d9d59390225f2dcaecab61b6510c72c35b800542fd83",
+      "work": "d23124328a8efa6e6a36a649880ec2320fb3d508362763df5e04f319b4f81ffb",
+      "dispatch": "4da86ef5b57edd66d3229f79cf9e884e8a867d7368fe08591a92f9ae1c293ceb",
+      "registered": "0180bfc7474252bd6862bd95ab565b27bc38ab13c1fbadacb33b86a7968b2da7",
+      "unknown": "e2ff08c77324e2ac61324692ee39e950c8d174fe4a370b7194b22b9f24b36b15"
+    },
+    "scope": "2.329 ID en siete frentes. 26 ID pendientes en dos lotes. Checkpoint qa/certification/rdg/continuity-v242.json, 14 alcances registrados sin errores y 76 por recuperar. Sin intento persistente en el checkpoint. El ZIP procede del primer trabajo verificar, anterior al reintento exclusivo de M4.",
+    "writer": "CAS con HEAD exacto en remoto aislado. Sin reclamación de producción.",
+    "decision": "RECOVER_EXISTING",
+    "pace": {
+      "action": "MEASURE_AND_CONTINUE",
+      "comparable_windows": 0
+    },
+    "delta_ids": 0,
+    "new_pass": 0,
+    "reuse_authorized": false,
+    "dispatch_authorized": false,
+    "residual": "Revisión amplia. Revalidar al cambiar cola, escritor, fuentes, dependencias o contrato.",
+    "next_action": "Contrastar la proyección con la ejecución integrada y el lector transversal. Sincronizar las fichas desde el recibo de main."
   }
 }
