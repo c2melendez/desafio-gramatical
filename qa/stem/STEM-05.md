@@ -82,7 +82,7 @@ Ahora `implementation_audit.py` emite una **Observación local STEM-05** cuando 
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
 - [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · H-05-02 · #571, observación de 18 afirmaciones conservadas en 9 ID de Célula. B histórico UNBOUND por 10 vínculos ausentes. R-05-03 pendiente. Revalidar la primera afirmación con evidencia independiente cuando corresponda.
-- Huella de la entrada local · `976b90906928b01905ea8c5c181dec1dd470b39040b01ed69fc770bb3a82f19c`
+- Huella de la entrada local · `1b93bda504a6dd142dce276539a81f3bea4ee6b670595f3e69174349fab18577`
 - Acción del informe · WAIT_EXISTING run 51478703304 attempt 1; preservar productor exacto y recuperar su resultado, sin nuevo despacho equivalente; trabajo independiente continúa; Verificar REUSE por criterio y cubrir todas las cohortes
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -141,6 +141,16 @@ REVIEW · stem_sync.py bloqueado en UNI STEM-02, blob 85e6dd6c0c4fa10daa62362729
 
 ### AP-05 · verificación tras integración · 26-dic-2026
 
-[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 5 metadatos y 3 huellas verificadas, 7 filas REVIEW. [Artefacto del consumidor](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986198/artifacts/17951598727). Sin nuevos cierres, PASS ni REUSE.
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 5 metadatos y 3 huellas verificadas, 7 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+[Productor STEM-05](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986198/job/160935420656) · [ZIP 17951598727](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986198/artifacts/17951598727) · SHA-256 `13a618f45f1bf916721b0cd96f216bd4f7495fd2f8cec72ba67de4586d705ae2`
 
 **Próxima acción** AP-05 · eeb5a056 · H-05-02 · #571, observación de 18 afirmaciones conservadas en 9 ID de Célula. B histórico UNBOUND por 10 vínculos ausentes. R-05-03 pendiente. Revalidar la primera afirmación con evidencia independiente cuando corresponda.
+
+H-05-04 · Procedencia E1 y E2 del productor. La auditoría se cita por separado.
+
+| Fuente | Blob | Recibo |
+|---|---|---|
+| `qa/certification/rdg/cell-ce01-dependency-evidence.mjs` | `26da6dd7cac1f99d0bf2f6f01c889856f779b36e` | E1=17951598727 |
+| `qa/certification/rdg/incremental-index.mjs` | `3206da09ba03fa1cbdc867c67be2cb346e03774d` | E1=17951598727 |
+| `qa/certification/rdg/test-incremental-index.mjs` | `067ffc8e28b68c03e5522eefbf4bd8b46782904d` | E1=17951598727 |

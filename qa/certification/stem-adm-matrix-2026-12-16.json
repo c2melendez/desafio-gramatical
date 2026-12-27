@@ -2375,7 +2375,13 @@
         },
         "acceptance": "NOT_GRANTED",
         "net_pass": 0,
-        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-03"
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-03",
+        "producer": {
+          "run": 52048986198,
+          "job": 160935420656,
+          "artifact": 17951089730,
+          "sha256": "2384027e708e126742958cbc7d6a17d705062a89158db3c7588de1e2bedb0a01"
+        }
       },
       "STEM-04": {
         "cell": "AP-04",
@@ -2413,7 +2419,13 @@
         },
         "acceptance": "NOT_GRANTED",
         "net_pass": 0,
-        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-05"
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-05",
+        "producer": {
+          "run": 52048986198,
+          "job": 160935420656,
+          "artifact": 17951598727,
+          "sha256": "13a618f45f1bf916721b0cd96f216bd4f7495fd2f8cec72ba67de4586d705ae2"
+        }
       },
       "STEM-06": {
         "cell": "AP-06",
@@ -2603,9 +2615,28 @@
         },
         "acceptance": "NOT_GRANTED",
         "net_pass": 0,
-        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-15"
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-15",
+        "producer": {
+          "run": 52048986198,
+          "job": 160935420656,
+          "artifact": 17951598727,
+          "sha256": "13a618f45f1bf916721b0cd96f216bd4f7495fd2f8cec72ba67de4586d705ae2"
+        }
       }
     },
-    "tests": "Preflight 160932529903, 26 pruebas. Grafo 51751cb2, 18 archivos 51018d6d, runtime a889f4ed, referencia 17949974604. Mutar entorno, grafo o huellas impide proyectar."
+    "tests": "Preflight 160932529903, 26 pruebas. Grafo 51751cb2, 18 archivos 51018d6d, runtime a889f4ed, referencia 17949974604. Mutar entorno, grafo o huellas impide proyectar.",
+    "source_blobs": {
+      "qa/certification/rdg/cell-ce01-dependency-evidence.mjs": "26da6dd7cac1f99d0bf2f6f01c889856f779b36e",
+      "qa/certification/rdg/incremental-index.mjs": "3206da09ba03fa1cbdc867c67be2cb346e03774d",
+      "qa/certification/rdg/test-incremental-index.mjs": "067ffc8e28b68c03e5522eefbf4bd8b46782904d"
+    },
+    "provenance_review": {
+      "date": "2026-12-26",
+      "finding": "H-05-04",
+      "detected_by": 160940324458,
+      "checkout": "6d31d2a1f043714ffc6b20941beeff39fa2b3bbf",
+      "observation": "La fila mezclaba dos runs. El lector omitía el vínculo de la cola. Separar productor y auditor, registrar R52 para STEM-03.",
+      "action": "Verificar por trabajo emisor, SHA-256 del ZIP y E2 por artefacto. Mantener histórico, sin promoción."
+    }
   }
 }
