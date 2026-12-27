@@ -834,6 +834,28 @@ class Stem15ObservationTests(unittest.TestCase):
                          "STEM15_RUNNER_NOT_IN_CI","STEM15_PASS_GUARD_MISSING"}.issubset(ids))
         self.assertFalse(obs["implementation_observed"])
 
+    def test_stem15_checks_native_consumer_and_denies_unwired_metrics(self):
+        from pathlib import Path
+        inputs = {
+            "qa/certification/rdg/incremental-index.mjs": "net_pass_per_active_hour prior_positive_median MEASURE_AND_CONTINUE "
+                "intervention_required:status==='INTERVENTION_REQUIRED' net_semantic_pass "
+                "eligible_to_admitted integrated: published: eligible_to_published "
+                "PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS candidates_included_in_pass:false "
+                "ci_green_included_in_pass:false new_pass:0",
+            "qa/certification/rdg/test-incremental-index.mjs": "productivityReview( INTERVENTION_REQUIRED Invalid productivity",
+            ".github/workflows/ci.yml": "incremental-index.mjs",
+        }
+        with patch.object(Path, "is_file", return_value=True), patch.object(
+                Path, "read_text", lambda p, **kw: inputs.get(str(p), "")):
+            missing = audit.observe_play_stem15(".")
+            self.assertFalse(missing["implementation_observed"])
+            inputs["qa/certification/rdg/incremental-index.mjs"] = inputs.get("qa/certification/rdg/incremental-index.mjs", "") + (
+                " productivityReview(input.productivity_observations) cellGamesPace(")
+            observed = audit.observe_play_stem15(".")
+            self.assertTrue(observed["implementation_observed"])
+            self.assertEqual(observed["evidence_validity"], "REVALIDACION_PENDIENTE")
+            self.assertEqual(observed["product_acceptance"], "NOT_GRANTED")
+
     def test_stem15_incomplete_checkout_is_unknown_not_clean(self):
         obs=audit.observe_play_stem15("/tmp/stem15-absent-play")
         self.assertIsNone(obs["implementation_observed"])
