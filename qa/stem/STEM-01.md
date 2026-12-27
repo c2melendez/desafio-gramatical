@@ -1,5 +1,40 @@
 # STEM-01 · Autoridad e interoperabilidad · Play
 
+## ADM · AP-01 · 26 de diciembre de 2026 · segunda verificación
+
+**Dictamen** 26-dic-2026 · AP-01 · main 9ca6adaf · REVIEW. H-02 y R-02/R-04 pendientes. Vincular CE01 B al checkout y repetir su prueba de fuente. H-03 en revisión. H-04/R-05, corrección candidata del lector, verificar CI e integración. Recibo 52029035920/17943442158. Sin PASS ni REUSE.
+
+[main observado](https://github.com/c2melendez/desafio-gramatical/commit/9ca6adafafcfff885fdd986f857ea01a25b633c7) · `9ca6adafafcfff885fdd986f857ea01a25b633c7`. El índice histórico declara IMPLEMENTADO/VIGENTE. El [informe del 24](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723/artifacts/17724688023) observó `1a6416b63b77b7d98051a39a529c6f2fa296784d`, INTEROPERABILITY_VERIFIED y PARCIAL / REVALIDACIÓN PENDIENTE. Se verificaron 40 + 35 pares únicos. El perfil local coincide con su blob revisado. No se heredan licencias, permisos, evidencia docente ni decisiones del otro consumidor.
+
+- [phuma-rdg-incremental-work-queue](https://github.com/c2melendez/desafio-gramatical/actions/runs/52029035920/job/160870928258) · [ZIP 17943442158](https://github.com/c2melendez/desafio-gramatical/actions/runs/52029035920/artifacts/17943442158) · SHA-256 `0fd2b3a0f53f41b4d5a71ab7b6649b7d5b8fb2b1bc1a268fac38944549fe077b`
+- [m0-auditoria](https://github.com/c2melendez/desafio-gramatical/actions/runs/52029035920/job/160870928258) · [ZIP 17943542760](https://github.com/c2melendez/desafio-gramatical/actions/runs/52029035920/artifacts/17943542760) · SHA-256 `30066e49e51573c070af47108d3ccec5eb4f697cc493fc5c41854e6cb2f1f71e`
+
+Los cuatro ZIP de ADM del nuevo corte y los cuatro anteriores se contrastaron por SHA-256 con GitHub. El checkout del productor coincide con el artefacto de cola. La asociación de trabajo se contrastó con los pasos de Actions. No hay firma independiente del contenido. Las pruebas locales usan archivos seleccionados por SHA, sin clon completo.
+
+| Fuente en el checkout observado | Blob Git |
+|---|---|
+| `PROMPT_EJECUTOR_REPOSITORIO.md` | `f4c1299eeb98b81412be45413b5394442db64cbb` |
+| `.github/workflows/stem-audit.yml` | `2f4d918082a0ab74daf7537f124ddf26e3c1acdc` |
+| `qa/certification/batch-state.json` | `45b55cc310e1f21f3121f22c5fb89a2dbfb3d5dd` |
+| `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` |
+| `qa/certification/rdg/incremental-index.mjs` | `300c98c0a8618f053961103bcbc82422c2e02b67` |
+| `qa/certification/rdg/route-scope-compatibility.mjs` | `b8e3a5b517bb6b02b3fbb4c450f847bcadd1a825` |
+| `qa/certification/rdg/criterion-impact.mjs` | `4c0c6c60fa0f8baa006b63ae72ed41801e0d5075` |
+| `qa/certification/rdg/adjudication.mjs` | `b3f71ec18b2299094229e87221bb2a2013380262` |
+
+### Decisión de 7.11 y continuidad
+
+Play conserva P0/P1/P2 y la revisión A–H. En batch-state.json → rdg/continuity-v242.json → incremental-index.mjs, siete frentes de la cola CI suman 2 329 entradas sin deriva declarada. Cinco diferencias de bytes entre 34 rutas únicas se explican por route-scope-compatibility.mjs. scopedReviewDependency reprodujo 70/70 vínculos y detectó 70/70 modificaciones aisladas al añadir bytes. En indexEvidence una dependencia ajena conservó x e y, modificar p envió ambos a revalidación. assembleDossiers rechazó un recibo externo. La prueba aislada de contexto 7.11/7.10 y las tres de fuente pasaron. Operaciones B tiene CI_CHECKOUT_MATCH. Célula CE01 B sigue UNBOUND, sin fresh_recheck. No extrapolar la cobertura. SAC informó MEASURE sin ventanas comparables. No se despacharon lotes ni se alteraron colas. No se evaluó aceptación individual de fundamentos o transferencia, ni publicación. Se mantiene la separación de material reservado.
+
+### Recurrencias y prueba de salida
+
+- H-01 y R-01 conservan la resolución histórica. H-02 persiste. R-02 y R-04 requieren cobertura amplia hasta demostrar el grafo. R-03 sigue vigente.
+- H-03 continúa en revisión. En Academia_Play `8c4c3ef0f56b98d03575b644506885c9c3356fc6` el maestro integrado tiene SHA-256 ea85ef6196e73cd088b246dcf53eb24657610423e0e62f34c01671892d4337e2. El adjunto 2713c1ff525aa932db736a6f1550df44fdd45e3c740551e9c9f995940012d626 añade consumo operativo en §9. §4 y §11.3 coinciden. ADM coincide byte a byte. Prevalece la reserva expresa de claves.
+- H-04 reproducido. En .github/scripts/implementation_audit.py la verificación de vínculos, éxito, intento y checkout de trabajo admitía un artefacto de otro SHA, run o repositorio y digest ausente. Una línea cruzada podía descartarse sin aviso. R-05 candidata para 01 en STEM_RECEIPT_IDS (01–15). Exigir origen local, digest y recibo verificado antes de contrastar blobs. Prueba local con python3 .github/scripts/test_implementation_audit.py, cuatro fallos antes y 74 pruebas correctas después. El lector comprueba metadatos y blobs, no equivalencia pedagógica ni transitividad. Falta CI, integración y volver a leer el recibo en main.
+- Proyección automática pendiente en desafio-gramatical/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html. Reconciliar nota, huella y ambos enlaces tras la ejecución del escritor único.
+
+## Antecedentes del consumidor
+
 **Vigente · 26 de diciembre de 2026**
 Corte de main `e08e48581f34167d642c6e7cd1ad142bc24bf5df` (checkout confirmado; sin push nuevo de esta auditoría) (punta empujada con recibos E1; CI en éxito).
 
@@ -141,6 +176,8 @@ Recibos de ejecución:
 - `qa/certification/rdg/test-criterion-source-binding.mjs`: 3/3 OK.
 
 Conclusión: las pruebas nativas ejecutan mutaciones de dependencia pertinente y ajena y rechazan autoridad incompatible; el grafo transitivo sigue sin cerrarse (R-04 pendiente). No se concede PASS ni REUSE. No se altera el HTML consolidado ni se cierra ninguna prueba pendiente por este solo corte.
+
+**Próxima acción** 26-dic-2026 · AP-01 · main 9ca6adaf · REVIEW. H-02 y R-02/R-04 pendientes. Vincular CE01 B al checkout y repetir su prueba de fuente. H-03 en revisión. H-04/R-05, corrección candidata del lector, verificar CI e integración. Recibo 52029035920/17943442158. Sin PASS ni REUSE.
 
 <!-- stem-sync:v1 -->
 ## Sincronización documental · AP-01

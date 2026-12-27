@@ -1286,5 +1286,53 @@
     },
     "revalidation_outcome": "STEM-09–15 selectively revalidated; STEM-14 consumer is live and fail-closed; no product PASS or publication inferred.",
     "no_product_pass": true
+  },
+  "stem_revalidation_20261226_9ca6adaf": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "26-dic-2026 · AP-01 · main 9ca6adaf · REVIEW. H-02 y R-02/R-04 pendientes. Vincular CE01 B al checkout y repetir su prueba de fuente. H-03 en revisión. H-04/R-05, corrección candidata del lector, verificar CI e integración. Recibo 52029035920/17943442158. Sin PASS ni REUSE.",
+        "branch": "main",
+        "checkout": "9ca6adafafcfff885fdd986f857ea01a25b633c7",
+        "consumer": "c2melendez/desafio-gramatical",
+        "cell": "AP-01",
+        "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+        "source_blobs": {
+          "PROMPT_EJECUTOR_REPOSITORIO.md": "f4c1299eeb98b81412be45413b5394442db64cbb",
+          ".github/workflows/stem-audit.yml": "2f4d918082a0ab74daf7537f124ddf26e3c1acdc",
+          "qa/certification/batch-state.json": "45b55cc310e1f21f3121f22c5fb89a2dbfb3d5dd",
+          "qa/certification/rdg/continuity-v242.json": "3e571d86470957b40647e37a168f014a60ee10db",
+          "qa/certification/rdg/incremental-index.mjs": "300c98c0a8618f053961103bcbc82422c2e02b67",
+          "qa/certification/rdg/route-scope-compatibility.mjs": "b8e3a5b517bb6b02b3fbb4c450f847bcadd1a825",
+          "qa/certification/rdg/criterion-impact.mjs": "4c0c6c60fa0f8baa006b63ae72ed41801e0d5075",
+          "qa/certification/rdg/adjudication.mjs": "b3f71ec18b2299094229e87221bb2a2013380262"
+        },
+        "receipts": [
+          {
+            "i": 0,
+            "run": 52029035920,
+            "job": 160870928258,
+            "name": "phuma-rdg-incremental-work-queue",
+            "artifact": 17943442158,
+            "digest": "sha256:0fd2b3a0f53f41b4d5a71ab7b6649b7d5b8fb2b1bc1a268fac38944549fe077b",
+            "checkout": "9ca6adafafcfff885fdd986f857ea01a25b633c7"
+          },
+          {
+            "i": 0,
+            "run": 52029035920,
+            "job": 160870928258,
+            "name": "m0-auditoria",
+            "artifact": 17943542760,
+            "digest": "sha256:30066e49e51573c070af47108d3ccec5eb4f697cc493fc5c41854e6cb2f1f71e",
+            "checkout": "9ca6adafafcfff885fdd986f857ea01a25b633c7"
+          }
+        ],
+        "planner_711": "Play conserva P0/P1/P2 y la revisión A–H. En batch-state.json → rdg/continuity-v242.json → incremental-index.mjs, siete frentes de la cola CI suman 2 329 entradas sin deriva declarada. Cinco diferencias de bytes entre 34 rutas únicas se explican por route-scope-compatibility.mjs. scopedReviewDependency reprodujo 70/70 vínculos y detectó 70/70 modificaciones aisladas al añadir bytes. En indexEvidence una dependencia ajena conservó x e y, modificar p envió ambos a revalidación. assembleDossiers rechazó un recibo externo. La prueba aislada de contexto 7.11/7.10 y las tres de fuente pasaron. Operaciones B tiene CI_CHECKOUT_MATCH. Célula CE01 B sigue UNBOUND, sin fresh_recheck. No extrapolar la cobertura.",
+        "next_action": "Vincular CE01 B al checkout y repetir su prueba de fuente",
+        "reader": ".github/scripts/implementation_audit.py",
+        "record": "qa/stem/STEM-01.md",
+        "sync": "PENDING",
+        "coordinator_run": 51479359723
+      }
+    }
   }
 }
