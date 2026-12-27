@@ -118,7 +118,7 @@ Ahora ambos auditores emiten una **Observación local STEM-03** cuando el checko
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
 - [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · H-03-04 · PAA #387 integrado. El exportador R52 de Play conserva 450 ID de Operaciones. Falta cubrir otros ámbitos y vincular el planificador local. No transferir la prueba PAA.
-- Huella de la entrada local · `29d8019fe5c04e4daecac40112cbe5154b6b2acce8d98dee6d8aad7e71213589`
+- Huella de la entrada local · `6ee0aa31695115c7941e38143df40a6b87b6c03af7e8c916b91cb764b9b33b1d`
 - Acción del informe · Adjudicar diversidad intra/interbanco y ampliar alcance
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -145,6 +145,8 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 
 ### AP-03 · verificación tras integración · 26-dic-2026
 
-[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 1 metadatos y 0 huellas verificadas, 0 filas REVIEW. [Artefacto del consumidor](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986198/artifacts/17951598727). Sin nuevos cierres, PASS ni REUSE.
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 1 metadatos y 0 huellas verificadas, 0 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+[Productor STEM-03](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986198/job/160935420656) · [ZIP 17951089730](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986198/artifacts/17951089730) · SHA-256 `2384027e708e126742958cbc7d6a17d705062a89158db3c7588de1e2bedb0a01`
 
 **Próxima acción** AP-03 · eeb5a056 · H-03-04 · PAA #387 integrado. El exportador R52 de Play conserva 450 ID de Operaciones. Falta cubrir otros ámbitos y vincular el planificador local. No transferir la prueba PAA.

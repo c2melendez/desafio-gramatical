@@ -44,7 +44,7 @@ Implementación observada: **False**. Vigencia de evidencia: **REVALIDACION_PEND
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
 - [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · SAC_WINDOW_REVIEW. MEASURE_AND_CONTINUE. Cero ventanas macro comparables. Recuperar tiempo activo y conversión por banco, Repaso separado. Sin ahorro ni PASS/h estimados.
-- Huella de la entrada local · `64828395ddebcbad576958fb7d0f8c175f2d94d0cef656c76153433ea769bde3`
+- Huella de la entrada local · `69d87433d60345215e00ddce3b9f941e17eb27b337bf99c42b6740c0182503b6`
 - Acción del informe · Medir cobertura macro y aplicar SAC
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -79,6 +79,8 @@ La vista de productividad, sus pruebas y la señal local se contrastan por separ
 
 ### AP-15 · verificación tras integración · 26-dic-2026
 
-[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 0 metadatos y 0 huellas verificadas, 0 filas REVIEW. [Artefacto del consumidor](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986198/artifacts/17951598727). Sin nuevos cierres, PASS ni REUSE.
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 0 metadatos y 0 huellas verificadas, 0 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+[Productor STEM-15](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986198/job/160935420656) · [ZIP 17951598727](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986198/artifacts/17951598727) · SHA-256 `13a618f45f1bf916721b0cd96f216bd4f7495fd2f8cec72ba67de4586d705ae2`
 
 **Próxima acción** AP-15 · eeb5a056 · SAC_WINDOW_REVIEW. MEASURE_AND_CONTINUE. Cero ventanas macro comparables. Recuperar tiempo activo y conversión por banco, Repaso separado. Sin ahorro ni PASS/h estimados.
