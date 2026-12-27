@@ -2638,5 +2638,66 @@
       "observation": "La fila mezclaba dos runs. El lector omitía el vínculo de la cola. Separar productor y auditor, registrar R52 para STEM-03.",
       "action": "Verificar por trabajo emisor, SHA-256 del ZIP y E2 por artefacto. Mantener histórico, sin promoción."
     }
+  },
+  "stem_revalidation_20261227_546599fb": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "branch": "main",
+    "checkout": "546599fb420836776cf96cc7422ead9968c682e0",
+    "authority": "STEM y ADM v2.2 @81568e1b4ca68e20c26f0c6acf67544875dc3bf8",
+    "previous": "stem_revalidation_20261226_eeb5a056",
+    "e1": {
+      "run": 52059578474,
+      "job": 160969417511,
+      "artifact": 17955824052,
+      "sha256": "e5b37fbf3ed804536e7d0ea8a68379629895b10b048495ec596717387026caba",
+      "command": "node --import ./scripts/ts-resolve.mjs qa/certification/rdg/incremental-index.mjs",
+      "exit": 0
+    },
+    "audit": {
+      "run": 52059578608,
+      "job": 160969382171,
+      "path": ".github/scripts/implementation_audit.py"
+    },
+    "coordinator": {
+      "run": 52058487051,
+      "artifact": 17955786770,
+      "checkout": "81568e1b4ca68e20c26f0c6acf67544875dc3bf8"
+    },
+    "source_blobs": {
+      "PROMPT_EJECUTOR_REPOSITORIO.md": "f4c1299eeb98b81412be45413b5394442db64cbb",
+      ".github/workflows/stem-audit.yml": "2f4d918082a0ab74daf7537f124ddf26e3c1acdc",
+      "qa/certification/batch-state.json": "45b55cc310e1f21f3121f22c5fb89a2dbfb3d5dd",
+      "qa/certification/rdg/continuity-v242.json": "3e571d86470957b40647e37a168f014a60ee10db",
+      "qa/certification/rdg/incremental-index.mjs": "3206da09ba03fa1cbdc867c67be2cb346e03774d",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "b8e3a5b517bb6b02b3fbb4c450f847bcadd1a825",
+      "qa/certification/rdg/criterion-impact.mjs": "4c0c6c60fa0f8baa006b63ae72ed41801e0d5075",
+      "qa/certification/rdg/adjudication.mjs": "b3f71ec18b2299094229e87221bb2a2013380262",
+      ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
+      "qa/certification/rdg/production-batches.mjs": "6fbf42256050a192ad4c60e847b9143521feaf02",
+      "qa/certification/rdg/test-incremental-index.mjs": "067ffc8e28b68c03e5522eefbf4bd8b46782904d",
+      "src/test/rdg-cell-ce01-classification.test.ts": "6e7e3a6b6de60dd5be189eeca9e605dd59389e26"
+    },
+    "queue": {
+      "selected": 2329,
+      "changed_ids": 0
+    },
+    "pace": {
+      "status": "MEASURE",
+      "windows_observed": 0,
+      "action": "MEASURE_AND_CONTINUE"
+    },
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "AP-01 · 546599fb · 12 rutas del consumidor. Los siete frentes de 7.11 conservan 2.329 registros y la compatibilidad 7.10. El planificador conserva la revisión amplia ante evidencia incompleta y no concede reutilización automática. CE01 B permanece UNBOUND. Completar el vínculo de fuente antes de reducir la revisión.",
+        "scope": "Autoridad local e identidad de entradas 7.11",
+        "status": "REVIEW",
+        "next_action": "CE01 B permanece UNBOUND. Completar el vínculo de fuente antes de reducir la revisión."
+      }
+    },
+    "tests": [
+      ".github/scripts/test_implementation_audit.py · Stem01ConsumerTests"
+    ],
+    "sync": "Conservar el corte global previo hasta proyección verificada del coordinador."
   }
 }
