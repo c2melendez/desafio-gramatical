@@ -958,7 +958,7 @@ def assess_play_stem06_observation(obs):
                 "id": "CHECKPOINT_NOT_BOUND",
                 "detail": "batch-state.json no apunta a continuity-v242.json",
             })
-    required = ("continuity_cas", "production_batches", "incremental_checkpoint", "native_tests", "ci_invocation", "no_pass_guard")
+    required = ("continuity_cas", "production_batches", "incremental_checkpoint", "native_tests", "ci_invocation", "no_pass_guard", "checkpoint_binding")
     observed = all(obs.get(k) is True for k in required)
     return {
         "mechanism": "STEM-06",
@@ -991,7 +991,11 @@ def observe_play_stem06(root):
     try:
         batch_state = json.loads((root / "qa/certification/batch-state.json").read_text(encoding="utf-8"))
         checkpoint = batch_state.get("rdg_continuity", {}).get("current_checkpoint")
-        checkpoint_binding = isinstance(checkpoint, str) and Path(checkpoint).name == "continuity-v242.json"
+        checkpoint_binding = checkpoint == "qa/certification/rdg/continuity-v242.json"
+        if checkpoint_binding:
+            doc = json.loads((root / checkpoint).read_text(encoding="utf-8"))
+            checkpoint_binding = (isinstance(doc, dict) and doc.get("criteria_revision") == "7.11"
+                                  and isinstance(doc.get("fronts"), list) and bool(doc["fronts"]))
     except (OSError, ValueError, TypeError):
         checkpoint_binding = False
     return assess_play_stem06_observation({
@@ -999,9 +1003,10 @@ def observe_play_stem06(root):
             "readSharedAttempt", "publishCas", "casClaimWriter", "claimRdgWriter", "CAS_REJECTED", "expectHead")),
         "production_batches": all(token in batches for token in (
             "validAttempt", "createContinuityAttempt", "observeContinuity", "recordMoment", "claimWriter", "M1", "M2")),
-        "incremental_checkpoint": ("currentCheckpoint" in index),
+        "incremental_checkpoint": ("const checkpoint=currentCheckpoint();" in index
+                                   and "validAttempt(attempt)" in index),
         "native_tests": ("STEM-06" in tests),
-        "ci_invocation": (ci.count("test-incremental-index.mjs") >= 1),
+        "ci_invocation": (any("test-incremental-index.mjs" in line and "--test " in line and "--test-name-pattern" not in line for line in ci.splitlines())),
         "no_pass_guard": ("CONTINUITY_ATTEMPT_ONLY_NO_PASS" in batches and "CAS_REJECTED" in cas),
         "checkpoint_binding": checkpoint_binding,
     })

@@ -90,3 +90,13 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 0 metadatos y 0 huellas verificadas, 7 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AP-06 · eeb5a056 · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AP-06 · 27 de diciembre de 2026 · Continuidad por ID y escritor
+
+ADM · STEM y ADM v2.2 · Academia_Play f56dcb39 · c2melendez/desafio-gramatical · main `7abec3dbddb4b3b9723bfe5cbaf06a3b255a188a`. [Trabajo 161284331271](https://github.com/c2melendez/desafio-gramatical/actions/runs/52158015448/job/161284331271) · [ZIP 17995289225](https://github.com/c2melendez/desafio-gramatical/actions/runs/52158015448/artifacts/17995289225) · SHA-256 `0b00a6f05d833be516e3f746102a9ffd2882899c585dc716d56919651045656d`. [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_06.
+
+**H-06-01/02 · R-06-01/02**. 2.329 ID en siete frentes. 26 ID pendientes en dos lotes. Checkpoint qa/certification/rdg/continuity-v242.json, 14 alcances registrados sin errores y 76 por recuperar. Sin intento persistente en el checkpoint. El ZIP procede del primer trabajo verificar, anterior al reintento exclusivo de M4. La espera conserva el intento y M1/M2. Las pruebas CAS compiten en remotos aislados. Sin lease real ni escritura de producto.
+
+**H-06-03 · R-06-03**. El auditor anterior aceptaba una ruta ajena con el mismo nombre de checkpoint. Corrección candidata y pruebas negativas en `.github/scripts/test_implementation_audit.py`. El índice conserva las huellas de fuente y dependencias y la proyección de los lotes 7.11 por ID, contenido, criterio y escritor para contrastar el recibo sucesor. RECOVER_EXISTING. Revisión amplia si cambia el contrato o la evidencia.
+
+**H-06-04 · R-06-04/05**. Δ 0 ID. Sin PASS, REUSE ni publicación. MEASURE_AND_CONTINUE por falta de ventanas SAC comparables. Verificar el ZIP integrado, controles y vigencia por consumidor en el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html). Proyección automática pendiente.

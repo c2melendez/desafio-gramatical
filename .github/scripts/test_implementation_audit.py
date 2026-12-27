@@ -1054,5 +1054,35 @@ class Native04Tests(unittest.TestCase):
             obj[key] = old
 
 
+
+
+class Stem06BindingTest(unittest.TestCase):
+    def test_native_continuity_requires_exact_binding(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            observe = audit.observe_play_stem06
+            self.assertIsNone(observe(root)["implementation_observed"])
+            def put(name, text):
+                p = root / name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(text, encoding="utf-8")
+            prefix = "qa/certification/rdg/"
+            put(prefix + "continuity-cas.mjs", "readSharedAttempt publishCas casClaimWriter claimRdgWriter claimCurrentBatch CAS_REJECTED expectHead")
+            put(prefix + "production-batches.mjs", "validAttempt createContinuityAttempt observeContinuity recordMoment claimWriter M1 M2 CONTINUITY_ATTEMPT_ONLY_NO_PASS")
+            put(prefix + "incremental-index.mjs", "const checkpoint=currentCheckpoint(); validAttempt(attempt)")
+            put(prefix + "test-incremental-index.mjs", "STEM-06")
+            put(".github/workflows/ci.yml", "node --test test-incremental-index.mjs")
+            name = "qa/certification/batch-state.json"
+            target = prefix + "continuity-v242.json"
+            put(target, json.dumps(dict(criteria_revision="7.11", fronts=[{}])))
+            for path in (target, "foreign/continuity-v242.json", None):
+                put(name, json.dumps(dict(rdg_continuity=dict(current_checkpoint=path))))
+                self.assertEqual(path == target, observe(root)["implementation_observed"])
+            put(name, json.dumps(dict(rdg_continuity=dict(current_checkpoint=target))))
+            put(target, json.dumps(dict(criteria_revision="7.10", fronts=[{}])))
+            self.assertFalse(observe(root)["implementation_observed"])
+
 if __name__ == "__main__":
     unittest.main()
