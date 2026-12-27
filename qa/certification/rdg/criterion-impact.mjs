@@ -327,3 +327,55 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
 // STEM-08 scope: productivityReview and policy_sentinel are observation-only.
 // They are intentionally excluded from planner 7.11 binding; no PASS, REUSE or
 // product acceptance. Receipts and bytes remain in qa/stem/STEM-08.md.
+
+
+// STEM-03 · 7.11. Compare only reviewed job definitions. A declared
+// command is not a successful run. Preserve both obligations and all IDs.
+const stem03Sources = {
+  ".github/workflows/ci.yml": "89329a97685ba3a36ae939d5d673acba32b19c7abe50a4410cd7816a8d14f087",
+  ".github/workflows/pages-docente.yml": "93d9e91185686cfba77f607d1d79d8904d0d1c8a07f47f76e304116286c3de2f",
+  "scripts/phuma-pair-identity.mjs": "2635d602c8201d6b2b55eca0fa6c3bad5f4a503495e03e7cbe37ef0b3a0aea95",
+  "scripts/phuma-pair-operations-index.mjs": "ac10fba257cd60bc93ad3cff738ffe4d8a3ab01a5bacd52cb3c20794f2abef27",
+  "scripts/audit_stem_m0_overlap.py": "55ea32ebbc4d852dd279c2c49a18a55e70915a1e8cc43c238a8c806044f9ce58"
+};
+const stem03Jobs = [
+  {
+    "workflow": ".github/workflows/ci.yml",
+    "job": "verificar",
+    "obligation": "CI",
+    "effect": "isolated node_modules",
+    "inputs": "lockfile + CI"
+  },
+  {
+    "workflow": ".github/workflows/pages-docente.yml",
+    "job": "build",
+    "obligation": "Pages",
+    "effect": "isolated node_modules",
+    "inputs": "lockfile + Pages"
+  }
+];
+export function planStem03Overlap(checkout,entries,read=readFileSync){
+ const hash=value=>createHash('sha256').update(value).digest('hex');
+ const command='bun install --frozen-lockfile';
+ const ids=new Set(), groups=new Map();
+ const inventory=entries.map(row=>{
+  const {id,content_sha256:content}=row;
+  if(typeof id!=='string'||!id||ids.has(id)||!/^[a-f0-9]{64}$/.test(content))
+   throw Error('invalid STEM-03 identity');
+  ids.add(id);
+  groups.set(content,(groups.get(content)??0)+1);
+  return [id,content];
+ });
+ if(!inventory.length||!/^[a-f0-9]{40}$/.test(checkout)) throw Error('invalid STEM-03 checkout');
+ const changed=[];
+ for(const [path,expected] of Object.entries(stem03Sources)){
+  try{if(hash(read(path))!==expected)changed.push(path)}
+  catch{changed.push(path)}
+ }
+ return {checkout,revision:'7.11',authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',
+  records:ids.size,inventory_sha256:hash(JSON.stringify(inventory)),
+  repeated_content_groups:[...groups.values()].filter(n=>n>1).length,
+  command,environment:'ubuntu-latest / Node 24 / Bun',jobs:stem03Jobs.map(job=>({...job})),
+  result:'DECLARATIONS_ONLY',changed,decision:changed.length?'REVIEW':'KEEP_DISTINCT_OBLIGATIONS',
+  new_pass:0,reuse_authorized:false,saved_seconds:0};
+}

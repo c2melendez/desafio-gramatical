@@ -209,6 +209,13 @@ for(let id of ['project','status','query'])$(id).oninput=render;$('reset').oncli
 </section>
 <section id="stem-03-adm" style="margin:18px 0;padding:18px;background:white;border:1px solid #dae3e5;border-radius:12px">
 <h2>STEM-03 · Redundancia e identidad · ADM</h2>
+<div id="adm03-e1"><h3>27 dic 2026 · Alcance de la integración</h3>
+<p><strong>AP-03 y AA-03 · comprobación transversal pendiente.</strong> STEM y ADM v2.2 · 7.11. El PR <a href="https://github.com/c2melendez/academia-paa-phuma/pull/387">PAA #387</a> se integró. La comparación bilateral de Operaciones abarca 450 registros de Play y 30 de PAA. No extiende el dictamen a otros bancos.</p>
+<table><thead><tr><th>Consumidor</th><th>Inventario de entrada y controles</th><th>Decisión</th></tr></thead><tbody>
+<tr><th>Play · 3f5fa7a9</th><td><a href="https://github.com/c2melendez/desafio-gramatical/actions/runs/52129913968/artifacts/17984387133">2.329 ID en siete frentes</a>. Los 450 registros R52 coinciden con la copia usada por PAA.</td><td>Mantener la instalación en CI y Pages. Los dos entornos son independientes.</td></tr>
+<tr><th>PAA · aafe9aca</th><td><a href="https://github.com/c2melendez/academia-paa-phuma/actions/runs/52125878965/artifacts/17983040492">M0</a> y <a href="https://github.com/c2melendez/academia-paa-phuma/actions/runs/52125878996/artifacts/17982138423">STEM-05</a> coinciden en 1.042 preguntas y 270 juegos.</td><td>Conservar las entradas de publicación y el manifiesto de impacto de criterios.</td></tr></tbody></table>
+<p>H-03-01/02 · R-03-03/04. Contrastar pasos reales por SHA y huellas del planificador. Revisar si cambia el contrato, falta un paso o se repite un ID. El <a href="https://github.com/c2melendez/academia-paa-phuma/actions/runs/52125878961/artifacts/17982319483">bilateral</a> resuelve R-03-05. Siguen pendientes de revisión los 172 pares, los 608 y 3.645 candidatos G y las 77 señales estructurales históricas. Sin PASS, REUSE ni ahorro atribuido.</p></div>
+<details><summary>Historial del 24 de diciembre</summary>
 <p><b>Corte 2026-12-24 · Play <code>3d9dcc49</code> / PAA <code>84f9643</code>.</b> Diagnóstico de trazabilidad. No es cierre ni PASS de producto.</p>
 <table>
 <thead><tr><th>Dimensión</th><th>Play <code>3d9dcc49</code></th><th>PAA <code>84f9643</code></th></tr></thead>
@@ -222,7 +229,7 @@ for(let id of ['project','status','query'])$(id).oninput=render;$('reset').oncli
 <p><b>Hallazgos:</b> H-03-01 solapamiento entre workflows no medido en ADM; H-03-02 el planificador 7.11 no vincula evidencia STEM-03; H-03-03 PAA sin observador de solapamiento; H-03-04 recibo bilateral en PR borrador; H-03-05 corte y recibos de la ficha corregidos.</p>
 <p><b>Auditor.</b> Antes, los auditores solo verificaban metadatos del recibo y huellas declaradas. Ahora <code>implementation_audit.py</code> y <code>stem_audit.py</code> emiten una Observación local STEM-03 con implementación observada, vigencia y aceptación separadas, y detectan observador ausente o no integrado, reutilización no deshabilitada, consumidor o prueba ausente, planificador sin vínculo y ausencia de observador entre workflows. Pruebas: Play 8/8 (solapamiento) y 45/45 (auditor); PAA 1/1 (identidad) y 45/45 (auditor). No concede PASS ni REUSE. Fichas: <a href="STEM-03.md">Play</a> y <a href="https://github.com/c2melendez/academia-paa-phuma/blob/main/qa/stem/STEM-03.md">PAA</a>.</p>
 <p><b>Recibos E1 (STEM-03):</b> bilateral PAA (PR) run 51444068094, job 158968610860, artefacto stem03-bilateral-identity 17709891019 (SHA-256 79b1c20dca4d620c0110ef188c378129f652284435e34b3d4ca29c59caa611d0). CI del corte: Play punta 3d9dcc49 — runs 51643902436, 51643902322 y 51645029168; PAA punta 84f9643 — runs 51643912855, 51643912688, 51643912666 y 51645592910, en éxito. No conceden PASS ni REUSE; la vigencia E1 sigue REVALIDACIÓN PENDIENTE.</p>
-</section>
+</details></section>
 <h2>STEM-09 · Reutilización de evidencia entre etapas — ADM</h2>
 <p><b>Corte de contraste: 23-dic-2026.</b> Se revisaron el índice histórico, las fichas, las huellas E2/dependencias y el planificador 7.11 de ambos repositorios. Se conservan los estados heredados y se separan de la revalidación actual; esta auditoría no concede PASS de producto ni autoriza omitir controles.</p>
 <table><thead><tr><th>Consumidor</th><th>Planificador y huellas</th><th>Hallazgo / evidencia</th><th>Estado</th></tr></thead><tbody>
