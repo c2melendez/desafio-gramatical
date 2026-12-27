@@ -1136,6 +1136,37 @@ def format_stem07_observation(obs):
     return lines
 
 
+STEM08_CALLS = (
+    'const productivity=productivityReview(checkpoint.productivity_observations);',
+    "productivity.cell_games=cellGamesPace(cell,proof,matrix.cells.find(c=>c.mechanism==='STEM-08')?.receipts?.cell_games_pages);",
+    'continuity.sac=productivity.cell_games;',
+)
+
+
+def stem08_binding(producer):
+    """A definition or comment alone is not a native SAC consumer."""
+    lines = [line.strip() for line in producer.splitlines()]
+    if any(lines.count(call) != 1 for call in STEM08_CALLS):
+        return False
+    positions = [lines.index(call) for call in STEM08_CALLS]
+    return positions == sorted(positions)
+
+
+def stem08_sentinel(root):
+    # Sparse audit jobs may omit this tracked file. Never mask a local deletion.
+    name = "scripts/policy_sentinel.py"
+    try:
+        if (root / name).is_file():
+            return (root / name).read_text(encoding="utf-8")
+        if (root / ".git").exists():
+            state = subprocess.check_output(["git", "ls-files", "-t", "--", name], cwd=root, text=True)
+            if state.strip() == "S " + name:
+                return subprocess.check_output(["git", "show", "HEAD:" + name], cwd=root, text=True)
+    except (OSError, subprocess.CalledProcessError, UnicodeError):
+        return None
+    return None
+
+
 def assess_play_stem08_observation(obs):
     """Diagnostic STEM-08 contrast for Play. Never grants PASS, REUSE or acceptance."""
     findings = []
@@ -1147,7 +1178,7 @@ def assess_play_stem08_observation(obs):
     else:
         checks = (
             ("policy_sentinel", "POLICY_SENTINEL_MISSING", "scripts/policy_sentinel.py no contiene el sentinel STEM-08 de restricciones heredadas"),
-            ("productivity_review", "PRODUCTIVITY_REVIEW_MISSING", "incremental-index.mjs no exporta productivityReview"),
+            ("productivity_review", "PRODUCTIVITY_REVIEW_MISSING", "incremental-index.mjs no conserva el flujo de productividad hacia SAC"),
             ("native_tests", "STEM08_NATIVE_TESTS_MISSING", "test-incremental-index.mjs no contiene pruebas STEM-08 de productividad"),
             ("ci_invocation", "STEM08_RUNNER_NOT_IN_CI", "ci.yml no invoca policy_sentinel.py ni publica su artefacto"),
             ("no_pass_guard", "STEM08_PASS_GUARD_MISSING", "el mecanismo no conserva PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS"),
@@ -1158,7 +1189,7 @@ def assess_play_stem08_observation(obs):
         if obs.get("planner_binds_stem08") is False:
             findings.append({
                 "id": "PLANNER_NO_STEM08_BINDING",
-                "detail": "criterion-impact 7.11 no vincula el sentinel o la productividad STEM-08",
+                "detail": "criterion-impact 7.11 no declara la exclusión de productividad y sentinel",
             })
     required = ("policy_sentinel", "productivity_review", "native_tests", "ci_invocation", "no_pass_guard")
     observed = all(obs.get(k) is True for k in required)
@@ -1175,26 +1206,25 @@ def observe_play_stem08(root):
     """Read the native Play policy sentinel, productivity review, CI and planner. No network."""
     root = Path(root)
     needed = [
-        "scripts/policy_sentinel.py",
         "qa/certification/rdg/incremental-index.mjs",
         "qa/certification/rdg/test-incremental-index.mjs",
         ".github/workflows/ci.yml",
         "qa/certification/rdg/criterion-impact.mjs",
     ]
-    if any(not (root / rel).is_file() for rel in needed):
+    sentinel = stem08_sentinel(root)
+    if sentinel is None or any(not (root / rel).is_file() for rel in needed):
         return assess_play_stem08_observation({"checkout_incomplete": True})
-    sentinel = (root / "scripts/policy_sentinel.py").read_text(encoding="utf-8")
     index = (root / "qa/certification/rdg/incremental-index.mjs").read_text(encoding="utf-8")
     tests = (root / "qa/certification/rdg/test-incremental-index.mjs").read_text(encoding="utf-8")
     ci = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     planner = (root / "qa/certification/rdg/criterion-impact.mjs").read_text(encoding="utf-8")
     return assess_play_stem08_observation({
         "policy_sentinel": ("STEM-08 policy-drift sentinel" in sentinel),
-        "productivity_review": ("export function productivityReview" in index),
-        "native_tests": ("STEM-08" in tests),
+        "productivity_review": ("export function productivityReview" in index and stem08_binding(index)),
+        "native_tests": ("STEM-08: unknown windows, revocation" in tests and "STEM-08: reconcile losses" in tests),
         "ci_invocation": (ci.count("policy_sentinel.py") >= 1 and "stem-policy-drift" in ci),
         "no_pass_guard": ("PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS" in index),
-        "planner_binds_stem08": bool(re.search(r"STEM-08|productivity|policy.sentinel|policy_sentinel", planner, re.I)),
+        "planner_binds_stem08": ("STEM-08 scope: productivityReview and policy_sentinel are observation-only." in planner and "intentionally excluded from planner 7.11 binding" in planner),
     })
 
 

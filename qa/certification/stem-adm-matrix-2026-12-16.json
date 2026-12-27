@@ -562,7 +562,8 @@
         },
         "scope_pr_run": 50023196528,
         "scope_pr_job": 154201799252,
-        "scope_pr_queue": 17101981060
+        "scope_pr_queue": 17101981060,
+        "productivity_20261227": "stem_revalidation_20261227_08"
       }
     },
     {
@@ -3200,5 +3201,51 @@
     "dispatch_authorized": false,
     "residual": "No inferir equivalencia de UI, licencias externas, C09, admisión o publicación.",
     "next_action": "Cotejar ambos ZIP y controles de main. Revalidar los enlaces afectados ante cambios materiales. Proyección de fichas pendiente."
+  },
+  "stem_revalidation_20261227_08": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "main",
+    "authority": "PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS",
+    "mandate": "ADM/STEM v2.2 · Academia_Play 824397ee",
+    "reference": {
+      "checkout": "d88b155b50e27532fac59c2163f2265368f4b39b",
+      "run": 52171715439,
+      "job": 161328276920,
+      "attempt": 1,
+      "artifact": 18000623069,
+      "sha256": "bcd749ad85589cc28bf5e99dc0a71987d1a5806d221558698be7193f0663993e"
+    },
+    "source_blobs": {
+      ".github/scripts/implementation_audit.py": "d954556c12a5ec7a612114a93889aa316d624fc0",
+      ".github/scripts/test_implementation_audit.py": "e3cc91e10909459a22e63fdd1343250a77040e25",
+      ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
+      "qa/certification/batch-state.json": "45b55cc310e1f21f3121f22c5fb89a2dbfb3d5dd",
+      "qa/certification/rdg/continuity-v242.json": "3e571d86470957b40647e37a168f014a60ee10db",
+      "qa/certification/rdg/criterion-impact.mjs": "6e2f397753f422a3062496b74be2df94fb57a181",
+      "qa/certification/rdg/incremental-index.mjs": "00c38a849007f717f37bc7d2cd378870edbd9f6d",
+      "qa/certification/rdg/test-incremental-index.mjs": "7736634ee33364284273142840fd9be070676ef4",
+      "scripts/policy_sentinel.py": "337e38d89057225c6be5aa5d5778b805ddb8b02d"
+    },
+    "productivity_sha256": "498965f0fde73c419c6fbbd5a371a3811cdc7b62d169f23c06c0620a45c89cff",
+    "sac_sha256": "6685eeb3f212424a570ae4185f32ed560f4cab7803280b8d64ada55ae9ff951a",
+    "scope": "NATURALES-01/JUEGOS",
+    "planner": {
+      "revision": "7.11",
+      "sha256": "d1087b066c21389b4a565d08295eb9ae290493cb17cb37c7e20b380e39ee06ee",
+      "decision": "EXCLUDED_FROM_ACADEMIC_REUSE"
+    },
+    "writer": "STEM-08 · qa/stem/STEM-08.md + matrix · Git PR",
+    "pace": {
+      "action": "MEASURE_AND_CONTINUE",
+      "comparable_windows": 0
+    },
+    "delta_ids": 0,
+    "new_pass": 0,
+    "reuse_authorized": false,
+    "dispatch_authorized": false,
+    "residual": "No extrapolar las cohortes históricas ni atribuir ahorro. Tiempo activo y rendimiento global desconocidos.",
+    "next_action": "Contrastar ZIP y controles en main. Mantener separadas observación histórica y publicación vigente. Sincronizar desde el coordinador."
   }
 }
