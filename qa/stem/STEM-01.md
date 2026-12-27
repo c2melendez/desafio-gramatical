@@ -185,8 +185,8 @@ Conclusión: las pruebas nativas ejecutan mutaciones de dependencia pertinente y
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · REVALIDACIÓN PENDIENTE
 - SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
-- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AP-01 · main b829d3eb · REVIEW. Δ 0. H-02 y R-02/R-04 abiertos. Preservar recibo 49342449249/16784303847 y verificar procedencia por criterio.
-- Huella de la entrada local · `df25cdfa9369eb0501f5b6f46c8eb1805753a9fde3bc8c09e1c13c9df8ccaa47`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · Lectura E2 por artefacto integrada. Conservar REVIEW si falta una fuente unívoca. No reimplementar los recibos de autoridad.
+- Huella de la entrada local · `99e2c20f28b9d74b79cdad54779111e163f14b892f15c0c328dc3a6e6cdedbab`
 - Acción del informe · Verificar compatibilidad de revisión integrada y excepciones
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -217,3 +217,9 @@ python -m unittest discover -s .github/scripts · Stem05SourceBindingTests · 6 
 ### AP-01 · 26-dic-2026 · 617a6d78
 
 [Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024390/job/160929002115) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_617a6d78. Tras #570, 5 metadatos y 2 huellas verificadas, 8 filas REVIEW. E2 por artefacto E1 integrado. Mantener REVIEW donde falta checkout unívoco. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AP-01 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 5 metadatos y 2 huellas verificadas, 8 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AP-01 · eeb5a056 · Lectura E2 por artefacto integrada. Conservar REVIEW si falta una fuente unívoca. No reimplementar los recibos de autoridad.
