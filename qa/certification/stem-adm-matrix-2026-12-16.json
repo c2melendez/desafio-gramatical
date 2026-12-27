@@ -114,9 +114,9 @@
       "consumer": "scripts/phuma-pair-operations-index.mjs (identity_screen) and QA test",
       "evidence": "Real consumer run exit 0 produced identity_screen records=450, distinct_stimuli=450, duplicate_groups=0; unit tests block exact duplicate/permutation and allow parametric G consolidation; qa/certification/rdg/test-incremental-index.mjs new STEM-03 Play test passes. CI run 49805723249 verificar job 153449374999 success; artifact phuma-rdg-incremental-work-queue 17003749929; Pages run 49806779919 attempt 2 marker eb6f030b092f3213c3377d6c9769204908591964.",
       "estado_legacy": "IMPLEMENTADO",
-      "estado_vigencia": "VIGENTE",
-      "gap": "No functional residual. Pages attempt 1 failed in the browser step; attempt 2 succeeded. Structural similarity remains a signal only.",
-      "next_action": "Watch browser-step flakiness; do not change the index without a material change.",
+      "estado_vigencia": "PARCIAL",
+      "gap": "PARCIAL desde 2026-12-23: el consumidor bilateral de PAA (PR #387) no está integrado en main; pendientes 172 pares, 608 candidatos G del banco, 3645 candidatos G de juegos y 77 señales estructurales. Ver qa/stem/STEM-03.md.",
+      "next_action": "Integrar el consumidor bilateral (PAA PR #387), resolver R128 y revisar las señales antes de readjudicar la celda.",
       "receipts": {
         "current_ci_run": 49805723249,
         "current_ci_job": 153449374999,
@@ -168,9 +168,9 @@
       "consumer": "RDG 7.11 dossier/planner/dispatch tests",
       "evidence": "qa/certification/rdg/test-incremental-index.mjs: UI dependency change preserves exact B evidence and reopens only H; historical contracts reject silent dependency shedding; DEP-04 tests pass. Local focused subset excluding preexisting CE01 test: 16/16 PASS, exit 0. CI run 49805723249 verificar job 153449374999 success; artifact phuma-rdg-incremental-work-queue 17003749929; Pages run 49806779919 attempt 2 marker matches checkout. 2026-12-17 revalidation at main 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f: the previously excluded CE01 test now passes on the clean checkout. CI run 50009095660 verificar job 154154000662 success; step 14 (v7.8.1 PDF integrity and G-ACTION guard, runs test-incremental-index.mjs) success with 134/134 tests, including 'STEM-05 CE01 graph stays unbound until every transitive runtime import has a historical pin' and the CE01 witness cohort test; artifacts phuma-rdg-incremental-work-queue 17095960171 (sha256:c46dab91b5bf2d3cf15d8c07e6e6c40190112a9d81ce3f0ce129952cd8e15285) and m0-auditoria 17095143199; Pages run 50010281035 success and revision-docente.txt = 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f. Local reproduction on the same checkout after bun install --frozen-lockfile: node --import ./scripts/ts-resolve.mjs --test qa/certification/rdg/test-incremental-index.mjs exit 0, 100/100 (11/11 STEM-05). Fresh CE01 producer observation: node --import ./scripts/ts-resolve.mjs qa/certification/rdg/cell-ce01-dependency-evidence.mjs exit 0, checkout 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f, checkout_status UNBOUND, historical_bindings_complete false, 10 missing historical bindings, records 0, current_revalidation null, node_identity matching_models 9 with reuse_authorized false and publication_authorized false; all 18 graph files match the checkout. Positive: unrelated UI change preserves B and reopens only H; negative: unpinned transitive imports, a non-reviewed Node manifest pair (vite 8.1.6 to 8.1.7), byte edits and forged dependency digests all refuse CE01 reuse. Fresh M4 on 1e9e2bdccd9a75d43bdafe717c804ad3a2e6eefb job 154221431791. Verified nine IDs, every mask per engine, 144 component paths. Pages job 154226799250 served the same checkout. No acceptance transfer.",
       "estado_legacy": "IMPLEMENTADO",
-      "estado_vigencia": "VIGENTE",
-      "gap": "No mechanism residual: the CE01 exclusion recorded on 2026-12-16 no longer applies; CE01 tests pass in CI and locally on 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f. Product residual outside this cell: CE01 evidence reuse stays blocked by design until the 10 transitive imports receive reviewed historical pins and a reviewed Node manifest pair; zero new PASS, no REUSE. Historical ADM closure receipt was not recovered; current E1 is used. The SAC run 49884833786 cited previously concluded failure in job 153730192317 (first failing step: v7.8.1 PDF integrity and G-ACTION guard) on branch adm/stem-revalidation-20261216 and is not used as evidence.",
-      "next_action": "Keep the mechanism; revalidate only if criterion-impact.mjs, incremental-index.mjs, production-batches.mjs, cell-ce01-dependency-evidence.mjs or the dependency contract changes. CE01 reuse requires reviewed historical pins for the 10 missing bindings (product evidence work, not STEM-05). #457 merged 2026-12-16T20:04:02Z and its vite 8.1.7 manifest change is asserted by the CE01 test.",
+      "estado_vigencia": "PARCIAL",
+      "gap": "PARCIAL desde 2026-12-23: de 18632 criterios, 6858 sin fuente 7.11, 902 solo históricos, 72 con política incompleta y diez vínculos históricos de CE01 ausentes. Ver qa/stem/STEM-05.md.",
+      "next_action": "Completar vínculos de fuente y grafo de dependencias por criterio antes de readjudicar la celda.",
       "receipts": {
         "review_50033873912": {
           "source": {
@@ -829,11 +829,21 @@
       "STEM-03": {
         "estado_legacy_previo": "IMPLEMENTADO",
         "estado_vigencia_previo": "VIGENTE",
-        "decision": "IMPLEMENTADO — VIGENTE",
+        "decision": "PARCIAL",
         "basis": "NO_INSTRUMENT_CHANGE_SINCE_CLOSURE",
         "changed_instruments": [],
-        "residual": "No functional residual. Pages attempt 1 failed in the browser step; attempt 2 succeeded. Structural similarity remains a signal only.",
-        "next_action": "Watch browser-step flakiness; do not change the index without a material change."
+        "residual": "PARCIAL desde 2026-12-23: el consumidor bilateral de PAA (PR #387) no está integrado en main; pendientes 172 pares, 608 candidatos G del banco, 3645 candidatos G de juegos y 77 señales estructurales. Ver qa/stem/STEM-03.md.",
+        "next_action": "Integrar el consumidor bilateral (PAA PR #387), resolver R128 y revisar las señales antes de readjudicar la celda.",
+        "correction": {
+          "date": "2026-12-23",
+          "authorized_by": "PROPIETARIO",
+          "previous_decision": "IMPLEMENTADO — VIGENTE",
+          "previous_vigencia": "VIGENTE",
+          "previous_residual": "No functional residual. Pages attempt 1 failed in the browser step; attempt 2 succeeded. Structural similarity remains a signal only.",
+          "previous_next_action": "Watch browser-step flakiness; do not change the index without a material change.",
+          "previous_gap": "No functional residual. Pages attempt 1 failed in the browser step; attempt 2 succeeded. Structural similarity remains a signal only.",
+          "previous_cell_next_action": "Watch browser-step flakiness; do not change the index without a material change."
+        }
       },
       "STEM-04": {
         "estado_legacy_previo": "IMPLEMENTADO",
@@ -847,15 +857,25 @@
       "STEM-05": {
         "estado_legacy_previo": "IMPLEMENTADO",
         "estado_vigencia_previo": "VIGENTE",
-        "decision": "IMPLEMENTADO — VIGENTE",
+        "decision": "PARCIAL",
         "basis": "SELECTIVE_REVALIDATION_PASSED",
         "changed_instruments": [
           "incremental-index.mjs",
           "criterion-impact.mjs (413e15a: pin package.json parse5)",
           "cell-ce01-dependency-evidence.mjs (413e15a: pin files)"
         ],
-        "residual": "No mechanism residual: the CE01 exclusion recorded on 2026-12-16 no longer applies; CE01 tests pass in CI and locally on 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f. Product residual outside this cell: CE01 evidence reuse stays blocked by design until the 10 transitive imports receive reviewed historical pins and a reviewed Node manifest pair; zero new PASS, no REUSE. Historical ADM closure receipt was not recovered; current E1 is used. The SAC run 49884833786 cited previously concluded failure in job 153730192317 (first failing step: v7.8.1 PDF integrity and G-ACTION guard) on branch adm/stem-revalidation-20261216 and is not used as evidence.",
-        "next_action": "Keep the mechanism; revalidate only if criterion-impact.mjs, incremental-index.mjs, production-batches.mjs, cell-ce01-dependency-evidence.mjs or the dependency contract changes. CE01 reuse requires reviewed historical pins for the 10 missing bindings (product evidence work, not STEM-05). #457 merged 2026-12-16T20:04:02Z and its vite 8.1.7 manifest change is asserted by the CE01 test."
+        "residual": "PARCIAL desde 2026-12-23: de 18632 criterios, 6858 sin fuente 7.11, 902 solo históricos, 72 con política incompleta y diez vínculos históricos de CE01 ausentes. Ver qa/stem/STEM-05.md.",
+        "next_action": "Completar vínculos de fuente y grafo de dependencias por criterio antes de readjudicar la celda.",
+        "correction": {
+          "date": "2026-12-23",
+          "authorized_by": "PROPIETARIO",
+          "previous_decision": "IMPLEMENTADO — VIGENTE",
+          "previous_vigencia": "VIGENTE",
+          "previous_residual": "No mechanism residual: the CE01 exclusion recorded on 2026-12-16 no longer applies; CE01 tests pass in CI and locally on 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f. Product residual outside this cell: CE01 evidence reuse stays blocked by design until the 10 transitive imports receive reviewed historical pins and a reviewed Node manifest pair; zero new PASS, no REUSE. Historical ADM closure receipt was not recovered; current E1 is used. The SAC run 49884833786 cited previously concluded failure in job 153730192317 (first failing step: v7.8.1 PDF integrity and G-ACTION guard) on branch adm/stem-revalidation-20261216 and is not used as evidence.",
+          "previous_next_action": "Keep the mechanism; revalidate only if criterion-impact.mjs, incremental-index.mjs, production-batches.mjs, cell-ce01-dependency-evidence.mjs or the dependency contract changes. CE01 reuse requires reviewed historical pins for the 10 missing bindings (product evidence work, not STEM-05). #457 merged 2026-12-16T20:04:02Z and its vite 8.1.7 manifest change is asserted by the CE01 test.",
+          "previous_gap": "No mechanism residual: the CE01 exclusion recorded on 2026-12-16 no longer applies; CE01 tests pass in CI and locally on 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f. Product residual outside this cell: CE01 evidence reuse stays blocked by design until the 10 transitive imports receive reviewed historical pins and a reviewed Node manifest pair; zero new PASS, no REUSE. Historical ADM closure receipt was not recovered; current E1 is used. The SAC run 49884833786 cited previously concluded failure in job 153730192317 (first failing step: v7.8.1 PDF integrity and G-ACTION guard) on branch adm/stem-revalidation-20261216 and is not used as evidence.",
+          "previous_cell_next_action": "Keep the mechanism; revalidate only if criterion-impact.mjs, incremental-index.mjs, production-batches.mjs, cell-ce01-dependency-evidence.mjs or the dependency contract changes. CE01 reuse requires reviewed historical pins for the 10 missing bindings (product evidence work, not STEM-05). #457 merged 2026-12-16T20:04:02Z and its vite 8.1.7 manifest change is asserted by the CE01 test."
+        }
       },
       "STEM-06": {
         "estado_legacy_previo": "IMPLEMENTADO",
@@ -958,11 +978,11 @@
       }
     },
     "counts": {
-      "V": 15,
+      "V": 13,
       "N": 0,
       "U": 0,
-      "P": 0,
-      "base_01_08": "8/8",
+      "P": 2,
+      "base_01_08": "6/8",
       "extension_09_15": "7/7"
     },
     "metrics": "PASS netos STEM: no aplica; productivity UNKNOWN; UNKNOWN no es cero.",
