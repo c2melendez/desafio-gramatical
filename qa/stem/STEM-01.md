@@ -213,3 +213,7 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 python -m unittest discover -s .github/scripts · Stem05SourceBindingTests · 6 fallos antes, 79 pruebas correctas después. E1 acredita la entrada. Confirmar el parche con el auditor de main. Las filas antiguas ambiguas requieren cotejo individual.
 
 **Próxima acción** 26-dic-2026 · AP-01 · main 23243356 · REVIEW. Δ 0 cierres. H-05-04 · R-05-03 abierta. El primer E1 podía atribuir E2 a otro SHA. Corrección candidata en 01/05. Exigir referencia por artefacto si hay varios SHA. Confirmar la salida integrada.
+
+### AP-01 · 26-dic-2026 · 617a6d78
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024390/job/160929002115) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_617a6d78. Tras #570, 5 metadatos y 2 huellas verificadas, 8 filas REVIEW. E2 por artefacto E1 integrado. Mantener REVIEW donde falta checkout unívoco. Δ 0 cierres. Sin PASS ni REUSE.

@@ -858,7 +858,15 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
     ],{encoding:'utf8'}));
     const current=new Map(cell.entries.map(row=>[row.id,row.live_content_sha256]));
     const admission=checkpoint.fronts.find(f=>f.block_id===cell.block_id&&f.ce01_admission_path);
-    checkFreshCE01(evidence.fresh_recheck,current,JSON.parse(readFileSync(admission.ce01_admission_path)).lineage);
+    const lineage=JSON.parse(readFileSync(admission.ce01_admission_path)).lineage;
+    checkFreshCE01(evidence.fresh_recheck,current,lineage);
+    const retained=evidence.node_identity?.retained_assertions;
+    if(retained!==undefined){
+     need(retained?.reference?.authority==='NODE_IDENTITY_OBSERVATION_ONLY'&&
+      retained.reference.same_runtime===true&&retained.reference.publication_authorized===false&&
+      evidence.producer?.job==='verificar','invalid CE01 observation');
+     checkFreshCE01(retained,current,lineage);
+    }
     need(evidence.checkout===inventory.sha&&evidence.records.every(row=>current.get(row.id)===row.content_sha256),
      'CE01 dependency report differs from live index');
     cell_ce01_dependency_evidence=evidence;
