@@ -81,8 +81,8 @@ Ahora `implementation_audit.py` emite una **Observación local STEM-04** cuando 
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · REVALIDACIÓN PENDIENTE
 - SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
-- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AP-04 · main b829d3eb · REVIEW. Δ 0. Conservar ejecución M0 y cobertura. Pendiente medición de solapamiento entre workflows.
-- Huella de la entrada local · `2af301f5d63ed0cc6c8a00943c72b6a82d09223efe3d8cc60257eab9f9a84a53`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · Conservar ejecución nativa y recibos del corte previo. No omitir controles por coincidencia de comando.
+- Huella de la entrada local · `fce8b68952b09445894317eca987de2ac0bbff205e17dd686dbe377b02104852`
 - Acción del informe · Verificar obligaciones preservadas, resultado primario y checkout
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -104,3 +104,9 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 ### AP-04 · 26-dic-2026 · 617a6d78
 
 [Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024390/job/160929002115) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_617a6d78. Tras #570, 1 metadatos y 7 huellas verificadas, 0 filas REVIEW. Sin cambio de implementación. Conservar pendiente y acción del corte anterior. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AP-04 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 1 metadatos y 7 huellas verificadas, 0 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AP-04 · eeb5a056 · Conservar ejecución nativa y recibos del corte previo. No omitir controles por coincidencia de comando.

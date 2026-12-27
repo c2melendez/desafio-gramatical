@@ -80,7 +80,27 @@ def native(root,i):
         return SCI,info,{'row':row,'reviews':refs}
     return sci
 
-def plan(base,archive,meta):
+def sheet_text(raw,cell,external,prior):
+    try:
+        return raw.decode()
+    except UnicodeDecodeError:
+        # Only the generated region of UN-02 at 7f76bb2c is Latin-1.
+        # Its original bytes are read-only. Never repair an unknown revision.
+        if not external or cell!='UN-02' or digest(raw)!='09673075c3f30c8a00a5a9b47a1b975aba5f037bfff1871399b7216fd4ae7bae':
+            raise
+        left,tail=raw.split(START.encode())
+        block,right=tail.split(END.encode())
+        body=block.decode('latin1').replace('\r\n','\n')
+        require(digest(body.encode())==prior.get('block'),'bloque externo modificado')
+        return left.decode()+START+body+END+right.decode()
+
+def preserve_external(prior,projected,old,new):
+    # Outside ADM the note, source, receipt and block must still agree.
+    # The fingerprint covers manual edits too. Leave the earlier cut intact.
+    require(old==new and prior and all(prior.get(k)==v for k,v in projected.items()
+            if k!='fingerprint'), 'otro consumidor requiere sincronización completa')
+
+def plan(base,archive,meta,*,adm_only=False):
     x,rows=matrix(archive,meta)
     run=meta['run']['id']; aid=meta['artifact']['id']
     link=URL+'Academia_Play/actions/runs/'+str(run)
@@ -104,7 +124,8 @@ def plan(base,archive,meta):
             prior=item.get('sync',{})
             require(not prior or datetime.fromisoformat(prior['date'])<=datetime.fromisoformat(stamp),'recibo anterior al sincronizado')
             path=folder+m+'.md'; f=root/path
-            old=read(f) if f.exists() else ''
+            external=adm_only and i not in (1,2)
+            old=sheet_text(f.read_bytes(),cell,external,prior) if f.exists() else ''
             require(old or (not i and not prior),'ficha desaparecida '+path)
             require(old.count(START)==old.count(END) and old.count(START)<=1,'marcadores dañados')
             if START in old:
@@ -133,10 +154,14 @@ def plan(base,archive,meta):
                 +'- Acción del informe · '+html.escape(action)+'\n\n'
                 +'Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.\n')
             new=left+START+obs+END+right
-            if new!=old: changes[f]=new
-            item['sync']=dict(date=stamp,run=link,artifact=aid,cell=cell,sheet=url+path,
+            projected=dict(date=stamp,run=link,artifact=aid,cell=cell,sheet=url+path,
                 source=url+source,local=summary,note=note,action=action,state=c['state'],vigence=vig,
                 checkout=c['head'],block=digest(obs.encode()),fingerprint=digest(new.encode()))
+            if external:
+                preserve_external(prior,projected,old,new)
+                continue
+            if new!=old: changes[f]=new
+            item['sync']=projected
     if 'id="stem-current"' not in front:
         front=front.replace('</h1>','''</h1>
 <section id="stem-current" style="padding:16px;background:white;border-left:5px solid #08776e">
@@ -173,9 +198,10 @@ for(let s of states)""",1)
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('root',type=Path);p.add_argument('zip',type=Path);p.add_argument('metadata',type=Path)
+    p.add_argument('--adm-only',action='store_true',help='solo ADM, sin cambiar el corte de UNI o SCI')
     p.add_argument('--write',action='store_true')
     args=p.parse_args()
-    files=plan(args.root,args.zip,load(args.metadata))
+    files=plan(args.root,args.zip,load(args.metadata),adm_only=args.adm_only)
     for path,body in files.items():
         print(path)
         if args.write:path.write_bytes(body.encode())

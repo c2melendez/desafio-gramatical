@@ -23,4 +23,31 @@ class Native(unittest.TestCase):
     def test_data(self):
         self.assertNotIn('<',sync.compact({'x':'</script><script>alert(1)</script>'}))
 
+    def test_external_scope(self):
+        prior=dict(artifact=12,checkout='a',block='b',note='n',fingerprint='original')
+        fresh=dict(prior,fingerprint='manual')
+        sync.preserve_external(prior,fresh,'same','same')
+        self.assertEqual(prior['fingerprint'],'original')
+        for k in ('artifact','checkout','block','note'):
+            with self.assertRaises(ValueError):
+                sync.preserve_external(prior,dict(fresh,**{k:None}),'same','same')
+        with self.assertRaises(ValueError):
+            sync.preserve_external(prior,fresh,'old','new')
+
+    def test_read_only_mixed_encoding(self):
+        raw=('inicio'+sync.START).encode()+b'\r\nobservaci\xf3n'+(sync.END+'fin').encode()
+        # Small fixture stands in for the single pinned input.
+        digest=sync.digest
+        prior={'block':digest('\nobservación'.encode())}
+        with patch.object(sync,'digest',side_effect=lambda b:
+                '09673075c3f30c8a00a5a9b47a1b975aba5f037bfff1871399b7216fd4ae7bae'
+                if b==raw else digest(b)):
+            self.assertIn('observación',sync.sheet_text(raw,'UN-02',True,prior))
+            with self.assertRaises(ValueError):
+                sync.sheet_text(raw,'UN-02',True,{'block':'wrong'})
+            for b,c,external in [(raw,'AP-02',True),(raw,'UN-02',False),(raw+b'!','UN-02',True)]:
+                with self.assertRaises(UnicodeDecodeError):
+                    sync.sheet_text(b,c,external,prior)
+        self.assertEqual(sync.sheet_text(b'ok','AP-01',False,{}),'ok')
+
 if __name__=='__main__':unittest.main()

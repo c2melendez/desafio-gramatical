@@ -21,3 +21,9 @@ La última llamada debe devolver cero rutas. El programa valida las 75 celdas an
 ## Publicación
 
 Recupera los PR de sincronización pendientes antes de iniciar otro. Si el diff está vacío no abras PR. Publica por rama y PR desde la base comprobada, sin force-push. Revisa controles y SHA exactos y conserva las protecciones. Integra primero los consumidores independientes y al final desafio-gramatical con sus fichas y el HTML. Si la base cambia, vuelve a calcular con la última revisión. Si hay un fallo, deja el consolidado anterior y reanuda desde las fuentes en el próximo corte. Nunca edites las decisiones de los auditores para resolver un conflicto. Verifica los blobs integrados y reporta cualquier bloqueo. En SCI las fichas forman parte de las entradas del planificador. No fuerces reutilización de evidencias afectadas.
+
+## Proyección limitada a ADM
+
+Para conciliar solo Play y PAA con el mismo artefacto ya sincronizado, añade `--adm-only` en las tres invocaciones de stem_sync.py. Conserva las cinco fuentes y verifica las 75 celdas. Si cambia el corte, la nota, el bloque o la fuente proyectada de otro consumidor, detén la escritura. La huella completa externa se conserva como antecedente. El modo limitado nunca escribe fichas de UNI ni SCI.
+
+En UNI STEM-02 del árbol curricular 7f76bb2c, el bloque generado usa Latin-1 y CRLF. Se admite solo para lectura ADM con huella exacta del archivo y del bloque normalizado. El coordinador de UNI debe normalizar la codificación antes de una sincronización global. La lectura predeterminada sigue exigiendo UTF-8.

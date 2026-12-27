@@ -81,8 +81,8 @@ Ahora `implementation_audit.py` emite una **Observación local STEM-05** cuando 
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
-- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · 26-dic-2026 · AP-05 · main 2ec58c71 · REVIEW. H-05-04 · procedencia E1 integrada. R-05-03 pendiente. 2329 entradas y despacho idénticos. CE01 B sigue UNBOUND, diez vínculos históricos ausentes. Revalidar con fuentes actuales.
-- Huella de la entrada local · `1aa72d27d3e177f2d5b2fbcc05948e711ba9da1c0960eabb621167c5ca5fcabd`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · H-05-02 · #571, observación de 18 afirmaciones conservadas en 9 ID de Célula. B histórico UNBOUND por 10 vínculos ausentes. R-05-03 pendiente. Revalidar la primera afirmación con evidencia independiente cuando corresponda.
+- Huella de la entrada local · `976b90906928b01905ea8c5c181dec1dd470b39040b01ed69fc770bb3a82f19c`
 - Acción del informe · WAIT_EXISTING run 51478703304 attempt 1; preservar productor exacto y recuperar su resultado, sin nuevo despacho equivalente; trabajo independiente continúa; Verificar REUSE por criterio y cubrir todas las cohortes
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -138,3 +138,9 @@ python -m unittest discover -s .github/scripts · Stem05SourceBindingTests · 6 
 [Cola E1](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024411/artifacts/17949974604) · H-05-02 / R-05-03 · CORREGIDA_CANDIDATA en cell-ce01-dependency-evidence.mjs e incremental-index.mjs. Grafo exacto de 18 archivos verificado, igual en 17948407446 y 17949974604. La referencia antigua devolvía null. Nueva observación de las dos afirmaciones conservadas por ID solo en verificar, con productor, oráculo y entorno exactos. Control local de 9 ID y 18 afirmaciones, 20 negativos de entorno, importación y huellas. Mantener fresh_recheck agregado nulo y primera afirmación sin nueva adjudicación. Verificar node_identity.retained_assertions en el ZIP de main y conservar el control amplio.
 
 REVIEW · stem_sync.py bloqueado en UNI STEM-02, blob 85e6dd6c0c4fa10daa623627290b1152a44540f9, byte 0xf3 en posición 86. Coordinador UNI debe revisar codificación y restaurar bloque UTF-8. Recalcular las 75 celdas con SINCRONIZACION.md. Conservar HTML anterior y corte 51479359723.
+
+### AP-05 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 5 metadatos y 3 huellas verificadas, 7 filas REVIEW. [Artefacto del consumidor](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986198/artifacts/17951598727). Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AP-05 · eeb5a056 · H-05-02 · #571, observación de 18 afirmaciones conservadas en 9 ID de Célula. B histórico UNBOUND por 10 vínculos ausentes. R-05-03 pendiente. Revalidar la primera afirmación con evidencia independiente cuando corresponda.

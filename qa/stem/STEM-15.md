@@ -43,8 +43,8 @@ Implementación observada: **False**. Vigencia de evidencia: **REVALIDACION_PEND
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
-- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AP-15 · main 2ec58c71 · REVIEW. H15-03 · el lector buscaba SAC con caracteres de retroceso y productividad fuera del consumidor. Corrección candidata. Revalidar la lectura de productivityReview, intervención y conversión. MEASURE_AND_CONTINUE. Cero ventanas macro comparables.
-- Huella de la entrada local · `aef209e947da781e22835a649fe89dcf8bfdc7bec90ef5c10d782770ae177ed2`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · SAC_WINDOW_REVIEW. MEASURE_AND_CONTINUE. Cero ventanas macro comparables. Recuperar tiempo activo y conversión por banco, Repaso separado. Sin ahorro ni PASS/h estimados.
+- Huella de la entrada local · `64828395ddebcbad576958fb7d0f8c175f2d94d0cef656c76153433ea769bde3`
 - Acción del informe · Medir cobertura macro y aplicar SAC
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
@@ -76,3 +76,9 @@ La vista de productividad, sus pruebas y la señal local se contrastan por separ
 ### AP-15 · 26-dic-2026 · 617a6d78
 
 [Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024390/job/160929002115) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_617a6d78. Tras #570, 0 metadatos y 0 huellas verificadas, 0 filas REVIEW. MEASURE_AND_CONTINUE · SAC_WINDOW_REVIEW. pace.py MEASURE, sin ventanas comparables, coste y conversión UNKNOWN. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AP-15 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 0 metadatos y 0 huellas verificadas, 0 filas REVIEW. [Artefacto del consumidor](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986198/artifacts/17951598727). Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AP-15 · eeb5a056 · SAC_WINDOW_REVIEW. MEASURE_AND_CONTINUE. Cero ventanas macro comparables. Recuperar tiempo activo y conversión por banco, Repaso separado. Sin ahorro ni PASS/h estimados.

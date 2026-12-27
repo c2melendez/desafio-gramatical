@@ -2282,5 +2282,330 @@
       "exit": 0
     },
     "queue": "2329 → 2329. fronts y dispatch idénticos frente a 17948407446. Célula CE01, B histórico UNBOUND, diez vínculos ausentes. Sin despacho ni adjudicación."
+  },
+  "stem_revalidation_20261226_eeb5a056": {
+    "date": "2026-12-26",
+    "project": "ADM",
+    "checkout": "eeb5a056eaf901a5373a2c8170be00d6484a42ca",
+    "branch": "main",
+    "authority": "STEM y ADM v2.2 @8c4c3ef0f56b98d03575b644506885c9c3356fc6",
+    "previous": "stem_revalidation_20261226_617a6d78",
+    "audit": {
+      "run": 52048986119,
+      "job": 160935333405,
+      "path": ".github/scripts/implementation_audit.py",
+      "observed": "26 VERIFIED_METADATA, 47 VERIFIED_SOURCE, 46 REVIEW"
+    },
+    "e1": {
+      "run": 52048986198,
+      "job": 160935420656,
+      "artifact": 17951598727,
+      "sha256": "13a618f45f1bf916721b0cd96f216bd4f7495fd2f8cec72ba67de4586d705ae2",
+      "command": "node --import ./scripts/ts-resolve.mjs qa/certification/rdg/incremental-index.mjs",
+      "exit": 0
+    },
+    "coordinator": {
+      "run": 51479359723,
+      "artifact": 17724688023,
+      "observation": 17724513275,
+      "policy": 17723444290,
+      "checkout": "1a6416b63b77b7d98051a39a529c6f2fa296784d",
+      "branch": "main",
+      "contract": "INTEROPERABILITY_VERIFIED",
+      "reconciliation": "MATCHED",
+      "current": false,
+      "adm_reconciliation": "REVIEW"
+    },
+    "queue": "2329 → 2329. Frentes y despacho idénticos. CE01 en NATURALES-01, nueve identidades sobre el mismo grafo.",
+    "pace": "SAC_WINDOW_REVIEW. MEASURE_AND_CONTINUE. Cero ventanas macro comparables. Recuperar tiempo activo y conversión por banco, Repaso separado. Sin ahorro ni PASS/h estimados.",
+    "sync": "stem_sync.py --adm-only. Mantener corte transversal 51479359723 con 40 + 35. Solo proyección ADM. UN-02 85e6dd6c contiene un bloque Latin-1 con CRLF, pendiente de normalización por UNI para sincronización global. Sin transferencia de estados.",
+    "mechanisms": {
+      "STEM-01": {
+        "cell": "AP-01",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "eeb5a056eaf901a5373a2c8170be00d6484a42ca",
+        "branch": "main",
+        "decision": "Lectura E2 por artefacto integrada. Conservar REVIEW si falta una fuente unívoca. No reimplementar los recibos de autoridad.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "REVALIDACIÓN PENDIENTE",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 5,
+          "verified": 2,
+          "reviews": 8
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-01"
+      },
+      "STEM-02": {
+        "cell": "AP-02",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "eeb5a056eaf901a5373a2c8170be00d6484a42ca",
+        "branch": "main",
+        "decision": "Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 3,
+          "reviews": 1
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-02"
+      },
+      "STEM-03": {
+        "cell": "AP-03",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "eeb5a056eaf901a5373a2c8170be00d6484a42ca",
+        "branch": "main",
+        "decision": "H-03-04 · PAA #387 integrado. El exportador R52 de Play conserva 450 ID de Operaciones. Falta cubrir otros ámbitos y vincular el planificador local. No transferir la prueba PAA.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "PARCIAL",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 0,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-03"
+      },
+      "STEM-04": {
+        "cell": "AP-04",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "eeb5a056eaf901a5373a2c8170be00d6484a42ca",
+        "branch": "main",
+        "decision": "Conservar ejecución nativa y recibos del corte previo. No omitir controles por coincidencia de comando.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "REVALIDACIÓN PENDIENTE",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 7,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-04"
+      },
+      "STEM-05": {
+        "cell": "AP-05",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "eeb5a056eaf901a5373a2c8170be00d6484a42ca",
+        "branch": "main",
+        "decision": "H-05-02 · #571, observación de 18 afirmaciones conservadas en 9 ID de Célula. B histórico UNBOUND por 10 vínculos ausentes. R-05-03 pendiente. Revalidar la primera afirmación con evidencia independiente cuando corresponda.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "PARCIAL",
+        "audit_input": {
+          "metadata": 5,
+          "verified": 3,
+          "reviews": 7
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-05"
+      },
+      "STEM-06": {
+        "cell": "AP-06",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "eeb5a056eaf901a5373a2c8170be00d6484a42ca",
+        "branch": "main",
+        "decision": "Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 7
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-06"
+      },
+      "STEM-07": {
+        "cell": "AP-07",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "eeb5a056eaf901a5373a2c8170be00d6484a42ca",
+        "branch": "main",
+        "decision": "Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 4
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-07"
+      },
+      "STEM-08": {
+        "cell": "AP-08",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "eeb5a056eaf901a5373a2c8170be00d6484a42ca",
+        "branch": "main",
+        "decision": "Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 5
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-08"
+      },
+      "STEM-09": {
+        "cell": "AP-09",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "eeb5a056eaf901a5373a2c8170be00d6484a42ca",
+        "branch": "main",
+        "decision": "Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 10
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-09"
+      },
+      "STEM-10": {
+        "cell": "AP-10",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "eeb5a056eaf901a5373a2c8170be00d6484a42ca",
+        "branch": "main",
+        "decision": "Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 12,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-10"
+      },
+      "STEM-11": {
+        "cell": "AP-11",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "eeb5a056eaf901a5373a2c8170be00d6484a42ca",
+        "branch": "main",
+        "decision": "Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 1,
+          "verified": 1,
+          "reviews": 4
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-11"
+      },
+      "STEM-12": {
+        "cell": "AP-12",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "eeb5a056eaf901a5373a2c8170be00d6484a42ca",
+        "branch": "main",
+        "decision": "Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 5,
+          "verified": 8,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-12"
+      },
+      "STEM-13": {
+        "cell": "AP-13",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "eeb5a056eaf901a5373a2c8170be00d6484a42ca",
+        "branch": "main",
+        "decision": "Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 4,
+          "verified": 11,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-13"
+      },
+      "STEM-14": {
+        "cell": "AP-14",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "eeb5a056eaf901a5373a2c8170be00d6484a42ca",
+        "branch": "main",
+        "decision": "Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 2,
+          "verified": 0,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-14"
+      },
+      "STEM-15": {
+        "cell": "AP-15",
+        "consumer": "c2melendez/desafio-gramatical",
+        "checkout": "eeb5a056eaf901a5373a2c8170be00d6484a42ca",
+        "branch": "main",
+        "decision": "SAC_WINDOW_REVIEW. MEASURE_AND_CONTINUE. Cero ventanas macro comparables. Recuperar tiempo activo y conversión por banco, Repaso separado. Sin ahorro ni PASS/h estimados.",
+        "planner": "7.11 conservador, sin REUSE nuevo",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "native_history": "VIGENTE",
+        "audit_input": {
+          "metadata": 0,
+          "verified": 0,
+          "reviews": 0
+        },
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0,
+        "prior_action": "stem_revalidation_20261226_617a6d78.mechanisms.STEM-15"
+      }
+    },
+    "tests": "Preflight 160932529903, 26 pruebas. Grafo 51751cb2, 18 archivos 51018d6d, runtime a889f4ed, referencia 17949974604. Mutar entorno, grafo o huellas impide proyectar."
   }
 }
