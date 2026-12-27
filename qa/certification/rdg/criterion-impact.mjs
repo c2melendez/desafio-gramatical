@@ -323,3 +323,133 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
   new_pass:0,reuse_authorized:false,publication_authorized:false,
   limitations:'7.9/7.10 remain historical. Broad dependency policy preserves full revalidation when no per-criterion contract map exists. Compatible candidates require local review and all native admission/publication gates; counts are not measured time savings.'};
 }
+
+// STEM-08 scope: productivityReview and policy_sentinel are observation-only.
+// They are intentionally excluded from planner 7.11 binding; no PASS, REUSE or
+// product acceptance. Receipts and bytes remain in qa/stem/STEM-08.md.
+
+
+// STEM-03 · 7.11. Compare only reviewed job definitions. A declared
+// command is not a successful run. Preserve both obligations and all IDs.
+const stem03Sources = {
+  ".github/workflows/ci.yml": "89329a97685ba3a36ae939d5d673acba32b19c7abe50a4410cd7816a8d14f087",
+  ".github/workflows/pages-docente.yml": "93d9e91185686cfba77f607d1d79d8904d0d1c8a07f47f76e304116286c3de2f",
+  "scripts/phuma-pair-identity.mjs": "2635d602c8201d6b2b55eca0fa6c3bad5f4a503495e03e7cbe37ef0b3a0aea95",
+  "scripts/phuma-pair-operations-index.mjs": "ac10fba257cd60bc93ad3cff738ffe4d8a3ab01a5bacd52cb3c20794f2abef27",
+  "scripts/audit_stem_m0_overlap.py": "55ea32ebbc4d852dd279c2c49a18a55e70915a1e8cc43c238a8c806044f9ce58"
+};
+const stem03Jobs = [
+  {
+    "workflow": ".github/workflows/ci.yml",
+    "job": "verificar",
+    "obligation": "CI",
+    "effect": "isolated node_modules",
+    "inputs": "lockfile + CI"
+  },
+  {
+    "workflow": ".github/workflows/pages-docente.yml",
+    "job": "build",
+    "obligation": "Pages",
+    "effect": "isolated node_modules",
+    "inputs": "lockfile + Pages"
+  }
+];
+export function planStem03Overlap(checkout,entries,read=readFileSync){
+ const hash=value=>createHash('sha256').update(value).digest('hex');
+ const command='bun install --frozen-lockfile';
+ const ids=new Set(), groups=new Map();
+ const inventory=entries.map(row=>{
+  const {id,content_sha256:content}=row;
+  if(typeof id!=='string'||!id||ids.has(id)||!/^[a-f0-9]{64}$/.test(content))
+   throw Error('invalid STEM-03 identity');
+  ids.add(id);
+  groups.set(content,(groups.get(content)??0)+1);
+  return [id,content];
+ });
+ if(!inventory.length||!/^[a-f0-9]{40}$/.test(checkout)) throw Error('invalid STEM-03 checkout');
+ const changed=[];
+ for(const [path,expected] of Object.entries(stem03Sources)){
+  try{if(hash(read(path))!==expected)changed.push(path)}
+  catch{changed.push(path)}
+ }
+ return {checkout,revision:'7.11',authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',
+  records:ids.size,inventory_sha256:hash(JSON.stringify(inventory)),
+  repeated_content_groups:[...groups.values()].filter(n=>n>1).length,
+  command,environment:'ubuntu-latest / Node 24 / Bun',jobs:stem03Jobs.map(job=>({...job})),
+  result:'DECLARATIONS_ONLY',changed,decision:changed.length?'REVIEW':'KEEP_DISTINCT_OBLIGATIONS',
+  new_pass:0,reuse_authorized:false,saved_seconds:0};
+}
+
+// STEM-04 · bind the existing M0 receipt to the 7.11 queue. The reviewed
+// sequence includes commands and origins. Only the native verifier closes M0.
+export function observeNativeM0(checkout,read=readFileSync){
+ const base={revision:'7.11',checkout,authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',
+  new_pass:0,reuse_authorized:false,dispatch_authorized:false};
+ const fallback={...base,decision:'REVIEW_FULL_NATIVE_SCOPE'};
+ try{
+  const bytes=read('m0-evidence.json');
+  const r=JSON.parse(bytes);
+  if(!(/^[a-f0-9]{40}$/.test(checkout)&&r.module==='M0'&&r.revision===checkout&&r.version===3&&r.status==='PASS'&&
+   Array.isArray(r.stages)&&r.stages.length===31&&r.stages.every(x=>
+    x.required===true&&x.status==='PASS'&&x.exit_code===0&&Number.isFinite(x.seconds)&&x.seconds>=0&&
+    (!x.shared_execution_from||x.seconds===0))))return fallback;
+  const shape=r.stages.map(x=>[x.name,x.shared_execution_from??null,x.command]);
+  const sha=body=>createHash('sha256').update(body).digest('hex');
+  const contract=sha(JSON.stringify(shape));
+  if(contract!=='eb904724e6fd9b079ab5a6adc33958939f5dd5539a0ab13ffd0a8417a4bfa763')return fallback;
+  return {...base,decision:'OBSERVED_NATIVE_M0',contract,report_sha256:sha(bytes),
+   obligations:shape.length,actual_executions:29};
+ }catch{return fallback}
+}
+
+// STEM-05. Preserve the native planner's immutable admissions. This second
+// observation compares actual source bytes against the reviewed queue, even
+// for criteria whose historical receipts do not authorize selective reuse.
+export function planStem05Review(checkout,fronts,read=readFileSync){
+ const base={checkout,revision:'7.11',authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',
+  new_pass:0,reuse_authorized:false,dispatch_authorized:false,graph_complete:false,
+  decision:'REVIEW_FULL_NATIVE_SCOPE'};
+ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+ const hash=value=>sha(JSON.stringify(value));
+ try{
+  const ref=JSON.parse(read('qa/certification/stem-adm-matrix-2026-12-16.json')).stem_revalidation_20261227_05;
+  need(/^[a-f0-9]{40}$/.test(checkout)&&ref.repository==='c2melendez/desafio-gramatical'&&
+   ref.checkout==='5c0418c5133bc4f4e5c783d9a601ac11805a4593'&&ref.reference.sha256==='45083ef5324be15efacbc986b3aac575923633923c4eaa1f7e6a4ff810c38727'&&fronts.length===ref.groups.length,'reference');
+  const cache=new Map(),ids=new Set(),changed=[],states={},dependencies=[];
+  for(const [index,front] of fronts.entries()){
+   const rows=front.criterion_evidence_index;
+   need(rows.length>0&&rows.length===front.entries.length,'inventory');
+   const inputs=front.current_dependency_hashes;
+   dependencies.push(Object.keys(inputs).sort().map(p=>[p,inputs[p]]));
+   for(const [j,row] of rows.entries()){
+    const live=front.entries[j];
+    need(row.id&&row.id===live.id&&!ids.has(row.id)&&hex(row.content_sha256)&&row.content_sha256===live.content_sha256&&
+     live.live_content_sha256===row.content_sha256&& Object.keys(row.criteria).sort().join('')==='ABCDEFGH','identity');
+    ids.add(row.id);
+   }
+   for(const k of 'ABCDEFGH'){
+    const projection=rows.map(row=>{
+     const x=row.criteria[k],state=x.status,source=x.source_set_sha256;
+     need(x.content_sha256===row.content_sha256&&x.criteria_revision==='7.11'&&hex(x.dependency_sha256),'criterion');
+     states[state]=(states[state]??0)+1;
+     const files=x.source_hashes.map(({source_ref:p,source_sha256:h})=>{
+      need(typeof p==='string'&&/^[A-Za-z0-9_./-]+$/.test(p)&&!p.startsWith('/')&&!p.split('/').includes('..'),'path');
+      if(!cache.has(p))cache.set(p,sha(read(p)));
+      need(cache.get(p)===h,'bytes');
+      return [p,h];
+     });
+     need(state!=='BOUND_7_11'||(hex(source)&&files.length>0),'missing source');
+     return [row.id,row.content_sha256,x.content_sha256,state,source,files];
+    });
+    if(hash(projection)!==ref.groups[index][k])changed.push([index,k]);
+   }
+  }
+  const dependency_sha256=hash(dependencies);
+  const drift=dependency_sha256!==ref.dependency_sha256;
+  return {...base,reference:ref.reference.artifact,records:ids.size,states,source_files:cache.size,
+   dependency_sha256,changed,dependency_drift:drift,
+   reason:drift?'DEPENDENCY_CHANGED':changed.length?'EVIDENCE_CHANGED':'MATCHED_WITH_RESIDUALS'};
+ }catch{
+  return {...base,reason:'INVALID_OR_MISSING_EVIDENCE'};
+ }
+}

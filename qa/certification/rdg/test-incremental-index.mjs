@@ -1073,6 +1073,24 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  // per-claim records may be promoted from an incomplete transitive runtime.
  assert.equal(fresh,null);
  const compare=(g,f)=>cellGraphModule.currentCellGraph(g,f,report.runtime_sha256);
+ const reviewedRuntime='a889f4edc948a5e3341a728d87d1e5d43bceb6d71704f0d809dd7e48c925e78d';
+ const exact=cellGraphModule.currentCellGraph(report.imports,report.files,reviewedRuntime);
+ assert.equal(exact?.artifact,17949974604);
+ assert.equal(exact.publication_authorized,false);
+ assert.equal(exact.reuse_authorized,false);
+ assert.equal(exact.new_pass,0);
+ for(const path of ['.github/workflows/ci.yml','src/lib/science-cell-r147-oracle.ts','src/lib/science-m3.ts']){
+  const drift=structuredClone(report.files);
+  drift[path].sha256='0'.repeat(64);
+  assert.equal(cellGraphModule.currentCellGraph(report.imports,drift,reviewedRuntime),null);
+ }
+ if(report.producer&&report.node_identity&&report.runtime_sha256===reviewedRuntime){
+  const scoped=report.node_identity.retained_assertions;
+  assert.deepEqual(scoped.reference,exact);
+  assert.equal(scoped.scope,'RETAINED_ASSERTIONS_ONLY');
+  assert.equal(scoped.records.length,9);
+  assert.ok(scoped.records.every(row=>row.independently_rechecked_claims===2));
+ }else assert.equal(report.node_identity?.retained_assertions,undefined);
  const observation=compare(report.imports,report.files);
  if(observation){
   assert.equal(observation.authority,'NODE_IDENTITY_OBSERVATION_ONLY');
@@ -2351,4 +2369,121 @@ test('Porcentajes P2: recuperar las 450 decisiones publicadas y rechazar alterac
   await assert.rejects(readNativeLedger(path,k=>k===path?JSON.stringify(d):readFileSync(k)),/admission drift/);
  }
  await assert.rejects(readNativeLedger(path,k=>k===f.selection_paths[0]?'[]':readFileSync(k)),/source drift/);
+});
+
+test('STEM-02 visible B: novel stimuli, option permutations and stale keys',()=>{
+ for(const [expression,expected] of [['18+25',43],['7×(8+3)',77],['92−35',57],['144÷12',12]]){
+  const prompt='Calcula '+expression+'. ¿Cuál es el resultado?';
+  for(let key=0;key<4;key++){
+   const options=[expected-1,expected+1,expected+2].map(String);
+   options.splice(key,0,String(expected));
+   const item={id:'stem02-fixture',mode:'quiz',prompt,options,answerIndex:key};
+   assert.equal(evaluateVisibleB(item).status,'VERIFIED',expression);
+   assert.equal(evaluateVisibleB({...item,answerIndex:(key+1)%4}).status,'REVIEW');
+   assert.equal(evaluateVisibleB({...item,prompt:'Calcula 90+90. ¿Cuál es el resultado?'}).status,'REVIEW');
+   const duplicate=options.slice();
+   duplicate[(key+1)%4]=String(expected*2)+'/2';
+   assert.equal(evaluateVisibleB({...item,options:duplicate}).status,'REVIEW');
+  }
+ }
+});
+
+import {planStem03Overlap} from './criterion-impact.mjs';
+test('STEM-03: bind workflow obligations to checkout and inventory',()=>{
+ const run=(rows,read)=>planStem03Overlap('a'.repeat(40),rows,read);
+ const item={id:'one',content_sha256:'b'.repeat(64)};
+ const receipt=run([item,{...item,id:'two'}]);
+ assert.equal(receipt.decision,'KEEP_DISTINCT_OBLIGATIONS');
+ assert.equal(receipt.repeated_content_groups,1);
+ assert.equal(new Set(receipt.jobs.map(j=>j.obligation)).size,2);
+ assert.equal(receipt.reuse_authorized,false);
+ assert.equal(receipt.new_pass,0);
+ assert.throws(()=>run([item,item]),/identity/);
+ assert.throws(()=>run([{...item,content_sha256:'stale'}]),/identity/);
+ assert.notEqual(run([item]).inventory_sha256,run([{...item,id:'other'}]).inventory_sha256);
+ for(const path of [".github/workflows/ci.yml", ".github/workflows/pages-docente.yml", "scripts/phuma-pair-identity.mjs", "scripts/phuma-pair-operations-index.mjs", "scripts/audit_stem_m0_overlap.py"]){
+  const changed=run([item],p=>p===path?'changed':readFileSync(p));
+  assert.equal(changed.decision,'REVIEW');
+  assert.deepEqual(changed.changed,[path]);
+ }
+});
+
+import {observeNativeM0} from './criterion-impact.mjs';
+test('STEM-04: bind native M0 and reject stale, partial or substituted obligations',()=>{
+ const checkout='a'.repeat(40);
+ const shape=[
+  ["build", null, ["bun", "run", "build"]],
+  ["grafo", null, ["python3", "scripts/validate_modules.py"]],
+  ["negativos_grafo", null, ["python3", "-m", "unittest", "discover", "-s", "scripts", "-p", "test_validate_modules.py"]],
+  ["inventario_tecnico", null, ["node", "scripts/test-inventory.mjs"]],
+  ["inventario_individual", null, ["node", "--import", "./scripts/ts-resolve.mjs", "scripts/test-inventory-items.mjs"]],
+  ["auditoria_seleccion", null, ["node", "scripts/test-selection-audit.mjs"]],
+  ["oraculos_seleccion", null, ["node", "scripts/check-selection-oracles.mjs"]],
+  ["negativos_runner", null, ["python3", "-m", "unittest", "discover", "-s", "scripts", "-p", "test_qa_m0.py"]],
+  ["negativos_verificador_estado", null, ["python3", "-m", "unittest", "discover", "-s", "scripts", "-p", "test_verify_state.py"]],
+  ["evidencia_baseline_estado", null, ["python3", "scripts/verify_state.py", "--baseline"]],
+  ["contratos_y_mutaciones_fixtures", null, ["node", "scripts/test-content-contracts.mjs"]],
+  ["trazabilidad_editorial", null, ["python3", "scripts/validate_editorial_review.py"]],
+  ["negativos_editoriales", null, ["python3", "-m", "unittest", "discover", "-s", "scripts", "-p", "test_editorial_review.py"]],
+  ["familias", null, ["node", "scripts/check-family-evidence.mjs"]],
+  ["cuarentena", null, ["node", "scripts/test-quarantine.mjs"]],
+  ["lint", null, ["bunx", "eslint", ".", "--rule", "prettier/prettier: off"]],
+  ["auditoria_contenido_existente", null, ["bun", "run", "audit:content"]],
+  ["contratos_lock_negativos", null, ["python3", "-m", "unittest", "discover", "-s", "scripts", "-p", "test_check_m0_contract_lock.py"]],
+  ["estado_y_contratos", null, ["python3", "scripts/check_m0_contract_lock.py"]],
+  ["inventario_por_item_y_calidad", null, ["node", "--import", "./scripts/ts-resolve.mjs", "scripts/test-audit-m0-baseline-quality.mjs"]],
+  ["regresion_suite_existente", null, ["bun", "run", "test"]],
+  ["regresion_y_funcional", "regresion_suite_existente", ["bun", "run", "test"]],
+  ["mutaciones_m0_integracion_y_progreso", null, ["node", "--import", "./scripts/ts-resolve.mjs", "scripts/test-m0-critical-mutations.mjs"]],
+  ["mutacion_critica", "mutaciones_m0_integracion_y_progreso", ["node", "--import", "./scripts/ts-resolve.mjs", "scripts/test-m0-critical-mutations.mjs"]],
+  ["seguridad_estatica_cliente", null, ["node", "scripts/security-client-audit.mjs"]],
+  ["privacidad_estatica_negativos", null, ["node", "scripts/privacy-m0-static.mjs", "--test"]],
+  ["dependencias_produccion", null, ["bun", "audit", "--production"]],
+  ["dependencias_completas", null, ["bun", "audit"]],
+  ["seguridad_mutaciones_fixture", null, ["node", "scripts/security-client-audit.mjs", "--test"]],
+  ["seguridad_y_privacidad", null, ["node", "scripts/privacy-m0-static.mjs"]],
+  ["verificador_independiente_de_estado", null, ["python3", "scripts/verify_state.py", "--closure"]]
+ ];
+ const receipt={module:'M0',revision:checkout,version:3,status:'PASS',
+  stages:shape.map(([name,origin,command])=>({name,required:true,status:'PASS',exit_code:0,command,
+   seconds:origin?0:1,...(origin?{shared_execution_from:origin}:{})}))};
+ const run=r=>observeNativeM0(checkout,()=>JSON.stringify(r));
+ assert.equal(run(receipt).decision,'OBSERVED_NATIVE_M0');
+ assert.equal(run(receipt).reuse_authorized,false);
+ assert.equal(observeNativeM0(checkout,()=>{throw Error('unavailable')}).decision,'REVIEW_FULL_NATIVE_SCOPE');
+ for(const mutate of [r=>r.revision='b'.repeat(40),r=>r.stages.pop(),r=>r.stages[1]=r.stages[0],
+  r=>r.stages[0].status='FAIL',r=>r.stages[0].exit_code=1,r=>r.stages.find(x=>x.shared_execution_from).shared_execution_from='build',r=>r.stages[0].command=['other']]){
+  const bad=structuredClone(receipt);
+  mutate(bad);
+  assert.equal(run(bad).decision,'REVIEW_FULL_NATIVE_SCOPE');
+  assert.equal(run(bad).dispatch_authorized,false);
+ }
+});
+
+import {createHash as stem05Crypto} from 'node:crypto';
+
+import {planStem05Review} from './criterion-impact.mjs';
+test('STEM-05: compare sources and dependencies without granting reuse',()=>{
+ const checkout='b'.repeat(40);
+ const h='a'.repeat(64);
+ const sha=value=>stem05Crypto('sha256').update(JSON.stringify(value)).digest('hex');
+ const row={id:'id',content_sha256:h,live_content_sha256:h,criteria:Object.fromEntries([...'ABCDEFGH'].map(k=>[k,
+  {criteria_revision:'7.11',content_sha256:h,dependency_sha256:h,status:'MISSING_7_11',source_hashes:[],source_set_sha256:null}]))};
+ const front={entries:[row],criterion_evidence_index:[row],current_dependency_hashes:{test:h}};
+ const reference={repository:'c2melendez/desafio-gramatical',checkout:'5c0418c5133bc4f4e5c783d9a601ac11805a4593',reference:{artifact:123,sha256:'45083ef5324be15efacbc986b3aac575923633923c4eaa1f7e6a4ff810c38727'},
+  groups:[Object.fromEntries([...'ABCDEFGH'].map(k=>[k,sha([['id',h,h,'MISSING_7_11',null,[]]])]))],
+  dependency_sha256:sha([[['test',h]]])};
+ const run=(f=front,r=reference)=>planStem05Review(checkout,[f],()=>JSON.stringify({stem_revalidation_20261227_05:r}));
+ assert.equal(run().reason,'MATCHED_WITH_RESIDUALS');
+ assert.equal(run().reuse_authorized,false);
+ assert.equal(run().decision,'REVIEW_FULL_NATIVE_SCOPE');
+ assert.equal(run(front,{...reference,dependency_sha256:h}).reason,'DEPENDENCY_CHANGED');
+ assert.deepEqual(run(front,{...reference,groups:[{...reference.groups[0],B:h}]}).changed,[[0,'B']]);
+ assert.equal(run(front,{...reference,checkout:checkout.replace(/b/g,'c')}).reason,'INVALID_OR_MISSING_EVIDENCE');
+ for(const change of [f=>f.entries=[],f=>delete f.criterion_evidence_index[0].criteria.H,
+  f=>{f.entries.push(row);f.criterion_evidence_index.push(row)},
+  f=>f.criterion_evidence_index[0].criteria.A.source_hashes.push({source_ref:'test',source_sha256:h})]){
+  const f=structuredClone(front);change(f);
+  assert.equal(run(f).reason,'INVALID_OR_MISSING_EVIDENCE');
+ }
 });

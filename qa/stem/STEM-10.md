@@ -1,0 +1,124 @@
+# STEM-10 — Selección de regresión por impacto · ADM Play
+
+**Corte E1:** 2026-12-24 · **Checkout de ejecución:** `f8ba8995c536e171aa9185a45ec55ea6549f0624` · **Rama:** `main`  
+**Estado heredado del índice:** IMPLEMENTADO — VIGENTE (alcance histórico). **Estado actual contrastado:** PARCIAL · **Vigencia:** REVALIDACIÓN PENDIENTE para selección integral de regresión por impacto.  
+**Autoridad:** STEM v2.2 §12 STEM-10 y perfil ADM v2.2. Esta ficha no concede PASS de producto, adjudicación, publicación ni permiso para omitir CI.
+
+## Alcance revisado y resultado
+
+La revisión distingue tres mecanismos que no deben confundirse:
+
+1. **Preflight de lint por rutas modificadas.** `scripts/preflight-changed-lint.sh` calcula un plan conservador `none / changed / full`. El plan `changed` limita el lint temprano a archivos TypeScript/JavaScript modificados; `none` solo elimina ese lint temprano cuando no hay archivos lintables que revisar; base ausente, diff no confiable, cambios mixtos, datos/contratos/índices/oráculos/configuración o entradas no clasificadas llevan a `full`. `scripts/test-preflight-changed-lint.sh` prueba selección, fallback, cambios mixtos y propagación de fallos.
+2. **Índice y planificador 7.11 por ID/criterio.** `qa/certification/rdg/incremental-index.mjs` compara huellas de contenido, inventario y dependencias; un cambio de fuente/dependencia reabre la evidencia afectada. `qa/certification/rdg/criterion-impact.mjs` planifica candidatos de impacto y devuelve autoridad consultiva `CRITERION_IMPACT_SHADOW_NO_PASS_NO_REUSE`. No selecciona suites CI por rutas ni autoriza saltar pruebas.
+3. **Runner M0.** `scripts/qa_m0.py` conserva las etapas requeridas y ejecuta la suite completa `bun run test`; `run_regression_pair()` comparte una sola ejecución dentro del mismo proceso para dos obligaciones equivalentes. El runner declara expresamente que no hay caché histórica ni reutilización entre jobs. No se debe presentar esa compartición intraproceso como regresión selectiva o reutilización cross-job.
+
+**Dictamen:** Play tiene selección de alcance para lint temprano y selección de evidencia por ID/criterio, pero no una selección integral de regresión que permita omitir etapas M0 en función de archivos modificados. La suite M0 completa permanece obligatoria y se ejecuta. Se conserva el estado histórico heredado sin transferirlo a la implementación actual.
+
+## Índice, fuentes y dependencias
+
+- `qa/certification/rdg/continuity-v242.json` declara `criteria_revision: 7.11`.
+- `qa/certification/rdg/plan.schema.json` conserva `schema_version: 7.8`. La discrepancia se mantiene como REVIEW: antes de ampliar decisiones por impacto debe reconciliarse el contrato/validador efectivo; no se presume equivalencia de versiones.
+- El contrato `qa/certification/rdg/contracts/MAT-ARIT-01-R4.json` declara huellas de dependencias del frente R4. Son huellas locales al contrato, no un grafo global de regresión de todo ADM.
+- El planificador 7.11 valida contexto y dependencias; su salida es consultiva, sin PASS, REUSE ni publicación. No hay una regla que convierta automáticamente un diff de repositorio en omisión de pruebas.
+- El preflight solo gobierna el lint temprano. `.github/workflows/ci.yml` mantiene el runner M0 y los controles posteriores como obligaciones independientes.
+
+## Recibo E1 contrastado
+
+- [Run CI 51512932866](https://github.com/c2melendez/desafio-gramatical/actions/runs/51512932866): SUCCESS, intento 1, checkout `f8ba8995c536e171aa9185a45ec55ea6549f0624`.
+- Recibo E1 auditable: [verificar 159198715937](https://github.com/c2melendez/desafio-gramatical/actions/runs/51512932866/job/159198715937) · [m0-inventario 17739105945](https://github.com/c2melendez/desafio-gramatical/actions/runs/51512932866/artifacts/17739105945) · SHA-256 `62acc196681341835d13374c347912d0f308db6577752a31360781aa5345a1f1`. El artefacto pertenece al job M0 del mismo run; no es salida del preflight.
+- [Job preflight 159198422001](https://github.com/c2melendez/desafio-gramatical/actions/runs/51512932866/job/159198422001): SUCCESS. El job ejecutó las pruebas del selector `test-preflight-changed-lint.sh` (26 casos aprobados), con los escenarios de cambios y fallback.
+- [Job verificar 159198715937](https://github.com/c2melendez/desafio-gramatical/actions/runs/51512932866/job/159198715937): SUCCESS; incluye la ejecución nativa M0 y sus verificaciones de cierre.
+- [Artefacto m0-inventario 17739105945](https://github.com/c2melendez/desafio-gramatical/actions/runs/51512932866/artifacts/17739105945) · SHA-256 `62acc196681341835d13374c347912d0f308db6577752a31360781aa5345a1f1`. Es el artefacto de inventario M0 del mismo run; no es una salida producida por el job preflight ni se usa para afirmar selección de regresión.
+- Los blobs E2 de los instrumentos relevantes se cotejaron contra el checkout E1 `f8ba8995`; los seis archivos centrales de preflight, runner, CI y planificador conservan el mismo blob que en ese checkout.
+
+## Casos cubiertos y límites
+
+| Caso | Resultado nativo observado | Límite |
+|---|---|---|
+| Archivo lintable modificado | Lint temprano solo sobre el conjunto modificado | No omite M0 |
+| Base ausente / diff no confiable | Fallback a lint completo | Conservador |
+| Contrato, índice, fuente, oráculo o cambio mixto | Fallback amplio | No hay selección parcial de la suite M0 |
+| Cambio de dependencia en índice 7.11 | Evidencia por ID se reabre | No es selección de tests por ruta |
+| Dos obligaciones M0 equivalentes | Una ejecución compartida intraproceso | No es caché ni reutilización entre jobs |
+| Error/timeout de la suite completa | Fallo bloqueante | No se acepta resultado sintético |
+
+**No se acredita** una matriz de mutantes por ruta ni un conjunto mínimo de suites ejecutadas para cada clase de cambio. La ausencia de esa evidencia no es regresión: el sistema conserva fallback completo y no omite controles obligatorios.
+
+## Huellas E2 del checkout E1
+
+| Archivo | Git blob SHA |
+|---|---|
+| `scripts/preflight-changed-lint.sh` | `afee2e13bfc892e099d4a583f1468df061e49051` |
+| `scripts/test-preflight-changed-lint.sh` | `88a5ae0be178e748fd21ddc1acc62c04bce7c21c` |
+| `scripts/qa_m0.py` | `03532a5bfa15789aab7f4f58c00ec8a091a42c65` |
+| `scripts/test_qa_m0.py` | `dc8c842e35794d3cfd1ed2b85aa6921b9411fcbf` |
+| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` |
+| `qa/certification/rdg/incremental-index.mjs` | `300c98c0a8618f053961103bcbc82422c2e02b67` |
+| `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` |
+| `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` |
+| `qa/certification/rdg/plan.schema.json` | `136dd7005e0644ec4c66ac36af7115af022fd2ab` |
+| `qa/certification/rdg/contracts/MAT-ARIT-01-R4.json` | `5ee9548ef620a7b67c3b1c0df8d553360469c283` |
+| `qa/certification/rdg/test-criterion-source-binding.mjs` | `76579f665eca6a2cd2f518b78a2b1c62ebd58d0c` |
+| `qa/certification/rdg/test-incremental-index.mjs` | `29626f17380044f305f4da80f2c66fb44b76daff` |
+
+## Observación local STEM-10
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Sin discrepancias de las reglas locales STEM-10 en los archivos presentes (selector de preflight, pruebas, invocación en CI, guarda sin PASS y vínculo del planificador 7.11). Esto no es PASS ni vigencia del HEAD; no acredita selección integral de suites ni omisión M0.
+
+## Recibos E1 del corte STEM-10 (2026-12-26)
+
+- Run Verificar Academia PHUMA Play [51904320005](https://github.com/c2melendez/desafio-gramatical/actions/runs/51904320005): SUCCESS, intento 1, checkout `9477309482234fcfa3ca3cf156cd60c3c851c885`. Jobs preflight 160474804782, verificar 160474931789 y M4 160474931864, en éxito.
+- Artefacto m0-inventario [17895106811](https://github.com/c2melendez/desafio-gramatical/actions/runs/51904320005/artifacts/17895106811) · SHA-256 `1f83a6389e6ff0d78c65c87dc150540b0a7978520b17e9538ce4c7f7d8d45ae9`, no expirado.
+- Run Auditoría STEM horaria [51904320015](https://github.com/c2melendez/desafio-gramatical/actions/runs/51904320015): SUCCESS, intento 1. Jobs test 160474804690 y audit 160474857431, en éxito.
+- Run Revisión docente - GitHub Pages [51905289116](https://github.com/c2melendez/desafio-gramatical/actions/runs/51905289116): SUCCESS, intento 1.
+
+Estos recibos documentan la ejecución del corte; no conceden PASS ni acreditan selección integral de suites.
+
+## Instrumentación y continuidad
+
+Huellas E2 de los lectores actualizados: `.github/scripts/implementation_audit.py` `dab65e4e88337e5853d59cd7a04d134c04e61e1f`; `.github/scripts/test_implementation_audit.py` `45c550c8daba3492a6bf9b0e6ea9e70fae48d66c`. El lector incluye STEM-10 sin añadir IDs ausentes ni alterar los cierres previos.
+
+El auditor nativo `.github/scripts/implementation_audit.py` incorpora STEM-10 al lector de recibos y huellas; `.github/scripts/test_implementation_audit.py` prueba el parseo del recibo y de la huella E2. No se creó un segundo planificador, ledger, workflow o gate.
+
+**E1 STEM-10:** VERIFIED para el preflight de lint y ejecución M0 del checkout indicado; NO_VERIFICADO para selección integral de suites de regresión por impacto.  
+**Siguiente acción:** reconciliar la versión 7.11/7.8 del esquema y, si se desea reducir la suite M0, aportar una matriz completa de impacto y pruebas de mutación que pruebe cobertura equivalente antes de permitir cualquier omisión.
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AP-10
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+- Huella de la entrada local · `11fd7e6eaa5ca3059e4dce8df1715e8fbfb15f99d152d415be43657468e3eabc`
+- Acción del informe · Seleccionar regresión mínima con fallback amplio ante grafo incompleto
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AP-10 · 26-dic-2026 · b829d3eb
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_b829d3eb · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AP-10 · main b829d3eb · REVIEW. Δ 0. Revalidate only criterion-impact/index/oracle contract changes.
+
+H-09-ADM-PAGES · pages-docente.yml clasificaba el diff de este PR como publicable por las fichas y auditores. R-09-ADM-PAGES en validación. Al ejecutar las funciones Bash del workflow, el conjunto exacto pasó de publicar a omitir. Alcance vacío, mixto o desconocido conserva la ruta de publicación y sus controles. Sin cambios de permisos ni producto.
+
+**Próxima acción** H-09-ADM-PAGES · publicación indebida por metadatos STEM. Corrección candidata en publication_scope. Verificar alcance y deploy omitido en main.
+
+
+### ADM · AP-10 · 26-dic-2026 · 23243356
+
+[Auditor de entrada](https://github.com/c2melendez/desafio-gramatical/actions/runs/52040913529/job/160909251209) · 1 metadatos verificados, 12 huellas verificadas y 0 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_23243356. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia PARCIAL en 1a6416b6. Se conserva el historial local. Sin nueva aceptación.
+
+**Próxima acción** 26-dic-2026 · AP-10 · main 23243356 · REVIEW. Δ 0 cierres. Revalidate only criterion-impact/index/oracle contract changes. H-09-ADM-PAGES · publicación indebida por metadatos STEM. Corrección candidata en publication_scope. Verificar alcance y deploy omitido en main.
+
+### AP-10 · 26-dic-2026 · 617a6d78
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024390/job/160929002115) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_617a6d78. Tras #570, 1 metadatos y 12 huellas verificadas, 0 filas REVIEW. Sin cambio de implementación. Conservar pendiente y acción del corte anterior. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AP-10 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 1 metadatos y 12 huellas verificadas, 0 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AP-10 · eeb5a056 · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.

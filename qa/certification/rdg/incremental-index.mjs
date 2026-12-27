@@ -10,7 +10,7 @@ import {sameScope,assertRdgContract} from '../select-frozen.mjs';
 import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts,operationsR126Receipts,operationsR127Receipts,operationsR130Receipts,operationsR134Receipts,operationsR155Receipts,operationsR157Receipts,operationsR159Receipts,validCriterionRevisions,admitReviewedRecords} from './adjudication.mjs';
 import {validAttempt,playBatches,runFronts,scopeKey,nativeAdmissionCandidate,nativeWorkAction,validateWorkQueue} from './production-batches.mjs';
 import {executeOperationsB} from './operations-b-executor.mjs';
-import {bindOperationsIndex,bindCriterionImpactContext,observeOperationsDependencyEvidence,observeOperationsBReceipts} from './criterion-impact.mjs';
+import {planStem05Review,observeNativeM0,planStem03Overlap,bindOperationsIndex,bindCriterionImpactContext,observeOperationsDependencyEvidence,observeOperationsBReceipts} from './criterion-impact.mjs';
 import {operationsR138Receipts} from './operations-r138-adjudication.mjs';
 import {operationsR161Receipts,operationsR166Receipts} from './operations-r161-admission.mjs';
 import {operationsR167Receipts} from './operations-r167-classification-ce.mjs';
@@ -858,7 +858,15 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
     ],{encoding:'utf8'}));
     const current=new Map(cell.entries.map(row=>[row.id,row.live_content_sha256]));
     const admission=checkpoint.fronts.find(f=>f.block_id===cell.block_id&&f.ce01_admission_path);
-    checkFreshCE01(evidence.fresh_recheck,current,JSON.parse(readFileSync(admission.ce01_admission_path)).lineage);
+    const lineage=JSON.parse(readFileSync(admission.ce01_admission_path)).lineage;
+    checkFreshCE01(evidence.fresh_recheck,current,lineage);
+    const retained=evidence.node_identity?.retained_assertions;
+    if(retained!==undefined){
+     need(retained?.reference?.authority==='NODE_IDENTITY_OBSERVATION_ONLY'&&
+      retained.reference.same_runtime===true&&retained.reference.publication_authorized===false&&
+      evidence.producer?.job==='verificar','invalid CE01 observation');
+     checkFreshCE01(retained,current,lineage);
+    }
     need(evidence.checkout===inventory.sha&&evidence.records.every(row=>current.get(row.id)===row.content_sha256),
      'CE01 dependency report differs from live index');
     cell_ce01_dependency_evidence=evidence;
@@ -881,7 +889,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   }
   continuity.sac=productivity.cell_games;
   console.error('STEM_PLAY_MACRO '+JSON.stringify(macroSummary(macro)));
-  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,continuity,productivity,criterion_dependency_evidence,cell_ce01_dependency_evidence},null,2));
+  console.log(JSON.stringify({stem05:planStem05Review(inventory.sha,result),stem04:observeNativeM0(inventory.sha),stem03:planStem03Overlap(inventory.sha,result.flatMap(front=>front.entries)),scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,continuity,productivity,criterion_dependency_evidence,cell_ce01_dependency_evidence},null,2));
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
 

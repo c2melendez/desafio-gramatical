@@ -1,0 +1,115 @@
+# STEM-09 — Reutilización de evidencia entre etapas · ADM Play
+
+**Corte observado:** 2026-12-25 · **Rama:** `main` · **HEAD observado:** `2bb2cfbfb2b153bf0c2c05200841d122221b3e81`  
+**Estado heredado del índice:** IMPLEMENTADO — VIGENTE. **Estado actual contrastado:** PARCIAL · **Vigencia:** REVALIDACIÓN PENDIENTE para el alcance ampliado. Se conserva el antecedente y no se revoca automáticamente; el código vigente debe demostrar el consumo efectivo.  
+**Autoridad:** STEM v2.2 §12 STEM-09 y perfil ADM v2.2. Esta ficha no concede PASS de producto, C09, adjudicación pedagógica, publicación ni permiso para omitir CI.
+
+## Alcance y flujo real
+
+Se contrastó el ensamblador 7.11 y su planificador de impacto, no solo el auditor horario:
+
+- `scripts/qa_m0.py` es el runner actual de M0. Su `run_regression_pair()` comparte una única ejecución entre dos obligaciones equivalentes dentro del mismo proceso, pero declara explícitamente: “No historical cache, no cross-job reuse, no second execution claim.” Esto no es reutilización transversal entre CI, adjudicación y Pages.
+- `qa/certification/rdg/incremental-index.mjs` conserva huellas de contenido, dependencias y evidencia de publicación por ID; es un índice nativo y no una autorización genérica para saltar ejecuciones.
+- `qa/certification/rdg/criterion-impact.mjs` declara expresamente que usa el ensamblador 7.11 existente. Es planificación consultiva: no escribe ledger, no concede PASS, no ejecuta REUSE automático ni autoriza omitir CI.
+- **Planificador 7.11 (alcance).** `qa/certification/rdg/criterion-impact.mjs` se usa como planificador; declara STEM-09 fuera del binding automático de REUSE (exclusión de alcance; `reuse_authorized:false`, `publication_authorized:false`; observación, no PASS/REUSE).
+- `qa/certification/rdg/adjudication.mjs` acepta revisiones 7.9, 7.10 y 7.11; para 7.11 admite dependencias por criterio A–H, exige que estén declaradas en el contexto y coteja cada recibo con las huellas del contexto. Conserva controles de identidad, alcance, revisión y dependencia.
+- La huella de ejecución revisada de Operaciones B incluye el ejecutor visible, los dos oráculos hoja, el resolver TypeScript, `.github/workflows/ci.yml` y `package.json`. El planificador contiene equivalencias direccionales revisadas para manifiestos Node y variantes específicas del workflow; no son equivalencias universales.
+- `.github/workflows/ci.yml` y `.github/workflows/pages-docente.yml` son obligaciones distintas. La primera no sustituye la construcción/publicación Pages, el verificador del sitio ni la comparación de `revision-docente.txt` servido con el checkout autorizado.
+- El índice de continuidad vigente observado es `qa/certification/rdg/continuity-v242.json`, con `criteria_revision: 7.11`. En contraste, `qa/certification/rdg/plan.schema.json` conserva `schema_version: 7.8`. No se presume que ambos archivos tengan idéntico alcance: es una discrepancia de versión que requiere reconciliar la ruta efectiva del planificador y sus validadores antes de declarar equivalencia de contrato. El índice conserva el estado nativo de los frentes; no es recibo de ejecución ni autoridad para saltar controles.
+
+## Hallazgos de reutilización
+
+| Etapa / obligación | Evidencia reutilizable | Control que permanece fresco |
+|---|---|---|
+| Ensamblaje/adjudicación | Dependencias declaradas y recibos exactos por criterio, solo tras revisión local | Identidad individual, autoridad, vigencia y adjudicación nativa |
+| Operaciones B | Equivalencia de entradas de ejecución revisada y acotada | Oráculo desde estímulo, dominio, ramas y negativos aplicables |
+| CI | Solo subcomprobaciones cuya equivalencia de entrada y salida se demuestre | CI del SHA actual y pruebas afectadas por cambios |
+| Pages | Ninguna equivalencia automática con CI | Build, deploy, verificación del sitio y revisión servida exacta |
+| Publicación | Marcador/revisión del SHA publicado puede reutilizarse solo si el checkout servido es idéntico | Verificación del destino y de la revisión cuando cambie el contenido publicado |
+
+**Resultado:** el índice conserva un antecedente heredado `IMPLEMENTADO — VIGENTE`, pero el código actual de `scripts/qa_m0.py` no realiza reutilización cross-job ni entre CI y Pages; su compartición es intraproceso y local al runner. El planificador 7.11 añade revisión de recibos/dependencias, pero declara autoridad consultiva y no habilita REUSE automático. No se encontró una cadena E1 actual que demuestre consumo único entre productor y consumidor en Play. Se mantiene **PARCIAL / REVALIDACIÓN PENDIENTE** para el alcance actual, sin revocar el estado histórico hasta reconciliar su versión y ámbito.
+
+## Huellas E2 del consumidor (Git blob SHA en HEAD observado)
+
+| Archivo | Git blob SHA |
+|---|---|
+| `scripts/qa_m0.py` | `03532a5bfa15789aab7f4f58c00ec8a091a42c65` |
+| `qa/certification/rdg/incremental-index.mjs` | `300c98c0a8618f053961103bcbc82422c2e02b67` |
+| `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` |
+| `qa/certification/rdg/adjudication.mjs` | `b3f71ec18b2299094229e87221bb2a2013380262` |
+| `qa/certification/rdg/operations-b-executor.mjs` | `cce73426d05ceba2439c50f954668900eeb2b5ac` |
+| `scripts/ts-resolve.mjs` | `7bd5fb415d488aa654981413e93ed040b7ea02fe` |
+| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` |
+| `.github/workflows/pages-docente.yml` | `3a1c9934ab43f3d0207249e3bd207771449a44ca` |
+| `package.json` | `bfc7037c7192c6737eeeee374511ffa398a657b1` |
+| `bun.lock` | `92c530b16019cd852f9471023b3b9a749c8e0758` |
+
+Estas son huellas E2 del HEAD consultado; no se presentan como huellas de un checkout E1 ni como recibos de ejecución. El auditor debe contrastarlas contra el checkout E1 declarado en el recibo antes de marcar VERIFIED_SOURCE.
+
+## Pruebas requeridas para cerrar
+
+1. Recibo E1 de un run exitoso del primer intento, con job, checkout, evento y productor autorizados.
+2. Artefacto del mismo run, identificador, nombre y digest cotejados; contenido del artefacto inspeccionado para verificar cobertura y omisiones.
+3. Huella transitiva de ejecutor, oráculos, fixtures, resolver, workflow, manifiesto/lockfile, runtime y configuración relevante; identidad y multiplicidad por obligación.
+4. Positivo: recibo compatible se consume una sola vez y omite únicamente la subcomprobación duplicada permitida.
+5. Negativos: checkout distinto, run/job/attempt ajeno, artefacto ausente/expirado/alterado, digest distinto, dependencia transitiva modificada, fixture/oráculo modificado y omisión nueva bloquean REUSE.
+6. Verificación independiente de CI, Pages build/deploy, verificador del sitio y `revision-docente.txt` servido, según el alcance que cambie.
+
+## Instrumentación y continuidad
+
+El auditor `.github/scripts/implementation_audit.py` debe leer esta ficha y verificar sus recibos/huellas contra E1; sus resultados son metadatos, no adjudicación. Las pruebas correspondientes deben demostrar que STEM-09 se procesa sin alterar los cierres históricos STEM-01–08 ni aceptar IDs o estados desconocidos. No se ha creado ledger, workflow, gate o planificador paralelo.
+
+## Observación local STEM-09
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Sin discrepancias de las reglas locales STEM-09 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.
+
+**E1 STEM-09:** NO_VERIFICADO. No se declara run/job/artefacto ni se inventa un recibo.  
+**Siguiente acción:** producir un recibo auténtico desde el flujo nativo y comprobar consumo/omisión en el consumidor, manteniendo fresca la verificación Pages cuando aplique.
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AP-09
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+- Huella de la entrada local · `1fb043be728514d50b6049147a59d28c3eab54080064ad5ed3c17cba01157331`
+- Acción del informe · Consumir recibo equivalente una vez y separar pruebas, build y publicación
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AP-09 · 26-dic-2026 · b829d3eb
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_b829d3eb · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AP-09 · main b829d3eb · REVIEW. Δ 0. Conservar el binding exacto; revalidar solo por cambio de wait-exact-CI o Pages.
+
+H-09-ADM-PAGES · pages-docente.yml clasificaba el diff de este PR como publicable por las fichas y auditores. R-09-ADM-PAGES en validación. Al ejecutar las funciones Bash del workflow, el conjunto exacto pasó de publicar a omitir. Alcance vacío, mixto o desconocido conserva la ruta de publicación y sus controles. Sin cambios de permisos ni producto.
+
+**Próxima acción** H-09-ADM-PAGES · publicación indebida por metadatos STEM. Corrección candidata en publication_scope. Verificar alcance y deploy omitido en main.
+
+### Contraste tras integración · AP-09 · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52039052501/job/160903309531) · 23/23 metadatos, 57/88 huellas en el conjunto de fichas. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_2ec58c71. Vigencia pendiente. Sin aceptación de producto.
+
+
+
+**Próxima acción** 26-dic-2026 · AP-09 · main 2ec58c71 · REVIEW. H-09-ADM-PAGES · filtro integrado. Verificar omisión del deploy para cambios exclusivos STEM y mantener build y controles mixtos.
+
+
+### ADM · AP-09 · 26-dic-2026 · 23243356
+
+[Auditor de entrada](https://github.com/c2melendez/desafio-gramatical/actions/runs/52040913529/job/160909251209) · 0 metadatos verificados, 0 huellas verificadas y 10 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_23243356. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia PARCIAL en 1a6416b6. Se conserva el historial local. Sin nueva aceptación.
+
+**Próxima acción** 26-dic-2026 · AP-09 · main 23243356 · REVIEW. Δ 0 cierres. CI correcta. Sin nuevo deploy acreditado. Conservar comprobación de alcance mixto y marcador exacto.
+
+### AP-09 · 26-dic-2026 · 617a6d78
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024390/job/160929002115) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_617a6d78. Tras #570, 0 metadatos y 0 huellas verificadas, 10 filas REVIEW. Sin cambio de implementación. Conservar pendiente y acción del corte anterior. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AP-09 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 0 metadatos y 0 huellas verificadas, 10 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AP-09 · eeb5a056 · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.

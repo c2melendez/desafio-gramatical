@@ -1,54 +1,102 @@
-# STEM-08 — Ritmo, productividad y SAC (ADM · Academia PHUMA Play)
+# STEM-08 · Productividad verificable y sentinel de restricciones heredadas · Play
 
-**Estado: IMPLEMENTADO—VIGENTE en alcance acotado · productividad global: MEASURE**
+**Parcial · 25 de diciembre de 2026**
+Corte de main `f00d784acd20da727e2f22fda34e8391d8515984` (observación STEM-08 añadida en este corte; CI del corte en éxito).
 
-**Decisión vigente:** la matriz nativa `qa/certification/stem-adm-matrix-2026-12-16.json` mantiene STEM-08 como `IMPLEMENTADO—VIGENTE`; la revalidación selectiva del 23 de diciembre se conserva. Esa decisión cubre solamente la observación de la cohorte cerrada `NATURALES-01/JUEGOS` (450 ítems). El contraste de este corte muestra que el observador global de productividad **no recibe ventanas**: no existe `productivity_observations` en el checkpoint activo ni en el historial. Por el mandato (§7, falta de medición), el estado global es `MEASURE`, no cero ni avance.
+## Auditoría independiente STEM-08 · corte 2026-12-25 · Play
 
-## Contrato verificado
+**Alcance:** sentinel de restricciones heredadas (`policy_sentinel.py`), vista de productividad (`productivityReview`), invocación en CI y alcance de pruebas nativas. Es diagnóstico de trazabilidad: no concede PASS de producto, REUSE ni publicación.
 
-- `qa/certification/rdg/incremental-index.mjs` expone `cellGamesPace` y `productivityReview`. El primero liga la cohorte de Célula Juegos al hash de `[id, content_sha256, ledger]` del último recibo y al paquete docente histórico; cualquier deriva devuelve `MEASURE` y suprime la publicación histórica.
-- `scripts/policy_sentinel.py` corre en el job `verificar` de `ci.yml` con `continue-on-error: true`. Sus hallazgos son advertencias, no gates ni prueba sustantiva de STEM-08.
-- Desde el cierre `a35a2bd`, `incremental-index.mjs` cambió por STEM-05/06/14, pero no cambiaron `cellGamesPace` ni `productivityReview`. Se reprodujo la revalidación selectiva: 7 pruebas STEM-08/STEM-15 aprobadas y 0 fallidas en `test-incremental-index.mjs`.
-- El SAC de referencia (`sistema-maestro/stem/pace.py`, Academia_Play `4b81f5c9`, blob `b1f1ab0c195d565b355eccb407c5b22665915333`) solo acepta ventanas `REVIEWED_LOCAL_LEDGER` y responde con `DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH`. Play no tiene ventanas de ese tipo para frentes abiertos.
+### Alcance real implementado
 
-## Evidencia E1 — ejecución real
+- **Sentinel.** `scripts/policy_sentinel.py` (blob `337e38d89057225c6be5aa5d5778b805ddb8b02d`) implementa el sentinel STEM-08 de restricciones heredadas (solo advertencia, no gates).
+- **Productividad.** `qa/certification/rdg/incremental-index.mjs` (blob `300c98c0a8618f053961103bcbc82422c2e02b67`) exporta `productivityReview`.
+- **Pruebas.** `qa/certification/rdg/test-incremental-index.mjs` (blob `29626f17380044f305f4da80f2c66fb44b76daff`) contiene pruebas STEM-08 de productividad.
+- **CI.** `.github/workflows/ci.yml` (blob `1e72cab4f95179f7b9e89c27fb13458e2e293a95`) invoca `policy_sentinel.py` y adjunta `stem-policy-drift.json`.
+- **Alcance.** La vista conserva `PRODUCTIVITY_OBSERVATION_ONLY_NO_PASS`, `new_pass:0` y no cuenta candidatos ni CI verde como PASS.
+- **Planificador 7.11.** `qa/certification/rdg/criterion-impact.mjs` (blob `99307e24202d208b83fa7f49723aa47ec99589bf`) se usa como planificador; declara STEM-08 fuera del binding del planificador (exclusión de alcance; observación, no PASS/REUSE).
 
-- **Play, índice y productividad:** [CI run 51487541602, intento 1](https://github.com/c2melendez/desafio-gramatical/actions/runs/51487541602), job [verificar 159115338016](https://github.com/c2melendez/desafio-gramatical/actions/runs/51487541602/job/159115338016), resultado SUCCESS. Artefacto [phuma-rdg-incremental-work-queue 17728268099](https://github.com/c2melendez/desafio-gramatical/actions/runs/51487541602/artifacts/17728268099), SHA-256 `ade4eea46fa4114486ec17db15f7cdeaa2237a63e93a633628f7ea97e692e5ba`. Checkout: `964dc282a510b388a6a40920ee33fde1f258409e`.
-- **Play, centinela de restricciones:** [CI run 51487541602, intento 1](https://github.com/c2melendez/desafio-gramatical/actions/runs/51487541602), job [verificar 159115338016](https://github.com/c2melendez/desafio-gramatical/actions/runs/51487541602/job/159115338016), resultado SUCCESS. Artefacto [stem-policy-drift 17727233579](https://github.com/c2melendez/desafio-gramatical/actions/runs/51487541602/artifacts/17727233579), SHA-256 `e9d7c2b523f17e3b5cdb96a1fe56dbc14a9aa43ea8ac9ca9c8462463cb835396`. Checkout: `964dc282a510b388a6a40920ee33fde1f258409e`.
-- **PAA, verificación bilateral:** [CI run 51487711829, intento 1](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51487711829), job [validate 159115526625](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51487711829/job/159115526625), resultado SUCCESS. Artefacto [m0-verification 17727863655](https://github.com/c2melendez/academia-paa-phuma/actions/runs/51487711829/artifacts/17727863655), SHA-256 `bb250b1afbc02e193ec0fa7fffb0fe28a14b616ba5a1a1433e450916e70a394b`. Checkout: `903c05b090d725a233f3dfb92ae8c4d0a53f5f5d`.
+### Trazabilidad, huellas y dependencias
 
-Se descargaron los ZIP y se recalculó su SHA-256; coinciden con el digest de GitHub. Las secciones `productivity` y `macro` del artefacto Play son idénticas a la ejecución local sobre el mismo checkout. `criterion_dependency_evidence` difiere solo en procedencia (`CI_CHECKOUT_MATCH`, `runtime_sha256` y `producer`).
-
-Pages sirve `revision-docente.txt` = `964dc282…` ([despliegue 51488692234](https://github.com/c2melendez/desafio-gramatical/actions/runs/51488692234)).
-
-## Lectura del SAC
-
-| Medida | Valor | Interpretación |
-|---|---|---|
-| Productividad global | `MEASURE`; 0 ventanas; neto, integrado y publicado `null` | Falta medición; no equivale a cero |
-| Célula Juegos | `COMPLETE_COHORT`; 450/450; neto 0; 3 ventanas; 0,158 h de reloj; horas activas `null` | Cohorte histórica cerrada; `live_verified_now=false`; observado hasta `88be4425` |
-| Macro Juegos | denominador 40.500; mínimo confirmado 2.303 en 5 subtemas; `UNKNOWN` | No es avance del producto |
-| Frentes abiertos | Idea principal 19 y Vocabulario 7 por completar criterios | Sin ventanas; el SAC no puede detectar estancamiento |
-| Desfase bilateral | no calculable | Juegos (Play) y Simulacro (PAA) no comparten mapa ni tiempo comparable |
-
-Ninguna de las cuatro activaciones (dos ventanas sin avance, revocación, ritmo menor al 70 % de la mediana o desfase mayor a 20 puntos) puede evaluarse fuera de la cohorte cerrada. El centinela escaneó 774 de 1.309 archivos rastreados (`scope_complete=true`) y emitió 446 advertencias (182 DEP-01, 159 DEP-08, 79 DEP-05, 26 DEP-04). Digest de la fuente: `0e27617b…5d6a`.
-
-## Huellas E2 — fuentes y dependencias
-
-| Fuente | Blob SHA |
+| Archivo (E2 de main) | Blob SHA |
 |---|---|
+| `scripts/policy_sentinel.py` | `337e38d89057225c6be5aa5d5778b805ddb8b02d` |
 | `qa/certification/rdg/incremental-index.mjs` | `300c98c0a8618f053961103bcbc82422c2e02b67` |
 | `qa/certification/rdg/test-incremental-index.mjs` | `29626f17380044f305f4da80f2c66fb44b76daff` |
-| `qa/certification/rdg/route-scope-compatibility.mjs` | `b8e3a5b517bb6b02b3fbb4c450f847bcadd1a825` |
-| `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` |
-| `scripts/policy_sentinel.py` | `337e38d89057225c6be5aa5d5778b805ddb8b02d` |
 | `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` |
-| `qa/certification/stem-adm-matrix-2026-12-16.json` | `47deff1bce7670c753c1b7eac860ca70be5b2d28` |
+| `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` |
 
-Las dependencias 7.11 se recalcularon sobre los bytes actuales: 70 entradas en 34 rutas. 57 coinciden directamente y 5 rutas se resuelven mediante `scopedReviewDependency`. No hay hashes obsoletos. El planificador conserva los conteos de STEM-05: `BOUND_7_11=10.800`, `MISSING_7_11=6.858`, `HISTORICAL_ONLY=902` y `DEPENDENCY_POLICY_INCOMPLETE=72`. Hay 0 candidatos compatibles; `reuse_authorized=false` y `publication_authorized=false`.
+- La matriz `qa/certification/stem-adm-matrix-2026-12-16.json` no declara STEM-08 como cierre de producto.
+- No se concede PASS, REUSE ni publicación.
+### Recibos contrastados
 
-## E3 — autoridad y límites
+- **CI del corte.** Sobre la punta `f00d784acd20da727e2f22fda34e8391d8515984`: `Auditoría STEM horaria` run `51712847422` en éxito (pruebas job `159860850343`, auditor `159860926163`) y `Verificar Academia PHUMA Play` run `51712847438` en éxito (preflight `159860850150`, M4 navegador `159861066856`, verificar `159861066941`). Son ejecuciones del corte documental; no conceden PASS ni REUSE.
 
-La evidencia acredita que el observador existe, se ejecuta en CI y falla cerrado ante deriva. No acredita productividad de los frentes abiertos, ahorro, costo, horas activas, PASS ni publicación vigente. El auditor de recibos valida identidad y metadatos de GitHub; no autentica el contenido del producto.
+### Hallazgos
 
-**Siguiente acción (recuperar evidencia, sin nuevo ledger ni cron):** registrar ventanas `productivity_observations` en el checkpoint nativo a partir de artefactos `phuma-rdg-incremental-work-queue` consecutivos de `main`, empezando por Idea principal y Vocabulario. Hasta entonces, STEM-08 global queda en `MEASURE`.
+- **H-08-01 · Sentinel y vista observados.** `policy_sentinel.py` y `productivityReview` están implementados; la invocación en CI está presente. Estado: **OBSERVADO** (no equivale a PASS).
+- **H-08-02 · No se miden tiempos reales.** La auditoría Play no ejecuta ventanas reales ni atribuye ahorro. Estado: **LÍMITE VIGENTE**.
+- **H-08-03 · Exclusión de alcance del planificador 7.11.** `criterion-impact.mjs` declara STEM-08 fuera del binding del planificador (observación, no PASS/REUSE). Estado: **RESUELTA por exclusión de alcance**.
+- **H-08-04 · Recibo E1 histórico no es del HEAD.** No hay recibo E1 del HEAD actual para STEM-08. Estado: **REVALIDACIÓN PENDIENTE**.
+
+### Observación local STEM-08
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Sin discrepancias de las reglas locales STEM-08 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.
+
+### Recomendaciones y estado
+
+- **R-08-01 — Mantener el sentinel como advertencia, no como gate.** Estado: **VIGENTE como límite de alcance**.
+- **R-08-02 — No atribuir ahorro sin ventanas comparables.** Estado: **VIGENTE como límite de alcance**.
+- **R-08-03 — Exclusión de alcance declarada en `criterion-impact.mjs`.** Estado: **RESUELTA por exclusión de alcance**.
+- **R-08-04 — Renovar un E1 del HEAD actual con run, job y artefacto verificables.** Estado: **PENDIENTE**.
+- **R-08-05 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
+
+**Dictamen:** sentinel y vista de productividad observados en Play; la medición real y el vínculo 7.11 siguen pendientes. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se concede PASS ni REUSE.
+<!-- stem-sync:v1 -->
+## Sincronización documental · AP-08
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+- Huella de la entrada local · `75a23e15e9d1f215bac777dbe07306d786b69bdcfbd4de831f2755687b8a63fd`
+- Acción del informe · WAIT_EXISTING run 51478703304 attempt 1; preservar productor exacto y recuperar su resultado, sin nuevo despacho equivalente; trabajo independiente continúa; Completar numerador macro y ventanas comparables
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AP-08 · 26-dic-2026 · b829d3eb
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_b829d3eb · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AP-08 · main b829d3eb · REVIEW. Δ 0. Sin ventanas macro comparables. Conservar separación entre incorporación, publicación y PASS.
+
+
+### ADM · AP-08 · 26-dic-2026 · 23243356
+
+[Auditor de entrada](https://github.com/c2melendez/desafio-gramatical/actions/runs/52040913529/job/160909251209) · 0 metadatos verificados, 0 huellas verificadas y 5 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_23243356. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia PARCIAL en 1a6416b6. Se conserva el historial local. Sin nueva aceptación.
+
+**Próxima acción** 26-dic-2026 · AP-08 · main 23243356 · REVIEW. Δ 0 cierres. M3 17949095536, 9450 ID en 66 ms. Célula Juegos 450/450 histórico, sin verificación en vivo. MEASURE_AND_CONTINUE. Cero ventanas macro comparables, faltan horas activas y conversión actual. Ahorro y ritmo UNKNOWN.
+
+### AP-08 · 26-dic-2026 · 617a6d78
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024390/job/160929002115) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_617a6d78. Tras #570, 0 metadatos y 0 huellas verificadas, 5 filas REVIEW. Sin cambio de implementación. Conservar pendiente y acción del corte anterior. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AP-08 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 0 metadatos y 0 huellas verificadas, 5 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AP-08 · eeb5a056 · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AP-08 · 27 de diciembre de 2026 · Productividad y SAC
+
+ADM · STEM y ADM v2.2 · Academia_Play 824397ee · c2melendez/desafio-gramatical · main `d88b155b50e27532fac59c2163f2265368f4b39b`.
+- [Trabajo 161328276920](https://github.com/c2melendez/desafio-gramatical/actions/runs/52171715439/job/161328276920) · [ZIP 18000623069](https://github.com/c2melendez/desafio-gramatical/actions/runs/52171715439/artifacts/18000623069) · SHA-256 `bcd749ad85589cc28bf5e99dc0a71987d1a5806d221558698be7193f0663993e`
+
+**H-08-01/02 · R-08-01/02.** Juegos de Célula. Tres ventanas históricas. 450/450 integrados y publicados en el corte registrado. COMPLETE_COHORT evita diagnosticar estancamiento sobre la cohorte completa. El auditor anterior comprobaba la definición sin verificar el consumo de la señal. Corrección candidata en `.github/scripts/implementation_audit.py` y pruebas de desconexión, orden y duplicación en `.github/scripts/test_implementation_audit.py`. El sentinel sigue siendo consultivo.
+
+**H-08-03 · R-08-03.** El planificador 7.11 excluye explícitamente la observación de productividad de la reutilización académica. [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_08. Revalidar al cambiar productor, criterios, dependencias, consumidor o ventanas.
+
+**H-08-04 · R-08-04/05.** Contrastar el ZIP sucesor, los controles y el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html). Δ 0 ID. Cero ventanas globales comparables, MEASURE_AND_CONTINUE. No convertir tiempos ausentes en cero ni atribuir ahorro, PASS, REUSE o publicación. Proyección automática pendiente.
+
+[Antecedente de recibos, huellas y diagnóstico del PR recuperado](https://github.com/c2melendez/desafio-gramatical/blob/7b4afbf7616b768b1b3693a1a4b01604371157dd/qa/stem/STEM-08.md). Conservar como corte histórico.

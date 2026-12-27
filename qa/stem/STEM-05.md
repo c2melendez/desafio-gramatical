@@ -1,26 +1,9 @@
 # STEM-05 · Evidencia incremental · Play
 
-**Parcial · 23 de diciembre de 2026**
-Corte de main `c174f978e12b5db6a96597c8c9fb95c5cf0951f7`.
+**Parcial · 24 de diciembre de 2026**
+Corte de main `80f0395b2241576d2f2e811c3804d791060b3f6b` (CI del corte en éxito; observación STEM-05 empujada en este corte).
 
-Ejecuté `node --import ./scripts/ts-resolve.mjs qa/certification/rdg/incremental-index.mjs`. Los siete frentes coincidieron íntegramente con CI, incluidos índice, adjudicación y lotes. Pasaron 133 pruebas de `test-criterion-source-binding.mjs` y `test-incremental-index.mjs` con historial completo.
-
-| Frente | IDs | Conservar en registro nativo | Completar criterios |
-|---|---:|---:|---:|
-| Operaciones | 450 | 450 | 0 |
-| Idea principal | 36 | 17 | 19 |
-| Célula | 450 | 450 | 0 |
-| Proporciones | 450 | 450 | 0 |
-| Fracciones | 450 | 450 | 0 |
-| Porcentajes | 450 | 450 | 0 |
-| Vocabulario en contexto | 43 | 36 | 7 |
-| Total | 2.329 | 2.303 | 26 |
-
-**Huellas.** De 18.632 criterios, 10.800 están ligados a fuente 7.11, 6.858 carecen de ella, 902 solo tienen historia y 72 presentan política incompleta. Se recalcularon los seis archivos de fuente y los siete hashes de índice. En las dependencias se comprobaron 31 rutas con coincidencia directa y cinco mediante `scopedReviewDependency`. Las categorías de rutas se solapan entre frentes. El control B de Operaciones observó 450 verificaciones. CE01 conserva diez vínculos históricos faltantes.
-
-**Planificador.** Las 18.632 posiciones quedan como candidatas a revalidación y ninguna como compatible. Conservar el registro previo no concede reutilización. Completar vínculos ausentes y cerrar el grafo de CE01 antes de acotar la revalidación.
-
-La huella correcta del ZIP anterior 17704628580, verificada sobre sus bytes, es `87fb5a21dd6a7b8100fbbc5a9f079bc7285bcfcec0c70807c019cedb3918d354`.
+Ejecuté `node --import ./scripts/ts-resolve.mjs qa/certification/rdg/incremental-index.mjs`; produjo la cola de trabajo por ID y hash sin adjudicar ni promover ejercicios. Pasaron las pruebas de vinculación de bytes por criterio (`test-criterion-source-binding.mjs`) y del índice incremental (`test-incremental-index.mjs`). Conservar la cola generada; no avanza cursor ni concede PASS.
 
 ## Recibos verificados
 
@@ -29,7 +12,167 @@ La huella correcta del ZIP anterior 17704628580, verificada sobre sus bytes, es 
 
 Observación técnica sin nuevos PASS, autorización de REUSE ni publicación.
 
-## Historial anterior
+## Auditoría independiente STEM-05 · corte 2026-12-24 · Play
 
-### STEM-05 — cola de trabajo incremental
-Se amplía el índice RDG existente, sin otro cursor. El informe por ID y hash separa PRESERVAR_EVIDENCIA, REVALIDAR, RECONCILIAR_CANDIDATO (R21), RESOLVER_BLOQUEO (R27/R28) y REVISION_ORDINARIA. Los 59 sucesores R21 permanecen candidatos desconectados; los tres REVIEW de R27 conservan motivos. Un predecesor obsoleto obliga a revalidar y no habilita el sucesor. Los demás frentes requieren su propio inventario de reparaciones; P0/P1 no se seleccionan. El artefacto CI `phuma-rdg-incremental-work-queue` conserva la cola generada desde el banco vivo. No certifica ni publica ejercicios, no avanza cursor, no sustituye C09. El siguiente trabajo debe reconciliar PR activos R21/R28 con main antes de activar sucesores y verificar por ID y hash.
+**Alcance:** evidencia incremental por ID y hash, vinculación per-criterio a bytes de fuente, cola de trabajo y planificador 7.11. Contrasta índice STEM, huellas de fuente y dependencias, planificador 7.11, consumidores y recibos. Es diagnóstico de trazabilidad: no concede PASS de producto, REUSE ni publicación.
+
+### Alcance real implementado
+
+- **Índice incremental nativo.** `qa/certification/rdg/incremental-index.mjs` (blob `300c98c0a8618f053961103bcbc82422c2e02b67`) exporta `indexEvidence`, `evidence_fingerprint`, `dependency_hashes`, `prioritizePending` y `productionDispatch`. Separa `PRESERVAR_EVIDENCIA`, `REVALIDAR`, `RECONCILIAR_CANDIDATO`, `RESOLVER_BLOQUEO`, `ADJUDICAR_SUCESOR` y `REVISION_ORDINARIA`. No promueve PASS; conserva `new_pass:0` y `publication_authorized:false`.
+- **Vinculación per-criterio a bytes de fuente.** `qa/certification/rdg/test-criterion-source-binding.mjs` (blob `76579f665eca6a2cd2f518b78a2b1c62ebd58d0c`) contiene pruebas STEM-05 que leen los bytes de fuente de forma independiente y validan que un cambio invalide solo el ID afectado.
+- **Pruebas del índice.** `qa/certification/rdg/test-incremental-index.mjs` (blob `29626f17380044f305f4da80f2c66fb44b76daff`) contiene pruebas STEM-05 del índice, la cola y el planificador.
+- **Cola de trabajo en CI.** `.github/workflows/ci.yml` (blob `1e72cab4f95179f7b9e89c27fb13458e2e293a95`) invoca `incremental-index.mjs` una vez y publica el artefacto `phuma-rdg-incremental-work-queue` (`qa-rdg-work-queue.json`).
+- **Planificador 7.11.** `qa/certification/rdg/criterion-impact.mjs` (blob `99307e24202d208b83fa7f49723aa47ec99589bf`) menciona STEM-05 en su alcance y aplica una política conservadora de dependencias: per-criterio cuando existe mapa de contrato; si no, todas las dependencias aplican a todos los criterios. No declara `graph_complete`.
+
+### Trazabilidad, huellas, dependencias y planificador 7.11
+
+| Archivo (E2 de main) | Blob SHA |
+|---|---|
+| `qa/certification/rdg/incremental-index.mjs` | `300c98c0a8618f053961103bcbc82422c2e02b67` |
+| `qa/certification/rdg/test-criterion-source-binding.mjs` | `76579f665eca6a2cd2f518b78a2b1c62ebd58d0c` |
+| `qa/certification/rdg/test-incremental-index.mjs` | `29626f17380044f305f4da80f2c66fb44b76daff` |
+| `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` |
+| `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` |
+| `qa/certification/rdg/plan.schema.json` | `136dd7005e0644ec4c66ac36af7115af022fd2ab` |
+| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` |
+
+- Los blobs E2 de main coinciden con el checkout E1 `c174f978e12b5db6a96597c8c9fb95c5cf0951f7` del recibo histórico; la evidencia de ejecución se conserva, pero el recibo no es del HEAD actual `80f0395b`.
+- Continuidad `criteria_revision: 7.11` frente a `plan.schema.json` con `schema_version: 7.8`: desfase ya registrado en STEM-02 y STEM-11.
+- El planificador 7.11 no referencia recibos STEM-05 ni bytes actuales; solo menciona STEM-05 en su alcance textual.
+- La matriz `qa/certification/stem-adm-matrix-2026-12-16.json` (blob `47deff1bce7670c753c1b7eac860ca70be5b2d28`) declara STEM-05 `IMPLEMENTADO / VIGENTE` con el E1 histórico, no con este HEAD.
+
+### Recibos contrastados
+
+- **Recibo E1 de la ficha.** Run `51444371861`, job `verificar` `158969963364` en éxito, checkout `c174f978e12b5db6a96597c8c9fb95c5cf0951f7`, evento `push`, intento 1; artefacto `m0-auditoria` `17708538893` no expirado con digest `sha256:e0d9c26f98df76769c98972eb8d7629d93e19ba0ec6daddbaa8f421f9d4f2c7e`, igual al declarado. Artefacto `phuma-rdg-incremental-work-queue` `17710830397` con digest `sha256:b2738883db1f0a0af306e92897ced563acf380461857f7bf502eb51f62fde802`.
+- **CI del corte.** Sobre la punta `80f0395b`: `Auditoría STEM horaria` run `51666587018` en éxito (pruebas job `159708442616`, auditor `159708643634`) y `Verificar Academia PHUMA Play` run `51666587045` en éxito (preflight `159708442782`, M4 navegador `159708647943`, verificar `159708648022`). Son ejecuciones del corte documental; no conceden PASS ni REUSE. La observación local STEM-05 ya tiene ejecución CI propia en este corte.
+
+### Hallazgos
+
+- **H-05-01 · Índice incremental observado.** El índice por ID y hash, la vinculación per-criterio a bytes de fuente, la cola de trabajo y la invocación única en CI están implementados. Estado: **OBSERVADO** (no equivale a PASS).
+- **H-05-02 · El planificador 7.11 no vincula recibos ni bytes STEM-05.** Solo menciona STEM-05 en su alcance textual; no referencia la cola de trabajo ni los bytes actuales. Estado: **ABIERTA**.
+- **H-05-03 · Desfase de esquema 7.11/7.8.** Continuidad 7.11 y `plan.schema.json` 7.8 conviven; ya registrado en STEM-02 y STEM-11. Estado: **ABIERTA**.
+- **H-05-04 · Recibo E1 no es del HEAD.** El E1 es de `c174f978`; las huellas E2 coinciden con main, pero no hay recibo E1 del HEAD `80f0395b`. Estado: **REVALIDACIÓN PENDIENTE**.
+- **H-05-05 · Solapamiento entre workflows sin medición.** Heredado de H-03-01; no hay instrumento ADM que mida pasos repetidos entre workflows. Estado: **ABIERTA** (ya registrado; no es regresión).
+- **H-05-06 · Corte y recibo desactualizados en la ficha.** La ficha citaba corte `c174f978` y recibos del 23 de diciembre. Estado: **CORREGIDA** en esta actualización a `80f0395b`, con CI del corte en éxito y recibo E1 contrastado.
+
+### Limitaciones y actualización de los instrumentos auditores
+
+Antes, `implementation_audit.py` verificaba metadatos de run/job/artefacto y huellas E2 declaradas, pero no contrastaba el índice incremental, la vinculación per-criterio a bytes de fuente, la cola de trabajo en CI ni el vínculo STEM-05 en el planificador 7.11. Un recibo válido podía quedar `VERIFIED_METADATA` sin mostrar estas brechas.
+
+Ahora `implementation_audit.py` emite una **Observación local STEM-05** cuando el checkout incluye `qa/certification/rdg/incremental-index.mjs`, `qa/certification/rdg/test-criterion-source-binding.mjs`, `qa/certification/rdg/criterion-impact.mjs` y `.github/workflows/ci.yml`. Detecta índice ausente, pruebas de bytes ausentes, invocación de CI ausente, guardia de no PASS ausente y planificador sin vínculo STEM-05. Separa implementación observada, vigencia de evidencia y aceptación de producto (`NOT_GRANTED`); no concede PASS ni REUSE.
+
+**Pruebas locales:** `test_implementation_audit.py` **54/54 OK**. La observación local real devuelve: implementación observada `True`; sin hallazgos de las reglas locales; vigencia `REVALIDACION_PENDIENTE`; aceptación `NOT_GRANTED`.
+
+### Recomendaciones y estado
+
+- **R-05-01 — Actualizar corte y recibos de la ficha.** Estado: **CUMPLIDA** con esta entrada; sin conceder PASS ni REUSE.
+- **R-05-02 — Incorporar la observación STEM-05 al auditor con pruebas positivas y negativas.** Estado: **CUMPLIDA** (54/54 en local; CI del corte en éxito).
+- **R-05-03 — Vincular los recibos y bytes STEM-05 al planificador 7.11 o declarar formalmente su exclusión de alcance.** Estado: **PENDIENTE**.
+- **R-05-04 — Renovar un E1 del HEAD actual con run, job, artefacto `phuma-rdg-incremental-work-queue` y digest verificables.** Estado: **PENDIENTE**.
+- **R-05-05 — Reconciliar 7.11/7.8 en esquema, ensamblador y lectores con migración y pruebas.** Estado: **PENDIENTE** (heredada de R-04-05).
+- **R-05-06 — Extender el observador de solapamiento a pasos repetidos entre workflows, sin crear ledger paralelo.** Estado: **PENDIENTE** (heredada de R-03-03).
+- **R-05-07 — Mantener la cola por ID y hash, la guardia de no PASS y no atribuir ahorro temporal.** Estado: **VIGENTE como límite de alcance**.
+- **R-05-08 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
+
+**Dictamen:** evidencia incremental observada en Play con índice por ID y hash, vinculación per-criterio a bytes de fuente y cola de trabajo; el vínculo 7.11 funcional y la renovación del recibo al HEAD siguen pendientes. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se revoca el cierre histórico de la matriz ni se concede PASS.
+<!-- stem-sync:v1 -->
+## Sincronización documental · AP-05
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · H-05-02 · #571, observación de 18 afirmaciones conservadas en 9 ID de Célula. B histórico UNBOUND por 10 vínculos ausentes. R-05-03 pendiente. Revalidar la primera afirmación con evidencia independiente cuando corresponda.
+- Huella de la entrada local · `1b93bda504a6dd142dce276539a81f3bea4ee6b670595f3e69174349fab18577`
+- Acción del informe · WAIT_EXISTING run 51478703304 attempt 1; preservar productor exacto y recuperar su resultado, sin nuevo despacho equivalente; trabajo independiente continúa; Verificar REUSE por criterio y cubrir todas las cohortes
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AP-05 · 26-dic-2026 · b829d3eb
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_b829d3eb · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+- [CI 160889802140](https://github.com/c2melendez/desafio-gramatical/actions/runs/52034825407/job/160889802140) · [ZIP 17946430587](https://github.com/c2melendez/desafio-gramatical/actions/runs/52034825407/artifacts/17946430587) · SHA-256 `c5b78400c90fc6a38584cc3667915e454a3f33d36e9caa12bf9cffd593b5cc96`
+
+H-05-04 · El auditor aceptaba como VERIFIED_METADATA artefactos de otro repositorio, run o checkout y digest ausente. Cuatro fallos reproducidos por consumidor. R-05-03 sigue abierta. Se aplica el control local de STEM-01 a STEM-05 y se excluyen recibos REVIEW de la comparación E2. Probar con python -m unittest discover -s .github/scripts y verificar en CI antes de integrar. El recibo de main documenta la entrada, no certifica el parche. rdg/continuity-v242.json · cola incremental · Célula Juegos COMPLETE_COHORT histórico, 450 publicados en el corte previo, sin verificación actual.
+
+H-05-02 · Tres pruebas de fuente superadas con node --test qa/certification/rdg/test-criterion-source-binding.mjs. El recibo histórico CE01 no cubre el grafo actual. No cambiar los pines para forzar coincidencia.
+
+**Próxima acción** 26-dic-2026 · AP-05 · main b829d3eb · REVIEW. H-05-04 / R-05-03 · corrección candidata de identidad E1. CE01 B UNBOUND, sin fresh_recheck. Revisar grafo y runtime de los nueve sucesores. Operaciones B CI_CHECKOUT_MATCH se conserva.
+
+[Trabajo 160897690720](https://github.com/c2melendez/desafio-gramatical/actions/runs/52037315479/job/160897690720)
+
+Cabeza 9441469be50f3b55bf65a9fa0f5243152eca00b4 · revisión de integración del PR 342b997533840747041d785bd127852734e60e45. Pruebas del auditor en éxito. Auditor programado omitido en PR. Sin transferencia al siguiente SHA.
+
+**Próxima acción** Pruebas del auditor en éxito. Auditor programado omitido en PR.
+
+### Contraste tras integración · AP-05 · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52039052501/job/160903309531) · 23/23 metadatos, 57/88 huellas en el conjunto de fichas. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_2ec58c71. Vigencia pendiente. Sin aceptación de producto.
+
+[Trabajo 160903451576](https://github.com/c2melendez/desafio-gramatical/actions/runs/52039052629/job/160903451576) · [ZIP 17947499128](https://github.com/c2melendez/desafio-gramatical/actions/runs/52039052629/artifacts/17947499128) · SHA-256 `fb2594bc5edfb387fb36afdcdc0e7e17e5ef1a70688f91d64f978b47c08abe71`
+
+**Próxima acción** 26-dic-2026 · AP-05 · main 2ec58c71 · REVIEW. H-05-04 · procedencia E1 integrada. R-05-03 pendiente. 2329 entradas y despacho idénticos. CE01 B sigue UNBOUND, diez vínculos históricos ausentes. Revalidar con fuentes actuales.
+
+
+### ADM · AP-05 · 26-dic-2026 · 23243356
+
+[Auditor de entrada](https://github.com/c2melendez/desafio-gramatical/actions/runs/52040913529/job/160909251209) · 4 metadatos verificados, 7 huellas verificadas y 0 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_23243356. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia PARCIAL en 1a6416b6. Se conserva el historial local. Sin nueva aceptación.
+
+[phuma-rdg-incremental-work-queue](https://github.com/c2melendez/desafio-gramatical/actions/runs/52040913509/job/160909346156) · [ZIP 17948407446](https://github.com/c2melendez/desafio-gramatical/actions/runs/52040913509/artifacts/17948407446) · SHA-256 `9deee026468ce26d652728b8ceded31fe749bf856842d4f9e9a217fdad8d8895`
+
+| Fuente observada | Blob Git | Artefacto |
+|---|---|---|
+| `qa/certification/rdg/incremental-index.mjs` | `300c98c0a8618f053961103bcbc82422c2e02b67` | E1=17948407446 |
+| `qa/certification/rdg/criterion-impact.mjs` | `4c0c6c60fa0f8baa006b63ae72ed41801e0d5075` | E1=17948407446 |
+| `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` | E1=17948407446 |
+
+python -m unittest discover -s .github/scripts · Stem05SourceBindingTests · 6 fallos antes, 79 pruebas correctas después. E1 acredita la entrada. Confirmar el parche con el auditor de main. Las filas antiguas ambiguas requieren cotejo individual.
+
+**Próxima acción** 26-dic-2026 · AP-05 · main 23243356 · REVIEW. Δ 0 cierres. H-05-04 · R-05-03 abierta. El primer E1 podía atribuir E2 a otro SHA. Corrección candidata en 01/05. Exigir referencia por artefacto si hay varios SHA. Confirmar la salida integrada.
+
+### AP-05 · 26-dic-2026 · 617a6d78
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024390/job/160929002115) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_617a6d78. Tras #570, 5 metadatos y 3 huellas verificadas, 7 filas REVIEW. H-05-04 · lector E2 integrado. R-05-03 pendiente por fuentes incompletas. Δ 0 cierres. Sin PASS ni REUSE.
+
+[Cola E1](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024411/artifacts/17949974604) · H-05-02 / R-05-03 · CORREGIDA_CANDIDATA en cell-ce01-dependency-evidence.mjs e incremental-index.mjs. Grafo exacto de 18 archivos verificado, igual en 17948407446 y 17949974604. La referencia antigua devolvía null. Nueva observación de las dos afirmaciones conservadas por ID solo en verificar, con productor, oráculo y entorno exactos. Control local de 9 ID y 18 afirmaciones, 20 negativos de entorno, importación y huellas. Mantener fresh_recheck agregado nulo y primera afirmación sin nueva adjudicación. Verificar node_identity.retained_assertions en el ZIP de main y conservar el control amplio.
+
+REVIEW · stem_sync.py bloqueado en UNI STEM-02, blob 85e6dd6c0c4fa10daa623627290b1152a44540f9, byte 0xf3 en posición 86. Coordinador UNI debe revisar codificación y restaurar bloque UTF-8. Recalcular las 75 celdas con SINCRONIZACION.md. Conservar HTML anterior y corte 51479359723.
+
+### AP-05 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 5 metadatos y 3 huellas verificadas, 7 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+[Productor STEM-05](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986198/job/160935420656) · [ZIP 17951598727](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986198/artifacts/17951598727) · SHA-256 `13a618f45f1bf916721b0cd96f216bd4f7495fd2f8cec72ba67de4586d705ae2`
+
+**Próxima acción** AP-05 · eeb5a056 · H-05-02 · #571, observación de 18 afirmaciones conservadas en 9 ID de Célula. B histórico UNBOUND por 10 vínculos ausentes. R-05-03 pendiente. Revalidar la primera afirmación con evidencia independiente cuando corresponda.
+
+H-05-04 · Procedencia E1 y E2 del productor. La auditoría se cita por separado.
+
+| Fuente | Blob | Recibo |
+|---|---|---|
+| `qa/certification/rdg/cell-ce01-dependency-evidence.mjs` | `26da6dd7cac1f99d0bf2f6f01c889856f779b36e` | E1=17951598727 |
+| `qa/certification/rdg/incremental-index.mjs` | `3206da09ba03fa1cbdc867c67be2cb346e03774d` | E1=17951598727 |
+| `qa/certification/rdg/test-incremental-index.mjs` | `067ffc8e28b68c03e5522eefbf4bd8b46782904d` | E1=17951598727 |
+
+### AP-05 · 27-dic-2026 · ADM · vigencia de evidencia
+
+Main `5c0418c5133bc4f4e5c783d9a601ac11805a4593` · STEM y ADM v2.2 · Academia_Play 9455d14c · [índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_05.
+
+[Productor 7.11](https://github.com/c2melendez/desafio-gramatical/actions/runs/52150633715/job/161260790585) · [ZIP 17993165044](https://github.com/c2melendez/desafio-gramatical/actions/runs/52150633715/artifacts/17993165044) · intento 1 · SHA-256 `45083ef5324be15efacbc986b3aac575923633923c4eaa1f7e6a4ff810c38727`
+
+| Entrada observada | Blob Git | Recibo |
+|---|---|---|
+| `qa/certification/rdg/criterion-impact.mjs` | `373801bf5ea791131fe7c4b583e4ef88c5d07799` | E1=17993165044 |
+| `qa/certification/rdg/incremental-index.mjs` | `5f141c825255ad2dc0775cf940ce9832bffb8bdd` | E1=17993165044 |
+| `qa/certification/rdg/test-incremental-index.mjs` | `c6a628f8cadeb5ed8668f85d41da826cafbb2459` | E1=17993165044 |
+| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` | E1=17993165044 |
+| `qa/certification/rdg/cell-ce01-dependency-evidence.mjs` | `26da6dd7cac1f99d0bf2f6f01c889856f779b36e` | E1=17993165044 |
+| `qa/certification/rdg/production-batches.mjs` | `6fbf42256050a192ad4c60e847b9143521feaf02` | E1=17993165044 |
+| `qa/certification/rdg/test-criterion-source-binding.mjs` | `76579f665eca6a2cd2f518b78a2b1c62ebd58d0c` | E1=17993165044 |
+
+H-05-01/02 · R-05-02/03 · 2.329 ID en siete frentes. 10.800 criterios con fuente vinculada, 6.858 ausentes, 902 históricos y 72 con política incompleta. La comparación conserva el baseline admitido. Lee los bytes de fuente, contrasta A–H por ID y la huella del conjunto de dependencias. En `qa/certification/rdg/test-incremental-index.mjs` y `.github/scripts/test_implementation_audit.py` se prueban sustituciones, duplicados, referencias caducadas y desconexión del consumidor. Corrección candidata hasta comprobar E1 integrado.
+
+H-05-03 · R-05-05 · Célula B conserva diez vínculos históricos ausentes. Las 18 afirmaciones observadas no adjudican la primera. 7.8 identifica el esquema del plan y 7.11 los criterios. H-05-05 · R-05-06 · mantener las mediciones de STEM-03 y M0. Sin ventanas SAC comparables ni ahorro atribuido. R-05-07/08 · Δ 0 ID, sin PASS ni REUSE.
+
+**Próxima acción** H-05-04/06 · R-05-01/04 · Cotejar la salida stem05 con el ZIP integrado y sus controles. Mantener revisión amplia ante fuentes o dependencias incompletas. Recuperar ejecuciones equivalentes. Consultar el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html) para la verificación transversal. Proyección automática pendiente.

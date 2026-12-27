@@ -1,0 +1,143 @@
+# STEM-02 · Oráculos independientes · ADM Play
+
+## AP-02 · 27 dic 2026 · revisión del consumidor
+
+[main a38dd06b](https://github.com/c2melendez/desafio-gramatical/commit/a38dd06bbead76016a6ed052f8147c30f654f406) · [STEM y ADM v2.2](https://github.com/c2melendez/Academia_Play/tree/63c218bac868119db3257ce2257c4d874cf3356a/sistema-maestro/stem/v2.2) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_02_a38dd06b.
+
+Operaciones B conserva 450 registros individuales. El control añadido cubre cuatro expresiones inéditas y las cuatro posiciones de respuesta. Rechaza clave desplazada, estímulo cambiado y una segunda opción equivalente. [El corte anterior](https://github.com/c2melendez/Academia_Play/actions/runs/52122996020/artifacts/17981008537) conserva PARCIAL. La prueba adicional es candidata hasta verificar la integración. Colas 7.11 sin cambio de identidad (2.329 registros en siete frentes). SAC MEASURE_AND_CONTINUE. Sin PASS, REUSE ni publicación de producto.
+
+H-05/R-01 · Se cotejaron los dos ZIP por SHA-256. La tabla histórica del 24 se vincula al productor 17792784898. H-04/R-04 · El lector ya diagnosticaba los límites del oráculo, pero asociaba las huellas al primer recibo. Se exige origen local y vínculo por artefacto para distinguir revisiones. El corte inicial tenía 1 discrepancias. Pruebas de recibo ambiguo, origen incompatible y selección exacta en .github/scripts/test_implementation_audit.py.
+
+H-01/R-02 y H-02/R-02 mantienen separados el esquema de plan 7.8, lotes 7.9 y criterios 7.11. H-03/R-03 excluye la clave almacenada de Español como prueba de B. R-05 mantiene los límites de aceptación.
+
+- [51646932981 · 159643347220](https://github.com/c2melendez/desafio-gramatical/actions/runs/51646932981/job/159643347220) · [ZIP 17792784898](https://github.com/c2melendez/desafio-gramatical/actions/runs/51646932981/artifacts/17792784898) · SHA-256 `b29ccbbc01a1ff26b4c6ecdd5932973acd8866824324b95c537310219d76ce67`
+- [52121324730 · 161166821085](https://github.com/c2melendez/desafio-gramatical/actions/runs/52121324730/job/161166821085) · [ZIP 17981086873](https://github.com/c2melendez/desafio-gramatical/actions/runs/52121324730/artifacts/17981086873) · SHA-256 `1dd3c71d6611787810485116a609ecdd92c7f69fa313f2f90357ade2fefea9e8`
+
+| Ruta en el checkout de partida | Blob Git | Recibo |
+|---|---|---|
+| `qa/certification/rdg/visible-operation-oracle.mjs` | `32e3a56a4f4fce2d96fbd9e0884e3547925c8a64` | E1=17981086873 |
+| `qa/certification/rdg/operations-b-executor.mjs` | `cce73426d05ceba2439c50f954668900eeb2b5ac` | E1=17981086873 |
+| `qa/certification/rdg/criterion-impact.mjs` | `4c0c6c60fa0f8baa006b63ae72ed41801e0d5075` | E1=17981086873 |
+| `qa/certification/rdg/plan.schema.json` | `136dd7005e0644ec4c66ac36af7115af022fd2ab` | E1=17981086873 |
+| `src/lib/science-cell-r147-oracle.ts` | `2a68330e9bab8115ab9bd2ff040bfb2e2c238e66` | E1=17981086873 |
+| `src/lib/math-operations-r41-visible-oracle.ts` | `ce93024701f028ef9f92486e3ecc042456224c59` | E1=17981086873 |
+| `qa/certification/rdg/test-incremental-index.mjs` | `067ffc8e28b68c03e5522eefbf4bd8b46782904d` | E1=17981086873 |
+| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` | E1=17981086873 |
+
+**Estado de esta auditoría:** diagnóstico de trazabilidad, no cierre.  
+**Implementación observada:** sí, en Operaciones visibles (MAT-ARIT-01) y en el oráculo R41 de estímulo visible.  
+**Vigencia de evidencia:** REVALIDACIÓN PENDIENTE para promover o reutilizar el alcance en el HEAD actual.  
+**Aceptación de producto:** NO CONCEDIDA. No hay PASS nuevo, REUSE, C09 ni publicación.
+
+**Corte:** `main` `a2682ef6e899685f7e49c51df541dfde8f846683` (2026-12-24). CI de la punta empujada en éxito: `Auditoría STEM horaria` run `51646932996` (test job `159643087210`, audit job `159643332594`, 45/45 pruebas), `Verificar Academia PHUMA Play` run `51646932981` y `Revisión docente - GitHub Pages` run `51648174004`.  
+**Continuidad leída antes del auditor:** `qa/certification/batch-state.json` → `rdg_continuity.current_checkpoint` = `qa/certification/rdg/continuity-v242.json`, `criteria_revision` 7.11.  
+**Índice nativo:** `qa/certification/rdg/incremental-index.mjs` (blob git `300c98c0a8618f053961103bcbc82422c2e02b67`). No se creó otro índice.  
+**Planificador 7.11:** `qa/certification/rdg/criterion-impact.mjs`. No se creó otro planificador.
+
+## Tres dimensiones
+
+| Dimensión | Resultado en este corte | Qué no demuestra |
+|---|---|---|
+| Implementación real | El oráculo visible reconstruye el resultado sin clave ni generador. El ejecutor B compara la clave solo después. Prueba local de esta ventana: `Calcula 2+3×4` → `14`; estímulo fuera de gramática rechazado. | No es la suite histórica 16/16 ni consumo por todos los ID. |
+| Trazabilidad | Huellas git de los seis instrumentos citados en la ficha anterior coinciden con este HEAD. El contrato MAT-ARIT-01-R4 conserva sus cuatro SHA-256 de dependencia. El planificador fija SHA-256 de ejecutor, oráculo visible y R41, y coinciden. `ci.yml` no coincide con el pin primario y sí aparece como equivalencia declarada `89329a97685ba3a36ae939d5d673acba32b19c7abe50a4410cd7816a8d14f087`. | La equivalencia declarada no se reejecutó. El esquema 7.8 y la política 7.9 siguen conviviendo con 7.11. |
+| Conformidad operativa | B exige oráculo independiente desde el estímulo. Eso se observa en Operaciones. Español solo comprueba que la clave almacenada sea seleccionable y lo declara. | Un recibo E1 viejo no vuelve vigente el HEAD. El auditor de metadatos, antes de esta ampliación, no veía el desfase. |
+
+## Huellas contrastadas
+
+| Instrumento | Ruta | Blob git en este HEAD | SHA-256 fijado por el planificador |
+|---|---|---|---|
+| Oráculo visible | `qa/certification/rdg/visible-operation-oracle.mjs` | `32e3a56a4f4fce2d96fbd9e0884e3547925c8a64` | `af5723c1ad1446c518f03dd4865105f302e773afbf41d27e645d3c9b6fa55e4e` MATCH |
+| Ejecutor B | `qa/certification/rdg/operations-b-executor.mjs` | `cce73426d05ceba2439c50f954668900eeb2b5ac` | `6076b76d362cda33f36531fdc8c3a05ef28769c1c0dc8ced9c27962ff665e47d` MATCH |
+| Planificador 7.11 | `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` | — |
+| Lotes | `qa/certification/rdg/production-batches.mjs` | `6fbf42256050a192ad4c60e847b9143521feaf02` | — |
+| Esquema del plan | `qa/certification/rdg/plan.schema.json` | `136dd7005e0644ec4c66ac36af7115af022fd2ab` | `schema_version` const `7.8` |
+| Prueba de huella 7.11 | `qa/certification/rdg/test-criterion-source-binding.mjs` | `76579f665eca6a2cd2f518b78a2b1c62ebd58d0c` | — |
+| Oráculo R41 | `src/lib/math-operations-r41-visible-oracle.ts` | `ce93024701f028ef9f92486e3ecc042456224c59` | `b3d5b6df91e62038d22e1f711589a225c15f01973c32eed329b31e67d0b3f3fb` MATCH |
+| Oráculo estructural de Español | `qa/certification/spanish-oracles.mjs` | `d95b5ce66ae637c7fedee18b7a859b768825ce84` | no es oráculo semántico |
+
+Dependencias del contrato `qa/certification/rdg/contracts/MAT-ARIT-01-R4.json` (`schema_version` 7.8): plan, `OperationsReview.tsx`, `operations.ts` y `docs/fuentes_certificacion_paa_phuma_v6.json` coinciden con el SHA-256 declarado. `batch_policy.criteria_revision` en `batch-state.json` sigue en **7.9**.
+
+## Recibo E1 histórico (no es este HEAD)
+
+- [CI verificar · run 49805723249 · job 153449374999](https://github.com/c2melendez/desafio-gramatical/actions/runs/49805723249/job/153449374999)
+- [Artefacto phuma-rdg-incremental-work-queue · 17003749929](https://github.com/c2melendez/desafio-gramatical/actions/runs/49805723249/artifacts/17003749929) · SHA-256 `5dbacdb3038ad2ece95b1a9f8d8a593f57326e531cd8cbf97fb68530d7831ba2`
+- Checkout de aquella observación: `eb6f030b092f3213c3377d6c9769204908591964`. Suite focalizada histórica `16/16`. No se repitió en este corte.
+
+## Qué hacían los auditores antes de esta ficha
+
+`implementation_audit.py` verificaba run/job/artefacto y el blob git declarado contra el checkout de ese run. No tenía nota de alcance STEM-02. Un resultado `VERIFIED_METADATA` / `VERIFIED_SOURCE` no detectaba el desfase 7.8/7.9/7.11 ni que `spanish-oracles.mjs` usa la clave almacenada. `stem_audit.py` de PAA tenía el mismo límite para su recibo. Esta ventana los amplía, con prueba positiva y negativa, sin ledger nuevo.
+
+## Hallazgos
+
+- **H-01 · PLAN_SCHEMA_LAG.** Continuidad 7.11 y `plan.schema.json` const 7.8. Estado: **ABIERTA**. No es por sí solo un defecto del oráculo visible.
+- **H-02 · BATCH_POLICY_REVISION_LAG.** `batch_policy.criteria_revision` 7.9 frente a continuidad 7.11. Estado: **ABIERTA**.
+- **H-03 · STORED_KEY_NOT_INDEPENDENT.** `spanish-oracles.mjs` declara que no certifica veracidad semántica y comprueba que el índice almacenado sea seleccionable. Estado: **ABIERTA** como límite de alcance. No revoca el oráculo de Operaciones.
+- **H-04 · El auditor no veía H-01/H-03.** Estado: **CORREGIDA_CANDIDATA** en `.github/scripts/implementation_audit.py`. Pruebas locales `45/45` OK, incluidas positivas (desfase, clave almacenada, deriva, importación de generador) y negativas (revisiones alineadas y equivalencia declarada no se marcan como deriva). E1 de CI en la punta `a2682ef6`: run `51646932996`, job `audit` `159643332594` en éxito; el log emite la Observación local STEM-02 con `PLAN_SCHEMA_LAG`, `BATCH_POLICY_REVISION_LAG` y `STORED_KEY_NOT_INDEPENDENT`. No concede PASS.
+- **H-05 · E1 histórico distinto del HEAD.** Los bytes de los oráculos de Operaciones coinciden con los pines, pero la suite no se reejecutó aquí. Estado: **REVALIDACIÓN PENDIENTE**, no regresión demostrada.
+
+## Recomendaciones
+
+| ID | Acción | Estado |
+|---|---|---|
+| R-01 | Reejecutar positivos y negativos nativos del oráculo visible y del ejecutor B en este checkout y enlazar el artefacto. | PENDIENTE |
+| R-02 | Justificar con prueba de compatibilidad, sin llamar migración, la convivencia 7.8 / 7.9 / 7.11. | PENDIENTE |
+| R-03 | No usar el validador estructural de Español como B VERIFIED ni como oráculo independiente. | VIGENTE como límite |
+| R-04 | Conservar la detección en `implementation_audit.py` y no tratar su salida como aceptación. | CORREGIDA_CANDIDATA; E1 de CI en la punta `a2682ef6` (run `51646932996`) |
+| R-05 | No conceder PASS, REUSE ni publicación por esta ficha. | VIGENTE como límite |
+
+## Filas legibles por el auditor de recibos
+
+El lector existente solo une run y artefacto si están en la misma línea, y solo lee huella E2 si la ruta va en la primera celda. La ficha anterior no cumplía ese formato, así que un resultado verde podía omitir STEM-02 sin decirlo.
+
+- [verificar 153449374999](https://github.com/c2melendez/desafio-gramatical/actions/runs/49805723249/job/153449374999) · [artifact 17003749929](https://github.com/c2melendez/desafio-gramatical/actions/runs/49805723249/artifacts/17003749929) · SHA-256 `5dbacdb3038ad2ece95b1a9f8d8a593f57326e531cd8cbf97fb68530d7831ba2`
+
+| Ruta del 24 de diciembre | Blob Git | Recibo |
+|---|---|---|
+| `qa/certification/rdg/visible-operation-oracle.mjs` | `32e3a56a4f4fce2d96fbd9e0884e3547925c8a64` | E1=17792784898 |
+| `qa/certification/rdg/operations-b-executor.mjs` | `cce73426d05ceba2439c50f954668900eeb2b5ac` | E1=17792784898 |
+| `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` | E1=17792784898 |
+| `qa/certification/rdg/plan.schema.json` | `136dd7005e0644ec4c66ac36af7115af022fd2ab` | E1=17792784898 |
+
+Esas filas permiten comprobar metadatos del recibo histórico y el blob en aquel checkout. No convierten el desfase 7.8/7.9/7.11 en vigencia.
+
+## Próxima acción
+
+No producir reactivos. Recuperar o repetir la suite focalizada de oráculo en el checkout que vaya a promoverse. Mientras H-01 y H-02 sigan abiertos, el planificador 7.11 no se declara migrado de forma integral.
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AP-02
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+- Huella de la entrada local · `8b962115e90c51fbd125d7f3bb38181469b4b00b3bee65bafc7deadbf9810de4`
+- Acción del informe · Verificar negativos por ID y transferencia real
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AP-02 · 26-dic-2026 · b829d3eb
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_b829d3eb · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AP-02 · main b829d3eb · REVIEW. Δ 0. Keep per-family key-free oracles; extend only when a new family is added.
+
+
+### ADM · AP-02 · 26-dic-2026 · 23243356
+
+[Auditor de entrada](https://github.com/c2melendez/desafio-gramatical/actions/runs/52040913529/job/160909251209) · 1 metadatos verificados, 3 huellas verificadas y 1 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_23243356. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia PARCIAL en 1a6416b6. Se conserva el historial local. Sin nueva aceptación.
+
+**Próxima acción** 26-dic-2026 · AP-02 · main 23243356 · REVIEW. Δ 0 cierres. Keep per-family key-free oracles; extend only when a new family is added.
+
+### AP-02 · 26-dic-2026 · 617a6d78
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024390/job/160929002115) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_617a6d78. Tras #570, 1 metadatos y 3 huellas verificadas, 1 filas REVIEW. Sin cambio de implementación. Conservar pendiente y acción del corte anterior. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AP-02 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 1 metadatos y 3 huellas verificadas, 1 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AP-02 · eeb5a056 · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+**Próxima acción** AP-02 · Verificar el control «STEM-02 visible B: novel stimuli, option permutations and stale keys» en el productor integrado y comprobar la vigencia de su contrato. H-01/R-02 y H-02/R-02 mantienen separados el esquema de plan 7.8, lotes 7.9 y criterios 7.11. H-03/R-03 excluye la clave almacenada de Español como prueba de B. R-05 mantiene los límites de aceptación.

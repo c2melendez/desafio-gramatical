@@ -65,7 +65,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: .github/scripts
+          sparse-checkout: |
+            .github/scripts
+            qa/certification/rdg/criterion-impact.mjs
+      - name: Validar sintaxis de los instrumentos
+        run: python3 -m py_compile .github/scripts/implementation_audit.py .github/scripts/test_implementation_audit.py
       - name: Probar regresiones de auditoría STEM
         run: python3 -m unittest discover -s .github/scripts -p 'test_implementation_audit.py' -v
 
@@ -80,6 +84,30 @@ jobs:
           sparse-checkout: |
             .github/scripts
             qa/stem
+            qa/certification/batch-state.json
+            qa/certification/rdg/plan.schema.json
+            qa/certification/rdg/criterion-impact.mjs
+            qa/certification/rdg/continuity-v242.json
+            qa/certification/rdg/production-batches.mjs
+            qa/certification/rdg/incremental-index.mjs
+            qa/certification/rdg/continuity-cas.mjs
+            qa/certification/rdg/test-incremental-index.mjs
+            qa/certification/rdg/plan.schema.json
+            qa/certification/spanish-oracles.mjs
+            qa/certification/rdg/visible-operation-oracle.mjs
+            qa/certification/rdg/operations-b-executor.mjs
+            src/lib/math-operations-r41-visible-oracle.ts
+            scripts/ts-resolve.mjs
+            .github/workflows
+            package.json
+            scripts/audit_stem_m0_overlap.py
+            scripts/qa_m0.py
+            scripts/phuma-pair-identity.mjs
+            scripts/phuma-pair-operations-index.mjs
+            scripts/preflight-changed-lint.sh
+            scripts/test-preflight-changed-lint.sh
+            scripts/wait-exact-ci.mjs
+            src/test/wait-exact-ci.test.ts
       - name: Auditar ventana
         env:
           GH_TOKEN: ${{ github.token }}

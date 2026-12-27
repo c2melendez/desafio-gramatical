@@ -1,0 +1,29 @@
+# Sincronización de fichas STEM
+
+El escritor programado usa el conector GitHub de la cuenta autorizada. Este proyector solo trabaja en copias locales y no requiere credenciales propias. No modifica los workflows horarios ni los permisos. Los dictámenes, las observaciones y los recibos originales siguen siendo responsabilidad de cada auditor.
+
+## Entrada y ejecución
+
+1. Fija SHA y árbol completo en los cinco repositorios de c2melendez. Usa la rama de cada uno según REFS en stem_sync.py. Prepara una carpeta de trabajo con un directorio por repositorio y conserva las rutas relativas.
+2. De Academia_Play en curriculum/mm110 recupera continuity.json y sistema-maestro/stem/STEM-*.md, incluidos los dos anexos del 07. De desafio-gramatical y academia-paa-phuma en main recupera qa/certification/stem-adm-matrix-2026-12-16.json y qa/stem/STEM-*.md. De precision-lab-lite y precision-lab-plus en qa/syntax-audit-in625-a1 recupera qa/certification/continuity.json y qa/stem/STEM-*.md. Incluye qa/stem/Auditoria-STEM-UNI-ADM-SCI.html de desafio-gramatical. Contrasta los blobs con el árbol fijado. No interpretes una descarga fallida como ausencia.
+3. En Academia_Play consulta actions/artifacts?name=stem-implementation-audit y pagina hasta encontrar la ejecución más reciente completada con éxito por push en main de .github/workflows/academia-play-contracts.yml. Guarda el ZIP sin extraer y un JSON temporal con las respuestas originales de GitHub bajo las claves artifact y run. No uses artefactos de PR o de la rama curricular para reemplazar la vigencia. Rechaza recibos incompletos, obsoletos frente al último sincronizado, caducados o con identidad o huella incorrectas.
+4. Ejecuta desde qa/stem con rutas absolutas. El directorio de entrada contiene los cinco repositorios, no sus credenciales.
+
+```sh
+python3 test_stem_sync.py
+python3 stem_sync.py "$ROOT" "$ZIP" "$META"
+python3 stem_sync.py "$ROOT" "$ZIP" "$META" --write
+python3 stem_sync.py "$ROOT" "$ZIP" "$META"
+```
+
+La última llamada debe devolver cero rutas. El programa valida las 75 celdas antes de escribir. Cambian solo los bloques delimitados por stem-sync:v1 y /stem-sync:v1 y la proyección del HTML. Mantén fuera de esos bloques las observaciones de cada auditor, los hallazgos repetidos, correcciones, enlaces y recomendaciones. El HTML conserva los antecedentes y permite distinguir el último corte transversal de las notas locales. Las declaraciones del índice son históricas y pueden ser previas a las fichas. Ninguna línea concede PASS, REUSE o aceptación.
+
+## Publicación
+
+Recupera los PR de sincronización pendientes antes de iniciar otro. Si el diff está vacío no abras PR. Publica por rama y PR desde la base comprobada, sin force-push. Revisa controles y SHA exactos y conserva las protecciones. Integra primero los consumidores independientes y al final desafio-gramatical con sus fichas y el HTML. Si la base cambia, vuelve a calcular con la última revisión. Si hay un fallo, deja el consolidado anterior y reanuda desde las fuentes en el próximo corte. Nunca edites las decisiones de los auditores para resolver un conflicto. Verifica los blobs integrados y reporta cualquier bloqueo. En SCI las fichas forman parte de las entradas del planificador. No fuerces reutilización de evidencias afectadas.
+
+## Proyección limitada a ADM
+
+Para conciliar solo Play y PAA con el mismo artefacto ya sincronizado, añade `--adm-only` en las tres invocaciones de stem_sync.py. Conserva las cinco fuentes y verifica las 75 celdas. Si cambia el corte, la nota, el bloque o la fuente proyectada de otro consumidor, detén la escritura. La huella completa externa se conserva como antecedente. El modo limitado nunca escribe fichas de UNI ni SCI.
+
+En UNI STEM-02 del árbol curricular 7f76bb2c, el bloque generado usa Latin-1 y CRLF. Se admite solo para lectura ADM con huella exacta del archivo y del bloque normalizado. El coordinador de UNI debe normalizar la codificación antes de una sincronización global. La lectura predeterminada sigue exigiendo UTF-8.
