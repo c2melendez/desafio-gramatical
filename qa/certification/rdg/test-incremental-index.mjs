@@ -2370,3 +2370,20 @@ test('Porcentajes P2: recuperar las 450 decisiones publicadas y rechazar alterac
  }
  await assert.rejects(readNativeLedger(path,k=>k===f.selection_paths[0]?'[]':readFileSync(k)),/source drift/);
 });
+
+test('STEM-02 visible B: novel stimuli, option permutations and stale keys',()=>{
+ for(const [expression,expected] of [['18+25',43],['7×(8+3)',77],['92−35',57],['144÷12',12]]){
+  const prompt='Calcula '+expression+'. ¿Cuál es el resultado?';
+  for(let key=0;key<4;key++){
+   const options=[expected-1,expected+1,expected+2].map(String);
+   options.splice(key,0,String(expected));
+   const item={id:'stem02-fixture',mode:'quiz',prompt,options,answerIndex:key};
+   assert.equal(evaluateVisibleB(item).status,'VERIFIED',expression);
+   assert.equal(evaluateVisibleB({...item,answerIndex:(key+1)%4}).status,'REVIEW');
+   assert.equal(evaluateVisibleB({...item,prompt:'Calcula 90+90. ¿Cuál es el resultado?'}).status,'REVIEW');
+   const duplicate=options.slice();
+   duplicate[(key+1)%4]=String(expected*2)+'/2';
+   assert.equal(evaluateVisibleB({...item,options:duplicate}).status,'REVIEW');
+  }
+ }
+});

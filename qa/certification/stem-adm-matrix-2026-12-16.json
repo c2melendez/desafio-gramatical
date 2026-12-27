@@ -2699,5 +2699,66 @@
       ".github/scripts/test_implementation_audit.py · Stem01ConsumerTests"
     ],
     "sync": "Conservar el corte global previo hasta proyección verificada del coordinador."
+  },
+  "stem_revalidation_20261227_02_a38dd06b": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "branch": "main",
+    "checkout": "a38dd06bbead76016a6ed052f8147c30f654f406",
+    "authority": "STEM y ADM v2.2 @63c218bac868119db3257ce2257c4d874cf3356a",
+    "previous": "stem_revalidation_20261227_546599fb",
+    "e1": {
+      "run": 52121324730,
+      "job": 161166821085,
+      "artifact": 17981086873,
+      "sha256": "1dd3c71d6611787810485116a609ecdd92c7f69fa313f2f90357ade2fefea9e8"
+    },
+    "historical_e1": {
+      "run": 51646932981,
+      "job": 159643347220,
+      "artifact": 17792784898,
+      "sha256": "b29ccbbc01a1ff26b4c6ecdd5932973acd8866824324b95c537310219d76ce67"
+    },
+    "coordinator": {
+      "run": 52122996020,
+      "artifact": 17981008537
+    },
+    "audit": {
+      "run": 52121324753,
+      "job": 161166704816,
+      "path": ".github/scripts/implementation_audit.py"
+    },
+    "source_blobs": {
+      "qa/certification/rdg/visible-operation-oracle.mjs": "32e3a56a4f4fce2d96fbd9e0884e3547925c8a64",
+      "qa/certification/rdg/operations-b-executor.mjs": "cce73426d05ceba2439c50f954668900eeb2b5ac",
+      "qa/certification/rdg/criterion-impact.mjs": "4c0c6c60fa0f8baa006b63ae72ed41801e0d5075",
+      "qa/certification/rdg/plan.schema.json": "136dd7005e0644ec4c66ac36af7115af022fd2ab",
+      "src/lib/science-cell-r147-oracle.ts": "2a68330e9bab8115ab9bd2ff040bfb2e2c238e66",
+      "src/lib/math-operations-r41-visible-oracle.ts": "ce93024701f028ef9f92486e3ecc042456224c59",
+      "qa/certification/rdg/test-incremental-index.mjs": "067ffc8e28b68c03e5522eefbf4bd8b46782904d",
+      ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95"
+    },
+    "queue": {
+      "selected": 2329,
+      "changed_ids": 0
+    },
+    "pace": {
+      "status": "MEASURE",
+      "windows_observed": 0,
+      "action": "MEASURE_AND_CONTINUE"
+    },
+    "mechanisms": {
+      "STEM-02": {
+        "decision": "AP-02 · a38dd06b · E1 17981086873 · Operaciones B conserva 450 registros individuales. El control añadido cubre cuatro expresiones inéditas y las cuatro posiciones de respuesta. Rechaza clave desplazada, estímulo cambiado y una segunda opción equivalente. Conservar 7.11 y no reutilizar evidencia fuera del alcance.",
+        "status": "REVIEW",
+        "residual": "H-01/R-02 y H-02/R-02 mantienen separados el esquema de plan 7.8, lotes 7.9 y criterios 7.11. H-03/R-03 excluye la clave almacenada de Español como prueba de B. R-05 mantiene los límites de aceptación.",
+        "next_action": "Contrastar controles nuevos en los logs integrados, verificar productor y contrato en Contract QA."
+      }
+    },
+    "tests": [
+      "STEM-02 visible B: novel stimuli, option permutations and stale keys",
+      ".github/scripts/test_implementation_audit.py"
+    ],
+    "sync": "Proyección global pendiente del escritor de las cinco fuentes."
   }
 }

@@ -1,5 +1,29 @@
 # STEM-02 · Oráculos independientes · ADM Play
 
+## AP-02 · 27 dic 2026 · revisión del consumidor
+
+[main a38dd06b](https://github.com/c2melendez/desafio-gramatical/commit/a38dd06bbead76016a6ed052f8147c30f654f406) · [STEM y ADM v2.2](https://github.com/c2melendez/Academia_Play/tree/63c218bac868119db3257ce2257c4d874cf3356a/sistema-maestro/stem/v2.2) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_02_a38dd06b.
+
+Operaciones B conserva 450 registros individuales. El control añadido cubre cuatro expresiones inéditas y las cuatro posiciones de respuesta. Rechaza clave desplazada, estímulo cambiado y una segunda opción equivalente. [El corte anterior](https://github.com/c2melendez/Academia_Play/actions/runs/52122996020/artifacts/17981008537) conserva PARCIAL. La prueba adicional es candidata hasta verificar la integración. Colas 7.11 sin cambio de identidad (2.329 registros en siete frentes). SAC MEASURE_AND_CONTINUE. Sin PASS, REUSE ni publicación de producto.
+
+H-05/R-01 · Se cotejaron los dos ZIP por SHA-256. La tabla histórica del 24 se vincula al productor 17792784898. H-04/R-04 · El lector ya diagnosticaba los límites del oráculo, pero asociaba las huellas al primer recibo. Se exige origen local y vínculo por artefacto para distinguir revisiones. El corte inicial tenía 1 discrepancias. Pruebas de recibo ambiguo, origen incompatible y selección exacta en .github/scripts/test_implementation_audit.py.
+
+H-01/R-02 y H-02/R-02 mantienen separados el esquema de plan 7.8, lotes 7.9 y criterios 7.11. H-03/R-03 excluye la clave almacenada de Español como prueba de B. R-05 mantiene los límites de aceptación.
+
+- [51646932981 · 159643347220](https://github.com/c2melendez/desafio-gramatical/actions/runs/51646932981/job/159643347220) · [ZIP 17792784898](https://github.com/c2melendez/desafio-gramatical/actions/runs/51646932981/artifacts/17792784898) · SHA-256 `b29ccbbc01a1ff26b4c6ecdd5932973acd8866824324b95c537310219d76ce67`
+- [52121324730 · 161166821085](https://github.com/c2melendez/desafio-gramatical/actions/runs/52121324730/job/161166821085) · [ZIP 17981086873](https://github.com/c2melendez/desafio-gramatical/actions/runs/52121324730/artifacts/17981086873) · SHA-256 `1dd3c71d6611787810485116a609ecdd92c7f69fa313f2f90357ade2fefea9e8`
+
+| Ruta en el checkout de partida | Blob Git | Recibo |
+|---|---|---|
+| `qa/certification/rdg/visible-operation-oracle.mjs` | `32e3a56a4f4fce2d96fbd9e0884e3547925c8a64` | E1=17981086873 |
+| `qa/certification/rdg/operations-b-executor.mjs` | `cce73426d05ceba2439c50f954668900eeb2b5ac` | E1=17981086873 |
+| `qa/certification/rdg/criterion-impact.mjs` | `4c0c6c60fa0f8baa006b63ae72ed41801e0d5075` | E1=17981086873 |
+| `qa/certification/rdg/plan.schema.json` | `136dd7005e0644ec4c66ac36af7115af022fd2ab` | E1=17981086873 |
+| `src/lib/science-cell-r147-oracle.ts` | `2a68330e9bab8115ab9bd2ff040bfb2e2c238e66` | E1=17981086873 |
+| `src/lib/math-operations-r41-visible-oracle.ts` | `ce93024701f028ef9f92486e3ecc042456224c59` | E1=17981086873 |
+| `qa/certification/rdg/test-incremental-index.mjs` | `067ffc8e28b68c03e5522eefbf4bd8b46782904d` | E1=17981086873 |
+| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` | E1=17981086873 |
+
 **Estado de esta auditoría:** diagnóstico de trazabilidad, no cierre.  
 **Implementación observada:** sí, en Operaciones visibles (MAT-ARIT-01) y en el oráculo R41 de estímulo visible.  
 **Vigencia de evidencia:** REVALIDACIÓN PENDIENTE para promover o reutilizar el alcance en el HEAD actual.  
@@ -67,10 +91,12 @@ El lector existente solo une run y artefacto si están en la misma línea, y sol
 
 - [verificar 153449374999](https://github.com/c2melendez/desafio-gramatical/actions/runs/49805723249/job/153449374999) · [artifact 17003749929](https://github.com/c2melendez/desafio-gramatical/actions/runs/49805723249/artifacts/17003749929) · SHA-256 `5dbacdb3038ad2ece95b1a9f8d8a593f57326e531cd8cbf97fb68530d7831ba2`
 
-| `qa/certification/rdg/visible-operation-oracle.mjs` | `32e3a56a4f4fce2d96fbd9e0884e3547925c8a64` |
-| `qa/certification/rdg/operations-b-executor.mjs` | `cce73426d05ceba2439c50f954668900eeb2b5ac` |
-| `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` |
-| `qa/certification/rdg/plan.schema.json` | `136dd7005e0644ec4c66ac36af7115af022fd2ab` |
+| Ruta del 24 de diciembre | Blob Git | Recibo |
+|---|---|---|
+| `qa/certification/rdg/visible-operation-oracle.mjs` | `32e3a56a4f4fce2d96fbd9e0884e3547925c8a64` | E1=17792784898 |
+| `qa/certification/rdg/operations-b-executor.mjs` | `cce73426d05ceba2439c50f954668900eeb2b5ac` | E1=17792784898 |
+| `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` | E1=17792784898 |
+| `qa/certification/rdg/plan.schema.json` | `136dd7005e0644ec4c66ac36af7115af022fd2ab` | E1=17792784898 |
 
 Esas filas permiten comprobar metadatos del recibo histórico y el blob en aquel checkout. No convierten el desfase 7.8/7.9/7.11 en vigencia.
 
@@ -113,3 +139,5 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 1 metadatos y 3 huellas verificadas, 1 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AP-02 · eeb5a056 · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+**Próxima acción** AP-02 · Verificar el control «STEM-02 visible B: novel stimuli, option permutations and stale keys» en el productor integrado y comprobar la vigencia de su contrato. H-01/R-02 y H-02/R-02 mantienen separados el esquema de plan 7.8, lotes 7.9 y criterios 7.11. H-03/R-03 excluye la clave almacenada de Español como prueba de B. R-05 mantiene los límites de aceptación.
