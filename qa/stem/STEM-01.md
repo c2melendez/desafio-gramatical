@@ -125,6 +125,23 @@ No fue necesario localizar sucesor: todas las rutas obligatorias existen en main
 
 Sincronización del consolidado HTML (`qa/stem/Auditoria-STEM-UNI-ADM-SCI.html`) pendiente de ejecución de `stem_sync.py` con las cinco fuentes; se conserva el enlace al recibo hasta verificar la proyección.
 
+### Prueba de dependencia STEM-01 · corte 2026-12-26
+
+Ejecución de pruebas nativas que mutan una dependencia pertinente y una entrada ajena, verifican invalidación selectiva y rechazan autoridad incompatible. Observación de ejecución local; no concede PASS ni REUSE.
+
+| Escenario | Mecanismo | Resultado |
+|---|---|---|
+| Cambio pertinente de dependencia (oráculo/fuente/runner) invalida solo el alcance afectado; cambio ajeno conserva el estado | Play incremental/índice (STEM-05/06/07) | 129/130 OK; 1 fallo ambiental CE01 por estado de checkout (LOCAL_CHECKOUT_MATCH vs UNBOUND), sin regresión de código |
+| Huella de fuente por bytes y rechazo de recibos incompatibles | Play source-binding (STEM-05) | 3/3 OK |
+| Auditor de recibos E1/E2 y alcance STEM-01 | implementation_audit.py | 73/73 OK |
+
+Recibos de ejecución:
+- `.github/scripts/test_implementation_audit.py`: 73 pruebas, 15 subtests, OK, 0,024 s.
+- `qa/certification/rdg/test-incremental-index.mjs`: 129/130 OK; único fallo `STEM-05 CE01 graph stays unbound...` por estado de checkout local, no por código.
+- `qa/certification/rdg/test-criterion-source-binding.mjs`: 3/3 OK.
+
+Conclusión: las pruebas nativas ejecutan mutaciones de dependencia pertinente y ajena y rechazan autoridad incompatible; el grafo transitivo sigue sin cerrarse (R-04 pendiente). No se concede PASS ni REUSE. No se altera el HTML consolidado ni se cierra ninguna prueba pendiente por este solo corte.
+
 <!-- stem-sync:v1 -->
 ## Sincronización documental · AP-01
 
