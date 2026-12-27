@@ -133,13 +133,13 @@
     },
     {
       "mechanism": "STEM-04",
-      "instrument": "qa/stem/STEM-03.md historical M0 report and native M0 runner/Verifier",
-      "consumer": "Play CI M0/preflight and artifact checks",
-      "evidence": "Historical closure recovered from Academia_Play audit run 49342449249, artifact stem-implementation-audit 16784303847: Play STEM-04 IMPLEMENTADO, closure_authorized=true, head 3ab4429edb24d2245ec53becc9eea8e3fefb8498, status PRIMARY_EXECUTION_VERIFIED, after run 49333616966 job 151809427565 artifact 16781850805 digest sha256:c3516764f8781425f35ed2dd924037171aef05bc3bd3b9a187d3cab74727e2ee, obligations 31, before_executions 31, after_executions 29, removed_invocations 2, before_vitest_seconds 145.224, after_vitest_seconds 135.843, causal_saved_seconds null, scope M0_INTERNAL_VITEST_AND_MUTATION, reuse_authorized false. Current E1: CI run 49805723249 verificar job 153449374999 success; artifact m0-auditoria 17003958485 digest sha256:a8b0240f3228af35f0d31779cf282dc6786779816f224453f6d07ed755b75a80; m0-evidence revision eb6f030b092f3213c3377d6c9769204908591964, version 3, 31 stages PASS, shared executions 2; m0-verification integrity PASS, closure_ready true, pass 31, fail 0, problems []. Current Play producer files match PLAY_M0_V3_CELL_R4_FILES in Academia_Play runner_evidence.py. Pages run 49806779919 attempt 2 marker matches checkout. Recovery on 1e9e2bdccd9a75d43bdafe717c804ad3a2e6eefb after 17102445990 timed out. bun run test exit 0, 276 files and 889 tests. M0 31/31 with 29 executions. #478 PR run 50029204886 preserves counts and timeout, isolates CE01 and retains one invocation. No causal speed gain claimed.",
+      "instrument": "scripts/qa_m0.py + scripts/verify_m0_report.py",
+      "consumer": "qa/certification/rdg/incremental-index.mjs + qa/certification/rdg/criterion-impact.mjs (observeNativeM0)",
+      "evidence": "31 obligaciones, 29 ejecuciones y dos referencias compartidas con verificación independiente. El intento 2 recuperó M4. El ZIP de M0 se produjo antes del reintento. Para procedencia sin mezclar intentos se conserva además el productor de 658c7bd8.",
       "estado_legacy": "IMPLEMENTADO",
       "estado_vigencia": "VIGENTE",
-      "gap": "No functional residual. causal_saved_seconds is null; no time saving is claimed. Coordinator audit was not rerun in this window.",
-      "next_action": "Preserve 276 files and 889 tests. Investigate any future CE01 latency.",
+      "gap": "Sin ahorro causal medido. Revalidar ante cambios del contrato, productor o pruebas. El esquema de plan 7.8 no sustituye los criterios 7.11.",
+      "next_action": "Comprobar en contract QA la huella del informe M0 en la cola de main, el ZIP nativo y los controles de mutación. Si difieren, revisar el alcance completo.",
       "receipts": {
         "isolation_main": {
           "checkout": "88be4425ffe5200e6318b811116b27861827d6e6",
@@ -166,7 +166,21 @@
         "current_ci_run": 49805723249,
         "current_ci_job": 153449374999,
         "current_m0_artifact": 17003958485,
-        "current_pages_run": 49806779919
+        "current_pages_run": 49806779919,
+        "observed_m0": {
+          "run": 52141801297,
+          "artifact": 17989487133,
+          "sha256": "a0485fd07cca4d2901b1bf6aad38327ef26442479caf2290cafcf043c0a59a16",
+          "producer": "verificar",
+          "artifact_attempt": 1,
+          "recovery": "M4 attempt 2"
+        },
+        "reference_m0": {
+          "run": 52138268130,
+          "job": 161221090132,
+          "artifact": 17987873436,
+          "sha256": "9fe4a35090d074db2d575aeef5636ba656a32dd5b1e517f5e9ce126b75f67cd3"
+        }
       }
     },
     {
@@ -2817,6 +2831,86 @@
     "tests": [
       ".github/scripts/test_implementation_audit.py",
       "qa/certification/rdg/test-incremental-index.mjs"
+    ],
+    "sync": "Pendiente de proyección automática"
+  },
+  "stem_revalidation_20261227_04_2c5560ef": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "main",
+    "checkout": "2c5560efd5e0c5ce8bb41aaf94fb809edee87203",
+    "authority": "STEM/ADM v2.2 · Academia_Play 8a9a8934 · OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "previous": {
+      "mechanism": "STEM-04",
+      "instrument": "qa/stem/STEM-03.md historical M0 report and native M0 runner/Verifier",
+      "consumer": "Play CI M0/preflight and artifact checks",
+      "evidence": "Historical closure recovered from Academia_Play audit run 49342449249, artifact stem-implementation-audit 16784303847: Play STEM-04 IMPLEMENTADO, closure_authorized=true, head 3ab4429edb24d2245ec53becc9eea8e3fefb8498, status PRIMARY_EXECUTION_VERIFIED, after run 49333616966 job 151809427565 artifact 16781850805 digest sha256:c3516764f8781425f35ed2dd924037171aef05bc3bd3b9a187d3cab74727e2ee, obligations 31, before_executions 31, after_executions 29, removed_invocations 2, before_vitest_seconds 145.224, after_vitest_seconds 135.843, causal_saved_seconds null, scope M0_INTERNAL_VITEST_AND_MUTATION, reuse_authorized false. Current E1: CI run 49805723249 verificar job 153449374999 success; artifact m0-auditoria 17003958485 digest sha256:a8b0240f3228af35f0d31779cf282dc6786779816f224453f6d07ed755b75a80; m0-evidence revision eb6f030b092f3213c3377d6c9769204908591964, version 3, 31 stages PASS, shared executions 2; m0-verification integrity PASS, closure_ready true, pass 31, fail 0, problems []. Current Play producer files match PLAY_M0_V3_CELL_R4_FILES in Academia_Play runner_evidence.py. Pages run 49806779919 attempt 2 marker matches checkout. Recovery on 1e9e2bdccd9a75d43bdafe717c804ad3a2e6eefb after 17102445990 timed out. bun run test exit 0, 276 files and 889 tests. M0 31/31 with 29 executions. #478 PR run 50029204886 preserves counts and timeout, isolates CE01 and retains one invocation. No causal speed gain claimed.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "VIGENTE",
+      "gap": "No functional residual. causal_saved_seconds is null; no time saving is claimed. Coordinator audit was not rerun in this window.",
+      "next_action": "Preserve 276 files and 889 tests. Investigate any future CE01 latency.",
+      "receipts": {
+        "isolation_main": {
+          "checkout": "88be4425ffe5200e6318b811116b27861827d6e6",
+          "ci": 50030662799,
+          "job": 154227420951,
+          "m0": 17104681910,
+          "browser": 154227421087,
+          "m4": 17104272709,
+          "paths": 144,
+          "pages": 50031848630,
+          "deploy": 154232222432
+        },
+        "m0_recovery_run": 50028884969,
+        "m0_recovery_job": 154221431741,
+        "m0_recovery_artifact": 17104640944,
+        "isolation_pr": 478,
+        "isolation_job": 154222715963,
+        "isolation_artifact": 17105110097,
+        "historical_audit_run": 49342449249,
+        "historical_audit_artifact": 16784303847,
+        "historical_m0_run": 49333616966,
+        "historical_m0_job": 151809427565,
+        "historical_m0_artifact": 16781850805,
+        "current_ci_run": 49805723249,
+        "current_ci_job": 153449374999,
+        "current_m0_artifact": 17003958485,
+        "current_pages_run": 49806779919
+      }
+    },
+    "source_blobs": {
+      ".github/scripts/implementation_audit.py": "fc4e9adfd6ecd07fd590a5dcb27758a6601d1ceb",
+      ".github/scripts/test_implementation_audit.py": "c702743b4ba343e5c409a47a00e60478bff93145",
+      ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
+      "qa/certification/rdg/continuity-v242.json": "3e571d86470957b40647e37a168f014a60ee10db",
+      "qa/certification/rdg/criterion-impact.mjs": "373801bf5ea791131fe7c4b583e4ef88c5d07799",
+      "qa/certification/rdg/incremental-index.mjs": "5f141c825255ad2dc0775cf940ce9832bffb8bdd",
+      "qa/certification/rdg/plan.schema.json": "136dd7005e0644ec4c66ac36af7115af022fd2ab",
+      "qa/certification/rdg/test-incremental-index.mjs": "c6a628f8cadeb5ed8668f85d41da826cafbb2459",
+      "scripts/m0-checked-inputs.mjs": "568b945faf58b94da020e409e9b745405cf23b60",
+      "scripts/qa_m0.py": "03532a5bfa15789aab7f4f58c00ec8a091a42c65",
+      "scripts/test_qa_m0.py": "dc8c842e35794d3cfd1ed2b85aa6921b9411fcbf",
+      "scripts/test_verify_m0_report.py": "30d86498b616c027d552bd3860edb79d9455ab5b",
+      "scripts/verify_m0_report.py": "0a622e36234657aa3b82161676d832f0f84da13f"
+    },
+    "queue": {
+      "records": 2329,
+      "delta": 0
+    },
+    "pace": {
+      "action": "MEASURE_AND_CONTINUE",
+      "comparable_windows": 0
+    },
+    "mechanisms": {
+      "AP-04": "Ejecución M0 observada. Vínculo 7.11 candidato hasta verificar el productor integrado."
+    },
+    "decision": "7.11 · revisar el alcance completo si falta evidencia. No omitir controles.",
+    "tests": [
+      ".github/scripts/test_implementation_audit.py",
+      "qa/certification/rdg/test-incremental-index.mjs",
+      "scripts/test_qa_m0.py",
+      "scripts/test_verify_m0_report.py"
     ],
     "sync": "Pendiente de proyección automática"
   }

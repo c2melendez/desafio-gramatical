@@ -379,3 +379,25 @@ export function planStem03Overlap(checkout,entries,read=readFileSync){
   result:'DECLARATIONS_ONLY',changed,decision:changed.length?'REVIEW':'KEEP_DISTINCT_OBLIGATIONS',
   new_pass:0,reuse_authorized:false,saved_seconds:0};
 }
+
+// STEM-04 · bind the existing M0 receipt to the 7.11 queue. The reviewed
+// sequence includes commands and origins. Only the native verifier closes M0.
+export function observeNativeM0(checkout,read=readFileSync){
+ const base={revision:'7.11',checkout,authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',
+  new_pass:0,reuse_authorized:false,dispatch_authorized:false};
+ const fallback={...base,decision:'REVIEW_FULL_NATIVE_SCOPE'};
+ try{
+  const bytes=read('m0-evidence.json');
+  const r=JSON.parse(bytes);
+  if(!(/^[a-f0-9]{40}$/.test(checkout)&&r.module==='M0'&&r.revision===checkout&&r.version===3&&r.status==='PASS'&&
+   Array.isArray(r.stages)&&r.stages.length===31&&r.stages.every(x=>
+    x.required===true&&x.status==='PASS'&&x.exit_code===0&&Number.isFinite(x.seconds)&&x.seconds>=0&&
+    (!x.shared_execution_from||x.seconds===0))))return fallback;
+  const shape=r.stages.map(x=>[x.name,x.shared_execution_from??null,x.command]);
+  const sha=body=>createHash('sha256').update(body).digest('hex');
+  const contract=sha(JSON.stringify(shape));
+  if(contract!=='eb904724e6fd9b079ab5a6adc33958939f5dd5539a0ab13ffd0a8417a4bfa763')return fallback;
+  return {...base,decision:'OBSERVED_NATIVE_M0',contract,report_sha256:sha(bytes),
+   obligations:shape.length,actual_executions:29};
+ }catch{return fallback}
+}

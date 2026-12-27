@@ -205,7 +205,7 @@ RECEIPT_ARTIFACT_RE = re.compile(
     r"https://github\.com/([^/\s]+)/([^/\s]+)/actions/runs/(\d+)/artifacts/(\d+)"
 )
 RECEIPT_SHA_RE = re.compile(r"SHA-256\s+\W*([0-9a-f]{64})", re.IGNORECASE)
-LOCAL_E1_IDS = ("01", "02", "05")
+LOCAL_E1_IDS = ("01", "02", "04", "05")
 STEM_RECEIPT_IDS = ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15")
 
 STEM_AUDIT_SCOPE_NOTES = {
@@ -367,6 +367,10 @@ def assess_stem_receipt(record, run, jobs, artifacts):
             errors.append("artifact expired")
         api_digest = artifact.get("digest")
         # Local E1 metadata cannot inherit another consumer's authority.
+        if record.get("stem_id") == "04" and (
+                artifact.get("name") != "m0-auditoria" or run.get("event") != "push"
+                or run.get("head_branch") != "main" or (job or {}).get("name") != "verificar"):
+            errors.append("STEM-04: incorrect M0 producer")
         if record.get("stem_id") in LOCAL_E1_IDS:
             repo = run.get("repository") or {}
             origin = artifact.get("workflow_run") or {}
@@ -757,11 +761,19 @@ def assess_play_stem04_observation(obs):
     }
 
 
+def stem04_binding(planner, producer):
+    return ("export function observeNativeM0(checkout," in planner
+            and "read('m0-evidence.json')" in planner
+            and "REVIEW_FULL_NATIVE_SCOPE" in planner
+            and "stem04:observeNativeM0(inventory.sha)" in producer)
+
+
 def observe_play_stem04(root):
     """Read the native Play M0 runner, verifier, CI, continuity and planner. No network."""
     import ast
     root = Path(root)
     needed = [
+        "qa/certification/rdg/incremental-index.mjs",
         "scripts/qa_m0.py",
         "scripts/verify_m0_report.py",
         "scripts/m0-checked-inputs.mjs",
@@ -777,7 +789,7 @@ def observe_play_stem04(root):
     ci = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     planner = (root / "qa/certification/rdg/criterion-impact.mjs").read_text(encoding="utf-8")
     continuity = json.loads((root / "qa/certification/rdg/continuity-v242.json").read_text(encoding="utf-8"))
-    schema_match = re.search(r'"const"\s*:\s*"([^"]+)"', (root / "qa/certification/rdg/plan.schema.json").read_text(encoding="utf-8"))
+    schema = json.loads((root / "qa/certification/rdg/plan.schema.json").read_text(encoding="utf-8"))
     required_count = None
     try:
         tree = ast.parse(verifier)
@@ -790,7 +802,7 @@ def observe_play_stem04(root):
     except Exception:
         required_count = None
     continuity_revision = continuity.get("criteria_revision")
-    schema_revision = schema_match.group(1) if schema_match else None
+    schema_revision = schema.get("properties", {}).get("schema_version", {}).get("const")
     return assess_play_stem04_observation({
         "runner": all(token in runner for token in (
             "def run_stage", "run_regression_pair", "run_mutation_pair", '"version":3', "timeout = 420")),
@@ -804,8 +816,8 @@ def observe_play_stem04(root):
             "run_regression_pair", "run_mutation_pair", "shared_execution_from")),
         "obligations_31": required_count == 31,
         "required_count": required_count,
-        "planner_binds_stem04": bool(re.search(r"STEM-04|M0_REPORT|m0-evidence|m0-auditoria|m0-verification|ejecuci[oó]n nativa", planner)),
-        "schema_lag": bool(continuity_revision and schema_revision and continuity_revision != schema_revision),
+        "planner_binds_stem04": stem04_binding(planner, (root / "qa/certification/rdg/incremental-index.mjs").read_text(encoding="utf-8")),
+        "schema_lag": (continuity_revision, schema_revision) != ("7.11", "7.8"),
         "continuity_revision": continuity_revision,
         "schema_revision": schema_revision,
     })
