@@ -185,13 +185,13 @@
     },
     {
       "mechanism": "STEM-05",
-      "instrument": "qa/certification/rdg/criterion-impact.mjs + incremental-index.mjs + production-batches.mjs",
-      "consumer": "RDG 7.11 dossier/planner/dispatch tests",
-      "evidence": "qa/certification/rdg/test-incremental-index.mjs: UI dependency change preserves exact B evidence and reopens only H; historical contracts reject silent dependency shedding; DEP-04 tests pass. Local focused subset excluding preexisting CE01 test: 16/16 PASS, exit 0. CI run 49805723249 verificar job 153449374999 success; artifact phuma-rdg-incremental-work-queue 17003749929; Pages run 49806779919 attempt 2 marker matches checkout. 2026-12-17 revalidation at main 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f: the previously excluded CE01 test now passes on the clean checkout. CI run 50009095660 verificar job 154154000662 success; step 14 (v7.8.1 PDF integrity and G-ACTION guard, runs test-incremental-index.mjs) success with 134/134 tests, including 'STEM-05 CE01 graph stays unbound until every transitive runtime import has a historical pin' and the CE01 witness cohort test; artifacts phuma-rdg-incremental-work-queue 17095960171 (sha256:c46dab91b5bf2d3cf15d8c07e6e6c40190112a9d81ce3f0ce129952cd8e15285) and m0-auditoria 17095143199; Pages run 50010281035 success and revision-docente.txt = 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f. Local reproduction on the same checkout after bun install --frozen-lockfile: node --import ./scripts/ts-resolve.mjs --test qa/certification/rdg/test-incremental-index.mjs exit 0, 100/100 (11/11 STEM-05). Fresh CE01 producer observation: node --import ./scripts/ts-resolve.mjs qa/certification/rdg/cell-ce01-dependency-evidence.mjs exit 0, checkout 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f, checkout_status UNBOUND, historical_bindings_complete false, 10 missing historical bindings, records 0, current_revalidation null, node_identity matching_models 9 with reuse_authorized false and publication_authorized false; all 18 graph files match the checkout. Positive: unrelated UI change preserves B and reopens only H; negative: unpinned transitive imports, a non-reviewed Node manifest pair (vite 8.1.6 to 8.1.7), byte edits and forged dependency digests all refuse CE01 reuse. Fresh M4 on 1e9e2bdccd9a75d43bdafe717c804ad3a2e6eefb job 154221431791. Verified nine IDs, every mask per engine, 144 component paths. Pages job 154226799250 served the same checkout. No acceptance transfer.",
+      "instrument": "qa/certification/rdg/criterion-impact.mjs · planStem05Review",
+      "consumer": "qa/certification/rdg/incremental-index.mjs",
+      "evidence": "2.329 ID en siete frentes. 10.800 criterios con fuente vinculada, 6.858 ausentes, 902 históricos y 72 con política incompleta.",
       "estado_legacy": "IMPLEMENTADO",
-      "estado_vigencia": "PARCIAL",
-      "gap": "PARCIAL desde 2026-12-23: de 18632 criterios, 6858 sin fuente 7.11, 902 solo históricos, 72 con política incompleta y diez vínculos históricos de CE01 ausentes. Ver qa/stem/STEM-05.md.",
-      "next_action": "Completar vínculos de fuente y grafo de dependencias por criterio antes de readjudicar la celda.",
+      "estado_vigencia": "VIGENTE",
+      "gap": "Célula B conserva diez vínculos históricos ausentes. Las 18 afirmaciones observadas no adjudican la primera. 7.8 identifica el esquema del plan y 7.11 los criterios.",
+      "next_action": "Cotejar la salida stem05 con el ZIP integrado y sus controles. Mantener revisión amplia ante fuentes o dependencias incompletas. Recuperar ejecuciones equivalentes.",
       "receipts": {
         "review_50033873912": {
           "source": {
@@ -237,6 +237,13 @@
           "reuse_authorized": false,
           "publication_authorized": false,
           "report_sha256": "1b1f497c5bff179c9e90b5db654f7b0b92bfe0c1b011eb09a4b42f01009dd159"
+        },
+        "observed_index": {
+          "run": 52150633715,
+          "job": 161260790585,
+          "attempt": 1,
+          "artifact": 17993165044,
+          "sha256": "45083ef5324be15efacbc986b3aac575923633923c4eaa1f7e6a4ff810c38727"
         }
       }
     },
@@ -2911,6 +2918,181 @@
       "qa/certification/rdg/test-incremental-index.mjs",
       "scripts/test_qa_m0.py",
       "scripts/test_verify_m0_report.py"
+    ],
+    "sync": "Pendiente de proyección automática"
+  },
+  "stem_revalidation_20261227_05": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "main",
+    "checkout": "5c0418c5133bc4f4e5c783d9a601ac11805a4593",
+    "authority": "STEM/ADM v2.2 · Academia_Play 9455d14c · OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "previous": {
+      "mechanism": "STEM-05",
+      "instrument": "qa/certification/rdg/criterion-impact.mjs + incremental-index.mjs + production-batches.mjs",
+      "consumer": "RDG 7.11 dossier/planner/dispatch tests",
+      "evidence": "qa/certification/rdg/test-incremental-index.mjs: UI dependency change preserves exact B evidence and reopens only H; historical contracts reject silent dependency shedding; DEP-04 tests pass. Local focused subset excluding preexisting CE01 test: 16/16 PASS, exit 0. CI run 49805723249 verificar job 153449374999 success; artifact phuma-rdg-incremental-work-queue 17003749929; Pages run 49806779919 attempt 2 marker matches checkout. 2026-12-17 revalidation at main 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f: the previously excluded CE01 test now passes on the clean checkout. CI run 50009095660 verificar job 154154000662 success; step 14 (v7.8.1 PDF integrity and G-ACTION guard, runs test-incremental-index.mjs) success with 134/134 tests, including 'STEM-05 CE01 graph stays unbound until every transitive runtime import has a historical pin' and the CE01 witness cohort test; artifacts phuma-rdg-incremental-work-queue 17095960171 (sha256:c46dab91b5bf2d3cf15d8c07e6e6c40190112a9d81ce3f0ce129952cd8e15285) and m0-auditoria 17095143199; Pages run 50010281035 success and revision-docente.txt = 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f. Local reproduction on the same checkout after bun install --frozen-lockfile: node --import ./scripts/ts-resolve.mjs --test qa/certification/rdg/test-incremental-index.mjs exit 0, 100/100 (11/11 STEM-05). Fresh CE01 producer observation: node --import ./scripts/ts-resolve.mjs qa/certification/rdg/cell-ce01-dependency-evidence.mjs exit 0, checkout 6f08f7582ebbaa8ce4dafb9a8399583c04e6991f, checkout_status UNBOUND, historical_bindings_complete false, 10 missing historical bindings, records 0, current_revalidation null, node_identity matching_models 9 with reuse_authorized false and publication_authorized false; all 18 graph files match the checkout. Positive: unrelated UI change preserves B and reopens only H; negative: unpinned transitive imports, a non-reviewed Node manifest pair (vite 8.1.6 to 8.1.7), byte edits and forged dependency digests all refuse CE01 reuse. Fresh M4 on 1e9e2bdccd9a75d43bdafe717c804ad3a2e6eefb job 154221431791. Verified nine IDs, every mask per engine, 144 component paths. Pages job 154226799250 served the same checkout. No acceptance transfer.",
+      "estado_legacy": "IMPLEMENTADO",
+      "estado_vigencia": "PARCIAL",
+      "gap": "PARCIAL desde 2026-12-23: de 18632 criterios, 6858 sin fuente 7.11, 902 solo históricos, 72 con política incompleta y diez vínculos históricos de CE01 ausentes. Ver qa/stem/STEM-05.md.",
+      "next_action": "Completar vínculos de fuente y grafo de dependencias por criterio antes de readjudicar la celda.",
+      "receipts": {
+        "review_50033873912": {
+          "source": {
+            "repository": "c2melendez/desafio-gramatical",
+            "checkout": "9ee7b0b19aaa6baed0860779de3b1fb356e2ba9c",
+            "run": 50033873912,
+            "job": 154238476111,
+            "attempt": 1,
+            "artifact": 17105552742,
+            "digest": "sha256:1fbb49ece9b5bd70d5becb46eae6864808fd2513766c4e261a2532ff715f4d95",
+            "command": "node --import ./scripts/ts-resolve.mjs --test qa/certification/test-select-frozen.mjs qa/certification/rdg/test-validate.mjs qa/certification/rdg/test-incremental-index.mjs",
+            "exit": 0
+          },
+          "criterion": "B",
+          "scope": "CE01",
+          "matching_models": 9,
+          "checkout_status": "UNBOUND",
+          "revalidation": "FULL_PENDING_REVIEWED_TRANSITIVE_RECEIPT",
+          "reuse_authorized": false
+        },
+        "m4_run": 50028884969,
+        "m4_browser": 17104921632,
+        "exact_pages": 50030282003,
+        "current_ci_run": 49805723249,
+        "current_ci_job": 153449374999,
+        "artifact": 17003749929,
+        "current_pages_run": 49806779919,
+        "local_tests": "16/16 PASS excluding preexisting CE01",
+        "revalidation_checkout": "6f08f7582ebbaa8ce4dafb9a8399583c04e6991f",
+        "revalidation_ci_run": 50009095660,
+        "revalidation_ci_job": 154154000662,
+        "revalidation_preflight_job": 154153844637,
+        "revalidation_artifact": 17095960171,
+        "revalidation_artifact_digest": "sha256:c46dab91b5bf2d3cf15d8c07e6e6c40190112a9d81ce3f0ce129952cd8e15285",
+        "revalidation_pages_run": 50010281035,
+        "revalidation_revision_docente": "6f08f7582ebbaa8ce4dafb9a8399583c04e6991f",
+        "revalidation_local_tests": "test-incremental-index.mjs 100/100, STEM-05 11/11 including CE01",
+        "ce01_observation": {
+          "checkout_status": "UNBOUND",
+          "missing_historical_bindings": 10,
+          "records": 0,
+          "matching_models": 9,
+          "reuse_authorized": false,
+          "publication_authorized": false,
+          "report_sha256": "1b1f497c5bff179c9e90b5db654f7b0b92bfe0c1b011eb09a4b42f01009dd159"
+        }
+      }
+    },
+    "reference": {
+      "run": 52150633715,
+      "job": 161260790585,
+      "attempt": 1,
+      "artifact": 17993165044,
+      "sha256": "45083ef5324be15efacbc986b3aac575923633923c4eaa1f7e6a4ff810c38727"
+    },
+    "source_blobs": {
+      "qa/certification/rdg/criterion-impact.mjs": "6e2f397753f422a3062496b74be2df94fb57a181",
+      "qa/certification/rdg/incremental-index.mjs": "00c38a849007f717f37bc7d2cd378870edbd9f6d",
+      "qa/certification/rdg/test-incremental-index.mjs": "7736634ee33364284273142840fd9be070676ef4",
+      ".github/scripts/implementation_audit.py": "0724db617ea6246cd8d57751650af1f3e2dc0dda",
+      ".github/scripts/test_implementation_audit.py": "31f37ebd06c433ba6427ad76ce1a00213139663e",
+      ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
+      "qa/certification/rdg/cell-ce01-dependency-evidence.mjs": "26da6dd7cac1f99d0bf2f6f01c889856f779b36e",
+      "qa/certification/rdg/production-batches.mjs": "6fbf42256050a192ad4c60e847b9143521feaf02",
+      "qa/certification/rdg/test-criterion-source-binding.mjs": "76579f665eca6a2cd2f518b78a2b1c62ebd58d0c"
+    },
+    "groups": [
+      {
+        "A": "1680b79b9363c5c6cce9d4170a8a577f580376275cf328492d899d6f0b1e5388",
+        "B": "82328ec2f22ddc701369647551fe09280a2d7fb1de175e5c3f8b67fd012fa2e2",
+        "C": "82328ec2f22ddc701369647551fe09280a2d7fb1de175e5c3f8b67fd012fa2e2",
+        "D": "82328ec2f22ddc701369647551fe09280a2d7fb1de175e5c3f8b67fd012fa2e2",
+        "E": "82328ec2f22ddc701369647551fe09280a2d7fb1de175e5c3f8b67fd012fa2e2",
+        "F": "82328ec2f22ddc701369647551fe09280a2d7fb1de175e5c3f8b67fd012fa2e2",
+        "G": "82328ec2f22ddc701369647551fe09280a2d7fb1de175e5c3f8b67fd012fa2e2",
+        "H": "82328ec2f22ddc701369647551fe09280a2d7fb1de175e5c3f8b67fd012fa2e2"
+      },
+      {
+        "A": "77f0b2a66b15f07d0b9d0ce743accb0ce5d85dda6c2bd0b3d84fc5e2f0de370b",
+        "B": "77f0b2a66b15f07d0b9d0ce743accb0ce5d85dda6c2bd0b3d84fc5e2f0de370b",
+        "C": "77f0b2a66b15f07d0b9d0ce743accb0ce5d85dda6c2bd0b3d84fc5e2f0de370b",
+        "D": "77f0b2a66b15f07d0b9d0ce743accb0ce5d85dda6c2bd0b3d84fc5e2f0de370b",
+        "E": "77f0b2a66b15f07d0b9d0ce743accb0ce5d85dda6c2bd0b3d84fc5e2f0de370b",
+        "F": "77f0b2a66b15f07d0b9d0ce743accb0ce5d85dda6c2bd0b3d84fc5e2f0de370b",
+        "G": "77f0b2a66b15f07d0b9d0ce743accb0ce5d85dda6c2bd0b3d84fc5e2f0de370b",
+        "H": "77f0b2a66b15f07d0b9d0ce743accb0ce5d85dda6c2bd0b3d84fc5e2f0de370b"
+      },
+      {
+        "A": "cfc0fecb072cc12648853d79692fc81235246b0de5d94c8c8c1aefb42503cb6c",
+        "B": "cfc0fecb072cc12648853d79692fc81235246b0de5d94c8c8c1aefb42503cb6c",
+        "C": "cfc0fecb072cc12648853d79692fc81235246b0de5d94c8c8c1aefb42503cb6c",
+        "D": "cfc0fecb072cc12648853d79692fc81235246b0de5d94c8c8c1aefb42503cb6c",
+        "E": "cfc0fecb072cc12648853d79692fc81235246b0de5d94c8c8c1aefb42503cb6c",
+        "F": "cfc0fecb072cc12648853d79692fc81235246b0de5d94c8c8c1aefb42503cb6c",
+        "G": "cfc0fecb072cc12648853d79692fc81235246b0de5d94c8c8c1aefb42503cb6c",
+        "H": "cfc0fecb072cc12648853d79692fc81235246b0de5d94c8c8c1aefb42503cb6c"
+      },
+      {
+        "A": "0e522c5ff65f12d25f1d90a5c2dbe52ac4a9666fd3ba21c5020cc533d8480ff2",
+        "B": "0e522c5ff65f12d25f1d90a5c2dbe52ac4a9666fd3ba21c5020cc533d8480ff2",
+        "C": "0e522c5ff65f12d25f1d90a5c2dbe52ac4a9666fd3ba21c5020cc533d8480ff2",
+        "D": "0e522c5ff65f12d25f1d90a5c2dbe52ac4a9666fd3ba21c5020cc533d8480ff2",
+        "E": "0e522c5ff65f12d25f1d90a5c2dbe52ac4a9666fd3ba21c5020cc533d8480ff2",
+        "F": "0e522c5ff65f12d25f1d90a5c2dbe52ac4a9666fd3ba21c5020cc533d8480ff2",
+        "G": "0e522c5ff65f12d25f1d90a5c2dbe52ac4a9666fd3ba21c5020cc533d8480ff2",
+        "H": "0e522c5ff65f12d25f1d90a5c2dbe52ac4a9666fd3ba21c5020cc533d8480ff2"
+      },
+      {
+        "A": "6dae1e897054fba648437e296f05a31d83fea5c329bd1368e9c4d476410ff4db",
+        "B": "6dae1e897054fba648437e296f05a31d83fea5c329bd1368e9c4d476410ff4db",
+        "C": "6dae1e897054fba648437e296f05a31d83fea5c329bd1368e9c4d476410ff4db",
+        "D": "6dae1e897054fba648437e296f05a31d83fea5c329bd1368e9c4d476410ff4db",
+        "E": "6dae1e897054fba648437e296f05a31d83fea5c329bd1368e9c4d476410ff4db",
+        "F": "6dae1e897054fba648437e296f05a31d83fea5c329bd1368e9c4d476410ff4db",
+        "G": "6dae1e897054fba648437e296f05a31d83fea5c329bd1368e9c4d476410ff4db",
+        "H": "6dae1e897054fba648437e296f05a31d83fea5c329bd1368e9c4d476410ff4db"
+      },
+      {
+        "A": "97efc34c247cf52693c3632a04eccfefe84716719ca734a760bedd459591084e",
+        "B": "97efc34c247cf52693c3632a04eccfefe84716719ca734a760bedd459591084e",
+        "C": "97efc34c247cf52693c3632a04eccfefe84716719ca734a760bedd459591084e",
+        "D": "97efc34c247cf52693c3632a04eccfefe84716719ca734a760bedd459591084e",
+        "E": "97efc34c247cf52693c3632a04eccfefe84716719ca734a760bedd459591084e",
+        "F": "97efc34c247cf52693c3632a04eccfefe84716719ca734a760bedd459591084e",
+        "G": "97efc34c247cf52693c3632a04eccfefe84716719ca734a760bedd459591084e",
+        "H": "97efc34c247cf52693c3632a04eccfefe84716719ca734a760bedd459591084e"
+      },
+      {
+        "A": "ccb0ced65d8d287fbde99bb529218accd573d8cb74709686734cf08010ffec6e",
+        "B": "ccb0ced65d8d287fbde99bb529218accd573d8cb74709686734cf08010ffec6e",
+        "C": "ccb0ced65d8d287fbde99bb529218accd573d8cb74709686734cf08010ffec6e",
+        "D": "ccb0ced65d8d287fbde99bb529218accd573d8cb74709686734cf08010ffec6e",
+        "E": "ccb0ced65d8d287fbde99bb529218accd573d8cb74709686734cf08010ffec6e",
+        "F": "ccb0ced65d8d287fbde99bb529218accd573d8cb74709686734cf08010ffec6e",
+        "G": "ccb0ced65d8d287fbde99bb529218accd573d8cb74709686734cf08010ffec6e",
+        "H": "ccb0ced65d8d287fbde99bb529218accd573d8cb74709686734cf08010ffec6e"
+      }
+    ],
+    "previous_dependency_sha256": "04aa4d6c4e337299cae6edc98b32c878f9edaa742679149a6dee12d8a647a25c",
+    "dependency_sha256": "04aa4d6c4e337299cae6edc98b32c878f9edaa742679149a6dee12d8a647a25c",
+    "queue": {
+      "records": 2329,
+      "delta": 0
+    },
+    "pace": {
+      "action": "MEASURE_AND_CONTINUE",
+      "comparable_windows": 0
+    },
+    "mechanisms": {
+      "AP-05": "Control local de vigencia. Integración pendiente de E1 en main. Sin adjudicación."
+    },
+    "decision": "7.11 · REVIEW_FULL_NATIVE_SCOPE",
+    "writer": "Native CI observation only, checkout-bound",
+    "tests": [
+      "qa/certification/rdg/test-incremental-index.mjs",
+      ".github/scripts/test_implementation_audit.py"
     ],
     "sync": "Pendiente de proyección automática"
   }

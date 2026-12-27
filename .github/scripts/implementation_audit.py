@@ -761,6 +761,13 @@ def assess_play_stem04_observation(obs):
     }
 
 
+def stem05_binding(planner, producer):
+    return ("export function planStem05Review(" in planner
+            and "cache.get(p)===h" in planner
+            and "REVIEW_FULL_NATIVE_SCOPE" in planner
+            and "stem05:planStem05Review(inventory.sha,result)" in producer)
+
+
 def stem04_binding(planner, producer):
     return ("export function observeNativeM0(checkout," in planner
             and "read('m0-evidence.json')" in planner
@@ -901,7 +908,7 @@ def observe_play_stem05(root):
         "ci_invocation": (ci.count("incremental-index.mjs") >= 1
                           and "phuma-rdg-incremental-work-queue" in ci),
         "no_pass_guard": ("new_pass:0" in index or "publication_authorized:false" in index),
-        "planner_binds_stem05": bool(re.search(r"STEM-05|incremental|work.queue|per.criterion|per-criterion", planner, re.I)),
+        "planner_binds_stem05": stem05_binding(planner, index),
     })
 
 
