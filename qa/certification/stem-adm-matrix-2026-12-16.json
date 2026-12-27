@@ -1354,5 +1354,231 @@
         "coordinator_run": 51479359723
       }
     }
+  },
+  "stem_revalidation_20261226_b829d3eb": {
+    "branch": "main",
+    "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
+    "authority": "STEM v2.2 / ADM v2.2 · Academia_Play@8c4c3ef0f56b98d03575b644506885c9c3356fc6",
+    "coordination": {
+      "run": 51479359723,
+      "job": 159087847457,
+      "artifact": 17724688023,
+      "consumer_at_cut": "1a6416b63b77b7d98051a39a529c6f2fa296784d",
+      "current": false
+    },
+    "receipt": {
+      "run": 52034825407,
+      "job": 160889802140,
+      "artifact": 17946430587,
+      "sha256": "c5b78400c90fc6a38584cc3667915e454a3f33d36e9caa12bf9cffd593b5cc96",
+      "url": "https://github.com/c2melendez/desafio-gramatical/actions/runs/52034825407",
+      "scope": "STEM-05 input only"
+    },
+    "candidate_sha256": {
+      ".github/scripts/implementation_audit.py": "3497371d933a80c455ca7780edabd3ca6db253f9d42ef62e48632266f27ac59e",
+      "qa/certification/rdg/criterion-impact.mjs": "de5aaa3d8818ef1f23032eacf3cf69e97e28e3d9e47add40a125b699cad8b364",
+      "qa/certification/rdg/incremental-index.mjs": "e3b955f7e932d4366542d11eaaec33d80cb9c3a59aee569f8ea18e2cafd7682c",
+      "qa/certification/rdg/continuity-v242.json": "056e9e4597a4a59719a4a8f86320c08b7c49d2aabfdd09b4f0001614fb540c64"
+    },
+    "continuity": "rdg/continuity-v242.json · cola incremental · Célula Juegos COMPLETE_COHORT histórico, 450 publicados en el corte previo, sin verificación actual.",
+    "pace": "MEASURE_AND_CONTINUE · 0 ventanas macro compatibles. SAC INTERVENE por identidad E1",
+    "sync": "Reverificar proyección tras integración de ambos consumidores. Conservar historial y corte del coordinador.",
+    "mechanisms": {
+      "STEM-01": {
+        "cell": "AP-01",
+        "consumer": "c2melendez/desafio-gramatical",
+        "branch": "main",
+        "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
+        "decision": "26-dic-2026 · AP-01 · main b829d3eb · REVIEW. Δ 0. H-02 y R-02/R-04 abiertos. Preservar recibo 49342449249/16784303847 y verificar procedencia por criterio.",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "REVALIDACIÓN PENDIENTE",
+        "scope": "native RDG dispatch/batch consumers and existing tests",
+        "planner": "7.11 · control amplio, sin REUSE nuevo",
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-02": {
+        "cell": "AP-02",
+        "consumer": "c2melendez/desafio-gramatical",
+        "branch": "main",
+        "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
+        "decision": "26-dic-2026 · AP-02 · main b829d3eb · REVIEW. Δ 0. Keep per-family key-free oracles; extend only when a new family is added.",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "scope": "Play visible B/Operations and science review consumers",
+        "planner": "7.11 · control amplio, sin REUSE nuevo",
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-03": {
+        "cell": "AP-03",
+        "consumer": "c2melendez/desafio-gramatical",
+        "branch": "main",
+        "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
+        "decision": "26-dic-2026 · AP-03 · main b829d3eb · REVIEW. Δ 0. Identidad bilateral parcial. Recuperar #387 PAA, fallos 51444068046 y 51444068315. Sin transferencia.",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "scope": "scripts/phuma-pair-operations-index.mjs (identity_screen) and QA test",
+        "planner": "7.11 · control amplio, sin REUSE nuevo",
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-04": {
+        "cell": "AP-04",
+        "consumer": "c2melendez/desafio-gramatical",
+        "branch": "main",
+        "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
+        "decision": "26-dic-2026 · AP-04 · main b829d3eb · REVIEW. Δ 0. Conservar ejecución M0 y cobertura. Pendiente medición de solapamiento entre workflows.",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "REVALIDACIÓN PENDIENTE",
+        "scope": "Play CI M0/preflight and artifact checks",
+        "planner": "7.11 · control amplio, sin REUSE nuevo",
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-05": {
+        "cell": "AP-05",
+        "consumer": "c2melendez/desafio-gramatical",
+        "branch": "main",
+        "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
+        "decision": "26-dic-2026 · AP-05 · main b829d3eb · REVIEW. H-05-04 / R-05-03 · corrección candidata de identidad E1. CE01 B UNBOUND, sin fresh_recheck. Revisar grafo y runtime de los nueve sucesores. Operaciones B CI_CHECKOUT_MATCH se conserva.",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "scope": "RDG 7.11 dossier/planner/dispatch tests",
+        "planner": "7.11 · control amplio, sin REUSE nuevo",
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-06": {
+        "cell": "AP-06",
+        "consumer": "c2melendez/desafio-gramatical",
+        "branch": "main",
+        "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
+        "decision": "26-dic-2026 · AP-06 · main b829d3eb · REVIEW. Δ 0. Recover shared state at the exact remote head. Only a first authorized writer with no prior attempt may explicitly open it. Never open a new attempt on wait.",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "scope": "QA test and native RDG continuity consumers",
+        "planner": "7.11 · control amplio, sin REUSE nuevo",
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-07": {
+        "cell": "AP-07",
+        "consumer": "c2melendez/desafio-gramatical",
+        "branch": "main",
+        "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
+        "decision": "26-dic-2026 · AP-07 · main b829d3eb · REVIEW. Δ 0. Recheck affected links on changes to the plan, pool, R147, CE01 models, provider bytes, Study records, consumer or test environment. Reject mismatched revisions. Preserve independent decisions.",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "scope": "Play RDG cellProviderProjection → qa/stem/cell-provider.json → PAA observePlayCellProvider, guided Cell links only",
+        "planner": "7.11 · control amplio, sin REUSE nuevo",
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-08": {
+        "cell": "AP-08",
+        "consumer": "c2melendez/desafio-gramatical",
+        "branch": "main",
+        "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
+        "decision": "26-dic-2026 · AP-08 · main b829d3eb · REVIEW. Δ 0. Sin ventanas macro comparables. Conservar separación entre incorporación, publicación y PASS.",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "scope": "qa/certification/rdg/incremental-index.mjs CLI output (productivity) and CI sentinel artifact",
+        "planner": "7.11 · control amplio, sin REUSE nuevo",
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-09": {
+        "cell": "AP-09",
+        "consumer": "c2melendez/desafio-gramatical",
+        "branch": "main",
+        "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
+        "decision": "26-dic-2026 · AP-09 · main b829d3eb · REVIEW. Δ 0. Conservar el binding exacto; revalidar solo por cambio de wait-exact-CI o Pages.",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "scope": "desafio-gramatical CI/build/Pages",
+        "planner": "7.11 · control amplio, sin REUSE nuevo",
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-10": {
+        "cell": "AP-10",
+        "consumer": "c2melendez/desafio-gramatical",
+        "branch": "main",
+        "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
+        "decision": "26-dic-2026 · AP-10 · main b829d3eb · REVIEW. Δ 0. Revalidate only criterion-impact/index/oracle contract changes.",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "scope": "desafio-gramatical selector de impacto",
+        "planner": "7.11 · control amplio, sin REUSE nuevo",
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-11": {
+        "cell": "AP-11",
+        "consumer": "c2melendez/desafio-gramatical",
+        "branch": "main",
+        "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
+        "decision": "26-dic-2026 · AP-11 · main b829d3eb · REVIEW. Δ 0. Preserve per-ID adjudication and current partition; revalidate only if batch/continuity contract changes.",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "scope": "desafio-gramatical M1/M2",
+        "planner": "7.11 · control amplio, sin REUSE nuevo",
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-12": {
+        "cell": "AP-12",
+        "consumer": "c2melendez/desafio-gramatical",
+        "branch": "main",
+        "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
+        "decision": "26-dic-2026 · AP-12 · main b829d3eb · REVIEW. Δ 0. Preserve isolation and bounded workers; measure cost only if a comparable native window exists.",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "scope": "desafio-gramatical pruebas/campañas",
+        "planner": "7.11 · control amplio, sin REUSE nuevo",
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-13": {
+        "cell": "AP-13",
+        "consumer": "c2melendez/desafio-gramatical",
+        "branch": "main",
+        "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
+        "decision": "26-dic-2026 · AP-13 · main b829d3eb · REVIEW. Δ 0. Revalidate only on successor contract, branch/SHA or writer-scope change.",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "scope": "desafio-gramatical ramas sucesoras",
+        "planner": "7.11 · control amplio, sin REUSE nuevo",
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-14": {
+        "cell": "AP-14",
+        "consumer": "c2melendez/desafio-gramatical",
+        "branch": "main",
+        "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
+        "decision": "26-dic-2026 · AP-14 · main b829d3eb · REVIEW. Δ 0. Revalidate only if plan/profile/route/consumer contract or PAA dependency changes.",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "scope": "desafio-gramatical contrato/perfil/consumidor",
+        "planner": "7.11 · control amplio, sin REUSE nuevo",
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      },
+      "STEM-15": {
+        "cell": "AP-15",
+        "consumer": "c2melendez/desafio-gramatical",
+        "branch": "main",
+        "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
+        "decision": "26-dic-2026 · AP-15 · main b829d3eb · REVIEW. Δ 0. rdg/continuity-v242.json · cola incremental · Célula Juegos COMPLETE_COHORT histórico, 450 publicados en el corte previo, sin verificación actual. MEASURE_AND_CONTINUE. Faltan ventanas comunes por banco, horas activas, cola y retrabajo comparables.",
+        "coordinator_state": "PARCIAL",
+        "coordinator_vigence": "PARCIAL",
+        "scope": "desafio-gramatical productividad/SAC",
+        "planner": "7.11 · control amplio, sin REUSE nuevo",
+        "acceptance": "NOT_GRANTED",
+        "net_pass": 0
+      }
+    }
   }
 }

@@ -81,9 +81,21 @@ Ahora `implementation_audit.py` emite una **Observación local STEM-05** cuando 
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
-- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE
-- Huella de la entrada local · `4782d661d69b7cc7b8c1a87bbdc6d9df3d8d7cd9d65e8d4df5b4d3e396b40798`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / PARCIAL · 26-dic-2026 · AP-05 · main b829d3eb · REVIEW. H-05-04 / R-05-03 · corrección candidata de identidad E1. CE01 B UNBOUND, sin fresh_recheck. Revisar grafo y runtime de los nueve sucesores. Operaciones B CI_CHECKOUT_MATCH se conserva.
+- Huella de la entrada local · `bfc6f7023a0e447458c0df5392f5ae3e3a22481d1a406262cd5ea1cb98944bb3`
 - Acción del informe · WAIT_EXISTING run 51478703304 attempt 1; preservar productor exacto y recuperar su resultado, sin nuevo despacho equivalente; trabajo independiente continúa; Verificar REUSE por criterio y cubrir todas las cohortes
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
 <!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AP-05 · 26-dic-2026 · b829d3eb
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_b829d3eb · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+- [CI 160889802140](https://github.com/c2melendez/desafio-gramatical/actions/runs/52034825407/job/160889802140) · [ZIP 17946430587](https://github.com/c2melendez/desafio-gramatical/actions/runs/52034825407/artifacts/17946430587) · SHA-256 `c5b78400c90fc6a38584cc3667915e454a3f33d36e9caa12bf9cffd593b5cc96`
+
+H-05-04 · El auditor aceptaba como VERIFIED_METADATA artefactos de otro repositorio, run o checkout y digest ausente. Cuatro fallos reproducidos por consumidor. R-05-03 sigue abierta. Se aplica el control local de STEM-01 a STEM-05 y se excluyen recibos REVIEW de la comparación E2. Probar con python -m unittest discover -s .github/scripts y verificar en CI antes de integrar. El recibo de main documenta la entrada, no certifica el parche. rdg/continuity-v242.json · cola incremental · Célula Juegos COMPLETE_COHORT histórico, 450 publicados en el corte previo, sin verificación actual.
+
+H-05-02 · Tres pruebas de fuente superadas con node --test qa/certification/rdg/test-criterion-source-binding.mjs. El recibo histórico CE01 no cubre el grafo actual. No cambiar los pines para forzar coincidencia.
+
+**Próxima acción** 26-dic-2026 · AP-05 · main b829d3eb · REVIEW. H-05-04 / R-05-03 · corrección candidata de identidad E1. CE01 B UNBOUND, sin fresh_recheck. Revisar grafo y runtime de los nueve sucesores. Operaciones B CI_CHECKOUT_MATCH se conserva.

@@ -84,9 +84,15 @@ No producir reactivos. Recuperar o repetir la suite focalizada de oráculo en el
 - [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
 - Implementación en ese corte · PARCIAL · vigencia · PARCIAL
 - SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
-- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE
-- Huella de la entrada local · `39f993134c4282f2e9b6b48e27b17918b199ec4626f318c2ef7e0e153d252476`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · 26-dic-2026 · AP-02 · main b829d3eb · REVIEW. Δ 0. Keep per-family key-free oracles; extend only when a new family is added.
+- Huella de la entrada local · `6ab92336fc6365ae28db2be4b45beb88e8fd56d84f58d74644b4ec090589efe9`
 - Acción del informe · Verificar negativos por ID y transferencia real
 
 Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
 <!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AP-02 · 26-dic-2026 · b829d3eb
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_b829d3eb · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AP-02 · main b829d3eb · REVIEW. Δ 0. Keep per-family key-free oracles; extend only when a new family is added.
