@@ -1033,6 +1033,22 @@ def format_stem06_observation(obs):
     return lines
 
 
+# Aggregate routing metadata is outside academic reuse. Reopen this
+# exclusion if the reviewed conservative 7.11 planner changes.
+STEM07_PLANNER = "d1087b066c21389b4a565d08295eb9ae290493cb17cb37c7e20b380e39ee06ee"
+STEM07_PROVIDER = "9a18e20a0c23dd097394be6953e261698349f3eeff10dd3aa31b49078ea7982f"
+
+
+def stem07_exclusion(raw):
+    import hashlib
+    return (hashlib.sha256(raw).hexdigest() == STEM07_PLANNER
+            and b"REVIEW_FULL_NATIVE_SCOPE" in raw and b"reuse_authorized:false" in raw)
+
+
+def stem07_provider_matches(raw):
+    return hashlib.sha256(raw).hexdigest() == STEM07_PROVIDER
+
+
 def assess_play_stem07_observation(obs):
     """Diagnostic STEM-07 contrast for Play. Never grants PASS, REUSE or acceptance."""
     findings = []
@@ -1044,7 +1060,7 @@ def assess_play_stem07_observation(obs):
     else:
         checks = (
             ("incremental_index", "INCREMENTAL_INDEX_MISSING", "incremental-index.mjs no exporta cellProviderProjection"),
-            ("cell_provider", "CELL_PROVIDER_MISSING", "qa/stem/cell-provider.json ausente o vacío"),
+            ("cell_provider", "CELL_PROVIDER_MISSING", "La huella del proveedor no coincide con la proyección v3 revisada"),
             ("native_tests", "STEM07_NATIVE_TESTS_MISSING", "test-incremental-index.mjs no contiene pruebas STEM-07 del proveedor de Cell"),
             ("ci_invocation", "STEM07_RUNNER_NOT_IN_CI", "ci.yml no invoca incremental-index.mjs ni publica la cola de trabajo"),
             ("no_pass_guard", "STEM07_PASS_GUARD_MISSING", "el mecanismo no conserva publication_authorized:false ni el alcance de enlaces guiados"),
@@ -1052,15 +1068,16 @@ def assess_play_stem07_observation(obs):
         for key, finding_id, detail in checks:
             if obs.get(key) is False:
                 findings.append({"id": finding_id, "detail": detail})
-        if obs.get("planner_binds_stem07") is False:
+        if obs.get("planner_binds_stem07") is False and not obs.get("reviewed_exclusion"):
             findings.append({
                 "id": "PLANNER_NO_STEM07_BINDING",
-                "detail": "criterion-impact 7.11 no vincula la capacidad reutilizada STEM-07",
+                "detail": "Cambió el planificador 7.11. Revisar la exclusión de los metadatos STEM-07 antes de reutilizar evidencia.",
             })
     required = ("incremental_index", "cell_provider", "native_tests", "ci_invocation", "no_pass_guard")
     observed = all(obs.get(k) is True for k in required)
     return {
         "mechanism": "STEM-07",
+        "academic_reuse_excluded": obs.get("reviewed_exclusion") is True,
         "implementation_observed": None if obs.get("checkout_incomplete") else observed,
         "evidence_validity": "NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
         "product_acceptance": "NOT_GRANTED",
@@ -1081,23 +1098,20 @@ def observe_play_stem07(root):
     if any(not (root / rel).is_file() for rel in needed):
         return assess_play_stem07_observation({"checkout_incomplete": True})
     index = (root / "qa/certification/rdg/incremental-index.mjs").read_text(encoding="utf-8")
-    provider = (root / "qa/stem/cell-provider.json").read_text(encoding="utf-8")
+    provider = (root / "qa/stem/cell-provider.json").read_bytes()
     tests = (root / "qa/certification/rdg/test-incremental-index.mjs").read_text(encoding="utf-8")
     ci = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-    planner = (root / "qa/certification/rdg/criterion-impact.mjs").read_text(encoding="utf-8")
-    provider_ok = False
-    try:
-        provider_ok = bool(json.loads(provider))
-    except (ValueError, TypeError):
-        provider_ok = False
+    planner = (root / "qa/certification/rdg/criterion-impact.mjs").read_bytes()
+    provider_ok = stem07_provider_matches(provider)
     return assess_play_stem07_observation({
         "incremental_index": ("export function cellProviderProjection" in index),
         "cell_provider": provider_ok,
-        "native_tests": ("STEM-07" in tests),
-        "ci_invocation": (ci.count("incremental-index.mjs") >= 1
+        "native_tests": ("assert.deepEqual(cellProviderProjection(plan,pool)" in tests and "qa/stem/cell-provider.json" in tests),
+        "ci_invocation": ("test-incremental-index.mjs" in ci and "test-validate.mjs" in ci
                           and "phuma-rdg-incremental-work-queue" in ci),
         "no_pass_guard": ("publication_authorized:false" in index),
-        "planner_binds_stem07": bool(re.search(r"STEM-07|cell.provider|cell-provider|cellProvider|guided", planner, re.I)),
+        "planner_binds_stem07": False,
+        "reviewed_exclusion": stem07_exclusion(planner),
     })
 
 
