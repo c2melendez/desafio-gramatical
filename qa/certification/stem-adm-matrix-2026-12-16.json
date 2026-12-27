@@ -1378,11 +1378,12 @@
       ".github/scripts/implementation_audit.py": "3497371d933a80c455ca7780edabd3ca6db253f9d42ef62e48632266f27ac59e",
       "qa/certification/rdg/criterion-impact.mjs": "de5aaa3d8818ef1f23032eacf3cf69e97e28e3d9e47add40a125b699cad8b364",
       "qa/certification/rdg/incremental-index.mjs": "e3b955f7e932d4366542d11eaaec33d80cb9c3a59aee569f8ea18e2cafd7682c",
-      "qa/certification/rdg/continuity-v242.json": "056e9e4597a4a59719a4a8f86320c08b7c49d2aabfdd09b4f0001614fb540c64"
+      "qa/certification/rdg/continuity-v242.json": "056e9e4597a4a59719a4a8f86320c08b7c49d2aabfdd09b4f0001614fb540c64",
+      ".github/workflows/pages-docente.yml": "93d9e91185686cfba77f607d1d79d8904d0d1c8a07f47f76e304116286c3de2f"
     },
     "continuity": "rdg/continuity-v242.json · cola incremental · Célula Juegos COMPLETE_COHORT histórico, 450 publicados en el corte previo, sin verificación actual.",
     "pace": "MEASURE_AND_CONTINUE · 0 ventanas macro compatibles. SAC INTERVENE por identidad E1",
-    "sync": "Reverificar proyección tras integración de ambos consumidores. Conservar historial y corte del coordinador.",
+    "sync": "Proyección con stem_sync.py sobre copia de trabajo. Metadatos completados desde push, workflow y artefacto. CRLF de UNI-02 normalizado en copia temporal. Se preservan las huellas de UNI-01/02 de main. Coordinador pendiente de conciliar esas dos huellas y verificar ambos main.",
     "mechanisms": {
       "STEM-01": {
         "cell": "AP-01",
@@ -1441,7 +1442,7 @@
         "consumer": "c2melendez/desafio-gramatical",
         "branch": "main",
         "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
-        "decision": "26-dic-2026 · AP-05 · main b829d3eb · REVIEW. H-05-04 / R-05-03 · corrección candidata de identidad E1. CE01 B UNBOUND, sin fresh_recheck. Revisar grafo y runtime de los nueve sucesores. Operaciones B CI_CHECKOUT_MATCH se conserva.",
+        "decision": "26-dic-2026 · AP-05 · main b829d3eb · REVIEW. H-05-04 / R-05-03 · corrección candidata de identidad E1. CE01 B UNBOUND, sin fresh_recheck. Revisar grafo y runtime de los nueve sucesores. Operaciones B CI_CHECKOUT_MATCH se conserva. Pruebas del auditor en éxito. Auditor programado omitido en PR.",
         "coordinator_state": "PARCIAL",
         "coordinator_vigence": "PARCIAL",
         "scope": "RDG 7.11 dossier/planner/dispatch tests",
@@ -1493,7 +1494,7 @@
         "consumer": "c2melendez/desafio-gramatical",
         "branch": "main",
         "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
-        "decision": "26-dic-2026 · AP-09 · main b829d3eb · REVIEW. Δ 0. Conservar el binding exacto; revalidar solo por cambio de wait-exact-CI o Pages.",
+        "decision": "26-dic-2026 · AP-09 · main b829d3eb · REVIEW. Conservar el binding exacto; revalidar solo por cambio de wait-exact-CI o Pages. H-09-ADM-PAGES · publicación indebida por metadatos STEM. Corrección candidata en publication_scope. Verificar alcance y deploy omitido en main.",
         "coordinator_state": "PARCIAL",
         "coordinator_vigence": "PARCIAL",
         "scope": "desafio-gramatical CI/build/Pages",
@@ -1506,7 +1507,7 @@
         "consumer": "c2melendez/desafio-gramatical",
         "branch": "main",
         "checkout": "b829d3ebd018794b6401161333d609f113d4aa04",
-        "decision": "26-dic-2026 · AP-10 · main b829d3eb · REVIEW. Δ 0. Revalidate only criterion-impact/index/oracle contract changes.",
+        "decision": "26-dic-2026 · AP-10 · main b829d3eb · REVIEW. Revalidate only criterion-impact/index/oracle contract changes. H-09-ADM-PAGES · publicación indebida por metadatos STEM. Corrección candidata en publication_scope. Verificar alcance y deploy omitido en main.",
         "coordinator_state": "PARCIAL",
         "coordinator_vigence": "PARCIAL",
         "scope": "desafio-gramatical selector de impacto",
@@ -1579,6 +1580,14 @@
         "acceptance": "NOT_GRANTED",
         "net_pass": 0
       }
+    },
+    "candidate_ci": {
+      "head": "9441469be50f3b55bf65a9fa0f5243152eca00b4",
+      "pr_merge": "342b997533840747041d785bd127852734e60e45",
+      "run": 52037315479,
+      "job": 160897690720,
+      "result": "Pruebas del auditor en éxito. Auditor programado omitido en PR.",
+      "artifact": null
     }
   }
 }
