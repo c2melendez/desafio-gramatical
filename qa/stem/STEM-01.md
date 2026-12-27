@@ -1,5 +1,30 @@
 # STEM-01 · Autoridad e interoperabilidad · Play
 
+## AP-01 · 27 dic 2026 · autoridad local y dependencias
+
+[c2melendez/desafio-gramatical · main 546599fb](https://github.com/c2melendez/desafio-gramatical/commit/546599fb420836776cf96cc7422ead9968c682e0) · STEM y ADM v2.2 en [81568e1b](https://github.com/c2melendez/Academia_Play/tree/81568e1b4ca68e20c26f0c6acf67544875dc3bf8/sistema-maestro/stem/v2.2). [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_546599fb.
+
+- [phuma-rdg-incremental-work-queue](https://github.com/c2melendez/desafio-gramatical/actions/runs/52059578474/job/160969417511) · [ZIP 17955824052](https://github.com/c2melendez/desafio-gramatical/actions/runs/52059578474/artifacts/17955824052) · SHA-256 `e5b37fbf3ed804536e7d0ea8a68379629895b10b048495ec596717387026caba`
+
+Los siete frentes de 7.11 conservan 2.329 registros y la compatibilidad 7.10. El planificador conserva la revisión amplia ante evidencia incompleta y no concede reutilización automática. Sin cambio de identidad de la cola. SAC MEASURE_AND_CONTINUE, sin ventanas comparables. El [corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/52058487051/artifacts/17955786770) mantiene PARCIAL y revalidación pendiente. Sin PASS, REUSE ni publicación.
+
+H-01/R-01 conserva su cierre. H-02 y R-02/R-04 siguen en revisión. CE01 B permanece UNBOUND. Completar el vínculo de fuente antes de reducir la revisión. R-03 mantiene las decisiones separadas. H-03 conserva la distinción de alcance del §9. H-04/R-05 y H-05-04/R-05-03 tienen lector integrado. Las 8 huellas históricas se cotejaron contra 17943442158 y se vinculó cada fila a ese recibo. El control adicional de .github/scripts/implementation_audit.py compara el productor exacto con el árbol Git e identifica las rutas afectadas. Prueba de salida en .github/scripts/test_implementation_audit.py · Stem01ConsumerTests, con cambios pertinentes, ajenos, fuente duplicada y autoridad incompatible. Revalidar ante cambio de contrato o de cualquiera de las rutas. El alcance no acredita el grafo A–H completo.
+
+| Fuente | Blob Git | Recibo |
+|---|---|---|
+| `PROMPT_EJECUTOR_REPOSITORIO.md` | `f4c1299eeb98b81412be45413b5394442db64cbb` | E1=17955824052 |
+| `.github/workflows/stem-audit.yml` | `2f4d918082a0ab74daf7537f124ddf26e3c1acdc` | E1=17955824052 |
+| `qa/certification/batch-state.json` | `45b55cc310e1f21f3121f22c5fb89a2dbfb3d5dd` | E1=17955824052 |
+| `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` | E1=17955824052 |
+| `qa/certification/rdg/incremental-index.mjs` | `3206da09ba03fa1cbdc867c67be2cb346e03774d` | E1=17955824052 |
+| `qa/certification/rdg/route-scope-compatibility.mjs` | `b8e3a5b517bb6b02b3fbb4c450f847bcadd1a825` | E1=17955824052 |
+| `qa/certification/rdg/criterion-impact.mjs` | `4c0c6c60fa0f8baa006b63ae72ed41801e0d5075` | E1=17955824052 |
+| `qa/certification/rdg/adjudication.mjs` | `b3f71ec18b2299094229e87221bb2a2013380262` | E1=17955824052 |
+| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` | E1=17955824052 |
+| `qa/certification/rdg/production-batches.mjs` | `6fbf42256050a192ad4c60e847b9143521feaf02` | E1=17955824052 |
+| `qa/certification/rdg/test-incremental-index.mjs` | `067ffc8e28b68c03e5522eefbf4bd8b46782904d` | E1=17955824052 |
+| `src/test/rdg-cell-ce01-classification.test.ts` | `6e7e3a6b6de60dd5be189eeca9e605dd59389e26` | E1=17955824052 |
+
 ## ADM · AP-01 · 26 de diciembre de 2026 · segunda verificación
 
 **Dictamen** 26-dic-2026 · AP-01 · main 9ca6adaf · REVIEW. H-02 y R-02/R-04 pendientes. Vincular CE01 B al checkout y repetir su prueba de fuente. H-03 en revisión. H-04/R-05, corrección candidata del lector, verificar CI e integración. Recibo 52029035920/17943442158. Sin PASS ni REUSE.
@@ -11,16 +36,16 @@
 
 Los cuatro ZIP de ADM del nuevo corte y los cuatro anteriores se contrastaron por SHA-256 con GitHub. El checkout del productor coincide con el artefacto de cola. La asociación de trabajo se contrastó con los pasos de Actions. No hay firma independiente del contenido. Las pruebas locales usan archivos seleccionados por SHA, sin clon completo.
 
-| Fuente en el checkout observado | Blob Git |
-|---|---|
-| `PROMPT_EJECUTOR_REPOSITORIO.md` | `f4c1299eeb98b81412be45413b5394442db64cbb` |
-| `.github/workflows/stem-audit.yml` | `2f4d918082a0ab74daf7537f124ddf26e3c1acdc` |
-| `qa/certification/batch-state.json` | `45b55cc310e1f21f3121f22c5fb89a2dbfb3d5dd` |
-| `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` |
-| `qa/certification/rdg/incremental-index.mjs` | `300c98c0a8618f053961103bcbc82422c2e02b67` |
-| `qa/certification/rdg/route-scope-compatibility.mjs` | `b8e3a5b517bb6b02b3fbb4c450f847bcadd1a825` |
-| `qa/certification/rdg/criterion-impact.mjs` | `4c0c6c60fa0f8baa006b63ae72ed41801e0d5075` |
-| `qa/certification/rdg/adjudication.mjs` | `b3f71ec18b2299094229e87221bb2a2013380262` |
+| Fuente en el checkout observado | Blob Git | Recibo |
+|---|---|---|
+| `PROMPT_EJECUTOR_REPOSITORIO.md` | `f4c1299eeb98b81412be45413b5394442db64cbb` | E1=17943442158 |
+| `.github/workflows/stem-audit.yml` | `2f4d918082a0ab74daf7537f124ddf26e3c1acdc` | E1=17943442158 |
+| `qa/certification/batch-state.json` | `45b55cc310e1f21f3121f22c5fb89a2dbfb3d5dd` | E1=17943442158 |
+| `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` | E1=17943442158 |
+| `qa/certification/rdg/incremental-index.mjs` | `300c98c0a8618f053961103bcbc82422c2e02b67` | E1=17943442158 |
+| `qa/certification/rdg/route-scope-compatibility.mjs` | `b8e3a5b517bb6b02b3fbb4c450f847bcadd1a825` | E1=17943442158 |
+| `qa/certification/rdg/criterion-impact.mjs` | `4c0c6c60fa0f8baa006b63ae72ed41801e0d5075` | E1=17943442158 |
+| `qa/certification/rdg/adjudication.mjs` | `b3f71ec18b2299094229e87221bb2a2013380262` | E1=17943442158 |
 
 ### Decisión de 7.11 y continuidad
 
