@@ -391,7 +391,8 @@
           "scope": "CELL_STUDY_GUIDED_LINKS_ONLY",
           "authority": "LOCAL_MECHANISM_ONLY",
           "prior_evidence": "Previous scope only. qa/stem/STEM-07.md documents SharedReview candidate limited to textual overlap and no RDG_READY/PASS. Investigated PAA scripts/adm-cell-r246-play-export.mjs, scripts/adm-cell-focused-screen.mjs, qa/certification/cell-current-parity.mjs and cell-c09-adjudication.mjs: they use real Play providers through a copied fingerprint-only export pinned to historical checkouts (6971ec44.../5566cdf1...) for historical Cell bilateral evidence, not a stable routine cross-repo contract. No stable wired PAA consumption of Play shared route/validator is verified."
-        }
+        },
+        "capability_20261227": "stem_revalidation_20261227_07"
       }
     },
     {
@@ -3145,5 +3146,59 @@
     "dispatch_authorized": false,
     "residual": "Revisión amplia. Revalidar al cambiar cola, escritor, fuentes, dependencias o contrato.",
     "next_action": "Contrastar la proyección con la ejecución integrada y el lector transversal. Sincronizar las fichas desde el recibo de main."
+  },
+  "stem_revalidation_20261227_07": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "main",
+    "authority": "CAPABILITY_OBSERVATION_ONLY",
+    "mandate": "ADM/STEM v2.2 · Academia_Play cf5d375d",
+    "reference": {
+      "checkout": "0db7cccd473812cb0ddc5706ff29086a34247c73",
+      "run": 52165120926,
+      "job": 161307075158,
+      "attempt": 1,
+      "artifact": 17997913070,
+      "sha256": "bb8fcf103da11bb0bc822fc27d7d7fad4ba340a360dd8c82afae296232fc7564"
+    },
+    "source_blobs": {
+      ".github/scripts/implementation_audit.py": "604dca126863fc1447cebc996efb1fd709de567a",
+      ".github/scripts/test_implementation_audit.py": "b1a4575349a9871b58600cef8c6778fe0f007c06",
+      ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
+      "qa/certification/rdg/criterion-impact.mjs": "6e2f397753f422a3062496b74be2df94fb57a181",
+      "qa/certification/rdg/evidence/NATURALES-01-CE01-current-revalidation.json": "36f0230a15929da1dd7e7e3219ed303edf43a1bf",
+      "qa/certification/rdg/incremental-index.mjs": "00c38a849007f717f37bc7d2cd378870edbd9f6d",
+      "qa/certification/rdg/plans/NATURALES-01-Celula.json": "37840c8f9b1a3ce9317c487acdbdab7684d1cf80",
+      "qa/certification/rdg/test-incremental-index.mjs": "7736634ee33364284273142840fd9be070676ef4",
+      "qa/certification/rdg/test-validate.mjs": "2e17a7f0b037dee6a65565d4e9de6d8ab30b70a0",
+      "qa/stem/cell-provider.json": "959d13be047c94f6d9319ce49f75aea86b942f35",
+      "src/lib/science-cell-ce01-classification.ts": "4a6d605d0fb8003267b1e1c47c84668da063872d",
+      "src/lib/science-cell-ce01-provider.ts": "38c9af2da62f8bb883494a5900445483899eed66",
+      "src/lib/science-cell-r147-oracle.ts": "2a68330e9bab8115ab9bd2ff040bfb2e2c238e66",
+      "src/lib/science-cell-r229-provider.ts": "b31702c3e445ab13558c6c4586ffacd084be93a8"
+    },
+    "provider_revision": "9ee7b0b19aaa6baed0860779de3b1fb356e2ba9c",
+    "provider_sha256": "9a18e20a0c23dd097394be6953e261698349f3eeff10dd3aa31b49078ea7982f",
+    "plan_sha256": "654b6ffca81205c23d50b422207c29728f0451590286143ddf0c4d37ae322dfa",
+    "scope": "CELL_STUDY_GUIDED_LINKS_ONLY",
+    "license_scope": "Owner-authorized aggregate metadata only. No executable redistribution or item transfer.",
+    "planner": {
+      "revision": "7.11",
+      "sha256": "d1087b066c21389b4a565d08295eb9ae290493cb17cb37c7e20b380e39ee06ee",
+      "decision": "EXCLUDED_FROM_ACADEMIC_REUSE",
+      "fallback": "REVIEW_FULL_NATIVE_SCOPE"
+    },
+    "writer": "STEM-07 · qa/stem/STEM-07.md + matrix · Git PR",
+    "pace": {
+      "action": "MEASURE_AND_CONTINUE",
+      "comparable_windows": 0
+    },
+    "delta_ids": 0,
+    "new_pass": 0,
+    "reuse_authorized": false,
+    "dispatch_authorized": false,
+    "residual": "No inferir equivalencia de UI, licencias externas, C09, admisión o publicación.",
+    "next_action": "Cotejar ambos ZIP y controles de main. Revalidar los enlaces afectados ante cambios materiales. Proyección de fichas pendiente."
   }
 }

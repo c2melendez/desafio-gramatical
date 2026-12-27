@@ -87,3 +87,13 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 0 metadatos y 0 huellas verificadas, 4 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AP-07 · eeb5a056 · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AP-07 · 27 de diciembre de 2026 · Célula y enlaces guiados
+
+ADM · STEM y ADM v2.2 · Academia_Play cf5d375d · c2melendez/desafio-gramatical · main `0db7cccd473812cb0ddc5706ff29086a34247c73`. [Trabajo 161307075158](https://github.com/c2melendez/desafio-gramatical/actions/runs/52165120926/job/161307075158) · [ZIP 17997913070](https://github.com/c2melendez/desafio-gramatical/actions/runs/52165120926/artifacts/17997913070) · SHA-256 `bb8fcf103da11bb0bc822fc27d7d7fad4ba340a360dd8c82afae296232fc7564`. [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_07.
+
+**H-07-01/02 · R-07-01/02**. El auditor admitía cualquier JSON no vacío. Ahora exige la huella exacta de la proyección. Las pruebas nativas cotejan las 450 entradas de los tres modos y rechazan fallos en subdecisiones, explicaciones y enlaces guiados. Corrección candidata en `.github/scripts/implementation_audit.py` con pruebas en `.github/scripts/test_implementation_audit.py`. La versión 3 del proveedor de Play en 9ee7b0b1 y los bytes vigentes coinciden, SHA-256 `9a18e20a0c23dd097394be6953e261698349f3eeff10dd3aa31b49078ea7982f`. Solo metadatos agregados autorizados. No importar código, reactivos, claves ni permisos. El cierre exige los dos recibos independientes.
+
+**H-07-03 · R-07-03**. Exclusión explícita del REUSE académico en 7.11. La matriz identifica plan, fuentes y dependencias. El auditor comprueba la huella del planificador conservador. Si cambia, revisar la exclusión. Revalidar los enlaces afectados por cambios de objetivo, transferencia, modelos, consumidor o entorno.
+
+**H-07-04 · R-07-04/05**. Verificar el nuevo recibo integrado en el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html). Δ 0 ID, sin PASS, C09 ni publicación. MEASURE_AND_CONTINUE sin ventanas SAC comparables. Sincronización automática pendiente.

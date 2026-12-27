@@ -1084,5 +1084,23 @@ class Stem06BindingTest(unittest.TestCase):
             put(target, json.dumps(dict(criteria_revision="7.10", fronts=[{}])))
             self.assertFalse(observe(root)["implementation_observed"])
 
+class Stem07ScopeTests(unittest.TestCase):
+    def test_exact_provider_and_planner_scope(self):
+        import hashlib
+        raw = b'{"version":3}'
+        with patch.object(audit, "STEM07_PROVIDER", hashlib.sha256(raw).hexdigest()):
+            self.assertTrue(audit.stem07_provider_matches(raw))
+            self.assertFalse(audit.stem07_provider_matches(b'{"version":3,"items":[]}'))
+            self.assertFalse(audit.stem07_provider_matches(raw + b" "))
+        raw = b"REVIEW_FULL_NATIVE_SCOPE reuse_authorized:false"
+        with patch.object(audit, "STEM07_PLANNER", hashlib.sha256(raw).hexdigest()):
+            self.assertTrue(audit.stem07_exclusion(raw))
+            self.assertFalse(audit.stem07_exclusion(raw + b" changed"))
+        assess = audit.assess_play_stem07_observation
+        observed = assess(dict(planner_binds_stem07=False, reviewed_exclusion=False))
+        self.assertIn("PLANNER_NO_STEM07_BINDING", [f["id"] for f in observed["findings"]])
+        self.assertEqual("NOT_GRANTED", observed["product_acceptance"])
+
+
 if __name__ == "__main__":
     unittest.main()
