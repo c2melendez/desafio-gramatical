@@ -27,3 +27,9 @@ Recupera los PR de sincronización pendientes antes de iniciar otro. Si el diff 
 Para conciliar solo Play y PAA con el mismo artefacto ya sincronizado, añade `--adm-only` en las tres invocaciones de stem_sync.py. Conserva las cinco fuentes y verifica las 75 celdas. Si cambia el corte, la nota, el bloque o la fuente proyectada de otro consumidor, detén la escritura. La huella completa externa se conserva como antecedente. El modo limitado nunca escribe fichas de UNI ni SCI.
 
 En UNI STEM-02 del árbol curricular 7f76bb2c, el bloque generado usa Latin-1 y CRLF. Se admite solo para lectura ADM con huella exacta del archivo y del bloque normalizado. El coordinador de UNI debe normalizar la codificación antes de una sincronización global. La lectura predeterminada sigue exigiendo UTF-8.
+
+## Matriz transversal independiente de las fichas
+
+En cada actualización del consolidado desde la raíz que contiene desafio-gramatical, ejecuta primero `python3 desafio-gramatical/qa/stem/stem_sync.py "$ROOT" --matrix-only --write`. Sin ZIP ni metadatos, usa la sesión de lectura de GitHub CLI para buscar el último recibo elegible de main, descargarlo y comprobar de nuevo su identidad antes de escribir. Con el conector usa el paso 3 y pasa ZIP y metadatos explícitos con `--matrix-only`. Confirma que el artefacto sigue siendo el último antes de publicar y repite si cambió. Una segunda ejecución debe producir cero rutas.
+
+Esta operación solo requiere el HTML de Play y el recibo validado. Actualiza las 75 vigencias, acciones y SHA, incluso si una ficha local todavía no se puede publicar. Los modos de fichas también actualizan la matriz completa cuando terminan. No añadas listas ni excepciones manuales por mecanismo. El HTML descargado muestra el corte de su generación sin credenciales ni consultas de red. Las vistas de fichas y antecedentes conservan sus cortes.

@@ -1,4 +1,4 @@
-"""Project the native STEM receipts into five checkouts. Offline, no publishing."""
+"""Project the native STEM receipts into five checkouts. Local projection with optional GitHub discovery."""
 import argparse, hashlib, html, json, re, zipfile
 from pathlib import Path
 from datetime import datetime
@@ -100,6 +100,63 @@ def preserve_external(prior,projected,old,new):
     require(old==new and prior and all(prior.get(k)==v for k,v in projected.items()
             if k!='fingerprint'), 'otro consumidor requiere sincronización completa')
 
+def latest_receipt(fetch):
+    """GitHub lists artifacts newest first. Never downgrade on corrupt input."""
+    page=1
+    while True:
+        batch=json.loads(fetch(f'artifacts?name=stem-implementation-audit&per_page=100&page={page}'))['artifacts']
+        for a in batch:
+            w=a['workflow_run']
+            if a['expired'] or w['head_branch']!='main' or a['name']!='stem-implementation-audit':
+                continue
+            r=json.loads(fetch(f"runs/{int(w['id'])}"))
+            if (r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+                    and r['path']=='.github/workflows/academia-play-contracts.yml'):
+                return dict(artifact=a,run=r)
+        require(len(batch)==100,'sin recibo transversal válido')
+        page+=1
+
+def github(path):
+    import subprocess
+    return subprocess.check_output(['gh','api','--hostname','github.com',
+        'repos/c2melendez/Academia_Play/actions/'+path])
+
+def project_receipt(document, report, rows, meta):
+    """Refresh all cells independently of local sheet publication."""
+    stamp=report['observed_at']
+    observed=datetime.fromisoformat(stamp)
+    artifact=meta['artifact']['id']
+    run=meta['run']['id']
+    require(type(artifact) is int and type(run) is int and observed.tzinfo,'identidad del corte')
+    cells={}
+    data=json.loads(document.split('const data=')[1].split(',states=',1)[0])
+    for i,code in enumerate(CODES):
+        for n in range(1,16):
+            stem=f'STEM-{n:02}'
+            cell=f'{code}-{n:02}'
+            item=data[f'{i}-{n}']
+            q=item['sync']
+            require(item['id']==stem and q['cell']==cell and
+                    observed>=datetime.fromisoformat(q['date']),'celda desplazada o recibo anterior')
+            c=rows[i,stem]
+            cells[cell]=dict(vigence=c['vigence']['status'],checkout=c['head'],action=c['next_action'])
+    require(len(data)==len(rows)==len(cells)==75,'matriz incompleta')
+    receipt=dict(date=stamp,artifact=artifact,run=URL+f'Academia_Play/actions/runs/{run}/artifacts/{artifact}',cells=cells)
+    prefix,tail=document.split('const latestReceipt=')
+    previous,rest=tail.split(';\n',1)
+    old=json.loads(previous)
+    then=datetime.fromisoformat(old['date'])
+    require(observed>then or (observed==then and artifact==old['artifact'] and
+            ('cells' not in old or old==receipt)),'recibo anterior o contradictorio')
+    return prefix+'const latestReceipt='+compact(receipt)+';\n'+rest
+
+def matrix_only(base,archive,meta):
+    report,rows=matrix(archive,meta)
+    path=base/REPOS[1]/INDEX
+    original=read(path)
+    result=project_receipt(original,report,rows,meta)
+    return {} if result==original else {path:result}
+
 def plan(base,archive,meta,*,adm_only=False):
     x,rows=matrix(archive,meta)
     run=meta['run']['id']; aid=meta['artifact']['id']
@@ -192,16 +249,35 @@ for(let s of states)""",1)
         result=result.replace('El filtro opera sobre la vigencia del corte original.', 'Elige el corte de la matriz. La vigencia del informe sincronizado corresponde a la fecha del artefacto y puede diferir del estado local.')
         result=result.replace('Las doce vigentes','Las doce vigentes del corte original',1)
     require('b.textContent=shown' in result,'selector de cortes')
+    result=project_receipt(result,x,rows,meta)
     if result!=original: changes[target]=result
     return changes
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('root',type=Path);p.add_argument('zip',type=Path);p.add_argument('metadata',type=Path)
-    p.add_argument('--adm-only',action='store_true',help='solo ADM, sin cambiar el corte de UNI o SCI')
+    p.add_argument('root',type=Path);p.add_argument('zip',type=Path,nargs='?');p.add_argument('metadata',type=Path,nargs='?')
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument('--matrix-only',action='store_true',help='actualizar las 75 celdas del HTML sin modificar fichas')
+    mode.add_argument('--adm-only',action='store_true',help='solo ADM, sin cambiar el corte de UNI o SCI')
     p.add_argument('--write',action='store_true')
     args=p.parse_args()
-    files=plan(args.root,args.zip,load(args.metadata),adm_only=args.adm_only)
+    import tempfile
+    if bool(args.zip)!=bool(args.metadata):
+        p.error('se requieren ZIP y metadatos juntos')
+    online=args.zip is None
+    if online:
+        meta=latest_receipt(github)
+        temp=tempfile.TemporaryDirectory()
+        args.zip=Path(temp.name)/'receipt.zip'
+        args.zip.write_bytes(github(f"artifacts/{int(meta['artifact']['id'])}/zip"))
+    else:
+        meta=load(args.metadata)
+    files=(matrix_only(args.root,args.zip,meta) if args.matrix_only else
+           plan(args.root,args.zip,meta,adm_only=args.adm_only))
+    if online:
+        temp.cleanup()
+        require(latest_receipt(github)['artifact']['id']==meta['artifact']['id'],
+                'recibo cambiado durante la proyección, repetir')
     for path,body in files.items():
         print(path)
         if args.write:path.write_bytes(body.encode())
