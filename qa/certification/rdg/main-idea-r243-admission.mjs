@@ -118,6 +118,9 @@ export function verifyPublication(prepared,receipt){
  assert.equal(p.published_sha,receipt.browser_checkout);
  assert.equal(p.published_sha,receipt.queue_checkout);
  assert.ok(h&&h.checkout===p.checkout,'H de otro checkout');
+ assert.equal(h.run,p.production_ci,'H de otra ejecución');
+ assert.equal(h.job,p.browser_job,'H de otro trabajo');
+ assert.equal(h.artifact_name,'m4-real-browser-privacy-accessibility','H de otro instrumento');
  assert.match(h.artifact_digest,/^sha256:[a-f0-9]{64}$/);
  assert.match(h.reading_successors_sha256,/^[a-f0-9]{64}$/);
  assert.ok([h.run,h.job,h.artifact].every(n=>Number.isSafeInteger(n)&&n>0));
