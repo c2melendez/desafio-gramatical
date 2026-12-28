@@ -1260,8 +1260,8 @@ def assess_play_stem09_observation(obs):
     else:
         checks = (
             ("reuse_runner", "REUSE_RUNNER_MISSING", "scripts/qa_m0.py no expone run_regression_pair para reutilización intraproceso"),
-            ("native_tests", "STEM09_NATIVE_TESTS_MISSING", "test-incremental-index.mjs no contiene pruebas STEM-09 de reutilización"),
-            ("ci_invocation", "STEM09_RUNNER_NOT_IN_CI", "ci.yml no invoca qa_m0.py ni publica la evidencia reutilizable"),
+            ("native_tests", "STEM09_NATIVE_TESTS_MISSING", "Cambió la prueba revisada de M0 o CI exacta"),
+            ("ci_invocation", "STEM09_RUNNER_NOT_IN_CI", "Cambió el productor CI o su consumidor Pages"),
             ("no_pass_guard", "STEM09_PASS_GUARD_MISSING", "el mecanismo no conserva reuse_authorized:false ni publication_authorized:false"),
         )
         for key, finding_id, detail in checks:
@@ -1283,30 +1283,49 @@ def assess_play_stem09_observation(obs):
     }
 
 
+STEM09_SOURCES = ('.github/workflows/ci.yml', '.github/workflows/pages-docente.yml', 'scripts/wait-exact-ci.mjs', 'qa/certification/rdg/criterion-impact.mjs', 'package.json', 'scripts/qa_m0.py', 'scripts/test_qa_m0.py', 'src/test/wait-exact-ci.test.ts', 'qa/certification/rdg/test-incremental-index.mjs', 'scripts/m0-checked-inputs.mjs', 'vite.pages.config.ts')
+
+
+def stem09_blob(root, path):
+    """Read omitted sparse paths from this checkout, never replace a deleted file."""
+    import hashlib
+    f = root / path
+    if f.is_symlink():
+        raise ValueError(path)
+    if f.is_file():
+        data = f.read_bytes()
+    else:
+        state = subprocess.check_output(["git", "ls-files", "-t", "--", path], cwd=root, text=True)
+        if state.strip() != "S " + path:
+            raise ValueError(path)
+        data = subprocess.check_output(["git", "show", "HEAD:" + path], cwd=root)
+    return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+
+
 def observe_play_stem09(root):
-    """Read the native Play reuse runner, tests, CI and planner. No network."""
+    """Match the reviewed producer, fallback, browser smoke and deployment controls."""
     root = Path(root)
-    needed = [
-        "scripts/qa_m0.py",
-        "qa/certification/rdg/test-incremental-index.mjs",
-        ".github/workflows/ci.yml",
-        "qa/certification/rdg/incremental-index.mjs",
-        "qa/certification/rdg/criterion-impact.mjs",
-    ]
-    if any(not (root / rel).is_file() for rel in needed):
+    try:
+        matrix = json.loads((root / "qa/certification/stem-adm-matrix-2026-12-16.json").read_text(encoding="utf-8"))
+        ref = matrix["stem_revalidation_20261227_09"]
+        pins = ref["source_blobs"]
+        if (ref["repository"] != "c2melendez/desafio-gramatical" or set(pins) != set(STEM09_SOURCES)
+                or ref["reuse_authorized"] is not False or ref["new_pass"] != 0):
+            raise ValueError("unreviewed scope")
+        same = {p: stem09_blob(root, p) == pins[p] for p in STEM09_SOURCES}
+    except (KeyError, TypeError, ValueError, OSError, subprocess.CalledProcessError):
         return assess_play_stem09_observation({"checkout_incomplete": True})
-    qa_m0 = (root / "scripts/qa_m0.py").read_text(encoding="utf-8")
-    tests = (root / "qa/certification/rdg/test-incremental-index.mjs").read_text(encoding="utf-8")
-    ci = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-    index = (root / "qa/certification/rdg/incremental-index.mjs").read_text(encoding="utf-8")
-    planner = (root / "qa/certification/rdg/criterion-impact.mjs").read_text(encoding="utf-8")
-    return assess_play_stem09_observation({
-        "reuse_runner": ("run_regression_pair" in qa_m0),
-        "native_tests": ("STEM-09" in tests),
-        "ci_invocation": ("qa_m0.py" in ci),
-        "no_pass_guard": ("reuse_authorized" in index),
-        "planner_binds_stem09": bool(re.search(r"STEM-09|reuse|qa_m0|run_regression|evidence", planner, re.I)),
+    changed = [p for p in STEM09_SOURCES if not same[p]]
+    result = assess_play_stem09_observation({
+        "reuse_runner": all(same[p] for p in STEM09_SOURCES if p.startswith("scripts/")),
+        "native_tests": all(same[p] for p in STEM09_SOURCES if "test" in p),
+        "ci_invocation": same[STEM09_SOURCES[0]] and same[STEM09_SOURCES[1]],
+        "no_pass_guard": same[STEM09_SOURCES[3]],
     })
+    if changed:
+        result["implementation_observed"] = False
+        result["findings"].append({"id": "STEM09_SOURCE_DRIFT", "detail": ", ".join(changed)})
+    return result
 
 
 def format_stem09_observation(obs):
