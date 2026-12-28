@@ -24,14 +24,20 @@ for(const [engineName,engine] of [['chromium',chromium],['firefox',firefox]]){
   for(const [profile,viewport] of [['desktop',{width:1365,height:768}],['mobile',{width:390,height:844}]]){
    const touchProfile=engineName==='chromium'&&profile==='mobile';
    const context=await browser.newContext({viewport,locale:'es-HN',reducedMotion:'reduce',deviceScaleFactor:1,hasTouch:touchProfile});
-   const page=await context.newPage();
    const thirdParty=[],pageErrors=[],httpErrors=[];
-   page.on('request',req=>{const url=req.url();if(/^https?:/.test(url)&&new URL(url).origin!==origin)thirdParty.push(url);});
-   page.on('pageerror',err=>pageErrors.push(String(err.message).slice(0,200)));
-   page.on('response',res=>{if(res.status()>=400&&new URL(res.url()).origin===origin)httpErrors.push({status:res.status(),url:res.url()});});
+   const openPage=async()=>{
+    const page=await context.newPage();
+    page.on('request',req=>{const url=req.url();if(/^https?:/.test(url)&&new URL(url).origin!==origin)thirdParty.push(url);});
+    page.on('pageerror',err=>pageErrors.push(String(err.message).slice(0,200)));
+    page.on('response',res=>{if(res.status()>=400&&new URL(res.url()).origin===origin)httpErrors.push({status:res.status(),url:res.url()});});
+    return page;
+   };
    const checks=[];
    const check=(condition,label)=>{checks.push({label,pass:Boolean(condition)});if(!condition)issues.push(engineName+'/'+profile+': '+label);};
+   // Firefox can abort the next goto while the previous router is settling.
+   // Keep the profile, storage and error collectors across independent pages.
    for(const [name,route] of targets){
+    const page=await openPage();
     const resp=await page.goto(BASE+route,{waitUntil:'load',timeout:40000});
     await page.locator('main').first().waitFor({state:'visible',timeout:20000});
     check(resp?.status()===200,name+' responde HTTP 200');
@@ -44,7 +50,9 @@ for(const [engineName,engine] of [['chromium',chromium],['firefox',firefox]]){
      check((await page.evaluate(()=>document.activeElement?.id))==='contenido-principal','Saltar mueve foco al contenido');
      await page.screenshot({path:'m4-browser-evidence/'+engineName+'-'+profile+'.png',fullPage:true,animations:'disabled'});
     }
+    await page.close();
    }
+   const page=await openPage();
    // RDG first vertical slice: verify the actual optional flow on both real engines and viewports.
    const reviewPath='/?area=matematicas&tema=Aritm%C3%A9tica&subtema=Operaciones&modo=construir&nivel=avanzado';
    await page.goto(BASE+reviewPath,{waitUntil:'load'});
