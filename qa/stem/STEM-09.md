@@ -1,5 +1,12 @@
 # STEM-09 — Reutilización de evidencia entre etapas · ADM Play
 
+## AP-09 · 28-dic-2026 · IMPLEMENTADO en el corte transversal
+
+[Recibo 18036890938](https://github.com/c2melendez/Academia_Play/actions/runs/52262064801/artifacts/18036890938) · [Play #603](https://github.com/c2melendez/desafio-gramatical/pull/603) · [Academia_Play #369](https://github.com/c2melendez/Academia_Play/pull/369) · [Detalle bilateral](Auditoria-STEM-UNI-ADM-SCI.html#adm-revalidacion-09).
+
+**H-09-ADM-JSON y H-09-ADM-PAGES.** Correcciones R-09-ADM-JSON y R-09-ADM-PAGES integradas y verificadas para `178c299cf67c5161b29d45ee8b7bfaa9a2c3e22b`. [M0](https://github.com/c2melendez/desafio-gramatical/actions/runs/52259247156/artifacts/18036605158) se consumió una vez en [Pages](https://github.com/c2melendez/desafio-gramatical/actions/runs/52260678491). El marcador servido coincidió. La cola conserva 2.329 ID y sus huellas. Revalidar ante cambios del productor, del consumidor, de los oráculos o de la publicación. Verificar por separado cualquier sucesor documental y conservar el SHA servido. Sin nuevos PASS ni REUSE académicos.
+
+
 ## AP-09 · 28-dic-2026 · revisión de recibos M0
 
 ADM y STEM v2.2 · Academia_Play 520148b7 · [informe anterior](https://github.com/c2melendez/Academia_Play/actions/runs/52250477876/artifacts/18032365630) · PARCIAL. [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261228_09. Entrada main `3b1d94f17a9f6f152be1834ebdd13be1661a89c4` · [productor](https://github.com/c2melendez/desafio-gramatical/actions/runs/52252487232/job/161587014319) · [ZIP 18032533501](https://github.com/c2melendez/desafio-gramatical/actions/runs/52252487232/artifacts/18032533501) · intento 1 · SHA-256 `60c8b4b6ca84ea590b0c3f1412b6a3b27e9df6af3a9d92b4ec267c960bfca6b4`.
