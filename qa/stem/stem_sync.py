@@ -249,6 +249,11 @@ for(let s of states)""",1)
         result=result.replace('El filtro opera sobre la vigencia del corte original.', 'Elige el corte de la matriz. La vigencia del informe sincronizado corresponde a la fecha del artefacto y puede diferir del estado local.')
         result=result.replace('Las doce vigentes','Las doce vigentes del corte original',1)
     require('b.textContent=shown' in result,'selector de cortes')
+    # ADM (AP-*, AA-*) conserva su propio estado: las auditorías UNI no lo sobrescriben.
+    import re as _re
+    result=_re.sub(r"function current\(q\)\{[^}]*\}",
+                  "function current(q){if($('sync-mode').value!=='latest')return q;if(String(q.cell).startsWith('AP-')||String(q.cell).startsWith('AA-'))return q;return latestReceipt.cells[q.cell]}",
+                  result)
     result=project_receipt(result,x,rows,meta)
     if result!=original: changes[target]=result
     return changes
