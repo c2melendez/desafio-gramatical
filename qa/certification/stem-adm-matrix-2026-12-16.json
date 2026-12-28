@@ -3313,7 +3313,7 @@
       ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
       "qa/certification/rdg/criterion-impact.mjs": "6e2f397753f422a3062496b74be2df94fb57a181",
       "scripts/qa_m0.py": "03532a5bfa15789aab7f4f58c00ec8a091a42c65",
-      "qa/certification/rdg/incremental-index.mjs": "5d9c602cafa759207277aa279797f8b7e1ccd44d",
+      "qa/certification/rdg/incremental-index.mjs": "c732b92c8b64310dd67e1b744b7a7983dc293f13",
       "qa/certification/rdg/test-incremental-index.mjs": "7736634ee33364284273142840fd9be070676ef4",
       "scripts/test_qa_m0.py": "b73d826e997582621bc47bf49dbe7692bb3fd5b5"
     },
@@ -3358,9 +3358,9 @@
       "qa/certification/rdg/production-batches.mjs": "22207ce3c9694580081c6950e81056db17e4c727",
       "qa/certification/rdg/continuity-cas.mjs": "3c5c659b43eefed4ef6085336c68e422c1900583",
       "qa/certification/rdg/criterion-impact.mjs": "6e2f397753f422a3062496b74be2df94fb57a181",
-      "qa/certification/rdg/incremental-index.mjs": "5d9c602cafa759207277aa279797f8b7e1ccd44d",
+      "qa/certification/rdg/incremental-index.mjs": "c732b92c8b64310dd67e1b744b7a7983dc293f13",
       ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
-      "qa/certification/rdg/test-validate.mjs": "9f6961358a37145eb89f341dcddb83f8d11e43bd",
+      "qa/certification/rdg/test-validate.mjs": "1a5d6aac15aec514195f4b29a2294256656eea56",
       "qa/certification/rdg/test-incremental-index.mjs": "7736634ee33364284273142840fd9be070676ef4",
       "qa/certification/rdg/continuity-v242.json": "3e571d86470957b40647e37a168f014a60ee10db",
       "qa/certification/rdg/adjudication.mjs": "b3f71ec18b2299094229e87221bb2a2013380262",
@@ -3485,7 +3485,7 @@
       "scripts/test-preflight-changed-lint.sh": "9e689004f4eeca67c2be482c9379d8dffc747f64",
       "src/test/wait-exact-ci.test.ts": "11fdf138a8e624dd858a0c7732831a28c0008d08",
       "qa/certification/rdg/continuity-cas.mjs": "3c5c659b43eefed4ef6085336c68e422c1900583",
-      "qa/certification/rdg/incremental-index.mjs": "5d9c602cafa759207277aa279797f8b7e1ccd44d",
+      "qa/certification/rdg/incremental-index.mjs": "c732b92c8b64310dd67e1b744b7a7983dc293f13",
       "qa/certification/rdg/production-batches.mjs": "22207ce3c9694580081c6950e81056db17e4c727",
       "qa/certification/rdg/test-incremental-index.mjs": "7736634ee33364284273142840fd9be070676ef4",
       "qa/certification/rdg/criterion-impact.mjs": "6e2f397753f422a3062496b74be2df94fb57a181",
@@ -3578,5 +3578,43 @@
       "decision": "MEASURE_AND_CONTINUE",
       "comparable_windows": 0
     }
+  },
+  "stem14_profiles": {
+    "date": "2026-12-28",
+    "mechanism": "STEM-14",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "main",
+    "authority": "STEM v2.2 / ADM v2.2",
+    "observed_sha": "2f48a378db67a11e5ef175ea24a9c494dbd33d34",
+    "baseline": {
+      "run": 52264271013,
+      "job": 161625675000,
+      "artifact": 18037986183,
+      "digest": "sha256:b190cf899f8e1a663be882c3b2781ef5a7735a9c480506b4a98b52f5a0173f9f"
+    },
+    "source_blobs": {
+      "qa/certification/rdg/incremental-index.mjs": "c732b92c8b64310dd67e1b744b7a7983dc293f13",
+      "qa/certification/rdg/validate.mjs": "edb17ed102ca22d2b93520e669c9918f0f14fd6d",
+      "qa/certification/batch-state.json": "45b55cc310e1f21f3121f22c5fb89a2dbfb3d5dd",
+      "qa/certification/rdg/continuity-v242.json": "3e571d86470957b40647e37a168f014a60ee10db",
+      "src/test/rdg-uni-bridge-successors.test.tsx": "ac99c5f89d564229fccdb4eb996d70b6c4749933",
+      ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
+      "qa/certification/rdg/test-validate.mjs": "1a5d6aac15aec514195f4b29a2294256656eea56",
+      ".github/workflows/pages-docente.yml": "191db837afebc5c1479679a5ac1f6ffc1bffcdb3",
+      "src/routes/index.tsx": "6f0e0e0252ca8dde8a3247efa90bddeb4f340d1d",
+      "qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json": "050003476ae9962c112ae007a735c72e9538d80e",
+      "qa/certification/rdg/contracts/NATURALES-01-Celula-R4.json": "26d382d49b250efb8a390d8403b754cf629f71ce",
+      "src/components/review/CellReviewR4.tsx": "4182993bec4080966690b450c4b08d67577949fa",
+      "qa/certification/rdg/evidence/ADM-Celula-R4-Pages-publicacion.json": "92db0723e784695a138f68d0b2b77ce7bfc61e11",
+      "qa/certification/rdg/plans/MAT-ARIT-01-R6-UNI-candidate.json": "b95a73a7d4020c3a2144b3f8e58dc9344697ad90",
+      "qa/certification/rdg/contracts/MAT-ARIT-01-R5.json": "c61a07c3236028ab441151b2a788f571c3a97e05",
+      "src/components/review/OperationsReviewR6.tsx": "5b5faf69eba3a7681154a680d98a30ef676fede4",
+      "src/components/review/OperationsReviewR5.tsx": "2126c5c5aec8293eb44c1bfaacc3b9fdbce9d259",
+      "qa/certification/rdg/evidence/MAT-ARIT-01-R5-publication.json": "a042333736dd51189b276de774ae1ad316d2ea78"
+    },
+    "planner": "7.11 REVIEW_FULL_NATIVE_SCOPE",
+    "sac": "COMPLETE_COHORT",
+    "continuity": "H14-01..03 · REVIEW · REPASO-UNI · Operaciones R5/R6 y Célula R4 · verificar E1 del sucesor en el coordinador",
+    "new_pass": 0
   }
 }

@@ -1814,9 +1814,47 @@ def assess_stem14_observation(obs):
             "evidence_validity":"NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
             "product_acceptance":"NOT_GRANTED","findings":findings}
 
+STEM14_INPUTS = (
+    "qa/certification/rdg/incremental-index.mjs",
+    "qa/certification/rdg/validate.mjs",
+    "qa/certification/batch-state.json",
+    "qa/certification/rdg/continuity-v242.json",
+    "src/test/rdg-uni-bridge-successors.test.tsx",
+    ".github/workflows/ci.yml",
+    "qa/certification/rdg/test-validate.mjs",
+    ".github/workflows/pages-docente.yml",
+    "src/routes/index.tsx",
+    "qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json",
+    "qa/certification/rdg/contracts/NATURALES-01-Celula-R4.json",
+    "src/components/review/CellReviewR4.tsx",
+    "qa/certification/rdg/evidence/ADM-Celula-R4-Pages-publicacion.json",
+    "qa/certification/rdg/plans/MAT-ARIT-01-R6-UNI-candidate.json",
+    "qa/certification/rdg/contracts/MAT-ARIT-01-R5.json",
+    "src/components/review/OperationsReviewR6.tsx",
+    "src/components/review/OperationsReviewR5.tsx",
+    "qa/certification/rdg/evidence/MAT-ARIT-01-R5-publication.json",
+)
+
+def stem14_bound(root):
+    try:
+        record = json.loads((root / "qa/certification/stem-adm-matrix-2026-12-16.json").read_text())["stem14_profiles"]
+        pins = record["source_blobs"]
+        return (record["repository"] == REPO and record["new_pass"] == 0
+                and set(pins) == set(STEM14_INPUTS)
+                and all(stem09_blob(root, p) == pins[p] for p in STEM14_INPUTS))
+    except (OSError, KeyError, ValueError, TypeError, subprocess.CalledProcessError):
+        return False
+
 def observe_play_stem14(root):
     root=Path(root)
-    paths=["qa/certification/rdg/continuity-v239.json",
+    state=root/"qa/certification/batch-state.json"
+    try:
+        checkpoint=json.loads(state.read_text())["rdg_continuity"]["current_checkpoint"]
+        if not re.fullmatch(r"qa/certification/rdg/continuity-v[0-9]+\.json",checkpoint):
+            raise ValueError(checkpoint)
+    except (OSError, KeyError, TypeError, ValueError):
+        return assess_stem14_observation({"checkout_incomplete":True})
+    paths=[checkpoint,
            "qa/certification/rdg/validate.mjs",
            "qa/certification/rdg/test-validate.mjs",
            ".github/workflows/ci.yml",
@@ -1834,7 +1872,7 @@ def observe_play_stem14(root):
     return assess_stem14_observation({
         "profile_contract":all(x in validate for x in ("validateUniReview","UNI profile required","REPASO-UNI-1.0")),
         "uni_review":all(x in validate for x in ("source?.repository==='c2melendez/Academia_Play'","research","profiles")),
-        "validated_profile_consumption":("validate.mjs" in ci or "test-validate.mjs" in ci),
+        "validated_profile_consumption": stem14_bound(root) and ("incremental-index.mjs" in ci and continuity.get("criteria_revision")=="7.11"),
         "native_tests":("UNI profile required" in tests or "validateUniReview" in tests),
         "trusted_publication":all(x in pages for x in ("workflow_run","conclusion == 'success'","event == 'push'","head_branch == 'main'","head_repository.full_name == github.repository")),
         "ci_invocation":("test-validate.mjs" in ci),

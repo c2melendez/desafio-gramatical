@@ -208,7 +208,20 @@ test('STEM-07: reject broken Cell provider subdecisions and missing guided links
  assert.throws(()=>cellProviderProjection(JSON.stringify(plan),pool),/guided/);
 });
 
-test('STEM-14: ordinary structural validity cannot substitute for explicit UNI evidence',()=>{
+test('STEM-14: ordinary structural validity cannot substitute for explicit UNI evidence',async()=>{
+ const {currentCheckpoint,reviewSuccessors}=await import('./incremental-index.mjs');
+ const inputs=await (await import('./validate.mjs')).validationInputs();
+ const run=read=>reviewSuccessors(currentCheckpoint(),inputs,read);
+ const rows=await run();
+ assert.deepEqual(rows.map(x=>x.reason||x.profiles),[4,8]);
+ assert.deepEqual(rows.map(x=>x.impacted.length),[2,0]);
+ assert.equal(rows[1].bridge_before_prediction,false);
+ assert.ok(rows.every(x=>!x.same_plan&&!x.promotion_authorized&&x.new_pass===0));
+ for(const file of [rows[0].contract,rows[0].evidence,rows[0].plan]){
+  const [bad,good]=await run(path=>path===file?Buffer.concat([readFileSync(path),Buffer.from(' ')]):readFileSync(path));
+  assert.match(bad.reason,/foreign|unreviewed/);
+  assert.deepEqual(good,rows[1]);
+ }
  const {p,a}=fixture();
  assert.deepEqual([...inspectPlan(p,a,ctx,schemas).values()],[null]);
  assert.throws(()=>inspectPlan(p,a,ctx,schemas,true),/UNI profile required/);
