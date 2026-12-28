@@ -284,3 +284,58 @@ export async function prepareR244({front,report,checkout,source,load=readFileSyn
  assert.equal(prepared.records.length,309);
  return prepared;
 }
+
+// Reproduce las decisiones explícitas del recibo fijado, con el corte previo
+// inmutable para evitar que las 309 decisiones se validen a sí mismas.
+export async function materializeR244(data,load=readFileSync){
+ const {gunzipSync}=await import('node:zlib');
+ const {reviewRemaining,objectiveLinks}=await import('./main-idea-r244.mjs');
+ const source=root+'evidence/ESPANOL-01-Idea-principal-R244-pass.json';
+ const {publication_evidence:p,summary,decisions,identity,h_evidence:h}=data;
+ assert.equal(data.scope,'ESPANOL-01');
+ assert.equal(data.criteria_revision,'7.11');
+ assert.equal(data.c09,'OPEN');
+ assert.equal(p.provider,'github-pages');
+ assert.equal(p.checkout,h.checkout);
+ assert.equal(h.run,p.production_ci);
+ assert.equal(h.job,p.browser_job);
+ assert.equal(h.artifact,p.artifact);
+ assert.equal(h.artifact_name,'m4-real-browser-privacy-accessibility');
+ assert.equal(h.artifact_digest,'sha256:'+p.artifact_sha256);
+ assert.equal(p.checkout,data.queue_checkout);
+ assert.equal(p.checkout,identity.play);
+ assert.match(identity.paa,/^[a-f0-9]{40}$/);
+ assert.equal(identity.collisions,0);
+ assert.equal(identity.distinct_stimuli,450);
+ assert.equal(identity.play_ids,450);
+ assert.equal(identity.observations.length,450);
+ assert.equal(new Set(identity.observations.map(x=>x.stimulus_sha256)).size,450);
+ assert.match(identity.index_sha256,/^[a-f0-9]{64}$/);
+ assert.ok(identity.question_bank>0&&identity.game_bank>0);
+ for(const key of ['queue_sha256','pages_artifact_sha256'])assert.match(p[key],/^[a-f0-9]{64}$/);
+ for(const key of ['queue_artifact','pages_artifact'])assert.ok(Number.isSafeInteger(p[key])&&p[key]>0);
+ const bytes=gunzipSync(Buffer.from(h.report_gzip,'base64'));
+ assert.equal(hash(bytes),h.report_sha256);
+ const front=JSON.parse(load(root+'continuity-v243.json')).fronts.find(f=>f.block_id===data.scope&&f.scope.subtopic==='Idea principal');
+ assert.equal(hash(load(front.selection_paths.at(-1))),data.selection_sha256);
+ const prepared=await prepareR244({front,report:JSON.parse(bytes),checkout:p.checkout,source,load});
+ const witnesses=new Map(identity.observations.map(x=>[x.id,x]));
+ assert.equal(witnesses.size,450);
+ for(const entry of prepared.native_index.entries){
+  assert.equal(witnesses.get(entry.id)?.content_sha256,entry.live_content_sha256,entry.id);
+  assert.match(witnesses.get(entry.id).stimulus_sha256,/^[a-f0-9]{64}$/);
+ }
+ assert.equal(prepared.native_index.counts.reusable,141);
+ assert.equal(prepared.native_index.counts.revalidation,0);
+ assert.equal(decisions.length,prepared.records.length);
+ const rows=new Map(reviewRemaining().items.map(x=>[x.item.id,{...x,objectives:objectiveLinks(x.item,x.mode)}]));
+ for(const record of prepared.records){
+  const d=decisions.find(x=>x.id===record.id);
+  assert.equal(d?.rubric_sha256,hash(JSON.stringify(record.rubric)),record.id);
+  assert.equal(d?.mode,record.mode,record.id);
+  assert.equal(d?.level,record.level,record.id);
+  assert.equal(d?.stimulus_sha256,hash(record.stimulus),record.id);
+ }
+ const result=materializeNativeDecisions(prepared,decisions,p,summary,(...args)=>admitIdeaPages(...args,rows));
+ return {...data,...result};
+}

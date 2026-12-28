@@ -83,3 +83,43 @@ test('R244 · M1 reproduce cada expediente y rechaza perfil, calificación o che
  row.paths[0].outcomes[0]=!row.paths[0].outcomes[0];
  assert.throws(()=>confirmR244Browser(report,m.checkout));
 });
+
+test('R244 · validar el plan UNI y sus fuentes originales en el checkout completo',async()=>{
+ const {execFileSync}=await import('node:child_process');
+ const root='qa/certification/rdg/';
+ const result=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs',root+'validate.mjs',root+'plans/ESPANOL-01-Idea-principal-UNI.json','--uni']));
+ assert.equal(result.status,'PASS_STRUCTURAL');
+ assert.equal(result.block_id,'ESPANOL-01');
+ assert.ok(result.uni.length>0);
+});
+
+test('R244 · 450 identidades vigentes sin admisión por familia, fallo cerrado ante deriva',async()=>{
+ const {readNativeLedger,loadFront}=await import('./incremental-index.mjs');
+ const {materializeR244}=await import('./main-idea-r243-admission.mjs');
+ const checkpoint=JSON.parse(readFileSync('qa/certification/rdg/continuity-v244.json'));
+ const front=checkpoint.fronts.find(x=>x.scope.subtopic==='Idea principal');
+ const path=front.ledger_paths.at(-1);
+ const data=JSON.parse(readFileSync(path));
+ const ledger=await readNativeLedger(path);
+ assert.equal(ledger.new_pass,309);
+ assert.equal(ledger.total_pass,450);
+ assert.equal(ledger.c09,'OPEN');
+ const index=await loadFront(front);
+ assert.deepEqual(index.counts,{selected:450,registered_pass:450,reusable:450,review:0,revalidation:0,new_pass:0});
+ assert.equal(new Set(index.entries.map(r=>r.live_content_sha256)).size,450);
+ for(const [mode,n] of Object.entries({quiz:9,clasificar:150,construir:150}))
+  assert.equal(ledger.records.filter(r=>r.mode===mode).length,n);
+ await assert.rejects(readNativeLedger(path,()=>Buffer.from(JSON.stringify(data)+' ')),/decision drift/);
+ for(const change of [
+  d=>d.publication_evidence.revision_docente='0'.repeat(40),
+  d=>d.decisions[0].rubric_sha256='0'.repeat(64),
+  d=>d.decisions[10].objective_ids=['IP-03'],
+  d=>d.decisions.at(-1).content_hash='0'.repeat(64),
+  d=>d.h_evidence.checkout='0'.repeat(40),
+  d=>d.identity.collisions=1
+ ]){
+  const mutant=structuredClone(data);
+  change(mutant);
+  await assert.rejects(materializeR244(mutant));
+ }
+});

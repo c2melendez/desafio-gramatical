@@ -169,6 +169,11 @@ function materializeArithmetic(data,read,topic,observations){
 
 export async function readNativeLedger(path,read=path=>readFileSync(path)){
  const bytes=read(path),data=JSON.parse(bytes);
+ if(path==='qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R244-pass.json'){
+  need(hash(bytes)==='94ad0df79f628aeaa3271bee3ef992f1446734bda4f75afcd0765c2364f3b13e','R244 decision drift');
+  const {materializeR244}=await import('./main-idea-r243-admission.mjs');
+  return materializeR244(data,read);
+ }
  if(path==='qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-composed-pass.json'){
   need(hash(bytes)==='3dc9a1d01457df7507a8896109f768c4d67507d6447b63e3719797f9a6e69242','IP-03 decision drift');
   const {materializeCompositions}=await import('./main-idea-r243-admission.mjs');
@@ -266,12 +271,18 @@ function admitVocabularyPages(index,dossiers,records,publication,context){
   return {records,new_pass:records.length,prior_pass:index.counts.registered_pass,total_pass:index.counts.registered_pass+records.length};
 }
 
-// Idea principal R243: mismo contrato de Pages exacto que R242, aplicado solo
-// a los IDs `reading-main-quiz-v1-*` con IP-03 y PF de Juegos.
-export function admitIdeaPages(index,dossiers,records,publication,context){
+// R243 y R244 comparten las comprobaciones de publicación e identidad.
+export function admitIdeaPages(index,dossiers,records,publication,context,r244=null){
+ const successor=r=>r244?.get(r.id);
+ const matches=r=>{
+  const x=successor(r);
+  return x&&r.content_hash===x.content_sha256&&r.mode===x.mode&&r.level===x.item.level&&
+   JSON.stringify(r.objective_ids)===JSON.stringify(x.objectives)&&
+   r.evidence_refs.includes('qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R244-pass.json');
+ };
  const p=publication;
  need(context.scope==='ESPANOL-01'&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.11'&&
-  records.length>0&&records.every(r=>r.subtema==='Idea principal'&&(
+  records.length>0&&records.every(r=>r.subtema==='Idea principal'&&(r244?matches(r):
    /^reading-main-quiz-v1-/.test(r.id)||
    /^m[23]-reading-idea-principal-quiz-(principiante|intermedio|avanzado)-[0-9]+$/.test(r.id)&&
    r.sourceIds?.length===Number(r.id[1])&&new Set(r.sourceIds).size===r.sourceIds.length&&
@@ -288,8 +299,8 @@ export function admitIdeaPages(index,dossiers,records,publication,context){
   const d=byId.get(r.id),e=entries.get(r.id);
   need(e?.queue==='REVISION_SEMANTICA'&&e.content_sha256===r.content_hash&&e.live_content_sha256===r.content_hash&&d?.content_sha256===r.content_hash&&d.live_current,'Pages identity '+r.id);
   need(d.decision==='SUBMIT_NATIVE_ADJUDICATION'&&[d.pending,d.insufficient,d.conflicts,d.blockers].every(xs=>xs.length===0),'Pages incomplete dossier '+r.id);
-  need(r.area==='espanol'&&r.tema==='Comprensión lectora'&&r.mode==='quiz'&&r.PC&&r.PF==='NO_APLICA_JUEGOS'&&r.criteria_revision==='7.11'&&d.criteria.B.oracle_status==='VERIFIED'&&r.oraculo_independiente.status==='VERIFIED'&&r.oraculo_independiente.mismatches===0,'Pages oracle '+r.id);
-  need(JSON.stringify(r.objective_ids)===JSON.stringify(['IP-03']),'Pages objective '+r.id);
+  need(r.area==='espanol'&&r.tema==='Comprensión lectora'&&(r244?matches(r):r.mode==='quiz')&&r.PC&&r.PF==='NO_APLICA_JUEGOS'&&r.criteria_revision==='7.11'&&d.criteria.B.oracle_status==='VERIFIED'&&r.oraculo_independiente.status==='VERIFIED'&&r.oraculo_independiente.mismatches===0,'Pages oracle '+r.id);
+  need(r244?matches(r):JSON.stringify(r.objective_ids)===JSON.stringify(['IP-03']),'Pages objective '+r.id);
   need(Object.keys(r.rubric).sort().join('')==='ABCDEFGH'&&Object.entries(r.rubric).every(([k,v])=>{
    const c=d.criteria[k];
    return c.status==='ASSESSED_SUFFICIENT'&&c.score===v.score&&c.score>=3&&c.score<=4&&c.reason===v.reason&&v.reason.trim()&&r.criterion_revisions[k]===c.criteria_revision;

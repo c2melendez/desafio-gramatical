@@ -5159,5 +5159,77 @@
     "sha256": "7d36f0d6d766a4d38e6e6c1aee660834f8e99346817cc92c1ca9ecfc48ee0ddf",
     "test": "qa/certification/rdg/test-main-idea-r244.mjs",
     "artifact": 18079154403
+  },
+  "stem_revalidation_ip244_m2_23b8adc7": {
+    "note": "28-dic-2026 · ADM Play · Idea principal · ADM/STEM v2.2 en Academia_Play 8dbfbbaf. Desde main 23b8adc7014503aa7edceafe5e182ef8892569d3 (#618), escritor adm/ip-r244-m2-23b8adc7. H-04-03 / H-05-04 / H12-07/08 / H15-03. La cola 18080636725 tenía 141 vigentes y 309 fuera de selección. RECOVER_EVIDENCE recuperó el escritor #618. La CI 52367770691 falló en estado_y_contratos. El manifiesto apuntaba a reading.ts 2d1bfda2. Corrección 38ab5cbe, blob 53f21e49 y proveedor R244 fijados. scripts/check_m0_contract_lock.py falló antes y pasó después con 19 archivos y cuatro pruebas negativas. CI 52371444940 superada. [CI de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52372771393) job 161993247640, M4 161993247590 artefacto 18081474572, cola 18081354990. [Pages](https://github.com/c2melendez/desafio-gramatical/actions/runs/52374795936) build 161999950392, deploy 162000939713, paquete 18083611552 y marcador exacto. Comparación de 3150 posiciones frente a 705bb9e0. Solo cambiaron las 309 previstas. 7.11 REVIEW_FULL_NATIVE_SCOPE por proveedor, selección y lector. MEASURE_AND_CONTINUE, nueve grupos, 3372 recorridos, 309 expedientes y decisiones individuales, 141 preservados. R244 amplía la comprobación de IP-03 a las operaciones IP-01 e IP-02 de Construir y Clasificar. Pruebas de compatibilidad, ambigüedad, mutantes y rechazo de recibos alterados en test-main-idea-r244.mjs. C09 abierto. Sin traslado a PAA 5fce7ea3, sin E2/E3 ni coste, tiempo activo o ahorro comparables. El índice de Idea principal tardó 5777 ms en la cola de 23b8adc7. El coordinador 18068075016 solo cubre cinco ejecuciones anteriores de Play, una fallida. El corte transversal 18067755711 observa f4467765 y 67a9b10d. La proyección automática posterior de fichas está pendiente. Recuperar la cola integrada y comprobar 450 vigentes y cero pendientes antes de contar la integración de M2.",
+    "mechanisms": {
+      "STEM-04": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "observation": "M0 corregido y verificado en main. Mantener el manifiesto con cada cambio de proveedor."
+      },
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "observation": "Se revalidaron los criterios por huella y los 450 modelos. No reutilizar por nombre de familia."
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "observation": "CI y Pages sobre idéntico checkout. Revalidar el marcador si se publica M2."
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "observation": "141 anteriores y 309 decisiones por ID en nueve grupos. Verificar la cola de M2."
+      },
+      "STEM-12": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "observation": "Dos perfiles de Chromium por ID. Sin equivalencia con dispositivo físico."
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "observation": "M1 → M2. 309 aptos de Juegos. El flujo coordinador 18068075016 es anterior. Tiempo activo y coste UNKNOWN."
+      }
+    },
+    "source": "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R244-pass.json",
+    "sha256": "94ad0df79f628aeaa3271bee3ef992f1446734bda4f75afcd0765c2364f3b13e",
+    "test": "qa/certification/rdg/test-main-idea-r244.mjs",
+    "artifact": 18081474572,
+    "publication_evidence": {
+      "provider": "github-pages",
+      "branch": "main",
+      "workflow": "pages-docente.yml",
+      "review_head": "38ab5cbedd77d4ac215624e40cb7183ff8636a5b",
+      "pr_ci": 52371444940,
+      "pr_ci_status": "SUCCESS",
+      "published_sha": "23b8adc7014503aa7edceafe5e182ef8892569d3",
+      "checkout": "23b8adc7014503aa7edceafe5e182ef8892569d3",
+      "production_ci": 52372771393,
+      "production_ci_status": "SUCCESS",
+      "production_ci_job": 161993247640,
+      "browser_job": 161993247590,
+      "artifact": 18081474572,
+      "artifact_sha256": "d434c8214f8345946abba2f1ec1f57004731cce9ce195db89df8dd022cf2f384",
+      "queue_artifact": 18081354990,
+      "queue_sha256": "a34e0320b423ef509776553add3477f264d194203991dd28a3646b37e72a2d48",
+      "pages_run": 52374795936,
+      "pages_build": 161999950392,
+      "pages_deploy": 162000939713,
+      "pages_artifact": 18083611552,
+      "pages_artifact_sha256": "4bbd2a0a8e5943b75bf4c3219f32587d4806c8e30df55f0383134c589e791d04",
+      "build_status": "SUCCESS",
+      "deploy_status": "SUCCESS",
+      "revision_docente": "23b8adc7014503aa7edceafe5e182ef8892569d3",
+      "observed_at": "2026-12-28T20:05:44Z"
+    },
+    "source_blobs": {
+      "qa/certification/rdg/incremental-index.mjs": "92c19a00d49bf0e4b9aba8e4533bce0b922db377",
+      "qa/certification/rdg/test-incremental-index.mjs": "0735b389033f3be229a15b8326a5a70686149c18",
+      "qa/certification/rdg/main-idea-r243-admission.mjs": "cac3b8bc05f7213c9b6286b904b308e761dc3d42",
+      "qa/certification/rdg/main-idea-r244.mjs": "c85c2be3918858eda1c7e876c3b3c4bc3f77d24a",
+      "qa/certification/rdg/test-main-idea-r244.mjs": "c105e5062b07099bf6d7e7c3d4423745c1066a4b",
+      "docs/m0-contract-lock.json": "5130a883943ab123a60c84524c7ad16408f2870e",
+      "src/lib/reading.ts": "53f21e49b7a2bb8710ad9bcd6554311126e8736a",
+      "src/lib/main-idea-r244.ts": "ee1835ed4e5273982c8bce5bd140cee7a373ea7e",
+      "qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R244.json": "1fed663409e63362ef3ecbbd9d07767b3adac6c6",
+      "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json": "803233db387674871c510c3ddfae5a6f9f79e711"
+    }
   }
 }
