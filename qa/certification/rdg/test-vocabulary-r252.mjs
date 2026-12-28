@@ -46,3 +46,26 @@ test('VC · el lote servido coincide con la selección y no delata la clave',asy
  }
  assert.equal(groups.size,150);
 });
+test('C02 · claves compuestas, orden de fuentes y negativos de identidad',async()=>{
+ const {readingPool,readingPoolR243}=await import('../../../src/lib/reading.ts');
+ const {vocabularySource}=await import('../../../src/lib/vocabulary-r252.ts');
+ let derived=0;
+ for(const level of ['principiante','intermedio','avanzado']){
+  const prior=readingPoolR243(level,'Vocabulario en contexto','quiz');
+  const ids=prior.filter(q=>!q.sourceIds).map(q=>q.id);
+  assert.throws(()=>vocabularySource(level,ids,'foreign'),/Fuente ausente/);
+  const current=readingPool(level,'Vocabulario en contexto','quiz');
+  for(const q of current.filter(q=>q.sourceIds)){
+   const before=prior.find(x=>x.id===q.id);
+   assert.deepEqual(q.sourceIds,before.sourceIds);
+   if(before.sourceContrast){assert.deepEqual(q,before);continue}
+   const rows=q.sourceIds.map(id=>vocabularySource(level,ids,id));
+   const expected=rows.length===2?rows.map(x=>x.meaning).join(' / '):rows.map((x,i)=>'Fuente '+'ABC'[i]+': '+x.meaning).join('; ');
+   assert.equal(q.options[q.answer],expected);
+   assert.notEqual(q.options[(q.answer+1)%4],expected);
+   assert.equal(q.passage,rows.map((x,i)=>'FUENTE '+'ABC'[i]+'\n'+x.text).join('\n\n'));
+   derived++;
+  }
+ }
+ assert.equal(derived,69);
+});

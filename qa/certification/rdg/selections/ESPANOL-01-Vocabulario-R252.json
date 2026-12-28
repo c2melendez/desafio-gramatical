@@ -192,14 +192,14 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-4",
-      "content_sha256": "3020929f82a73dbd7dedca87ae3ebbf2daa7dc53107725640160f9fabf26b223",
+      "content_sha256": "c53df0362f12f4e22fa9279ebbeaa93aa91f311d6224d8528f7373d5b6e8e3e8",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-5",
-      "content_sha256": "02ae07c3b7b52ebd7bcef4b3d82aecace100506ac64c4e28f6fccd660f9abde5",
+      "content_sha256": "bc156178b4565fc2efee5d6c50c778a903339fb01a620d8069b3014cc5a5e438",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -207,7 +207,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-6",
-      "content_sha256": "2168cd987c5964406937b7689f55605db1babf0b6be6d0c78f1f261a8bd1d5d7",
+      "content_sha256": "725fdd129086cbec4791a3aebd8f8600d796b7e8236330722db1e5cf10ad799a",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -215,7 +215,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-7",
-      "content_sha256": "a48fdee2ff66a5e692d9a00afdb8833abb5868e2f7c1f13614d8cb1130b585df",
+      "content_sha256": "fcddc7b48f2d55d6f471ecfdcad0afa565cc4e75c343c56827c6179f8a74cc5d",
       "objective_ids": [
         "VC-02",
         "VC-03"
@@ -223,14 +223,14 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-8",
-      "content_sha256": "e256b913f8257d80f5d967cfffa6065efbb40f1ae62d445798d05cff7dd35964",
+      "content_sha256": "9b07c775bebf586057130d318de07e35aae73493a812dd9cb9656de5df2f317d",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-9",
-      "content_sha256": "38e3bafc0fbce9d8c9c5a957e5bea7e980c050c643756062440f4aac8f8b88a3",
+      "content_sha256": "f74ba3be689cf9610a6298df69282b339748943c68ffaed0d4de3a5cc81adff9",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -238,7 +238,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-10",
-      "content_sha256": "c7051ef2c4284bccfdff1388826144f8d54e488d6236cc4fb0d17280761b96c6",
+      "content_sha256": "b8b2d3c248bc9d7eeadcd7b041ce151f39cb7fc743c1c915880b0c385d71fc59",
       "objective_ids": [
         "VC-03",
         "VC-02",
@@ -317,7 +317,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-1",
-      "content_sha256": "216b1c11c6103edf6bab0c9a30d1515dd77fc96d818c1c02c1b3983013fdcde7",
+      "content_sha256": "1128b37262c10628fa163c9491e5b9c67465f9fd14ab3fc448442047e7990e59",
       "objective_ids": [
         "VC-02",
         "VC-04"
@@ -325,7 +325,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-2",
-      "content_sha256": "dbb2008665477fb1c3d92793016d4dfc1a638f95fe5fcf743b956e2559be30bb",
+      "content_sha256": "3e30ebe3c109c21d427a66dc646c5fe53d1ee4b230d3ab232bb61a535031f5a2",
       "objective_ids": [
         "VC-04",
         "VC-03"
@@ -333,28 +333,28 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-3",
-      "content_sha256": "d1a966dc6208f16c160d6db8b71b371962c0ae96a6415c403deade64794de423",
+      "content_sha256": "f136df376ea031cddd1c39290f7ca31328daf13c4677ef55a63bd13603ad50d9",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-4",
-      "content_sha256": "3f5a1eb1982e9e3f016fbfcd991d506b1f6fda42f4e751925b8c22469a4ee121",
+      "content_sha256": "d4a0db07e6e36b2fc19f6ec694fc211ec796786ba4fc00d7d2cfe9df0716e7fe",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-5",
-      "content_sha256": "c0a9846aefee5dbd0c6d36463ec22fa20b18d19ff2d1c0e72cb29a749f0e6595",
+      "content_sha256": "ec8f66c72dc5faeb02629216165677cfeaecd8d36cb005fe27dedc474202a2db",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-6",
-      "content_sha256": "4c7bccfa12bea16f3752d93b382391ec0e66c468b8f32d9a1bcbeaf865e669cc",
+      "content_sha256": "9dcf8af0ebef87df194253e1fe899247af24e20001cb40ea94895fc0af518994",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -362,7 +362,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-7",
-      "content_sha256": "52f168b25ed709694ada4299a60398b4436604ac77b46f5abf8a6ce4c3ad5ee5",
+      "content_sha256": "b74291f985e35587e62a6ee7a36cf0f30db7e305f0840b1067d69b5839b77ca4",
       "objective_ids": [
         "VC-02",
         "VC-03"
@@ -370,7 +370,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-8",
-      "content_sha256": "44819f36d2588383719db3032ecc1901c70a07e71d80bc947a6f0f504e54b193",
+      "content_sha256": "e5dd766cf6a6174b0c1a4799af3199a9c52065a8a8b51b608a6d361843123a8f",
       "objective_ids": [
         "VC-03"
       ]
@@ -384,7 +384,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-10",
-      "content_sha256": "a0c94d37112e02d9145391b841ad40f933fadf30defc4b50348ea8c2e46448fb",
+      "content_sha256": "88f64925a8121121ece2c7f08f1767450bb890a26ec07449cbffc7be4cbac3b6",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -392,14 +392,14 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-1",
-      "content_sha256": "e7046f11f94c7bb6723cef200bbdcd4fd2ee5a617d6e10faa13e95a71730b405",
+      "content_sha256": "2a304860d132abb190d6c98c881f7cb47beb4d69f3a4c3bfe11f5b770ecd6675",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-2",
-      "content_sha256": "efccc5a2257215d9185235a9e2e8af80d1b80e0c66eacf13f0f6a8e4fa722a91",
+      "content_sha256": "8484492c313e6234734fa14cc11dc2d88c07faa186aecf34efc8a21257b26ed1",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -407,7 +407,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-3",
-      "content_sha256": "2324d9b0f301d699643314f14323a8ab030c26ee2629bce7703479d914038994",
+      "content_sha256": "23b5d55561bf223790eb1e3c009b22c0aaed691139766b38eb60fb1a05cc2f6a",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -415,7 +415,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-4",
-      "content_sha256": "f9a70a365c312a99e2235d747d4c9811f120cc08fecb5df36329f2f9a357f369",
+      "content_sha256": "07f2a61c3354188dd254ced28c248acd07bd9b0668f76cee2ccf372a0b254cde",
       "objective_ids": [
         "VC-02",
         "VC-03"
@@ -423,28 +423,28 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-5",
-      "content_sha256": "0c0d910dd5677f0257a653499dd02d151469a11c322b0e85265e2cea25939d38",
+      "content_sha256": "2ef5cb83256336db3c2b4e37fbc542a50bf23faf28c8d4058f916f52456466d5",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-6",
-      "content_sha256": "bada9965c9642287cfecdb793c81bb0f1c9bd132a922f9d9a8c49b411e6cfd86",
+      "content_sha256": "06331cbf6e3c2e5320411147151e73d474e1a1c7643d117ee5477883d9a8475b",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-7",
-      "content_sha256": "03e5ecddc19bbddc225750ca77178f4026e51da0184ca9ed2119e2343bac7519",
+      "content_sha256": "0eba544931a4f2c0482e0b378dc18a42bff395304460f05ba478dc46f757a57a",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-8",
-      "content_sha256": "7a1e6a73662b878b16dc896ed6e881ba2f722dde4201ea64fa2fe16f43d43885",
+      "content_sha256": "bfa9d7dad9dbdfb2c04885ffb7c978e83d960ddb40d32ee83714e0846b1c4a49",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -452,7 +452,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-9",
-      "content_sha256": "8262936af69e9c2d5bc280e9e84a941acd5615f1045b716c9d1579d606aaf882",
+      "content_sha256": "f7ef19536f5c2a3e0413f797f0da528f73e2e2232ed3d02565c5a1a852ff50ce",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -460,7 +460,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-10",
-      "content_sha256": "ea5dc34fa7c8fd00efd25677a86de0369ac1f09e734923d434f8175c9a1ed038",
+      "content_sha256": "0aff2bd5797a269f8baca9f9a262de0b89718c857ecf760e4f182a0c922a319b",
       "objective_ids": [
         "VC-03"
       ]
@@ -612,14 +612,14 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-principiante-1",
-      "content_sha256": "5e7922b01269a0536c0e2cab811c4e9b5c353ffbd8588fe594ec8409d77da19f",
+      "content_sha256": "f0b03c18d64a740d079193468f7c8f607e0efd0331e55466c801e5509715c789",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-principiante-2",
-      "content_sha256": "c1d77b0fb89482b40d7f9f89744ad7969cabb468b1cb1c5bf50f2f49ebaaec7d",
+      "content_sha256": "7b7707b1679730854753684bf63ca64fec8eb27e203d28cdb46cc55dec4c9cd3",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -627,7 +627,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-principiante-3",
-      "content_sha256": "344b914749c46073f3ea67bfcea83732d61bd6134d79d6f5f2d352c736955042",
+      "content_sha256": "b7dc83d1c86ce72a5b7551be6c3156f9974574f42a2ca1d7e364da18166b4314",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -635,7 +635,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-principiante-4",
-      "content_sha256": "6ea2eaba2d146586a7f4b2760c34168b5903c8115fb73a502bb17f538a96e6a9",
+      "content_sha256": "3eb912cbbac608515513b54785e28e7c8384d835d2702929df0f93efd34c44eb",
       "objective_ids": [
         "VC-02",
         "VC-03"
@@ -643,28 +643,28 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-principiante-5",
-      "content_sha256": "cd5fc17744753100d5cb6a9e64d3cc9781dca5d35369fd3c33da63500103b3cb",
+      "content_sha256": "d92a2ca941c85c5bb62d0f2f3a43f5160f9d88ac30074c659c97936cc929db64",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-principiante-6",
-      "content_sha256": "24fbe6a570ad4828c9f2d380a39f71fd782aa4ec2f3a6b634e60f118fccbc1d9",
+      "content_sha256": "06550c06b54f91bc70398616c07e576d412c1e22dc0c3fbaf11d8578573d3493",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-principiante-7",
-      "content_sha256": "545f495d7352dd6052460bbf828b133fa9a79abff8b18cc46a9d6187f5257f99",
+      "content_sha256": "e3b2d32a3f056a582e985b878e14e3e2f90529eaea8d92220a283187387120f4",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-principiante-8",
-      "content_sha256": "de91dbd837e72372b9f664382a2e573e1fe760cb62bba35a82a3057600fef322",
+      "content_sha256": "4f1bbe056f1afc950c713b4fbf9565b93dc72654d3e1548f0b208d386bad7f8b",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -672,7 +672,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-principiante-9",
-      "content_sha256": "d6dde0fd16d397175e58ec3d16353f85fe7c4cd2803c3d86f9a3f6b9d6e66688",
+      "content_sha256": "19e32c0932c9cf0b272e5a8e5e6938fc3ba097e231cefc446e7d156a23f259d8",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -680,7 +680,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-principiante-10",
-      "content_sha256": "0b5be86dd7f85ca2fb52195dc5e03959804fb9866b2467374982dc0424582ab4",
+      "content_sha256": "67052548bba5f6d7f69bfc0389af38787a423d96d2703e90f7738f60284730f2",
       "objective_ids": [
         "VC-03"
       ]
@@ -780,7 +780,7 @@
       "id": "vocab-quiz-17",
       "content_sha256": "4ca0dd01fbed01b333dc670e2313a74aef4625b882a1a75b93de5d90b152c1bc",
       "objective_ids": [
-        "VC-05"
+        "VC-04"
       ]
     },
     {
@@ -858,7 +858,7 @@
       "content_sha256": "e9e21d50fd74a0dd594e38d0b98f5d3a93978784e33127253d18592eae1560fb",
       "objective_ids": [
         "VC-02",
-        "VC-05"
+        "VC-04"
       ]
     },
     {
@@ -903,7 +903,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-1",
-      "content_sha256": "e99182cbe399812cbe489c1dd9d519f73f52942328e9a9d0187b743a39b5f5b1",
+      "content_sha256": "c131d2354f31b6ebd149be0132863d3dc34077a3086b7b7c2e455cf7d1e29ee2",
       "objective_ids": [
         "VC-02",
         "VC-01",
@@ -912,7 +912,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-2",
-      "content_sha256": "81af6a65b5256628d4ede382a042d5144d1093505724724870fea1ad74f12877",
+      "content_sha256": "9f4f900c07912fdd317e61ac403ba6a04f1236de581f926c6aed606dd139b7d5",
       "objective_ids": [
         "VC-02",
         "VC-03",
@@ -921,7 +921,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-3",
-      "content_sha256": "5b406832101e2d332def4f725680f59f9e9a05c5325e6356121bf3adabb7e75c",
+      "content_sha256": "e707042b83692bce7f62ab521895ef6cae664e4dcef9601c2d022bb93bc12c7b",
       "objective_ids": [
         "VC-01",
         "VC-04",
@@ -930,7 +930,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-4",
-      "content_sha256": "8a2889c61aa0280fe815d8f2f10bafb39bae93dc8855581465a358b9ed86af36",
+      "content_sha256": "d936dd2ce8e3812c754f3f54e66a3ef6530a0cb7c953af1a57c267a50d2d90fa",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -938,7 +938,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-5",
-      "content_sha256": "56ce17ed5712fa774673a08af14deaceb07ad8d0f656dfba93e20420e34360ab",
+      "content_sha256": "37ba82e72ac0b85c4af8cb63e0e249c895553e8ca7d324501e82381862463cfd",
       "objective_ids": [
         "VC-04",
         "VC-02"
@@ -946,7 +946,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-6",
-      "content_sha256": "26a24bb32fe2bf16d1e04a1bfe1a6dfbcd0f3b454e2af36b7c2818582432826f",
+      "content_sha256": "ebe654419e7cdaa614578a37af2fb9ba81a8131f8f976452e28d86ffe09d0de1",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -954,25 +954,24 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-7",
-      "content_sha256": "bb4d501a9f7d94236dc895e230975b6db927922957adab2457e0ec95b35f2abe",
+      "content_sha256": "1e94c89175273f5ef51cf16f40ca06a84ecd85a83d5b3caf8e9d425a7ba24492",
       "objective_ids": [
         "VC-02",
         "VC-03",
-        "VC-05"
+        "VC-04"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-8",
-      "content_sha256": "b536a6c754bfe49a7e2843d4805b2d834b76e732adc44ccc92de5f414f3c4bb2",
+      "content_sha256": "936620e8706740cf25be76dd9ce5ad61a9c985af2b8bb1641347dcc0477c23ed",
       "objective_ids": [
         "VC-02",
-        "VC-05",
         "VC-04"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-15",
-      "content_sha256": "e2b192811fc724942f9d0231dada28fd53b6dddbab00a518ea5e715a802ca453",
+      "content_sha256": "30be6aa8886661d347865dfefea5d6a8a03b896d42a13e4c6f12cbfe0dd4e86c",
       "objective_ids": [
         "VC-03",
         "VC-01"
@@ -1073,7 +1072,7 @@
       "id": "vocab-det-17",
       "content_sha256": "8df064b025f986058089318ebebeb80a8ba4cd7e883863bd4100a02edacd1cf2",
       "objective_ids": [
-        "VC-05"
+        "VC-04"
       ]
     },
     {
@@ -1085,14 +1084,14 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-1",
-      "content_sha256": "7a92237bcddf454d66b20822b220dfa6c34f7ab68e2e4f56bc4f6835bd224cd1",
+      "content_sha256": "314381e63a61f388059e0e4a928fe143da3d3807410da5601fe880a84cd0859d",
       "objective_ids": [
         "VC-02"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-2",
-      "content_sha256": "53af41ed7bbd582161726acd9b9f521cbd7d37d4d820bdcbff5596ce8a679c4d",
+      "content_sha256": "4b9e1fefe1babd9f1448a2020365e2f9a76bb65b4333b838b0c99ab728830f32",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -1100,7 +1099,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-3",
-      "content_sha256": "4059e6368c371cdb61904d2049cc84b98963eeb66285acc605731923fbf1d42e",
+      "content_sha256": "fbbc589de322d8729cec6b92479d53afc3c1b30902277721f5a958bff3ff33d4",
       "objective_ids": [
         "VC-02",
         "VC-01"
@@ -1116,7 +1115,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-5",
-      "content_sha256": "d53ef2b8b36f57294a4a051688775d7892164b0240890643ab91203c5d4429ba",
+      "content_sha256": "4ac426e65ddf5a7c61a790b0c75dd9c37c40c275654708dbe641264c8e45ca34",
       "objective_ids": [
         "VC-01",
         "VC-04"
@@ -1124,14 +1123,14 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-6",
-      "content_sha256": "ad4e3ebff6db8b451ebddd22022c254496f1742bab586000dbca386dc2698557",
+      "content_sha256": "438f1acefab6581095d50443ceeadc51251ef99d1057a2df40e1445030f0457e",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-7",
-      "content_sha256": "4c8f8d078a64bfb61fa8bde1665c272cd66126e34dada4cbcf0814c066e26cfe",
+      "content_sha256": "45638af7e8a6869746897904117c1191e8f817bc95e714e04cbba44c9ac73616",
       "objective_ids": [
         "VC-04",
         "VC-02"
@@ -1139,7 +1138,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-8",
-      "content_sha256": "da175850aebd0170013cfa3290ca207eddfc26dd0dc78481300f83b49d39b3cb",
+      "content_sha256": "c7d35280c5051139efc0632e156dcfd89a659b3d80d04544b32458bd02765d0b",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -1147,7 +1146,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-9",
-      "content_sha256": "d213bd0ecf578863dc9c620eed2898ad8243148645c83916ab2eef0744f173f2",
+      "content_sha256": "8c2a2d366eefe0005d2660eb826a299a4b992782073a400be8be1b8f89305f43",
       "objective_ids": [
         "VC-02",
         "VC-03"
@@ -1155,15 +1154,15 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-10",
-      "content_sha256": "8a46921a701650395eff6213b87db304e7abdc4ffc9b19379c6313d9b6ed4a18",
+      "content_sha256": "fc880570fdd03817307e9bf9950b0a8bca553d690d7b864c742383adb3be8eb9",
       "objective_ids": [
         "VC-02",
-        "VC-05"
+        "VC-04"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-11",
-      "content_sha256": "03a3d9316e7384055a94626ae89b9533e603b5c315df9b871bb5683a079329e2",
+      "content_sha256": "424e42abb0e8c23987befeccf11cfa0e2f4b2c3d7288c604ce14af6f81f33c00",
       "objective_ids": [
         "VC-03",
         "VC-04"
@@ -1171,15 +1170,15 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-12",
-      "content_sha256": "5ca4b67e55601d2940c6a3b1eac42b141d4ee5a9b23cf3e85941b3d108af8488",
+      "content_sha256": "023101bf155f7662b39537b94fb7e97696b902edb7f5d67f4c6deed38c03b6cc",
       "objective_ids": [
-        "VC-05",
+        "VC-04",
         "VC-01"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-13",
-      "content_sha256": "37345468afecc75a578e77ff42a9097a71c79140d85e60cb804d5356462ef252",
+      "content_sha256": "f1e1b55d089395229fd27f3b791fe22829d5874c705e231e673287dd45fa224b",
       "objective_ids": [
         "VC-04",
         "VC-03"
@@ -1187,7 +1186,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-14",
-      "content_sha256": "38475b7c9fda835f9a55cb18c442f5f96ea58170c0ecb1cd84e617036ae2c7a4",
+      "content_sha256": "7935855c702e6f879599843ca87d68afc24da6d4a1a258ef2ec8d7dbe3b98bd1",
       "objective_ids": [
         "VC-01",
         "VC-03"
@@ -1195,7 +1194,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-15",
-      "content_sha256": "0acc45001ec1c6afabcfd351099241683e80a86b591427a0eb0e76d0fdf2d0ea",
+      "content_sha256": "f8aaef057ff6b7eb1342e39937b9adfa2a7f87e61ff410a5140c70222a04e424",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -1203,14 +1202,14 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-16",
-      "content_sha256": "23fc45504faf3cbac1e23005748bb8c64bd15c122f4f2380468c4408b9051921",
+      "content_sha256": "cb274615130a365e870d33aa09fcd8442a8d07ea98b8adb3d5732d174b7685fd",
       "objective_ids": [
         "VC-02"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-17",
-      "content_sha256": "262e0005bd58c4b1cde9365a616711b68081c3630a5207d6ab16224eaca80ba1",
+      "content_sha256": "219c9713e2fee52c448f01f07a9c3ed4a5349d9b91536acb41ca33c215003932",
       "objective_ids": [
         "VC-03",
         "VC-01"
@@ -1218,7 +1217,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-18",
-      "content_sha256": "0655029201a456b82fedb2c66d71d7197a79658cc66c8c695c3b48492c5477c6",
+      "content_sha256": "2794e4dfbb23e677cd162a540418fb300e719a80f9b0dd5e5c81aac9d3415fba",
       "objective_ids": [
         "VC-02",
         "VC-03"
@@ -1226,7 +1225,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-19",
-      "content_sha256": "35cf96539bfc7941b90aa692d502f4da97119d6f7dd7134fbed794fe38cc2136",
+      "content_sha256": "d21eae2e125feedce6a4148071516f7435d4308953b61962b8b80b0d1ef7a63b",
       "objective_ids": [
         "VC-02",
         "VC-04"
@@ -1234,7 +1233,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-20",
-      "content_sha256": "0505bbb91633a14fc3b7ce4deb0a2235e76158b904c63c6ffcad4777def70eb5",
+      "content_sha256": "ea9196f3f91637c3c24190b1c303e1c445c20644bc6ee01b72b26cb53abf91e8",
       "objective_ids": [
         "VC-01",
         "VC-03"
@@ -1242,7 +1241,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-1",
-      "content_sha256": "5cbf538557b9356057ff2d7f38ed97e441d769817aa46c0a276a5b1386d00fcd",
+      "content_sha256": "61e99e17b037b7fe49a95f93f58c5fd5ae36c7a6fc95256e4e132d8ce2527b42",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -1250,7 +1249,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-2",
-      "content_sha256": "65323322c08b897cf0cab6e6e30492d8d4ddaa48dab697227407de1f990b94ca",
+      "content_sha256": "a7ac4d1a1da52c489f9e1da8c731dadfa440c548081441ddc8b480da7c9a7eb3",
       "objective_ids": [
         "VC-02",
         "VC-01"
@@ -1258,7 +1257,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-3",
-      "content_sha256": "c44910a97ed4e366966abb5452c5739746f84bb4ea86d33062f86cc97e06c625",
+      "content_sha256": "fc77276556085e6f3254251dbd7e93b905ca193c0df2815964f8387188c745db",
       "objective_ids": [
         "VC-02",
         "VC-01",
@@ -1267,7 +1266,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-4",
-      "content_sha256": "4a66f27c6a89088971d3f179a7c4efb2f7ac01e6dc110dafd848091d1f4280c3",
+      "content_sha256": "5701183d87c25b77a5346a32540b77dd8fe69894fbfc81c685e45454937d4206",
       "objective_ids": [
         "VC-01",
         "VC-03",
@@ -1276,7 +1275,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-5",
-      "content_sha256": "76a3e0631ca23a1b052d5a38188a38e421f2c28c60d714883305b5a1888b6ba5",
+      "content_sha256": "88e02b2f1d09d76a7462cc6704628aa9072e0e32f655b375393f9f17dc45a36f",
       "objective_ids": [
         "VC-03",
         "VC-04"
@@ -1284,7 +1283,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-6",
-      "content_sha256": "c52460cf3e007c1e39a5329a60b24045d89a746a917f7726fa21cb581e187220",
+      "content_sha256": "1d42557b955a0702039485855b104c57fda9d12cc01860e488d8a5d8a2d5a58a",
       "objective_ids": [
         "VC-04",
         "VC-03",
@@ -1293,7 +1292,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-7",
-      "content_sha256": "8dad8425b4683e68fc36024aef1082f87c3e69784f1cff9e1a67c4e3c1ae4057",
+      "content_sha256": "2d0d9ff1ba9f5e98c4024a1a5bd015d065fa606d26738f8c72d915225f9afd82",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -1301,7 +1300,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-8",
-      "content_sha256": "67b0f808e82dd09b4aeeeae470350a742866b4a198e51c43f84e5f7c09e1e21a",
+      "content_sha256": "7c30eb677ceb827c71ec8428f56ee0cc2672bb33ffc6337a95b84d4b1dfbcd3b",
       "objective_ids": [
         "VC-02",
         "VC-03"
@@ -1309,34 +1308,32 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-9",
-      "content_sha256": "b35aaed1b87a752dca8939a5e5cd5b1012290b2d4cdc22a43ce5cee278197aa2",
+      "content_sha256": "22133952d84477402e097f445d0cb9f524ca421c65e7d2a7005ef274e55695ad",
       "objective_ids": [
         "VC-02",
         "VC-03",
-        "VC-05"
+        "VC-04"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-10",
-      "content_sha256": "76f3273b5ba8757c0181f358209ec9ee7ec8390b2643d2fde73f2c204ec14c35",
+      "content_sha256": "abf52cbb1e021bc826d0069f352e319d4b76e5b30e5e8b87f304018dbe566a83",
       "objective_ids": [
         "VC-03",
-        "VC-05",
         "VC-04"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-11",
-      "content_sha256": "d452666e91ad6eaa3bdb59fb2ff55844c43ad7018cba14a058cc1ce1fbfc2c08",
+      "content_sha256": "3fe9eea94b44b83c84bf3275144762035966d7b9e807272598547a2a6850164b",
       "objective_ids": [
-        "VC-05",
         "VC-04",
         "VC-03"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-12",
-      "content_sha256": "e4e1d7cd82745349571907498a8085bbe89008a351836308b06baee5b35b9af4",
+      "content_sha256": "9dbd3ab58d97b84cf9a3eb657ca471d4a27652bb7ea830152815d72e9545023d",
       "objective_ids": [
         "VC-04",
         "VC-03",
@@ -1345,7 +1342,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-13",
-      "content_sha256": "cb40833c8aa6f34a57dbeebff1fea414ae5a548a3e8c4ca9f77bbe4ff6253e80",
+      "content_sha256": "9c86b01bfa80c91d12448bdd829421a37500bfda3f4ae5ee6a09fe414bd347a0",
       "objective_ids": [
         "VC-03",
         "VC-02",
@@ -1354,7 +1351,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-14",
-      "content_sha256": "5c6f16d78250f99f2e47b601ab095322aebe52b8a39ff5eadaaafea9aaee5c53",
+      "content_sha256": "0da19f0633c3a94d18d21894923c29894a8efe2d8f0da63db74d3d108f38e993",
       "objective_ids": [
         "VC-02",
         "VC-01",
@@ -1363,7 +1360,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-15",
-      "content_sha256": "58cb7bfd8dbdfdd30f5c78beb9f7fb6602251c9733b0138f0e542f83715fffe3",
+      "content_sha256": "3a011d0163228cb507811995c038ab562801d85975ffaf0006610583fe7ac8c6",
       "objective_ids": [
         "VC-02",
         "VC-03",
@@ -1465,7 +1462,7 @@
       "id": "vocab-recon-17",
       "content_sha256": "bcfb3450843359eb1156569647196df33b90423bb99c752437039fc4d40d33ed",
       "objective_ids": [
-        "VC-05"
+        "VC-04"
       ]
     },
     {
@@ -1550,7 +1547,7 @@
       "content_sha256": "98686b923ecdd4248ea4a7fc001542f8a7ab5a86a3a6ed9efcbe58f2cecf8835",
       "objective_ids": [
         "VC-02",
-        "VC-05"
+        "VC-04"
       ]
     },
     {
@@ -1565,7 +1562,7 @@
       "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-12",
       "content_sha256": "337b5ec8a21a219cf3c54831ccbffa14f5f6cd149eb573adcfa4ece5c561aee3",
       "objective_ids": [
-        "VC-05",
+        "VC-04",
         "VC-01"
       ]
     },
@@ -1634,7 +1631,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-1",
-      "content_sha256": "aa8961cc8cce51857b60cceb6dc59e3b4e29c8ddc8701cba74696204f002a6b2",
+      "content_sha256": "bfa7e717955bfb82ab513739c981640bf98b02fa4b27d9dcc53f4931ff3c1655",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -1642,7 +1639,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-2",
-      "content_sha256": "b598ee6cadc87019694749b84c353f52888b0f663e6e804e9eeaaf34cc14a522",
+      "content_sha256": "c033e443f5fa0af58bb8b4289d75a45c6dc6373be0260cf76701b2f735ef2a9e",
       "objective_ids": [
         "VC-02",
         "VC-01"
@@ -1650,7 +1647,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-3",
-      "content_sha256": "280062bc348f35c80fc43259cc7cf1a3d78ba37d4524473da542143303fcf726",
+      "content_sha256": "84d362a181216496d3d40c5bcd1cff17db5d6ee70ac99ec8e25bf850ba3609ef",
       "objective_ids": [
         "VC-02",
         "VC-01",
@@ -1659,7 +1656,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-4",
-      "content_sha256": "432a494bea70bbe7cdd2d8c45fe96debd47600afaa0166c2299afb866c0e5424",
+      "content_sha256": "198cb59d13b66a66d83544a88bfae84881318d4a628e1454c9a3b442dbdba9ae",
       "objective_ids": [
         "VC-01",
         "VC-03",
@@ -1668,7 +1665,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-5",
-      "content_sha256": "9d3977f927b63864035791022461c4589f652a2ee6a56e3c50aa0a2f168691eb",
+      "content_sha256": "0046ed6d0b5143ca17c1fde4e04e4c2e2b37759a921e996788f4b660c6d892a3",
       "objective_ids": [
         "VC-03",
         "VC-04"
@@ -1676,7 +1673,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-6",
-      "content_sha256": "a17e168db320ec4be9a37c0322275ccd0ff1441abb39883c3e3960c08cc17a78",
+      "content_sha256": "63071a33b5d64cd69af60dfa897ffee67089281622015da54b4e557d27ecc5d5",
       "objective_ids": [
         "VC-04",
         "VC-03",
@@ -1685,7 +1682,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-7",
-      "content_sha256": "af3151d9db6cba04c90578ab1ea03fe1f4431cc42e958eedf1d74ba57c738058",
+      "content_sha256": "b7b64e592151b4b6839ece123006eebefd03175a5c5bc744d0dbd5d723c8f6c3",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -1693,7 +1690,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-8",
-      "content_sha256": "4b738f5ec2c5604f255174943fe47cd91e01b5508fe9df7e992b2d2a1a67dfd5",
+      "content_sha256": "76ebc9565a4f5ee0563c807bbbd80bef22043b704e57634b15a5037d27d400be",
       "objective_ids": [
         "VC-02",
         "VC-03"
@@ -1701,34 +1698,32 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-9",
-      "content_sha256": "ce58a62cd45336a29648582402eae3a62a46a152870f15e388dffd47a762b71d",
+      "content_sha256": "f0869b3095c9cb4f06dad7539cd565fc555d8d408f4d340226e171737fe7d72c",
       "objective_ids": [
         "VC-02",
         "VC-03",
-        "VC-05"
+        "VC-04"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-10",
-      "content_sha256": "7de15862fbece6750a6c261f4a3c2a4a2f26040429f0c1dc19266204aa2e6aeb",
+      "content_sha256": "19f1b0d0651bff1f0e92c7546ddd3ada9d727500f3a27700fc6ec39744364e91",
       "objective_ids": [
         "VC-03",
-        "VC-05",
         "VC-04"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-11",
-      "content_sha256": "e58206dc8d6790d9a4f0ddc5ee8cb32b9c03685dafb808714e42f8b29093a40a",
+      "content_sha256": "3f9c21f3fad806f27a7a8aeaad23a7c332b80f266d358baa932d6d5a5822e950",
       "objective_ids": [
-        "VC-05",
         "VC-04",
         "VC-03"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-12",
-      "content_sha256": "20600f88b0931dd675fdc2799de9d167a3347ee574f6f4d3dfb58af19dc0ceca",
+      "content_sha256": "b75084e3d8c0e7bdeff3d132a20f9de4c449d18d07f8559a6a9abdef0008119d",
       "objective_ids": [
         "VC-04",
         "VC-03",
@@ -1737,7 +1732,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-13",
-      "content_sha256": "ca4a1f9ca5112d4df88c39327c99e1b8a28ce757c7fa7ba3dfa8a986dc3b00a4",
+      "content_sha256": "d49be3fb5c267bad0395e4cab5c8e0cff5ef992d23cc488b71ae1c231f571f20",
       "objective_ids": [
         "VC-03",
         "VC-02",
@@ -1746,7 +1741,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-14",
-      "content_sha256": "901114f419f47daaf6b2aae374e9e4319ab6d8aef73e7ad3a503da1e53787181",
+      "content_sha256": "bf16fe634fb67ff172172d1a39b318cdd57095849b12e98c64985f08506fcd30",
       "objective_ids": [
         "VC-02",
         "VC-01",
@@ -1755,7 +1750,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-15",
-      "content_sha256": "e1e4dcf0ca74faeb4d8a61d21d840bdf8db51130147597607d8360193345e2e6",
+      "content_sha256": "68687f52efd0fc66e7853bcf60ddf89c7127306be3f6c56d4c18c6c5a6d42662",
       "objective_ids": [
         "VC-02",
         "VC-03",
@@ -2041,7 +2036,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-6",
-      "content_sha256": "018a0dbe487114ad9254735b53bc798ee815a46e08bdc494016d7b1d52407d55",
+      "content_sha256": "93652e4308d3a322c4d957c7d9d0c5c972324d6e2adb49b9b163154b35f2e3d5",
       "objective_ids": [
         "VC-01",
         "VC-02"
@@ -2049,7 +2044,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-7",
-      "content_sha256": "f0f2ec286f239d4766256535d1766cbdb9911805aa5ce9739f869895b751d633",
+      "content_sha256": "5a7d7cd38e634692060cdf74a9ba5c82f3dacc617ce3ead91d64b1b964d9ad9a",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -2057,7 +2052,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-8",
-      "content_sha256": "c0bee310f5dbcf889b9789c498996aacb8be5e3f97351b1333b6a092f53c54b6",
+      "content_sha256": "c363b6ca1cd1e9bca429a152bf3e01d465badd746bbd1ae8281d75b9732723b7",
       "objective_ids": [
         "VC-02",
         "VC-03"
@@ -2065,7 +2060,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-9",
-      "content_sha256": "c0a5f616b7f6522a1bd8c01828594177d73b880b363ca43772618355533aac1f",
+      "content_sha256": "4c1332e365817d12638e8fc8bccf1da35c110815e2afd48087eaa2517a3099f6",
       "objective_ids": [
         "VC-01",
         "VC-03",
@@ -2074,7 +2069,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-10",
-      "content_sha256": "c26a4330995e55b2da747bace4c452ef8290799161574c84306443a994362e0e",
+      "content_sha256": "2ea832cf67855e9b0ec76fc6f889890b67ced1568ac5ce3c30ea6f9cef71f71a",
       "objective_ids": [
         "VC-02",
         "VC-04",
@@ -2083,7 +2078,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-11",
-      "content_sha256": "adf784f6d5ed4e6e28d42c058b36bd48277aa2984963bef77af324cc70461338",
+      "content_sha256": "7fc8c748dfe0c7a4b98fbbb67ca4a88181e565c013f072ab14a3780e2964c74a",
       "objective_ids": [
         "VC-02",
         "VC-01",
@@ -2092,7 +2087,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-12",
-      "content_sha256": "6c332e1c490d7b24e60518154670f9940490eab60388db20e06334203e7297e9",
+      "content_sha256": "87d274e3628c1421a12a089a11776b51eca998131ae7d53637f1c4dbca62ef37",
       "objective_ids": [
         "VC-03",
         "VC-04"
@@ -2100,7 +2095,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-13",
-      "content_sha256": "d00358ffa0b9f641ada183671686954c8c53db290c538dbfc655059915a18c4f",
+      "content_sha256": "8e742acea566f6d741a4b1828aaec3a821b7574be57ef402ad0b29b44eea90d9",
       "objective_ids": [
         "VC-04",
         "VC-03"
@@ -2108,7 +2103,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-14",
-      "content_sha256": "7c8ff9eb472793f8f13265cc8a88cdc5ad49ced8654626b08e06abfe247b8f44",
+      "content_sha256": "3bf5fc914ed3444692c927d662f6cf99a350b48c934987a76083441d2c355c84",
       "objective_ids": [
         "VC-01",
         "VC-03"
@@ -2116,7 +2111,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-15",
-      "content_sha256": "77b28a24b627ae161d19de61e71b17ecd5aaa407cea2c694e8ecc93ba094e65e",
+      "content_sha256": "61e054184873d33e32d715af5106438569f3518507fe66bf44c6b3baba5785de",
       "objective_ids": [
         "VC-04",
         "VC-03"
@@ -2124,7 +2119,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-16",
-      "content_sha256": "61702302fd3f5dbb05d7a4a100d80d33df84b5946a4836d4aa31be876ba2119a",
+      "content_sha256": "ae87be9d2279fb152243099acbab6fe13efb701f2a4d62bd2d8028c979f09262",
       "objective_ids": [
         "VC-04",
         "VC-03"
@@ -2132,14 +2127,14 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-17",
-      "content_sha256": "dea033c65439b0e59d9e4a51530fee5089c5c1e3dd14a9fd7c18d12e86dd3068",
+      "content_sha256": "d3c802090772c1774c084d2a3b2608725c736c51df8094c15e4141228efbe401",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-18",
-      "content_sha256": "ec1ab7faec099496b922168544fde0d99d2749780667b9d1f8b35c24ea2f58cb",
+      "content_sha256": "a2bb9c390610fee2196d878fed7f6c396ad7e7c09ed81bf3d8145df118f234f6",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -2287,7 +2282,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-1",
-      "content_sha256": "ce0ba04f0c5396c2e7801f9be03652af01a1aa4484a60a51197fadebce37a706",
+      "content_sha256": "a434e0acfc8d2c30961536e55b75ea50bc00c39682c8364a4d6c5184f9368ce7",
       "objective_ids": [
         "VC-03",
         "VC-04"
@@ -2295,14 +2290,14 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-2",
-      "content_sha256": "2a27576cf1c9f1113158170b41cc22d7b72558fe10cc90aba1c7c8a6899ef997",
+      "content_sha256": "81d2b53a89d990fc0a2c4544cdee426893af4e457d3cb527bdac927ef9d13efa",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-3",
-      "content_sha256": "aab58ceeeefa76e2dd29209f922751909cc551343defa05027b7f59e76828fbd",
+      "content_sha256": "d5cfaa51fc2b0d105a8be7afceec19c11631c8e30fc6804ef79a289d0904b523",
       "objective_ids": [
         "VC-04",
         "VC-03"
@@ -2310,7 +2305,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-4",
-      "content_sha256": "8a812eebd56ef0c8d2a73bed483b6f7c7df7b3d0ea3d5d9baf891241c16115b6",
+      "content_sha256": "54ec24e7527ad4f8f3dddebc8f556500d8b5388422843f1dfa9d5f05dbfd0184",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -2318,7 +2313,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-5",
-      "content_sha256": "ef9371f0e2ef42e27341d72d7e4eb2f2a2020a34400a9ba8784d0a4b25e25d7e",
+      "content_sha256": "7048ed9d05f67760b4da8e35c4efea3bcef194234d36f9282d9a280fe4d9a742",
       "objective_ids": [
         "VC-03",
         "VC-05"
@@ -2326,7 +2321,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-6",
-      "content_sha256": "38bb879f0025051c757b506ceadfa080a3e8ec3698f2752e401ac61aa0935d97",
+      "content_sha256": "2fd5bbd48d2b54a5e2e2e570db9fdb882f634a71e1715206ff68189b4f359306",
       "objective_ids": [
         "VC-02",
         "VC-04"
@@ -2334,7 +2329,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-7",
-      "content_sha256": "118804ea29cc5e662f581483444d262eb7faa346460e6f3b4924c48879c8c9d2",
+      "content_sha256": "81fbc3fe9df255c3aa98723b8aa07ae4e402d2967f787d055af5985c1a648db9",
       "objective_ids": [
         "VC-05",
         "VC-01"
@@ -2342,7 +2337,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-8",
-      "content_sha256": "5faf6d47d3c75352a91d968747852ddff314fc577a5a467b2d8526fc40848832",
+      "content_sha256": "736af6c5fd4d8170167ef4c0d9c2cdea55358f792bcc4489d5d8192f7692d676",
       "objective_ids": [
         "VC-04",
         "VC-03"
@@ -2350,7 +2345,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-9",
-      "content_sha256": "3b721e77e5f48b721b26b476d08fb933a1cfc7d5159279131de3bc359c8205af",
+      "content_sha256": "061dc0c8b975b999a6a06362a0dfdba1bb40dfb0453c0fe74d1421d6e2332b5e",
       "objective_ids": [
         "VC-01",
         "VC-02"
@@ -2358,14 +2353,14 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-10",
-      "content_sha256": "3022a5cdc65f3c2fbadb4abc5b2a23d1c279b494de2fcd52de59947c9113be00",
+      "content_sha256": "dff067f90ed5dce11d08a0e48f979c04a8a68a4d36f1888f3f79d209ac794b4e",
       "objective_ids": [
         "VC-01"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-11",
-      "content_sha256": "54c47fe69e5ead8dc3197cae94fce5b325beb55dbe789675a24f913392cb5e61",
+      "content_sha256": "ba46517ab62658ac5985886a284ee0b368c5d80ae2cf487620af97efa69c4613",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -2373,14 +2368,14 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-12",
-      "content_sha256": "7e0992daa1018ade36b99e4823929e413c61facbd8e4fce9c8cd06b96946430a",
+      "content_sha256": "3b0198d2a0fa34e76396fe8e1075d0eb3af56a4ee76bb206e8961d0332798358",
       "objective_ids": [
         "VC-02"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-13",
-      "content_sha256": "83fa718f1f940c30315861cfe62ae61a9157d7fa85c444660fd41ecf337f2891",
+      "content_sha256": "a1a5888ddd01352a2d798a9d49030fde182634e5ae6ade6990acb0f0ea1d659d",
       "objective_ids": [
         "VC-01",
         "VC-03"
@@ -2388,7 +2383,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-14",
-      "content_sha256": "52f590c03c3962110a597930659568282d39477b117c0d4b75d92b334761a6aa",
+      "content_sha256": "8b450f5f753aaf2cd02ed558ef0af378fe30625bfc8c344694436850add2b261",
       "objective_ids": [
         "VC-02",
         "VC-04"
@@ -2396,7 +2391,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-15",
-      "content_sha256": "8f56ef52898c2f68987afeb4c2f2d921837d689f5e0f9f892ad83a0c50d89d60",
+      "content_sha256": "65933810b53d515a1cbf6f7c3c0bd77a50dcc62e28787274b550a4c044049278",
       "objective_ids": [
         "VC-02",
         "VC-01"
@@ -2404,7 +2399,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-16",
-      "content_sha256": "0fcd83b348f84d3759b9a24fa26a4e1c946d70b3f47124a6bff5e6aef44dd20a",
+      "content_sha256": "ecccf440b1c3f9937aed0fd2b9e2001e7e3c37fc9079466e0655c1b0f85cc62a",
       "objective_ids": [
         "VC-03",
         "VC-04"
@@ -2419,7 +2414,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-18",
-      "content_sha256": "d124148cf47b6282eb1efe5367f689a95cb3ff3c8201e8046fc4425414affb5c",
+      "content_sha256": "3b8becb17f25c9a68fd95480cf95271e32a50f55acd63f57f5d5892b36229458",
       "objective_ids": [
         "VC-01",
         "VC-03"
@@ -2427,7 +2422,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-19",
-      "content_sha256": "a7f0ae298bfcc39dd2d17f6efdb1cd8d9d50ae47f2d1b8beaa99b0af3a9ac55f",
+      "content_sha256": "db5d9e119a47b852f2e61cc6dfdcdcfd4fd753b9f01d56c32aec22ee91e53480",
       "objective_ids": [
         "VC-04",
         "VC-03"
@@ -2435,28 +2430,28 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-20",
-      "content_sha256": "a09a83204de18e160b873e399866c7f9e37908b71c651531afaba505dcc3dae5",
+      "content_sha256": "2a8409bffc910eedd9502cb060a4de572eca0583e5deecc1c8e91195bddc1d2c",
       "objective_ids": [
         "VC-04"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-21",
-      "content_sha256": "fe2be22763aaee8e22e7d66546c844ab85175189d18d484c56c4ce240a002467",
+      "content_sha256": "0211f0a7c21fdd39ed649ffdf87cf3ef662c89bf5ea291c7ad6ea3bd1092a3b9",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-22",
-      "content_sha256": "66b31c38b12011ffc0b44ddaf9cd3f912e3fa7cb40eb3117513fd7d169c16d0c",
+      "content_sha256": "84ea314fad73b123a28352cb7d8022b00cd8e5d76ead94efffa62c78b85bc0ef",
       "objective_ids": [
         "VC-03"
       ]
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-23",
-      "content_sha256": "5bacde439023827c3a45bd05f14fcf9f25f3e61072e5fd709c5ea76b3ab3493d",
+      "content_sha256": "a853cfc0a69bfc22ab0d2c06063ca900ecd9cd309ede5acb54122386e5ec4b79",
       "objective_ids": [
         "VC-04",
         "VC-02"
@@ -2464,7 +2459,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-24",
-      "content_sha256": "697d12a4a140203ec4b25442c0a7b4ec8da61606c16953d69aa31afb84da42af",
+      "content_sha256": "696102cd44b28f35a9a1601fb9044166728301d7a41de70fba68d35a805a5c67",
       "objective_ids": [
         "VC-03",
         "VC-05"
@@ -2472,7 +2467,7 @@
     },
     {
       "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-25",
-      "content_sha256": "0c52ffbe069f5901146474231a8f25dc58443e3d895f24103ebd914ee3c6352a",
+      "content_sha256": "a69c05a7b3395e3da6ad3c7c691d62a34d6be7b021b25ffa7aef3dc787052b5f",
       "objective_ids": [
         "VC-03",
         "VC-04"
@@ -2480,7 +2475,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-1",
-      "content_sha256": "334fbfd058422de65f2962795f627a9f9c4b0315ab270440b7888b9a989cf660",
+      "content_sha256": "b7ea90c012da057f9100782e56992d9d140392271fe42b2bff0107ec045eeb65",
       "objective_ids": [
         "VC-01",
         "VC-03",
@@ -2489,7 +2484,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-2",
-      "content_sha256": "6ca6481f6cc71cdc10edf7f9b0a4d2304d87bdbd86d3d0d310212a44db4c81ef",
+      "content_sha256": "b87c392fb98029c4689a632fcbf8649e7211cd348c57434abfc534f208b89432",
       "objective_ids": [
         "VC-03",
         "VC-02",
@@ -2498,7 +2493,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-3",
-      "content_sha256": "46cf4f6830a2551c20d0aa6fb655d2fefce1d6b85f306fb9aeab3f7a3d85eea0",
+      "content_sha256": "9ce4c1d96bb704f9b24daf527413f24b480b6184edc30404c71c7e5b73fa776e",
       "objective_ids": [
         "VC-02",
         "VC-01"
@@ -2506,7 +2501,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-4",
-      "content_sha256": "56074d212b0e1bb7951cdb5476cc01cfe6d2d27c98d37efda3ac139b0fe9f9df",
+      "content_sha256": "1993a71098ab94e7df2ec0e9111ffb05d2560b073b204c5c6c46191aa26a0f2d",
       "objective_ids": [
         "VC-01",
         "VC-02"
@@ -2514,7 +2509,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-5",
-      "content_sha256": "5d6483bfc0c745ff21a9c40902f91685f903b09823cee0c9e5bfef594bc98132",
+      "content_sha256": "4b203e5a4f7935907c64b1e8bef42352755faf0611a30d2df32bfba54f50659d",
       "objective_ids": [
         "VC-02",
         "VC-03"
@@ -2522,7 +2517,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-6",
-      "content_sha256": "fbf8d9e0dbd9ce7b6739fbe05b089e690ae68cc08816a2fe7d54fd820d9905fe",
+      "content_sha256": "dc5eb528b76c020635a29beb218032183f5f5865f2c7a163964af2e226aa38ea",
       "objective_ids": [
         "VC-02",
         "VC-03",
@@ -2531,7 +2526,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-7",
-      "content_sha256": "8531d1ca8e9a99896bdacb29af23d5133d4e65389df0c1f537007893f4affa1c",
+      "content_sha256": "c1598ff9b65beaec0c73324a555a78f195120e416c39333bc1ba16e0b0e65a80",
       "objective_ids": [
         "VC-03",
         "VC-04",
@@ -2540,7 +2535,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-8",
-      "content_sha256": "58c4113496ae800b311b654b9964abfb2f09b1c649978a7771b2adffc395b30c",
+      "content_sha256": "4d25050068e056df3e398af113aa651ffd9b7895e553251a8d11fd40d1d5bf31",
       "objective_ids": [
         "VC-04",
         "VC-01"
@@ -2548,7 +2543,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-9",
-      "content_sha256": "110cf210ce375674e5648087bd2eb0b9b6877a118813d652bf2da9d3ce270747",
+      "content_sha256": "f4912239aa2ee7aaeb02aa61726e33d6d78c1aed667e8df97ec348ac868d06f2",
       "objective_ids": [
         "VC-01",
         "VC-04"
@@ -2556,7 +2551,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-10",
-      "content_sha256": "f9d435d43f0b5eec2ae27118faa43dd4b9c1c11d144098757df86abfeef11239",
+      "content_sha256": "97c809fb57c2bd90bbe80d0d8bb22c4c9296d0f9b55863822fbb2a8eb6d14334",
       "objective_ids": [
         "VC-04",
         "VC-03"
@@ -2564,7 +2559,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-11",
-      "content_sha256": "300cef132d432562a99c5d825882fd92e0f09fd17d0df56c5e76ea51ce672a7f",
+      "content_sha256": "ee508df5608cc7fe14c15613e06ecc83c087f97434fb712e0b6404de5eeb9d8d",
       "objective_ids": [
         "VC-04",
         "VC-03"
@@ -2572,7 +2567,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-12",
-      "content_sha256": "40b516554459bc75360eed1dfe2468634ff85a211e15a0671049ab3383e978c8",
+      "content_sha256": "519f1401dc91cd3b63fca68d52089fb8b2a0c7d3bfda74f43f9022bc66d69e09",
       "objective_ids": [
         "VC-03",
         "VC-04"
@@ -2580,7 +2575,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-13",
-      "content_sha256": "5555f9f7da432ede1829cd4805bb6683818e2fc3ec08f13b40c7558bcf36715d",
+      "content_sha256": "a346553caa487e32b887f7602ab2a370a647273125077b7425cff22a109793ad",
       "objective_ids": [
         "VC-03",
         "VC-04"
@@ -2588,7 +2583,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-14",
-      "content_sha256": "99b9d9261df35350a3662f531149defdf8678527c81b104138d74264127d3243",
+      "content_sha256": "deaffd4e366a11e196ca7fa93c80ac612f4a5f80f673afb52dfdd5ef6dc762d0",
       "objective_ids": [
         "VC-04",
         "VC-03"
@@ -2596,7 +2591,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-15",
-      "content_sha256": "57a532bde998e059cdede87c5fb32b85a9b94277f7922f352209427498e59717",
+      "content_sha256": "5d90573d43ac5e59ad81b3ed9ac7f8631c00c38679b6fbabbdfc77958c455c0e",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -2604,7 +2599,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-16",
-      "content_sha256": "50a490b8ef109daa862573198099887211c104fb4094e635f9a63e87e9c71680",
+      "content_sha256": "d5d120f15c5faeef45584bbef24ab5a59b9f66c067b63e6d2ed487d9f266a801",
       "objective_ids": [
         "VC-03",
         "VC-02",
@@ -2613,7 +2608,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-17",
-      "content_sha256": "a6b23a5fc818f155ed00db9e67d345385ba49ceea5bbe6cbe03cd0efffeea038",
+      "content_sha256": "2aade04c7b633c84120ef5b7c521354b06deffee21680e3973f31917f3c4d56e",
       "objective_ids": [
         "VC-02",
         "VC-01",
@@ -2622,7 +2617,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-18",
-      "content_sha256": "07a436965eb76130551c5de5c2eaee152a4bafc8667cd8bc5b736b8796df5a59",
+      "content_sha256": "04c2445dd8c8157016f542f2b63b7bcde3fef3b218c76f0e9ac7c36848e60ce0",
       "objective_ids": [
         "VC-01",
         "VC-02"
@@ -2630,7 +2625,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-19",
-      "content_sha256": "c544fdc104bcbbf458fea7019c059c37dbf2ad5012ccc1ff953ac805dae2b680",
+      "content_sha256": "91c79b5ea038daa481358261c4e26dd420db1da7ca089f6fa033efff57eb51b2",
       "objective_ids": [
         "VC-03",
         "VC-01",
@@ -2639,14 +2634,14 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-20",
-      "content_sha256": "60ccad50e56d8ea33802a7ba8274f0058b922fb3f9ef7999ffa1e52f5c1e8b97",
+      "content_sha256": "f7f8c1df3a091e927aabbcc537d8dc0efeae0a94487cb63eaf6c4a985f0fcd7f",
       "objective_ids": [
         "VC-02"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-21",
-      "content_sha256": "d4f6e70adc34a9f6a3a12e584f353dd55c094be043eb0343fcb759450585fb59",
+      "content_sha256": "c626f952650023f403732b02501b1bec92b7039e874bb1b0e81c67cf2060fa02",
       "objective_ids": [
         "VC-01",
         "VC-02",
@@ -2655,7 +2650,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-22",
-      "content_sha256": "0ae5483c9816b34e1301ba98c7a0ad60c29bd4b431ad0f40d81d5d617cc61bcf",
+      "content_sha256": "2fd34b332232cb825fb2e49389066fdd5b7fec4c5b17b6b50afaed948aeade69",
       "objective_ids": [
         "VC-02",
         "VC-03",
@@ -2664,7 +2659,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-23",
-      "content_sha256": "3245dc673924abb5dfe64683e4845f195b7c011f36c5ae0c86417c638458c34e",
+      "content_sha256": "92cbcd396b88d53295540a69f3650e046de70593235c8661583f702633c32866",
       "objective_ids": [
         "VC-02",
         "VC-04",
@@ -2673,7 +2668,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-24",
-      "content_sha256": "a4bd88d7cb9da08f4b0fc94e31cee3775ae711ea99398366690d2942ee3670cc",
+      "content_sha256": "d11e0986476ba8498fe4b7cce8e4e84c27cb75fa7a7b1c3fbf51bbc5979db785",
       "objective_ids": [
         "VC-03",
         "VC-01",
@@ -2682,7 +2677,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-25",
-      "content_sha256": "378fba2ba034f2fe05dffeeb648e5f5031711d6dd59ceaa605207419f5108592",
+      "content_sha256": "25d3b7c26845767a9ff91b04dc147ed2834b7e4b0510ce21918cbd15b8c933bc",
       "objective_ids": [
         "VC-04"
       ]
@@ -3022,7 +3017,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-1",
-      "content_sha256": "c14ee3877fcd50d3c4a1528099769388db38af09e364be2f0811d8acc4491226",
+      "content_sha256": "fa77aebbf1054544bad39d3ac129be01b4b4ecbac1f55c9b54abeaba10d3275e",
       "objective_ids": [
         "VC-01",
         "VC-03",
@@ -3031,7 +3026,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-2",
-      "content_sha256": "b0d15f15321f222eb34878d409b7ee362870328f7da5421dd7ca36c9de829f11",
+      "content_sha256": "bff6ce2e93cc56d57fec1fc28300ec05ae1f059bd4662b557587f6d156c237b6",
       "objective_ids": [
         "VC-03",
         "VC-02",
@@ -3040,7 +3035,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-3",
-      "content_sha256": "b88b2a24261de25ac9a6a6d4e431fa56453e1b9d610c60f87fa079708ae5dd3f",
+      "content_sha256": "59f82b4ab77476d8ab1598562d0ec35f5476b375bb9934a0987d5410cc83fdbc",
       "objective_ids": [
         "VC-02",
         "VC-01"
@@ -3048,7 +3043,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-4",
-      "content_sha256": "121ada08824932b6116ae716c15a3496e0744bcb9aab3f0f59a067b788920c0f",
+      "content_sha256": "591f5020f0b425f6beead046615a2293ff81bc8aa85bb03776a3705571a86524",
       "objective_ids": [
         "VC-01",
         "VC-02"
@@ -3056,7 +3051,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-5",
-      "content_sha256": "913deddf1d29d2e83aef426ed3472fe02cdaba890d7fad42af796876e7d3af26",
+      "content_sha256": "4e9a840a251832933ae179e0761ac7e72be71c5245671f5676b03402ab49c68e",
       "objective_ids": [
         "VC-02",
         "VC-03"
@@ -3064,7 +3059,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-6",
-      "content_sha256": "74c35acec6d64bcc4b207c9058395fa0a55c945ac13ac72a0ff7444393cda524",
+      "content_sha256": "97081eb15a016485ef6e2632a67074f40ba5937c811edd27adc1c246f33fc912",
       "objective_ids": [
         "VC-02",
         "VC-03",
@@ -3073,7 +3068,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-7",
-      "content_sha256": "5818c072576ee64b37569dbaa16a3dc54145774b09074b012a83bb16909232b0",
+      "content_sha256": "37d06028ad7882b7c5b5491cf6a28aa3e9af8b944600e69de344a5f845b7f635",
       "objective_ids": [
         "VC-03",
         "VC-04",
@@ -3082,7 +3077,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-8",
-      "content_sha256": "06cdd8bda45c1eead5df678cf6eb341e44e750e466ae68533c70d13e7465c54f",
+      "content_sha256": "5647ce2c84249060250445555bc441f4bda655cd2faca6e1d2be0cdc0cb62abc",
       "objective_ids": [
         "VC-04",
         "VC-01"
@@ -3090,7 +3085,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-9",
-      "content_sha256": "75bc37a909036627db5b72920a9d902128f0e00c9b52737a0e3e451af118a486",
+      "content_sha256": "63cbf1e5bf3973c401f99bdd0569e2767d5b19ba71a41a35bb7cd1c57b38ee48",
       "objective_ids": [
         "VC-01",
         "VC-04"
@@ -3098,7 +3093,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-10",
-      "content_sha256": "a1df988c4a58a2383630dddbad0b1f63559edcfb77d3ace86ad33cfa14e05289",
+      "content_sha256": "c39a0c0719522c2cd68c08789c2abc07a5f17da186f503eb5e734422ee6f2140",
       "objective_ids": [
         "VC-04",
         "VC-03"
@@ -3106,7 +3101,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-11",
-      "content_sha256": "407513b0807ad704219a50ce78166ec44fed414aae337352dd42ddb7d64693ec",
+      "content_sha256": "e1471f6ed3d6180f18fbdf610b40284eaede4ed83484632242dfbecdc608223e",
       "objective_ids": [
         "VC-04",
         "VC-03"
@@ -3114,7 +3109,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-12",
-      "content_sha256": "337328f33834dbbf98cdfb1bd639558acfa71e9fa4821da8a2fb75c19d21834f",
+      "content_sha256": "c6627a557a13be977d78f080c00b6698feb1788d1f07d749dfbde06e059dcdf4",
       "objective_ids": [
         "VC-03",
         "VC-04"
@@ -3122,7 +3117,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-13",
-      "content_sha256": "4e75696671c137074f1b6031ab765c13ddc360d226865d343efa6428f94b2df2",
+      "content_sha256": "c095ab5196139604a25e9a5f97c826d51025b863c0944537a884d0af747bd525",
       "objective_ids": [
         "VC-03",
         "VC-04"
@@ -3130,7 +3125,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-14",
-      "content_sha256": "17d8711b6faf3f31d387610d977cad4c779b352f09c052b9685e68aee0004546",
+      "content_sha256": "092b220b34444c0f350a04c56f49f31f35ba9913dc1b6bb0da67b7ef7b9341d3",
       "objective_ids": [
         "VC-04",
         "VC-03"
@@ -3138,7 +3133,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-15",
-      "content_sha256": "f7b91e88a231d220f7c6cd0c133a7597312e43772e721d7fdacd71b0aa928ae2",
+      "content_sha256": "f6acfffd83daf619a6025ef32a1616df46d6b1c8819779488375d735b54d933e",
       "objective_ids": [
         "VC-03",
         "VC-02"
@@ -3146,7 +3141,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-16",
-      "content_sha256": "420552722af8bf90ad5c7de218b2c073e7d22b55c66711b837c8600d553eb578",
+      "content_sha256": "040c45acee63c259b3cf6e15c6ab8185900d21ac5e4eedb139d6bcc2ef88fa2a",
       "objective_ids": [
         "VC-03",
         "VC-02",
@@ -3155,7 +3150,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-17",
-      "content_sha256": "84dc02b8221e478eed65a1e095102046fac2c0504fdfa7a909c184653d326c4e",
+      "content_sha256": "1b93fc339897d8c6c8745e99e56a9c81338ba33ef0605c63907fba9d3ebdde39",
       "objective_ids": [
         "VC-02",
         "VC-01",
@@ -3164,7 +3159,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-18",
-      "content_sha256": "9737b5cb6eac9ffd978d85bf63388694d9011fbe513ec8fe4ba24526cb00813c",
+      "content_sha256": "385486a07310efdde010a0d6ed95a2e2875cf93c771f1c38394b32779b257ca5",
       "objective_ids": [
         "VC-01",
         "VC-02"
@@ -3172,7 +3167,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-19",
-      "content_sha256": "a533bd42caa528279069aac08a0fceb2446a20d97372524cc1c7f4859b32d70d",
+      "content_sha256": "01e3ea121fcff2a79d996758ac06918cbe2dc921495586b7fa01d2f161c8c4b0",
       "objective_ids": [
         "VC-03",
         "VC-01",
@@ -3181,14 +3176,14 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-20",
-      "content_sha256": "9907c2fa453ebb4dc7e98b816b4c532c2317dde48b6b771eab48c17d55c694ea",
+      "content_sha256": "95a187117e5f42998a48e8045f315653bbfb685274be8a9222976ae80be92934",
       "objective_ids": [
         "VC-02"
       ]
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-21",
-      "content_sha256": "3023cfce1d0b653ae77c0846eb2239d1b8afbd170520ce37397f5ecdd2ee4439",
+      "content_sha256": "df369a790ebfffd3c51b913ffee302014487859e90ea0aab9877e37bb83a8f1a",
       "objective_ids": [
         "VC-01",
         "VC-02",
@@ -3197,7 +3192,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-22",
-      "content_sha256": "827a2e15be413e4aabcaefb4718ed31d2250554801bd19e1b7f32b404da41589",
+      "content_sha256": "3b8c0dc31d7ba45f3e22dbafa4abede3ad629a331fa3fcf6e585a825a1b8dddc",
       "objective_ids": [
         "VC-02",
         "VC-03",
@@ -3206,7 +3201,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-23",
-      "content_sha256": "4732d88fcd6c057795d0ea04f12f86b945ce56a13abe0b6d86dd715162ca76e3",
+      "content_sha256": "5e191d8bcf74bbf4a498504862c8a1b1da0b43332bb4c85ee482a7a9aede914c",
       "objective_ids": [
         "VC-02",
         "VC-04",
@@ -3215,7 +3210,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-24",
-      "content_sha256": "c73268e95485fb4f999021e3859545fa5e5022f5b0943c105da125b7a1701c9a",
+      "content_sha256": "b91dfe673a66a5093380c580c75119ddd1d8704180c8a8ef5ef6dab063eff265",
       "objective_ids": [
         "VC-03",
         "VC-01",
@@ -3224,7 +3219,7 @@
     },
     {
       "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-25",
-      "content_sha256": "eb314745671629df117a7f1adb87052e6d25a523ae18e1d47d920d0f3859703a",
+      "content_sha256": "d144228cfeeea237ebc7f344d39c00a080ce94ed6985de93cd8671216646f887",
       "objective_ids": [
         "VC-04"
       ]

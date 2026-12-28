@@ -58,7 +58,26 @@ propias|propias|fiel|reformulación
 `.trim().split('\n').map(x=>x.split('|'));
 const terms='horario periodo registros banco planta llave claro corriente hoja raíz instrumentos sensibilización discrepancia ambiguo conciso implícito contrastar respaldar matizar inferir pertinente coherente literal provisional exhaustivo confusores incidencia procedencia polisemia connotación denotación ambivalente subyacente disonancia sesgo extrapolar operacionalizar circunscribir contingente refutar dilucidar taxativo anacrónico intertextual paráfrasis'.split(' ');
 function unique(list,test){const matches=list.filter(test);assert.equal(matches.length,1,JSON.stringify(matches));return matches[0]}
+// Reutilizar las 36 acepciones del oráculo Vitest. La lectura se limita a
+// los patrones literales y excluye el título, el ID y la posición de la ficha.
+const lexicon=new Map(Array.from(readFileSync('src/test/rdg-vocabulary-m3-construction.test.tsx','utf8').matchAll(/^  ([a-záéíóúñ]+): \/(.+)\/,$/gmu),m=>[m[1],new RegExp(m[2])]));
+assert.equal(lexicon.size,36);
 export function interpret(q,mode){
+ if(mode==='construir'&&q.passage.includes('Término: «')){
+  const targets=[...q.passage.matchAll(/^Término: «([^»]+)»$/gm)].map(m=>m[1]);
+  assert.equal(new Set(targets).size,3);
+  return targets.map(t=>unique([...q.order.parts,q.order.distractor],v=>lexicon.get(t).test(v)));
+ }
+ if(mode==='clasificar'&&q.claims.every(c=>c.text.startsWith('Fuente '))){
+  const sources=q.passage.split('\n\n');
+  assert.equal(sources.length,3);
+  return q.claims.map(({text})=>{
+   const [,letter,statement,word,meaning]=/^Fuente ([ABC]): («([^»]+)» significa «([^»]+)»\.)$/.exec(text);
+   const s=sources['ABC'.indexOf(letter)];
+   assert.ok(s.startsWith('FUENTE '+letter+'\n'));
+   return lexicon.get(word).test(meaning)?s.includes(statement)?'explicit':'inference':'unsupported';
+  });
+ }
  if(!q.passage.startsWith('FUENTE ')){assert.equal(mode,'quiz');return contrast(q).meaning}
  const cues=q.passage.split(/FUENTE [ABC]\n|CASO DE TRANSFERENCIA · /).slice(1).map(part=>{
   const [,word,detail]=/^«([^»]+)» · (.+)$/.exec(part.trim());

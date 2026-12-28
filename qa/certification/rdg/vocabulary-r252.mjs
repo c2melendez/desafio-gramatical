@@ -15,6 +15,12 @@ export function vocabularyBatch(){
      assert.deepEqual(row.item,revised.get(row.item.id));
      row.objectives=[row.item.id==='reading-intermedio-4-3--quiz'?'VC-01':row.item.id==='reading-intermedio-5-3--quiz'?'VC-02':'VC-03'];
     }
+    // «Provisional» se limita a la condición pendiente (mesas, permisos,
+    // nuevas pruebas). No exige comparar certeza entre fuentes como VC-05.
+    if(!row.old.sourceContrast&&level==='intermedio'&&row.objectives.includes('VC-05')){
+     assert.match(row.item.passage,/provisional/);
+     row.objectives=[...new Set(row.objectives.map(o=>o==='VC-05'?'VC-04':o))];
+    }
     rows.push(row);
    }
   }

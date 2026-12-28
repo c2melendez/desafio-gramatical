@@ -375,7 +375,7 @@ function candidate(q:Seed,mode:Mode,refs:Card[],k:number,occupied:Set<string>){
   return 'FUENTE '+'ABC'[i]+'\n«'+word+'» · '+detail;
  });
  const words=refs.map(x=>'«'+x.word+'»').join(', ');
- const model={id:q.id,level:q.level,subtopic:subject,title:'Lectura de '+words,passage:parts.join('\n\n'),
+ const model={id:q.id,level:q.level,subtopic:subject,title:refs.length===3?'Análisis comparativo de tres textos':'Lectura de '+words,passage:parts.join('\n\n'),
   ...(many?{sourceIds}:{}),reviewStatus:'editorial-draft'};
  const first=refs[0];
  let explain=refs.map(({word,meaning,scene,fact,example,wrong},i)=>{
@@ -432,9 +432,9 @@ function candidate(q:Seed,mode:Mode,refs:Card[],k:number,occupied:Set<string>){
   const yes={text:gloss(b,b.meaning),tag:'inference',explanation:'De «'+b.fact+'» se deduce «'+b.meaning+'» por sustitución.'};
   const no={text:gloss(c,c.wrong[k%3]),tag:'unsupported',explanation:'La pista «'+c.fact+'» apunta a «'+c.meaning+'». La interpretación propuesta cambia ese sentido.'};
   const alt=(x:Card,valid:boolean)=>({text:gloss(x,valid?x.meaning:x.wrong[(k+1)%3]),tag:valid?'inference':'unsupported',explanation:'En «'+x.fact+'», el sentido que conserva la situación es «'+x.meaning+'». La frase lo sugiere mediante la acción o el contraste.'});
-  const firstClaim=k%3===0?direct:alt(a,k%3===1);
-  const third=k%5===2?alt(c,true):no;
-  return {...model,question:'Clasifica las afirmaciones según las pistas de cada lectura.',claims:rotate(k%2?[yes,firstClaim,third]:[third,firstClaim,yes],(k+Math.floor(k/3))%3)};
+  const firstClaim=refs.length===2||k%3===0?direct:alt(a,k%3===1);
+  const third=refs.length!==2&&k%5===2?alt(c,true):no;
+  return {...model,question:'Clasifica las afirmaciones según las pistas de cada lectura.',claims:rotate(k%2?[yes,firstClaim,third]:[third,firstClaim,yes],refs.length===2?k%3:(k+Math.floor(k/3))%3)};
  }
  const tiles=refs.map(x=>x.meaning);
  if(tiles.length===1)tiles.unshift('«'+first.word+'»',first.example);
@@ -452,8 +452,17 @@ export function vocabularyLevel(level:Level,mode:Mode,source:ReadingItem[]){
  const occupied=new Set(pool.filter(q=>q.sourceIds?.length===3).map(q=>q.sourceIds!.map(id=>lookup.get(id)!.word).sort().join('|')));
  return pool.map((old,k)=>{
   const refs=(old.sourceIds??[old.id]).map(id=>lookup.get(id)!);
-  const item=old.sourceContrast?old:revised[old.id]??candidate(old,mode,refs,k,occupied) as ReadingItem;
+  const item=old.sourceContrast||(mode!=='quiz'&&refs.length===3)?old:revised[old.id]??candidate(old,mode,refs,k,occupied) as ReadingItem;
   const objectives=[...new Set(refs.map(x=>x.objective))];
   return {item,old,mode,objectives};
  });
+}
+
+// Las siete bases revisadas usan otros pasajes. Para sus composiciones se
+// conserva el sentido del testigo literal que aparece en cada fuente visible.
+export function vocabularySource(level:Level,ids:string[],id:string){
+ const pos=ids.indexOf(id);
+ if(pos<0)throw Error('Fuente ausente '+id);
+ const {word,scene,meaning}=base[{principiante:0,intermedio:10,avanzado:25}[level]+pos];
+ return {text:'«'+word+'» · '+scene,meaning};
 }

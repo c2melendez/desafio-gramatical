@@ -5184,6 +5184,21 @@
         },
         "status": "REVIEW",
         "next_action": "Validar M4 por SHA y obtener Pages del checkout integrado. Verificar admisiones individuales por 7.11."
+      },
+      "exception": {
+        "reason": "C02 y M0, regresión material",
+        "run": 52409883057,
+        "job": 162119188240,
+        "checkout": "bd2361615ece85ec603ce7cdcd1a52917f3103c2",
+        "queue": 18098376021,
+        "baseline": "5d369f79e4056d85b0a202d890ffa5a63a2d77fd",
+        "c02_before": 152,
+        "c02_local_after": 0,
+        "derived_checked": 1785,
+        "retained_m3": 100,
+        "classification_three_distinct": 75,
+        "mapped_vc04": 16,
+        "action": "Revalidar M0, C02, M4, Pages y los nueve estratos. Mantener REVIEW por ID."
       }
     }
   },

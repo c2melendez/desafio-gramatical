@@ -23,7 +23,7 @@
     "src/lib/rdg/review-support.ts": "4238c3ee1274be28065a0a0b4454df69afa68e7e",
     "src/lib/main-idea-composition.ts": "dbe42a97732a1648ff0e5c5c32586e14093a7657",
     "src/lib/main-idea-r244.ts": "ee1835ed4e5273982c8bce5bd140cee7a373ea7e",
-    "src/lib/vocabulary-r252.ts": "02fbaeeb2d617e6655c6a250ffaf15119b5cc7f4"
+    "src/lib/vocabulary-r252.ts": "7de851c4c6846d5c48137449f10dd5b849da033f"
   },
   "notes": "Hash de archivo no equivale a comprobación pedagógica ni de compatibilidad de UI. Cambios posteriores exigen actualizar lock tras ejecutar los controles.",
   "change_note": "PR #621 · Vocabulario · M0 fija reading.ts y el proveedor de 414 sucesores. Las 36 huellas R242 se cotejan con sus ledgers.",
