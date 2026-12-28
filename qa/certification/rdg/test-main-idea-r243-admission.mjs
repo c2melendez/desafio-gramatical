@@ -119,7 +119,9 @@ test('IP-03 · 105 composiciones publicadas, cobertura individual y fallo cerrad
  assert.equal(result.records.filter(x=>x.sourceIds.length===3).length,50);
  const index=await loadFront(front);
  assert.equal(index.counts.reusable,141);
- assert.equal(index.counts.review,0);
+ assert.equal(index.counts.review,309);
+ assert.equal(index.counts.selected,450);
+ assert.ok(index.entries.filter(e=>e.queue==="REVISION_SEMANTICA").every(e=>e.manifest.endsWith("-R244.json")));
  assert.equal(index.counts.revalidation,0);
  const wrong=structuredClone(data);
  wrong.decisions[0].content_hash='0'.repeat(64);

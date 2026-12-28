@@ -6,7 +6,7 @@ import {readFileSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {coverageRows, CONTENT_TARGET} from '../../../src/lib/coverage.ts';
-import {pool} from '../../../scripts/inventory-items.mjs';
+import {readingPoolR243} from '../../../src/lib/reading.ts';
 import {MAIN_IDEA_REVIEW} from '../../../src/lib/rdg/main-idea-review.ts';
 
 const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
@@ -44,7 +44,7 @@ export function observeInventory({
     for (const mode of MODES) {
       const row = rows.find(r => r.level === level && r.mode === mode);
       if (!row) throw Error('Celda ausente ' + mode + ' ' + level);
-      const items = pool(row);
+      const items = readingPoolR243(row.level,row.subtopic,row.mode);
       if (items.length !== CONTENT_TARGET[level]) throw Error('Posiciones distintas del objetivo ' + mode + ' ' + level + ': ' + items.length);
       items.forEach((item, position) => {
         records.push({

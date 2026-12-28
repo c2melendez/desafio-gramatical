@@ -39,3 +39,47 @@ test('R244 · no inferir una solución en ausencia de evidencia o ante ambigüed
  assert.throws(()=>solveClaims('Sin texto.',['Un hecho.']));
  assert.throws(()=>solveOrder('Sin texto.',['una','dos','tres','cuatro']));
 });
+
+test('R244 · el proveedor real entrega las 450 huellas y mantiene los 105 derivados de R243',async()=>{
+ const {liveInventory}=await import('./incremental-index.mjs');
+ const {SCOPE}=await import('./idea-principal-inventory.mjs');
+ const models=new Map(),hashes=await liveInventory(SCOPE,null,models);
+ assert.equal(hashes.size,450);
+ for(const {item,content_sha256} of items)assert.equal(hashes.get(item.id),content_sha256,item.id);
+ for(const name of ['36-quiz','composed']){
+  for(const r of JSON.parse(readFileSync('qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R243-'+name+'.json')).items){
+   assert.equal(hashes.get(r.id),r.content_sha256,r.id);
+   const q=models.get(r.id);
+   if(!q.sourceIds)continue;
+   const keys=q.sourceIds.map(id=>{const base=models.get(id);return base.options[base.answer]});
+   assert.equal(q.options[q.answer],keys.length===2?'Lectura A: '+keys[0]+'; lectura B: '+keys[1]:
+    keys.map((k,i)=>'Fuente '+'ABC'[i]+': '+k).join('; '),q.id);
+  }
+ }
+});
+
+test('R244 · M1 reproduce cada expediente y rechaza perfil, calificación o checkout ajenos',async()=>{
+ const {gunzipSync}=await import('node:zlib');
+ const {createHash}=await import('node:crypto');
+ const {prepareR244}=await import('./main-idea-r243-admission.mjs');
+ const {confirmR244Browser}=await import('./main-idea-r244.mjs');
+ const source='qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R244-m1.json';
+ const m=JSON.parse(readFileSync(source));
+ const front=JSON.parse(readFileSync('qa/certification/rdg/continuity-v243.json')).fronts[1];
+ const bytes=gunzipSync(Buffer.from(m.report_gzip,'base64'));
+ const hash=b=>createHash('sha256').update(b).digest('hex');
+ assert.equal(hash(bytes),m.report_sha256);
+ assert.equal(hash(readFileSync(front.selection_paths.at(-1))),m.selection_sha256);
+ const report=JSON.parse(bytes);
+ const p=await prepareR244({front,report,checkout:m.checkout,source});
+ assert.deepEqual(p.native_dossiers.counts,m.counts);
+ assert.equal(p.native_dossiers.counts.SUBMIT_NATIVE_ADJUDICATION,309);
+ assert.equal(p.native_dossiers.counts.PRESERVE_NATIVE_LEDGER,141);
+ assert.throws(()=>confirmR244Browser(report,'0'.repeat(40)));
+ const row=report.records[0];
+ row.profile='mobile';
+ assert.throws(()=>confirmR244Browser(report,m.checkout));
+ row.profile='desktop';
+ row.paths[0].outcomes[0]=!row.paths[0].outcomes[0];
+ assert.throws(()=>confirmR244Browser(report,m.checkout));
+});

@@ -81,7 +81,7 @@ async function prepare(front,preview,historical=false){
 function assembleIdea(front,entries,models,index,context,dependencies,load,dossiers,refs){
  const receipts=[],records=[],pending=[];
  for(const dossier of dossiers){
-  const source_sha256=hash(readFileSync(dossier.path));
+  const source_sha256=hash(load(dossier.path));
   for(const r of dossier.records){
    const q=models.get(r.id),entry=entries.get(r.id);
    if(!entry||entry.content_sha256!==r.content_sha256){pending.push(r.id);continue;}
@@ -101,11 +101,11 @@ function assembleIdea(front,entries,models,index,context,dependencies,load,dossi
     ...context,receipt_id:r.id+'-'+criterion,kind:'INDIVIDUAL_CRITERION',id:r.id,criterion,content_sha256:r.content_sha256,
     source_ref:dossier.path,source_sha256,...value,...(criterion==='B'?{oracle_status:r.oracle_status}:{})
    });
-   records.push({id:r.id,area:'espanol',tema:'Comprensión lectora',subtema:'Idea principal',level:q.level,mode:'quiz',family:'IP',
+   records.push({id:r.id,area:'espanol',tema:'Comprensión lectora',subtema:'Idea principal',level:q.level,mode:dossier.presentation?r.mode:'quiz',family:'IP',
     sourceIds:q.sourceIds??[],content_hash:r.content_sha256,objective_ids:r.objective_ids,links,PC:r.PC,PF:r.PF,rubric:r.rubric,oracle_status:r.oracle_status,
     criteria_revision:context.criteria_revision,criterion_revisions:Object.fromEntries(CRITERIA.split('').map(k=>[k,context.criteria_revision])),
     semantic_status:'REVIEW',dependency_hashes:dependencies,evidence_fingerprint:{id:r.id,hash:r.content_sha256,source_sha256},
-    stimulus:q.passage+'\n'+q.question,respuesta_esperada:q.options[q.answer],explicacion_verificada:q.explanation,
+    stimulus:q.passage+'\n'+(dossier.presentation?r.prompt:q.question),respuesta_esperada:dossier.presentation?r.response:q.options[q.answer],explicacion_verificada:dossier.presentation?r.explanation:q.explanation,
     variation_justification:r.rubric.G.reason,evidence_refs:refs,
     oraculo_independiente:{status:r.oracle_status,mismatches:0,reason:r.rubric.B.reason}});
   }
@@ -257,4 +257,30 @@ export async function materializeCompositions(data,load=readFileSync){
  assert.equal(prepared.records.length,105);
  const identity={...proof.identity,observations:observations.map(({id,content_sha256})=>({id,content_sha256}))};
  return verifyPublication(prepared,{...proof,identity,observations,decisions:data.decisions,summary:data.summary});
+}
+
+// R244 shares the native assembler. No submitted or published decision here.
+export async function prepareR244({front,report,checkout,source,load=readFileSync}){
+ const {confirmR244Browser,reviewRemaining,reviewItem}=await import('./main-idea-r244.mjs');
+ const {items}=reviewRemaining();
+ const paths=confirmR244Browser(report,checkout,items);
+ const models=new Map();
+ const index=await loadFront(front,load,scope=>liveInventory(scope,null,models));
+ const dependencies=JSON.parse(load(front.contract_path)).dependency_hashes;
+ const {current}=currentAdjudicationContexts(front.block_id,dependencies);
+ const entries=new Map(index.entries.map(x=>[x.id,x]));
+ const seen=new Set();
+ const records=items.map(row=>{
+  const {item:q,mode}=row;
+  assert.deepEqual(models.get(q.id),q,q.id);
+  const fingerprint=JSON.stringify([mode,q.sourceIds?.slice().sort()??[q.passage]]);
+  assert.ok(!seen.has(fingerprint),'permutación de fuentes '+q.id);
+  seen.add(fingerprint);
+  return reviewItem(row,paths);
+ });
+ const prepared=assembleIdea(front,entries,models,index,current,dependencies,load,[{path:source,records,presentation:true}],
+  [source,front.contract_path,front.plan_path,root+'main-idea-r244.mjs',root+'main-idea-r243-admission.mjs','src/lib/main-idea-r244.ts']);
+ assert.deepEqual(prepared.pending,[]);
+ assert.equal(prepared.records.length,309);
+ return prepared;
 }

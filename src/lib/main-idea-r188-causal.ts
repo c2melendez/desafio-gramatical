@@ -1,7 +1,7 @@
 // R188: reviewed causal repairs, bound to the visible passage and claim.
 // Candidate projection only; no change to prior runtime or certification ledger.
 import type {Level} from './grammar';
-import {readingPool,type ReadingItem,type EvidenceTag} from './reading';
+import {readingSeedPool as readingPool,type ReadingItem,type EvidenceTag} from './reading';
 import {m2ReadingPool} from './m2-reading';
 import {m3ReadingPool} from './m3-reading';
 type Review={id:string;passage:string;claims:{text:string;tag:EvidenceTag;reason:string;replacement?:string}[]};

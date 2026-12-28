@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {basicMainIdeaChoiceCandidates} from '../../../src/lib/main-idea-basic-choice-repair.ts';
 import {intermediateMainIdeaChoiceCandidates} from '../../../src/lib/main-idea-intermediate-choice-repair.ts';
-import {readingPool,readingSeedPool} from '../../../src/lib/reading.ts';
+import {readingPoolR243 as readingPool,readingSeedPool} from '../../../src/lib/reading.ts';
 import {IDEA_CUES,independentMeaning} from './main-idea-r243-remaining.mjs';
 
 const path='qa/certification/rdg/candidates/ESPANOL-01-Idea-principal-R243-19-contrast-redesign.json';
