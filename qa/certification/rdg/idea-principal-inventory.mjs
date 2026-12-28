@@ -166,3 +166,54 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   writeFileSync(join(ROOT, PATHS.evidence), JSON.stringify(inventory, null, 2) + '\n');
   console.log('ADM_IP03_R243_INVENTORY ' + JSON.stringify(summary));
 }
+
+// Private M1. Preserve the served IDs and passages. No reclassification by
+// title, no change to the native selection or inherited semantic decisions.
+import {mainIdeaClassificationR188} from '../../../src/lib/main-idea-r188-causal.ts';
+import {mainIdeaReconstructionR214} from '../../../src/lib/main-idea-r214-reconstruction.ts';
+
+export function projectSourceDecisions(){
+ const repairs=new Map(mainIdeaReconstructionR214().map(q=>[q.id,q]));
+ const records=[];
+ for(const level of LEVELS)for(const mode of ['clasificar','construir']){
+  const served=pool({...SCOPE,level,mode});
+  const cohort=mode==='clasificar'?mainIdeaClassificationR188(level):served.map(q=>repairs.get(q.id)??q);
+  const base=new Map(cohort.filter(q=>!q.sourceIds).map(q=>[q.id,q]));
+  for(const [i,q] of cohort.entries()){
+   const prior=served[i];
+   if(q.id!==prior.id||q.passage!==prior.passage||q.level!==level)throw Error('Fuera de alcance '+q.id);
+   const sources=(q.sourceIds??[]).map(id=>base.get(id));
+   let candidate=q;
+   if(sources.length){
+    if(![2,3].includes(sources.length)||new Set(sources).size!==sources.length||
+       sources.some(s=>!s||!q.passage.includes(s.passage)))throw Error('Fuente no demostrada '+q.id);
+    if(mode==='clasificar'){
+     // Select the actual statements, never rewrite their truth labels.
+     // For two texts, A contributes two distinct statements. B may repeat
+     // either category. No visible prefix distinguishes the two A choices.
+     const slots=sources.length===2?[0,1,0]:[0,1,2];
+     const seed=sha(sources.map(s=>s.passage));
+     const used=new Set();
+     const claims=slots.map((source,j)=>{
+      const available=sources[source].claims.filter(c=>!used.has(c.text));
+      const chosen=available[parseInt(seed.slice(j*4,j*4+4),16)%available.length];
+      used.add(chosen.text);
+      return {...chosen,text:'Fuente '+'ABC'[source]+': '+chosen.text};
+     }).sort((a,b)=>sha(a.text).localeCompare(sha(b.text)));
+     candidate={...q,claims,question:'Clasifica cada afirmación por la evidencia de su fuente. Las categorías pueden repetirse.',
+      explanation:claims.map(c=>c.text+' '+c.explanation).join(' ')};
+    }else{
+     // Every step now refers to ALL texts. A/B/C cannot encode step order.
+     const together=pick=>sources.map((s,j)=>'ABC'[j]+': '+pick(s)).join('\n');
+     const parts=[0,1,2].map(k=>together(s=>s.order.parts[k]));
+     const explanation=together(s=>s.order.explanation);
+     candidate={...q,order:{parts,hint:'Ordena las fichas para pasar de las pruebas de cada texto a una síntesis fiel. Revisa todas las fuentes en cada ficha.',explanation},explanation};
+    }
+   }
+   records.push({id:q.id,mode,level,previous:sha(prior),content_sha256:sha(candidate),candidate,
+    sourceIds:q.sourceIds??[],semantic_status:'REVIEW'});
+  }
+ }
+ if(records.length!==300||new Set(records.map(r=>r.id)).size!==300)throw Error('Inventario incompleto');
+ return {active:false,new_pass:0,records};
+}

@@ -312,5 +312,3456 @@
     "m2-reading-vocabulario-en-contexto-quiz-avanzado-24",
     "m2-reading-vocabulario-en-contexto-quiz-avanzado-25"
   ],
-  "new_pass": 0
+  "new_pass": 0,
+  "source_decisions_preview": {
+    "date": "2026-12-28",
+    "observed_base": "16d60ec03a13f6fb5b2ea35a4010016a180565ff",
+    "authority": "INVENTORY_FREEZE_NO_PASS",
+    "active": false,
+    "new_pass": 0,
+    "review": 300,
+    "changed": 291,
+    "unchanged": 9,
+    "method": "projectSourceDecisions() recupera R188 y R214. Conservar 45 bases de clasificación y contrastar por evidencia las subdecisiones de dos o tres fuentes. En construcción cada etapa debe consultar todas las lecturas. En ambos casos falta adjudicar A–H por identidad. No equiparar clasificación de evidencia con identificación de la idea principal.",
+    "observation": "Chromium 141.0.7390.0 local, Playwright 1.56.1 y componentes ReadingDetective y ReadingReconstruct. Prueba aislada por clic DOM, acierto y error por ID, devolución, avance y ancho 1365 × 768 y 390 × 844. 1200 recorridos. No prueba de teclado ni de lector de pantalla, dispositivo físico, CI, eficacia o publicación.",
+    "observations_sha256": {
+      "desktop": "5ef392991debeab7ddc706601e5db9f6138eda2250a54ad82462395645f07d00",
+      "mobile": "5ef392991debeab7ddc706601e5db9f6138eda2250a54ad82462395645f07d00"
+    },
+    "records": [
+      {
+        "id": "reading-principiante-0-0--clasificar",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "23fbefc820a9a2903d2ea8ea7f9effcd2c1d642993d6a7e1089e94b498fadbbd",
+        "content_sha256": "fc57712ffdcf5d6bb0ccdb72b613bc911b36edacd0c986b3e0189f7b7e05e2f9",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-principiante-1-0--clasificar",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "99c1d35f3690e8ed9560caea055adbe96243195ae5d012409c65c32523254709",
+        "content_sha256": "5de05d630988f7e035c8086a063559808092ae5e35bf03851c4e6a2f1e9f52e5",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-principiante-2-0--clasificar",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "26c12ca66380767d3c29ad7c484c858287d5e7cc0be373c9fad4a13ef3fa9357",
+        "content_sha256": "41a4b71bc10573810f2df5b7f9df0c76f496ec6cd03b09391c30358c2177d486",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-principiante-0",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "29b0c9b69481a5d831a512dc44013b78b4d4b480a255cb4c32d8f3f87f5b7862",
+        "content_sha256": "fcf141ed1171444de17cbafdae898cbeea28d80f9f3ae341285e82d58445d80e",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-principiante-1",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "cea8b1fef5fdb5026c82f5393f0adf54c8f3487cf2cc12034567e6ba0ee9b1df",
+        "content_sha256": "2297864126590e0af4d70ceaace46d40a2cb4e8a644aa07b255691fe982f2a48",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-principiante-2",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "84f0879f8fdf209ec054a7a9c5b5f45e4afe1b91e9fda167d0759bcf58fe4e62",
+        "content_sha256": "6479d2846e9c439bd47a6d2abe844d4dbdb7d883fc92d0475a47d505a2e201f6",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-principiante-3",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "a05435149d2559ae6651b80bdfc0f5c8c7b14f38482fc9aa70b119a0afe0160b",
+        "content_sha256": "372f5523efd030a3e2faffe41b4cdd5ad73816326b93c64143bd249b20b61aea",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-principiante-4",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "fbfb5fb369bdc75a7e4e28187472ab7e17bd13b0f5716c01b68add1001a6f1f0",
+        "content_sha256": "4955f6a10381bead8aa70a489bfb6a8b040044aa80435f64895a9b4a4b0b01b7",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-principiante-5",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "585309e798b8eee7adcc4f55c655705162e853aa04163172028612d31db65d93",
+        "content_sha256": "3e1d75fee0b04e17fedad9ce6015ad28b8c2335c70c3a8a28ec9d74394fb0f19",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-principiante-6",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "5de34dbd8af5ca9029483acc75c735eb5da10c6024e55041dcd550403682e37f",
+        "content_sha256": "14c4500aec263515ae19da3475d5456d6377351ef47b2c3710b5fbe52477fda0",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-principiante-1",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "e3a3de45ef7fa53efcc64725ba37fb29e26ab65a575394406f9971f201c9337a",
+        "content_sha256": "743bc82c808eb1af367abf92c2a80e659464766aac8d0f4356f7d20883dc0122",
+        "sourceIds": [
+          "reading-principiante-0-0--clasificar",
+          "reading-principiante-1-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-principiante-2",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "5ce6bfd1ab17ac2a153d7e70afe12c64098b26ea35e72f502f6481d9135813b2",
+        "content_sha256": "712325b51a1a72db0681fe94e5ae15cd539287775bf435fc82a6b54b7a868653",
+        "sourceIds": [
+          "reading-principiante-1-0--clasificar",
+          "reading-principiante-2-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-principiante-3",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "e7641929adbb74494a0582ede0b1ec4899828863a13ce05a8f1df38c4372ffd1",
+        "content_sha256": "5cbaa6ba9e8df2b667a85c2cdb83c2ddc3cf77b3e775135c9269bc9696fdfc6a",
+        "sourceIds": [
+          "reading-principiante-2-0--clasificar",
+          "reading-main-detective-v1-principiante-0"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-principiante-4",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "080f83dd28317f3211b26698c2174f7c5d19a5da980cfc7f5360eb00af455648",
+        "content_sha256": "8e6fc8fd9ef1cd9b51caa5be9f6fdb9953295fce5001b3d89ab7883b4ab03f30",
+        "sourceIds": [
+          "reading-main-detective-v1-principiante-0",
+          "reading-main-detective-v1-principiante-1"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-principiante-5",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "32600ab40ca6832af7af4e10652a6aa8af01922779e0e198692f9d02426f95b3",
+        "content_sha256": "cfe5e6775f1f0d2fe11cbb9fab183db6c0ab2d1fcf011845bd22f29e91b5e15e",
+        "sourceIds": [
+          "reading-main-detective-v1-principiante-1",
+          "reading-main-detective-v1-principiante-2"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-principiante-6",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "97352df256d92a9eff0362d9a89f11ef540a631862df08c71ee5322da1f9306e",
+        "content_sha256": "6a30c0e8b5e108c5d9fa31583f266730b3065fa5e8f966f8cf54b3f05058c1f2",
+        "sourceIds": [
+          "reading-main-detective-v1-principiante-2",
+          "reading-main-detective-v1-principiante-3"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-principiante-7",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "63baf0c39340af4fb638deb6ed06d364f63787470b47ce0f53c9e4ae6eaf5c9e",
+        "content_sha256": "4d072a7953452a776720dbef92c35ff4e98e4f2e793c8f3aa70bd2cf078967dc",
+        "sourceIds": [
+          "reading-main-detective-v1-principiante-3",
+          "reading-main-detective-v1-principiante-4"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-principiante-8",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "5614d8c70e0ad5fde9b9d39470c351d0f8b48c60f894f7324dceee5f29566bbe",
+        "content_sha256": "fdd85f0694dfafd41205fb2963187c1b2da28faeffb92aab2d3c288070e22184",
+        "sourceIds": [
+          "reading-main-detective-v1-principiante-4",
+          "reading-main-detective-v1-principiante-5"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-principiante-9",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "62c84d5aa0ce1c35525566bfae97bb6594c03b427dd78a138e1b5ec302b66928",
+        "content_sha256": "7858d24c2c989738a3c540a84a84c64a2fe776265eb87b7739ea5d3344fda76a",
+        "sourceIds": [
+          "reading-main-detective-v1-principiante-5",
+          "reading-main-detective-v1-principiante-6"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-principiante-10",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "3e45cb3f5ea16396c45bbb525c79b7d0395b000d31019986e97bf04f7c4dfaf9",
+        "content_sha256": "f43f42757357813db6770f6d667e124729d8cbeed8d0388c9f98e11f41e6b41e",
+        "sourceIds": [
+          "reading-main-detective-v1-principiante-6",
+          "reading-principiante-0-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-principiante-1",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "923ce3c637949bd6c45df84302e6cc79e7a08e2d4fa2daeef45d74c720426f91",
+        "content_sha256": "2f11c74c56d90a0c7c4dca5f3ac413042af1bf0172cca60160c0a252a47406ee",
+        "sourceIds": [
+          "reading-principiante-0-0--clasificar",
+          "reading-principiante-1-0--clasificar",
+          "reading-principiante-2-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-principiante-2",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "40cb69e22d8abd74404b40165118e54b35f24a4b004502489e736728d2b8e9b3",
+        "content_sha256": "bd974e46dcbc46486ee204c747fc5f336c1bf4e51f95b249f2f5da1102295a87",
+        "sourceIds": [
+          "reading-principiante-1-0--clasificar",
+          "reading-principiante-2-0--clasificar",
+          "reading-main-detective-v1-principiante-0"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-principiante-3",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "c79bf03599df2b83387806fe3f6ec6cf04369819d087c3412a04f4cd0f406885",
+        "content_sha256": "7f440a0aaef1626912a65554e2825e1c2a96f8e7cdee517956460dcba777ca32",
+        "sourceIds": [
+          "reading-principiante-2-0--clasificar",
+          "reading-main-detective-v1-principiante-0",
+          "reading-main-detective-v1-principiante-1"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-principiante-4",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "112d8a6c09572b5f678fc8154720267dc440af03b9c162c77dc9894b6af89963",
+        "content_sha256": "4b025ee3ca85fab72b670cce1dbcfc25b4b3db3ebbc9646f8ad6e1bfb7757769",
+        "sourceIds": [
+          "reading-main-detective-v1-principiante-0",
+          "reading-main-detective-v1-principiante-1",
+          "reading-main-detective-v1-principiante-2"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-principiante-5",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "ad0b66080791918a5926465dbfae5cd7d97b8217e186c38c5390b381d252e242",
+        "content_sha256": "f6e7ba05eb0c6e518d1fad9dc177e445b8dd171a20e90bf680de9e79e41d87be",
+        "sourceIds": [
+          "reading-main-detective-v1-principiante-1",
+          "reading-main-detective-v1-principiante-2",
+          "reading-main-detective-v1-principiante-3"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-principiante-6",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "28f1ba3d74522c6288dde0f9300417c513f42e52d685c2d0d2bbea7d99fab396",
+        "content_sha256": "b74613ce1066e20cee71c6e970fdcc3e290f4f14a2d7721a62febb8b0eb37885",
+        "sourceIds": [
+          "reading-main-detective-v1-principiante-2",
+          "reading-main-detective-v1-principiante-3",
+          "reading-main-detective-v1-principiante-4"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-principiante-7",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "3f567e11fde6f9437010de956a7cea79f4b59bb8e112af95df380184b20e5477",
+        "content_sha256": "3c6b3748b295c2e7f89a1cd0f693ab5a2bbc3d6ab475de145e4b6a2220e53861",
+        "sourceIds": [
+          "reading-main-detective-v1-principiante-3",
+          "reading-main-detective-v1-principiante-4",
+          "reading-main-detective-v1-principiante-5"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-principiante-8",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "7191c66c18f083736599ea5573ea55005b68f104024ea79749c323d1322dc6c7",
+        "content_sha256": "fe67eb459a07fa0964f5b4c9472ff4c33925173ea7023859d32793868b2ff324",
+        "sourceIds": [
+          "reading-main-detective-v1-principiante-4",
+          "reading-main-detective-v1-principiante-5",
+          "reading-main-detective-v1-principiante-6"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-principiante-9",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "9c09ab72a1b81ee14926d734b359b91d18d6127ef66a17b9a0b3190d11d78056",
+        "content_sha256": "00893e2255e83eae706102f2ca050675ff5ba852b3d3bc222cced50f160bc1ec",
+        "sourceIds": [
+          "reading-main-detective-v1-principiante-5",
+          "reading-main-detective-v1-principiante-6",
+          "reading-principiante-0-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-principiante-10",
+        "mode": "clasificar",
+        "level": "principiante",
+        "previous": "0771f72fc5d8de9733f8425adbb38d8d5b1a50391bed3ea8de1e4cd72833f70f",
+        "content_sha256": "a0af98ac9c9ce8ba5bd358e3d6ed5dc679c7ad5d34c6c4eac976457d7bc5d452",
+        "sourceIds": [
+          "reading-main-detective-v1-principiante-6",
+          "reading-principiante-0-0--clasificar",
+          "reading-principiante-1-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-principiante-0-0--construir",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "d63b54792a771b709de9a232b5a1872a6eba4f71581bd799fb4f5c3740e93662",
+        "content_sha256": "d63b54792a771b709de9a232b5a1872a6eba4f71581bd799fb4f5c3740e93662",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-principiante-1-0--construir",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "7cce52fbaf528d41e68ff00b13d9075021213c460f94d7f90e7ca762de9710ab",
+        "content_sha256": "7cce52fbaf528d41e68ff00b13d9075021213c460f94d7f90e7ca762de9710ab",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-principiante-2-0--construir",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "ade9ba5c617d6d8d7b148f36a55b71b4669586c69e11ca67f47cabf743b7e6e4",
+        "content_sha256": "ade9ba5c617d6d8d7b148f36a55b71b4669586c69e11ca67f47cabf743b7e6e4",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-principiante-0",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "dce4c52874a59193f848104aaea42a4439556856635c8f027051132cb2a03f92",
+        "content_sha256": "1620a8d9fe26b9b113c830250013358ed9a63f57f96830b9ba967907f1c8da9b",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-principiante-1",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "1790d9e2a6080ee9fe47bdde4cd03ba62af7ae73b7a23a23623ea8f224fa0e68",
+        "content_sha256": "b1662d2c37e9cc892500c364fcbe2b4b3b904abf92a2847e1b8b1caf7ea1ceae",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-principiante-2",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "d1c30daf0a26ad718bbb9d2eb9db6dd47ed346143a2a3826ffde04df283fa105",
+        "content_sha256": "9359a4d3da98d89700a65e35d4b1dd1c345c4ed0c36a750ba22492f05236630d",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-principiante-3",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "da7d84f7a65afa6ecc451f81fff7a34cf1378f91510c70cc4d28d2ad5025923d",
+        "content_sha256": "b4185c86927d8ac42626d3e9b7471a7b5856766aa89ac49ce4bddc39277ddfac",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-principiante-4",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "c16f0bc3274b00a5c6ccd259063ba8007751f2f498e2b8e52e03a0101121332b",
+        "content_sha256": "2bd74342966e70c3908978dddb32f055ac2fe12deb2182876038e7705fcec834",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-principiante-5",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "ae5913d6ccc2ab92b60f376e44b988a335c22326609ab6f25d9df23197d6f53c",
+        "content_sha256": "1b088aa60101467b1c82172c42267594538e9d9333cf1ad7f2a763d1b4ccaecc",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-principiante-6",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "b1a14a7b8ef075d53ba3f20bc4f4c766c204b8c2126f297032b7366d586805dd",
+        "content_sha256": "f7168df5e619bd1691730f349d559d6ddb142927bb88d60d1cfe38829c03101f",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-principiante-1",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "f3de790dab5b8260b6f9901fd15559d39cbf4880fdd26dd86735b824de44fea3",
+        "content_sha256": "b7d48df58ff7d2e423794ef1c324f97e13febccf0ef61d64d4baadf821236253",
+        "sourceIds": [
+          "reading-principiante-0-0--construir",
+          "reading-principiante-1-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-principiante-2",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "75fdcfeef4bcacd48517342abe367a457308207612587e7353abd61d095c57e8",
+        "content_sha256": "b440b641f7ecdcff9ed6dbe678830e77eb30a837c161be7935cac3471078914b",
+        "sourceIds": [
+          "reading-principiante-1-0--construir",
+          "reading-principiante-2-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-principiante-3",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "6f9a314401d48c10bf806b483045d72d2bc6ace805213bf4fc43917ccced0c43",
+        "content_sha256": "95007b476bf12d891bd4490ab1831c6fb2be2e0b9ffdaa0a74aeaff54cbd952f",
+        "sourceIds": [
+          "reading-principiante-2-0--construir",
+          "reading-main-reconstruct-v1-principiante-0"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-principiante-4",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "d672078d453551920c3e6561826315536e1f2db038ef639f1c11cb8c724951af",
+        "content_sha256": "6c37e789e56b44281cd887c785747b1a4f60867e48410b085ef7004a775adf59",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-principiante-0",
+          "reading-main-reconstruct-v1-principiante-1"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-principiante-5",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "ba637dfeac5a6ef4e752bd4049955493e8d2df5cf2d81fffd1007bc5c621d9de",
+        "content_sha256": "226d06883cb32a12a0f923d42d16c0fc9e750af75f8b09903b495337b256d530",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-principiante-1",
+          "reading-main-reconstruct-v1-principiante-2"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-principiante-6",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "3ec7af9cdfeccb6a63edff96da1fd93d2149e305033cc8974b7aaaa116e41ece",
+        "content_sha256": "9fba05ed82d0cae2d25f0631162768bc8710149a0aec4f6be185771f335537ea",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-principiante-2",
+          "reading-main-reconstruct-v1-principiante-3"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-principiante-7",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "1f4bc1b0c05c4bda6e3e183b5156561b35e19aa13c9b174bdc47a7b312bc5e7c",
+        "content_sha256": "32a51cc032c9f969935d83a8023c37d258b64f3300eeffe84b2282527fcc5cc5",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-principiante-3",
+          "reading-main-reconstruct-v1-principiante-4"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-principiante-8",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "ff9b649a1bac32c5cac6bb1d43db96eebf71888db80249eb1ea6d6669a24056a",
+        "content_sha256": "4562e619e5571d738555044991e72fa09659c75fb192f7ac76e2708b6e875a8f",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-principiante-4",
+          "reading-main-reconstruct-v1-principiante-5"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-principiante-9",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "0c7353c03ba682f9b92c279ac9562c8b4a697a996bc573a832ea4d8aab028593",
+        "content_sha256": "7bc049636221dc02935c3f41b1de213946063aabaf52c2fa9379cef3da0caf69",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-principiante-5",
+          "reading-main-reconstruct-v1-principiante-6"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-principiante-10",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "258deb533c0b6fffb2bc1e046fd02306110ab86c9c4336ff23dbcfa55c893f4c",
+        "content_sha256": "91c0a8c8a6538ba059b312ede5ce57846810b28ceda3f1177dd16d4fe9e3ccdd",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-principiante-6",
+          "reading-principiante-0-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-principiante-1",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "037c459c2b7ee1d533f7feda29478502b65f3781e303e03635def75b4002a53f",
+        "content_sha256": "2086c6b7422678ced755f6e47a44d0b1589725fe66029341dfa945b30366f4a6",
+        "sourceIds": [
+          "reading-principiante-0-0--construir",
+          "reading-principiante-1-0--construir",
+          "reading-principiante-2-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-principiante-2",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "ad02a62cd5dc4053570bdeb3f73e980e8f2b761ab54f96a75aa09768aeeed71f",
+        "content_sha256": "4e1af20ed2b340032abc00e6169c4835286ec22c16caa5ef8211b8cabf5d2ad2",
+        "sourceIds": [
+          "reading-principiante-1-0--construir",
+          "reading-principiante-2-0--construir",
+          "reading-main-reconstruct-v1-principiante-0"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-principiante-3",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "20a7127a2ba34cc7cff64d18d1e2b609f9f60e00a0715415bd92a15d414757fd",
+        "content_sha256": "f365bed396f2824cc256619918eba69f6aa5c44c0c63783ea06d51c346b5ee4a",
+        "sourceIds": [
+          "reading-principiante-2-0--construir",
+          "reading-main-reconstruct-v1-principiante-0",
+          "reading-main-reconstruct-v1-principiante-1"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-principiante-4",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "f06760a225a98a2d292a3bc2c1162afd5ec82d4f342a64638ecfd196d2493a69",
+        "content_sha256": "45ce2aa43b542a1d5dc362592416c5511af79f357ab39a199eefa9ca142d7aa0",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-principiante-0",
+          "reading-main-reconstruct-v1-principiante-1",
+          "reading-main-reconstruct-v1-principiante-2"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-principiante-5",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "67c7e6f83db115e26d2cbc75a43141d3f0a2051acba7e6728125090bbd31b21a",
+        "content_sha256": "d03f3b741f5288a4bb0caa3f0fcfc38cdfd9847989f96ca2563ca82ea94719e0",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-principiante-1",
+          "reading-main-reconstruct-v1-principiante-2",
+          "reading-main-reconstruct-v1-principiante-3"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-principiante-6",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "482f81a4f57863175a47276b6d89590e58612b81a016d371da20dc2e75698500",
+        "content_sha256": "ab77680f243599e1931b33d54d05debaebfb6b0cadaaa6497441c27e14e8841a",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-principiante-2",
+          "reading-main-reconstruct-v1-principiante-3",
+          "reading-main-reconstruct-v1-principiante-4"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-principiante-7",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "44e06fd96d6da9c53d74835e3c54632fbb4eab02c5f21bc56d4543728d283315",
+        "content_sha256": "26ab1b40b2bb39f512757b29ce22936b2c5f2b71a40985d962031a9c911f5cdd",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-principiante-3",
+          "reading-main-reconstruct-v1-principiante-4",
+          "reading-main-reconstruct-v1-principiante-5"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-principiante-8",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "d34af622769282afb12b034aaa2b80087689c721a052c93ef8387c03d5fe07f2",
+        "content_sha256": "45a21a992765eb6535479a1395a6a134e936cc2b1cbf871570578953af5a6e1b",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-principiante-4",
+          "reading-main-reconstruct-v1-principiante-5",
+          "reading-main-reconstruct-v1-principiante-6"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-principiante-9",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "1d960d9d97ec5a4f0e8aaa38f70948532968a547ec45e440e93767d6e6404303",
+        "content_sha256": "b645a1b027e94dfc6c391cbcbc5683bd2c053d7065eb5733a6cae1afc6573ea4",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-principiante-5",
+          "reading-main-reconstruct-v1-principiante-6",
+          "reading-principiante-0-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-principiante-10",
+        "mode": "construir",
+        "level": "principiante",
+        "previous": "ec8609e18018041feda3a71ab77e22d6f814b2e658336095aa190a08fe6bedba",
+        "content_sha256": "e1daeb983549cc232d89aabef4147200d11556e1a9241d2645f0fe903c463a05",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-principiante-6",
+          "reading-principiante-0-0--construir",
+          "reading-principiante-1-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-intermedio-3-0--clasificar",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "d1f24a4b399dd8dd0bb58944acef39eec500d07834a6b7b23e43f7d9f70a604b",
+        "content_sha256": "0fa5e6a195b3ab1b9648c6910630983ce348b763436ffb64843568b7ea3f560f",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-intermedio-4-0--clasificar",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "9540ba73d7a11da87664de6c66a5e6c557d5dd252abd9d0c7f094564fbae249d",
+        "content_sha256": "bf816b1bafaa63bc636547adeb3f01f65ce7eefa52522d92200978977a7d1af5",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-intermedio-5-0--clasificar",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "cb553546d727b4de5417f97af92cdf2ace67b341181b3ce8463ca54252d499c8",
+        "content_sha256": "15c9ff02b27f05c080aea7e906a6dc7b553c3bd63f977ca258664994adfd7253",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-intermedio-7",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "6c27cb3c3af1c200171dded620d0d5e0661c1a043d17bc52f8e297e09f08cce6",
+        "content_sha256": "625333096eb760905a01a595d1c9890e7d1204d26b42da7480c65b25350bfd6a",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-intermedio-8",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "cbe95f229f1c5b982b2f774340103ffa3309148557858b9e33ecec2ad73bfb09",
+        "content_sha256": "d72fabf7801c4d666ec9ce018425d47ecce37f4569456d60bb4f3014422c855c",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-intermedio-9",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "21404aae1003806821c08e964c78aa6b66b6a62d47091212970ce4885996b108",
+        "content_sha256": "4eabc1ef7f35c9d1364192b8f326b2a2c2d6eaf666e5c91f8eede7e33afa5831",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-intermedio-10",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "d8d0f156a2c46654e46ffdec0680bb8b2a3c7ab712bdca81b2346b70afb18905",
+        "content_sha256": "e3dad77fc2b1f87d1ff2bb3176ba23062c8ed5b3e9e0d29db9b63ece604f48bd",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-intermedio-11",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "8e35772d4bc30ec30dd6cc28559d06cc434ce53e74f3c652a639a2243faa4135",
+        "content_sha256": "5fdbc23c761c560d6180bf47d94988f999d01175d41fa1fb56fc11f42996820b",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-intermedio-12",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "fba5be9864e8030b30eda02afb0c28204f7716e5e6234d27e833d2080c2b8057",
+        "content_sha256": "94b226b364cb7c1d3fb49e658ba67480a590978a0cc7422c8f102ecbab56e3cb",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-intermedio-13",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "ee5f3eabbec9b4f6aaa11870d7c1c746399b0c1496553af4c45a51386eee5ff0",
+        "content_sha256": "72dfcb61032f17a13556ee1773c58a6407f40d62b6ebba31e8f3ba0fbf5900f3",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-intermedio-14",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "6801ebd50f4976a1cba6db41d80f87732f8f116ba966140f259ed67b43a5d81e",
+        "content_sha256": "9cd442e030e751c123805cdb38c3b7412c364f1c689f2bb785052e1ee7f2a826",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-intermedio-15",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "97734ee7e207fa402f96b627a20b87adf4fc9a657028201680fc262938af519f",
+        "content_sha256": "467c288ef4147e5e5325b4513a94239b1cf37fdd575b70dcd6edab199faad5c8",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-intermedio-16",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "87daf4f9108cd2668d8400db9ffb2bcf55a0630719e2906a40d507041b2bb0f2",
+        "content_sha256": "98af7b2fcda4d33121dc0e967907427fba6f9094293e65952fd7b911eb8c0ac0",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-intermedio-17",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "20798175f97bd657dc0c7ef2aee0853994b802369c438ce60bb6c8604118301d",
+        "content_sha256": "5be31a2916e10597b7d9bb919dc7ff9c4ae4b84e539463826ec55114655c4a80",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-intermedio-18",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "efd65bbda3d5e35bdca90531e85dabe953fb774e6a37f1fe93cd909015e984cf",
+        "content_sha256": "63787681fa063316a60bb27abc6528dc21e47bb1f2543926ecbeb793df33819b",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-1",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "5992010af7425ce02359d6615dc7044be695302f12ca58d5f885e8d9c0e22fe8",
+        "content_sha256": "3465014679e89bf48085a3aece5ada8ed3a40f8401d91c8302e11e7bbf19e0fd",
+        "sourceIds": [
+          "reading-intermedio-5-0--clasificar",
+          "reading-main-detective-v1-intermedio-8"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-2",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "130e4d82f62e5c285ecbcff79f6496949042d1a21a7c09e9295fb007a6df0afa",
+        "content_sha256": "096c8e6eddac26059c777a8c82b5101288192f857ba6010587459c48e94783d0",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-7",
+          "reading-main-detective-v1-intermedio-9"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-3",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "c18d707792cf1d16cd131bf53c4771e4f7d0c492d42c44b111ce098f696bb61e",
+        "content_sha256": "ff22dcf32bc61320f90506e79ad2e2a801b14db7bcc915629209da7a9b7b514a",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-8",
+          "reading-main-detective-v1-intermedio-10"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-4",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "e36bbcd39586fbd036dce342af4d50986dba94dce7e7d0efe38fa5b0d710079a",
+        "content_sha256": "13cca27c05ce2a6c0e734e7559c6075328f3fc36550d8087ba023df679475adb",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-9",
+          "reading-main-detective-v1-intermedio-11"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-5",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "4f39a98ec7042e299aefbcdafa08ee111c34390434c779cecd24e48f3d4f2fb6",
+        "content_sha256": "473297bd25e877feeefcebfb306efea0f6b8455fd91f70941d70ab07bae106b2",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-10",
+          "reading-main-detective-v1-intermedio-12"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-6",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "e6235dbd11ed903f8f858382b50fe7217a333c5f4ae62c65708843103844b56a",
+        "content_sha256": "990aae872ee7f488206c1b345406667827d6d65e42f480fe95c58584e0d61d38",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-11",
+          "reading-main-detective-v1-intermedio-13"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-7",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "1e5133a0cb05dcb6a6dfc1083e0e76a9262e76ccfcf9bdc4cd5b526783c5dfb9",
+        "content_sha256": "5d4336212932b20cbeb520112f4b0d648fcac1fd7497f4fe8bd8060929e44513",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-12",
+          "reading-main-detective-v1-intermedio-14"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-8",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "5cb88194fe118256e231550bc22b2754b99524501c4e217cd9f6e8986deebfe2",
+        "content_sha256": "292d9ca3be0c566173ca46191a4547109ce671c60f6ed23c48530eda29448bc8",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-13",
+          "reading-main-detective-v1-intermedio-15"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-9",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "0bb49dfe62e6636ad80039718862a7da0224c60e9a093e9765abd2a9ff5a1b61",
+        "content_sha256": "f85bb2387d6167807fcfb431b7c6d90eae6bbc438115da2d9410ef3bc6b5d500",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-14",
+          "reading-main-detective-v1-intermedio-16"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-10",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "abfbb4cf1653e6b5cd430f5a6fc38d76e861fde610de504ddb8dfd1a9f95d863",
+        "content_sha256": "deabd46818cb4c00a0289842ee672528533b088d3b1ba2881fc1e9eb05e8d9bb",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-15",
+          "reading-main-detective-v1-intermedio-17"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-11",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "d99bd98b6b1398feb46eff893c7683d65c46129097b23cfe81373ea965f3e98f",
+        "content_sha256": "d509a922da50f49be3210e36da540590497d309dcb11a7413989b61e1242f544",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-16",
+          "reading-main-detective-v1-intermedio-18"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-12",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "290152644134083d9559b79034abc6f8a938c0ea3e368762e949f4aecc97a67a",
+        "content_sha256": "a2498fe68aca7ad9556c7cb6f63cedb13ef1eb3afb0ed242fc9937f1d577604b",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-17",
+          "reading-intermedio-3-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-13",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "47b9c41454f63666808e9d8a077f2597b1d08d3bcdf99ef3f255d49f134fe5a1",
+        "content_sha256": "ea4a1cd4145e9f3149ada05543bab90c51c535e36a0b41f28843b2cc643aa67c",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-18",
+          "reading-intermedio-4-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-14",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "c4d90e08beb3956ee3a8e6c48f42329f2468a7d1d2eb2d0e0d5cd4ef0794d8ab",
+        "content_sha256": "cbabf969ce148782e91d927bd9920fab5024e35f914581a6e8c9ce33e87a56fc",
+        "sourceIds": [
+          "reading-intermedio-3-0--clasificar",
+          "reading-main-detective-v1-intermedio-7"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-15",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "733e367b0a16297ce9f87b69d4b571b8717f814302fd6b4179346298543f03b2",
+        "content_sha256": "1292b1a7ae1899353c7bb6eb11cc139a3b909f7464bc0ece66bfe58c3a44a546",
+        "sourceIds": [
+          "reading-intermedio-4-0--clasificar",
+          "reading-main-detective-v1-intermedio-8"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-16",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "6826a4e98b1fe6586c0aa4e09df3b1df2c4f40e396d316e35eba47e4bd089bf3",
+        "content_sha256": "e5d7541a99b6beaaa016ca36e6e6a16e4132f60b6168c7a3cea7449e135b4bd5",
+        "sourceIds": [
+          "reading-intermedio-5-0--clasificar",
+          "reading-main-detective-v1-intermedio-9"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-17",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "a6c38bd2b020d40320682b8545778867fee1b7424d06b52ad31a8b53535874c4",
+        "content_sha256": "2a09abf46e9dd4a8511fbaa0636655643e625a3af6eb84d7b4cabd17fa0af456",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-7",
+          "reading-main-detective-v1-intermedio-10"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-18",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "3012af99c98c3ed1800e46d2b3d976149c8ab8b664a3c9913dbf158106194053",
+        "content_sha256": "962b41b5c99108a6f4e79be7f0abe28988ef558d07712194e4d9f2cec541a3bf",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-8",
+          "reading-main-detective-v1-intermedio-11"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-19",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "721b674a7b70fc2854867f66049be8e87f0bf74399c8a066a602e9b69aeace62",
+        "content_sha256": "e8c2f948eef25fade73824b186e4fa1e885924bbfdfd5cb4d0ff9648c36606fb",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-9",
+          "reading-main-detective-v1-intermedio-12"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-intermedio-20",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "d627f8d2866d28057fb9d1ac3bd3d200538de8db34b0968c552c2475891f99db",
+        "content_sha256": "25b186c2106bc2f87e04487bcdd8567678d4491651e2d1aac912a9ac6605378b",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-10",
+          "reading-main-detective-v1-intermedio-13"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-intermedio-1",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "737663c3ab97f497f4a68f84c08757ceaf75f6175f4c3c23e20f8161c6888bbf",
+        "content_sha256": "2769a141e5365bd850e220249cd9fa5e5758e0a278bf2f77e920662984800256",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-8",
+          "reading-main-detective-v1-intermedio-10",
+          "reading-main-detective-v1-intermedio-11"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-intermedio-2",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "3f16639be33b91f4464d8cc585ff0467c263828d7515546f28a3e31b3f312a2c",
+        "content_sha256": "6c4902f54bfaa1416a11d9db1589220d7442d35316a8d548d1111d99b64591a9",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-9",
+          "reading-main-detective-v1-intermedio-11",
+          "reading-main-detective-v1-intermedio-12"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-intermedio-3",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "21779a793416f2b1cb5f0544804117aff41338bb832dc575af701047ad9fc21e",
+        "content_sha256": "f624c14b88c6f98357160f542d7f082f699c04322402b28d22f31d89fe73fac3",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-10",
+          "reading-main-detective-v1-intermedio-12",
+          "reading-main-detective-v1-intermedio-13"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-intermedio-4",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "5bc5e1125ce3dac48e2d007e5a9b85da672d654f1f83b6a6489c4d9b6d9e7146",
+        "content_sha256": "cd628897ca9f301d752852c2c097b045121dd797a50764c069f69a7a84ec1dcb",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-11",
+          "reading-main-detective-v1-intermedio-13",
+          "reading-main-detective-v1-intermedio-14"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-intermedio-5",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "bf885745c814e6ce5d0d9730387a8f462db0a8b6a83f9c9680e9d1e79186422f",
+        "content_sha256": "b78db5e07816a075799215941701e54437148e69ea2bd43badcbe697ccacb1aa",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-12",
+          "reading-main-detective-v1-intermedio-14",
+          "reading-main-detective-v1-intermedio-15"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-intermedio-6",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "81fb9da7613544ccc6e06dae1e462bdc465f81a5d9baadf4ed8b2e6fb88b3fd3",
+        "content_sha256": "acc6fd4cac368d7df11b4748c7459d494d42fd0d20fecc4b21a8c7275214f5a8",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-13",
+          "reading-main-detective-v1-intermedio-15",
+          "reading-main-detective-v1-intermedio-16"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-intermedio-7",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "12319240049aae6fea8f592a382f6c3f9440e3cf45f85d7923e63d7ae44bf29b",
+        "content_sha256": "12ed06d39e908bd6919fbbf14c434362c22ece3b73c10496511b303be46165b8",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-14",
+          "reading-main-detective-v1-intermedio-16",
+          "reading-main-detective-v1-intermedio-17"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-intermedio-8",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "6ef437a86d679fa682db923b6148215fb8dbf1fab892953029b7cf6b6759932b",
+        "content_sha256": "35f5f08bc20c9467d322e99a7a473d38f9c17dcbebcfb82e67dff665a24ad1ef",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-15",
+          "reading-main-detective-v1-intermedio-17",
+          "reading-main-detective-v1-intermedio-18"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-intermedio-9",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "9ae92f5f0c2bd2f350175b8a6af11a91cbe6c8e54860a0b0cf75e9e6924d1134",
+        "content_sha256": "f679a5b22c4db34958b115b2e7b36d243fd8c7860cbd633d0118b010a11f46d6",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-16",
+          "reading-main-detective-v1-intermedio-18",
+          "reading-intermedio-3-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-intermedio-10",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "874b687ef7d9ca39eb9452cf54bf5b1990c2ff3b7db1cabb7afacdeb7b43df14",
+        "content_sha256": "a17c87f3e0f298e6c7aeeb0fbce84db74015078fdb125e5236d39e2f6520f988",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-17",
+          "reading-intermedio-3-0--clasificar",
+          "reading-intermedio-4-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-intermedio-11",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "1be6d401ec5573396b61ab69541b6a4a73401828c348e30b3542bfd87849bd83",
+        "content_sha256": "8d33c3e972b007237d22b8eb9a8b1756213ecedada27c30609a97c1bb6bade95",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-18",
+          "reading-intermedio-4-0--clasificar",
+          "reading-intermedio-5-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-intermedio-12",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "0900a3433b29f43b6f92c0b822f0b6fa70ae51e7c49abb9a7c58188525342923",
+        "content_sha256": "74fb41a4ed3400f099c0eccf5ae71171e5177e911f66402303df54dad8e0f2e1",
+        "sourceIds": [
+          "reading-intermedio-3-0--clasificar",
+          "reading-main-detective-v1-intermedio-7",
+          "reading-main-detective-v1-intermedio-8"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-intermedio-13",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "a0abed6f75e1499b39f03075089e3edef7d7c1441b5c0974f12823cc62ee2402",
+        "content_sha256": "1a28af2474e378b8ae410fb9de74d820f099835dcc4184292b05174e4ec7f78c",
+        "sourceIds": [
+          "reading-intermedio-4-0--clasificar",
+          "reading-main-detective-v1-intermedio-8",
+          "reading-main-detective-v1-intermedio-9"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-intermedio-14",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "e89cbb97d01794902c90eaee466ce2193e0d881f9616a83fcd1f50aedbfe7d50",
+        "content_sha256": "83b1b5755a6467761ae9c0fcaf6adfdf516bfdf1244a048c589f65472d8ff739",
+        "sourceIds": [
+          "reading-intermedio-5-0--clasificar",
+          "reading-main-detective-v1-intermedio-9",
+          "reading-main-detective-v1-intermedio-10"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-intermedio-15",
+        "mode": "clasificar",
+        "level": "intermedio",
+        "previous": "30dfb975f2a7b265c5cccc30a05ecb6d3df525518edc06fa44ed20a0b1973a4c",
+        "content_sha256": "5510ef147decdd661eed7dd9134d871ea9ccaf18d79b3ac6c1a5acf9629d8893",
+        "sourceIds": [
+          "reading-main-detective-v1-intermedio-7",
+          "reading-main-detective-v1-intermedio-10",
+          "reading-main-detective-v1-intermedio-11"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-intermedio-3-0--construir",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "42ad2f807744f691cf31ff7c97275331867fb2ca7e20a49b2edab6c548ef6459",
+        "content_sha256": "42ad2f807744f691cf31ff7c97275331867fb2ca7e20a49b2edab6c548ef6459",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-intermedio-4-0--construir",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "4bdb5b6df98774837ee5874a8f30e530865fd6ed9c4011b191a410d5edac7935",
+        "content_sha256": "4bdb5b6df98774837ee5874a8f30e530865fd6ed9c4011b191a410d5edac7935",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-intermedio-5-0--construir",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "d74318161d15490ce2f621cdf76b78bad1b76eb1fd3bc2502b228628399bc79c",
+        "content_sha256": "d74318161d15490ce2f621cdf76b78bad1b76eb1fd3bc2502b228628399bc79c",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-intermedio-7",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "0295419b373e44dd7d3f6254721c7d479321106e4ef12badf064eb9d28297517",
+        "content_sha256": "a5af7bfee8fdb26f1625afd5106bd4cde9dc7bfd375d306f0aa0ed040515d4f8",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-intermedio-8",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "2cc2894cc392d70322be451132aaee507e4ae3d7d1028c82bb2164225bef1b41",
+        "content_sha256": "9a44f52c663830a688dc1a5075a4844a4c246831c1c7d2d96c75107b9306ef7c",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-intermedio-9",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "96eb353cf83c4dc78619810666f278fd1892ea450ec92bcd165ba5ebce1f2662",
+        "content_sha256": "c90449ac0584614df6070c4706bad60e9306e58e76ee058ab25b81da7919a8d1",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-intermedio-10",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "3f3ee54420baa0d2421d2ccff80eae38d5624445bd11a6eee730dc746af55a7a",
+        "content_sha256": "ece81ede5753e05967eab4a3939e1fa91d58219c9c6f02f79b3f5f55e58aa3b1",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-intermedio-11",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "770b2e4e31d6dbb38e5123fe8854a61a00f2a5c559d61a9e69fbb2a4cc1e16e9",
+        "content_sha256": "87737a2d0967428252d6b269edcccf6edfb2d20cb5826ebbde88dba4bc845296",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-intermedio-12",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "968bf5f047a601a3f0bae304a567fc2f89eca271f423ab0dcbdd526e7e729be5",
+        "content_sha256": "9dbe63955a754a03ebdb1485e36783aad7dc1dbca31663f685c20ff0a2441d2c",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-intermedio-13",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "d73d3fad00e276f3a11f7423e5f4e91a973e7570aaa0637b8e6d9cb1c5c89e0d",
+        "content_sha256": "882b4172297f7481601d6696631e943c2d35db22abb660668279c3801d490dc6",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-intermedio-14",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "32a923566501198ecca8d6efd7edd3f84c5cfe9049f7fea14cb1ae35cbf60116",
+        "content_sha256": "bf202c288108f2ddbf08c61739f7aa1bb7fbcaa2d13042527c3a65b2318a07cc",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-intermedio-15",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "03a1e5321fcf17f5d93bdcb037423dde5a96222c794a1513442e8839b51b62f9",
+        "content_sha256": "cb72f0087526626fd41dc3e5da43ff394501f9ff9611d870885c6e09d477b59b",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-intermedio-16",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "040ef0bf2eaf41bf87e79b27671565a3b6f66f71a7ebcb8cc86b3097c74020c0",
+        "content_sha256": "99d789cfe04c976f9b078af864d6ec578cf959e00c7923728c27be4620b90ef0",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-intermedio-17",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "16e823e051fecbf27c936c5ba2c13e7e64fbc9e4a961a587de26e1785efc606a",
+        "content_sha256": "e9a621468d9a705d370050aeee55403cc51c582e244932c78e82a37f3997846e",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-intermedio-18",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "92f753f4d01be3d04a985d5be8a194e9fbb7adf15936acd496d93335a0815699",
+        "content_sha256": "cde5af01467c96a34708e8f8d2a54f03e0b455b858243e686fd3497a1cb5014a",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-1",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "3d89d3ff54b16cd169ee0c691bea41799b1f3e1a11df0ffea337b6581b5ad420",
+        "content_sha256": "f775bb88e5b3eea2ccfb0786eb6eeb13117c95a804d41feefb6142d1255218e9",
+        "sourceIds": [
+          "reading-intermedio-5-0--construir",
+          "reading-main-reconstruct-v1-intermedio-8"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-2",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "a4463f17a3f3f854857cd021bdd61692b3e5fc7a747a47243f9b5f553e592ada",
+        "content_sha256": "e5fdd4a6da36f1b6222b7f3d5610fa791d1eced87ff94254f37eb419e4b3f9e7",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-7",
+          "reading-main-reconstruct-v1-intermedio-9"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-3",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "28fe16f52db2626938b935dd75bb39fad61d8b1a09923f6cbd48dccb8ddb2c49",
+        "content_sha256": "1a7105be7be5da3d208bf3648e3405430fda3eed4ed0dc0574363bfb516ff2bb",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-8",
+          "reading-main-reconstruct-v1-intermedio-10"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-4",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "5b2e392a0dce35f5d2a71eab7a0e37ebe925cac0e0a0dbfaabadd41160e6a166",
+        "content_sha256": "2f0d42f07ada2bc385c0780a10ced2884e6ef74c92be634f1abe31d816360f45",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-9",
+          "reading-main-reconstruct-v1-intermedio-11"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-5",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "d688fcaa425ab97a02321cabca1dc813a4d3705e4dd91ce70bbc6a578719117d",
+        "content_sha256": "4d969cc92ad766692a1b0c2424906acc3521ff896f9f2e3468a18774f1508493",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-10",
+          "reading-main-reconstruct-v1-intermedio-12"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-6",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "7d045d5b643c012a6c3b398b09c313850ab43e05bc953e8c245fa7aea50d136c",
+        "content_sha256": "1e94e0fd56e1ab8356a2e79e4023857a71f955b13ddddda24d8c862fd2a4d1c5",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-11",
+          "reading-main-reconstruct-v1-intermedio-13"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-7",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "910218c4a46147d4567850a9e2b1ceac6c842247bd6823003eeea8e24c562264",
+        "content_sha256": "5afb33e79df89f2f655640d28cf77d44c2a4db894abc52217aa7c254aca204c5",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-12",
+          "reading-main-reconstruct-v1-intermedio-14"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-8",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "c4c41fe1b8f77dd8d309bffa8b64bc44f46c91546ccc5d9e119dc902bd71f28e",
+        "content_sha256": "4204d20eecf36fdf2fe7029c36166dfba3165b2d5f277d02738b01868a8a36c3",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-13",
+          "reading-main-reconstruct-v1-intermedio-15"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-9",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "efe75088574b7efac2e85405c5291733a487823b33bb0b9bfe74b089ae74be7e",
+        "content_sha256": "bef4827ea69bbd7a0c29554d31802f7b496ab1967b3a3eec3382ecce4de9937f",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-14",
+          "reading-main-reconstruct-v1-intermedio-16"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-10",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "133379dd28092e1c096abcc4c0a5643cb01ce7155a19f217a964a9be32748f70",
+        "content_sha256": "8f58dbd85a7f71b492c53caa1dc5c5630f315c3ea7aee2ddd19462a3b48ae1e3",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-15",
+          "reading-main-reconstruct-v1-intermedio-17"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-11",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "4d2d26545583cdcc0cb4a2078119f67398a31df3a8d1c30de3202a6d2ae8a412",
+        "content_sha256": "5c8480b0131c319fde5f22e4e027690d2daada8a56ae70dd9d3e13bb1773b0b0",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-16",
+          "reading-main-reconstruct-v1-intermedio-18"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-12",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "a8909e421b8469bdba9e5403b043ab00675502c26cdccfa50b06bfda0e645112",
+        "content_sha256": "49165f8d989382c84d925266cc47471044682c718811030faca21ce11763df17",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-17",
+          "reading-intermedio-3-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-13",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "c08643198b9532cce981d8c3780fb870e694f0e741af6cfcee478f6ea5d2d758",
+        "content_sha256": "f667a2963d14d2912d28d685ef088d7356cf795eb33df9d571a1c3b6930df67f",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-18",
+          "reading-intermedio-4-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-14",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "389854b795881edce5e6ea8ba363367c867b9e2ad4ace75fcd908bda7a568cfd",
+        "content_sha256": "e5be1fdc066550f5cdea2ef944eb4f12ace1203c0e99caf1f9f5b1d4d5709ba9",
+        "sourceIds": [
+          "reading-intermedio-3-0--construir",
+          "reading-main-reconstruct-v1-intermedio-7"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-15",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "b355c7b836bdbdf2d4aa3cf3420deb53a481589b86340d2c035cd6f160aa8760",
+        "content_sha256": "feafee7e1539ae697801c89b6ab15bea5001e622845c8bb9a19215b755397f15",
+        "sourceIds": [
+          "reading-intermedio-4-0--construir",
+          "reading-main-reconstruct-v1-intermedio-8"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-16",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "fd70a1bf726602271639166ab4f08f55c0f7626d6479095a69bc64c49e235c19",
+        "content_sha256": "0d79988df0244c91a414c7d909cfeb2946b93279e58ae15b666d2c74968936df",
+        "sourceIds": [
+          "reading-intermedio-5-0--construir",
+          "reading-main-reconstruct-v1-intermedio-9"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-17",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "af1b980db73e6e6424087e5bbbb37022e162d4bb1e438574d91134cd087d5b35",
+        "content_sha256": "a98db0f53246d2ac476c185fae8817bda27a100e28455772c935f7fcba485d65",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-7",
+          "reading-main-reconstruct-v1-intermedio-10"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-18",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "33cadf584547d382e280ffd8001549b103c06cf9e106ba6e08be3fd7400f7152",
+        "content_sha256": "d16ad813d4d16c284dd350781c0f79b49509db34f222277414b1d47c673a1af0",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-8",
+          "reading-main-reconstruct-v1-intermedio-11"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-19",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "36127e72d697060d9cbe2db89a69a472dd562667405f49246b5992acfc3219f8",
+        "content_sha256": "f66bfa72609d532718f30f25cb994e8eda4506566c803b5dd97f7b6f5c6e1907",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-9",
+          "reading-main-reconstruct-v1-intermedio-12"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-intermedio-20",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "cab119b6d8860636a2fb88f1aa4c4064476baa20fa55f14236c7e405615c9674",
+        "content_sha256": "fb534a40bfd0055d9282863968093bd0b2660cc88bdaf299e71d9b02f7afadcd",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-10",
+          "reading-main-reconstruct-v1-intermedio-13"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-intermedio-1",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "6f1b6bc4b18f7b37f9ecec3d4dee90385aae8872462d505ef65c946585f01b67",
+        "content_sha256": "23dc948e3e914dd2f4464aa446c8c8d7c6c9a11246716508fcfb3926c82e098a",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-8",
+          "reading-main-reconstruct-v1-intermedio-10",
+          "reading-main-reconstruct-v1-intermedio-11"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-intermedio-2",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "24b6e7338a490ed13b738a4a189cfd0c9540b66b004af1c47b3f17ed5cf8e788",
+        "content_sha256": "feefae045708f67b42ca967ec7853a32f08cc310fb3602e799a142cd35132125",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-9",
+          "reading-main-reconstruct-v1-intermedio-11",
+          "reading-main-reconstruct-v1-intermedio-12"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-intermedio-3",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "ce09368d622d3a3266524bfe9506873eca7e2847452a3c5b99aa219eb4fa73c3",
+        "content_sha256": "ebb9347746d01a004b554ca1de8addfad20bbb476abe777b0317e3652af4c1e4",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-10",
+          "reading-main-reconstruct-v1-intermedio-12",
+          "reading-main-reconstruct-v1-intermedio-13"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-intermedio-4",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "84678e579d1a0e02eaf5eb15a9bd4acea60305e84d90a5b9235a6fe98ce7b0b0",
+        "content_sha256": "36929579d64eedf6e0b1fb5e10c7e377e60025ab46d2d4e03b021260cc4dfbd9",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-11",
+          "reading-main-reconstruct-v1-intermedio-13",
+          "reading-main-reconstruct-v1-intermedio-14"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-intermedio-5",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "6fc456ee8376f18684b8723ca081007db4a9c767646f33c1db48cad046a862f1",
+        "content_sha256": "f672eb735173a09ee32d4fbfddaae8e8365bb76d4ce5135adba6870b3faaa22d",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-12",
+          "reading-main-reconstruct-v1-intermedio-14",
+          "reading-main-reconstruct-v1-intermedio-15"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-intermedio-6",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "9592146cfe6f65a1f0c2ebbe1b2ee5114219d6cc63f2821d50aee4ddd9f5332e",
+        "content_sha256": "dfc603ecf68f46dd947ac153bf512ace7536a9fdf98b94d3180aa1da426f5863",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-13",
+          "reading-main-reconstruct-v1-intermedio-15",
+          "reading-main-reconstruct-v1-intermedio-16"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-intermedio-7",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "02513cb4a082c7e5fcce9750676181fd052feb3f04522f2e3c545c8125027bbf",
+        "content_sha256": "564fd7a36ca24279cfb16e1395953f9f6a44fef5d2646470dec371b34bf2ca08",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-14",
+          "reading-main-reconstruct-v1-intermedio-16",
+          "reading-main-reconstruct-v1-intermedio-17"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-intermedio-8",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "40a9deaa3e1189ec9d14e1beacaadc22c86a038db0fce2fae7ebd1d17104b589",
+        "content_sha256": "27bb9a342b2c4c89587b284a15bba11aead1b00a83852c6d65d3857fdda2ad30",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-15",
+          "reading-main-reconstruct-v1-intermedio-17",
+          "reading-main-reconstruct-v1-intermedio-18"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-intermedio-9",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "47ba463e6f1308bca72cb4bdbff74d9a8e0392df943e28ef032470057e5a149b",
+        "content_sha256": "934c5a5e09846960fc1c9bf6041a69ce4ca7a1b39f81a2707f0e2d6a0b57cae8",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-16",
+          "reading-main-reconstruct-v1-intermedio-18",
+          "reading-intermedio-3-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-intermedio-10",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "e6a99ca664404fe7c8d02d5fef21e8d1bc85b040a86109485dcb128ea91ad388",
+        "content_sha256": "f7a6fff668abd3827d5bc3ca8457eb7d1319d9e2a1b49c74db51201c1360047c",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-17",
+          "reading-intermedio-3-0--construir",
+          "reading-intermedio-4-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-intermedio-11",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "0ee4a5557eb4762c4341a8528c646e190112091524110ef1bb1100edfbbce9ae",
+        "content_sha256": "ff8bcaeb4c51d56f112e011da1e39eae548cad531eac05b41ebf44093545fb9f",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-18",
+          "reading-intermedio-4-0--construir",
+          "reading-intermedio-5-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-intermedio-12",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "536dff6b775431f3c4e45eab844d5dc52b92d9fab4ed89f4007c6dfe89a1ef44",
+        "content_sha256": "7b1c120958f4f54b32cfcec71be10b5f650350a207bced8278a26aeb44cd1d8e",
+        "sourceIds": [
+          "reading-intermedio-3-0--construir",
+          "reading-main-reconstruct-v1-intermedio-7",
+          "reading-main-reconstruct-v1-intermedio-8"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-intermedio-13",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "223f809e1249fe4f5ad1cdf236bf13f7f681a06598b40158e602f9257b958eea",
+        "content_sha256": "2758c4d238de3e038a6533625ab0708854e6ff24173039ec0f7c3db6ce5fb4f1",
+        "sourceIds": [
+          "reading-intermedio-4-0--construir",
+          "reading-main-reconstruct-v1-intermedio-8",
+          "reading-main-reconstruct-v1-intermedio-9"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-intermedio-14",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "4b67333ffb478da6968af9cbfe546b1ac27a0640eb724a9f6bd0ed9b1b5892e2",
+        "content_sha256": "9dc412dafd2c1c5843f05faed747a4cbd1524ecf3df0d2fb289059b2a661ba8e",
+        "sourceIds": [
+          "reading-intermedio-5-0--construir",
+          "reading-main-reconstruct-v1-intermedio-9",
+          "reading-main-reconstruct-v1-intermedio-10"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-intermedio-15",
+        "mode": "construir",
+        "level": "intermedio",
+        "previous": "f072dff82c78233bfa68c1b932e37840eb0bc376f2152ef536f82fbc7da940ab",
+        "content_sha256": "d9f9554776d7faf6bc750d9fde18bd3e2e0cadea0fc4da1e5f8b9ac791487ff1",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-intermedio-7",
+          "reading-main-reconstruct-v1-intermedio-10",
+          "reading-main-reconstruct-v1-intermedio-11"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-avanzado-6-0--clasificar",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "b95119772dce855f602fb3009c4adb26c8431869eae4cf59035e2e7a13e743ec",
+        "content_sha256": "7a6fa0b274bf3e549762af3cb9a87943ded782b292132230671ad49e0706ac6c",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-avanzado-7-0--clasificar",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "49b8e7e5a690bcbf4c0dd1d3d4628e447f29c97069d769c0c1a6dd0fb4081178",
+        "content_sha256": "e1f66ea4197b5cecab59ec90b4d9184f52060753bfbe3c15ebf2cb68a7362d58",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-avanzado-8-0--clasificar",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "f4e36fc2505bb09129b3a674d915861eaa54f40bf89ff95ef920b8c8c08e9e8b",
+        "content_sha256": "3d7d1ed65db398d670e56f7765b931e128fc324c6ef3660eedaf2d7d5827831b",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-avanzado-19",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "403f529757c8892410cf4cca9bf471e2f87570625c85838188e5afd36e26b8b0",
+        "content_sha256": "faa5ad8de6d1e0cc6779ebe7b8d60e89582a2f4dbd51e9e64a7330d1089ab1b8",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-avanzado-20",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "ae2f1dc20b28fe6869f1ccc5731ac0eb2a97ff5d1272db1e679984eb647e6a46",
+        "content_sha256": "da5b1abc3b225a2a05dd36a9ecf17031b25d3d3d94c1cfb39861342775d1ba8d",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-avanzado-21",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "591c4e26743262946688c29bfb4eafda2f96b61cf36724c263897492004bdc17",
+        "content_sha256": "62e26d1c122a148082283cc1d336accbf8a224ae74b90eb9ad3f9d6e60dd9f32",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-avanzado-22",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "2af530ac759859cf34640fc1b0ef04132962042de85b45bc593fe906622cf42e",
+        "content_sha256": "2b558decf1180bde036c1b90b62a698ec99a7af9daf1629b42e904a9b2a0a45a",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-avanzado-23",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "84a2d31257535e7fb51c89b428da43dc25eea0428c49a9755a7689f8085b5e63",
+        "content_sha256": "62bad27f4adf627bd0fae804d51f87f564e5841409fa95634965bc64c34dc1d1",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-avanzado-24",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "c5f43bef50c7f6b7e87b3406745ff50f6f8d0dc9f47dc39c5ff7dfc7b93c80c3",
+        "content_sha256": "2368c4b2c737f2bc5a6360d8f33702eedebd2bd0cd0851e6a04c8c9ece21458d",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-avanzado-25",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "8c67aba09eb3409987f06b58db23de9a25d19a180c4541c236ae364bf9060225",
+        "content_sha256": "e0d72032f65400bb4004d910852fdf22981515947b998f5708598e5dcd7349ea",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-avanzado-26",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "0f09a1a344cd3dff5da0acbbce2e7f33433bf1304c044f483270659f863b4a90",
+        "content_sha256": "32ea0cddbe9f44b9211df1f4b3f83a7834f2a132afb8722337e62a343a914ef8",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-avanzado-27",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "dcaa0022153f8a86c153d819f1a8ce32f7eb4707c1a3353fe1b7e481070dd685",
+        "content_sha256": "7de5087f5eb3d3585724c147a33cbdc12b32b51cc058fb1f3c156e647c2dbe62",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-avanzado-28",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "2942c6f3fa80d57b5a7ad308615a6b40150f212db089aa8830dfea49f7424679",
+        "content_sha256": "9c5924a4cc98a8efceb2d37525a8100761b4d522f7dd3f01a24316b3b87a8bc6",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-avanzado-29",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "573d92a65749e57605627071fb997db4b0173bd70bdd9ea03d8e695cf4149c43",
+        "content_sha256": "d86691cf0bb719bcfcdc9ba3adc9ef36524e74077fb8562b31296fab9bdc45cc",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-avanzado-30",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "d474e86d4904be641d84e12c07621863a2006c86405e65f779ee2be5e2ec57f3",
+        "content_sha256": "7b47c03d17051a9f99fb0e052aa274e143c1d1d036ec0552a3a6a643830140b0",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-avanzado-31",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "62079d1801554b341466d0db6be425ca7e8ba8bbf8473213b6404b82776ef21c",
+        "content_sha256": "8ba587bf8e99e6e243ee0498fa2d4277775f924adc9ddeb09ad38cf999882f5a",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-avanzado-32",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "3351a9b2a039496fcef3dac81b47f2c6ea3014a11ca06fc7db10c1ea8c2cdddb",
+        "content_sha256": "2da6f52750c0d7c42d4e9de5ec6dabcc66ea60135092ede308d65403ab9b83f4",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-avanzado-33",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "d87ad53f7a82cd2192840b18fb0926de11ab8c8a318dc1dfb27040ec043a65db",
+        "content_sha256": "15c547d52c721cb2aa1fb6b3e18b4cd317504a8f0bf1487fb36e3ad365422745",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-avanzado-34",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "899b0d6b747dc81c8c2839c61e4ab83a5a931ee0e095df978d705d768997c857",
+        "content_sha256": "0320d9b25867ee8a222b229f7f5caeeff60432fb45893b292931f94516ffdd00",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-detective-v1-avanzado-35",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "e5ab496771607f27aa2a1a668973275eb3d8764e2ea6d934b4606cfe04080899",
+        "content_sha256": "71a08410f3da6588a1dcbe79dac413383c01a11ffa42e57a8e253540e2f10b99",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-1",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "94d269463780697589ffee83353d82eec3e457ee0d8b7ee3fee5f95b0fa1e809",
+        "content_sha256": "73cbcc9a262e331d3dacfcca687d7a89321daf011f9744574090c3eecf97b30b",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-30",
+          "reading-main-detective-v1-avanzado-32"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-2",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "bccb2020b493835bd4b1d5e8bdb281d3956eba5712722dfe67ff2058dbdef79d",
+        "content_sha256": "ab0ca1d93efb123fea8b9d1501bb40ac9da093afe1de50b00f21b7aacf033fcf",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-31",
+          "reading-main-detective-v1-avanzado-33"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-3",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "402ce0b92cfe1341d62564f721a7d5162a19e7a31b47ebd4689fe1df8d474e76",
+        "content_sha256": "56a035fb40c7fa2303cb27b0bec03403bee7e6d31f4d938f91e88ba14bcf96d2",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-32",
+          "reading-main-detective-v1-avanzado-34"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-4",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "b6971b02eb643745da6144ac3b049b61c91514db601932c778f55d6dfb3d9ae3",
+        "content_sha256": "18e7e90448e28e5c7ef2203f56b5266f7297af5a14a47d65fbca79762546243c",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-33",
+          "reading-main-detective-v1-avanzado-35"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-5",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "5c34d87398857df85d39e314c2a3c7d1ff9d5d35923bc525c69f23d4da677d5d",
+        "content_sha256": "bf490e81878e9aa5c4aef122eba3019b4fd2e830f5b69b31a56862762e747815",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-34",
+          "reading-avanzado-6-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-6",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "0ae1a9ad6c89f0eaf5d984f61b67a05723a99413d38c082b7803b3ddaa56cd3d",
+        "content_sha256": "280d2a30b46ad94dc5b42146e7c4b5056aad6ea0aa49c47424ab7fd632ec4ef5",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-35",
+          "reading-avanzado-7-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-7",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "4663dda3354f1625745eb2f994fe8b90d95e64d0e59e7df0b544fc1437a9fe14",
+        "content_sha256": "be2e3076a7eecb5e7f5bddd3a47fa70102d3b8d0f4f47608e5b3f5d42c012f33",
+        "sourceIds": [
+          "reading-avanzado-6-0--clasificar",
+          "reading-main-detective-v1-avanzado-19"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-8",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "f506cb280d9a847d3633b24e9eef4876da5bc1ef7eadc9ae29731743c7169f61",
+        "content_sha256": "3e4d95db4a4b952bf3608eb78c1365b78a51527188b942ef49c19a860d54c8f1",
+        "sourceIds": [
+          "reading-avanzado-7-0--clasificar",
+          "reading-main-detective-v1-avanzado-20"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-9",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "5c423a53185e10cc484f02894d807a5600be4d4f2ae37e47133b82a61afc0e7d",
+        "content_sha256": "47b22b7fa45aecf90fbc228ab8afac54aabffa4dacfd613444f552396cdfaf3f",
+        "sourceIds": [
+          "reading-avanzado-8-0--clasificar",
+          "reading-main-detective-v1-avanzado-21"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-10",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "fa1ad8149bff9b06f08483b1d158e4950f07b189426d4cbe00abe5eb923eca6d",
+        "content_sha256": "fc60b980213b5eaf3894c28ba90b95d84e56eeeb72030efc9ca497c3a0f9c25d",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-19",
+          "reading-main-detective-v1-avanzado-22"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-11",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "521206267ab3e30f47fba5b187703905d53c598f2a4140a8503b14adaab3a2b8",
+        "content_sha256": "5830706c7b3f2b648861f156a16b8d8ccfd1cfc8cbea0a07c6e04fd73cc95a4f",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-20",
+          "reading-main-detective-v1-avanzado-23"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-12",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "4bddc1ea37e90f082c2f209fca83f6260473f288e9bd6138b6381521ec9690a6",
+        "content_sha256": "d3595018396d6d8f025a3a47fdecd4e864a1c8aad1c71d3f37d47fc60db786e7",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-21",
+          "reading-main-detective-v1-avanzado-24"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-13",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "b81a51444f7bcac2ab068432e77edbeeec5a4084f555ffaff6ecdf6b10188f0c",
+        "content_sha256": "70ec950eb4de4ada2c6171f07348557eec2b0c660936b01f90bc703ce3e996f3",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-22",
+          "reading-main-detective-v1-avanzado-25"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-14",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "3043f36e898b841d0bc7915df80227778b08e2c06ebc15c696bc91b0377f4013",
+        "content_sha256": "d204c98ef8fc1ddb8d40022fe9e052c51dee7ed4d57d5c1364d9af91e5525327",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-23",
+          "reading-main-detective-v1-avanzado-26"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-15",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "886148a85644d98d4d92fdbcb97b0fae30c3f5d642994074a08f9744bdba6441",
+        "content_sha256": "2da50b99147cc170ecc84c1fff3f9eead22a2b45e2cc79295c84486ef56083ff",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-24",
+          "reading-main-detective-v1-avanzado-27"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-16",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "d33800b40c88fe3b8f53b66531f16eb7f9300bd70e8334c299f4a0cf9e49a5af",
+        "content_sha256": "ded140972b1b34dc7d3c951102d3f6ce3f88ec063111f68b4ae84d7a349cd7b6",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-25",
+          "reading-main-detective-v1-avanzado-28"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-17",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "124f9830934cf7d7b67337e6021d330c7a72fd559ccc0f278ca5a64ffce29073",
+        "content_sha256": "587b2fe6a15be62c4a90bf9fa2b1d523acc2ae8f1cf0ab5d28275cd003a80dd1",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-26",
+          "reading-main-detective-v1-avanzado-29"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-18",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "204fc67a744356eca29af04fb1a80618ccbadbb39a98c0a4068eb9bfed96b116",
+        "content_sha256": "cfba1f280e50b520ea9513296b28fb9f20d46d4f128df98ffa40d64d9d207281",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-27",
+          "reading-main-detective-v1-avanzado-30"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-19",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "b9eb1e8f4505855a2e3d8abf951073feca9a681e70ec11f027348f5b1bdf8bdb",
+        "content_sha256": "94ea9f66fae91181bcfa4736757b4e1bf8eb5341222927404f18bc0e76968857",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-28",
+          "reading-main-detective-v1-avanzado-31"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-20",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "3660cd6580a523a55ad2e00a23e199e01325dd5a9913956455b34fabdffc8818",
+        "content_sha256": "ed3864266d79605472ee1235c5517ffb752851d399de68c301c91488be834c19",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-29",
+          "reading-main-detective-v1-avanzado-32"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-21",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "361effe10993a8709d1455e5c71e198a2df6561793adee48c6264fa6f261216e",
+        "content_sha256": "134f375463324df719eca6314442a5b791c2fd4e3f97b9b68395e8fde42cd6df",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-30",
+          "reading-main-detective-v1-avanzado-33"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-22",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "f14771a5f928aa203504ffcc4262b4c2715a9c11d21b69b9486def55bc868970",
+        "content_sha256": "2e8050f5d2ba1287ea76149c5186953a0c972a609202d26d972cf72bcf3fda49",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-31",
+          "reading-main-detective-v1-avanzado-34"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-23",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "d6ac1c3352296f060792ef673a4ba9da101ab2bf8e200eb5b86280bb222d105a",
+        "content_sha256": "88fb305cdb19dc067d3dad2229739d99dc3bcb71db7533ed608b5978d63cfca2",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-32",
+          "reading-main-detective-v1-avanzado-35"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-24",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "717f75bb585c6fd32b9521e652c71b211e37a290b9a15db059ab426b5f7151cd",
+        "content_sha256": "8eee293d932012bc8d14f127f11807ff4ce3378d31a14d9a750bb46d698c7d3e",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-33",
+          "reading-avanzado-6-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-clasificar-avanzado-25",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "4da1b4ad3a99930038504b394e1d63f38ea74088288f8242dde3ba59be8a3cb6",
+        "content_sha256": "742206cc9ada06a8bcc14891e77496facf9d9c96b261fe7d7b83e6f653e9b45c",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-34",
+          "reading-avanzado-7-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-1",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "8b48b43f70d34ddaf459561a42723b7ea8b2aadfa8a6c74183b20743ba6193c9",
+        "content_sha256": "d6ab1530408e6155dea38317ff0548ba54f03a7c5c00cac89037b099bf35a093",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-34",
+          "reading-avanzado-6-0--clasificar",
+          "reading-avanzado-7-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-2",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "5a0d1c8a5fa12a9d2e05e91c010ad8f34412d053a533075f59e5395471ad297f",
+        "content_sha256": "54794713c9a45807d1fadfa88e58dff43f65e41392b6bf99174cdbf12e634f65",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-35",
+          "reading-avanzado-7-0--clasificar",
+          "reading-avanzado-8-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-3",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "c22d4469b852cb0b17aa1b89f908b34f3deb90a8aaf8a3cc82631aaec312efcb",
+        "content_sha256": "cfe5eeae939ba6fc8be7e349e80e0c53a5da046d622beca52c8a22e66175ff93",
+        "sourceIds": [
+          "reading-avanzado-6-0--clasificar",
+          "reading-main-detective-v1-avanzado-19",
+          "reading-main-detective-v1-avanzado-20"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-4",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "060597f6c239ddc3d4bb5edcba62808d740c165372af0541047a8d679cf987f5",
+        "content_sha256": "905112ee9126e63a7930cb4f0088dfef2e7bb58c7427a637e454f95072dea406",
+        "sourceIds": [
+          "reading-avanzado-7-0--clasificar",
+          "reading-main-detective-v1-avanzado-20",
+          "reading-main-detective-v1-avanzado-21"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-5",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "3d8f41af9ffe6957f11a0ea2c0185b6d7fe1eab4b8052816d19255d7217d7396",
+        "content_sha256": "91f168522311fbd3002f33cb657c15361dae74469dc5ed49ffa8710628c8f830",
+        "sourceIds": [
+          "reading-avanzado-8-0--clasificar",
+          "reading-main-detective-v1-avanzado-21",
+          "reading-main-detective-v1-avanzado-22"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-6",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "bb4accc3270526b4bca1a549012c8f08ea87290f1badaafb84faef169da5fc8b",
+        "content_sha256": "e0009703180c3ffc4f631ce1b4d7da1442b6a4cbc2b9d4ac2ee477cc6ffe27f3",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-19",
+          "reading-main-detective-v1-avanzado-22",
+          "reading-main-detective-v1-avanzado-23"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-7",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "3743b35fff8e8184b4b654177d2e467cba047c03929f85842c16df0290c18f7a",
+        "content_sha256": "9eb5917596d170f9721af212cf51f7c6242f22803ef8331a8beb6568420c7f07",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-20",
+          "reading-main-detective-v1-avanzado-23",
+          "reading-main-detective-v1-avanzado-24"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-8",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "52784a0a2aa44a4a41bb715ff49da8536575ced8bdd2c7302456b061d29afaa7",
+        "content_sha256": "c636582d3b9a234eb312d51da8648a9f4810cbb379c7068cf8660aa94311b612",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-21",
+          "reading-main-detective-v1-avanzado-24",
+          "reading-main-detective-v1-avanzado-25"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-9",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "04a9178bc6f031ae63caf61a25cc9e15973de894560b910fc5c1724bfc123125",
+        "content_sha256": "4ddbf90a6c28a10d5ef8b9ea045d9ea0764b88bf5d8b97581c485beb089cbf46",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-22",
+          "reading-main-detective-v1-avanzado-25",
+          "reading-main-detective-v1-avanzado-26"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-10",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "7b32e1f9f7270f48c8d1345fc8c0657b49512d8ac8e36c704f291695728f436b",
+        "content_sha256": "934a9cd74f263efed8187c34d2ee2b5c96cff56038852c216b07b44726de4d0c",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-23",
+          "reading-main-detective-v1-avanzado-26",
+          "reading-main-detective-v1-avanzado-27"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-11",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "0c0a5f08b7d3c7f634a0beff4975852f931bffe868371f68c2c1fae600af320e",
+        "content_sha256": "86c4802819d2b62a62f6b6407d45b6ad59974d565fb32b6b9972a3366325e556",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-24",
+          "reading-main-detective-v1-avanzado-27",
+          "reading-main-detective-v1-avanzado-28"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-12",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "b31fe679ea8ac7cf02c05b61cfa222dd9fedfe6e2457c3d4cb9eb42fd654df1f",
+        "content_sha256": "6aa1d562e320c2cc22ca9586c48f5a69760a069c66ab8348b1b584c37cd42f77",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-25",
+          "reading-main-detective-v1-avanzado-28",
+          "reading-main-detective-v1-avanzado-29"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-13",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "f9fd44e29b3d6f01f5f70b0711c89d4bb792917f73c16df772c2f950f6057c1b",
+        "content_sha256": "52fbe6dc2bd59d2f223e4040f5e7854d0b68145cedc2427d56b41411454b8a61",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-26",
+          "reading-main-detective-v1-avanzado-29",
+          "reading-main-detective-v1-avanzado-30"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-14",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "16c6afaddea49b1a7f0b93f211192cd48102822782a3f5e024c92b1bf7629e06",
+        "content_sha256": "af5c28ef3931daa2c81deaa64af8c041c28a898aa353c6900d999fd4187d96e3",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-27",
+          "reading-main-detective-v1-avanzado-30",
+          "reading-main-detective-v1-avanzado-31"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-15",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "5a4e3533359ecb700fa3f067ca3e91e2c3003bd562e8a8466f50a3bca531dbaf",
+        "content_sha256": "845b8430123572659ae0faf234b50d2853d54bd697ac7ede42d42ad1e1bc6d72",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-28",
+          "reading-main-detective-v1-avanzado-31",
+          "reading-main-detective-v1-avanzado-32"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-16",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "118eaf385f2711e130242b948fd33c46eb3d200945152f3fc963aa48d875483b",
+        "content_sha256": "3e31713131dc0bb7515fac099427dc90488cfe20f06df18c1e6c3aa313f14b0a",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-29",
+          "reading-main-detective-v1-avanzado-32",
+          "reading-main-detective-v1-avanzado-33"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-17",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "71971624c99a9275c5d29c7173a2ce895cc3f26f23d25960a689495149f24b70",
+        "content_sha256": "b9c4a84e37f5a7f0eaac82f10af1a399294b7c153d256098c5356d2e7b4f7390",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-30",
+          "reading-main-detective-v1-avanzado-33",
+          "reading-main-detective-v1-avanzado-34"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-18",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "e67d1da99b7d289c653e92ca80918db1fa9d22e9f73095061a8652045c4ee948",
+        "content_sha256": "19982736c1c582509f92c884b33ce945467af07fafadc1909390245511a02c95",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-31",
+          "reading-main-detective-v1-avanzado-34",
+          "reading-main-detective-v1-avanzado-35"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-19",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "9f29669423edd57790349849e10596744c1c51ab6648d1eb7730caad4e7657f6",
+        "content_sha256": "fef7b2597035807dbb86d5363871f535973f784e86327e5e78b8346ae8dec4d1",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-32",
+          "reading-main-detective-v1-avanzado-35",
+          "reading-avanzado-6-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-20",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "a1c6b2e4437c587b846030da41cfa48bafb1b6d9e9592608f6832967e2eb2cd5",
+        "content_sha256": "9b227ec312797a49d2a782d82db7f61783ed7c5f6c16a2b3a2cea0ec2801d198",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-33",
+          "reading-avanzado-6-0--clasificar",
+          "reading-avanzado-7-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-21",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "4e1f87a5e8514e04597dc57b84b8d4cdd2dff9a66b7ded3c1b7505fcbfaaaa54",
+        "content_sha256": "3e168ec600e9a073a5624a74b64f1cb1ef74aca76af57dfade358d615581a66e",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-34",
+          "reading-avanzado-7-0--clasificar",
+          "reading-avanzado-8-0--clasificar"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-22",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "6686de650f38b755a80445100b2743dc82a0dd70e68133834cee3edb6185d517",
+        "content_sha256": "4fe091d835bd3558a7465b58fad2652d692b425417f0f79cd35c9a06990c46c0",
+        "sourceIds": [
+          "reading-main-detective-v1-avanzado-35",
+          "reading-avanzado-8-0--clasificar",
+          "reading-main-detective-v1-avanzado-19"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-23",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "e4a2110cfd50efdbcdee5722d9c5208debec16507c13af092ae146e0d8df2588",
+        "content_sha256": "db5801e48ed3f657c75001c78365baa20a34cb69a566a79d740a6c0ea25bdf41",
+        "sourceIds": [
+          "reading-avanzado-6-0--clasificar",
+          "reading-main-detective-v1-avanzado-20",
+          "reading-main-detective-v1-avanzado-21"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-24",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "bfcf938b589717eb5d5f2d81e03ab23c716e27eb6589de6d2ed9b8a57d47f9dc",
+        "content_sha256": "81cacaeaa241cb47de8999b4dc6f34013999c477346999b245969e2e3eb64f88",
+        "sourceIds": [
+          "reading-avanzado-7-0--clasificar",
+          "reading-main-detective-v1-avanzado-21",
+          "reading-main-detective-v1-avanzado-22"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-clasificar-avanzado-25",
+        "mode": "clasificar",
+        "level": "avanzado",
+        "previous": "d15f90ad32acae6628b1e40c7b936bbd67e1dd41d1a05798585531da1f614ce9",
+        "content_sha256": "75ec1cbca884a868e88b9b0fd3679d993f0bc2802e15008c740fae6478313d19",
+        "sourceIds": [
+          "reading-avanzado-8-0--clasificar",
+          "reading-main-detective-v1-avanzado-22",
+          "reading-main-detective-v1-avanzado-23"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-avanzado-6-0--construir",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "1bce0419810ab9e5169acdea75390be8c73875eba3f22344e7346e427c9706b2",
+        "content_sha256": "1bce0419810ab9e5169acdea75390be8c73875eba3f22344e7346e427c9706b2",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-avanzado-7-0--construir",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "8a2c697b5c47f607bc00a484af66fe2e2dc1835d57547bb32290d40fbb378c68",
+        "content_sha256": "8a2c697b5c47f607bc00a484af66fe2e2dc1835d57547bb32290d40fbb378c68",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-avanzado-8-0--construir",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "1e358b4ae77951c3700186a2e9c8bd8d526c470a505a74a7a2c7f20e11f94d29",
+        "content_sha256": "1e358b4ae77951c3700186a2e9c8bd8d526c470a505a74a7a2c7f20e11f94d29",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-avanzado-19",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "9c62493478b28d642f508f741f3d8bff4382f1c7af86504652f8a042dbffdc3d",
+        "content_sha256": "442be7eda7e696fa6da56887ed2f4abfad8b9421420c02af9940d35adf61e724",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-avanzado-20",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "6301f59bc1a2ad0a01cb250ec151290d8a310b40c0d3ca3bbc7bf77bf1a16a65",
+        "content_sha256": "68b9db61609ceb340211bd6e1c878f4d45c4ad5e68e4798da943f5582bc6017f",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-avanzado-21",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "de4c2ff6e15ab5f362ad315b5ea04e8334c50779c05516d5a37edbc74e719ddf",
+        "content_sha256": "ea26a69a3143ad9cd6024154a1aa5ed8cdf37966c570287d4f2609601963daf7",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-avanzado-22",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "725800c9c65adf4b2e37563bc65223516925f7edc8b0fe9e2c68584d4ec7b312",
+        "content_sha256": "20da173ad26749a601e676a7878c0a0ce52cfbe7428c73b5cccf27decfe5eaf9",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-avanzado-23",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "9d245c021e6f57ef6e64cdfbf6018cf831e84d5f59d202aed76a8bc07ed99298",
+        "content_sha256": "be2fd6ad3b6f25a032a2505015025940e2b603ce446e38f23d63b17486231e75",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-avanzado-24",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "0921cbaa7a6bcbe982aa168b08fc6113286be5421cf4fb9746a19eb147808335",
+        "content_sha256": "a6fbcabddb849ed52c79f5582c264db966c8b72276a9355a2c02683b274f68d2",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-avanzado-25",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "17f19c79923867c087a0ccdff016d332ba0b6f8f83409cc20f6b9cefad5748d6",
+        "content_sha256": "f3fda343c8b5c211f221dfc51fd473567e15edd1d8eb85db9039d0559040672b",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-avanzado-26",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "7f88cc6dc73c5d9ada55e4bdca0fa74266a7b4798979590ab088714bab1ac6f8",
+        "content_sha256": "efa6e73db189287846924d58567fcef304e93f7ae9aeb54e0c2b0b021210cbca",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-avanzado-27",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "4a7074ba178acdf01322645ef373b5306a7114b6bd23298b1527b4f7afdd72ee",
+        "content_sha256": "bc8ba9ff0dd5dd7b707e87f935eb932b3a1d759cccdfaa1cacd6aaf775835db6",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-avanzado-28",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "f0e73a3f1b955bc9caf299cb7077aaeb3d9d1ded33fbc52311666e542a79ffbe",
+        "content_sha256": "767c71657ea0949efe60c38fd04cf094bbd11331d98fe78bd91ef1b6a8a81f6e",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-avanzado-29",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "b23f59d2d7cee3a7cc6f682f23f9029e82e836423d10bcac04ac6acff4e14fce",
+        "content_sha256": "895af0dc22060afb5a74131ef853189a868272a0feca58176245ea6d26c257a5",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-avanzado-30",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "8ba98af950fbf1cbb191ab8d605dff69a7aa03d96127d59b5986273fc7b707e7",
+        "content_sha256": "1037d50882159c26dd6330006e4e7f44f4ef2eb31d1c596a083e079baed8c9e3",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-avanzado-31",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "7b5dda468213b0dc0dad35c17ea0d41414507005c03a53febd582797bbb34c5e",
+        "content_sha256": "e6d20f8a7b6e9580e2e371a643d034e07c6740f7f7c841444210ad8b5f0d1780",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-avanzado-32",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "374b3a7b8a62b0e68f22b47f73d808f4ca2f23526bffb946f5c85ded88a892de",
+        "content_sha256": "7936472a4073248940ba904a143cf12ea68b434566669ab0f976dfc5796cfb4e",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-avanzado-33",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "3a710074df3eb1332fcb5a0db31dbb6d4b4245baa7612796262d4536864bd4c2",
+        "content_sha256": "7315b1b9a9d2c68a8ba83620b60e1f60bc8b79403fc269c4e9e49aacd8b51ebc",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-avanzado-34",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "ebbc8aa64ecf75904e19a8fd96bbb4c56d5337e9bdcb4bee3725910df83d54a2",
+        "content_sha256": "5d97a8044a76d92d71c1425759ba9cee49392c52c1ca4673b5fc908a2c2699f0",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "reading-main-reconstruct-v1-avanzado-35",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "633f9d646f630577c53a35804e5bb2902ca895f7ed2ec032082585db2bcf880e",
+        "content_sha256": "1f1621b60707865add2ab032d39659e51672eda47726c4a5dbc360451f9906ba",
+        "sourceIds": [],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-1",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "2a60f66eeaf56d89c50f2b21a3bf1b252a68b785d2f579f6a1a5bf8a2635ae40",
+        "content_sha256": "63c972ff3dbc76733413cd9bd92a9cd5710b2eb53e9544d92e442b986af4a7e2",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-30",
+          "reading-main-reconstruct-v1-avanzado-32"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-2",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "d54411c6765d6423d1af7639673536311b41b6e4949b25450cfac6b0203a3b5f",
+        "content_sha256": "dc0402d67f628a74d5854e2e7906adc78e7bcf06f301ca0fcba3ccc791c6d891",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-31",
+          "reading-main-reconstruct-v1-avanzado-33"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-3",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "eb3f6e723c6e3bcab03bb58bf7b764c2455013de7b67fa2a9c70f8a0e7fab214",
+        "content_sha256": "ec1d8785cc4f89a22285235aa6ac3c216c88321343ef63a0d935afa665223a7d",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-32",
+          "reading-main-reconstruct-v1-avanzado-34"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-4",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "7d60c8fea08b111f07d86f87024a6feb9072a49e6e76e77b4865a7ce03449725",
+        "content_sha256": "b7093c38f37444333526e6087c1bcc456b7c1d15a03fbb4b74cad49622faa0f8",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-33",
+          "reading-main-reconstruct-v1-avanzado-35"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-5",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "edb4b8f47e85e73dc990610725afc1046890f97435bc1949041816a87179a2a3",
+        "content_sha256": "b937bbc07087c7c33638d8fbf8028191de737a0912331415e551b48f5eda6e8e",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-34",
+          "reading-avanzado-6-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-6",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "156348a48025dc77a46cf1876a626eb9fc9a284345fd0eab5652367c8dd6c39f",
+        "content_sha256": "725ce7997d173f96ef934b74be121f3229577cd769ca4ab32bb2640dd118b5b7",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-35",
+          "reading-avanzado-7-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-7",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "0f5d9cbccb1199e34cb3bde78ef63eab57caec962a2c2676df1264d69b1adde2",
+        "content_sha256": "d77aa82e05aee2e9cf6d3250bbbe2070e0e246d817862a3071ece75676b377e2",
+        "sourceIds": [
+          "reading-avanzado-6-0--construir",
+          "reading-main-reconstruct-v1-avanzado-19"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-8",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "e1b9b8d0b88d5ea0c3a67e2c873f99e227f35305f55af4d2ac1a8f535670f34e",
+        "content_sha256": "93d2cd6f00510bf00071df999cf86ae0c05b10f034700ee12240eb7c03b94d1f",
+        "sourceIds": [
+          "reading-avanzado-7-0--construir",
+          "reading-main-reconstruct-v1-avanzado-20"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-9",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "70fba69e9b8ce766af4bfd83bfd96fa854e59900198be0f9f571c48d548ba2f4",
+        "content_sha256": "cc09c9bb42511d79fa1b24b1340a601aecc7fcd8c3cd5bb77533c5caf278603a",
+        "sourceIds": [
+          "reading-avanzado-8-0--construir",
+          "reading-main-reconstruct-v1-avanzado-21"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-10",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "6c220d4d7fb0df9a2d01c8b415f2ad69006edc2ae480875cc46e10e82216d562",
+        "content_sha256": "37484617e7c6f26e7c38ce5b9fae8b773438a6f51fd1cf23fcae5d2cbf4258bd",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-19",
+          "reading-main-reconstruct-v1-avanzado-22"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-11",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "466860df8182ce023eec4c048a390911cd70ad1b3dd8c732cc21b2eba71a3319",
+        "content_sha256": "269aff5993de8e10e9cf6608cbb9045b7b716086f1f810066727e3415d2738bd",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-20",
+          "reading-main-reconstruct-v1-avanzado-23"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-12",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "1159bcd21a6c3e227e70fce7ed6b2acfaa78bf9ca6df465a87c5090c4073bfa3",
+        "content_sha256": "94c6dd30b1895639d0fde03a2fba036602c744a682633f8f93d9c775cd2cb31e",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-21",
+          "reading-main-reconstruct-v1-avanzado-24"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-13",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "e909d759bc9f52ca748ff78b1619850802f9cb1aeb9800ad87d6e039bcb0edbf",
+        "content_sha256": "4da742e1d1259339ec28c65d087059a5856b82bc3dbaffaac961d906442c8d0d",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-22",
+          "reading-main-reconstruct-v1-avanzado-25"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-14",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "f460dc374f1bcb473152b25d0ed84c777195f21a1801133543080a413308ed1f",
+        "content_sha256": "f38e659796569a6fcc42274a26a1e2155b9210616f7cf616c4deb3c1eb7f82cb",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-23",
+          "reading-main-reconstruct-v1-avanzado-26"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-15",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "9931ee55c9f8537065e6e954fdd12195942f47f7e466d0469245197c4d1ccff5",
+        "content_sha256": "3537bb863391d420bb22b8e833b56e61689784528804a3a15dae436a30cd7de5",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-24",
+          "reading-main-reconstruct-v1-avanzado-27"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-16",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "560149a16fb1b175f2b2e7fc9ddb9f463a6127fe9c157147c76183e16232b54f",
+        "content_sha256": "35ff840251d4a1e35f351173ebbd80a3120258b7ecb7fc1f550aa590acf4b308",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-25",
+          "reading-main-reconstruct-v1-avanzado-28"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-17",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "08bc4fc649f89146be5cdd447f3cc3e03b3e42b72c38ee296665518360a52389",
+        "content_sha256": "fc2f2767859201c5a324edff3d4dd32a7e83704bd21818ffc006d5dcc6d8f225",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-26",
+          "reading-main-reconstruct-v1-avanzado-29"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-18",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "ba435c01a15b35f14e644c3a3b3885bcb230a588d528ee0a5234796d3475eab2",
+        "content_sha256": "3f771464ad04a6741be627db3ba6f18d0366500f0b743503fcbe2e28278c652c",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-27",
+          "reading-main-reconstruct-v1-avanzado-30"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-19",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "78a62eb274c10c88d4b497cc75b7648fc12a53eb842aafc3fe0b7ecb8bdb56a2",
+        "content_sha256": "c9a40dac228c83183442318e2b741cb66e3ab0c820206cd17c4d8a3888f7c20d",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-28",
+          "reading-main-reconstruct-v1-avanzado-31"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-20",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "6325bfa9615a7dacb62cabe5411de63de4c3bca7b114af8f7d0ad28aba241364",
+        "content_sha256": "df85ae76a15de2258cb4e235e80e511a7c5ca8135a8761618ecc66a3f37c5837",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-29",
+          "reading-main-reconstruct-v1-avanzado-32"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-21",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "ef2ac7ce503f80038a0645da39fafa7d86ec51249c6d01f36c62cc07e0f156b0",
+        "content_sha256": "4a258e4f85c9f890d289bcdda6ddd5735489c281fea97823276f89aceccf065a",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-30",
+          "reading-main-reconstruct-v1-avanzado-33"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-22",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "d1e1d5ffb2a904ab509befe967b569974928bff5237ce958de6e9425d0f66f7f",
+        "content_sha256": "31fa3b1ea752c9c7c7194dc1acf0de4531e27073cb8dd6e02e8d5a62cd2a69d8",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-31",
+          "reading-main-reconstruct-v1-avanzado-34"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-23",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "d7c162a4d846101d50f53a4142d82cf3d7d4c2d7eade45c88e6bba521c5253e7",
+        "content_sha256": "936f87420fa54fd948c58a37d9d069054a120ba71ba55deff4fd984f3d735753",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-32",
+          "reading-main-reconstruct-v1-avanzado-35"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-24",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "c76cc0c10714752421049187aa32ee5e367e0b61848bec23dd01c7ea3b1cc09e",
+        "content_sha256": "fb80420ec82e766544de9f09157ab4354134c5fcc1b826d7c891315c3f89dfff",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-33",
+          "reading-avanzado-6-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m2-reading-idea-principal-construir-avanzado-25",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "74bb54898ec78a73566f4e4bbe63f112e11686f2338b654521aca18d91bcf7d0",
+        "content_sha256": "dd447011f30608ecce020dfc839217379a958c67594ae6102849998964fe43af",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-34",
+          "reading-avanzado-7-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-1",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "d98eab09fbcd1dd3b389fa5a6281c58abda640a14de55699fec0e98bff1ed69a",
+        "content_sha256": "227a37a2787229fae49f2df81f13ce06de11588c9dad5a2d3546ba98b4834105",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-34",
+          "reading-avanzado-6-0--construir",
+          "reading-avanzado-7-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-2",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "997641b1ccb586c1857de750ef119811a6e23a03a8544e170970486202de0cba",
+        "content_sha256": "3ee6e0fd712c70de8a701d7c312381c0d5e41586139a43c76758e3b58e7a68f4",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-35",
+          "reading-avanzado-7-0--construir",
+          "reading-avanzado-8-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-3",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "9f56988d34434ed114bf4dcefdd4ef012aeca451ce775fdaf3d73d77974dbad0",
+        "content_sha256": "88c4ac0d34e9e653dbd95af240a9208eedfbec73b8037934ab5e60bcda0e40ae",
+        "sourceIds": [
+          "reading-avanzado-6-0--construir",
+          "reading-main-reconstruct-v1-avanzado-19",
+          "reading-main-reconstruct-v1-avanzado-20"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-4",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "ab5895531dbf913ec7caa743d099ddf555c8bf288d7b17285d94c162e801772a",
+        "content_sha256": "946729cac69cfc8b5032e4ba111d520e29b63779df9eb265c1f3e80261329d70",
+        "sourceIds": [
+          "reading-avanzado-7-0--construir",
+          "reading-main-reconstruct-v1-avanzado-20",
+          "reading-main-reconstruct-v1-avanzado-21"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-5",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "050042c0150143989895bb62410c5b532610420527dc2f72d58c87e8416d0b93",
+        "content_sha256": "f656e06cbac9163e5bef1481f4e2f971fd8dcebcb722d5c9c0ae371ba3c240c6",
+        "sourceIds": [
+          "reading-avanzado-8-0--construir",
+          "reading-main-reconstruct-v1-avanzado-21",
+          "reading-main-reconstruct-v1-avanzado-22"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-6",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "321995a04659db371266d465ce773b6ec297a3c79562c28a3624deb9ad208b8f",
+        "content_sha256": "3fd2347a4be9a6a9f9f23aa550cf211cd002755150055491d06350e388ef4ea4",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-19",
+          "reading-main-reconstruct-v1-avanzado-22",
+          "reading-main-reconstruct-v1-avanzado-23"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-7",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "7def7405feb3879337ab0bb9e10f08a7e28c08bf3a807e6990f04fbdb5ce22c8",
+        "content_sha256": "6f2d2fa1d1a8951add65e981c688905602ea4bece8ec0bd9c8da08718de9969d",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-20",
+          "reading-main-reconstruct-v1-avanzado-23",
+          "reading-main-reconstruct-v1-avanzado-24"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-8",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "2f4c98079ea1ac9feb55ffa17a514b2bbec3c7c7252b583bc8b3d1bb3e13ce41",
+        "content_sha256": "575a5727c0f036f1c257f0d61fe1f06bd162307a8e80dd0e4e51818167bea564",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-21",
+          "reading-main-reconstruct-v1-avanzado-24",
+          "reading-main-reconstruct-v1-avanzado-25"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-9",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "71a170ef43706fa37ebf4c0ce299cc4dfdaff243ca3550475dae8acd7d9ef9ee",
+        "content_sha256": "40071582499fb6797042b9535ff7ebd376625cf7692b45b4f31fb419ef2c4247",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-22",
+          "reading-main-reconstruct-v1-avanzado-25",
+          "reading-main-reconstruct-v1-avanzado-26"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-10",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "0b920f7cd9904ce2bbd57e418c09d053d1ea49dd5c999c36205b5aa48b8eae66",
+        "content_sha256": "fc6df4021fd155991dcaecb0036dcaaea149082a544dcdf56baddfdcee0ee1e5",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-23",
+          "reading-main-reconstruct-v1-avanzado-26",
+          "reading-main-reconstruct-v1-avanzado-27"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-11",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "964b8e799cdb5e319aca4195818577dc18117ae7d9c173320bedef289510bba1",
+        "content_sha256": "1ed81ccf1d6b72844d14f48c213bf4b58d00c5332e3e5b5515c8b098d24b05d8",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-24",
+          "reading-main-reconstruct-v1-avanzado-27",
+          "reading-main-reconstruct-v1-avanzado-28"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-12",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "926811c7c5667312de4ba2b7a2ad76ba5869822b3b2963cba4abfc217a1c2802",
+        "content_sha256": "4d7e3165bc0603e2c28ee5bf020438d8dff701fb76a192372c0f65951c03fafe",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-25",
+          "reading-main-reconstruct-v1-avanzado-28",
+          "reading-main-reconstruct-v1-avanzado-29"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-13",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "3e6e2bf20ef301c48c466efed0e92edc9fc67966ea897257c5b4c3402e4d55cc",
+        "content_sha256": "25a0eb5a01f550aeee59733dda27ea6111806cb18548e60279c19680544984e2",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-26",
+          "reading-main-reconstruct-v1-avanzado-29",
+          "reading-main-reconstruct-v1-avanzado-30"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-14",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "0c87dcdde4e0d4dc06b9684e9eab9dad7f33abbc81f10dc3139a68232237e4a8",
+        "content_sha256": "77486a4350857dc8b139cb398411f4a56396e79914dd69c06369e5b5f21444bd",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-27",
+          "reading-main-reconstruct-v1-avanzado-30",
+          "reading-main-reconstruct-v1-avanzado-31"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-15",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "5c1c5fe219aa9dc4f784927572e77e3b3f287f3678c40295ff65a7ddd81207df",
+        "content_sha256": "7f2cd4f5d56d5f374b95b142c62f81f809143917a058795f2d4ce5cc3dfbc5aa",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-28",
+          "reading-main-reconstruct-v1-avanzado-31",
+          "reading-main-reconstruct-v1-avanzado-32"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-16",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "e3fefcdc93c130263d68aa6672214badbdf8fb1512dc9185280582ab6960a5a9",
+        "content_sha256": "5a2415c61b0d66d46b9052d204ee1d5036917632f594497f26801fe1f04e8047",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-29",
+          "reading-main-reconstruct-v1-avanzado-32",
+          "reading-main-reconstruct-v1-avanzado-33"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-17",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "e792cd969722b8e56a7dbaa45287054fed06e3d8aded11aef6d057c201971f3d",
+        "content_sha256": "c5019dc7f15f35342277f31d9339005ec816a0846994a074e3525cf5c0ff1d10",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-30",
+          "reading-main-reconstruct-v1-avanzado-33",
+          "reading-main-reconstruct-v1-avanzado-34"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-18",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "c45b240ed96f1edc7eedb77e5eb5ff198b096642d966add64fe7150aefc89e1d",
+        "content_sha256": "97398bf13f2f008fd182a88ea4123ca1c8205cc0de6aa95ecbdb47bca167d925",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-31",
+          "reading-main-reconstruct-v1-avanzado-34",
+          "reading-main-reconstruct-v1-avanzado-35"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-19",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "fbda28c876b7294ab1dc4b94da5ec9f3311acf085b2b1ad511f7afe2445802e2",
+        "content_sha256": "d174643bb8c5a8e8a9f2f718f145fc84415c2925e2e3836a1571252b27d140aa",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-32",
+          "reading-main-reconstruct-v1-avanzado-35",
+          "reading-avanzado-6-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-20",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "fe1ac0dff6c2777059befc35cef81d96c14085a969b3d412821f7b2c16ddbe01",
+        "content_sha256": "3f5cee8799b50f0b8e0fe1a95a27ab5fb8b6f9362599a2f3b1afb6cb6ebdb893",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-33",
+          "reading-avanzado-6-0--construir",
+          "reading-avanzado-7-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-21",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "d1491c3dff9676f8a392f52ba4f3f089aa08b140c88edd86fd27789d690e6531",
+        "content_sha256": "1dc925de14c63b436c165d75960a160f99124494463b566e29d187b7c224429d",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-34",
+          "reading-avanzado-7-0--construir",
+          "reading-avanzado-8-0--construir"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-22",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "f5528fb6af3171aca1a3a351a991d46893d08e92327576a196bce0f224c3fa89",
+        "content_sha256": "1f4c793d4411198689c19a2a586fcc21f7475e1242d5b6f5b56b1a24731dcf07",
+        "sourceIds": [
+          "reading-main-reconstruct-v1-avanzado-35",
+          "reading-avanzado-8-0--construir",
+          "reading-main-reconstruct-v1-avanzado-19"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-23",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "ff458f3434136c23bf6a6697a5fe0afbcb8c9054edc35752f4e39c69dbe669ee",
+        "content_sha256": "43c5f04e5e37932f71a5cd574308647d223105ae03c6724f863c4e52a5681892",
+        "sourceIds": [
+          "reading-avanzado-6-0--construir",
+          "reading-main-reconstruct-v1-avanzado-20",
+          "reading-main-reconstruct-v1-avanzado-21"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-24",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "3901d2b91a4b129ef1e1f5ec99766b99e6c640d386ad56be38c051b5b0846308",
+        "content_sha256": "1b4fa3d3c05805c2214ab70142cfcc3c8891521a1ac2390eb7ebf51176673beb",
+        "sourceIds": [
+          "reading-avanzado-7-0--construir",
+          "reading-main-reconstruct-v1-avanzado-21",
+          "reading-main-reconstruct-v1-avanzado-22"
+        ],
+        "semantic_status": "REVIEW"
+      },
+      {
+        "id": "m3-reading-idea-principal-construir-avanzado-25",
+        "mode": "construir",
+        "level": "avanzado",
+        "previous": "192b5ebf0ca4d29004d7006c528edd61f033ff1f8e8c8b40546aa0f18bfe0132",
+        "content_sha256": "cd5939fc11229477bef5f4fab4f8d69472fc33022dad8be480ae807509b2e136",
+        "sourceIds": [
+          "reading-avanzado-8-0--construir",
+          "reading-main-reconstruct-v1-avanzado-22",
+          "reading-main-reconstruct-v1-avanzado-23"
+        ],
+        "semantic_status": "REVIEW"
+      }
+    ],
+    "branch": "adm/ip01-ip02-fuentes-20261228",
+    "next_action": "Recuperar la decisión de Quiz en #613 antes de integrar. Revalidar las 300 huellas contra main. Revisar en particular si se pide la idea central o solo clasificar evidencia. Verificar si las tres etapas requieren leer los pasajes. Conservar los 17 PASS del Quiz y mantener C09 abierto hasta acreditar IP-01 e IP-02 sin inferirlos del nombre de la modalidad.",
+    "delta": "Antes, 150 clasificaciones usaban una vez cada etiqueta. La revisión conserva el contenido de las 45 bases R188. En 78 de las 105 composiciones se repite una categoría sin repetir afirmación. Las 105 construcciones compuestas pasan a incluir todas sus fuentes en las tres etapas, sin codificar el orden mediante A/B/C. R214 aporta las 36 revisiones base. Las nueve bases restantes conservan su identidad."
+  }
 }
