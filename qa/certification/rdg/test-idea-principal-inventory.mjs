@@ -9,7 +9,7 @@ test('Idea principal R243 inventario: 450 plazas, 9 celdas, 0 duplicados, 36 sel
   assert.deepEqual(verifyInventory(inventory), {
     cells: 9, positions: 450, unique_ids: 450, id_duplicates: 0,
     exact_hash_groups: 0, stimulus_groups: 0, target: 450,
-    selected: 36, admitted: 17, pending: 414,
+    selected: 36, admitted: 17, pending: 433, pending_selected: 19, outside_selection: 414,
     objectives_selected: {'IP-01': 0, 'IP-02': 0, 'IP-03': 36},
     new_pass: 0, active: false
   });
@@ -57,4 +57,16 @@ test('Idea principal R243 inventario: rechaza omisión, duplicado, PASS, activac
   bad = clone(); bad.records[0].content_sha256 = '0'.repeat(64);
   const fresh = observeInventory();
   assert.throws(() => assert.deepEqual({...bad, checkout: fresh.checkout}, fresh), assert.AssertionError);
+});
+
+test('IP-03: rechazar identidad anterior aunque el ID y los totales sigan iguales', () => {
+  const selection = JSON.parse(readFileSync(PATHS.selection));
+  const admission = JSON.parse(readFileSync(PATHS.admission));
+  selection.items[0].content_sha256 = '0'.repeat(64);
+  assert.throws(() => observeInventory({selection}), /Selección obsoleta/);
+  admission.records[0].content_hash = '0'.repeat(64);
+  assert.throws(() => observeInventory({admission}), /Admisión obsoleta/);
+  const invalid = structuredClone(inventory);
+  invalid.summary.pending = invalid.summary.outside_selection;
+  assert.throws(() => verifyInventory(invalid), /Pendientes/);
 });
