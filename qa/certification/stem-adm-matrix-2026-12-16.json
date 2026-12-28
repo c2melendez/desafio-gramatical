@@ -3723,6 +3723,87 @@
     "continuity": "Verificar CI, M4 de ambos perfiles, publicación y marcador del mismo SHA. Conciliar por huella selección y composición antes de activar. C09 abierto.",
     "active_hours": null,
     "savings_seconds": null,
-    "new_pass": 0
+    "new_pass": 0,
+    "ip03_reconciliation": {
+      "date": "2026-12-28",
+      "repository": "c2melendez/desafio-gramatical",
+      "branch": "main",
+      "observed_sha": "16d60ec03a13f6fb5b2ea35a4010016a180565ff",
+      "consumer": "AP-15",
+      "authority": "ADM v2.2 / STEM v2.2 §12–13",
+      "planner": "7.11 REVIEW_FULL_NATIVE_SCOPE",
+      "observation": "28-dic-2026 · H15-03 · IP-03 R243, Play main 16d60ec03a13f6fb5b2ea35a4010016a180565ff. ADM y STEM v2.2. MEASURE_AND_CONTINUE, sin ventana comparable de Idea principal. El preparador intentaba presentar otra vez los 17 vigentes (0 de 17). Ahora los conserva y ensambla solo los 19 sucesores en vista privada con contrato R2 UNI, desde reading-main-quiz-v1-principiante-0. La selección histórica R205 se conserva. En avanzado-24 el contraste comparte “testimonios tardíos” con la síntesis, se distingue por comparación documental. Se ajustaron los contrastes privados por palabra y carácter. Clave única más breve por palabras en la primera proyección → revisión local, M2 21/55 → 0/55, M3 30/50 → 0/50. El índice servido permanece en 17 PASS y 19 REVIEW de 36, sin altas. C09 abierto.",
+      "verification": "Play 27 controles de Idea principal y 134 del índice incluidos los tres recuperados con sus commits históricos. Plan UNI estructural 3 perfiles. PAA aedca81639021627ed9ff554f5be83f520e92ca1, 6 controles. screenPrompts de 450 pasajes contra BANK (1042), cero coincidencias exactas o ID compartidos. No cubre equivalencia semántica ni todo Simulacro.",
+      "continuity": "Recuperar CI de esta revisión, cotejar reading-successors.json, idea-pairs.json e idea-triples.json por ID, perfil, recorrido y hash. Revisar G/H/E/F, PC, exclusividad y adjudicación individual. Mantener aislada la proyección hasta aceptación. Exigir coincidencia entre banco, selección y publicación exacta para admisión. Quedan 414 plazas fuera de R243, incluyendo 105 composiciones. PAA conserva 8 reparaciones en REVIEW. Sin aval docente ni prueba empírica.",
+      "coordinator": 18046167182,
+      "policy": 18045494577,
+      "prior_m4": {
+        "checkout": "ea9c72e65ecbd468886e15a40244137965a34899",
+        "run": 52302975223,
+        "artifact": 18054315750,
+        "reading_successors_sha256": "2fee74ade8417b5cb156b4b9486fc7da87da62fdabeb58788099d86ff0ef1630",
+        "profiles": 2,
+        "ids": 36
+      },
+      "active_hours": null,
+      "savings_seconds": null,
+      "new_pass": 0,
+      "source_blobs": {
+        "qa/certification/rdg/candidates/ESPANOL-01-Idea-principal-R243-19-contrast-redesign.json": "f3365eafa345a40fff84b888c8f0f30908eb7c16",
+        "qa/certification/rdg/main-idea-r243-admission.mjs": "6d83edce0511b245d51d3fc404f1fd82b5d71e3f",
+        "qa/certification/rdg/reading-composition-review.mjs": "73ecac1935e974f0fb4db5f64d51d46162132084",
+        "qa/certification/rdg/test-main-idea-r243-contrast-candidates.mjs": "a702e904168d3515525c347dc5e0a050642ce1d2",
+        "scripts/audit-shared-review-browser.mjs": "c4b3bae8f5ed8234763ed7e53a066a02bb934f57"
+      },
+      "dependencies": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "local_browser": {
+        "authority": "ISOLATED_CANDIDATE_NO_PASS",
+        "engine": "Chromium 141.0.7390.0",
+        "playwright": "1.56.1",
+        "profiles": [
+          "desktop",
+          "mobile"
+        ],
+        "physical_device": false,
+        "screen_reader": false,
+        "pairs": {
+          "ids": 55,
+          "paths": 440,
+          "sha256": "9c69c7d1407e77ee920fa07cbcf742811da049f57c9c5ab115c57df61132ba59"
+        },
+        "triples": {
+          "ids": 50,
+          "paths": 700,
+          "sha256": "55db3ce8ecd8f3cff1b15895cda77005eb5720b4c424969b407d182b4b5b169e"
+        }
+      },
+      "compatibility_review": {
+        "observation": "28-dic-2026 · H15-03 · #613, 838bedf1. CI 52319835573, checkout 3c0cd2fa9a8c727dd550fbd5db073a2b390b904e. Cola 18059034325 sin altas. M4 161811757359 SUCCESS, artefacto 18059394871, 210 registros y 1140 recorridos cotejados. M0 161811757312 FAILURE. Excepción material de compatibilidad R237 reproducida localmente en Vocabulario, fileURLToPath sobre una URL jsdom. Carga diferida del instrumental R243 solo al preparar la proyección. Prueba rdg-vocabulary-quiz-ce.test.ts de 6/9 a 9/9, Idea principal 27/27, Bun y Node reproducen 105 identidades. Recuperar controles del nuevo SHA sin transferir M4.",
+        "m4_sha256": "5f006c5527ee933364e7dc73fce556b9bfb27b0e539d2296414cd4c3a5a22a8f",
+        "bilateral_screen": "PAA #421, 3fa9f1f2. Dos distractores equilibrados en vista privada, otros seis conservados. Ocho candidatos pendientes. Compilación local de aedca816 con 69 preguntas de Idea principal en el banco general y 0/27 en Simulacro. Cribado con canonicalPrompt de los 450 pasajes de Play, fuentes separadas y alternativas contra enunciados, pasajes y alternativas de las 1342 preguntas generales y 36 exclusivas. Sin coincidencias exactas de texto ni ID, sin dictamen de equivalencia semántica.",
+        "residual": "C09 abierto. Selección IP-01 e IP-02 sin cobertura. Revisar el patrón de una etiqueta de cada clase en 150/150 clasificaciones y el orden deducible de A, B y C en 50 tríos de construcción. Recuperar R188 y R214 antes de producir.",
+        "revised_blobs": {
+          "qa/certification/rdg/candidates/ESPANOL-01-Idea-principal-R243-19-contrast-redesign.json": "f3365eafa345a40fff84b888c8f0f30908eb7c16",
+          "qa/certification/rdg/main-idea-r243-admission.mjs": "ee97ca5e04349b22290c4776cbcbb6610bcc306b",
+          "qa/certification/rdg/reading-composition-review.mjs": "ba11286d0ff47ffb603344e459521be73b67e073",
+          "qa/certification/rdg/test-main-idea-r243-contrast-candidates.mjs": "d4c41328ab64299458b93b6aafd43c2762890042",
+          "scripts/audit-shared-review-browser.mjs": "d4ec44b922181619ee2fa324c27cac725f2caf47"
+        }
+      }
+    }
   }
 }

@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {basicMainIdeaChoiceCandidates} from '../../../src/lib/main-idea-basic-choice-repair.ts';
 import {intermediateMainIdeaChoiceCandidates} from '../../../src/lib/main-idea-intermediate-choice-repair.ts';
 import {readingPool} from '../../../src/lib/reading.ts';
-import {independentMeaning} from './main-idea-r243-remaining.mjs';
+import {IDEA_CUES,independentMeaning} from './main-idea-r243-remaining.mjs';
 
 const path='qa/certification/rdg/candidates/ESPANOL-01-Idea-principal-R243-19-contrast-redesign.json';
 const file=JSON.parse(readFileSync(path));
@@ -77,4 +77,69 @@ test('contraste 19: se rechazan las dos ambigüedades originales de R243',()=>{
   const q=live.get('reading-main-quiz-v1-'+suffix);
   assert.throws(()=>independentMeaning(q.passage,[...q.options,old]),/no resuelve una sola opción/);
  }
+});
+
+import {reconcileIdeaPreview,resolveIdeaSources,ideaCompositions} from './reading-composition-review.mjs';
+import {sourceColumns,gradeSources} from '../../../src/lib/vocabulary-source-check.ts';
+
+test('R243: 19 cambios, 17 conservados y 105 derivados con decisión por fuente',async()=>{
+ const {manifest,selected,composed,active,new_pass}=await reconcileIdeaPreview();
+ assert.equal(active,false);
+ assert.equal(new_pass,0);
+ assert.equal(manifest.rdg_contract.revision,'2');
+ assert.match(manifest.rdg_contract.plan_path,/-UNI.json$/);
+ assert.equal(selected.filter(x=>x.before!==x.content_sha256).length,19);
+ assert.equal(selected.filter(x=>x.before===x.content_sha256).length,17);
+ const prior=new Map(ideaCompositions().map(r=>[r.id,r.candidate]));
+ for(const [prefix,total,changed] of [['m2-',55,52],['m3-',50,50]]){
+  const rows=composed.filter(r=>r.id.startsWith(prefix));
+  assert.equal(rows.length,total);
+  assert.equal(rows.filter(r=>hash(prior.get(r.id).options)!==hash(r.candidate.options)).length,changed);
+ }
+ for(const {candidate:q,expected} of composed){
+  assert.equal(new Set(q.options.map(o=>o.length)).size,1);
+  assert.equal(new Set(q.options.map(o=>o.split(/\s+/).length)).size,1);
+  assert.equal(resolveIdeaSources(q.passage,[...q.options].reverse(),IDEA_CUES),expected);
+  assert.throws(()=>resolveIdeaSources('',q.options,IDEA_CUES));
+  assert.throws(()=>resolveIdeaSources(q.passage,q.options.with((q.answer+1)%4,expected),IDEA_CUES));
+  if(q.sourceContrast){
+   const answers=sourceColumns(expected);
+   for(let i=0;i<4;i++)assert.equal(gradeSources(answers,i,q.sourceContrast,q.answer).correct,i===q.answer);
+   for(let j=0;j<3;j++){
+    const other=q.options.map(sourceColumns).find(row=>row[j]!==answers[j]);
+    assert.deepEqual(gradeSources(answers.with(j,other[j]),q.answer,q.sourceContrast,q.answer),
+     {errors:['ABC'[j]],correct:false});
+   }
+  }
+ }
+});
+
+test('R243: rechazar mezcla de contratos, contrastes caducos y fuentes ambiguas',async()=>{
+ const preview=await reconcileIdeaPreview();
+ await assert.rejects(()=>reconcileIdeaPreview({selection:preview.manifest}));
+ const redesign=structuredClone(file);
+ redesign.designs[0].content_sha256='0'.repeat(64);
+ await assert.rejects(()=>reconcileIdeaPreview({redesign}));
+ const {candidate:q}=preview.composed.find(r=>r.candidate.passage.includes('memoria oral'));
+ const ambiguous=q.options.map(s=>s.replace('sin validación documental','sin comparación documental'));
+ assert.throws(()=>resolveIdeaSources(q.passage,ambiguous,IDEA_CUES),/ambiguo/);
+});
+
+test('R243 7.11: conservar 17, proyectar solo 19 sin admisión ni mutación',async()=>{
+ const {prepareIdea,previewIdeaDossiers}=await import('./main-idea-r243-admission.mjs');
+ const before=await prepareIdea();
+ assert.equal(before.records.length,0);
+ assert.equal(before.native_index.counts.reusable,17);
+ const projected=await previewIdeaDossiers();
+ assert.equal(projected.preserved,17);
+ assert.equal(projected.active,false);
+ assert.equal(projected.new_pass,0);
+ assert.deepEqual(projected.pending,[]);
+ assert.deepEqual(projected.candidates.map(r=>r.id).sort(),before.pending);
+ for(const r of projected.candidates){
+  assert.equal(r.semantic_status,'REVIEW');
+  assert.equal(r.content_hash,hash(live.get(r.id)));
+  assert.deepEqual(r.objective_ids,['IP-03']);
+ }
+ assert.deepEqual((await prepareIdea()).native_index,before.native_index);
 });
