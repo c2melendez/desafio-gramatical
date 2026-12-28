@@ -70,6 +70,12 @@ test('R243 admisión nativa: rechaza publicación desfasada, huella, perfiles, d
  assert.throws(()=>verifyPublication(prepared,bad),/identidad/);
  bad=clone();bad.h_evidence.checkout='1'.repeat(40);
  assert.throws(()=>verifyPublication(prepared,bad),/H de otro checkout/);
+ bad=clone();bad.h_evidence.run++;
+ assert.throws(()=>verifyPublication(prepared,bad),/otra ejecución/);
+ bad=clone();bad.h_evidence.job++;
+ assert.throws(()=>verifyPublication(prepared,bad),/otro trabajo/);
+ bad=clone();bad.h_evidence.artifact_name='m0-auditoria';
+ assert.throws(()=>verifyPublication(prepared,bad),/otro instrumento/);
  bad=clone();bad.h_evidence.artifact_digest='sha256:zz';
  assert.throws(()=>verifyPublication(prepared,bad));
 });
