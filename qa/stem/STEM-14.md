@@ -1,5 +1,15 @@
 # STEM-14 — Integridad de perfiles, contratos y dependencias sustantivas · ADM Play
 
+## 2026-12-28 · AP-14 · ADM v2.2 y STEM v2.2
+
+Base main `2f48a378db67a11e5ef175ea24a9c494dbd33d34` · [job 161625675000](https://github.com/c2melendez/desafio-gramatical/actions/runs/52264271013/job/161625675000) · [ZIP 18037986183](https://github.com/c2melendez/desafio-gramatical/actions/runs/52264271013/artifacts/18037986183) · `sha256:b190cf899f8e1a663be882c3b2781ef5a7735a9c480506b4a98b52f5a0173f9f`
+
+H14-01 · Se exige REPASO-UNI en el índice desde batch-state → v242, conservando los contratos históricos R4 y R205. H14-02 · Contrastar la salida con el consumidor PAA fijado. H14-03 · La evidencia anterior no acredita el sucesor. Corrección candidata en `qa/certification/rdg/incremental-index.mjs`, control positivo y sustituciones negativas en `qa/certification/rdg/test-validate.mjs`. Huellas y continuidad en `stem14_profiles` del índice. Verificar el nuevo SHA, job y ZIP en el consolidado.
+
+7.11 REVIEW_FULL_NATIVE_SCOPE · SAC COMPLETE_COHORT. Se reutiliza la cola base de 2329 entradas. PHUMA/UNAH 2026 pp. 7, 54, 56, 58 y 61 (8 perfiles) y 8, 28 y 73 (4). REVIEW de producto. Antes de promover, comprobar apoyo previo en la ruta activa de Operaciones R5 frente a R6 y renovar contrato y evidencia de plan y componente de Célula R4. Revalidar transferencia, accesibilidad y PC/PF/C09 por identidad. C09 histórico intacto, cero PASS nuevos.
+
+### Historial
+
 **Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `c6ff3d3abaf8712b69ae131171b5162dcccce551` (observación inicial `8337f8adbb92564a00df19b4ebba9fe9eedd8312`)  
 **Estado histórico del índice 2026-12-16:** pendiente de adjudicación para STEM-14. **Resultado de esta auditoría:** implementación estructural observada en Play; vigencia actual REVALIDACIÓN PENDIENTE. Aceptación del producto: NO CONCEDIDA.
 

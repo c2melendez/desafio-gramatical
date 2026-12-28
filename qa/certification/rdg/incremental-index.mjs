@@ -313,6 +313,56 @@ export function currentAdjudicationContexts(scope,dependencies){
  const current={scope,repository:'c2melendez/desafio-gramatical',criteria_revision:'7.11',dependencies};
  return {current,historical:{...current,criteria_revision:'7.10'}};
 }
+const reviewedProfiles={
+  "NATURALES-01": {
+    "plan_sha256": "19b9c7cb3132bfbcaf9f3e667ae62555f62fb2f48215207ba64badaa139fee97",
+    "contract_sha256": "ee15461fb1d0dfc0e0bf3d9ac8c970f9a455874089562bc434272ae27a6abf35",
+    "evidence_sha256": "56d6be198e0d7f494758ebe86eff86d5c8c486cf8a1e1e8f22a426e6a203a859"
+  },
+  "MAT-ARIT-01": {
+    "plan_sha256": "c11f1346135c90b75ac5a090f95c8ac353b115459758d4c032297b1c39b7845b",
+    "contract_sha256": "e024f049558dd13546fef9a59a05f3ecfa6bf55d9bff19ba712ada877c749ffd",
+    "evidence_sha256": "161613c1146f0b3f831e68eafdfd088612fb519d793a3ffb09b20c2046e0bc82"
+  }
+};
+// The historical selection remains readable. Only the UNI successor path
+// requests strict validation. Each route owns its own promotion barrier.
+export async function reviewSuccessors(checkpoint,{a,ctx,schemas},read=readFileSync){
+ const {inspectPlan}=await import('./validate.mjs');
+ const routes=[
+  ['NATURALES-01','NATURALES-01-R205','NATURALES-01-Celula-R4','NATURALES-01-Celula-R4','CellReviewR4','CellReviewR4',4],
+  ['MAT-ARIT-01','MAT-ARIT-01-R4','MAT-ARIT-01-R6','MAT-ARIT-01-R5','OperationsReviewR6','OperationsReviewR5',8]
+ ];
+ return routes.map(([block,previous,name,published,candidate,active,count])=>{
+  const barrier={block,status:'REVIEW',new_pass:0,promotion_authorized:false,authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE'};
+  try{
+   const base='qa/certification/rdg/',pin=reviewedProfiles[block];
+   const predecessor=base+'contracts/'+previous+'.json';
+   const fronts=checkpoint.fronts.filter(f=>f.block_id===block&&f.contract_path===predecessor);
+   need(fronts.length===1&&fronts[0].rdg_status==='RDG_READY','missing historical front');
+   const plan=base+'plans/'+name+'-UNI-candidate.json',bytes=read(plan),p=JSON.parse(bytes);
+   const result=[...inspectPlan(p,a,ctx,schemas,true).values()];
+   need(result.length===1&&result[0].status==='PASS_STRUCTURAL'&&result[0].profiles===count,'UNI profile count');
+   need(hash(bytes)===pin.plan_sha256&&sameScope(fronts[0].scope,p.route_specs[0].scope),'unreviewed UNI profile');
+   const source=p.route_specs[0].sources.find(s=>s.source_id==='PHUMA-UNAH-2026');
+   const contract=base+'contracts/'+published+'.json',raw=read(contract),c=JSON.parse(raw);
+   need(hash(raw)===pin.contract_sha256&&sameScope(c.subtopic_scope,fronts[0].scope),'foreign contract');
+   const evidence=c.evidence_ref,evidence_sha256=hash(read(evidence));
+   need(evidence_sha256===pin.evidence_sha256,'foreign evidence');
+   const impacted=Object.entries(c.dependency_hashes).filter(([file,h])=>hash(read(file))!==h).map(([file])=>file);
+   const component='src/components/review/'+candidate+'.tsx',dispatched_component='src/components/review/'+active+'.tsx';
+   const dispatcher=read('src/routes/index.tsx').toString(),view=read(dispatched_component).toString();
+   need(dispatcher.includes('return <'+active+' back={back}/>;'),'dispatch drift');
+   const bridge=view.indexOf('<LearningBridge '),prediction=view.indexOf('aria-label="Descubrimiento"');
+   return {...barrier,predecessor,plan,profiles:count,plan_sha256:hash(bytes),source:source.source_id,pages:source.pages,
+    validator_sha256:hash(read(base+'validate.mjs')),contract,contract_sha256:hash(raw),evidence,evidence_sha256,
+    impacted,same_plan:c.plan_path===plan&&c.plan_sha256===hash(bytes),same_component:component===dispatched_component,
+    component,component_sha256:hash(read(component)),dispatcher_sha256:hash(dispatcher),dispatched_component,
+    dispatched_sha256:hash(view),bridge_before_prediction:block==='MAT-ARIT-01'?bridge>=0&&bridge<prediction:null};
+  }catch(error){return {...barrier,reason:error.message};}
+ });
+}
+
 export function currentCheckpoint(read=path=>readFileSync(path)){
  const state=JSON.parse(read('qa/certification/batch-state.json'));
  const path=state.rdg_continuity?.current_checkpoint;
@@ -883,8 +933,10 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   let continuity;
   try{
    const {reconcileContinuity,validationInputs}=await import('./validate.mjs');
-   continuity=await reconcileContinuity(await validationInputs(coverage),
+   const inputs=await validationInputs(coverage);
+   continuity=await reconcileContinuity(inputs,
     {macro,dispatch,fronts:result},readFileSync,{currentCheckpoint,productionDispatch});
+   continuity.stem14=await reviewSuccessors(checkpoint,inputs);
   }catch(error){
    continuity={authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',checkout:inventory.sha,
     status:'REVIEW_REQUIRED',reason:error.message,new_pass:0};

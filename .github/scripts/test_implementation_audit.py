@@ -824,6 +824,18 @@ class Stem14ObservationTests(unittest.TestCase):
                          "TRUSTED_PUBLICATION_GUARD_MISSING","STEM14_RUNNER_NOT_IN_CI"}.issubset(ids))
         self.assertFalse(obs["implementation_observed"])
 
+    def test_stem14_reviewed_sources(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        root = Path(__file__).resolve().parents[2]
+        record = {"repository": audit.REPO, "new_pass": 0,
+                  "source_blobs": dict.fromkeys(audit.STEM14_INPUTS, "a" * 40)}
+        with patch.object(Path, "read_text", return_value=json.dumps({"stem14_profiles": record})), \
+                patch.object(audit, "stem09_blob", return_value="a" * 40) as blob:
+            self.assertTrue(audit.stem14_bound(root))
+            blob.return_value = "0" * 40
+            self.assertFalse(audit.stem14_bound(root))
+
     def test_stem14_incomplete_checkout_is_unknown_not_clean(self):
         obs=audit.observe_play_stem14("/tmp/stem14-absent-play")
         self.assertIsNone(obs["implementation_observed"])
