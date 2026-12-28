@@ -1,17 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {prepareIdea,verifyPublication,PATHS,ideaFront} from './main-idea-r243-admission.mjs';
+import {historicalIdea17,verifyPublication,PATHS} from './main-idea-r243-admission.mjs';
 import {successorCandidates,sha256Json} from './main-idea-r243-impact.mjs';
-import {readingPool} from '../../../src/lib/reading.ts';
+import {readingSeedPool as readingPool} from '../../../src/lib/reading.ts';
 
 const receipt=JSON.parse(readFileSync(PATHS.receipt,'utf8'));
 const pass=JSON.parse(readFileSync(PATHS.admission,'utf8'));
 // Reconstruye el estado previo a la admisión para verificar el recibo histórico.
-const preAdmission=()=>{const f=ideaFront();return {...f,ledger_paths:[],registered_pass:0,remaining:36};};
+
 
 test('R243 admisión nativa: 17 sucesores con Pages exacto, 19 pendientes y sin transferencia',async()=>{
- const prepared=await prepareIdea({front:preAdmission()});
+ const prepared=await historicalIdea17();
  assert.equal(prepared.records.length,17);
  assert.equal(prepared.pending.length,19);
  assert.equal(new Set(prepared.records.map(r=>r.id)).size,17);
@@ -38,7 +38,7 @@ test('R243 admisión nativa: 17 sucesores con Pages exacto, 19 pendientes y sin 
 });
 
 test('R243 admisión nativa: rechaza publicación desfasada, huella, perfiles, decisión y H ajenos',async()=>{
- const prepared=await prepareIdea({front:preAdmission()});
+ const prepared=await historicalIdea17();
  const clone=()=>structuredClone(receipt);
  let bad=clone();bad.publication_evidence.published_sha='0'.repeat(40);
  assert.throws(()=>verifyPublication(prepared,bad));
@@ -74,9 +74,8 @@ test('R243 admisión nativa: rechaza publicación desfasada, huella, perfiles, d
  assert.throws(()=>verifyPublication(prepared,bad));
 });
 
-// El banco servido solo entrega la cohorte admitida. Los 19 restantes conservan su
-// predecesora: su contraste privado no está rediseñado y no tienen H de Pages.
-test('R243 banco servido: los 17 admitidos se sirven por huella y los 19 pendientes conservan la predecesora',()=>{
+// Semillas históricas del recibo de 17, previas a la revisión de las otras 19.
+test('R243 banco histórico: los 17 admitidos se sirven por huella y los 19 pendientes conservan la predecesora',()=>{
  const candidates=new Map(successorCandidates().map(q=>[q.id,q]));
  const items=['principiante','intermedio','avanzado']
   .flatMap(level=>readingPool(level,'Idea principal','quiz'))

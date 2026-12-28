@@ -1435,7 +1435,7 @@ test('R238: selección IP-03 por hash y separación de Vocabulario en ESPANOL-01
 });
 
 test('IP-03: contraste privado de las 105 composiciones sin sustituir sus fuentes',async()=>{
- const {readingPool}=await import('../../../src/lib/reading.ts');
+ const {readingSeedPool:readingPool}=await import('../../../src/lib/reading.ts');
  const {m2ReadingPool}=await import('../../../src/lib/m2-reading.ts');
  const {m3ReadingPool}=await import('../../../src/lib/m3-reading.ts');
  const {createHash}=await import('node:crypto');
@@ -2464,6 +2464,16 @@ test('STEM-04: bind native M0 and reject stale, partial or substituted obligatio
   stages:shape.map(([name,origin,command])=>({name,required:true,status:'PASS',exit_code:0,command,
    seconds:origin?0:1,...(origin?{shared_execution_from:origin}:{})}))};
  const run=r=>observeNativeM0(checkout,()=>JSON.stringify(r));
+ const failed=structuredClone(receipt);
+ failed.status='FAIL';
+ Object.assign(failed.stages[0],{status:'FAIL',exit_code:1,stderr:'private text src/test/reading.test.ts:9 src/test/reading.test.ts:8'});
+ const diagnostic=run(failed);
+ assert.equal(diagnostic.decision,'REVIEW_FULL_NATIVE_SCOPE');
+ assert.equal(diagnostic.dispatch_authorized,false);
+ assert.equal(diagnostic.reuse_authorized,false);
+ assert.deepEqual(diagnostic.failed_stages,[{name:'build',code:1,files:['src/test/reading.test.ts']}]);
+ assert.equal(run({...failed,revision:'b'.repeat(40)}).failed_stages,undefined);
+ assert.equal(run({...failed,stages:failed.stages.slice(1)}).failed_stages,undefined);
  assert.equal(run(receipt).decision,'OBSERVED_NATIVE_M0');
  assert.equal(run(receipt).reuse_authorized,false);
  assert.equal(observeNativeM0(checkout,()=>{throw Error('unavailable')}).decision,'REVIEW_FULL_NATIVE_SCOPE');

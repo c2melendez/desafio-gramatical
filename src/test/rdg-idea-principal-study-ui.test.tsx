@@ -3,9 +3,10 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/react-router";
 import { QueryClient } from "@tanstack/react-query";
 import { routeTree } from "@/routeTree.gen";
+import { sourceColumns } from "@/lib/vocabulary-source-check";
 import { readingPool } from "@/lib/reading";
 import { EVIDENCE_LABEL } from "@/lib/reading";
-import type { EvidenceTag, ReadingItem } from "@/lib/reading";
+import type { EvidenceTag } from "@/lib/reading";
 import { clearHistory, loadHistory } from "@/lib/grammar";
 import type { Level, Mode } from "@/lib/grammar";
 
@@ -76,6 +77,26 @@ describe("Idea principal — Estudio: partida completa, historial y reanudación
 
       for (let i = 0; i < 10; i++) {
         await waitFor(() => expect(screen.getByText(`${i + 1}/10`)).toBeInTheDocument());
+        const confirm = screen.queryByRole("button", { name: "Confirmar las tres elecciones" });
+        if (mode === "quiz" && confirm) {
+          const radios = screen.getAllByRole("radio") as HTMLInputElement[];
+          expect(radios).toHaveLength(6);
+          const sources = pool.filter((row) => row.sourceContrast && radios[0].name === row.id + "-0");
+          expect(sources).toHaveLength(1);
+          const [source] = sources;
+          const expected = sourceColumns(source.sourceContrast!.options[source.answer!]);
+          expected.forEach((text, column) => {
+            expect(confirm).toBeDisabled();
+            const field = radios.filter((r) => r.name === source.id + "-" + column);
+            expect(field).toHaveLength(2);
+            const answer = field.find((r) => r.labels?.[0].textContent?.trim() === text);
+            expect(answer).toBeDefined();
+            fireEvent.click(answer!);
+          });
+          expect(confirm).toBeEnabled();
+          fireEvent.click(confirm);
+          for (const radio of radios) expect(radio).toBeDisabled();
+        }
         const item = findCurrentItem(pool);
 
         if (mode === "clasificar") {
@@ -89,9 +110,11 @@ describe("Idea principal — Estudio: partida completa, historial y reanudación
           });
           fireEvent.click(screen.getByRole("button", { name: "Comprobar las tres afirmaciones" }));
         } else if (mode === "quiz") {
-          const correct = item.options?.[item.answer ?? 0];
+          const correct = (item.sourceContrast?.options ?? item.options)?.[item.answer ?? 0];
           const btn = screen.getAllByRole("button").find((b) => b.textContent?.trim() === String(correct).trim());
-          if (btn) fireEvent.click(btn);
+          expect(btn).toBeDefined();
+          fireEvent.click(btn!);
+          expect(screen.getByTestId("learning-feedback")).toBeVisible();
         } else {
           const solution: readonly string[] = item.order?.parts ?? [];
           for (const part of solution) {

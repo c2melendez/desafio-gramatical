@@ -1,14 +1,14 @@
 {
-  "version": 53,
-  "scope": "ADM · selector compartido de Repaso, Proporciones e Idea principal",
-  "baseline_main": "89c6fcbe2eee1c549d3a2257317669f4a85c5adf",
+  "version": 54,
+  "scope": "ADM · Idea principal, cuestionario IP-03 y composición de fuentes",
+  "baseline_main": "f446776503cd6a568f83e8872ac0d7d79c9dcb44",
   "hash_algorithm": "git-blob-sha1",
   "files": {
     "src/lib/phuma-catalog.ts": "059cc139787d59d6342f4a5bd3a9214fc8b338ac",
     "src/lib/coverage.ts": "4f08416a6f8bcc78b26af48234e0f54ae8d5d82d",
     "src/lib/rotation.ts": "67db478e704c3d2326eda1f2281166d126febb07",
     "src/lib/grammar.ts": "767f866b55e6ca7143590511b4ca29172592e63f",
-    "src/lib/reading.ts": "0eadc3889d931ed5ae54b06d5793db12a859a466",
+    "src/lib/reading.ts": "2d1bfda268019f8c4e8a1dcca356815da9f75d8b",
     "src/lib/writing.ts": "623c4d4c2429fd340a52359a80a44dcc83425094",
     "src/routes/index.tsx": "6f0e0e0252ca8dde8a3247efa90bddeb4f340d1d",
     "src/routes/jugar.tsx": "a1e4f4e2fad6cd392c901a145d32743bb38cac04",
@@ -20,9 +20,10 @@
     "src/lib/social-route.ts": "35f1182f565003fb1bce4bbfba7a5ff50ff437a8",
     "src/routes/blandas.tsx": "b443ad1d266b836133717c067ad3259203904391",
     "src/lib/soft-route.ts": "d132088ba75bcddb353b8da840d6a3f00f49aaa5",
-    "src/lib/rdg/review-support.ts": "4238c3ee1274be28065a0a0b4454df69afa68e7e"
+    "src/lib/rdg/review-support.ts": "4238c3ee1274be28065a0a0b4454df69afa68e7e",
+    "src/lib/main-idea-composition.ts": "dbe42a97732a1648ff0e5c5c32586e14093a7657"
   },
   "notes": "Hash de archivo no equivale a comprobación pedagógica ni de compatibilidad de UI. Cambios posteriores exigen actualizar lock tras ejecutar los controles.",
-  "change_note": "PR #525. Frente al contrato 52, Idea principal se resuelve antes de Operaciones. Se conserva la selección de Proporciones y se fija también el selector independiente. La fuente histórica de Operaciones queda intacta. Se verificaron 925 pruebas locales y 29 controles RDG. En CI 50681938675 el único fallo de M0 fue la referencia anterior de la ruta. Se exige la nueva ejecución completa sin transferir PASS.",
-  "previous_baseline": "99ada6254226cacba64dc1da555f8acf67ada347"
+  "change_note": "PR #615. En 3150 posiciones de lectura se conservan IDs, orden e índice de respuesta. Cambian 19 bases y 105 derivados solo en Idea principal Quiz. Los 17 avanzados se conservan. La composición se fija por separado. M4 18069667644 verificó 1428 recorridos en la proyección. Exigir CI y Pages del checkout vigente antes de admitir.",
+  "previous_baseline": "89c6fcbe2eee1c549d3a2257317669f4a85c5adf"
 }
