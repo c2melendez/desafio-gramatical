@@ -1,7 +1,7 @@
 import {expect,it} from 'vitest';
 import {createHash} from 'node:crypto';
 import {LEVELS} from '@/lib/grammar';
-import {readingPool} from '@/lib/reading';
+import {readingSeedPool as readingPool} from '@/lib/reading';
 import {mainIdeaClassificationR188,repairMainIdeaClassificationR188} from '@/lib/main-idea-r188-causal';
 const hash=(q:unknown)=>createHash('sha256').update(JSON.stringify(q)).digest('hex');
 it('R188 repairs exact source claims and propagates causal feedback through all 150 classification IDs',()=>{

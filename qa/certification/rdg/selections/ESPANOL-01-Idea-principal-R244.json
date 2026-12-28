@@ -1,0 +1,2388 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-01",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Idea principal"
+  },
+  "rdg_contract": {
+    "schema_version": "7.8",
+    "block_id": "ESPANOL-01",
+    "revision": "2",
+    "status": "RDG_READY",
+    "subtopic_scope": {
+      "area": "espanol",
+      "topic": "Comprensión lectora",
+      "subtopic": "Idea principal"
+    },
+    "route_path": "src/components/review/ReadingCellCandidateShell.tsx",
+    "route_sha256": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+    "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json",
+    "plan_sha256": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+    "data_path": "src/lib/rdg/main-idea-review.ts",
+    "data_sha256": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7",
+    "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+    "dependency_hashes": {
+      "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+      "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+      "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+      "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+      "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+      "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+      "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+      "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+      "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+      "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+      "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+      "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+      "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+    },
+    "objective_ids": [
+      "IP-01",
+      "IP-02",
+      "IP-03"
+    ],
+    "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R2-pages.json",
+    "readiness_limit": "Repaso individual con plan UNI; sin lector de pantalla/dispositivo físico, aval docente ni validación empírica. C09 abierto; no PASS.",
+    "teacher_status": "PENDING",
+    "empirical_status": "NOT_RUN",
+    "gate_evidence": {
+      "ci_run": 50671172379,
+      "ci": "SUCCESS",
+      "tested_sha": "c205d225c1421236185ef4a2fd963707706d86ea",
+      "head_sha": "c205d225c1421236185ef4a2fd963707706d86ea",
+      "event": "push",
+      "jobs": [
+        156358652434,
+        156358653456,
+        156358653890
+      ],
+      "browser_artifact": null,
+      "pages_run": 50672862174,
+      "pages_deploy_job": 156361419469,
+      "pages": "LIVE_WHEN_OBSERVED",
+      "pages_sha": "c205d225c1421236185ef4a2fd963707706d86ea",
+      "revision_docente": "c205d225c1421236185ef4a2fd963707706d86ea",
+      "bilateral": "NOT_RUN",
+      "limits": "Repaso individual con plan UNI; sin lector de pantalla/dispositivo físico, aval docente ni validación empírica. C09 abierto; no PASS."
+    }
+  },
+  "batch_id": "ESPANOL-01-Idea-principal-R244",
+  "items": [
+    {
+      "id": "reading-principiante-0-0--quiz",
+      "content_sha256": "d02d391ae281c9c26820ce58277470ca3a251ae38d47011cdeba4db8067a3517",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-principiante-1-0--quiz",
+      "content_sha256": "0eff800ae011e3d36e5c77ecbbe9729f771f94fd8b70d702680967d86cca35a6",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-principiante-2-0--quiz",
+      "content_sha256": "551721d8c4251caf3af1332a17115c871a874eedf63797734b04a5a8cb4622d4",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-principiante-0-0--clasificar",
+      "content_sha256": "fc57712ffdcf5d6bb0ccdb72b613bc911b36edacd0c986b3e0189f7b7e05e2f9",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-principiante-1-0--clasificar",
+      "content_sha256": "a0a8b12f789678cbf93a739062e047e1d86bf9deec0491455e0dca6464d6a3e7",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-principiante-2-0--clasificar",
+      "content_sha256": "41a4b71bc10573810f2df5b7f9df0c76f496ec6cd03b09391c30358c2177d486",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-principiante-0",
+      "content_sha256": "a2711ae0dcc88a2b7c39d3960ded44efee976574e8a781725f9e158cc6d1a8fd",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-principiante-1",
+      "content_sha256": "90dab3488d3f691608c61cd711ec62d24a7a78aa2d0569cb72fc5751cb5394b6",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-principiante-2",
+      "content_sha256": "b773d5512813999633b582568326885c669391462c21c726d9d0822e6e097fa5",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-principiante-3",
+      "content_sha256": "afeb4dd58e231805f640dd5cf2b6e4e2aa60d213717d1c0224d886a53b19275b",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-principiante-4",
+      "content_sha256": "406130ab1e99b33c6c1623bab8a63bb948c0d72b56ac92cf608194a0df5bd6f4",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-principiante-5",
+      "content_sha256": "7ea701e270439809412d6dfe3d1eb28e8d05c88cd84e34d9c30705119e3d6c8b",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-principiante-6",
+      "content_sha256": "cec6a77986ea8ddc4c035d4e27d1f96c7a231a69557f3cc72e63719c67256e82",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-principiante-1",
+      "content_sha256": "1090088308600427584ae974dec459d298d6cb0f48e29951375a301a4ddf9d2b",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-principiante-2",
+      "content_sha256": "12a7e2e2f956306698f5926d69de838c1e7a23e34dad52f38b3ce1bbe3a85c4b",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-principiante-3",
+      "content_sha256": "102ebb6ffc96547cde202c5b5d40a9d3cabcc2c8dca36818f78e5b3a61334ec1",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-principiante-4",
+      "content_sha256": "18e54a60973a22e18ffa594a80bc859fc4e75306c7764f56a2b65c75bed5cda0",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-principiante-5",
+      "content_sha256": "fac081e366c2f6175d604a153438478f2b5d66b52350673f6139f94e2d08ca76",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-principiante-6",
+      "content_sha256": "96fc45b0a857d481042a32be5e9ea28a2a5608dab5270cb01214af4963e46666",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-principiante-7",
+      "content_sha256": "1d4aa33340cae4da2b96bb98a56057cda8201819ed48f716b68a1a7d68b2ad02",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-principiante-8",
+      "content_sha256": "c8c3cd5555c074bae617d62dee0f19d0ba981405fce3d8f9ab725630e450f16a",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-principiante-9",
+      "content_sha256": "4ed1ced9f0b66d030e8d9d13e9fb73c23a957c3f0b3dbd1a2a82adb61c8775b6",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-principiante-10",
+      "content_sha256": "b016f6fe49204e5d1a150604c75ff5c78dbf6b62e4604a63d9fd491127f59047",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-principiante-1",
+      "content_sha256": "ff831a5b5947740f86955077c0e4fc401dd6d723d4e6898349382c2bc4b9d1c2",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-principiante-2",
+      "content_sha256": "c257d66b0c55067eef2cc10a01dfbfaa430eee4c100c1ddc5bbbe7f0dc23d5a7",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-principiante-3",
+      "content_sha256": "3a4caf191ed21dfe5d73ab4162da6ceb3bcbfc3fec96a07420731e4996aeb131",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-principiante-4",
+      "content_sha256": "a85402566a625a74e8fdfb8d665e6c8305a56e73b8d8ccff9913822d965e2bf4",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-principiante-5",
+      "content_sha256": "0ece421090ed4cc9b4234ce41b160ad962e80c442a6bc5cf4b175b6c80e81aed",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-principiante-6",
+      "content_sha256": "eec5d2b6d2ba95152e8c98d11b37cd050940c769334e513b04e55b0195f9a4ae",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-principiante-7",
+      "content_sha256": "1055ac9dec5ab40ca0d545f6f6e0464e7b619dc41fcabf86d411a5d937cb67fa",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-principiante-8",
+      "content_sha256": "e5bec57eb908c1a210ce33bc9edb50809cbf1a268227500a3efaaabc44ce72d2",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-principiante-9",
+      "content_sha256": "1f6d3270caf9c4bc03a94e3654def8181912728f5e7534312c53aafed6c4b009",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-principiante-10",
+      "content_sha256": "ae25bbc4dc6060cd00b36e3a234a9544f03cd8515fd883548d638681151b83cb",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-principiante-0-0--construir",
+      "content_sha256": "264b19b144ec9114ccca3ebf168f84bc181ce6a77f2970c8ac321faee35b2db4",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-principiante-1-0--construir",
+      "content_sha256": "23c96301779cb3796708df39fd028808c177cfa024b5ca1583c06ae06c99edd0",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-principiante-2-0--construir",
+      "content_sha256": "f6fe4f33917f25bce688a03a2a5b6c78397db24ae509591ec12322abfe513841",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-principiante-0",
+      "content_sha256": "016769ceee9d90ffee82d53375219df3f9391c0db16e0b0dfc00709214dd8d01",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-principiante-1",
+      "content_sha256": "f7099bf06cb1fbc86704249896a1e63c36a7f643b78191b8d9350b06e7e1cbec",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-principiante-2",
+      "content_sha256": "ea3ca1a6577c71db65eb111028ba0c49855e95114b646af8c8f6be2fc82cab73",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-principiante-3",
+      "content_sha256": "257d19152312828dff1759ecfba5b53dacd0f4e95635e5c6533a8e798200de58",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-principiante-4",
+      "content_sha256": "12b94a9eb0a70cdd8ffc57237539f2e68f080621fe95a4a87ef9c02cb6f1bbd9",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-principiante-5",
+      "content_sha256": "07243b2b3822e007c3270b843a144196ef1f879a0c328a0eed9c22dcb0a8a5a4",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-principiante-6",
+      "content_sha256": "19ff5acf79a10024d70f4ef69576613f9d7d1f8528997b38a9174d3227b5da91",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-principiante-1",
+      "content_sha256": "b323cfe72a2d1dcdb3758c89efbfbe21edcc9e8c2e9ae940dec3431173fe32c2",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-principiante-2",
+      "content_sha256": "9b7d753f90c44620f705ea995b0f2b2557788ff56b403ba5dacd07d7f1717eb6",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-principiante-3",
+      "content_sha256": "a2faea190af103da4dec547cf6af3c17935ff459a3407880728e0f88009334fc",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-principiante-4",
+      "content_sha256": "2f1b5693af5c70540d6e690d45c5c186e115b3089cf228247c877e9aaf3ebe7a",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-principiante-5",
+      "content_sha256": "a43751b73fd07120b1269897ca1c3210291714ee17826a2792b5d9e15f611a10",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-principiante-6",
+      "content_sha256": "2a1a9195ee0a1d17ec5f6a0689e46924956ca0673b3e7da7b553a67240482a98",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-principiante-7",
+      "content_sha256": "73ba2002845235c1580bdbc0d976ad13bf2741e9eed1bcaf3c0ab6bd8be9b352",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-principiante-8",
+      "content_sha256": "490953113eeb9bff5e4775862fe742f0892066359fdb45b4ed565b638646a7cd",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-principiante-9",
+      "content_sha256": "f4c5c0b3620d64e9b2d0fdeceb5b6012eb9adee8ac2afda824d62a9861e85538",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-principiante-10",
+      "content_sha256": "23bbfe5bfa9e59c0b7427db1bb366a9cbca6b1f0166a21185f4723d64f3b4afc",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-principiante-1",
+      "content_sha256": "bb79c8948ac1845a56ad2495d99e4cae9b0275d0f5686b09b24d8516ff0f8ad4",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-principiante-2",
+      "content_sha256": "a26d7b248ed432b88a5ac997fe0eb4c94951a89eabce86cdf089aee585209c31",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-principiante-3",
+      "content_sha256": "74e2491b2d571e30c1948521479e1deca0882a3e38ad89eb03196aea16b23639",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-principiante-4",
+      "content_sha256": "65e983fb596aa4da31264894dfda9ee4aa890779ac956412fda2ff2599be67af",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-principiante-5",
+      "content_sha256": "f3bf30f4390d3b5d7a58e0d19cde863ece68e982cf07a3016b596f4409f0c843",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-principiante-6",
+      "content_sha256": "6753ac8764d020b7624ab67cfa7def39ec001016156a2f209cec75b1b93a25a5",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-principiante-7",
+      "content_sha256": "9710b0a3fc7a46819d0d047bb8c7f9e88849122c1459b9f2b9e3c193cac8f241",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-principiante-8",
+      "content_sha256": "7ac7280e2cda52f11abb4c2cdafc121cd2069a6066681460e94a5b7bd2fb7aaf",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-principiante-9",
+      "content_sha256": "8559c608bcebee85f6652aa18feac110b2fa56f8bca770e8cbd713cbe08ed3fc",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-principiante-10",
+      "content_sha256": "4c0a46162a3c314ae7cd181af9acd4fc8e51f105f60c754e25f666e6a23dd8e7",
+      "objective_ids": [
+        "IP-01",
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-3-0--quiz",
+      "content_sha256": "b0311e96e9cac54bc812ef886a1a758467416717140c0391ff7b27d514436cd1",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-intermedio-4-0--quiz",
+      "content_sha256": "bc633de6423610c4b7b752a38606b30493807a10b6a17ab26a03b090b2870ebd",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-intermedio-5-0--quiz",
+      "content_sha256": "d6034944d56c284adf2157619ccee73f07fcca3e60d1c336a8fa2645287e6d8d",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-intermedio-3-0--clasificar",
+      "content_sha256": "0fa5e6a195b3ab1b9648c6910630983ce348b763436ffb64843568b7ea3f560f",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-4-0--clasificar",
+      "content_sha256": "bf816b1bafaa63bc636547adeb3f01f65ce7eefa52522d92200978977a7d1af5",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-5-0--clasificar",
+      "content_sha256": "15c9ff02b27f05c080aea7e906a6dc7b553c3bd63f977ca258664994adfd7253",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-intermedio-7",
+      "content_sha256": "62bf15125b15d3d9a65018e356df135fa1083333e2c368a307e6ae7bb101e2d1",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-intermedio-8",
+      "content_sha256": "5a9984e5959a9554d1aef747b61450b3e3470cc264dfbdbd65e40d44eea51ca6",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-intermedio-9",
+      "content_sha256": "f45675e5de17f6671a282c4c19ae12af3567ba36d0d1a7bb9cb0b69958adf2a0",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-intermedio-10",
+      "content_sha256": "27b812a7a47b85885770bf5da1536d4d60982a59eb5c433b9069df741d349f66",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-intermedio-11",
+      "content_sha256": "66a7f04ecee17381198dc9f33e9f3cd0f8d9eb4a96f275a192c68fcc32cee923",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-intermedio-12",
+      "content_sha256": "043efc82e65f63733b405be83cbd4d049bb4d0783d5e00f8278d40795957cccf",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-intermedio-13",
+      "content_sha256": "9e76417167e67f5acb61e68831b8511de359afce882a05c180583de92c27e9d6",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-intermedio-14",
+      "content_sha256": "efbf7bb0ac19ea7a392f24912f2b49dd6b1dd4d4b0d9447e6f815e65b9e5d897",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-intermedio-15",
+      "content_sha256": "7c88a0013511d5677a8d44edfb149a8bd9365740960afc91eeb042a37e8a6d0a",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-intermedio-16",
+      "content_sha256": "26ec7715f1495ce3f0969031e06c68f3bbc25a09463d10a6d51d69f90d27a368",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-intermedio-17",
+      "content_sha256": "bc5ea1dd15fd763c7d82c4fd6cde19e269053e330fc4e1bac11e033435a759c9",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-intermedio-18",
+      "content_sha256": "4f2de6a3df84beaf72d4fbb50fca29ca3f5c39484228caf89411ef812d710302",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-1",
+      "content_sha256": "a1927762190096f978799d2bcc983bd3349facf8669a1fff14619f04b218d9d0",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-2",
+      "content_sha256": "6674e19a584c3a769d021fdeb26451682b06ad09fd37885a70426a1d5a3ccb1a",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-3",
+      "content_sha256": "876b408b7e48eed6bf8df3e61c6bf7389edfb2ff2369b9d246be6e44daaa818a",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-4",
+      "content_sha256": "2ed4ff6d79bae9db24dee4db0efe6c471319dd6eff8943c7dca6b619d4515884",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-5",
+      "content_sha256": "237d70e38d92d39e87056a419ee4cc852d5a4444c1384bb0cafce4e8010959ea",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-6",
+      "content_sha256": "40a59e9d4207e41df179b93244a21f1c0bc7b98eb3fd4433c3106600b047d0eb",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-7",
+      "content_sha256": "83c6f177b251381d5dffc6231231628c0fae500ae8ec01b6b03436ee72c6e20a",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-8",
+      "content_sha256": "2cba603469ca1aa48bad74ee91ddb131cbe3fae71f4b93c87df3569156ae7b39",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-9",
+      "content_sha256": "166d99f0b70fcd7358004e2aa755796df952fa1c9d4e21a4466198e99df83013",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-10",
+      "content_sha256": "d406d52ab2153976a7d8a12e85fab756403bc493f62e6f1dd3b53b3297d7295e",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-11",
+      "content_sha256": "43859728d4f9b970e9919a29cb372b28aabb3410a99663337fc67def41f61e00",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-12",
+      "content_sha256": "deb18a56a1e37abf6c0707ff0cd6d9919d4344c937e88b5895b292a3977fb753",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-13",
+      "content_sha256": "510a416e78eb665ba140acb0c7cb3d10d55088437b0238a5f5d65bf68fde09f9",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-14",
+      "content_sha256": "758c1eb99cdfacfb1c6cf90689587ba2cdff72011874e7e99ffea00fe18a9fc5",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-15",
+      "content_sha256": "c8cb92ab5463163295f8ea8e2c635257ff2a13a2bfa43a1acb14b07819d58327",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-16",
+      "content_sha256": "c1fb3a31c0d2c5b14c60bd3de43c3c735124b6928cadface3530bdfd4d0fc401",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-17",
+      "content_sha256": "55c5bb02d44a0970ec92705bc483bf25bffa57ba67dcccbfb534e1c3379cdf1f",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-18",
+      "content_sha256": "16299c0d388c569c5c14921f95d8c8451a8300d83309a3e1f367bdc0e07e7db9",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-19",
+      "content_sha256": "1b14b395502406a0514c6052fc08672fce9ffb4f7c1bd2bc1d9c1e0fa8f29e12",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-intermedio-20",
+      "content_sha256": "b0e97fab04d37e7fdb134b0f6140d861fba4ff8c3e6f745bd1bbbc472c41b7cc",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-intermedio-1",
+      "content_sha256": "5720b630bb627fce0cea6452773137983439e2086eae28bcbc78d2594a9f9bfa",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-intermedio-2",
+      "content_sha256": "a726b042283a5278b42d99a7ba4ce1210dda40b17b2d7e67ce5a09fcb9f86448",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-intermedio-3",
+      "content_sha256": "7fe87ee76cebd7fc245913a8e452a6015e616c9459ce75b7224fc2ced069f08d",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-intermedio-4",
+      "content_sha256": "c86f025171bb0a72d1052b8c7ee52ea3c4fea86396b2a0d06be95f93b4ef00d1",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-intermedio-5",
+      "content_sha256": "ddc095113734b630fef80d5e5a658964ac27e3cfd5b23ce0a9eff76d37d885eb",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-intermedio-6",
+      "content_sha256": "871a9055db70a575bda960cf5842ed6968476042fbf3b6959d2e83ebaba0ad81",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-intermedio-7",
+      "content_sha256": "7545358ed36e2676466759875604916dbdf92a8478cc92b24110e89fbc44a5a0",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-intermedio-8",
+      "content_sha256": "4c4f8aa458011ef09ccb432eab0b6c981038bab2434dd339ad7a8dbf249acf74",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-intermedio-9",
+      "content_sha256": "69306f4cadfa526404fc9373d6d1ad14fb498758d6ee220044e598dde8d1da67",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-intermedio-10",
+      "content_sha256": "9b449d8ceb7810f23c075ad5a2df92ebbc2c1530c1f3e57d5506a9eabc77dc66",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-intermedio-11",
+      "content_sha256": "e0458b8fbc60ebf52794f80fd8d00d69d3325592c0d3a5e9f8af572952c6e0a2",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-intermedio-12",
+      "content_sha256": "aabc04ccbed04da50a50c06f30010a5a004bac7e6589a06ba533407993dc5946",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-intermedio-13",
+      "content_sha256": "65165973ee05f94cf774bad0a7aee62aad192d2c1c001a8f45ca6c8b148b47a4",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-intermedio-14",
+      "content_sha256": "51dea5ce3066ad1ef8e9be95967a381262dffe22c0e2c3485a22d7ed75fc9b96",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-intermedio-15",
+      "content_sha256": "59967652ba6872847f15a3369d861150a767c09b55ec365ecfece7582e9d3146",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-3-0--construir",
+      "content_sha256": "253c81ae6f4c4f407d076f914a90882fb69bc6bcface0be84ff01d8bf5803115",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-intermedio-4-0--construir",
+      "content_sha256": "63b5985972edeb7b3deb0f2f496d1c0985a283c6fe654e2486d799742df0d341",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-intermedio-5-0--construir",
+      "content_sha256": "300ea45892c77aa75df38dc35c3720eb54302f657e345929a5f476c7c97ebc03",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-intermedio-7",
+      "content_sha256": "b0a9578b4161a4031a918d156183101322129c0664630c018177856d1b4bd885",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-intermedio-8",
+      "content_sha256": "ce5a6d897314b654d20a34bb77734c0807894683a42722931c83d3d5471df78a",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-intermedio-9",
+      "content_sha256": "9f3808421f86a1f02cc0b55bbcb0780daebbd9804b0f1aa9294879ede50d6a07",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-intermedio-10",
+      "content_sha256": "9ebdce00360c2567581f99bcaa03d34cedac6b06ed03bf7c965da780540dbd57",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-intermedio-11",
+      "content_sha256": "672c5c4f3f722fa7ccf725ee4dff8b505db17dec144d02af8df5f5d99a307c98",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-intermedio-12",
+      "content_sha256": "6f464fbdf8247dc827f42c50c3dcc5181d86cda33dca6d592a8a0f449c420d9f",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-intermedio-13",
+      "content_sha256": "9e25ba3040eb1901ecf710217b2de458ba1fbdd12cf13f0cc674af6f196a99d5",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-intermedio-14",
+      "content_sha256": "6b574209c96f29a95dadf0eec5ba9a3193f05554386dd29d9b19c4b06bc6de66",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-intermedio-15",
+      "content_sha256": "40e83989387706472a3b09407675ae47d0030ebc96531e34d12e7c7a39cbb810",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-intermedio-16",
+      "content_sha256": "d93679ce42c316420242c45015d6f0f516082b5f1fa13ea41cc3f9341f601e25",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-intermedio-17",
+      "content_sha256": "4ae6e8f1cdadd87f767812041d358f077a5400f79391640dbd2871d1fcc8e0ca",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-intermedio-18",
+      "content_sha256": "b61087fa7a539971944eb7ad2c76ede15c60ea8a51c048fed3bccd864800e47b",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-1",
+      "content_sha256": "836afa6f5020923645a37a07a8f576c794daabf2691cbff1345d1a3535f77966",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-2",
+      "content_sha256": "86bfa3a1d5a2741d8325b5c1da1ede99ca23cccdf3ce41ab0e8a83e661acf5d6",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-3",
+      "content_sha256": "ddfdb4973399bbf28040cdfc586282b69bbce85ed3e768d9a686e782fef3a2cf",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-4",
+      "content_sha256": "0430443a6699ce2bb10a3f429913fdfb5283e505428e944eaaee304ca11bf06e",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-5",
+      "content_sha256": "2993d084a2d9ded481757162bec01ddca93f3137db6ddad4b8ac004c3c6653d1",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-6",
+      "content_sha256": "dd38d37036f976dd51b763f984c4034f4eff5722b79486a9a9f76e93c67d3d9f",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-7",
+      "content_sha256": "2d94189b5476ffd4b8f79a835321853e6c491a0a81ccee71530c118222b0ed0b",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-8",
+      "content_sha256": "b3badc96ea7c776dcda642c4012b22780d3e6fc8f2007377b7ab2d85512b065d",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-9",
+      "content_sha256": "7573da39b0543ae1542194500d196424c998e5c890144c813ed51ea159df4f52",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-10",
+      "content_sha256": "f03de76ffae6a2b9191ae966132d88473e08eb1bc73205cb1fe47732855ab9f3",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-11",
+      "content_sha256": "fa895455f704b0421c57c89847fb50387c3343a3a7570b0e9c8504f62643b909",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-12",
+      "content_sha256": "c34f4162ae97c183aca7939768d9d5abfb9676723f970eee64df60ccf9f10fe6",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-13",
+      "content_sha256": "9263b9d8544cbb9a5196866259459cdfe4eecd5100be63e150664aa09bdc52a1",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-14",
+      "content_sha256": "806923c9f70be5aa8203a4326a754f59b569b20f2377b0f715ab75cbd81f509e",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-15",
+      "content_sha256": "d55080e45da5f768c8fc912ad84f8c64c9aca8426cc16f923fa5c384c06fd96e",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-16",
+      "content_sha256": "7192817045bc4154d9f56c47ffb3d023d4f38b6524ac0e8664109faa54af2ed6",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-17",
+      "content_sha256": "0b563e918412c3f79f4123e0c03c57ac78a758647ff9e3742fe65db34df76c32",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-18",
+      "content_sha256": "e025f521cbb967b71da0ca301546fc3cf4d7cef03ce49c69c51cdd4cb8ec4795",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-19",
+      "content_sha256": "0112013ac172d29ecfc9e799b288d2c9eea34002b4c2679e509aebfec714f5f4",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-intermedio-20",
+      "content_sha256": "3257c9afa7015d1f08bf55b4d8eaeaf05bd1948a4782ca6c01f754255da1fbbc",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-intermedio-1",
+      "content_sha256": "5226b3cdf1d8ffcfa585230dea9a45c9f6b832068ff233401932aeacdccf2486",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-intermedio-2",
+      "content_sha256": "28b47055c6aa8809ced9c550ef57720dd4bf2c6f5a3225d159ffcee9c171bc70",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-intermedio-3",
+      "content_sha256": "31a14f44d380696dc1730f9bbd463b2b0300f119d1d72ffbe53ba6f2a6bb9190",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-intermedio-4",
+      "content_sha256": "5cf28f7b0df47e8a58716b8c61c96914500257356ecd4e519b615a407ede91db",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-intermedio-5",
+      "content_sha256": "5d707b9d4b6d033da79f9e81a5e72483a0aa182d12b6d21bf4664c42c56eac5c",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-intermedio-6",
+      "content_sha256": "a6fb3da967ba16dbd8e516b7ad7ebdec6776747453243a611ad669f74d94bcfa",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-intermedio-7",
+      "content_sha256": "7424e6e2feabf78a1372bbcf36a0270563ab3a8373d921ba789933333ae1ffd3",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-intermedio-8",
+      "content_sha256": "6e84a3c0d0e541b2d976948ef2e64cd7b82e01b51cf6dc7311188aca0e794102",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-intermedio-9",
+      "content_sha256": "baaf2a0fe8197dc46670fcb0570588ae40abe3ca9b48bc9ed079a49833e22540",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-intermedio-10",
+      "content_sha256": "d6d793b137285704032f80c30be22ce7224c0652af1a598c935d288756f17f2f",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-intermedio-11",
+      "content_sha256": "9a5290fc1fd52d227bc2d0d4bb6310ab66edecbd7a1b16fdcf2ce4c254e500be",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-intermedio-12",
+      "content_sha256": "6e9611fd2e54b991fac3c9989dc9be5870c136178695e6acfd39ee58dcdc2055",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-intermedio-13",
+      "content_sha256": "c3e23945ec90e5ecba427901f112d79cbbd52ac350d54f7f1d68b62b17588739",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-intermedio-14",
+      "content_sha256": "f72f801851a6144c9e697c0be401ee4f7b9a09f7a3edea2b86a6487c9623f1f8",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-intermedio-15",
+      "content_sha256": "c45704cdb6b635f4a0bec1c14b88b5a02dcfbc8c42e1db9ea78ee1d2f7385afa",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-6-0--quiz",
+      "content_sha256": "de42084370e8d32040b492bcf40c2b93e175bbb2bc0a2a4d6a36a2e3e2382e64",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-7-0--quiz",
+      "content_sha256": "b852727590da7639fd72a6cf09521e1a7b71371301a6bd9ea46e42f734716235",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-8-0--quiz",
+      "content_sha256": "adf218d417a2ea3eda90db2b507ca5b3f544a0a86b35f10e0af3fa97cd96bf01",
+      "objective_ids": [
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-6-0--clasificar",
+      "content_sha256": "7a6fa0b274bf3e549762af3cb9a87943ded782b292132230671ad49e0706ac6c",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-avanzado-7-0--clasificar",
+      "content_sha256": "e1f66ea4197b5cecab59ec90b4d9184f52060753bfbe3c15ebf2cb68a7362d58",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-avanzado-8-0--clasificar",
+      "content_sha256": "3d7d1ed65db398d670e56f7765b931e128fc324c6ef3660eedaf2d7d5827831b",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-avanzado-19",
+      "content_sha256": "600f2e6b0d77ac1edb0f3525ed28974c0d4b136bc5c4422e4ef78a2e537b7de6",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-avanzado-20",
+      "content_sha256": "966c901de2b02aab584fc31d3d6d75328ef46f6ffd1fe973e2c89d5cac2290ef",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-avanzado-21",
+      "content_sha256": "72143226581e010d80493a7f9f74594230591ff3e86fbd4c2a9ffc417df5fd5a",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-avanzado-22",
+      "content_sha256": "b34e5a9e37a253e8159ac2ff27eb2ae6e41c00e1d91a21e7ad7b7b995abf7b50",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-avanzado-23",
+      "content_sha256": "34d9d23efc8e3c8b85ba55cf36eb125fb86791b037c3344da35a2c3bc533f8ff",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-avanzado-24",
+      "content_sha256": "9b20e1031f87c106f2bdd8298f3e42205b6386cee313e6889fe1d4890fb45396",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-avanzado-25",
+      "content_sha256": "181df4f0ff5bdf5d1e23dac9689ad71c4db484cac229d5e601f2a33ba33e8f44",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-avanzado-26",
+      "content_sha256": "c214b1a2fe9b1f32452d4ea15525ba15e3e92bd2dea0b5f562f71eafa1ab1df2",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-avanzado-27",
+      "content_sha256": "d075d1180b41e41fd1ff42cbfdf592dd3538c9939ce4761b2ff6df2433db7dc2",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-avanzado-28",
+      "content_sha256": "e6c3e8f4bbd4725ad081c2baa201497978361cea8bb7ea47949a45b184d2cbb4",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-avanzado-29",
+      "content_sha256": "dce69073b3be3b2fb0801680c8cb52bfef171e0fac70ecd02a72659d19a15d84",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-avanzado-30",
+      "content_sha256": "b474723d05f8c292f60079673cc92640ad54b8cbc3b29997f28d0abe2514511b",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-avanzado-31",
+      "content_sha256": "e5e5f1c753adc900fee26e0f86eddeee6806f1280023ee01b6dcd08f1f774b33",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-avanzado-32",
+      "content_sha256": "ec9fc1d7af782c03c7d65f5711b2544124e3aeab308f2488136f265d1ebb52cf",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-avanzado-33",
+      "content_sha256": "30fa01a2e294c8d154565e0f01a50fa44af954d4a6339ea79ad554a35f73a2b3",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-avanzado-34",
+      "content_sha256": "63f5673194fefd009140ab2c8e125d14862f763810cb5c79c91ade2b18c3707d",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-main-detective-v1-avanzado-35",
+      "content_sha256": "34cd7288d8faaf9794b7d3d69182ec95cc44e79abcd4a1e84359c34fc893202b",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-1",
+      "content_sha256": "7fb1dc1b6f1da5b073a06c7752022cc5aa267439f16f0f31a2ec7eefa231a2a2",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-2",
+      "content_sha256": "7bc4e870ffcfd3291788f09fabc8c1b0cd539966053aa936b5b23620cfaa1ef9",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-3",
+      "content_sha256": "786558e5d332bd21523475d7306acca43c1236147d170f301d2e959fa1d98171",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-4",
+      "content_sha256": "ab5bd02526e21724e1b23836310a95c920a73cfc9c09cc53cad8d8b8ea3c2b45",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-5",
+      "content_sha256": "23d7f54b9723824dde3670ae24fdd80cf1efba0d784e95bdb6987cb06bcea3de",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-6",
+      "content_sha256": "1e25ddf84815d64277a31c8644f4c53f00ddf67b8622e0cb433794a8b793ba3c",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-7",
+      "content_sha256": "0ea2529bf8489b42caaaaba73801047337b814485d1ecffb38120b8a659c9cbc",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-8",
+      "content_sha256": "9cc4b8aca9cca273f9f4efc45b64588b92057224d86fdf5705aff73bd1c82314",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-9",
+      "content_sha256": "5acc1a8ecebd82d2cdae584b40cc5c9e471df3057f25af9a716822a65d4715fb",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-10",
+      "content_sha256": "191009828fd33a7f041a7f71298b368ff664a0323004a7d00c4ebbf15ca6794a",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-11",
+      "content_sha256": "e6ce7efec5c5fc0e6379015ac713297ff6db1b9328ec246422d280977b75a7cf",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-12",
+      "content_sha256": "bcf17ddbca7ae749a75601ef0699f9ef137c9fbdffe448fc0df123bfad204329",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-13",
+      "content_sha256": "5ccb5a92949428e3a3f734b8808883f1b1bbd74f2c9700dfd25d6329480ed96d",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-14",
+      "content_sha256": "aa61f9bc208400636e60e6d87c08c4fb58e9c4e49b7556bc4e3427e9a21ceea9",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-15",
+      "content_sha256": "5fd32323d0fe9cb3b0ba14503223b96a6412c8a075dc415e3ee1fe65e008d459",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-16",
+      "content_sha256": "af3c7ce4ff7852b9f571285c2bc336b9320abe95cf2504bf4598c2e1a79bfe0a",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-17",
+      "content_sha256": "04b18bde9adf87ef712e870850a255f34856f807d6cab1346145505fa900d1f4",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-18",
+      "content_sha256": "0de808f36473e484976865ee8b7eb4b520683c3fa0739c14e9cac3aefd04f637",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-19",
+      "content_sha256": "c4890639cf207acba859f7a47bc937df3b8e03e8cbdd34638d61dc35cd09a51c",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-20",
+      "content_sha256": "32a5d49a9bde07979fa4084ff0f804ceb69aec9658771d1266349d6127334a3a",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-21",
+      "content_sha256": "7cf1f7e28d7c4fff62f46b9a6c19a47acc29798b1b82b4eee1d805b8df3043dc",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-22",
+      "content_sha256": "2de5c693d08d0e7d491b33c65fcac16359f18067bb40bbac0c1578a9a9d2bf75",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-23",
+      "content_sha256": "b797c722860b87d9dfc2c13af76fb251e7016734eb972a5d22fbab6c36d07685",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-24",
+      "content_sha256": "49698102d054042fe3360a0c94f4685c514f9a95233b143af369c250e90d50b4",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-clasificar-avanzado-25",
+      "content_sha256": "09167b08ff3bed3d17d0429bb9204db7574211e43401552a39153a7700638f64",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-1",
+      "content_sha256": "f374a607240c4655fa277c659dd1ec94c80138758a72a3c6b88a117c240b711c",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-2",
+      "content_sha256": "63b04d5fd21ea9ea1ecfc83459a3e3888515cfccda522e01ded63d7b3ed36573",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-3",
+      "content_sha256": "34d8a3b1c0a5ca3ea513f56760dd5da2c3546e510e07cd91c0c393a4bab8fd4d",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-4",
+      "content_sha256": "25a01f9784d6dd4cff37a9d6624677d1aa9321d458006ef332bbbf06cef9713d",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-5",
+      "content_sha256": "8b94300182a9bd7879da81a3343eb17ca6d0a0a9751994f60f7653fbcb38c7bb",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-6",
+      "content_sha256": "b8e2cd511809e0b5716e478c0a014cdab6256b84948b92235424029bd32c203e",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-7",
+      "content_sha256": "f0da02fc265be255f972a1fdb2f2e6b641f0054728c9c2384505dc0e21fba3b2",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-8",
+      "content_sha256": "6d28c2da1511ce6711796b1859ae88994f11f62ce20d7a151a7ac1fc73439139",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-9",
+      "content_sha256": "f56ab1bd5bdda1d07f4623d6e1add85bbb0afbf8eaaa98ff2176bce39aff113d",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-10",
+      "content_sha256": "701386e222f62439ed96f8d97271e02dd3d6e69fba2b41d6f0e7794b23026733",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-11",
+      "content_sha256": "331b7fca66e939af375a6a571fb2170e2c2dd4b3cb96a781124cf3373119e4e2",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-12",
+      "content_sha256": "476e96e1366a946af70eab21824f6ba02856cd68a9ff74907361fc86a93ed212",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-13",
+      "content_sha256": "432388d5c34c8ab3c352f465f2eab5ccf694b9ebed8c7b52509c5c3f75b9bff2",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-14",
+      "content_sha256": "265c3941e656a7b5f55f86a6afeef6a301b9fc72727a18d43ece5c947e377ace",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-15",
+      "content_sha256": "0386a45f5b6e99430e6e6bd2cb1706f3914a4f4690ac937476f767cca935bf5a",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-16",
+      "content_sha256": "f21765fe2eb8507944461ae8fa6bd32784540f4a63c2a9a4dfea493b58426e2d",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-17",
+      "content_sha256": "02ad9adb6fa2aadb80d030a52fe57c47bff343d2fa62741d88c948a89511c290",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-18",
+      "content_sha256": "fdc7d3770bfcde46ca682b98831037d5e19002f0aa34995c196d3ced9bdc9916",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-19",
+      "content_sha256": "600ab259d1e6dff10565f2d91c7f416d756f423b92f96abf9d6ec5c59c712cef",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-20",
+      "content_sha256": "c7cc34c5e0395a1b336acf144760e84c44ea097c979395acc8b3b5ab121c51f0",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-21",
+      "content_sha256": "ea76b62dfa45a0767fae0586da667ee3b873606f11a5274f68f505599266f46c",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-22",
+      "content_sha256": "fb6a2d2587255a717e29729c54625512c65030fbec40f0334dc24a92abc1e835",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-23",
+      "content_sha256": "3e0b64dfb38223ba22ef829ae7769d3ed6971b52f804bc340eebfd2aab5380ac",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-24",
+      "content_sha256": "67ee447887c51f771df14500229776025ebed40190c75bc0d016ec7077e6d1e1",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-clasificar-avanzado-25",
+      "content_sha256": "83fdefa0747a34ee48810c2f9dbf4f342c7216160caeec815e2c7cb4e752eb39",
+      "objective_ids": [
+        "IP-02"
+      ]
+    },
+    {
+      "id": "reading-avanzado-6-0--construir",
+      "content_sha256": "53af6991ffe3d0745d315ac96cf623ceedc443fa44c84a07fce0c801fa30f037",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-7-0--construir",
+      "content_sha256": "3f6e2e2df16f043d3887f17dbce742708c7b1e345508a491e934b5c85d018909",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-8-0--construir",
+      "content_sha256": "064cb2a713f2cad26b9d42dd6ef57f5bd44c7479effcc845e8bba22782ff8441",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-avanzado-19",
+      "content_sha256": "f6d5b6ce4f56eecb2049de26c02f6f36edbe4725349dad8c7ce6757cb5c9556f",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-avanzado-20",
+      "content_sha256": "bf9e5e83888d517ba4905edfc872d3c61cde02c161fca3afda0f541c26ff90c3",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-avanzado-21",
+      "content_sha256": "cd08c59ec692d2fdaaec0c437b901df7047d3d4d844c8df66015164e20b78e02",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-avanzado-22",
+      "content_sha256": "3e36b9c30a9fb9ee6746311aeb6faa50058871840348a8e16edb709ccde35196",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-avanzado-23",
+      "content_sha256": "3ff6176abe6ed4e522f3b9f4e01fde5fed89c6038fb00e63badc9b835133f545",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-avanzado-24",
+      "content_sha256": "a32e92c468331f5438de23a23d101eb33715be34be6a52a95bbb150bbe8a5ac6",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-avanzado-25",
+      "content_sha256": "3d1785c7ff4acb8a22b3e94d1bc7721716e82f211f0c2f211ac63b0685b7b33d",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-avanzado-26",
+      "content_sha256": "f5741ac053911bf6fa9bb624f175bd60758b786428076c8acf6de67c96598eb2",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-avanzado-27",
+      "content_sha256": "e7b827e9b63d9ec3f0258721716035f73dee07919c9301aa54ef06161df3ab0b",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-avanzado-28",
+      "content_sha256": "c9a0b95e5f47a51242147ea8985b0dbffda53399221fd4f539cef5c4e1d172ca",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-avanzado-29",
+      "content_sha256": "676c3e9c9b8d5b9b26bab4df84fe60aca475fbac545ea856a368bceec8d3972c",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-avanzado-30",
+      "content_sha256": "e796905ed1405cce5f31cfa6232b1c94ab0760b6c819da10be67cd01ad43328b",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-avanzado-31",
+      "content_sha256": "7e685c9da32416b00cca23f04b6c0a5f30f313bab7e1636e0fc3d8d75be6a4d9",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-avanzado-32",
+      "content_sha256": "1079427860d04450210254bf271ec51c4840fb074db169f54622424937f16b2a",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-avanzado-33",
+      "content_sha256": "8c98066a4e749768f060a3659b88e8ecaef41fb113e93d2e41987fd76205bb53",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-avanzado-34",
+      "content_sha256": "115c392039bba7e602f77715746e31c267c42de348c70a22861f0a87423728b5",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "reading-main-reconstruct-v1-avanzado-35",
+      "content_sha256": "defd17d9152fe024327a11e69234840c061fc25beef0a5755fa48f93b220adca",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-1",
+      "content_sha256": "f5df14018dc9695a0d9958002ef68e2a42e97f9920bd307f1050e847c7d7f446",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-2",
+      "content_sha256": "6f38617ac3ce57a09e375d7ad86c827ba8e1266a829749e674b3242fa71546b2",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-3",
+      "content_sha256": "7c0269899684d79b18b1b59fb32bc49e3812887cb4afc304043583367ffe1e26",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-4",
+      "content_sha256": "ad011609eb8a858bcaaa53da2711f49df2c1e5fdd807b9c13c0b612d50e0eb51",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-5",
+      "content_sha256": "04abb73e92ded8e6d6b2d7fccebfbb4149788f88304432ebdbf7841eef72e50f",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-6",
+      "content_sha256": "2835d047ae9c731e7f7031d99d9874cdd138df62ad88e7bea09fbb13c7a573e2",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-7",
+      "content_sha256": "b31d92da7c20d4d87c07d67b1a5daa02e449f76784a8a1a14aa7c1d02792af76",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-8",
+      "content_sha256": "5c764beb488aaa83b0762eaeecc0019dd16ca0647e77fca27677a155bffaa422",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-9",
+      "content_sha256": "071987753ac2ee3eacff901a33b055351b0cb32a13a999f09ba71d4285598ab5",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-10",
+      "content_sha256": "c5df47ceff37cfbba1ff0a86fcd5753e70ac6c899799eb2a1c410c781060d918",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-11",
+      "content_sha256": "2e857832391c11e23e533106878061ac3f451fbb38140fea0e9490db83f92d63",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-12",
+      "content_sha256": "f96ec71a31ba50c32f93b2c6eba18dbe3332286493eff952c069c8caa53713ff",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-13",
+      "content_sha256": "665c97a27b8fc44455d50bbbe59be17ec212145f9c3478c1b9fea460ecfe114a",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-14",
+      "content_sha256": "33d7c51f5c6ad28d938dbb873fbe841fabcf7c6d3bd0cc9dbc2104821faa05d5",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-15",
+      "content_sha256": "20b9a7513da0dc117a8fab666b444d9f337e37ca50be2b6269a2136558cac8d1",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-16",
+      "content_sha256": "bbd4d8fc59a7b0dcfc63a43e1dcba010d2d88d9f35ce8476d61b766fe2df3776",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-17",
+      "content_sha256": "4826511ec92d3aca899540d5a959b4de46cdfa326c0e741825209e7ec88e5237",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-18",
+      "content_sha256": "5063eae58bf6906199753e0158fa40ed976babb160a59be3ecc56f3f5fd5c837",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-19",
+      "content_sha256": "d29260e307b5fedb5822730059fc52f859edecbad48b486f32af1a3241e37372",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-20",
+      "content_sha256": "dbf680499ccb9cfd5743ee9eebde02d345f1671d79aabd36b6a3c9caa67f6169",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-21",
+      "content_sha256": "1968a738cff529f74855a76d82fc0eb98125d0035a413fab56d2eb9c1718a118",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-22",
+      "content_sha256": "1bcc00861a648a4dbe3f8dc08c85eabba7540ad0c939b3cdee6283ac710e356f",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-23",
+      "content_sha256": "428edd029d76fe3a0b3c9b1cac57d2182f5f1edd91e29bbced7445d96e39a0b2",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-24",
+      "content_sha256": "e855736f3e84c283249d0452a2fd128f99c4b18c628288090af428a4e83d7d9b",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m2-reading-idea-principal-construir-avanzado-25",
+      "content_sha256": "58bbe2c9bb97ca1ee72a84191af615e5c5b5be541e848d76b8e9ba6c85b52f5f",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-1",
+      "content_sha256": "176efa423166a078253fa14c936fb4b67d5ee07246849fb881b4f4effaea35b6",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-2",
+      "content_sha256": "0ba9fba01918d9b47e9d9fc51177fc9e1ae37c53d75afc97a0940544269be72a",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-3",
+      "content_sha256": "c7994fb29c0bada32a4ae854f3bd5b380abcdd7c63a64718aa427d28cc6051ae",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-4",
+      "content_sha256": "799e73c452ce002bbc44a165e4b87d1d456bc58b76fa49e89291950e33bb1b62",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-5",
+      "content_sha256": "99003bf31e583578f472db65701659447955771aa02c1c8b70a9b3cc6e1384d5",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-6",
+      "content_sha256": "734d31053067da1407f1bb69383cb053d9bc6dc17ef14fdb155e0bc33e79671c",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-7",
+      "content_sha256": "4b3c9bfdb96c1f3d5642c4060be24fb44418744076eb772235eb5da84a133688",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-8",
+      "content_sha256": "6897d5ebb1da23f575c8f84615bf3357728d87f35e2c98a42e27f1953d582d27",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-9",
+      "content_sha256": "89a9f44fad92bf198ffb4fa4a732f55279bc7a89c8b8f392fc0a2cc9c73b9989",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-10",
+      "content_sha256": "d356ccd08d6d72bdd44cab8a02e5970a0d183531484173e6b341f0d45db430ed",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-11",
+      "content_sha256": "633bd67a0aea77f71beb0778711764b28104ae34f2ea449d8258b64a0d12b449",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-12",
+      "content_sha256": "15015d06ce74771a161a0e08fec323e0932190ddcd7de378fda7eb85be134102",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-13",
+      "content_sha256": "b82ac01c27b056fd416a1b0a7cc364b4f8d21f8fedbeff9212978223bd153bbf",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-14",
+      "content_sha256": "f7ce15867e8aff74ab56e98d8265e8abb09846deb850aace8e666f7b17028be4",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-15",
+      "content_sha256": "868b42e12cb1e7f5c27668ef4f60409cfd764d9ac3877da89e40892cb3a917d6",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-16",
+      "content_sha256": "2acd4aade9c2664e7dc0adbcdae6f44b9cf97d0af825e412de247b3aecdb0b5a",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-17",
+      "content_sha256": "cdc0e9a47412631aff261f3b84d518789042821003d5816fb7e8c70e205af2cd",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-18",
+      "content_sha256": "e8283323ec9d1281e6e2f80f1458107ed86f952ce5011f912d6d31e3875fe9bd",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-19",
+      "content_sha256": "ca48443522dbb437a5647b0a93cfe6d90e340950f2e44d76d0e97cd3a75b6232",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-20",
+      "content_sha256": "81744dc8b0629e927ba516b3fe56038914ee802b907437831b7f7b650e1417f0",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-21",
+      "content_sha256": "874b31aaa1a55b337b17fad4e817dafada8570855b66b9cd6d24034157e45bca",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-22",
+      "content_sha256": "b4d5926612ec189b967e02cc625b99efdd2bb0f56980a517b9e91ba87306c715",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-23",
+      "content_sha256": "f9d9dc6e9229b62fdd154f378e666f055aa241a68d73bab4cc9ea0e1e594e807",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-24",
+      "content_sha256": "228fdfaf367c1cc64da108cc64aa41560131b89bc434a836e2d21d0fa7470351",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    },
+    {
+      "id": "m3-reading-idea-principal-construir-avanzado-25",
+      "content_sha256": "c254ff7dca5ab550a22c742d4fe4a966d73e4179642d099a80cf109d08bd732a",
+      "objective_ids": [
+        "IP-02",
+        "IP-03"
+      ]
+    }
+  ]
+}

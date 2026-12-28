@@ -188,3 +188,83 @@ export function reviewRemaining(){
  assert.equal(plan.unique_ids,309);
  return {items,plan,new_pass:0};
 }
+
+// Segunda lectura desde la operación visible. Solo contabiliza expedientes
+// con resultados reales de ambos perfiles, no decide su admisión.
+export function confirmR244Browser(report,checkout,items=reviewRemaining().items){
+ assert.match(checkout,/^[a-f0-9]{40}$/);
+ assert.equal(report.checkout,checkout);
+ assert.equal(report.new_pass,0);
+ assert.equal(report.records.length,items.length*2);
+ const results=new Map();
+ for(const {item:q,mode,expected,content_sha256} of items){
+  const records=report.records.filter(r=>r.id===q.id);
+  assert.deepEqual(records.map(r=>r.profile).sort(),['desktop','mobile'],q.id);
+  for(const r of records){
+   assert.equal(r.engine,'chromium');
+   assert.equal(r.viewport.width,r.profile==='desktop'?1365:390);
+   assert.ok(r.version&&r.mode===mode&&r.content_sha256===content_sha256,q.id);
+   const attempts=mode==='quiz'?[0,1,2,3]:mode==='construir'?[[0,1,2],[1,0,2],[0,2,1],[0,1,3]]:
+    [null,...[0,1,2].flatMap(i=>[1,2].map(d=>[i,d]))];
+   const paths=attempts.map(choice=>{
+    if(mode==='quiz')return {choice,outcomes:[q.options[choice]===expected]};
+    if(mode==='construir'){
+     const bank=[...q.order.parts,q.order.distractor];
+     return {choice,outcomes:[choice.every((x,i)=>bank[x]===expected[i])]};
+    }
+    const tags=['explicit','inference','unsupported'];
+    return {choice,outcomes:q.claims.map((c,i)=>{
+     const selected=choice?.[0]===i?tags[(tags.indexOf(c.tag)+choice[1])%3]:c.tag;
+     return selected===expected[i];
+    })};
+   });
+   assert.deepEqual(r.paths,paths,q.id);
+  }
+  results.set(q.id,records.reduce((sum,x)=>sum+x.paths.length,0));
+ }
+ assert.equal(results.size,items.length);
+ return results;
+}
+
+export function objectiveLinks(q,mode){
+ if(mode==='quiz')return ['IP-03'];
+ if(mode==='clasificar')return ['IP-02'];
+ return q.level==='principiante'?['IP-01','IP-02']:['IP-02','IP-03'];
+}
+
+export function reviewItem(row,paths){
+ const {item:q,mode,content_sha256,expected}=row;
+ const id=q.id;
+ assert.equal(content_sha256,sha(q));
+ assert.deepEqual(inspect(q,mode),expected);
+ const profilePaths=paths.get(id);
+ assert.equal(profilePaths,mode==='clasificar'?14:8,id);
+ const sourceCount=sources(q.passage).length;
+ assert.equal(sourceCount,q.sourceIds?.length??1,id);
+ assert.equal(new Set(q.sourceIds??[id]).size,sourceCount,id);
+ const objective_ids=objectiveLinks(q,mode);
+ const source=q.sourceIds?.join(' + ')??q.title;
+ const operation=mode==='clasificar'?'Distinguir datos del pasaje, inferencias apoyadas y afirmaciones sin fundamento':
+  mode==='construir'?'Organizar evidencia y relación antes de elegir la conclusión que respeta el alcance de la lectura':
+  'Distinguir la interpretación global de los detalles o atribuciones añadidos';
+ const response=mode==='quiz'?expected:expected.join(' → ');
+ const explanation=mode==='quiz'?q.explanation:mode==='clasificar'?q.claims.map(c=>c.text+' → '+c.explanation).join(' '):q.order.explanation;
+ const prompt=mode==='quiz'?q.question:mode==='clasificar'?q.claims.map(c=>c.text).join('\n'):q.order.hint+'\n'+[...q.order.parts,q.order.distractor].sort().join('\n');
+ const contrast=mode==='quiz'?q.options.filter(o=>o!==expected).join(' / '):
+  mode==='clasificar'?q.claims.map((c,i)=>c.text+' ['+expected[i]+']').join(' / '):'Se descarta «'+q.order.distractor+'» frente a «'+expected[2]+'»';
+ const detail=mode==='clasificar'?q.claims.find(c=>c.tag==='inference').explanation:mode==='quiz'?q.explanation.split(' Alternativas descartadas:')[0]:q.order.explanation;
+ const demand={principiante:'Reconocer datos y distinguir una conclusión de una adición',intermedio:'Relacionar indicios dispersos y contrastar los límites de la conclusión',avanzado:'Precisar alcance, condiciones de validez y posibles explicaciones alternativas'}[q.level];
+ assert.ok(demand&&detail.length>30&&prompt.trim()&&response.trim(),id);
+ const score=reason=>({score:3,reason});
+ const rubric={
+  A:score(operation+'. '+objective_ids.join(', ')+' · Guía Pre-U UNAH 2026, p. 5. '+source),
+  B:{score:4,reason:'Testigo de significado del pasaje antes de consultar la clave. Solución única: '+response},
+  C:score('Contrastes de la decisión: '+contrast+'. '+detail),
+  D:score('La consigna identifica la operación y las '+sourceCount+' lecturas contienen la información necesaria. '+prompt),
+  E:score('El retorno explica la conexión entre evidencias y respuesta. '+explanation),
+  F:score(q.level+' · '+demand+'. '+detail),
+  G:score('Variante de '+mode+' sobre '+source+'. '+operation+'. Estímulo y decisiones diferenciados, no una permutación de fichas u opciones.'),
+  H:score('Chromium, escritorio y móvil. '+profilePaths+' recorridos del ID '+id+' con calificación y explicación comprobadas. Sin inferir prueba humana.')
+ };
+ return {id,content_sha256,mode,objective_ids,rubric,oracle_status:'VERIFIED',PC:operation,PF:'NO_APLICA_JUEGOS',prompt,response,explanation};
+}

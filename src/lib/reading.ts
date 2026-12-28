@@ -292,7 +292,16 @@ export function migrateReadingState(state:RotationState,ids:readonly string[],mo
  const mapIds=(xs:string[])=>[...new Set(xs.map(convert).filter((x):x is string=>x!==null))];
  return {version:1,seen:mapIds(state.seen),incorrect:mapIds(state.incorrect),last:mapIds(state.last)};
 }
+import {remainingIdeas} from './main-idea-r244';
+// The original R243 inventory remains available for historical receipts.
 export function readingPool(level:Level,subtopic:ReadingSubtopic,mode:Mode):ReadingItem[]{
+ if(subtopic!=='Idea principal')return readingPoolR243(level,subtopic,mode);
+ const reviewed=remainingIdeas(level,mode);
+ if(mode!=='quiz')return reviewed;
+ const seeds=new Map(reviewed.map(x=>[x.id,x]));
+ return readingPoolR243(level,subtopic,mode).map(x=>seeds.get(x.id)??x);
+}
+export function readingPoolR243(level:Level,subtopic:ReadingSubtopic,mode:Mode):ReadingItem[]{
  const items=readingSeedPool(level,subtopic,mode);
  if(mode==="quiz"&&subtopic==="Idea principal"){
   const bases=items.filter(q=>!q.id.startsWith('m2-')&&!q.id.startsWith('m3-'));
