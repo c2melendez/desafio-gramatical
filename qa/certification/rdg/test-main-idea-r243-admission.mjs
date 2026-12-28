@@ -106,3 +106,31 @@ test('IP-03 · 19 sucesores publicados, sin contar dos veces las 17 bases previa
   const bad=structuredClone(current);mutate(bad);assert.throws(()=>verifyPublication(prepared,bad));
  }
 });
+
+test('IP-03 · 105 composiciones publicadas, cobertura individual y fallo cerrado ante mutaciones',async()=>{
+ const {loadFront,readNativeLedger}=await import('./incremental-index.mjs');
+ const {materializeCompositions,assessComposition}=await import('./main-idea-r243-admission.mjs');
+ const front=JSON.parse(readFileSync('qa/certification/rdg/continuity-v243.json')).fronts.find(x=>x.scope.subtopic==='Idea principal');
+ const path=front.ledger_paths.at(-1);
+ const data=JSON.parse(readFileSync(path));
+ const result=await readNativeLedger(path);
+ assert.equal(result.total_pass,141);
+ assert.equal(result.records.filter(x=>x.sourceIds.length===2).length,55);
+ assert.equal(result.records.filter(x=>x.sourceIds.length===3).length,50);
+ const index=await loadFront(front);
+ assert.equal(index.counts.reusable,141);
+ assert.equal(index.counts.review,0);
+ assert.equal(index.counts.revalidation,0);
+ const wrong=structuredClone(data);
+ wrong.decisions[0].content_hash='0'.repeat(64);
+ await assert.rejects(()=>readNativeLedger(path,()=>Buffer.from(JSON.stringify(wrong))),/decision drift/);
+ await assert.rejects(()=>materializeCompositions(wrong),/decision hash/);
+ await assert.rejects(()=>materializeCompositions(data,p=>p.endsWith('-triples.json')?Buffer.from('{}'):readFileSync(p)),/M4 triples/);
+ const {readingPool}=await import('../../../src/lib/reading.ts');
+ const models=new Map(readingPool('intermedio','Idea principal','quiz').map(q=>[q.id,q]));
+ const q=[...models.values()].find(x=>x.sourceIds?.length===3);
+ for(const change of [x=>x.answer=(x.answer+1)%4,x=>x.sourceIds.reverse(),x=>x.explanation='',x=>x.options[1]=x.options[0]]){
+  const mutant=structuredClone(q);change(mutant);
+  assert.throws(()=>assessComposition(mutant,models,new Set()));
+ }
+});
