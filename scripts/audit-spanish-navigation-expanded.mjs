@@ -1,3 +1,4 @@
+import {answerReadingQuiz} from './answer-reading-quiz.mjs';
 /** Regresión E2E: avance real de juegos de Español (legado, Lectura, Redacción). */
 import {pathToFileURL} from "node:url";
 import {resolve} from "node:path";
@@ -57,7 +58,7 @@ try{
      for(let i=0;i<3;i++)await page.getByText("Fichas disponibles",{exact:true}).locator("xpath=following-sibling::div[1]").locator("button:not([disabled])").first().click();
      await page.getByRole("button",{name:"Comprobar secuencia",exact:true}).click();
     }else if(test.name==="lectura-quiz"){
-     await page.locator("main div.grid.gap-3 button").first().click();
+     await answerReadingQuiz(page);
     }else if(test.name==="redaccion-construir"){
      for(let i=0;i<3;i++)await page.getByText("Fragmentos disponibles",{exact:true}).locator("xpath=following-sibling::div[1]").locator("button:not([disabled])").first().click();
      await page.getByRole("button",{name:"Revisar párrafo",exact:true}).click();

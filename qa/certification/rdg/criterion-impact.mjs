@@ -389,6 +389,21 @@ export function observeNativeM0(checkout,read=readFileSync){
  try{
   const bytes=read('m0-evidence.json');
   const r=JSON.parse(bytes);
+  // Los PR conservan la cola, pero el ZIP de M0 solo se archiva en main.
+  // No exportar logs, reactivos ni diagnósticos libres en la cola.
+  if(r.status==='FAIL'&&/^[a-f0-9]{40}$/.test(checkout)&&r.module==='M0'&&
+     r.revision===checkout&&r.version===3&&Array.isArray(r.stages)&&r.stages.length===31){
+   const failed_stages=r.stages.filter(s=>s.required===true&&s.status==='FAIL'&&!s.shared_execution_from)
+    .map(s=>{
+     if(!/^[a-z0-9_]{1,80}$/.test(s.name))throw Error('stage');
+     const log=[s.stdout,s.stderr].filter(x=>typeof x==='string').join('\n');
+     const files=log.match(/\b(?:src|scripts|qa)\/(?:[\w.-]+\/)*[\w.-]+\.(?:[cm]?[jt]sx?|py)\b/g)??[];
+     return {name:s.name,code:Number.isInteger(s.exit_code)?s.exit_code:null,
+      files:[...new Set(files.filter(f=>!f.includes('..')))].slice(0,32)};
+    });
+   if(failed_stages.length)return {...fallback,failed_stages,
+    report_sha256:createHash('sha256').update(bytes).digest('hex')};
+  }
   if(!(/^[a-f0-9]{40}$/.test(checkout)&&r.module==='M0'&&r.revision===checkout&&r.version===3&&r.status==='PASS'&&
    Array.isArray(r.stages)&&r.stages.length===31&&r.stages.every(x=>
     x.required===true&&x.status==='PASS'&&x.exit_code===0&&Number.isFinite(x.seconds)&&x.seconds>=0&&
