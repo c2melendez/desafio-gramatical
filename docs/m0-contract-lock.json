@@ -1,14 +1,14 @@
 {
-  "version": 54,
-  "scope": "ADM · Idea principal, cuestionario IP-03 y composición de fuentes",
-  "baseline_main": "f446776503cd6a568f83e8872ac0d7d79c9dcb44",
+  "version": 55,
+  "scope": "ADM · Idea principal, Juegos R244",
+  "baseline_main": "705bb9e00155679861b2a827580dfa8ffc3b46bb",
   "hash_algorithm": "git-blob-sha1",
   "files": {
     "src/lib/phuma-catalog.ts": "059cc139787d59d6342f4a5bd3a9214fc8b338ac",
     "src/lib/coverage.ts": "4f08416a6f8bcc78b26af48234e0f54ae8d5d82d",
     "src/lib/rotation.ts": "67db478e704c3d2326eda1f2281166d126febb07",
     "src/lib/grammar.ts": "767f866b55e6ca7143590511b4ca29172592e63f",
-    "src/lib/reading.ts": "2d1bfda268019f8c4e8a1dcca356815da9f75d8b",
+    "src/lib/reading.ts": "53f21e49b7a2bb8710ad9bcd6554311126e8736a",
     "src/lib/writing.ts": "623c4d4c2429fd340a52359a80a44dcc83425094",
     "src/routes/index.tsx": "6f0e0e0252ca8dde8a3247efa90bddeb4f340d1d",
     "src/routes/jugar.tsx": "a1e4f4e2fad6cd392c901a145d32743bb38cac04",
@@ -21,9 +21,10 @@
     "src/routes/blandas.tsx": "b443ad1d266b836133717c067ad3259203904391",
     "src/lib/soft-route.ts": "d132088ba75bcddb353b8da840d6a3f00f49aaa5",
     "src/lib/rdg/review-support.ts": "4238c3ee1274be28065a0a0b4454df69afa68e7e",
-    "src/lib/main-idea-composition.ts": "dbe42a97732a1648ff0e5c5c32586e14093a7657"
+    "src/lib/main-idea-composition.ts": "dbe42a97732a1648ff0e5c5c32586e14093a7657",
+    "src/lib/main-idea-r244.ts": "ee1835ed4e5273982c8bce5bd140cee7a373ea7e"
   },
   "notes": "Hash de archivo no equivale a comprobación pedagógica ni de compatibilidad de UI. Cambios posteriores exigen actualizar lock tras ejecutar los controles.",
-  "change_note": "PR #615. En 3150 posiciones de lectura se conservan IDs, orden e índice de respuesta. Cambian 19 bases y 105 derivados solo en Idea principal Quiz. Los 17 avanzados se conservan. La composición se fija por separado. M4 18069667644 verificó 1428 recorridos en la proyección. Exigir CI y Pages del checkout vigente antes de admitir.",
-  "previous_baseline": "89c6fcbe2eee1c549d3a2257317669f4a85c5adf"
+  "change_note": "PR #618 · 141 Quiz conservados y 309 sucesores en tres modalidades. CI 52367770691, M4 18081395784 y cola 18081151910. H-04-03 · M0 detectó el cambio de reading.ts. Se fija también su proveedor. Revalidar CI, Pages y dictámenes individuales.",
+  "previous_baseline": "f446776503cd6a568f83e8872ac0d7d79c9dcb44"
 }
