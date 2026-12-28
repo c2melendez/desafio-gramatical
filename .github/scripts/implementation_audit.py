@@ -1525,6 +1525,98 @@ def format_stem11_observation(obs):
     return lines
 
 
+STEM12_PATHS = [
+    ".github/workflows/ci.yml",
+    ".github/workflows/adm-e2e-matrix.yml",
+    "scripts/qa_m0.py",
+    "scripts/test_qa_m0.py",
+    "qa/certification/rdg/production-batches.mjs",
+    "qa/certification/rdg/test-incremental-index.mjs",
+    "qa/certification/rdg/continuity-v242.json",
+    "qa/certification/rdg/plan.schema.json",
+    "scripts/test-shared-social-cells.mjs",
+    "scripts/audit-cell-r2-browser.mjs",
+    "scripts/audit-uni-successors-browser.mjs",
+    "scripts/audit-shared-review-browser.mjs",
+    "scripts/audit-m4-browser-r5.mjs",
+    "scripts/audit-game-progression.mjs",
+    "scripts/audit-spanish-navigation.mjs",
+    "scripts/audit-rdg-candidates-browser.mjs",
+    "scripts/audit-operations-r5-browser.mjs",
+    "qa/certification/rdg/criterion-impact.mjs"
+]
+
+
+def stem12_source_review(root):
+    """Contrast the complete source set, including paths outside sparse checkout."""
+    root = Path(root)
+    ref = json.loads((root / "qa/certification/stem-adm-matrix-2026-12-16.json").read_text())["stem12_browser"]
+    pins = ref["source_blobs"]
+    if (ref["repository"] != REPO or ref["mechanism"] != "STEM-12"
+            or ref["reuse_authorized"] is not False or ref["new_pass"] != 0
+            or set(pins) != set(STEM12_PATHS)
+            or any(stem09_blob(root, p) != pins[p] for p in pins)):
+        raise ValueError("STEM-12 source drift")
+    return ref
+
+
+def stem12_reduce(expected, observations):
+    """Serial reference order. A partial read can report gaps but never succeed."""
+    seen = {}
+    for path, records in observations:
+        if path not in expected or path in seen:
+            raise ValueError("foreign or repeated output")
+        if not isinstance(records, list) or not records:
+            raise ValueError("empty partition")
+        fingerprint = hashlib.sha256(json.dumps(records, sort_keys=True, ensure_ascii=False,
+                                               separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+        if [len(records), fingerprint] != expected[path][1:]:
+            raise ValueError("different paths, assertions or results")
+        seen[path] = fingerprint
+    missing = [p for p in expected if p not in seen]
+    return dict(verified=[p for p in expected if p in seen], pending=missing,
+                complete=bool(expected) and not missing, new_pass=0, reuse_authorized=False)
+
+
+def stem12_archives(ref, directory):
+    """Read only local Actions ZIPs. Missing files are recoverable, invalid files fail."""
+    import zipfile
+    import io
+    expected, results = ref["partitions"], []
+    for archive in ref["archives"]:
+        path = Path(directory) / (str(archive["id"]) + ".zip")
+        if not path.exists():
+            continue
+        raw = path.read_bytes()
+        if "sha256:" + hashlib.sha256(raw).hexdigest() != archive["digest"]:
+            raise ValueError("wrong Actions ZIP")
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            for name, item in expected.items():
+                if item[0] != archive["id"]:
+                    continue
+                if z.namelist().count(name) != 1:
+                    raise ValueError("missing or repeated partition")
+                data = json.loads(z.read(name))
+                if (any(data[k] != ref["checkout"] for k in ("checkout", "checkout_sha", "sha") if k in data)
+                        or str(data.get("run_id", ref["run"])) != str(ref["run"])
+                        or data.get("issues") or data.get("failures") or data.get("status", "PASS") != "PASS"
+                        or data.get("new_pass", 0) != 0 or data.get("summary", {}).get("new_pass", 0) != 0):
+                    raise ValueError("failed or incompatible browser report")
+                results.append((name, data.get("results", data.get("records"))))
+    report = stem12_reduce(expected, results)
+    report["pending_archives"] = sorted({expected[p][0] for p in report["pending"]})
+    return report
+
+
+def stem12_summary(root):
+    try:
+        ref = stem12_source_review(root)
+        return [f"STEM-12 · {len(ref['source_blobs'])} huellas coincidentes. "
+                f"Referencia de navegador {ref['run']} / {ref['job']}. Sin PASS ni REUSE."]
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError):
+        return ["STEM-12 · REVIEW · verificar fuentes e identidad de las particiones."]
+
+
 def assess_stem12_observation(obs):
     """Static STEM-12 capability contrast; never authenticates E1 or product acceptance."""
     required = {
@@ -2008,6 +2100,7 @@ def main():
     stem10_lines = format_stem10_observation(observe_play_stem10(Path(".")))
     stem11_lines = format_stem11_observation(observe_play_stem11(Path(".")))
     stem12_lines = format_stem12_observation(observe_play_stem12(Path(".")))
+    stem12_lines.extend(stem12_summary(Path(".")))
     stem13_lines = format_stem13_observation(observe_play_stem13(Path(".")))
     stem14_lines = format_stem14_observation(observe_play_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
@@ -2073,6 +2166,10 @@ def main():
 
 if __name__ == "__main__":
     try:
+        if len(sys.argv) == 3 and sys.argv[1] == "--stem12-dir":
+            report = stem12_archives(stem12_source_review(Path(".")), sys.argv[2])
+            print(json.dumps(report))
+            sys.exit(0 if report["complete"] else 1)
         main()
     except Exception as exc:  # una auditoría que falla debe verse en rojo
         print(f"ERROR de auditoría: {exc}", file=sys.stderr)

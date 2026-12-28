@@ -3363,5 +3363,98 @@
     "publication_authorized": false,
     "next_action": "Reconciliar stem11 del productor de main en el lector transversal. Mantener CAS y cobertura amplia.",
     "previous_index": "00c38a849007f717f37bc7d2cd378870edbd9f6d"
+  },
+  "stem12_browser": {
+    "date": "2026-12-28",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "main",
+    "mechanism": "STEM-12",
+    "authority": "STEM/ADM v2.2",
+    "checkout": "290b9a8ad75f32d71b51938552964d4f7a24d159",
+    "run": 52233584764,
+    "job": 161526935585,
+    "attempt": 1,
+    "archives": [
+      {
+        "name": "m4-real-browser-privacy-accessibility",
+        "id": 18025162176,
+        "digest": "sha256:0b571c9a6e3ba5a748f61f5ada095bf8dee034b8d3c9fd8cebd5763393807a71"
+      }
+    ],
+    "partitions": {
+      "m4-browser-evidence/report.json": [
+        18025162176,
+        4,
+        "7d1c0fe869264d729e760ab3351e7e26ce2633b429fb601a9121d2054369891f"
+      ],
+      "m4-gameplay-evidence/report.json": [
+        18025162176,
+        12,
+        "1b719c1c5582b5a41fbda0f95f08916a4b7782e49ac136fc6408044ed32f5af9"
+      ],
+      "m4-rdg-cell-r2-evidence/report.json": [
+        18025162176,
+        4,
+        "8cf59185957d15744b81389600bbb5890fbdd2b20b4ee47dfc6b7cb0a11b2e3a"
+      ],
+      "m4-rdg-cell-r4-public-evidence/report.json": [
+        18025162176,
+        4,
+        "4575516b8d4a844d0cab76e043a461de4aebd4cfc3078a9260bdab123d975f50"
+      ],
+      "m4-rdg-operations-r5-evidence/report.json": [
+        18025162176,
+        4,
+        "add6d511a8c3b67acd37d0d813b13202dccac318cb2fd1bee09be68a42c3aeff"
+      ],
+      "m4-rdg-production-evidence/report.json": [
+        18025162176,
+        4,
+        "facab04e619f2d504d504300061826ec609b58f49119b0837fe2d2e37fb39783"
+      ],
+      "m4-rdg-shared-candidate-evidence/report.json": [
+        18025162176,
+        32,
+        "d96a16306a669cea03145b5cc5bf461da5259b4df7b7639eb133c7fbe22af3fb"
+      ],
+      "m4-rdg-uni-successor-evidence/report.json": [
+        18025162176,
+        8,
+        "013f9dd13c0b50204a11d158758ef8a92458c009663e4ade3ee717c2553d691d"
+      ],
+      "m4-spanish-evidence/report.json": [
+        18025162176,
+        9,
+        "01dc08bc4c9cc455b299428461414a275b7d7f56211dde2f4d773e8ea5705706"
+      ]
+    },
+    "source_blobs": {
+      ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
+      ".github/workflows/adm-e2e-matrix.yml": "e85d884eecb39404085601bae07d5f40c1b2e270",
+      "scripts/qa_m0.py": "03532a5bfa15789aab7f4f58c00ec8a091a42c65",
+      "scripts/test_qa_m0.py": "b73d826e997582621bc47bf49dbe7692bb3fd5b5",
+      "qa/certification/rdg/production-batches.mjs": "22207ce3c9694580081c6950e81056db17e4c727",
+      "qa/certification/rdg/test-incremental-index.mjs": "7736634ee33364284273142840fd9be070676ef4",
+      "qa/certification/rdg/continuity-v242.json": "3e571d86470957b40647e37a168f014a60ee10db",
+      "qa/certification/rdg/plan.schema.json": "136dd7005e0644ec4c66ac36af7115af022fd2ab",
+      "scripts/test-shared-social-cells.mjs": "e9c6cb9856264ea00f6c8b2c3cc4e535a0ee26b7",
+      "scripts/audit-cell-r2-browser.mjs": "9aea626d1cf041a9454293cc393620c1c93b3571",
+      "scripts/audit-uni-successors-browser.mjs": "dc28c9a53d6dcae8e982ee17e4fe9388dcec4441",
+      "scripts/audit-shared-review-browser.mjs": "c8c47d0204c7c026b5037be14f3a4b083221954b",
+      "scripts/audit-m4-browser-r5.mjs": "037ff95f53424547356a0154f5948db00427ea92",
+      "scripts/audit-game-progression.mjs": "5dccaf36b8f1f20bacfa024e914a2e6fe1807ab2",
+      "scripts/audit-spanish-navigation.mjs": "ca702a95ef3e2aa5a67eb9464b4d0dd3131045e7",
+      "scripts/audit-rdg-candidates-browser.mjs": "171dd41b03f36c5f5516c99583e73421d1b36cc2",
+      "scripts/audit-operations-r5-browser.mjs": "34be87374bc33ffa7658be67aa81dcf3ca8700b7",
+      "qa/certification/rdg/criterion-impact.mjs": "6e2f397753f422a3062496b74be2df94fb57a181"
+    },
+    "previous_transversal": 18025550170,
+    "decision": "REVIEW_FULL_NATIVE_SCOPE",
+    "criteria_revision": "7.11",
+    "new_pass": 0,
+    "reuse_authorized": false,
+    "publication_authorized": false,
+    "next_action": "Contrastar la unión del productor integrado con el lector transversal. No omitir controles."
   }
 }
