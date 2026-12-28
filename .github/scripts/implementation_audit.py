@@ -1383,28 +1383,34 @@ def assess_play_stem10_observation(obs):
     }
 
 
+STEM10_SOURCES = ('scripts/preflight-changed-lint.sh', 'scripts/test-preflight-changed-lint.sh', '.github/workflows/ci.yml', 'qa/certification/rdg/criterion-impact.mjs', 'scripts/qa_m0.py', 'qa/certification/rdg/incremental-index.mjs', 'qa/certification/rdg/test-incremental-index.mjs')
+
+
 def observe_play_stem10(root):
-    """Read the native Play preflight selector, tests, CI and planner. No network."""
+    """Compare the reviewed impact selector and its consumers, including sparse checkouts."""
     root = Path(root)
-    needed = [
-        "scripts/preflight-changed-lint.sh",
-        "scripts/test-preflight-changed-lint.sh",
-        ".github/workflows/ci.yml",
-        "qa/certification/rdg/criterion-impact.mjs",
-    ]
-    if any(not (root / rel).is_file() for rel in needed):
+    try:
+        matrix = json.loads((root / "qa/certification/stem-adm-matrix-2026-12-16.json").read_text(encoding="utf-8"))
+        ref = matrix["stem_revalidation_20261227_10"]
+        pins = ref["source_blobs"]
+        if (ref["repository"] != "c2melendez/desafio-gramatical" or ref["mechanism"] != "STEM-10"
+                or ref["reuse_authorized"] is not False or ref["new_pass"] != 0
+                or ref["publication_authorized"] is not False or set(pins) != set(STEM10_SOURCES)):
+            raise ValueError("unreviewed impact contract")
+        changed = [p for p in STEM10_SOURCES if stem09_blob(root, p) != pins[p]]
+    except (KeyError, TypeError, ValueError, OSError, subprocess.CalledProcessError):
         return assess_play_stem10_observation({"checkout_incomplete": True})
-    preflight = (root / "scripts/preflight-changed-lint.sh").read_text(encoding="utf-8")
-    tests = (root / "scripts/test-preflight-changed-lint.sh").read_text(encoding="utf-8")
-    ci = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-    planner = (root / "qa/certification/rdg/criterion-impact.mjs").read_text(encoding="utf-8")
-    return assess_play_stem10_observation({
-        "preflight_selector": all(tok in preflight for tok in ("--plan", "changed", "full")),
-        "native_tests": ("preflight-changed-lint.sh" in tests and "full" in tests and "changed" in tests),
-        "ci_invocation": ("preflight-changed-lint.sh" in ci),
-        "no_pass_guard": all(tok in planner for tok in ("new_pass:0", "reuse_authorized:false", "publication_authorized:false")),
-        "planner_binds_stem10": bool(re.search(r"STEM-10|impact|preflight|criterion", planner, re.I)),
+    result = assess_play_stem10_observation({
+        "preflight_selector": STEM10_SOURCES[0] not in changed,
+        "native_tests": STEM10_SOURCES[1] not in changed,
+        "ci_invocation": STEM10_SOURCES[2] not in changed,
+        "no_pass_guard": STEM10_SOURCES[3] not in changed,
+        "planner_binds_stem10": STEM10_SOURCES[3] not in changed,
     })
+    if changed:
+        result["implementation_observed"] = False
+        result["findings"].append({"id": "STEM10_SOURCE_DRIFT", "detail": ", ".join(changed)})
+    return result
 
 
 def format_stem10_observation(obs):

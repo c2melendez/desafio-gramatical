@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Early lint of changed source files; the full native M0 lint remains mandatory.
 set -euo pipefail
-base=$1
+base=${1:-}
 mode=${2:-run}
 [[ "$mode" == run || "$mode" == --plan ]] || exit 2
 full_lint() {
@@ -11,14 +11,20 @@ full_lint() {
     bunx eslint . --rule 'prettier/prettier: off'
   fi
 }
-if ! git rev-parse --verify --quiet "$base^{commit}" >/dev/null; then
+# A valid but unrelated Git object is not the base of this checkout.
+head=$(git rev-parse --verify HEAD) || { full_lint; exit; }
+if [[ ! "$base" =~ ^[0-9a-f]{40}$ || "${GITHUB_SHA:-$head}" != "$head" ]] ||
+   ! git merge-base --is-ancestor "$base" "$head" ||
+   { [[ ${GITHUB_EVENT_NAME:-} == pull_request ]] && [[ $(git rev-parse --verify HEAD^1) != "$base" ]]; }; then
   full_lint
   exit
 fi
 # A deleted or renamed source may change imports or lint configuration of
 # unchanged consumers. Preserve fail-closed early validation for these cases.
 # Compare exact committed trees; no result caching or historical PASS.
-if ! git diff --quiet --no-renames --diff-filter=D "$base" HEAD -- '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs'; then
+# Runner, oracle, index and shared dependencies can affect unchanged consumers.
+if ! git diff --quiet --no-renames "$base" HEAD -- scripts qa .github src/lib src/data src/test ':(glob)**/*oracle*' ':(glob)**/index.*' ||
+   ! git diff --quiet --no-renames --diff-filter=D "$base" HEAD -- '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs'; then
   full_lint
   exit
 fi
@@ -37,7 +43,10 @@ fi
 # Avoid process substitution: git diff errors must not masquerade as an empty list.
 tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
-git diff --name-only --diff-filter=ACMRT -z "$base" HEAD -- '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs' > "$tmp"
+if ! git diff --name-only --diff-filter=ACMRT -z "$base" HEAD -- '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs' > "$tmp"; then
+  full_lint
+  exit
+fi
 mapfile -d '' -t files < "$tmp"
 if (( ${#files[@]} == 0 )); then
   if [[ "$mode" == --plan ]]; then echo none; else echo "PRECHECK: no changed lintable files; native M0 remains mandatory"; fi

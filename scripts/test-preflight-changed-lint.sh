@@ -5,6 +5,7 @@ script="$(cd "$(dirname "$0")" && pwd)/preflight-changed-lint.sh"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cd "$tmp"
+unset GITHUB_SHA GITHUB_EVENT_NAME
 git init -q
 git config user.name QA
 git config user.email qa@example.invalid
@@ -15,6 +16,7 @@ mkdir bin
 cat > bin/bunx <<'MOCK'
 #!/usr/bin/env bash
 printf '%s\n' "$@" > "$QA_ARGS"
+exit "${QA_LINT_EXIT:-0}"
 MOCK
 chmod +x bin/bunx
 export PATH="$tmp/bin:$PATH" QA_ARGS="$tmp/args"
@@ -88,3 +90,25 @@ for input in PROMPT.md index.json source.pdf oracle.py; do
   [[ $(plan "$base") == full ]]
 done
 echo 'PASS full preflight for substantive README, contract, index, source, oracle and mixed changes'
+
+# STEM-10: exercise the same checkout and invocation used in CI.
+mkdir -p scripts qa src/lib
+for input in scripts/runner.mjs qa/oracle.js src/lib/shared.ts nested/index.ts; do
+  base=$(git rev-parse HEAD)
+  printf 'export const broken = true;\n' > "$input"
+  commit "$input"
+  [[ $(plan "$base") == full ]]
+done
+base=$(git rev-parse HEAD)
+printf 'export const leaf = true;\n' > leaf.ts
+commit leaf.ts
+[[ $(GITHUB_SHA="$base" plan "$base") == full ]]
+[[ $(GITHUB_EVENT_NAME=pull_request plan HEAD_INVALID) == full ]]
+[[ $(GITHUB_EVENT_NAME=pull_request plan "$(git rev-parse HEAD~2)") == full ]]
+[[ $(GITHUB_EVENT_NAME=pull_request GITHUB_SHA=$(git rev-parse HEAD) plan "$base") == changed ]]
+for target in "$base" "$(git rev-parse HEAD~2)"; do
+  status=0
+  QA_LINT_EXIT=17 bash "$script" "$target" || status=$?
+  [[ $status == 17 ]]
+done
+echo 'STEM-10: lineage, shared inputs and both lint failures verified'

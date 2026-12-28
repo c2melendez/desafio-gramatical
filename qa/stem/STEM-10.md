@@ -122,3 +122,11 @@ H-09-ADM-PAGES · pages-docente.yml clasificaba el diff de este PR como publicab
 [Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 1 metadatos y 12 huellas verificadas, 0 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AP-10 · eeb5a056 · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AP-10 · 27-dic-2026 · regresión por impacto
+
+STEM y ADM v2.2 · Academia_Play 939abc39 · c2melendez/desafio-gramatical · main `c7dc41d0e244bce5c46c530ae21888f29eb2a302` · [índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_10.
+
+El preflight comprueba base, checkout y primer padre de PR. Runner, índice, oráculo y dependencias compartidas fuerzan lint completo. El fallo 17 se propaga tanto en changed como en full. M0 y M4 conservan su alcance. Prueba local `bash scripts/test-preflight-changed-lint.sh` (exit 0). H-10-ADM · El lector aceptaba nombres en comentarios. Ahora compara 7 blobs y rechaza cada mutación por separado. R-10-ADM · Conservar la cobertura amplia ante entradas desconocidas. [CI de referencia](https://github.com/c2melendez/desafio-gramatical/actions/runs/52211201626/job/161455294473) · [inventario M0](https://github.com/c2melendez/desafio-gramatical/actions/runs/52211201626/artifacts/18015684612) · SHA-256 `0649bfada58fd0f50e67810e9824fb8dbdaf5bf5c7116308e21b2db311ac4633`. El artefacto es anterior al cambio y no certifica el selector nuevo.
+
+**Próxima acción** REVIEW · verificar CI del sucesor y reconciliar el lector transversal. 7.11 RUN técnico, Δ 0 ID, sin PASS, REUSE ni publicación. Sin ventanas SAC comparables. Se mantienen los pendientes anteriores.

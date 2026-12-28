@@ -3287,5 +3287,40 @@
     "delta_ids": 0,
     "residual": "Sin publicación de este SHA. No transferir evidencias entre etapas distintas.",
     "next_action": "Verificar build, deploy, smoke y marcador servido en la próxima publicación autorizada."
+  },
+  "stem_revalidation_20261227_10": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "main",
+    "authority": "STEM/ADM v2.2 · 939abc39",
+    "mechanism": "STEM-10",
+    "source_blobs": {
+      "scripts/preflight-changed-lint.sh": "662a24f485315208400b8509cfdd767329a64fa6",
+      "scripts/test-preflight-changed-lint.sh": "9e689004f4eeca67c2be482c9379d8dffc747f64",
+      ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
+      "qa/certification/rdg/criterion-impact.mjs": "6e2f397753f422a3062496b74be2df94fb57a181",
+      "scripts/qa_m0.py": "03532a5bfa15789aab7f4f58c00ec8a091a42c65",
+      "qa/certification/rdg/incremental-index.mjs": "00c38a849007f717f37bc7d2cd378870edbd9f6d",
+      "qa/certification/rdg/test-incremental-index.mjs": "7736634ee33364284273142840fd9be070676ef4"
+    },
+    "reference": {
+      "checkout": "c7dc41d0e244bce5c46c530ae21888f29eb2a302",
+      "run": 52211201626,
+      "job": 161455294473,
+      "attempt": 1,
+      "artifact": 18015684612,
+      "sha256": "0649bfada58fd0f50e67810e9824fb8dbdaf5bf5c7116308e21b2db311ac4633",
+      "scope": "M0 baseline only"
+    },
+    "decision": "RUN",
+    "criteria_revision": "7.11",
+    "new_pass": 0,
+    "reuse_authorized": false,
+    "publication_authorized": false,
+    "observation": "El preflight comprueba base, checkout y primer padre de PR. Runner, índice, oráculo y dependencias compartidas fuerzan lint completo. El fallo 17 se propaga tanto en changed como en full. M0 y M4 conservan su alcance.",
+    "command": "bash scripts/test-preflight-changed-lint.sh",
+    "local_exit": 0,
+    "next_action": "Contrastar CI y auditoría del sucesor. Sin equivalencia de coste ni ventana SAC comparable."
   }
 }
