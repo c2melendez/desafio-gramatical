@@ -1,5 +1,5 @@
 // Isolated M4 fixture: explicit candidates, no public routes or admissions.
-import {ReadingInference} from "../src/components/games/ReadingGames";
+import {ReadingInference,ReadingDetective,ReadingReconstruct} from "../src/components/games/ReadingGames";
 import type {ReadingChallenge} from "../src/lib/reading";
 import {createMemoryHistory,createRootRoute,createRouter,RouterProvider} from "@tanstack/react-router";
 import {MathPlaySession} from "../src/routes/matematicas";
@@ -29,6 +29,21 @@ if(scope==="price-repair"){
    <CandidateCard item={item} isLast={false}
     onResult={ok=>document.body.dataset.result=String(ok)}
     onNext={()=>{document.body.dataset.advanced=String(current)}}/>
+  </main>);
+ });
+ }else if(scope==="idea-remaining"){
+ let round=0;
+ window.addEventListener("idea-remaining",event=>{
+  const {item,mode}=(event as CustomEvent<{item:ReadingChallenge;mode:string}>).detail;
+  const Game=mode==="quiz"?ReadingInference:mode==="clasificar"?ReadingDetective:ReadingReconstruct;
+  const current=++round;
+  const outcomes:boolean[]=[];
+  delete document.body.dataset.result;
+  app.render(<main key={current} data-round={current}>
+   <Game item={item} isLast={false} report={(ok:boolean)=>{
+    outcomes.push(ok);
+    document.body.dataset.result=JSON.stringify(outcomes);
+   }} next={()=>{document.body.dataset.advanced=String(current)}}/>
   </main>);
  });
 }else if(scope==="idea-pair"){

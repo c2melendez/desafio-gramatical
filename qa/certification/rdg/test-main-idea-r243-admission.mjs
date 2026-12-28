@@ -134,3 +134,14 @@ test('IP-03 · 105 composiciones publicadas, cobertura individual y fallo cerrad
   assert.throws(()=>assessComposition(mutant,models,new Set()));
  }
 });
+
+test('El índice común no carga adaptadores IP que requieren URL de Node en consumidores DOM',async()=>{
+ const {execFileSync}=await import('node:child_process');
+ const probe=`
+  import {URL as NativeURL} from 'node:url';
+  globalThis.URL=class DOMURL{constructor(path,base){this.href=new NativeURL(path,base).href}};
+  const {currentCheckpoint}=await import('./qa/certification/rdg/incremental-index.mjs');
+  if(!currentCheckpoint().fronts.length)throw Error('checkpoint');
+ `;
+ execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','--input-type=module','-e',probe]);
+});

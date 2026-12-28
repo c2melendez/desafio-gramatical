@@ -27,6 +27,14 @@ const {pairs,ideaTriples}=JSON.parse(execFileSync('bun',['-e',`
 assert.equal(pairs.length,55);
 assert.equal(ideaTriples.length,50);
 const ideaTripleRecords=[];
+const remainder=JSON.parse(execFileSync('bun',['-e',`
+ import {reviewRemaining} from './qa/certification/rdg/main-idea-r244.mjs';
+ const {items,plan}=reviewRemaining();
+ process.stdout.write(JSON.stringify(items.map(({item,mode})=>({item,mode}))));
+`],{encoding:'utf8',maxBuffer:4*1024*1024}));
+assert.equal(new Set(remainder.map(x=>x.item.id)).size,309);
+const remainderRecords=[];
+
 const ideaExpected=new Map(ideaTriples.map(r=>[r.id,r.expected]));
 // Private successors, not the 36 live selections. Identify each meaning from
 // passage evidence before comparing the UI. Never infer it from a keyed index.
@@ -483,6 +491,85 @@ try{
      writeFileSync(join(out,'idea-triples.json'),JSON.stringify({checkout,records:ideaTripleRecords,new_pass:0}));
      writeFileSync(join(out,'vocabulary-triples.json'),JSON.stringify({checkout,records:tripleRecords,new_pass:0}));
      writeFileSync(join(out,'vocabulary-r3-triples.json'),JSON.stringify({checkout,records:r3TripleRecords,new_pass:0}));
+     await page.goto(origin+'/?route=idea-remaining');
+     // Exercise the real components. H tests the interface against the model,
+     // never the correctness of the underlying semantic key (independent B).
+     const observed=await page.evaluate(async rows=>{
+      const result=[];
+      let round=0;
+      const yieldTask=()=>new Promise(resolve=>{
+       const {port1,port2}=new MessageChannel();
+       port1.onmessage=()=>{port1.close();port2.close();resolve();};
+       port2.postMessage(null);
+      });
+      for(const {item,mode} of rows){
+       const paths=[],id=item.id;
+       const need=(ok,what)=>{if(!ok)throw Error(id+' '+what);};
+       const wait=async read=>{
+        const start=performance.now();
+        while(!read()){
+         need(performance.now()-start<4000,'render timeout');
+         await yieldTask();
+        }
+       };
+       const types=['explicit','inference','unsupported'];
+       const choices=mode==='quiz'?[0,1,2,3]:mode==='construir'?[[0,1,2],[1,0,2],[0,2,1],[0,1,3]]:
+        [null,...[0,1,2].flatMap(i=>[1,2].map(d=>[i,d]))];
+       for(const choice of choices){
+        window.dispatchEvent(new CustomEvent('idea-remaining',{detail:{item,mode}}));
+        const selector='main[data-round="'+(++round)+'"]';
+        await wait(()=>document.querySelector(selector));
+        const view=document.querySelector(selector);
+        const fits=()=>document.documentElement.scrollWidth<=innerWidth+2;
+        const click=async button=>{
+         need(button&&!button.disabled,'button');
+         button.click();
+         await yieldTask();
+        };
+        const byText=text=>[...view.querySelectorAll('button')].find(b=>b.textContent.trim()===text);
+        need(fits(),'width');
+        const normalize=x=>x.replace(/\s+/g,' ').trim();
+        for(const part of item.passage.split(/(?=FUENTE [ABC]\n)/))need(normalize(view.textContent).includes(normalize(part)),'passage');
+        let expected,feedback;
+        if(mode==='quiz'){
+         expected=[choice===item.answer];feedback=[item.explanation];
+         for(const o of item.options)need(byText(o),'option');
+         await click(byText(item.options[choice]));
+        }else if(mode==='clasificar'){
+         const groups=view.querySelectorAll('[role=group]');
+         expected=item.claims.map((c,i)=>choice?.[0]!==i);
+         feedback=item.claims.map(c=>c.explanation);
+         for(const [i,c] of item.claims.entries()){
+          need(view.textContent.includes(c.text),'claim');
+          const idx=(types.indexOf(c.tag)+(choice?.[0]===i?choice[1]:0))%3;
+          await click(groups[i].querySelectorAll('button')[idx]);
+         }
+         await wait(()=>byText('Comprobar las tres afirmaciones'));
+         await click(byText('Comprobar las tres afirmaciones'));
+        }else{
+         const tiles=[...item.order.parts,item.order.distractor];
+         expected=[choice.join()==='0,1,2'];feedback=[item.order.explanation];
+         for(const text of tiles)need(byText(text),'tile '+text);
+         for(const i of choice)await click(byText(tiles[i]));
+         await wait(()=>!byText('Comprobar secuencia').disabled);
+         await click(byText('Comprobar secuencia'));
+        }
+        await wait(()=>view.querySelectorAll('[data-testid=learning-feedback]').length===expected.length);
+        need(document.body.dataset.result===JSON.stringify(expected),'grading');
+        for(const text of feedback)need(normalize(view.textContent).includes(normalize(text)),'feedback');
+        need(fits(),'feedback width');
+        paths.push({choice,outcomes:JSON.parse(document.body.dataset.result)});
+       }
+       result.push({id,mode,paths});
+      }
+      return result;
+     },remainder);
+     for(const [i,row] of observed.entries()){
+      assert.equal(row.id,remainder[i].item.id);
+      remainderRecords.push({...row,content_sha256:sha(JSON.stringify(remainder[i].item)),engine,version:browser.version(),profile,viewport});
+     }
+     writeFileSync(join(out,'idea-r244.json'),JSON.stringify({checkout,records:remainderRecords,new_pass:0}));
+
      assert.equal(await page.evaluate(()=>localStorage.length),0);
      page.setDefaultTimeout(30000);
     }
@@ -612,6 +699,13 @@ try{
  for(const r of prices)assert.deepEqual(priceRecords.filter(p=>p.id===r.id).map(p=>p.profile).sort(),['desktop','mobile']);
  writeFileSync(join(out,'proportions-price-repairs.json'),JSON.stringify({checkout,records:priceRecords,new_pass:0}));
  console.log('ADM_PRICE_REPAIRS '+JSON.stringify({checkout,ids:435,paths:1740,activation:false,new_pass:0}));
+ assert.equal(remainderRecords.length,618);
+ for(const {item,mode} of remainder){
+  const seen=remainderRecords.filter(x=>x.id===item.id&&x.content_sha256===sha(JSON.stringify(item)));
+  assert.deepEqual(seen.map(x=>x.profile).sort(),['desktop','mobile']);
+  assert.ok(seen.every(x=>x.paths.length===(mode==='clasificar'?7:4)));
+ }
+ console.log('ADM_IP_R244 '+JSON.stringify({checkout,ids:309,paths:remainderRecords.reduce((n,x)=>n+x.paths.length,0),new_pass:0}));
  assert.equal(pairRecords.length,110);
  assert.equal(ideaTripleRecords.length,100);
  for(const row of [...pairs,...ideaTriples]){
@@ -661,7 +755,7 @@ try{
  console.log('ADM_VOCABULARY_BASES '+JSON.stringify({checkout,ids:7,paths:56,new_pass:0}));
  console.log('ADM_READING_SUCCESSORS '+JSON.stringify({checkout,ids:51,paths:408,new_pass:0}));
  console.log('ADM_IP03_M2_BROWSER '+JSON.stringify({checkout,ids:55,paths:440,new_pass:0}));
- const paths=[priceSource,dossierPath,contractPath,...Object.keys(contract.dependency_hashes),
+ const paths=['qa/certification/rdg/main-idea-r244.mjs','src/lib/main-idea-r244.ts','src/lib/main-idea-r188-causal.ts','src/lib/main-idea-r214-reconstruction.ts','src/components/games/ReadingGames.tsx',priceSource,dossierPath,contractPath,...Object.keys(contract.dependency_hashes),
  'qa/certification/rdg/main-idea-r243-remaining.mjs','qa/certification/rdg/main-idea-r243-impact.mjs','src/lib/vocabulary-source-check.ts',
  'qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R205-quiz.json','qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R243-quiz.json',
  'qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R243-quiz-candidate.json','qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json',

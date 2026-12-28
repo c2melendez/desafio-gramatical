@@ -1,4 +1,3 @@
-import {materializeCompositions} from './main-idea-r243-admission.mjs';
 // Incremental index of existing evidence; this does NOT adjudicate or promote any exercise.
 import {assessCellR147} from '../../../src/lib/science-cell-r147-oracle.ts';
 import {createHash} from 'node:crypto';
@@ -172,6 +171,7 @@ export async function readNativeLedger(path,read=path=>readFileSync(path)){
  const bytes=read(path),data=JSON.parse(bytes);
  if(path==='qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-composed-pass.json'){
   need(hash(bytes)==='3dc9a1d01457df7507a8896109f768c4d67507d6447b63e3719797f9a6e69242','IP-03 decision drift');
+  const {materializeCompositions}=await import('./main-idea-r243-admission.mjs');
   return materializeCompositions(data,read);
  }
  if(path===fractionsLedger){
@@ -839,7 +839,10 @@ export function productivityReview({windows=[],current=null}={}){
   intervention_required:status==='INTERVENTION_REQUIRED',new_pass:0};
 }
 
-if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
+// Let module evaluation finish before a scoped ledger imports this index.
+// A top-level await here would wait on its own module during IP-03 admission.
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)void runIndex();
+async function runIndex(){
  try{
   const checkpoint=currentCheckpoint();
   const [{coverageRows},{inventoryItems}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
