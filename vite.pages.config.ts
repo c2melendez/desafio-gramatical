@@ -54,7 +54,7 @@ import {readingPool} from "./src/lib/reading.ts";
 import {createHash} from "node:crypto";
 const selected=[240,241].flatMap(r=>JSON.parse(readFileSync("qa/certification/rdg/selections/ESPANOL-01-Vocabulario-R"+r+".json","utf8")).items);
 const contrasts=["principiante","intermedio","avanzado"].flatMap((level,i)=>{
- const items=readingPool(level,"Vocabulario en contexto","quiz").filter(q=>q.sourceContrast);
+ const items=readingPool(level,"Vocabulario en contexto","quiz").filter(q=>q.sourceContrast&&selected.some(r=>r.id===q.id));
  if(items.length!==[5,12,19][i])throw Error("Vocabulary level drift "+level);
  return items;
 });

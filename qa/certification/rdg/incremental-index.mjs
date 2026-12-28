@@ -23,6 +23,17 @@ const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 export async function liveInventory(scope,locations=null,models=null,historical=false,revision='current'){
  const [{coverageRows},{pool}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
  const current=new Map();
+ if(revision==='VC-R242'&&scope.subtopic==='Vocabulario en contexto'){
+  const {readingPoolR243}=await import('../../../src/lib/reading.ts');
+  for(const row of coverageRows().filter(row=>sameScope(row,scope)))for(const q of readingPoolR243(row.level,scope.subtopic,row.mode)){
+   need(!current.has(q.id),'duplicate historical VC ID');
+   current.set(q.id,hash(JSON.stringify(q)));
+   locations?.set(q.id,JSON.stringify([row.mode,row.level]));
+   models?.set(q.id,q);
+  }
+  need(current.size===450,'R242 historical inventory');
+  return current;
+ }
  if(!historical&&revision==='current'&&scope.area==='matematicas'&&scope.topic==='Aritmética'&&['Proporciones','Fracciones','Porcentajes'].includes(scope.subtopic)){
   const select=scope.subtopic==='Porcentajes'?(await import('./percentages-selection.mjs')).selectPercentages:scope.subtopic==='Fracciones'?(await import('./fractions-selection.mjs')).selectFractions:(await import('./proportions-selection.mjs')).selectProportions;
   for(const item of select()){
@@ -623,6 +634,12 @@ export function loadRepairGroups(front,read=path=>readFileSync(path)){
    const prior=new Map(JSON.parse(read(front.r236_path)).impact.filter(x=>x.mode==='quiz').map(x=>[x.id,x.after]));
    need(review.scope===front.scope.subtopic&&review.authority==='REVIEW_ONLY_NO_ADMISSION'&&review.new_pass===0&&review.active===false,'invalid R237 scope');
    need(prior.size===36&&review.records.length===36&&review.records.every(r=>r.semantic_status==='REVIEW'&&r.active===false&&prior.get(r.id)===r.r236_sha256&&prior.delete(r.id)),'invalid R237 dependencies');
+  }
+  if(front.r252_selection_path){
+   const batch=new Map(JSON.parse(read(front.r252_selection_path)).items.map(r=>[r.id,r.content_sha256]));
+   need(batch.size===414&&data.records.every(r=>hex(batch.get(r.id))&&batch.get(r.id)!==r.content_sha256),'R252 successor coverage');
+   source=front.r252_selection_path;
+   for(const id of successors.keys())successors.set(id,batch.get(id));
   }
   return [{source,kind:'CANDIDATE_REPAIR',records:data.records.map(r=>({id:r.id,previous_sha256:r.content_sha256,candidate_sha256:successors.get(r.id)}))}];
  }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { readingPool } from "@/lib/reading";
+import { readingPoolR243 as readingPool } from "@/lib/reading";
 import {
   AVANZADO_6_PASSAGE,
   prepareAvanzado6M2Alignments,
