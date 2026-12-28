@@ -165,3 +165,13 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 5 metadatos y 8 huellas verificadas, 0 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AP-12 · eeb5a056 · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AP-12 · 28 dic 2026 · conciliación por partición
+
+STEM y ADM v2.2 · [main 290b9a8a](https://github.com/c2melendez/desafio-gramatical/commit/290b9a8ad75f32d71b51938552964d4f7a24d159) · [Trabajo de navegador](https://github.com/c2melendez/desafio-gramatical/actions/runs/52233584764/job/161526935585) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · `stem12_browser`.
+
+M4 conserva nueve recorridos y 81 resultados. Se mantienen el servidor compartido y las tres pruebas aisladas. Los nueve grupos de resultados coinciden con el ZIP 18023855755. [m4-real-browser-privacy-accessibility](https://github.com/c2melendez/desafio-gramatical/actions/runs/52233584764/artifacts/18025162176).
+
+H12-06/09 · CORREGIDA_CANDIDATA para recuperación de evidencia. El auditor comprueba 18 huellas de fuente, digest del ZIP, particiones, resultados y aserciones. Ejecutar `python3 .github/scripts/implementation_audit.py --stem12-dir DIRECTORIO` con ZIP nombrados por ID. Si falta un archivo, recuperar solo el indicado del mismo intento. Una colisión o un trabajador fallido impiden confirmar la unión. Las campañas mantienen sus controles completos.
+
+H12-07/08 · Pendiente. Esquema 7.8 y continuidad 7.11 separados. Mantener revisión amplia 7.11 y CAS. Sin ventanas de coste comparables, sin ahorro atribuido ni PASS ni REUSE. [Recibo previo](https://github.com/c2melendez/Academia_Play/actions/runs/52232090752/artifacts/18025550170) parcial. Verificar el sucesor con STEM-02/04/06/07 y conservar los hallazgos históricos.
