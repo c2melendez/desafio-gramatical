@@ -3695,5 +3695,34 @@
     },
     "continuity": "SAC · WAIT ante escritor equivalente · verificar E1 del sucesor en el registro ADM",
     "new_pass": 0
+  },
+  "stem15_sac_20261228": {
+    "date": "2026-12-28",
+    "consumer": "AP-15",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "main",
+    "observed_sha": "3bd348502890d9c829972d7dc2d13066c4fd77d5",
+    "authority": "ADM v2.2 / STEM v2.2 §12–13",
+    "run": 52295349056,
+    "job": 161729026238,
+    "artifact": 18049448498,
+    "sha256": "d98ceb77d5529def5cdb50630b66476cb830b591f54df62afcbb6dc9b094f56e",
+    "source_blobs": {
+      "qa/certification/rdg/incremental-index.mjs": "2b9e167461a6e9620922af12bd7cb083fdb4549b",
+      "qa/certification/rdg/test-incremental-index.mjs": "0eb6297ed4f73895ef9afe5d0bed852c7a6f89b0",
+      ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
+      "qa/certification/rdg/production-batches.mjs": "22207ce3c9694580081c6950e81056db17e4c727"
+    },
+    "planner": "7.11 REVIEW_FULL_NATIVE_SCOPE",
+    "baseline": 52277057571,
+    "coordinator": 18046167182,
+    "observation": "H15-03 · Idea principal R243, IP-03. MEASURE_AND_CONTINUE. Desde reading-main-quiz-v1-principiante-0 se cotejaron los 19 sucesores de los 19 ID en REVIEW. En principiante-5 e intermedio-17 el contraste repetía la pista que usa independentMeaning. Dos ambigüedades antes y ninguna después. Se conserva el banco servido con 17 admisiones y 19 predecesoras.",
+    "verification": "qa/certification/rdg/test-main-idea-r243-contrast-candidates.mjs · node --import ./scripts/ts-resolve.mjs --test · 6/6 local, incluidos los dos negativos históricos. Se recuperó el control de #553 que faltaba en main tras #556.",
+    "pages": 52296536630,
+    "deploy": "skipped",
+    "continuity": "Verificar CI, M4 de ambos perfiles, publicación y marcador del mismo SHA. Conciliar por huella selección y composición antes de activar. C09 abierto.",
+    "active_hours": null,
+    "savings_seconds": null,
+    "new_pass": 0
   }
 }

@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto';
 import {basicMainIdeaChoiceCandidates} from '../../../src/lib/main-idea-basic-choice-repair.ts';
 import {intermediateMainIdeaChoiceCandidates} from '../../../src/lib/main-idea-intermediate-choice-repair.ts';
 import {readingPool} from '../../../src/lib/reading.ts';
+import {independentMeaning} from './main-idea-r243-remaining.mjs';
 
 const path='qa/certification/rdg/candidates/ESPANOL-01-Idea-principal-R243-19-contrast-redesign.json';
 const file=JSON.parse(readFileSync(path));
@@ -36,6 +37,8 @@ test('contraste 19: las huellas de origen siguen vigentes',()=>{
 });
 
 test('contraste 19: cada alternativa mide igual que la clave y no repite una opción',()=>{
+ const contrasts=file.designs.map(row=>row.contrast);
+ assert.equal(new Set(contrasts).size,contrasts.length,'contrastes duplicados');
  for(const row of file.designs){
   const q=live.get(row.id),key=q.options[q.answer];
   assert.equal(row.content_sha256,hash(q),'huella desfasada '+row.id);
@@ -46,9 +49,32 @@ test('contraste 19: cada alternativa mide igual que la clave y no repite una opc
  }
 });
 
+test('contraste 19: B se reconstruye desde el pasaje y el contraste no introduce una segunda clave',()=>{
+ for(const row of file.designs){
+  const q=live.get(row.id);
+  const answer=independentMeaning(q.passage,q.options);
+  assert.equal(answer,q.options[q.answer],'oráculo B independiente no coincide '+q.id);
+  assert.equal(
+   independentMeaning(q.passage,[...q.options,row.contrast]),
+   answer,
+   'el contraste revela o duplica la clave independiente '+q.id
+  );
+ }
+});
+
 // Los 19 comparten ID con su predecesora: lo que no debe servirse es su contenido
 // de sucesor, así que la comprobación va por huella y no por ID.
 test('contraste 19: ninguna huella de sucesor se sirve',()=>{
  const hashes=new Set(file.designs.map(r=>r.content_sha256));
  assert.equal(served.filter(item=>hashes.has(hash(item))).length,0,'una huella de sucesor ya se sirve');
+});
+
+test('contraste 19: se rechazan las dos ambigüedades originales de R243',()=>{
+ for(const [suffix,old] of [
+  ['principiante-5','La recopilación de testimonios diversos que representa a toda la comunidad local.'],
+  ['intermedio-17','La verificación y la corrección transparente de datos recién después de imprimir.']
+ ]){
+  const q=live.get('reading-main-quiz-v1-'+suffix);
+  assert.throws(()=>independentMeaning(q.passage,[...q.options,old]),/no resuelve una sola opción/);
+ }
 });
