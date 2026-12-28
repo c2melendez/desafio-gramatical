@@ -94,3 +94,15 @@ test('R243 banco histórico: los 17 admitidos se sirven por huella y los 19 pend
  assert.ok(served.every(item=>item.level==='avanzado'),'la cohorte admitida es la de avanzados');
  assert.ok(pending.every(item=>item.level!=='avanzado'),'los pendientes son básicos e intermedios');
 });
+
+test('IP-03 · 19 sucesores publicados, sin contar dos veces las 17 bases previas',async()=>{
+ const {prepareIdea}=await import('./main-idea-r243-admission.mjs');
+ const prepared=await prepareIdea();
+ const current=JSON.parse(readFileSync(PATHS.receipt.replace('m2-receipt','19-receipt')));
+ const accepted=verifyPublication(prepared,current);
+ assert.deepEqual(accepted,JSON.parse(readFileSync(PATHS.admission.replace('243-pass','243-19-pass'))));
+ assert.equal(new Set([...pass.records,...accepted.records].map(x=>x.id)).size,36);
+ for(const mutate of [r=>r.h_evidence.job++,r=>r.observations[0].profiles.pop(),r=>r.decisions[0].content_hash='0'.repeat(64)]){
+  const bad=structuredClone(current);mutate(bad);assert.throws(()=>verifyPublication(prepared,bad));
+ }
+});

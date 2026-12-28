@@ -1,0 +1,2724 @@
+{
+  "records": [
+    {
+      "id": "reading-main-quiz-v1-principiante-0",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "principiante",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "7add6ca6fb08a18397095136a7694b574990eaff15de7b6aca3884af9f4a54f0",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La ampliación del horario de la biblioteca y el registro de visitas.»; las cuatro opciones dejan una sola correcta y coinciden ambas configuraciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (Cantidad de tardes adicionales anunciada / La adquisición de libros nuevos para ate / La asignación de personal como condición) con error propio: detalle, generalización no sustentada y alcance o contradicción; la clave no es la más larga (delta -12)."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y opciones gramaticales sin referencias ausentes."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: La biblioteca abrirá tres tardes más y registrará las visitas durante un mes. El anuncio se refiere a la biblioteca, no a la jornada de clases. Alternativas descartad"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel principiante: síntesis directa de un pasaje breve con un contraste; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 Chromium desktop y móvil: cuatro opciones recorridas por ID en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-principiante-0",
+        "hash": "7add6ca6fb08a18397095136a7694b574990eaff15de7b6aca3884af9f4a54f0",
+        "source_sha256": "26cd46809dda84b218b58cecc1d6bbc27fa917ef09557efa1e359dfef068c1c1",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "La biblioteca escolar anunció que abrirá tres tardes adicionales. La encargada explicó que el cambio responde a solicitudes estudiantiles, pero no prometió nuevos libros ni personal. Durante un mes se registrará cuántas visitas reciben los horarios nuevos.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La ampliación del horario de la biblioteca y el registro de visitas.",
+      "explicacion_verificada": "Idea central: La biblioteca abrirá tres tardes más y registrará las visitas durante un mes. El anuncio se refiere a la biblioteca, no a la jornada de clases. Alternativas descartadas: «Cantidad de tardes adicionales anunciadas por la biblioteca.»: Solo precisa un dato del anuncio, no su propósito y evaluación. «La adquisición de libros nuevos para atender las solicitudes de los estudiantes.»: El texto aclara que no se prometieron libros nuevos. «La asignación de personal como condición para ampliar el horario.»: No se anunció personal adicional ni se condicionó a ello la apertura.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La ampliación del horario de la biblioteca y el registro de visitas.»; las cuatro opciones dejan una sola correcta y coinciden ambas configuraciones."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-1",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "principiante",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "f12c64405f69a0d0b492311fc6d5465325fa310ecd3aa8997162daf7f44cb5f7",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La observación del crecimiento y la comparación de condiciones de cultivo.»; las cuatro opciones dejan una sola correcta y coinciden ambas configuraciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La ubicación de dos macetas cerca de la  / La comparación de plantas cultivadas baj / La identificación de la luz como única c) con error propio: detalle, generalización no sustentada y alcance o contradicción; la clave no es la más larga (delta 0)."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y opciones gramaticales sin referencias ausentes."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: El registro de crecimiento y las diferencias de luz motivan comparar condiciones antes de concluir. Alternativas descartadas: «La ubicación de dos macetas cerca de la"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel principiante: síntesis directa de un pasaje breve con un contraste; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 Chromium desktop y móvil: cuatro opciones recorridas por ID en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-principiante-1",
+        "hash": "f12c64405f69a0d0b492311fc6d5465325fa310ecd3aa8997162daf7f44cb5f7",
+        "source_sha256": "26cd46809dda84b218b58cecc1d6bbc27fa917ef09557efa1e359dfef068c1c1",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "Estudiantes cultivaron frijoles en seis macetas y anotaron su crecimiento. Dos recipientes quedaron cerca de la ventana y otros recibieron menos luz. La maestra pidió comparar las condiciones antes de afirmar que una sola de ellas explica las diferencias.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La observación del crecimiento y la comparación de condiciones de cultivo.",
+      "explicacion_verificada": "Idea central: El registro de crecimiento y las diferencias de luz motivan comparar condiciones antes de concluir. Alternativas descartadas: «La ubicación de dos macetas cerca de la ventana del aula.»: Solo recoge una ubicación concreta, no la finalidad de comparar condiciones. «La comparación de plantas cultivadas bajo condiciones de luz equivalentes.»: Las macetas recibieron cantidades diferentes de luz. «La identificación de la luz como única causa del crecimiento observado.»: La maestra pide comparar antes de atribuir las diferencias a una sola condición.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La observación del crecimiento y la comparación de condiciones de cultivo.»; las cuatro opciones dejan una sola correcta y coinciden ambas configuraciones."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-2",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "principiante",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "c96dc12e95c9d16dfcedfb9c8eb8c193595a4c29b828dc0923316f9dc236fe5d",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La colaboración vecinal en la limpieza y su posible continuidad.»; las cuatro opciones dejan una sola correcta y coinciden ambas configuraciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La organización de un calendario mensual / La limpieza del parque como solución def / La ubicación de recipientes para separar) con error propio: detalle, generalización no sustentada y alcance o contradicción; la clave no es la más larga (delta -8)."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y opciones gramaticales sin referencias ausentes."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: La jornada reúne trabajo vecinal y una propuesta de repetirlo todavía pendiente. Alternativas descartadas: «La organización de un calendario mensual de limpieza ya es"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel principiante: síntesis directa de un pasaje breve con un contraste; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 Chromium desktop y móvil: cuatro opciones recorridas por ID en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-principiante-2",
+        "hash": "c96dc12e95c9d16dfcedfb9c8eb8c193595a4c29b828dc0923316f9dc236fe5d",
+        "source_sha256": "26cd46809dda84b218b58cecc1d6bbc27fa917ef09557efa1e359dfef068c1c1",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "Vecinos recogieron residuos en un parque y colocaron recipientes para separar materiales. Varias familias propusieron repetir la actividad cada mes, pero la organización aún no fijó un calendario. Un informe destacó la colaboración sin asegurar que el problema estuviera solucionado para siempre.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La colaboración vecinal en la limpieza y su posible continuidad.",
+      "explicacion_verificada": "Idea central: La jornada reúne trabajo vecinal y una propuesta de repetirlo todavía pendiente. Alternativas descartadas: «La organización de un calendario mensual de limpieza ya establecido.»: Las familias proponen repetir la jornada, pero aún no existe calendario. «La limpieza del parque como solución definitiva al problema de residuos.»: El informe evita asegurar una solución permanente. «La ubicación de recipientes para separar residuos del parque.»: Es una acción concreta de la jornada, no resume colaboración y continuidad.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La colaboración vecinal en la limpieza y su posible continuidad.»; las cuatro opciones dejan una sola correcta y coinciden ambas configuraciones."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-3",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "principiante",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "d196082a6e3470b6086fdcf0792c74c3df8f1b6330375b7ee09b573847a60c57",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «El intercambio de libros usados como iniciativa para compartir lecturas.»; las cuatro opciones dejan una sola correcta y coinciden ambas configuraciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La ampliación del intercambio a otros cu / La revisión y el registro de los ejempla / La compra de libros nuevos para renovar ) con error propio: detalle, generalización no sustentada y alcance o contradicción; la clave no es la más larga (delta -5)."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y opciones gramaticales sin referencias ausentes."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: El intercambio entre dos cursos organiza los demás hechos, incluida la revisión de ejemplares. Alternativas descartadas: «La ampliación del intercambio a otros cursos"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel principiante: síntesis directa de un pasaje breve con un contraste; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 Chromium desktop y móvil: cuatro opciones recorridas por ID en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-principiante-3",
+        "hash": "d196082a6e3470b6086fdcf0792c74c3df8f1b6330375b7ee09b573847a60c57",
+        "source_sha256": "26cd46809dda84b218b58cecc1d6bbc27fa917ef09557efa1e359dfef068c1c1",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "Una escuela organizó un intercambio de libros usados entre dos cursos. Los docentes verificaron el estado de los ejemplares y registraron los títulos recibidos. Al terminar, algunos estudiantes recomendaron ampliar el intercambio, aunque todavía no se anunció otra edición.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "El intercambio de libros usados como iniciativa para compartir lecturas.",
+      "explicacion_verificada": "Idea central: El intercambio entre dos cursos organiza los demás hechos, incluida la revisión de ejemplares. Alternativas descartadas: «La ampliación del intercambio a otros cursos en una nueva edición confirmada.»: La ampliación se recomienda, pero no se anunció otra edición. «La revisión y el registro de los ejemplares recibidos por los docentes.»: La revisión y el registro son tareas dentro del intercambio, no su idea central. «La compra de libros nuevos para renovar las lecturas escolares.»: El texto habla de ejemplares usados intercambiados, no de una compra.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «El intercambio de libros usados como iniciativa para compartir lecturas.»; las cuatro opciones dejan una sola correcta y coinciden ambas configuraciones."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-4",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "principiante",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "72aaa6dbc49da08fb94ccea436b65688fff556583a6348751684daf64c373649",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La mejora del acceso al agua durante el recreo y el cuidado de las fuentes.»; las cuatro opciones dejan una sola correcta y coinciden ambas configuraciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La instalación de fuentes nuevas de agua / La reducción de desplazamientos como mot / La sustitución de las fuentes antiguas p) con error propio: detalle, generalización no sustentada y alcance o contradicción; la clave no es la más larga (delta -13)."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y opciones gramaticales sin referencias ausentes."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: El acceso cercano reduce desplazamientos y requiere informar fallas y mantener las fuentes. Alternativas descartadas: «La instalación de fuentes nuevas de agua potabl"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel principiante: síntesis directa de un pasaje breve con un contraste; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 Chromium desktop y móvil: cuatro opciones recorridas por ID en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-principiante-4",
+        "hash": "72aaa6dbc49da08fb94ccea436b65688fff556583a6348751684daf64c373649",
+        "source_sha256": "26cd46809dda84b218b58cecc1d6bbc27fa917ef09557efa1e359dfef068c1c1",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "La comisión escolar instaló fuentes de agua potable cerca de las canchas para reducir los desplazamientos durante el recreo. Se pidió a los estudiantes que informaran sobre fugas y desperfectos. La dirección aclaró que las nuevas fuentes necesitarán limpieza y mantenimiento periódico.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La mejora del acceso al agua durante el recreo y el cuidado de las fuentes.",
+      "explicacion_verificada": "Idea central: El acceso cercano reduce desplazamientos y requiere informar fallas y mantener las fuentes. Alternativas descartadas: «La instalación de fuentes nuevas de agua potable cerca de todas las canchas del colegio.»: Es la medida concreta, pero deja fuera el cuidado periódico. «La reducción de desplazamientos como motivo para prescindir de revisiones.»: La dirección exige limpieza y mantenimiento aun con el nuevo acceso. «La sustitución de las fuentes antiguas por problemas de funcionamiento.»: No se mencionan fuentes antiguas ni que se sustituyeran por desperfectos.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La mejora del acceso al agua durante el recreo y el cuidado de las fuentes.»; las cuatro opciones dejan una sola correcta y coinciden ambas configuraciones."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-5",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "principiante",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "ba82fbfd6a863281fc3eaa402389a13d8962bff02c99a776f29d294babe4e7a6",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La recopilación de testimonios diversos para enriquecer la memoria de los juegos.»; las cuatro opciones dejan una sola correcta y coinciden ambas configuraciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La recepción de fotografías y recuerdos  / La reconstrucción de los juegos tradicio / La selección de un único tipo de recuerd) con error propio: detalle, generalización no sustentada y alcance o contradicción; la clave no es la más larga (delta -3)."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y opciones gramaticales sin referencias ausentes."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: Los testimonios de diferentes vecinos enriquecen la memoria sin constituir un registro exhaustivo. Alternativas descartadas: «La recepción de fotografías y recuerdos "
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel principiante: síntesis directa de un pasaje breve con un contraste; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 Chromium desktop y móvil: cuatro opciones recorridas por ID en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-principiante-5",
+        "hash": "ba82fbfd6a863281fc3eaa402389a13d8962bff02c99a776f29d294babe4e7a6",
+        "source_sha256": "26cd46809dda84b218b58cecc1d6bbc27fa917ef09557efa1e359dfef068c1c1",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "Un museo invitó a vecinos de distintas edades a compartir historias sobre juegos tradicionales. Algunas personas entregaron fotografías y otras escribieron recuerdos personales. La curadora explicó que esos testimonios enriquecen la memoria local sin representar necesariamente la experiencia de todas las familias.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La recopilación de testimonios diversos para enriquecer la memoria de los juegos.",
+      "explicacion_verificada": "Idea central: Los testimonios de diferentes vecinos enriquecen la memoria sin constituir un registro exhaustivo. Alternativas descartadas: «La recepción de fotografías y recuerdos personales en el museo.»: Menciona los materiales recibidos pero no la finalidad de conservar memoria local. «La reconstrucción de los juegos tradicionales de todas las familias de la localidad.»: La curadora aclara que los testimonios no representan necesariamente a todas las familias. «La selección de un único tipo de recuerdo para explicar los juegos tradicionales.»: Se recibieron fotografías y recuerdos escritos de personas de distintas edades.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La recopilación de testimonios diversos para enriquecer la memoria de los juegos.»; las cuatro opciones dejan una sola correcta y coinciden ambas configuraciones."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-principiante-6",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "principiante",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "bfa2b9849f26d1a9a53995ba6933d60e7298ec22eb23911ba909eb67d2ed9985",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La documentación de dificultades de acceso escolar para gestionar una solución.»; las cuatro opciones dejan una sola correcta y coinciden ambas configuraciones."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La reparación de los daños en la calle d / La determinación de la fecha de reparaci / El registro fotográfico de los baches y ) con error propio: detalle, generalización no sustentada y alcance o contradicción; la clave no es la más larga (delta -16)."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y opciones gramaticales sin referencias ausentes."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: Las familias documentan daños y entregan observaciones para promover una intervención. Alternativas descartadas: «La reparación de los daños en la calle de la escuela"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel principiante: síntesis directa de un pasaje breve con un contraste; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 Chromium desktop y móvil: cuatro opciones recorridas por ID en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-principiante-6",
+        "hash": "bfa2b9849f26d1a9a53995ba6933d60e7298ec22eb23911ba909eb67d2ed9985",
+        "source_sha256": "26cd46809dda84b218b58cecc1d6bbc27fa917ef09557efa1e359dfef068c1c1",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "Un comité de familias recorrió la calle que lleva a la escuela después de varias lluvias. Fotografió baches y zonas inundadas, y entregó las observaciones a las autoridades. La municipalidad anunció una inspección, aunque aún no se había definido una fecha para reparar la vía.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La documentación de dificultades de acceso escolar para gestionar una solución.",
+      "explicacion_verificada": "Idea central: Las familias documentan daños y entregan observaciones para promover una intervención. Alternativas descartadas: «La reparación de los daños en la calle de la escuela tras la inspección municipal.»: Solo se anunció una inspección; no se informa una reparación realizada. «La determinación de la fecha de reparación de la calle escolar.»: El texto indica expresamente que aún no se definió fecha de reparación. «El registro fotográfico de los baches y las zonas inundadas en la calle que lleva a la escuela.»: Las fotografías son una herramienta de la gestión, no su propósito completo.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La documentación de dificultades de acceso escolar para gestionar una solución.»; las cuatro opciones dejan una sola correcta y coinciden ambas configuraciones."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-7",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "intermedio",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "ac47ce8b6588b88944648a64064bebf1ae9bfb6e9cb60dd1a68a44bf496891eb",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La interpretación del aumento de visitas tomando en cuenta el cambio de medición.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La incorporación de las excursiones como e / La inclusión de excursiones escolares en e / La confirmación del mayor interés del públ) con causa propia: El cambio de registro es relevante, pero no se ha cuantificado cuánto ; Describe una modificación concreta sin integrar la advertencia metodol; El texto pide verificar la comparabilidad antes de confirmar un cambio; la clave no es la más larga (delta -6) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: La definición de visitante cambió y se pide comparar datos equivalentes antes de atribuir causas. Alternativas descartadas: «La incorporación de las excursiones como explicación suficiente del aumento de vi"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel intermedio: síntesis con contraste explícito entre dato y advertencia; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio ac47ce8b6588)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-intermedio-7",
+        "hash": "ac47ce8b6588b88944648a64064bebf1ae9bfb6e9cb60dd1a68a44bf496891eb",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "Un centro cultural reportó un aumento de visitas mientras estrenaba un sistema de registro. Antes no contaba a quienes llegaban en excursiones escolares y ahora sí. El equipo técnico pidió comparar datos bajo una misma definición antes de atribuir la diferencia a un mayor interés del público.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La interpretación del aumento de visitas tomando en cuenta el cambio de medición.",
+      "explicacion_verificada": "Idea central: La definición de visitante cambió y se pide comparar datos equivalentes antes de atribuir causas. Alternativas descartadas: «La incorporación de las excursiones como explicación suficiente del aumento de visitas.»: El cambio de registro es relevante, pero no se ha cuantificado cuánto explica del aumento. «La inclusión de excursiones escolares en el nuevo registro de asistencia.»: Describe una modificación concreta sin integrar la advertencia metodológica. «La confirmación del mayor interés del público mediante los datos del nuevo sistema.»: El texto pide verificar la comparabilidad antes de confirmar un cambio de interés.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio ac47ce8b6588).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La interpretación del aumento de visitas tomando en cuenta el cambio de medición.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-8",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "intermedio",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "ef457bf51bf65adab6d5d56aa412279bd48dbde84b967ea3f08ac0b67d615d2d",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La comparación histórica del crecimiento urbano considerando los límites de los mapas.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La identificación de los puntos de referen / La estimación de la superficie residencial / La explicación del crecimiento urbano por ) con causa propia: Es una estrategia de comparación, no el propósito completo; Se evitó calcular superficies donde faltaban datos suficientes; La escala afecta la comparación, pero no explica por sí misma el creci; la clave no es la más larga (delta -2) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: La expansión observada se interpreta con cautela por escalas y registros incompletos. Alternativas descartadas: «La identificación de los puntos de referencia comunes entre ambos documentos.»: Es una estrat"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel intermedio: síntesis con contraste explícito entre dato y advertencia; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio ef457bf51bf6)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-intermedio-8",
+        "hash": "ef457bf51bf65adab6d5d56aa412279bd48dbde84b967ea3f08ac0b67d615d2d",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "Un grupo comparó dos mapas urbanos separados por veinte años y encontró expansión residencial. Sin embargo, los documentos usaban escalas distintas y algunas zonas carecían de registros. Los investigadores eligieron puntos de referencia comunes y evitaron calcular superficies donde los datos eran insuficientes.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La comparación histórica del crecimiento urbano considerando los límites de los mapas.",
+      "explicacion_verificada": "Idea central: La expansión observada se interpreta con cautela por escalas y registros incompletos. Alternativas descartadas: «La identificación de los puntos de referencia comunes entre ambos documentos.»: Es una estrategia de comparación, no el propósito completo. «La estimación de la superficie residencial a partir de todos los sectores representados.»: Se evitó calcular superficies donde faltaban datos suficientes. «La explicación del crecimiento urbano por las diferencias de escala cartográfica.»: La escala afecta la comparación, pero no explica por sí misma el crecimiento real.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio ef457bf51bf6).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La comparación histórica del crecimiento urbano considerando los límites de los mapas.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-9",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "intermedio",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "7826e47cba90d7826938ac689769f3847bf43de51221321ab3d315a6b682ca81",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La formación en comunicación responsable mediante verificación y distinción entre hechos y opiniones.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La corrección del guion tras consultar doc / La preparación de entrevistas para el prog / La selección de una fuente como sustituto ) con causa propia: La corrección de fechas es un ejemplo de la práctica responsable, no t; Las entrevistas son una actividad mencionada, pero no el eje de la exp; Los estudiantes consultaron documentos y explicaron la procedencia de ; la clave no es la más larga (delta 0) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: La consulta de fuentes, la corrección y la distinción entre hechos y opiniones integran el sentido del pasaje. Alternativas descartadas: «La corrección del guion tras consultar documentos para aclarar la fe"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel intermedio: síntesis con contraste explícito entre dato y advertencia; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 7826e47cba90)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-intermedio-9",
+        "hash": "7826e47cba90d7826938ac689769f3847bf43de51221321ab3d315a6b682ca81",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "En un taller de radio los estudiantes prepararon noticias y entrevistas para su colegio. Detectaron que dos fuentes daban fechas diferentes sobre un evento, consultaron documentos y corrigieron el guion. El programa final explicó el origen de los datos y distinguió hechos verificables de opiniones.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La formación en comunicación responsable mediante verificación y distinción entre hechos y opiniones.",
+      "explicacion_verificada": "Idea central: La consulta de fuentes, la corrección y la distinción entre hechos y opiniones integran el sentido del pasaje. Alternativas descartadas: «La corrección del guion tras consultar documentos para aclarar la fecha de un acontecimiento narrado.»: La corrección de fechas es un ejemplo de la práctica responsable, no toda la idea. «La preparación de entrevistas para el programa escolar como actividad principal del taller de radio.»: Las entrevistas son una actividad mencionada, pero no el eje de la experiencia descrita. «La selección de una fuente como sustituto de toda comprobación documental.»: Los estudiantes consultaron documentos y explicaron la procedencia de sus datos.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 7826e47cba90).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La formación en comunicación responsable mediante verificación y distinción entre hechos y opiniones.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-10",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "intermedio",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "0e03cd394225ea3886a1e8bd216246bdb64bae5df09b858ec10643647ebcdb23",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La interpretación del uso de bicicletas mediante indicadores comparables entre barrios.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La asignación de nuevas bicicletas al cent / La comparación de barrios según la cantida / El registro de más viajes en el barrio cen) con causa propia: El equipo pide comparar antes de decidir la distribución; el total no ; La disponibilidad importa, pero se recomienda comparar préstamos por e; Reúne dos datos del centro sin incorporar el criterio de comparación p; la clave no es la más larga (delta 0) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: Las diferencias de disponibilidad y población motivan usar un indicador comparable antes de decidir. Alternativas descartadas: «La asignación de nuevas bicicletas al centro por registrar el mayor número de "
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel intermedio: síntesis con contraste explícito entre dato y advertencia; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 0e03cd394225)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-intermedio-10",
+        "hash": "0e03cd394225ea3886a1e8bd216246bdb64bae5df09b858ec10643647ebcdb23",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "Un municipio colocó estaciones de bicicletas en varios barrios. El centro registró más viajes, pero allí había más bicicletas disponibles y una población mayor. El equipo recomendó comparar préstamos por estación antes de decidir qué sector necesitaba nuevas unidades.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La interpretación del uso de bicicletas mediante indicadores comparables entre barrios.",
+      "explicacion_verificada": "Idea central: Las diferencias de disponibilidad y población motivan usar un indicador comparable antes de decidir. Alternativas descartadas: «La asignación de nuevas bicicletas al centro por registrar el mayor número de viajes.»: El equipo pide comparar antes de decidir la distribución; el total no basta. «La comparación de barrios según la cantidad total de bicicletas disponibles.»: La disponibilidad importa, pero se recomienda comparar préstamos por estación. «El registro de más viajes en el barrio central y su mayor disponibilidad de bicicletas.»: Reúne dos datos del centro sin incorporar el criterio de comparación propuesto.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 0e03cd394225).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La interpretación del uso de bicicletas mediante indicadores comparables entre barrios.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-11",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "intermedio",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "f0131686c3ad23bf206d133afef152e0262cc2aae86275feddf1e1f89b2636a5",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La interpretación crítica de costumbres históricas mediante fuentes de distinta procedencia.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La identificación de las costumbres de una / La reunión de fotografías familiares y anu / La clasificación de las fuentes según la é) con causa propia: La curadora advierte contra representar una generación por una sola im; Enumera los materiales, pero omite la finalidad de interpretar sus lím; La procedencia y los objetivos diferentes de los materiales son releva; la clave no es la más larga (delta 0) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: La diversidad de experiencias y propósitos exige contextualizar las fuentes para interpretar costumbres. Alternativas descartadas: «La identificación de las costumbres de una época mediante una fotografía r"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel intermedio: síntesis con contraste explícito entre dato y advertencia; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio f0131686c3ad)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-intermedio-11",
+        "hash": "f0131686c3ad23bf206d133afef152e0262cc2aae86275feddf1e1f89b2636a5",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "Una exposición reunió fotografías familiares y anuncios de periódicos para mostrar costumbres de otro tiempo. Los materiales reflejaban experiencias y objetivos diferentes. La curadora propuso explicar la procedencia de cada fuente y evitar que una sola imagen representara a toda una generación.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La interpretación crítica de costumbres históricas mediante fuentes de distinta procedencia.",
+      "explicacion_verificada": "Idea central: La diversidad de experiencias y propósitos exige contextualizar las fuentes para interpretar costumbres. Alternativas descartadas: «La identificación de las costumbres de una época mediante una fotografía representativa.»: La curadora advierte contra representar una generación por una sola imagen. «La reunión de fotografías familiares y anuncios de prensa en una exposición sobre el pasado.»: Enumera los materiales, pero omite la finalidad de interpretar sus límites. «La clasificación de las fuentes según la época sin su propósito.»: La procedencia y los objetivos diferentes de los materiales son relevantes para su interpretación.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio f0131686c3ad).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La interpretación crítica de costumbres históricas mediante fuentes de distinta procedencia.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-12",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "intermedio",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "94a182293b38aab6ef8bc08131df03dd0c92cbb754ac1fb782f2a647d6816f4d",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La evaluación del descenso de consumo considerando cambios simultáneos y días comparables.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La organización de charlas dirigidas a la  / La explicación de la reducción del consumo / La comparación del consumo total sin ajust) con causa propia: Las charlas son una de las medidas, no el sentido del informe; No se aisló el efecto de las lámparas de los demás cambios; La dirección solicita precisamente comparar días equivalentes; la clave no es la más larga (delta -15) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: El descenso coincide con lámparas, charlas y vacaciones; se pide comparar días equivalentes antes de atribuir causas. Alternativas descartadas: «La organización de charlas dirigidas a la comunidad escolar p"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel intermedio: síntesis con contraste explícito entre dato y advertencia; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 94a182293b38)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-intermedio-12",
+        "hash": "94a182293b38aab6ef8bc08131df03dd0c92cbb754ac1fb782f2a647d6816f4d",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "La escuela cambió sus lámparas y ofreció charlas sobre ahorro de energía. Durante los meses siguientes el consumo bajó, pero también hubo vacaciones y menos días lectivos. La dirección solicitó comparar días equivalentes antes de atribuir toda la reducción a las lámparas.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La evaluación del descenso de consumo considerando cambios simultáneos y días comparables.",
+      "explicacion_verificada": "Idea central: El descenso coincide con lámparas, charlas y vacaciones; se pide comparar días equivalentes antes de atribuir causas. Alternativas descartadas: «La organización de charlas dirigidas a la comunidad escolar para promover el ahorro de energía eléctrica.»: Las charlas son una de las medidas, no el sentido del informe. «La explicación de la reducción del consumo eléctrico por el cambio de lámparas en la escuela.»: No se aisló el efecto de las lámparas de los demás cambios. «La comparación del consumo total sin ajustar el número de días lectivos.»: La dirección solicita precisamente comparar días equivalentes.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 94a182293b38).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La evaluación del descenso de consumo considerando cambios simultáneos y días comparables.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-13",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "intermedio",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "3fe93d5e3080b1343c55e52ae8d4946edf1d3b77e9efa0ed66851b03df5161c6",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La comparación integral de rutas mediante traslado, espera y conexiones.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La identificación de una ruta con trayecto / La recomendación general de la ruta de men / La comparación de rutas considerando solo ) con causa propia: Es una observación que motiva la comparación, no su criterio general; El trayecto corto puede quedar compensado por esperas prolongadas; Las esperas son relevantes, pero no reemplazan el tiempo de traslado n; la clave no es la más larga (delta -1) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: El texto pide incluir todas esas dimensiones antes de recomendar una ruta. Alternativas descartadas: «La identificación de una ruta con trayecto más corto y mayores esperas.»: Es una observación que motiva "
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel intermedio: síntesis con contraste explícito entre dato y advertencia; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 3fe93d5e3080)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-intermedio-13",
+        "hash": "3fe93d5e3080b1343c55e52ae8d4946edf1d3b77e9efa0ed66851b03df5161c6",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "Un grupo comparó los tiempos de viaje hacia el hospital por dos rutas. Una tenía recorridos más cortos, pero esperas mucho más largas. Los vecinos pidieron incluir tanto el tiempo de traslado como el de espera y las conexiones antes de recomendar una ruta para todas las personas.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La comparación integral de rutas mediante traslado, espera y conexiones.",
+      "explicacion_verificada": "Idea central: El texto pide incluir todas esas dimensiones antes de recomendar una ruta. Alternativas descartadas: «La identificación de una ruta con trayecto más corto y mayores esperas.»: Es una observación que motiva la comparación, no su criterio general. «La recomendación general de la ruta de menor distancia hacia el hospital.»: El trayecto corto puede quedar compensado por esperas prolongadas. «La comparación de rutas considerando solo la espera.»: Las esperas son relevantes, pero no reemplazan el tiempo de traslado ni las conexiones.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 3fe93d5e3080).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La comparación integral de rutas mediante traslado, espera y conexiones.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-14",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "intermedio",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "6e4ae5814cd2c1b41b9525844c5a0babee5e1ae5a05f99b1b464eed101e53ec3",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La necesidad de controlar variables antes de atribuir diferencias de crecimiento.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La identificación de la luz como explicaci / La medición de la exposición luminosa como / La observación de diferencias en el riego ) con causa propia: La luz era una hipótesis y también variaba el riego; La propuesta incluye medir la luz y controlar el agua; Es un hallazgo que justifica el control, pero no sintetiza su propósit; la clave no es la más larga (delta -1) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: La coexistencia de diferencias en luz y riego motiva un ensayo con control de variables. Alternativas descartadas: «La identificación de la luz como explicación comprobada del crecimiento desigual.»: La luz"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel intermedio: síntesis con contraste explícito entre dato y advertencia; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 6e4ae5814cd2)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-intermedio-14",
+        "hash": "6e4ae5814cd2c1b41b9525844c5a0babee5e1ae5a05f99b1b464eed101e53ec3",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "Un club científico observó plantas de distinto tamaño y sospechó que la luz era decisiva. Antes de llegar a una conclusión notó que también variaba el riego. El grupo planteó repetir el ensayo controlando el agua y midiendo la exposición luminosa de cada maceta.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La necesidad de controlar variables antes de atribuir diferencias de crecimiento.",
+      "explicacion_verificada": "Idea central: La coexistencia de diferencias en luz y riego motiva un ensayo con control de variables. Alternativas descartadas: «La identificación de la luz como explicación comprobada del crecimiento desigual.»: La luz era una hipótesis y también variaba el riego. «La medición de la exposición luminosa como único requisito para repetir el ensayo.»: La propuesta incluye medir la luz y controlar el agua. «La observación de diferencias en el riego de las macetas.»: Es un hallazgo que justifica el control, pero no sintetiza su propósito.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 6e4ae5814cd2).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La necesidad de controlar variables antes de atribuir diferencias de crecimiento.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-15",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "intermedio",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "691aee18fdc78ca7cdb4f80e4d14161ab37f2b4460aff9fbf42941786d19c14f",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La interpretación de preferencias lectoras reconociendo límites de la muestra y ampliando la consulta.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La identificación de las novelas como pref / La preferencia por las novelas entre quien / El reemplazo de los resultados de la encue) con causa propia: La consulta no representa a quienes carecen de acceso a internet; Expresa un resultado parcial, sin el límite de selección ni la propues; Las entrevistas se proponen para conocer otras opiniones, no para dese; la clave no es la más larga (delta -9) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: La preferencia observada es útil para la muestra y las entrevistas pueden incorporar públicos ausentes. Alternativas descartadas: «La identificación de las novelas como preferencia general de toda la comuni"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel intermedio: síntesis con contraste explícito entre dato y advertencia; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 691aee18fdc7)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-intermedio-15",
+        "hash": "691aee18fdc78ca7cdb4f80e4d14161ab37f2b4460aff9fbf42941786d19c14f",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "La biblioteca consultó preferencias lectoras a personas que seguían sus redes sociales. La mayoría de respondientes eligió novelas, pero quienes no usan internet no estaban representados. El informe propuso entrevistas presenciales para conocer opiniones de públicos distintos.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La interpretación de preferencias lectoras reconociendo límites de la muestra y ampliando la consulta.",
+      "explicacion_verificada": "Idea central: La preferencia observada es útil para la muestra y las entrevistas pueden incorporar públicos ausentes. Alternativas descartadas: «La identificación de las novelas como preferencia general de toda la comunidad.»: La consulta no representa a quienes carecen de acceso a internet. «La preferencia por las novelas entre quienes respondieron a la consulta en las redes sociales de la biblioteca.»: Expresa un resultado parcial, sin el límite de selección ni la propuesta de ampliación. «El reemplazo de los resultados de la encuesta en redes por los que se obtengan en entrevistas presenciales.»: Las entrevistas se proponen para conocer otras opiniones, no para desechar los resultados existentes.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 691aee18fdc7).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La interpretación de preferencias lectoras reconociendo límites de la muestra y ampliando la consulta.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-16",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "intermedio",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "a7b392040a308d04d6d6cad1b3c2c68e06195ddf75583eaab216c23a1952dace",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «El seguimiento de la turbidez del río y la cautela al atribuir sus causas.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (El aumento observado de la turbidez del ag / La identificación de una actividad económi / La confirmación de las lluvias como explic) con causa propia: Es un hallazgo relevante sin incorporar la advertencia sobre causalida; El comunicado evita responsabilizar a una actividad concreta sin prueb; La asociación con lluvia no establece todas las causas posibles; la clave no es la más larga (delta -7) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: Los registros muestran un patrón temporal, pero faltan datos sobre fuentes de sedimentos. Alternativas descartadas: «El aumento observado de la turbidez del agua del río después de las lluvias.»: Es un hall"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel intermedio: síntesis con contraste explícito entre dato y advertencia; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio a7b392040a30)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-intermedio-16",
+        "hash": "a7b392040a308d04d6d6cad1b3c2c68e06195ddf75583eaab216c23a1952dace",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "Voluntarios midieron la turbidez del río durante varias semanas y hallaron valores más altos tras las lluvias. No habían investigado todas las fuentes de sedimentos, así que remitieron los registros a un laboratorio. El comunicado evitó culpar sin pruebas a una actividad económica concreta.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "El seguimiento de la turbidez del río y la cautela al atribuir sus causas.",
+      "explicacion_verificada": "Idea central: Los registros muestran un patrón temporal, pero faltan datos sobre fuentes de sedimentos. Alternativas descartadas: «El aumento observado de la turbidez del agua del río después de las lluvias.»: Es un hallazgo relevante sin incorporar la advertencia sobre causalidad. «La identificación de una actividad económica como principal fuente de sedimentos.»: El comunicado evita responsabilizar a una actividad concreta sin pruebas. «La confirmación de las lluvias como explicación suficiente de la turbidez.»: La asociación con lluvia no establece todas las causas posibles.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio a7b392040a30).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «El seguimiento de la turbidez del río y la cautela al atribuir sus causas.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-17",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "intermedio",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "471460904ceecdeb920fab243ced08f240eec9bb0141fa0d9ac850c2cdad886e",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La verificación y la corrección transparente de datos como práctica periodística.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La consulta de actas para aclarar datos de / La publicación de los resultados deportivo / La corrección de nombres sin revisar las d) con causa propia: Consultar actas es un procedimiento dentro de la verificación y correc; El texto destaca cómo se comprueban los datos y se comunican las corre; Se detectaron tanto nombres duplicados como un marcador contradictorio; la clave no es la más larga (delta -2) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: La comprobación previa y la nota de correcciones integran la práctica descrita. Alternativas descartadas: «La consulta de actas para aclarar datos de una competencia deportiva.»: Consultar actas es un proce"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel intermedio: síntesis con contraste explícito entre dato y advertencia; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 471460904cee)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-intermedio-17",
+        "hash": "471460904ceecdeb920fab243ced08f240eec9bb0141fa0d9ac850c2cdad886e",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "El periódico del instituto preparó una noticia sobre una competencia deportiva. Los redactores encontraron nombres duplicados y un marcador contradictorio, por lo que consultaron las actas antes de imprimir. La edición final incluyó una nota sobre las correcciones realizadas.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La verificación y la corrección transparente de datos como práctica periodística.",
+      "explicacion_verificada": "Idea central: La comprobación previa y la nota de correcciones integran la práctica descrita. Alternativas descartadas: «La consulta de actas para aclarar datos de una competencia deportiva.»: Consultar actas es un procedimiento dentro de la verificación y corrección descritas. «La publicación de los resultados deportivos como finalidad exclusiva de la noticia.»: El texto destaca cómo se comprueban los datos y se comunican las correcciones. «La corrección de nombres sin revisar las discrepancias del marcador.»: Se detectaron tanto nombres duplicados como un marcador contradictorio antes de consultar las actas.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 471460904cee).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La verificación y la corrección transparente de datos como práctica periodística.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    },
+    {
+      "id": "reading-main-quiz-v1-intermedio-18",
+      "area": "espanol",
+      "tema": "Comprensión lectora",
+      "subtema": "Idea principal",
+      "level": "intermedio",
+      "mode": "quiz",
+      "family": "IP",
+      "sourceIds": [],
+      "content_hash": "9887422e1d6f1d131c327ef61af14b32b57055cf1f75ca344abcf01c0032c1e7",
+      "objective_ids": [
+        "IP-03"
+      ],
+      "links": [
+        {
+          "objective": "IP-03",
+          "lesson": "IP-A3",
+          "transfer": "IP-T3"
+        }
+      ],
+      "PC": "Comparar cobertura y fidelidad de síntesis, fundamentos y puentes IP del plan R205.",
+      "PF": "NO_APLICA_JUEGOS",
+      "rubric": {
+        "A": {
+          "score": 3,
+          "reason": "La operación de comparar síntesis por cobertura y fidelidad corresponde a IP-03 del plan R205 (Guía Pre-U 2026, p. impresa 5)."
+        },
+        "B": {
+          "score": 4,
+          "reason": "El testigo independiente del pasaje resuelve «La conservación contextualizada de memorias comunitarias con discrepancias aún por comprobar.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+        },
+        "C": {
+          "score": 3,
+          "reason": "Tres distractores distintos (La reconstrucción de una cronología única  / La publicación de relatos sin indicar las  / Las coincidencias de personajes y las dife) con causa propia: Las fechas siguen en discrepancia y requieren comprobación documental; Los organizadores indicaron qué detalles aún debían comprobarse; Resume un contraste puntual, no la decisión de preservar y contextuali; la clave no es la más larga (delta 0) ni única mínima o máxima por palabras."
+        },
+        "D": {
+          "score": 3,
+          "reason": "Pasaje completo, una sola pregunta y cuatro opciones gramaticales sin referencias ausentes ni duplicados literales."
+        },
+        "E": {
+          "score": 3,
+          "reason": "La explicación nombra la idea central y descarta cada alternativa con su causa específica: Idea central: Se preservan versiones contextualizadas y se reconocen los límites de la evidencia. Alternativas descartadas: «La reconstrucción de una cronología única a partir de las coincidencias entre testimonios.»: La"
+        },
+        "F": {
+          "score": 3,
+          "reason": "Nivel intermedio: síntesis con contraste explícito entre dato y advertencia; exigencia relativa al nivel, no ornamental."
+        },
+        "G": {
+          "score": 3,
+          "reason": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 9887422e1d6f)."
+        },
+        "H": {
+          "score": 3,
+          "reason": "M4 17188471301 Chromium desktop y móvil: cuatro opciones recorridas por ID y huella en cada perfil, feedback y foco, sin desbordamiento; límite: sin dispositivo físico ni lector de pantalla."
+        }
+      },
+      "oracle_status": "VERIFIED",
+      "criteria_revision": "7.11",
+      "criterion_revisions": {
+        "A": "7.11",
+        "B": "7.11",
+        "C": "7.11",
+        "D": "7.11",
+        "E": "7.11",
+        "F": "7.11",
+        "G": "7.11",
+        "H": "7.11"
+      },
+      "semantic_status": "PASS_SEMANTIC",
+      "dependency_hashes": {
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
+        "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
+        "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
+        "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
+        "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+        "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
+      },
+      "evidence_fingerprint": {
+        "id": "reading-main-quiz-v1-intermedio-18",
+        "hash": "9887422e1d6f1d131c327ef61af14b32b57055cf1f75ca344abcf01c0032c1e7",
+        "source_sha256": "44ac508c8d172aed45602890816501f22d36725a8126015189ff191f9063440c",
+        "production_ci": 52352454715,
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa"
+      },
+      "stimulus": "Una casa cultural invitó a personas mayores y jóvenes a narrar historias del barrio. Algunos relatos coincidían en personajes, pero diferían en fechas. Los organizadores publicaron versiones con su contexto y señalaron qué detalles aún debían comprobarse con documentos.\n¿Qué opción sintetiza mejor la idea central del texto?",
+      "respuesta_esperada": "La conservación contextualizada de memorias comunitarias con discrepancias aún por comprobar.",
+      "explicacion_verificada": "Idea central: Se preservan versiones contextualizadas y se reconocen los límites de la evidencia. Alternativas descartadas: «La reconstrucción de una cronología única a partir de las coincidencias entre testimonios.»: Las fechas siguen en discrepancia y requieren comprobación documental. «La publicación de relatos sin indicar las diferencias de sus fechas.»: Los organizadores indicaron qué detalles aún debían comprobarse. «Las coincidencias de personajes y las diferencias de fechas en los relatos de varios vecinos.»: Resume un contraste puntual, no la decisión de preservar y contextualizar los relatos.",
+      "variation_justification": "Variante controlada de la misma operación con pasaje y datos distintos; función de consolidación, sin duplicado material (hash propio 9887422e1d6f).",
+      "evidence_refs": [
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
+        "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
+        "qa/certification/rdg/main-idea-r243-impact.mjs"
+      ],
+      "oraculo_independiente": {
+        "status": "VERIFIED",
+        "mismatches": 0,
+        "reason": "El testigo independiente del pasaje resuelve «La conservación contextualizada de memorias comunitarias con discrepancias aún por comprobar.»; las cuatro opciones dejan una sola correcta y coinciden ambos perfiles M4."
+      },
+      "technical_status": "PASS",
+      "activation_status": "PUBLISHED",
+      "activation_required": false,
+      "reason_codes": [],
+      "publication_evidence": {
+        "provider": "github-pages",
+        "branch": "main",
+        "workflow": "pages-docente.yml",
+        "review_head": "47c2052ecb5bdc4bb92c1ea62c4431eccdc8d55d",
+        "pr_ci": 52350744600,
+        "pr_ci_status": "SUCCESS",
+        "published_sha": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "checkout": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "production_ci": 52352454715,
+        "production_ci_status": "SUCCESS",
+        "production_ci_job": 161923544214,
+        "browser_job": 161923544237,
+        "artifact": 18075160800,
+        "artifact_sha256": "f2b2db9796a386d10749866af825be750c4f28f5e5bc916634bc0f015bf8d96a",
+        "queue_artifact": 18074981704,
+        "queue_sha256": "4efa5c0f6638e9aeeb8939236aa206d44be46b8e0ac2c663d4a8aa9a40b506f7",
+        "pages_run": 52353814423,
+        "pages_build": 161927991044,
+        "pages_deploy": 161929346260,
+        "pages_artifact": 18073074562,
+        "pages_artifact_sha256": "45018dec12e524d6480f44061fece303b81d7ff828b185cb80201fa94d3b47d7",
+        "build_status": "SUCCESS",
+        "deploy_status": "SUCCESS",
+        "revision_docente": "dbcb7cf703658eeebc237ae5e58935774c7a79aa",
+        "observed_at": "2026-12-28T18:05:57.820Z"
+      },
+      "decision_basis": "Individual A-H, CI and exact Pages checkout.",
+      "evidence_level": "E1",
+      "reviewed_at": "2026-12-28T18:05:57.820Z",
+      "teacher_status": "PENDING",
+      "empirical_status": "NOT_RUN"
+    }
+  ],
+  "new_pass": 19,
+  "prior_pass": 17,
+  "total_pass": 36
+}
