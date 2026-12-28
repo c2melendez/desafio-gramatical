@@ -5,6 +5,35 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import stem_sync as sync
 
 class Native(unittest.TestCase):
+    def test_discovery(self):
+        a=dict(name='stem-implementation-audit',expired=False,workflow_run=dict(head_branch='main',id=4))
+        r=dict(event='push',status='completed',conclusion='success',path='.github/workflows/academia-play-contracts.yml')
+        def fetch(path):
+            if path.endswith('page=1'):return json.dumps(dict(artifacts=[dict(a,expired=True)]*100))
+            if path.endswith('page=2'):return json.dumps(dict(artifacts=[dict(a,workflow_run=dict(head_branch='main',id=3)),a]))
+            return json.dumps(dict(r,event='pull_request') if path=='runs/3' else r)
+        self.assertEqual(sync.latest_receipt(fetch)['artifact'],a)
+        with self.assertRaises(ValueError):sync.latest_receipt(lambda _:b'{"artifacts":[]}')
+
+    def test_projection(self):
+        doc=sync.read(Path(__file__).with_name(Path(sync.INDEX).name))
+        before=json.loads(doc.split('const latestReceipt=')[1].split(';\n')[0])
+        rows={(i,f'STEM-{n:02}'):dict(vigence=dict(status='PARCIAL'),head='a'*40,next_action='test')
+              for i in range(5) for n in range(1,16)}
+        rows[2,'STEM-15']['vigence']['status']='IMPLEMENTADO'
+        meta=dict(artifact=dict(id=123),run=dict(id=4))
+        report=dict(observed_at='2099-01-01T00:00:00Z')
+        def project(d):return sync.project_receipt(d,report,rows,meta)
+        new=project(doc)
+        self.assertEqual(new,project(new))
+        cells=json.loads(new.split('const latestReceipt=')[1].split(';\n')[0])['cells']
+        self.assertEqual(len(cells),75)
+        self.assertEqual(cells['AA-15']['vigence'],'IMPLEMENTADO')
+        self.assertEqual(cells['AP-10']['vigence'],'PARCIAL')
+        self.assertEqual(doc.split('const latestReceipt=')[0],new.split('const latestReceipt=')[0])
+        report['observed_at']=before['date']
+        with self.assertRaises(ValueError):project(new)
+
     def test_sci(self):
         cells={'SL-%02d'%n:'qa/stem/STEM-%02d.md'%n for n in range(1,16)}
         doc={'repository':'c2melendez/precision-lab-lite','canonical_branch':sync.REFS[3],
