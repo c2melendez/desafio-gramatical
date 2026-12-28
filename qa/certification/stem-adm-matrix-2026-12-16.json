@@ -3247,5 +3247,45 @@
     "dispatch_authorized": false,
     "residual": "No extrapolar las cohortes históricas ni atribuir ahorro. Tiempo activo y rendimiento global desconocidos.",
     "next_action": "Contrastar ZIP y controles en main. Mantener separadas observación histórica y publicación vigente. Sincronizar desde el coordinador."
+  },
+  "stem_revalidation_20261227_09": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "main",
+    "authority": "STEM/ADM v2.2 · 54c44476",
+    "source_blobs": {
+      ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
+      ".github/workflows/pages-docente.yml": "191db837afebc5c1479679a5ac1f6ffc1bffcdb3",
+      "scripts/wait-exact-ci.mjs": "8b12e9ce41a49ed3a673bfcd0154f2b92e084604",
+      "qa/certification/rdg/criterion-impact.mjs": "6e2f397753f422a3062496b74be2df94fb57a181",
+      "package.json": "bfc7037c7192c6737eeeee374511ffa398a657b1",
+      "scripts/qa_m0.py": "03532a5bfa15789aab7f4f58c00ec8a091a42c65",
+      "scripts/test_qa_m0.py": "dc8c842e35794d3cfd1ed2b85aa6921b9411fcbf",
+      "src/test/wait-exact-ci.test.ts": "47a7e571545880ecf5064c64d7688a738381a547",
+      "qa/certification/rdg/test-incremental-index.mjs": "7736634ee33364284273142840fd9be070676ef4",
+      "scripts/m0-checked-inputs.mjs": "568b945faf58b94da020e409e9b745405cf23b60",
+      "vite.pages.config.ts": "dec6db57faa897943226bc6e372b88c3c1372c51"
+    },
+    "reference": {
+      "checkout": "f2b20e7e5d7c7c7ee4f89370ad2b8f8ea49df43c",
+      "run": 52182806959,
+      "job": 161364165540,
+      "attempt": 1,
+      "artifact": 18005831814,
+      "sha256": "e38e796f2eb8c5ad07df43befc70e04999b55b359eaa5cfaa87f5fd30ca881d6",
+      "pages": 52183841964,
+      "build": 161367366901,
+      "deploy": 161368032036,
+      "deploy_result": "skipped"
+    },
+    "m0_contract": "eb904724e6fd9b079ab5a6adc33958939f5dd5539a0ab13ffd0a8417a4bfa763",
+    "planner": "7.11 EXCLUDED_FROM_ACADEMIC_REUSE",
+    "new_pass": 0,
+    "reuse_authorized": false,
+    "dispatch_authorized": false,
+    "delta_ids": 0,
+    "residual": "Sin publicación de este SHA. No transferir evidencias entre etapas distintas.",
+    "next_action": "Verificar build, deploy, smoke y marcador servido en la próxima publicación autorizada."
   }
 }

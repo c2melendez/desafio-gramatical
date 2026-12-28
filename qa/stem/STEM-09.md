@@ -113,3 +113,14 @@ H-09-ADM-PAGES · pages-docente.yml clasificaba el diff de este PR como publicab
 [Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 0 metadatos y 0 huellas verificadas, 10 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AP-09 · eeb5a056 · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AP-09 · 27 de diciembre de 2026 · ADM
+
+STEM y ADM v2.2 · Academia_Play 54c44476 · c2melendez/desafio-gramatical · main `f2b20e7e5d7c7c7ee4f89370ad2b8f8ea49df43c`
+- [Trabajo 161364165540](https://github.com/c2melendez/desafio-gramatical/actions/runs/52182806959/job/161364165540) · [ZIP 18005831814](https://github.com/c2melendez/desafio-gramatical/actions/runs/52182806959/artifacts/18005831814) · SHA-256 `e38e796f2eb8c5ad07df43befc70e04999b55b359eaa5cfaa87f5fd30ca881d6`
+
+**H-09-ADM-PAGES · R-09-ADM-PAGES.** [Build y smoke](https://github.com/c2melendez/desafio-gramatical/actions/runs/52183841964/job/161367366901) correctos. [Deploy](https://github.com/c2melendez/desafio-gramatical/actions/runs/52183841964/job/161368032036) omitido por alcance documental. El filtro está verificado en este corte. M0 compartió regresión y mutaciones en el mismo proceso, 31 obligaciones y 29 ejecuciones. Pages consumió CI_EXACTO_RECIBO con preflight, verificar y M4 del mismo intento. Conservó la compilación estática y la prueba de navegador.
+
+**STEM09_SOURCE_DRIFT.** El auditor anterior aceptaba nombres en comentarios. Ahora contrasta 11 huellas del [índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_09. Prueba de alteración de cada entrada en `.github/scripts/test_implementation_audit.py`. El planificador 7.11 excluye la reutilización académica. Δ 0 ID, sin PASS, REUSE ni estimación de ahorro global.
+
+**Próxima acción** Contrastar el recibo sucesor y el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html). Revalidar si cambia alguna dependencia. Mantener pendiente la publicación hasta verificar el marcador servido del checkout en un despliegue autorizado.
