@@ -106,6 +106,7 @@ console.log(JSON.stringify(run ? { total_count: 1, workflow_runs: [run] } : { to
       env: {
         ...process.env,
         PATH: root + delimiter + process.env.PATH,
+        GITHUB_JOB: "fixture",
         GITHUB_REPOSITORY: repository,
         STEM_CI_WAIT_ATTEMPTS: String(attempts),
         STEM_CI_WAIT_SECONDS: "0",
@@ -329,4 +330,28 @@ describe("STEM ADM · revisión realmente servida por Pages", () => {
       expect(result.calls).toBe(0);
     }
   });
+});
+
+it("rechaza ZIP ajeno, ausente, vencido, duplicado o alterado antes de consumir M0", () => {
+  const code = `
+    import {verifyM0Archive} from "./scripts/wait-exact-ci.mjs";
+    import assert from "node:assert/strict";
+    const run = {id: 42, run_attempt: 1, head_sha: "${sha}"};
+    const a = {name: "m0-auditoria", expired: false, id: 8, digest: "sha256:"+"a".repeat(64),
+      workflow_run: {id: 42, head_sha: run.head_sha, head_branch: "main"}};
+    let reads = 0;
+    const check = (artifacts, r=run) => verifyM0Archive(r, {total_count:artifacts.length, artifacts},
+      () => { reads++; return Buffer.from("alterado"); });
+    for (const rows of [[], [a,a], [{...a,expired:true}], [{...a,workflow_run:{...a.workflow_run,id:43}}],
+      [{...a,workflow_run:{...a.workflow_run,head_sha:"${otherSha}"}}]]) {
+      assert.throws(()=>check(rows), /artefacto/);
+    }
+    assert.throws(()=>check([a], {...run,run_attempt:2}), /artefacto/);
+    assert.equal(reads,0);
+    assert.throws(()=>check([a]), /digest/);
+    assert.equal(reads,1);
+  `;
+  const result = spawnSync(process.execPath, ["--input-type=module", "-e", code], {encoding:"utf8"});
+  expect(result.stderr).toBe("");
+  expect(result.status).toBe(0);
 });
