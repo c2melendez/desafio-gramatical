@@ -3803,6 +3803,1109 @@
           "qa/certification/rdg/test-main-idea-r243-contrast-candidates.mjs": "d4c41328ab64299458b93b6aafd43c2762890042",
           "scripts/audit-shared-review-browser.mjs": "d4ec44b922181619ee2fa324c27cac725f2caf47"
         }
+      },
+      "post_merge_613": {
+        "checkout": "5ce76c3732d407d694e346f63c07566d60f32cb8",
+        "verified": [
+          {
+            "id": "reading-main-quiz-v1-principiante-0",
+            "content_sha256": "7add6ca6fb08a18397095136a7694b574990eaff15de7b6aca3884af9f4a54f0",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "5a7129ac7c35cf4e3acc443b6aadb2f7934d6ec78a6c780dabf09d168e4c0fd7",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-principiante-1",
+            "content_sha256": "f12c64405f69a0d0b492311fc6d5465325fa310ecd3aa8997162daf7f44cb5f7",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "6682c927c19fe937279abc07f9f6710a7cb280a47fcc12417e1be401a5537b58",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-principiante-2",
+            "content_sha256": "c96dc12e95c9d16dfcedfb9c8eb8c193595a4c29b828dc0923316f9dc236fe5d",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "e67b54e714f6977528f1df402ecb648426dd014d5b52651782d925a5f2d763c8",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-principiante-3",
+            "content_sha256": "d196082a6e3470b6086fdcf0792c74c3df8f1b6330375b7ee09b573847a60c57",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "3c7e5273b831391a23d0c206a4be1c8f5477858d47a353b735bfb911444ce7ff",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-principiante-4",
+            "content_sha256": "72aaa6dbc49da08fb94ccea436b65688fff556583a6348751684daf64c373649",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "188f36d2bc36f1c2dcc3b19d6e4457ca0e041f6e86f37926a25ff4d39577e0a4",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-principiante-5",
+            "content_sha256": "ba82fbfd6a863281fc3eaa402389a13d8962bff02c99a776f29d294babe4e7a6",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "f8bfe3c4a37b20c68328b68e0700c3e94a957095d9a68d2fe1798433b82b1e5c",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-principiante-6",
+            "content_sha256": "bfa2b9849f26d1a9a53995ba6933d60e7298ec22eb23911ba909eb67d2ed9985",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "68ecc3cfbed13548f206d29ae00b7c6b381dc1ea7dcfccb879b3321d574face4",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-7",
+            "content_sha256": "ac47ce8b6588b88944648a64064bebf1ae9bfb6e9cb60dd1a68a44bf496891eb",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "5abd7047702609f53626430a776a616b3e2a65350579fcf9b1885614349901a3",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-8",
+            "content_sha256": "ef457bf51bf65adab6d5d56aa412279bd48dbde84b967ea3f08ac0b67d615d2d",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "d205bb94565b6e772eb9eb5aff061884e4650d71c77d611b71ff91939ba133ba",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-9",
+            "content_sha256": "7826e47cba90d7826938ac689769f3847bf43de51221321ab3d315a6b682ca81",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "97562a9f13a25048f58c15126953d585a14e98ee6b8090100018994dbc2679e5",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-10",
+            "content_sha256": "0e03cd394225ea3886a1e8bd216246bdb64bae5df09b858ec10643647ebcdb23",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "ca5becff2af8604ce29a5895fcdc3647542f6983c71612cf16812e042ea91379",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-11",
+            "content_sha256": "f0131686c3ad23bf206d133afef152e0262cc2aae86275feddf1e1f89b2636a5",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "2e8efdb39bd0056ac4df6457bf5691e2769285cb2dfb5bd008a042024f3e4a32",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-12",
+            "content_sha256": "94a182293b38aab6ef8bc08131df03dd0c92cbb754ac1fb782f2a647d6816f4d",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "2ddc466e40cf3851fd1abb961972d6840018c6691821bc4722cd70819e79f716",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-13",
+            "content_sha256": "3fe93d5e3080b1343c55e52ae8d4946edf1d3b77e9efa0ed66851b03df5161c6",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "644acd373f03b7c6df5390e177005860e86a52fea0b8c32519bb9afa38858597",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-14",
+            "content_sha256": "6e4ae5814cd2c1b41b9525844c5a0babee5e1ae5a05f99b1b464eed101e53ec3",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "b9cb6d4fb43992c7d7476469ecb62c5dd87363ee47a0c46b1883721ddfefebcb",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-15",
+            "content_sha256": "691aee18fdc78ca7cdb4f80e4d14161ab37f2b4460aff9fbf42941786d19c14f",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "d8350af1491553d6f0a6ed583d813d6711c37151f9bf0078f0b6fa53247ec84f",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-16",
+            "content_sha256": "a7b392040a308d04d6d6cad1b3c2c68e06195ddf75583eaab216c23a1952dace",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "8fa29c5900c4d79398f8e9e139458006e4761ab85c1ba27af0034721cd943a0e",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-17",
+            "content_sha256": "471460904ceecdeb920fab243ced08f240eec9bb0141fa0d9ac850c2cdad886e",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "4552bcddae0a3e6b1169c05a2956cb8d64dd71a9f7329b56a0bf8de52247b72b",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-18",
+            "content_sha256": "9887422e1d6f1d131c327ef61af14b32b57055cf1f75ca344abcf01c0032c1e7",
+            "paths": 8,
+            "action": "REVIEW_SUCCESSOR",
+            "previous": "4315d7b17c6b6d02d76904334f6a64e218cfb520bdba70824dd50d43c29c5254",
+            "scores": {
+              "A": 3,
+              "B": 4,
+              "C": 3,
+              "D": 3,
+              "E": 3,
+              "F": 3,
+              "G": 3,
+              "H": 3
+            },
+            "B": "VERIFIED"
+          },
+          {
+            "id": "reading-main-quiz-v1-avanzado-19",
+            "content_sha256": "d99ade132144eae5813afbfa97b143d4372a47c1213fd3de1e0b2514d47d1ad0",
+            "paths": 8,
+            "action": "PRESERVE"
+          },
+          {
+            "id": "reading-main-quiz-v1-avanzado-20",
+            "content_sha256": "b2bbce9984f3cd2803e1cb785c6c4fdddaab580977e568dee6f8309bb1f9d9a2",
+            "paths": 8,
+            "action": "PRESERVE"
+          },
+          {
+            "id": "reading-main-quiz-v1-avanzado-21",
+            "content_sha256": "f1af6ff9470268fcebfcde2d204e0cf74806be7b2bc7bf6fdc37901ef91bd852",
+            "paths": 8,
+            "action": "PRESERVE"
+          },
+          {
+            "id": "reading-main-quiz-v1-avanzado-22",
+            "content_sha256": "be158e09138063c0f932137d9cffcd9dc952ba7665f8d6731bcf5a8eecbad845",
+            "paths": 8,
+            "action": "PRESERVE"
+          },
+          {
+            "id": "reading-main-quiz-v1-avanzado-23",
+            "content_sha256": "5a7eabd0e300dad372240f28c7c027d3faedb5e220a600b62d8a7dcbabe4cbeb",
+            "paths": 8,
+            "action": "PRESERVE"
+          },
+          {
+            "id": "reading-main-quiz-v1-avanzado-24",
+            "content_sha256": "fc2b342a2d8bdd531f51f0afa870299042d53c3cbedd539f5a7b4aa3c50abde4",
+            "paths": 8,
+            "action": "PRESERVE"
+          },
+          {
+            "id": "reading-main-quiz-v1-avanzado-25",
+            "content_sha256": "069b7f7957ca5e2dd88ddd321c0f7619ecb02e3797f5a5a6fa9a68bce970c23f",
+            "paths": 8,
+            "action": "PRESERVE"
+          },
+          {
+            "id": "reading-main-quiz-v1-avanzado-26",
+            "content_sha256": "224d918ffacab6baf6e4f3cbb68f43768e0dcc2b09dc1c4a90e2255700b56689",
+            "paths": 8,
+            "action": "PRESERVE"
+          },
+          {
+            "id": "reading-main-quiz-v1-avanzado-27",
+            "content_sha256": "b714bccd2b77e7dad0888d30c2707dc0f84c47e5ada9e6907f46b60ecebbdb51",
+            "paths": 8,
+            "action": "PRESERVE"
+          },
+          {
+            "id": "reading-main-quiz-v1-avanzado-28",
+            "content_sha256": "56a81906c095f165a68f1ddcf55d50383d6f9cb8cba5acc80782368694137558",
+            "paths": 8,
+            "action": "PRESERVE"
+          },
+          {
+            "id": "reading-main-quiz-v1-avanzado-29",
+            "content_sha256": "ebc4b55342279cd7fdc7d23dff81162cf9c1e962b05f081fbd2518f42b2f7127",
+            "paths": 8,
+            "action": "PRESERVE"
+          },
+          {
+            "id": "reading-main-quiz-v1-avanzado-30",
+            "content_sha256": "dc80e89006642d398466ceea01252b07a91d2d1f9acb28e24fa757fd13e80a07",
+            "paths": 8,
+            "action": "PRESERVE"
+          },
+          {
+            "id": "reading-main-quiz-v1-avanzado-31",
+            "content_sha256": "8ef974c7194c58a99e1d02b1e0851a06af44ed2fdb2b89febb8285af29ea112a",
+            "paths": 8,
+            "action": "PRESERVE"
+          },
+          {
+            "id": "reading-main-quiz-v1-avanzado-32",
+            "content_sha256": "c84c5948bc70786a890f1b17863671ba8ef4dfb46fcdc476d7f52190fcee7457",
+            "paths": 8,
+            "action": "PRESERVE"
+          },
+          {
+            "id": "reading-main-quiz-v1-avanzado-33",
+            "content_sha256": "99915ac8a8a9f5817ee15dd3a8705fd67fa3e00be7dd2c3c8369f3231997d9be",
+            "paths": 8,
+            "action": "PRESERVE"
+          },
+          {
+            "id": "reading-main-quiz-v1-avanzado-34",
+            "content_sha256": "7c395f3a5bea25a513ab67b0e959e2393dda271ce622a8efdb0940406548f957",
+            "paths": 8,
+            "action": "PRESERVE"
+          },
+          {
+            "id": "reading-main-quiz-v1-avanzado-35",
+            "content_sha256": "4cb8450faf6d6a5a63fcc4436718dd1d04cf6186b405af605b905d838a466831",
+            "paths": 8,
+            "action": "PRESERVE"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-principiante-1",
+            "content_sha256": "a783adaa26c13b1f55ebcf078d62e7b5dd69c0b7806bbc56805e3a302e42e1b1",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION",
+            "refresh_sha256": "919c3b3784b6e63869997192b39ce6e351df423a88ac1ef05a9bbeb9278babf9"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-principiante-2",
+            "content_sha256": "7cf013e1c708a385d075d030f469182d59ee1e3d2f4b4cb3bd0fd76d8a9c66ac",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION",
+            "refresh_sha256": "66e298efb8a86b5b168530c7fcef2ba9c5dd13ff7dbd6029b43dbdd49c1012f1"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-principiante-3",
+            "content_sha256": "05716a2aa10813a0387e0d7a1dde1e231880827bb2a1679a4c4688c897381916",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-principiante-4",
+            "content_sha256": "32fc7d0827c03d01acb83787f9338993a20e0d36732c93014330c7e0e5c0f843",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-principiante-5",
+            "content_sha256": "e182b5dcd33b857bde7f67f7714a339f92a8d2543062cedda782c1d4e05fefb1",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-principiante-6",
+            "content_sha256": "aacb16af06557dc4e699d0ffb5a7173b7f8de45d31e8b71eca1335be90a43c77",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-principiante-7",
+            "content_sha256": "6f97b7098e884d187a944e20ad3d79572a578bad98669f1884b94d7e8dddc774",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-principiante-8",
+            "content_sha256": "73f4dd034004a6ec8b1bcfa831b30178a834f01c026182dfecc3c2fce85e3cd8",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-principiante-9",
+            "content_sha256": "e1f550c552f29ac947a668a9f26774d1f679aaf0478ab9a68172d2066fccd5ce",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-principiante-10",
+            "content_sha256": "a0533236c11240a95dda6b8c357a9f2506b0a730f7ba8788f879ca140ba6ee8c",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-1",
+            "content_sha256": "f43c7eb33b60ee9e45aaeae250766e8798c3fbf4d6dcb36a4bd8ef6dc522dab3",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-2",
+            "content_sha256": "4903b52408ea3f249bde9a359995311efc624f71694deb9aa4afe11f343f2843",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-3",
+            "content_sha256": "bf5f972b7380e5f873ac39396be7cea94f24d912bf26fd9b39b489d8cecc6551",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-4",
+            "content_sha256": "6c464044f7c7c726c9b0de556df898844263ad5a3699c0768c43db8c949fa945",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-5",
+            "content_sha256": "93d0f580742787fd2a1ccdbea130673d550f0475c46413b01d0ce2f33e893905",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-6",
+            "content_sha256": "d59c292afd5c1a58a2059c80ceaccd2937eda95c7e520413278d16eb0658a829",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-7",
+            "content_sha256": "255722b752c7c8f11281a21feeb37aa934f79f406580f72186e13780f1b5bab4",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-8",
+            "content_sha256": "64a2e595ea47a5ff3d18c2392c8371fa45b1a9ca21e607be463d8606a3d9228c",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-9",
+            "content_sha256": "d9cbf4d0e83cbca3e40ecfc26a427da16b4f1322ea266b12a444c25724ce0dfc",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-10",
+            "content_sha256": "3fe37f66d8c9cec98ca7170dc424bf8f459777ccd3e992fc4bc7d1dacc8c1952",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-11",
+            "content_sha256": "e0cb6c5e4c72628ccecc7ab28c49e4191fa71ac1e71d51aa7aadc51769b133d6",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-12",
+            "content_sha256": "cdd9e3cf135b76ef2ae247c7381d29e983c89fd5331de8ee8cef28e75724d52b",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-13",
+            "content_sha256": "cc9662d751c42257f0b92ea813cd79305d3d703db460c376674a254e295d786f",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-14",
+            "content_sha256": "eba932c115f8737b67a9d9b1efc493566f179aba7e1b28d00eea54da60c237f2",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-15",
+            "content_sha256": "40a1a42be3c9ab5f4018db99c6ca71b7869fdb9d551da4a67ec85b2474c36eaa",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-16",
+            "content_sha256": "970977ec239d78ed50bcdba92126287652513310b6313bf28fcfbca76d71cf24",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-17",
+            "content_sha256": "dbcd3587a0b10b1e9eda7031fdb9237a80796de1b232171f36c3c2f235bac33e",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-18",
+            "content_sha256": "ecadf43f5b779275932b598237841f2918a987d70f57053968fb254a4e7a1c1c",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-19",
+            "content_sha256": "713c567da82183b5b0e944a55a024534be6f798df2513e48665bcc974757f12e",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-intermedio-20",
+            "content_sha256": "848d24a94eae47fc926ea654adde1124046095ae33398d7dbd390b2f794a053f",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-1",
+            "content_sha256": "2ae4f283355199ea203cfc5ade9ab811d01e9ba8b171d5aa8f8af48c067f98a8",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-2",
+            "content_sha256": "b47cc636c0262b9a1eac09676144a22f872f3905e82baf96dbeb2701fa481744",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-3",
+            "content_sha256": "f692c4e876b35bc2c9b28c1df92a05c3bafa296cb7f168419659df59cf032bd8",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-4",
+            "content_sha256": "41690895ca5620184198b5b13416f9d79f88cc80f73332fb1b48545e1ed2dc6e",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-5",
+            "content_sha256": "96500064c122e3bac46535492fac66a96af4c03add2f84d4959d77ead0b01a18",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-6",
+            "content_sha256": "5f85fadbe2ff3b858d67bffe16aed36d0c930e646069e9ce593ce937726032b3",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-7",
+            "content_sha256": "9620491bfbdc1799fec6f11ade4382387e29df01ae8adadfc969d62d1a654b34",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-8",
+            "content_sha256": "ed1216be7d476825c23a4ca26aa30cb33adfb73d2f7bd2d35f5bb3845dc14763",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-9",
+            "content_sha256": "aaa8ab18b87ecadb3976a03f0d87ced32ab0d4832082f851438b4808d4f0459a",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-10",
+            "content_sha256": "3796ffc91333866ba62a70149cadac2f9a2fae06adc344e73fa79bc27342b42d",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-11",
+            "content_sha256": "58002123d6b7ad4cbd72ce8fe1ad6f9b0a750c417600553b8159a3e9f6ff603f",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-12",
+            "content_sha256": "7b3dd83a8bbb905a8d97d14ff5f11b43c2f3790050f27ba983d0d4bbebd4ce07",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-13",
+            "content_sha256": "719295e9d350bd927b402f1e0f1580bc164d4892be001bda5085083a25acb954",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-14",
+            "content_sha256": "78c27f184eef74a15e0d994a1c87e9e51b5a2422f6410b849a01f23ea34d830c",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-15",
+            "content_sha256": "d7b85874b8e940cd2d324ea7a68ed3471d951fce4e8f608089486fa48e49c65b",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-16",
+            "content_sha256": "af5622a4136477e321dd77c86054fad2781c6047e8d2e0597120fad478ee10bf",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-17",
+            "content_sha256": "92a5a1796451004e8a1f32d2b150cc701a22b6283a39be61475648726d4f0f33",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-18",
+            "content_sha256": "5ac1ab0008a937a4526b1438124bba83c5796853e9e2635a815413d10dbdd5ff",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-19",
+            "content_sha256": "9e42433cb2b44e39a73d847e17ef0f224f8e931ae498a394c41229cee477c4e1",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-20",
+            "content_sha256": "539b02a877f53e7347d00f16e42962e6c78aeabc323c95bd6975b011c6e43952",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-21",
+            "content_sha256": "a190b9a172d7dd3f1e659ee7a7edb320993fe64e24bc855b288d8ec062a0a296",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-22",
+            "content_sha256": "7b8fd7441da9c7fbcdf10c0f0f7f32c5643562a492b91fc73cd2d9b773c357c9",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-23",
+            "content_sha256": "3c506129fced2b15785aaeb14dff828974b76e34c62c4f61977fc4ed74d5c477",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-24",
+            "content_sha256": "86b135aef34ec09d9684964d05a0a26460c32d407a6058d8f8b6f31a8154c899",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m2-reading-idea-principal-quiz-avanzado-25",
+            "content_sha256": "c7c79dfb26966db0d3f8df9c9743e6d6db74e3493c8ac23fe67394b181b3330e",
+            "paths": 8,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-principiante-1",
+            "content_sha256": "a45472ce2b3b072d3d30b38dad1eb8540283a8630a2a18bde99a9b661ce1b7f6",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION",
+            "refresh_sha256": "04868cb43351b84d9395fe7fe28af233e02cb0e4689f17d2d7ee8b1d227e514a"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-principiante-2",
+            "content_sha256": "a20c4a379f8423aa1c598cf77282fbffa3cd313d344fe31366d6228662e9d59f",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION",
+            "refresh_sha256": "03a961d839af4da200fee97442aaa09b163d8905d00b7fceb411190292a86995"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-principiante-3",
+            "content_sha256": "dd2076a676adebd4415964f4fc0c8c383858ebd09245059e2da58a31d6e3fc91",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-principiante-4",
+            "content_sha256": "534d7f49baf36bad1bdb20b377a401a57208dad9dae94f37a6d673a7106d79e3",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-principiante-5",
+            "content_sha256": "601c086d219b0d9eaa25a1e87d0ed9942cf14dc88fd3110fcf4b295127dfd95c",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-principiante-6",
+            "content_sha256": "3ac1cee89dec697af6e6ff941dcd5846ac0dfa57aa65e216b8e92b5d4c045574",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-principiante-7",
+            "content_sha256": "94bf926195aa3ce82b96e35965084f358f5c9d8100816dc4883b5de449a165c1",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-principiante-8",
+            "content_sha256": "ef2263d8b9801067ae7bbc3be316e4b64e454dda251ac2314b935974675b3f56",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-principiante-9",
+            "content_sha256": "c2789175f562b703ecf3e1614690d639c58d6f8e4121648cb11974a423e1b794",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-principiante-10",
+            "content_sha256": "1da72f2c84dc515cbe30730bcbfa5dfbbdbaad6b10eab815241fb055f382fc33",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION",
+            "refresh_sha256": "2768eebb43103d39528a8dd079e7cbcb143a7080ba64e2e2ed5135fc58115215"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-intermedio-1",
+            "content_sha256": "13000a89c9acd397603c9acdb8ad507be44a9d9ecfd6546c08f0c260716f4e1e",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-intermedio-2",
+            "content_sha256": "5cce9db4ebd3fbbbe8ef81a986450e2b7c49833daf985f44790092585cbe82c2",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-intermedio-3",
+            "content_sha256": "fb9086674595f1b030f0a0c7aeffb1488695a3107262ca19447d1f84cdb42274",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-intermedio-4",
+            "content_sha256": "3925f6d4f07745de2faf999c5be6859c48d9c12e305dcd7949f275232876d655",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-intermedio-5",
+            "content_sha256": "e617b8dfd4c78865e97584900b2d74f02285033cdd95424d911289a541c8447b",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-intermedio-6",
+            "content_sha256": "8ef8dcc7574bab17e84fa1e86ca66e8078b3f9184e53da716481675c64480138",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-intermedio-7",
+            "content_sha256": "837a34b07f97b7c760b0d018cd00a40b699d4f049d05043a867a3cf59d069761",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-intermedio-8",
+            "content_sha256": "f8c6907d3804b779f56f4b79c5e83e34c6a827cb51a4a5c3ded7996af6eff665",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-intermedio-9",
+            "content_sha256": "753013308d1f4428cb687acd7ce8edf47c7f0ac4197e0e56dce8576be884cac6",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-intermedio-10",
+            "content_sha256": "1555b6737a4c4a1a656364ce290734ebe872d852f40d19e7b5a3e1b3af544f0e",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-intermedio-11",
+            "content_sha256": "811a9421f181f348ec1a055dd0bb75b316ddd79de7e949750e2f9e2d1de4c38a",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-intermedio-12",
+            "content_sha256": "88d001d7dc07775eb8386beaee58c5fdbaa96e1d10cf56b18ee0f7cf1eec3b4c",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-intermedio-13",
+            "content_sha256": "81689fb6eb26b3a71c3448af418cf77fc8653a310f8e61d075b284eb43a27e53",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-intermedio-14",
+            "content_sha256": "6865bf067c1e977bb1249dfaf7056b659ccfe1bd6971658d199ff1ce2f566b4a",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-intermedio-15",
+            "content_sha256": "9ecf7d78cff6209d8090e478475b69d04b68c1f64b0655889c3d27d3af66850e",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-1",
+            "content_sha256": "a3a1813302ea50e0e24ee0adac185037dabd05e959ee83c31800275deec3e0fe",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-2",
+            "content_sha256": "8762228acd00ce1e9c419195288ab1f145f200815e497dd1bc85ae4812cae3c8",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-3",
+            "content_sha256": "ccaad6bc84d7cedd430de39c66ca385aa45ed5e55a0def1b80055430ca9492fa",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-4",
+            "content_sha256": "983b2c8554dc6a1a91b3c220b0ac73ad447dce8541e7bee379d004f7bdbb7b8c",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-5",
+            "content_sha256": "025ceb0552672f5b7127102abb2322a032ebf3089fb406a3519d5d0f3cdd03e1",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-6",
+            "content_sha256": "01ac4f366d4d6d3dabed976ac5d922018e454e627f424cff57a09a2699ad7754",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-7",
+            "content_sha256": "f823172ea95ec00657426075494d259bb250e3b423563502283aef8ebef69079",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-8",
+            "content_sha256": "ff7e9316e9af2c8e71de0edaf73cac135da0f06c42a15e7dc8bd76f66ff18ea6",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-9",
+            "content_sha256": "d1f05a31227cdfcfd13e490be286c29e57de6eefa226b452a8282a39be87d3d5",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-10",
+            "content_sha256": "8ef4c58a11bd4b193b5b0f1a623e7757acc9ff8bf3818ae387e3dc257cc3a0e7",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-11",
+            "content_sha256": "728e61c06817bb407bbb64b859c2a8b860254cfad5230a7549c580485cde6acc",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-12",
+            "content_sha256": "f77785fd1e8e0d725e7c6ccb8e16a373288febf5d8a80bcb7ce056f5c3f6c643",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-13",
+            "content_sha256": "f02072e97df49b586ba0516168d4394cfecfe80652616be665abb25ad3333d7d",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-14",
+            "content_sha256": "8c769166e2655a5553fc68ea26b0afa4bb9843f0e4b2c374071f7fd05d2e250e",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-15",
+            "content_sha256": "0aae0efde2f02607826ddb66c168f85e394e6d33f8ef94c0d9f9a42c5a3b667b",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-16",
+            "content_sha256": "d31eba2b14754624ee19f1d267b859de578951d7f1f829d3a02f427bc78e1272",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-17",
+            "content_sha256": "1f8e277c675344dcb7d9020ae8a0c08ea7fc580371116af5d90198c9b78be12d",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-18",
+            "content_sha256": "f712b722ee278292bcbd340874a8b1586f3794f69b44b00cda4582d2ff6fa048",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-19",
+            "content_sha256": "6449b2f6993b05b471cb5053c9ffd77b6fd3afc404a05fcc2eef3c80c97c2a2b",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-20",
+            "content_sha256": "0fe596957f979a5847e5bde885ee05c098986783c94e5884fb4460337862355a",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-21",
+            "content_sha256": "b95fca10dd02753beccbeb7ceef5087eed2f9879e4f0b900ff32331363638cff",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-22",
+            "content_sha256": "4644938c9e905773d35a664ea15b302c72aa66793ef6f8fafeb3346c1328b96f",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-23",
+            "content_sha256": "975b02081c4c548186f8cce67d44fdac1d09147aa47126369d5f65c3e967c3cd",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-24",
+            "content_sha256": "ddad2be9c1149e7a7d4d7137673b4e6396132672cdaf8b1691708a61979a7bef",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          },
+          {
+            "id": "m3-reading-idea-principal-quiz-avanzado-25",
+            "content_sha256": "477537b6d6041819091c5cbd169cc03eeb0248eae4dc8e459b15f66949eba722",
+            "paths": 14,
+            "action": "REVIEW_COMPOSITION"
+          }
+        ],
+        "active": false,
+        "new_pass": 0,
+        "run": 52324308916,
+        "job": 161827030542,
+        "artifact": 18061503236,
+        "queue": 18062292040,
+        "sha256": {
+          "idea-triples.json": "037649c86f88b0cbcb3c76d0d40308d395b23fe7d8d0343c696aedf8c062c3e8",
+          "idea-pairs.json": "2612a1090a668c4f418ae6fce180cf83489c589f944d58b7e63c27b2ac406443",
+          "reading-successors.json": "d60ad3c246f8d5caea649caf49217144a13aae85bccd798b51baf1d580d5d821",
+          "18061503236.zip": "fba349787f5c2c7ae0e121e5f1eb2656a247c873869db123c3aa0a94b9c35df4",
+          "18062292040.zip": "681184304be943091c42a636044ffb85065135f41cead3c88b6a39e6f4e9242e"
+        },
+        "pages_run": 52325673729,
+        "deploy": 161832691448,
+        "observation": "28-dic-2026 · AP-15 H15-03 · Play main 5ce76c3732d407d694e346f63c07566d60f32cb8 · ADM y STEM v2.2. #613 integrado. CI 52324308916, M4 161827030542, ZIP 18061503236. Cotejo de 1428 recorridos por ID y perfil en 36 bases, 55 pares y 50 tríos. Cola 18062292040, 7.11 REVIEW_FULL_NATIVE_SCOPE. SAC MEASURE_AND_CONTINUE. Los 19 expedientes A–H de IP-03 corresponden a sucesores distintos de la selección servida. Se conservan 17 vigentes. Pages 52325673729 acredita la revisión anterior a la corrección. Sin altas ni cierre C09.",
+        "next_action": "Corrección privada de concordancia en El huerto escolar, dos pares y tres tríos. Recuperar idea-r243-verified.json del nuevo SHA y contrastar las cinco huellas. Conciliar los 19 por separado con selección, proveedor, exclusividad y publicación exacta antes de admitir. IP-01 e IP-02 pendientes. Sin tiempo activo ni ahorro verificables.",
+        "coordinator": "18046167182 · 40 + 35, 75 pares únicos. PLAY fc7484fd histórico. Proyección y vigencia transversal pendientes.",
+        "verification": "verifyIdeaWitnesses · 10 pruebas locales incluyendo cinco mutaciones. La evidencia anterior se rechaza tras la corrección."
       }
     }
   }

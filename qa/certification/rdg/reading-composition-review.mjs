@@ -261,7 +261,12 @@ export async function reconcileIdeaPreview({
   const synthesis=q.options[q.answer];
   assert.equal(d.contrast.length,synthesis.length,q.id);
   assert.equal(d.contrast.trim().split(/\s+/).length,synthesis.trim().split(/\s+/).length,q.id);
-  return {...q,options:q.options.with((q.answer+1)%4,d.contrast),explanation:d.reason};
+  // La semilla se comparte con otros subtemas. Acotar la revisión a IP-03.
+  const passage=q.id==='reading-principiante-1-0--quiz'
+   ?q.passage.replace('misma exposición a luz','misma exposición a la luz')
+    .replace('esta actividad «sembraron curiosidad»','esta actividad «sembró curiosidad»')
+   :q.passage;
+  return {...q,passage,options:q.options.with((q.answer+1)%4,d.contrast),explanation:d.reason};
  });
  const composed=[];
  for(const level of ['principiante','intermedio','avanzado']){
@@ -282,4 +287,43 @@ export async function reconcileIdeaPreview({
  }
  assert.equal(new Set(composed.map(x=>x.id)).size,105);
  return {manifest,selected,composed,active:false,new_pass:0};
+}
+
+// M4 contiene también otros subtemas. Solo reading-successors es compartido.
+// La identidad procede del modelo y la respuesta del oráculo del pasaje.
+export async function verifyIdeaWitnesses(checkout,{successors,pairs,triples}){
+ assert.match(checkout,/^[0-9a-f]{40}$/);
+ const {independentMeaning}=await import('./main-idea-r243-remaining.mjs');
+ const {successorCandidates}=await import('./main-idea-r243-impact.mjs');
+ const {selected,composed}=await reconcileIdeaPreview();
+ const roots=successorCandidates().map(candidate=>({
+  candidate,expected:independentMeaning(candidate.passage,candidate.options)
+ }));
+ const verified=[];
+ for(const [data,items] of [[successors,roots],[pairs,composed.filter(x=>x.id.startsWith('m2-'))],
+  [triples,composed.filter(x=>x.id.startsWith('m3-'))]]){
+  assert.equal(data.checkout,checkout,'checkout M4');
+  assert.equal(data.new_pass,0);
+  const records=data===successors?data.records.filter(r=>r.id.startsWith('reading-main-')):data.records;
+  assert.equal(records.length,items.length*2,'cobertura M4');
+  for(const {candidate:q,expected} of items){
+   const key=q.options.indexOf(expected);
+   assert.ok(key>=0&&key===q.answer,q.id);
+   const rows=records.filter(r=>r.id===q.id);
+   assert.deepEqual(rows.map(r=>r.profile).sort(),['desktop','mobile'],q.id);
+   const paths=q.options.map((_,option)=>({option,...(data===triples?{incorrectSource:null}:{}),correct:option===key}));
+   if(data===triples)for(const incorrectSource of 'ABC')paths.push({option:key,incorrectSource,correct:false});
+   const content_sha256=hash(q);
+   for(const r of rows){
+    assert.equal(r.engine,'chromium',q.id);
+    assert.equal(r.content_sha256,content_sha256,q.id);
+    assert.deepEqual(r.paths,paths,q.id);
+   }
+   const pin=selected.find(s=>s.id===q.id);
+   verified.push({id:q.id,content_sha256,paths:paths.length*2,
+    action:pin?(pin.before===content_sha256?'PRESERVE':'REVIEW_SUCCESSOR'):'REVIEW_COMPOSITION'});
+  }
+ }
+ assert.equal(new Set(verified.map(r=>r.id)).size,141);
+ return {checkout,verified,active:false,new_pass:0};
 }

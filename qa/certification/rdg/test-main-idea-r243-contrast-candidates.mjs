@@ -143,3 +143,47 @@ test('R243 7.11: conservar 17, proyectar solo 19 sin admisión ni mutación',asy
  }
  assert.deepEqual((await prepareIdea()).native_index,before.native_index);
 });
+
+test('IP-03: concordancia de El huerto escolar en los cinco derivados privados',async()=>{
+ const {composed}=await reconcileIdeaPreview();
+ const rows=composed.filter(r=>r.candidate.sourceIds.includes('reading-principiante-1-0--quiz'));
+ assert.equal(rows.length,5);
+ for(const {candidate:q} of rows){
+  assert.match(q.passage,/misma exposición a la luz/);
+  assert.match(q.passage,/esta actividad «sembró curiosidad»/);
+  assert.doesNotMatch(q.passage,/esta actividad «sembraron/);
+ }
+});
+
+test('IP-03: cotejar recorridos por perfil y rechazar alteraciones de M4',async()=>{
+ const {verifyIdeaWitnesses}=await import('./reading-composition-review.mjs');
+ const {successorCandidates}=await import('./main-idea-r243-impact.mjs');
+ const {composed}=await reconcileIdeaPreview();
+ const checkout='b'.repeat(40);
+ function sample(items,triple=false){
+  const records=items.flatMap(q=>['desktop','mobile'].map(profile=>{
+   const paths=q.options.map((_,option)=>({option,correct:q.answer===option,...(triple?{incorrectSource:null}:{})}));
+   if(triple)for(const incorrectSource of 'ABC')paths.push({option:q.answer,incorrectSource,correct:false});
+   return {id:q.id,profile,engine:'chromium',content_sha256:hash(q),paths};
+  }));
+  return {checkout,records,new_pass:0};
+ }
+ const data={successors:sample(successorCandidates()),
+  pairs:sample(composed.filter(r=>r.id.startsWith('m2-')).map(r=>r.candidate)),
+  triples:sample(composed.filter(r=>r.id.startsWith('m3-')).map(r=>r.candidate),true)};
+ const receipt=await verifyIdeaWitnesses(checkout,data);
+ assert.equal(receipt.verified.reduce((n,x)=>n+x.paths,0),1428);
+ assert.equal(receipt.verified.filter(r=>r.action==='REVIEW_SUCCESSOR').length,19);
+ assert.equal(receipt.new_pass,0);
+ for(const change of [
+  d=>d.successors.checkout='a'.repeat(40),
+  d=>d.pairs.records[0].profile='mobile',
+  d=>d.triples.records[0].paths[6].incorrectSource='B',
+  d=>d.successors.records[0].paths[0].correct=!d.successors.records[0].paths[0].correct,
+  d=>d.pairs.records[0].content_sha256='0'.repeat(64)
+ ]){
+  const bad=structuredClone(data);
+  change(bad);
+  await assert.rejects(()=>verifyIdeaWitnesses(checkout,bad));
+ }
+});
