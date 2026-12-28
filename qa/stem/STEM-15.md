@@ -1,5 +1,17 @@
 # STEM-15 — Medición del rendimiento y aplicación efectiva de SAC · ADM Play
 
+## AP-15 · 28-dic-2026 · ADM y STEM v2.2
+
+Base main `14492959b6774518d2aa4100d48c6070aeb1895b` · [job 161668064975](https://github.com/c2melendez/desafio-gramatical/actions/runs/52277057571/job/161668064975) · [ZIP 18041923016](https://github.com/c2melendez/desafio-gramatical/actions/runs/52277057571/artifacts/18041923016) · `sha256:679fe3e7f0885b009dcc28593a283956a54ae80e67204724e686185dbfa22d15`
+
+H15-01 · El cronómetro M3 mide una etapa. Se recuperan los intervalos de CI sin sumar trabajos simultáneos como pared. H15-02 · El observador general rechazó el ZIP por tamaño. El lector RDG específico verificó la cola íntegra. Con el [corte anterior](https://github.com/c2melendez/desafio-gramatical/actions/runs/52264271013/artifacts/18037986183) y este corte, pace.py confirma una ventana de Juegos de Operaciones, 450/450 preservados, neto 0. H15-03 · El selector de incremental-index.mjs conserva la cohorte completa y mide los 19 ID pendientes del frente elegible de Idea principal. Las siete excepciones de Vocabulario siguen aparte. Origen batch-state → v242, 2.329 filas. Control en rdg/test-incremental-index.mjs. Revisar la recuperación general si sigue faltando el miembro.
+
+[Observación de coordinación](https://github.com/c2melendez/Academia_Play/actions/runs/52275298361/artifacts/18041578025) · [flujo](https://github.com/c2melendez/Academia_Play/actions/runs/52275298361/artifacts/18041972457). 7.11 REVIEW_FULL_NATIVE_SCOPE. Registro y huellas en stem15_performance. Cambia la selección diagnóstica, sin crear escritores. Una campaña equivalente produce WAIT y una huella incompatible exige recuperar evidencia. Corrección candidata hasta verificar el ZIP sucesor en el consolidado.
+
+Cola inicial 8 s, pared 420 s, runner 746 s y unión 408 s. Tiempo activo académico, ahorro comparable, ritmo activo y eficacia posterior UNKNOWN. Medir durante el siguiente trabajo independiente. No se crean ventanas con cambios documentales. Cero altas o revocaciones observadas. Sin PASS, REUSE, despacho ni aceptación de producto.
+
+### Historial
+
 **Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación:** `ba70ef1d5e748b64e717385e60e9a7451f40da1b`  
 **Estado histórico del índice 2026-12-16:** pendiente de adjudicación para STEM-15. **Resultado de esta auditoría:** implementación estructural parcial observada en Play; vigencia actual REVALIDACIÓN PENDIENTE. Aceptación del producto: NO CONCEDIDA.
 

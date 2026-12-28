@@ -1909,6 +1909,23 @@ def assess_stem15_observation(obs):
             "evidence_validity":"NO_VERIFICADO" if obs.get("checkout_incomplete") else "REVALIDACION_PENDIENTE",
             "product_acceptance":"NOT_GRANTED","findings":findings}
 
+STEM15_INPUTS = ('qa/certification/rdg/incremental-index.mjs', 'qa/certification/rdg/test-incremental-index.mjs', '.github/workflows/ci.yml', 'qa/certification/rdg/production-batches.mjs')
+
+
+def stem15_bound(root):
+    try:
+        ref = json.loads((root / "qa/certification/stem-adm-matrix-2026-12-16.json").read_text())["stem15_performance"]
+        import hashlib
+        pins = ref["source_blobs"]
+        observed = hashlib.sha256(json.dumps(ref["projection"], sort_keys=True).encode()).hexdigest()
+        return (observed == "9b2772f3abf01bba26b99d9eda297cd88c6c23023019b69e8eb0de0f3679007f" and ref["repository"] == REPO and ref["new_pass"] == 0
+                and ref["projection"]["window"]["after_sha"] == ref["observed_sha"]
+                and set(pins) == set(STEM15_INPUTS)
+                and all(stem09_blob(root, p) == pins[p] for p in STEM15_INPUTS))
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return False
+
+
 def observe_play_stem15(root):
     """Observe the native producer and caller. A rate field is not a measured window."""
     root = Path(root)
@@ -1918,6 +1935,7 @@ def observe_play_stem15(root):
         return assess_stem15_observation({"checkout_incomplete": True})
     producer, caller, tests, workflow = (p.read_text(encoding="utf-8") for p in inputs)
     linked = "productivityReview(" in caller and ".productivity_observations)" in caller
+    linked = linked and "stem15=paceSelection(" in caller and stem15_bound(root)
     obs = assess_stem15_observation({
         "pace_measurement": linked and all(k in producer for k in
             ("net_pass_per_active_hour", "prior_positive_median", "MEASURE_AND_CONTINUE")),
