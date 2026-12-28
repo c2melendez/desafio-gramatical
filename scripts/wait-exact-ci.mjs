@@ -156,19 +156,35 @@ export function verifyM0Archive(run, list, download) {
 import io, json, sys, zipfile
 from scripts.verify_m0_report import inspect
 from scripts.audit_stem_m0_overlap import inspect as overlap
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("ambiguous M0 key")
+        result[key] = value
+    return result
+def reject(value):
+    raise ValueError("non-finite M0 value")
+def decode(raw):
+    import math
+    def finite(n):
+        value = float(n)
+        return value if math.isfinite(value) else reject(n)
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique,
+                      parse_constant=reject, parse_float=finite)
 sha = sys.argv[1]
 with zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read())) as z:
     names = ["m0-evidence.json", "m0-verification.json", "m0-stem-overlap.json"]
     if sorted(z.namelist()) != sorted(names) or any(f.file_size > 4000000 for f in z.infolist()):
         raise ValueError("unexpected M0 archive")
-    report, verification, shared = [json.loads(z.read(n)) for n in names]
+    report, verification, shared = [decode(z.read(n)) for n in names]
 v = inspect(report, sha)
 if (report.get("version") != 3 or not v["closure_ready"] or v != verification
     or v["pass"] != 31 or v["executed_pass"] != 29 or len(report["stages"]) != 31
     or v["shared_obligations"] != 2 or overlap(report, sha) != shared):
     raise ValueError("M0 coverage or shared execution mismatch")
 print(json.dumps(v))
-`, run.head_sha], {input, encoding: "utf8", timeout: 15000});
+`, run.head_sha], {input, encoding: "utf8", timeout: 15000, stdio: "pipe"});
   return {artifact: a.id, digest: a.digest, ...JSON.parse(proof)};
 }
 
@@ -183,7 +199,7 @@ function consumeM0(repository, run, jobs, env) {
   console.log("STEM-09 M0 verificar " + JSON.stringify({
     checkout: revision, run: run.id, attempt: run.run_attempt,
     job: jobs.required.find(j => j.name === "verificar").id,
-    ...evidence, elapsed_ms: Date.now() - start,
+    ...evidence, json_contract: "UNIQUE_KEYS_FINITE_V1", elapsed_ms: Date.now() - start,
   }));
 }
 

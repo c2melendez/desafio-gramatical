@@ -1,4 +1,17 @@
 # STEM-09 — Reutilización de evidencia entre etapas · ADM Play
+
+## AP-09 · 28-dic-2026 · revisión de recibos M0
+
+ADM y STEM v2.2 · Academia_Play 520148b7 · [informe anterior](https://github.com/c2melendez/Academia_Play/actions/runs/52250477876/artifacts/18032365630) · PARCIAL. [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261228_09. Entrada main `3b1d94f17a9f6f152be1834ebdd13be1661a89c4` · [productor](https://github.com/c2melendez/desafio-gramatical/actions/runs/52252487232/job/161587014319) · [ZIP 18032533501](https://github.com/c2melendez/desafio-gramatical/actions/runs/52252487232/artifacts/18032533501) · intento 1 · SHA-256 `60c8b4b6ca84ea590b0c3f1412b6a3b27e9df6af3a9d92b4ec267c960bfca6b4`.
+
+**H-09-ADM-JSON · R-09-ADM-JSON.** El lector aceptaba dos valores de module en la copia de prueba aunque la decisión dependía del orden. El ZIP original permanece intacto. `scripts/wait-exact-ci.mjs` exige claves únicas y números finitos antes de usar el informe. `src/test/wait-exact-ci.test.ts` cubre un recibo ambiguo con el digest recalculado y el control negativo de integridad. El auditor exige la entrada actual si existe. Las pruebas locales aceptaron el original y rechazaron la mutación. Corrección candidata hasta verificar el sucesor. 31 obligaciones de M0, 29 ejecuciones. Mantener M4, compilación aislada y prueba de navegador de Pages.
+
+**H-09-ADM-PAGES · R-09-ADM-PAGES.** [Build](https://github.com/c2melendez/desafio-gramatical/actions/runs/52253900968/job/161591358894) correcto y [deploy](https://github.com/c2melendez/desafio-gramatical/actions/runs/52253900968/job/161592383169) omitido por alcance. El contrato de publicación no cambia. Se conservan los recibos previos y las huellas compartidas de linaje. Cola 7.11 · 2329 ID, Δ 0. Sin ventanas SAC comparables, PASS ni REUSE académico.
+
+**Próxima acción** Validar CI, consumo único, pruebas específicas, despliegue y marcador del mismo checkout. Sin transferencia académica. Ver el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html) para la decisión transversal y la duración observada.
+
+### Historial de cierres
+
 ## AP-09 · IMPLEMENTADO · 27/12/2026 · 20:30 Honduras
 
 Cierre técnico del checkout [`2092a3c4e623a11865c9e67a8f4c10286af3e9ac`](https://github.com/c2melendez/desafio-gramatical/commit/2092a3c4e623a11865c9e67a8f4c10286af3e9ac) · [PR #592](https://github.com/c2melendez/desafio-gramatical/pull/592) · [matriz transversal 18015781725](https://github.com/c2melendez/Academia_Play/actions/runs/52209622749/artifacts/18015781725).

@@ -570,11 +570,11 @@
       "mechanism": "STEM-09",
       "instrument": "wait-exact-ci + CI/Pages exact checkout",
       "consumer": "desafio-gramatical CI/build/Pages",
-      "evidence": "CI run 50200544480 head 2beeea143737700591241611622486ee237addc4: preflight success 154821415524, verificar success 154821633874, M4 browser success 154821633943. PR integrado como aa292cc3b00c488ed8f1c26f784a5c13d8bfaf6f.",
+      "evidence": "M0 y control de CI exacto en Pages. Revisión 20261228_09. El cierre histórico se conserva por separado.",
       "estado_legacy": "IMPLEMENTADO",
       "estado_vigencia": "VIGENTE",
-      "gap": "Cobertura exacta de checkout/attempt/artifact en el run del PR; publicación no se usa como numerador STEM ni PASS.",
-      "next_action": "Conservar el binding exacto; revalidar solo por cambio de wait-exact-CI o Pages.",
+      "gap": "Revalidar ante deriva de contrato, consumidor, entorno o cobertura. Despliegue omitido en la entrada documental.",
+      "next_action": "Validar CI, consumo único, pruebas específicas, despliegue y marcador del mismo checkout. Sin transferencia académica.",
       "receipts": {
         "pr": 500,
         "pr_head": "2beeea143737700591241611622486ee237addc4",
@@ -583,7 +583,19 @@
         "preflight_job": 154821415524,
         "verificar_job": 154821633874,
         "m4_job": 154821633943,
-        "negative_cases": "wrong SHA, wrong attempt, wrong repository, red CI and timeout fail closed"
+        "negative_cases": "wrong SHA, wrong attempt, wrong repository, red CI and timeout fail closed",
+        "stage_review_20261228": {
+          "checkout": "3b1d94f17a9f6f152be1834ebdd13be1661a89c4",
+          "run": 52252487232,
+          "job": 161587014319,
+          "attempt": 1,
+          "artifact": 18032533501,
+          "sha256": "60c8b4b6ca84ea590b0c3f1412b6a3b27e9df6af3a9d92b4ec267c960bfca6b4",
+          "pages": 52253900968,
+          "build": 161591358894,
+          "deploy": 161592383169,
+          "deploy_result": "skipped"
+        }
       }
     },
     {
@@ -3471,7 +3483,7 @@
       ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
       "scripts/preflight-changed-lint.sh": "9fc51cf5e88fb5927fd6e67ded0d41c2d187fd26",
       "scripts/test-preflight-changed-lint.sh": "9e689004f4eeca67c2be482c9379d8dffc747f64",
-      "src/test/wait-exact-ci.test.ts": "e59c024499daf261a71a5963afb5a26cf5f1888b",
+      "src/test/wait-exact-ci.test.ts": "11fdf138a8e624dd858a0c7732831a28c0008d08",
       "qa/certification/rdg/continuity-cas.mjs": "3c5c659b43eefed4ef6085336c68e422c1900583",
       "qa/certification/rdg/incremental-index.mjs": "5d9c602cafa759207277aa279797f8b7e1ccd44d",
       "qa/certification/rdg/production-batches.mjs": "22207ce3c9694580081c6950e81056db17e4c727",
@@ -3480,7 +3492,7 @@
       "qa/certification/rdg/continuity-v242.json": "3e571d86470957b40647e37a168f014a60ee10db",
       "qa/certification/rdg/plan.schema.json": "136dd7005e0644ec4c66ac36af7115af022fd2ab",
       ".github/workflows/pages-docente.yml": "191db837afebc5c1479679a5ac1f6ffc1bffcdb3",
-      "scripts/wait-exact-ci.mjs": "68a60a85fc1c1cf50f88f754109d1092f0edee27"
+      "scripts/wait-exact-ci.mjs": "3a26e8ee9dd489adc1fc7481a610432a23b22ae0"
     },
     "criteria_revision": "7.11",
     "planner": "REVIEW_FULL_NATIVE_SCOPE",
@@ -3500,5 +3512,71 @@
     "baseline_run": 52240290713,
     "residual": "H13-07 PLAN_SCHEMA_LAG 7.11/7.8 pendiente, sin omisión de M0.",
     "next_action": "Recuperar el PR sucesor y confirmar árbol, intento y resultados en main. Ante deriva o ausencia, revisar en alcance completo sin reutilizar."
+  },
+  "stem_revalidation_20261228_09": {
+    "date": "2026-12-28",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "main",
+    "authority": "STEM y ADM v2.2 · Academia_Play 520148b7",
+    "source_blobs": {
+      ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
+      ".github/workflows/pages-docente.yml": "191db837afebc5c1479679a5ac1f6ffc1bffcdb3",
+      "scripts/wait-exact-ci.mjs": "3a26e8ee9dd489adc1fc7481a610432a23b22ae0",
+      "qa/certification/rdg/criterion-impact.mjs": "6e2f397753f422a3062496b74be2df94fb57a181",
+      "package.json": "bfc7037c7192c6737eeeee374511ffa398a657b1",
+      "scripts/qa_m0.py": "03532a5bfa15789aab7f4f58c00ec8a091a42c65",
+      "scripts/test_qa_m0.py": "b73d826e997582621bc47bf49dbe7692bb3fd5b5",
+      "src/test/wait-exact-ci.test.ts": "11fdf138a8e624dd858a0c7732831a28c0008d08",
+      "qa/certification/rdg/test-incremental-index.mjs": "7736634ee33364284273142840fd9be070676ef4",
+      "scripts/m0-checked-inputs.mjs": "568b945faf58b94da020e409e9b745405cf23b60",
+      "vite.pages.config.ts": "dec6db57faa897943226bc6e372b88c3c1372c51"
+    },
+    "reference": {
+      "checkout": "3b1d94f17a9f6f152be1834ebdd13be1661a89c4",
+      "run": 52252487232,
+      "job": 161587014319,
+      "attempt": 1,
+      "artifact": 18032533501,
+      "sha256": "60c8b4b6ca84ea590b0c3f1412b6a3b27e9df6af3a9d92b4ec267c960bfca6b4",
+      "pages": 52253900968,
+      "build": 161591358894,
+      "deploy": 161592383169,
+      "deploy_result": "skipped"
+    },
+    "m0_contract": "eb904724e6fd9b079ab5a6adc33958939f5dd5539a0ab13ffd0a8417a4bfa763",
+    "planner": "7.11 EXCLUDED_FROM_ACADEMIC_REUSE",
+    "new_pass": 0,
+    "reuse_authorized": false,
+    "dispatch_authorized": false,
+    "delta_ids": 0,
+    "residual": "Revalidar ante deriva de contrato, consumidor, entorno o cobertura. Despliegue omitido en la entrada documental.",
+    "next_action": "Validar CI, consumo único, pruebas específicas, despliegue y marcador del mismo checkout. Sin transferencia académica.",
+    "prior_shared_blobs": {
+      "scripts/wait-exact-ci.mjs": "68a60a85fc1c1cf50f88f754109d1092f0edee27",
+      "src/test/wait-exact-ci.test.ts": "e59c024499daf261a71a5963afb5a26cf5f1888b"
+    },
+    "prior_audit": 18032365630,
+    "queue": {
+      "artifact": 18033576006,
+      "records": 2329,
+      "delta": 0
+    },
+    "writer": "main · CAS por SHA del PR",
+    "criteria_revision": "7.11",
+    "json_contract": "UNIQUE_KEYS_FINITE_V1",
+    "status": "CANDIDATE_PENDING_INTEGRATED_E1",
+    "tests": [
+      "src/test/wait-exact-ci.test.ts",
+      ".github/scripts/test_implementation_audit.py"
+    ],
+    "findings": {
+      "H-09-ADM-PAGES": "Metadatos excluidos por el filtro. Verificar el siguiente cambio de consumidor.",
+      "H-09-ADM-JSON": "El lector anterior aceptó dos claves module en la copia de prueba. Rechazar ambigüedad incluso con digest coincidente."
+    },
+    "pace": {
+      "decision": "MEASURE_AND_CONTINUE",
+      "comparable_windows": 0
+    }
   }
 }
