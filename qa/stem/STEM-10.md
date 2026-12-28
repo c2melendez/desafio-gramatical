@@ -132,3 +132,9 @@ El preflight comprueba base, checkout y primer padre de PR. Runner, índice, or�
 **Próxima acción** REVIEW · verificar CI del sucesor y reconciliar el lector transversal. 7.11 RUN técnico, Δ 0 ID, sin PASS, REUSE ni publicación. Sin ventanas SAC comparables. Se mantienen los pendientes anteriores.
 
 [PR #594 · primer control M0](https://github.com/c2melendez/desafio-gramatical/actions/runs/52214891775/job/161467290458) falló. Se reprodujo el fallo del repositorio de prueba con GITHUB_SHA ajeno y se corrigió su entorno. La huella anterior se conserva en fixture_predecessor. Sin cambios en el runner M0.
+
+### AP-10 · cierre técnico · 27-dic-2026 · 21:47 Honduras
+
+IMPLEMENTADO · [PR #594](https://github.com/c2melendez/desafio-gramatical/pull/594) · main abe830103938b871a9ef3742a3f933fe1b4b42dc · [preflight](https://github.com/c2melendez/desafio-gramatical/actions/runs/52217539461/job/161475559460) · [M0](https://github.com/c2melendez/desafio-gramatical/actions/runs/52217539461/job/161475768153) · intento 1 · 31 obligaciones. ZIP 18019167898 SHA-256 b3de49c1ff4e8d6c407201266b568e20e54e9a64b38c2c5340968a1af7de9473.
+
+El [lector transversal](https://github.com/c2melendez/Academia_Play/actions/runs/52219077992/artifacts/18019327612) verificó PLAY_EARLY_LINT y los tres controles del planificador. H-10-ADM corregido. R-10-ADM verificada en este checkout. Ante cambios materiales revisar las huellas, mantener M0 completo y medir con ventanas comparables. Sin PASS ni REUSE académicos.
