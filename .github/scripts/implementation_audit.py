@@ -1680,6 +1680,48 @@ def format_stem12_observation(obs):
     return lines
 
 
+STEM13_PATHS = ('.github/workflows/ci.yml', 'scripts/preflight-changed-lint.sh', 'scripts/test-preflight-changed-lint.sh', 'src/test/wait-exact-ci.test.ts', 'qa/certification/rdg/continuity-cas.mjs', 'qa/certification/rdg/incremental-index.mjs', 'qa/certification/rdg/production-batches.mjs', 'qa/certification/rdg/test-incremental-index.mjs', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/continuity-v242.json', 'qa/certification/rdg/plan.schema.json', '.github/workflows/pages-docente.yml', 'scripts/wait-exact-ci.mjs')
+STEM13_CONTROL = 'STEM-10: lineage, shared inputs and both lint failures verified'
+STEM13_EXPECTED = {}
+
+
+def stem13_review(root):
+    ref = json.loads((Path(root) / "qa/certification/stem-adm-matrix-2026-12-16.json").read_text())["stem13_lineage"]
+    pins = ref["source_blobs"]
+    if (ref["repository"] != REPO or ref["mechanism"] != "STEM-13"
+            or ref["branch"] != "main" or ref["new_pass"] != 0
+            or ref["publication_authorized"] is not False or ref["reuse_authorized"] is not False
+            or ref["controls"] != STEM13_CONTROL or ref["expected"] != STEM13_EXPECTED
+            or set(pins) != set(STEM13_PATHS) or any(stem09_blob(root, p) != pins[p] for p in pins)):
+        raise ValueError("STEM-13 source or obligation drift")
+    return ref
+
+
+def stem13_summary(root):
+    try:
+        stem13_review(root)
+        return "STEM-13 · fuentes cotejadas. E1 exige PR y productor verificados por el coordinador."
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError):
+        return "STEM-13 · REVIEW · contrato o fuente no verificados. Control amplio obligatorio."
+
+
+def stem13_recover(ref, directory):
+    """Offline comparison only. Local files cannot attest GitHub trust or authorize publication."""
+    root = Path(directory)
+    lines = [re.sub(r"^\ufeff?\d{4}-\d\d-\d\dT\S+Z\s+", "", l) for l in (root / "job.log").read_text().splitlines()]
+    heads = [lines[n+1] for n, line in enumerate(lines[:-1]) if "git log -1 --format=%H" in line]
+    merges = [m.groups() for l in lines if (m := re.fullmatch(
+        r"HEAD is now at ([0-9a-f]+) Merge ([0-9a-f]{40}) into ([0-9a-f]{40})", l))]
+    if (len(heads) != 1 or not re.fullmatch("[0-9a-f]{40}", heads[0]) or len(merges) != 1
+            or not heads[0].startswith(merges[0][0]) or merges[0][2] != ref["observed_head"]
+            or merges[0][1] == merges[0][2] or lines.count("Syncing repository: " + REPO) != 1
+            or "BASE_SHA: " + ref["observed_head"] not in lines or lines.count(STEM13_CONTROL) != 1):
+        raise ValueError("STEM-13 missing decision or wrong checkout lineage")
+    result = dict(checkout=heads[0], head=merges[0][1], base=merges[0][2],
+                  authority="LOCAL_COMPARISON_ONLY", new_pass=0, reuse_authorized=False)
+    return result
+
+
 def assess_stem13_observation(obs):
     """Static STEM-13 scope/lineage control contrast; never authenticates E1 or product acceptance."""
     required = {
@@ -2102,6 +2144,7 @@ def main():
     stem12_lines = format_stem12_observation(observe_play_stem12(Path(".")))
     stem12_lines.extend(stem12_summary(Path(".")))
     stem13_lines = format_stem13_observation(observe_play_stem13(Path(".")))
+    stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_play_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
 
@@ -2166,6 +2209,9 @@ def main():
 
 if __name__ == "__main__":
     try:
+        if len(sys.argv) == 3 and sys.argv[1] == "--stem13-dir":
+            print(json.dumps(stem13_recover(stem13_review(Path(".")), sys.argv[2])))
+            sys.exit(0)
         if len(sys.argv) == 3 and sys.argv[1] == "--stem12-dir":
             report = stem12_archives(stem12_source_review(Path(".")), sys.argv[2])
             print(json.dumps(report))

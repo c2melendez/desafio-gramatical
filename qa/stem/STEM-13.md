@@ -161,3 +161,11 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 4 metadatos y 11 huellas verificadas, 0 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AP-13 · eeb5a056 · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AP-13 · 28-dic-2026 · ADM · revisión de linaje
+
+STEM v2.2 §12 y ADM v2.2 en Academia_Play ce5dfe56. [Entrada 18028620098](https://github.com/c2melendez/Academia_Play/actions/runs/52239592403/artifacts/18028620098) PARCIAL. [main observado](https://github.com/c2melendez/desafio-gramatical/commit/129b98e524bdebc081e175c2ab34e41143894084) · [índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) en `stem13_lineage`. Dependencias 01/04/05/06 verificadas. Plan 7.11 REVIEW_FULL_NATIVE_SCOPE, 13 fuentes, 2329 ID, cola 18028477681. SAC INTERVENE por falta de prueba enlazada, sin ventanas comparables ni ahorro atribuible.
+
+H13-01 a H13-06 · preflight + verificar, lint temprano y M0 obligatorio. [Referencia](https://github.com/c2melendez/desafio-gramatical/actions/runs/52240290713). Se conserva el selector nativo. El auditor contrasta ahora el log del checkout probado con ambos padres y la decisión exigible mediante `--stem13-dir DIR` (job.log y ZIP por ID si corresponde). Una rama renombrada conserva el alcance. El nombre anterior no acredita confianza. README editorial aislado conserva la excepción nativa. Cambio indirecto, identidad incierta o recibo ausente exigen revisión amplia. El coordinador debe verificar origen, integración y éxito antes de aceptar evidencia.
+
+H13-08 · corrección candidata frente al desfase E1. H13-07 PLAN_SCHEMA_LAG 7.11/7.8 pendiente, sin omisión de M0. Recuperar el PR sucesor y confirmar árbol, intento y resultados en main. Ante deriva o ausencia, revisar en alcance completo sin reutilizar. Δ 0 cierres hasta recibo transversal. Pruebas positivas y negativas en [test_implementation_audit.py](../../.github/scripts/test_implementation_audit.py). Sin PASS, REUSE, adjudicación ni publicación.
