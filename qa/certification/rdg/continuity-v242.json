@@ -186,7 +186,7 @@
       "phase": "P2",
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json",
-      "next_action": "R243 ADMISIÓN 19-dic-2026: 17 sucesores avanzados admitidos nativamente con publicación exacta 9b5a125 (CI 50522852983, Pages 50523526061, marcador verificado); 19 sucesores quedan REVIEW porque cambian la opción clave y el oráculo de contraste debe rediseñarse. Docente PENDING, empírico NOT_RUN. C09 sigue OPEN. SAC M4 #448 sobre 8105956ffe341872d34fcaa5fc6a278e93bec94e, run 49733819584 job 153206131112. Reproducción Chromium de IP-03: DOM 0 frente a ronda 1 por incremento en key después de evaluar las props. Fijar ronda antes del JSX (blob ae08c73c99c90788b7ed356db1a8f70ff2d10325). Verificación local parcial Bun 1.4.5, Playwright 1.56.1, Chromium 141.0.7390.37: 55 ID × dos anchos × cuatro elecciones, 110 correctas y 330 negativas con feedback, foco y avance. Sin PASS. CI 49736106219 SUCCESS, job 153213588593, checkout de prueba b24c4dc239858b4dd74e11a652f91c09b217b64c. Artefacto 16970287812 idea-pairs.json cotejado con 110 registros locales por ID, huella y recorrido, sin discrepancias. #448 integrado en 6fcffa6800baf25658ab328c7e9a080bff6ad18b. Cola 16970437614 conserva 900 reutilizables y 36+7 REVIEW. El M4 de #448 pertenece a su versión. Consumir sac.word_review y ADM_IP03_WORD_REVIEW. M4 recuperado por huella: CI 49740776644 job 153228815870 artefacto 16972037872 digest sha256:0df682366f5a13d7caaa9fe9c84a0c5d10ffcb07e24e29ad1d6fd72aa817953b sobre c555ccee; 55 ID M2, 110 trayectorias Chromium desktop/mobile, 55 huellas y recorridos coincidentes, 22 dependencias del informe iguales al checkout. Los 18 cambios M2 y 21 M3 ya están en las huellas actuales y el M4 de #448 no se reutiliza. Revisar G/H/E/F y PC en los 55 M2, sin dar por resuelto el requisito de tres fuentes en los 50 M3. Conservar los 36 seleccionados. Consumir también order_review.library_scope_repair para el sucesor docente de biblioteca (principiante-0). Recuperar la prueba visible por su nueva huella y revisar la posición efectiva antes de adjudicar. Consumir teacher_length_repair y residual_length_repair: 11 de 36 sucesores revisados por longitud y 13 reparados para eliminar respuesta única mínima o máxima por caracteres o palabras; 0 de 36 con síntesis en un extremo único. Consumir combined_length_repair tras #461. Descarte conjunto determinante de 4 a 0 en 36. Recuperar M4 para avanzado 21, 24, 30 y 35 por nueva huella. Persiste descarte parcial. Revisar PC y PF por identidad antes de adjudicar. No transferir PASS a los derivados ni activar el proveedor. SAC Lectura, 17-dic-2026 · M1 sobre c674c4c72cb3176732f2c7ffcc1501465e0c1029, CI 50090749155, cola 17133238358. El orden fijo reaparecía fuera de las excepciones por ID y en la combinación final de tres fuentes. En adm/lectura-orden-quiz-20261217 se reutiliza shuffle por ronda y se revisa en M4 el texto elegido, conservando índice, explicación y bloqueo de fuentes. Vitest local de Lectura y Vocabulario, 160/162 antes y 162/162 después. M2 debe recuperar la CI y el artefacto m4-real-browser-privacy-accessibility del checkout combinado, cotejar las decisiones por huella y perfil, revisar H de los afectados y seguir PC y G→H→E→F por ID. Sin altas ni activación. M2 #487, 5ca32a35b50924ce2a54acdd60840a5c7f3584e7, CI 50096615560, cola 17137741070. M4 154457214757, artefacto 17135408857, interrumpido en privacidad Firefox NS_BINDING_ABORTED. Causa sin confirmar, 117/117 locales con #486 cba5e16. Excepción material de cobertura al cotejar Pages c674c4c (50092164866): tres testigos R234 divergían de R236. Recuperados los siete Quiz R236 por huella en M4, 56 rutas adicionales separadas. Observación Chromium en Pages de siete IP y siete VC, dos anchos, 112 elecciones incluidas 84 negativas. Recuperar el nuevo recibo combinado y revisar por identidad antes de decidir. Sin relanzar el intento anterior. M2 tras #499. CI 50209331777 intento 2 sobre 3f1f8c8b4a592d7a81e90024058087f873c2af9e, M4 17188471301, reading-successors.json. Las 36 huellas docentes de IP coinciden en escritorio y móvil, 288 elecciones y una correcta por perfil e ID. Completar PC, revisión de descartes y selección antes de admisión. Sin traslado al proveedor. Idea principal M4 3f1f8c8b (19-dic-2026): recuperado el artefacto 17188471301 (run 50209331777, job 154850223076, digest sha256:d59f0fba0daa97dc1e0be02b0b2ce4ac0578fe22230f1e754c7080b941aaeeef; reading-successors.json sha256 5e5c6833cba1af5a78f6141b73d6ae800c31e1295caf63dada21d3575f16a84d) en ESPANOL-01-Idea-principal-M4-successors-3f1f8c8b.json. Las 36 huellas docentes de IP coinciden por ID y huella en escritorio y móvil (288 elecciones); src/data/public sin cambios de runtime entre 3f1f8c8b y 4bce631, el testigo aplica por impacto. Expediente A–H de los 29 sucesores intermedios y avanzados en ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json: 12 intermedios y 17 avanzados, PC IP-03, PF NO_APLICA_JUEGOS, B independiente VERIFIED por pista del pasaje, C con descartes revisados, H M4 desktop/móvil; sumados a los 7 básicos de R243 quedan los 36 con expediente individual. Decisión SUBMIT_NATIVE_ADJUDICATION, semantic_status REVIEW, new_pass 0; falta admisión nativa, publicación y C09. Docente PENDING, empírico NOT_RUN. Sin PASS ni activación. 22-dic-2026 · VERIFICACIÓN Y RESTABLECIMIENTO. La línea base servida vuelve a 150 ítems Quiz (45 base, 55 M2, 50 M3) con 36 sucesores; se retiró del árbol de trabajo una adición de 16 casos no adjudicados que rompía la línea base congelada y el contrato de 36. Recibos R243 vigentes revalidados por impacto (ADM-04): solo cambian las huellas de dependencia de ReadingCellCandidateShell, ReadingCellReview, index.tsx, plan UNI y main-idea-review.ts; las 17 huellas de contenido, las decisiones y la publicación 9b5a125 no cambian. También se actualizó la huella de package.json en criterion-impact.mjs tras el desdoblamiento del ejecutor de pruebas. Comprobado en local: los tres controles nativos de Idea principal pasan (10/10, test-main-idea-r243-remaining, -admission y -impact). Las dos reescrituras de razón de diseño (intermedio-9 e intermedio-15) ya están aplicadas en los candidatos vivos con explicación causal completa. Los 19 pendientes son los 7 básicos y 12 intermedios: su contenido sucesor aún no se sirve (entrada viva con huella predecesora) y su clave se movió, por lo que H exige un testigo M4 en el checkout exacto de Pages. Próxima acción: cablear solo esos 19 en el banco servido, publicar por pages-docente.yml, recuperar M4 y revision-docente.txt del mismo SHA, y luego ejecutar la admisión M2 individual. Sin PASS nuevo, sin transferencia y sin habilitar examen. 22-dic-2026 · LOTE APARTE Y CABLEADO. Los 16 casos nuevos se recuperaron del diff retirado (la copia /tmp/ip-backup ya no existía) y viven en qa/certification/rdg/candidates/ESPANOL-01-Idea-principal-R243-16-candidate-lot.ts, fuera del banco servido: la línea base sigue en 150 ítems Quiz (45 base) y MAIN_IDEA_CHOICE_CASES sigue en 36. Cinco de esos 16 repiten pasaje (intermedio-23 con 12, intermedio-24 con 8, avanzado-37 con 25, avanzado-38 con 27, avanzado-40 con 33), así que no son admitibles como están. Los 19 sucesores pendientes se cablearon en MAIN_IDEA_SUCCESSOR_IDS de src/lib/reading.ts y se retiraron el mismo día: sustituir 19 de las 45 fuentes vivas invalida el contraste privado que fija ESPANOL-01-Idea-principal-composiciones.json, y dejaba rojos IP-03 contraste privado y R239 en test-incremental-index.mjs. Regenerar ese recibo habría inventado el contraste de 19 ID sin admisión, así que se revirtió el cableado y el banco servido vuelve a 17 sucesores avanzados. La cohorte servida queda comprobada por huella en test-main-idea-r243-admission.mjs (17 servidos, 19 con predecesora). Próxima acción: publicar con pages-docente.yml el commit de estos cambios, observar build y deploy SUCCESS, el testigo M4 de dos perfiles Chromium y revision-docente.txt iguales a ese SHA, ejecutar la admisión M2 de los 19 y solo después rediseñar el contraste privado y cablearlos. 28-dic-2026 · H15-03 · Idea principal R243, IP-03. MEASURE_AND_CONTINUE. Desde reading-main-quiz-v1-principiante-0 se cotejaron los 19 sucesores de los 19 ID en REVIEW. En principiante-5 e intermedio-17 el contraste repetía la pista que usa independentMeaning. Dos ambigüedades antes y ninguna después. Se conserva el banco servido con 17 admisiones y 19 predecesoras. qa/certification/rdg/test-main-idea-r243-contrast-candidates.mjs · node --import ./scripts/ts-resolve.mjs --test · 6/6 local, incluidos los dos negativos históricos. Se recuperó el control de #553 que faltaba en main tras #556. Deploy 52296536630 omitido. Verificar CI, M4 de ambos perfiles, publicación y marcador del mismo SHA. Conciliar por huella selección y composición antes de activar. C09 abierto.",
+      "next_action": "R243 ADMISIÓN 19-dic-2026: 17 sucesores avanzados admitidos nativamente con publicación exacta 9b5a125 (CI 50522852983, Pages 50523526061, marcador verificado); 19 sucesores quedan REVIEW porque cambian la opción clave y el oráculo de contraste debe rediseñarse. Docente PENDING, empírico NOT_RUN. C09 sigue OPEN. SAC M4 #448 sobre 8105956ffe341872d34fcaa5fc6a278e93bec94e, run 49733819584 job 153206131112. Reproducción Chromium de IP-03: DOM 0 frente a ronda 1 por incremento en key después de evaluar las props. Fijar ronda antes del JSX (blob ae08c73c99c90788b7ed356db1a8f70ff2d10325). Verificación local parcial Bun 1.4.5, Playwright 1.56.1, Chromium 141.0.7390.37: 55 ID × dos anchos × cuatro elecciones, 110 correctas y 330 negativas con feedback, foco y avance. Sin PASS. CI 49736106219 SUCCESS, job 153213588593, checkout de prueba b24c4dc239858b4dd74e11a652f91c09b217b64c. Artefacto 16970287812 idea-pairs.json cotejado con 110 registros locales por ID, huella y recorrido, sin discrepancias. #448 integrado en 6fcffa6800baf25658ab328c7e9a080bff6ad18b. Cola 16970437614 conserva 900 reutilizables y 36+7 REVIEW. El M4 de #448 pertenece a su versión. Consumir sac.word_review y ADM_IP03_WORD_REVIEW. M4 recuperado por huella: CI 49740776644 job 153228815870 artefacto 16972037872 digest sha256:0df682366f5a13d7caaa9fe9c84a0c5d10ffcb07e24e29ad1d6fd72aa817953b sobre c555ccee; 55 ID M2, 110 trayectorias Chromium desktop/mobile, 55 huellas y recorridos coincidentes, 22 dependencias del informe iguales al checkout. Los 18 cambios M2 y 21 M3 ya están en las huellas actuales y el M4 de #448 no se reutiliza. Revisar G/H/E/F y PC en los 55 M2, sin dar por resuelto el requisito de tres fuentes en los 50 M3. Conservar los 36 seleccionados. Consumir también order_review.library_scope_repair para el sucesor docente de biblioteca (principiante-0). Recuperar la prueba visible por su nueva huella y revisar la posición efectiva antes de adjudicar. Consumir teacher_length_repair y residual_length_repair: 11 de 36 sucesores revisados por longitud y 13 reparados para eliminar respuesta única mínima o máxima por caracteres o palabras; 0 de 36 con síntesis en un extremo único. Consumir combined_length_repair tras #461. Descarte conjunto determinante de 4 a 0 en 36. Recuperar M4 para avanzado 21, 24, 30 y 35 por nueva huella. Persiste descarte parcial. Revisar PC y PF por identidad antes de adjudicar. No transferir PASS a los derivados ni activar el proveedor. SAC Lectura, 17-dic-2026 · M1 sobre c674c4c72cb3176732f2c7ffcc1501465e0c1029, CI 50090749155, cola 17133238358. El orden fijo reaparecía fuera de las excepciones por ID y en la combinación final de tres fuentes. En adm/lectura-orden-quiz-20261217 se reutiliza shuffle por ronda y se revisa en M4 el texto elegido, conservando índice, explicación y bloqueo de fuentes. Vitest local de Lectura y Vocabulario, 160/162 antes y 162/162 después. M2 debe recuperar la CI y el artefacto m4-real-browser-privacy-accessibility del checkout combinado, cotejar las decisiones por huella y perfil, revisar H de los afectados y seguir PC y G→H→E→F por ID. Sin altas ni activación. M2 #487, 5ca32a35b50924ce2a54acdd60840a5c7f3584e7, CI 50096615560, cola 17137741070. M4 154457214757, artefacto 17135408857, interrumpido en privacidad Firefox NS_BINDING_ABORTED. Causa sin confirmar, 117/117 locales con #486 cba5e16. Excepción material de cobertura al cotejar Pages c674c4c (50092164866): tres testigos R234 divergían de R236. Recuperados los siete Quiz R236 por huella en M4, 56 rutas adicionales separadas. Observación Chromium en Pages de siete IP y siete VC, dos anchos, 112 elecciones incluidas 84 negativas. Recuperar el nuevo recibo combinado y revisar por identidad antes de decidir. Sin relanzar el intento anterior. M2 tras #499. CI 50209331777 intento 2 sobre 3f1f8c8b4a592d7a81e90024058087f873c2af9e, M4 17188471301, reading-successors.json. Las 36 huellas docentes de IP coinciden en escritorio y móvil, 288 elecciones y una correcta por perfil e ID. Completar PC, revisión de descartes y selección antes de admisión. Sin traslado al proveedor. Idea principal M4 3f1f8c8b (19-dic-2026): recuperado el artefacto 17188471301 (run 50209331777, job 154850223076, digest sha256:d59f0fba0daa97dc1e0be02b0b2ce4ac0578fe22230f1e754c7080b941aaeeef; reading-successors.json sha256 5e5c6833cba1af5a78f6141b73d6ae800c31e1295caf63dada21d3575f16a84d) en ESPANOL-01-Idea-principal-M4-successors-3f1f8c8b.json. Las 36 huellas docentes de IP coinciden por ID y huella en escritorio y móvil (288 elecciones); src/data/public sin cambios de runtime entre 3f1f8c8b y 4bce631, el testigo aplica por impacto. Expediente A–H de los 29 sucesores intermedios y avanzados en ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json: 12 intermedios y 17 avanzados, PC IP-03, PF NO_APLICA_JUEGOS, B independiente VERIFIED por pista del pasaje, C con descartes revisados, H M4 desktop/móvil; sumados a los 7 básicos de R243 quedan los 36 con expediente individual. Decisión SUBMIT_NATIVE_ADJUDICATION, semantic_status REVIEW, new_pass 0; falta admisión nativa, publicación y C09. Docente PENDING, empírico NOT_RUN. Sin PASS ni activación. 22-dic-2026 · VERIFICACIÓN Y RESTABLECIMIENTO. La línea base servida vuelve a 150 ítems Quiz (45 base, 55 M2, 50 M3) con 36 sucesores; se retiró del árbol de trabajo una adición de 16 casos no adjudicados que rompía la línea base congelada y el contrato de 36. Recibos R243 vigentes revalidados por impacto (ADM-04): solo cambian las huellas de dependencia de ReadingCellCandidateShell, ReadingCellReview, index.tsx, plan UNI y main-idea-review.ts; las 17 huellas de contenido, las decisiones y la publicación 9b5a125 no cambian. También se actualizó la huella de package.json en criterion-impact.mjs tras el desdoblamiento del ejecutor de pruebas. Comprobado en local: los tres controles nativos de Idea principal pasan (10/10, test-main-idea-r243-remaining, -admission y -impact). Las dos reescrituras de razón de diseño (intermedio-9 e intermedio-15) ya están aplicadas en los candidatos vivos con explicación causal completa. Los 19 pendientes son los 7 básicos y 12 intermedios: su contenido sucesor aún no se sirve (entrada viva con huella predecesora) y su clave se movió, por lo que H exige un testigo M4 en el checkout exacto de Pages. Próxima acción: cablear solo esos 19 en el banco servido, publicar por pages-docente.yml, recuperar M4 y revision-docente.txt del mismo SHA, y luego ejecutar la admisión M2 individual. Sin PASS nuevo, sin transferencia y sin habilitar examen. 22-dic-2026 · LOTE APARTE Y CABLEADO. Los 16 casos nuevos se recuperaron del diff retirado (la copia /tmp/ip-backup ya no existía) y viven en qa/certification/rdg/candidates/ESPANOL-01-Idea-principal-R243-16-candidate-lot.ts, fuera del banco servido: la línea base sigue en 150 ítems Quiz (45 base) y MAIN_IDEA_CHOICE_CASES sigue en 36. Cinco de esos 16 repiten pasaje (intermedio-23 con 12, intermedio-24 con 8, avanzado-37 con 25, avanzado-38 con 27, avanzado-40 con 33), así que no son admitibles como están. Los 19 sucesores pendientes se cablearon en MAIN_IDEA_SUCCESSOR_IDS de src/lib/reading.ts y se retiraron el mismo día: sustituir 19 de las 45 fuentes vivas invalida el contraste privado que fija ESPANOL-01-Idea-principal-composiciones.json, y dejaba rojos IP-03 contraste privado y R239 en test-incremental-index.mjs. Regenerar ese recibo habría inventado el contraste de 19 ID sin admisión, así que se revirtió el cableado y el banco servido vuelve a 17 sucesores avanzados. La cohorte servida queda comprobada por huella en test-main-idea-r243-admission.mjs (17 servidos, 19 con predecesora). Próxima acción: publicar con pages-docente.yml el commit de estos cambios, observar build y deploy SUCCESS, el testigo M4 de dos perfiles Chromium y revision-docente.txt iguales a ese SHA, ejecutar la admisión M2 de los 19 y solo después rediseñar el contraste privado y cablearlos. 28-dic-2026 · H15-03 · Idea principal R243, IP-03. MEASURE_AND_CONTINUE. Desde reading-main-quiz-v1-principiante-0 se cotejaron los 19 sucesores de los 19 ID en REVIEW. En principiante-5 e intermedio-17 el contraste repetía la pista que usa independentMeaning. Dos ambigüedades antes y ninguna después. Se conserva el banco servido con 17 admisiones y 19 predecesoras. qa/certification/rdg/test-main-idea-r243-contrast-candidates.mjs · node --import ./scripts/ts-resolve.mjs --test · 6/6 local, incluidos los dos negativos históricos. Se recuperó el control de #553 que faltaba en main tras #556. Deploy 52296536630 omitido. Verificar CI, M4 de ambos perfiles, publicación y marcador del mismo SHA. Conciliar por huella selección y composición antes de activar. C09 abierto. Verificado en main ea9c72e65ecbd468886e15a40244137965a34899. CI 52302975223, cola 18051884178 y M4 18054315750 con 19 × 2 × 4 elecciones coincidentes. Pages 52304106312, deploy 161759244293 y marcador exacto. Las 19 huellas de la selección aún son predecesoras. Conciliar selección, composiciones y versión servida en una misma revisión antes de admitir. Mantener 17 PASS, 19 REVIEW y C09 abierto.",
       "contract_path": "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
       "selection_paths": [
         "qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R243-quiz.json"
@@ -1628,15 +1628,669 @@
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/MATEMATICAS-01-Porcentajes.json",
       "contract_path": "qa/certification/rdg/contracts/MATEMATICAS-01-Porcentajes-R2.json",
-      "next_action": "M2 · 450 Juegos R2 cotejados por ID en f5971dc6 CI 51315729987, cola 17654864966, Pages 51316923211 deploy 158531514433. PAA R207 cb75b935 Pages 51311484302, 150 posiciones cotejadas. Conciliar integraciones y validar 24 exclusivos de Simulacro por objetivo, nivel y forma. Mantener claves reservadas. H físico sin observación. C09 OPEN, examen desactivado.",
-      "c09": "OPEN",
+      "next_action": "Porcentajes · C09 bilateral PASS para 450 Juegos, 150 Estudio y 24 Simulacro. PC-01 a PC-08 con lecciones y transferencia. Mantener examen global deshabilitado y devolución diferida. Seguimiento docente y empírico pendiente. Revalidar por ID ante cambio material.",
+      "c09": "PASS",
       "selection_paths": [
         "qa/certification/rdg/selections/MATEMATICAS-01-Porcentajes-R2.json"
       ],
-      "ledger_paths": ["qa/certification/rdg/evidence/MATEMATICAS-01-Porcentajes-P2-pass.json"],
+      "ledger_paths": [
+        "qa/certification/rdg/evidence/MATEMATICAS-01-Porcentajes-P2-pass.json"
+      ],
       "selected": 450,
       "registered_pass": 450,
-      "remaining": 0
+      "remaining": 0,
+      "c09_integral_receipt": {
+        "scope": "MATEMATICAS-01-PORCENTAJES",
+        "criteria_revision": "7.11",
+        "decision": "PASS",
+        "games": 450,
+        "study": 150,
+        "simulacro": 24,
+        "teacher_status": "PENDING",
+        "empirical_status": "NOT_RUN",
+        "full_exam_enabled": false,
+        "play": {
+          "checkout": "ea9c72e65ecbd468886e15a40244137965a34899",
+          "plan_sha256": "dea152ba8501c679f319f639f6343ffc05afad90b547dec55134b47f9dbd6465",
+          "ci_run": 52302975223,
+          "games_publication": {
+            "provider": "github-pages",
+            "workflow": "pages-docente.yml",
+            "branch": "main",
+            "published_sha": "f5971dc6e8aea09279fa0d302c0923357b111ea2",
+            "review_head": "abb3d6a688c3cae4428d645aeddf4c95c399755d",
+            "pr_ci": 51310244865,
+            "production_ci": 51315729987,
+            "production_ci_job": 158526272591,
+            "browser_job": 158526272706,
+            "queue_artifact": 17654864966,
+            "queue_sha256": "44fa6c1a2b188f1d6d93abdedeecb44413af94eeed2000964346abdc9cee412c",
+            "pages_run": 51316923211,
+            "pages_build": 158530036256,
+            "pages_deploy": 158531514433,
+            "artifact": 17655133222,
+            "artifact_sha256": "8dd6fea73ee8fe013868fd450394bbf2a9ac73d4808052f37f1930b9f513f2f5",
+            "revision_docente": "f5971dc6e8aea09279fa0d302c0923357b111ea2",
+            "pr_ci_status": "SUCCESS",
+            "production_ci_status": "SUCCESS",
+            "build_status": "SUCCESS",
+            "deploy_status": "SUCCESS"
+          }
+        },
+        "coverage": [
+          {
+            "objective": "PC-01",
+            "lesson": "PC-A1",
+            "transfer": "PC-T1",
+            "profiles": [
+              {
+                "bank": "Juegos",
+                "counts": [
+                  30,
+                  0,
+                  0
+                ],
+                "families": [
+                  "clasificar",
+                  "quiz",
+                  "construir"
+                ],
+                "ids_sha256": "e336e699a98465efc80047cc075854d78399b557902341a22fa5ef81b2eaa0e3"
+              },
+              {
+                "bank": "Estudio",
+                "counts": [
+                  20,
+                  0,
+                  0
+                ],
+                "families": [
+                  "r207-parte",
+                  "r207-tasa"
+                ],
+                "ids_sha256": "101bc5ed24281626950af8bc1e2376a0bac5c931a148c7fc2fc6df2ed865e0c7"
+              },
+              {
+                "bank": "Simulacro",
+                "counts": [
+                  1,
+                  1,
+                  1
+                ],
+                "families": [
+                  "semillas",
+                  "ruta",
+                  "plazas"
+                ],
+                "ids_sha256": "1be3459f62b43b7a1de0e3a3398a7c9b166be5cbbd901e8284b0db32750be38a"
+              }
+            ]
+          },
+          {
+            "objective": "PC-02",
+            "lesson": "PC-A2",
+            "transfer": "PC-T2",
+            "profiles": [
+              {
+                "bank": "Juegos",
+                "counts": [
+                  0,
+                  51,
+                  0
+                ],
+                "families": [
+                  "clasificar",
+                  "quiz",
+                  "construir"
+                ],
+                "ids_sha256": "6bdeaea06c5984315565539fdfa748b02a679d06c8ee14f0c182c2fcc5ca1720"
+              },
+              {
+                "bank": "Estudio",
+                "counts": [
+                  0,
+                  20,
+                  0
+                ],
+                "families": [
+                  "r207-total-inverso",
+                  "r207-precio-inicial"
+                ],
+                "ids_sha256": "e77780176d071cced366ff0f4540bef3596b524847d83162c6d864b070871937"
+              },
+              {
+                "bank": "Simulacro",
+                "counts": [
+                  1,
+                  1,
+                  1
+                ],
+                "families": [
+                  "butacas",
+                  "uniforme",
+                  "instrumento"
+                ],
+                "ids_sha256": "345917e8b27ece6e3c080cd78c76cf4ebf106e8e73f22878b415592b1e2a181f"
+              }
+            ]
+          },
+          {
+            "objective": "PC-03",
+            "lesson": "PC-A3",
+            "transfer": "PC-T3",
+            "profiles": [
+              {
+                "bank": "Juegos",
+                "counts": [
+                  0,
+                  51,
+                  0
+                ],
+                "families": [
+                  "clasificar",
+                  "quiz",
+                  "construir"
+                ],
+                "ids_sha256": "0e4cb15f7c7f2920bf778b5182be05d41a97a28b1857b24c66a9b16e53be6955"
+              },
+              {
+                "bank": "Estudio",
+                "counts": [
+                  0,
+                  10,
+                  0
+                ],
+                "families": [
+                  "r207-variacion-relativa"
+                ],
+                "ids_sha256": "00cb906f360e12c1d4257a815d8fff5350267369225b462edbc0e579dd23a5e5"
+              },
+              {
+                "bank": "Simulacro",
+                "counts": [
+                  1,
+                  1,
+                  1
+                ],
+                "families": [
+                  "huerto",
+                  "colmenas",
+                  "cosecha"
+                ],
+                "ids_sha256": "8f0dc28b3486ee4edd938b9f34b1d7c1af7f488af3e20820f331aef4c3239535"
+              }
+            ]
+          },
+          {
+            "objective": "PC-04",
+            "lesson": "PC-A4",
+            "transfer": "PC-T4",
+            "profiles": [
+              {
+                "bank": "Juegos",
+                "counts": [
+                  30,
+                  0,
+                  0
+                ],
+                "families": [
+                  "clasificar",
+                  "quiz",
+                  "construir"
+                ],
+                "ids_sha256": "ca1493b0a61e32d1418103a0e9551133fc46cf287ea92a076cd4be779d974f71"
+              },
+              {
+                "bank": "Estudio",
+                "counts": [
+                  0,
+                  10,
+                  0
+                ],
+                "families": [
+                  "r207-puntos-porcentuales"
+                ],
+                "ids_sha256": "e42b3fde593a8fc84ba106b3580b85c48f027e42e6930ff3a64598ca6699a938"
+              },
+              {
+                "bank": "Simulacro",
+                "counts": [
+                  1,
+                  1,
+                  1
+                ],
+                "families": [
+                  "lectura",
+                  "asistencia",
+                  "residuos"
+                ],
+                "ids_sha256": "0aed801bec9e711883a90501bb767d9bf3691442f081954eda6dc5cbdab2bf85"
+              }
+            ]
+          },
+          {
+            "objective": "PC-05",
+            "lesson": "PC-A5",
+            "transfer": "PC-T5",
+            "profiles": [
+              {
+                "bank": "Juegos",
+                "counts": [
+                  0,
+                  48,
+                  72
+                ],
+                "families": [
+                  "clasificar",
+                  "quiz",
+                  "construir"
+                ],
+                "ids_sha256": "5b66d64fde624c288d8a5e95d9f7095e4b67c5be34dfc1674ebd43a00c75bb11"
+              },
+              {
+                "bank": "Estudio",
+                "counts": [
+                  30,
+                  0,
+                  30
+                ],
+                "families": [
+                  "r207-descuento",
+                  "r207-complemento",
+                  "r207-aumento",
+                  "r207-rebajas-sucesivas",
+                  "r207-cambio-de-base",
+                  "r207-reparto-condicionado"
+                ],
+                "ids_sha256": "224c990dccdcc08b60b7470aeffec2edc98836e4f9f244ac15d59f695aae1e3c"
+              },
+              {
+                "bank": "Simulacro",
+                "counts": [
+                  1,
+                  1,
+                  1
+                ],
+                "families": [
+                  "entrada",
+                  "lote",
+                  "fondo"
+                ],
+                "ids_sha256": "8513847158de3d69507d33388c4d5ac5fed34689bf8a10f0161ca4e18c1cba1d"
+              }
+            ]
+          },
+          {
+            "objective": "PC-06",
+            "lesson": "PC-A6",
+            "transfer": "PC-T6",
+            "profiles": [
+              {
+                "bank": "Juegos",
+                "counts": [
+                  30,
+                  0,
+                  0
+                ],
+                "families": [
+                  "clasificar",
+                  "quiz",
+                  "construir"
+                ],
+                "ids_sha256": "a4f0b08ecb5bb5a1946e476ff20ae87694190173935f6ce585fd0664d0e493fd"
+              },
+              {
+                "bank": "Estudio",
+                "counts": [
+                  0,
+                  10,
+                  0
+                ],
+                "families": [
+                  "r207-composicion"
+                ],
+                "ids_sha256": "8577a0c2f4b0c9279e9cf0b2374434dbba310e20ce94b833373d4a12ee7532e2"
+              },
+              {
+                "bank": "Simulacro",
+                "counts": [
+                  1,
+                  1,
+                  1
+                ],
+                "families": [
+                  "votos",
+                  "talleres",
+                  "tramos"
+                ],
+                "ids_sha256": "666b9dc183db84a65fc8c9106f769725c29d69282226a3148e023cc9b74b3853"
+              }
+            ]
+          },
+          {
+            "objective": "PC-07",
+            "lesson": "PC-A7",
+            "transfer": "PC-T7",
+            "profiles": [
+              {
+                "bank": "Juegos",
+                "counts": [
+                  0,
+                  0,
+                  69
+                ],
+                "families": [
+                  "clasificar",
+                  "quiz",
+                  "construir"
+                ],
+                "ids_sha256": "3ad1b7d386fa08095a61b67934c319c64d9d239626fcd161209843fce47ee723"
+              },
+              {
+                "bank": "Estudio",
+                "counts": [
+                  0,
+                  0,
+                  10
+                ],
+                "families": [
+                  "r207-promedio-ponderado"
+                ],
+                "ids_sha256": "8227e67715c83d0f4c31582e033bca871b86accdd191741dedf58846386d3b45"
+              },
+              {
+                "bank": "Simulacro",
+                "counts": [
+                  1,
+                  1,
+                  1
+                ],
+                "families": [
+                  "clubes",
+                  "paquetes",
+                  "bibliotecas"
+                ],
+                "ids_sha256": "d2c86ccc5d5c0b0d572f89cdd08673ad0569d5fcd0bf1e46d465695132c09064"
+              }
+            ]
+          },
+          {
+            "objective": "PC-08",
+            "lesson": "PC-A8",
+            "transfer": "PC-T8",
+            "profiles": [
+              {
+                "bank": "Juegos",
+                "counts": [
+                  0,
+                  0,
+                  69
+                ],
+                "families": [
+                  "clasificar",
+                  "quiz",
+                  "construir"
+                ],
+                "ids_sha256": "b9a834d0a8c5ffaf8f561671f824864e19ca9c3ec7868fc846d8448eead4aba4"
+              },
+              {
+                "bank": "Estudio",
+                "counts": [
+                  0,
+                  0,
+                  10
+                ],
+                "families": [
+                  "r207-recuperacion"
+                ],
+                "ids_sha256": "965e32f5f6b62fbb4bebf7eaeabd69604d8b08dcff0ef301f69dee65403c3088"
+              },
+              {
+                "bank": "Simulacro",
+                "counts": [
+                  1,
+                  1,
+                  1
+                ],
+                "families": [
+                  "cajas",
+                  "granos",
+                  "reserva"
+                ],
+                "ids_sha256": "4191b0a4ef8b3c04a1a0e5650b9bb8ec65088925d1a7efa88466c3ea363c8a1a"
+              }
+            ]
+          }
+        ],
+        "coverage_index": "6e8d910386bd4769eeb2b05267a532e4bd0ab076da7059fbc3097ccd5dc32a87",
+        "links_sha256": "a7e739b7c58b0e3caa0ef77f09891f4454916e73d327e542107269af3eef698a",
+        "paa": {
+          "repository": "c2melendez/academia-paa-phuma",
+          "checkout": "5b2f4dd581800d36634fe128aea98c3e6b63f953",
+          "ci": {
+            "checkout": "5b2f4dd581800d36634fe128aea98c3e6b63f953",
+            "event": "push",
+            "conclusion": "success",
+            "run": 52304924592,
+            "validate_job": 161760748143,
+            "browser_job": 161760747628,
+            "bilateral_run": 52304924604
+          },
+          "pages": {
+            "marker": "5b2f4dd581800d36634fe128aea98c3e6b63f953",
+            "destination": "github-pages",
+            "conclusion": "success",
+            "run": 52306337163,
+            "build_job": 161765523261,
+            "deploy_job": 161766602179,
+            "artifact": 18055500527,
+            "artifact_sha256": "sha256:5a4b30ae5fd66084b9e99f767ac75b08f81da15f84bb887cef2443afb75e61cb",
+            "assets": {
+              "data/contractualPublished.js": "5cf9187bf1cb0fcb918a15553e39a4a5e263b2153e53e185808d545962c7f75d",
+              "data/percentagesStudyPublished.js": "3b3750cbc3f4b3581a4fc547e3bb9b32e8d2a48c501bc992cf3bcee7823e7530",
+              "revision-docente-publica.json": "5fab2f1851983cc0d6c2b6060e6909d1125f84811b22d3a183b6415702c5251f",
+              "src/main.js": "f17cd0024ec05f96635910518585a43a7fd803c609c6f1fb60287eb281d79535",
+              "src/certification/contractualExam.js": "aeee59fc60af7e549a83e5795c8fae76845149edfe5cac1b413d87704d3947d4"
+            }
+          },
+          "path": "qa/certification/evidence/ADM-MATEMATICAS-01-PORCENTAJES-c09-pages-e1.json",
+          "sha256": "a67a053e41714857613b1aa76bbeeca6414736cbc30b672e8df11c9bd6216af2"
+        },
+        "exam": [
+          {
+            "id": "adm-simulacro-porcentajes-basico-semillas",
+            "level": "basico",
+            "objective": "PC-01",
+            "reviewed_content_hash": "c9df936ade9f1b256047c2b717536ac3b027b30b968a852322fed79a6329c790",
+            "dossier_sha256": "b4a7629427f192ed436e9d2cdb81f631db760cf1611bb84494b6209ad8745b32",
+            "content_hash": "ff585a4b667790a1b6fe4d850f769175c1ab44f1cefb5b54699b4bfcc4cc2696"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-basico-butacas",
+            "level": "basico",
+            "objective": "PC-02",
+            "reviewed_content_hash": "b9d9f569c585e15be00ef416527837a142bc630f168586dcf69cbfac7a0a8f5f",
+            "dossier_sha256": "fd5fb4334a1c306b0356fbcd2a0f0dc986711d4e143a07f37e25e08157dd1ff0",
+            "content_hash": "8e89544871b9df032a5caf4afe26792732f4a62439f5debf304b74f6f6564d4a"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-basico-huerto",
+            "level": "basico",
+            "objective": "PC-03",
+            "reviewed_content_hash": "3f2a71ac794ee7ab73108360633755fc905ceacd543748bdd343b7ab95e467e1",
+            "dossier_sha256": "4f782c4528830390dd41f47a291a8e1dc24d4a0b17891565e550e56239eaf0a9",
+            "content_hash": "e9a4c27ebd3af9f0f73a117e870b9c03c0496420c2fde7bbf3663d188b91c3eb"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-basico-lectura",
+            "level": "basico",
+            "objective": "PC-04",
+            "reviewed_content_hash": "71986f24295becf56f1334dd9d5acbbdbcf99340a7b4e5f33f7e4da833d134c0",
+            "dossier_sha256": "dd35be6c905822e3e20c8bb06620c23382c657e7b7b579fa06d39a847b2987da",
+            "content_hash": "356bd313b52b962d8b677ea2a2809f3c6ce6d3c42d8127f616488d7b500c0939"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-basico-entrada",
+            "level": "basico",
+            "objective": "PC-05",
+            "reviewed_content_hash": "40a1740994aa573b3309205c15bbbc4059db33d6fa66cb7c3075e7c7bc396629",
+            "dossier_sha256": "5e43a80dbf1fd21bbaed74bee2206455a435558907e642aa26c82157f3189578",
+            "content_hash": "1538bf5deb05ab900ea1167b3f833f32f1ab3edce5cc09c57d9b2d116bfc7eb3"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-basico-votos",
+            "level": "basico",
+            "objective": "PC-06",
+            "reviewed_content_hash": "20ba6e6a9124f4445e4a290806f06ebd20328ffc72e7c575efd315fa7fd5f2b9",
+            "dossier_sha256": "8b2d80f7dcafbae98b698619b5b1e30c041263618d5e6c6402b1d467dd0861ce",
+            "content_hash": "eb41ad722aa0001c5a88c52db530d5cd2e831fd1dd7aaefc5e08f379c54cd5fa"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-basico-clubes",
+            "level": "basico",
+            "objective": "PC-07",
+            "reviewed_content_hash": "e8e5f2e6726e607f10766d74d95bdcc23259cbf9ba7157147382afbc9770cde4",
+            "dossier_sha256": "64ac03883298e84dc38fd455989f5870b6c0256eef17f9b2f961af697d199592",
+            "content_hash": "e62e15a426aadcaf4f1e617728975d4086b2394b9c2e1fa855713d7af8d66614"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-basico-cajas",
+            "level": "basico",
+            "objective": "PC-08",
+            "reviewed_content_hash": "b8ac043c94e0690c94ccce08d3c84f535f976f78a2f0f971a11b0cbb6c9707cf",
+            "dossier_sha256": "1ed16ffac32c4132d1cdca6ecd72cd2e405db3ecd22f023d68470ecf147ea235",
+            "content_hash": "474c0ec33c31e92939c54c5579b443320741a48b1b6d2874b59317e00ddfc69d"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-intermedio-ruta",
+            "level": "intermedio",
+            "objective": "PC-01",
+            "reviewed_content_hash": "83fecebbbe4be2ee052a55d36a42f8d3f09c2f9523cceea329c6ff3e882ff3be",
+            "dossier_sha256": "eb1c418928572e91e9d22fda07cbe2a6206a69d4f957f56c37d1a1f583490ec6",
+            "content_hash": "c481d541004b032e104d50575826c28e22a33bd45dce7d6cfb92d1206a75418f"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-intermedio-uniforme",
+            "level": "intermedio",
+            "objective": "PC-02",
+            "reviewed_content_hash": "d06f8e141baecfe969f221f1b57aa3941328684892e20566ab9ac9e152c3cf9f",
+            "dossier_sha256": "fe45b03610bfbdba7d63adc41204203ed736414752bac29243e30594a62efc6e",
+            "content_hash": "a8456b714e17971b56aff8b1aca57d04d575a397f0ea839888f9ad61695e4cbf"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-intermedio-colmenas",
+            "level": "intermedio",
+            "objective": "PC-03",
+            "reviewed_content_hash": "e7493cb167e139f79d44f68833e4f1411ea8bed76add919d129c0ad63a141443",
+            "dossier_sha256": "4487bd4499e9fabfbf3a931796eba21cd0c88514b666070043dff08d23e5d71e",
+            "content_hash": "ce02fc67969a31a4b188c07e8ad1b43aae1249723f8b3db4205fa5a0abff1ece"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-intermedio-asistencia",
+            "level": "intermedio",
+            "objective": "PC-04",
+            "reviewed_content_hash": "0dd1be2949801cba0913565c3e36fc06af751921e61dd16f16db246e8a071069",
+            "dossier_sha256": "4e9e44e3e13aec66c5122c83e5cc659b3495ebd0bb68376f48182f1400b0075f",
+            "content_hash": "85fb4441b8957bc6d605d7eabe7a966604f9f63f382ed7975741afefbf929ae7"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-intermedio-lote",
+            "level": "intermedio",
+            "objective": "PC-05",
+            "reviewed_content_hash": "ccfb11c8b0714670928cf70ac9cb048c9615694b7de1a1215f25fd78cbdc39ee",
+            "dossier_sha256": "a9ed21554c3881162f3591a14139e6b08afcf1c9c568e4df2954fd0bcb895dbe",
+            "content_hash": "4ab0e7a8cf32ca367db121163dda0ba0a314a090ff5eeab802dac7f7d9897ce6"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-intermedio-talleres",
+            "level": "intermedio",
+            "objective": "PC-06",
+            "reviewed_content_hash": "4c6cffdf41032f2401960d16bc7bfccab466a69633c7c9a905cd17c3eaf50985",
+            "dossier_sha256": "aba30bdbaf73b0c0f34913d2a3d2f06f7e78d983cbff81179c883c258f633198",
+            "content_hash": "58055e4cdd0c0072a58926dbf8090fc28bca88cc80ba40f5d2041d27ad9d0ebd"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-intermedio-paquetes",
+            "level": "intermedio",
+            "objective": "PC-07",
+            "reviewed_content_hash": "5daff26c6a845752154168fa81864437ec58f29921736c0f80cdf4084b11cc5a",
+            "dossier_sha256": "fe931cf0705fffa9ece5b72efe4d13dbf039c2ed9c31a05e25f4515615e907cd",
+            "content_hash": "e110fc27de011403a0b617a552dd10a1db6035f54a570d6715dbb5e939af2d83"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-intermedio-granos",
+            "level": "intermedio",
+            "objective": "PC-08",
+            "reviewed_content_hash": "e186fe0fbc7712554b24cd1f55733554f32255b3baeb80a24679576fb26f774c",
+            "dossier_sha256": "8fde50d46d2b5d1775cbbdad8ccb2197864d5897f2303a0852a3c669014f43e6",
+            "content_hash": "16012bf33878a305db70228d99339f71e442b22f0bd33a4755586f4c855a9e76"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-avanzado-plazas",
+            "level": "avanzado",
+            "objective": "PC-01",
+            "reviewed_content_hash": "0d402e0fb7f878391967c80b2d5d8670c94148fba3c2b771151557aa99518a12",
+            "dossier_sha256": "b8bee6d1853e476bdac10be03355d4330a97a942f9a97eb65db691f58109bf64",
+            "content_hash": "b41872254345a6b97f7e40d19689afa736bdde0f13481159c6a018454203b897"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-avanzado-instrumento",
+            "level": "avanzado",
+            "objective": "PC-02",
+            "reviewed_content_hash": "49833e07de6837f7c22d5ba465a36e16a2da3391ad6803d7c462bce2c9a32e38",
+            "dossier_sha256": "4d23afc5f787a6efabcc3155cef8d44b8a1dcd805e50c0a667a65f12f220f728",
+            "content_hash": "1248228452cc52e1d39b81045673a2f653404d3b3348c186402264f9cfa10d78"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-avanzado-cosecha",
+            "level": "avanzado",
+            "objective": "PC-03",
+            "reviewed_content_hash": "2f2155937cad98dfe921d8b1b85e7b8fc85695988ce84211c6818f96315a2b53",
+            "dossier_sha256": "c7002e01254ceee0fb09500c490b75f95aef3a465204877c532e66b50ae0dcb7",
+            "content_hash": "20b9b8cfc84f976c6290bc992bde924a34935dd59d47d91902d01955694408c0"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-avanzado-residuos",
+            "level": "avanzado",
+            "objective": "PC-04",
+            "reviewed_content_hash": "3691091c206b8f43730813bb83393d8615dad6ea1f697e98782d12ead1001d11",
+            "dossier_sha256": "5263be04951981556849b223703e1df57b23f9473f058efec752342b1ffa2b42",
+            "content_hash": "bfbd72ca8e5eff0d5db3534cd52a24fcfc96be13ca272ff40dd648f8530a2480"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-avanzado-fondo",
+            "level": "avanzado",
+            "objective": "PC-05",
+            "reviewed_content_hash": "9445849246ea43742337bb80b2fb25825000da9589481f561803d1b358265bf1",
+            "dossier_sha256": "23f69e9c962aab9c8f880a9538d133cd08af933f4e63ba65fad16ecc0f64c2de",
+            "content_hash": "450026cca4585e53d7e949d76887c1cd7f129be3d5bf62e8a716b008b00577fd"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-avanzado-tramos",
+            "level": "avanzado",
+            "objective": "PC-06",
+            "reviewed_content_hash": "5dcae0afb86ae4a8248666c26ce494259cd0c43179a647b3681f9bb9c651213b",
+            "dossier_sha256": "e5a5237c24255fc721caff81fa309a693f8ebde9050617af549cc8c499df46e7",
+            "content_hash": "c02913be71637cec8c83417372afba65ecb8594df593e2876ff11c23745ad0bd"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-avanzado-bibliotecas",
+            "level": "avanzado",
+            "objective": "PC-07",
+            "reviewed_content_hash": "8390ddcf9d816f62d9204774e183ad8aecd34e8f0bfb634a328793e0a2c04f58",
+            "dossier_sha256": "98138c427bc2c2bf7759cb04a88e9c50c3a294be238f779aa2ceda963b27e8e9",
+            "content_hash": "f60eaf5a65a021884fa3fbd613daec3633d4fd85080a91c793e58757e2f6637b"
+          },
+          {
+            "id": "adm-simulacro-porcentajes-avanzado-reserva",
+            "level": "avanzado",
+            "objective": "PC-08",
+            "reviewed_content_hash": "53d498c26a49b26dde9161c4b8e8881c1c753e74dcbae72af28f32c8b75dd189",
+            "dossier_sha256": "79427986a9776d5e1408b78ef55567bc11e34a6f24152a94c5935486637c1835",
+            "content_hash": "0fe3ae49d2ba4629be2ed531fcaf9a99d03e7867b4b23271e5a65223a75a2798"
+          }
+        ]
+      }
     },
     {
       "block_id": "ESPANOL-01",
