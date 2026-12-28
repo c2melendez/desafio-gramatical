@@ -843,6 +843,18 @@ class Stem14ObservationTests(unittest.TestCase):
         self.assertIn("CHECKOUT_INCOMPLETE",{x["id"] for x in obs["findings"]})
 
 class Stem15ObservationTests(unittest.TestCase):
+    def test_ip_e1(self):
+        from pathlib import Path
+        import tempfile
+        root = Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(audit.observe_ip_e1(Path(d)), "NO_VERIFICADO")
+        if not (root / "qa/certification/rdg/continuity-v244.json").exists():
+            self.skipTest("sparse checkout")
+        self.assertEqual(audit.observe_ip_e1(root), "MATCHED")
+        with patch.object(audit, "stem09_blob", return_value="changed"):
+            self.assertEqual(audit.observe_ip_e1(root), "REVIEW")
+
     def test_stem15_observation_and_scope(self):
         self.assertIn("15", audit.STEM_RECEIPT_IDS)
         obs=audit.assess_stem15_observation({"pace_measurement":True,"sac_signals":True,
