@@ -2468,5 +2468,6 @@
     "action": "RECOVER_EVIDENCE",
     "finding": "El lector aceptaba una huella declarada de plan P0 distinta y solo daba la cantidad de ámbitos sin registro. Cotejar los bytes declarados y derivar los pendientes desde la arquitectura sin inferir una fase.",
     "new_pass": 0
-  }
+  },
+  "ip03_preflight_fe39371e": "28-dic-2026 · ADM Play · AP-05 H-05-04/06 y AP-15 H15-03 · IP-03 #615 adm/run-20261228-ip03-admitir-19 fe39371e99278775df0d19f56295bd09bd3613fa sobre f4467765. ADM/STEM v2.2 8dbfbbaf. [Preflight 52339612493](https://github.com/c2melendez/desafio-gramatical/actions/runs/52339612493/job/161879269211) falló en cuatro controles del índice (870, 895, 987, 1050). El diagnóstico temporal M0 alteró ci.yml de 89329a97 a 06c7fed5 e invalidó Operaciones y CE01. R-05-01/04 · retirar solo el diagnóstico restaura el archivo exacto de main. Corrección candidata, verificar positivos y negativos STEM-05, C02, M0, cola y M4 del nuevo checkout. 7.11 REVIEW_FULL_NATIVE_SCOPE. RECOVER_EXISTING, MEASURE_AND_CONTINUE sin costes ni ritmo comparables. 17 previos, 19 pendientes, cero altas. No admitir sin Pages exacto y cotejo individual. C09 abierto. Proyección pendiente del coordinador 18067755711."
 }
