@@ -1,5 +1,13 @@
 # STEM-15 — Medición del rendimiento y aplicación efectiva de SAC · ADM Play
 
+### AP-15 · 28-dic-2026 · Seguimiento SAC de ADM v2.2 y STEM v2.2
+
+main `3bd348502890d9c829972d7dc2d13066c4fd77d5` · [E1 de entrada](https://github.com/c2melendez/desafio-gramatical/actions/runs/52295349056/artifacts/18049448498) · [job](https://github.com/c2melendez/desafio-gramatical/actions/runs/52295349056/job/161729026238) · [deploy omitido](https://github.com/c2melendez/desafio-gramatical/actions/runs/52296536630/job/161733651620). 7.11 REVIEW_FULL_NATIVE_SCOPE. Huellas y continuidad en [stem15_sac_20261228](../certification/stem-adm-matrix-2026-12-16.json).
+
+H15-03 · Idea principal R243, IP-03. MEASURE_AND_CONTINUE. Desde reading-main-quiz-v1-principiante-0 se cotejaron los 19 sucesores de los 19 ID en REVIEW. En principiante-5 e intermedio-17 el contraste repetía la pista que usa independentMeaning. Dos ambigüedades antes y ninguna después. Se conserva el banco servido con 17 admisiones y 19 predecesoras.
+
+qa/certification/rdg/test-main-idea-r243-contrast-candidates.mjs · node --import ./scripts/ts-resolve.mjs --test · 6/6 local, incluidos los dos negativos históricos. Se recuperó el control de #553 que faltaba en main tras #556. Corrección candidata hasta integración y verificación. Verificar CI, M4 de ambos perfiles, publicación y marcador del mismo SHA. Conciliar por huella selección y composición antes de activar. C09 abierto. H15-01 sigue abierto. Tiempo activo, ritmo y ahorro UNKNOWN. Δ PASS 0. El [coordinador](https://github.com/c2melendez/Academia_Play/actions/runs/52286321472/artifacts/18046167182) requiere revisar los nuevos blobs. Sin transferencia de vigencia, dictamen docente ni aceptación empírica.
+
 ## AP-15 · 28-dic-2026 · ADM y STEM v2.2
 
 Base main `14492959b6774518d2aa4100d48c6070aeb1895b` · [job 161668064975](https://github.com/c2melendez/desafio-gramatical/actions/runs/52277057571/job/161668064975) · [ZIP 18041923016](https://github.com/c2melendez/desafio-gramatical/actions/runs/52277057571/artifacts/18041923016) · `sha256:679fe3e7f0885b009dcc28593a283956a54ae80e67204724e686185dbfa22d15`
