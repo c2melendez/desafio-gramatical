@@ -1,4 +1,15 @@
 # STEM-09 — Reutilización de evidencia entre etapas · ADM Play
+## AP-09 · IMPLEMENTADO · 27/12/2026 · 20:30 Honduras
+
+Cierre técnico del checkout [`2092a3c4e623a11865c9e67a8f4c10286af3e9ac`](https://github.com/c2melendez/desafio-gramatical/commit/2092a3c4e623a11865c9e67a8f4c10286af3e9ac) · [PR #592](https://github.com/c2melendez/desafio-gramatical/pull/592) · [matriz transversal 18015781725](https://github.com/c2melendez/Academia_Play/actions/runs/52209622749/artifacts/18015781725).
+
+- E1 de push a main, intento 1 · [run 52207376534](https://github.com/c2melendez/desafio-gramatical/actions/runs/52207376534) · [job 161443125313](https://github.com/c2melendez/desafio-gramatical/actions/runs/52207376534/job/161443125313) · [ZIP 18013988948](https://github.com/c2melendez/desafio-gramatical/actions/runs/52207376534/artifacts/18013988948) · SHA-256 `ef317b62141933d505c13c44850b7bac54bb8d23e4990a942dc005c7f8435542`.
+- [Build 161445945835](https://github.com/c2melendez/desafio-gramatical/actions/runs/52208316184/job/161445945835) · [deploy 161446894307](https://github.com/c2melendez/desafio-gramatical/actions/runs/52208316184/job/161446894307) · marcador servido igual al checkout en el primer intento.
+- M0 cubrió 31 obligaciones en 29 ejecuciones. Pages cotejó el ZIP y recalculó sus dos informes independientes. M4 y las pruebas del sitio se conservaron. Comprobación del recibo en 870 ms. Desde el inicio de CI hasta el fin del despliegue transcurrieron 607 s.
+
+El cierre corresponde al SHA citado. Ante cambios de productor, consumidor, dependencias u omisiones, volver a contrastar el recibo. Sin transferencia de PASS ni REUSE académico.
+
+## Antecedentes previos al cierre
 
 **Corte observado:** 2026-12-25 · **Rama:** `main` · **HEAD observado:** `2bb2cfbfb2b153bf0c2c05200841d122221b3e81`  
 **Estado heredado del índice:** IMPLEMENTADO — VIGENTE. **Estado actual contrastado:** PARCIAL · **Vigencia:** REVALIDACIÓN PENDIENTE para el alcance ampliado. Se conserva el antecedente y no se revoca automáticamente; el código vigente debe demostrar el consumo efectivo.  
