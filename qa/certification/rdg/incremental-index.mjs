@@ -814,15 +814,17 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
      ?scopedReviewDependency(f.block_id,path,expected,readFileSync)
      :readFileSync(path);
    };
+   let stem11;
    const production_batches=playBatches(index,work_queue,adjudication,models,{
     receipts:allReceipts,context:criterionReviewContext,readDependency:readCriterionDependency,
-    readSource:readFileSync
+    readSource:readFileSync,
+    location:id=>JSON.parse(locations.get(id)),observeWork:receipt=>{stem11=receipt}
    });
    const criterion_evidence_index=production_batches.criterion_impact?.criterion_evidence_index??[];
    const criterionEvidenceById=new Map(criterion_evidence_index.map(row=>[row.id,row.criteria]));
    const indexed={...index,criterion_evidence_index,
     entries:index.entries.map(entry=>({...entry,criterion_evidence:criterionEvidenceById.get(entry.id)??null}))};
-   return {block_id:f.block_id,...indexed,work_queue,adjudication,b_execution,production_batches};
+   return {block_id:f.block_id,...indexed,work_queue,adjudication,b_execution,production_batches,stem11};
   });
   const result=executed.results;
   if(executed.errors.length){

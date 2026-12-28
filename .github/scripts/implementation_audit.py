@@ -1463,6 +1463,24 @@ def assess_stem11_observation(obs):
             "product_acceptance":"NOT_GRANTED","findings":findings}
 
 
+STEM11_SOURCES = ('qa/certification/rdg/production-batches.mjs', 'qa/certification/rdg/continuity-cas.mjs', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/incremental-index.mjs', '.github/workflows/ci.yml', 'qa/certification/rdg/test-validate.mjs', 'qa/certification/rdg/test-incremental-index.mjs', 'qa/certification/rdg/continuity-v242.json', 'qa/certification/rdg/adjudication.mjs', 'qa/certification/batch-state.json')
+
+
+def stem11_sources(root):
+    """Verify the real writer, recovery tests and dependencies even on sparse checkouts."""
+    try:
+        matrix = json.loads((root / "qa/certification/stem-adm-matrix-2026-12-16.json").read_text())
+        ref = matrix["stem_revalidation_20261227_11"]
+        pins = ref["source_blobs"]
+        return (ref["repository"] == "c2melendez/desafio-gramatical" and ref["mechanism"] == "STEM-11"
+                and ref["criteria_revision"] == "7.11" and ref["new_pass"] == 0
+                and ref["reuse_authorized"] is False and ref["publication_authorized"] is False
+                and set(pins) == set(STEM11_SOURCES)
+                and all(stem09_blob(root, path) == pins[path] for path in STEM11_SOURCES))
+    except (OSError, ValueError, TypeError, KeyError, subprocess.CalledProcessError):
+        return False
+
+
 def observe_play_stem11(root):
     root=Path(root)
     paths=["qa/certification/rdg/production-batches.mjs","qa/certification/rdg/incremental-index.mjs",
@@ -1476,7 +1494,7 @@ def observe_play_stem11(root):
     schema_text=(root/paths[6]).read_text()
     ci=(root/paths[7]).read_text()
     schema=re.search(r'"const"\s*:\s*"([^"]+)"',schema_text)
-    return assess_stem11_observation({
+    result = assess_stem11_observation({
         "batching":all(x in batch for x in ("buildBatches","playBatches","runFronts","limit<=450")),
         "indexing":all(x in index for x in ("indexEvidence","evidence_fingerprint","dependency_hashes")),
         "continuity":all(x in batch for x in ("validAttempt","recordMoment","claimWriter","M1","M2")),
@@ -1490,6 +1508,12 @@ def observe_play_stem11(root):
         "schema_revision":schema.group(1) if schema else None,
         "schema_lag":bool(schema and continuity.get("criteria_revision")!=schema.group(1)),
     })
+
+
+    if not stem11_sources(root):
+        result["implementation_observed"] = False
+        result["findings"].append({"id": "STEM11_SOURCE_DRIFT", "detail": "Verificar productor, CAS y pruebas de recuperación"})
+    return result
 
 
 def format_stem11_observation(obs):
