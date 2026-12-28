@@ -88,3 +88,9 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 2 metadatos y 0 huellas verificadas, 0 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AP-14 · eeb5a056 · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AP-14 · Idea principal · 28 dic 2026
+
+ADM y STEM v2.2 · main `8a92b3de36c39776248a25fd86066b67fbc81daf` · `adm/ip-c09-e1-fcd3e4be` · 7.11 REVIEW. Juegos 450/450, 0 nuevos. RDG_READY y tres transferencias IP-T1 a IP-T3.
+
+H14-03 · PHUMA 2026 pp. 6 y 68. Tres objetivos, tres lecciones y transferencia en ambas direcciones. Se verificaron 50 + 9 por nivel, oráculo B y A–H por ID. Reabrir ante cambios del plan, del selector o del contenido. [Índice ip_c09_e1](../certification/stem-adm-matrix-2026-12-16.json) · [E1](https://github.com/c2melendez/academia-paa-phuma/blob/de26075d28241c21f5b9ab89c39bcffd30e69015/qa/certification/evidence/ADM-ESPANOL-01-ip-c09-pages-e1.json) · [Play](https://github.com/c2melendez/desafio-gramatical/actions/runs/52381293137) · [PAA](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52400590272). Verificar integración. Matriz 18092853675 en eb236dd5/8e2bfc7f. Bloques automáticos pendientes de sincronización. Se conserva la vigencia anterior sin nueva acreditación STEM.

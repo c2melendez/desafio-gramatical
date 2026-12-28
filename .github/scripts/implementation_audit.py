@@ -1286,7 +1286,7 @@ def assess_play_stem09_observation(obs):
 STEM09_SOURCES = ('.github/workflows/ci.yml', '.github/workflows/pages-docente.yml', 'scripts/wait-exact-ci.mjs', 'qa/certification/rdg/criterion-impact.mjs', 'package.json', 'scripts/qa_m0.py', 'scripts/test_qa_m0.py', 'src/test/wait-exact-ci.test.ts', 'qa/certification/rdg/test-incremental-index.mjs', 'scripts/m0-checked-inputs.mjs', 'vite.pages.config.ts')
 
 
-def stem09_blob(root, path):
+def stem09_bytes(root, path):
     """Read omitted sparse paths from this checkout, never replace a deleted file."""
     import hashlib
     f = root / path
@@ -1299,6 +1299,12 @@ def stem09_blob(root, path):
         if state.strip() != "S " + path:
             raise ValueError(path)
         data = subprocess.check_output(["git", "show", "HEAD:" + path], cwd=root)
+    return data
+
+
+def stem09_blob(root, path):
+    import hashlib
+    data = stem09_bytes(root, path)
     return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
 
 
@@ -1926,6 +1932,38 @@ def stem15_bound(root):
         return False
 
 
+def observe_ip_e1(root):
+    """Trace the current RDG cursor, including sparse checkouts. No dispatch."""
+    import hashlib
+    def read(name):
+        return stem09_bytes(root, name)
+    try:
+        cursor = json.loads(read("qa/certification/batch-state.json"))["rdg_continuity"]["current_checkpoint"]
+        if cursor != "qa/certification/rdg/continuity-v244.json":
+            return "NO_VERIFICADO"
+        current = json.loads(read(cursor))
+        front = next(f for f in current["fronts"] if f["scope"]["subtopic"] == "Idea principal")
+        if front.get("c09") != "PASS":
+            return "NO_VERIFICADO"
+        r = front["c09_integral_receipt"]
+        ref = json.loads(read("qa/certification/stem-adm-matrix-2026-12-16.json"))["ip_c09_e1"]
+        pair = r["paa"]
+        if (front["rdg_status"] != "RDG_READY" or front["registered_pass"] != 450 or
+                r["decision"] != "PASS" or r["full_exam_enabled"] is not False or
+                [r["games"], r["study"], r["simulacro"]] != [450, 150, 27] or
+                pair["pages"]["marker"] != pair["checkout"] or pair["ci"]["checkout"] != pair["checkout"] or
+                pair["pages"]["conclusion"] != "success" or pair["ci"]["conclusion"] != "success" or
+                pair["sha256"] != ref["sha256"] or
+                hashlib.sha256(json.dumps(r, sort_keys=True).encode()).hexdigest() != ref["pair_sha256"] or
+                any(stem09_blob(root, k) != v for k, v in ref["source_blobs"].items())):
+            return "REVIEW"
+        return "MATCHED"
+    except (FileNotFoundError, subprocess.CalledProcessError):
+        return "NO_VERIFICADO"
+    except (OSError, ValueError, TypeError, KeyError, StopIteration, AttributeError):
+        return "REVIEW"
+
+
 def observe_play_stem15(root):
     """Observe the native producer and caller. A rate field is not a measured window."""
     root = Path(root)
@@ -2204,6 +2242,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_play_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
+    stem15_lines.append("H15-03 · ESPANOL-01 · trazabilidad E1 " + observe_ip_e1(Path(".")) + " · sin dictamen del auditor.")
 
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]

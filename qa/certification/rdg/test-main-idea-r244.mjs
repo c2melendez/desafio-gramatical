@@ -123,3 +123,46 @@ test('R244 · 450 identidades vigentes sin admisión por familia, fallo cerrado 
   await assert.rejects(materializeR244(mutant));
  }
 });
+
+test('Idea principal · C09 enlaza la selección completa con el par publicado',async()=>{
+ const {readNativeLedger}=await import('./incremental-index.mjs');
+ const {createHash}=await import('node:crypto');
+ const hash=data=>createHash('sha256').update(data).digest('hex');
+ const read=file=>JSON.parse(readFileSync(file));
+ const cursor=read('qa/certification/batch-state.json').rdg_continuity.current_checkpoint;
+ const f=read(cursor).fronts.find(x=>x.scope.subtopic==='Idea principal');
+ assert.equal(f.rdg_status,'RDG_READY');
+ assert.equal(f.c09,'PASS');
+ const plan=read(f.plan_path).route_specs[0];
+ const games=(await Promise.all(f.ledger_paths.map(path=>readNativeLedger(path)))).flatMap(x=>x.records);
+ assert.equal(games.length,450);
+ assert.equal(new Set(games.map(q=>q.id)).size,450);
+ const check=r=>{
+  assert.equal(r.decision,'PASS');
+  assert.equal(r.play.plan_sha256,hash(readFileSync(f.plan_path)));
+  assert.equal(r.play.games_index,hash(JSON.stringify(games.map(x=>[x.id,x.content_hash]).sort((a,b)=>a[0]<b[0]?-1:1))));
+  assert.equal(r.paa.pages.marker,r.paa.checkout);
+  assert.equal(r.paa.ci.checkout,r.paa.checkout);
+  assert.equal(r.paa.pages.conclusion,'success');
+  assert.equal(r.paa.ci.conclusion,'success');
+  assert.equal(r.paa.sha256,read('qa/certification/stem-adm-matrix-2026-12-16.json').ip_c09_e1.sha256);
+  assert.deepEqual([r.games,r.study,r.simulacro,r.full_exam_enabled,r.teacher_status,r.empirical_status],[450,150,27,false,'PENDING','NOT_RUN']);
+  assert.equal(new Set(r.exam.map(x=>x.id)).size,27);
+  assert.deepEqual(r.coverage.map(x=>x.objective),plan.objectives.map(x=>x.id));
+  for(const [i,{objective,lesson,transfer,profiles}] of r.coverage.entries()){
+   assert.ok(plan.activities.find(x=>x.id===lesson).objective_ids.includes(objective));
+   assert.ok(plan.transfer_tasks[i].objective_ids.includes(objective));
+   assert.equal(transfer,'IP-T'+(i+1));
+   for(const [j,level] of ['basico','intermedio','avanzado'].entries()){
+    assert.equal(profiles[0].counts[j],games.filter(q=>q.level===(j?level:'principiante')&&q.objective_ids.includes(objective)).length);
+    assert.equal(profiles[2].counts[j],r.exam.filter(q=>q.level===level&&q.objective===objective).length);
+    assert.equal(r.coverage.reduce((n,x)=>n+x.profiles[1].counts[j],0),50);
+    assert.equal(r.exam.filter(q=>q.level===level).length,9);
+   }
+  }
+ };
+ check(f.c09_integral_receipt);
+ for(const mutate of [r=>r.paa.pages.marker='0'.repeat(40),r=>r.exam.pop(),r=>r.coverage[0].transfer='IP-T2',r=>r.coverage[2].profiles[1].counts[2]--]){
+  const r=structuredClone(f.c09_integral_receipt);mutate(r);assert.throws(()=>check(r));
+ }
+});
