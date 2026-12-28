@@ -875,15 +875,18 @@ class Stem15ObservationTests(unittest.TestCase):
             ".github/workflows/ci.yml": "incremental-index.mjs",
         }
         with patch.object(Path, "is_file", return_value=True), patch.object(
-                Path, "read_text", lambda p, **kw: inputs.get(str(p), "")):
+                Path, "read_text", lambda p, **kw: inputs.get(str(p), "")), patch.object(audit, "stem15_bound", return_value=True) as bound:
             missing = audit.observe_play_stem15(".")
             self.assertFalse(missing["implementation_observed"])
             inputs["qa/certification/rdg/incremental-index.mjs"] = inputs.get("qa/certification/rdg/incremental-index.mjs", "") + (
-                " productivityReview(input.productivity_observations) cellGamesPace(")
+                " stem15=paceSelection( productivityReview(input.productivity_observations) cellGamesPace(")
             observed = audit.observe_play_stem15(".")
             self.assertTrue(observed["implementation_observed"])
             self.assertEqual(observed["evidence_validity"], "REVALIDACION_PENDIENTE")
             self.assertEqual(observed["product_acceptance"], "NOT_GRANTED")
+
+            bound.return_value = False
+            self.assertFalse(audit.observe_play_stem15(".")["implementation_observed"])
 
     def test_stem15_incomplete_checkout_is_unknown_not_clean(self):
         obs=audit.observe_play_stem15("/tmp/stem15-absent-play")

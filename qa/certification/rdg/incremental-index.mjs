@@ -942,8 +942,9 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
     status:'REVIEW_REQUIRED',reason:error.message,new_pass:0};
   }
   continuity.sac=productivity.cell_games;
+  const stem15=paceSelection(matrix.stem15_performance?.projection,result,dispatch,checkpoint.continuity_attempt,inventory.sha);
   console.error('STEM_PLAY_MACRO '+JSON.stringify(macroSummary(macro)));
-  console.log(JSON.stringify({stem05:planStem05Review(inventory.sha,result),stem04:observeNativeM0(inventory.sha),stem03:planStem03Overlap(inventory.sha,result.flatMap(front=>front.entries)),scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,continuity,productivity,criterion_dependency_evidence,cell_ce01_dependency_evidence},null,2));
+  console.log(JSON.stringify({stem05:planStem05Review(inventory.sha,result),stem04:observeNativeM0(inventory.sha),stem03:planStem03Overlap(inventory.sha,result.flatMap(front=>front.entries)),scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,continuity,productivity,stem15,criterion_dependency_evidence,cell_ce01_dependency_evidence},null,2));
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
 
@@ -1003,4 +1004,37 @@ export function cellProviderProjection(bytes,pool){
  need(seen.size===450&&coverage.length===9&&new Set(coverage.map(x=>x.slice(0,2).join('/'))).size===9,'Cell coverage drift');
  return {version:3,mapping,checks,plan_sha256:createHash('sha256').update(bytes).digest('hex'),
   objectives:objectives.size,families:families.size,feedback:seen.size,coverage};
+}
+
+// STEM-15. A prior pace diagnosis is a baseline, never a second observation
+// of the current checkout. Match the complete cohort before selecting work.
+function paceDigest(value){return createHash('sha256').update(JSON.stringify(value)).digest('hex');}
+export function selectSacWork(projection,binding,checkout,writers,scope,ids){
+ const base={checkout,authority:'DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH',
+  new_pass:0,active_hours:null,savings_seconds:null,measurement:'MEASURE_AND_CONTINUE'};
+ const hold={...base,action:'RECOVER_EVIDENCE',ids:[]};
+ if(!projection||paceDigest(projection)!=='28a92d1f68dba0e19eeed3787e703c89c10a3a26994e50434f07ed9bff44d3c9'||
+    projection.binding!==binding||!/^[a-f0-9]{40}$/.test(checkout)||!Array.isArray(ids)||
+    ids.some(id=>typeof id!=='string'||!id.trim())||new Set(ids).size!==ids.length||
+    !ids.length||!scope||!writers||typeof writers!=='object'||Array.isArray(writers))return hold;
+ const {advice,window}=projection;
+ const observed={...base,source_run:projection.run,through:window.after_sha,signals:advice.signals,
+  cohort:window.cohort_sha256,decision:window.decision,advice:advice.action,scope};
+ const occupied=[scope,...ids.map(id=>'id:'+id)].some(key=>Object.hasOwn(writers,key));
+ if(occupied)return {...observed,action:'WAIT',recovery:'RECOVER_EXISTING',ids:[]};
+ if(advice.action==='INVESTIGATE'&&window.decision==='DIAGNOSE'&&ids.length===window.denominator)
+  return {...observed,action:'INVESTIGATE',ids};
+ if(advice.action==='CONTINUE'&&window.decision==='COMPLETE_COHORT')
+  return {...observed,action:'MEASURE_AND_CONTINUE',ids};
+ return hold;
+}
+
+export function paceSelection(projection,fronts,dispatch,attempt,checkout){
+ const cohort=fronts.filter(f=>f.block_id==='MAT-ARIT-01'&&f.scope.subtopic==='Operaciones');
+ const rows=cohort.length===1?cohort[0].entries:[];
+ const binding=paceDigest(rows.map(r=>[r.id,r.live_content_sha256,r.queue]).sort());
+ const lane=dispatch.lanes.find(l=>l.semantic_eligible&&l.block_id!=='MAT-ARIT-01');
+ const next=lane&&fronts.find(f=>scopeKey(f.scope)===scopeKey(lane.scope));
+ const ids=next?.entries.filter(r=>r.queue!=='EVIDENCIA_VIGENTE').map(r=>r.id)??[];
+ return selectSacWork(projection,binding,checkout,attempt?.writers??{},lane?.block_id,ids);
 }
