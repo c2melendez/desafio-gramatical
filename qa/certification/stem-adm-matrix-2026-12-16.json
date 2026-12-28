@@ -5116,6 +5116,90 @@
         "next_action": "Recuperar el checkout integrado y comparar proveedor, selección de 36, cola, M4 y marcador. Adjudicar con verifyPublication. IP-01, IP-02, composiciones, Estudio, Simulacro y C09 abiertos. Revisión docente y prueba empírica pendientes.",
         "lineage_correction": "28-dic-2026 · H15-03 · #615 e9aef994, checkout 9206c2c1. CI 52338059609, C02 y M0 fallaron. Cola 18069225593 con 19 huellas conciliadas. M4 18069006287 validó 1428 recorridos de la proyección. Mantener los derivados anteriores separó 28 pares y 24 tríos de la respuesta de sus fuentes. Se sustituye esa estrategia por la composición nativa con las alternativas contrastadas de las 45 bases. C02 local de 104 bloqueos a 0 en 1785 derivaciones. 22 pruebas incluidas las 105 comparaciones completas con M4. Verificar de nuevo M0 y C02 antes de integrar. Sin altas."
       }
+    },
+    "vc_r252": {
+      "date": "2026-12-28",
+      "authority": "CANDIDATE_REVIEW_NO_PASS",
+      "repository": "c2melendez/desafio-gramatical",
+      "branch": "main",
+      "checkout": "614c35c5f6d02066fa2fa345a560c101a40e83e5",
+      "scope": "ESPANOL-01 · Vocabulario en contexto · Juegos",
+      "writer": "adm/vocabulario-450-r252",
+      "criteria_revision": "7.11",
+      "decision": "REVIEW",
+      "queue": 18097135170,
+      "m4_baseline": 18097400216,
+      "coordinator": 18092853675,
+      "paa_checkout": "c9838134d5c06b5706eac70df17c007a0476b9b1",
+      "paa_index": 18095385862,
+      "measurement": "MEASURE_AND_CONTINUE",
+      "action": "RECOVER_EVIDENCE",
+      "active_hours": null,
+      "savings": null,
+      "selected": 43,
+      "reusable": 36,
+      "pending_selected": 7,
+      "remaining_outside": 407,
+      "candidates": 414,
+      "batch_limit": 450,
+      "new_pass": 0,
+      "activated": 0,
+      "c09": "OPEN",
+      "proof": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json",
+      "dependencies": {
+        "src/routes/index.tsx": "ec6ff34858babcd38944fc53430b64e495c9d287ca091d177771f0988428717b",
+        "qa/certification/rdg/plans/ESPANOL-01-Vocabulario-en-contexto.json": "ae30852e41d3ff5c3f28f5eb1f0040e610729422caaf9b926141f39daf25f808",
+        "src/lib/rdg/vocabulary-candidate.ts": "53244e9d8ce60db0d6916ca845db04d63cff515023b5862c48ae00d0b5ac4d34",
+        "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+        "src/components/review/ReviewEntry.tsx": "21f885e476d73d497eb9cdb3175d1299e8288dcfd4bb7256aa363a9aaed46584",
+        "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+        "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+        "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+      },
+      "m2": {
+        "pr": 621,
+        "head": "f356975390caee9bd2553110820e723d09331b19",
+        "m1_checkout": "76aec451041322f41d026de560aa94756a74da90",
+        "ci": 52408632829,
+        "m4_job": 162115110926,
+        "m4": 18097571732,
+        "observations": 828,
+        "paths": 4386,
+        "changed": 403,
+        "selected": 450,
+        "admission_pending": 414,
+        "signals": {
+          "unique_character_extreme": [
+            59,
+            0
+          ],
+          "unique_word_extreme": [
+            22,
+            0
+          ],
+          "same_tag_distribution": [
+            150,
+            42
+          ]
+        },
+        "status": "REVIEW",
+        "next_action": "Validar M4 por SHA y obtener Pages del checkout integrado. Verificar admisiones individuales por 7.11."
+      },
+      "exception": {
+        "reason": "C02 y M0, regresión material",
+        "run": 52409883057,
+        "job": 162119188240,
+        "checkout": "bd2361615ece85ec603ce7cdcd1a52917f3103c2",
+        "queue": 18098376021,
+        "baseline": "5d369f79e4056d85b0a202d890ffa5a63a2d77fd",
+        "c02_before": 152,
+        "c02_local_after": 0,
+        "derived_checked": 1785,
+        "retained_m3": 100,
+        "classification_three_distinct": 75,
+        "mapped_vc04": 16,
+        "action": "Revalidar M0, C02, M4, Pages y los nueve estratos. Mantener REVIEW por ID."
+      }
     }
   },
   "ip03_preflight_fe39371e": "28-dic-2026 · ADM Play · AP-05 H-05-04/06 y AP-15 H15-03 · IP-03 #615 adm/run-20261228-ip03-admitir-19 fe39371e99278775df0d19f56295bd09bd3613fa sobre f4467765. ADM/STEM v2.2 8dbfbbaf. [Preflight 52339612493](https://github.com/c2melendez/desafio-gramatical/actions/runs/52339612493/job/161879269211) falló en cuatro controles del índice (870, 895, 987, 1050). El diagnóstico temporal M0 alteró ci.yml de 89329a97 a 06c7fed5 e invalidó Operaciones y CE01. R-05-01/04 · retirar solo el diagnóstico restaura el archivo exacto de main. Corrección candidata, verificar positivos y negativos STEM-05, C02, M0, cola y M4 del nuevo checkout. 7.11 REVIEW_FULL_NATIVE_SCOPE. RECOVER_EXISTING, MEASURE_AND_CONTINUE sin costes ni ritmo comparables. 17 previos, 19 pendientes, cero altas. No admitir sin Pages exacto y cotejo individual. C09 abierto. Proyección pendiente del coordinador 18067755711.",

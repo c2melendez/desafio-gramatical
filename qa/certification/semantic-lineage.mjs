@@ -7,6 +7,14 @@ import {pool} from '../../scripts/inventory-items.mjs';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 
+import {readingPoolR243} from '../../src/lib/reading.ts';
+import {vocabularySource} from '../../src/lib/vocabulary-r252.ts';
+const original=new Map(),baseIds=new Map();
+for(const level of ['principiante','intermedio','avanzado']){
+ const prior=readingPoolR243(level,'Vocabulario en contexto','quiz');
+ baseIds.set(level,prior.filter(r=>!r.sourceIds).map(q=>q.id));
+ for(const q of prior)original.set(q.id,q);
+}
 const derivedFamilies=new Map();
 const byId=new Map(),rows=coverageRows().filter(r=>r.area==='espanol'),findings=[],reviews=[],counts={rows:rows.length,items:0,derived_checked:0,unresolved_sources:0,normalized_distractors:0,source_linked:0};
 for(const row of rows)for(const item of pool(row)){
@@ -23,9 +31,26 @@ const derive=(row,item)=>{
  const ids=item.sourceIds??[];
  if(!Array.isArray(ids)||!ids.length)return null;
  counts.source_linked++;
- const sources=ids.map(source);
+ let sources=ids.map(source);
  if(sources.some(s=>!s)){counts.unresolved_sources++;add('SOURCE_UNRESOLVED',row,item,ids.filter(id=>!source(id)).join(', '));return null;}
  const key=()=>item.options?.[item.answer];
+ if(row.subtopic==='Vocabulario en contexto'&&row.mode==='quiz'){
+  const prior=original.get(item.id);
+  if(!prior||JSON.stringify(ids)!==JSON.stringify(prior.sourceIds)){
+   add('SOURCE_ID_DRIFT',row,item,ids,true);return null;
+  }
+  if(prior.sourceContrast){
+   // Las 36 identidades admitidas todavía llevan las claves originales.
+   sources=ids.map(id=>original.get(id));
+   if(JSON.stringify(item)!==JSON.stringify(prior))add('R242_DRIFT',row,item,ids,true);
+  }else{
+   const refs=ids.map(id=>vocabularySource(row.level,baseIds.get(row.level),id));
+   const passage=refs.map((x,i)=>'FUENTE '+'ABC'[i]+'\n'+x.text).join('\n\n');
+   if(passage!==item.passage)add('SOURCE_TEXT_DRIFT',row,item,ids,true);
+   const expected=refs.length===2?refs.map(x=>x.meaning).join(' / '):refs.map((x,i)=>'Fuente '+'ABC'[i]+': '+x.meaning).join('; ');
+   return {expected,actual:key(),sourceIds:ids};
+  }
+ }
  if(row.topic==='Comprensión lectora'&&row.mode==='quiz'&&item.id.startsWith('m2-reading-')){
   const [a,b]=sources;
   if(a.options?.[a.answer]===undefined||b.options?.[b.answer]===undefined)return null;

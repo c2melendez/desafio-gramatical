@@ -13,7 +13,7 @@ export async function prepareVocabulary(){
  const front=read(root+'continuity-v241.json').fronts.find(f=>f.r241_path);
  const contract=read(front.contract_path),dependencies=contract.dependency_hashes;
  const {current:context}=currentAdjudicationContexts(front.block_id,dependencies);
- const models=new Map(),index=await loadFront(front,undefined,scope=>liveInventory(scope,null,models));
+ const models=new Map(),index=await loadFront(front,undefined,scope=>liveInventory(scope,null,models,false,'VC-R242'));
  const receipts=[],records=[];
  for(const path of [front.r240_path,front.r241_path]){
   const bytes=readFileSync(path),source_sha256=hash(bytes);
