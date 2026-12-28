@@ -350,6 +350,21 @@ it("rechaza ZIP ajeno, ausente, vencido, duplicado o alterado antes de consumir 
     assert.equal(reads,0);
     assert.throws(()=>check([a]), /digest/);
     assert.equal(reads,1);
+    const {execFileSync} = await import("node:child_process");
+    const {createHash} = await import("node:crypto");
+    for (const invalid of ['{"stage":{"ok":false,"ok":true}}','{"ms":1e999}','{"ok":NaN}']) {
+      const bytes = execFileSync("python3", ["-c", [
+        "import io,sys,zipfile", "out=io.BytesIO()",
+        "with zipfile.ZipFile(out,'w') as z:",
+        " z.writestr('m0-evidence.json',sys.stdin.buffer.read())",
+        " z.writestr('m0-verification.json','{}')",
+        " z.writestr('m0-stem-overlap.json','{}')",
+        "sys.stdout.buffer.write(out.getvalue())"
+      ].join(String.fromCharCode(10))], {input:invalid});
+      const digest="sha256:"+createHash("sha256").update(bytes).digest("hex");
+      const list={total_count:1,artifacts:[{...a,digest}]};
+      assert.throws(()=>verifyM0Archive(run,list,()=>bytes), /ambiguous M0|non-finite M0/);
+    }
   `;
   const result = spawnSync(process.execPath, ["--input-type=module", "-e", code], {encoding:"utf8"});
   expect(result.stderr).toBe("");
