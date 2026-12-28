@@ -154,3 +154,13 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 [Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 1 metadatos y 1 huellas verificadas, 4 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
 
 **Próxima acción** AP-11 · eeb5a056 · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AP-11 · 27-dic-2026 · preparación y recuperación por ID
+
+STEM y ADM v2.2 · c2melendez/desafio-gramatical · main `f1a62d1ab51bbe6a0d036891ce13d461182a466f`. [CI de referencia](https://github.com/c2melendez/desafio-gramatical/actions/runs/52225926000/job/161502618350) · intento 1 · [ZIP 18022771214](https://github.com/c2melendez/desafio-gramatical/actions/runs/52225926000/artifacts/18022771214) · sha256:0a84d0022fdece88f5ea50d18ec10d86ec2bb51f9f7883e004d62e4a1fc1a209. Huellas y continuidad en [índice](../certification/stem-adm-matrix-2026-12-16.json), stem_revalidation_20261227_11.
+
+Play · 2329 ID en 7 frentes, 2303 preservados y 26 activos. Idea principal 19 y Vocabulario en contexto 7. Los otros cinco frentes no tienen tareas de lote activas. No se reabre CE01.
+
+H11-01/02 y H11-05 · CORREGIDA_CANDIDATA. El lector 18019327612 detectó cambios de instrumentos. El plan carecía de una comprobación integral de decisiones por ID al recuperar resultados. SAC INTERVENE. RUN técnico 7.11 en el mismo intento. Se contrasta cada tarea con el dossier y el lote, se prepara por modalidad, nivel, familia, etapa y criterios y se verifica la unión sin duplicados. qa/certification/rdg/test-validate.mjs cubre 901, deriva, interrupción y recuperación. Sin escritura curricular ni tercer momento. Sin PASS, REUSE, publicación ni ahorro inferido.
+
+**Próxima acción** Verificar E1 del sucesor integrado y su recibo transversal. Conservar los pendientes anteriores, CAS antes de escribir y cobertura amplia por grafo incompleto. Revisar ante cambio de dependencia o dictamen.

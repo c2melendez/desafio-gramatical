@@ -3301,7 +3301,7 @@
       ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
       "qa/certification/rdg/criterion-impact.mjs": "6e2f397753f422a3062496b74be2df94fb57a181",
       "scripts/qa_m0.py": "03532a5bfa15789aab7f4f58c00ec8a091a42c65",
-      "qa/certification/rdg/incremental-index.mjs": "00c38a849007f717f37bc7d2cd378870edbd9f6d",
+      "qa/certification/rdg/incremental-index.mjs": "5d9c602cafa759207277aa279797f8b7e1ccd44d",
       "qa/certification/rdg/test-incremental-index.mjs": "7736634ee33364284273142840fd9be070676ef4",
       "scripts/test_qa_m0.py": "b73d826e997582621bc47bf49dbe7692bb3fd5b5"
     },
@@ -3325,5 +3325,43 @@
     "next_action": "Contrastar CI y auditoría del sucesor. Sin equivalencia de coste ni ventana SAC comparable.",
     "fixture_predecessor": "dc8c842e35794d3cfd1ed2b85aa6921b9411fcbf",
     "correction": "PR 594 · 52214891775 · job 161467290458 · fixture M0 con SHA ajeno. Solo se ajusta el entorno del repositorio temporal. Se conserva el contrato M0."
+  },
+  "stem_revalidation_20261227_11": {
+    "date": "2026-12-27",
+    "project": "ADM",
+    "mechanism": "STEM-11",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "main",
+    "authority": "STEM/ADM v2.2",
+    "criteria_revision": "7.11",
+    "reference": {
+      "checkout": "f1a62d1ab51bbe6a0d036891ce13d461182a466f",
+      "run": 52225926000,
+      "artifact": 18022771214,
+      "digest": "sha256:0a84d0022fdece88f5ea50d18ec10d86ec2bb51f9f7883e004d62e4a1fc1a209",
+      "attempt": 1,
+      "job": 161502618350
+    },
+    "source_blobs": {
+      "qa/certification/rdg/production-batches.mjs": "22207ce3c9694580081c6950e81056db17e4c727",
+      "qa/certification/rdg/continuity-cas.mjs": "3c5c659b43eefed4ef6085336c68e422c1900583",
+      "qa/certification/rdg/criterion-impact.mjs": "6e2f397753f422a3062496b74be2df94fb57a181",
+      "qa/certification/rdg/incremental-index.mjs": "5d9c602cafa759207277aa279797f8b7e1ccd44d",
+      ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
+      "qa/certification/rdg/test-validate.mjs": "9f6961358a37145eb89f341dcddb83f8d11e43bd",
+      "qa/certification/rdg/test-incremental-index.mjs": "7736634ee33364284273142840fd9be070676ef4",
+      "qa/certification/rdg/continuity-v242.json": "3e571d86470957b40647e37a168f014a60ee10db",
+      "qa/certification/rdg/adjudication.mjs": "b3f71ec18b2299094229e87221bb2a2013380262",
+      "qa/certification/batch-state.json": "45b55cc310e1f21f3121f22c5fb89a2dbfb3d5dd"
+    },
+    "prior_transversal": 18019327612,
+    "continuity": "Play · 2329 ID en 7 frentes, 2303 preservados y 26 activos. Idea principal 19 y Vocabulario en contexto 7. Los otros cinco frentes no tienen tareas de lote activas. No se reabre CE01.",
+    "sac": "INTERVENE",
+    "decision": "RUN",
+    "new_pass": 0,
+    "reuse_authorized": false,
+    "publication_authorized": false,
+    "next_action": "Reconciliar stem11 del productor de main en el lector transversal. Mantener CAS y cobertura amplia.",
+    "previous_index": "00c38a849007f717f37bc7d2cd378870edbd9f6d"
   }
 }
