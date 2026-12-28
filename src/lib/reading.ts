@@ -8,8 +8,8 @@ import {MAIN_IDEA_CHOICE_CASES,type MainIdeaChoiceCase} from "./main-idea-choice
 import {basicMainIdeaChoiceCandidates} from "./main-idea-basic-choice-repair";
 import {intermediateMainIdeaChoiceCandidates} from "./main-idea-intermediate-choice-repair";
 import {advancedMainIdeaChoiceCandidates} from "./main-idea-advanced-choice-repair";
-// Conservar las fuentes originales de composición hasta adjudicar cada M2/M3.
-// Las bases independientes se sustituyen después de componer, sin cambiar ID.
+import {composeMainIdea} from './main-idea-composition';
+// Mantener readingSeedPool para el historial y recomponer la entrega actual.
 const QUIZ_REVISIONS=new Map([...basicMainIdeaChoiceCandidates(),...intermediateMainIdeaChoiceCandidates()].map(q=>[q.id,q]));
 const MAIN_IDEA_SUCCESSOR_IDS=new Set(["reading-main-quiz-v1-avanzado-19","reading-main-quiz-v1-avanzado-20","reading-main-quiz-v1-avanzado-21","reading-main-quiz-v1-avanzado-22","reading-main-quiz-v1-avanzado-23","reading-main-quiz-v1-avanzado-24","reading-main-quiz-v1-avanzado-25","reading-main-quiz-v1-avanzado-26","reading-main-quiz-v1-avanzado-27","reading-main-quiz-v1-avanzado-28","reading-main-quiz-v1-avanzado-29","reading-main-quiz-v1-avanzado-30","reading-main-quiz-v1-avanzado-31","reading-main-quiz-v1-avanzado-32","reading-main-quiz-v1-avanzado-33","reading-main-quiz-v1-avanzado-34","reading-main-quiz-v1-avanzado-35"]);
 const MAIN_IDEA_SUCCESSORS=new Map(advancedMainIdeaChoiceCandidates().filter(q=>MAIN_IDEA_SUCCESSOR_IDS.has(q.id)).map(q=>[q.id,q]));
@@ -294,7 +294,10 @@ export function migrateReadingState(state:RotationState,ids:readonly string[],mo
 }
 export function readingPool(level:Level,subtopic:ReadingSubtopic,mode:Mode):ReadingItem[]{
  const items=readingSeedPool(level,subtopic,mode);
- if(mode==="quiz"&&subtopic==="Idea principal")return items.map(item=>QUIZ_REVISIONS.get(item.id)??item);
+ if(mode==="quiz"&&subtopic==="Idea principal"){
+  const bases=items.filter(q=>!q.id.startsWith('m2-')&&!q.id.startsWith('m3-'));
+  return composeMainIdea(level,bases.map(item=>QUIZ_REVISIONS.get(item.id)??item));
+ }
  if(mode!=="quiz"||subtopic!=="Vocabulario en contexto")return items;
  return items.map(item=>{
   const patch=vocabularyM2[item.id]??vocabularyM3[item.id];

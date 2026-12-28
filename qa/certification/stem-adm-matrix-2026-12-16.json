@@ -5113,7 +5113,8 @@
             "paths": 8
           }
         ],
-        "next_action": "Recuperar el checkout integrado y comparar proveedor, selección de 36, cola, M4 y marcador. Adjudicar con verifyPublication. IP-01, IP-02, composiciones, Estudio, Simulacro y C09 abiertos. Revisión docente y prueba empírica pendientes."
+        "next_action": "Recuperar el checkout integrado y comparar proveedor, selección de 36, cola, M4 y marcador. Adjudicar con verifyPublication. IP-01, IP-02, composiciones, Estudio, Simulacro y C09 abiertos. Revisión docente y prueba empírica pendientes.",
+        "lineage_correction": "28-dic-2026 · H15-03 · #615 e9aef994, checkout 9206c2c1. CI 52338059609, C02 y M0 fallaron. Cola 18069225593 con 19 huellas conciliadas. M4 18069006287 validó 1428 recorridos de la proyección. Mantener los derivados anteriores separó 28 pares y 24 tríos de la respuesta de sus fuentes. Se sustituye esa estrategia por la composición nativa con las alternativas contrastadas de las 45 bases. C02 local de 104 bloqueos a 0 en 1785 derivaciones. 22 pruebas incluidas las 105 comparaciones completas con M4. Verificar de nuevo M0 y C02 antes de integrar. Sin altas."
       }
     }
   }

@@ -62,11 +62,23 @@ test('contraste 19: B se reconstruye desde el pasaje y el contraste no introduce
  }
 });
 
-test('IP-03: solo cambian las 19 bases, sin modificar las composiciones ni revelar contrastes',()=>{
+test('IP-03: 19 bases, 105 derivados idénticos a M4 y claves fieles a sus fuentes',async()=>{
  const baseline=['principiante','intermedio','avanzado'].flatMap(l=>readingSeedPool(l,'Idea principal','quiz'));
  assert.equal(served.length,150);
  assert.deepEqual(served.map(q=>q.id),baseline.map(q=>q.id));
- const changed=served.filter((q,i)=>hash(q)!==hash(baseline[i]));
+ const changed=served.filter((q,i)=>!q.sourceIds&&hash(q)!==hash(baseline[i]));
+ const {composed}=await reconcileIdeaPreview();
+ const byId=new Map(served.map(q=>[q.id,q]));
+ for(const {candidate:q,expected} of composed){
+  const actual=byId.get(q.id);
+  assert.deepEqual(actual,q,q.id);
+  const keys=actual.sourceIds.map(id=>byId.get(id)).map(b=>b.options[b.answer]);
+  const derived=keys.length===2?'Lectura A: '+keys[0]+'; lectura B: '+keys[1]
+   :keys.map((k,i)=>'Fuente '+'ABC'[i]+': '+k).join('; ');
+  assert.equal(derived,expected,q.id);
+  assert.equal(actual.options[actual.answer],derived,q.id);
+  assert.equal(actual.options.filter(x=>x===derived).length,1,q.id);
+ }
  assert.deepEqual(changed.map(q=>q.id).sort(),[...live.keys()].sort());
  for(const q of changed){
   assert.equal(hash(q),hash(live.get(q.id)));

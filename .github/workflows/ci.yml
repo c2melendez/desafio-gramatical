@@ -661,6 +661,31 @@ jobs:
           python3 scripts/verify_m0_report.py --report m0-evidence.json > m0-verification.json
           python3 scripts/audit_stem_m0_overlap.py --report m0-evidence.json > m0-stem-overlap.json
           cat m0-stem-overlap.json
+      - name: Conservar diagnóstico de etapas M0 fallidas del PR
+        if: always() && github.event_name == 'pull_request' && steps.m0_runner.outcome == 'success'
+        shell: bash
+        run: |
+          if [ "$(cat m0-exit-code.txt)" = 1 ]; then
+            python3 - <<'PYTHON'
+          import json, pathlib, re
+          report = json.loads(pathlib.Path('m0-evidence.json').read_text())
+          errors = []
+          for stage in report['stages']:
+              if stage['status'] == 'PASS':
+                  continue
+              log = (stage.get('stderr') or '') + '\n' + (stage.get('stdout') or '')
+              paths = sorted(set(re.findall(r'(?:src|scripts|qa)/[a-zA-Z0-9_./-]+[.](?:tsx?|m?js|py)',log)))
+              errors.append(dict(name=stage['name'], code=stage.get('exit_code'), files=paths))
+          with open('m0-failed-stages.json','x') as out:
+              json.dump(dict(revision=report['revision'],errors=errors),out)
+          PYTHON
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'pull_request' && hashFiles('m0-failed-stages.json') != ''
+        with:
+          name: m0-failed-stages
+          path: m0-failed-stages.json
+          retention-days: 3
       - name: Guardar evidencia M0
         if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
