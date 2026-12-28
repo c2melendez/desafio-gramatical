@@ -1,0 +1,4873 @@
+{
+  "date": "2026-12-28",
+  "authority": "CANDIDATE_REVIEW_NO_PASS",
+  "repository": "c2melendez/desafio-gramatical",
+  "branch": "main",
+  "checkout": "614c35c5f6d02066fa2fa345a560c101a40e83e5",
+  "scope": "ESPANOL-01 · Vocabulario en contexto · Juegos",
+  "writer": "adm/vocabulario-450-r252",
+  "criteria_revision": "7.11",
+  "decision": "REVIEW",
+  "queue": 18097135170,
+  "m4_baseline": 18097400216,
+  "coordinator": 18092853675,
+  "paa_checkout": "c9838134d5c06b5706eac70df17c007a0476b9b1",
+  "paa_index": 18095385862,
+  "measurement": "MEASURE_AND_CONTINUE",
+  "action": "RECOVER_EVIDENCE",
+  "active_hours": null,
+  "savings": null,
+  "selected": 43,
+  "reusable": 36,
+  "pending_selected": 7,
+  "remaining_outside": 407,
+  "candidates": 414,
+  "batch_limit": 450,
+  "new_pass": 0,
+  "activated": 0,
+  "c09": "OPEN",
+  "proof": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json",
+  "dependencies": {
+    "src/routes/index.tsx": "ec6ff34858babcd38944fc53430b64e495c9d287ca091d177771f0988428717b",
+    "qa/certification/rdg/plans/ESPANOL-01-Vocabulario-en-contexto.json": "ae30852e41d3ff5c3f28f5eb1f0040e610729422caaf9b926141f39daf25f808",
+    "src/lib/rdg/vocabulary-candidate.ts": "53244e9d8ce60db0d6916ca845db04d63cff515023b5862c48ae00d0b5ac4d34",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "21f885e476d73d497eb9cdb3175d1299e8288dcfd4bb7256aa363a9aaed46584",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+  },
+  "inputs": {
+    "vocabulary-r252-review.mjs": "bb1d60e70c8fd3e591020740bcd7b389be591974b6b0b8ba1aa2914afc6582df",
+    "test-vocabulary-r252.mjs": "b90963c31db7a50703f203c11dbf9528cd3ef551b2b9b043fe7682ce4dbcb5d1",
+    "vocabulary-r252.mjs": "225e3b9c5e09352be452314ddb520bcf89482966892824b80cb01ed4c1e138f9",
+    "audit-shared-review-browser.mjs": "d78539145446008f4ad886ec6654857d7d92840e52e6dd71d765d3835640748d"
+  },
+  "records": [
+    {
+      "id": "reading-principiante-0-3--quiz",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "92358b7a10520a1410c88a292618ef6e51a433de8a46cd78788e87ac64fe65f4",
+      "candidate": "6aa56159c41c51b41f1aee30398f0cdd03de6add6c4e7c5e6cb363a0e11e90e1",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-principiante-1-3--quiz",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "c45d98b684bc305835dd785ae8c97f5eb85a7c0d8c6157e431ab3a441bc3d554",
+      "candidate": "ee5089147753beebc822a4063ac2ef748854ee5ea41e30fd407b5cd33f1fac9f",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-principiante-2-3--quiz",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "27d31e76c209d133821ab6d926584938f254662bb0a53c6765e365f6d4098776",
+      "candidate": "55f51d4572f0d01eaeeba2c44e9f137adaff1fa3e733150196373b8e8db15205",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-0",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "4294dacafa09533436bb878d005b3d29d47af2dbd3678fb04151eff8624bc59c",
+      "candidate": "bfbf853b9ebd82aea8c7c8701ee84a92398efed20a482185c4b4783719671c00",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-1",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "a1f5bd7d20063f3bb7155bdb0cc00c8ae86d2cd67ea77c3e12e047b7cb7ca813",
+      "candidate": "e4751c749b85d93d4deabd243a3e6637e73366610aa2f3acd58d4ff14497eab0",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-2",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "6ba998fb98b43df059041b3ad35a97975e5bed06b30f91bf77963cc343cbba33",
+      "candidate": "cb032b1ea88c42015664dd25abf29cc88d68c772d3a0c2379d4dc1cf97871d0a",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-3",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "221dc35cbd58bb9fa8827a333b75b00dc98580f8638e31b4098d63332dcecb0a",
+      "candidate": "d1a622e64b672a479bb6a5b9eef21f3a3c120bb1f9c124a56a078b293c8c9dad",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-4",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "3893685b6e9f7256e1aa9f77a996f8291f7d3a6c21a87ed4f38945ddddbadf10",
+      "candidate": "b2a78136866982cd4a4ad83e638d5e0d99b2c27c8f2c56007882d97f38db258d",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-5",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "fe05b7c38ecb20feebbaa323ca87203e6a2ad490606c6968ae393ec907d13894",
+      "candidate": "cc7368eacb6d1e4a9f12cdbb7ce42df608d7ab3c0b71b996cf8f1b04e8d48490",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-6",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "035c71ac4559e0979fee11bd2b9a156336092deb9cc75d651829adddb466b189",
+      "candidate": "f1e8f5850d80203066958ff60283b085aed19d8b8312c0cdd0d76750b20e630e",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-1",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "61aaeade4995f74b94c6740d54bc4bc71e0de8858f72acf9ea5e8d86bc5501ab",
+      "candidate": "b351d987bca7b5a2f681f5b91750ed5d49490ba71ce9830ae4bbcfee762f4afc",
+      "objectives": [
+        "VC-02",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-4",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "65a57ddce00844ee1452f7610d941e4d8c74fe14e26b23ba878b54b678ecc204",
+      "candidate": "358afeb24eb924ab6e256ba7c935673d33e8e674b344d2d20fe2e84c12a3b6c7",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-5",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "0513aac7b0c3c80ba3753143a31a85bc01c03725c1766681f638cc34b93677e8",
+      "candidate": "d9333f8ff1b2af14a7f73a9903b5a65c35a882965110c36593eb4ef10be7e235",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-6",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "c87df622a9f30d488b82fc5e2fa6bcb136f3c1f29c32c58187d692f8be6ed5fa",
+      "candidate": "78e81eb4e2817c11260a5636a358e4ae50f83d73954aa071979db0aa687514c5",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-7",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "66ecb86f61358680c844d08681a490a0c4d9875f9a42d53cf0665415a438bff3",
+      "candidate": "b2ff801182f9862d014f2aff1317a66cf1ed5dc05560f264eafe94138a5396b9",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-8",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "c8f1817bcbf110390bb222232fd5b14d819da37dcecc6029767bfa5c382fb4d1",
+      "candidate": "81ea185bb592a5415ef1740ab6ecd7213332650653ca912285fda731c1e8bff9",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-9",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "eec683fc50088bb3a413b4337637bd9e87be99c04bd807f2fa31088a20df0fcf",
+      "candidate": "df366b81dff290f2e4833162c2f91c1cc74e85b1d9210cfd8576792a39042e3c",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-principiante-10",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "c6fec912f459b310bd2362e768031a37d8dcc76df1476320d923dad7798da0cc",
+      "candidate": "235d21d2bd264dca6c840b8c5a02ab1eb0b25a4cf7fbe0293abd4891041f89c5",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-4",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "1118f3edc1ea2f6d00359e138e054f854022eb309ac65eeea978a9f9c89d221c",
+      "candidate": "13fd7c95c93aae91555210a5e1bd1a31d8aec038b4ad0d34aa1055053a9da13c",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-5",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "cfdd70ea7210b50e4361dc855a993c3f7970f13ec5f7af4dd6167f507a8a3baa",
+      "candidate": "ca95948f6172494e84963d7cfddec19eaab0db4742cf5e929698423dfb2a5411",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-6",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "9d4c5f53b6e8a4258adc9616b394410d74bfef97c675a5ff3f79e4b7fc10ae2f",
+      "candidate": "1dac7c8be2da2695c28c077b7036375005c87ee807904b19faacf2558dff91df",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-7",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "d3241f5b26f3a4a3770636d757a10fb25be90d975d75fc0a799b4e3c22a4d718",
+      "candidate": "4f94432b9ee8ee96b9e068b7c671850173c51ac92257123273d7ce80858c25a3",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-8",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "567d9a74ef273b22377637a9b3a3df57a4c6638edfa41401ddfa52c2e11c7da6",
+      "candidate": "6b450b935aade767f9b36de8cab5a21662724a5508854f08edcfc1a0b5ea3c6f",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-9",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "611154852ce197ee1338b188fda290c94e15917d13faa77975a13f001a94622d",
+      "candidate": "03d2c88e24793e50805b54547bd527a4fc127750d9486d11609e761ec3008d86",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-principiante-10",
+      "level": "principiante",
+      "mode": "quiz",
+      "before": "d3493f5112e7c14b6538096bd189b20229c80c7d4acbd1608a21dd4ff7e0405a",
+      "candidate": "9ae9e4ce73a8468547fec5fa497c27ada1fdab4faab20ca6c56ddb48c134736f",
+      "objectives": [
+        "VC-03",
+        "VC-02",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-principiante-0-3--clasificar",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "136635e5ed81abaac507cfc581cc470180a6d0f9b5b09448219771e24690f848",
+      "candidate": "398c0f88d2098f4892799c41b42b838414cbaf689a32218e14e1957beba423c4",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-principiante-1-3--clasificar",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "faadd62c3ff318df149cccf4e846b8d3a9e5351117cd1c35217520cf440dac37",
+      "candidate": "6a77e2d122cf57408348acde72bc2a683bde9232338f8339ea912b1172436dcc",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-principiante-2-3--clasificar",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "79c01d6e92ab201add685bef2cbf0fa9fdd1fd876b17e9edf0bfe99580a3a67e",
+      "candidate": "ba311a793d94d682cec19d48bf4752defb1283239817ab6c54559bd04cde0064",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-0",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "f929e2cf0cf8bec1ab74cf40d7d83df34b0a74bd406ef18d58077232522a2be5",
+      "candidate": "8d1534414d584a4e002c98ecba871da086acf01ea6133091559f99b67bbbaa85",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-1",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "ed456db400afbb6a01f69dae188884846429c37eb8921302974a4ea8b9f1f1e2",
+      "candidate": "ca9d41e475ea4cfecc0dd179e7841750534444aa4b91439e7992b2a1b2b90972",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-2",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "7467c3333ad2cbc42025645c481fa430ded29b1856023c75fa3f673aa7db56bc",
+      "candidate": "0e6a0d4637a620885d8acde49ae92f84d56660de2b41f14b9eb1389b5b68a8e2",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-3",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "3359ecc8e468f374c952b142b4317220046e5c2a08b080810c1574626a7e60c4",
+      "candidate": "c60d2a07785ff65b36160241aa84aba0ffde3215556fc014c21263419cf5f37c",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-4",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "5bec96f7e3d7ebd638528e9e03d3de52e7591eda1e0626b721f2bf15e823dc51",
+      "candidate": "bbe24a73f695a7410275574a968a295d9fa58375d9c59c8b29e0a91c3602dc16",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-5",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "f717e8735db067edd58cac9d9e2052b607809547b80279c7828b0770c6d665c1",
+      "candidate": "abb0a3d884f6fa504b0d52ffecd5a9b332e26d508935cc28caf68a51a8a546a3",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-6",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "715164c1ab38c28d4650967dcf87f0c016737d289147d9337c7d8bfb625cbcba",
+      "candidate": "23d343e9167053a772df083fe466bda6c387817fddaadee533eeae0c5252f2b4",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-1",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "e389d1a41a80426e075384058d668e075f3067616a79fe0512e466f3e2564fa4",
+      "candidate": "0adaf3be735651a5d2168b38b71a61359b1b862da8fc4e3948f2d74da63bd2e9",
+      "objectives": [
+        "VC-02",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-2",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "7450ba412e08b3c0cd973903846b5e23aadc3c0b5016896e94398b056f19f3e1",
+      "candidate": "5204bc9e5a49a94d232584e92062946051916734f253ef98c6b4cd298f816b3f",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-3",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "8a152c07e5fe3f03ac0090c0135c3eb5d1aceb0c34a7443edadd8fbeda52cd16",
+      "candidate": "d6037d2d9845f0d86e3545453ff6ce56686e08ec1217ef130c496fe429135f03",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-4",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "69b7424f16e19b4712721590807d6890278fdba83daa9662525f4bf3757d145e",
+      "candidate": "f59a425a10b44229818b5f88fbb841b462a2b5428bda21552d7705357a69bd0f",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-5",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "83c8829c4787428628284201a0b6c2c4ff3f2714e944e3308e7dfd7f94ec8fba",
+      "candidate": "60b2c2f36dfbfecbc061519337325de6ba35f34340527190aa90283e3f70e048",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-6",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "2f71b47d232ed3e6f5366e100d9ffd81d2d1ac285c2331a881479b47999106c1",
+      "candidate": "ae31b2e14447c7a20ba515ef9b461f5e1fb897f30bcd9bae5870e3dc4e151d41",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-7",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "1778ea4a2afe562c17e7acc0abb21191618163626b8e13cd4a62248fbd8eb11f",
+      "candidate": "796bd651d84f9c6046ce137f9e85eb4cb329dcb7b95f452a93e77d6f23e27091",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-8",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "66cda65bbaa066cf47207f25e7ffebdff11ff244df88d12ab36812ce0783a3d1",
+      "candidate": "f939ba61375c0e381d2c74409f7b7ad652f02b86212e9c6b86fabcc7e112adee",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-9",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "71f288c42fb89a3820e81ab9630852984fdcbdc6a27c41e94067310e1ffdc7cd",
+      "candidate": "b5af3bba42d08ada3dd1e0d0ae002fa355c2af9cf68887920c40862d9b91cbc0",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-principiante-10",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "4b066eda3e3a847638ae577c17740bbc4ee6cec09c5211a0ed754b7a5ee2a6c1",
+      "candidate": "8a248f577e2125714749ee5066cfebe93dacd9dd76e47d72e098e364c1bb60a0",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-1",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "2a304860d132abb190d6c98c881f7cb47beb4d69f3a4c3bfe11f5b770ecd6675",
+      "candidate": "b2374cded0b8db07a0969f5744997006a52d29900080ce23f0058c95c11f6e26",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-2",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "8484492c313e6234734fa14cc11dc2d88c07faa186aecf34efc8a21257b26ed1",
+      "candidate": "ed2ddd88ee94d426fa3c1e57c0ec78c0751b3f2b8d439682c145df3ac7d342eb",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-3",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "23b5d55561bf223790eb1e3c009b22c0aaed691139766b38eb60fb1a05cc2f6a",
+      "candidate": "5d0ade0abd2d2f7f8937a90bf441069653557912dfa82557bcf80a43bf967d83",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-4",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "07f2a61c3354188dd254ced28c248acd07bd9b0668f76cee2ccf372a0b254cde",
+      "candidate": "fd38f87f7102d2bae40ab0c7f71b25df89cabaccc5f1ebf1f05f5a9d50ade556",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-5",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "2ef5cb83256336db3c2b4e37fbc542a50bf23faf28c8d4058f916f52456466d5",
+      "candidate": "f026166c7a78b9894318a92ff6ad82d60dcb67eaaec8a46e6ef085f8876417b4",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-6",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "06331cbf6e3c2e5320411147151e73d474e1a1c7643d117ee5477883d9a8475b",
+      "candidate": "6be6b95ffb067cb4b9ddd2570149d8c15bfa5535724fa3241b07947cd61e0204",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-7",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "0eba544931a4f2c0482e0b378dc18a42bff395304460f05ba478dc46f757a57a",
+      "candidate": "0a7c09849365b9592860d003f45c13d470960bb354ac270da287173176471537",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-8",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "bfa9d7dad9dbdfb2c04885ffb7c978e83d960ddb40d32ee83714e0846b1c4a49",
+      "candidate": "e381e0f0f6b575e8a2ac2a9a6476e1afae908eb453689992bf03f5cc2add00bc",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-9",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "f7ef19536f5c2a3e0413f797f0da528f73e2e2232ed3d02565c5a1a852ff50ce",
+      "candidate": "b9ebdc35ed822d67b86da400b1ef2f51e4d6b3827a650b6f4b601503369a49de",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-principiante-10",
+      "level": "principiante",
+      "mode": "clasificar",
+      "before": "0aff2bd5797a269f8baca9f9a262de0b89718c857ecf760e4f182a0c922a319b",
+      "candidate": "905af0821548bb9b8ef8a72fd58bcde666a93ca6980bdf4c7565b46f3cbf2a62",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-principiante-0-3--construir",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "c3b4373e700d7fe1ecc34e3f8abe03a86a8684529df1986ff77d2d42cd75a75b",
+      "candidate": "329038578ab8ed94b5d42e1c91564209eef87748603a03868f99a0aa8d05173b",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-principiante-1-3--construir",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "a228ee1e4e1b26f38b755cf824d1934e8ebb62e45ddb7f93f9e33b87fb01dd76",
+      "candidate": "f2ac152744cebb5a83d1e9439b0d2c8e597248347a7e754578a57c7e0895555e",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-principiante-2-3--construir",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "1629f962966e7835a6f5763610df4fd8f60a4ecae3268be5028c8cbda20fc3d4",
+      "candidate": "a7f3b98203ff75d11901b706e3042a0752c4f2e1748e94872a089ae09d5b5d34",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-0",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "2e5f4666b98a8f084bfbf526361e37cb036acbfba18b3475952b064996e42b93",
+      "candidate": "d2a36e323f5a3ec3fd8a050b14d961438fd4eb321cb3c5f64edbc5c55c70a562",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-1",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "6c90781ad58add10cb44482750f4d6c61daee215bbe9b364e3611b46c5865037",
+      "candidate": "9fc60134b58108a6cac9d11ba46c122f6b378daf794edf15da6342260108bcc3",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-2",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "c745ddbbccb74c71ace6dcf38209c7c49390cd46af77fab598b24fae3d815be4",
+      "candidate": "408006d07e3ebe55d80ed986f24673513e48305c12ba6ec30abfcb8e0c6ca508",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-3",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "4ce7367ddaa3d4ba0ebe4c5d72b8e120aa896114c426c50804543e9c2fb25644",
+      "candidate": "4b5f32ac922b8fd2dc5c2a538dc9abfbe9d9f236518679f12931cbc49a964d4a",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-4",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "3426e9fcf179fd19cd9a5625fe507e6c0e43ad69bca3639cfad470df3a8931bc",
+      "candidate": "f12d70332f206629205c3a6b415efaa8adbce6b0e2c6f884e2b5b7f06a05f2f4",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-5",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "67de08387862a61be5af9622efa596632cc1e95037e2c75c486f2f9317b68b1b",
+      "candidate": "47658eb55f4c37506b7994c2d1bd848f1d7536dfbf041f6c822204fe9f62bbe9",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-6",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "38f53f92cb83b5f3c2a5041928299061d7b04c92d9c05976e3416371c037ef8a",
+      "candidate": "106f969674f072089eac4b3f8a00bde20ed243f3956e3e6f1cc9d270acb82bca",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-principiante-1",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "11a228c19c57c63d4e3906971e8e339413c600d9aa9e81f9cc53c9990f35e423",
+      "candidate": "86eb7a3e07add11ae6303a3a0921c782ef7845c135a656912489739290b96b0a",
+      "objectives": [
+        "VC-02",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-principiante-2",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "8b8679da09f85bc193e02f7429aed8ae5bd84cf37a3ed29e0eb806bfb8b0b836",
+      "candidate": "73d89211b4202e5336abfadc25c42e8cb5bd4e5fc368c73dadb5c0db9d0cdbb9",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-principiante-3",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "fe922de1d53553f099ceec9540444e5404b3fd4f8d4b8b6d1978e1239c9879e8",
+      "candidate": "ce556b469f81417bdc2c1a7d43bfac5c373a5e053d848775b25e3725083c5310",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-principiante-4",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "a80c36c2813256451dc34002b656a4fa4450878d0455dd7bb8539ba83433e077",
+      "candidate": "e5b2e17bef622d8aaced7919aa5a37b4577eab5a5a925ed79f9fa48b8a67d5a8",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-principiante-5",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "395feeb4e740b0b342f1d1f36793e51541d855ef77cab33be74e6e70537df90d",
+      "candidate": "b1d9eaa10175ff7841026c893c1d65325bd53dc725c684b8c7c4b1649c31408b",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-principiante-6",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "380ee57663e8ee96605f147c1bc1e618a6f9610a49a9748406b7caa9c5f80003",
+      "candidate": "10247c887ef17ed6b561534d402e35bd5b2e26ea21df591cd7cb5eb4ed73f319",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-principiante-7",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "af43f3ba7d97a9e31b53d7ec781e027109212363c2e469705cf17c7f25279702",
+      "candidate": "ac7f2c5a836767da19adb0a358716e50163d417ba9f390d1d20f48ee29690e9e",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-principiante-8",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "28aaddc14ab04702d00e39150117b461382de7e157dff55a74537e008943bdec",
+      "candidate": "0ee127c473d7dcc2b49d8968c6770d2e0794c963c35938c1b78dd70e23ae0279",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-principiante-9",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "0da10ef77b88a19f495427405ae56155e407cd1a8b7527e62990f5435b0d480e",
+      "candidate": "e42fb04878b305f58032b76c8df2bc554ae5eaf3c65f97a015b18d71151f4509",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-principiante-10",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "5631b3ea257f64f41cefe515a2bf748af9e950b751eaa84f10b4dfaa47202449",
+      "candidate": "a168bb1f6572c810cda6b133103da942bac15097889128ab8b0cc6ffdeb769b9",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-principiante-1",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "f0b03c18d64a740d079193468f7c8f607e0efd0331e55466c801e5509715c789",
+      "candidate": "dd718863406ba5da6c51867ea00acee18e352569dd5f6567edc30ca979579c0c",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-principiante-2",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "7b7707b1679730854753684bf63ca64fec8eb27e203d28cdb46cc55dec4c9cd3",
+      "candidate": "ebb0f75853e97b7fc104b18edab43936ab778950c77d819ed3aa8203ef1acba6",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-principiante-3",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "b7dc83d1c86ce72a5b7551be6c3156f9974574f42a2ca1d7e364da18166b4314",
+      "candidate": "48e624f7d14decda05f9cc091b37810e46876e037039262d2cab5299aa61dc01",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-principiante-4",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "3eb912cbbac608515513b54785e28e7c8384d835d2702929df0f93efd34c44eb",
+      "candidate": "465a7c21cd7764571802b6774ea8c3cb9f75a0c01bfa3d5baad777bca0ac3e7d",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-principiante-5",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "d92a2ca941c85c5bb62d0f2f3a43f5160f9d88ac30074c659c97936cc929db64",
+      "candidate": "9f6ef05c7a3447213a7f931803be7e4c09ede5691a77ef5eb14663a976cffc00",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-principiante-6",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "06550c06b54f91bc70398616c07e576d412c1e22dc0c3fbaf11d8578573d3493",
+      "candidate": "803a8ae2a6768d38647149514cb4914e3d7c6b7e72897b1d328d909d771e9131",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-principiante-7",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "e3b2d32a3f056a582e985b878e14e3e2f90529eaea8d92220a283187387120f4",
+      "candidate": "b8af35f6a7a735b547e7f51bad497f90352b391ceb48aa11e69c5410699a3c86",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-principiante-8",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "4f1bbe056f1afc950c713b4fbf9565b93dc72654d3e1548f0b208d386bad7f8b",
+      "candidate": "4f6dbb385b41d8f44a49c4feb409a9dc40047d133ecfb272d97d639d58cba92a",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-principiante-9",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "19e32c0932c9cf0b272e5a8e5e6938fc3ba097e231cefc446e7d156a23f259d8",
+      "candidate": "ed40b904cbc121cea88945466dd1de957225c16163906251312b96e2db7679c6",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-principiante-10",
+      "level": "principiante",
+      "mode": "construir",
+      "before": "67052548bba5f6d7f69bfc0389af38787a423d96d2703e90f7738f60284730f2",
+      "candidate": "d8fa28e6eca7888778f585b04cf387b22d149660ea36d351064e410f4ff75548",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-intermedio-3-3--quiz",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "63e945765c6a0b5b92caa7ca7dc69b19dea3b8193c5c7a3d33b264ea34ba23c2",
+      "candidate": "b147d6c3a99e241a4ed518072e6cabdea2cefed0e62ea8eb5a1d88e8e31cc79c",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-intermedio-4-3--quiz",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "08422ace8ce0374b87d98d66c4299446c6931e9940abcc0906f1a240085939b5",
+      "candidate": "af127b81eab2a044e3bd29c75037fbbb8de4e07cda97ff40e6b605541052fa7f",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-intermedio-5-3--quiz",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "74172887c2205fee078958035846a9c881380381a802beac0cbfec8d95e348c3",
+      "candidate": "f7b57247639bfd16ae26eb5514664efb6a02edd7a0934a8b82330d6e703ef0f0",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-7",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "004e09a17a6bdd0996b8f93464c4ee6c2c6211b91bc0530b1509cb1769bc22e1",
+      "candidate": "851e3ef72f060fbbc1207c1eb6d2a412e4fc8a2b9ca2eb2bd90d206e3a649f67",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-8",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "7d5a7a6bf949d650880eeb367b0055657df814e05ffad50e694bc32016b9c695",
+      "candidate": "f44a5806d33e0cff06c62e8204d62169dff23c2395cb8ef3f48db0a86112078c",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-9",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "77f25a455cadcde88d2cf97fb0b8cb87ed13533dd6bd1eda882c7a4a75e97f2e",
+      "candidate": "38001e1ab3afb5368b280f5ef3ba11b23c55b55ff49390f2810fe297ace67c60",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-10",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "778a0315db9e6d42e09a6ce61c372f65d46c370e1a22d763a7c775fa22d23090",
+      "candidate": "83cb6a55acf99bd3f0a03b1de32e33e4bc03d4087f101bff159f1e9040ccd521",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-11",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "5fd0c70614a90e99d70f4361bf4a8f2f35546dd3ddba0e523e2826e14b57ad77",
+      "candidate": "b6293a4c452986cb34c6c5e2be6607998dc04ba8d64707c9d70733d8c6730faf",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-12",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "1118516be54d6b567b11cf53400169929f7e47a465faede51189d29d55a8354b",
+      "candidate": "d2eb63e6fbae4898084c163b9b65128aa0c17a2775c1b30c20912000f9764d2f",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-13",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "8477de28fc7acff7efc862c2399607ea3ea52dbe18e05e6cbf48b8ac5837eba4",
+      "candidate": "a91d7113f6b5312266565828d0f52988f538b53d7d388cb679eabff1fe345cbb",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-14",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "9c6e0f1c92a6c07f5801e65f482d419d2d067cda9b0dc45b177287ea0fede6e3",
+      "candidate": "6c8ba681a9ba8756eb01ba6eda9ee5b0f1650ac46895e0eb5d8844b12d6b13c2",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-15",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "d06c422cf1ece260b9cb37634d21f578a4c3094b07603b6cb876fb16145894dc",
+      "candidate": "6fe0ed1175f32875d38ea21e18ced70f4c84bbd4705c9ba925f74518d552b4c9",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-16",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "2461f9b1217efbc4d33632181a786433264ac3efe9329095cee66291bea3af2a",
+      "candidate": "d82ab5f80b13ab3193ec8f93d7646aa8fdf23124aafd0bb3abf123be0f243afa",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-17",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "4af6537a11d372c454389554253676904839a2efcd966656b60c059c43f772aa",
+      "candidate": "80427b7085e11fafd8880caafe15ddce4d20b324a74a1ac8821e7d550771a3b9",
+      "objectives": [
+        "VC-05"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-18",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "8874ce76e8ecfd24949fd98633d52b9c7da134c4671b843108cce0dd0fef0b14",
+      "candidate": "2fd39b550549b8ef6d30b768df5c3249d14f7ff76dbd342c8a354aab14f2e784",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-2",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "b5e7cdae5321494628742a3cdc835efbcac0f1b34d99901edadfa7093ba90785",
+      "candidate": "5ca2b7402d73ece27a22d613ce538a8d4eaad8dd67e8826ab2c5dcd6357fb9ec",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-3",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "a4cdbf3a39d5f60356a5820c54bb8140f5cba45086f6e1f3321e1751577f0bc8",
+      "candidate": "099487cebe864278ffe5381b76fde1ba9d901bd765ea93ea080a10e063a6593c",
+      "objectives": [
+        "VC-02",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-4",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "e5427b423573d4ed011d2c5bb6cf945a90324b91666de303c8c903a6390c2b53",
+      "candidate": "566f13c31f4786a7c04034cc5e95daf377d99c7bd62d8e77209125455cd764ae",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-5",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "66233f41b65955039151c6e1d5e618a405f3299ec4d0639909ece9d23694bd93",
+      "candidate": "7cb887a8f093ed8618ce11b3c247c811ef0587dd155ef36bdf6422bfd12e4bfb",
+      "objectives": [
+        "VC-01",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-6",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "4e664927cf8ba98e57c49c8648bf74875865442301131ed8d3a5660fc8d82476",
+      "candidate": "71d8b80da368ebfcf1793e77c64c2acc8f9be4f39283ef49d063814109416655",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-7",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "4870712fa05fffe20de01f52f62234bc9af9b3e1d71f516cba21b7f4f1249567",
+      "candidate": "af2184d8b2781aea987cbc7dd43190f0ecc865a5a17a669316211dc85b5eb6fe",
+      "objectives": [
+        "VC-04",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-8",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "bbac241d791decf1a3922c12ffe6b76d9099dafb4cce1dbf3fbd05cb6f046b9f",
+      "candidate": "2e7331bdc3ad1ec76f33fcc6541b994fe37d94bc39b1461f4937b407ad385767",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-9",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "829924e00a1a95ce1db3130e083f6390265d9ff1ecea5aef03d6e953c7b68371",
+      "candidate": "af221ddb4ea7c87e6b7ca8ecef51aaeb72433ac45edda73229eee97dbdcb79fc",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-10",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "52b3a38b18e9f023ea6ab0154d3e3ba714f93b8c61fc8693746583ed977ff434",
+      "candidate": "8d4918016ff0e37e98edc0d6f2b4cc52e0687ccc31c1c7cd2901c67cc7596ec8",
+      "objectives": [
+        "VC-02",
+        "VC-05"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-11",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "d763e08ded4e98afb89aa5b24cafcbae725520eccdfee3723d58e95c34443ed7",
+      "candidate": "cb3a85303076cab79695b0fa8a23df92923648778b3a2b343a39ed5db2c4828b",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-17",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "ef6bbb550f95a46491ec9b905435f737d1292210cb3b545a434d08dc3c348800",
+      "candidate": "39ce95304d7ebc61473a2ececc73f08ce3a27861173016214b38c8fcd4aab2ad",
+      "objectives": [
+        "VC-03",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-18",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "eb8f8000765c5deb1b746015ec5ed1228980fc68287ce6453810827c9f898e26",
+      "candidate": "91ce18b4ab8b4f7aaf0c613cbbc0146f6ccb5850c7a9edd575c8474615742d21",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-19",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "bf1a19dfdcc8a5cb08799c74b33eca0591ad642cfb430fba2108d08b59190d36",
+      "candidate": "757cdd240dba1f99c87e3ea9758e514575d6247ce5f9548bcdf534b45677d18f",
+      "objectives": [
+        "VC-02",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-intermedio-20",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "1ba8eb6cc33bfd1253ef4d39e93ea0fdc8ed2c11d4f442fdf1dd4066b96d0515",
+      "candidate": "b0654628edb886b5ed4baad289cd786bd2dae84c113639bafc087219a3add9e0",
+      "objectives": [
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-1",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "c0fc98cc28a501c2006723c1bab518b5aae904ae1c44300985c5a4c0ae46f193",
+      "candidate": "fc8208d9a5fb426e194dc0a1e8dae094e3b96ee77e47912200dbe55507ffb10e",
+      "objectives": [
+        "VC-02",
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-2",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "48f3a74488b9b778b602fddfc377af84c4f211f4011bfe3a5440a253df3c8b2e",
+      "candidate": "d7787df82f4fc7b6ca500fb13fe415d0416a68fe0cd902d32dde157101c9d1fd",
+      "objectives": [
+        "VC-02",
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-3",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "467776815333f483b1f3596ba6ca7c0a412838c123d751a38cc44baa92eaf858",
+      "candidate": "04a52b51a2bce9782a654de07936dfb464f1e568676a0529676b86fafecfee17",
+      "objectives": [
+        "VC-01",
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-4",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "51cbdc66801b5dc854a92ef416f635eca1708497e34e75c328d68f0e36a0568e",
+      "candidate": "088534ad502e7f69b82794004e3bedfa7c62b40af2d3b67790b065a730752345",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-5",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "7a58cae1258b5512388b08f35813bd1992b6ae126da35f575b16658584d0fbc6",
+      "candidate": "300819fec81a6716349895a3155afbff81ebd4950e3aade205fbe790097ef560",
+      "objectives": [
+        "VC-04",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-6",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "ba99019990aa324dfb97c57c406e034184b9e1096162dc562a370d34589f7ada",
+      "candidate": "cf0ff128a0350950db92214d88fcc3bc9b9833a27c0cee0665fa98d1c5e89bc9",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-7",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "72745800b6ff4fa2ab22e527d3f58c55b3ad5ea03c9f48596a25457f7e25f8fa",
+      "candidate": "d8a4bba076ed0bc1b815b389d66531535b884f0d629187bfc51d36613e9b7e34",
+      "objectives": [
+        "VC-02",
+        "VC-03",
+        "VC-05"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-8",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "666c0c24d95ddb5c59d94ca939d0342a8b2e4d34e6617ebe1026c46f1bb1ef9e",
+      "candidate": "6f1d5c74cc4bedcedb0d43fb415d55a7f0e0aae103c5c943c4c03c0e33e09bc3",
+      "objectives": [
+        "VC-02",
+        "VC-05",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-intermedio-15",
+      "level": "intermedio",
+      "mode": "quiz",
+      "before": "51daae8c4a6a1f896e985d7e5618da555167d1f9e2fac215c3938d510c328aa4",
+      "candidate": "7400bd614025fc6fbb3d32e425d0dcb65fd2c02b76859d92b821830a58e54a9f",
+      "objectives": [
+        "VC-03",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-intermedio-3-3--clasificar",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "a607de4372c8942fbbff94b3c8951c2a1ce592b5f7312fbcb1f18354df1981d1",
+      "candidate": "11c87ad26eed2dda6fa45959194d82523cd7f16c4fc869e88727c8eccb2551ee",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-intermedio-4-3--clasificar",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "1e25d801f042a5c06afee5782902842c882e6c92eea17b27db6cea9c5c5acc1e",
+      "candidate": "78e7f427e86e5d29a06dc41ca4f1ded10505e0d204f17eb5376504c9d00b3dfc",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-intermedio-5-3--clasificar",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "e610ded8318acc4b3f7f55c1f9c2162e3e09ce065a7aed7d7fdf5e1c3a69d038",
+      "candidate": "6624a6f749b52098aa9b1facde18fac29a7dbdf2baf35e5a14b1cb45e0d384a2",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-7",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "3c20e7543b8a5b609b14d483b5dc67008865f13ffed4d7c93b9e9f4ef692c705",
+      "candidate": "8239e5dcd042918dd9f9d59c8cdbd9bf7a7121b2795578127ab3d74729ee4df5",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-8",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "88f4e037fa4962112b9c33e4291269ee745840081fec256a6ba5420b0829d233",
+      "candidate": "c562e9641d8bd3fa805c7a06c8a349aadf9db455aee8ee5f7457dfa97b0463d2",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-9",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "d5b0ee764864554100e58792631c5a3ed473d774e6a4b67f0e301180adf8bff9",
+      "candidate": "626a236b016b7e32af4901230590a850a6b9d36be155b7885b974bf982c22c11",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-10",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "17e1c058b55cf3c4495cf2d71fe76af2e07122b83f0bfbbcd7fb3de4e9ff49b2",
+      "candidate": "6d8bed71cae28c34cf8207b094ee064c850ce079c0a77000ce016ff3fe846ac1",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-11",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "4590189fdb06d7c29c231f144e6661d1353565784c15cdd868726e42cf45a0b1",
+      "candidate": "a11421a53c5ae4ed8a9deccd32d15b88871489d44a13abb22f8a6996faddb02b",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-12",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "c8b15c7fd130bb7573f286a2919d2d691005c01dc0af60add6460cdb0a6b9858",
+      "candidate": "be964d99400a8444b0d653bdc9c372aad632af2d4b5b7e1a988b3ea1c4ca4cf2",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-13",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "75fd3a307f2e096cec0ab7dfaba7aa0f634be40c01f844364930c5e9fbaaaaf1",
+      "candidate": "36501b044b0c0bb987759cbb34a1ac8e21ff5a7c4fefd09e54df16353110d946",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-14",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "5af4ec631eecfedebb863417589f79b202c295cbcea7f8b83cd5978cb1c838c5",
+      "candidate": "d0172d1c006b897a4b2d88f359412f19f3cb28f9a9f3b7f2218f87529f03341e",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-15",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "9b92f34e2e439daa378c5cac3620eef724d0e3df3b28ab1435dcd97f093697cb",
+      "candidate": "2f33378d1bea76a7a8d7614a135caa6b3abff0254cb50eb0e5d3585ab193a847",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-16",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "04633075b1ad78eacf62208436f735fd45aaca6debad57c26ba031e5b8967b4c",
+      "candidate": "55b0c2d4904a93b6598f2a8d4ef48eef5ecaaf21da7bb35b9eca4c8cdca8b84a",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-17",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "1869040dbd8b978ca05a61f3922c36e91436eae882daf10481027a9f4cfe0200",
+      "candidate": "8b92a33cb1ca72a53fd0fdc92579b6d50e38c6004c1e6bcceccefe2a86c17d8a",
+      "objectives": [
+        "VC-05"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-18",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "ee7374c4af9146486efd1cb22405d23de3d6a0600c135b73b76a946978e1da61",
+      "candidate": "60016546d1ba8e0aab99c6f687fb095a9bb444de84e9fae25988024da33acd8a",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-1",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "061fe8cb4d186337dc05e09a392830c7b4f70998dc4d5f3bd96e81624be88625",
+      "candidate": "9113884a5a97a96dfcbb13a04c8dfd24c9e8992be45e8351926927fdaeaaef36",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-2",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "317fb187f6a26e29872b614b6d6f628207eab02830537a5a43500fc10574c4bc",
+      "candidate": "96fd2526b131965c2f012a3d7a7941f9a89265d564046603fc97914a65c67ffc",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-3",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "e53670d32b8d63241feb4c954fcb991817931f56abae48128fce6c5b977ca216",
+      "candidate": "e24a7b77091a06f6e5ce215573321b6e58e6b4b635515eed0ce138e5a6ec7168",
+      "objectives": [
+        "VC-02",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-4",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "6d3a6c2ebc24317e6b2299d8b81776f3457903ea45ab3d7f73a6b36b7ea29f95",
+      "candidate": "f1bc665dfe7fc6bb1e5fc3927a0b5af8e5595ff5ef1262bfc33fa576354d895d",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-5",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "1f44a8b2cd9c8b9bfbef2e4b5b52b0731ea348731c274554a1c3ab883f9583ca",
+      "candidate": "ef33ffc29b8c9a4f250e607a5255e388cf904f975982af6b321aa7b0c5ad1e50",
+      "objectives": [
+        "VC-01",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-6",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "156d4f56bcc9830f904f6b5dfbe797e07cec97604f16ddc2d02d29adc65bee9d",
+      "candidate": "41baa5787ab6d71cb1842ed5abe4b4c33de77dedc010475ba46dc2cfbfdb5d27",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-7",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "385a12c6e86e4f5f828efde39a37d7b443d7c4afeb10cea51805081c7480540a",
+      "candidate": "c4f49a02f11dc51a4d2510c1777382d0bd43bea08520e55d5b7f1b9416f68592",
+      "objectives": [
+        "VC-04",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-8",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "dc17d61e3c3f7f72605186e12823f4e0dda8b5c41e29496251d08a98c73d5965",
+      "candidate": "e150c91fbfe9a1f2d4073e7a255cfd22862f9cb4504771cd6c0194e9f1632c29",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-9",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "3e72dd5bbc9e029679814e654250789294298935ef7b1f0ac98003cd7eca777d",
+      "candidate": "1d4c38c37682e39425b8c69b94061a81240636bc817107e1fd42821b247502f2",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-10",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "d8438b9f5dd1da77f3a33c6cddf4074d34f2dbaf39a52397d1eceb35edc70eea",
+      "candidate": "1071dcfa04bd7306ead2d61d956f2248f140131d8ed239b1cca72d717552a0f2",
+      "objectives": [
+        "VC-02",
+        "VC-05"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-11",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "fac3a5d9070ae2b49ae67fa34e072cfa26a11974a3818f25cbb4bc483be5695e",
+      "candidate": "e075afcacf61fa8cfb4a3a255cd54e66c261bbeb0914d6ce6c196ffa15cc5f09",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-12",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "c5d6ca1455b789a83917c282334eb3c801af46c46e494c396755697603cb4e33",
+      "candidate": "3629e04afd075c8a195d855f1875c56a72187b53dd2943979e1771aebc34b000",
+      "objectives": [
+        "VC-05",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-13",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "c000359625f96ea118d29da1c7e203bbafd1ca16422b50cbbc11313dfaea9ab0",
+      "candidate": "3b764e39150312c5c8a0458a5431cdb4b484c90aa1eb552d2ee439f06678ab0c",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-14",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "05a65849dba87104c6354afff0799b0c113012e67c7a7a3b82594e2f84cc8ffb",
+      "candidate": "2f3b87e3f07dcad3a35f689e91f760da71df98eeb6b82d1a5a8d3fcce96afe1b",
+      "objectives": [
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-15",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "b987fb5e08c98ac79e1ef4e069d61a3aa9e339b5802bb2d6ca05e1ed2b6c3510",
+      "candidate": "1ee3e1a2a06ccbaaea09279efb90e07ea8026820abf9d36302982b415cd678e2",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-16",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "54d43bfcf2d82ceea3bc687208ce3e62d1f738455e88e2808dbd32e49f88f22f",
+      "candidate": "ede856b211e88458d58c1bf0ec9753ed343115f7c02bdf151311f7c2c567c175",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-17",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "caee293a3251f71f3dbfd06ea04280be5e533edf02264a1b6fb7b3070aa9d2d5",
+      "candidate": "72107fb3be235d4142ec0bd03b553228f6e16a24ea65691e654bcf78e72c43c7",
+      "objectives": [
+        "VC-03",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-18",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "9f58fd20f7ce889f693b8da4cc47b2e5f89efb06f8ff56ddcbfcc14d0a9181f6",
+      "candidate": "831dc4b7cde0df298ac9530956686161d82398ddf82b524117eecfaa89cfd6a5",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-19",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "a9e721ec89b28c77d29179077e29d2de2708dbf3ad89a4d69b1fe8bcc2495b8f",
+      "candidate": "8b121dcdbd63a9a2bb5be5ef90987ecd687879f2f67e09d820e82d4378d22d48",
+      "objectives": [
+        "VC-02",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-intermedio-20",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "7fe68a0a67c8df54fba695d6c4fce499f4823f5120df851a74fc216013fa12f7",
+      "candidate": "6f287cfa6e4154db122fd295077f23dd2e798c20a749f32999b497c352c50e09",
+      "objectives": [
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-1",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "61e99e17b037b7fe49a95f93f58c5fd5ae36c7a6fc95256e4e132d8ce2527b42",
+      "candidate": "de7a826b77117487636a2551705f4b6a0b51008514822ad52bf8e34fd581dca5",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-2",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "a7ac4d1a1da52c489f9e1da8c731dadfa440c548081441ddc8b480da7c9a7eb3",
+      "candidate": "260e344fe2f8a6eecabb7c8e6eb82ff32f698caf782e9cb56eb018259bb1dee8",
+      "objectives": [
+        "VC-02",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-3",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "fc77276556085e6f3254251dbd7e93b905ca193c0df2815964f8387188c745db",
+      "candidate": "6293645016f6dc370bab2d7788fd01f64bdc8960e8793de271270f1ca0cdd189",
+      "objectives": [
+        "VC-02",
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-4",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "5701183d87c25b77a5346a32540b77dd8fe69894fbfc81c685e45454937d4206",
+      "candidate": "c26bc75b13cc59c389052a0ab7bbd2c1910993d185467d1802da05e92d7ef504",
+      "objectives": [
+        "VC-01",
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-5",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "88e02b2f1d09d76a7462cc6704628aa9072e0e32f655b375393f9f17dc45a36f",
+      "candidate": "0f634380268cca4f7a8e62b486bf8cf02d0c63d8fe3b925310e979617735686b",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-6",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "1d42557b955a0702039485855b104c57fda9d12cc01860e488d8a5d8a2d5a58a",
+      "candidate": "4ad68c4148b7c6ada78a7c6906d0a94a38ed97da2a67247b2b2179e497273cd6",
+      "objectives": [
+        "VC-04",
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-7",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "2d0d9ff1ba9f5e98c4024a1a5bd015d065fa606d26738f8c72d915225f9afd82",
+      "candidate": "43a7b757b352e827d7367a3cd04a058e13e59b148a62dee96d6ec76d906a1b64",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-8",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "7c30eb677ceb827c71ec8428f56ee0cc2672bb33ffc6337a95b84d4b1dfbcd3b",
+      "candidate": "0c0ba088f15a08c5747938cd1aae3b4111b43065d6a7b3dea6b6c22663239ae1",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-9",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "22133952d84477402e097f445d0cb9f524ca421c65e7d2a7005ef274e55695ad",
+      "candidate": "dd7d6182c7a780da9d2455bb4f8de8ab071b97236f4d1361a49eebd57a0275ee",
+      "objectives": [
+        "VC-02",
+        "VC-03",
+        "VC-05"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-10",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "abf52cbb1e021bc826d0069f352e319d4b76e5b30e5e8b87f304018dbe566a83",
+      "candidate": "e3f3a450b99492a7121fd2fd8ef877252c38c39c5d8a241dbd4da8f8afcb5c56",
+      "objectives": [
+        "VC-03",
+        "VC-05",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-11",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "3fe9eea94b44b83c84bf3275144762035966d7b9e807272598547a2a6850164b",
+      "candidate": "d452666e91ad6eaa3bdb59fb2ff55844c43ad7018cba14a058cc1ce1fbfc2c08",
+      "objectives": [
+        "VC-05",
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-12",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "9dbd3ab58d97b84cf9a3eb657ca471d4a27652bb7ea830152815d72e9545023d",
+      "candidate": "053cb93242047c3d8f2210db741892f74ff9a497044da2c052d8cc8451b9e101",
+      "objectives": [
+        "VC-04",
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-13",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "9c86b01bfa80c91d12448bdd829421a37500bfda3f4ae5ee6a09fe414bd347a0",
+      "candidate": "13530c3e544548f73b7d508b9e72ed8c44c63ef88d502b679805aa7ad23bf52c",
+      "objectives": [
+        "VC-03",
+        "VC-02",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-14",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "0da19f0633c3a94d18d21894923c29894a8efe2d8f0da63db74d3d108f38e993",
+      "candidate": "aa046bd3040e95fc63f5fdf8de2f51d3a6f206db7cf2dd4f6a47bba7edc9b09a",
+      "objectives": [
+        "VC-02",
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-intermedio-15",
+      "level": "intermedio",
+      "mode": "clasificar",
+      "before": "3a011d0163228cb507811995c038ab562801d85975ffaf0006610583fe7ac8c6",
+      "candidate": "490fd0414d2f08bb33914bcb16020ea8b18d0f1c3b542c4d884c829b4d1e6099",
+      "objectives": [
+        "VC-02",
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-intermedio-3-3--construir",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "36bd8da64dac6ddbbb44d7649e69e76aa0143d71603c9242c05580940b8f15ae",
+      "candidate": "de101561958a419a2e92503c3e845b274c4106d73faba44dca9f6317711c08ba",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-intermedio-4-3--construir",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "6689bbe189c8eeedb63ae25ed4bb0336375c5921961d8d14423b3cfcead59c7b",
+      "candidate": "de9e673d73488645aec13d7548a13c46b757d92f4b3037d2febafe72e2e1c38f",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-intermedio-5-3--construir",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "aa88065495fb3861042aec116d8af328fef61de1ce4c67d120a6011f1c495871",
+      "candidate": "5a046ead8dca4fdbbd9411e4398d5086e06b872241333c088a835743172dc9e1",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-7",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "3a0bdb49f40f81543b2fd9f56faa2532c6cf06f41ca155a75b8b88cf84535083",
+      "candidate": "7f658a3acbbc97f9f128b3132ce361b4867890a8ed5b54fe2b62be34221e25d6",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-8",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "fb2950dcb413f4d7c1b95950e6078fb11e64ed05222095d36549733cab118efd",
+      "candidate": "32879d5ec83cef12ed386c9345b9d628c580fba06b9fa6604df75cf9d316777e",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-9",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "da2c5bf5e29ecd1c453628eaeb84806e97a5c30d5c608adf6ef3714c614ccf41",
+      "candidate": "112155638ee8e37af8146be75bd897c8c3893bdb07cba8f21862f59fd4aadfd8",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-10",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "bb3a0d5f7784eac07c78aef739fd0689e6265f737871c8dcc916b7ee33928f60",
+      "candidate": "1ad64a8c76d431751639fe9770ef1413ba250611b7e471fc54b0d88ab016e1c1",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-11",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "85127960d1d1fe81201c9d10194389050fc2e9a6af83909f0e89c331cabff773",
+      "candidate": "5b803e3256606cb6929bb7e81670022e7672ceca79459cea0aa26255378948e8",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-12",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "d730da7a0d48f5caa5773a1f322fb76c4ad83fc5d0904945d5e0cc5fe8d31ff6",
+      "candidate": "9fcb6838fe159c452eb4cc12d78adba3f8f9fcdd0e5775409967235fa2e18906",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-13",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "c296e8b42e4fd0f926ac6fbe948698ff39d8d72d1a7b80de074e66f636b089f8",
+      "candidate": "db1991039b04bf24f2c06319fd5cf460c651a92bc86c494f35ba42cac31869a5",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-14",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "dec70185a102d6e73c7ad6575d6b215836725c4edc35249e5da3eb9571cd94e4",
+      "candidate": "e34afb55558e6e4bd5915246d7cad31b8d0b7dfa5f8038ba9fa10a54676d2f2d",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-15",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "bd9d19d6bc6fa3e11229a7746ff6d0be0c5d7cc11e4e052e46717a207446ca6c",
+      "candidate": "29d1497ce061be6be7dd5040729b58c0dcbeec75129b680f750004be15461cc6",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-16",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "371a0b59ef380989237bedf7e43342854d6da692ef75127833c550f380e889b2",
+      "candidate": "3c6462612d8420f709e03bf0fb3668797d5ec08838a9321d9c1ef60e14e98163",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-17",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "9996129aaa503156b9b1b89be6d985e01e9853916cdc1ef9bd288629f2c9d723",
+      "candidate": "22df3d25313ffa6435e3a957e7da9e23f9d1647b58db2fbedd7d533fec6794d2",
+      "objectives": [
+        "VC-05"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-18",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "6539ab3c291c73de57d2c3c50901fe2ed8638e0cdb80f98dace1e9e0184fdf47",
+      "candidate": "7bff70296bb04ef86751d90ac4372a16a6198bcaf745926073824613bf233207",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-1",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "80826477fc0aed043a8891e8f5981be6ee99ff38993b692dc2864dee2a450d83",
+      "candidate": "97ecfaba917f64853a88721c7ec5f3a762a42536facc1adfacc6bf1bf701c926",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-2",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "f113d74beec345539f15cf96010844ffa4ce790b66bdd0a8898a620757763c04",
+      "candidate": "9d4f8efd13688f93ad9b81002a6c76d70ce9589784b0af62cefd87c9a92a4a5a",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-3",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "d3d8285b8526916b247b0485f9b87de7b33e98314f19141fbaf06fa86a3a665f",
+      "candidate": "fb6c4f7d6ee297be944509c245569d9b149f957332cbf0cbab92d8b657a7faa9",
+      "objectives": [
+        "VC-02",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-4",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "8467169b97fee7f854240b04cc9b4a9a2fe62d168684d70297f419cb306e09e8",
+      "candidate": "f772f14269047bda2ce10d63352f419f6bc5f51f4964f52b4962a8fc8c5b4599",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-5",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "06930406d32dd621ece0df1282452c140521601dd3c5d3ded0dce8d1d791d1ac",
+      "candidate": "6e6e77436fa3d2a13e42f5770b2c82d2e287f7487989e0ede0731c882c77b81d",
+      "objectives": [
+        "VC-01",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-6",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "bbef879005a31ef071f52b4b0d8c3e8a24b9b26712ee8f9c2ee8cdc29dd63d78",
+      "candidate": "861efc746d62d9621bfa546ae31741844956fbc498081cab483f8a739a32bcf5",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-7",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "1bfdcd206c6a4ead18c3d4376dfa9e70393c8a6f2c09699e4e33846e8225fc9e",
+      "candidate": "bf98abac4cc20dc1acd8a79d8abe36e19ded6f45f93c2a2dca8674bc82de77d2",
+      "objectives": [
+        "VC-04",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-8",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "662fe8749ae5c024e9c8672f82c17b2162750808aff71c58409dbe2dfe36a433",
+      "candidate": "f964b86d4d394cc0c5b1268b9a1df4b96241473de7e257b165efc292a2ea1475",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-9",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "66e4ff68a1cbaa2331dcbc53dc8dfda3980745e70e305de40c7b5d969e4c19ac",
+      "candidate": "54fdf9bdf64689948840829aea5a702d113efd35d7eb8f86e1a736e593b861c6",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-10",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "c9c066344ac2ace881f4ce9431cdd1b9dc34410f510715454b6e642380d6814b",
+      "candidate": "dab3aeaedbb3cf1a9bdf7c49715f82d4c2db59e394cceddc4e8bd14e86cdddec",
+      "objectives": [
+        "VC-02",
+        "VC-05"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-11",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "4db85c48f201ba34d4e06ef5a5801b93ee53ef0e53fc698f9a1cfc971a326b75",
+      "candidate": "ea60d16415d47ca2d6ba5fda0b8286daaaa5ef27511ba52153fda97e8bd3acc3",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-12",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "b038f9320148a015d13216fd0b27f0069cbd75fb0dffd0bfa4c29d898a2a3c46",
+      "candidate": "6c53513c637bf53f836d5343878fc346b1e14ca10d51950ae72c0fc63a345ba0",
+      "objectives": [
+        "VC-05",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-13",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "6175cb9d45ad49caa78e4f720acec018e3de2e23559ab21b807a41143caa63eb",
+      "candidate": "e05da51e05e0d756ab560d43ed1e5e023447b07d014edf2dc4b734c3987c8d80",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-14",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "0fff7ab70b219aa67a09fb8a203921340864501fa356633b6c0ad2104c82410c",
+      "candidate": "a2c484349e43f8b89b7e572e47f9690ce21200cdc1d2935a172ebc114cad29b3",
+      "objectives": [
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-15",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "caa187cf8b02f962cbc1482d286e56224992b2d24c034d5d80d6470627bb2278",
+      "candidate": "e03616c89c616e0a7eba0882afee12a7b84a2646432ffa483163164a3fecb3af",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-16",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "594122f2ec3d572dfc7d615a0b41f000358f3898d9a0591ba63034924fca775a",
+      "candidate": "991e587423e447b24444abf99ee9f0dd59a02328fb63076c1740d3883f595585",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-17",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "c0fdd4af117f5abc16851f62a78ffaa2b1d5b0532e6e064cc810df6f10458de9",
+      "candidate": "8e114435a645b41da3bbc1293a3acb10eff9014768dcec557302c4dc884fff5f",
+      "objectives": [
+        "VC-03",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-18",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "ce6029482f392f7bbfdae8aacf8b0a5db002905fd0e971fe1f839d0293936332",
+      "candidate": "23a77cfaeeddc7faa776c22e47c2a7b6101794f5b2a07410824db7bb9f261926",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-19",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "4f710eeb3ce5b832d2f58e6aa6660cd8949816fec03d1eee41ba040bc649614e",
+      "candidate": "5175a6e13499dd298003d8e9061044434e17ad8154114078230e23c1e1cb12fc",
+      "objectives": [
+        "VC-02",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-intermedio-20",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "cff8bb7db000ca0746839c9b0b4a537440f4870b96fd88e3971c35fba8b43b51",
+      "candidate": "7e77bb9f4ff9dd665ac993706bd065dac7b124ffd21421ec0fd7de17945febba",
+      "objectives": [
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-1",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "bfa7e717955bfb82ab513739c981640bf98b02fa4b27d9dcc53f4931ff3c1655",
+      "candidate": "427e16aff7dc5789f9174d7ff2185dd3d04d4707c344586831c0e683a68cf4bf",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-2",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "c033e443f5fa0af58bb8b4289d75a45c6dc6373be0260cf76701b2f735ef2a9e",
+      "candidate": "55f4a92d8bc7da149667f7dddbbc86bd8b7203ebadf3bd1502f66d0ac3cf2471",
+      "objectives": [
+        "VC-02",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-3",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "84d362a181216496d3d40c5bcd1cff17db5d6ee70ac99ec8e25bf850ba3609ef",
+      "candidate": "5a53847c681e6439436f960176118023b3a4b566a004b37c9a9546b799a6b041",
+      "objectives": [
+        "VC-02",
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-4",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "198cb59d13b66a66d83544a88bfae84881318d4a628e1454c9a3b442dbdba9ae",
+      "candidate": "bb15a7bbd6118beddf4fe01127eced09934009d050a130cdcb13a2f02476d86b",
+      "objectives": [
+        "VC-01",
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-5",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "0046ed6d0b5143ca17c1fde4e04e4c2e2b37759a921e996788f4b660c6d892a3",
+      "candidate": "cd7e3730536841b3a5ecbad81a36ab02b27d60b519ef3d2148f69f6eb9a57b0d",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-6",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "63071a33b5d64cd69af60dfa897ffee67089281622015da54b4e557d27ecc5d5",
+      "candidate": "a13c21a0154a35784b78ab91f7788bbfc9984bb5a32b3d5b3fa31417be700718",
+      "objectives": [
+        "VC-04",
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-7",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "b7b64e592151b4b6839ece123006eebefd03175a5c5bc744d0dbd5d723c8f6c3",
+      "candidate": "672e9bdf3f7e99bf9cf3796a9f942f01d3bcc0787374aa7f772c8e34c1e34798",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-8",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "76ebc9565a4f5ee0563c807bbbd80bef22043b704e57634b15a5037d27d400be",
+      "candidate": "c1e39cef04a752acf38f09ba3a95bb0ff52ad03a198976c4f0777066d8ee3bc7",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-9",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "f0869b3095c9cb4f06dad7539cd565fc555d8d408f4d340226e171737fe7d72c",
+      "candidate": "fa45cef01d8e14d6c1525beceadc9a68dfb1776465a6f48b8c3256beb9610d0c",
+      "objectives": [
+        "VC-02",
+        "VC-03",
+        "VC-05"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-10",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "19f1b0d0651bff1f0e92c7546ddd3ada9d727500f3a27700fc6ec39744364e91",
+      "candidate": "fd2ac0a65d06196d98effd8ba9d4b74ea7cf175ae643fa3953dc54090e464727",
+      "objectives": [
+        "VC-03",
+        "VC-05",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-11",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "3f9c21f3fad806f27a7a8aeaad23a7c332b80f266d358baa932d6d5a5822e950",
+      "candidate": "44942c684f34b4b92dc940e112bc31bbd6efb8d8a400e85f26ae9f3e9f3aecbc",
+      "objectives": [
+        "VC-05",
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-12",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "b75084e3d8c0e7bdeff3d132a20f9de4c449d18d07f8559a6a9abdef0008119d",
+      "candidate": "b01e55ca5a60b94c163dba10545cd6d167cef0841cfbc7ff1c35d5d38becd073",
+      "objectives": [
+        "VC-04",
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-13",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "d49be3fb5c267bad0395e4cab5c8e0cff5ef992d23cc488b71ae1c231f571f20",
+      "candidate": "c9b8b3b7dc91c3c91b17cc6e2a7a62847fa3e9cb64330f8abc6ebbf81609cbcf",
+      "objectives": [
+        "VC-03",
+        "VC-02",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-14",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "bf16fe634fb67ff172172d1a39b318cdd57095849b12e98c64985f08506fcd30",
+      "candidate": "ff227f0189b39d08d17c8089c11d49c1263c661cee090ed13a7dd544a9787eed",
+      "objectives": [
+        "VC-02",
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-intermedio-15",
+      "level": "intermedio",
+      "mode": "construir",
+      "before": "68687f52efd0fc66e7853bcf60ddf89c7127306be3f6c56d4c18c6c5a6d42662",
+      "candidate": "a319315e7e85cbfd23106148231311c7fc046f237c90edc17d22c9fa6491ac85",
+      "objectives": [
+        "VC-02",
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-avanzado-6-3--quiz",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "3adf45f62c2fa981111b5577e75e3f66e9928d998e03266a7895b23813359c96",
+      "candidate": "a709dcab88f5efc155b6961ca6beace06590039c6d57155b2ec612fb417be2cf",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-avanzado-7-3--quiz",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "a68c79a7490341e58170841675e77baa9474305940e0451911e0ad1582bab5be",
+      "candidate": "705597bca2f1b438e98998a9a2e58c99210be4fc36eb9b20d3a237293993305e",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-avanzado-8-3--quiz",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "b6e5c4e502321c9c847fa70fb4a1740440676d6562696a72883e12b1aadaa85d",
+      "candidate": "cd1403a567de8819b478f2180cc4f229eee1081eca56c5588257275af97cbfef",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-19",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "fafbd4e9f1c0fad63163d5482c3f51bd030d13975d8e8bdf977bff1527f8cc56",
+      "candidate": "586475a1bcc236af40ff58b1a4ef4711abdf0836b90e4450e85670ace1ce3c89",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-20",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "220fded13c4762d560fa56209f9a4f70d48b0a85dac082971ff696577deb2faf",
+      "candidate": "5a331c1f30e3a9c6668d30d0c19a4b8164178ba00a38eecfee43ee1a3a2418be",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-21",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "b4240eb5574776a430e66be2a83f2ae0fc6d13351f66d2cf4e4016b493d1957c",
+      "candidate": "11b587e3f07dd4b9c3b9b25ec44ad578ac993b651c9e702145f514e09dee34b5",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-22",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "ecb54c3e05127199074625476f2e0879cf141a34c69f95d8f94673df55bce207",
+      "candidate": "baea536716196f08c6878222c09f6b4505e3be2c63ef7487979431493973fd62",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-23",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "b9f0d7ee36a7f709a292cd891c5ff40aa49193b5fa2d86267d2038955db0e70d",
+      "candidate": "894bca200a6f2df1faadf844292079a49304d937d586a51fdb1fca58f6d87552",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-24",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "b629d71a025f5b8121c3e8c0a3194a23a22f6dbe4bdc9f8987e9d3033c2300ce",
+      "candidate": "326766bc324a37b6adae065e2829fee250bb8e6221e9241dd64c992a40b354b7",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-25",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "3e7b8419bd3d14be2becf09428c7ddc878c93ab4bbcadb48513f9dd5639cb017",
+      "candidate": "14875d4b743149ca13e1df68d4ac9f0ac9e6dd6c3ce373f7f75e3e1fd972bf0f",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-26",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "40c36a4d262993fb4aafe7397db6f2943c53d48fdad834e5737269cfa218f480",
+      "candidate": "ff0f7c872367445654b86550677efede31eb6a4c60368b9a6d604b7ebee1e3ee",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-27",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "f62f4c627d9b9336d74cdff97a3a79885592564e8754262dff7f65072c4a6249",
+      "candidate": "aa63a5a9ff299205018cc63c7180557a6527aa6665af5246ec1dfca26245e141",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-28",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "99c991d213230e9cae805b4ec4dd1967074d963b15b38577f51d3461bcc40344",
+      "candidate": "af15d5f39aa1558c98d22e01ee55937bc101d37f7cef1db37b95531bc67cbfd4",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-29",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "81f0a7d7e250e851823da7bf04912daa2ad59a5472ceb09ad5290bb313c7393e",
+      "candidate": "8a73a0dae8265b89d6a9d533f67ddf2bb62d54dae130d71cf31a88738a3df81c",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-30",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "4a2b86d451e22978237966d2acb0f55325cfb8961cee9c9e86ac5a545b9d795d",
+      "candidate": "29653a894ed7e5f96ea48ee833c9d76d83d2b40d935b215d24e760e8382cff2c",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-31",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "814a6d859d9af9cc0b76d62bf3f6766874290c1e9e54207c3bde38bac3c4823b",
+      "candidate": "94bb7fb2515f15623a71d0f96cc90d81d8a75e12d16afb0da851d53c0d53f294",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-32",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "fca7d875a65ecd2c3283e6c9d8133f1c0d9dd9765d9e8bf0826ff26d6c730069",
+      "candidate": "d17070955b960699171ddf13aeeeaee645ee857923fd484622b57ebef83335e7",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-33",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "64801e42ead55a5c8b815e1cf470acc57b23061576a0d1d6152e97a60113914d",
+      "candidate": "ea3b1492c1d4a9eb6087111abbe812bf4cac27a19a186c02482d3b19dd08be50",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-34",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "11f283d58f30cb4e070aab2d09968f02ba1519f69dd720b5bdc385d695583c22",
+      "candidate": "d9d2421827e7027cd151c412f5e28d682da1d6e5bf09bdfb1dd18cee83a411a2",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-quiz-35",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "d8a726102669e92d4bfff6cf64b84101bd2ffba2494e914f0792e91f9087f83c",
+      "candidate": "b8630142365cd0b4c9d81f88acaf124d50aad7e512e1023fb72fd3283e5880de",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-1",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "0e372fea65d26d42a3d7c229249a562aa057034840766a9c132d577e247ec315",
+      "candidate": "082c8609d0efb2f172258de92e2219f0f5ec271f27b982756fb77589e381ce17",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-2",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "54d6522792e19f4f1caf3b03020b6a20894582f6d48f91cbe5a0766b9a175fdd",
+      "candidate": "cb04eab2565d328f6caea0f862e4de625eda6a6af662876ac75a529e872ee6bb",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-3",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "f396a896d953557166a982655f71b015e5cf8b55442090a9d412a1dc2517edef",
+      "candidate": "46a3f4b739536d56e1d328ed0ff0c6bd277f534c064d71aea8a3d2fbf1336200",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-4",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "2c875727e5a95b854846a223e2eca24f698cc5f4b2937f087fa36884c2cfbabe",
+      "candidate": "9002a175269276ad9a486b31c1fe1624e797f36f2c8e2d7c417523df18fc506a",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-10",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "b5137c4e687412d2fe3927105a0bebc626c56ead03a77bcb9b499ca7cfe2fc2c",
+      "candidate": "60f4d128d7faa69abbe6fe4fb28830d08ce28b0687cce9f54e39285d2ee175b6",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-11",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "3a46f11fff9e20da7e7efa88541324db313fa1006b5c47719feb2f9b9529dcf5",
+      "candidate": "d87c3cd79b2a0a24d24db9a58c251013db26f123ef244b142a2ef20f249a2244",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-12",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "6e6e9e00685f3d0b104914e286ce4bca22263ad0f46c69edee4bd03c8237dfe5",
+      "candidate": "4797dbd8ac3f398607ebe77fb171aa8a20a5481e753cc73937115312ab8ac795",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-13",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "8b20eacb1983a858473ddcfa0dc9bc218c31b9d1c990ff31c16e1a42b1bed080",
+      "candidate": "3f7d8d05438da47c7d06af490a7e658807cb64dddf88af8600aa26e487f583eb",
+      "objectives": [
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-14",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "efb6b9199948ce3719b55494d5c63f63d4af2f9b588a3479c16b2548e8ada1f5",
+      "candidate": "dbbf823d1c7312c4e771a4d2481c629d541fa861be8b38fbd720b849fa4ff841",
+      "objectives": [
+        "VC-02",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-15",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "3e56ab94a3b615e814b0e578319ca6bbb7f5348193453ec7153cdb9e1f31ee02",
+      "candidate": "c554e2235b4760619d2dae9c90d02bdfdbc57fb8a02aca98f853092af55a5aa5",
+      "objectives": [
+        "VC-02",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-16",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "0dad73db301342bf10fa32dd15777d36ac4cad03b38348d1995780cb2f1c44d7",
+      "candidate": "fd2965580c2b3d6da4ffcbb98bdc27fcd0f04500451343134efa91870d9f7573",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-17",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "8d7d2a8357ae319813a340797fe93540ffec9f036a21528f7cebc1b9ee4bc34c",
+      "candidate": "8b5d842f3dea20772899e7873ed48d76572756d83fee00b2fcfa57380d2ad225",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-18",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "53f9f90b03954a69064fe8dd0d4b53269a7a78812453374c0011154c3e967e14",
+      "candidate": "c312b129657927f9bf42ae9fe23bfeebaa6b764476f3a02828ac7bd374485b9e",
+      "objectives": [
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-19",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "61eba22e4f3d9ef103b325c18c336c31aa093035a937be2f90e45700b8e582ec",
+      "candidate": "28308b57a48a69a1b25aecf485230eaf98bbe6c8a2e0311e0873dc892c75cb31",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-20",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "2f9b7d0a9828ade5a1e797db2135d3d44c8963e9ecbd32d4e2e11def182d702a",
+      "candidate": "2e928d95b7549a4059ee998ea3cf2e5fe1a33a8d5a25fc601d126f434ce6f45d",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-21",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "f9a58bf1291cbbb06fbdb9a79a054747278df64ad4f4ee818a37b9d2f7ff4a81",
+      "candidate": "6c97c7246dc175b51e0fcda527f534c0463caaf750327f68f02d0029d2f66fff",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-22",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "788951cc5be66dcfef726ea07726abf73e36dcc043916e1157c005e826b43d5f",
+      "candidate": "d576f4d59cb7abfbdb1899cc3e537fbffb55040e66d7c798cb0d8d7fd67880d1",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-quiz-avanzado-23",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "31825205c0c3bcd7e04605e95f95f1d05ce7f8449696c2a92ae6ea823e4c2296",
+      "candidate": "43e35cd23bea3d960baa577fa3cce9a530ede19479a57d8c08168a4111130673",
+      "objectives": [
+        "VC-04",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-6",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "317757639bb6eb109cd2f9a8aba5d6e9e84ebf2227629df89fa5478344040f33",
+      "candidate": "e064f25a50e56a1d8117a4033df645cd94fb2cd6a5578b56df5016b7c85df454",
+      "objectives": [
+        "VC-01",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-7",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "6cfef29ff62088986d670bf7eab9398745c25971db0300034224be9bfb0119bd",
+      "candidate": "665c4880103a5587231cd7262c15172bbdaba375d30bfeb6f313581a65b6d673",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-8",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "30a166172b99bdb3b442ba84f63dbc9b6dd4d165b659a9ac3dbd50ac1518353d",
+      "candidate": "3657312c3fe39050b4a7b8f9a945e4e61d565f6980f8e49d828a22d8949b58a6",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-9",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "003799ce02d9df0454048a8f36685b40ff43a9128c89b1aac025fad99ae81511",
+      "candidate": "ce7441dfe0935db9fddcfb9600fb23c1f48ca66aab7b0ca90050e2f225c000cb",
+      "objectives": [
+        "VC-01",
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-10",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "4a12b8c8c31f11619644ff0c97fd88b93962f5030074544798a7ef969504e487",
+      "candidate": "705902bbdcc0164f1751cfeacd237eef49d21375947323ad3085468ac38992c2",
+      "objectives": [
+        "VC-02",
+        "VC-04",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-11",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "ef0d85fdd63b42416010fb5158b227fe9c0a347dc332092d0681ec5305abcac5",
+      "candidate": "e062e3ae7406bbd8ccc1e657eabb95f69f5091bf11f336bc6ff6cdef78387d20",
+      "objectives": [
+        "VC-02",
+        "VC-01",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-12",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "29f2c6a717b6111bd505f5a659d28ed7bcbd0223ecf87d147224c2dc3a8ad6c1",
+      "candidate": "639b11695454e586baee940fffdf5f1edcb6048f23d0ada14097576a1d3f603f",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-13",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "5ca29a79e267369783683b037571dcd71e3baad4a9e15f2442055b5114ab73c9",
+      "candidate": "9809684b40470a195443596ecb3cbdbe8207a0381818ffee9dbf35946b18e173",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-14",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "f06c470b9417826d6c026b7869f38038af51dff7d01cfd3ee6bd31126193b8a3",
+      "candidate": "20e217acfc94bf9730dbb7135646b6502a9ab7309d981474733f710ac1e0a46f",
+      "objectives": [
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-15",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "191204f26d3b2edda09cf920491ca378d101e6260307fe86e911c400887116a1",
+      "candidate": "e2098ad55fdc384b40809cf5383550d9eddfae1f12663dabdb2c134dbc38d200",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-16",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "67a8692ebb11c777c136ecffa832e26cfc4eed621f11856515fda905b11fca51",
+      "candidate": "f685852abc6a64aa462b490d50e04ba1d4a06ed801096143aece20daba1498d8",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-17",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "7820340d55810d904731f8c721f107e8fe54e1501db83efcbe7dcbed9e4f1308",
+      "candidate": "a8123b11f03a49b9b2b75cae6e05d989e9f82091c23420c226e21352c885e0ee",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-quiz-avanzado-18",
+      "level": "avanzado",
+      "mode": "quiz",
+      "before": "e19c7f4d5582ccba4794b3f78a3f652ecf5877c4b029885eef31738af1865371",
+      "candidate": "30076b0fc173e2130735bae89dfae4b66639f5ecc6d1552cccdbdb5bb7c54784",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-avanzado-6-3--clasificar",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "213f6e808ee1e3304d527e2f2669c090148b75d9e34df34fda6eb51bb1ab47c1",
+      "candidate": "e5f9ed64d4a109c3cd73b2dc1b39cb5bd8257b9edefb2e3708de8b1a8a801cd7",
+      "objectives": [
+        "VC-05"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-avanzado-7-3--clasificar",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "3b62b36e3f97a54c2e50a1499c0e3bbe945da9240f6a2d312ef6402cd1f3d948",
+      "candidate": "b6e570f83a42b98b2d46f45956e262b558cd56d78c2dac16110e5176e321d1d7",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-avanzado-8-3--clasificar",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "a3d285652bc337bdeefeca24c674d1e13585940e0b57659bfe23d40421dc4b87",
+      "candidate": "dcb9a020bce113dcbf575b8b32ae31114a4df5e9e0b0aa0ad3fa86491ebab60e",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-19",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "348f9e541994721182947b1e2fcafc57441f9ee922ea6518028f4465ba65f01f",
+      "candidate": "d9cda08f72823ed6e79edf1741e34c3980b3cc22d67cd289ecbe196555b2b453",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-20",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "99af6aada95d8ed47038d8313d126ef6f0dfad9532d2c8b4a97e62cb717aead6",
+      "candidate": "411b3a49ea06b5853f2e500955e2f8b8a903f2e8aa97a1b64a5b864fb1784957",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-21",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "a8ad7a46faca0b010666b30076945975badd0e5a2b17e127e56e371b4df3b1f9",
+      "candidate": "9c121b679d1c0f1dad4d0df959ad5657e3301cfd842a89addee817e0a3edeb6d",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-22",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "a9244e25e6c94f7962604530cc8c944b23a85ddf022ceb69f9268b82804f0d36",
+      "candidate": "ead5b9649e21c400dbff0f0f6005e75d553384f6e4614003702e3a60c28a0a5f",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-23",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "d96b85ff323d75df08e1bdc5538eedcf602ec8191fcb000b3f77e4740ac16862",
+      "candidate": "29d230c521d8a444ce272c8371e9a2d57e7cfe944a338d86aa1dc8d81b621182",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-24",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "339de2ca24770d4c2b78ee51e31a102c8b0e41039b3bbe0a129df438a54f598b",
+      "candidate": "8a6ec2572f75daf894b41002eed244ec168f315664444ee6d62f065ab759aed5",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-25",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "cd45c03ef75cf83492983d987b0ad97cefb6d5f98bcf9f45d26b935807655ddb",
+      "candidate": "360d75b917dadad53f406a857df8991a96a07bb530360376a681e5b71e0f7477",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-26",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "ebe01358f8a2d479e70342390e530366ffddb278d685f365d2608ad1522d143e",
+      "candidate": "c07a343304e09905f0e8526763ba4314d4e4fd533873dea45deb49b890d1be09",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-27",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "b8fe0f30683b11a1243874df7ead451fb50993fc3df01bbd59e2a8309db144bc",
+      "candidate": "a3866fb5150127eaf9942b64c533071ae33eb7d4ddc3ec14998d0b240f35e1be",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-28",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "6e6ad4f8922d4bfb257e16d0fa3ae50197cbe320e295b19a6882ddee1f570ccf",
+      "candidate": "b0828eb49979c4a725e2f640917b136e5d9e8718f512d5a24328166da3faf10e",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-29",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "ba0dafb09d71a96a1e735e2fd5c7f1cb95b4b6b185a6bdc66f905b724b34efbe",
+      "candidate": "902c20e59304095ea06bfc94cc7ab38a485b6a6c4261b4743eecaf2b9785f88b",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-30",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "740ba7262ca4b432d7c97e1c23720ba791e06bd7cd50bfb2a09cc5970d3e07e0",
+      "candidate": "f643a2118b8560ab231d99a74f9c616a2df61d0c92853592a64e9b559230e399",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-31",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "d015fe2b93a3ccbb938df68c31b376c5021e8125792871f3949cc3159c7d2cfe",
+      "candidate": "455e3b0efe643e9858d715bf604981897f44195f5452d985174ba3ab18399af2",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-32",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "328a62d549992454ccea1df085cd9ca8f0387f6f40802133d01375cd74c6be28",
+      "candidate": "3d06a7a0e92dc4a2bdfe48cb32aabeb2f8a58f3fa09435a8b6a1cd86587fe4d0",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-33",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "4bd7c835a79b89a9ea8f1bd28176af080f0ba8298b7ffbdc9849286ca4e32873",
+      "candidate": "0b96fc0bc2a349243fc1d24fa915e71f2f3c13445b40dbda6ccb4e2c771f70ce",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-34",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "2bd87dbd82091cd1efc45276c9aa7d06ebe8fa2e285fd40728ba8491d46004fd",
+      "candidate": "956d31dcf14d7dc9d9ce41974f1d5821e3a596971694f03c82fa1018712c034d",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-det-35",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "136aed2708ced37a087e52e0826784ac3404f0a404dbe9a17dc77b03a5b29ce9",
+      "candidate": "bd42aa1460cc51723cedd5d25fe26b264778dbf0601f05387391f339d13b68e9",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-1",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "7d263328f6d672bad168a6dca93cf7b48c510ae1ad7c82336c6aa9b589cecd5f",
+      "candidate": "b5dee5dbb2e4ae9d131c194d47b2f824ef5b593c30a24d62570a113d265631d6",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-2",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "a6aed17f016967ccb14ae5d65b1abb5e1ef003e135b663b4c6f45b216358c9e7",
+      "candidate": "fbd4e1f3e09480b070c161866fc0ef33865fb1d8838bcc5e411735cacb88f82f",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-3",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "e610958ceadd0ba7c977117de804afee56b5bba5a26f064faf16220a11ece2ed",
+      "candidate": "ba49f414f1d50ac320870f061660c53788863d1fc8734e3a351bcc9448dafabb",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-4",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "0c4a461a891b3d43d93325cbadc7cc67d65807852e0a4dd346068ba52ea4d99e",
+      "candidate": "7c55f5c86538672e68fd211b69f9e42d1eaad0d4de56ecad14d142146d5bf724",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-5",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "b6a6bd3eb6ae84a09800ed77ec33441f8a5c73833ec8d6921b37f72e667a36d7",
+      "candidate": "99a87fc31122ae67c05200f68f8b26077b947307ce7aeadb03cb354f7696edea",
+      "objectives": [
+        "VC-03",
+        "VC-05"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-6",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "39bf0612b02a6adc571ea288158389f36dee131899600b9619ce5ea10c12cda5",
+      "candidate": "4a3d03a8f9c1f885c97835c8cc4bc3f26e196a626367a841a5cf42dd884ce10e",
+      "objectives": [
+        "VC-02",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-7",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "56d73fce9255c1247cec0ca07bed1859f454b2ec6b45b3150e1823ede790c517",
+      "candidate": "24e51c1feb3c40df89d53ac7b1a262ee4d422585463bf1bafca411706cf278fc",
+      "objectives": [
+        "VC-05",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-8",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "aea642ee4d401e35f26aaf27a689f2a1c964dc3835d8aa960062cec40bf1aea4",
+      "candidate": "69e4c6ff4164fa757f867324595f8aeb16fbc0fb125a30b94d701cfecb8bee79",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-9",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "177e3bc41df02193723a6e6d29364d6a09bd3b10aee20f262f4f093103159685",
+      "candidate": "156daceb68f69d85c58aabdd34deaf96a0eaecbf6f56d5ce3e9d4ec9b56afe97",
+      "objectives": [
+        "VC-01",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-10",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "2ac7233c3eca4a42b7c7ae3fbc3d2ea4e57a7d3a56322f9a7031107d97f26ead",
+      "candidate": "dd535c0ea660d36656ed274d5333181719c0ca7452ea6d062005b2f66043465c",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-11",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "8cc8e5b5bbba01724fac7182d1f1e16889ef1d188028e1013414a17fb10488c3",
+      "candidate": "37628cfa13f254b6a1e2bdcc5c776fa1065917684577bd597d9bf4e062bb31d5",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-12",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "7db41d7e5c4dae21711fefbd7db9c2a7415eceb1110ab10b5f14f648027e502a",
+      "candidate": "cb6418ab30bebc0edb57b413ef26f3efa61291402e309a2c4d943b7478690ad6",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-13",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "e9a846ebc1d19b51b4593eaf74f4514a0d8b3d3f7b38106bc3ad81ce4b725fd1",
+      "candidate": "055b230c09e9dafdc6313a9e678703b1b4ad00310181997976ac0267961d0069",
+      "objectives": [
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-14",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "75741d4aa4bd319e1c628b24a563af1ddd1ad9dfeac7ecb94375e0a4793d8ac5",
+      "candidate": "dab5ccb63e5bafa690c994e0f3422305179a2aab3a7244242788ae4b7f7ab22c",
+      "objectives": [
+        "VC-02",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-15",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "77c9ebd09685c7f9a9881fa71b1874d236cd760ded083ec09d9dbc631d1d7a94",
+      "candidate": "e612d57832c6626d57af234a3e5cd8539f3f2116d4f04173a750f35fa01a64a4",
+      "objectives": [
+        "VC-02",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-16",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "418c215540e053cf191942539980610140820dacebb11353dc7b6bab72ca4822",
+      "candidate": "399d5e3a34eb2b1595b6471da31e348cb751b43af820d8fcc94f866994dbb32e",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-17",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "cd543591be1c027248164d922496c6a5f7328f414e69f255b7c5e3deab46735d",
+      "candidate": "151f0780283d549d066c8415e1fb3c73436a620dc9fd02d96bb437ba164bdea8",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-18",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "d3be417a148d0fb467bdd1de69c2ba80b4dfbb76d5d0602a3dadbe0e695fba1e",
+      "candidate": "30171be66a977f45563c9fe2082c63b56f5138ab57659f9091cd729d5e45e393",
+      "objectives": [
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-19",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "3481c11f11ff3669f0477b520739e63a3cae4278ff20c26070fb0bd69fe58cee",
+      "candidate": "bdded5b3be210abba1d57bd65961c2d3cf348c7468f72a1fe31b1aa48e32f798",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-20",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "74508004319bc4b02541d8f1182e6e6d954ed9a3147e6cf38a2aff98cfe76fb1",
+      "candidate": "59a5c3f28f3087151e123838a37ea09d5fffb175dcac3e30fc3c802bd627b684",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-21",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "e6c6eca16ab051b8af0806796df1ea2ec892e34960294ea762d0c408082298af",
+      "candidate": "01059576ca2d10b9d29384dbadb8306525d869ff68e3a25dd0c62fac0a7f79c7",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-22",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "41da7b8042beb56857bfa73e0a450c4b8303788cfc960c4479e80ef87628cac1",
+      "candidate": "9bcf4894876f327b363d816176b720a5c9720195bdc80e769b2838377ca19541",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-23",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "055d680d979554d7906decd0174f432ab05ae3b364bdc8305a090f55d8e74e64",
+      "candidate": "4db23cdad64cc29580dc0f22f8392463b832fcdbf28249be904e40ede791690d",
+      "objectives": [
+        "VC-04",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-24",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "9bb2b1e2c8202c21697fe2c18bd77097d1ea92fac775923a1c5f9ab8a21e8ea8",
+      "candidate": "e887ece79f8350334d5c7e44f7109e7961f9e1a7bbc72f3d910bbfc6364533f2",
+      "objectives": [
+        "VC-03",
+        "VC-05"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-clasificar-avanzado-25",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "822daffe563e35c7776820a8a0a80810ab646a6400ef3efe9a425516fafc7f7a",
+      "candidate": "75699131c77b9754ce5b3fc805f1dcd4f1b4d798f4d75e14d9307af13889a5ec",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-1",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "b7ea90c012da057f9100782e56992d9d140392271fe42b2bff0107ec045eeb65",
+      "candidate": "334fbfd058422de65f2962795f627a9f9c4b0315ab270440b7888b9a989cf660",
+      "objectives": [
+        "VC-01",
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-2",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "b87c392fb98029c4689a632fcbf8649e7211cd348c57434abfc534f208b89432",
+      "candidate": "7bfc3f4b272dbee6e8d587a039121696b357c0622c8ab5f5d9a20161547c0b4e",
+      "objectives": [
+        "VC-03",
+        "VC-02",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-3",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "9ce4c1d96bb704f9b24daf527413f24b480b6184edc30404c71c7e5b73fa776e",
+      "candidate": "a20efc39d3c113c070c63cae34c7edcc550af275c06a82c666242d7023b94c22",
+      "objectives": [
+        "VC-02",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-4",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "1993a71098ab94e7df2ec0e9111ffb05d2560b073b204c5c6c46191aa26a0f2d",
+      "candidate": "ac0d860a6dd51abd7802219475f5dedf0c6768377a82de27b1f03d0f324a86b5",
+      "objectives": [
+        "VC-01",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-5",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "4b203e5a4f7935907c64b1e8bef42352755faf0611a30d2df32bfba54f50659d",
+      "candidate": "6c809ebb3dda9741d4284f9e0784ad5ceb1e7d7bc4738ee11979b8ff7ced10c1",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-6",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "dc5eb528b76c020635a29beb218032183f5f5865f2c7a163964af2e226aa38ea",
+      "candidate": "7994de466b469030e223fa3cab04c6b45f70c8a251dcb000af9bb56778fd0374",
+      "objectives": [
+        "VC-02",
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-7",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "c1598ff9b65beaec0c73324a555a78f195120e416c39333bc1ba16e0b0e65a80",
+      "candidate": "1ce227c36fe11935d7cd7efb06557448d15dac94f72fbf266a5cb73b1d208c0c",
+      "objectives": [
+        "VC-03",
+        "VC-04",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-8",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "4d25050068e056df3e398af113aa651ffd9b7895e553251a8d11fd40d1d5bf31",
+      "candidate": "37be29395eb8e1e67ee34580aef00ca3c5b609339dd02b76621b9968d9322f19",
+      "objectives": [
+        "VC-04",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-9",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "f4912239aa2ee7aaeb02aa61726e33d6d78c1aed667e8df97ec348ac868d06f2",
+      "candidate": "6784f51d2034e7452b0cd5c18218a7c9d5b7eb9afe00a6ec9a5329c30532e9e1",
+      "objectives": [
+        "VC-01",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-10",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "97c809fb57c2bd90bbe80d0d8bb22c4c9296d0f9b55863822fbb2a8eb6d14334",
+      "candidate": "f9d435d43f0b5eec2ae27118faa43dd4b9c1c11d144098757df86abfeef11239",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-11",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "ee508df5608cc7fe14c15613e06ecc83c087f97434fb712e0b6404de5eeb9d8d",
+      "candidate": "906b6150f6e2730c1aaba90e69912fb333241169b0018fec55d249ef92cc0dfb",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-12",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "519f1401dc91cd3b63fca68d52089fb8b2a0c7d3bfda74f43f9022bc66d69e09",
+      "candidate": "8d6055e4019fba6336882c7ffb370de2802c2d215f36749d775509d800e0d5d1",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-13",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "a346553caa487e32b887f7602ab2a370a647273125077b7425cff22a109793ad",
+      "candidate": "17e7154e3354e61a5196683ead42e7ad07e27181024b9dcfeacb6356fccb8899",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-14",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "deaffd4e366a11e196ca7fa93c80ac612f4a5f80f673afb52dfdd5ef6dc762d0",
+      "candidate": "2a4eac9d1555c8bbbdaed0d6a9dead2834f89b55d1d0cc69ef56b9d5f24a768b",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-15",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "5d90573d43ac5e59ad81b3ed9ac7f8631c00c38679b6fbabbdfc77958c455c0e",
+      "candidate": "5c6811b751797bdcd640d22080309c3e4a702ed46c5dbdeedd8b08370d1eae48",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-16",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "d5d120f15c5faeef45584bbef24ab5a59b9f66c067b63e6d2ed487d9f266a801",
+      "candidate": "9563cdd002afc80cd266d3eaeebfa9b65d2a844e08a6414bcddb6f15b5408d31",
+      "objectives": [
+        "VC-03",
+        "VC-02",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-17",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "2aade04c7b633c84120ef5b7c521354b06deffee21680e3973f31917f3c4d56e",
+      "candidate": "578c559d86cf6eb5df9f76596cdcb59d5740f61719a60d52e4c7a462db022095",
+      "objectives": [
+        "VC-02",
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-18",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "04c2445dd8c8157016f542f2b63b7bcde3fef3b218c76f0e9ac7c36848e60ce0",
+      "candidate": "757115583e1009807009de5f64e694052736b8c68a8ed415bdbd25de7b5bb5b2",
+      "objectives": [
+        "VC-01",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-19",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "91c79b5ea038daa481358261c4e26dd420db1da7ca089f6fa033efff57eb51b2",
+      "candidate": "c544fdc104bcbbf458fea7019c059c37dbf2ad5012ccc1ff953ac805dae2b680",
+      "objectives": [
+        "VC-03",
+        "VC-01",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-20",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "f7f8c1df3a091e927aabbcc537d8dc0efeae0a94487cb63eaf6c4a985f0fcd7f",
+      "candidate": "2e0d11aef696ebd6349755e1a0638baa409c8b990e48364544bbb7760f551c68",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-21",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "c626f952650023f403732b02501b1bec92b7039e874bb1b0e81c67cf2060fa02",
+      "candidate": "7ce2a7da0658a6023c6f482eaebaa7afabd59d2b945087f308a63f8822293854",
+      "objectives": [
+        "VC-01",
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-22",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "2fd34b332232cb825fb2e49389066fdd5b7fec4c5b17b6b50afaed948aeade69",
+      "candidate": "27fbebbca7e1c16d044ae6f66be289e618e6ce6d9e4f5fbbd01762e1f99bb135",
+      "objectives": [
+        "VC-02",
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-23",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "92cbcd396b88d53295540a69f3650e046de70593235c8661583f702633c32866",
+      "candidate": "390d76f4fa306d12ae0486a5aca0b2b181aa7e8c83fc32a0a331a6d868eb452f",
+      "objectives": [
+        "VC-02",
+        "VC-04",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-24",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "d11e0986476ba8498fe4b7cce8e4e84c27cb75fa7a7b1c3fbf51bbc5979db785",
+      "candidate": "49ec248589825b867a4cac5e23b13b731e8ff9730c07dea82381351707389c20",
+      "objectives": [
+        "VC-03",
+        "VC-01",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-clasificar-avanzado-25",
+      "level": "avanzado",
+      "mode": "clasificar",
+      "before": "25d3b7c26845767a9ff91b04dc147ed2834b7e4b0510ce21918cbd15b8c933bc",
+      "candidate": "cce060d2d51cad9228e8baf8d0f75bea398be7c9821af6ff48c53994f15327ae",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-avanzado-6-3--construir",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "26cc34e6a11de42d07adf937065bf94e8b7ff4799a06c485606b0a4c0a45c70a",
+      "candidate": "3d523e78214c4df8450488cf1cf4146d0684390865de4c4e25387aa823362834",
+      "objectives": [
+        "VC-05"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-avanzado-7-3--construir",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "85d6dca0056d58fb9e65aaf1e74ff06724c0009aea9a670403dfdf77df670c94",
+      "candidate": "188fa4a942f478b26484b3d5213d7907eae63b588df5978f797a6d355ab88cef",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "reading-avanzado-8-3--construir",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "fdb22d9dfb638351e50139860bda3377e9c0a0350155652a613f84254e81406b",
+      "candidate": "93c66dbe849737f1fae764ca110da248b951a9ce22e52e8bc6fc3f42a1d8c5a3",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-19",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "b516a186ff733f039ff7bf59505b20905b7147e862928ff94cf427b654a19d05",
+      "candidate": "eeda57b2b32d218d2916f130f2a2216d49ea808ad43c61696cbc2ea068911205",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-20",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "597b6fae5b117549ae7aa5705b296ec44c6814235763bf4a543aca6e69ccace6",
+      "candidate": "7c47061f2557be71a360eab981da07cd71b5906ca5b64d876d9afdd046a3943e",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-21",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "183ffdff6bb954065a926dd70aaec7a8f515469c3aeea2cb2ce17297fcbf158f",
+      "candidate": "36a84e7c4bfd6cf53c73ea05d99d94c87c46781e0613de17ec7470292897736e",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-22",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "70b7653593f34aa26d2914e3801b35e2e106aef81c94690b8c373bc5e3f864e8",
+      "candidate": "cd94b77bc1f1af521ed70ae74dd7bca665672850b967cd7e3f05211d2857c5c9",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-23",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "cf8907e69c5944f6b9cebbe961152a61135bbc9527ae3d053df0f0fc98d8b4f3",
+      "candidate": "122fec18147afcb609fdbef615ae5a66d57f51b9dbe79e900b37a800b58d3437",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-24",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "364fdeae45102575a9743254b8ab138d9c4699b987170244e8e7f38068f2e460",
+      "candidate": "8206c05813c5a24aaaf419cbacd094b76039b7d8c2b62981e1dcd211d0dcd5a2",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-25",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "feef3783b661e9f16a7d392a6fef0974355af5ead992a3f34b3a780faba56d5b",
+      "candidate": "57d790144b826ca5e95bfa0c1963ca3bdea8c5c2fa45a01458f0c9319016e839",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-26",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "e4f6ce286e15f22afe675c44b4b046b1d654428b851189b535a8887238be01c0",
+      "candidate": "a349edb2a6f3195d2698d46a21ee27d1b316e04e14d5c4f261f7d412dd94446f",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-27",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "8c281ac3f48e86dce77379810276d43dd18c761beeb121658630229e3d4057a9",
+      "candidate": "6fe28286d8728af6abd1bd8d90b975d1e6ea365bef0cb4879e485c4706d521aa",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-28",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "9a210754ab673fd32c00f44c72b17a8880490d5a4b20f57a03b97748d4b96c20",
+      "candidate": "1c382c62b877c53cbafdce433cc4b11a3640192cf7b90eb9c60c7b0a594130ba",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-29",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "c0463d01d3d7d7bc3642b35159fd5b3db74598c9d3de08408947513c38911bdf",
+      "candidate": "652a6a28b57a713a2859f6d8dc93f1f894d84f9230cd276cb02fc61e07e3a9c1",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-30",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "7d4d200a9cdb12a542082767cab5e451cb6a3fb3136f2e1f06cd9c3e6eea801b",
+      "candidate": "3ebbc4eba83e0b562c338eb6f2a4b246c94601ea69fed963dedf8dbc391669f1",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-31",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "468a8a684f9422dfb831ed529b52952c2359587e9ad705f40be6d85b722b9b2a",
+      "candidate": "8e2f6957ce6ceb69f997a4fb5246df59e7c94727baa46bc4337e77d449995948",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-32",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "b5c02c89280978645e816527ca970d0bb5168766779d2fd0b5a8b4600431caff",
+      "candidate": "f5df990aa9c8fbad1fa472baad50caea99f59216beb2a3eddac656d5fff05ad6",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-33",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "961252ad905335ca0559144061fe5ab3d7a2b451f36edc9c762785c7205aafa5",
+      "candidate": "54c3876448015c3ff283342a32831db9b3697a29b073b4e33a2f3058e5ef508c",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-34",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "c5d3a9d1360d58cc26d5aad45aa445721b52a7513276e4b765bf8f44e3580036",
+      "candidate": "618782d49a85c13a286c19ca55ea29a0c5b654b4bdd47204fbc9140b57ce7f40",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "vocab-recon-35",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "053db5d17358ae0d86fad6e59de368d87e60e5eadbff08c9d3820fdd1cb82fe8",
+      "candidate": "f4493aa0e069ed0f1cfb34fe53ce00feeb75a3d0824169eda5a0b1f13dd02071",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-1",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "cea06c19773147830ce2e0a0e40664b7491422e37e16b2218fbd951fb5f2ec68",
+      "candidate": "bbc22ae7c4b6a578375eca12075accfc8de7d18a338cda644c1d24c94ebcc04e",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-2",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "6b3716e6eab1e17828597df841e8259930ca6ef084ffcec41889dcf25df4c9fb",
+      "candidate": "c76e169e43d74b2bd6b760cd2bf68abd89c96174f6e8895aaf86ee366f22e7fe",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-3",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "520fc1c047cd901fdcf80cc3068a0d45ca99127f4d953d3d3dab431f6b109b6c",
+      "candidate": "aa1603e9ebf4674764f551cd60460c3fd1c7a88cccdd15bc0a39bfbcd74a1af7",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-4",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "cbeef3d9abadcc45eaaedd60dd06ad29f795da67cb1adcca068252de7e7a1612",
+      "candidate": "73305fa6bd5e745085c201a0ce9b31b46756acd2be2591e897f3a6d7ec0550c5",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-5",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "7b89e54894ae80e830351992d4222c3f58ff5733c79a5e86ceab67a3d2a02565",
+      "candidate": "48785610f2849dcd5a0d152c2559094fca8432b47da151d9412ec60ecee869de",
+      "objectives": [
+        "VC-03",
+        "VC-05"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-6",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "f05f3bc3f12b20a320eab4acf6931abbc65a7bae9e02729ae72320fbe16dd0f8",
+      "candidate": "f3b715db7fb294298bab6cada3059758c6512588da8ccf643bb50311fb04cf2f",
+      "objectives": [
+        "VC-02",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-7",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "6cf2b82b62a987c6eda2fab11eef969d4d4415626fa95bb5845c354e299617b0",
+      "candidate": "c8ff35dbb7ce694b71e722376e8ef00ad4c9cf4d3fb2dd29bd3575b0058d1eb1",
+      "objectives": [
+        "VC-05",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-8",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "67724b39210cd836d3fe7a0243d879d43adfaaa06d8859afd64b0105f4ea6667",
+      "candidate": "009d15ec127b979da463cab6d6fa872949989e30f0482a0f2abef1d52d3fe1ca",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-9",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "e4a566d94bf2e77f2a552eedfb44eead4836cdf1bcc6cb8cce352f138668a6d6",
+      "candidate": "494dfec16f905bc9803ba39a42798d4693e2abd47ba437bfc819a2fe0232af47",
+      "objectives": [
+        "VC-01",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-10",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "0a059c6f5e9401f6c98be479499797c342a7a8511c4048f5acc1963a48ddcb39",
+      "candidate": "b0089457a882a751ea69cf1dbdefc0b6fd2db7b0f890bcac53bcf9685d31df53",
+      "objectives": [
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-11",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "3da52dbff7efd4935f886b9d6f872e886428b647e9aafbba8c4509ea45ac18ab",
+      "candidate": "1f8f9ed17e5a92adf57255026b3fc5cbd51566a64a7fbee6e5e2174909107a05",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-12",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "fe07aaf56473f1630a01f2bbac2587dd2d3c32691a6a8421505474fe70ac09c7",
+      "candidate": "6febba4d3eab9ad4e0c8c4c008d1cc00085c18c4e65000eb4966bdca5e34e52c",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-13",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "384f0066e8f8577fad55020eeae47902f490180a5f2114309cb4d45482548e73",
+      "candidate": "85dc8bd606080878e6169da44d6704a3593cb312b41d323e01e432da47e62777",
+      "objectives": [
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-14",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "c02c0c0f537bda73fcaec38fdce8140ab920b374694562c7db514c1072fe4fe0",
+      "candidate": "588b6583159ef823ee1386aa80e3b66fc312c8fd1c7ab0ff04510d36190daa21",
+      "objectives": [
+        "VC-02",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-15",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "025d7ee3ec1ab552e0b2e9ec9688b62771a2d999f0c26abe8ec0ecabb9e1412e",
+      "candidate": "1ff39883137f281459c4c45010b7e1cfb4d810e1eb41e650d51874d64ebfe81b",
+      "objectives": [
+        "VC-02",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-16",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "824d4b5f2e0b768ca7e63d99db81cf4888258de077918d96f3451f8a9c71dd40",
+      "candidate": "c44b945b9f4d761ff77023b0fb6a8c48999c4ed4488da2e8153d28f2ead381d5",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-17",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "c0678100e34af632abc781c2f2678ee7e6ff7dcd11b9c033f007d4b460d602f0",
+      "candidate": "92da65f301a7a92448bcffceb90321ab5fe93776b889e157221b52c1bf1e1bc4",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-18",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "3b5168136b6f195bb5485f50f845952f08cf5518d363004d387ee204a7a6db1d",
+      "candidate": "6fb7568177a7f9918352d90ddda0c3836c7262470574da29579da309e5ba984a",
+      "objectives": [
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-19",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "006e3812fb1bc7e7f4211f16a4ae64ae6da3788ad0a9ae25ee72a8db08ac0adb",
+      "candidate": "f23c36a9eb3f34c5205b9c892eece0512d509c766f0ef2e16cf02642b29afde9",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-20",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "c121b8ca9ee718830da09f0019509acc4f70d39ad34ad3699437ea8804b90f64",
+      "candidate": "90fdd228c2cf91049bf4d2cdc8b27965cd38fd20e45916e6798b263d0ad2767c",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-21",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "50ea75490455bc4dd0a3dd3feb698d44dc23e678eb02bd895ec1892fcd8b885d",
+      "candidate": "31919e21f80c00abbc3e84c4145228e04e87161b6f217498c03b20952ad45313",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-22",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "0aefd9f8919570e4df9a3e684ebde9dda7d4ea1e76a52b217ca482140e5ceb88",
+      "candidate": "7d16baa1df1111011dc6b3065af16ad442aed1c2f151a53ca51fb50a40073d67",
+      "objectives": [
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-23",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "885a116683a9e8799a88701c4db3c0d59c64a6b0e93bb3fc0833faab4a34e6d7",
+      "candidate": "69c5dba287e6d94c378557e4a61264c6c96d3c4a716697a5c188bfb05bdfb4d7",
+      "objectives": [
+        "VC-04",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-24",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "ff57f87f3b9abb10f1115abba0684e241e6d6f6740de6108bd093735d02f0a01",
+      "candidate": "c509d5e0c4e5c9aa4cdd5b6e4f59f97c30ff3cb9b85eaa3ce20e910ef9433ca7",
+      "objectives": [
+        "VC-03",
+        "VC-05"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m2-reading-vocabulario-en-contexto-construir-avanzado-25",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "5b876392679838f4388cfbd5ff48ddeb83dd54602a58585dc1c8e761afe9d0aa",
+      "candidate": "34104bcb7daf960d26a53b614a3f5eb882d79850cd8644609bda0624762a608e",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-1",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "fa77aebbf1054544bad39d3ac129be01b4b4ecbac1f55c9b54abeaba10d3275e",
+      "candidate": "6a71af6c8638486abdc86cbb401d8e278e1e39af76cb2fe6f8c8eebd7b2519b3",
+      "objectives": [
+        "VC-01",
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-2",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "bff6ce2e93cc56d57fec1fc28300ec05ae1f059bd4662b557587f6d156c237b6",
+      "candidate": "172449071d854c3ed9e4cdbedee32ae6e97721fa3eef29b5913b104539214824",
+      "objectives": [
+        "VC-03",
+        "VC-02",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-3",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "59f82b4ab77476d8ab1598562d0ec35f5476b375bb9934a0987d5410cc83fdbc",
+      "candidate": "b6418332f2559e080a462edede1cece3e697f175e19b696b879b5bfe0d5b58c0",
+      "objectives": [
+        "VC-02",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-4",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "591f5020f0b425f6beead046615a2293ff81bc8aa85bb03776a3705571a86524",
+      "candidate": "bc8da003629b76dfab0177a4b87a3b1811dc989eccaeddb166ec6f6bd57ceefe",
+      "objectives": [
+        "VC-01",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-5",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "4e9a840a251832933ae179e0761ac7e72be71c5245671f5676b03402ab49c68e",
+      "candidate": "0e72feb7f9cd1266b0e0354d4fef6d4fb9975a617cb6b8633dc9d69d1ce81354",
+      "objectives": [
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-6",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "97081eb15a016485ef6e2632a67074f40ba5937c811edd27adc1c246f33fc912",
+      "candidate": "0f8e9dc4bdeabdcf232fc9ba46658d7fb67ed3e9138e7d29fae45fbcc07bd297",
+      "objectives": [
+        "VC-02",
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-7",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "37d06028ad7882b7c5b5491cf6a28aa3e9af8b944600e69de344a5f845b7f635",
+      "candidate": "e1aa1ec86e9988247fa0a5fe9efe85886b75d46c09ce5dabe120bfce2184a4d5",
+      "objectives": [
+        "VC-03",
+        "VC-04",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-8",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "5647ce2c84249060250445555bc441f4bda655cd2faca6e1d2be0cdc0cb62abc",
+      "candidate": "1ae6dd6ed30f12b032244ca6b43c1e32e797e6f1a93f2c5cf81d53f3520479f1",
+      "objectives": [
+        "VC-04",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-9",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "63cbf1e5bf3973c401f99bdd0569e2767d5b19ba71a41a35bb7cd1c57b38ee48",
+      "candidate": "9117541a7bf8b0cdac905896c53962107c89507e50dca6d4b223d2f6ecaeda1e",
+      "objectives": [
+        "VC-01",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-10",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "c39a0c0719522c2cd68c08789c2abc07a5f17da186f503eb5e734422ee6f2140",
+      "candidate": "9915b944a01e2a41be1599a4bafbc6462da296b9d0cba7fed2001d2dde37ea67",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-11",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "e1471f6ed3d6180f18fbdf610b40284eaede4ed83484632242dfbecdc608223e",
+      "candidate": "c7dec592878ea0d3fd4919a92879e406880986e93f6fbb687887c1362d938448",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-12",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "c6627a557a13be977d78f080c00b6698feb1788d1f07d749dfbde06e059dcdf4",
+      "candidate": "aa961a21cbd952b56944730cf45f9eabc771d529f870b092b448acfffab1dcb7",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-13",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "c095ab5196139604a25e9a5f97c826d51025b863c0944537a884d0af747bd525",
+      "candidate": "6f89ce1c58c393aff2be456f269e4b8af80388f3426dc375e8e1425c118652d7",
+      "objectives": [
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-14",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "092b220b34444c0f350a04c56f49f31f35ba9913dc1b6bb0da67b7ef7b9341d3",
+      "candidate": "dc7da639d249d98e6ac3eca302c0a473002858ced7e6f44d0a69b4bf804ca0d3",
+      "objectives": [
+        "VC-04",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-15",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "f6acfffd83daf619a6025ef32a1616df46d6b1c8819779488375d735b54d933e",
+      "candidate": "0689c7f72f8bb057ba414376be6ad6af4e75737b28b3b94db9ddc57debe9cffc",
+      "objectives": [
+        "VC-03",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-16",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "040c45acee63c259b3cf6e15c6ab8185900d21ac5e4eedb139d6bcc2ef88fa2a",
+      "candidate": "dd0a7a251a84fedeb6137176f6969fc4a344aee1c2997813bf85b31af6721329",
+      "objectives": [
+        "VC-03",
+        "VC-02",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-17",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "1b93fc339897d8c6c8745e99e56a9c81338ba33ef0605c63907fba9d3ebdde39",
+      "candidate": "67934d3cb8556f3d20b3259e189449b4d149f44572e39f004d32022e109acedf",
+      "objectives": [
+        "VC-02",
+        "VC-01",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-18",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "385486a07310efdde010a0d6ed95a2e2875cf93c771f1c38394b32779b257ca5",
+      "candidate": "3871b2d762ba19156fbcee2eb26da76d95a5c8e94da3bb980ba48ffeda09f0db",
+      "objectives": [
+        "VC-01",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-19",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "01e3ea121fcff2a79d996758ac06918cbe2dc921495586b7fa01d2f161c8c4b0",
+      "candidate": "c6fba113cd7cfa0b3588d4c985ef17be0471dc5b6ff82974b0fea6c3508e4ee0",
+      "objectives": [
+        "VC-03",
+        "VC-01",
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-20",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "95a187117e5f42998a48e8045f315653bbfb685274be8a9222976ae80be92934",
+      "candidate": "201364357ceedc9662d19361669bc05b46e3eb7f62a806d057affd464122ba2d",
+      "objectives": [
+        "VC-02"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-21",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "df369a790ebfffd3c51b913ffee302014487859e90ea0aab9877e37bb83a8f1a",
+      "candidate": "f8af6afb0b330bf64e3a10d9232a5e59ea30ba41d88f95b6f6f807718284938d",
+      "objectives": [
+        "VC-01",
+        "VC-02",
+        "VC-03"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-22",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "3b8c0dc31d7ba45f3e22dbafa4abede3ad629a331fa3fcf6e585a825a1b8dddc",
+      "candidate": "bdd22cb710d12070859249acabcdd17bb6a89f6dc9cd5122b98b8ea421498566",
+      "objectives": [
+        "VC-02",
+        "VC-03",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-23",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "5e191d8bcf74bbf4a498504862c8a1b1da0b43332bb4c85ee482a7a9aede914c",
+      "candidate": "026c22e56faa6d7f4dccb615f654dc15a3de9968203693c1a747679049d9b173",
+      "objectives": [
+        "VC-02",
+        "VC-04",
+        "VC-01"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-24",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "b91dfe673a66a5093380c580c75119ddd1d8704180c8a8ef5ef6dab063eff265",
+      "candidate": "c8cc8c2236676d52d2fd070ba419eaa92b2cb2c435959551f1152900e9dad35a",
+      "objectives": [
+        "VC-03",
+        "VC-01",
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    },
+    {
+      "id": "m3-reading-vocabulario-en-contexto-construir-avanzado-25",
+      "level": "avanzado",
+      "mode": "construir",
+      "before": "d144228cfeeea237ebc7f344d39c00a080ce94ed6985de93cd8671216646f887",
+      "candidate": "85833d2ccff15ffc85d255077d41f45335f98b83d092c1b45fc1e798122d10a5",
+      "objectives": [
+        "VC-04"
+      ],
+      "decision": "REVIEW"
+    }
+  ]
+}
