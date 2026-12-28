@@ -43,13 +43,27 @@ export async function previewIdeaDossiers(){
    ({id,content_hash,objective_ids,semantic_status}))};
 }
 
-async function prepare(front,preview){
+// El recibo de 17 se contrasta contra su selección y fuentes originales.
+export async function historicalIdea17(){
+ const front={...ideaFront(),selection_paths:[root+'selections/ESPANOL-01-Idea-principal-R243-quiz.json'],
+  ledger_paths:[],registered_pass:0,remaining:36};
+ return prepare(front,null,true);
+}
+async function prepare(front,preview,historical=false){
  const contract=read(front.contract_path),dependencies=contract.dependency_hashes;
  const {current:context}=currentAdjudicationContexts(front.block_id,dependencies);
  const models=new Map();
  const load=path=>preview&&path===front.selection_paths[0]?JSON.stringify(preview):readFileSync(path);
  const index=await loadFront(front,load,async scope=>{
   const inventory=await liveInventory(scope,null,models);
+  if(historical){
+   const {readingSeedPool}=await import('../../../src/lib/reading.ts');
+   for(const level of ['principiante','intermedio','avanzado'])for(const q of readingSeedPool(level,scope.subtopic,'quiz')){
+    assert.ok(inventory.has(q.id),q.id);
+    inventory.set(q.id,hash(JSON.stringify(q)));
+    models.set(q.id,q);
+   }
+  }
   if(preview)for(const q of successorCandidates()){
    assert.ok(inventory.has(q.id),q.id);
    inventory.set(q.id,hash(JSON.stringify(q)));

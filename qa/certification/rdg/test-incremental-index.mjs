@@ -1435,7 +1435,7 @@ test('R238: selección IP-03 por hash y separación de Vocabulario en ESPANOL-01
 });
 
 test('IP-03: contraste privado de las 105 composiciones sin sustituir sus fuentes',async()=>{
- const {readingPool}=await import('../../../src/lib/reading.ts');
+ const {readingSeedPool:readingPool}=await import('../../../src/lib/reading.ts');
  const {m2ReadingPool}=await import('../../../src/lib/m2-reading.ts');
  const {m3ReadingPool}=await import('../../../src/lib/m3-reading.ts');
  const {createHash}=await import('node:crypto');

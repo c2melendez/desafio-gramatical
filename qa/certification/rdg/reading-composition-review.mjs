@@ -6,7 +6,7 @@ import {selectFrozen} from '../select-frozen.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {readingPool} from '../../../src/lib/reading.ts';
+import {readingPool,readingSeedPool} from '../../../src/lib/reading.ts';
 import {m2ReadingPool} from '../../../src/lib/m2-reading.ts';
 import {m3ReadingPool} from '../../../src/lib/m3-reading.ts';
 import {MAIN_IDEA_CHOICE_CASES} from '../../../src/lib/main-idea-choice-cases.ts';
@@ -45,7 +45,7 @@ export function ideaCompositions(){
  const prior=new Map(receipt.records.map(r=>[r.id,r]));
  const rows=[];
  for(const level of ['principiante','intermedio','avanzado']){
-  const live=readingPool(level,receipt.scope,'quiz');
+  const live=readingSeedPool(level,receipt.scope,'quiz');
   const roots=live.filter(q=>!q.sourceIds).map(q=>{
    const d=designs.get(q.id);
    assert.equal(hash(q),d.content_sha256,q.id);

@@ -4906,6 +4906,214 @@
         "next_action": "Corrección privada de concordancia en El huerto escolar, dos pares y tres tríos. Recuperar idea-r243-verified.json del nuevo SHA y contrastar las cinco huellas. Conciliar los 19 por separado con selección, proveedor, exclusividad y publicación exacta antes de admitir. IP-01 e IP-02 pendientes. Sin tiempo activo ni ahorro verificables.",
         "coordinator": "18046167182 · 40 + 35, 75 pares únicos. PLAY fc7484fd histórico. Proyección y vigencia transversal pendientes.",
         "verification": "verifyIdeaWitnesses · 10 pruebas locales incluyendo cinco mutaciones. La evidencia anterior se rechaza tras la corrección."
+      },
+      "activation_19": {
+        "observed_sha": "f446776503cd6a568f83e8872ac0d7d79c9dcb44",
+        "observation": "28-dic-2026 · AP-15 H15-03 · Play main f4467765, ADM y STEM v2.2. #614 CI 52333931653, M4 161860249696 y artefacto 18065149789, 1428 recorridos y cinco huellas corregidas. Cola 18068075007 y Pages 52335681240 con marcador exacto. Se recuperaron 19 expedientes individuales IP-03 (7 básicos y 12 intermedios) de la selección anterior. El proveedor entrega las bases revisadas después de componer para conservar las 105 composiciones. Se mantienen los 17 avanzados. Sin altas hasta verificar la publicación de las 19 nuevas huellas.",
+        "coordinator": 18067755711,
+        "policy": 18067021045,
+        "flow": 18068075016,
+        "planner": "7.11 REVIEW_FULL_NATIVE_SCOPE · REVISION_DISPONIBLE",
+        "sac": "MEASURE_AND_CONTINUE · sin ventana comparable. INVESTIGATE de SIM MAT-ARIT-01 fuera de cohorte.",
+        "contract": "R2 UNI · IP-03",
+        "paa_sha": "67a9b10d6ebcd425763e6c8b4d2be4ef703acba6",
+        "paa_index": 18060787594,
+        "paa_m0": 18061446932,
+        "verification": "prepareIdea y currentContinuityCursor. Sin coincidencia exacta de los 19 pasajes o alternativas en 1042 preguntas y 270 actividades de PAA. 3150 filas de lectura Play. Los derivados conservan referencias a las fuentes. Sin adjudicación transversal. Matriz 40 + 35 única. AP-15 y AA-15 parciales. Contrato SIM REVIEW_REQUIRED. Proyección del coordinador pendiente.",
+        "new_pass": 0,
+        "records": [
+          {
+            "id": "reading-main-quiz-v1-principiante-0",
+            "stimulus_sha256": "5fc38452336a33578f0b978654c65018c1b53037f6a9f027fa36610e6c9f799e",
+            "content_sha256": "7add6ca6fb08a18397095136a7694b574990eaff15de7b6aca3884af9f4a54f0",
+            "derivatives": 5,
+            "reason": "Horario ampliado y registro mensual. No cambia la jornada escolar.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-principiante-1",
+            "stimulus_sha256": "5e108666490ae4e68df4dde7dcc0bb760d03b61cda78bb261af52553b70d05ce",
+            "content_sha256": "f12c64405f69a0d0b492311fc6d5465325fa310ecd3aa8997162daf7f44cb5f7",
+            "derivatives": 5,
+            "reason": "El crecimiento debe compararse considerando la luz. No se aisló una causa.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-principiante-2",
+            "stimulus_sha256": "f9109f3fb2bac674e5439e5e3e3f050c4afbf863eea64f71bdfae79c0fbbf6d1",
+            "content_sha256": "c96dc12e95c9d16dfcedfb9c8eb8c193595a4c29b828dc0923316f9dc236fe5d",
+            "derivatives": 5,
+            "reason": "El trabajo vecinal ocurrió. Repetir la jornada es una propuesta.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-principiante-3",
+            "stimulus_sha256": "fc326e044d265d051caf709cb92f1500b41d55b0bf488c152c5727be7534a00c",
+            "content_sha256": "d196082a6e3470b6086fdcf0792c74c3df8f1b6330375b7ee09b573847a60c57",
+            "derivatives": 5,
+            "reason": "Compartir libros articula la actividad. La inspección es un paso.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-principiante-4",
+            "stimulus_sha256": "0e65c928c3a28b5021e478941c7c38199997982aece23e7b901dedd2e562dc5d",
+            "content_sha256": "72aaa6dbc49da08fb94ccea436b65688fff556583a6348751684daf64c373649",
+            "derivatives": 5,
+            "reason": "El acceso al agua mejora y las fuentes necesitan mantenimiento.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-principiante-5",
+            "stimulus_sha256": "4d693a5e4a898dafbd8b3a6a430325858bb2f03c8ef15a3e36902c4245802f25",
+            "content_sha256": "ba82fbfd6a863281fc3eaa402389a13d8962bff02c99a776f29d294babe4e7a6",
+            "derivatives": 5,
+            "reason": "Los relatos enriquecen la memoria sin abarcar a todas las familias.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-principiante-6",
+            "stimulus_sha256": "baf2a72960ce91bb72d4bb0014bc5d6b55c3aac6ed2332967af4747d1d4ca413",
+            "content_sha256": "bfa2b9849f26d1a9a53995ba6933d60e7298ec22eb23911ba909eb67d2ed9985",
+            "derivatives": 5,
+            "reason": "Se documentó el acceso difícil. La reparación sigue sin fecha.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-7",
+            "stimulus_sha256": "6a4060c298fba7d2f895a3c8d96ce22308fdeb7d3391dd8a216da4f117e7d3f9",
+            "content_sha256": "ac47ce8b6588b88944648a64064bebf1ae9bfb6e9cb60dd1a68a44bf496891eb",
+            "derivatives": 5,
+            "reason": "La definición de visitante cambió. No cabe atribuir el aumento al interés.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-8",
+            "stimulus_sha256": "ef79a05e5050ec8e93696a01243c4238cefd91a0f756ffd9df4fa40bf7184be7",
+            "content_sha256": "ef457bf51bf65adab6d5d56aa412279bd48dbde84b967ea3f08ac0b67d615d2d",
+            "derivatives": 7,
+            "reason": "Los mapas documentan expansión con límites de escala y cobertura.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-9",
+            "stimulus_sha256": "76e2396987b55e08a3cd2c0dbd587af7b97766bf64b92fbc7116638be5bd5285",
+            "content_sha256": "7826e47cba90d7826938ac689769f3847bf43de51221321ab3d315a6b682ca81",
+            "derivatives": 7,
+            "reason": "Verificar, corregir y separar hechos de opinión son prácticas complementarias.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-10",
+            "stimulus_sha256": "ce63986603d7b7e596f287d65dbea062a0e0ef61a248997055df3f2ddb2103a6",
+            "content_sha256": "0e03cd394225ea3886a1e8bd216246bdb64bae5df09b858ec10643647ebcdb23",
+            "derivatives": 8,
+            "reason": "Los préstamos por estación permiten comparar barrios distintos.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-11",
+            "stimulus_sha256": "47e9045891d1c928ce3822013dba6a6346b096f97ac3bb6db9e54313317bd711",
+            "content_sha256": "f0131686c3ad23bf206d133afef152e0262cc2aae86275feddf1e1f89b2636a5",
+            "derivatives": 7,
+            "reason": "La procedencia de las fuentes limita la generalización de costumbres.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-12",
+            "stimulus_sha256": "6742bfa0cdd22054c991ccac69749aa371839c1141abde75644b5f5cfd6f0878",
+            "content_sha256": "94a182293b38aab6ef8bc08131df03dd0c92cbb754ac1fb782f2a647d6816f4d",
+            "derivatives": 6,
+            "reason": "La reducción del consumo coincide con cambios de calendario y equipos.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-13",
+            "stimulus_sha256": "2f8782a66d946e2f47ddc4d3c6c1e1e3c60c101f2197a32b55e2f60d3b2d8b20",
+            "content_sha256": "3fe93d5e3080b1343c55e52ae8d4946edf1d3b77e9efa0ed66851b03df5161c6",
+            "derivatives": 6,
+            "reason": "La elección de ruta requiere incluir esperas y conexiones.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-14",
+            "stimulus_sha256": "9c98869baa55f291de3d2e6545365f9b096dccfedfaa21052a48f6a15e1e96e1",
+            "content_sha256": "6e4ae5814cd2c1b41b9525844c5a0babee5e1ae5a05f99b1b464eed101e53ec3",
+            "derivatives": 5,
+            "reason": "Luz y riego variaron a la vez. Hay que controlar las condiciones.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-15",
+            "stimulus_sha256": "86a8620c9877057f4761a562ad4081a1f92a3624eef529b4452eb91cc4661370",
+            "content_sha256": "691aee18fdc78ca7cdb4f80e4d14161ab37f2b4460aff9fbf42941786d19c14f",
+            "derivatives": 5,
+            "reason": "La encuesta no representa a los públicos ausentes. Se amplía la consulta.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-16",
+            "stimulus_sha256": "dfcb0fcd717718b96360e16d08ab5da9caebaeb47ed9f6f8d84b47be66182f28",
+            "content_sha256": "a7b392040a308d04d6d6cad1b3c2c68e06195ddf75583eaab216c23a1952dace",
+            "derivatives": 5,
+            "reason": "La turbidez se midió. Su origen aún no se determinó.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-17",
+            "stimulus_sha256": "f5c0fb93f6699b98c06697e145a9c9f947c7c2e11a289553f83968d4acb288e7",
+            "content_sha256": "471460904ceecdeb920fab243ced08f240eec9bb0141fa0d9ac850c2cdad886e",
+            "derivatives": 5,
+            "reason": "La verificación previa y la rectificación pública son complementarias.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          },
+          {
+            "id": "reading-main-quiz-v1-intermedio-18",
+            "stimulus_sha256": "bce082be885bf3a0ca191b8d27b475056bda14e5a5c5f9a460ca3a506a2a947b",
+            "content_sha256": "9887422e1d6f1d131c327ef61af14b32b57055cf1f75ca344abcf01c0032c1e7",
+            "derivatives": 5,
+            "reason": "Los testimonios divergentes se conservan con contexto y se contrastan.",
+            "decision": "SUBMIT_NATIVE_ADJUDICATION",
+            "objective": "IP-03",
+            "paths": 8
+          }
+        ],
+        "next_action": "Recuperar el checkout integrado y comparar proveedor, selección de 36, cola, M4 y marcador. Adjudicar con verifyPublication. IP-01, IP-02, composiciones, Estudio, Simulacro y C09 abiertos. Revisión docente y prueba empírica pendientes."
       }
     }
   }

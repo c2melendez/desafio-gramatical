@@ -122,3 +122,9 @@ La vista de productividad, sus pruebas y la señal local se contrastan por separ
 28-dic-2026 · AP-15 H15-03 · Play main 5ce76c3732d407d694e346f63c07566d60f32cb8 · ADM y STEM v2.2. #613 integrado. CI 52324308916, M4 161827030542, ZIP 18061503236. Cotejo de 1428 recorridos por ID y perfil en 36 bases, 55 pares y 50 tríos. Cola 18062292040, 7.11 REVIEW_FULL_NATIVE_SCOPE. SAC MEASURE_AND_CONTINUE. Los 19 expedientes A–H de IP-03 corresponden a sucesores distintos de la selección servida. Se conservan 17 vigentes. Pages 52325673729 acredita la revisión anterior a la corrección. Sin altas ni cierre C09.
 
 Corrección privada de concordancia en El huerto escolar, dos pares y tres tríos. Recuperar idea-r243-verified.json del nuevo SHA y contrastar las cinco huellas. Conciliar los 19 por separado con selección, proveedor, exclusividad y publicación exacta antes de admitir. IP-01 e IP-02 pendientes. Sin tiempo activo ni ahorro verificables. [Recibo por ID](../certification/stem-adm-matrix-2026-12-16.json) · stem15_sac_20261228.ip03_reconciliation.post_merge_613
+
+### IP-03 · Selección de 36 bases
+
+28-dic-2026 · AP-15 H15-03 · Play main f4467765, ADM y STEM v2.2. #614 CI 52333931653, M4 161860249696 y artefacto 18065149789, 1428 recorridos y cinco huellas corregidas. Cola 18068075007 y Pages 52335681240 con marcador exacto. Se recuperaron 19 expedientes individuales IP-03 (7 básicos y 12 intermedios) de la selección anterior. El proveedor entrega las bases revisadas después de componer para conservar las 105 composiciones. Se mantienen los 17 avanzados. Sin altas hasta verificar la publicación de las 19 nuevas huellas.
+
+Recuperar el checkout integrado y comparar proveedor, selección de 36, cola, M4 y marcador. Adjudicar con verifyPublication. IP-01, IP-02, composiciones, Estudio, Simulacro y C09 abiertos. Revisión docente y prueba empírica pendientes. [Recibo activation_19](../certification/stem-adm-matrix-2026-12-16.json)

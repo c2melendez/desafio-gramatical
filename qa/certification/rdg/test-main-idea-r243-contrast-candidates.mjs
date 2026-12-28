@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {basicMainIdeaChoiceCandidates} from '../../../src/lib/main-idea-basic-choice-repair.ts';
 import {intermediateMainIdeaChoiceCandidates} from '../../../src/lib/main-idea-intermediate-choice-repair.ts';
-import {readingPool} from '../../../src/lib/reading.ts';
+import {readingPool,readingSeedPool} from '../../../src/lib/reading.ts';
 import {IDEA_CUES,independentMeaning} from './main-idea-r243-remaining.mjs';
 
 const path='qa/certification/rdg/candidates/ESPANOL-01-Idea-principal-R243-19-contrast-redesign.json';
@@ -62,11 +62,17 @@ test('contraste 19: B se reconstruye desde el pasaje y el contraste no introduce
  }
 });
 
-// Los 19 comparten ID con su predecesora: lo que no debe servirse es su contenido
-// de sucesor, así que la comprobación va por huella y no por ID.
-test('contraste 19: ninguna huella de sucesor se sirve',()=>{
- const hashes=new Set(file.designs.map(r=>r.content_sha256));
- assert.equal(served.filter(item=>hashes.has(hash(item))).length,0,'una huella de sucesor ya se sirve');
+test('IP-03: solo cambian las 19 bases, sin modificar las composiciones ni revelar contrastes',()=>{
+ const baseline=['principiante','intermedio','avanzado'].flatMap(l=>readingSeedPool(l,'Idea principal','quiz'));
+ assert.equal(served.length,150);
+ assert.deepEqual(served.map(q=>q.id),baseline.map(q=>q.id));
+ const changed=served.filter((q,i)=>hash(q)!==hash(baseline[i]));
+ assert.deepEqual(changed.map(q=>q.id).sort(),[...live.keys()].sort());
+ for(const q of changed){
+  assert.equal(hash(q),hash(live.get(q.id)));
+  assert.equal(q.passage,baseline.find(x=>x.id===q.id).passage);
+  assert.ok(!q.options.includes(file.designs.find(x=>x.id===q.id).contrast));
+ }
 });
 
 test('contraste 19: se rechazan las dos ambigüedades originales de R243',()=>{
@@ -128,14 +134,15 @@ test('R243: rechazar mezcla de contratos, contrastes caducos y fuentes ambiguas'
 test('R243 7.11: conservar 17, proyectar solo 19 sin admisión ni mutación',async()=>{
  const {prepareIdea,previewIdeaDossiers}=await import('./main-idea-r243-admission.mjs');
  const before=await prepareIdea();
- assert.equal(before.records.length,0);
+ assert.equal(before.records.length,19);
+ assert.deepEqual(before.pending,[]);
  assert.equal(before.native_index.counts.reusable,17);
  const projected=await previewIdeaDossiers();
  assert.equal(projected.preserved,17);
  assert.equal(projected.active,false);
  assert.equal(projected.new_pass,0);
  assert.deepEqual(projected.pending,[]);
- assert.deepEqual(projected.candidates.map(r=>r.id).sort(),before.pending);
+ assert.deepEqual(projected.candidates.map(r=>r.id).sort(),before.records.map(r=>r.id).sort());
  for(const r of projected.candidates){
   assert.equal(r.semantic_status,'REVIEW');
   assert.equal(r.content_hash,hash(live.get(r.id)));

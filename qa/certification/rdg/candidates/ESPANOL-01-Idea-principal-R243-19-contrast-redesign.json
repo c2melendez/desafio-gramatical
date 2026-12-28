@@ -10,7 +10,7 @@
  "source_hashes": {
   "basic_repair": "4afa19e81cb960ee3ce708ab207cd50ca6d46d88b8533238188e1816ba1edfc8",
   "intermediate_repair": "23cc9f8033404cc554c54ad97354f18d76dab8a4f9365833bd76d31e91f455f0",
-  "impact": "d3eb61e3ebb1460f5dddb5ef4b6d1fa362fb68efef2930537cbc3ca424d05342"
+  "impact": "0cbb1db0871b998aa8d65a2db5fb43bdd616482204e141bfa779cdd804abc2a6"
  },
  "m4_checkout": "3f1f8c8b4a592d7a81e90024058087f873c2af9e",
  "limits": "El contraste es una alternativa falsa de la misma longitud que la clave y la razón explica su descarte en el pasaje del sucesor. No se aplica al recibo de composiciones ni se cablea en el banco servido: necesita publicación, testigo M4 del mismo checkout y admisión M2 antes de usarse.",
