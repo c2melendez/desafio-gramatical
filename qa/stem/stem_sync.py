@@ -123,6 +123,7 @@ def github(path):
 
 def project_receipt(document, report, rows, meta):
     """Refresh all cells independently of local sheet publication."""
+    document=document.replace('\r\n','\n')
     stamp=report['observed_at']
     observed=datetime.fromisoformat(stamp)
     artifact=meta['artifact']['id']
