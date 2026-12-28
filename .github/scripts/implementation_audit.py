@@ -1383,7 +1383,7 @@ def assess_play_stem10_observation(obs):
     }
 
 
-STEM10_SOURCES = ('scripts/preflight-changed-lint.sh', 'scripts/test-preflight-changed-lint.sh', '.github/workflows/ci.yml', 'qa/certification/rdg/criterion-impact.mjs', 'scripts/qa_m0.py', 'qa/certification/rdg/incremental-index.mjs', 'qa/certification/rdg/test-incremental-index.mjs')
+STEM10_SOURCES = ('scripts/preflight-changed-lint.sh', 'scripts/test-preflight-changed-lint.sh', '.github/workflows/ci.yml', 'qa/certification/rdg/criterion-impact.mjs', 'scripts/qa_m0.py', 'scripts/test_qa_m0.py', 'qa/certification/rdg/incremental-index.mjs', 'qa/certification/rdg/test-incremental-index.mjs')
 
 
 def observe_play_stem10(root):

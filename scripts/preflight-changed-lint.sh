@@ -12,8 +12,9 @@ full_lint() {
   fi
 }
 # A valid but unrelated Git object is not the base of this checkout.
-head=$(git rev-parse --verify HEAD) || { full_lint; exit; }
+head=$(git rev-parse --verify --quiet HEAD) || { full_lint; exit; }
 if [[ ! "$base" =~ ^[0-9a-f]{40}$ || "${GITHUB_SHA:-$head}" != "$head" ]] ||
+   ! git rev-parse --verify --quiet "$base^{commit}" >/dev/null ||
    ! git merge-base --is-ancestor "$base" "$head" ||
    { [[ ${GITHUB_EVENT_NAME:-} == pull_request ]] && [[ $(git rev-parse --verify HEAD^1) != "$base" ]]; }; then
   full_lint
