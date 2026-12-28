@@ -6,6 +6,8 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {assembleDossiers} from './adjudication.mjs';
 import {currentAdjudicationContexts,liveInventory,loadFront,materializeNativeDecisions,admitIdeaPages} from './incremental-index.mjs';
+import {reconcileIdeaPreview} from './reading-composition-review.mjs';
+import {successorCandidates} from './main-idea-r243-impact.mjs';
 import {MAIN_IDEA_REVIEW} from '../../../src/lib/rdg/main-idea-review.ts';
 
 const read=path=>JSON.parse(readFileSync(path));
@@ -27,9 +29,34 @@ export function ideaFront(){
 }
 
 export async function prepareIdea({front=ideaFront()}={}){
+ return prepare(front,null);
+}
+
+// Exercise the same 7.11 assembler against a projected selection. Never expose
+// the synthetic live index or any materializable decisions to the caller.
+export async function previewIdeaDossiers(){
+ const {manifest}=reconcileIdeaPreview();
+ const result=await prepare(ideaFront(),manifest);
+ return {active:false,new_pass:0,pending:result.pending,
+  preserved:result.native_index.counts.reusable,
+  candidates:result.records.map(({id,content_hash,objective_ids,semantic_status})=>
+   ({id,content_hash,objective_ids,semantic_status}))};
+}
+
+async function prepare(front,preview){
  const contract=read(front.contract_path),dependencies=contract.dependency_hashes;
  const {current:context}=currentAdjudicationContexts(front.block_id,dependencies);
- const models=new Map(),index=await loadFront(front,undefined,scope=>liveInventory(scope,null,models));
+ const models=new Map();
+ const load=path=>preview&&path===front.selection_paths[0]?JSON.stringify(preview):readFileSync(path);
+ const index=await loadFront(front,load,async scope=>{
+  const inventory=await liveInventory(scope,null,models);
+  if(preview)for(const q of successorCandidates()){
+   assert.ok(inventory.has(q.id),q.id);
+   inventory.set(q.id,hash(JSON.stringify(q)));
+   models.set(q.id,q);
+  }
+  return inventory;
+ });
  const entries=new Map(index.entries.map(e=>[e.id,e]));
  const dossiers=[read(PATHS.basicDossier),read(front.idea_r243_remaining_adjudication_path)];
  const receipts=[],records=[],pending=[];
@@ -40,7 +67,8 @@ export async function prepareIdea({front=ideaFront()}={}){
    if(!entry||entry.content_sha256!==r.content_sha256){pending.push(r.id);continue;}
    assert.equal(hash(JSON.stringify(q)),r.content_sha256,r.id);
    assert.equal(entry.live_content_sha256,r.content_sha256,r.id);
-   const selectionItem=read(entry.manifest).items.find(x=>x.id===r.id);
+   if(entry.queue==='EVIDENCIA_VIGENTE')continue;
+   const selectionItem=JSON.parse(load(entry.manifest)).items.find(x=>x.id===r.id);
    assert.ok(selectionItem,r.id);
    assert.deepEqual(r.objective_ids,selectionItem.objective_ids,r.id);
    const links=r.objective_ids.map(objective=>{

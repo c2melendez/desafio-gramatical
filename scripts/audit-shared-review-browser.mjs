@@ -19,12 +19,15 @@ let server;
 const priceRecords=[];
 const records=[],gameRecords=[],cardRecords=[],pairRecords=[],successorRecords=[];
 const checkout=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const pairs=JSON.parse(execFileSync('bun',['-e',`
- import {ideaCompositions,resolveVisiblePair} from "./qa/certification/rdg/reading-composition-review.mjs";
- const pairs=ideaCompositions().filter(r=>r.id.startsWith("m2-"));
- process.stdout.write(JSON.stringify(pairs.map(r=>({...r,...resolveVisiblePair(r.candidate)}))));
+const {pairs,ideaTriples}=JSON.parse(execFileSync('bun',['-e',`
+ import {reconcileIdeaPreview} from "./qa/certification/rdg/reading-composition-review.mjs";
+ const {composed}=reconcileIdeaPreview();
+ process.stdout.write(JSON.stringify({pairs:composed.filter(r=>r.id.startsWith("m2-")),ideaTriples:composed.filter(r=>r.id.startsWith("m3-"))}));
 `],{encoding:'utf8',maxBuffer:4*1024*1024}));
 assert.equal(pairs.length,55);
+assert.equal(ideaTriples.length,50);
+const ideaTripleRecords=[];
+const ideaExpected=new Map(ideaTriples.map(r=>[r.id,r.expected]));
 // Private successors, not the 36 live selections. Identify each meaning from
 // passage evidence before comparing the UI. Never infer it from a keyed index.
 const {reviewed,bases,revised}=JSON.parse(execFileSync('bun',['-e',`
@@ -431,12 +434,14 @@ try{
       writeFileSync(join(out,isR3?'vocabulary-r3-compositions.json':successor?'vocabulary-r251.json':baseIds.has(id)?'vocabulary-bases.json':historical?'idea-pairs.json':'reading-successors.json'),JSON.stringify({checkout,records,new_pass:0}));
      }
      assert.equal(round,220+204+28+4*revised.length+4*r3Pairs.length);
-     for(const candidate of [...triples,...r3m3]){
+     for(const candidate of [...triples,...r3m3,...ideaTriples.map(r=>r.candidate)]){
       const {id,sourceContrast:{options,explanation}}=candidate;
-      const expected=solveThree(candidate.passage,options);
+      const expected=ideaExpected.get(id)??solveThree(candidate.passage,options);
       assert.equal(expected,options[candidate.answer],id);
-      assert.throws(()=>solveThree('',options));
-      assert.throws(()=>solveThree(candidate.passage,[...options,expected]));
+      if(!ideaExpected.has(id)){
+       assert.throws(()=>solveThree('',options));
+       assert.throws(()=>solveThree(candidate.passage,[...options,expected]));
+      }
       const key=expected.slice(10).split(/; Fuente [BC]: /),paths=[];
       for(let trial=0;trial<7;trial++){
        await page.evaluate(item=>window.dispatchEvent(new CustomEvent('idea-pair',{detail:item})),candidate);
@@ -472,9 +477,10 @@ try{
        assert.equal(await page.locator('body').getAttribute('data-advanced'),String(round));
        paths.push({option,incorrectSource:trial<4?null:'ABC'[trial-4],correct});
       }
-      (r3ById.get(id)===sha(JSON.stringify(candidate))?r3TripleRecords:tripleRecords).push({id,content_sha256:sha(JSON.stringify(candidate)),engine,version:browser.version(),profile,viewport,paths});
+      (ideaExpected.has(id)?ideaTripleRecords:r3ById.get(id)===sha(JSON.stringify(candidate))?r3TripleRecords:tripleRecords).push({id,content_sha256:sha(JSON.stringify(candidate)),engine,version:browser.version(),profile,viewport,paths});
      }
-     assert.equal(round,220+204+28+4*revised.length+4*r3Pairs.length+7*(triples.length+r3m3.length));
+     assert.equal(round,220+204+28+4*revised.length+4*r3Pairs.length+7*(triples.length+r3m3.length+ideaTriples.length));
+     writeFileSync(join(out,'idea-triples.json'),JSON.stringify({checkout,records:ideaTripleRecords,new_pass:0}));
      writeFileSync(join(out,'vocabulary-triples.json'),JSON.stringify({checkout,records:tripleRecords,new_pass:0}));
      writeFileSync(join(out,'vocabulary-r3-triples.json'),JSON.stringify({checkout,records:r3TripleRecords,new_pass:0}));
      assert.equal(await page.evaluate(()=>localStorage.length),0);
@@ -607,6 +613,12 @@ try{
  writeFileSync(join(out,'proportions-price-repairs.json'),JSON.stringify({checkout,records:priceRecords,new_pass:0}));
  console.log('ADM_PRICE_REPAIRS '+JSON.stringify({checkout,ids:435,paths:1740,activation:false,new_pass:0}));
  assert.equal(pairRecords.length,110);
+ assert.equal(ideaTripleRecords.length,100);
+ for(const row of [...pairs,...ideaTriples]){
+  const results=(row.id.startsWith('m2-')?pairRecords:ideaTripleRecords)
+   .filter(r=>r.id===row.id&&r.content_sha256===row.content_sha256);
+  assert.deepEqual(results.map(r=>r.profile).sort(),['desktop','mobile']);
+ }
  assert.equal(successorRecords.length,102);
  assert.equal(revisedRecords.length,2*revised.length);
  for(const {id,content_sha256} of revised){
@@ -639,6 +651,10 @@ try{
  console.log('ADM_READING_SUCCESSORS '+JSON.stringify({checkout,ids:51,paths:408,new_pass:0}));
  console.log('ADM_IP03_M2_BROWSER '+JSON.stringify({checkout,ids:55,paths:440,new_pass:0}));
  const paths=[priceSource,dossierPath,contractPath,...Object.keys(contract.dependency_hashes),
+ 'qa/certification/rdg/main-idea-r243-remaining.mjs','qa/certification/rdg/main-idea-r243-impact.mjs','src/lib/vocabulary-source-check.ts',
+ 'qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R205-quiz.json','qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R243-quiz.json',
+ 'qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R243-quiz-candidate.json','qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json',
+ 'qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-impact.json','qa/certification/rdg/candidates/ESPANOL-01-Idea-principal-R243-19-contrast-redesign.json',
  'qa/certification/select-frozen.mjs','qa/certification/rdg/route-scope-compatibility.mjs','src/components/games/MathExerciseCard.tsx','src/lib/math-m1.ts','src/lib/math-m3.ts','src/lib/rdg/genetics-transfer-candidate.ts','src/lib/main-idea-choice-cases.ts','src/lib/main-idea-basic-choice-repair.ts',
  'src/lib/main-idea-intermediate-choice-repair.ts','src/lib/main-idea-advanced-choice-repair.ts',
  'qa/certification/rdg/vocabulary-r251.mjs','qa/certification/rdg/vocabulary-r251-impact.mjs','qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R251-length.json',

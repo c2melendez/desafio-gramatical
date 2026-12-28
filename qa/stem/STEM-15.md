@@ -1,5 +1,13 @@
 # STEM-15 — Medición del rendimiento y aplicación efectiva de SAC · ADM Play
 
+### AP-15 · Conciliación de Idea principal
+
+28-dic-2026 · H15-03 · IP-03 R243, Play main 16d60ec03a13f6fb5b2ea35a4010016a180565ff. ADM y STEM v2.2. MEASURE_AND_CONTINUE, sin ventana comparable de Idea principal. El preparador intentaba presentar otra vez los 17 vigentes (0 de 17). Ahora los conserva y ensambla solo los 19 sucesores en vista privada con contrato R2 UNI, desde reading-main-quiz-v1-principiante-0. La selección histórica R205 se conserva. En avanzado-24 el contraste comparte “testimonios tardíos” con la síntesis, se distingue por comparación documental. Se ajustaron los contrastes privados por palabra y carácter. Clave única más breve por palabras en la primera proyección → revisión local, M2 21/55 → 0/55, M3 30/50 → 0/50. El índice servido permanece en 17 PASS y 19 REVIEW de 36, sin altas. C09 abierto.
+
+Play 27 controles de Idea principal y 134 del índice incluidos los tres recuperados con sus commits históricos. Plan UNI estructural 3 perfiles. PAA aedca81639021627ed9ff554f5be83f520e92ca1, 6 controles. screenPrompts de 450 pasajes contra BANK (1042), cero coincidencias exactas o ID compartidos. No cubre equivalencia semántica ni todo Simulacro.
+
+[Recibo y huellas](../certification/stem-adm-matrix-2026-12-16.json) · stem15_sac_20261228.ip03_reconciliation · [Pruebas](../certification/rdg/test-main-idea-r243-contrast-candidates.mjs) · [M4 previo](https://github.com/c2melendez/desafio-gramatical/actions/runs/52302975223/artifacts/18054315750). Chromium local, 440 recorridos de pares y 700 de tríos en dos perfiles. Sin medición de ahorro ni crédito de CI. Recuperar CI de esta revisión, cotejar reading-successors.json, idea-pairs.json e idea-triples.json por ID, perfil, recorrido y hash. Revisar G/H/E/F, PC, exclusividad y adjudicación individual. Mantener aislada la proyección hasta aceptación. Exigir coincidencia entre banco, selección y publicación exacta para admisión. Quedan 414 plazas fuera de R243, incluyendo 105 composiciones. PAA conserva 8 reparaciones en REVIEW. Sin aval docente ni prueba empírica.
+
 ### AP-15 · 28-dic-2026 · Seguimiento SAC de ADM v2.2 y STEM v2.2
 
 main `3bd348502890d9c829972d7dc2d13066c4fd77d5` · [E1 de entrada](https://github.com/c2melendez/desafio-gramatical/actions/runs/52295349056/artifacts/18049448498) · [job](https://github.com/c2melendez/desafio-gramatical/actions/runs/52295349056/job/161729026238) · [deploy omitido](https://github.com/c2melendez/desafio-gramatical/actions/runs/52296536630/job/161733651620). 7.11 REVIEW_FULL_NATIVE_SCOPE. Huellas y continuidad en [stem15_sac_20261228](../certification/stem-adm-matrix-2026-12-16.json).
