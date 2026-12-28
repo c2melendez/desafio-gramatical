@@ -169,6 +169,11 @@ function materializeArithmetic(data,read,topic,observations){
 
 export async function readNativeLedger(path,read=path=>readFileSync(path)){
  const bytes=read(path),data=JSON.parse(bytes);
+ if(path==='qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-composed-pass.json'){
+  need(hash(bytes)==='3dc9a1d01457df7507a8896109f768c4d67507d6447b63e3719797f9a6e69242','IP-03 decision drift');
+  const {materializeCompositions}=await import('./main-idea-r243-admission.mjs');
+  return materializeCompositions(data,read);
+ }
  if(path===fractionsLedger){
   need(hash(bytes)==='57ea9c4853ff7f63f2c148fa82b569aa60c2a627bf6edbf20e4cfd2ee2120ebe','Fracciones admission drift');
   return materializeArithmetic(data,read,'Fracciones');
@@ -266,7 +271,12 @@ function admitVocabularyPages(index,dossiers,records,publication,context){
 export function admitIdeaPages(index,dossiers,records,publication,context){
  const p=publication;
  need(context.scope==='ESPANOL-01'&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.11'&&
-  records.length>0&&records.every(r=>r.subtema==='Idea principal'&&/^reading-main-quiz-v1-/.test(r.id))&&
+  records.length>0&&records.every(r=>r.subtema==='Idea principal'&&(
+   /^reading-main-quiz-v1-/.test(r.id)||
+   /^m[23]-reading-idea-principal-quiz-(principiante|intermedio|avanzado)-[0-9]+$/.test(r.id)&&
+   r.sourceIds?.length===Number(r.id[1])&&new Set(r.sourceIds).size===r.sourceIds.length&&
+   r.evidence_refs.includes('qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-'+(r.id[1]==='2'?'pairs':'triples')+'.json')
+  ))&&
   [p.pr_ci,p.production_ci,p.production_ci_job,p.browser_job,p.pages_run,p.pages_build,p.pages_deploy,p.artifact].every(n=>Number.isSafeInteger(n)&&n>0)&&
   p.pr_ci_status==='SUCCESS'&&p.production_ci_status==='SUCCESS'&&p.build_status==='SUCCESS'&&p.deploy_status==='SUCCESS'&&
   p.workflow==='pages-docente.yml'&&p.branch==='main'&&p.revision_docente===p.published_sha&&p.published_sha===p.checkout&&
@@ -829,7 +839,10 @@ export function productivityReview({windows=[],current=null}={}){
   intervention_required:status==='INTERVENTION_REQUIRED',new_pass:0};
 }
 
-if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
+// Let module evaluation finish before a scoped ledger imports this index.
+// A top-level await here would wait on its own module during IP-03 admission.
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)void runIndex();
+async function runIndex(){
  try{
   const checkpoint=currentCheckpoint();
   const [{coverageRows},{inventoryItems}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
