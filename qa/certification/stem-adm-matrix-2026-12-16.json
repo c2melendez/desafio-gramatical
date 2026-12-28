@@ -3257,12 +3257,12 @@
     "source_blobs": {
       ".github/workflows/ci.yml": "1e72cab4f95179f7b9e89c27fb13458e2e293a95",
       ".github/workflows/pages-docente.yml": "191db837afebc5c1479679a5ac1f6ffc1bffcdb3",
-      "scripts/wait-exact-ci.mjs": "8b12e9ce41a49ed3a673bfcd0154f2b92e084604",
+      "scripts/wait-exact-ci.mjs": "68a60a85fc1c1cf50f88f754109d1092f0edee27",
       "qa/certification/rdg/criterion-impact.mjs": "6e2f397753f422a3062496b74be2df94fb57a181",
       "package.json": "bfc7037c7192c6737eeeee374511ffa398a657b1",
       "scripts/qa_m0.py": "03532a5bfa15789aab7f4f58c00ec8a091a42c65",
       "scripts/test_qa_m0.py": "dc8c842e35794d3cfd1ed2b85aa6921b9411fcbf",
-      "src/test/wait-exact-ci.test.ts": "47a7e571545880ecf5064c64d7688a738381a547",
+      "src/test/wait-exact-ci.test.ts": "e59c024499daf261a71a5963afb5a26cf5f1888b",
       "qa/certification/rdg/test-incremental-index.mjs": "7736634ee33364284273142840fd9be070676ef4",
       "scripts/m0-checked-inputs.mjs": "568b945faf58b94da020e409e9b745405cf23b60",
       "vite.pages.config.ts": "dec6db57faa897943226bc6e372b88c3c1372c51"

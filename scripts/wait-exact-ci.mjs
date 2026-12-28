@@ -1,6 +1,8 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
+import { createHash } from "node:crypto";
+
 const PENDING = new Set(["queued", "in_progress", "waiting", "pending", "requested"]);
 const REQUIRED_JOBS = ["preflight", "verificar", "M4 - navegadores reales y privacidad de solicitudes"];
 
@@ -136,6 +138,55 @@ function readGitHub(path, env = process.env) {
   }).trim();
 }
 
+// Pages consumes only the reviewed push artifact. ZIP members are data,
+// never extracted or imported. Both independent checks come from HEAD.
+export function verifyM0Archive(run, list, download) {
+  const a = list?.artifacts?.[0];
+  if (run.run_attempt !== 1 || list?.total_count !== 1 || list.artifacts?.length !== 1 ||
+      !positiveInteger(a?.id) || a.name !== "m0-auditoria" || a.expired !== false ||
+      a.workflow_run?.id !== run.id || a.workflow_run.head_sha !== run.head_sha ||
+      a.workflow_run.head_branch !== "main" || !/^sha256:[a-f0-9]{64}$/.test(a.digest)) {
+    fail("M0: artefacto ausente, ambiguo o ajeno al primer intento");
+  }
+  const input = download(a.id);
+  if ("sha256:" + createHash("sha256").update(input).digest("hex") !== a.digest) {
+    fail("M0: digest del ZIP incorrecto");
+  }
+  const proof = execFileSync("python3", ["-B", "-c", `
+import io, json, sys, zipfile
+from scripts.verify_m0_report import inspect
+from scripts.audit_stem_m0_overlap import inspect as overlap
+sha = sys.argv[1]
+with zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read())) as z:
+    names = ["m0-evidence.json", "m0-verification.json", "m0-stem-overlap.json"]
+    if sorted(z.namelist()) != sorted(names) or any(f.file_size > 4000000 for f in z.infolist()):
+        raise ValueError("unexpected M0 archive")
+    report, verification, shared = [json.loads(z.read(n)) for n in names]
+v = inspect(report, sha)
+if (report.get("version") != 3 or not v["closure_ready"] or v != verification
+    or v["pass"] != 31 or v["executed_pass"] != 29 or len(report["stages"]) != 31
+    or v["shared_obligations"] != 2 or overlap(report, sha) != shared):
+    raise ValueError("M0 coverage or shared execution mismatch")
+print(json.dumps(v))
+`, run.head_sha], {input, encoding: "utf8", timeout: 15000});
+  return {artifact: a.id, digest: a.digest, ...JSON.parse(proof)};
+}
+
+function consumeM0(repository, run, jobs, env) {
+  const start = Date.now();
+  const revision = execFileSync("git", ["rev-parse", "HEAD"], {encoding: "utf8"}).trim();
+  if (revision !== run.head_sha) fail("M0: checkout local distinto");
+  const base = `repos/${repository}/actions`;
+  const list = JSON.parse(readGitHub(`${base}/runs/${run.id}/artifacts?name=m0-auditoria`, env));
+  const evidence = verifyM0Archive(run, list, id =>
+    execFileSync("gh", ["api", `${base}/artifacts/${id}/zip`], {timeout: 30000, maxBuffer: 16000000}));
+  console.log("STEM-09 M0 verificar " + JSON.stringify({
+    checkout: revision, run: run.id, attempt: run.run_attempt,
+    job: jobs.required.find(j => j.name === "verificar").id,
+    ...evidence, elapsed_ms: Date.now() - start,
+  }));
+}
+
 export function main(argv = process.argv.slice(2), env = process.env) {
   const [workflow, expectedSha] = argv;
   const repository = env.GITHUB_REPOSITORY;
@@ -195,6 +246,7 @@ export function main(argv = process.argv.slice(2), env = process.env) {
         }
         const jobs = verifyProducerJobs(page, run, repository);
         verifyTrigger({ eventName: env.GITHUB_EVENT_NAME, eventPath: env.GITHUB_EVENT_PATH, run, repository, workflow });
+        if (env.GITHUB_JOB === "build" && env.GITHUB_ACTIONS === "true") consumeM0(repository, run, jobs, env);
         console.log(`CI_EXACTO_VERDE ${last} intento=${attempt}`);
         console.log(`CI_EXACTO_RECIBO ${JSON.stringify({ repository, workflow, checkout: run.head_sha, run: run.id, attempt: run.run_attempt, jobs })}`);
         return run;
@@ -213,7 +265,7 @@ export function main(argv = process.argv.slice(2), env = process.env) {
 }
 
 import { pathToFileURL } from "node:url";
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     main();
   } catch (error) {
