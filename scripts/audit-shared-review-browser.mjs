@@ -620,6 +620,17 @@ try{
   assert.deepEqual(results.map(r=>r.profile).sort(),['desktop','mobile']);
  }
  assert.equal(successorRecords.length,102);
+ // Conciliar los archivos emitidos, incluidas las tres rutas negativas por trío.
+ execFileSync('bun',['-e',`
+  import {verifyIdeaWitnesses} from './qa/certification/rdg/reading-composition-review.mjs';
+  import {readFileSync,writeFileSync} from 'node:fs';
+  const dir=${JSON.stringify(out)}+'/';
+  const read=name=>JSON.parse(readFileSync(dir+name+'.json','utf8'));
+  const receipt=await verifyIdeaWitnesses(${JSON.stringify(checkout)},{
+   successors:read('reading-successors'),pairs:read('idea-pairs'),triples:read('idea-triples')
+  });
+  writeFileSync(dir+'idea-r243-verified.json',JSON.stringify(receipt));
+ `],{stdio:'inherit'});
  assert.equal(revisedRecords.length,2*revised.length);
  for(const {id,content_sha256} of revised){
   const rows=revisedRecords.filter(r=>r.id===id&&r.content_sha256===content_sha256);

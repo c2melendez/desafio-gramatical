@@ -116,3 +116,9 @@ La vista de productividad, sus pruebas y la señal local se contrastan por separ
 [Productor STEM-15](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986198/job/160935420656) · [ZIP 17951598727](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986198/artifacts/17951598727) · SHA-256 `13a618f45f1bf916721b0cd96f216bd4f7495fd2f8cec72ba67de4586d705ae2`
 
 **Próxima acción** AP-15 · eeb5a056 · SAC_WINDOW_REVIEW. MEASURE_AND_CONTINUE. Cero ventanas macro comparables. Recuperar tiempo activo y conversión por banco, Repaso separado. Sin ahorro ni PASS/h estimados.
+
+### Idea principal · conciliación de #613
+
+28-dic-2026 · AP-15 H15-03 · Play main 5ce76c3732d407d694e346f63c07566d60f32cb8 · ADM y STEM v2.2. #613 integrado. CI 52324308916, M4 161827030542, ZIP 18061503236. Cotejo de 1428 recorridos por ID y perfil en 36 bases, 55 pares y 50 tríos. Cola 18062292040, 7.11 REVIEW_FULL_NATIVE_SCOPE. SAC MEASURE_AND_CONTINUE. Los 19 expedientes A–H de IP-03 corresponden a sucesores distintos de la selección servida. Se conservan 17 vigentes. Pages 52325673729 acredita la revisión anterior a la corrección. Sin altas ni cierre C09.
+
+Corrección privada de concordancia en El huerto escolar, dos pares y tres tríos. Recuperar idea-r243-verified.json del nuevo SHA y contrastar las cinco huellas. Conciliar los 19 por separado con selección, proveedor, exclusividad y publicación exacta antes de admitir. IP-01 e IP-02 pendientes. Sin tiempo activo ni ahorro verificables. [Recibo por ID](../certification/stem-adm-matrix-2026-12-16.json) · stem15_sac_20261228.ip03_reconciliation.post_merge_613
