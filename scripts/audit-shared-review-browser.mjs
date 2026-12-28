@@ -21,7 +21,7 @@ const records=[],gameRecords=[],cardRecords=[],pairRecords=[],successorRecords=[
 const checkout=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const {pairs,ideaTriples}=JSON.parse(execFileSync('bun',['-e',`
  import {reconcileIdeaPreview} from "./qa/certification/rdg/reading-composition-review.mjs";
- const {composed}=reconcileIdeaPreview();
+ const {composed}=await reconcileIdeaPreview();
  process.stdout.write(JSON.stringify({pairs:composed.filter(r=>r.id.startsWith("m2-")),ideaTriples:composed.filter(r=>r.id.startsWith("m3-"))}));
 `],{encoding:'utf8',maxBuffer:4*1024*1024}));
 assert.equal(pairs.length,55);

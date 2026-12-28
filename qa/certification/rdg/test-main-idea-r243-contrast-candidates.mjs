@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {basicMainIdeaChoiceCandidates} from '../../../src/lib/main-idea-basic-choice-repair.ts';
 import {intermediateMainIdeaChoiceCandidates} from '../../../src/lib/main-idea-intermediate-choice-repair.ts';
 import {readingPool} from '../../../src/lib/reading.ts';
-import {independentMeaning} from './main-idea-r243-remaining.mjs';
+import {IDEA_CUES,independentMeaning} from './main-idea-r243-remaining.mjs';
 
 const path='qa/certification/rdg/candidates/ESPANOL-01-Idea-principal-R243-19-contrast-redesign.json';
 const file=JSON.parse(readFileSync(path));
@@ -82,8 +82,8 @@ test('contraste 19: se rechazan las dos ambigüedades originales de R243',()=>{
 import {reconcileIdeaPreview,resolveIdeaSources,ideaCompositions} from './reading-composition-review.mjs';
 import {sourceColumns,gradeSources} from '../../../src/lib/vocabulary-source-check.ts';
 
-test('R243: 19 cambios, 17 conservados y 105 derivados con decisión por fuente',()=>{
- const {manifest,selected,composed,active,new_pass}=reconcileIdeaPreview();
+test('R243: 19 cambios, 17 conservados y 105 derivados con decisión por fuente',async()=>{
+ const {manifest,selected,composed,active,new_pass}=await reconcileIdeaPreview();
  assert.equal(active,false);
  assert.equal(new_pass,0);
  assert.equal(manifest.rdg_contract.revision,'2');
@@ -99,9 +99,9 @@ test('R243: 19 cambios, 17 conservados y 105 derivados con decisión por fuente'
  for(const {candidate:q,expected} of composed){
   assert.equal(new Set(q.options.map(o=>o.length)).size,1);
   assert.equal(new Set(q.options.map(o=>o.split(/\s+/).length)).size,1);
-  assert.equal(resolveIdeaSources(q.passage,[...q.options].reverse()),expected);
-  assert.throws(()=>resolveIdeaSources('',q.options));
-  assert.throws(()=>resolveIdeaSources(q.passage,q.options.with((q.answer+1)%4,expected)));
+  assert.equal(resolveIdeaSources(q.passage,[...q.options].reverse(),IDEA_CUES),expected);
+  assert.throws(()=>resolveIdeaSources('',q.options,IDEA_CUES));
+  assert.throws(()=>resolveIdeaSources(q.passage,q.options.with((q.answer+1)%4,expected),IDEA_CUES));
   if(q.sourceContrast){
    const answers=sourceColumns(expected);
    for(let i=0;i<4;i++)assert.equal(gradeSources(answers,i,q.sourceContrast,q.answer).correct,i===q.answer);
@@ -114,15 +114,15 @@ test('R243: 19 cambios, 17 conservados y 105 derivados con decisión por fuente'
  }
 });
 
-test('R243: rechazar mezcla de contratos, contrastes caducos y fuentes ambiguas',()=>{
- const preview=reconcileIdeaPreview();
- assert.throws(()=>reconcileIdeaPreview({selection:preview.manifest}));
+test('R243: rechazar mezcla de contratos, contrastes caducos y fuentes ambiguas',async()=>{
+ const preview=await reconcileIdeaPreview();
+ await assert.rejects(()=>reconcileIdeaPreview({selection:preview.manifest}));
  const redesign=structuredClone(file);
  redesign.designs[0].content_sha256='0'.repeat(64);
- assert.throws(()=>reconcileIdeaPreview({redesign}));
+ await assert.rejects(()=>reconcileIdeaPreview({redesign}));
  const {candidate:q}=preview.composed.find(r=>r.candidate.passage.includes('memoria oral'));
  const ambiguous=q.options.map(s=>s.replace('sin validación documental','sin comparación documental'));
- assert.throws(()=>resolveIdeaSources(q.passage,ambiguous),/ambiguo/);
+ assert.throws(()=>resolveIdeaSources(q.passage,ambiguous,IDEA_CUES),/ambiguo/);
 });
 
 test('R243 7.11: conservar 17, proyectar solo 19 sin admisión ni mutación',async()=>{

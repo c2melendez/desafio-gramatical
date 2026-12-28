@@ -3790,6 +3790,19 @@
           "paths": 700,
           "sha256": "55db3ce8ecd8f3cff1b15895cda77005eb5720b4c424969b407d182b4b5b169e"
         }
+      },
+      "compatibility_review": {
+        "observation": "28-dic-2026 · H15-03 · #613, 838bedf1. CI 52319835573, checkout 3c0cd2fa9a8c727dd550fbd5db073a2b390b904e. Cola 18059034325 sin altas. M4 161811757359 SUCCESS, artefacto 18059394871, 210 registros y 1140 recorridos cotejados. M0 161811757312 FAILURE. Excepción material de compatibilidad R237 reproducida localmente en Vocabulario, fileURLToPath sobre una URL jsdom. Carga diferida del instrumental R243 solo al preparar la proyección. Prueba rdg-vocabulary-quiz-ce.test.ts de 6/9 a 9/9, Idea principal 27/27, Bun y Node reproducen 105 identidades. Recuperar controles del nuevo SHA sin transferir M4.",
+        "m4_sha256": "5f006c5527ee933364e7dc73fce556b9bfb27b0e539d2296414cd4c3a5a22a8f",
+        "bilateral_screen": "PAA #421, 3fa9f1f2. Dos distractores equilibrados en vista privada, otros seis conservados. Ocho candidatos pendientes. Compilación local de aedca816 con 69 preguntas de Idea principal en el banco general y 0/27 en Simulacro. Cribado con canonicalPrompt de los 450 pasajes de Play, fuentes separadas y alternativas contra enunciados, pasajes y alternativas de las 1342 preguntas generales y 36 exclusivas. Sin coincidencias exactas de texto ni ID, sin dictamen de equivalencia semántica.",
+        "residual": "C09 abierto. Selección IP-01 e IP-02 sin cobertura. Revisar el patrón de una etiqueta de cada clase en 150/150 clasificaciones y el orden deducible de A, B y C en 50 tríos de construcción. Recuperar R188 y R214 antes de producir.",
+        "revised_blobs": {
+          "qa/certification/rdg/candidates/ESPANOL-01-Idea-principal-R243-19-contrast-redesign.json": "f3365eafa345a40fff84b888c8f0f30908eb7c16",
+          "qa/certification/rdg/main-idea-r243-admission.mjs": "ee97ca5e04349b22290c4776cbcbb6610bcc306b",
+          "qa/certification/rdg/reading-composition-review.mjs": "ba11286d0ff47ffb603344e459521be73b67e073",
+          "qa/certification/rdg/test-main-idea-r243-contrast-candidates.mjs": "d4c41328ab64299458b93b6aafd43c2762890042",
+          "scripts/audit-shared-review-browser.mjs": "d4ec44b922181619ee2fa324c27cac725f2caf47"
+        }
       }
     }
   }

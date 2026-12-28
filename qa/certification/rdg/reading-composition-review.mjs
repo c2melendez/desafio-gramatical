@@ -1,7 +1,5 @@
 // Private review only. Preserve the selected source, all four alternatives and
 // the keyed position. Never change the active pool or inherit an adjudication.
-import {IDEA_CUES} from './main-idea-r243-remaining.mjs';
-import {successorCandidates,simulateIdeaPool,verifySelectionCandidate} from './main-idea-r243-impact.mjs';
 import {sourceQuestions} from '../../../src/lib/vocabulary-source-check.ts';
 
 import {selectFrozen} from '../select-frozen.mjs';
@@ -185,7 +183,7 @@ export function freezeReadingPreview(idea,vocabulary){
 // IP-03 R243. Resolve each source separately, before looking at the answer.
 // The nine original seeds keep their reviewed anchors. For the 36 successors
 // use the passage oracle, with a narrower cue for the archival interviews.
-export function resolveIdeaSources(passage,options){
+export function resolveIdeaSources(passage,options,cueTable){
  const triple=passage.startsWith('FUENTE A\n');
  const texts=triple?passage.split(/\n\nFUENTE [BC]\n/):passage.split('\n\nLECTURA B — ');
  assert.equal(texts.length,triple?3:2,'fuentes incompletas');
@@ -194,7 +192,7 @@ export function resolveIdeaSources(passage,options){
  const rows=options.map(splitReadings);
  assert.ok(rows.every(row=>row.length===texts.length));
  const targets=texts.map((text,i)=>{
-  const cues=IDEA_CUES.filter(([anchor])=>text.includes(anchor));
+  const cues=cueTable.filter(([anchor])=>text.includes(anchor));
   const seeds=contrasts.filter(([anchor])=>text.toLowerCase().includes(anchor));
   const matches=cues.length?cues:seeds;
   assert.equal(matches.length,1,'pista no única '+text.slice(0,70));
@@ -211,10 +209,14 @@ export function resolveIdeaSources(passage,options){
  return solutions[0];
 }
 
-export function reconcileIdeaPreview({
+export async function reconcileIdeaPreview({
  selection=read('selections/ESPANOL-01-Idea-principal-R243-quiz-candidate.json'),
  redesign=read('candidates/ESPANOL-01-Idea-principal-R243-19-contrast-redesign.json')
 }={}){
+ // Only the Node/Bun preview uses filesystem-based R243 instruments.
+ // Vocabulario imports the pure order helpers in a jsdom environment.
+ const {IDEA_CUES}=await import('./main-idea-r243-remaining.mjs');
+ const {successorCandidates,simulateIdeaPool,verifySelectionCandidate}=await import('./main-idea-r243-impact.mjs');
  const current=read('selections/ESPANOL-01-Idea-principal-R243-quiz.json');
  const history=read('evidence/ESPANOL-01-Idea-principal-composiciones.json');
  const live=new Map(simulateIdeaPool().map(q=>[q.id,q]));
@@ -268,7 +270,7 @@ export function reconcileIdeaPreview({
   const triples=m3ReadingPool(level,history.scope,'quiz',[...sources,...pairs]);
   for(const item of [...pairs,...triples]){
    const candidate=projectReadingOrder(item);
-   const expected=resolveIdeaSources(candidate.passage,candidate.options);
+   const expected=resolveIdeaSources(candidate.passage,candidate.options,IDEA_CUES);
    assert.equal(expected,candidate.options[candidate.answer],item.id);
    assert.deepEqual(item.sourceIds,live.get(item.id).sourceIds,item.id);
    if(item.id.startsWith('m3-')){

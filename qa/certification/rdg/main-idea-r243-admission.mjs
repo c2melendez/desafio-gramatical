@@ -35,7 +35,7 @@ export async function prepareIdea({front=ideaFront()}={}){
 // Exercise the same 7.11 assembler against a projected selection. Never expose
 // the synthetic live index or any materializable decisions to the caller.
 export async function previewIdeaDossiers(){
- const {manifest}=reconcileIdeaPreview();
+ const {manifest}=await reconcileIdeaPreview();
  const result=await prepare(ideaFront(),manifest);
  return {active:false,new_pass:0,pending:result.pending,
   preserved:result.native_index.counts.reusable,
