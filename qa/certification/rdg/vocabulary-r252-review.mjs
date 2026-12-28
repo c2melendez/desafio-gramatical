@@ -60,7 +60,7 @@ const terms='horario periodo registros banco planta llave claro corriente hoja r
 function unique(list,test){const matches=list.filter(test);assert.equal(matches.length,1,JSON.stringify(matches));return matches[0]}
 export function interpret(q,mode){
  if(!q.passage.startsWith('FUENTE ')){assert.equal(mode,'quiz');return contrast(q).meaning}
- const cues=q.passage.split(/FUENTE [ABC]\n/).slice(1).map(part=>{
+ const cues=q.passage.split(/FUENTE [ABC]\n|CASO DE TRANSFERENCIA · /).slice(1).map(part=>{
   const [,word,detail]=/^«([^»]+)» · (.+)$/.exec(part.trim());
   const row=anchors[terms.indexOf(word)];
   assert.ok(row&&detail.includes(row[['quiz','clasificar','construir'].indexOf(mode)]),word+' '+detail);
@@ -105,7 +105,7 @@ export function reviewVocabulary(){
   const expected=interpret(q,mode);
   if(mode==='quiz')assert.equal(q.options[q.answer],expected,id);
   if(mode==='clasificar'){
-   assert.equal(new Set(expected).size,3);
+   assert.equal(expected.length,3);assert.equal(new Set(q.claims.map(c=>c.text)).size,3);
    assert.deepEqual(q.claims.map(c=>c.tag),expected,id);
   }
   if(mode==='construir')assert.deepEqual(q.order.parts,expected,id);

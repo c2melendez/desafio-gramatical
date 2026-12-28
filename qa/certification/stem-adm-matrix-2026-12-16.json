@@ -5155,6 +5155,35 @@
         "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
         "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+      },
+      "m2": {
+        "pr": 621,
+        "head": "f356975390caee9bd2553110820e723d09331b19",
+        "m1_checkout": "76aec451041322f41d026de560aa94756a74da90",
+        "ci": 52408632829,
+        "m4_job": 162115110926,
+        "m4": 18097571732,
+        "observations": 828,
+        "paths": 4386,
+        "changed": 403,
+        "selected": 450,
+        "admission_pending": 414,
+        "signals": {
+          "unique_character_extreme": [
+            59,
+            0
+          ],
+          "unique_word_extreme": [
+            22,
+            0
+          ],
+          "same_tag_distribution": [
+            150,
+            42
+          ]
+        },
+        "status": "REVIEW",
+        "next_action": "Validar M4 por SHA y obtener Pages del checkout integrado. Verificar admisiones individuales por 7.11."
       }
     }
   },

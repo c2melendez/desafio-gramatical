@@ -1240,7 +1240,6 @@ test('Vocabulario R2 keeps its published dependencies after the independent Cell
 });
 
 test('ESPANOL-01 keeps Idea principal independent of the seven Vocabulario Quiz',async()=>{
- const {loadOperationalFront}=await import('./incremental-index.mjs');
  // Preserve the P1 × P2 negative control at the last checkpoint before IP-03 selection.
  const {coverageRows}=await import('../../../src/lib/coverage.ts');
  const {inventoryItems}=await import('../../../scripts/inventory-items.mjs');
@@ -1249,7 +1248,8 @@ test('ESPANOL-01 keeps Idea principal independent of the seven Vocabulario Quiz'
  const idea=JSON.parse(readFileSync('qa/certification/rdg/continuity-v237.json')).fronts.find(f=>f.scope.subtopic==='Idea principal');
  const vocab={block_id:contract.block_id,scope:contract.subtopic_scope,phase:'P2',rdg_status:contract.status,contract_path,
   selection_paths:['qa/certification/rdg/selections/ESPANOL-01-Vocabulario-en-contexto-R2-base-quiz.json'],ledger_paths:[]};
- const live=await loadOperationalFront(vocab);
+ const historicalVC=async(scope)=> (await import('./incremental-index.mjs')).liveInventory(scope,null,null,false,'VC-R242');
+ const live=await loadFront(vocab,undefined,historicalVC);
  assert.deepEqual(live.stale_dependencies,[]);
  assert.equal(live.counts.revalidation,0);assert.equal(live.counts.review,7);
  const previewPath='src/components/review/ReviewEntry.tsx';
@@ -1279,7 +1279,7 @@ test('ESPANOL-01 keeps Idea principal independent of the seven Vocabulario Quiz'
  const original=execFileSync('git',['show','012450e94a4c5893da130d65866907fec3151854:'+contract.data_path]);
  const locations=new Map();
  const index=await loadFront(vocab,path=>path===contract.data_path?original:readFileSync(path),
-  scope=>liveInventory(scope,locations,null,false));
+  scope=>liveInventory(scope,locations,null,false,'VC-R242'));
  assert.deepEqual(index.stale_dependencies,[]);
  const i={block_id:vocab.block_id,...index,work_queue:prioritizePending(index,[])};
  const fronts=[idea,vocab],rows=coverageRows(),inventory=inventoryItems().groups;
@@ -1371,7 +1371,7 @@ test('R237 elimina la señal de longitud sin transferir decisiones a M2/M3',asyn
  assert.equal(rows.filter(x=>x.baseline.longest).length,26);
  const originals=new Map();
  const {liveInventory}=await import('./incremental-index.mjs');
- await liveInventory(front.scope,null,originals);
+ await liveInventory(front.scope,null,originals,false,'VC-R242');
  const {project}=await import('./vocabulary-r236.mjs');
  for(const x of project())originals.set(x.id,x.candidate);
  for(const {candidate:c,sourceIds} of rows){
@@ -1400,7 +1400,7 @@ test('R237 elimina la señal de longitud sin transferir decisiones a M2/M3',asyn
 });
 
 test('R238: selección IP-03 por hash y separación de Vocabulario en ESPANOL-01',async()=>{
- const {readingPool}=await import('../../../src/lib/reading.ts');
+ const {readingPoolR243:readingPool}=await import('../../../src/lib/reading.ts');
  const {selectFrozen}=await import('../select-frozen.mjs');
  const {createHash}=await import('node:crypto');
  const hash=item=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
@@ -1695,7 +1695,7 @@ test('R240: solo quince sustituciones exactas en 450 plazas, M4 y PC por ID',asy
  const front=read('qa/certification/rdg/continuity-v240.json').fronts.find(f=>f.r240_selection_path);
  const {records}=read(front.r240_path);
  const selected=read(front.r240_selection_path).items;
- const models=new Map(),current=await liveInventory(front.scope,null,models);
+ const models=new Map(),current=await liveInventory(front.scope,null,models,false,'VC-R242');
  const rows=(await reviewVocabularyWords(read(front.r236_path))).filter(x=>x.id.startsWith('m2-'));
  assert.equal(records.length,15);
  assert.equal(selected.length,15);
@@ -1731,7 +1731,7 @@ test('R240: solo quince sustituciones exactas en 450 plazas, M4 y PC por ID',asy
 });
 
 test('R241: tres decisiones antes de ver las combinaciones, sin crédito parcial',async()=>{
- const {readingPool,readingSeedPool}=await import('../../../src/lib/reading.ts');
+ const {readingPoolR243:readingPool,readingSeedPool}=await import('../../../src/lib/reading.ts');
  const {sourceColumns,sourceQuestions,gradeSources}=await import('../../../src/lib/vocabulary-source-check.ts');
  const {reviewVocabularyWords,reviewOrchardAgreement}=await import('./vocabulary-r237.mjs');
  const read=p=>JSON.parse(readFileSync(p));
@@ -1814,7 +1814,7 @@ test('R242: trazabilidad bidireccional y admisión individual con Pages exacta',
  const bad=structuredClone(receipt);
  bad.observations.at(-1).profiles[0].paths.at(-1).correct=true;
  assert.throws(()=>verifyPublication(prepared,bad));
- const index=await loadFront(front);
+ const index=await loadFront(front,undefined,async scope=>(await import('./incremental-index.mjs')).liveInventory(scope,null,null,false,'VC-R242'));
  assert.deepEqual(index.counts,{selected:43,registered_pass:36,reusable:36,revalidation:0,review:7,new_pass:0});
 });
 
@@ -2076,7 +2076,7 @@ test('Pages conserva los 43 sucesores de lectura por identidad sin sustituir las
  const {basicMainIdeaChoiceCandidates}=await import('../../../src/lib/main-idea-basic-choice-repair.ts');
  const {intermediateMainIdeaChoiceCandidates}=await import('../../../src/lib/main-idea-intermediate-choice-repair.ts');
  const {advancedMainIdeaChoiceCandidates}=await import('../../../src/lib/main-idea-advanced-choice-repair.ts');
- const {readingPool}=await import('../../../src/lib/reading.ts');
+ const {readingPoolR243:readingPool}=await import('../../../src/lib/reading.ts');
  const idea=[...basicMainIdeaChoiceCandidates(),...intermediateMainIdeaChoiceCandidates(),...advancedMainIdeaChoiceCandidates()];
  const vocabulary=project().filter(r=>r.id.endsWith('--quiz')).map(r=>r.candidate);
  assert.deepEqual(freezeReadingPreview(idea,vocabulary),{idea,vocabulary});

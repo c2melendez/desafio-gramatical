@@ -185,7 +185,7 @@ assert.equal(successors.length,51);
 assert.equal(new Set(successors.map(r=>r.id)).size,51);
 assert.equal(successors.filter(r=>r.id.startsWith('m2-reading-vocabulario-en-contexto-')).length,15);
 const contrasts=JSON.parse(execFileSync('bun',['-e',`
- import {readingPool} from "./src/lib/reading.ts";
+ import {readingPoolR243 as readingPool} from "./src/lib/reading.ts";
  const items=["principiante","intermedio","avanzado"].flatMap(level=>readingPool(level,"Vocabulario en contexto","quiz")).filter(q=>q.sourceContrast);
  process.stdout.write(JSON.stringify(items));
 `],{encoding:'utf8',maxBuffer:4*1024*1024}));

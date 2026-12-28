@@ -6,7 +6,7 @@ import {selectFrozen} from '../select-frozen.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {readingPool,readingSeedPool} from '../../../src/lib/reading.ts';
+import {readingPoolR243 as readingPool,readingSeedPool} from '../../../src/lib/reading.ts';
 import {m2ReadingPool} from '../../../src/lib/m2-reading.ts';
 import {m3ReadingPool} from '../../../src/lib/m3-reading.ts';
 import {MAIN_IDEA_CHOICE_CASES} from '../../../src/lib/main-idea-choice-cases.ts';
