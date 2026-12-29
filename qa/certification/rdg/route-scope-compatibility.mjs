@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const independence = `  {
+    id: "independencia",
+    area: "sociales",
+    topic: "Historia de Honduras",
+    title: "Independencia",
+    Preview: reviewPreview(
+      "independencia",
+      () => import("@/lib/rdg/independence-candidate").then((m) => m.INDEPENDENCE_REVIEW),
+    ),
+  },
+`;
+  if(scope!=="SOCIALES-01" && src.split(independence).length===2){
+   const previous=Buffer.from(src.replace(independence,""),"utf8");
+   if(hash(previous)==="7c31aa85a19244cf71a8547c10c547f765a00849b37ba31231a8ba3aa2f6ba95"){
+    if(hash(previous)===expected)return previous;
+    src=previous.toString("utf8");
+   }
+  }
   if(src.split(genetics).length===2){
    const previous=Buffer.from(src.replace(genetics,""),"utf8");
    if(hash(previous)==="ff2a0eebd1e05500a4020073b97f7f6d47c5bf8309dfb904c5d8d883862fec3e"){
