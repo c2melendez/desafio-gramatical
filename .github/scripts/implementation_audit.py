@@ -1936,6 +1936,29 @@ def observe_ip_e1(root):
     return observe_reading_e1(root, "Idea principal", "ip_c09_e1", 27)
 
 
+def observe_cn_m1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["cn_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "9aacb14b89c20e8ef9179a4b757f940562c64be8250467c88675142eed50ddc9":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def cn_successor(root, pins, blobs=False):
+    changes = {'.github/workflows/pages-docente.yml': ('074c4ad62b757d41df6980c997eb492400ef7013', 'afe8c751ed9456c170d3b3b1f59d20947e3dd2e4'), 'docs/m0-contract-lock.json': ('9aab0adcd02c4c93526346344cd542aef3531607', '7a13390b04560ef41168fa2498787af08ee15ff3'), 'qa/certification/rdg/continuity-v244.json': ('1fb226dc3e128e2598a2021fe8d381d8d3db979d', '3b1eb8f19c574255e3f6def4a679a7d070518aa3'), 'qa/certification/rdg/route-scope-compatibility.mjs': ('c90ff0adf1696dc90d80c8351d050cb9e2871525', '229108000293d01cb304128d710a715d2f4f2222'), 'scripts/audit-shared-review-browser.mjs': ('8bce3970636746750454a35bd92d3fa5375c510e', '129365a573e4dab76f6afe228166ed40fcb446c2'), 'scripts/rdg-shared-review-browser-entry.tsx': ('143b92509f27765729544f144c49a083873672bd', '8245f16b996b8accfcd4937e1551949816c372d8'), 'src/components/games/TeacherGameReview.tsx': ('57818fdeb1d8f98e88cb6c3f6f9b57323a02d954', '216a3efa469fc41a8dc40aa5a8f778740798a553'), 'src/components/review/ReviewEntry.tsx': ('f6d54c8f54d0bd80bbbff72a6171ead991891564', '704fe0975d1565a1fc1457819580a4b9d68702cc'), 'src/lib/teacher-game-scopes.ts': ('adda05f866d29f82a8cacc5bd871f2fd63aef222', 'e248393b9bfef1426dc942a7d953f36cb1a016d1'), 'src/lib/writing.ts': ('623c4d4c2429fd340a52359a80a44dcc83425094', '4fd80bb1addf1728ac2374befd5e2e29dcc96bab'), 'src/test/writing-games.test.ts': ('3531c928b568b9716fb301c0155b0fc057d0315a', '967f2320381fce83c4cf2980a808480fb86f7a89')} if blobs else {'.github/workflows/pages-docente.yml': ('0072358b2d5552a56c483ac9c6fc3411309a497cd1b1b905d04b6b8bff4ae0d3', '5cc14437b6e8d2563f92bfb4b3a3694e13dea82173911ce3abf8ccbc21414344'), 'docs/m0-contract-lock.json': ('fb5db361c809772f488bfe93a41a3c9b933ace9f6a7bc61bc5c395dec28512c8', 'ba759fc712375a64373af6edffe22a1bde2ae53d8467c5556a4c9863554f9078'), 'qa/certification/rdg/continuity-v244.json': ('2029527fbda0892e17197099057bf7ed5d91cc555a6602687b4373aa9c20893c', '37075501526a6fbae24f0fe475c28e9fd530fe2a407f9031d014e1000dc93bbb'), 'qa/certification/rdg/route-scope-compatibility.mjs': ('64288fe353ac8c8ba543800470434c7e8bb8522efdd0bf9c868b0dc73ec0131c', 'ca1155c8cfae3383238d4d20ea9eda475eb364f617cd736347ffc960fc9b3605'), 'scripts/audit-shared-review-browser.mjs': ('50620f4abb6019ca8a187a31538e42238e8e7f53948f6b39ea622d6b8726f3e1', '73ef33b70ab966fd9d8692a1a57ff52fdb84c1be8348d80f49bfaf6e681f77db'), 'scripts/rdg-shared-review-browser-entry.tsx': ('c4acdd89a093f9d385885164705703a16a0467e768e15fb8899ffc37b78ba760', '06ed368a5d12232cfc027cb11fbcc441da9b04f45e7db9334c7e54a0c41530f3'), 'src/components/games/TeacherGameReview.tsx': ('c7bd7285a6996ba2f774440bace53ca692410bea010ce8e6d39120f2710ebcdc', '2dfc6bd50dc0fcafcd517bcc3cdab8839f0a390b535eb1374dba6c105e5e249e'), 'src/components/review/ReviewEntry.tsx': ('409b6dcdc16238fa87fb9e4bee20aa6c963ca22b770c85bd791031c26dabc3d7', '8906d0477bb9a4bc18e542ba529ba72fe6786e993c0cee4addf96e61743c4897'), 'src/lib/teacher-game-scopes.ts': ('3de872d3abfed9f358dba84d610d43177389526e5715834ccff6262a774649a6', '70dd61a6c8f5eaeea9b01f58d031f8e6be17d773c51e990af7d9db327b2228a4'), 'src/lib/writing.ts': ('94390fa9fc3ebb8afe50884b2a64f041d3f761d4558cb6028ec5de0789033a47', '45176c84bafb3434d69cee50ed62d3ce3db8426dadc56946295b41e1b8fb037a'), 'src/test/writing-games.test.ts': ('30c46a74fa01631122f21516de6787e0db7b397c4de7d10b347b31f368c24640', 'd194c4860a4161e9700b7728787fe92863868f632b225d19685b7f4d0b9b6ff1')}
+    if observe_cn_m1(root) != "MATCHED":
+        return pins
+    result = dict(pins)
+    for name, (old, new) in changes.items():
+        if result.get(name) == old:
+            result[name] = new
+    return result
+
+
 def observe_ih_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ih_m1"]
@@ -1948,7 +1971,7 @@ def observe_ih_m1(root):
         cursor = "qa/certification/rdg/continuity-v244.json"
         if ref["sources"].get(cursor) == "243a71366cadd754a7621426ef5b0efbbb04dc8e68d26e33adf6f92ea472dad2":
             ref["sources"][cursor] = "2029527fbda0892e17197099057bf7ed5d91cc555a6602687b4373aa9c20893c"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in cn_successor(root, ref["sources"]).items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -1966,7 +1989,7 @@ def ih_successor(root, pins, blobs=False):
     for name, (old, new) in changes.items():
         if result.get(name) == old:
             result[name] = new
-    return result
+    return cn_successor(root, result, blobs)
 
 
 def observe_ge_m1(root):
@@ -2392,6 +2415,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_play_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
+    stem15_lines.append("H15-03 · Conectores M1 · " + observe_cn_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Independencia E1 · " + observe_ih_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · Independencia M1 · " + observe_ih_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Genética E1 · " + observe_ge_e1(Path(".")) + " · solo trazabilidad.")

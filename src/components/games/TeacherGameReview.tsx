@@ -1,3 +1,5 @@
+import {writingPool} from "@/lib/writing";
+import {ErrorHunter,ConnectorGame,ExpertEditor} from "./WritingGames";
 import {socialIHPool} from "@/lib/social-ih-provider";
 import {useMemo,useState,type ComponentProps} from "react";
 import type {Level,Mode} from "@/lib/grammar";
@@ -47,6 +49,7 @@ export function TeacherGameReview(){
    if((scope==="Proporciones"&&batch.proportions.length)||(scope==="Porcentajes"&&batch.percentages.length))
     return {kind:"selected-proportions" as const,rows:selectedProportions.pool("Aritmética",scope,level,mode)};
    const selected=teacherGameScopes.find(s=>s.name===scope)!;
+   if(selected.name==="Conectores")return {kind:"writing" as const,rows:writingPool(level,selected.name,mode)};
    if(selected.name==="Independencia")return {kind:"science" as const,rows:socialIHPool(selected.topic,selected.name,level,mode)};
    return selected.kind==="math"
     ? {kind:"math" as const,rows:mathM3R197CandidatePool(selected.topic,selected.name,level,mode)}
@@ -89,6 +92,9 @@ export function TeacherGameReview(){
     pool.kind==="proportions-candidate"?<MathCandidateCard key={cardKey} item={pool.rows[index]} onResult={()=>{}} onNext={advance} isLast={index===pool.rows.length-1}/>:
     pool.kind==="vocabulary"?<VocabularyGame key={cardKey} mode={mode} item={pool.rows[index] as ReadingChallenge} next={advance} isLast={index===pool.rows.length-1}/>:
     (pool.kind==="reading-contrast" ||pool.kind==="reading-candidate")?<ReadingInference key={cardKey} item={pool.rows[index]} report={()=>{}} next={advance} isLast={index===pool.rows.length-1}/>:
+    pool.kind==="writing"?(mode==="quiz"?<ConnectorGame key={cardKey} item={pool.rows[index] as ComponentProps<typeof ConnectorGame>["item"]} report={()=>{}} next={advance} isLast={index===pool.rows.length-1}/>:
+     mode==="clasificar"?<ErrorHunter key={cardKey} item={pool.rows[index] as ComponentProps<typeof ErrorHunter>["item"]} report={()=>{}} next={advance} isLast={index===pool.rows.length-1}/>:
+     <ExpertEditor key={cardKey} item={pool.rows[index] as ComponentProps<typeof ExpertEditor>["item"]} report={()=>{}} next={advance} isLast={index===pool.rows.length-1}/>):
     pool.kind==="math"?(Object.hasOwn(R173_PREDECESSORS,pool.rows[index].id)
       ?<MathExerciseCardR181 key={cardKey} item={pool.rows[index]} onResult={()=>{}} onNext={advance} isLast={index===pool.rows.length-1}/>
       :<MathExerciseCard key={cardKey} item={pool.rows[index]} onResult={()=>{}} onNext={advance} isLast={index===pool.rows.length-1}/>)

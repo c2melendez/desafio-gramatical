@@ -10436,5 +10436,208 @@
       }
     },
     "observation": "29 dic 2026 · ADM Play · desafio-gramatical · adm/run-20261229-independencia-c09 · 8be4246b07e1f062b4d7552d9f24f823a5ef9bff · ADM y STEM v2.2. VIGENCIA-STEM-001 / H14-03 / H15-03. 7.11 DIAGNOSE → RUN. La auditoría 52591237731, job 162733022795, detectó seis regresiones. Faltaba conciliar las huellas SHA-256 y Git de incremental-index.mjs y vocabulary-r242.mjs tras añadir Independencia. Se acotó la transición a versiones exactas en .github/scripts/implementation_audit.py. Siete pruebas locales correctas en .github/scripts/test_implementation_audit.py, con mutaciones y compatibilidad de Lectura crítica, Genética, Vocabulario e Inferencias. Pendientes CI remota, integración y verificación en main. Sin nuevas admisiones por la corrección. Proyección del coordinador pendiente."
+  },
+  "cn_m1": {
+    "date": "2026-12-29",
+    "branch": "main",
+    "head": "4c8e1dbe341e8c40ee88570ae7ecf64d3968d0fb",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "scope": "Play · Repaso 3+3 y 450 Juegos",
+    "observation": "Play · Repaso 3+3 y 450 Juegos · 4c8e1dbe341e8c40ee88570ae7ecf64d3968d0fb main · ADM y STEM v2.2. #49 · 105 pistas en clasificación, reconstrucción de las tres familias y 450 enunciados distintos. Corrección candidata. qa/certification/rdg/cn-games.mjs · scripts/audit-shared-review-browser.mjs · Chromium 1365 y 390, 4200 recorridos locales. 7.11 REVIEW por contenido nuevo. H11-10 y H14-03 abiertos hasta contrastar linaje, controles negativos y Pages por ID. H15-03 MEASURE_AND_CONTINUE, cero altas acreditadas en la ventana inicial. Sin serie del coordinador para esta cohorte. contract QA 52398595690 a otra revisión. Proyección programada pendiente. Sin dictamen ni H físico.",
+    "pace": {
+      "window": {
+        "line": "ADM",
+        "scope": "ESPANOL-03/Conectores/450",
+        "criterion": "C09/7.11",
+        "repository": "c2melendez/desafio-gramatical",
+        "source_kind": "REVIEWED_LOCAL_LEDGER",
+        "evidence_ref": "qa/certification/rdg/continuity-v244.json",
+        "before_sha": "4c8e1dbe341e8c40ee88570ae7ecf64d3968d0fb",
+        "after_sha": "4c8e1dbe341e8c40ee88570ae7ecf64d3968d0fb",
+        "start": "2026-12-29T21:08:03.458250+00:00",
+        "end": "2026-12-29T21:08:32.458040+00:00",
+        "denominator": 450,
+        "accepted_before": [],
+        "accepted_after": [],
+        "cohort_sha256": "4cd9d148838e3cdc2690632f93d3cc8569c0731363703b6cae235309a1231a84"
+      },
+      "diagnostic": {
+        "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+        "members": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-03/Conectores/450",
+            "repository": "c2melendez/desafio-gramatical",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "4cd9d148838e3cdc2690632f93d3cc8569c0731363703b6cae235309a1231a84",
+            "denominator": 450,
+            "before_sha": "4c8e1dbe341e8c40ee88570ae7ecf64d3968d0fb",
+            "after_sha": "4c8e1dbe341e8c40ee88570ae7ecf64d3968d0fb",
+            "start": "2026-12-29T21:08:03.458250+00:00",
+            "end": "2026-12-29T21:08:32.458040+00:00",
+            "evidence_ref": "qa/certification/rdg/continuity-v244.json",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 0.0,
+            "wall_hours": 0.008055497222222223,
+            "rate_wall": 0.0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "MEASURE",
+            "comparable_windows": 1,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 0,
+            "remaining_in_cohort": 450
+          }
+        ],
+        "pairs": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-03/Conectores/450",
+            "criterion": "C09/7.11",
+            "decision": "MEASURE_MISSING_MEMBER"
+          }
+        ],
+        "decision": "REVIEW_SIGNALS",
+        "sac": [
+          {
+            "line": "ADM",
+            "repository": "c2melendez/desafio-gramatical",
+            "scope": "ESPANOL-03/Conectores/450",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "4cd9d148838e3cdc2690632f93d3cc8569c0731363703b6cae235309a1231a84",
+            "before_sha": "4c8e1dbe341e8c40ee88570ae7ecf64d3968d0fb",
+            "after_sha": "4c8e1dbe341e8c40ee88570ae7ecf64d3968d0fb",
+            "start": "2026-12-29T21:08:03.458250+00:00",
+            "end": "2026-12-29T21:08:32.458040+00:00",
+            "evidence_ref": "qa/certification/rdg/continuity-v244.json",
+            "signals": [],
+            "action": "MEASURE_AND_CONTINUE",
+            "continue_independent": null,
+            "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+          }
+        ]
+      }
+    },
+    "sources": {
+      "qa/certification/rdg/cn-games.mjs": "8648b6b728e72229ae103ca96416043faca1f770438313ea211b57cbe09b1bdf",
+      "src/lib/connector-provider.ts": "de9b62c6c0d698e592ab76d1be1c8315b4134c2a17cdce1e2ef073443ae2f2d9",
+      ".github/workflows/pages-docente.yml": "5cc14437b6e8d2563f92bfb4b3a3694e13dea82173911ce3abf8ccbc21414344",
+      "docs/m0-contract-lock.json": "ba759fc712375a64373af6edffe22a1bde2ae53d8467c5556a4c9863554f9078",
+      "qa/certification/rdg/continuity-v244.json": "37075501526a6fbae24f0fe475c28e9fd530fe2a407f9031d014e1000dc93bbb",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "ca1155c8cfae3383238d4d20ea9eda475eb364f617cd736347ffc960fc9b3605",
+      "scripts/audit-shared-review-browser.mjs": "73ef33b70ab966fd9d8692a1a57ff52fdb84c1be8348d80f49bfaf6e681f77db",
+      "scripts/rdg-shared-review-browser-entry.tsx": "06ed368a5d12232cfc027cb11fbcc441da9b04f45e7db9334c7e54a0c41530f3",
+      "src/components/games/TeacherGameReview.tsx": "2dfc6bd50dc0fcafcd517bcc3cdab8839f0a390b535eb1374dba6c105e5e249e",
+      "src/components/review/ReviewEntry.tsx": "8906d0477bb9a4bc18e542ba529ba72fe6786e993c0cee4addf96e61743c4897",
+      "src/lib/teacher-game-scopes.ts": "70dd61a6c8f5eaeea9b01f58d031f8e6be17d773c51e990af7d9db327b2228a4",
+      "src/lib/writing.ts": "45176c84bafb3434d69cee50ed62d3ce3db8426dadc56946295b41e1b8fb037a",
+      "src/test/writing-games.test.ts": "d194c4860a4161e9700b7728787fe92863868f632b225d19685b7f4d0b9b6ff1"
+    },
+    "contract_qa": {
+      "run": 52398595690,
+      "matrix_75": 75,
+      "decision": "REVIEW"
+    },
+    "mechanisms": [
+      "STEM-01",
+      "STEM-02",
+      "STEM-03",
+      "STEM-04",
+      "STEM-05",
+      "STEM-06",
+      "STEM-07",
+      "STEM-08",
+      "STEM-09",
+      "STEM-10",
+      "STEM-11",
+      "STEM-12",
+      "STEM-13",
+      "STEM-14",
+      "STEM-15"
+    ]
+  },
+  "stem_revalidation_cn_m1_20261229": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "Play · Repaso 3+3 y 450 Juegos"
+      },
+      "STEM-02": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "Play · Repaso 3+3 y 450 Juegos"
+      },
+      "STEM-03": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "Play · Repaso 3+3 y 450 Juegos"
+      },
+      "STEM-04": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "Play · Repaso 3+3 y 450 Juegos"
+      },
+      "STEM-05": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "Play · Repaso 3+3 y 450 Juegos"
+      },
+      "STEM-06": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "Play · Repaso 3+3 y 450 Juegos"
+      },
+      "STEM-07": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "Play · Repaso 3+3 y 450 Juegos"
+      },
+      "STEM-08": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "Play · Repaso 3+3 y 450 Juegos"
+      },
+      "STEM-09": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "Play · Repaso 3+3 y 450 Juegos"
+      },
+      "STEM-10": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "Play · Repaso 3+3 y 450 Juegos"
+      },
+      "STEM-11": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "Play · Repaso 3+3 y 450 Juegos"
+      },
+      "STEM-12": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "Play · Repaso 3+3 y 450 Juegos"
+      },
+      "STEM-13": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "Play · Repaso 3+3 y 450 Juegos"
+      },
+      "STEM-14": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "Play · Repaso 3+3 y 450 Juegos"
+      },
+      "STEM-15": {
+        "decision": "REVIEW",
+        "receipt": "cn_m1",
+        "cohort": "Play · Repaso 3+3 y 450 Juegos"
+      }
+    }
   }
 }

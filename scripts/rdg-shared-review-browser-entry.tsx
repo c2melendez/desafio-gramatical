@@ -1,3 +1,4 @@
+import {ErrorHunter,ConnectorGame,ExpertEditor} from "../src/components/games/WritingGames";
 // Isolated M4 fixture: explicit candidates, no public routes or admissions.
 import {ReadingInference,ReadingDetective,ReadingReconstruct} from "../src/components/games/ReadingGames";
 import type {ReadingChallenge} from "../src/lib/reading";
@@ -48,7 +49,9 @@ if(scope==="ge-card"){
  let round=0;
  window.addEventListener("idea-remaining",event=>{
   const {item,mode}=(event as CustomEvent<{item:ReadingChallenge;mode:string}>).detail;
-  const Game=mode==="quiz"?ReadingInference:mode==="clasificar"?ReadingDetective:ReadingReconstruct;
+  const Game=(item.subtopic==="Conectores"
+   ? mode==="quiz"?ConnectorGame:mode==="clasificar"?ErrorHunter:ExpertEditor
+   : mode==="quiz"?ReadingInference:mode==="clasificar"?ReadingDetective:ReadingReconstruct) as typeof ReadingInference;
   const current=++round;
   const outcomes:boolean[]=[];
   delete document.body.dataset.result;

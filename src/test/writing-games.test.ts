@@ -67,6 +67,8 @@ it("distingue los casos resueltos de Conectores y los estímulos que quedarían 
    return {id:q.id,hash:hash(q),...inspect(q.flawed)};
   });
   const tasks=new Set(rows.map(r=>r.task));
+  expect(rows.some(r=>r.solved)).toBe(false);
+  expect(tasks.size).toBe(rows.length);
   console.log("ADM_CONNECTORS_49 "+JSON.stringify({level,positions:rows.length,solved:rows.filter(r=>r.solved).length,
    distinct_after_removal:tasks.size,rows,new_pass:0}));
  }
