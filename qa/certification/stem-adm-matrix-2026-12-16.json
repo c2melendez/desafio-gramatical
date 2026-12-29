@@ -9889,5 +9889,105 @@
         "cohort": "e11765e804ff9c21751102a463aa54ce3912479dc7c60d707cf3c0182383baa6"
       }
     }
+  },
+  "ge_c09_e1": {
+    "date": "2026-12-29",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "consumer": "AP",
+    "branch": "adm/ge-m2-ec37920f",
+    "observed_sha": "ec37920fe21519219f08882cc0ce9d0c6b63dcd9",
+    "authority": "ADM/STEM v2.2",
+    "scope": "NATURALES-01-GENETICA",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "receipt": "qa/certification/evidence/ADM-NATURALES-01-ge-c09-pages-e1.json",
+    "sha256": "c651eb66ae97fdccf5795f40550755e024aa89b2570ac71e6395af7804ff2026",
+    "cohort": "7d2c9cc76fdda18d2c509ba5a567363336b102e045f59083058f9b5553d4d5d7",
+    "checkout": "ec37920fe21519219f08882cc0ce9d0c6b63dcd9",
+    "ci": 52552320512,
+    "pages": 52553945144,
+    "artifact": 18159565082,
+    "baseline": 0,
+    "queue": [
+      450,
+      0
+    ],
+    "new_pass": 450,
+    "publication_delta": 0,
+    "coordinator": "0a59a638 / 18092853675 · PLAY eb236dd5, SIM 8e2bfc7f. Histórico, 75 pares, sin transferencia.",
+    "pace": "MEASURE_AND_CONTINUE",
+    "finding": "29 dic 2026 · ADM AP · main ec37920fe21519219f08882cc0ce9d0c6b63dcd9 · adm/ge-m2-ec37920f · ADM y STEM v2.2 · 7.11 REVIEW_FULL_NATIVE_SCOPE. H11-10/H14-03/H15-03 · Genética. 450 ID en nueve grupos, 900 negativos de oráculo y 4.500 recorridos Chromium. CI 52552320512 y Pages 52553945144, marcador y 450 huellas de ec37920fe21519219f08882cc0ce9d0c6b63dcd9. M2 por ID resuelve la falta de decisión en M1. Confirmar integración y nueva proyección de admisiones. Examen deshabilitado. SAC sin ventana GE comparable, MEASURE_AND_CONTINUE. Tasa, coste y horas activas desconocidos. Sin aprobación docente ni empírica. Proyección programada pendiente.",
+    "projection": "PENDING",
+    "tests": "src/test/genetics-c09.test.ts",
+    "pair_sha256": "0952e747d2f20d98fed9dff01ea98facda44e5bb62f00057432679bf8a25ade3",
+    "source_blobs": {
+      "qa/certification/rdg/ge-check.mjs": "20d8c989977cc44ac2f5cc41a0e3d44c6fb355e4",
+      "qa/certification/rdg/ge-review.mjs": "2835a425263f098f9e8c65edd4e1189167b70c31",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "07d567ed6be756217b531c4a8a972b02d54a4daf",
+      "scripts/audit-shared-review-browser.mjs": "f9d94f5707eccbd0019cb71c1b4733e775c30de8",
+      "scripts/inventory-items.mjs": "97162fa2975da882613a61318bda68a3f264eb29",
+      "scripts/rdg-shared-review-browser-entry.tsx": "b25a60c9edb9d612b9386bfc6101848f44e3d10b",
+      "src/components/games/TeacherGameReview.tsx": "6bd4ac7380ee9e830fc3500a8951c65b6ca7bdf7",
+      "src/lib/science-ge-provider.ts": "176f6e5c89871e89c5036749293e2897befc8c40",
+      "src/lib/teacher-game-scopes.ts": "99dd107cdd0ee6b63e7c905703983fe0ba1da251",
+      "src/routes/naturales.tsx": "02ccb93d2b5ea12253224f8ec6d4342c4913cc0f",
+      "qa/certification/rdg/contracts/NATURALES-01-Genetica-R1.json": "6c1ada83f6a7eb51ac020531a309c57f8a08ce21",
+      "qa/certification/rdg/plans/NATURALES-01-Genetica.json": "c61cb925214a969e4599d7537405a6bd3a4115da",
+      "src/lib/rdg/genetics-candidate.ts": "dc9744888ffe0fe45c8dd6188cd0b8f3f6bc5b4e",
+      "src/components/games/ScienceExerciseCard.tsx": "a2c4a4cc96b506185f741df957b446b66a0324fc",
+      "qa/certification/rdg/cell-ce01-dependency-evidence.mjs": "b7a873c757ca3c3d2eed119743c5a3a5b0c5f5d5",
+      "qa/certification/rdg/incremental-index.mjs": "a4db5bc13cdfad3d683bd574bb694795c835dc98",
+      "qa/certification/rdg/test-incremental-index.mjs": "14b777921665f1a95227557c9b3abc58b9655756",
+      "qa/certification/rdg/selections/NATURALES-01-Genetica-450.json": "8d47ceb5b23c869a2850f28a40008197698695c1",
+      "qa/certification/rdg/evidence/NATURALES-01-Genetica-450-pass.json": "910867a096575864ed517b959428e89c7f4ddcb9",
+      "qa/certification/rdg/main-idea-r244.mjs": "b09181a9b66163f241553e8de40625926d90b195",
+      "qa/certification/rdg/ge-admission.mjs": "3ab50b166886efcf6f3460d17f6c9c3df3b99125",
+      "qa/certification/rdg/vocabulary-r242.mjs": "0deb463c237762a114dcfa64ae123f9bd42cd157",
+      "src/test/genetics-c09.test.ts": "06cfc819b41f8c43be3dd72e2e7bdfcd7ee67772"
+    }
+  },
+  "stem_revalidation_ge_c09_ec37920f": {
+    "mechanisms": {
+      "STEM-03": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ge_c09_e1",
+        "cohort": "7d2c9cc76fdda18d2c509ba5a567363336b102e045f59083058f9b5553d4d5d7"
+      },
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ge_c09_e1",
+        "cohort": "7d2c9cc76fdda18d2c509ba5a567363336b102e045f59083058f9b5553d4d5d7"
+      },
+      "STEM-08": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ge_c09_e1",
+        "cohort": "7d2c9cc76fdda18d2c509ba5a567363336b102e045f59083058f9b5553d4d5d7"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ge_c09_e1",
+        "cohort": "7d2c9cc76fdda18d2c509ba5a567363336b102e045f59083058f9b5553d4d5d7"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ge_c09_e1",
+        "cohort": "7d2c9cc76fdda18d2c509ba5a567363336b102e045f59083058f9b5553d4d5d7"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ge_c09_e1",
+        "cohort": "7d2c9cc76fdda18d2c509ba5a567363336b102e045f59083058f9b5553d4d5d7"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ge_c09_e1",
+        "cohort": "7d2c9cc76fdda18d2c509ba5a567363336b102e045f59083058f9b5553d4d5d7"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ge_c09_e1",
+        "cohort": "7d2c9cc76fdda18d2c509ba5a567363336b102e045f59083058f9b5553d4d5d7"
+      }
+    }
   }
 }
