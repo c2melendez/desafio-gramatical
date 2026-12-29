@@ -12,7 +12,7 @@ it("CN-PC-01 · el puente distingue ejemplificación de suma y conserva la trans
   }
   const result = JSON.parse(execFileSync(process.execPath, [
     "--import", "./scripts/ts-resolve.mjs", "qa/certification/rdg/validate.mjs",
-    "qa/certification/rdg/plans/ESPANOL-03-Conectores.json", "--uni",
+    "qa/certification/rdg/plans/ESPANOL-03-Conectores-R1.json", "--uni",
   ], { encoding: "utf8" }));
   expect(result.status).toBe("PASS_STRUCTURAL");
   expect(result.uni[0].profiles).toBe(3);

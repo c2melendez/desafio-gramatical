@@ -10526,12 +10526,12 @@
     "sources": {
       ".github/workflows/pages-docente.yml": "5cc14437b6e8d2563f92bfb4b3a3694e13dea82173911ce3abf8ccbc21414344",
       "docs/m0-contract-lock.json": "ba759fc712375a64373af6edffe22a1bde2ae53d8467c5556a4c9863554f9078",
-      "qa/certification/rdg/cn-games.mjs": "2aae9f5fd283485aa0eb1e40c0753e456a4104f0145a5cbe2e8c289a4d425be8",
-      "qa/certification/rdg/continuity-v244.json": "63d4fe927683e6acdb19ecc04ce330a7ca722e024b0ed9b5fa19e3b11a197be2",
+      "qa/certification/rdg/cn-games.mjs": "7747e1d633ef72d1f832a865b6341a16b5bf943a2f2f77c11968f2467def42f5",
+      "qa/certification/rdg/continuity-v244.json": "14ef29128b194c1167f9e8fc52158ee236f5bf0fd94522163d12b310e2a9e6d2",
       "qa/certification/rdg/criterion-impact.mjs": "071c876c4a53452ff123c23eb41b277526702b22b8523d848d87cbc33ca16e93",
       "qa/certification/rdg/route-scope-compatibility.mjs": "ca1155c8cfae3383238d4d20ea9eda475eb364f617cd736347ffc960fc9b3605",
       "qa/certification/semantic-lineage.mjs": "7544671936c60b62187aebfe490587de4bb90df756c770e83b6ed910d0fcfafe",
-      "scripts/audit-shared-review-browser.mjs": "73ef33b70ab966fd9d8692a1a57ff52fdb84c1be8348d80f49bfaf6e681f77db",
+      "scripts/audit-shared-review-browser.mjs": "18e4ac419351295612c23d6698e3860927312f889471cb82406f75d43e3f7d7b",
       "scripts/rdg-shared-review-browser-entry.tsx": "06ed368a5d12232cfc027cb11fbcc441da9b04f45e7db9334c7e54a0c41530f3",
       "src/components/games/TeacherGameReview.tsx": "2dfc6bd50dc0fcafcd517bcc3cdab8839f0a390b535eb1374dba6c105e5e249e",
       "src/components/review/ReviewEntry.tsx": "8906d0477bb9a4bc18e542ba529ba72fe6786e993c0cee4addf96e61743c4897",
@@ -10540,7 +10540,9 @@
       "src/lib/writing.ts": "45176c84bafb3434d69cee50ed62d3ce3db8426dadc56946295b41e1b8fb037a",
       "src/test/writing-games.test.ts": "d194c4860a4161e9700b7728787fe92863868f632b225d19685b7f4d0b9b6ff1",
       "src/lib/rdg/connectors-candidate.ts": "b564666b952f30dac39cd737440c87d6d58bce5caeaa4eaab8dcbd4e87cf4e38",
-      "qa/certification/rdg/plans/ESPANOL-03-Conectores.json": "ce34a554e980548eac4267a079ae9adf1cc89827b7000e1284b44c9efb5d7300"
+      "qa/certification/rdg/plans/ESPANOL-03-Conectores.json": "55afefa6b1386e0ea862f2d41d1c8e9b1dc2c82f82fd2a377b5e44105f349a4a",
+      "src/test/connectors-plan.test.ts": "0a66c6156977335d264e3ac6142fa64e2a23fff994fab72a6df725788f6a600c",
+      "qa/certification/rdg/plans/ESPANOL-03-Conectores-R1.json": "ce34a554e980548eac4267a079ae9adf1cc89827b7000e1284b44c9efb5d7300"
     },
     "contract_qa": {
       "run": 52398595690,
@@ -10571,7 +10573,10 @@
       "prior": {
         "qa/certification/rdg/cn-games.mjs": "8648b6b728e72229ae103ca96416043faca1f770438313ea211b57cbe09b1bdf",
         "qa/certification/rdg/continuity-v244.json": "37075501526a6fbae24f0fe475c28e9fd530fe2a407f9031d014e1000dc93bbb"
-      }
+      },
+      "history": [
+        "29 dic · CN-PC-01 · #636 ef672a15 · 52621656521 falló en el control v7.8.1. Reproducido checkpoint plan hash mismatch en v235. Se conserva el plan de #396 y se liga el mapa corregido a R1 en v244. Verificar ambos lectores y la regresión de CI. Sin alta por este cambio."
+      ]
     }
   },
   "stem_revalidation_cn_m1_20261229": {

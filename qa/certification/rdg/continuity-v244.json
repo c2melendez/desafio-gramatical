@@ -16097,7 +16097,7 @@
       },
       "phase": "P0",
       "rdg_status": "CANDIDATE_NOT_READY",
-      "plan_path": "qa/certification/rdg/plans/ESPANOL-03-Conectores.json",
+      "plan_path": "qa/certification/rdg/plans/ESPANOL-03-Conectores-R1.json",
       "plan_sha256": "ce34a554e980548eac4267a079ae9adf1cc89827b7000e1284b44c9efb5d7300",
       "plan_origin": {
         "pr": 396,
@@ -16105,7 +16105,7 @@
         "run": 48969565088,
         "job": 150617108433
       },
-      "next_action": "29 dic 2026 · ADM AP · main 1cfb8e58a8938261fc10cf9e52852cd5659999c1 · ADM/STEM v2.2 · 7.11 REVIEW. CN-PC-01 · 324 de 450 ID fuera del mapa propuesto y 62 respuestas de ejemplificación sin puente explícito. Corregir la distinción caso/adición en CN-A3. Mapa calculado por operación en las nueve celdas, sin alterar estímulos. Corrección candidata, sin altas. Revalidar --uni, M4 y Pages. #49 y H14-03 pendientes hasta E1. H15-03 · SAC anterior MEASURE_AND_CONTINUE, sin serie compatible, tiempo activo y coste desconocidos. M1 Conectores · 29-dic-2026. Se sustituyeron 450 tareas en tres modos. Verificar M4, Pages y admisión por ID antes de C09. Histórico — Recuperado #396 en M4 aislado, tres guiados y tres transferencias sin pistas en Chromium a 1365 y 390 px, incluida inversión del orden causal. SAC #49 sobre 6fcffa6800baf25658ab328c7e9a080bff6ad18b: ADM_CONNECTORS_49 detecta 20/30, 35/50 y 50/70 enunciados con casos resueltos (55 M2 y 50 M3). M3 anida casos M2. Retirar mecánicamente deja 10, 15 y 20 textos distintos. No aplicar ese recorte. Tras verificar diseño y Repaso, reparar por familia con tareas autónomas y revisar unicidad de las alternativas por ID. Mantener la edición directa como preparación hasta acreditar la forma evaluativa."
+      "next_action": "29 dic · CN-PC-01 · #636 ef672a15 · 52621656521 falló en el control v7.8.1. Reproducido checkpoint plan hash mismatch en v235. Se conserva el plan de #396 y se liga el mapa corregido a R1 en v244. Verificar ambos lectores y la regresión de CI. Sin alta por este cambio. 29 dic 2026 · ADM AP · main 1cfb8e58a8938261fc10cf9e52852cd5659999c1 · ADM/STEM v2.2 · 7.11 REVIEW. CN-PC-01 · 324 de 450 ID fuera del mapa propuesto y 62 respuestas de ejemplificación sin puente explícito. Corregir la distinción caso/adición en CN-A3. Mapa calculado por operación en las nueve celdas, sin alterar estímulos. Corrección candidata, sin altas. Revalidar --uni, M4 y Pages. #49 y H14-03 pendientes hasta E1. H15-03 · SAC anterior MEASURE_AND_CONTINUE, sin serie compatible, tiempo activo y coste desconocidos. M1 Conectores · 29-dic-2026. Se sustituyeron 450 tareas en tres modos. Verificar M4, Pages y admisión por ID antes de C09. Histórico — Recuperado #396 en M4 aislado, tres guiados y tres transferencias sin pistas en Chromium a 1365 y 390 px, incluida inversión del orden causal. SAC #49 sobre 6fcffa6800baf25658ab328c7e9a080bff6ad18b: ADM_CONNECTORS_49 detecta 20/30, 35/50 y 50/70 enunciados con casos resueltos (55 M2 y 50 M3). M3 anida casos M2. Retirar mecánicamente deja 10, 15 y 20 textos distintos. No aplicar ese recorte. Tras verificar diseño y Repaso, reparar por familia con tareas autónomas y revisar unicidad de las alternativas por ID. Mantener la edición directa como preparación hasta acreditar la forma evaluativa."
     },
     {
       "block_id": "NATURALES-01",

@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {writingPool} from '../../../src/lib/writing.ts';
 import {CONNECTORS_REVIEW as route} from '../../../src/lib/rdg/connectors-candidate.ts';
 import {readFileSync} from 'node:fs';
-const spec=JSON.parse(readFileSync('qa/certification/rdg/plans/ESPANOL-03-Conectores.json')).route_specs[0];
+const spec=JSON.parse(readFileSync('qa/certification/rdg/plans/ESPANOL-03-Conectores-R1.json')).route_specs[0];
 const clues=[
  [/desprendió porque cedió/,/^Cedió el soporte\. Por eso/],
  [/aumentar las consultas.*se mantuvo/,/^Sin embargo$/],
