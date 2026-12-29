@@ -14,7 +14,9 @@ export async function prepareVocabulary(){
  return assembleVocabulary(front);
 }
 
-export async function assembleVocabulary(front,successor=null){
+export async function assembleVocabulary(front,successor=null,profile=VOCABULARY_REVIEW){
+ const inference=front.scope.subtopic==='Inferencias';
+ if(inference)assert.ok(successor&&profile!==VOCABULARY_REVIEW);
  const contract=read(front.contract_path),dependencies=contract.dependency_hashes;
  const {current:context}=currentAdjudicationContexts(front.block_id,dependencies);
  const models=new Map(),index=await loadFront(front,undefined,scope=>liveInventory(scope,null,models,false,successor?'current':'VC-R242'));
@@ -30,8 +32,8 @@ export async function assembleVocabulary(front,successor=null){
    const selection=index.entries.find(e=>e.id===id);
    assert.deepEqual(objective_ids,read(selection.manifest).items.find(x=>x.id===id).objective_ids);
    const links=objective_ids.map(objective=>{
-    const lesson=VOCABULARY_REVIEW.lessons.find(x=>x.objectiveIds.includes(objective));
-    const transfer=VOCABULARY_REVIEW.transfer.find(x=>x.objectiveIds.includes(objective));
+    const lesson=profile.lessons.find(x=>x.objectiveIds.includes(objective));
+    const transfer=profile.transfer.find(x=>x.objectiveIds.includes(objective));
     assert.ok(lesson.bridge.length&&transfer.prompt&&!q.passage.includes(transfer.prompt));
     return {objective,lesson:lesson.id,transfer:transfer.id};
    });
@@ -49,7 +51,7 @@ export async function assembleVocabulary(front,successor=null){
   }
  }
  const dossiers=assembleDossiers(index,receipts,context);
- assert.equal(new Set(records.map(r=>r.id)).size,successor?414:36);
+ assert.equal(new Set(records.map(r=>r.id)).size,inference?450:successor?414:36);
  return {records,native_index:index,native_dossiers:dossiers,native_context:context,models};
 }
 

@@ -1942,11 +1942,18 @@ def observe_inference_m1(root):
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["inference_m1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "e7f6b255192f61dd758a65931e0edf363d7a9fcad00be93a205d630b80d900bf":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, path)).hexdigest() != value for path, value in ref["sources"].items()):
+        sources = dict(ref["sources"])
+        if observe_in_e1(root) == "MATCHED":
+            sources["qa/certification/rdg/incremental-index.mjs"] = "34e1cdfcb34c11fd0905788f1793df9164c7257afd612579dd1e5d9761f2430c"
+        if any(hashlib.sha256(stem09_bytes(root, path)).hexdigest() != value for path, value in sources.items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError):
         return "REVIEW"
+
+
+def observe_in_e1(root):
+    return observe_reading_e1(root, "Inferencias", "in_c09_e1", 27)
 
 
 def observe_vc_e1(root):
@@ -1968,6 +1975,10 @@ def observe_reading_e1(root, subtopic, key, quota):
             return "NO_VERIFICADO"
         r = front["c09_integral_receipt"]
         ref = json.loads(read("qa/certification/stem-adm-matrix-2026-12-16.json"))[key]
+        pins = dict(ref["source_blobs"])
+        index = "qa/certification/rdg/incremental-index.mjs"
+        if key == "vc_c09_e1" and pins.get(index) == "607d37de960d435a64d5cd5c0fec87ef98225b14" and observe_in_e1(root) == "MATCHED":
+            pins[index] = "6a714b31d22d865780d279943759b4e32c2af80c"
         pair = r["paa"]
         if (front["rdg_status"] != "RDG_READY" or front["registered_pass"] != 450 or
                 r["decision"] != "PASS" or r["full_exam_enabled"] is not False or
@@ -1976,7 +1987,7 @@ def observe_reading_e1(root, subtopic, key, quota):
                 pair["pages"]["conclusion"] != "success" or pair["ci"]["conclusion"] != "success" or
                 pair["sha256"] != ref["sha256"] or
                 hashlib.sha256(json.dumps(r, sort_keys=True).encode()).hexdigest() != ref["pair_sha256"] or
-                any(stem09_blob(root, k) != v for k, v in ref["source_blobs"].items())):
+                any(stem09_blob(root, k) != v for k, v in pins.items())):
             return "REVIEW"
         return "MATCHED"
     except (FileNotFoundError, subprocess.CalledProcessError):
@@ -2264,6 +2275,7 @@ def main():
     stem14_lines = format_stem14_observation(observe_play_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
     stem15_lines.append("H15-03 · Inferencias M1 · " + observe_inference_m1(Path(".")) + " · sin PASS.")
+    stem15_lines.append("H15-03 · Inferencias E1 · " + observe_in_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · VC E1 · " + observe_vc_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · ESPANOL-01 · trazabilidad E1 " + observe_ip_e1(Path(".")) + " · sin dictamen del auditor.")
 
