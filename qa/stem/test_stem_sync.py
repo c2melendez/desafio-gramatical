@@ -24,15 +24,45 @@ class Native(unittest.TestCase):
         meta=dict(artifact=dict(id=123),run=dict(id=4))
         report=dict(observed_at='2099-01-01T00:00:00Z')
         def project(d):return sync.project_receipt(d,report,rows,meta)
+        rows[1,'STEM-01']['native_observation']=dict(legacy='IMPLEMENTADO',vigence='VIGENTE')
+        rows[2,'STEM-01']['native_observation']=dict(legacy='IMPLEMENTADO',vigence='REVALIDACION_PENDIENTE')
         new=project(doc)
+        self.assertEqual(project(doc.replace('\n','\r\n')),new)
+        history=lambda html:json.loads(html.split('const receiptHistory=')[1].split(';\n')[0])
+        self.assertEqual(history(new),history(doc)+[before])
+        with self.assertRaises(ValueError):
+            project(doc.replace('const receiptHistory=', 'const lost='))
+        with self.assertRaises(ValueError):
+            project(doc.replace('const receiptHistory=[','const receiptHistory=['+sync.compact(before)+','))
+        with self.assertRaises(ValueError):
+            project(doc.replace('"AP-01":{','"AP-00":{'))
+
         self.assertEqual(new,project(new))
         cells=json.loads(new.split('const latestReceipt=')[1].split(';\n')[0])['cells']
+        self.assertEqual(cells['AP-01']['native']['vigence'],'VIGENTE')
+        self.assertEqual(cells['AP-01']['vigence'],'PARCIAL')
+        self.assertEqual(cells['AA-01']['native']['vigence'],'REVALIDACION_PENDIENTE')
+        self.assertNotIn('native',cells['AP-02'])
         self.assertEqual(len(cells),75)
         self.assertEqual(cells['AA-15']['vigence'],'IMPLEMENTADO')
         self.assertEqual(cells['AP-10']['vigence'],'PARCIAL')
         self.assertEqual(doc.split('const latestReceipt=')[0],new.split('const latestReceipt=')[0])
         report['observed_at']=before['date']
         with self.assertRaises(ValueError):project(new)
+
+    def test_preserve_december_receipts(self):
+        doc=sync.read(Path(__file__).with_name(Path(sync.INDEX).name)).replace('\r\n','\n')
+        cuts=json.loads(doc.split('const receiptHistory=')[1].split(';\n')[0])
+        cuts.append(json.loads(doc.split('const latestReceipt=')[1].split(';\n')[0]))
+        self.assertEqual([c['artifact'] for c in cuts[:4]],
+                         [18046167182,18067755711,18085242352,18092853675])
+        self.assertEqual(sync.digest(sync.compact(cuts[:4]).encode()),
+                         "ca510561005aa4c96048cfd41c63933cfe2c4b75180c3d7660b8f34afa536ed9")
+        for cut in cuts[:4]:
+            self.assertEqual(len(cut['cells']),75)
+            adm=[v for k,v in cut['cells'].items() if k.startswith(('AP-','AA-'))]
+            self.assertEqual(len(adm),30)
+            self.assertTrue(all(v['native']==dict(state='IMPLEMENTADO',vigence='VIGENTE') for v in adm))
 
     def test_sci(self):
         cells={'SL-%02d'%n:'qa/stem/STEM-%02d.md'%n for n in range(1,16)}

@@ -121,16 +121,14 @@ def github(path):
     return subprocess.check_output(['gh','api','--hostname','github.com',
         'repos/c2melendez/Academia_Play/actions/'+path])
 
-def project_receipt(document, report, rows, meta):
+def snapshot(data,report,rows,meta):
     """Refresh all cells independently of local sheet publication."""
-    document=document.replace('\r\n','\n')
     stamp=report['observed_at']
     observed=datetime.fromisoformat(stamp)
     artifact=meta['artifact']['id']
     run=meta['run']['id']
     require(type(artifact) is int and type(run) is int and observed.tzinfo,'identidad del corte')
     cells={}
-    data=json.loads(document.split('const data=')[1].split(',states=',1)[0])
     for i,code in enumerate(CODES):
         for n in range(1,16):
             stem=f'STEM-{n:02}'
@@ -141,15 +139,50 @@ def project_receipt(document, report, rows, meta):
                     observed>=datetime.fromisoformat(q['date']),'celda desplazada o recibo anterior')
             c=rows[i,stem]
             cells[cell]=dict(vigence=c['vigence']['status'],checkout=c['head'],action=c['next_action'])
+            if code in ('AP','AA'):
+                native=c.get('native_observation')
+                if native is not None:
+                    require(isinstance(native.get('legacy'),str) and native['legacy'] and
+                            native.get('vigence') in ('VIGENTE','REVALIDACION_PENDIENTE',
+                            'REABIERTO_POR_REGRESION','NO_VERIFICADO'),'observación ADM inválida')
+                    cells[cell]['native']=dict(state=native['legacy'],vigence=native['vigence'])
     require(len(data)==len(rows)==len(cells)==75,'matriz incompleta')
     receipt=dict(date=stamp,artifact=artifact,run=URL+f'Academia_Play/actions/runs/{run}/artifacts/{artifact}',cells=cells)
+    for key in ('PLAY','SIM'):
+        review=report.get('adm_reconciliation',{}).get(key,{})
+        if review:
+            receipt.setdefault('adm',{})[key]={k:review[k] for k in ('status','reason') if k in review}
+    return receipt
+
+def project_receipt(document, report, rows, meta):
+    """Retain each published snapshot independently from the mutable sheet layer."""
+    document=document.replace('\r\n','\n')
+    data=json.loads(document.split('const data=')[1].split(',states=',1)[0])
+    receipt=snapshot(data,report,rows,meta)
+    observed=datetime.fromisoformat(receipt['date'])
+    artifact=receipt['artifact']
     prefix,tail=document.split('const latestReceipt=')
     previous,rest=tail.split(';\n',1)
     old=json.loads(previous)
-    then=datetime.fromisoformat(old['date'])
-    require(observed>then or (observed==then and artifact==old['artifact'] and
-            ('cells' not in old or old==receipt)),'recibo anterior o contradictorio')
-    return prefix+'const latestReceipt='+compact(receipt)+';\n'+rest
+    marker='const receiptHistory='
+    raw,rest=rest.removeprefix(marker).split(';\n',1)
+    require(marker+raw+';\n' in document and 'function selectedReceipt()' in rest,
+            'lector de historial ausente')
+    history=json.loads(raw)
+    require(isinstance(history,list) and history,'historial ausente')
+    ids=set()
+    then=None
+    for cut in [*history,old]:
+        date=datetime.fromisoformat(cut['date'])
+        require(cut['artifact'] not in ids and date.tzinfo and (then is None or date>then)
+                and cut['cells'].keys()==receipt['cells'].keys(),'historial inconsistente')
+        ids.add(cut['artifact'])
+        then=date
+    if receipt==old:
+        return document
+    require(observed>then and artifact not in ids,'recibo anterior o contradictorio')
+    history.append(old)
+    return prefix+'const latestReceipt='+compact(receipt)+';\n'+marker+compact(history)+';\n'+rest
 
 def matrix_only(base,archive,meta):
     report,rows=matrix(archive,meta)
@@ -250,11 +283,6 @@ for(let s of states)""",1)
         result=result.replace('El filtro opera sobre la vigencia del corte original.', 'Elige el corte de la matriz. La vigencia del informe sincronizado corresponde a la fecha del artefacto y puede diferir del estado local.')
         result=result.replace('Las doce vigentes','Las doce vigentes del corte original',1)
     require('b.textContent=shown' in result,'selector de cortes')
-    # ADM (AP-*, AA-*) conserva su propio estado: las auditorías UNI no lo sobrescriben.
-    import re as _re
-    result=_re.sub(r"function current\(q\)\{[^}]*\}",
-                  "function current(q){if($('sync-mode').value!=='latest')return q;if(String(q.cell).startsWith('AP-')||String(q.cell).startsWith('AA-'))return q;return latestReceipt.cells[q.cell]}",
-                  result)
     result=project_receipt(result,x,rows,meta)
     if result!=original: changes[target]=result
     return changes
