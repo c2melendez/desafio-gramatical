@@ -10264,5 +10264,39 @@
       "receipt": "ih_followup_f636d428",
       "cohort": "450 Juegos y 3+3"
     }
+  },
+  "ih_g_repair": {
+    "date": "2026-12-29",
+    "project": "ADM",
+    "consumer": "AP",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "adm/ih-repaso-b3ebf5ed",
+    "observed_sha": "7d2428ebb425d9b21a6ee18379087f1cb9e940b8",
+    "authority": "ADM y STEM v2.2",
+    "scope": "IH-02",
+    "mechanisms": [
+      "STEM-02",
+      "STEM-03",
+      "STEM-05",
+      "STEM-08",
+      "STEM-10",
+      "STEM-11",
+      "STEM-14",
+      "STEM-15"
+    ],
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "previous": "ih_m1",
+    "finding": "H14-03 / H11-10",
+    "observation": "72 inversiones de fichas A/B con el mismo foco en Juegos IH-02. Nuevos indicios de aplicación. 378 huellas conservadas. M4 18168607318 queda histórico. Control negativo de inversión y oráculo desde el estímulo. Revalidar CI, H y Pages antes de P2. Sin admisión. H15-03 MEASURE_AND_CONTINUE, sin ventana IH comparable.",
+    "changed": 72,
+    "bank": "Juegos",
+    "sources": {
+      "qa/certification/rdg/ih-games.mjs": "c27b463cd152524259fbb9c9571e5789adc11f041be40474bc59539165bc1989",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "64288fe353ac8c8ba543800470434c7e8bb8522efdd0bf9c868b0dc73ec0131c",
+      "src/lib/social-ih-provider.ts": "ddb81bacce3c944c0f76c3c09879715d652de6afaf71cbf72288f661f9aaa19b"
+    },
+    "baseline_run": 52580147070,
+    "new_pass": 0,
+    "continuity": "Mismo escritor. Recuperar M4 y Pages, verificar 612 identidades entre consumidores. Proyección pendiente de identidad UNI."
   }
 }

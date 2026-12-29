@@ -42,6 +42,7 @@ function check(q){
 }
 export function inspectIH(){
  assert.throws(()=>solve({prompt:'archivo simulado A (16) B (19) C (31)'}),/fuera de rango/);
+ const contrasts=new Set();
  const items=[],ids=new Set(),prompts=new Set();
  for(const {level,mode,objective_ids} of plan.games){
   const args=[plan.scope.topic,plan.scope.subtopic,level,mode],rows=socialIHPool(...args);
@@ -49,6 +50,12 @@ export function inspectIH(){
   assert.equal(rows.length,({principiante:30,intermedio:50,avanzado:70})[level]);
   for(const q of rows){
    assert.deepEqual(objective_ids,['IH-0'+q.cognitiveStage]);
+   if(q.cognitiveStage===2){
+    const [,a,b,t]=q.prompt.match(/ A: (.+?)\. B: (.+?)\. Determina la función de ([AB])/);
+    const stimulus=JSON.stringify(t==='A'?[a,b]:[b,a]);
+    assert(!contrasts.has(stimulus),'Contraste repetido por inversión '+q.id);
+    contrasts.add(stimulus);
+   }
    check(q);assert.throws(()=>check({...q,answerIndex:(q.answerIndex+1)%4}));
    ids.add(q.id);prompts.add(q.prompt);
    const [a,b]=solve(q);
@@ -56,6 +63,7 @@ export function inspectIH(){
    items.push({item:q,path,name:a,objectives:objective_ids,mode,id:q.id,content_sha256:createHash('sha256').update(JSON.stringify(q)).digest('hex'),objective_ids,solution:solve(q)});
   }
  }
+ assert.equal(contrasts.size,150);
  assert.equal(ids.size,450);assert.equal(prompts.size,450);
  return items;
 }

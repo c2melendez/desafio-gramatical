@@ -14,6 +14,15 @@ const cues=[
  ["se convoca a las provincias a elegir delegados","se proclama la separación del Imperio mexicano","se sanciona el texto constitucional federal","se registra la llegada del acta a la localidad"],
  ["se solicitan elecciones para una futura asamblea","se declara roto el lazo político con México","se organiza la república mediante una constitución federal","la secretaría local consigna que recibió la copia"]
 ];
+// Indicios de aplicación para los contrastes en que la ficha B es el foco.
+const effects=[
+ ["ordena remitir los nombres de los diputados electos para integrar el congreso","niega que México pueda gobernar estas provincias después de la anexión","distribuye constitucionalmente las competencias entre los estados y el poder central","certifica la entrega de la copia al secretario municipal"],
+ ["dispone elecciones en los pueblos que aún no tienen voz en la asamblea","rechaza que el gobierno mexicano conserve jurisdicción sobre las provincias","establece por vía constitucional las atribuciones del poder legislativo federal","indica la hora en que el ayuntamiento recibió la comunicación"],
+ ["pide credenciales a los delegados que hablarán en nombre de las provincias","desconoce toda obligación de obediencia política al trono mexicano","define en la constitución cómo se designa al ejecutivo federal","firma un recibo por la entrega del acta al archivo del cabildo"],
+ ["llama a designar representantes antes de debatir la futura organización política","afirma que las provincias ya no forman parte de México","delimita por mandato constitucional las funciones de la justicia federal","anota la llegada del pliego sin pronunciarse sobre su contenido"],
+ ["fija una fecha para que los diputados de cada territorio concurran a deliberar","excluye el dominio de México al proclamar la soberanía de las provincias","determina en la constitución qué materias corresponden al congreso federal","da fe de que el alcalde recibió el documento remitido desde Guatemala"],
+ ["encarga a las provincias elegir delegados para decidir su forma de gobierno","proclama que ninguna autoridad del Estado mexicano ejerce soberanía en las provincias","ordena mediante la constitución cómo cooperan los poderes federales","identifica al mensajero que efectuó la entrega de las copias al cabildo"]
+];
 const funds=["faltaban aportes","se completaron los aportes"],legal=["seguía en disputa la competencia para firmar","se resolvió quién tenía competencia para firmar"];
 const categories=["Dos obstáculos","Solo uno político","Solo uno fiscal","Ninguno de los dos"];
 const decisions=["Persistían la falta de fondos y el conflicto de autoridad.","Quedaba la disputa de autoridad, con los fondos completos.","Faltaban fondos, con la competencia ya resuelta.","Tanto la financiación como la competencia estaban resueltas."];
@@ -32,10 +41,11 @@ function design(stage:number,n:number){
  if(stage===2){
   const i=n%4,j=(i+1+Math.floor(n/4)%3)%4;
   const v=Math.floor(n/12),first=(v%2===0);
-  const records=[cues[Math.floor(v/2)%3][i],Math.floor(v/6)===0?docs[j][0]:cues[Math.floor(v/6)-1][j]];
+  const target=first?cues[Math.floor(v/2)%3][i]:effects[Math.floor(v/2)][i];
+  const records=[target,Math.floor(v/6)===0?docs[j][0]:cues[Math.floor(v/6)-1][j]];
   if(!first)records.reverse();
   const focus=first?'A':'B';
-  return {prompt:'En la exposición sobre la Independencia, dos fichas resumen documentos distintos. A: '+records[0]+'. B: '+records[1]+'. Determina la función de '+focus+' sin atribuirle el efecto de la otra ficha.',options:docs.map(d=>d[2]),correct:i,concept:docs.map(d=>d[1]),key:i,why:'La ficha '+focus+' indica que '+cues[Math.floor(v/2)%3][i]+'. Su función es '+docs[i][2]+'. La otra corresponde a '+docs[j][1]+'.',labels:['Documento de '+focus,'Efecto documentado']};
+  return {prompt:'En la exposición sobre la Independencia, dos fichas resumen documentos distintos. A: '+records[0]+'. B: '+records[1]+'. Determina la función de '+focus+' sin atribuirle el efecto de la otra ficha.',options:docs.map(d=>d[2]),correct:i,concept:docs.map(d=>d[1]),key:i,why:'La ficha '+focus+' indica que '+target+'. Su función es '+docs[i][2]+'. La otra corresponde a '+docs[j][1]+'.',labels:['Documento de '+focus,'Efecto documentado']};
  }
  const k=(n%4+Math.floor(n/4))%4;
  const day=2+Math.floor(n/10),month=['marzo','abril','mayo'][n%3];
