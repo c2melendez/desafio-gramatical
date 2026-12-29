@@ -180,6 +180,11 @@ function materializeArithmetic(data,read,topic,observations){
 
 export async function readNativeLedger(path,read=path=>readFileSync(path)){
  const bytes=read(path),data=JSON.parse(bytes);
+ if(path==='qa/certification/rdg/evidence/ESPANOL-01-Lectura-critica-450-pass.json'){
+  need(hash(bytes)==='706e7e2f016cc2b3d54734fa5e97cd9ca5076e2f4d1ebb27685a5cda43c9c07a','LC decision drift');
+  const {materializeLC}=await import('./lc-admission.mjs');
+  return materializeLC(data);
+ }
  if(path==='qa/certification/rdg/evidence/ESPANOL-01-Inferencias-450-pass.json'){
   need(hash(bytes)==='bd476843bf8ddc447f1ac38e7a696c86e81b6724d61bfe425952a9e11d0b7089','Inferencias decision drift');
   const {materializeIN}=await import('./inference-admission.mjs');
@@ -266,13 +271,13 @@ async function materializeCellR230(data,read){
 // The historical admission module is pinned by CE01 and accepts Render only.
 // This scoped adapter consumes the same native dossiers and materialized rows.
 export function admitVocabularyPages(index,dossiers,records,publication,context,rows=null,subtopic='Vocabulario en contexto'){
- const inference=subtopic==='Inferencias';
+ const critical=subtopic==='Lectura crítica',inference=critical||subtopic==='Inferencias';
  need(inference?rows?.size===450:subtopic==='Vocabulario en contexto','invalid reading profile');
  const matches=r=>{
   const item=rows.get(r.id);
   return item&&r.content_hash===item.content_sha256&&r.level===item.item.level&&r.mode===item.mode&&
    JSON.stringify(r.objective_ids)===JSON.stringify(item.objectives)&&r.PF==='NO_APLICA_JUEGOS'&&
-   r.evidence_refs.includes(inference?'qa/certification/rdg/inference-450-certification.mjs':'qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
+   r.evidence_refs.includes(critical?'qa/certification/rdg/lc-review.mjs':inference?'qa/certification/rdg/inference-450-certification.mjs':'qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
  };
   const p=publication;
   need(context.scope==='ESPANOL-01'&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.11'&&
