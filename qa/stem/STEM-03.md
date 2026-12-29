@@ -177,3 +177,9 @@ H-03-01/02 y R-03-03/04 · corrección verificada en el alcance medido. El plani
 Play · adm/vocabulario-450-e1-23b61626 · e2522b6288346681dee1822db715f3c71ba8a627. [G-ACTION](https://github.com/c2melendez/desafio-gramatical/actions/runs/52414233985/job/162133827253) falló. Reproducción en test-incremental-index.mjs, STEM-03. La única diferencia entre las cinco fuentes fue pages-docente.yml. [Build](https://github.com/c2melendez/desafio-gramatical/actions/runs/52414233965/job/162133580113) cotejó 450 ID y nueve estratos y rechazó una omisión. Conserva los 1.350 anteriores. Sin cambios en instalación, permisos o despliegue.
 
 R-03-03/04 · Ajuste candidato del pin en criterion-impact.mjs, de 93d9e911 a 44f53ff8. 7.11 REVIEW → KEEP_DISTINCT_OBLIGATIONS en los 450 ID de 18098819839. Positivo, cinco mutaciones, identidad duplicada y compatibilidad R242/R252 verificados localmente. [Huellas y recibo](../certification/stem-adm-matrix-2026-12-16.json) en stem15_sac_20261228.vc_r252.pages_impact. Mantener CI y Pages separadas. Verificar integración de #623 y proyección automática. Sin REUSE ni PASS adicional.
+
+### ADM Play · R252 · verificación integrada · 28 dic 2026
+
+H-03-01/02 · R-03-03/04. Integración verificada. Las cinco huellas y las mutaciones de origen mantienen CI y Pages separadas.
+
+ADM y STEM v2.2 · main 443bd2a68902c5a3eafcedb656d691db057c201b · adm/vocabulario-450-cola-443bd2a6 · 7.11 REVIEW de vigencia transversal. [Cola](https://github.com/c2melendez/desafio-gramatical/actions/runs/52416942435/artifacts/18102020859) · [continuidad y huellas](../certification/rdg/continuity-v244.json) · [rechazo de Pages](https://github.com/c2melendez/desafio-gramatical/actions/runs/52419094836). M4 18102201096 y 18102066953 reproducen los 4.386 recorridos de Vocabulario de 18098832475. Conservar publicación 23b61626, verificar sucesor, C09 abierto. Proyección automática pendiente. Sin nueva acreditación de mecanismo.
