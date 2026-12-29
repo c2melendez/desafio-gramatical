@@ -47,7 +47,13 @@ const triple=r=>r.item.sourceContrast&&r.item.id.startsWith('m3-');
 const vcRecords=[];
 const vcTriples=new Map([...vocabulary,...inference].filter(triple).map(r=>[r.item.id,r]));
 assert.equal(vcTriples.size,79);
-const remainingRows=[...remainder,...inference.filter(r=>!triple(r)),...vocabulary.filter(r=>!r.item.sourceContrast)];
+const critical=JSON.parse(execFileSync('bun',['-e',`
+ import {readingPool} from './src/lib/reading.ts';
+ process.stdout.write(JSON.stringify(['principiante','intermedio','avanzado'].flatMap(level=>['quiz','clasificar','construir'].flatMap(mode=>readingPool(level,'Lectura crítica',mode).map(item=>({item,mode}))))));
+`],{encoding:'utf8',maxBuffer:8*1024*1024}));
+const lcIds=new Set(critical.map(r=>r.item.id)),lcRecords=[];
+assert.equal(lcIds.size,450);
+const remainingRows=[...critical,...remainder,...inference.filter(r=>!triple(r)),...vocabulary.filter(r=>!r.item.sourceContrast)];
 const vcIds=new Set(vocabulary.map(x=>x.item.id));
 assert.equal(vcIds.size,414);
 
@@ -530,7 +536,7 @@ try{
         }
        };
        const types=['explicit','inference','unsupported'];
-       const choices=mode==='quiz'?[0,1,2,3]:mode==='construir'?[[0,1,2],[1,0,2],[0,2,1],[0,1,3]]:
+       const choices=mode==='quiz'?[0,1,2,3]:mode==='construir'?[[0,1,2],[1,0,2],[0,2,1],item.order.distractor?[0,1,3]:[2,1,0]]:
         [null,...[0,1,2].flatMap(i=>[1,2].map(d=>[i,d]))];
        for(const choice of choices){
         window.dispatchEvent(new CustomEvent('idea-remaining',{detail:{item,mode}}));
@@ -565,7 +571,7 @@ try{
          await wait(()=>byText('Comprobar las tres afirmaciones'));
          await click(byText('Comprobar las tres afirmaciones'));
         }else{
-         const tiles=[...item.order.parts,item.order.distractor];
+         const tiles=item.order.distractor?[...item.order.parts,item.order.distractor]:item.order.parts;
          expected=[choice.join()==='0,1,2'];feedback=[item.order.explanation];
          for(const text of tiles)need(byText(text),'tile '+text);
          for(const i of choice)await click(byText(tiles[i]));
@@ -584,7 +590,7 @@ try{
      },remainingRows);
      for(const [i,row] of observed.entries()){
       assert.equal(row.id,remainingRows[i].item.id);
-      (inIds.has(row.id)?inRecords:vcIds.has(row.id)?vcRecords:remainderRecords).push({...row,content_sha256:sha(JSON.stringify(remainingRows[i].item)),engine,version:browser.version(),profile,viewport});
+      (lcIds.has(row.id)?lcRecords:inIds.has(row.id)?inRecords:vcIds.has(row.id)?vcRecords:remainderRecords).push({...row,content_sha256:sha(JSON.stringify(remainingRows[i].item)),engine,version:browser.version(),profile,viewport});
      }
      writeFileSync(join(out,'idea-r244.json'),JSON.stringify({checkout,records:remainderRecords,new_pass:0}));
 
@@ -717,6 +723,13 @@ try{
  for(const r of prices)assert.deepEqual(priceRecords.filter(p=>p.id===r.id).map(p=>p.profile).sort(),['desktop','mobile']);
  writeFileSync(join(out,'proportions-price-repairs.json'),JSON.stringify({checkout,records:priceRecords,new_pass:0}));
  console.log('ADM_PRICE_REPAIRS '+JSON.stringify({checkout,ids:435,paths:1740,activation:false,new_pass:0}));
+ assert.equal(lcRecords.length,900);
+ for(const {item,mode} of critical){
+  const seen=lcRecords.filter(r=>r.id===item.id&&r.content_sha256===sha(JSON.stringify(item)));
+  assert.deepEqual(seen.map(r=>r.profile).sort(),['desktop','mobile']);
+  assert.ok(seen.every(r=>r.paths.length===(mode==='clasificar'?7:4)));
+ }
+ writeFileSync(join(out,'critical-450.json'),JSON.stringify({checkout,records:lcRecords,new_pass:0}));
  assert.equal(inRecords.length,900);
  for(const {item,content_sha256,mode} of inference){
   const seen=inRecords.filter(x=>x.id===item.id&&x.content_sha256===content_sha256);

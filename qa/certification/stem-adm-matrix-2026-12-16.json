@@ -9439,5 +9439,252 @@
         "cohort": "a3bc28f4f12fdb964ad4d60857fd2bab57267e28a08f74cbbef8e99883de10bf"
       }
     }
+  },
+  "lc_m1": {
+    "date": "2026-12-28",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "consumer": "AP",
+    "branch": "main",
+    "observed_sha": "1dfaa5ad75db8e40b55c2672be61a31ff624b776",
+    "scope": "ESPANOL-01/Lectura crítica",
+    "authority": "ADM/STEM v2.2 · 0a59a638 · 7.11",
+    "planner": "REVIEW",
+    "records": 450,
+    "cohort": "3d95b8776bad064213116358cf79743584b9bd6aff56de73642761577e2ac88e",
+    "sources": {
+      "qa/certification/rdg/lc-check.mjs": "6dcf1836e59084f8ead45731f2765c25f1d95ee754c3f7f01246d4108e37747b",
+      "qa/certification/rdg/lc-review.mjs": "17c4cf232d4a72caccd31bc3ac28971e1340f50937fefbd9071aec9e37254329",
+      "qa/certification/rdg/lc-evidence.json": "c397d029f9fe547f2334539059e290bb32745ee62cd490f43cd4b055b0425562",
+      "src/lib/critical-contrast.ts": "4a28708867cad10af99ad50969d1155dc996c3badc8bd185033d08e780c38b10",
+      "src/lib/reading.ts": "b3c6e295fef0f9d77058faaddb1e04298d7eff3c29aba865f033065b6a3f8486",
+      "scripts/audit-shared-review-browser.mjs": "f527896ac39553ef63149b1745c3972cfc692c26f540d123e28a5fca0b723673",
+      "src/components/games/ReadingGames.tsx": "c3f6ef81cc4a3dfc39b2c058286d755f3722b2699fdf660cd34545cf2899163d",
+      "qa/certification/rdg/contracts/ESPANOL-01-Lectura-critica-R1.json": "b2cef85747b15c850ecd5e0bbde78151fba545bd16862ff5cb8fb8a865fcfbd1",
+      "qa/certification/rdg/plans/ESPANOL-01-Lectura-critica.json": "4b8665a348a46e4e5233d216f70c5049a52f10ffcab2dac14c1ec891a723b29c",
+      "src/lib/rdg/critical-candidate.ts": "6b6e1ac35ecd73cca7b86314c8e19cb0d06ca49e67cb5fc02e6fd7b33e376298",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "b785074b6b455a4cf46e90fd0a6cb53cad700958466f6a527e384e317d63d7b3",
+      "qa/certification/rdg/incremental-index.mjs": "34e1cdfcb34c11fd0905788f1793df9164c7257afd612579dd1e5d9761f2430c"
+    },
+    "command": "node --import ./scripts/ts-resolve.mjs qa/certification/rdg/lc-check.mjs",
+    "local_evidence": "450 ID en nueve grupos. 134 ajustes de distractores. La clave de longitud máxima pasa de 132 a 2 de 150. 450 mutaciones rechazadas. 2250 recorridos por ancho. Contrastar C y G de los compuestos y H en M4.",
+    "prior_pages": {
+      "rev": "1dfaa5ad75db8e40b55c2672be61a31ff624b776",
+      "ci": 52456215617,
+      "pg": 52457182719,
+      "art": 18117203190
+    },
+    "browser": {
+      "1365": "42f9da696d06ade8fba2021cbab494f065e52cb8f0ed16344adbbe597a9f9df2",
+      "390": "42f9da696d06ade8fba2021cbab494f065e52cb8f0ed16344adbbe597a9f9df2"
+    },
+    "initial": {
+      "window": {
+        "line": "ADM",
+        "repository": "c2melendez/desafio-gramatical",
+        "scope": "ESPANOL-01/Lectura crítica/450",
+        "criterion": "C09/7.11",
+        "before_sha": "1dfaa5ad75db8e40b55c2672be61a31ff624b776",
+        "after_sha": "1dfaa5ad75db8e40b55c2672be61a31ff624b776",
+        "source_kind": "REVIEWED_LOCAL_LEDGER",
+        "denominator": 450,
+        "accepted_before": [],
+        "accepted_after": [],
+        "start": "2026-12-29T05:41:38.200313+00:00",
+        "end": "2026-12-29T05:41:47.116240+00:00",
+        "cohort_sha256": "c6024938b52726d6ccc162bf28c6d8b027c4bf20bc3a928d919b45fb954879d6",
+        "evidence_ref": "qa/certification/rdg/continuity-v244.json"
+      },
+      "report": {
+        "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+        "members": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-01/Lectura crítica/450",
+            "repository": "c2melendez/desafio-gramatical",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "c6024938b52726d6ccc162bf28c6d8b027c4bf20bc3a928d919b45fb954879d6",
+            "denominator": 450,
+            "before_sha": "1dfaa5ad75db8e40b55c2672be61a31ff624b776",
+            "after_sha": "1dfaa5ad75db8e40b55c2672be61a31ff624b776",
+            "start": "2026-12-29T05:41:38.200313+00:00",
+            "end": "2026-12-29T05:41:47.116240+00:00",
+            "evidence_ref": "qa/certification/rdg/continuity-v244.json",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 0.0,
+            "wall_hours": 0.002476646388888889,
+            "rate_wall": 0.0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "MEASURE",
+            "comparable_windows": 1,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 0,
+            "remaining_in_cohort": 450
+          }
+        ],
+        "pairs": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-01/Lectura crítica/450",
+            "criterion": "C09/7.11",
+            "decision": "MEASURE_MISSING_MEMBER"
+          }
+        ],
+        "decision": "REVIEW_SIGNALS",
+        "sac": [
+          {
+            "line": "ADM",
+            "repository": "c2melendez/desafio-gramatical",
+            "scope": "ESPANOL-01/Lectura crítica/450",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "c6024938b52726d6ccc162bf28c6d8b027c4bf20bc3a928d919b45fb954879d6",
+            "before_sha": "1dfaa5ad75db8e40b55c2672be61a31ff624b776",
+            "after_sha": "1dfaa5ad75db8e40b55c2672be61a31ff624b776",
+            "start": "2026-12-29T05:41:38.200313+00:00",
+            "end": "2026-12-29T05:41:47.116240+00:00",
+            "evidence_ref": "qa/certification/rdg/continuity-v244.json",
+            "signals": [],
+            "action": "MEASURE_AND_CONTINUE",
+            "continue_independent": null,
+            "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+          }
+        ]
+      }
+    },
+    "observation": {
+      "line": "ADM",
+      "repository": "c2melendez/desafio-gramatical",
+      "scope": "ESPANOL-01/Lectura crítica/450",
+      "criterion": "C09/7.11",
+      "before_sha": "1dfaa5ad75db8e40b55c2672be61a31ff624b776",
+      "after_sha": "1dfaa5ad75db8e40b55c2672be61a31ff624b776",
+      "source_kind": "REVIEWED_LOCAL_LEDGER",
+      "denominator": 450,
+      "accepted_before": [],
+      "accepted_after": [],
+      "start": "2026-12-29T05:41:47.116240+00:00",
+      "end": "2026-12-29T05:55:05.969830+00:00",
+      "cohort_sha256": "3d95b8776bad064213116358cf79743584b9bd6aff56de73642761577e2ac88e",
+      "evidence_ref": "qa/certification/rdg/continuity-v244.json"
+    },
+    "pace": {
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+      "members": [
+        {
+          "line": "ADM",
+          "scope": "ESPANOL-01/Lectura crítica/450",
+          "repository": "c2melendez/desafio-gramatical",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "3d95b8776bad064213116358cf79743584b9bd6aff56de73642761577e2ac88e",
+          "denominator": 450,
+          "before_sha": "1dfaa5ad75db8e40b55c2672be61a31ff624b776",
+          "after_sha": "1dfaa5ad75db8e40b55c2672be61a31ff624b776",
+          "start": "2026-12-29T05:41:47.116240+00:00",
+          "end": "2026-12-29T05:55:05.969830+00:00",
+          "evidence_ref": "qa/certification/rdg/continuity-v244.json",
+          "added": 0,
+          "revoked": 0,
+          "net": 0,
+          "coverage": 0.0,
+          "wall_hours": 0.22190377500000003,
+          "rate_wall": 0.0,
+          "rate_active": null,
+          "baseline": null,
+          "rate_basis": "rate_wall",
+          "signals": [],
+          "decision": "MEASURE",
+          "comparable_windows": 1,
+          "history_boundary": "START_OF_HISTORY",
+          "accepted_count": 0,
+          "remaining_in_cohort": 450
+        }
+      ],
+      "pairs": [
+        {
+          "line": "ADM",
+          "scope": "ESPANOL-01/Lectura crítica/450",
+          "criterion": "C09/7.11",
+          "decision": "MEASURE_MISSING_MEMBER"
+        }
+      ],
+      "decision": "REVIEW_SIGNALS",
+      "sac": [
+        {
+          "line": "ADM",
+          "repository": "c2melendez/desafio-gramatical",
+          "scope": "ESPANOL-01/Lectura crítica/450",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "3d95b8776bad064213116358cf79743584b9bd6aff56de73642761577e2ac88e",
+          "before_sha": "1dfaa5ad75db8e40b55c2672be61a31ff624b776",
+          "after_sha": "1dfaa5ad75db8e40b55c2672be61a31ff624b776",
+          "start": "2026-12-29T05:41:47.116240+00:00",
+          "end": "2026-12-29T05:55:05.969830+00:00",
+          "evidence_ref": "qa/certification/rdg/continuity-v244.json",
+          "signals": [],
+          "action": "MEASURE_AND_CONTINUE",
+          "continue_independent": null,
+          "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+        }
+      ]
+    },
+    "limits": "Cambio de cohorte. Sin tasa activa ni ahorro. Contract QA 52398595690, 40+35 pares únicos. PLAY eb236dd5 y SIM 8e2bfc7f anteriores. Sentinel Play UNKNOWN. Sin transferencia de vigencia. Global deshabilitado.",
+    "status": "CANDIDATE",
+    "c09": "OPEN",
+    "new_pass": 0,
+    "next_action": "28 dic 2026 · ADM AP · main 1dfaa5ad75db8e40b55c2672be61a31ff624b776 · ADM/STEM 2.2 · 7.11 REVIEW. H11-10 / H14-03 / H15-03. 450 ID en nueve grupos. 134 ajustes de distractores. La clave de longitud máxima pasa de 132 a 2 de 150. 450 mutaciones rechazadas. 2250 recorridos por ancho. Contrastar C y G de los compuestos y H en M4. Prueba local en Chromium a 1365 y 390 px. node --import ./scripts/ts-resolve.mjs qa/certification/rdg/lc-check.mjs. C09 abierto. Sin PASS, REUSE ni aprobación docente. Falta E1 integrado y proyección de stem_sync. [Recibo lc_m1](../certification/stem-adm-matrix-2026-12-16.json)."
+  },
+  "stem_revalidation_lc_m1_1dfaa5ad": {
+    "mechanisms": {
+      "STEM-03": {
+        "decision": "REVIEW",
+        "receipt": "lc_m1",
+        "cohort": "3d95b8776bad064213116358cf79743584b9bd6aff56de73642761577e2ac88e"
+      },
+      "STEM-05": {
+        "decision": "REVIEW",
+        "receipt": "lc_m1",
+        "cohort": "3d95b8776bad064213116358cf79743584b9bd6aff56de73642761577e2ac88e"
+      },
+      "STEM-09": {
+        "decision": "REVIEW",
+        "receipt": "lc_m1",
+        "cohort": "3d95b8776bad064213116358cf79743584b9bd6aff56de73642761577e2ac88e"
+      },
+      "STEM-10": {
+        "decision": "REVIEW",
+        "receipt": "lc_m1",
+        "cohort": "3d95b8776bad064213116358cf79743584b9bd6aff56de73642761577e2ac88e"
+      },
+      "STEM-11": {
+        "decision": "REVIEW",
+        "receipt": "lc_m1",
+        "cohort": "3d95b8776bad064213116358cf79743584b9bd6aff56de73642761577e2ac88e"
+      },
+      "STEM-12": {
+        "decision": "REVIEW",
+        "receipt": "lc_m1",
+        "cohort": "3d95b8776bad064213116358cf79743584b9bd6aff56de73642761577e2ac88e"
+      },
+      "STEM-13": {
+        "decision": "REVIEW",
+        "receipt": "lc_m1",
+        "cohort": "3d95b8776bad064213116358cf79743584b9bd6aff56de73642761577e2ac88e"
+      },
+      "STEM-14": {
+        "decision": "REVIEW",
+        "receipt": "lc_m1",
+        "cohort": "3d95b8776bad064213116358cf79743584b9bd6aff56de73642761577e2ac88e"
+      },
+      "STEM-15": {
+        "decision": "REVIEW",
+        "receipt": "lc_m1",
+        "cohort": "3d95b8776bad064213116358cf79743584b9bd6aff56de73642761577e2ac88e"
+      }
+    }
   }
 }

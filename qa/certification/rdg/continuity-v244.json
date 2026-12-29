@@ -5395,7 +5395,7 @@
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Lectura-critica.json",
       "contract_path": "qa/certification/rdg/contracts/ESPANOL-01-Lectura-critica-R1.json",
-      "next_action": "Reconciliar candidatos de Play y la reparación visual de PAA #253 con su integración STEM #254 antes de producir. Conservar identidad, fuentes, objetivos y juicio por ID/hash; completar los criterios afectados y PC/PF.",
+      "next_action": "450 ID en nueve grupos. 134 ajustes de distractores. La clave de longitud máxima pasa de 132 a 2 de 150. 450 mutaciones rechazadas. 2250 recorridos por ancho. Contrastar C y G de los compuestos y H en M4. Conservar ocho cierres. Recuperar lc_m1 del índice STEM y critical-450.json del M4 antes de repetir pruebas.",
       "c09": "OPEN"
     },
     {

@@ -293,10 +293,12 @@ export function migrateReadingState(state:RotationState,ids:readonly string[],mo
  return {version:1,seen:mapIds(state.seen),incorrect:mapIds(state.incorrect),last:mapIds(state.last)};
 }
 import {deliverInference} from './inference-transfer';
+import {criticalContrast} from './critical-contrast';
 import {vocabularyLevel} from './vocabulary-r252';
 import {remainingIdeas} from './main-idea-r244';
 // The original R243 inventory remains available for historical receipts.
 export function readingPool(level:Level,subtopic:ReadingSubtopic,mode:Mode):ReadingItem[]{
+ if(subtopic==='Lectura crítica'&&mode==='quiz')return readingPoolR243(level,subtopic,mode).map(criticalContrast);
  if(subtopic==='Inferencias')return deliverInference(level,mode,readingPoolR243(level,subtopic,mode));
  if(subtopic==='Vocabulario en contexto')return vocabularyLevel(level,mode,readingPoolR243(level,subtopic,mode)).map(r=>r.item);
  if(subtopic!=='Idea principal')return readingPoolR243(level,subtopic,mode);
