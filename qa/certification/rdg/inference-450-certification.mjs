@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync} from 'node:fs';
-import {readingPool} from '../../../src/lib/reading.ts';
+import {readingPool,readingPoolR243} from '../../../src/lib/reading.ts';
 import {LEVELS} from '../../../src/lib/grammar.ts';
 
 const MODES=['clasificar','quiz','construir'];
@@ -18,7 +18,7 @@ const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex
 const kinds={quiz:'quiz',clasificar:'detective',construir:'reconstruct'};
 const normalize=s=>s.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
 function visible(item,mode){
- const task=mode==='quiz'?[item.question,...item.options.map(normalize).sort()]:
+ const task=mode==='quiz'?[item.question,...(item.sourceContrast??item).options.map(normalize).sort()]:
   mode==='clasificar'?item.claims.map(c=>normalize(c.text)).sort():item.order.parts.map(normalize).sort();
  return hash([mode,normalize(item.passage),...task]);
 }
@@ -167,7 +167,7 @@ if(process.argv[1]?.endsWith('inference-450-certification.mjs')){
 }
 
 import {inferenceContrast} from '../../../src/lib/inference-contrast.ts';
-const witnesses=JSON.parse(readFileSync(new URL('./evidence/ESPANOL-01-Inferencias-contrast.json',import.meta.url)));
+const witnesses=JSON.parse(readFileSync('qa/certification/rdg/evidence/ESPANOL-01-Inferencias-contrast.json'));
 export function inferVisible(passage,options){
  const sources=passage.split(/(?:LECTURA [AB] — |FUENTE [ABC]\n)/).map(t=>t.trim()).filter(Boolean);
  const matches=sources.map(t=>{
@@ -183,7 +183,7 @@ export function inferVisible(passage,options){
 }
 export function contrastReview(){
  const rows=[];
- for(const level of LEVELS)for(const q of readingPool(level,'Inferencias','quiz')){
+ for(const level of LEVELS)for(const q of readingPoolR243(level,'Inferencias','quiz')){
   const item=inferenceContrast(q);
   const answer=inferVisible(item.passage,item.options.slice().reverse());
   assert.equal(item.options[item.answer],answer,item.id);
@@ -196,4 +196,48 @@ export function contrastReview(){
   rows.push({id:q.id,old:hash(q),candidate:hash(item),status:'REVIEW'});
  }
  return rows;
+}
+
+import {buildBatches} from './production-batches.mjs';
+const claims=`La biblioteca amplía|Más estudiantes|La biblioteca ya;Las macetas|La luz|El grupo con más;Reciclaje registró|Reciclaje recibió|La feria recibió;La caja|Algunos alumnos|Los ocho;El centro cultural|Podría organizarse|Habrá funciones;El pan integral|La panadería|La mayoría;Se fotografiaron|La inspección|Todas las;Doce familias|Una visita|Las doce;La nubosidad|Una nueva jornada|Todos los;Los vecinos|La señalización|La municipalidad;El promedio|El centro A|Los clubes;Norte pasó|Los dispositivos|En los tres;Dos testimonios|Contrastar|El museo;El distrito|Parte del incremento|La ampliación;Química|Algunas personas|La feria;Una parcela|El mayor total|La técnica;La encuesta recibió|Las entrevistas en|Los resultados;Las fotografías|La perspectiva|La calle;Se abrió|El aumento|El carril;El comedor|La reducción|Cada comida;Las entrevistas discrepan|Los documentos|Se demostró;Las reseñas|Una lectura|Solo una;Los nuevos|Una parte|Cada alerta;Los colegios|Un indicador|Los partidos;La ruta tenía|El trayecto|La ruta con;El grupo con tutorías|La diferencia de cambios|Las tutorías;El número|Parte del aumento|Cada aviso;Se examinaron|La combinación|El resumen;Los participantes|Las diferencias de partida|La tutoría;Los hospitales|Una definición|La tasa mayor;La encuesta utilizó|El perfil|El número de resp;Las regiones|El ajuste|Las tasas;Se encontraron|Las diferencias me|Todos los estudios;Se utilizaron|La calibración|La diferencia de m;Setenta|El abandono|Los ausentes;La carta|Las actas|El anonimato;Hubo diferencias|Las barreras|La mejora media;Las tarifas|Parte del ahorro|Toda reducción;Las encuestas|La redacción|La diferencia prue;Los pronósticos|Cambios en los|Los cultivos;Algunos grupos|El promedio|Todas las personas;Las muestras|Las mediciones|Las cinco;El informe|La falta|Todos los efectos;Se analizaron|El contraste|La fuente;Se observaron|Las obras pudieron|Las obras explica`.split(';').map(x=>x.split('|'));
+const conclusions='sin asegurar|puede explicar|impide cerrar|pudo favorecer|pudo favorecer|pudieron despertar|posible nido|pudo reducir|posible preferencia|pudieron atraer|no aísla|compatible con|cotejar|pudieron influir|pudo llevar|puede explicar|podrían diferir|pueden diferir|por separado|varias medidas|pudieron facilitar|podrían resolver|pueden influir|pudieron incentivar|pueden afectar|limita la interpretación|pudieron variar|debe ponderarse|sin un aumento|limita la generalización|podría modificar|impiden aislar|requieren equivalencia|impiden comparar|pueden afectar|puede explicar|puede limitar|sin mayor eficiencia|puede sesgar|puede explicar|no representan|dependen de|puede ocultar|permitiría|puede alterar'.split('|');
+export function reviewInferences(){
+ const items=[],tasks=[];
+ for(const level of LEVELS)for(const mode of MODES){
+  const raw=readingPoolR243(level,'Inferencias',mode),base=raw.filter(q=>!q.sourceIds);
+  const index=r=>({principiante:0,intermedio:10,avanzado:25})[level]+base.indexOf(r);
+  for(const [i,item] of readingPool(level,'Inferencias',mode).entries()){
+   const {id,passage}=item,prior=hash(raw[i]),h=hash(item);
+   assert.equal(id,raw[i].id);assert.notEqual(prior,h);
+   const texts=passage.split(/(?:LECTURA [AB] — |FUENTE [ABC]\n)/).map(t=>t.trim()).filter(Boolean);
+   const refs=texts.map(t=>base.find(r=>r.passage.trim()===t));
+   assert.deepEqual(refs.map(r=>r?.id),item.sourceIds??[id],id);
+   let expected;
+   if(mode==='quiz'){
+    const options=(item.sourceContrast??item).options;
+    expected=inferVisible(passage,options.slice().reverse());
+    assert.equal(options[item.answer],expected,id);
+   }else if(mode==='clasificar'){
+    expected=item.claims.map(({text})=>{
+     const matches=refs.flatMap(r=>claims[index(r)].flatMap((s,j)=>r.claims.some(c=>c.text.startsWith(s)&&text.endsWith(c.text))?[j]:[]));
+     assert.equal(matches.length,1,id+' '+text);
+     return ['explicit','inference','unsupported'][matches[0]];
+    });
+    assert.deepEqual(item.claims.map(c=>c.tag),expected,id);
+   }else{
+    const tiles=[item.order.distractor,...item.order.parts].reverse();
+    const last=tiles.filter(t=>t.includes(conclusions[index(refs.at(-1))]));
+    assert.equal(last.length,1,id);
+    expected=[refs[0].order.parts[0],(refs[1]??refs[0]).order.parts[1],last[0]];
+    assert.deepEqual(item.order.parts,expected,id);
+    assert.equal(new Set(tiles).size,4);
+   }
+   const objectives=mode==='clasificar'?['IN-01','IN-03']:['IN-02','IN-03'];
+   items.push({item,mode,content_sha256:h,expected,objectives,prior});
+   tasks.push({id,scope:'ESPANOL-01',hash:h,family:mode+'-'+level,stage:'COMPLETE_CRITERIA',criteria:['A','C','D','E','F','G','H']});
+  }
+ }
+ const plan=buildBatches(tasks,450);
+ assert.equal(plan.unique_ids,450);assert.equal(plan.batches.length,9);
+ return {items,plan,new_pass:0};
 }

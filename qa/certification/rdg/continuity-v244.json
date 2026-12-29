@@ -2703,12 +2703,19 @@
         "topic": "Comprensión lectora",
         "subtopic": "Inferencias"
       },
-      "phase": "P1",
+      "phase": "P2",
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Inferencias.json",
       "contract_path": "qa/certification/rdg/contracts/ESPANOL-01-Inferencias-R1.json",
-      "next_action": "Recuperar #517 y el corte inference_m1 del índice. 450 publicados cotejados, 426 pasajes. 228 tareas híbridas omitían validar la modalidad real. Se corrigió la selección y se rechazaron dos mutantes antes aceptados. Quiz con clave única más larga 148/150 → 0/150 en la proyección, 45 lecturas y 105 combinaciones. Falta contrastar transferencia y feedback de Clasificar y Construir, ejecutar H y adjudicar por ID. Sin activación.",
-      "c09": "OPEN"
+      "next_action": "Recuperar H de #517 (inference-450.json), cotejar 450 hashes, adjudicar A–H por ID y conciliar con Pages y PAA antes de C09.",
+      "c09": "OPEN",
+      "selection_paths": [
+        "qa/certification/rdg/selections/ESPANOL-01-Inferencias-450.json"
+      ],
+      "ledger_paths": [],
+      "selected": 450,
+      "registered_pass": 0,
+      "remaining": 450
     },
     {
       "block_id": "ESPANOL-01",

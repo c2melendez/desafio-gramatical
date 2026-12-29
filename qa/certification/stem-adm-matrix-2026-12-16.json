@@ -5696,15 +5696,19 @@
     "paa_pages": 18109405635,
     "coordinator": "18092853675 · 40+35 únicos. PLAY eb236dd5 SIM 8e2bfc7f anteriores. 18092123411 DEP-05 REVIEW_NOT_VIOLATION. Pendiente sincronizar próxima proyección en Play.",
     "sources": {
-      "src/lib/reading.ts": "6e122ff537f1071a7536e0912e6be3033ab58829cdc72afd4fbb26eada9c47ac",
+      "src/lib/reading.ts": "627e7312419cb38b1a46e78db14220a30a56ca15f95f192164c31b80ab122dd8",
       "src/lib/inference-contrast.ts": "01fbb5d1be94226b03bc1d67327077ce3a162961ea60ce3bf512992472eb186f",
       "src/lib/rdg/inference-candidate.ts": "28a60778eae5bd9eb3b702c0a22da9ffc0aacebb547594a0c615e61ef5a9ddc5",
-      "src/test/inference-450-certification.test.ts": "ac0006a044dca3fef3d85ab192705e98e2d607ae389c774f3558ab83993b9525",
-      "qa/certification/rdg/inference-450-certification.mjs": "37baeb49ef392e26978e7059aac2c15d15282953fbdca6a43807437fb113e3eb",
+      "src/test/inference-450-certification.test.ts": "8907a0486a233461aa0f32f329bc315c8dc008527a970982f7ce6a4a1c99f140",
+      "qa/certification/rdg/inference-450-certification.mjs": "08e5f0c3fd5993adf1566d075a313287544ee1e8d9655084995c5be913f28a8d",
       "qa/certification/rdg/evidence/ESPANOL-01-Inferencias-contrast.json": "1b27895f11305290e3442656f54d25462fdd75110a0554fbff1db7e101150766",
       "qa/certification/rdg/contracts/ESPANOL-01-Inferencias-R1.json": "4228b4e33a2dccf2bc98b5c75b66b05fd8b69044846669b19c4620903ce814d6",
       "qa/certification/rdg/plans/ESPANOL-01-Inferencias.json": "2a3d4bb35340b9ece41b863a9a9eef91600cdc22724427c1e7ef3d1e71abb8e8",
-      "qa/certification/rdg/incremental-index.mjs": "30701840cb28385659fe78f8f0bfd354eb4f9734516ee427c1b54c5c82d6d9a2"
+      "qa/certification/rdg/incremental-index.mjs": "30701840cb28385659fe78f8f0bfd354eb4f9734516ee427c1b54c5c82d6d9a2",
+      "qa/certification/rdg/selections/ESPANOL-01-Inferencias-450.json": "fb7198f25990f22ef1772da0e5038e9976ced1dde93d61bdc74639bedac1ef91",
+      "src/lib/inference-transfer.ts": "bd3c1ed0d5a13b3d589ec26b970623c76fd0addfc0ae629610fea00b724b9d08",
+      "src/components/games/TeacherGameReview.tsx": "b4779ad4a96e1a9d2d1121ac6dd62bfe192fffa1fba333632cefd359aa24ae51",
+      "scripts/audit-shared-review-browser.mjs": "bb3bf9c2680936ccefb7cde2b80366d487405b8d62c3eb57f6702feeadccc1b8"
     },
     "observation": "450 publicados cotejados, 426 pasajes. 228 tareas híbridas omitían validar la modalidad real. Se corrigió la selección y se rechazaron dos mutantes antes aceptados. Quiz con clave única más larga 148/150 → 0/150 en la proyección, 45 lecturas y 105 combinaciones. Falta contrastar transferencia y feedback de Clasificar y Construir, ejecutar H y adjudicar por ID. Sin activación.",
     "columns": [
@@ -9318,7 +9322,12 @@
       ]
     ],
     "new_pass": 0,
-    "c09": "OPEN"
+    "c09": "OPEN",
+    "transfer": {
+      "observation": "H11-10 / H14-03 / H15-03 · #517, 07bc5b93. M0 52440063152 falló. Prueba en entorno Node y lectura de testigos por ruta de proyecto. M1 local reviewInferences: 450 ID en nueve grupos, 150 Quiz sin pista de longitud, 150 Clasificar con justificación y 150 Construir con distractor. Mutantes de duplicidad y secuencia rechazados. 7.11 RUN por cambio material. Recuperar M0, M4 (inference-450.json) y Pages para verificar H y adjudicar. MEASURE_AND_CONTINUE sin ventana SAC equivalente. Coste y tasa desconocidos. C09 abierto, cero PASS nuevos.",
+      "head": "07bc5b93f657317af2e758c53d25d764dd2261a3",
+      "selection": "qa/certification/rdg/selections/ESPANOL-01-Inferencias-450.json"
+    }
   },
   "stem_revalidation_inference_m1": {
     "mechanisms": {

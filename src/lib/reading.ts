@@ -292,10 +292,12 @@ export function migrateReadingState(state:RotationState,ids:readonly string[],mo
  const mapIds=(xs:string[])=>[...new Set(xs.map(convert).filter((x):x is string=>x!==null))];
  return {version:1,seen:mapIds(state.seen),incorrect:mapIds(state.incorrect),last:mapIds(state.last)};
 }
+import {deliverInference} from './inference-transfer';
 import {vocabularyLevel} from './vocabulary-r252';
 import {remainingIdeas} from './main-idea-r244';
 // The original R243 inventory remains available for historical receipts.
 export function readingPool(level:Level,subtopic:ReadingSubtopic,mode:Mode):ReadingItem[]{
+ if(subtopic==='Inferencias')return deliverInference(level,mode,readingPoolR243(level,subtopic,mode));
  if(subtopic==='Vocabulario en contexto')return vocabularyLevel(level,mode,readingPoolR243(level,subtopic,mode)).map(r=>r.item);
  if(subtopic!=='Idea principal')return readingPoolR243(level,subtopic,mode);
  const reviewed=remainingIdeas(level,mode);

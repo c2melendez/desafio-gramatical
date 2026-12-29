@@ -1,14 +1,14 @@
 {
-  "version": 56,
-  "scope": "ADM · Vocabulario en contexto · Juegos R252",
-  "baseline_main": "614c35c5f6d02066fa2fa345a560c101a40e83e5",
+  "version": 57,
+  "scope": "ADM · Inferencias · Juegos",
+  "baseline_main": "6e1296a60c8f9cd825904cc89e3876c09bf796f7",
   "hash_algorithm": "git-blob-sha1",
   "files": {
     "src/lib/phuma-catalog.ts": "059cc139787d59d6342f4a5bd3a9214fc8b338ac",
     "src/lib/coverage.ts": "4f08416a6f8bcc78b26af48234e0f54ae8d5d82d",
     "src/lib/rotation.ts": "67db478e704c3d2326eda1f2281166d126febb07",
     "src/lib/grammar.ts": "767f866b55e6ca7143590511b4ca29172592e63f",
-    "src/lib/reading.ts": "ee8bacb1b181ab72c6ff34ac06fd2a5168341ea4",
+    "src/lib/reading.ts": "cf426239d0ab794271645ca20edaefbbb7a07fcb",
     "src/lib/writing.ts": "623c4d4c2429fd340a52359a80a44dcc83425094",
     "src/routes/index.tsx": "6f0e0e0252ca8dde8a3247efa90bddeb4f340d1d",
     "src/routes/jugar.tsx": "a1e4f4e2fad6cd392c901a145d32743bb38cac04",
@@ -23,9 +23,11 @@
     "src/lib/rdg/review-support.ts": "4238c3ee1274be28065a0a0b4454df69afa68e7e",
     "src/lib/main-idea-composition.ts": "dbe42a97732a1648ff0e5c5c32586e14093a7657",
     "src/lib/main-idea-r244.ts": "ee1835ed4e5273982c8bce5bd140cee7a373ea7e",
-    "src/lib/vocabulary-r252.ts": "7de851c4c6846d5c48137449f10dd5b849da033f"
+    "src/lib/vocabulary-r252.ts": "7de851c4c6846d5c48137449f10dd5b849da033f",
+    "src/lib/inference-contrast.ts": "4a1b1e6bf8250b2207c17c93d79894d7160912bc",
+    "src/lib/inference-transfer.ts": "c6848adcf09bf7b3b0f54f8753160624e3398922"
   },
   "notes": "Hash de archivo no equivale a comprobación pedagógica ni de compatibilidad de UI. Cambios posteriores exigen actualizar lock tras ejecutar los controles.",
-  "change_note": "PR #621 · Vocabulario · M0 fija reading.ts y el proveedor de 414 sucesores. Las 36 huellas R242 se cotejan con sus ledgers.",
-  "previous_baseline": "705bb9e00155679861b2a827580dfa8ffc3b46bb"
+  "change_note": "PR #517 · transferencia y contraste. Control de las tres modalidades.",
+  "previous_baseline": "614c35c5f6d02066fa2fa345a560c101a40e83e5"
 }

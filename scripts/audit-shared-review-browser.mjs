@@ -38,10 +38,16 @@ const vocabulary=JSON.parse(execFileSync('bun',['-e',`
  import {reviewVocabulary} from './qa/certification/rdg/vocabulary-r252-review.mjs';
  process.stdout.write(JSON.stringify(reviewVocabulary().items));
 `],{encoding:'utf8',maxBuffer:8*1024*1024}));
+const inference=JSON.parse(execFileSync('bun',['-e',`
+ import {reviewInferences} from './qa/certification/rdg/inference-450-certification.mjs';
+ process.stdout.write(JSON.stringify(reviewInferences().items));
+`],{encoding:'utf8',maxBuffer:16*1024*1024}));
+const inIds=new Set(inference.map(r=>r.item.id)),inRecords=[];
+const triple=r=>r.item.sourceContrast&&r.item.id.startsWith('m3-');
 const vcRecords=[];
-const vcTriples=new Map(vocabulary.filter(r=>r.item.sourceContrast).map(r=>[r.item.id,r]));
-assert.equal(vcTriples.size,29);
-const remainingRows=[...remainder,...vocabulary.filter(r=>!r.item.sourceContrast)];
+const vcTriples=new Map([...vocabulary,...inference].filter(triple).map(r=>[r.item.id,r]));
+assert.equal(vcTriples.size,79);
+const remainingRows=[...remainder,...inference.filter(r=>!triple(r)),...vocabulary.filter(r=>!r.item.sourceContrast)];
 const vcIds=new Set(vocabulary.map(x=>x.item.id));
 assert.equal(vcIds.size,414);
 
@@ -496,7 +502,7 @@ try{
        assert.equal(await page.locator('body').getAttribute('data-advanced'),String(round));
        paths.push({option,incorrectSource:trial<4?null:'ABC'[trial-4],correct});
       }
-      (vcTriples.has(id)?vcRecords:ideaExpected.has(id)?ideaTripleRecords:r3ById.get(id)===sha(JSON.stringify(candidate))?r3TripleRecords:tripleRecords).push({id,content_sha256:sha(JSON.stringify(candidate)),engine,version:browser.version(),profile,viewport,paths});
+      (inIds.has(id)?inRecords:vcTriples.has(id)?vcRecords:ideaExpected.has(id)?ideaTripleRecords:r3ById.get(id)===sha(JSON.stringify(candidate))?r3TripleRecords:tripleRecords).push({id,content_sha256:sha(JSON.stringify(candidate)),engine,version:browser.version(),profile,viewport,paths});
      }
      assert.equal(round,220+204+28+4*revised.length+4*r3Pairs.length+7*(triples.length+r3m3.length+ideaTriples.length+vcTriples.size));
      writeFileSync(join(out,'idea-triples.json'),JSON.stringify({checkout,records:ideaTripleRecords,new_pass:0}));
@@ -543,9 +549,10 @@ try{
         for(const part of item.passage.split(/(?=FUENTE [ABC]\n)/))need(normalize(view.textContent).includes(normalize(part)),'passage');
         let expected,feedback;
         if(mode==='quiz'){
-         expected=[choice===item.answer];feedback=[item.explanation];
-         for(const o of item.options)need(byText(o),'option');
-         await click(byText(item.options[choice]));
+         const visible=item.sourceContrast??item;
+         expected=[choice===item.answer];feedback=[visible.explanation];
+         for(const o of visible.options)need(byText(o),'option');
+         await click(byText(visible.options[choice]));
         }else if(mode==='clasificar'){
          const groups=view.querySelectorAll('[role=group]');
          expected=item.claims.map((c,i)=>choice?.[0]!==i);
@@ -577,7 +584,7 @@ try{
      },remainingRows);
      for(const [i,row] of observed.entries()){
       assert.equal(row.id,remainingRows[i].item.id);
-      (vcIds.has(row.id)?vcRecords:remainderRecords).push({...row,content_sha256:sha(JSON.stringify(remainingRows[i].item)),engine,version:browser.version(),profile,viewport});
+      (inIds.has(row.id)?inRecords:vcIds.has(row.id)?vcRecords:remainderRecords).push({...row,content_sha256:sha(JSON.stringify(remainingRows[i].item)),engine,version:browser.version(),profile,viewport});
      }
      writeFileSync(join(out,'idea-r244.json'),JSON.stringify({checkout,records:remainderRecords,new_pass:0}));
 
@@ -710,6 +717,14 @@ try{
  for(const r of prices)assert.deepEqual(priceRecords.filter(p=>p.id===r.id).map(p=>p.profile).sort(),['desktop','mobile']);
  writeFileSync(join(out,'proportions-price-repairs.json'),JSON.stringify({checkout,records:priceRecords,new_pass:0}));
  console.log('ADM_PRICE_REPAIRS '+JSON.stringify({checkout,ids:435,paths:1740,activation:false,new_pass:0}));
+ assert.equal(inRecords.length,900);
+ for(const {item,content_sha256,mode} of inference){
+  const seen=inRecords.filter(x=>x.id===item.id&&x.content_sha256===content_sha256);
+  assert.deepEqual(seen.map(x=>x.profile).sort(),['desktop','mobile']);
+  assert.ok(seen.every(x=>x.paths.length===(mode==='clasificar'||(item.sourceContrast&&item.id.startsWith('m3-'))?7:4)));
+ }
+ writeFileSync(join(out,'inference-450.json'),JSON.stringify({checkout,records:inRecords,new_pass:0}));
+ console.log('ADM_IN_450 '+JSON.stringify({checkout,ids:450,paths:inRecords.reduce((n,x)=>n+x.paths.length,0),new_pass:0}));
  assert.equal(vcRecords.length,828);
  for(const {item,content_sha256,mode} of vocabulary){
   const seen=vcRecords.filter(x=>x.id===item.id&&x.content_sha256===content_sha256);
