@@ -5,7 +5,7 @@ import {useEffect,useState,useRef} from "react";
 import {emptyLedger,recordRound,roundResult} from "@/lib/round-ledger";
 import {LEVELS,LEVEL_LABEL,saveHistory,type Level,type Mode,type Mistake} from "@/lib/grammar";
 import {scienceTopic,SCIENCE_SUBTOPICS,SCIENCE_MODES,type ScienceItem} from "@/lib/science-m1";
-import {scienceCE01FullCandidatePool} from "@/lib/science-cell-ce01-provider";
+import {scienceCE01FullCandidatePool} from "@/lib/science-ge-provider";
 import {gameNames} from "@/lib/phuma-catalog";
 import {studyReturn} from "@/lib/study-context";
 import {GameSessionHeader,ROUNDS_PER_GAME} from "@/components/games/GameSessionHeader";

@@ -1936,6 +1936,29 @@ def observe_ip_e1(root):
     return observe_reading_e1(root, "Idea principal", "ip_c09_e1", 27)
 
 
+def observe_ge_m1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ge_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != '250d1c02b9f8e681c0471dbb0960638b8441c0d02bc784886c993f56842688b1':
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def ge_successor(root, pins, blobs=False):
+    changes = {'qa/certification/rdg/route-scope-compatibility.mjs': ('b8e3a5b517bb6b02b3fbb4c450f847bcadd1a825', 'b0cd9d3cfb71822cdfef0c9999045204e320edca'), 'scripts/audit-shared-review-browser.mjs': ('de62a47badc1694610fded0423ef58c78e73ff7f', '82efbf6ebfd3099aad13a6e5d04ee0be0dd92dcf'), 'scripts/inventory-items.mjs': ('583847e63091ed1c7dcf140ddf83829b8592477a', '97162fa2975da882613a61318bda68a3f264eb29'), 'scripts/rdg-shared-review-browser-entry.tsx': ('b470b08b5b1b94324af99038c8f4e338878d7941', 'b25a60c9edb9d612b9386bfc6101848f44e3d10b'), 'src/components/games/TeacherGameReview.tsx': ('b412858e20bdf409fd21ffe45a7f9fbc6fad898b', '6bd4ac7380ee9e830fc3500a8951c65b6ca7bdf7'), 'src/lib/teacher-game-scopes.ts': ('a32e88a507282ba5598d8aee377ed8aa57f1af92', '99dd107cdd0ee6b63e7c905703983fe0ba1da251'), 'src/routes/naturales.tsx': ('691d3f9d437134efb33448d919178fb0186bd1d7', '02ccb93d2b5ea12253224f8ec6d4342c4913cc0f')} if blobs else {'qa/certification/rdg/route-scope-compatibility.mjs': ('b785074b6b455a4cf46e90fd0a6cb53cad700958466f6a527e384e317d63d7b3', 'fa8297d85596bbb01e21c7ad0ac6b5af141c685d5f3867714b0d139273739444'), 'scripts/audit-shared-review-browser.mjs': ('f527896ac39553ef63149b1745c3972cfc692c26f540d123e28a5fca0b723673', '02cd513d187d87f576e4a343deceddb2b8b991effecead32307625b4b8a0cb86'), 'scripts/inventory-items.mjs': ('683aff81f00745dfcef3d3b7992245ff637e626ef93dc52fa3aa4dce5ed3453d', '1677c2a06460c065c3c8883fa98818cce7e49c8b617479d47f75e2f8ad508907'), 'scripts/rdg-shared-review-browser-entry.tsx': ('f02aa6488a2ae10433c2ca2d2058971f59526d9e316b23a5cabd897398cf7aa9', '572e36463e49f2ef9c077c4ab423a30dfa7d98610c54b6838646edcfacd7a9d8'), 'src/components/games/TeacherGameReview.tsx': ('5a3a2045d8c75881f3b0ebfa34571903e8f896c0cd3bc3212ac9726c1c0cd1e2', '9a5acdec08b69f169fabdda2811b5091cde8bce4aea6a7f7eed50e9ad947e311'), 'src/lib/teacher-game-scopes.ts': ('c2ca650853e0d1020b72668db75c5d60e718c1cf9cc3bb82b3416c55c4580c72', '9118574ee7bcf7ae84fdfb4283edae2bc3e7153dfd44377d33b795bbdf55ff1f'), 'src/routes/naturales.tsx': ('7c73135c5debc7b473f4531ccbd1d03dcbf542e1dacb868e4097fb106477e559', '651a83eba2c833caa81d1ad62fd8089f55f1ce119eb7b6a5892a872bc14c11a3')}
+    if observe_ge_m1(root) != "MATCHED":
+        return pins
+    result = dict(pins)
+    for name, (old, new) in changes.items():
+        if result.get(name) == old:
+            result[name] = new
+    return result
+
+
 def observe_lc_m1(root):
     """Local evidence only. No inference of product acceptance."""
     try:
@@ -1945,7 +1968,7 @@ def observe_lc_m1(root):
         pins = dict(ref["sources"])
         if pins.get("qa/certification/rdg/incremental-index.mjs") == "34e1cdfcb34c11fd0905788f1793df9164c7257afd612579dd1e5d9761f2430c" and hashlib.sha256(stem09_bytes(root, "qa/certification/rdg/incremental-index.mjs")).hexdigest() == "2f3e5a516be4b81e6a89f5a3468568e76fd61992c39d8e5b782605f3738d2e61":
             pins["qa/certification/rdg/incremental-index.mjs"] = "2f3e5a516be4b81e6a89f5a3468568e76fd61992c39d8e5b782605f3738d2e61"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in pins.items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ge_successor(root, pins).items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -1962,7 +1985,7 @@ def lc_compatible(root, pins, blobs=False):
     for name, (old, new) in changes.items():
         if pins.get(name) == old:
             current[name] = new
-    return current
+    return ge_successor(root, current, blobs)
 
 
 def observe_inference_m1(root):
@@ -2313,6 +2336,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_play_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
+    stem15_lines.append("H15-03 · Genética M1 · " + observe_ge_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Lectura crítica M1 · " + observe_lc_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Lectura crítica E1 · " + observe_lc_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · Inferencias M1 · " + observe_inference_m1(Path(".")) + " · sin PASS.")

@@ -3,6 +3,7 @@
 export const teacherGameScopes = [
  {name:"Operaciones",route:"matematicas",kind:"math",topic:"Aritmética"},
  {name:"Célula",route:"naturales",kind:"science",topic:"Biología"},
+ {name:"Genética",route:"naturales",kind:"science",topic:"Biología"},
  {name:"Proporciones",route:"matematicas",kind:"math",topic:"Aritmética"},
 ] as const;
 export type TeacherGameScope = typeof teacherGameScopes[number]["name"];
