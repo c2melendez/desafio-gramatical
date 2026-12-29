@@ -16,7 +16,7 @@
     "src/routes/redaccion.tsx": "5cc4bbc2f756563d9c9be66cf7526070178a7580",
     "src/routes/historial.tsx": "7b51170ea20b8c1a7ba104750a665650cd1b2804",
     "src/lib/study-context.ts": "668628e0a595e6b9339dc5445b74b6b673694e0b",
-    "src/routes/sociales.tsx": "7dbe0d11fe639533606f6b7647a3be0752555236",
+    "src/routes/sociales.tsx": "435d2e0f969f15547d2c06cef62110749048eeb7",
     "src/lib/social-route.ts": "35f1182f565003fb1bce4bbfba7a5ff50ff437a8",
     "src/routes/blandas.tsx": "b443ad1d266b836133717c067ad3259203904391",
     "src/lib/soft-route.ts": "d132088ba75bcddb353b8da840d6a3f00f49aaa5",
@@ -28,6 +28,6 @@
     "src/lib/inference-transfer.ts": "c6848adcf09bf7b3b0f54f8753160624e3398922"
   },
   "notes": "Hash de archivo no equivale a comprobación pedagógica ni de compatibilidad de UI. Cambios posteriores exigen actualizar lock tras ejecutar los controles.",
-  "change_note": "PR #517 · transferencia y contraste. Control de las tres modalidades.",
+  "change_note": "PR #517 · transferencia y contraste. Control de las tres modalidades. PR #633 · socialIHPool mantiene los demás subtemas. IH-01–03, 450 ID y 4500 recorridos en M4 52577529277, artefacto 18168607318.",
   "previous_baseline": "614c35c5f6d02066fa2fa345a560c101a40e83e5"
 }

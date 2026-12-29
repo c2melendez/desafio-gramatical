@@ -69,6 +69,16 @@ export const teacherReviewCandidates = [
       () => import("@/lib/rdg/genetics-candidate").then((m) => m.GENETICS_REVIEW),
     ),
   },
+  {
+    id: "independencia",
+    area: "sociales",
+    topic: "Historia de Honduras",
+    title: "Independencia",
+    Preview: reviewPreview(
+      "independencia",
+      () => import("@/lib/rdg/independence-candidate").then((m) => m.INDEPENDENCE_REVIEW),
+    ),
+  },
 ] as const;
 
 export function reviewCandidateFor({ area, tema, subtema }: StudySelection) {

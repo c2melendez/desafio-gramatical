@@ -1368,3 +1368,25 @@ class GeneticsE1Test(unittest.TestCase):
         original = subject.stem09_bytes
         with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p).endswith(('ge-admission.mjs','ge-c09.mjs')) else original(r, p)):
             self.assertEqual(subject.observe_ge_e1(root), "REVIEW")
+
+class IndependenceReceiptTest(unittest.TestCase):
+    def test_ih_scope(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_ih_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_ge_e1(root), "MATCHED")
+        original = subject.stem09_bytes
+        with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p).endswith('.github/workflows/pages-docente.yml') else original(r, p)):
+            self.assertEqual(subject.observe_ih_m1(root), "REVIEW")
+
+    def test_social_lock_is_exact(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        original = subject.stem09_bytes
+        self.assertEqual(subject.observe_lc_m1(root), "MATCHED")
+        with patch.object(subject, "stem09_bytes", lambda r,p: original(r,p) + (b" " if str(p) == "docs/m0-contract-lock.json" else b"")):
+            self.assertEqual(subject.observe_lc_m1(root), "REVIEW")

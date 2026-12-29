@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const independence = `  {
+    id: "independencia",
+    area: "sociales",
+    topic: "Historia de Honduras",
+    title: "Independencia",
+    Preview: reviewPreview(
+      "independencia",
+      () => import("@/lib/rdg/independence-candidate").then((m) => m.INDEPENDENCE_REVIEW),
+    ),
+  },
+`;
+  if(scope!=="SOCIALES-01" && src.split(independence).length===2){
+   const previous=Buffer.from(src.replace(independence,""),"utf8");
+   if(hash(previous)==="7c31aa85a19244cf71a8547c10c547f765a00849b37ba31231a8ba3aa2f6ba95"){
+    if(hash(previous)===expected)return previous;
+    src=previous.toString("utf8");
+   }
+  }
   if(src.split(genetics).length===2){
    const previous=Buffer.from(src.replace(genetics,""),"utf8");
    if(hash(previous)==="ff2a0eebd1e05500a4020073b97f7f6d47c5bf8309dfb904c5d8d883862fec3e"){
@@ -203,6 +221,10 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
 /** Reconstruct only the exact R229 provider binding and inventory bytes. The
  * current candidate has nine replacements; historical evidence is not current admission. */
 export function beforeGenetics(path,actual,read=readFileSync){
+ if(path==='scripts/inventory-items.mjs'&&cellBlob(actual)==='592c21d4558ca9222d13edccc528a6b95a82b940'&&cellBlob(read('src/lib/social-ih-provider.ts'))==='e0cb1b273ebc55f80330302928c48b327dd1cc16'){
+  const prior=Buffer.from(actual.toString().replaceAll('socialIHPool','socialM3Pool').replace('social-ih-provider','social-m3'));
+  if(cellBlob(prior)==='97162fa2975da882613a61318bda68a3f264eb29')actual=prior;
+ }
  // Only the two inspected GE bindings can reconstruct the prior Célula imports.
  const ge={"scripts/inventory-items.mjs": ["583847e63091ed1c7dcf140ddf83829b8592477a", "97162fa2975da882613a61318bda68a3f264eb29"], "src/routes/naturales.tsx": ["691d3f9d437134efb33448d919178fb0186bd1d7", "02ccb93d2b5ea12253224f8ec6d4342c4913cc0f"]}[path];
  if(ge&&cellBlob(actual)===ge[1]&&cellBlob(read('src/lib/science-ge-provider.ts'))==='176f6e5c89871e89c5036749293e2897befc8c40'){

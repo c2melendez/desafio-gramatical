@@ -13612,7 +13612,8 @@
         "run": 48970266489,
         "job": 150619344225
       },
-      "next_action": "Recuperado #394 en M4 aislado. Chromium local a 1365 y 390 px: tres guiados, tres transferencias sin pistas, negativos de cronología y generalización. Revisar cronología y causalidad por objetivo y verificar el recibo remoto antes de G-REPASO."
+      "next_action": "PR #633. Verificar M4 y Pages de Repaso y Juegos, admitir por ID con ih-games.mjs y conciliar 150 + 12 de PAA. No inferir RDG_READY ni cierre.",
+      "previous_action_394": "Recuperado #394 en M4 aislado. Chromium local a 1365 y 390 px: tres guiados, tres transferencias sin pistas, negativos de cronología y generalización. Revisar cronología y causalidad por objetivo y verificar el recibo remoto antes de G-REPASO."
     },
     {
       "block_id": "ESPANOL-03",

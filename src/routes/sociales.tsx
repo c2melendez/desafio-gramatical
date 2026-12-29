@@ -7,7 +7,7 @@ import {LEVELS,LEVEL_LABEL,saveHistory,type Mistake} from "@/lib/grammar";
 import {type ScienceItem} from "@/lib/science-m1";
 import {socialTopic} from "@/lib/social-m1";
 import {validateSocialSearch} from "@/lib/social-route";
-import {socialM3Pool} from "@/lib/social-m3";
+import {socialIHPool} from "@/lib/social-ih-provider";
 import {socialFacts} from "@/lib/social-m1";
 import {withAnchorFeedback} from "@/lib/anchor-feedback";
 import {gameNames} from "@/lib/phuma-catalog";
@@ -37,14 +37,14 @@ function SocialPlay(){
  const advanced=useRef(-1);
  const attemptId=useRef("");
  useEffect(()=>{
-  const bank=socialM3Pool(topic,subtema,nivel,modo),key=rotationKey("sociales",topic,subtema,modo,nivel);
+  const bank=socialIHPool(topic,subtema,nivel,modo),key=rotationKey("sociales",topic,subtema,modo,nivel);
   const chosen=selectRotation(bank,readRotation(key,bank.map(x=>x.id)),ROUNDS_PER_GAME);
   ledger.current=emptyLedger();advanced.current=-1;attemptId.current=newAttemptId();
   setItems(chosen);setIndex(0);setCorrect(0);setTotal(0);setScore(0);setStreak(0);setBest(0);setMistakes([]);setFinished(false);
  },[topic,subtema,nivel,modo,run]);
  const report=(ok:boolean,given:string)=>{
   if(!items||total>index)return;
-  const item=items[index],bank=socialM3Pool(topic,subtema,nivel,modo),key=rotationKey("sociales",topic,subtema,modo,nivel);
+  const item=items[index],bank=socialIHPool(topic,subtema,nivel,modo),key=rotationKey("sociales",topic,subtema,modo,nivel);
   const updated=recordRound(ledger.current,{id:item.id,correct:ok});
   if(updated===ledger.current)return;
   ledger.current=updated;

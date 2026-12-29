@@ -16,6 +16,11 @@ const tmp=mkdtempSync(join(tmpdir(),'rdg-shared-')),bundle=join(tmp,'fixture.js'
 mkdirSync(out,{recursive:true});
 const sha=x=>createHash('sha256').update(x).digest('hex');
 let server;
+const ihRecords=[];
+const ihItems=JSON.parse(execFileSync('bun',['-e',`
+ import {inspectIH} from './qa/certification/rdg/ih-games.mjs';
+ process.stdout.write(JSON.stringify(inspectIH()));
+`],{encoding:'utf8',maxBuffer:8*1024*1024}));
 const geRecords=[];
 const geItems=JSON.parse(execFileSync('bun',['-e',`
  import {reviewGE} from './qa/certification/rdg/ge-review.mjs';
@@ -426,13 +431,14 @@ try{
     if(engine==='chromium'){
      await page.goto(origin+'/?route=ge-card');
      await page.waitForFunction(()=>!!window.geMount);
+     for(const [items,records] of [[geItems,geRecords],[ihItems,ihRecords]]){
      const observations=await page.evaluate(rows=>rows.map(({item,path,content_sha256})=>{
       const {id,mode}=item;
       const choices=mode==='quiz'?[item.options]:mode==='clasificar'?item.assertions.map(()=>['Verdadero','Falso']):item.steps.map(t=>t.choices);
       const attempts=[path,...choices.flatMap((options,i)=>options.flatMap((_,j)=>j===path[i]?[]:[path.map((n,k)=>i===k?j:n)]))];
       const paths=attempts.map((choice,idx)=>{
        window.geMount(item);
-       const card=document.querySelector('section[aria-label="Ejercicio de Ciencias Naturales"]');
+       const card=document.querySelector('section[aria-label="Ejercicio de Ciencias '+(item.subtopic==="Independencia"?"Sociales":"Naturales")+'"]');
        if(!card||card.querySelector('h2').textContent!==item.prompt)throw Error(id+' prompt');
        for(const [i,k] of choice.entries()){
         const buttons=[...card.querySelectorAll('button')];
@@ -445,8 +451,9 @@ try{
        return {choice,ok};
       });
       return {id,mode,content_sha256,paths};
-     }),geItems);
-     geRecords.push(...observations.map(r=>({...r,engine,profile,viewport,version:browser.version()})));
+     }),items);
+     records.push(...observations.map(r=>({...r,engine,profile,viewport,version:browser.version()})));
+     }
      await page.goto(origin+'/?route=idea-pair');
      page.setDefaultTimeout(6000);
      let round=0;
@@ -751,6 +758,9 @@ try{
  for(const r of prices)assert.deepEqual(priceRecords.filter(p=>p.id===r.id).map(p=>p.profile).sort(),['desktop','mobile']);
  writeFileSync(join(out,'proportions-price-repairs.json'),JSON.stringify({checkout,records:priceRecords,new_pass:0}));
  console.log('ADM_PRICE_REPAIRS '+JSON.stringify({checkout,ids:435,paths:1740,activation:false,new_pass:0}));
+ assert.equal(ihRecords.length,900);
+ assert.equal(new Set(ihRecords.map(x=>x.id)).size,450);
+ writeFileSync(join(out,'independencia-450.json'),JSON.stringify({checkout,records:ihRecords,new_pass:0}));
  assert.equal(geRecords.length,900);
  assert.equal(new Set(geRecords.map(x=>x.id)).size,450);
  writeFileSync(join(out,'genetics-450.json'),JSON.stringify({checkout,records:geRecords,new_pass:0}));
