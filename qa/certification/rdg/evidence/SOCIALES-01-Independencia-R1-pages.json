@@ -1,0 +1,79 @@
+{
+  "scope": {
+    "area": "sociales",
+    "topic": "Historia de Honduras",
+    "subtopic": "Independencia"
+  },
+  "checkout": "abfc98da88d0c7d945cfd7956357f1f8771a8856",
+  "native_ci": {
+    "run": 52588527378,
+    "checkout": "abfc98da88d0c7d945cfd7956357f1f8771a8856",
+    "status": "SUCCESS",
+    "job": 162723930635,
+    "artifact": 18173032935,
+    "digest": "150bf6c0adcaec7a47686776ee528019d6b781dbbc4adbb32612c2760260fdc2",
+    "report_sha256": "94e5538fa434b839f9d03ff56bff05e657c1a1f0c48632c56b88a40bddb567c9"
+  },
+  "native_pages": {
+    "run": 52590199309,
+    "marker": "abfc98da88d0c7d945cfd7956357f1f8771a8856",
+    "deploy_job": 162731000040,
+    "build_job": 162729411873,
+    "artifact": 18175185539,
+    "digest": "32250130c0030695473985cb870672004f28d6016a1c66c1a4937f9406511028"
+  },
+  "records": [
+    {
+      "scope": "independence",
+      "engine": "chromium",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "independence",
+      "engine": "chromium",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "independence",
+      "engine": "firefox",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "independence",
+      "engine": "firefox",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    }
+  ],
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "physical_device": false,
+  "screen_reader": false
+}

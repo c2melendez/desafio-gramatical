@@ -1,0 +1,3214 @@
+{
+  "schema_version": "7.8",
+  "block_id": "SOCIALES-01",
+  "subtopic_scope": {
+    "area": "sociales",
+    "topic": "Historia de Honduras",
+    "subtopic": "Independencia"
+  },
+  "rdg_contract": {
+    "schema_version": "7.8",
+    "block_id": "SOCIALES-01",
+    "revision": "1",
+    "status": "RDG_READY",
+    "subtopic_scope": {
+      "area": "sociales",
+      "topic": "Historia de Honduras",
+      "subtopic": "Independencia"
+    },
+    "route_path": "src/routes/index.tsx",
+    "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "plan_path": "qa/certification/rdg/plans/SOCIALES-01-Independencia.json",
+    "plan_sha256": "aa9de4a181654d36b524ddbbe6a892f88a12d1b3dc01f61940f6b59917675bb5",
+    "data_path": "src/lib/rdg/independence-candidate.ts",
+    "data_sha256": "c5f186755c21a109363d11c3ef9bc80f6f6bf23da884d3550d4c963614e675f2",
+    "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+    "dependency_hashes": {
+      "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+      "qa/certification/rdg/plans/SOCIALES-01-Independencia.json": "aa9de4a181654d36b524ddbbe6a892f88a12d1b3dc01f61940f6b59917675bb5",
+      "src/lib/rdg/independence-candidate.ts": "c5f186755c21a109363d11c3ef9bc80f6f6bf23da884d3550d4c963614e675f2",
+      "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+      "src/components/review/ReviewEntry.tsx": "409b6dcdc16238fa87fb9e4bee20aa6c963ca22b770c85bd791031c26dabc3d7",
+      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+      "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+      "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+    },
+    "objective_ids": [
+      "IH-01",
+      "IH-02",
+      "IH-03"
+    ],
+    "evidence_ref": "qa/certification/rdg/evidence/SOCIALES-01-Independencia-R1-pages.json",
+    "readiness_limit": "Tres objetivos con transferencia independiente. La ruta no otorga admisión de bancos ni aprobación docente.",
+    "teacher_status": "PENDING",
+    "empirical_status": "NOT_RUN",
+    "gate_evidence": {
+      "ci_run": 52588527378,
+      "ci": "SUCCESS",
+      "tested_sha": "abfc98da88d0c7d945cfd7956357f1f8771a8856",
+      "head_sha": "abfc98da88d0c7d945cfd7956357f1f8771a8856",
+      "event": "push",
+      "browser_artifact": 18173032935,
+      "browser_artifact_sha256": "150bf6c0adcaec7a47686776ee528019d6b781dbbc4adbb32612c2760260fdc2",
+      "pages_run": 52590199309,
+      "pages_deploy_job": 162731000040,
+      "pages": "LIVE_WHEN_OBSERVED",
+      "pages_sha": "abfc98da88d0c7d945cfd7956357f1f8771a8856",
+      "observed_browser_evidence_sha256": "fa64dde8995c293f5656b32a1e4723c7907e873aeed575cf3af11fa90ca3bea5"
+    }
+  },
+  "items": [
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-principiante-0",
+      "content_sha256": "e13f8d9a034493f0d7b0804d8feefd0a076f5fbfc4f30608cc27c51a0b51a89e",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-principiante-1",
+      "content_sha256": "a71637b5f0068ac10607c2726e9d457f03b20c4bad1ce033356d4ec62e6f2fd2",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-principiante-2",
+      "content_sha256": "006216f6506f46e347b062fa254014ad844fe068669f6575556af736db23e236",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-principiante-3",
+      "content_sha256": "9f595bcbd6d1875bdb7e4b1130635e932dbad6dc402b4e4abd9fbf2ec03d415d",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-principiante-4",
+      "content_sha256": "138a9241d73c15e4602b008984608ee8209bba4a21f8b4a5ccd19742ff118e3d",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-principiante-5",
+      "content_sha256": "73b2964fede20afc980c9f12dd9c964d2271db0adac5c4c02bd5f921b53753a8",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-principiante-6",
+      "content_sha256": "3d7fac93565560e180e2e1ef824bf7989226fc761efd3c54775f6d6b82664384",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-principiante-7",
+      "content_sha256": "a3951bd7de36cd8d073734324e9bcf5eefd7cd4244b2a6b0f38f57acc23a5032",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-principiante-8",
+      "content_sha256": "7bf305dc225f3945c89b3236869899111b9e9433ef2a47c367e64f53bc15bd75",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-principiante-9",
+      "content_sha256": "a827a905743d6b2457074d88308ac0339cace7c583bdff7fcbf1d4a957c09774",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-principiante-0",
+      "content_sha256": "9ea39c78695245265fa332b1b4fbba5b4e84dd2020ce3e130bcc1bfcb40d4488",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-principiante-1",
+      "content_sha256": "3b5ef724b09ee570c606587796fc044cbeaa35249dffdbdcddfccef8e28b45fb",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-principiante-2",
+      "content_sha256": "54aad8e1b3cfd80a25ba0bf44b7ff2eb460c1e7d97c7d306e5d7b60741e07013",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-principiante-3",
+      "content_sha256": "40af77b20ee65fe5b815622458a56171c589981ab32ce764ad6b17401b5ac0df",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-principiante-4",
+      "content_sha256": "efb8c9c9850421239b2323c018fd9d559c57afbe0f78b9dc72fad5eb1ef2f2d6",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-principiante-5",
+      "content_sha256": "a6c46a0cd5decf32940f601fb6ab824634c2a8937ef72e63c1f545bcf58a92d9",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-principiante-6",
+      "content_sha256": "d7af1e0c3ad466fb5042cbda1d2eb32b87aa82df6dfbd77e88477bd062546170",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-principiante-7",
+      "content_sha256": "1090b71aea9a871456b1104aefce596660c890c55f82c228770ccd89d7c3a645",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-principiante-8",
+      "content_sha256": "4b5984a8412ea22cbf628c0a6723a40cbf4127926fd2fb1a7b164c246a52b11e",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-principiante-9",
+      "content_sha256": "fb61c25ed030f544ab128e25de3f19fac957b3169af4e844aff8dffc5c18c5f7",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-principiante-0",
+      "content_sha256": "98ba4ac285242897c1efe0cf086487e11fdea153b515b88e9f852ead28dc6029",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-principiante-1",
+      "content_sha256": "c74076c8a9a45c617bfc8c59a4f8b213c84213fa35a6653425919a50cb8ab0f4",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-principiante-2",
+      "content_sha256": "353dd8cba61f8e7154153a9d04f4964a3f488e46f045001fc288850c219f06cc",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-principiante-3",
+      "content_sha256": "65566259acafbc5ee8a9f68b5b326462be3cba0e09e432aea5f6177c7ff74dcd",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-principiante-4",
+      "content_sha256": "3ab3954ea4db6b5829021a1bf86ce654458447e42412c41f662fbc9fda321273",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-principiante-5",
+      "content_sha256": "ca721324e92c0adb5e0853bdb72013917013dfcf29364c8ae1e271ca38b82473",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-principiante-6",
+      "content_sha256": "0255ca6792fb8d5e43167c99ad536c52702aca50ccc6786b9608f450cbb42a62",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-principiante-7",
+      "content_sha256": "4427389a89c109eb2ca8518b766d39aeffcf03f0a86ad3793453466a3be5c83f",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-principiante-8",
+      "content_sha256": "216d8fb8633dbd0d33a34072610a5353681177b82e983894e8ba5c9436dc912e",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-principiante-9",
+      "content_sha256": "d57fa642b574977529540281a2450ecf737ef54cf74d945717d4564c3a86d569",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-principiante-0",
+      "content_sha256": "230d8f85f5f94c14cbc1d3765248cfef2d207ceea7bdbf815c42b95aa1c5462f",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-principiante-1",
+      "content_sha256": "e067b31ccbe9e01e7cfe2508c61ecacc3761b9aded806dd8d80507ec092a1bed",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-principiante-2",
+      "content_sha256": "b41676ce9cfb6d758401fae0208a4ecae56de41d2b38ba1c0a429b958ae96582",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-principiante-3",
+      "content_sha256": "e381660a0466c08be22a8e1a6e24f263d492bd5a7379e55ac97b7f7d434e2e41",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-principiante-4",
+      "content_sha256": "b9f8853aa24860babcdf091d7b0764322d3e89d8a4780932c600a6b37e605c8b",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-principiante-5",
+      "content_sha256": "4928e36270e125467603a536523eb208355d8308d4ab0aa1541c672b83c80bbf",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-principiante-6",
+      "content_sha256": "848ac07747ae61bae84e83b2eab6c81a49217a6e0a0448179808c2e9a9f8e831",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-principiante-7",
+      "content_sha256": "f4ac12558686a891cabe8c503127e9a461a7c44e4fc37fc8e2c99a2cc40a89f4",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-principiante-8",
+      "content_sha256": "7ae23d89ecd303419ffb8050a133defaeb6365df17cfa9c8cabcef289b7f701f",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-principiante-9",
+      "content_sha256": "a780f6ff34a9b79ff76fe962cbcb59a7e159208ddb74099853138b903cd77c0d",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-principiante-0",
+      "content_sha256": "b1478bf292923bb7fc59d266d77530479bd03e0d0327d89aa6d241ca94aa28cf",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-principiante-1",
+      "content_sha256": "be68bab48e9961b3fd7b4f54c0a76d8ad1aa87344f7b351daa5e6cb5eae29827",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-principiante-2",
+      "content_sha256": "b36994042cdbc8d74fa864a17adbcae4ae44986d1e0ddfc2e0da2c57b6975099",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-principiante-3",
+      "content_sha256": "0b79b89566a38c622f869da88c78c24f1b0c5226faf5571adc38b3bf2369d778",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-principiante-4",
+      "content_sha256": "c4a8441007c05a3bdb795b689900a8f3912bcd7c473ba653f5113a82d8f4df41",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-principiante-5",
+      "content_sha256": "88146a4aae1b602501fb0d7ab7eb32fd212ed4329141b5901be036a6ce11e4a3",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-principiante-6",
+      "content_sha256": "0d115b57cc602682b49a49a94f4c37c180655394eb181344f1396682d79e18a1",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-principiante-7",
+      "content_sha256": "d52b56adabacf73dbf076ed1efb6fd41a72c2b39650394105ef1b5873d599199",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-principiante-8",
+      "content_sha256": "c49e15a93deb6d434e97d916089af14803b9e1f0c748ba45969c1c44178241be",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-principiante-9",
+      "content_sha256": "3f52847e98154ff823cd890be20b7ff33171ff008c572caff2a7dc45f4f1ea00",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-principiante-0",
+      "content_sha256": "c8fd55111400fae57832e84632b142d110361cfb2a7416699b159b11edb16a8a",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-principiante-1",
+      "content_sha256": "773ce171dfd5ab4aaba6c517cf2daa3c1b5ac4ab6208f9eb4b8dfdf2ea986173",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-principiante-2",
+      "content_sha256": "cafe83bb4620eed9bda0e0e4476f3295a32053e0755878d169ccfe108ecd905c",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-principiante-3",
+      "content_sha256": "40964a5f53664353fbe56612acee1ee4dd0447f48e7ef284f48a0fff8c7868ab",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-principiante-4",
+      "content_sha256": "3ce28fe4945d2a0e3dee66cadc62080bf770041cb47c2ed667e72b186aa5574b",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-principiante-5",
+      "content_sha256": "9ce420211f99099940eac401ab37784a869239d676887de82ab71dd64f6dd657",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-principiante-6",
+      "content_sha256": "f6b371e084212bae3f26fdbcf82ef076cae50eb157d3b83f3877c153409eac71",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-principiante-7",
+      "content_sha256": "cf6a858e41cd755679db04e256ab99dffa8f3cdd0de769d0fddb1a127cf30d69",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-principiante-8",
+      "content_sha256": "e0701434a6539257728065394bb25a8e1dd023d30363f7581b4f276c26342b5b",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-principiante-9",
+      "content_sha256": "49e6b6f831b3629571a81601b2aa0fd0d197ec08ec632ec6dc51b0c8e30ad71b",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-principiante-0",
+      "content_sha256": "1327eaf26edd2690593e3cb3d4c68ad504ce75f050ac1959794f413d441fe6f0",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-principiante-1",
+      "content_sha256": "8b81430444f7b1b8b8f8fa42026f4f17fc94b715c740179e15acec210c22fa07",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-principiante-2",
+      "content_sha256": "804858e3038a2d3d955d8b7f755ec2b86c39130825b23dca6df47f419d45520a",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-principiante-3",
+      "content_sha256": "c6b3d0502fefd547ab45f443ed2df5f6c866d69153ad49f9fe6674cdf3b9f6df",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-principiante-4",
+      "content_sha256": "187c663dda4517b4499eed8c0e4f08ab7300ea503985f0fcc1c3fc05b3bb52b1",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-principiante-5",
+      "content_sha256": "f565fabba080b8fe0a9bd83f687332cc93d96c3d2609244775ebd73773a27ce7",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-principiante-6",
+      "content_sha256": "fcdb946ac74d29de838227bbcd3f4d5ff046fbb477aef42e18038932a1af10f0",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-principiante-7",
+      "content_sha256": "5d4a56dffb157b755474da74638bde3b9cf0c78525c9d1a67c0021a854365d66",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-principiante-8",
+      "content_sha256": "50a2759aa121f7488ff98b5e975584ccf762bb7e377e1e637c2c378d1f8432e9",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-principiante-9",
+      "content_sha256": "c5a252a04febbe66c50a705dbafe4c4fb3dbdd232fdc668de127c4236c3b8eea",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-principiante-0",
+      "content_sha256": "6f9a4511b09230790be436df7fa1c42eb6b9ed47b8743c258f966af957b3c059",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-principiante-1",
+      "content_sha256": "19d7a2577b283d0e9d02a4d3f04e187f90d12771240153eeb21da135332dcfc8",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-principiante-2",
+      "content_sha256": "751d8ecc8ea6128286ac7a4921df3cf43b8c75207e3c960311910e8998a42715",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-principiante-3",
+      "content_sha256": "0f3a84ba7a0fc5f8c1fc2178541d283e2a5fdbb3f3a03412cd6df1a39dc8f8bb",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-principiante-4",
+      "content_sha256": "a1875a234acf9bb53bdffdb34e1f55ec50063c0be5025dc7aca7a759461784bf",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-principiante-5",
+      "content_sha256": "15e35e1f83638904c546d27721b0084dbeac35dc6110d3f5005e53e5960bf8fb",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-principiante-6",
+      "content_sha256": "8a303029aa5f346fc259a36676d48c4bbdd094b8c60d6e202a4dadf434fe9d38",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-principiante-7",
+      "content_sha256": "ad2166dcf40b60f46d7279285319a0b048f596fe103031e96e73fa797787b05e",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-principiante-8",
+      "content_sha256": "af477609d64b263e1e52c6a66739b9597f9f493f7a4f3b9b4458401192ac7d08",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-principiante-9",
+      "content_sha256": "30c829834fd48199d83e7ddd25fac0a8df99196358783ae3f6de6540deb585b6",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-principiante-0",
+      "content_sha256": "8a32c2b5842a3fe1afffbe1f8e820d402500fa20f81638f0df47891e4187367e",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-principiante-1",
+      "content_sha256": "35b6544f66b46ec241f024ca5f7069e087f4778fd8fb1f8efa16b132805bae88",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-principiante-2",
+      "content_sha256": "e144868f49ff5aa19b63ba946313812bc683f18801273d1ffb0a69d516b2e2a9",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-principiante-3",
+      "content_sha256": "ad60e14f411aa68927dea13b3871f42457f317fd3328af217dcd146212385688",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-principiante-4",
+      "content_sha256": "76cfe29f2aa821315c19b624657130f60bd526692b284c46eba59b926c98c8ef",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-principiante-5",
+      "content_sha256": "6144b3372ac31b8e0b289fb42ec0ecd0c238f2d18502ba943db2d83bbb7159cd",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-principiante-6",
+      "content_sha256": "5c4e83de202c171ae332b3a3ea7c323beb60b33e0d90b95cccd265374347ba10",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-principiante-7",
+      "content_sha256": "c89dd95b4aacb14f912e3b3a47a1247ed5315f80fab3204dff11fb6d64e1eb6b",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-principiante-8",
+      "content_sha256": "2b289f812e771a14cc0ee4563e6968b01549f3efc56337718716e32ad43d98eb",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-principiante-9",
+      "content_sha256": "e909cc43df7a1f8b39bdb1d438f622fafe5fbfeb5d7011295c8fee007241aa7f",
+      "objective_ids": [
+        "IH-01"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-intermedio-0",
+      "content_sha256": "74c4f99578f7337f89c0996808c99985c9dd2f5c9326a89f25f83a1f051f3efa",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-intermedio-1",
+      "content_sha256": "ce14bc754063fa607b6cb521b9ddfa18b31c6cc0228e00182ca80e6468ad4519",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-intermedio-2",
+      "content_sha256": "ec5d57a74d93f4495d4472a8328f2cca9e3e13ea0b7cc2105828494235a477d9",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-intermedio-3",
+      "content_sha256": "0520fe35c836374ffc00dfdb67c4049ab71546d714ae089cb3f33f8e353e1de8",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-intermedio-4",
+      "content_sha256": "212e810ccf0eb317f083f9e28c3f8f74582d61111d50f5dbf40d9a6840f01e8a",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-intermedio-5",
+      "content_sha256": "39f988ae1cc6859064859a40a337d48dca70a1140d64a90eef17b831b5e9fe9f",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-intermedio-6",
+      "content_sha256": "3adf109045223ff8c9c7c7b8ec6c5a0c09530ebaff0165c98e1db25f6444d9f1",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-intermedio-7",
+      "content_sha256": "d8658be40c574ace76fd93c39e32e797c53692f311093bbc8dfd4a44d7838cc9",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-intermedio-8",
+      "content_sha256": "dc1f10076117584819f64d910b1ef9ffc4e99f85ca88bb8e2d878abcfa90a904",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-intermedio-9",
+      "content_sha256": "6f695354bb0ac32f06c9eda6f13db1fe61c23aa3bc62e70ecb7296395b772877",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-intermedio-10",
+      "content_sha256": "bc8ba140f9030ae61bfd49fa09dcbda3bd54f44250478c0a16886f7905fb8675",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-intermedio-11",
+      "content_sha256": "e403a84f3d915ff96c587aba909c34216dc9f8e54a2d0f44f155982999c5cb84",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-intermedio-12",
+      "content_sha256": "d27780ab605036e81cc21c81cd082c80c6f34fa4c64dad414ec6d6c2c8d4a306",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-intermedio-13",
+      "content_sha256": "82beff1fe034f2f3adfc2af10275eb42ea8a0304798934de9670a1c24e47a2c0",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-intermedio-14",
+      "content_sha256": "75745e739a07c5c5abccb0bca0914bbe35f6f615ad9a2d5440a0bdf398b5b477",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-0",
+      "content_sha256": "e60629eb025dbf664492815084dc7b832c70f35cb7505ad1b8c0e9d4402f9e33",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-1",
+      "content_sha256": "2162bb929350ccc775193cb66e1024a7d016e9f5815f90b3ea592abb4910513e",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-2",
+      "content_sha256": "3c42c750080857f73ab3d83601adc01efb8d1097d21650a00d5428d1bb58585b",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-3",
+      "content_sha256": "5a2e73899a681c367dc8bde894ec8231344e32a3c437c36d74eed9c8a82e642d",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-4",
+      "content_sha256": "894ba956e6811fb0f00662c8cc44f76f40ab3991e68aebec521ae307aae172dc",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-5",
+      "content_sha256": "0d67c8a9b405747c30fc4b948bc8efb0d8d91788fda107394491823f07d09ec1",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-6",
+      "content_sha256": "5da4826d29d5c402390752f4f217ce9da93a09aac01a66febd870c95c535ac52",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-7",
+      "content_sha256": "8aa1a84da8b1124154c5effc7e477c5ce3d8ed7aad49b9cef69d853cc4233ecc",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-8",
+      "content_sha256": "5be87b66e420f04ae2edda604f70b2137b4440a4f90b0802636a11351d9224f6",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-9",
+      "content_sha256": "e9a32806cacf15143c669dea5dc68562a9668208d615109ed05dd0cfe0d69a82",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-10",
+      "content_sha256": "6a8940d75bb9ad797328844f1d646e369ddc238a01e403cb7b346f3d64c72198",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-11",
+      "content_sha256": "c4b730620a816bb5bcbe3fe434c965d72be07b51660c41c58533489d1a8c8eb4",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-12",
+      "content_sha256": "a3c06af56ffdd69a57804685279b70bf017907ab22dd59363437052072495fad",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-13",
+      "content_sha256": "922fe81666f6f1c80f27db50204a5bbb29cfbea31385120d07862160e9cd68f0",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-14",
+      "content_sha256": "8a730db7fc92de6a072796e8d94ea22838a001fc877b8ff4b241bea0a4790890",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-15",
+      "content_sha256": "e2cacb10f0589a1f95e156fc063540b9bea1f27e403df6b0cae23a7d9ed815e6",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-16",
+      "content_sha256": "780fb9b51d096cb8c418278d728e7fd17a83f6f63891f59e6aec5a05360cfd90",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-17",
+      "content_sha256": "3c5762c5ae76234df06bbff0f0d07d3f1e61f6c367f9c2073c7f8a662fb1613c",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-18",
+      "content_sha256": "e5c7c27912925f3356ddd705d805392073086a7438d4aef547541ef8f6fa8459",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-intermedio-19",
+      "content_sha256": "cd099a930e109d204282534f816c4ce50a955ee56ad52d591a1613eba74facef",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-intermedio-0",
+      "content_sha256": "e694ae40094f74adc1facc329820fd0d00f63f9183f45bff24c2adc8b3ef8ea3",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-intermedio-1",
+      "content_sha256": "d4ac23700668523fd6741c931e05de4d09a5c8baf488b431ae548c12bdb48264",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-intermedio-2",
+      "content_sha256": "e37542d5c8359c36761c66ae47e05a97c0b7b16d13e1e5659780e48cbed1bf51",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-intermedio-3",
+      "content_sha256": "5c1e297a2199a50358ad18e71130cfba559e272b20da85d4485428750b9aaf94",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-intermedio-4",
+      "content_sha256": "e45880faca7dd006ffb898b88f9f486d36a2436ed21a56095f1f57c536ac4242",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-intermedio-5",
+      "content_sha256": "876d73541ca78e99ba5190ca9abf6a4778f73b6cd7414d9114ec7fed8adf3b33",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-intermedio-6",
+      "content_sha256": "5337e1febe2c147a04c52d89966409da168d8695e4f0a1e6d0b9b94e5d99b717",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-intermedio-7",
+      "content_sha256": "9abcbd77f3042f7530185ee191eaecb9f2fbcd7510d88b6a93e0b356602795ee",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-intermedio-8",
+      "content_sha256": "d4bd838f047fc8ccfc79efe20a7f447f61923760411fa499343afc1f66f0f5b0",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-intermedio-9",
+      "content_sha256": "49ef03c409766bb50594c05329da5e1e29c38da859596522dc4ab0af0968d88d",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-intermedio-10",
+      "content_sha256": "6d097f73c9160402bdfc4beb383427d4d70029b4a0c686f42a9487be10349ac7",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-intermedio-11",
+      "content_sha256": "176fae472e2256ef72500f16684ce5b21e9cdb35b176eddf6b06aa6955f598d4",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-intermedio-12",
+      "content_sha256": "719b203804db8d326c5e368cd72f0968b07c72f389ad77880c25b837b5cd898a",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-intermedio-13",
+      "content_sha256": "9d9cceb755b7e5a5d28f81d56086ac716506909426349f0ab4a52f18b84fcc2b",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-intermedio-14",
+      "content_sha256": "81e30791db8d0df36aaa5cf63a70c82fae3e3910c9252ffdbc3a75f39461bf35",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-intermedio-0",
+      "content_sha256": "7162c8d0be5e264d08e7f55ee14099c5d81d0b04205c319a1b0b339a5b9e4d32",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-intermedio-1",
+      "content_sha256": "eca6c1bbdd854e56be31f68379c14ddc666b1972db43f86ac11ac8c764f37ad2",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-intermedio-2",
+      "content_sha256": "d8f9417d3e385d41181d644e70ff9df3f53211a17feaa4b4200faac1b1a35db3",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-intermedio-3",
+      "content_sha256": "0915df15378ea8db95188070e70517fa9382205ba0b2a0e79576a4f9a56ae7b3",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-intermedio-4",
+      "content_sha256": "39cb99ecc068c2a7fe9f221c5b7193892b7dc239d43de8fd8f91db840cf3379c",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-intermedio-5",
+      "content_sha256": "2bcd2dbc97fd5accabf4060cd12bfd12eec87dca1c5334cff5468db7c0971949",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-intermedio-6",
+      "content_sha256": "cf0e13dece6b0cc4d3fbe31468364ef4cef0e6271b49f666c33f3da91d9f6d30",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-intermedio-7",
+      "content_sha256": "b389e9ffe5ecf511488b9ab7e3cde08eef1f7ba2a810052d6ac45523e90b5268",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-intermedio-8",
+      "content_sha256": "b56b341ac3e72134fe992b4b9e1bb919d0ba498ca271a694cf4e870899f63b72",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-intermedio-9",
+      "content_sha256": "d69c744167f3fc299643a0708a4f4d071c28316e4231f482be9d230ff50c4e72",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-intermedio-10",
+      "content_sha256": "c8c5128dba2e5ee624f28f8c6400f62ef48f6630d658312982c129ceeff8c194",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-intermedio-11",
+      "content_sha256": "8dc846d5be822c0cf295f15a5c4e76a9ae940081329a9e1bc08d44d513705c72",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-intermedio-12",
+      "content_sha256": "8ebfca684f87721fffd3e0e9bcf72a3dadf068058deb01dc7a2552b9c136bff6",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-intermedio-13",
+      "content_sha256": "327ede2a0033a766efeb2ff23cabd03bd32358bd00f3fe96235931dd0a4f3ef5",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-intermedio-14",
+      "content_sha256": "b71df647866206c5aee62d794ebcc0593f3ab7d6be68922a71d3e137fcbd0c8a",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-0",
+      "content_sha256": "f3f7bda343ee85551ac98a33e1f4ee4dacbfe2e0f7358d82e1e94b84df1e8b06",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-1",
+      "content_sha256": "201bf53ad8106624478ee18994e0ba0c79d3f506f5ad8fe8cdf09851643425e9",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-2",
+      "content_sha256": "b8f78ce0b5485e0e0d853c2ca47ef6d5ec82ac7c0ce52a0108fe5c9e1461b589",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-3",
+      "content_sha256": "f1cffbfcc06b3d7a5441e4095598cf1915b60efc1765c63a76bef79534ab49ac",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-4",
+      "content_sha256": "81a6efb2da0273014db294535de52a03b7b60ae70712a2734837e701099fa39f",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-5",
+      "content_sha256": "6e3c07a066f59821cdc0301ea6c6bff522801718c99c00ca936ebc0b822d305e",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-6",
+      "content_sha256": "afc5dedecd65edd5bd05a1ca641f6a7e7e0dbe7b9626aa33c179bd2fc1ec4a7d",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-7",
+      "content_sha256": "b3f7c7f1e820ca888fb4b2ce2f6c0eedc4b772924db739c87a770e9ce8e24ddd",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-8",
+      "content_sha256": "e572f2eb48973c40c93005ad44d71c06988b9af9268fb8a34a4200aa2ba20f3d",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-9",
+      "content_sha256": "6236b6de7a3524688c8168fbe067f27b35f766cffff4bbd5816f91a13f47677d",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-10",
+      "content_sha256": "7f57ed96d99a33b90680241713ef44f006820216d92d17fe594bbb562611de14",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-11",
+      "content_sha256": "b72e54975794eb11034a96c746b909e3a4a51cd9476c8a6fd37072b5c02afcad",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-12",
+      "content_sha256": "2a16287785f37da1eed6f72893a85a3cabaec72c8cb01502e02482400aba1522",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-13",
+      "content_sha256": "aeaf6c1c1ca3eb0a8282756ef22670069ed03f3e126da095c4497164e78e1e35",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-14",
+      "content_sha256": "ff372f89801685198e8be1ccf1c8a7ad3b3c234b93c44d51715000ccf0bd96c5",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-15",
+      "content_sha256": "7f0e757d19a4b6616b3775fd37429ad3e273604c39901f5ece44a164222e1bb9",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-16",
+      "content_sha256": "37414939cfbdc83b9758d59f7b712e9f6758893490d595410ad52d1c42484485",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-17",
+      "content_sha256": "22d92c1b93bf0090aec112a973e113dd7b62e826494d0014150340718fd9a987",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-18",
+      "content_sha256": "ddcfb1ced7f1259f54a9f269a823c4dd7e842263e19cbcf9d100a899d56cd72a",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-intermedio-19",
+      "content_sha256": "6cf5ef2b9dbdbef3a00c9b8e731ac6d7af4a945ad5ce90f70e76ef9c2bc00c79",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-intermedio-0",
+      "content_sha256": "6c87b28cbd3121cc97f7f12c24c3791172d249e09ae7595787bedeb872bee95b",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-intermedio-1",
+      "content_sha256": "3931059b34fc1107e08b3c5650ce64ddfc87a8a9d99402fb31a432f19d1562c3",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-intermedio-2",
+      "content_sha256": "ec66136c497b81f85359c398737e3834e0c3f2e0c7aa49cc1528ed63c810dca1",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-intermedio-3",
+      "content_sha256": "263652747cf7e7eb1562eb2fd19d4872faca55ff884f8612628ef80089d64b1c",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-intermedio-4",
+      "content_sha256": "370a9cfa3433e52794a31560191ac8c2d7b88c9212e3cfea712a22a8ebd06653",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-intermedio-5",
+      "content_sha256": "96ebb44858f50a1366d4cc8a7c4846c355afa06f0892ccf3534c863823740452",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-intermedio-6",
+      "content_sha256": "1511c1cbd890393a4d10f01a92cb13e374301f323be527df30f30e8a45ce6b82",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-intermedio-7",
+      "content_sha256": "8dbd83a451dbc9356b23de03b207e78373c8d5d0bd55532355d87417179be01e",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-intermedio-8",
+      "content_sha256": "66d2143166bb1e5434bf8bca8cbcf909582be8c7dde8dde60ccfd1e1617d27bd",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-intermedio-9",
+      "content_sha256": "cdd4d47440f3e378b6c5a53f4bea8f4c42ba50f3ce3597b001d9cdc63d274cc9",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-intermedio-10",
+      "content_sha256": "fe20f1d844854d4e02b2d379d2e637ff74409314a3b0cdb0a00b7e771df4296f",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-intermedio-11",
+      "content_sha256": "77f93ea13a0524ef6bdd2dbe5709388fa1af5b59e42c66ab1ba90d3723b53981",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-intermedio-12",
+      "content_sha256": "4164df287619daf04effd9d4fbeb3ad556b93fd2e89b120c2da29d9c6707bec8",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-intermedio-13",
+      "content_sha256": "e7f41f9ec198c65152055021e8d7c0405bc7920d38e3cd116276ca773f51aada",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-intermedio-14",
+      "content_sha256": "d12cb4328721a7c184599a61c031919f4ebe0b02177a23a156488fb36bdc8f1f",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-intermedio-0",
+      "content_sha256": "4e4295b1e8ad656e805084e807a648938ad5ba2bf268cb74cbcd6e8272cec664",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-intermedio-1",
+      "content_sha256": "194b8d2ce582e3ad95e0b6e0539d62ac1b841ac17b8f6adae4b55df3b2d7a41e",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-intermedio-2",
+      "content_sha256": "dc777e4a34ad896d05e9908c49e36533276f3a26b0fb8994a95b2a583b00e513",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-intermedio-3",
+      "content_sha256": "91373b97845b6da411c9948c3e1d02db72a58745651f71b9e9c3c4ad7dd61e67",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-intermedio-4",
+      "content_sha256": "7cdc485e335bad6bbef18855365f946a233e16dcc1834458aa1d04978ef0fc68",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-intermedio-5",
+      "content_sha256": "6ad197fd4cdc717b968de15229a0ab06906fac0f0415f9f23074526241ccee87",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-intermedio-6",
+      "content_sha256": "5e866b657f97eed2eb4bc79fb9f57c106240ad57b9a35a9d7dc9d7be4f29cdee",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-intermedio-7",
+      "content_sha256": "df23adc79ec57b7bc197d87795eccc60ffbe5b07fb3d135549ef776929015b46",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-intermedio-8",
+      "content_sha256": "4b1708805ac51c4d70ca1f508ecca442b90d2dfab6a13ca95215d6e9a0c96fc1",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-intermedio-9",
+      "content_sha256": "190916e7f508deb792d735b9de45f690cfc053cbfa77df5f4a93a1d2571b6f02",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-intermedio-10",
+      "content_sha256": "ee584b0ea20d9aaa4f7b6bbe965ab8d86a3d090b627f9de56b86ecd1076788d4",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-intermedio-11",
+      "content_sha256": "81e7127a103ef2f6cd865319c9dd1e730830adecf5bf2dea244fea516bdafab2",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-intermedio-12",
+      "content_sha256": "c84c2e638050f0b5462d321dd5e3155d0562fd756c000e00fa5367c3af19749a",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-intermedio-13",
+      "content_sha256": "0431871f6c688a03dde57aece1c7eb78fd5318e4bc5f3627c913ca51dd4d8065",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-intermedio-14",
+      "content_sha256": "db323e1c432327e36070a0f97dd7132b1946223e369f0b2b7ab3bc8d427a3ade",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-0",
+      "content_sha256": "cd0e6ad64abd202608ae5c53dff8ff25eb390daf863bea44ff6eb1485d59bae8",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-1",
+      "content_sha256": "166c732b0f1002862e8e394369757e0812527015c954ea52151c2f28c80a0c54",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-2",
+      "content_sha256": "f5afa8d0b59e90170a9241e0cd43d208809fea8d212b08db0da10a8c3ec99520",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-3",
+      "content_sha256": "89e27c146bf5c1e666c5b160c33ec503ca733caa4be9a4f37397e27dcf3f6961",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-4",
+      "content_sha256": "530b2e28399bf56e5c8ef67c3a894340edcee36b33f0008187d70da5ac53662e",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-5",
+      "content_sha256": "6e684495a84abe53ac72fc8290c8c92e14a2a3dc6180654a8a9fe5f0936891d6",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-6",
+      "content_sha256": "c2cddf4d49ef402e8f181459debacabee70c00d9b5bd25ebd67987687a718c71",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-7",
+      "content_sha256": "fa25729b567087aa1559fa715f6d382ff2c169f2f5fcdecf41360bea42be8cc1",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-8",
+      "content_sha256": "d128f822ac396eef36861b6efc1609a5ec56f3e7d3f045db78c8698a34ff6335",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-9",
+      "content_sha256": "17280109104b0221c53f285af5f2c5a021df55c02f469cda97f19e9ccbda51b2",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-10",
+      "content_sha256": "0e52ba1e91cddcad7adb51d67f5266c3f5904a92ca4edf474d0b31acf9920771",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-11",
+      "content_sha256": "00d56e483f016ddc6f73e5f07653e5d3dc1606df65a812f086ba8ce5693b9104",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-12",
+      "content_sha256": "3ce9b11a7bc9015bed410b11ee0468acad242fca287c0fa1ee40805ba94bd9df",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-13",
+      "content_sha256": "c8dde8156202e1be530b938e052f98076181fface5bbc533e2951a41cd018790",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-14",
+      "content_sha256": "733c244740288d4871695e9ef2223a12fdee961bcab9ab9598244cdd09ae40ce",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-15",
+      "content_sha256": "09b1ed8c63c6d546ac0769f6876b816b262893c99691c41e31392531a63c5a35",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-16",
+      "content_sha256": "a2663d067f3fa3bdf87799522a47e9cd5d1cf80a0e78d87f4c4487b9f7cc27e0",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-17",
+      "content_sha256": "784a54a1470002b5c60f0b17d0075ce7d74c5fca567e5889cbec85e4cc01a784",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-18",
+      "content_sha256": "f02238ab86fe39d221c1b5b2fe4e7f53cdbf9722e142682546735a2093e178ed",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-intermedio-19",
+      "content_sha256": "60787f5010d15c9fe153389a00026439c672f5a632611fa70ffda00f6e680d49",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-intermedio-0",
+      "content_sha256": "c53e8c42c2de1bb7f324cf514a01033e9cf28d31843a41a97c009aaab7b1b330",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-intermedio-1",
+      "content_sha256": "38bb45ed5b7e4083f604562fe271b64ada8a7903125561e94cb94889c626608e",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-intermedio-2",
+      "content_sha256": "c30c5f34b9c42a4114dac8cfb95542f02747279781e339b543cfa9f08f8aa124",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-intermedio-3",
+      "content_sha256": "e8fa0db2994a9c12f253bfb64ed41358fe7936fac00b1934de2ddf72dc43f254",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-intermedio-4",
+      "content_sha256": "084053cbd77f80a53ab7abf30676462a2c9c75f84f179ed45b46050692a29b52",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-intermedio-5",
+      "content_sha256": "de762bf9568bd33e7d751ba872602a02d57b069720f18b23f42420a9f9b3169a",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-intermedio-6",
+      "content_sha256": "14f6183331b602a0cae2b019f560295f5038fb730cd1dc0bd6fed71d1e14a4f3",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-intermedio-7",
+      "content_sha256": "0cff64a8299b7b42f43c108cc04b801dcf29f153cc63028e7da6a1790facfc01",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-intermedio-8",
+      "content_sha256": "92f3cdf9d36f51bcfd417904c0b0fd0e2499bc19b7875fbefa0d31adf75c2111",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-intermedio-9",
+      "content_sha256": "935cae56d35a33bdd5b2944ac5499f6daaf618373aabc6054cb92b1a544971c5",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-intermedio-10",
+      "content_sha256": "7c649e38abed7e5b64411e7c244bd089c7abfbffb10977bfddefe63368f4f618",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-intermedio-11",
+      "content_sha256": "d79dcd5ec7daf778b100ae404ffbb4856624d1c17191d95f88c0692e870898b2",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-intermedio-12",
+      "content_sha256": "25d63e4d70464d2d9c97d9656624f4510cf9bed81142a997da97ee9b6e78aac1",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-intermedio-13",
+      "content_sha256": "2209fe94ca4c196d0e6a8c2e26502591196a9661a2a59bfbf0757db55887ca94",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-intermedio-14",
+      "content_sha256": "930ead523f915988cc98e29e6d6d593815887441b786086593517a2153096cb9",
+      "objective_ids": [
+        "IH-02"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-0",
+      "content_sha256": "ffef2f1a78560cf1bf20ec7df9e9d4b30ccd7ea92f75c3e772d7aadd20b34635",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-1",
+      "content_sha256": "2aa6cf079a85eb362fbc006ef85a6d04834b73477876a65d642fa26c73e19358",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-2",
+      "content_sha256": "7ccfe32cdf0ec2004a5e1b443ef181dba448ce3c539e70a68ff8f57fbeb7da72",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-3",
+      "content_sha256": "987645d3796658fec6b135a96aec0965d468435eae7549160068641b29923516",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-4",
+      "content_sha256": "b00f4897ccc600409331ce5897a26076e98b6abad8b148881dde8140dcfbea8c",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-5",
+      "content_sha256": "697f7d6a679d29c3c8389fd3ef35f973db713d5b553bea9111e418bb06d751e8",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-6",
+      "content_sha256": "eaaae1a62806a4d06def83ebcfbf95a21651e7057959a44a9af3965944f83bac",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-7",
+      "content_sha256": "53f28b486d1739eb2f0ddd4bbbcd5e41a7e8b255ede374ddfe03aa79508d09bd",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-8",
+      "content_sha256": "ca827e104acb74ca137c6a8f85a760f6b563d40c9e81f3a0354f21d44b67d47a",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-9",
+      "content_sha256": "d36cf4541974614e1b089b4647de445a14236cb72087bad22b729c8a34b352ff",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-10",
+      "content_sha256": "f2be0ca84c44e21d0c5fe879d236da91c331610cc771551b25d68a7630dbed70",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-11",
+      "content_sha256": "0289ac80aeaa1731d210ee51e0432e10c66931673f90e58dc429c5726dc22640",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-12",
+      "content_sha256": "2fd336bdece52baccf194a08d3671fbadaccbcce6adb5bbdcdc04b7b55e7341e",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-13",
+      "content_sha256": "040770a2edc54ebcc527b8a77de6411bafd16704b1d4d5136ea6758757c27ea3",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-14",
+      "content_sha256": "4e7bf5a5859756a82da7ba09c1c031ebb97500fe2bd29a977d0b73a66719022a",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-15",
+      "content_sha256": "145366def50749f8752d051d3eb2ce3f2b758df75b4e22b3ccfd3298d0bdcbda",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-16",
+      "content_sha256": "3ada7ca6538c106af44f9c3c10c40aedd9d2ea8f9b9e01ef2c9b3c97b101e547",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-17",
+      "content_sha256": "ba43f0a3b4b42fcd8b116f53bc666411fc83ffc4dd78016452cceebff1a12cc1",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-18",
+      "content_sha256": "bdc1fca6429e0fa396c8287d7b36196d6e1edd2797ac80b024d123076320039c",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-clasificar-avanzado-19",
+      "content_sha256": "23346827a096c2dcce6118034e4a3c0065b08693dc7b25a43a0900cf069c8c55",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-0",
+      "content_sha256": "58751dfac157999950711b5b1ff4c66c1efab1f9bf0e0a468fdcf834957bd9ed",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-1",
+      "content_sha256": "378767c39962be4f762f008342b0684f3fad714a1d248861a0b7720c9065c836",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-2",
+      "content_sha256": "a29e4917c19e4e188758e7760d0a9c4e58a92dd5a854dd0b30acc9cfdae729a0",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-3",
+      "content_sha256": "19fe6a00f67ec1bda425fc34fef5e1b9a280c962c39950288819937cd0046f51",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-4",
+      "content_sha256": "e367c52229fb8988205bd9487bc98b8f727fc4ee8d47d6b68ac3141732cd3618",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-5",
+      "content_sha256": "41845bfaae78341843ad17c062fafeb7ddf1036a61779bd44b88076cb8c672a4",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-6",
+      "content_sha256": "4efb2dc574f2baa81781e6136a976f64248309220624458218afa1663055de4f",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-7",
+      "content_sha256": "a5baaceb768cc3fa76b2b60c62723f6f19e5759e8137565467d6921d3e3c8d25",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-8",
+      "content_sha256": "3b889c1a8090b6dce32af23392cf62ce84a551ce2a679c62afef2c60f6ec8d2e",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-9",
+      "content_sha256": "4cc9be458a20a87ddb76f940764138faac1bde706f5f371159091847c8051788",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-10",
+      "content_sha256": "d786d358e16555074349a2cb3d8c58047dcaea8c5374c4259e1f7d061913408c",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-11",
+      "content_sha256": "030a02060c46f379b10c8b335683c0b3ab9738e8baa4af460c3ee41b1e680f0b",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-12",
+      "content_sha256": "a1b423c09ff5f3e3478b4b9a13100deccaebd6fe2d1713d79f11a42a4a7a9956",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-13",
+      "content_sha256": "abf41e79d39e4f7a1371f7cf6af4da1ba67af4cbbd82247b2002d4ff5ca0908a",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-14",
+      "content_sha256": "b3e05973a5f1a3bf16401ef478f0bef7b118ea6f70878c74d5ee540b35c93d53",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-15",
+      "content_sha256": "b23b864e63cf44ae5a3a6fa1f4bd20fbb7730e0ddebe5db8e0a032d152ae94df",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-16",
+      "content_sha256": "090a66c35db14fca40d5fbf623c94719d498d17608d791e550871ee97ffd055f",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-17",
+      "content_sha256": "79824fdd63580bd85470121a9793d9ee1890965954281a67e0631f67a12f6a6e",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-18",
+      "content_sha256": "b35bd8e250282bb23b9ba971f8620d7dbc5dc8334be19a643e2b77582fc85ddf",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-19",
+      "content_sha256": "8e53a5d7be66608d66f1bbe0e0860566c1555be4a4ecf75aa224826ee7047129",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-20",
+      "content_sha256": "edc6a8af2edc7e215e4e09ccdb208b487fbb5a2e822ae18c92282a8f82fba820",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-21",
+      "content_sha256": "932ce92b39126d2e3a9adeebbb2e9ec0b4fb7994d1ce2f97f8c1afdf681932ee",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-22",
+      "content_sha256": "6314fa0a06aa25094b7745cc7f35541c5bbb9d8cb5fdf76660484770c51692cc",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-23",
+      "content_sha256": "76affca64b2f6c3e6429326376bf72688df9606f68b99404114f34e9b2a0cbdb",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-clasificar-avanzado-24",
+      "content_sha256": "d2548319d43742203db36861d36342b63df6a833288d9bc411defa68c2ed4783",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-0",
+      "content_sha256": "5abb5eae78ba80cfea4affc79288e0cf4fdcea508932dc19379f9ea4fa1f0b72",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-1",
+      "content_sha256": "3e9956b04cbccde56b6d228ff0dd2397165e05fa15f3bcd04901402fe8639fba",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-2",
+      "content_sha256": "fb3f55580a0cef9cc14acd39c3b846679eb5a6c415678596c5874ab63b395897",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-3",
+      "content_sha256": "b85d973d44b55bfefae06d3a63ac3d69bbb44571ac7f22ede6a6a0617fdd1c56",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-4",
+      "content_sha256": "47f8676b978c2dbc0265932f042a9555073e249ff5a1e28b6624bf04d8d0ab40",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-5",
+      "content_sha256": "a7922b63245315839e808c85077f476dad309bcbedd93340abd1c1f7d2f4398c",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-6",
+      "content_sha256": "36e87a46857047841e5391c49d57dd794c55387d8dc60a778573ba859fd054b5",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-7",
+      "content_sha256": "4f9053281c31af670fb3f5a501e7dd8d5d4c072eddeb9661ef2b616b9f453f7d",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-8",
+      "content_sha256": "556adf407a01d697f3f65dde794afce23b9b9d72712bff31db3f2e2dd0359356",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-9",
+      "content_sha256": "a46f410b97965e926ed5a695965514d00fbd89e468de6ce761d7af8f7d78967b",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-10",
+      "content_sha256": "5c62aa44b6e97f1efbc93d27d87acf69d95476bb34721fb5d4751cf3e40fcc59",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-11",
+      "content_sha256": "ecad75c139e9b58680781a94932e260c0d16f5f464b46de128f9522862dfac9c",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-12",
+      "content_sha256": "c60dbecb00e274dbedd5216ae83d121495860fa1562df49ed09a49cfa11c5d55",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-13",
+      "content_sha256": "b9f20f0953f65224204b978f5ceee55e82f1a6a51bcbb9b3774072a2ac164bec",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-14",
+      "content_sha256": "bcc2899149d1342e242c2ec360953ad1b4dd6cd314024479d7401a6aae36c6cf",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-15",
+      "content_sha256": "2d68c9ee9dc9ecef29f67a455fe9026fbfd6a4c02e42ac0c65dfc5c843a4ad86",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-16",
+      "content_sha256": "130d9b4b7a5489542918d13b39876b4f5a5fdb8277584cc1914a26c005ddfd77",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-17",
+      "content_sha256": "8d0342a8bb4098385bbd9d4a124274a0b8de1e2c469bb0060dc3f8a89cb05db0",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-18",
+      "content_sha256": "f9e4be7868b906918bc0bf03709a6baf1c14e820fc4a8b68f1e765543883354d",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-19",
+      "content_sha256": "6e1518036337dd7ac77cfa27ad9d63cc26aba9f767aa6341794036217d1ceedf",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-20",
+      "content_sha256": "3b38cfed9a237ea455fe1414fba8837101fcc58add0c1480c2e032f4b766e750",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-21",
+      "content_sha256": "6e988f65e7b47948707c7554206f47c222edaf4a5e7ddc83a9800a4fbadc3880",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-22",
+      "content_sha256": "bb0801201fb4e6f95eab04219012062f79eafbe2e7add33cfeb96d356f8a8fe8",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-23",
+      "content_sha256": "7df79730ed9a30f572dddc2b8a44226e57ee616c3e0196e552492e47f511c1c2",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-clasificar-avanzado-24",
+      "content_sha256": "a8929fee7f27bcf11d2f00222e34b95de61df5b53fee1cc51dc9af9d667820e9",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-0",
+      "content_sha256": "e3f8a83642cb12b439b2a251c6d1ab3b51d793ed925b8a35e9b5f69c988f05f5",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-1",
+      "content_sha256": "ec10f74554bfe9ce31c4480cd6245e6629993f03ba5e10359f36b8c3d9a9f566",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-2",
+      "content_sha256": "7d5faca38f7075ca3ea205bfc61888329d4e1ad64af3f9cf3a404640c51fcecd",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-3",
+      "content_sha256": "da94af00642ecfd68097cee62ba19a4295423d987c003d81f90e4248251223ab",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-4",
+      "content_sha256": "b6ef35db3d7d96818e041ccf3127d39c31eda59eea8a52e2f80e1746ec493ead",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-5",
+      "content_sha256": "f03570ffd83d1208c694d3d956fdf4a6b3f8c80bb25448cf6ec34b8db9ad1b54",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-6",
+      "content_sha256": "a83021a23ae9e04df55b578e86efc5c9f1b94e0afe38ac45bb4a5bf0010aa42e",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-7",
+      "content_sha256": "f9ade781a6d7cc6a95b10582e5427660fd8035be7bca269f67590723e788a665",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-8",
+      "content_sha256": "f703414e7821f21c5a70170da4d2daca39bb4ccee4b0d5c36b478132622b3ece",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-9",
+      "content_sha256": "3eb6ab404c2551dce440ad6a29c9a547ec8e6c20bc4cb6498756f7540458a856",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-10",
+      "content_sha256": "44d396dd6d06dc979dc864a354f0eb8d15d899ef1a7cf96e90fe678221ddee50",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-11",
+      "content_sha256": "c99fd0c85f651f04ec9988b41f7d90a0d7afdd14a7e148e507b97bcbc0766653",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-12",
+      "content_sha256": "552fbbbf700cbadd38815652d752014e5b68bd4b0ee5372becd8be82bc729c26",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-13",
+      "content_sha256": "0b9c9396312d14a93031da6094c13d9f9902bf3cb6f774307db22ac787292781",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-14",
+      "content_sha256": "8c36c27f5f2c446b664a268535cb5623d33480b485babeeb06ed4be200fe027f",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-15",
+      "content_sha256": "c516bc3aa84df177aada29ea3a7753a5437a35ce130644c2859087ccb1fdef85",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-16",
+      "content_sha256": "ae4cd9e5c1c2fb8bd5ca80c754ba8fb22ec0dffcb32cbc303a25ea30145418f7",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-17",
+      "content_sha256": "5c2fb4b4db0c39b3fb9e9a46310c75cd6c3e9d75e258f17e958bad67e936edf5",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-18",
+      "content_sha256": "bcc8907a39f4bc04157997dc3be7d0cae3fc90b75cf0aea963866a993338453c",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-quiz-avanzado-19",
+      "content_sha256": "a03d863ae5b59503564247f70c9da1bfa4573a265796429599c484a823cca4fb",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-0",
+      "content_sha256": "7e7cded34f5bff7895f98e8fa2889e6adae6fdfd1453978afee32a32bf5f9080",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-1",
+      "content_sha256": "8d06b3dbb40070fe2d6f3d4682b9baa9fe2951d582324c1b6945b9f547ca44ef",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-2",
+      "content_sha256": "88ae7dc30bf24b47cf77689883086c92b1356f88c1e2f63b6f3ea2f9b449f470",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-3",
+      "content_sha256": "df9644432ddc62dab4c60d9b937a81f976b8f298a3b7e37ecac16d320f9f2955",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-4",
+      "content_sha256": "4764eece2fff937c1af57391814809c64c15483076a365961fe05159e9e98a26",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-5",
+      "content_sha256": "707186cda3eb713985ee0f27cb07a5d468e36048a8c71e5414b5d4961851144c",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-6",
+      "content_sha256": "8ee972de690826ee64276816e5210eec95968ce2b52115b368ea61c62c4e747e",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-7",
+      "content_sha256": "6fb56e7cfd4bf9c710de84bff908feb576cf6f226cb8c95df028ae719cca2d67",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-8",
+      "content_sha256": "88769e25065c257e5e874e88f4ff58a4b1e1c2a7df6761871f02e76f4fdb3dfb",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-9",
+      "content_sha256": "13558d996de53edd9e4057d75d17b7415563433d713f416b9c18a7ac8e19a5e1",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-10",
+      "content_sha256": "bded7f648ffb63e582b9dc1ca20b6d823d5d0e94c743eb30986ae47317174826",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-11",
+      "content_sha256": "fc629cdacade8fcfb14bcb832b2cf764f3686b8af2e7e369119cee4e65a3453a",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-12",
+      "content_sha256": "59ecbe686158d9aaa93222737166a2b68132f5f05f53df84c56de75932d3f7ed",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-13",
+      "content_sha256": "b6b672a9fa08e0c1f6eea90eef0afb7200c54b02baff4d09e780f70c9358cba0",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-14",
+      "content_sha256": "bb074bc4dadb8118aeabb716d9e0f60072d331ba27a411ed00b880801f3135e4",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-15",
+      "content_sha256": "73b2de3d3d66ba7ed1ac4702656c078e4061804747802aaf1ab6ee4fa65e916d",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-16",
+      "content_sha256": "b5aa454c9c4d544a1305789d055f95fc113ccc5ed704b63a271cda82fb49ee49",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-17",
+      "content_sha256": "a733b115319a984720483da56bdddef9c2981c4a0cb4e43f6b5e2ea598a3e235",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-18",
+      "content_sha256": "e3af5e0386e2dd4d9f5c358ba384cb3b0d2e034ec8e1bd261113d0ea3860037d",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-19",
+      "content_sha256": "82dfad7336d286c76038f098443933eb96ad4c91ed59fb57af4d89ae9fbd6bfa",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-20",
+      "content_sha256": "f00b9617bcd3337a477c2fc48a811b3f03718d3611707da3307799afc396fdfc",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-21",
+      "content_sha256": "33dc0509a8cf38afdbae7577016ef8454359824420e1c2e10b5ed7c8a18e7ccb",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-22",
+      "content_sha256": "91fb5b61231502e010128ee1dd13b4aba6c5c01a0598f498f9a749f801907885",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-23",
+      "content_sha256": "f178817554759d8412a311be0ba9a1af5478119f3763f323b2e3e21ad1b7ede8",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-quiz-avanzado-24",
+      "content_sha256": "03ade8eed961406aad38f8ff9bf26a97b8078c142579a28202a2680726bb5cec",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-0",
+      "content_sha256": "1a8ab6534cf35fe76cb8f47ac4b357587961092a257ba58b62e3a0ea34696ec1",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-1",
+      "content_sha256": "e69a4865b85c5912c36a53afbf55fbe7bf11fd94622cad5e39be04185f7df200",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-2",
+      "content_sha256": "91d87c54ddeb71cf923fe42893415f9250280353080c54243d33599235a0eebb",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-3",
+      "content_sha256": "7f8dd9a1a7ec8258797d5eabe2d7ca68871a941245e2fbed24c46fce80646b04",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-4",
+      "content_sha256": "4e3c0173618e7544205a6a16625ae760a3f175dd4fecadf02fa18edb588cecac",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-5",
+      "content_sha256": "2c648d1a485c37b5748bb3a39597707d76aeff681f5599b697309850677e0134",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-6",
+      "content_sha256": "0d124c355d2e90449ac5a2c3dc32674664e963012d8426c236863f977e98703e",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-7",
+      "content_sha256": "e3f95eb5155af24083fe15e2a9147c746b6293f471f0d134551f8054e0b98daa",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-8",
+      "content_sha256": "6e05922f36c4b91ef9e15e91ace795e7c3ed78d2d7dc240cc69ad322fe47f510",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-9",
+      "content_sha256": "f422a8d6c42b2aac1ca989899e682f482cc337d846285362f69e738526536933",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-10",
+      "content_sha256": "ca3af5dd26119f4118c41ecf1a61cf0717bbc5846e4f162eb9f252bc2153e0b7",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-11",
+      "content_sha256": "5eee500fc21ebad0a8c1794e2cf3490ab493c942f8073cba4772a482656caa32",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-12",
+      "content_sha256": "91ec372825ab855f51e1ec316eb1a971207c6db3bfd8818c443187e6dc053575",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-13",
+      "content_sha256": "fed0ae588886704a468f869d261cc4d3839a4f362d607058538c2fb098c23f31",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-14",
+      "content_sha256": "e6138eecff5a17ba96d66a567f9bcdb3533313fcbffa2dad86e2143b5c52e531",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-15",
+      "content_sha256": "35b0965df201a265665aad2315c9f1d6bc85534c6d7cf22ef91cc5073558c393",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-16",
+      "content_sha256": "c127f911bb5b5e6ae2acb4e0283722b997c5b06089b025248e505e29bb6f8200",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-17",
+      "content_sha256": "74876fe4600ce13f113905a384f7a6dfd96060fd894afc54522d1fabdf6f1b80",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-18",
+      "content_sha256": "db57908c53495d9d1da201fed4a736896a583071bb23f88d13880049603c0a33",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-19",
+      "content_sha256": "79db1e51fb3deef84944700c2461862bf6ec9814bfc6fc6cb4cc4b95e0d9abc6",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-20",
+      "content_sha256": "a7e3f37b18ac91bbe02ae68c114c70a280fb494e0f62769d605a1f776c63e362",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-21",
+      "content_sha256": "76d4f885212d934c15f89e29fd4265592111734db6e67f6b7e1325d6e106f2d5",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-22",
+      "content_sha256": "536e71d91c742814993ab5a2dd999f696eb04ccca39e995fda08f5d8f8fc6a78",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-23",
+      "content_sha256": "427ec7e5c7e43ac7ad19de54a2d93d4506c62517645f94eb912894e15fd9d074",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-quiz-avanzado-24",
+      "content_sha256": "5c9a6262133b0c2bd6f2aad08d6bf56dbacc3d986135a78685a5a15890d735c3",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-0",
+      "content_sha256": "4d9588efa2d6aea12d7705f3602f25b8511d0e7c8f82153836f7bdd01a932db5",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-1",
+      "content_sha256": "623ee981118a2cfe279c16e30fce649dd039c8480f0e6784ed2fa7f207edd85e",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-2",
+      "content_sha256": "d47dd35ee45d64f7469b4dd27c98e963efc42d4d791e3b7c9ab40a57d02e08ce",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-3",
+      "content_sha256": "595c6ec6fad080a5f277daf86a1a11653277bf98aed55ed1f388551be535ba80",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-4",
+      "content_sha256": "a23cb84c7d3765222e7dc3ec56a13c29d612f1acb5b0b6453c08c934cc231084",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-5",
+      "content_sha256": "e479b0bd6f8d1add5a2998e9ade3f4d6232bf01493aec51afb983aba20c35cf7",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-6",
+      "content_sha256": "b19f03d45c1af3a042f6e183086eaef24ece09f90acdc24f8c284919e7abc05c",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-7",
+      "content_sha256": "f5d52af8ec25cb1f5611d138163ee96ff66c0e2348dca95f8a2d80bfcc36c3ca",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-8",
+      "content_sha256": "9ff11c0ced4da21c3fa4cfa917905b02a82ffbea70908e387c4cf698f92acbce",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-9",
+      "content_sha256": "c1ea86b9de6d81145b36b3b76bf4860602beb72ca8106ff18a43244393450784",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-10",
+      "content_sha256": "4ddec946727f9c46f3d072f9eeaf122854ad572097f51d7a34c6b8c739a6f987",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-11",
+      "content_sha256": "2de2858116e7e5bdbf21f4da870dadc8245dbad7cbef50ce16ca87f0a2dece39",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-12",
+      "content_sha256": "8799808d2e8f98252e9a5a1cc5d47dbbf35521ca3da168ba0162f92cd293a226",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-13",
+      "content_sha256": "410a0e9bf2fb2271c0f498287b1dfd5edf2b051417edeee9de25022a606440ed",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-14",
+      "content_sha256": "151a8a42a7bd916e212f8192cfdf6f6b19dcbe9117d1a498a75da8ab27fae49a",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-15",
+      "content_sha256": "8ad7d2573e4b8acd3408d0fe6fb0bc19eb3bbe8e9f4b8aa083e1528e9251e434",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-16",
+      "content_sha256": "5c833fd1a27292d2faae8a4317fd4f36fd1f54815fcbbb52d15443cb45cbc7ad",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-17",
+      "content_sha256": "d4abc3fd98d5a99da3e1794a55a7406761234c566265d90018061fa837028739",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-18",
+      "content_sha256": "c8a10b07887a4f7b9f5823cb8c13640dd5f8f2548939197fa0325f11cbe77169",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m1-historia-de-honduras-independencia-construir-avanzado-19",
+      "content_sha256": "c21fa986b7785fe444e0923bdd69da3e62ae8acd53d67a4cf9c1f695dfdcfc15",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-0",
+      "content_sha256": "b3ca8e49d8ba15156e66ce4d537b263121c073e5601966fb0889fcfcade96edc",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-1",
+      "content_sha256": "6cfee8a845059a0310eaa16dfd9ed0af454ce0f221256f15f500004e676891c1",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-2",
+      "content_sha256": "b5441e5fe701e3182877bab5a3316bed4fe1906c2faf7941bac68ef01331ec43",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-3",
+      "content_sha256": "5acfc033491b44a59c43cd991799c9984513790e1ab918033101f803dc42eeb7",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-4",
+      "content_sha256": "f7f3efb4acf2b97d8f06d2db5dd4e41c31a1e698290d8e75265b3246317f56ff",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-5",
+      "content_sha256": "46be2ace61b56ce2c67bb7c58470e3bae18b291dfdb37de5c59d409a694596c8",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-6",
+      "content_sha256": "2e1942d18ad9f5ac64942771e80f24c2857bd73dbd0eb40e6a934e51540a8216",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-7",
+      "content_sha256": "908accc87ebe37c74c72bae0a41e51297ecdba2d256ae89e807f16c883a48262",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-8",
+      "content_sha256": "e9bbe2f00d6e9400d9947bc64a266164e95a4b865ae4c21624105fb9cb8e8c14",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-9",
+      "content_sha256": "ad7b82967e7d6a5a9f98aac09aaac00868e867e9f245c0e5ad2cc9dc09a17c65",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-10",
+      "content_sha256": "591c8a4b6eb5b13411dfba6ae7e268f09cb8df7acac700bc7460ff7e90d9025a",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-11",
+      "content_sha256": "ea0f18240e9a192a181904eb67f0551897ed6e948ef1538d8b4eca9fc3ffeb89",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-12",
+      "content_sha256": "34a6d8d94d7331a408ba08cd347db1d5ff0d1d7be56e39682b1da33e2d12f581",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-13",
+      "content_sha256": "c4791471566b3d04afd15ef8f5c00b1a982ba045ecea8efa245c583f9a050b0a",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-14",
+      "content_sha256": "ee261e35f1170701e841f406ecd6cd044912d8ac0f6d7e9698cbebcfbaa23d21",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-15",
+      "content_sha256": "da9b66bab92aecbe59675ffe860ffcf5b7beb09111e51001650120bdfdbd0bec",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-16",
+      "content_sha256": "6bf289483ba32ca93d27d2d23e88a0ec3c1e6efe4f9d9af0e6d14e5224f229ab",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-17",
+      "content_sha256": "3674e43aff95d819ad4d4c4e8dea3bead1aa32cca6b5aa54fabb8129e9b57a2e",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-18",
+      "content_sha256": "01bfa7f7c35e943a2d00b98aa1c43ea69b0ff8ca3509501858e3889fdfb8ada6",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-19",
+      "content_sha256": "ecf855e0547326b7776b374161c6cb897dee353ae2c7634eab6b46ab548216d6",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-20",
+      "content_sha256": "65a2e86d3ac5a7df872bcc47fa3127d0f4b6b6140615aba3efd7ed642d14bb7d",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-21",
+      "content_sha256": "56f8f20dac15fe3d52fb5fbea75ae17041f0c8cc0bbc0333e9b1b942dc7968a2",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-22",
+      "content_sha256": "b10b17d0abf7f53570ea60ebac9f33ac4ca0f7088f0fb5cab8c450c37578eff1",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-23",
+      "content_sha256": "2f637bb438f102ffce22de6076297f52f4397aee1040a574a1adcc7672d8e4a7",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m2-historia-de-honduras-independencia-construir-avanzado-24",
+      "content_sha256": "913a9b0b6b62f229f9bf8460dbc61e4810d8d220cbac62db5d15ad680cce1f50",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-0",
+      "content_sha256": "f5458da545a35def7939d8f94ec169e2d8facb5b195b03660155d75fcb4b0a07",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-1",
+      "content_sha256": "aa9d2051fa5e1cc90de7163930391739eb40d68eb78f849b87d674e5078bc676",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-2",
+      "content_sha256": "65c03205f7981871e842168eb8f23d9c6f9304ad1a749c4ad38f4222b7d660d6",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-3",
+      "content_sha256": "c3465f6a1f9713925ff4209ac2f9301110daef9ea62a20454e7063f4b8253d6f",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-4",
+      "content_sha256": "18b298cb65d7be51ed8cdc9bc1ebebada159d74c5c5d000e342ee13c8e008501",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-5",
+      "content_sha256": "6e145a5e3d9c6b4953106a82e028de909179523b816b4fe98ea430482710ca3b",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-6",
+      "content_sha256": "b56e5e9c1fd5b4270f3ce96ead3ed994562ab589e528123b940feaa4f1bac501",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-7",
+      "content_sha256": "5b73c7be24ed5f32b233e27f62a83994b8d82a7aba6b6b45c2b98d45804eebcb",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-8",
+      "content_sha256": "0f6c0f1f43f8fceaf42ee90accdb0e9e7f330a2044aec81ff2a41105f267b6d6",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-9",
+      "content_sha256": "0a0e838be277cd6a34570de0d0bc577a0dbf4afb60e1ca5e91e604c5b915881d",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-10",
+      "content_sha256": "00b461c94a153a83f7c37d2960ce3b6c965f42d80b0eaa2c48849a05736024d6",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-11",
+      "content_sha256": "328e2938fdf72daad949e9d3205094643084aec5699270a0c5159758b907121e",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-12",
+      "content_sha256": "9c24bbe38a42ef7fd0b472f172dca8ca45cc75163c54cc3e57d6f575d08fd580",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-13",
+      "content_sha256": "1f763395fec68ecf3a93947411734cb949b7f02ad6e0951f42c9033b7ac8843a",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-14",
+      "content_sha256": "f6acd4276f0978fc7e4d1f594a4103dba8ebbd00d4f3f44819a95ab1431e2f05",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-15",
+      "content_sha256": "e3322acfb1f86f56d1a2a01fd4ab4d5958c6f86c157c3ac2fb8a4cf83ecc3069",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-16",
+      "content_sha256": "9270080c20f5d7be3dd86c6c61559e5ca5d0c2e636301cdbba5a9fb1f1d49d19",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-17",
+      "content_sha256": "d03f738ecb2503cc5df30ecd887250986c531b73034082e8a8860ad1157fe5ee",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-18",
+      "content_sha256": "2c0c2c5e7ef7e1d029784dcd4df35fd030b05cff78fdf839669bd1ac071d5766",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-19",
+      "content_sha256": "67d5916676e8e8d3563ecd9002d80a2c06e37e8d19c9bc13a0574deb21f75e73",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-20",
+      "content_sha256": "6f8f92b186e95f6d17f0db2daa4e355df18d035b069cd9e406ad5201b5b5a6cc",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-21",
+      "content_sha256": "10753fef7b5f26b292ddb23e86135b5b1570ba974fb7ff0242bec8089dc7c13e",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-22",
+      "content_sha256": "770207daa305d7f1a80eccafefc9fd95d4f61618bc3554be1db296b72c254a7e",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-23",
+      "content_sha256": "b2f534cef69613adf295d9eb25e9e15b816a7e90335a70b3e4dd998e12659ac0",
+      "objective_ids": [
+        "IH-03"
+      ]
+    },
+    {
+      "id": "social-m3-historia-de-honduras-independencia-construir-avanzado-24",
+      "content_sha256": "7ce0eaeaeecc19fe788f92fed100e44a9625b0529cd1a1db4448d4813edf7cc1",
+      "objective_ids": [
+        "IH-03"
+      ]
+    }
+  ],
+  "batch_id": "SOCIALES-01-Independencia-450"
+}
