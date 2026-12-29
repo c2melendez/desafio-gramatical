@@ -6,7 +6,8 @@ from datetime import datetime
 
 REPOS=['Academia_Play','desafio-gramatical','academia-paa-phuma','precision-lab-lite','precision-lab-plus']
 REFS=['curriculum/mm110','main','main','qa/syntax-audit-in625-a1','qa/syntax-audit-in625-a1']
-KEYS=['AP','PLAY','SIM','LITE','PLUS']
+# UN is the curriculum/mm110 consumer; AP/main is coordinator-only.
+KEYS=['UNI','PLAY','SIM','LITE','PLUS']
 CODES=['UN','AP','AA','SL','SP']
 INDEX='qa/stem/Auditoria-STEM-UNI-ADM-SCI.html'
 ADM='qa/certification/stem-adm-matrix-2026-12-16.json'
@@ -33,6 +34,7 @@ def matrix(archive,meta):
     with zipfile.ZipFile(archive) as z:
         require(z.namelist()==['stem-implementation-audit.json'] and z.infolist()[0].file_size<20000000,'archivo inesperado')
         x=json.loads(z.read(z.namelist()[0]))
+    require(x['heads'].get('AP')==r['head_sha'] and x['branches'].get('AP')=='main','identidad coordinador AP/main')
     require(x['authority']=='OBSERVATION_ONLY_NO_PASS_NO_REUSE' and not x['errors'] and
         x['matrix_75']['total']==75 and len(x['cells'])==40 and len(x['extended_cells'])==35,'matriz incompleta')
     result={}
@@ -40,7 +42,7 @@ def matrix(archive,meta):
         i=REPOS.index(c['repository'].removeprefix('c2melendez/'))
         key=KEYS[i]
         require(c['repository']=='c2melendez/'+REPOS[i] and c['head']==x['heads'][key]
-            and x['branches'][key]==('main' if not i else REFS[i]) and c['vigence']['status']
+            and x['branches'][key]==REFS[i] and c['vigence']['status']
             and re.fullmatch('[a-f0-9]{40}',c['head']),'identidad de celda')
         result[i,c['stem']]=c
     require(len(result)==75,'duplicados')
@@ -52,7 +54,7 @@ def native(root,i):
         u=load(root/'continuity.json')
         require(u['repository_full_name']==repo and u['active_branch']==REFS[i],'rama UNI')
         def uni(m,cell):
-            return ('continuity.json', 'Curso '+str(u['active_course_id'])+' · referencia curricular '+u['repo_head_sha'],
+            return ('continuity.json', 'Curso '+str(u['active_course_id'])+' · checkpoint de continuidad '+u['repo_head_sha'],
                     {'checkpoint':u['repo_head_sha'],'course':u['active_course_id']})
         return uni
     if i<3:
