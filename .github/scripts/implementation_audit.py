@@ -1940,7 +1940,7 @@ def observe_inference_m1(root):
     """Observe work in progress without inferring product acceptance."""
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["inference_m1"]
-        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "1728c25e3d2b340cf29afc265356cdb5ca05463b7b337bdc1582501b844a02d5":
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "e7f6b255192f61dd758a65931e0edf363d7a9fcad00be93a205d630b80d900bf":
             return "REVIEW"
         if any(hashlib.sha256(stem09_bytes(root, path)).hexdigest() != value for path, value in ref["sources"].items()):
             return "REVIEW"

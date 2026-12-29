@@ -201,3 +201,5 @@ ADM y STEM v2.2 · 6e1296a60c8f9cd825904cc89e3876c09bf796f7 → adm/inferencias-
 ### 28 dic 2026 · AP · Inferencias · transferencia
 
 H11-10 / H14-03 / H15-03 · #517, 07bc5b93. M0 52440063152 falló. Prueba en entorno Node y lectura de testigos por ruta de proyecto. M1 local reviewInferences: 450 ID en nueve grupos, 150 Quiz sin pista de longitud, 150 Clasificar con justificación y 150 Construir con distractor. Mutantes de duplicidad y secuencia rechazados. 7.11 RUN por cambio material. Recuperar M0, M4 (inference-450.json) y Pages para verificar H y adjudicar. MEASURE_AND_CONTINUE sin ventana SAC equivalente. Coste y tasa desconocidos. C09 abierto, cero PASS nuevos. [Recibo inference_m1](../certification/stem-adm-matrix-2026-12-16.json)
+
+H15-03 · 10702a57 · CI 52442334628 M4 162228403797 SUCCESS. M0 162228403804 src/test/setup.ts:3 window is not defined. Mantener DOM y aislar solo el auditor Node. 7.11 RUN sobre prueba corregida, sin cambiar hashes de producto ni adelantar PASS.
