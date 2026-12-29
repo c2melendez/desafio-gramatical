@@ -1,3 +1,4 @@
+import {socialIHPool} from "@/lib/social-ih-provider";
 import {useMemo,useState,type ComponentProps} from "react";
 import type {Level,Mode} from "@/lib/grammar";
 import {mathM3R197CandidatePool} from "@/lib/math-m3";
@@ -46,6 +47,7 @@ export function TeacherGameReview(){
    if((scope==="Proporciones"&&batch.proportions.length)||(scope==="Porcentajes"&&batch.percentages.length))
     return {kind:"selected-proportions" as const,rows:selectedProportions.pool("Aritmética",scope,level,mode)};
    const selected=teacherGameScopes.find(s=>s.name===scope)!;
+   if(selected.name==="Independencia")return {kind:"science" as const,rows:socialIHPool(selected.topic,selected.name,level,mode)};
    return selected.kind==="math"
     ? {kind:"math" as const,rows:mathM3R197CandidatePool(selected.topic,selected.name,level,mode)}
     : {kind:"science" as const,rows:scienceCE01FullCandidatePool(selected.topic,selected.name,level,mode)};
@@ -90,7 +92,7 @@ export function TeacherGameReview(){
     pool.kind==="math"?(Object.hasOwn(R173_PREDECESSORS,pool.rows[index].id)
       ?<MathExerciseCardR181 key={cardKey} item={pool.rows[index]} onResult={()=>{}} onNext={advance} isLast={index===pool.rows.length-1}/>
       :<MathExerciseCard key={cardKey} item={pool.rows[index]} onResult={()=>{}} onNext={advance} isLast={index===pool.rows.length-1}/>)
-     :<ScienceExerciseCard key={cardKey} item={pool.rows[index]} onResult={()=>{}} onNext={advance} isLast={index===pool.rows.length-1}/>}
+     :<ScienceExerciseCard areaLabel={scope==="Independencia"?"Ciencias Sociales":"Ciencias Naturales"} key={cardKey} item={pool.rows[index]} onResult={()=>{}} onNext={advance} isLast={index===pool.rows.length-1}/>}
   </>}
  </main>;
 }

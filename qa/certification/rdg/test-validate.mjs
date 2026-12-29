@@ -98,7 +98,7 @@ test('Genética: eight UNI objectives and exact published route contract depende
  assert.deepEqual(c.objective_ids,p.route_specs[0].objectives.map(o=>o.id));
  assert.equal(c.status,'RDG_READY');assert.equal(c.teacher_status,'PENDING');assert.equal(c.empirical_status,'NOT_RUN');
  for(const [path,digest] of Object.entries(c.dependency_hashes)){
-  const bytes=path===c.route_path?scopedReviewDependency(c.block_id,path,digest):readFileSync(path);
+  const bytes=(path===c.route_path||path==="src/components/review/ReviewEntry.tsx")?scopedReviewDependency(c.block_id,path,digest):readFileSync(path);
   assert.equal(sha(bytes),digest,path);
  }
  const bytes=readFileSync(c.evidence_ref),e=JSON.parse(bytes);

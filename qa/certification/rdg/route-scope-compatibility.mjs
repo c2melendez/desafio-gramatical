@@ -221,6 +221,10 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
 /** Reconstruct only the exact R229 provider binding and inventory bytes. The
  * current candidate has nine replacements; historical evidence is not current admission. */
 export function beforeGenetics(path,actual,read=readFileSync){
+ if(path==='scripts/inventory-items.mjs'&&cellBlob(actual)==='592c21d4558ca9222d13edccc528a6b95a82b940'&&cellBlob(read('src/lib/social-ih-provider.ts'))==='a1f0a2aefc7e825110f23f5c64b7e721cf52c666'){
+  const prior=Buffer.from(actual.toString().replaceAll('socialIHPool','socialM3Pool').replace('social-ih-provider','social-m3'));
+  if(cellBlob(prior)==='97162fa2975da882613a61318bda68a3f264eb29')actual=prior;
+ }
  // Only the two inspected GE bindings can reconstruct the prior Célula imports.
  const ge={"scripts/inventory-items.mjs": ["583847e63091ed1c7dcf140ddf83829b8592477a", "97162fa2975da882613a61318bda68a3f264eb29"], "src/routes/naturales.tsx": ["691d3f9d437134efb33448d919178fb0186bd1d7", "02ccb93d2b5ea12253224f8ec6d4342c4913cc0f"]}[path];
  if(ge&&cellBlob(actual)===ge[1]&&cellBlob(read('src/lib/science-ge-provider.ts'))==='176f6e5c89871e89c5036749293e2897befc8c40'){

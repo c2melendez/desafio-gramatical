@@ -141,3 +141,7 @@ Lectura documental. Contrastar con la revisión actual. No otorga aceptación, P
 **Próxima acción** AP-02 · eeb5a056 · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
 
 **Próxima acción** AP-02 · Verificar el control «STEM-02 visible B: novel stimuli, option permutations and stale keys» en el productor integrado y comprobar la vigencia de su contrato. H-01/R-02 y H-02/R-02 mantienen separados el esquema de plan 7.8, lotes 7.9 y criterios 7.11. H-03/R-03 excluye la clave almacenada de Español como prueba de B. R-05 mantiene los límites de aceptación.
+
+**Hallazgo · STEM-02 · seguimiento M1**
+
+29 dic 2026 · ADM AP · main b3ebf5ed2902d33ff15160f57f810d9ea15a8cfa · adm/ih-repaso-b3ebf5ed · ADM y STEM v2.2 · 7.11 REVIEW_FULL_NATIVE_SCOPE. H11-10/H14-03/H15-03 · Independencia. H14-03 recurrente. CI 52570489039 detectó el registro compartido y el pin STEM-03 obsoletos. Corrección candidata con test de deriva e ih-review.mjs. IH-01–03, 450 ID con cinco asociaciones insuficientes sustituidas por secuencia, efecto y contraste. ih-games.mjs y 450 negativos. Confirmar M4 y E1 antes de admisión. SAC sin ventana IH comparable. MEASURE_AND_CONTINUE. Tasa, coste y horas activas desconocidos. Sin PASS ni aprobación docente. Verificar CI, H, marcador e identidad en Pages y adjudicar por ID. Proyección programada pendiente. [Recibo ih_m1](../certification/stem-adm-matrix-2026-12-16.json).

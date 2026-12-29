@@ -27,7 +27,7 @@ if(scope==="ge-card"){
  Object.assign(window,{
   geMount(item:ScienceItem){
    document.body.removeAttribute("data-ge");
-   flushSync(()=>app.render(<ScienceExerciseCard key={++serial} item={item} isLast onNext={()=>{}}
+   flushSync(()=>app.render(<ScienceExerciseCard areaLabel={item.subtopic==="Independencia"?"Ciencias Sociales":"Ciencias Naturales"} key={++serial} item={item} isLast onNext={()=>{}}
     onResult={(ok,given)=>{document.body.dataset.ge=JSON.stringify({ok,given})}}/>));
   },
   geClick(button:HTMLButtonElement){flushSync(()=>button.click())}
