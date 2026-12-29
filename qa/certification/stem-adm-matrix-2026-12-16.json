@@ -3662,9 +3662,9 @@
         "added": 0,
         "revoked": 0,
         "net": 0,
-        "coverage": 1.0,
+        "coverage": 1,
         "wall_hours": 1.3,
-        "rate_wall": 0.0,
+        "rate_wall": 0,
         "rate_active": null,
         "baseline": null,
         "rate_basis": "rate_wall",
@@ -5497,10 +5497,10 @@
     "empirical": "NOT_RUN",
     "full_exam_enabled": false,
     "history": {
-      "09": "Pages 52394535617 omitió 27 reservados del total esperado. #424 valida 591 IDs y 2.364 recorridos al 200 %. Conservar control de las 41 sustituciones y de las 177 huellas. Proporciones conserva el auditor padre exacto.",
       "11": "H11-10 · Se preservan los 450 Juegos de R243/R244. Los 177 expedientes PAA se vinculan individualmente a contenido, rúbrica, nivel y rol. Conservar la partición sin sumar objetivos compartidos.",
       "14": "H14-03 · PHUMA 2026 pp. 6 y 68. Tres objetivos, tres lecciones y transferencia en ambas direcciones. Se verificaron 50 + 9 por nivel, oráculo B y A–H por ID. Reabrir ante cambios del plan, del selector o del contenido.",
-      "15": "H15-03 · RECOVER_EVIDENCE en Play. INVESTIGATE de PAA atañe a MAT-ARIT-01. Sin ventana SAC comparable para IP. MEASURE_AND_CONTINUE. Tiempo activo, tasa y coste desconocidos. El lector anterior no conciliaba E1 en checkout parcial. Verificar lectura positiva, ausencia y mutación de huella en CI."
+      "15": "H15-03 · RECOVER_EVIDENCE en Play. INVESTIGATE de PAA atañe a MAT-ARIT-01. Sin ventana SAC comparable para IP. MEASURE_AND_CONTINUE. Tiempo activo, tasa y coste desconocidos. El lector anterior no conciliaba E1 en checkout parcial. Verificar lectura positiva, ausencia y mutación de huella en CI.",
+      "09": "Pages 52394535617 omitió 27 reservados del total esperado. #424 valida 591 IDs y 2.364 recorridos al 200 %. Conservar control de las 41 sustituciones y de las 177 huellas. Proporciones conserva el auditor padre exacto."
     },
     "coordinator_flow": {
       "artifact": 18093676280,
@@ -5516,12 +5516,12 @@
           "failure": 1
         },
         "job_runner_seconds_by_outcome": {
-          "success": 3842.0,
-          "failure": 415.0
+          "success": 3842,
+          "failure": 415
         },
-        "runner_seconds": 4257.0,
-        "failed_job_seconds": 415.0,
-        "non_success_run_runner_seconds": 881.0,
+        "runner_seconds": 4257,
+        "failed_job_seconds": 415,
+        "non_success_run_runner_seconds": 881,
         "active_academic_hours": null
       },
       "equivalent_ip_window": false
@@ -9479,8 +9479,8 @@
       "art": 18117203190
     },
     "browser": {
-      "1365": "42f9da696d06ade8fba2021cbab494f065e52cb8f0ed16344adbbe597a9f9df2",
-      "390": "42f9da696d06ade8fba2021cbab494f065e52cb8f0ed16344adbbe597a9f9df2"
+      "390": "42f9da696d06ade8fba2021cbab494f065e52cb8f0ed16344adbbe597a9f9df2",
+      "1365": "42f9da696d06ade8fba2021cbab494f065e52cb8f0ed16344adbbe597a9f9df2"
     },
     "initial": {
       "window": {
@@ -9517,9 +9517,9 @@
             "added": 0,
             "revoked": 0,
             "net": 0,
-            "coverage": 0.0,
+            "coverage": 0,
             "wall_hours": 0.002476646388888889,
-            "rate_wall": 0.0,
+            "rate_wall": 0,
             "rate_active": null,
             "baseline": null,
             "rate_basis": "rate_wall",
@@ -9594,9 +9594,9 @@
           "added": 0,
           "revoked": 0,
           "net": 0,
-          "coverage": 0.0,
+          "coverage": 0,
           "wall_hours": 0.22190377500000003,
-          "rate_wall": 0.0,
+          "rate_wall": 0,
           "rate_active": null,
           "baseline": null,
           "rate_basis": "rate_wall",
@@ -10124,6 +10124,145 @@
         "receipt": "ih_m1",
         "cohort": "450 Juegos y 3+3"
       }
+    }
+  },
+  "ih_followup_f636d428": {
+    "date": "2026-12-29",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "consumer": "AP",
+    "branch": "adm/ih-repaso-b3ebf5ed",
+    "observed_sha": "f636d428a1fc1cdbb80004d5071d395d7aa0e7b1",
+    "authority": "ADM/STEM v2.2",
+    "scope": "SOCIALES-01-INDEPENDENCIA",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "cohort": "450 Juegos y 3+3",
+    "new_pass": 0,
+    "coordinator": "0a59a638 · contract QA 52398595690/18156969371 · 40 + 35, 75 únicos. PLAY ec37920f y SIM e154aaa3 en REVIEW. policy 18157444784 DEP-01/04/05/08. Flujo 18158392493 sin cohorte IH comparable.",
+    "pace": "MEASURE_AND_CONTINUE",
+    "finding": "H14-03 · M4 18168607318, 3 guiados + 3 transferencias × 4 perfiles y 450 ID, 900 rutas correctas y 3600 negativas. M0 162685896205 rechazó sociales.tsx 435d2e0f por pin 7dbe0d11. Actualización candidata del manifiesto tras cotejar el proveedor IH y negativos. El diagnóstico en ci.yml 94296f5c invalidó STEM-05, revertido en f636d428 con preflight correcto. Verificar los 22 contratos en CI y Pages antes de RDG_READY. H15-03 · MEASURE_AND_CONTINUE. Sin ventana SAC IH equivalente. La acción REVIEW_CURRENT_PAGES de NATURALES-01/SIM queda separada. Coste, ahorro y horas activas desconocidos. Sin PASS nuevo. Proyección pendiente por identidad UNI en 18156969371. Coordinador debe distinguir curriculum/mm110 de main.",
+    "projection": "PENDING",
+    "sources": {
+      ".github/workflows/pages-docente.yml": "0072358b2d5552a56c483ac9c6fc3411309a497cd1b1b905d04b6b8bff4ae0d3",
+      "qa/certification/rdg/continuity-v244.json": "243a71366cadd754a7621426ef5b0efbbb04dc8e68d26e33adf6f92ea472dad2",
+      "qa/certification/rdg/criterion-impact.mjs": "6066baf5053fdc99801de63011e0b5353ba08e88108fc04145fb40f656c704bc",
+      "qa/certification/rdg/ih-games.mjs": "176ec90865bcb69cdb89eb66cc55675ff70cbc8aad73a62521f9c2ae66ade662",
+      "qa/certification/rdg/ih-review.mjs": "2d7920fe9b3cc8a7db736c33ae9b079da74d5e669beda7d83d52b8855d1e4f92",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "207f3ffeed44e72858cd720a84301bd5a47a5a144efbba61bf42a2714fb0280d",
+      "qa/certification/rdg/test-validate.mjs": "644107cadfdb2a9fdc31931903166cfc1f2443a40ed317689ce46056cb9c0b4e",
+      "scripts/audit-shared-review-browser.mjs": "50620f4abb6019ca8a187a31538e42238e8e7f53948f6b39ea622d6b8726f3e1",
+      "scripts/inventory-items.mjs": "2b1f3398dd82730dce7f1665582fe2151c87f0cb3baea304208deeb11102396a",
+      "scripts/rdg-shared-review-browser-entry.tsx": "c4acdd89a093f9d385885164705703a16a0467e768e15fb8899ffc37b78ba760",
+      "src/components/games/TeacherGameReview.tsx": "c7bd7285a6996ba2f774440bace53ca692410bea010ce8e6d39120f2710ebcdc",
+      "src/components/review/ReviewEntry.tsx": "409b6dcdc16238fa87fb9e4bee20aa6c963ca22b770c85bd791031c26dabc3d7",
+      "src/lib/social-ih-provider.ts": "bd7685deeec3435960faee75221c37983132888493e8796115c0cdff6982ae0e",
+      "src/lib/teacher-game-scopes.ts": "3de872d3abfed9f358dba84d610d43177389526e5715834ccff6262a774649a6",
+      "src/routes/sociales.tsx": "2f28ea318d1d866cd62060c70c0d622ca6a54764442a295057b83a614a1d71e3",
+      "qa/certification/rdg/plans/SOCIALES-01-Independencia.json": "aa9de4a181654d36b524ddbbe6a892f88a12d1b3dc01f61940f6b59917675bb5",
+      "src/lib/rdg/independence-candidate.ts": "c5f186755c21a109363d11c3ef9bc80f6f6bf23da884d3550d4c963614e675f2",
+      "src/components/games/ScienceExerciseCard.tsx": "ac6be8e46f12c75098667ab9c45fa0e236635083fb996253917cb812b3a6a771",
+      "src/lib/social-m3.ts": "5f74cbc9b867f31615c338a3c2f11014ef02c5fb2e0ad76ace6c8d9a3172c56f"
+    },
+    "measurement": {
+      "line": "ADM",
+      "repository": "c2melendez/desafio-gramatical",
+      "scope": "Independencia",
+      "criterion": "Juegos A-H",
+      "cohort_sha256": "77838ba209c8349995f37c6683f7e3710073d556b3978f4694cd6d4a26e411dc",
+      "before_sha": "b3ebf5ed2902d33ff15160f57f810d9ea15a8cfa",
+      "after_sha": "b3ebf5ed2902d33ff15160f57f810d9ea15a8cfa",
+      "start": "2026-12-29T17:00:41Z",
+      "end": "2026-12-29T17:02:58.149395+00:00",
+      "evidence_ref": "qa/certification/rdg/continuity-v244.json",
+      "signals": [],
+      "action": "MEASURE_AND_CONTINUE",
+      "continue_independent": null,
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+    },
+    "limits": "Corte de lectura y pruebas locales. Sin telemetría horaria coordinada compatible. Auditoría previa #52398595690. El escritor de stem-sync conserva la vigencia histórica.",
+    "continuity": "Ejecutar H, comparar E1 y recuperar las decisiones por ID. No despachar en paralelo sobre esta partición.",
+    "follow_up": "29 dic 2026 · H14-03 · 5cdf1073 · social-m2-historia-de-honduras-independencia-clasificar-principiante-5 excedía los 30 días de septiembre. Corrección candidata del límite y control negativo de calendario en ih-games.mjs. Se invalida solo ese estímulo. Verificar M4 y Pages de la revisión nueva.",
+    "observation": "H14-03 · M4 18168607318, 3 guiados + 3 transferencias × 4 perfiles y 450 ID, 900 rutas correctas y 3600 negativas. M0 162685896205 rechazó sociales.tsx 435d2e0f por pin 7dbe0d11. Actualización candidata del manifiesto tras cotejar el proveedor IH y negativos. El diagnóstico en ci.yml 94296f5c invalidó STEM-05, revertido en f636d428 con preflight correcto. Verificar los 22 contratos en CI y Pages antes de RDG_READY. H15-03 · MEASURE_AND_CONTINUE. Sin ventana SAC IH equivalente. La acción REVIEW_CURRENT_PAGES de NATURALES-01/SIM queda separada. Coste, ahorro y horas activas desconocidos. Sin PASS nuevo. Proyección pendiente por identidad UNI en 18156969371. Coordinador debe distinguir curriculum/mm110 de main.",
+    "evidence_url": "https://github.com/c2melendez/desafio-gramatical/actions/runs/52577529277",
+    "previous": "ih_m1",
+    "status": "REVIEW",
+    "next_action": "CI → Pages → G-REPASO → decisión individual"
+  },
+  "stem_revalidation_ih_followup_f636d428": {
+    "STEM-01": {
+      "decision": "REVIEW_FULL_NATIVE_SCOPE",
+      "receipt": "ih_followup_f636d428",
+      "cohort": "450 Juegos y 3+3"
+    },
+    "STEM-02": {
+      "decision": "REVIEW_FULL_NATIVE_SCOPE",
+      "receipt": "ih_followup_f636d428",
+      "cohort": "450 Juegos y 3+3"
+    },
+    "STEM-03": {
+      "decision": "REVIEW_FULL_NATIVE_SCOPE",
+      "receipt": "ih_followup_f636d428",
+      "cohort": "450 Juegos y 3+3"
+    },
+    "STEM-04": {
+      "decision": "REVIEW_FULL_NATIVE_SCOPE",
+      "receipt": "ih_followup_f636d428",
+      "cohort": "450 Juegos y 3+3"
+    },
+    "STEM-05": {
+      "decision": "REVIEW_FULL_NATIVE_SCOPE",
+      "receipt": "ih_followup_f636d428",
+      "cohort": "450 Juegos y 3+3"
+    },
+    "STEM-06": {
+      "decision": "REVIEW_FULL_NATIVE_SCOPE",
+      "receipt": "ih_followup_f636d428",
+      "cohort": "450 Juegos y 3+3"
+    },
+    "STEM-07": {
+      "decision": "REVIEW_FULL_NATIVE_SCOPE",
+      "receipt": "ih_followup_f636d428",
+      "cohort": "450 Juegos y 3+3"
+    },
+    "STEM-08": {
+      "decision": "REVIEW_FULL_NATIVE_SCOPE",
+      "receipt": "ih_followup_f636d428",
+      "cohort": "450 Juegos y 3+3"
+    },
+    "STEM-09": {
+      "decision": "REVIEW_FULL_NATIVE_SCOPE",
+      "receipt": "ih_followup_f636d428",
+      "cohort": "450 Juegos y 3+3"
+    },
+    "STEM-10": {
+      "decision": "REVIEW_FULL_NATIVE_SCOPE",
+      "receipt": "ih_followup_f636d428",
+      "cohort": "450 Juegos y 3+3"
+    },
+    "STEM-11": {
+      "decision": "REVIEW_FULL_NATIVE_SCOPE",
+      "receipt": "ih_followup_f636d428",
+      "cohort": "450 Juegos y 3+3"
+    },
+    "STEM-12": {
+      "decision": "REVIEW_FULL_NATIVE_SCOPE",
+      "receipt": "ih_followup_f636d428",
+      "cohort": "450 Juegos y 3+3"
+    },
+    "STEM-13": {
+      "decision": "REVIEW_FULL_NATIVE_SCOPE",
+      "receipt": "ih_followup_f636d428",
+      "cohort": "450 Juegos y 3+3"
+    },
+    "STEM-14": {
+      "decision": "REVIEW_FULL_NATIVE_SCOPE",
+      "receipt": "ih_followup_f636d428",
+      "cohort": "450 Juegos y 3+3"
+    },
+    "STEM-15": {
+      "decision": "REVIEW_FULL_NATIVE_SCOPE",
+      "receipt": "ih_followup_f636d428",
+      "cohort": "450 Juegos y 3+3"
     }
   }
 }
