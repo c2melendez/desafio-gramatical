@@ -5245,6 +5245,77 @@
         "candidate_after": "KEEP_DISTINCT_OBLIGATIONS",
         "reuse_authorized": false,
         "new_pass": 0
+      },
+      "post_integration": {
+        "observed_main": "443bd2a68902c5a3eafcedb656d691db057c201b",
+        "date": "2026-12-28",
+        "writer": "adm/vocabulario-450-cola-443bd2a6",
+        "pr": 623,
+        "ci": 52416942435,
+        "ci_attempt": 2,
+        "verification_job": 162143102270,
+        "m4_timeout": 162143102306,
+        "m4_recovery": 162147098045,
+        "artifacts": [
+          {
+            "id": 18102201096,
+            "digest": "sha256:e1d8f7b8428207a70b04e95e34cc8d38fa18873efaa6baaa336a724a54d096ff",
+            "name": "m4-real-browser-privacy-accessibility"
+          },
+          {
+            "id": 18102066953,
+            "digest": "sha256:c6c361d4ffb4bfb17146d2b710cc491f87b33f7760e9a7e04bd3b649cc72d558",
+            "name": "m4-real-browser-privacy-accessibility"
+          },
+          {
+            "id": 18102020859,
+            "digest": "sha256:6dc407386a8834ea0e4611d62647497aa4c07809d4667d38ca341fc7fd8f415e",
+            "name": "phuma-rdg-incremental-work-queue"
+          },
+          {
+            "id": 18100188692,
+            "digest": "sha256:f22d00cd36d762cd0663fa99d357d78978031c573bd33a2d4ba1726e77e8e603",
+            "name": "m0-auditoria"
+          }
+        ],
+        "counts": {
+          "selected": 450,
+          "registered_pass": 450,
+          "reusable": 450,
+          "revalidation": 0,
+          "review": 0,
+          "new_pass": 0
+        },
+        "ledger_positions": [
+          {
+            "path": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R242-m2-pass.json",
+            "ids": 15
+          },
+          {
+            "path": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R242-m3-pass.json",
+            "ids": 21
+          },
+          {
+            "path": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252-pass.json",
+            "ids": 414
+          }
+        ],
+        "new_pass_on_replay": 0,
+        "net_integrated": 414,
+        "distinct_ids": 450,
+        "prior_served_sha": "23b616263aa4e054a2a33fa0f5058045e1d76c43",
+        "rejected_pages": 52419094836,
+        "rejected_build": 162150164225,
+        "reason": "M0_FIRST_ATTEMPT_REQUIRED",
+        "c09": "OPEN",
+        "measurement": "MEASURE_AND_CONTINUE",
+        "decision": "REVIEW",
+        "active_hours": null,
+        "cost": null,
+        "rate": null,
+        "observed_profiles": 828,
+        "paths": 4386,
+        "actions": "Preservar los cinco controles de origen y el gate M0. Verificar la primera ejecución de la revisión sucesora y su publicación. No atribuir el reintento al rendimiento de la cohorte."
       }
     }
   },
