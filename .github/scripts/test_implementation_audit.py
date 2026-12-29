@@ -1328,6 +1328,20 @@ class CriticalReadingEvidence(unittest.TestCase):
                 self.assertEqual(audit.observe_lc_m1(root), "REVIEW")
 
 
+class ConnectorReceiptTest(unittest.TestCase):
+    def test_cn_dependency_drift(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        read = subject.stem09_bytes
+        for check in (subject.observe_cn_m1, subject.observe_ih_m1, subject.observe_ih_e1):
+            self.assertEqual(check(root), "MATCHED", check.__name__)
+        for path in ['.github/workflows/pages-docente.yml', 'docs/m0-contract-lock.json', 'qa/certification/rdg/cn-games.mjs', 'qa/certification/rdg/continuity-v244.json', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/route-scope-compatibility.mjs', 'qa/certification/semantic-lineage.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/games/TeacherGameReview.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/connector-provider.ts', 'src/lib/teacher-game-scopes.ts', 'src/lib/writing.ts', 'src/test/writing-games.test.ts', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
+            with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
+                self.assertEqual(subject.observe_cn_m1(root), "REVIEW")
+
+
 if __name__ == "__main__":
     unittest.main()
 

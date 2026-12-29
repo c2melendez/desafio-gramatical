@@ -79,6 +79,16 @@ export const teacherReviewCandidates = [
       () => import("@/lib/rdg/independence-candidate").then((m) => m.INDEPENDENCE_REVIEW),
     ),
   },
+  {
+    id: "conectores",
+    area: "espanol",
+    topic: "Redacción",
+    title: "Conectores",
+    Preview: reviewPreview(
+      "conectores",
+      () => import("@/lib/rdg/connectors-candidate").then((m) => m.CONNECTORS_REVIEW),
+    ),
+  },
 ] as const;
 
 export function reviewCandidateFor({ area, tema, subtema }: StudySelection) {

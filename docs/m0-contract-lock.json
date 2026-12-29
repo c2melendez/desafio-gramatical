@@ -9,7 +9,7 @@
     "src/lib/rotation.ts": "67db478e704c3d2326eda1f2281166d126febb07",
     "src/lib/grammar.ts": "767f866b55e6ca7143590511b4ca29172592e63f",
     "src/lib/reading.ts": "fb0c8fbd6afd60aeec84ea2d7d207042e8605188",
-    "src/lib/writing.ts": "623c4d4c2429fd340a52359a80a44dcc83425094",
+    "src/lib/writing.ts": "4fd80bb1addf1728ac2374befd5e2e29dcc96bab",
     "src/routes/index.tsx": "6f0e0e0252ca8dde8a3247efa90bddeb4f340d1d",
     "src/routes/jugar.tsx": "a1e4f4e2fad6cd392c901a145d32743bb38cac04",
     "src/routes/lectura.tsx": "16b9a2be56dc7c91b0450a2c237c741aaecebf2c",
@@ -25,9 +25,11 @@
     "src/lib/main-idea-r244.ts": "ee1835ed4e5273982c8bce5bd140cee7a373ea7e",
     "src/lib/vocabulary-r252.ts": "7de851c4c6846d5c48137449f10dd5b849da033f",
     "src/lib/inference-contrast.ts": "4a1b1e6bf8250b2207c17c93d79894d7160912bc",
-    "src/lib/inference-transfer.ts": "c6848adcf09bf7b3b0f54f8753160624e3398922"
+    "src/lib/inference-transfer.ts": "c6848adcf09bf7b3b0f54f8753160624e3398922",
+    "src/lib/connector-provider.ts": "727bdcb0de56e0641c35d67d0b5157d2c4215a67"
   },
   "notes": "Hash de archivo no equivale a comprobación pedagógica ni de compatibilidad de UI. Cambios posteriores exigen actualizar lock tras ejecutar los controles.",
   "change_note": "PR #517 · transferencia y contraste. Control de las tres modalidades. PR #633 · socialIHPool mantiene los demás subtemas. IH-01–03, 450 ID y 4500 recorridos en M4 52577529277, artefacto 18168607318.",
-  "previous_baseline": "614c35c5f6d02066fa2fa345a560c101a40e83e5"
+  "previous_baseline": "614c35c5f6d02066fa2fa345a560c101a40e83e5",
+  "cn_review": "CN-49 · 450 identidades y linaje preservados. Retirar las soluciones anidadas y validar estímulo, selección y secuencia por separado."
 }

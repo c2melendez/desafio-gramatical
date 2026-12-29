@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const connectors = `  {
+    id: "conectores",
+    area: "espanol",
+    topic: "Redacción",
+    title: "Conectores",
+    Preview: reviewPreview(
+      "conectores",
+      () => import("@/lib/rdg/connectors-candidate").then((m) => m.CONNECTORS_REVIEW),
+    ),
+  },
+`;
+  if(scope!=="ESPANOL-03" && src.split(connectors).length===2){
+   const prior=Buffer.from(src.replace(connectors,""));
+   if(hash(prior)==="409b6dcdc16238fa87fb9e4bee20aa6c963ca22b770c85bd791031c26dabc3d7"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const independence = `  {
     id: "independencia",
     area: "sociales",

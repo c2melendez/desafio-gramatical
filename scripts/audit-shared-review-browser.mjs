@@ -63,7 +63,12 @@ const critical=JSON.parse(execFileSync('bun',['-e',`
 `],{encoding:'utf8',maxBuffer:8*1024*1024}));
 const lcIds=new Set(critical.map(r=>r.item.id)),lcRecords=[];
 assert.equal(lcIds.size,450);
-const remainingRows=[...critical,...remainder,...inference.filter(r=>!triple(r)),...vocabulary.filter(r=>!r.item.sourceContrast)];
+const connectors=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','--input-type=module','-e',`
+ import {inspectCN} from './qa/certification/rdg/cn-games.mjs';
+ process.stdout.write(JSON.stringify(inspectCN()));
+`],{encoding:'utf8',maxBuffer:4*1024*1024}));
+const cnIds=new Set(connectors.map(r=>r.item.id)),cnRecords=[];
+const remainingRows=[...connectors,...critical,...remainder,...inference.filter(r=>!triple(r)),...vocabulary.filter(r=>!r.item.sourceContrast)];
 const vcIds=new Set(vocabulary.map(x=>x.item.id));
 assert.equal(vcIds.size,414);
 
@@ -571,7 +576,8 @@ try{
         }
        };
        const types=['explicit','inference','unsupported'];
-       const choices=mode==='quiz'?[0,1,2,3]:mode==='construir'?[[0,1,2],[1,0,2],[0,2,1],item.order.distractor?[0,1,3]:[2,1,0]]:
+       const cn=item.subtopic==='Conectores';
+       const choices=cn?(item.steps?[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]:[0,1,2,3]):mode==='quiz'?[0,1,2,3]:mode==='construir'?[[0,1,2],[1,0,2],[0,2,1],item.order.distractor?[0,1,3]:[2,1,0]]:
         [null,...[0,1,2].flatMap(i=>[1,2].map(d=>[i,d]))];
        for(const choice of choices){
         window.dispatchEvent(new CustomEvent('idea-remaining',{detail:{item,mode}}));
@@ -587,9 +593,22 @@ try{
         const byText=text=>[...view.querySelectorAll('button')].find(b=>b.textContent.trim()===text);
         need(fits(),'width');
         const normalize=x=>x.replace(/\s+/g,' ').trim();
-        for(const part of item.passage.split(/(?=FUENTE [ABC]\n)/))need(normalize(view.textContent).includes(normalize(part)),'passage');
+        if(!cn)for(const part of item.passage.split(/(?=FUENTE [ABC]\n)/))need(normalize(view.textContent).includes(normalize(part)),'passage');
         let expected,feedback;
-        if(mode==='quiz'){
+        if(cn){
+         feedback=[item.explanation];
+         if(item.steps){
+          expected=[choice.join()==='0,1,2'];
+          for(const i of choice)await click(byText(item.steps[i]));
+          await wait(()=>!byText('Revisar párrafo').disabled);
+          await click(byText('Revisar párrafo'));
+         }else{
+          need(view.textContent.includes(item.flawed??item.gap.replace('___','_______')),'stimulus');
+          expected=[item.options[choice]===(item.correctConnector??item.connector)];
+          for(const o of item.options)need(byText(o),'option');
+          await click(byText(item.options[choice]));
+         }
+        }else if(mode==='quiz'){
          const visible=item.sourceContrast??item;
          expected=[choice===item.answer];feedback=[visible.explanation];
          for(const o of visible.options)need(byText(o),'option');
@@ -625,7 +644,7 @@ try{
      },remainingRows);
      for(const [i,row] of observed.entries()){
       assert.equal(row.id,remainingRows[i].item.id);
-      (lcIds.has(row.id)?lcRecords:inIds.has(row.id)?inRecords:vcIds.has(row.id)?vcRecords:remainderRecords).push({...row,content_sha256:sha(JSON.stringify(remainingRows[i].item)),engine,version:browser.version(),profile,viewport});
+      (cnIds.has(row.id)?cnRecords:lcIds.has(row.id)?lcRecords:inIds.has(row.id)?inRecords:vcIds.has(row.id)?vcRecords:remainderRecords).push({...row,content_sha256:sha(JSON.stringify(remainingRows[i].item)),engine,version:browser.version(),profile,viewport});
      }
      writeFileSync(join(out,'idea-r244.json'),JSON.stringify({checkout,records:remainderRecords,new_pass:0}));
 
@@ -758,6 +777,13 @@ try{
  for(const r of prices)assert.deepEqual(priceRecords.filter(p=>p.id===r.id).map(p=>p.profile).sort(),['desktop','mobile']);
  writeFileSync(join(out,'proportions-price-repairs.json'),JSON.stringify({checkout,records:priceRecords,new_pass:0}));
  console.log('ADM_PRICE_REPAIRS '+JSON.stringify({checkout,ids:435,paths:1740,activation:false,new_pass:0}));
+ assert.equal(cnRecords.length,900);
+ for(const {item,content_sha256} of connectors){
+  const reports=cnRecords.filter(x=>x.id===item.id&&x.content_sha256===content_sha256);
+  assert.deepEqual(reports.map(x=>x.profile).sort(),['desktop','mobile']);
+  assert(reports.every(x=>x.paths.length===(item.steps?6:4)));
+ }
+ writeFileSync(join(out,'conectores-450.json'),JSON.stringify({checkout,records:cnRecords,new_pass:0}));
  assert.equal(ihRecords.length,900);
  assert.equal(new Set(ihRecords.map(x=>x.id)).size,450);
  writeFileSync(join(out,'independencia-450.json'),JSON.stringify({checkout,records:ihRecords,new_pass:0}));

@@ -1,3 +1,4 @@
+import {editConnectors} from './connector-provider';
 import {m2WritingPool} from "./m2-writing";
 import {m3WritingPool} from "./m3-writing";
 import type {Level,Mode} from "./grammar";
@@ -627,7 +628,7 @@ export function writingPool(level:Level,subtopic:WritingSubtopic,mode:Mode):Writ
  }
  initial.push(...m2WritingPool(level,subtopic,mode,initial));
  initial.push(...m3WritingPool(level,subtopic,mode,initial));
- return initial;
+ return subtopic==="Conectores"?editConnectors(initial,level,mode):initial;
 }
 /** Convierte identificadores compartidos de los casos semilla sin perder rotaciones guardadas. */
 export function migrateWritingState(state:RotationState,ids:readonly string[],mode:Mode):RotationState{
