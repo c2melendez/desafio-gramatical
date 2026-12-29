@@ -9451,12 +9451,12 @@
     "authority": "ADM/STEM v2.2 · 0a59a638 · 7.11",
     "planner": "REVIEW",
     "records": 450,
-    "cohort": "3d95b8776bad064213116358cf79743584b9bd6aff56de73642761577e2ac88e",
+    "cohort": "23f1f5ea1c4c6087b7f163df6ddc6dad6b5e6b054d7fb9656bf38ac37b6b948a",
     "sources": {
       "qa/certification/rdg/lc-check.mjs": "6dcf1836e59084f8ead45731f2765c25f1d95ee754c3f7f01246d4108e37747b",
       "qa/certification/rdg/lc-review.mjs": "17c4cf232d4a72caccd31bc3ac28971e1340f50937fefbd9071aec9e37254329",
       "qa/certification/rdg/lc-evidence.json": "c397d029f9fe547f2334539059e290bb32745ee62cd490f43cd4b055b0425562",
-      "src/lib/critical-contrast.ts": "4a28708867cad10af99ad50969d1155dc996c3badc8bd185033d08e780c38b10",
+      "src/lib/critical-contrast.ts": "13f35cba0a88ceb94de928ef6262ca12dd2ec8e7198be30a33525a5c7854fc05",
       "src/lib/reading.ts": "b3c6e295fef0f9d77058faaddb1e04298d7eff3c29aba865f033065b6a3f8486",
       "scripts/audit-shared-review-browser.mjs": "f527896ac39553ef63149b1745c3972cfc692c26f540d123e28a5fca0b723673",
       "src/components/games/ReadingGames.tsx": "c3f6ef81cc4a3dfc39b2c058286d755f3722b2699fdf660cd34545cf2899163d",
@@ -9464,7 +9464,11 @@
       "qa/certification/rdg/plans/ESPANOL-01-Lectura-critica.json": "4b8665a348a46e4e5233d216f70c5049a52f10ffcab2dac14c1ec891a723b29c",
       "src/lib/rdg/critical-candidate.ts": "6b6e1ac35ecd73cca7b86314c8e19cb0d06ca49e67cb5fc02e6fd7b33e376298",
       "qa/certification/rdg/route-scope-compatibility.mjs": "b785074b6b455a4cf46e90fd0a6cb53cad700958466f6a527e384e317d63d7b3",
-      "qa/certification/rdg/incremental-index.mjs": "34e1cdfcb34c11fd0905788f1793df9164c7257afd612579dd1e5d9761f2430c"
+      "qa/certification/rdg/incremental-index.mjs": "34e1cdfcb34c11fd0905788f1793df9164c7257afd612579dd1e5d9761f2430c",
+      "src/components/games/TeacherGameReview.tsx": "5a3a2045d8c75881f3b0ebfa34571903e8f896c0cd3bc3212ac9726c1c0cd1e2",
+      "src/test/reading-m3-option-independence.test.ts": "5ed9e9265a4c2fc3e67cd0224d810eb9d04d4458cfd61f2c6537601367fd3b8b",
+      "docs/m0-contract-lock.json": "32d5b90feb2478a159820a43fd08556fb84666b131c9de20358fb10cb2d458cf",
+      "qa/certification/semantic-lineage.mjs": "1d03b67fe48bb813057f33bfaf12bb99933990bb3491f089e3fcc9eb2169744e"
     },
     "command": "node --import ./scripts/ts-resolve.mjs qa/certification/rdg/lc-check.mjs",
     "local_evidence": "450 ID en nueve grupos. 134 ajustes de distractores. La clave de longitud máxima pasa de 132 a 2 de 150. 450 mutaciones rechazadas. 2250 recorridos por ancho. Contrastar C y G de los compuestos y H en M4.",
@@ -9636,7 +9640,28 @@
     "status": "CANDIDATE",
     "c09": "OPEN",
     "new_pass": 0,
-    "next_action": "28 dic 2026 · ADM AP · main 1dfaa5ad75db8e40b55c2672be61a31ff624b776 · ADM/STEM 2.2 · 7.11 REVIEW. H11-10 / H14-03 / H15-03. 450 ID en nueve grupos. 134 ajustes de distractores. La clave de longitud máxima pasa de 132 a 2 de 150. 450 mutaciones rechazadas. 2250 recorridos por ancho. Contrastar C y G de los compuestos y H en M4. Prueba local en Chromium a 1365 y 390 px. node --import ./scripts/ts-resolve.mjs qa/certification/rdg/lc-check.mjs. C09 abierto. Sin PASS, REUSE ni aprobación docente. Falta E1 integrado y proyección de stem_sync. [Recibo lc_m1](../certification/stem-adm-matrix-2026-12-16.json)."
+    "next_action": "28 dic 2026 · ADM AP · main 1dfaa5ad75db8e40b55c2672be61a31ff624b776 · ADM/STEM 2.2 · 7.11 REVIEW. H11-10 / H14-03 / H15-03. 450 ID en nueve grupos. 134 ajustes de distractores. La clave de longitud máxima pasa de 132 a 2 de 150. 450 mutaciones rechazadas. 2250 recorridos por ancho. Contrastar C y G de los compuestos y H en M4. Prueba local en Chromium a 1365 y 390 px. node --import ./scripts/ts-resolve.mjs qa/certification/rdg/lc-check.mjs. C09 abierto. Sin PASS, REUSE ni aprobación docente. Falta E1 integrado y proyección de stem_sync. [Recibo lc_m1](../certification/stem-adm-matrix-2026-12-16.json).",
+    "correction": {
+      "previous_cohort": "3d95b8776bad064213116358cf79743584b9bd6aff56de73642761577e2ac88e",
+      "previous_digest": "bce081b0044f70cdc6092650ddf973135ea7d119f5e23e88a1a11889efe1643d",
+      "date": "2026-12-29",
+      "review_head": "8d0a19d59b41cba86822e864d99ebff377905a74",
+      "prior_sources": {
+        "qa/certification/rdg/lc-check.mjs": "6dcf1836e59084f8ead45731f2765c25f1d95ee754c3f7f01246d4108e37747b",
+        "qa/certification/rdg/lc-review.mjs": "17c4cf232d4a72caccd31bc3ac28971e1340f50937fefbd9071aec9e37254329",
+        "qa/certification/rdg/lc-evidence.json": "c397d029f9fe547f2334539059e290bb32745ee62cd490f43cd4b055b0425562",
+        "src/lib/critical-contrast.ts": "4a28708867cad10af99ad50969d1155dc996c3badc8bd185033d08e780c38b10",
+        "src/lib/reading.ts": "b3c6e295fef0f9d77058faaddb1e04298d7eff3c29aba865f033065b6a3f8486",
+        "scripts/audit-shared-review-browser.mjs": "f527896ac39553ef63149b1745c3972cfc692c26f540d123e28a5fca0b723673",
+        "src/components/games/ReadingGames.tsx": "c3f6ef81cc4a3dfc39b2c058286d755f3722b2699fdf660cd34545cf2899163d",
+        "qa/certification/rdg/contracts/ESPANOL-01-Lectura-critica-R1.json": "b2cef85747b15c850ecd5e0bbde78151fba545bd16862ff5cb8fb8a865fcfbd1",
+        "qa/certification/rdg/plans/ESPANOL-01-Lectura-critica.json": "4b8665a348a46e4e5233d216f70c5049a52f10ffcab2dac14c1ec891a723b29c",
+        "src/lib/rdg/critical-candidate.ts": "6b6e1ac35ecd73cca7b86314c8e19cb0d06ca49e67cb5fc02e6fd7b33e376298",
+        "qa/certification/rdg/route-scope-compatibility.mjs": "b785074b6b455a4cf46e90fd0a6cb53cad700958466f6a527e384e317d63d7b3",
+        "qa/certification/rdg/incremental-index.mjs": "34e1cdfcb34c11fd0905788f1793df9164c7257afd612579dd1e5d9761f2430c"
+      },
+      "observation": "29 dic 2026 · AP · Lectura crítica · adm/lc-m1-1dfaa5ad · 8d0a19d59b41cba86822e864d99ebff377905a74 · ADM y STEM 2.2 · 7.11 REVIEW. H11-10/H14-03/H15-03. En 52460466526 M0 rechazó el pin de reading.ts y M3 comparó las cláusulas sin el separador correcto. C02 derivó 192 bloqueos por puntuación. Corrección candidata limitada a LC. C02 1.785 claves, 0 bloqueos y 22 avisos. M3 contrasta dos apariciones por fuente, 350 triples. 450 mutaciones rechazadas. Selector docente por ID. Conservar los ocho C09. Revalidar M4 y Pages del sucesor. Sin altas por CI. MEASURE_AND_CONTINUE, coste y tasa activa desconocidos."
+    }
   },
   "stem_revalidation_lc_m1_1dfaa5ad": {
     "mechanisms": {

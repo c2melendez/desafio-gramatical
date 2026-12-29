@@ -1940,7 +1940,7 @@ def observe_lc_m1(root):
     """Local evidence only. No inference of product acceptance."""
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["lc_m1"]
-        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "bce081b0044f70cdc6092650ddf973135ea7d119f5e23e88a1a11889efe1643d":
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "83d4f544bb25bc75bf5b620b3f9b9ee950ef41d321437ad6851f299445b6596b":
             return "REVIEW"
         if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
             return "REVIEW"
@@ -1952,6 +1952,7 @@ def observe_lc_m1(root):
 def lc_compatible(root, pins, blobs=False):
     # Exact LC-only delta. Historical receipts and pins remain unchanged.
     changes = {'src/lib/reading.ts': ('cf426239d0ab794271645ca20edaefbbb7a07fcb', 'fb0c8fbd6afd60aeec84ea2d7d207042e8605188'), 'scripts/audit-shared-review-browser.mjs': ('dfc090c259158d9f2573fee3ba7040b8270dbeeb', 'de62a47badc1694610fded0423ef58c78e73ff7f')} if blobs else {'src/lib/reading.ts': ('627e7312419cb38b1a46e78db14220a30a56ca15f95f192164c31b80ab122dd8', 'b3c6e295fef0f9d77058faaddb1e04298d7eff3c29aba865f033065b6a3f8486'), 'scripts/audit-shared-review-browser.mjs': ('bb3bf9c2680936ccefb7cde2b80366d487405b8d62c3eb57f6702feeadccc1b8', 'f527896ac39553ef63149b1745c3972cfc692c26f540d123e28a5fca0b723673')}
+    changes["src/components/games/TeacherGameReview.tsx"] = ('df7c4c1daafe03e1b7115248ea84817183b9d031', 'b412858e20bdf409fd21ffe45a7f9fbc6fad898b') if blobs else ('b4779ad4a96e1a9d2d1121ac6dd62bfe192fffa1fba333632cefd359aa24ae51', '5a3a2045d8c75881f3b0ebfa34571903e8f896c0cd3bc3212ac9726c1c0cd1e2')
     if observe_lc_m1(root) != "MATCHED":
         return pins
     current = dict(pins)

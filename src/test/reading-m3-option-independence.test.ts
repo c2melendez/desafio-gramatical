@@ -19,7 +19,8 @@ it("equilibra las alternativas M3 de Lectura sin cambiar las claves de sus tres 
         for (const [column, label] of labels.entries()) {
           const source = byId.get(item.sourceIds[column]);
           expect(source, `${item.id} · ${label}`).toBeDefined();
-          const key = source!.options[source!.answer];
+          const value = source!.options[source!.answer];
+          const key = subtopic === "Lectura crítica" && column < 2 ? value.replace(/\.$/, "") : value;
           expect(clauses[item.answer]?.[column], `${item.id} · ${label}`).toBe(key);
           expect(clauses.filter((row) => row?.[column] === key), `${item.id} · ${label}`).toHaveLength(2);
         }

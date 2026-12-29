@@ -34,6 +34,11 @@ const derive=(row,item)=>{
  let sources=ids.map(source);
  if(sources.some(s=>!s)){counts.unresolved_sources++;add('SOURCE_UNRESOLVED',row,item,ids.filter(id=>!source(id)).join(', '));return null;}
  const key=()=>item.options?.[item.answer];
+ // LC omite el punto final únicamente ante el separador entre fuentes.
+ const clause=(q,i)=>{
+  const choice=q.options?.[q.answer];
+  return row.subtopic==='Lectura crítica'&&i<sources.length-1 ? choice?.replace(/\.$/,'') : choice;
+ };
  if(row.subtopic==='Vocabulario en contexto'&&row.mode==='quiz'){
   const prior=original.get(item.id);
   if(!prior||JSON.stringify(ids)!==JSON.stringify(prior.sourceIds)){
@@ -54,10 +59,10 @@ const derive=(row,item)=>{
  if(row.topic==='Comprensión lectora'&&row.mode==='quiz'&&item.id.startsWith('m2-reading-')){
   const [a,b]=sources;
   if(a.options?.[a.answer]===undefined||b.options?.[b.answer]===undefined)return null;
-  return {expected:'Lectura A: '+a.options[a.answer]+'; lectura B: '+b.options[b.answer],actual:key(),sourceIds:ids};
+  return {expected:'Lectura A: '+clause(a,0)+'; lectura B: '+clause(b,1),actual:key(),sourceIds:ids};
  }
  if(row.topic==='Comprensión lectora'&&row.mode==='quiz'&&item.id.startsWith('m3-reading-')){
-  const expected=sources.map((s,i)=>'Fuente '+('ABC'[i])+': '+s.options?.[s.answer]).join('; ');
+  const expected=sources.map((s,i)=>'Fuente '+('ABC'[i])+': '+clause(s,i)).join('; ');
   return {expected,actual:key(),sourceIds:ids};
  }
  if(row.topic==='Redacción'&&row.mode==='quiz'&&item.id.startsWith('m2-writing-')){

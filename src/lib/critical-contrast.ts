@@ -183,8 +183,8 @@ const changes: Record<string,[string,number][]> = {
  "m3-reading-lectura-critica-quiz-avanzado-25": [["Las tarifas de autobús bajaron.", 32]]
 };
 export function criticalContrast(item:ReadingItem):ReadingItem {
- const changesForItem=changes[item.id];
- if(!changesForItem||!('options' in item)||item.subtopic!=='Lectura crítica')return item;
+ const changesForItem=changes[item.id]??[];
+ if((!changesForItem.length&&!item.id.startsWith("m2-")&&!item.id.startsWith("m3-"))||!('options' in item)||item.subtopic!=='Lectura crítica')return item;
  const options=item.options.map(s=>changesForItem.reduce((t,[old,i])=>t.replace(old,contrasts[i]),s).replace(/\.; (?=lectura B|Fuente [BC])/g,'; '));
  const explanation=item.explanation.replace(/«[^»]+» describe un dato, pero no valora la solidez de la conclusión; las otras alternativas exceden la evidencia\./g,'Para evaluar una afirmación, contrasta su alcance con los datos de esa fuente.');
  return {...item,options,explanation} as ReadingItem;
