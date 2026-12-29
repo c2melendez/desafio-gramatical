@@ -441,7 +441,7 @@ try{
         window.geClick(buttons[k]);
        }
        const {ok,given}=JSON.parse(document.body.dataset.ge);
-       if(ok!==(idx===0)||given!==choice.map((n,i)=>choices[i][n]).join(' · ')||!card.textContent.includes(item.explanation)||!card.textContent.includes(item.formula)||document.documentElement.scrollWidth>innerWidth+2)throw Error(id+' feedback');
+       if(ok!==(idx===0)||given!==choice.map((n,i)=>choices[i][n]).join(mode==='construir'?' → ':' · ')||!card.textContent.includes(item.explanation)||!card.textContent.includes(item.formula)||document.documentElement.scrollWidth>innerWidth+2)throw Error(id+' feedback');
        return {choice,ok};
       });
       return {id,mode,content_sha256,paths};

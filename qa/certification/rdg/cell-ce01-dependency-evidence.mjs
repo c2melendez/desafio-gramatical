@@ -213,7 +213,12 @@ async function observeCellCE01(){
  const reference=nodeIdentity&&reviewInputs.every(p=>readFileSync(p).equals(atCheckout(p)))?
   currentCellGraph(graph,files,runtime):null;
  const currentOnly=reference?.authority==='NODE_IDENTITY_OBSERVATION_ONLY';
- if(currentOnly&&producerBound&&pinsMatch){
+ // A GE-only import can retain the two independently rechecked claims.
+ // Keep bound above strict: this does not restore transitive historical identity.
+ const retainedPins=Object.entries(receipt.source_blob_pins).every(([path,pin])=>
+  blob(beforeGenetics(path,readFileSync(path)))===pin&&
+  blob(beforeGenetics(path,atCheckout(path),atCheckout))===pin);
+ if(currentOnly&&producerBound&&retainedPins){
   nodeIdentity.retained_assertions={reference,criterion:'B',scope:'RETAINED_ASSERTIONS_ONLY',
    records:candidates.map(recheck)};
  }
