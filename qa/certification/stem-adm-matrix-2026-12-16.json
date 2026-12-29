@@ -5225,6 +5225,26 @@
         "rate": null,
         "c09": "OPEN",
         "next": "Verificar cola integrada y conservar evidencia de publicación. Recuperar las 14 posiciones PAA sin copiar dictámenes."
+      },
+      "pages_impact": {
+        "date": "2026-12-28",
+        "consumer": "AP-03",
+        "writer": "adm/vocabulario-450-e1-23b61626",
+        "observed": "e2522b6288346681dee1822db715f3c71ba8a627",
+        "ci": 52414233985,
+        "verification_job": 162133827253,
+        "stage": "G-ACTION",
+        "pages_build": 162133580113,
+        "before": "REVIEW",
+        "changed": [
+          ".github/workflows/pages-docente.yml"
+        ],
+        "prior": "93d9e91185686cfba77f607d1d79d8904d0d1c8a07f47f76e304116286c3de2f",
+        "reviewed": "44f53ff88d3bcabc54646635a9b5e9cab2013d0debb98d9a493e69935571cb02",
+        "inventory_450": "695e3105bdcc751f67e07907bdd729b154a961e1ca6c1315c8451cb8ee6d5f11",
+        "candidate_after": "KEEP_DISTINCT_OBLIGATIONS",
+        "reuse_authorized": false,
+        "new_pass": 0
       }
     }
   },
