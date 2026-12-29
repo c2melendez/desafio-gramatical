@@ -9349,5 +9349,95 @@
         "receipt": "inference_m1"
       }
     }
+  },
+  "in_c09_e1": {
+    "date": "2026-12-28",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "consumer": "AP",
+    "branch": "main",
+    "observed_sha": "fba154b314385b40d36d9cd8060631eb4037ea25",
+    "authority": "ADM y STEM v2.2 · 0a59a638 · 7.11",
+    "scope": "ESPANOL-01-INFERENCIAS",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "receipt": "qa/certification/evidence/ADM-ESPANOL-01-in-c09-pages-e1.json",
+    "sha256": "5006c92f84b314d43da9f60608f7c885ae7f6f56bbd20f352e9ce9335f7997ec",
+    "cohort": "a3bc28f4f12fdb964ad4d60857fd2bab57267e28a08f74cbbef8e99883de10bf",
+    "checkout": "fba154b314385b40d36d9cd8060631eb4037ea25",
+    "ci": 52444641672,
+    "pages": 52445905651,
+    "artifact": 18112044279,
+    "baseline": 18111684691,
+    "queue": [
+      450,
+      0
+    ],
+    "new_pass": 450,
+    "publication_delta": 0,
+    "coordinator": "52398595690 · 18092853675 · 40+35 únicos · PLAY eb236dd5 y SIM 8e2bfc7f preceden al corte. Sin REUSE. policy 18092123411 DEP-05. Reconciliación transversal pendiente.",
+    "pace": "18093576317 MEASURE sin ventana comparable. Play archive too large. MEASURE_AND_CONTINUE. Coste, tasa, cola temporal y retrabajo UNKNOWN.",
+    "finding": "H11-10 / H14-03 / H15-03 · M1 sin adjudicar. M2 cotejo E1 individual, tres objetivos, transferencia y exclusividad. Conservar 7 cierres. Revalidar cambios de contenido, interfaz, oráculo o contrato. Sin dictamen docente ni empírico.",
+    "projection": "PENDING_STEM_SYNC",
+    "tests": "vitest run src/test/inference-c09.test.ts",
+    "pair_sha256": "0a8fdb3154aa7459218a2ed221f03b8a1612c0d0fae79bdbe37741d112c2aeaa",
+    "source_blobs": {
+      "src/lib/reading.ts": "cf426239d0ab794271645ca20edaefbbb7a07fcb",
+      "src/lib/inference-contrast.ts": "4a1b1e6bf8250b2207c17c93d79894d7160912bc",
+      "src/lib/rdg/inference-candidate.ts": "529228b4acc7b7f0640dbdad9f396401f2999b14",
+      "src/test/inference-450-certification.test.ts": "3f6c50cc012dee564c426d1b6cb0a35ad6c0dffa",
+      "qa/certification/rdg/inference-450-certification.mjs": "30a707731e60fbcf6d0e6b49b0637fa09ecfdc1d",
+      "qa/certification/rdg/evidence/ESPANOL-01-Inferencias-contrast.json": "17ef7983e7c50df3c537ec9910e1e4fa5d924050",
+      "qa/certification/rdg/contracts/ESPANOL-01-Inferencias-R1.json": "c3a0d51ca041aa97c5c5896445d555a4a800ee46",
+      "qa/certification/rdg/plans/ESPANOL-01-Inferencias.json": "ca908911596c1cb64ad7a71086b95c70d5635fdd",
+      "qa/certification/rdg/incremental-index.mjs": "6a714b31d22d865780d279943759b4e32c2af80c",
+      "qa/certification/rdg/selections/ESPANOL-01-Inferencias-450.json": "378c42c85995e6b8a866f1f1bad239a7ff0f5e5b",
+      "src/lib/inference-transfer.ts": "c6848adcf09bf7b3b0f54f8753160624e3398922",
+      "src/components/games/TeacherGameReview.tsx": "df7c4c1daafe03e1b7115248ea84817183b9d031",
+      "scripts/audit-shared-review-browser.mjs": "dfc090c259158d9f2573fee3ba7040b8270dbeeb",
+      "qa/certification/rdg/evidence/ESPANOL-01-Inferencias-450-pass.json": "4c88f787d62a1852a55b8c159aea24c763fa706d",
+      "qa/certification/rdg/vocabulary-r242.mjs": "3537a28271c8b2aec0e5d6115925da783d0ac408",
+      "qa/certification/rdg/vocabulary-r252-admission.mjs": "db7f983202f775c9920ac1f6d62b55c85f1a45a3",
+      "src/test/inference-c09.test.ts": "69216eba0e67206c6fcb77c5b7f7d8287a63996f",
+      "qa/certification/rdg/inference-admission.mjs": "e8bcac83a524176be83cbf663657480fd2e35333"
+    }
+  },
+  "stem_revalidation_in_c09_fba154b3": {
+    "mechanisms": {
+      "STEM-03": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "in_c09_e1",
+        "cohort": "a3bc28f4f12fdb964ad4d60857fd2bab57267e28a08f74cbbef8e99883de10bf"
+      },
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "in_c09_e1",
+        "cohort": "a3bc28f4f12fdb964ad4d60857fd2bab57267e28a08f74cbbef8e99883de10bf"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "in_c09_e1",
+        "cohort": "a3bc28f4f12fdb964ad4d60857fd2bab57267e28a08f74cbbef8e99883de10bf"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "in_c09_e1",
+        "cohort": "a3bc28f4f12fdb964ad4d60857fd2bab57267e28a08f74cbbef8e99883de10bf"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "in_c09_e1",
+        "cohort": "a3bc28f4f12fdb964ad4d60857fd2bab57267e28a08f74cbbef8e99883de10bf"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "in_c09_e1",
+        "cohort": "a3bc28f4f12fdb964ad4d60857fd2bab57267e28a08f74cbbef8e99883de10bf"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "in_c09_e1",
+        "cohort": "a3bc28f4f12fdb964ad4d60857fd2bab57267e28a08f74cbbef8e99883de10bf"
+      }
+    }
   }
 }

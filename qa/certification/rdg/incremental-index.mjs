@@ -180,6 +180,11 @@ function materializeArithmetic(data,read,topic,observations){
 
 export async function readNativeLedger(path,read=path=>readFileSync(path)){
  const bytes=read(path),data=JSON.parse(bytes);
+ if(path==='qa/certification/rdg/evidence/ESPANOL-01-Inferencias-450-pass.json'){
+  need(hash(bytes)==='bd476843bf8ddc447f1ac38e7a696c86e81b6724d61bfe425952a9e11d0b7089','Inferencias decision drift');
+  const {materializeIN}=await import('./inference-admission.mjs');
+  return materializeIN(data);
+ }
  if(path==='qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252-pass.json'){
   need(hash(bytes)==='78b3cd9517b37fa2656e74336f24a534ee68a00ffcbf175062a74a270c7bda96','R252 decision drift');
   const {materializeVC}=await import('./vocabulary-r252-admission.mjs');
@@ -260,16 +265,18 @@ async function materializeCellR230(data,read){
 
 // The historical admission module is pinned by CE01 and accepts Render only.
 // This scoped adapter consumes the same native dossiers and materialized rows.
-export function admitVocabularyPages(index,dossiers,records,publication,context,rows=null){
+export function admitVocabularyPages(index,dossiers,records,publication,context,rows=null,subtopic='Vocabulario en contexto'){
+ const inference=subtopic==='Inferencias';
+ need(inference?rows?.size===450:subtopic==='Vocabulario en contexto','invalid reading profile');
  const matches=r=>{
   const item=rows.get(r.id);
   return item&&r.content_hash===item.content_sha256&&r.level===item.item.level&&r.mode===item.mode&&
    JSON.stringify(r.objective_ids)===JSON.stringify(item.objectives)&&r.PF==='NO_APLICA_JUEGOS'&&
-   r.evidence_refs.includes('qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
+   r.evidence_refs.includes(inference?'qa/certification/rdg/inference-450-certification.mjs':'qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
  };
   const p=publication;
   need(context.scope==='ESPANOL-01'&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.11'&&
-   records.length>0&&records.every(r=>r.subtema==='Vocabulario en contexto'&&(rows?matches(r):/^m[23]-reading-vocabulario-en-contexto-quiz-/.test(r.id)))&&
+   records.length>0&&records.every(r=>r.subtema===subtopic&&(rows?matches(r):/^m[23]-reading-vocabulario-en-contexto-quiz-/.test(r.id)))&&
    [p.pr_ci,p.production_ci,p.production_ci_job,p.browser_job,p.pages_run,p.pages_build,p.pages_deploy,p.artifact].every(n=>Number.isSafeInteger(n)&&n>0)&&
    p.pr_ci_status==='SUCCESS'&&p.production_ci_status==='SUCCESS'&&p.build_status==='SUCCESS'&&p.deploy_status==='SUCCESS'&&
    p.workflow==='pages-docente.yml'&&p.branch==='main'&&p.revision_docente===p.published_sha&&p.published_sha===p.checkout&&

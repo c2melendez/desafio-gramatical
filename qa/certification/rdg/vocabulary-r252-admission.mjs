@@ -13,10 +13,11 @@ export const ledger=root+'evidence/ESPANOL-01-Vocabulario-R252-pass.json';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const json=file=>JSON.parse(readFileSync(file));
 
-export function confirmVocabulary(report,checkout,items){
- const triples=items.filter(x=>x.item.sourceContrast);
- const ordinary=items.filter(x=>!x.item.sourceContrast);
- assert.equal(triples.length,29);
+export function confirmVocabulary(report,checkout,items,inference=false){
+ const triple=x=>x.item.sourceContrast&&(!inference||x.item.id.startsWith('m3-'));
+ const triples=items.filter(triple);
+ const ordinary=items.filter(x=>!triple(x)).map(x=>inference&&x.item.sourceContrast?{...x,item:{...x.item,options:x.item.sourceContrast.options}}:x);
+ assert.equal(triples.length,inference?50:29);
  assert.equal(report.records.length,items.length*2);
  const ids=new Set(ordinary.map(r=>r.item.id));
  const paths=confirmR244Browser({...report,records:report.records.filter(r=>ids.has(r.id))},checkout,ordinary);
@@ -35,7 +36,7 @@ export function confirmVocabulary(report,checkout,items){
   }
   paths.set(q.id,rows.reduce((n,r)=>n+r.paths.length,0));
  }
- assert.equal(paths.size,414);
+ assert.equal(paths.size,inference?450:414);
  return paths;
 }
 
