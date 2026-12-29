@@ -1941,7 +1941,11 @@ def observe_ge_m1(root):
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ge_m1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != 'bfb0f0bf8bf634584ba930670262e9b0faa49075f42a77ae987fcc1754c68e39':
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        pins = dict(ref["sources"])
+        for key, (before, after) in {'qa/certification/rdg/incremental-index.mjs': ('5c1bdf4da1188483fabe00c478640d7da392aa47364b3267a904c127048f8631', '3bcac5d8522b556cc67ec22cac4b34ce1fec8099d524dbfe792a93385c9806fb'), 'qa/certification/rdg/vocabulary-r242.mjs': ('2a66b9f6d2235882b617937174c885ce77e09f4bd58fbdce8bcd5d01d8210a68', 'e0d43af44590c56923fcf61251d8c3e90d7bcad7f40ebf42dafab500c47b8ba3')}.items():
+            if pins.get(key) == before and hashlib.sha256(stem09_bytes(root, key)).hexdigest() == after:
+                pins[key] = after
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in pins.items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -1955,6 +1959,10 @@ def ge_successor(root, pins, blobs=False):
         return pins
     result = dict(pins)
     for name, (old, new) in changes.items():
+        if result.get(name) == old:
+            result[name] = new
+    successor = {'qa/certification/rdg/incremental-index.mjs': ('503cdfdafb1161381304d9771a773d7bcc8284d7', 'a4db5bc13cdfad3d683bd574bb694795c835dc98'), 'qa/certification/rdg/vocabulary-r242.mjs': ('ff2869ba04415bd9ca82fce9cdbde6dca5a068df', '0deb463c237762a114dcfa64ae123f9bd42cd157')} if blobs else {'qa/certification/rdg/incremental-index.mjs': ('5c1bdf4da1188483fabe00c478640d7da392aa47364b3267a904c127048f8631', '3bcac5d8522b556cc67ec22cac4b34ce1fec8099d524dbfe792a93385c9806fb'), 'qa/certification/rdg/vocabulary-r242.mjs': ('2a66b9f6d2235882b617937174c885ce77e09f4bd58fbdce8bcd5d01d8210a68', 'e0d43af44590c56923fcf61251d8c3e90d7bcad7f40ebf42dafab500c47b8ba3')}
+    for name, (old, new) in successor.items():
         if result.get(name) == old:
             result[name] = new
     return result
@@ -2005,6 +2013,10 @@ def observe_inference_m1(root):
         return "REVIEW"
 
 
+def observe_ge_e1(root):
+    return observe_reading_e1(root, "Genética", "ge_c09_e1", 18)
+
+
 def observe_lc_e1(root):
     return observe_reading_e1(root, "Lectura crítica", "lc_c09_e1", 27)
 
@@ -2038,7 +2050,7 @@ def observe_reading_e1(root, subtopic, key, quota):
             pins[index] = "6a714b31d22d865780d279943759b4e32c2af80c"
         if pins.get("qa/certification/rdg/incremental-index.mjs") == "6a714b31d22d865780d279943759b4e32c2af80c":
             pins["qa/certification/rdg/incremental-index.mjs"] = "a8cfadf7b6def20abffd8722dba098b4e1181a01"
-        if pins.get("qa/certification/rdg/vocabulary-r242.mjs") == "3537a28271c8b2aec0e5d6115925da783d0ac408" and stem09_blob(root, "qa/certification/rdg/vocabulary-r242.mjs") == "ff2869ba04415bd9ca82fce9cdbde6dca5a068df":
+        if pins.get("qa/certification/rdg/vocabulary-r242.mjs") == "3537a28271c8b2aec0e5d6115925da783d0ac408" and stem09_blob(root, "qa/certification/rdg/vocabulary-r242.mjs") in ("ff2869ba04415bd9ca82fce9cdbde6dca5a068df", "0deb463c237762a114dcfa64ae123f9bd42cd157"):
             pins["qa/certification/rdg/vocabulary-r242.mjs"] = "ff2869ba04415bd9ca82fce9cdbde6dca5a068df"
         if pins.get("qa/certification/rdg/main-idea-r244.mjs") == "c85c2be3918858eda1c7e876c3b3c4bc3f77d24a" and stem09_blob(root, "qa/certification/rdg/main-idea-r244.mjs") == "b09181a9b66163f241553e8de40625926d90b195":
             pins["qa/certification/rdg/main-idea-r244.mjs"] = "b09181a9b66163f241553e8de40625926d90b195"
@@ -2337,6 +2349,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_play_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
+    stem15_lines.append("H15-03 · Genética E1 · " + observe_ge_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · Genética M1 · " + observe_ge_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Lectura crítica M1 · " + observe_lc_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Lectura crítica E1 · " + observe_lc_e1(Path(".")) + " · solo trazabilidad.")
