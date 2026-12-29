@@ -1933,6 +1933,14 @@ def stem15_bound(root):
 
 
 def observe_ip_e1(root):
+    return observe_reading_e1(root, "Idea principal", "ip_c09_e1", 27)
+
+
+def observe_vc_e1(root):
+    return observe_reading_e1(root, "Vocabulario en contexto", "vc_c09_e1", 18)
+
+
+def observe_reading_e1(root, subtopic, key, quota):
     """Trace the current RDG cursor, including sparse checkouts. No dispatch."""
     import hashlib
     def read(name):
@@ -1942,15 +1950,15 @@ def observe_ip_e1(root):
         if cursor != "qa/certification/rdg/continuity-v244.json":
             return "NO_VERIFICADO"
         current = json.loads(read(cursor))
-        front = next(f for f in current["fronts"] if f["scope"]["subtopic"] == "Idea principal")
+        front = next(f for f in current["fronts"] if f["scope"]["subtopic"] == subtopic)
         if front.get("c09") != "PASS":
             return "NO_VERIFICADO"
         r = front["c09_integral_receipt"]
-        ref = json.loads(read("qa/certification/stem-adm-matrix-2026-12-16.json"))["ip_c09_e1"]
+        ref = json.loads(read("qa/certification/stem-adm-matrix-2026-12-16.json"))[key]
         pair = r["paa"]
         if (front["rdg_status"] != "RDG_READY" or front["registered_pass"] != 450 or
                 r["decision"] != "PASS" or r["full_exam_enabled"] is not False or
-                [r["games"], r["study"], r["simulacro"]] != [450, 150, 27] or
+                [r["games"], r["study"], r["simulacro"]] != [450, 150, quota] or
                 pair["pages"]["marker"] != pair["checkout"] or pair["ci"]["checkout"] != pair["checkout"] or
                 pair["pages"]["conclusion"] != "success" or pair["ci"]["conclusion"] != "success" or
                 pair["sha256"] != ref["sha256"] or
@@ -2242,6 +2250,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_play_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
+    stem15_lines.append("H15-03 · VC E1 · " + observe_vc_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · ESPANOL-01 · trazabilidad E1 " + observe_ip_e1(Path(".")) + " · sin dictamen del auditor.")
 
     runs_new = [r for r in runs if r["_new_sha"]]
