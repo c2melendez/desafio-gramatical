@@ -1,7 +1,7 @@
 import {useMemo,useState,type ComponentProps} from "react";
 import type {Level,Mode} from "@/lib/grammar";
 import {mathM3R197CandidatePool} from "@/lib/math-m3";
-import {scienceCE01FullCandidatePool} from "@/lib/science-cell-ce01-provider";
+import {scienceCE01FullCandidatePool} from "@/lib/science-ge-provider";
 import {R173_PREDECESSORS} from "@/lib/math-operations-r173-candidate";
 import {MathExerciseCard} from "@/components/games/MathExerciseCard";
 import {MathExerciseCardR181} from "@/components/games/MathExerciseCardR181";

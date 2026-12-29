@@ -1120,7 +1120,8 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  assert.equal(expectedManifest,readFileSync('package.json','utf8'));
  const workflow='.github/workflows/ci.yml';
  const historicalCI=execFileSync('git',['show',receipt.checkout+':'+workflow]);
- const read=path=>path==='package.json'?manifest:path===workflow?historicalCI:readFileSync(path);
+ const {beforeGenetics}=await import('./route-scope-compatibility.mjs');
+ const read=path=>path==='package.json'?manifest:path===workflow?historicalCI:beforeGenetics(path,readFileSync(path));
  const {scienceCE01FullCandidatePool}=await import('../../../src/lib/science-cell-ce01-provider.ts');
  const {SCIENCE_LEVELS}=await import('../../../src/lib/science-m1.ts');
  const live=new Map(SCIENCE_LEVELS.flatMap(level=>scienceCE01FullCandidatePool('Biología','Célula',level,'clasificar')).map(q=>[q.id,q]));
@@ -1142,7 +1143,7 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  assert.deepEqual([...Object.keys(current.files),...reviewInputs].sort(),Object.keys(proof.dependencies).sort());
  assert.ok(reviewedNodeManifestPair(proof.dependencies['package.json'],current.files['package.json'].sha256));
  for(const path of Object.keys(proof.dependencies)){
-  const actual=sha256(readFileSync(path));
+  const actual=sha256(beforeGenetics(path,readFileSync(path)));
   const expected=path==='package.json'?current.files[path].sha256:proof.dependencies[path];
   if(path==='.github/workflows/ci.yml')assert.ok(reviewedM4Pair(expected,actual));
   else assert.equal(actual,expected,path);
@@ -1152,6 +1153,9 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
   assert.ok(live.has(row.id));
   assert.equal(sha256(JSON.stringify(live.get(row.id))),row.content_sha256,row.id);
   assert.equal(historical.get(row.id)?.successor,row.content_sha256,row.id);
+ }
+ for(const target of ['src/routes/naturales.tsx','scripts/inventory-items.mjs','src/lib/science-ge-provider.ts']){
+  assert.equal(observeCE01NodeIdentity(bytes,{...current,read:p=>p===target?Buffer.from('changed'):readFileSync(p)}),null);
  }
  const nodeOnly=observeCE01NodeIdentity(bytes,current);
  assert.equal(nodeOnly.matching_models,9);

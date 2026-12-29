@@ -19,7 +19,7 @@ import { writingPool } from '../src/lib/writing.ts';
 import {mathM3ActivePool,mathM3PublishedPool,mathM3CurrentPool,mathM3RuntimePool,mathM3LivePool,mathM3R197CandidatePool} from '../src/lib/math-m3.ts';
 import {scienceR205LivePool} from "../src/lib/science-cell-r205-activation.ts";
 import {scienceR229CandidatePool} from "../src/lib/science-cell-r229-provider.ts";
-import {scienceCE01FullCandidatePool} from "../src/lib/science-cell-ce01-provider.ts";
+import {scienceCE01FullCandidatePool} from "../src/lib/science-ge-provider.ts";
 import {scienceM3Pool} from '../src/lib/science-m3.ts';
 import {socialM3Pool} from '../src/lib/social-m3.ts';
 import {softM3Pool} from '../src/lib/soft-m3.ts';
@@ -27,7 +27,7 @@ import {softM3Pool} from '../src/lib/soft-m3.ts';
 export function pool(row,historical=false,revision='current') {
   const {area,topic,subtopic,mode,level}=row;
   if(area==='matematicas')return (historical?mathM3ActivePool:revision==='R103'?mathM3PublishedPool:revision==='R114'?mathM3CurrentPool:revision==='R222'?mathM3R197CandidatePool:['R141','R205'].includes(revision)?mathM3LivePool:mathM3RuntimePool)(topic,subtopic,level,mode);
-  if(area==='naturales')return (!historical&&revision==='CE01'?scienceCE01FullCandidatePool:!historical&&revision==='R229'?scienceR229CandidatePool:['R205','R222'].includes(revision)&&!historical?scienceR205LivePool:scienceM3Pool)(topic,subtopic,level,mode);
+  if(area==='naturales')return (!historical&&(revision==='CE01'||subtopic==='Genética')?scienceCE01FullCandidatePool:!historical&&revision==='R229'?scienceR229CandidatePool:['R205','R222'].includes(revision)&&!historical?scienceR205LivePool:scienceM3Pool)(topic,subtopic,level,mode);
   if(area==='sociales')return socialM3Pool(topic,subtopic,level,mode);
   if(area==='blandas')return softM3Pool(topic,subtopic,level,mode);
   if(area!=='espanol')return [];

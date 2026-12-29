@@ -8084,7 +8084,7 @@
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/NATURALES-01-Genetica.json",
       "contract_path": "qa/certification/rdg/contracts/NATURALES-01-Genetica-R1.json",
-      "next_action": "Reutilizar Repaso y candidatos de Genética ya existentes. Reconciliar los seis candidatos independientes de PAA #43 y el lote Estudio con objetivos, oráculos y familias; no inferir rol reservado ni PASS de la publicación técnica.",
+      "next_action": "Recuperar Genética M1 de Play y PAA #433. Verificar la identidad de 450 Juegos, 150 prácticas y 18 reservas y M4 sobre los dos anchos. Revisar A–H y las ocho transferencias. Sin admisión por CI.",
       "c09": "OPEN"
     },
     {
@@ -11090,5 +11090,9 @@
     "sha256": "34a83422a18c1b481f097370242ac9bb8c9f8e3615ec9bb59ce975b2af4bad1d",
     "observed_sha": "a90d4a19a2ccf656b3e68b9fbd184a1a5f830c03",
     "continuity": "Noveno C09 tras Inferencias. Verificar integración bilateral, Pages y proyección STEM. Examen deshabilitado."
+  },
+  "ge_m1": {
+    "previous": "Reutilizar Repaso y candidatos de Genética ya existentes. Reconciliar los seis candidatos independientes de PAA #43 y el lote Estudio con objetivos, oráculos y familias; no inferir rol reservado ni PASS de la publicación técnica.",
+    "receipt": "qa/certification/stem-adm-matrix-2026-12-16.json#ge_m1"
   }
 }

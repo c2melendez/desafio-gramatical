@@ -19,7 +19,20 @@ const routes={geneticsNext:GENETICS_TRANSFER_CANDIDATE,independence:INDEPENDENCE
 const q=new URLSearchParams(location.search),scope=q.get("route")??"";
 const app=createRoot(document.getElementById("app")!);
 
-if(scope==="price-repair"){
+import {ScienceExerciseCard} from "../src/components/games/ScienceExerciseCard";
+import type {ScienceItem} from "../src/lib/science-m1";
+import {flushSync} from "react-dom";
+if(scope==="ge-card"){
+ let serial=0;
+ Object.assign(window,{
+  geMount(item:ScienceItem){
+   document.body.removeAttribute("data-ge");
+   flushSync(()=>app.render(<ScienceExerciseCard key={++serial} item={item} isLast onNext={()=>{}}
+    onResult={(ok,given)=>{document.body.dataset.ge=JSON.stringify({ok,given})}}/>));
+  },
+  geClick(button:HTMLButtonElement){flushSync(()=>button.click())}
+ });
+}else if(scope==="price-repair"){
  let round=0;
  window.addEventListener("price-repair",event=>{
   const item=(event as CustomEvent<ProportionsGameCandidate>).detail;
