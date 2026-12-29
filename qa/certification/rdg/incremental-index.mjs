@@ -195,6 +195,11 @@ export async function readNativeLedger(path,read=path=>readFileSync(path)){
   const {materializeIN}=await import('./inference-admission.mjs');
   return materializeIN(data);
  }
+ if(path==='qa/certification/rdg/evidence/SOCIALES-01-Independencia-450-pass.json'){
+  need(hash(bytes)==='41b9c263c066db7920bafad66e06a743647e4a6903477fe28baf78853ad2ac20','Independencia decision drift');
+  const {materializeIH}=await import('./ih-admission.mjs');
+  return materializeIH(data);
+ }
  if(path==='qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252-pass.json'){
   need(hash(bytes)==='78b3cd9517b37fa2656e74336f24a534ee68a00ffcbf175062a74a270c7bda96','R252 decision drift');
   const {materializeVC}=await import('./vocabulary-r252-admission.mjs');
@@ -276,16 +281,16 @@ async function materializeCellR230(data,read){
 // The historical admission module is pinned by CE01 and accepts Render only.
 // This scoped adapter consumes the same native dossiers and materialized rows.
 export function admitVocabularyPages(index,dossiers,records,publication,context,rows=null,subtopic='Vocabulario en contexto'){
- const ge=subtopic==='Genética',critical=subtopic==='Lectura crítica',inference=ge||critical||subtopic==='Inferencias';
+ const ih=subtopic==='Independencia',ge=subtopic==='Genética',critical=subtopic==='Lectura crítica',inference=ih||ge||critical||subtopic==='Inferencias';
  need(inference?rows?.size===450:subtopic==='Vocabulario en contexto','invalid reading profile');
  const matches=r=>{
   const item=rows.get(r.id);
   return item&&r.content_hash===item.content_sha256&&r.level===item.item.level&&r.mode===item.mode&&
    JSON.stringify(r.objective_ids)===JSON.stringify(item.objectives)&&r.PF==='NO_APLICA_JUEGOS'&&
-   r.evidence_refs.includes(ge?'qa/certification/rdg/ge-review.mjs':critical?'qa/certification/rdg/lc-review.mjs':inference?'qa/certification/rdg/inference-450-certification.mjs':'qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
+   r.evidence_refs.includes(ih?'qa/certification/rdg/ih-games.mjs':ge?'qa/certification/rdg/ge-review.mjs':critical?'qa/certification/rdg/lc-review.mjs':inference?'qa/certification/rdg/inference-450-certification.mjs':'qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
  };
   const p=publication;
-  need(context.scope===(ge?'NATURALES-01':'ESPANOL-01')&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.11'&&
+  need(context.scope===(ih?'SOCIALES-01':ge?'NATURALES-01':'ESPANOL-01')&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.11'&&
    records.length>0&&records.every(r=>r.subtema===subtopic&&(rows?matches(r):/^m[23]-reading-vocabulario-en-contexto-quiz-/.test(r.id)))&&
    [p.pr_ci,p.production_ci,p.production_ci_job,p.browser_job,p.pages_run,p.pages_build,p.pages_deploy,p.artifact].every(n=>Number.isSafeInteger(n)&&n>0)&&
    p.pr_ci_status==='SUCCESS'&&p.production_ci_status==='SUCCESS'&&p.build_status==='SUCCESS'&&p.deploy_status==='SUCCESS'&&
@@ -298,7 +303,7 @@ export function admitVocabularyPages(index,dossiers,records,publication,context,
    const d=byId.get(r.id),e=entries.get(r.id);
    need(e?.queue==='REVISION_SEMANTICA'&&e.content_sha256===r.content_hash&&e.live_content_sha256===r.content_hash&&d?.content_sha256===r.content_hash&&d.live_current,'Pages identity '+r.id);
    need(d.decision==='SUBMIT_NATIVE_ADJUDICATION'&&[d.pending,d.insufficient,d.conflicts,d.blockers].every(xs=>xs.length===0),'Pages incomplete dossier '+r.id);
-   need(r.area===(ge?'naturales':'espanol')&&r.tema===(ge?'Biología':'Comprensión lectora')&&(rows?matches(r):r.mode==='quiz')&&r.PC&&r.criteria_revision==='7.11'&&d.criteria.B.oracle_status==='VERIFIED'&&r.oraculo_independiente.status==='VERIFIED'&&r.oraculo_independiente.mismatches===0,'Pages oracle '+r.id);
+   need(r.area===(ih?'sociales':ge?'naturales':'espanol')&&r.tema===(ih?'Historia de Honduras':ge?'Biología':'Comprensión lectora')&&(rows?matches(r):r.mode==='quiz')&&r.PC&&r.criteria_revision==='7.11'&&d.criteria.B.oracle_status==='VERIFIED'&&r.oraculo_independiente.status==='VERIFIED'&&r.oraculo_independiente.mismatches===0,'Pages oracle '+r.id);
    need(Object.keys(r.rubric).sort().join('')==='ABCDEFGH'&&Object.entries(r.rubric).every(([k,v])=>{
     const c=d.criteria[k];
     return c.status==='ASSESSED_SUFFICIENT'&&c.score===v.score&&c.score>=3&&c.score<=4&&c.reason===v.reason&&v.reason.trim()&&r.criterion_revisions[k]===c.criteria_revision;
