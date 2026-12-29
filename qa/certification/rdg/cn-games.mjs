@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {writingPool} from '../../../src/lib/writing.ts';
 import {CONNECTORS_REVIEW as route} from '../../../src/lib/rdg/connectors-candidate.ts';
 import {readFileSync} from 'node:fs';
-const spec=JSON.parse(readFileSync('qa/certification/rdg/plans/ESPANOL-03-Conectores.json')).route_specs[0];
+const spec=JSON.parse(readFileSync('qa/certification/rdg/plans/ESPANOL-03-Conectores-R1.json')).route_specs[0];
 const clues=[
  [/desprendió porque cedió/,/^Cedió el soporte\. Por eso/],
  [/aumentar las consultas.*se mantuvo/,/^Sin embargo$/],
@@ -15,6 +15,9 @@ const clues=[
 export function reviewCN(){
  const tasks=[...route.lessons,...route.transfer];
  assert.equal(tasks.length,6);
+ const bridge=route.lessons[2].bridge.map(b=>b.text).join(' ');
+ assert.match(bridge,/Por ejemplo,.*caso de la categoría/);
+ assert.match(bridge,/Además,.*otro servicio/);
  for(const [i,q] of tasks.entries()){
   const [signal,rule]=clues[i];
   assert.match(q.prompt,signal);assert.deepEqual(q.objectiveIds,[spec.objectives[i%3].id]);
@@ -74,6 +77,8 @@ export function inspectCN(){
    const objectives=expected==='por eso'?['CN-01']:expected==='sin embargo'?['CN-02']:['CN-03'];
    if(item.steps&&item.steps[1].startsWith('En concreto'))objectives.unshift('CN-01');
    if(item.steps&&item.steps[1].startsWith('Pese'))objectives.unshift('CN-02');
+   const cell=spec.games.find(g=>g.level===level&&g.mode===mode);
+   assert.ok(objectives.every(o=>cell.objective_ids.includes(o)),item.id);
    items.push({item,mode,objectives,content_sha256:createHash('sha256').update(JSON.stringify(item)).digest('hex')});
   }
  }
