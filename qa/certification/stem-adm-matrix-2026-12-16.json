@@ -10440,11 +10440,11 @@
   "cn_m1": {
     "date": "2026-12-29",
     "branch": "main",
-    "head": "4c8e1dbe341e8c40ee88570ae7ecf64d3968d0fb",
+    "head": "7928be1d473ee2767159b95ebf23b17ad1fef6c5",
     "project": "ADM",
     "repository": "c2melendez/desafio-gramatical",
     "scope": "Play · Repaso 3+3 y 450 Juegos",
-    "observation": "Play · Repaso 3+3 y 450 Juegos · 4c8e1dbe341e8c40ee88570ae7ecf64d3968d0fb main · ADM y STEM v2.2. #49 · 105 pistas en clasificación, reconstrucción de las tres familias y 450 enunciados distintos. Corrección candidata. qa/certification/rdg/cn-games.mjs · scripts/audit-shared-review-browser.mjs · Chromium 1365 y 390, 4200 recorridos locales. 7.11 REVIEW por contenido nuevo. H11-10 y H14-03 abiertos hasta contrastar linaje, controles negativos y Pages por ID. H15-03 MEASURE_AND_CONTINUE, cero altas acreditadas en la ventana inicial. Sin serie del coordinador para esta cohorte. contract QA 52398595690 a otra revisión. Proyección programada pendiente. Sin dictamen ni H físico.",
+    "observation": "Play · Repaso 3+3 y 450 Juegos · 7928be1d473ee2767159b95ebf23b17ad1fef6c5 main · ADM y STEM v2.2. #49 · 105 pistas en clasificación, reconstrucción de las tres familias y 450 enunciados distintos. Corrección candidata. CN-STEM03-01 · 52616156193 detectó el pin desactualizado en criterion-impact.mjs tras añadir Conectores a dos listas de Pages. Se cotejó el delta y se conserva la separación de obligaciones de build y CI. Revalidar con test-incremental-index.mjs y mutaciones de cada dependencia. qa/certification/rdg/cn-games.mjs · scripts/audit-shared-review-browser.mjs · Chromium 1365 y 390, 4200 recorridos locales. 7.11 REVIEW por contenido nuevo. H11-10 y H14-03 abiertos hasta contrastar linaje, controles negativos y Pages por ID. H15-03 MEASURE_AND_CONTINUE, cero altas acreditadas en la ventana inicial. Sin serie del coordinador para esta cohorte. contract QA 52398595690 a otra revisión. Proyección programada pendiente. Sin dictamen ni H físico.",
     "pace": {
       "window": {
         "line": "ADM",
@@ -10524,16 +10524,17 @@
       }
     },
     "sources": {
-      "qa/certification/rdg/cn-games.mjs": "8648b6b728e72229ae103ca96416043faca1f770438313ea211b57cbe09b1bdf",
-      "src/lib/connector-provider.ts": "de9b62c6c0d698e592ab76d1be1c8315b4134c2a17cdce1e2ef073443ae2f2d9",
       ".github/workflows/pages-docente.yml": "5cc14437b6e8d2563f92bfb4b3a3694e13dea82173911ce3abf8ccbc21414344",
       "docs/m0-contract-lock.json": "ba759fc712375a64373af6edffe22a1bde2ae53d8467c5556a4c9863554f9078",
+      "qa/certification/rdg/cn-games.mjs": "8648b6b728e72229ae103ca96416043faca1f770438313ea211b57cbe09b1bdf",
       "qa/certification/rdg/continuity-v244.json": "37075501526a6fbae24f0fe475c28e9fd530fe2a407f9031d014e1000dc93bbb",
+      "qa/certification/rdg/criterion-impact.mjs": "071c876c4a53452ff123c23eb41b277526702b22b8523d848d87cbc33ca16e93",
       "qa/certification/rdg/route-scope-compatibility.mjs": "ca1155c8cfae3383238d4d20ea9eda475eb364f617cd736347ffc960fc9b3605",
       "scripts/audit-shared-review-browser.mjs": "73ef33b70ab966fd9d8692a1a57ff52fdb84c1be8348d80f49bfaf6e681f77db",
       "scripts/rdg-shared-review-browser-entry.tsx": "06ed368a5d12232cfc027cb11fbcc441da9b04f45e7db9334c7e54a0c41530f3",
       "src/components/games/TeacherGameReview.tsx": "2dfc6bd50dc0fcafcd517bcc3cdab8839f0a390b535eb1374dba6c105e5e249e",
       "src/components/review/ReviewEntry.tsx": "8906d0477bb9a4bc18e542ba529ba72fe6786e993c0cee4addf96e61743c4897",
+      "src/lib/connector-provider.ts": "de9b62c6c0d698e592ab76d1be1c8315b4134c2a17cdce1e2ef073443ae2f2d9",
       "src/lib/teacher-game-scopes.ts": "70dd61a6c8f5eaeea9b01f58d031f8e6be17d773c51e990af7d9db327b2228a4",
       "src/lib/writing.ts": "45176c84bafb3434d69cee50ed62d3ce3db8426dadc56946295b41e1b8fb037a",
       "src/test/writing-games.test.ts": "d194c4860a4161e9700b7728787fe92863868f632b225d19685b7f4d0b9b6ff1"
