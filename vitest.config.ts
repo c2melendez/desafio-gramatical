@@ -16,11 +16,20 @@ export default defineConfig({
     projects: [
       {
         extends: true,
+        test: {
+          name: "cell-heavy",
+          include: ["src/test/rdg-r215-cell-repair-h.test.tsx", "src/test/rdg-cell-r177-feedback.test.tsx"],
+          fileParallelism: false,
+          sequence: { groupOrder: 2 },
+        },
+      },
+      {
+        extends: true,
         test: { name: "cell-ce01", include: [ce01], sequence: { groupOrder: 0 } },
       },
       {
         extends: true,
-        test: { name: "remaining", include: ["src/**/*.{test,spec}.{ts,tsx}"], exclude: [...configDefaults.exclude, ce01], sequence: { groupOrder: 1 } },
+        test: { name: "remaining", include: ["src/**/*.{test,spec}.{ts,tsx}"], exclude: [...configDefaults.exclude, ce01, "src/test/rdg-r215-cell-repair-h.test.tsx", "src/test/rdg-cell-r177-feedback.test.tsx"], sequence: { groupOrder: 1 } },
       },
     ],
   },

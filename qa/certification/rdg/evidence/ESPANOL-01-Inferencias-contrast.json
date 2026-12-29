@@ -1,0 +1,272 @@
+[
+  {
+    "passage_sha256": "33e9f40ec2e18216454318e9aabfa4e64e0102f604d836f3f95fb1cb02530a15",
+    "cue": "La biblioteca del barrio ampliará su horario de dos a cinco tardes a p",
+    "conclusion": "visitar",
+    "reason": "Al abrir tres tardes adicionales, la biblioteca ofrece más ocasiones para asistir. La asistencia real todavía depende de que se aprovechen."
+  },
+  {
+    "passage_sha256": "4acc0cafb94db9c3d21e0ae0d3e3b7225dcbcf70510b086bdaddf498287ac1c3",
+    "cue": "Tres grupos de estudiantes sembraron frijoles en macetas similares. Du",
+    "conclusion": "influir",
+    "reason": "Aunque las macetas se parezcan, una exposición distinta a la luz puede modificar el crecimiento."
+  },
+  {
+    "passage_sha256": "2245d8396abee8a209d3c964fe1481e3add211c36eb4c7fbe35a75e35421db71",
+    "cue": "La feria de ciencias abrió el viernes con puestos de física, biología ",
+    "conclusion": "15 visitas",
+    "reason": "Al restar 45 de 60 quedan 15 visitas de diferencia. La comparación se limita a los dos puestos con registro."
+  },
+  {
+    "passage_sha256": "f86e24220bf7be9a35508dd44ed4e3f1948bacb3c2030099fbb3f8bdf5d21838",
+    "cue": "En un salón se prepararon cartas para visitar un museo. La profesora e",
+    "conclusion": "retrasar",
+    "reason": "Completar el nombre antes del envío añade un paso y puede demorar la entrega."
+  },
+  {
+    "passage_sha256": "d56294aac83b87b0898e5d740cfc599c1e70f2860e4374d76e43be2dc877a534",
+    "cue": "Los vecinos solicitaron reparar un farol que se apagaba cada noche. Un",
+    "conclusion": "mejorar",
+    "reason": "La pieza desgastada y la necesidad de sustituirla hacen razonable esperar una mejora tras la reparación."
+  },
+  {
+    "passage_sha256": "e5cdaeb909d85e0dd43fc32ab205eda42494b061c67f46b4fa3eabaf90cbdcf5",
+    "cue": "Un grupo observó que varias plantas del vivero tenían hojas secas. La ",
+    "conclusion": "regular",
+    "reason": "Las hojas secas y el poco riego justifican probar una pauta más regular antes de concluir que hay otra causa."
+  },
+  {
+    "passage_sha256": "5268f4fdd004c788f5a569a2bd963bbfee511db780c2955864127491ed54c596",
+    "cue": "Los estudiantes encontraron una calle cerrada por trabajos de reparaci",
+    "conclusion": "afectar",
+    "reason": "El cierre de la calle obligó a cambiar el recorrido, lo que puede alterar la hora de llegada."
+  },
+  {
+    "passage_sha256": "28038e2b132de3b29b2fedbe7530de5637fc8cb227b8888284cfcbdbba5fe31b",
+    "cue": "En un mercado, tres comerciantes comenzaron a ofrecer bolsas de tela. ",
+    "conclusion": "interés",
+    "reason": "Llevar bolsas propias y preguntar por descuentos son señales de interés por reducir el uso de desechables."
+  },
+  {
+    "passage_sha256": "dc61fd883f747e3715bf708ac8134f0065172b33662a66cfe46ad95719d7709b",
+    "cue": "El coro escolar comenzó a practicar una canción nueva y varias voces s",
+    "conclusion": "ritmo podría",
+    "reason": "Si las voces se adelantan, trabajar el pulso puede ayudar a que entren a tiempo."
+  },
+  {
+    "passage_sha256": "f1be89d2d418779811e558c8b3d2204b7454123d0b0d7b912c0bbc2fc5da7365",
+    "cue": "Un vendedor puso mangos y naranjas a diferentes precios según su tamañ",
+    "conclusion": "precio y",
+    "reason": "Se vendieron más naranjas, pero tamaño y precio cambiaban. Cualquiera de esas diferencias podría orientar la elección."
+  },
+  {
+    "passage_sha256": "6b8fd36cd7fd13feb42367cb1e1e372f980623f342f6076bab3a50f22527bd01",
+    "cue": "Dos centros incorporaron clubes voluntarios de lectura. En el centro A",
+    "conclusion": "absoluta",
+    "reason": "A ganó doce puntos y B seis. Sin una escala común, la mayor diferencia numérica no establece la superioridad del programa."
+  },
+  {
+    "passage_sha256": "8baa2134a0eeb415301b1c2d5c3615437f7b512f6d4b84ffd0ca91f6559ed91e",
+    "cue": "Una municipalidad registró consumos de agua antes y después de instala",
+    "conclusion": "aisló",
+    "reason": "Los tres consumos bajaron, pero el clima y las campañas cambiaron a la vez. No se puede separar el aporte de cada factor."
+  },
+  {
+    "passage_sha256": "e21d73ccce3c5e03eec253450bfa63fe65d999adb92836aaea7bbd632a8ae293",
+    "cue": "Un museo recopiló fotografías, testimonios y documentos sobre una cele",
+    "conclusion": "aclarar",
+    "reason": "Dos fechas incompatibles requieren otra referencia cercana al acontecimiento para evaluar cada recuerdo."
+  },
+  {
+    "passage_sha256": "fa161ac00f7137656c03c017b0db8968aa962544bb9bd77499417cbbe4ecf6c3",
+    "cue": "Una ciudad instaló puntos para cargar bicicletas eléctricas. Durante e",
+    "conclusion": "oferta",
+    "reason": "Un mayor número de estaciones permite acumular más recargas aun si cada punto atiende al mismo número de personas."
+  },
+  {
+    "passage_sha256": "3b031135b6114e5881ce7dda50d546b037e9a1118dbc18320f79b565daaa49da",
+    "cue": "Una editorial invitó a jóvenes a enviar cuentos a una antología. Recib",
+    "conclusion": "difusión",
+    "reason": "Una convocatoria que llega a más escuelas de una zona crea más oportunidades de envío allí."
+  },
+  {
+    "passage_sha256": "40d21f065f59f140513c98cc751f78f3cf2239ceb9d760ad6aa6385ecc87ac3d",
+    "cue": "Un taller empezó con treinta inscritos y terminó con veintidós partici",
+    "conclusion": "representar",
+    "reason": "Los veintidós resultados finales omiten a ocho personas cuya experiencia podría ser distinta."
+  },
+  {
+    "passage_sha256": "d4f7fe3335026a6a492da92b2dcdd94684b88ac891b080ee92b5e1133dc00f2b",
+    "cue": "Dos fotos del puerto parecían mostrar un cambio importante de altura e",
+    "conclusion": "cámara",
+    "reason": "El ángulo de observación altera la altura aparente. Conviene comparar tomas equivalentes."
+  },
+  {
+    "passage_sha256": "4e830be0091c3c90ff9346a89277f07ed2ee94fc27b6514bd4d704f668840ba8",
+    "cue": "Dos cursos rindieron exámenes de ciencias en semanas distintas. Las pr",
+    "conclusion": "habilidades",
+    "reason": "Si las tareas de los exámenes difieren, dos notas iguales pueden reflejar destrezas distintas."
+  },
+  {
+    "passage_sha256": "61233791f906f9e4a672319a85558cfbced708d8316663694c34522ec735ad9f",
+    "cue": "Una oficina postal informó menos entregas tardías después de reorganiz",
+    "conclusion": "contribuir",
+    "reason": "Con menos paquetes que repartir, es posible terminar antes incluso sin modificar la ruta."
+  },
+  {
+    "passage_sha256": "b51ab20a5b37b8856c803bbde30d49cf5d2ff35997a0c8ad161ab3cac85ad424",
+    "cue": "Un equipo contó peces cerca de una desembocadura durante seis mañanas.",
+    "conclusion": "nocturnos",
+    "reason": "Se observó el lugar por la mañana. Otra franja horaria podría captar actividad que quedó fuera del registro."
+  },
+  {
+    "passage_sha256": "2c8901c0ffed037a79032a48bda7fe306197ca34218b865cd43d571d3a33a6ed",
+    "cue": "Un municipio plantó árboles en una plaza y posteriormente registró men",
+    "conclusion": "explicación",
+    "reason": "La plantación coincidió con otros cambios en la plaza. La comparación temporal no separa los efectos."
+  },
+  {
+    "passage_sha256": "198ca4f40ac6ddb2e6d6cb7b5534486bfeaef8ad0c41b88ca49b826b881d6da4",
+    "cue": "Dos periódicos describieron de forma distinta una protesta histórica. ",
+    "conclusion": "garantizar",
+    "reason": "Una crónica cercana puede reflejar intereses de su autor. El momento de publicación no resuelve la discrepancia."
+  },
+  {
+    "passage_sha256": "cbcb5523ea199168ec304829a3dd6773d3869fe03e6ecb468fa3178ff4d0e09b",
+    "cue": "Dos colegios crearon clubes de lectura voluntarios. Quienes asistieron",
+    "conclusion": "selección",
+    "reason": "Los grupos ya diferían al comienzo. Parte de la distancia final podría proceder de esa diferencia previa."
+  },
+  {
+    "passage_sha256": "6541774513331f3ef5ea740cebc48c9fc9da8aac0aba3f1e025bd356eed305ff",
+    "cue": "La feria vendió más artesanías durante un fin de semana con conciertos",
+    "conclusion": "contribuido",
+    "reason": "El concierto pudo atraer público y el horario ampliado dio más tiempo para comprar. Ambas vías son compatibles."
+  },
+  {
+    "passage_sha256": "ebbe6d3de8ed58d18d942149e79d6999b36dfdb2af69b137225024349a71ddd7",
+    "cue": "Una asociación actualizó un mapa de rutas de evacuación tras observar ",
+    "conclusion": "dificultar",
+    "reason": "La obra motivó una ruta alternativa, indicio de que el paso anterior podría verse afectado."
+  },
+  {
+    "passage_sha256": "36a62fd0d14dc6bfd8be2f48ce1f835dd43bf575a6c86cb99e9c9ea31d6a3215",
+    "cue": "En una investigación con 240 estudiantes, quienes eligieron tutorías v",
+    "conclusion": "3 puntos",
+    "reason": "Un grupo ganó seis puntos y el otro tres. La diferencia entre mejoras es tres, pero se eligió participar y eso limita la atribución causal."
+  },
+  {
+    "passage_sha256": "6e44b49312ce02537c79a341f3eb0e65c1eae557b0ff7e36e6d2613612ea31d4",
+    "cue": "Un municipio costero registró más avisos de inundación tras ampliar el",
+    "conclusion": "detección",
+    "reason": "Una alerta más amplia capta más episodios y también pueden cambiar las inundaciones reales. Los avisos mezclan ambas posibilidades."
+  },
+  {
+    "passage_sha256": "d01a359d896cf174dfff9eac6f785a5720b4832ee0795f9425ca661e59687d2c",
+    "cue": "Un equipo analizó un decreto redactado el año de un suceso, una entrev",
+    "conclusion": "procedencia",
+    "reason": "La fecha ayuda a situar el documento. Su autoría y la comparación con testimonios independientes ayudan a valorar su fiabilidad."
+  },
+  {
+    "passage_sha256": "8368500724ba9fe64e25b77f831025f4d29b166017c303d1ce26930eeadacb99",
+    "cue": "Una revisión integró estudios de alimentación, unos aleatorizados y ot",
+    "conclusion": "ocultar diferencias",
+    "reason": "La asignación aleatoria y la observación ofrecen distinto control de factores externos aunque produzcan cifras parecidas."
+  },
+  {
+    "passage_sha256": "3f4977c8283cf3ba8c4176c66d5542bd64678075cb993fa3fd3ea77bf84543cc",
+    "cue": "Una consulta nacional recogió miles de formularios mediante un enlace ",
+    "conclusion": "sesgo",
+    "reason": "El enlace en redes favorece a quienes lo ven y eligen responder. Aumentar la muestra no elimina ese filtro."
+  },
+  {
+    "passage_sha256": "f7f275f639fecaf480f5b2ca6fa4fe7d12ff6d00a50106a06b5207d404ffa309",
+    "cue": "Un informe observó recuperación más rápida entre pacientes con cierta ",
+    "conclusion": "confundir",
+    "reason": "Edad y dosis varían juntas. Antes de atribuir la recuperación a una de ellas habría que comparar grupos de edad semejante."
+  },
+  {
+    "passage_sha256": "654cdec0b9e2a407b048aa65e25f07fe4f76527f4398db5db512155bae734c32",
+    "cue": "Un organismo cambió su definición de empleo formal a mitad de una seri",
+    "conclusion": "deberse al cambio",
+    "reason": "Al cambiar qué se considera empleo formal, la cifra puede variar aunque una persona conserve el mismo trabajo."
+  },
+  {
+    "passage_sha256": "5cc5df801e41bc459916c2033694fdf7aa4263eedc64ba5dc7bee855a95d223d",
+    "cue": "Un informe comparó tasas de asistencia médica de una región montañosa ",
+    "conclusion": "geográfico",
+    "reason": "Llegar al servicio puede requerir esfuerzos distintos en las dos regiones. La tasa observada recoge también esas barreras."
+  },
+  {
+    "passage_sha256": "f4ff8625bdc95aa84f30bec310f0f186f16ddd426415d27f9eec887be1e6ee09",
+    "cue": "Un programa de becas coincidió con un nuevo sistema de transporte estu",
+    "conclusion": "haber influido",
+    "reason": "Una nueva forma de llegar al centro puede facilitar la asistencia en el mismo período que las becas."
+  },
+  {
+    "passage_sha256": "185bbc86efa09dc0aa61a9246e4da592986373e81bcb7e17bb680cce52a5dd2e",
+    "cue": "Un modelo estimó cosechas bajo escenarios de lluvia y temperatura. Los",
+    "conclusion": "alterar los resultados",
+    "reason": "Lluvia y temperatura son supuestos del cálculo. Al cambiarlos puede cambiar la cosecha prevista."
+  },
+  {
+    "passage_sha256": "274fb7e70377caab197d7b795dc9c7d2f1cc030078db3c9b83a89147d0957c31",
+    "cue": "Un historiador comparó una entrevista grabada mucho después de un hech",
+    "conclusion": "discrepancias",
+    "reason": "Los recuerdos posteriores y las actas permiten cotejar versiones en los puntos donde difieren."
+  },
+  {
+    "passage_sha256": "049ddb814366014af1c8a3b6db4ed64ea8208e75768335db98cbb1d7031b902e",
+    "cue": "Una evaluación halló una mejora promedio en talleres de escritura, per",
+    "conclusion": "ocultar",
+    "reason": "Las mejoras de unos grupos pueden compensar los retrocesos de otros en el promedio."
+  },
+  {
+    "passage_sha256": "6d07aa9c7aa50bdcf273ac2188c7bf2f2e30196869602c7a91f2dbcca1961240",
+    "cue": "Un instituto gastó menos en materiales después de un cambio de proveed",
+    "conclusion": "eficiencia",
+    "reason": "Con menos alumnos o días de clase se puede gastar menos incluso al mismo coste unitario."
+  },
+  {
+    "passage_sha256": "e787f546f1e906490af819e76453022a77aa45efec6d3c1f92e59975726e4c5a",
+    "cue": "Una investigadora buscó artículos sobre un método educativo en una sol",
+    "conclusion": "omitido",
+    "reason": "Buscar en una sola base restringe los trabajos localizables. Los ausentes podrían llegar a otras conclusiones."
+  },
+  {
+    "passage_sha256": "52329c790947091aa06974557095195df1d999886c68b58151dfc7bb195a073c",
+    "cue": "Un equipo eliminó valores altos antes de calcular un promedio de consu",
+    "conclusion": "cambiar la estimación",
+    "reason": "Los valores altos pesan en el promedio. Comparar el cálculo con ellos y sin ellos revela cuánto cambia el resultado."
+  },
+  {
+    "passage_sha256": "26d3366028d0ed4fe6d3550954f851eb5727b33f750d1adb214dc6b6271615ba",
+    "cue": "Una ciudad instaló una línea para informar inundaciones y recibió más ",
+    "conclusion": "incidencia",
+    "reason": "La lluvia puede aumentar los episodios y la línea facilita comunicarlos. El recuento refleja los dos procesos."
+  },
+  {
+    "passage_sha256": "10ddbe32488d3efd44a54775c172c42f794599162eaf0f1fc79a6b92953fec2d",
+    "cue": "Una escuela comparó puntuaciones de dos pruebas, una sobre lectura de ",
+    "conclusion": "interpretable",
+    "reason": "Argumentar y memorizar vocabulario son tareas distintas. Antes de sumar hay que justificar qué representa el resultado."
+  },
+  {
+    "passage_sha256": "2966c2ad2231c9d369db49eb193e8e3b193e7e1ab67e963a0f6fe6c43154a371",
+    "cue": "Tres relatos sobre una negociación coincidían en el lugar y diferían e",
+    "conclusion": "desacuerdo",
+    "reason": "Una lista original de asistentes permitiría contrastar los nombres que difieren entre los relatos."
+  },
+  {
+    "passage_sha256": "eaf50d570195986bbb35ce934564ad4d152a803b724d21d9d23252e487f40753",
+    "cue": "Una institución registró más usuarios activos después de modificar la ",
+    "conclusion": "medición",
+    "reason": "Con un nuevo criterio de inicio de sesión, una conducta idéntica puede clasificarse de otro modo."
+  },
+  {
+    "passage_sha256": "1c2b4e847c6c7fb95cb07663900f0211e0ffff73d88ade494ec556a24ca31d7f",
+    "cue": "Un informe comparó tasas de participación en dos barrios con poblacion",
+    "conclusion": "tasa más alta",
+    "reason": "La participación relativa divide asistentes entre población. Un barrio más poblado puede aportar más asistentes y tener una proporción menor."
+  }
+]

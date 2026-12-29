@@ -1,10 +1,15 @@
 import {describe,expect,it} from "vitest";
-import {certifyInference450} from "../../qa/certification/rdg/inference-450-certification.mjs";
+import {certifyInference450,negativeTests,contrastReview} from "../../qa/certification/rdg/inference-450-certification.mjs";
 
 describe("Inferencias · certificación técnica 450",()=>{
  it("conserva 90/150/210 posiciones y 450 IDs únicos",()=>{
   const report=certifyInference450();
   expect(report.summary.positions).toBe(450);
+  expect(report.summary.visible_tasks).toBe(450);
+  expect(report.records.filter(r=>r.kind==="detective")).toHaveLength(150);
+  expect(report.records.filter(r=>r.kind==="reconstruct")).toHaveLength(150);
+  negativeTests();
+  expect(contrastReview()).toHaveLength(150);
   expect(report.summary.unique_ids).toBe(450);
   expect(report.summary.duplicate_ids).toBe(0);
   expect(report.summary.duplicate_hash_groups).toBe(0);

@@ -1,2 +1,102 @@
-# STEM-06 — continuidad PHUMA
-Extensión del PR 113 existente, no otro cursor. El índice obtiene huellas del banco real con coverageRows/pool y JSON.stringify (SHA-256), verifica alcance/contrato y separa evidencia histórica, revalidación y revisión. Las rutas P0/P1 no entran en P2. No crea PASS, no cambia las fuentes, bancos, decisiones ni publicación. Ejecutar desde raíz: `node --import ./scripts/ts-resolve.mjs qa/certification/rdg/incremental-index.mjs`. CI existente ejecuta pruebas negativas y banco real. El estado de producción se comprueba por proveedor separadamente; no se confunde con PR.
+# STEM-06 · Continuidad y recuperación · Play
+
+**Parcial · 24 de diciembre de 2026**
+Corte de main `5d651b11` (observación STEM-06 añadida en este corte; CI del corte en éxito).
+
+## Auditoría independiente STEM-06 · corte 2026-12-24 · Play
+
+**Alcance:** continuidad y recuperación por intento compartido, publicación CAS, reclamación explícita del escritor, momentos M1/M2, checkpoint y planificador 7.11. Es diagnóstico de trazabilidad: no concede PASS de producto, REUSE ni publicación.
+
+### Alcance real implementado
+
+- **Lectura y publicación CAS.** `qa/certification/rdg/continuity-cas.mjs` (blob `3c5c659b43eefed4ef6085336c68e422c1900583`) implementa `readSharedAttempt`, `publishCas`, `casClaimWriter` y `claimRdgWriter`. La publicación es no forzada y compara `expectHead`.
+- **Intento y momentos.** `qa/certification/rdg/production-batches.mjs` (blob `6fbf42256050a192ad4c60e847b9143521feaf02`) conserva `validAttempt`, `createContinuityAttempt`, `observeContinuity`, `recordMoment` y `claimWriter`; exige dos momentos M1/M2 y no abre un intento nuevo por espera o reintento.
+- **Checkpoint.** `qa/certification/batch-state.json` (blob `45b55cc310e1f21f3121f22c5fb89a2dbfb3d5dd`) apunta a `qa/certification/rdg/continuity-v242.json` (blob `3e571d86470957b40647e37a168f014a60ee10db`).
+- **Pruebas.** `qa/certification/rdg/test-incremental-index.mjs` (blob `29626f17380044f305f4da80f2c66fb44b76daff`) contiene pruebas STEM-06 de CAS, intento y momentos.
+- **CI.** `.github/workflows/ci.yml` (blob `1e72cab4f95179f7b9e89c27fb13458e2e293a95`) invoca `test-incremental-index.mjs`.
+- **Planificador 7.11.** `qa/certification/rdg/criterion-impact.mjs` (blob `99307e24202d208b83fa7f49723aa47ec99589bf`) se usa como planificador; conserva `reuse_authorized:false` y `new_pass:0`.
+
+### Trazabilidad, huellas y dependencias
+
+| Archivo (E2 de main) | Blob SHA |
+|---|---|
+| `qa/certification/rdg/continuity-cas.mjs` | `3c5c659b43eefed4ef6085336c68e422c1900583` |
+| `qa/certification/rdg/production-batches.mjs` | `6fbf42256050a192ad4c60e847b9143521feaf02` |
+| `qa/certification/rdg/incremental-index.mjs` | `300c98c0a8618f053961103bcbc82422c2e02b67` |
+| `qa/certification/rdg/test-incremental-index.mjs` | `29626f17380044f305f4da80f2c66fb44b76daff` |
+| `qa/certification/rdg/continuity-v242.json` | `3e571d86470957b40647e37a168f014a60ee10db` |
+| `qa/certification/batch-state.json` | `45b55cc310e1f21f3121f22c5fb89a2dbfb3d5dd` |
+| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` |
+
+- La matriz `qa/certification/stem-adm-matrix-2026-12-16.json` declara STEM-06 `PARCIAL`.
+- No se ha reclamado ni abierto un escritor en el remoto de producción.
+
+### Recibos contrastados
+
+- **CI del corte.** Sobre la punta `5d651b11`: `Auditoría STEM horaria` run `51679574931` en éxito (pruebas job `159751439336`, auditor `159751523072`) y `Verificar Academia PHUMA Play` run `51679574969` en éxito (preflight `159751439561`, M4 navegador `159751789220`, verificar `159751789185`). Son ejecuciones del corte documental; no conceden PASS ni REUSE.
+
+### Hallazgos
+
+- **H-06-01 · Continuidad y CAS observados.** La lectura compartida, la publicación no forzada, la reclamación con `expectHead`, el intento con M1/M2 y las pruebas CAS están implementados. Estado: **OBSERVADO** (no equivale a PASS).
+- **H-06-02 · No se ejecutó CAS real en producción.** Las pruebas usan repositorios aislados; no hay lease ni escritor abierto en el remoto real. Estado: **LÍMITE VIGENTE**.
+- **H-06-03 · El planificador 7.11 no vincula recibos STEM-06.** Solo se usa como planificador; no referencia recibos ni bytes STEM-06. Estado: **ABIERTA**.
+- **H-06-04 · Recibo E1 histórico no es del HEAD.** El E1 de STEM-06 es de `c174f978`; no hay recibo E1 del HEAD actual. Estado: **REVALIDACIÓN PENDIENTE**.
+
+### Observación local STEM-06
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Sin discrepancias de las reglas locales STEM-06 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.
+
+### Recomendaciones y estado
+
+- **R-06-01 — Mantener la reclamación explícita ligada al intento persistente.** Estado: **VIGENTE como límite de alcance**.
+- **R-06-02 — No abrir ni reclamar un escritor en el remoto de producción sin autorización.** Estado: **VIGENTE como límite de alcance**.
+- **R-06-03 — Vincular recibos y bytes STEM-06 al planificador 7.11 o declarar su exclusión de alcance.** Estado: **PENDIENTE**.
+- **R-06-04 — Renovar un E1 del HEAD actual con run, job y artefacto verificables.** Estado: **PENDIENTE**.
+- **R-06-05 — No usar esta observación como PASS, REUSE ni publicación.** Estado: **VIGENTE como límite de alcance**.
+
+**Dictamen:** continuidad y recuperación observadas en Play con CAS, intento y momentos; la ejecución real en producción y el vínculo 7.11 siguen pendientes. Estado de auditoría: **REVIEW localizado / revalidación pendiente**. No se concede PASS ni REUSE.
+<!-- stem-sync:v1 -->
+## Sincronización documental · AP-06
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+- Huella de la entrada local · `6cb41df6f8fbaaef433a72a9bf62e302fe5012adf30a5f0de34d33d38eca5c24`
+- Acción del informe · Reconciliar P0/P1/P2 y gates por subtema; macro incompleto
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AP-06 · 26-dic-2026 · b829d3eb
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_b829d3eb · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AP-06 · main b829d3eb · REVIEW. Δ 0. Recover shared state at the exact remote head. Only a first authorized writer with no prior attempt may explicitly open it. Never open a new attempt on wait.
+
+
+### ADM · AP-06 · 26-dic-2026 · 23243356
+
+[Auditor de entrada](https://github.com/c2melendez/desafio-gramatical/actions/runs/52040913529/job/160909251209) · 0 metadatos verificados, 0 huellas verificadas y 7 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_23243356. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia PARCIAL en 1a6416b6. Se conserva el historial local. Sin nueva aceptación.
+
+**Próxima acción** 26-dic-2026 · AP-06 · main 23243356 · REVIEW. Δ 0 cierres. Cola y despacho idénticos por ID y hash a 17947499128, 2329 entradas en 7 frentes. CE01 B sin vínculo actual. Fracciones conserva 450 Juegos.
+
+### AP-06 · 26-dic-2026 · 617a6d78
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024390/job/160929002115) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_617a6d78. Tras #570, 0 metadatos y 0 huellas verificadas, 7 filas REVIEW. Sin cambio de implementación. Conservar pendiente y acción del corte anterior. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AP-06 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 0 metadatos y 0 huellas verificadas, 7 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AP-06 · eeb5a056 · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AP-06 · 27 de diciembre de 2026 · Continuidad por ID y escritor
+
+ADM · STEM y ADM v2.2 · Academia_Play f56dcb39 · c2melendez/desafio-gramatical · main `7abec3dbddb4b3b9723bfe5cbaf06a3b255a188a`. [Trabajo 161284331271](https://github.com/c2melendez/desafio-gramatical/actions/runs/52158015448/job/161284331271) · [ZIP 17995289225](https://github.com/c2melendez/desafio-gramatical/actions/runs/52158015448/artifacts/17995289225) · SHA-256 `0b00a6f05d833be516e3f746102a9ffd2882899c585dc716d56919651045656d`. [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_06.
+
+**H-06-01/02 · R-06-01/02**. 2.329 ID en siete frentes. 26 ID pendientes en dos lotes. Checkpoint qa/certification/rdg/continuity-v242.json, 14 alcances registrados sin errores y 76 por recuperar. Sin intento persistente en el checkpoint. El ZIP procede del primer trabajo verificar, anterior al reintento exclusivo de M4. La espera conserva el intento y M1/M2. Las pruebas CAS compiten en remotos aislados. Sin lease real ni escritura de producto.
+
+**H-06-03 · R-06-03**. El auditor anterior aceptaba una ruta ajena con el mismo nombre de checkpoint. Corrección candidata y pruebas negativas en `.github/scripts/test_implementation_audit.py`. El índice conserva las huellas de fuente y dependencias y la proyección de los lotes 7.11 por ID, contenido, criterio y escritor para contrastar el recibo sucesor. RECOVER_EXISTING. Revisión amplia si cambia el contrato o la evidencia.
+
+**H-06-04 · R-06-04/05**. Δ 0 ID. Sin PASS, REUSE ni publicación. MEASURE_AND_CONTINUE por falta de ventanas SAC comparables. Verificar el ZIP integrado, controles y vigencia por consumidor en el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html). Proyección automática pendiente.

@@ -73,15 +73,16 @@
         "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
         "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
         "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
-        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
-        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
         "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
         "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
         "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
-        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
         "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
-        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
       },
       "evidence_fingerprint": {
         "id": "reading-main-quiz-v1-avanzado-19",
@@ -97,7 +98,7 @@
       "evidence_refs": [
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
-        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
         "qa/certification/rdg/main-idea-r243-impact.mjs"
       ],
       "oraculo_independiente": {
@@ -215,15 +216,16 @@
         "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
         "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
         "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
-        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
-        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
         "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
         "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
         "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
-        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
         "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
-        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
       },
       "evidence_fingerprint": {
         "id": "reading-main-quiz-v1-avanzado-20",
@@ -239,7 +241,7 @@
       "evidence_refs": [
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
-        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
         "qa/certification/rdg/main-idea-r243-impact.mjs"
       ],
       "oraculo_independiente": {
@@ -357,15 +359,16 @@
         "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
         "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
         "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
-        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
-        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
         "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
         "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
         "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
-        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
         "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
-        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
       },
       "evidence_fingerprint": {
         "id": "reading-main-quiz-v1-avanzado-21",
@@ -381,7 +384,7 @@
       "evidence_refs": [
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
-        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
         "qa/certification/rdg/main-idea-r243-impact.mjs"
       ],
       "oraculo_independiente": {
@@ -499,15 +502,16 @@
         "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
         "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
         "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
-        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
-        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
         "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
         "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
         "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
-        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
         "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
-        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
       },
       "evidence_fingerprint": {
         "id": "reading-main-quiz-v1-avanzado-22",
@@ -523,7 +527,7 @@
       "evidence_refs": [
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
-        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
         "qa/certification/rdg/main-idea-r243-impact.mjs"
       ],
       "oraculo_independiente": {
@@ -641,15 +645,16 @@
         "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
         "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
         "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
-        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
-        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
         "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
         "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
         "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
-        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
         "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
-        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
       },
       "evidence_fingerprint": {
         "id": "reading-main-quiz-v1-avanzado-23",
@@ -665,7 +670,7 @@
       "evidence_refs": [
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
-        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
         "qa/certification/rdg/main-idea-r243-impact.mjs"
       ],
       "oraculo_independiente": {
@@ -783,15 +788,16 @@
         "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
         "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
         "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
-        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
-        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
         "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
         "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
         "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
-        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
         "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
-        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
       },
       "evidence_fingerprint": {
         "id": "reading-main-quiz-v1-avanzado-24",
@@ -807,7 +813,7 @@
       "evidence_refs": [
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
-        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
         "qa/certification/rdg/main-idea-r243-impact.mjs"
       ],
       "oraculo_independiente": {
@@ -925,15 +931,16 @@
         "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
         "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
         "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
-        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
-        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
         "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
         "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
         "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
-        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
         "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
-        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
       },
       "evidence_fingerprint": {
         "id": "reading-main-quiz-v1-avanzado-25",
@@ -949,7 +956,7 @@
       "evidence_refs": [
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
-        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
         "qa/certification/rdg/main-idea-r243-impact.mjs"
       ],
       "oraculo_independiente": {
@@ -1067,15 +1074,16 @@
         "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
         "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
         "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
-        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
-        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
         "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
         "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
         "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
-        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
         "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
-        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
       },
       "evidence_fingerprint": {
         "id": "reading-main-quiz-v1-avanzado-26",
@@ -1091,7 +1099,7 @@
       "evidence_refs": [
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
-        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
         "qa/certification/rdg/main-idea-r243-impact.mjs"
       ],
       "oraculo_independiente": {
@@ -1209,15 +1217,16 @@
         "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
         "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
         "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
-        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
-        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
         "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
         "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
         "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
-        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
         "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
-        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
       },
       "evidence_fingerprint": {
         "id": "reading-main-quiz-v1-avanzado-27",
@@ -1233,7 +1242,7 @@
       "evidence_refs": [
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
-        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
         "qa/certification/rdg/main-idea-r243-impact.mjs"
       ],
       "oraculo_independiente": {
@@ -1351,15 +1360,16 @@
         "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
         "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
         "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
-        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
-        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
         "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
         "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
         "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
-        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
         "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
-        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
       },
       "evidence_fingerprint": {
         "id": "reading-main-quiz-v1-avanzado-28",
@@ -1375,7 +1385,7 @@
       "evidence_refs": [
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
-        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
         "qa/certification/rdg/main-idea-r243-impact.mjs"
       ],
       "oraculo_independiente": {
@@ -1493,15 +1503,16 @@
         "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
         "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
         "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
-        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
-        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
         "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
         "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
         "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
-        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
         "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
-        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
       },
       "evidence_fingerprint": {
         "id": "reading-main-quiz-v1-avanzado-29",
@@ -1517,7 +1528,7 @@
       "evidence_refs": [
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
-        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
         "qa/certification/rdg/main-idea-r243-impact.mjs"
       ],
       "oraculo_independiente": {
@@ -1635,15 +1646,16 @@
         "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
         "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
         "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
-        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
-        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
         "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
         "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
         "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
-        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
         "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
-        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
       },
       "evidence_fingerprint": {
         "id": "reading-main-quiz-v1-avanzado-30",
@@ -1659,7 +1671,7 @@
       "evidence_refs": [
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
-        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
         "qa/certification/rdg/main-idea-r243-impact.mjs"
       ],
       "oraculo_independiente": {
@@ -1777,15 +1789,16 @@
         "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
         "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
         "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
-        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
-        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
         "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
         "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
         "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
-        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
         "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
-        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
       },
       "evidence_fingerprint": {
         "id": "reading-main-quiz-v1-avanzado-31",
@@ -1801,7 +1814,7 @@
       "evidence_refs": [
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
-        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
         "qa/certification/rdg/main-idea-r243-impact.mjs"
       ],
       "oraculo_independiente": {
@@ -1919,15 +1932,16 @@
         "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
         "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
         "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
-        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
-        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
         "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
         "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
         "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
-        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
         "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
-        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
       },
       "evidence_fingerprint": {
         "id": "reading-main-quiz-v1-avanzado-32",
@@ -1943,7 +1957,7 @@
       "evidence_refs": [
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
-        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
         "qa/certification/rdg/main-idea-r243-impact.mjs"
       ],
       "oraculo_independiente": {
@@ -2061,15 +2075,16 @@
         "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
         "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
         "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
-        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
-        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
         "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
         "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
         "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
-        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
         "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
-        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
       },
       "evidence_fingerprint": {
         "id": "reading-main-quiz-v1-avanzado-33",
@@ -2085,7 +2100,7 @@
       "evidence_refs": [
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
-        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
         "qa/certification/rdg/main-idea-r243-impact.mjs"
       ],
       "oraculo_independiente": {
@@ -2203,15 +2218,16 @@
         "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
         "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
         "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
-        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
-        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
         "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
         "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
         "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
-        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
         "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
-        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
       },
       "evidence_fingerprint": {
         "id": "reading-main-quiz-v1-avanzado-34",
@@ -2227,7 +2243,7 @@
       "evidence_refs": [
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
-        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
         "qa/certification/rdg/main-idea-r243-impact.mjs"
       ],
       "oraculo_independiente": {
@@ -2345,15 +2361,16 @@
         "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
         "src/lib/rdg/reading-cell-candidates.ts": "cdf3f5fd75282d8ddd389b3315ba825e7489b76e301f043fce9ffd39a8206400",
         "src/lib/rdg/reading-cell-discovery.ts": "a7c119e767972086a3b29e30ecd925ff2e8183f1093261b6a9466d1a7ab95d14",
-        "src/components/review/ReadingCellCandidateShell.tsx": "2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145",
-        "src/components/review/ReadingCellReview.tsx": "e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7",
+        "src/components/review/ReadingCellCandidateShell.tsx": "d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b",
+        "src/components/review/ReadingCellReview.tsx": "340e6048e9cec644f20e2cb290ef79a9b3c909b6f2b88727d67306704a620c71",
         "src/components/review/ReviewConceptDiagram.tsx": "348d125889df8e17666d55f2a0f33dac65d76e2600757eefab126d82bef42d35",
         "src/components/review/CellFoundationMap.tsx": "8d582e7785c6bb4aa8369a40865c19d6736abfab78f79a8c20d3ecbda510acef",
         "src/components/review/CellApplicationLab.tsx": "fd35ee49cf9a2e2ff59c46acbc8dd67f25072ab5e3bc1d5ecaf9c6e54ddee3b4",
-        "src/routes/index.tsx": "dcaa360f6f7c02baa8c29646ee03651906798252c75fd48d92d562780f125efa",
+        "src/routes/index.tsx": "d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2",
         "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
         "src/components/review/ReadingFoundationMap.tsx": "b0f189f100ec0b11b46a5f066507b866b2ccd5079f62a6802f18757e47b22ab2",
-        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal.json": "468cc24435b64261adcc91083719e568e82fa63f21fa2a23a163a7a801b6390d"
+        "qa/certification/rdg/plans/ESPANOL-01-Idea-principal-UNI.json": "0078c94b86cb5133cd40e3093c4a98eff5e990b38ced0993c8fa6de407a4cc07",
+        "src/lib/rdg/main-idea-review.ts": "ba964f04d20972d6fbb4c094622ddec5e566f173193f87a30de27ff3917544f7"
       },
       "evidence_fingerprint": {
         "id": "reading-main-quiz-v1-avanzado-35",
@@ -2369,7 +2386,7 @@
       "evidence_refs": [
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-basic-successors-adjudication.json",
         "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-intermediate-advanced-adjudication.json",
-        "qa/certification/rdg/contracts/ESPANOL-01-R205.json",
+        "qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json",
         "qa/certification/rdg/main-idea-r243-impact.mjs"
       ],
       "oraculo_independiente": {

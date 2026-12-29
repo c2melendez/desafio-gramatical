@@ -4,7 +4,8 @@ import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
-import {readingPool} from '../../../src/lib/reading.ts';
+// El impacto histórico se reconstruye sobre la semilla de composición.
+import {readingSeedPool as readingPool} from '../../../src/lib/reading.ts';
 import {m2ReadingPool} from '../../../src/lib/m2-reading.ts';
 import {m3ReadingPool} from '../../../src/lib/m3-reading.ts';
 import {basicMainIdeaChoiceCandidates} from '../../../src/lib/main-idea-basic-choice-repair.ts';

@@ -6,12 +6,12 @@ import {readFileSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {coverageRows, CONTENT_TARGET} from '../../../src/lib/coverage.ts';
-import {pool} from '../../../scripts/inventory-items.mjs';
+import {readingPoolR243} from '../../../src/lib/reading.ts';
 import {MAIN_IDEA_REVIEW} from '../../../src/lib/rdg/main-idea-review.ts';
 
 const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
 export const PATHS = Object.freeze({
-  selection: 'qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R243-quiz.json',
+  selection: 'qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R243-36-quiz.json',
   admission: 'qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-pass.json',
   evidence: 'qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-inventory.json'
 });
@@ -35,16 +35,16 @@ export function observeInventory({
 } = {}) {
   if (rows.length !== 9) throw Error('Se esperaban 9 celdas (3 modalidades × 3 niveles): ' + rows.length);
   const selected = new Set(selection.items.map(x => x.id));
-  if (selected.size !== 36) throw Error('Selección R243 incompleta');
+  if (selection.items.length !== 36 || selected.size !== 36) throw Error('Selección R243 incompleta');
   const admitted = new Set(admission.records.map(x => x.id));
-  if (admitted.size !== 17 || [...admitted].some(id => !selected.has(id))) throw Error('Admisión R243 inválida');
+  if (admission.records.length !== 17 || admitted.size !== 17 || [...admitted].some(id => !selected.has(id))) throw Error('Admisión R243 inválida');
   const selectionById = new Map(selection.items.map(x => [x.id, x]));
   const records = [];
   for (const level of LEVELS) {
     for (const mode of MODES) {
       const row = rows.find(r => r.level === level && r.mode === mode);
       if (!row) throw Error('Celda ausente ' + mode + ' ' + level);
-      const items = pool(row);
+      const items = readingPoolR243(row.level,row.subtopic,row.mode);
       if (items.length !== CONTENT_TARGET[level]) throw Error('Posiciones distintas del objetivo ' + mode + ' ' + level + ': ' + items.length);
       items.forEach((item, position) => {
         records.push({
@@ -59,6 +59,17 @@ export function observeInventory({
         });
       });
     }
+  }
+  const live = new Map(records.map(r => [r.id, r]));
+  for (const item of selection.items) {
+    const row = live.get(item.id);
+    if (!row || row.mode !== 'quiz' || row.content_sha256 !== item.content_sha256 ||
+        item.objective_ids?.length !== 1 || item.objective_ids[0] !== 'IP-03')
+      throw Error('Selección obsoleta ' + item.id);
+  }
+  for (const item of admission.records) {
+    if (item.semantic_status !== 'PASS_SEMANTIC' || live.get(item.id)?.content_sha256 !== item.content_hash)
+      throw Error('Admisión obsoleta ' + item.id);
   }
   const positions = records.length;
   if (positions !== 450) throw Error('Inventario distinto de 450: ' + positions);
@@ -116,7 +127,9 @@ export function observeInventory({
       target: 450,
       selected: records.filter(x => x.selected).length,
       admitted: records.filter(x => x.admitted).length,
-      pending: positions - records.filter(x => x.selected).length,
+      pending: positions - admitted.size,
+      pending_selected: selected.size - admitted.size,
+      outside_selection: positions - selected.size,
       objectives_selected: evaluated,
       new_pass: 0,
       active: false
@@ -140,7 +153,7 @@ export function verifyInventory(inventory) {
   if (s.id_duplicates !== s.positions - s.unique_ids) fail('Duplicados de ID no coinciden');
   if (s.selected !== 36 || s.admitted !== 17) fail('Selección o admisión no coinciden con R243');
  if (inventory.records.filter(r => r.selected).length !== s.selected || inventory.records.filter(r => r.admitted).length !== s.admitted) fail('Conteos de selección o admisión no coinciden con los registros');
-  if (s.pending !== s.positions - s.selected) fail('Pendientes no coinciden');
+  if (s.pending !== s.positions - s.admitted || s.pending_selected !== s.selected - s.admitted || s.outside_selection !== s.positions - s.selected) fail('Pendientes no coinciden');
   const c09 = inventory.c09;
   if (!c09 || c09.authority !== 'C09_OBSERVATION_ONLY_NO_PASS') fail('C09 ausente');
   if (c09.taught.join() !== 'IP-01,IP-02,IP-03') fail('Objetivos enseñados inválidos');

@@ -118,7 +118,7 @@ class RunnerTests(unittest.TestCase):
             fake = bin_dir/'bunx'
             fake.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\nexit "$LINT_RESULT"\n')
             fake.chmod(0o755)
-            env = dict(os.environ, PATH=str(bin_dir)+os.pathsep+os.environ['PATH'], LINT_RESULT='7')
+            env = dict(os.environ, GITHUB_SHA=git('rev-parse', 'HEAD'), PATH=str(bin_dir)+os.pathsep+os.environ['PATH'], LINT_RESULT='7')
             bad = subprocess.run(['bash', str(script), base], cwd=root, env=env, text=True, capture_output=True)
             self.assertEqual(bad.returncode, 7)
             self.assertIn('new file.ts', bad.stdout.splitlines())

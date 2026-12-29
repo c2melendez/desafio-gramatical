@@ -9,7 +9,7 @@
     "subtopic": "Célula"
   },
   "route_path": "src/routes/index.tsx",
-  "route_sha256": "f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b",
+  "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
   "data_path": "src/components/review/CellReviewR4.tsx",
   "data_sha256": "a2e9bd0650702884afc6380a5f317de991b95154cd52978249f78a7c17566970",
   "plan_path": "qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json",
@@ -17,7 +17,7 @@
   "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
   "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
   "dependency_hashes": {
-    "src/routes/index.tsx": "f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b",
+    "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
     "src/components/review/CellReviewR4.tsx": "a2e9bd0650702884afc6380a5f317de991b95154cd52978249f78a7c17566970",
     "qa/certification/rdg/plans/NATURALES-01-Celula-R4-UNI-candidate.json": "da7bbb58b2e92de2f3c4fbb1746a4116f433baaff8fcc986fbe7837e0a0a9f69",
     "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",

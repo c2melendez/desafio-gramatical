@@ -8,7 +8,6 @@ export function resolveReviewCandidate(selection:StudySelection){
  if(selection.area==="naturales"&&selection.tema==="Biología"&&selection.subtema==="Célula")return CELULA_ROUTE;
  return null;
 }
-// Deliberately not wired into public navigation until the individual RDG gates pass.
 export function ReadingCellCandidateShell({selection,back}:{selection:StudySelection;back:ReactNode}){
  const route=resolveReviewCandidate(selection);if(!route)return null;
  return <main id="contenido-principal" tabIndex={-1} className="mx-auto max-w-3xl px-4 py-6 space-y-5">{back}<header><h1 className="text-3xl font-black">Modo Repaso: {selection.subtema}</h1><p>Aprende a tu ritmo, sin tiempo límite. El repaso no cambia tu historial ni tus logros.</p></header><ReadingCellReview key={route.id} route={route}/>{back}</main>;

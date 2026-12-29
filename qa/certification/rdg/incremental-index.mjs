@@ -10,7 +10,7 @@ import {sameScope,assertRdgContract} from '../select-frozen.mjs';
 import {assembleDossiers,operationsReceipts,operationsR99Receipts,operationsR113Receipts,operationsR126Receipts,operationsR127Receipts,operationsR130Receipts,operationsR134Receipts,operationsR155Receipts,operationsR157Receipts,operationsR159Receipts,validCriterionRevisions,admitReviewedRecords} from './adjudication.mjs';
 import {validAttempt,playBatches,runFronts,scopeKey,nativeAdmissionCandidate,nativeWorkAction,validateWorkQueue} from './production-batches.mjs';
 import {executeOperationsB} from './operations-b-executor.mjs';
-import {bindOperationsIndex,observeOperationsDependencyEvidence,observeOperationsBReceipts} from './criterion-impact.mjs';
+import {planStem05Review,observeNativeM0,planStem03Overlap,bindOperationsIndex,bindCriterionImpactContext,observeOperationsDependencyEvidence,observeOperationsBReceipts} from './criterion-impact.mjs';
 import {operationsR138Receipts} from './operations-r138-adjudication.mjs';
 import {operationsR161Receipts,operationsR166Receipts} from './operations-r161-admission.mjs';
 import {operationsR167Receipts} from './operations-r167-classification-ce.mjs';
@@ -23,6 +23,26 @@ const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 export async function liveInventory(scope,locations=null,models=null,historical=false,revision='current'){
  const [{coverageRows},{pool}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
  const current=new Map();
+ if(revision==='VC-R242'&&scope.subtopic==='Vocabulario en contexto'){
+  const {readingPoolR243}=await import('../../../src/lib/reading.ts');
+  for(const row of coverageRows().filter(row=>sameScope(row,scope)))for(const q of readingPoolR243(row.level,scope.subtopic,row.mode)){
+   need(!current.has(q.id),'duplicate historical VC ID');
+   current.set(q.id,hash(JSON.stringify(q)));
+   locations?.set(q.id,JSON.stringify([row.mode,row.level]));
+   models?.set(q.id,q);
+  }
+  need(current.size===450,'R242 historical inventory');
+  return current;
+ }
+ if(!historical&&revision==='current'&&scope.area==='matematicas'&&scope.topic==='Aritmética'&&['Proporciones','Fracciones','Porcentajes'].includes(scope.subtopic)){
+  const select=scope.subtopic==='Porcentajes'?(await import('./percentages-selection.mjs')).selectPercentages:scope.subtopic==='Fracciones'?(await import('./fractions-selection.mjs')).selectFractions:(await import('./proportions-selection.mjs')).selectProportions;
+  for(const item of select()){
+   current.set(item.id,hash(JSON.stringify(item)));
+   locations?.set(item.id,JSON.stringify([item.mode,item.level]));
+   models?.set(item.id,item);
+  }
+  return current;
+ }
  for(const row of coverageRows().filter(row=>sameScope(row,scope)))for(const item of pool(row,historical,revision)){
   need(typeof item.id==='string'&&item.id.length>0&&!current.has(item.id),'invalid or duplicate live ID: '+item.id);
   current.set(item.id,hash(JSON.stringify(item)));
@@ -80,8 +100,116 @@ export function indexEvidence({scope,manifests,ledgers,dependencies,currentDepen
 // Native compressed ledger encoding: decisions are explicit per ID; only the
 // previously adjudicated, pinned individual dossier is reconstructed, never
 // promoted from a family, CI result, or a REVIEW record without a decision.
+const proportionsLedger='qa/certification/rdg/evidence/MATEMATICAS-01-Proporciones-P2-pass.json';
+// Replay the signed-off decisions only. A newly generated queue cannot admit itself.
+function materializeProportions(data,read){
+ const p=data.publication_evidence;
+ need(p.provider==='github-pages'&&p.revision_docente===p.published_sha&&p.published_sha==='17c712216eb8e886f73da321bcd6ee9b6a6efcc6'&&
+  [p.pr_ci_status,p.production_ci_status,p.build_status,p.deploy_status].every(x=>x==='SUCCESS'),'Proporciones Pages');
+ const pinned=(path,pin)=>{
+  const bytes=read(path);
+  need(hash(bytes)===pin,'Proporciones source drift '+path);
+  return JSON.parse(bytes);
+ };
+ const manifest=pinned('qa/certification/rdg/selections/MATEMATICAS-01-Proporciones-R2.json',data.selection_sha256);
+ const selected=new Map(manifest.items.map(x=>[x.id,x])),review=new Map(),positions=new Set();
+ for(const [path,pin] of Object.entries(data.source_pins)){
+  const source=pinned(path,pin);
+  for(const row of source.records??source){
+   need(!review.has(row.id),'duplicate Proporciones dossier');
+   review.set(row.id,{row,path});
+  }
+ }
+ need(data.decisions.length===450&&selected.size===450&&review.size===450,'Proporciones coverage');
+ const records=data.decisions.map(([id,content_hash,scores,semantic_status,pos])=>{
+  const item=selected.get(id),source=review.get(id),q=source?.row;
+  need(selected.delete(id)&&review.delete(id)&&item.content_sha256===content_hash&&q.content_sha256===content_hash&&
+   item.objective_ids.length===1&&item.objective_ids[0]===q.objective&&q.c09.status==='VERIFIED_PLAY_LINK'&&
+   semantic_status==='PASS_SEMANTIC'&&q.criteria.B.oracle_status==='VERIFIED'&&
+   Number.isInteger(pos)&&pos>0&&pos<=450&&!positions.has(pos),'Proporciones identity '+id);
+  positions.add(pos);
+  const rubric={},criterion_revisions={};
+  for(const [i,key] of [...'ABCDEFGH'].entries()){
+   const c=q.criteria[key];
+   need(c.status==='ASSESSED_SUFFICIENT'&&[3,4].includes(c.score)&&String(c.score)===scores[i]&&c.reason.trim()&&c.evidence_ref,'Proporciones criterion '+id+key);
+   rubric[key]={score:c.score,reason:c.reason};criterion_revisions[key]=data.criteria_revision;
+  }
+  return {id,content_hash,semantic_status,criteria_revision:data.criteria_revision,criterion_revisions,rubric,
+   area:'matematicas',tema:'Aritmética',subtema:'Proporciones',level:q.level,mode:q.mode,objective_ids:item.objective_ids,PC:q.c09,
+   teacher_status:data.teacher_status,empirical_status:data.empirical_status,reason_codes:[],oracle_status:q.criteria.B.oracle_status,
+   dependency_hashes:manifest.rdg_contract.dependency_hashes,evidence_refs:[source.path],publication_evidence:p,
+   evidence_fingerprint:{id,hash:content_hash,published_sha:p.published_sha,production_ci:p.production_ci,round_position:pos}};
+ });
+ return {...data,records};
+}
+
+const fractionsLedger='qa/certification/rdg/evidence/MATEMATICAS-01-Fracciones-P2-pass.json';
+const percentagesLedger='qa/certification/rdg/evidence/MATEMATICAS-01-Porcentajes-P2-pass.json';
+function materializeArithmetic(data,read,topic,observations){
+
+ const path=`qa/certification/rdg/selections/MATEMATICAS-01-${topic}-R2.json`;
+ const bytes=read(path),p=data.publication_evidence;
+ need(hash(bytes)===data.selection_sha256,topic+' source drift');
+ const manifest=JSON.parse(bytes),items=new Map(manifest.items.map(x=>[x.id,x]));
+ need(p.provider==='github-pages'&&p.published_sha===p.revision_docente&&
+  [p.pr_ci_status,p.production_ci_status,p.build_status,p.deploy_status].every(s=>s==='SUCCESS'),topic+' Pages');
+ const positions=new Set();
+ need(items.size===450&&data.decisions.length===items.size,topic+' coverage');
+ const records=data.decisions.map(([id,content_hash,scores,semantic_status,pos])=>{
+  const q=items.get(id);
+  const reasons=observations?.get(id)??q?.reasons;
+  need(items.delete(id)&&q.content_sha256===content_hash&&q.decision==='ACTIVATION_APPROVED_PENDING_PUBLICATION'&&
+   q.scores===scores&&/^[34]{8}$/.test(scores)&&q.oracle_status==='VERIFIED'&&semantic_status==='PASS_SEMANTIC'&&
+   Number.isInteger(pos)&&pos>0&&pos<=450&&!positions.has(pos),topic+' identity '+id);
+  positions.add(pos);
+  const rubric={},criterion_revisions={};
+  for(const [i,key] of [...'ABCDEFGH'].entries()){
+   need(reasons[key].trim(),topic+' criterion '+id+key);
+   rubric[key]={score:Number(scores[i]),reason:reasons[key]};
+   criterion_revisions[key]=data.criteria_revision;
+  }
+  return {id,content_hash,semantic_status,criteria_revision:data.criteria_revision,criterion_revisions,rubric,
+   area:'matematicas',tema:'Aritmética',subtema:topic,level:q.level,mode:q.mode,objective_ids:q.objective_ids,
+   PC:{status:'VERIFIED_PLAY_LINK',lesson:q.lesson,transfer:q.transfer},PF:'NO_APLICA_JUEGOS',
+   teacher_status:data.teacher_status,empirical_status:data.empirical_status,reason_codes:[],oracle_status:q.oracle_status,
+   dependency_hashes:manifest.rdg_contract.dependency_hashes,evidence_refs:[path],publication_evidence:p,
+   evidence_fingerprint:{id,hash:content_hash,published_sha:p.published_sha,production_ci:p.production_ci,round_position:pos}};
+ });
+ return {...data,records};
+}
+
 export async function readNativeLedger(path,read=path=>readFileSync(path)){
- const data=JSON.parse(read(path));
+ const bytes=read(path),data=JSON.parse(bytes);
+ if(path==='qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252-pass.json'){
+  need(hash(bytes)==='78b3cd9517b37fa2656e74336f24a534ee68a00ffcbf175062a74a270c7bda96','R252 decision drift');
+  const {materializeVC}=await import('./vocabulary-r252-admission.mjs');
+  return materializeVC(data);
+ }
+ if(path==='qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R244-pass.json'){
+  need(hash(bytes)==='94ad0df79f628aeaa3271bee3ef992f1446734bda4f75afcd0765c2364f3b13e','R244 decision drift');
+  const {materializeR244}=await import('./main-idea-r243-admission.mjs');
+  return materializeR244(data,read);
+ }
+ if(path==='qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-composed-pass.json'){
+  need(hash(bytes)==='3dc9a1d01457df7507a8896109f768c4d67507d6447b63e3719797f9a6e69242','IP-03 decision drift');
+  const {materializeCompositions}=await import('./main-idea-r243-admission.mjs');
+  return materializeCompositions(data,read);
+ }
+ if(path===fractionsLedger){
+  need(hash(bytes)==='57ea9c4853ff7f63f2c148fa82b569aa60c2a627bf6edbf20e4cfd2ee2120ebe','Fracciones admission drift');
+  return materializeArithmetic(data,read,'Fracciones');
+ }
+ if(path===percentagesLedger){
+  need(hash(bytes)==='1130aa53d15fc1ccbbccfdf03895aead6db242a14418b1e79c28bada98a6acb8','Porcentajes admission drift');
+  const {selectPercentages}=await import('./percentages-selection.mjs');
+  const {inspect}=await import('./percentages-review.mjs');
+  const observations=new Map(selectPercentages().map(q=>[q.id,inspect(q)]));
+  return materializeArithmetic(data,read,'Porcentajes',observations);
+ }
+ if(path===proportionsLedger){
+  need(hash(bytes)==='fb41779a5e43c75814a91b0e156903236253009befa90a6f9359ee21de89b823','Proporciones admission drift');
+  return materializeProportions(data,read);
+ }
  if(data.encoding!=='INDIVIDUAL_DECISIONS_WITH_PINNED_DOSSIERS')return data;
  if(path==="qa/certification/rdg/evidence/NATURALES-01-R230-pass.json")return materializeCellR230(data,read);
  need(path==='qa/certification/rdg/evidence/NATURALES-01-R210-pass.json'&&data.scope==='NATURALES-01'&&data.status==='NATIVE_PUBLISHED_SEMANTIC_ADMISSION'&&data.criteria_revision==='7.11','unsupported native ledger encoding');
@@ -132,10 +260,16 @@ async function materializeCellR230(data,read){
 
 // The historical admission module is pinned by CE01 and accepts Render only.
 // This scoped adapter consumes the same native dossiers and materialized rows.
-function admitVocabularyPages(index,dossiers,records,publication,context){
+export function admitVocabularyPages(index,dossiers,records,publication,context,rows=null){
+ const matches=r=>{
+  const item=rows.get(r.id);
+  return item&&r.content_hash===item.content_sha256&&r.level===item.item.level&&r.mode===item.mode&&
+   JSON.stringify(r.objective_ids)===JSON.stringify(item.objectives)&&r.PF==='NO_APLICA_JUEGOS'&&
+   r.evidence_refs.includes('qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
+ };
   const p=publication;
   need(context.scope==='ESPANOL-01'&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.11'&&
-   records.every(r=>r.subtema==='Vocabulario en contexto'&&/^m[23]-reading-vocabulario-en-contexto-quiz-/.test(r.id))&&
+   records.length>0&&records.every(r=>r.subtema==='Vocabulario en contexto'&&(rows?matches(r):/^m[23]-reading-vocabulario-en-contexto-quiz-/.test(r.id)))&&
    [p.pr_ci,p.production_ci,p.production_ci_job,p.browser_job,p.pages_run,p.pages_build,p.pages_deploy,p.artifact].every(n=>Number.isSafeInteger(n)&&n>0)&&
    p.pr_ci_status==='SUCCESS'&&p.production_ci_status==='SUCCESS'&&p.build_status==='SUCCESS'&&p.deploy_status==='SUCCESS'&&
    p.workflow==='pages-docente.yml'&&p.branch==='main'&&p.revision_docente===p.published_sha&&p.published_sha===p.checkout&&
@@ -147,7 +281,7 @@ function admitVocabularyPages(index,dossiers,records,publication,context){
    const d=byId.get(r.id),e=entries.get(r.id);
    need(e?.queue==='REVISION_SEMANTICA'&&e.content_sha256===r.content_hash&&e.live_content_sha256===r.content_hash&&d?.content_sha256===r.content_hash&&d.live_current,'Pages identity '+r.id);
    need(d.decision==='SUBMIT_NATIVE_ADJUDICATION'&&[d.pending,d.insufficient,d.conflicts,d.blockers].every(xs=>xs.length===0),'Pages incomplete dossier '+r.id);
-   need(r.area==='espanol'&&r.tema==='Comprensión lectora'&&r.mode==='quiz'&&r.PC&&r.criteria_revision==='7.11'&&d.criteria.B.oracle_status==='VERIFIED'&&r.oraculo_independiente.status==='VERIFIED'&&r.oraculo_independiente.mismatches===0,'Pages oracle '+r.id);
+   need(r.area==='espanol'&&r.tema==='Comprensión lectora'&&(rows?matches(r):r.mode==='quiz')&&r.PC&&r.criteria_revision==='7.11'&&d.criteria.B.oracle_status==='VERIFIED'&&r.oraculo_independiente.status==='VERIFIED'&&r.oraculo_independiente.mismatches===0,'Pages oracle '+r.id);
    need(Object.keys(r.rubric).sort().join('')==='ABCDEFGH'&&Object.entries(r.rubric).every(([k,v])=>{
     const c=d.criteria[k];
     return c.status==='ASSESSED_SUFFICIENT'&&c.score===v.score&&c.score>=3&&c.score<=4&&c.reason===v.reason&&v.reason.trim()&&r.criterion_revisions[k]===c.criteria_revision;
@@ -159,12 +293,23 @@ function admitVocabularyPages(index,dossiers,records,publication,context){
   return {records,new_pass:records.length,prior_pass:index.counts.registered_pass,total_pass:index.counts.registered_pass+records.length};
 }
 
-// Idea principal R243: mismo contrato de Pages exacto que R242, aplicado solo
-// a los IDs `reading-main-quiz-v1-*` con IP-03 y PF de Juegos.
-export function admitIdeaPages(index,dossiers,records,publication,context){
+// R243 y R244 comparten las comprobaciones de publicación e identidad.
+export function admitIdeaPages(index,dossiers,records,publication,context,r244=null){
+ const successor=r=>r244?.get(r.id);
+ const matches=r=>{
+  const x=successor(r);
+  return x&&r.content_hash===x.content_sha256&&r.mode===x.mode&&r.level===x.item.level&&
+   JSON.stringify(r.objective_ids)===JSON.stringify(x.objectives)&&
+   r.evidence_refs.includes('qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R244-pass.json');
+ };
  const p=publication;
  need(context.scope==='ESPANOL-01'&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.11'&&
-  records.length>0&&records.every(r=>r.subtema==='Idea principal'&&/^reading-main-quiz-v1-/.test(r.id))&&
+  records.length>0&&records.every(r=>r.subtema==='Idea principal'&&(r244?matches(r):
+   /^reading-main-quiz-v1-/.test(r.id)||
+   /^m[23]-reading-idea-principal-quiz-(principiante|intermedio|avanzado)-[0-9]+$/.test(r.id)&&
+   r.sourceIds?.length===Number(r.id[1])&&new Set(r.sourceIds).size===r.sourceIds.length&&
+   r.evidence_refs.includes('qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-'+(r.id[1]==='2'?'pairs':'triples')+'.json')
+  ))&&
   [p.pr_ci,p.production_ci,p.production_ci_job,p.browser_job,p.pages_run,p.pages_build,p.pages_deploy,p.artifact].every(n=>Number.isSafeInteger(n)&&n>0)&&
   p.pr_ci_status==='SUCCESS'&&p.production_ci_status==='SUCCESS'&&p.build_status==='SUCCESS'&&p.deploy_status==='SUCCESS'&&
   p.workflow==='pages-docente.yml'&&p.branch==='main'&&p.revision_docente===p.published_sha&&p.published_sha===p.checkout&&
@@ -176,8 +321,8 @@ export function admitIdeaPages(index,dossiers,records,publication,context){
   const d=byId.get(r.id),e=entries.get(r.id);
   need(e?.queue==='REVISION_SEMANTICA'&&e.content_sha256===r.content_hash&&e.live_content_sha256===r.content_hash&&d?.content_sha256===r.content_hash&&d.live_current,'Pages identity '+r.id);
   need(d.decision==='SUBMIT_NATIVE_ADJUDICATION'&&[d.pending,d.insufficient,d.conflicts,d.blockers].every(xs=>xs.length===0),'Pages incomplete dossier '+r.id);
-  need(r.area==='espanol'&&r.tema==='Comprensión lectora'&&r.mode==='quiz'&&r.PC&&r.PF==='NO_APLICA_JUEGOS'&&r.criteria_revision==='7.11'&&d.criteria.B.oracle_status==='VERIFIED'&&r.oraculo_independiente.status==='VERIFIED'&&r.oraculo_independiente.mismatches===0,'Pages oracle '+r.id);
-  need(JSON.stringify(r.objective_ids)===JSON.stringify(['IP-03']),'Pages objective '+r.id);
+  need(r.area==='espanol'&&r.tema==='Comprensión lectora'&&(r244?matches(r):r.mode==='quiz')&&r.PC&&r.PF==='NO_APLICA_JUEGOS'&&r.criteria_revision==='7.11'&&d.criteria.B.oracle_status==='VERIFIED'&&r.oraculo_independiente.status==='VERIFIED'&&r.oraculo_independiente.mismatches===0,'Pages oracle '+r.id);
+  need(r244?matches(r):JSON.stringify(r.objective_ids)===JSON.stringify(['IP-03']),'Pages objective '+r.id);
   need(Object.keys(r.rubric).sort().join('')==='ABCDEFGH'&&Object.entries(r.rubric).every(([k,v])=>{
    const c=d.criteria[k];
    return c.status==='ASSESSED_SUFFICIENT'&&c.score===v.score&&c.score>=3&&c.score<=4&&c.reason===v.reason&&v.reason.trim()&&r.criterion_revisions[k]===c.criteria_revision;
@@ -211,6 +356,56 @@ export function currentAdjudicationContexts(scope,dependencies){
  const current={scope,repository:'c2melendez/desafio-gramatical',criteria_revision:'7.11',dependencies};
  return {current,historical:{...current,criteria_revision:'7.10'}};
 }
+const reviewedProfiles={
+  "NATURALES-01": {
+    "plan_sha256": "19b9c7cb3132bfbcaf9f3e667ae62555f62fb2f48215207ba64badaa139fee97",
+    "contract_sha256": "ee15461fb1d0dfc0e0bf3d9ac8c970f9a455874089562bc434272ae27a6abf35",
+    "evidence_sha256": "56d6be198e0d7f494758ebe86eff86d5c8c486cf8a1e1e8f22a426e6a203a859"
+  },
+  "MAT-ARIT-01": {
+    "plan_sha256": "c11f1346135c90b75ac5a090f95c8ac353b115459758d4c032297b1c39b7845b",
+    "contract_sha256": "e024f049558dd13546fef9a59a05f3ecfa6bf55d9bff19ba712ada877c749ffd",
+    "evidence_sha256": "161613c1146f0b3f831e68eafdfd088612fb519d793a3ffb09b20c2046e0bc82"
+  }
+};
+// The historical selection remains readable. Only the UNI successor path
+// requests strict validation. Each route owns its own promotion barrier.
+export async function reviewSuccessors(checkpoint,{a,ctx,schemas},read=readFileSync){
+ const {inspectPlan}=await import('./validate.mjs');
+ const routes=[
+  ['NATURALES-01','NATURALES-01-R205','NATURALES-01-Celula-R4','NATURALES-01-Celula-R4','CellReviewR4','CellReviewR4',4],
+  ['MAT-ARIT-01','MAT-ARIT-01-R4','MAT-ARIT-01-R6','MAT-ARIT-01-R5','OperationsReviewR6','OperationsReviewR5',8]
+ ];
+ return routes.map(([block,previous,name,published,candidate,active,count])=>{
+  const barrier={block,status:'REVIEW',new_pass:0,promotion_authorized:false,authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE'};
+  try{
+   const base='qa/certification/rdg/',pin=reviewedProfiles[block];
+   const predecessor=base+'contracts/'+previous+'.json';
+   const fronts=checkpoint.fronts.filter(f=>f.block_id===block&&f.contract_path===predecessor);
+   need(fronts.length===1&&fronts[0].rdg_status==='RDG_READY','missing historical front');
+   const plan=base+'plans/'+name+'-UNI-candidate.json',bytes=read(plan),p=JSON.parse(bytes);
+   const result=[...inspectPlan(p,a,ctx,schemas,true).values()];
+   need(result.length===1&&result[0].status==='PASS_STRUCTURAL'&&result[0].profiles===count,'UNI profile count');
+   need(hash(bytes)===pin.plan_sha256&&sameScope(fronts[0].scope,p.route_specs[0].scope),'unreviewed UNI profile');
+   const source=p.route_specs[0].sources.find(s=>s.source_id==='PHUMA-UNAH-2026');
+   const contract=base+'contracts/'+published+'.json',raw=read(contract),c=JSON.parse(raw);
+   need(hash(raw)===pin.contract_sha256&&sameScope(c.subtopic_scope,fronts[0].scope),'foreign contract');
+   const evidence=c.evidence_ref,evidence_sha256=hash(read(evidence));
+   need(evidence_sha256===pin.evidence_sha256,'foreign evidence');
+   const impacted=Object.entries(c.dependency_hashes).filter(([file,h])=>hash(read(file))!==h).map(([file])=>file);
+   const component='src/components/review/'+candidate+'.tsx',dispatched_component='src/components/review/'+active+'.tsx';
+   const dispatcher=read('src/routes/index.tsx').toString(),view=read(dispatched_component).toString();
+   need(dispatcher.includes('return <'+active+' back={back}/>;'),'dispatch drift');
+   const bridge=view.indexOf('<LearningBridge '),prediction=view.indexOf('aria-label="Descubrimiento"');
+   return {...barrier,predecessor,plan,profiles:count,plan_sha256:hash(bytes),source:source.source_id,pages:source.pages,
+    validator_sha256:hash(read(base+'validate.mjs')),contract,contract_sha256:hash(raw),evidence,evidence_sha256,
+    impacted,same_plan:c.plan_path===plan&&c.plan_sha256===hash(bytes),same_component:component===dispatched_component,
+    component,component_sha256:hash(read(component)),dispatcher_sha256:hash(dispatcher),dispatched_component,
+    dispatched_sha256:hash(view),bridge_before_prediction:block==='MAT-ARIT-01'?bridge>=0&&bridge<prediction:null};
+  }catch(error){return {...barrier,reason:error.message};}
+ });
+}
+
 export function currentCheckpoint(read=path=>readFileSync(path)){
  const state=JSON.parse(read('qa/certification/batch-state.json'));
  const path=state.rdg_continuity?.current_checkpoint;
@@ -451,6 +646,12 @@ export function loadRepairGroups(front,read=path=>readFileSync(path)){
    need(review.scope===front.scope.subtopic&&review.authority==='REVIEW_ONLY_NO_ADMISSION'&&review.new_pass===0&&review.active===false,'invalid R237 scope');
    need(prior.size===36&&review.records.length===36&&review.records.every(r=>r.semantic_status==='REVIEW'&&r.active===false&&prior.get(r.id)===r.r236_sha256&&prior.delete(r.id)),'invalid R237 dependencies');
   }
+  if(front.r252_selection_path){
+   const batch=new Map(JSON.parse(read(front.r252_selection_path)).items.map(r=>[r.id,r.content_sha256]));
+   need(batch.size===414&&data.records.every(r=>hex(batch.get(r.id))&&batch.get(r.id)!==r.content_sha256),'R252 successor coverage');
+   source=front.r252_selection_path;
+   for(const id of successors.keys())successors.set(id,batch.get(id));
+  }
   return [{source,kind:'CANDIDATE_REPAIR',records:data.records.map(r=>({id:r.id,previous_sha256:r.content_sha256,candidate_sha256:successors.get(r.id)}))}];
  }
  // Explicit current pilot only; other fronts need their own repair inventory.
@@ -677,7 +878,10 @@ export function productivityReview({windows=[],current=null}={}){
   intervention_required:status==='INTERVENTION_REQUIRED',new_pass:0};
 }
 
-if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
+// Let module evaluation finish before a scoped ledger imports this index.
+// A top-level await here would wait on its own module during IP-03 admission.
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)void runIndex();
+async function runIndex(){
  try{
   const checkpoint=currentCheckpoint();
   const [{coverageRows},{inventoryItems}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
@@ -686,7 +890,10 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    const locations=new Map(),models=f.block_id==='MAT-ARIT-01'?operationsModels:new Map();liveCells.set(scopeKey(f.scope),locations);
    const index=await loadOperationalFront(f,locations,models);
    const {current:context,historical}=currentAdjudicationContexts(f.block_id,JSON.parse(readFileSync(f.contract_path,'utf8')).dependency_hashes);
-   const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(historical),...operationsR99Receipts(historical),...operationsR113Receipts(historical),...operationsR126Receipts(historical),...operationsR127Receipts(historical),...operationsR130Receipts(historical),...operationsR134Receipts(historical),...operationsR138Receipts(historical,models),...operationsR155Receipts(index,models,historical)]:[];
+   const prior=f.block_id==='MAT-ARIT-01'?[...operationsReceipts(historical),...operationsR99Receipts(historical),...operationsR113Receipts(historical),...operationsR126Receipts(historical),...operationsR127Receipts(historical),...operationsR130Receipts(historical),...operationsR134Receipts(historical),...operationsR138Receipts(historical,models),...operationsR155Receipts(index,models,historical)]:
+    f.scope.subtopic==='Porcentajes'?(await import('./percentages-selection.mjs')).percentageReceipts(context):
+    f.scope.subtopic==='Fracciones'?(await import('./fractions-selection.mjs')).fractionReceipts(context):
+    f.scope.subtopic==='Proporciones'?(await import('./proportions-selection.mjs')).proportionsReceipts(context):[];
    const initial=assembleDossiers(index,prior,context);
    const b_execution=f.block_id==='MAT-ARIT-01'?executeOperationsB(index,models,initial,context):null;
    const h=f.block_id==='MAT-ARIT-01'?operationsR157Receipts(index,models,historical,initial):[];
@@ -697,14 +904,33 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    const beforeCE=b_execution?assembleDossiers(index,combined,context):initial;
    const classificationCE=f.block_id==='MAT-ARIT-01'?operationsR167Receipts(index,models,historical,beforeCE):[];
    const r223=f.r222_selection_path?operationsR223Receipts(index,models,historical):[];
-   const adjudication=b_execution?assembleDossiers(index,[...combined,...classificationCE,...r223],context):initial;
+   const allReceipts=b_execution?[...combined,...classificationCE,...r223]:prior;
+   const adjudication=b_execution?assembleDossiers(index,allReceipts,context):initial;
    // R161 admitted receipts are now persisted; no repeated generation or log flood.
    need(index.counts.registered_pass===(f.registered_pass??0),'registered ledger and canonical checkpoint disagree');
    const work_queue=prioritizePending(index,loadRepairGroups(f));
-   return {block_id:f.block_id,...index,work_queue,adjudication,b_execution,production_batches:playBatches(index,work_queue,adjudication,models)};
+   const criterionReviewContext=bindCriterionImpactContext(index,context);
+   const readCriterionDependency=path=>{
+    const expected=criterionReviewContext.dependencies[path];
+    return expected
+     ?scopedReviewDependency(f.block_id,path,expected,readFileSync)
+     :readFileSync(path);
+   };
+   let stem11;
+   const production_batches=playBatches(index,work_queue,adjudication,models,{
+    receipts:allReceipts,context:criterionReviewContext,readDependency:readCriterionDependency,
+    readSource:readFileSync,
+    location:id=>JSON.parse(locations.get(id)),observeWork:receipt=>{stem11=receipt}
+   });
+   const criterion_evidence_index=production_batches.criterion_impact?.criterion_evidence_index??[];
+   const criterionEvidenceById=new Map(criterion_evidence_index.map(row=>[row.id,row.criteria]));
+   const indexed={...index,criterion_evidence_index,
+    entries:index.entries.map(entry=>({...entry,criterion_evidence:criterionEvidenceById.get(entry.id)??null}))};
+   return {block_id:f.block_id,...indexed,work_queue,adjudication,b_execution,production_batches,stem11};
   });
   const result=executed.results;
   if(executed.errors.length){
+   console.error('STEM_FRONT_ERRORS '+JSON.stringify(executed.errors));
    console.log(JSON.stringify({scope:'partial native observations; global validation failed',fronts:result,front_errors:executed.errors,front_timings:executed.timings,macro:null},null,2));
    throw Error('Independent front validation failed; successful observations retained');
   }
@@ -736,7 +962,15 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
     ],{encoding:'utf8'}));
     const current=new Map(cell.entries.map(row=>[row.id,row.live_content_sha256]));
     const admission=checkpoint.fronts.find(f=>f.block_id===cell.block_id&&f.ce01_admission_path);
-    checkFreshCE01(evidence.fresh_recheck,current,JSON.parse(readFileSync(admission.ce01_admission_path)).lineage);
+    const lineage=JSON.parse(readFileSync(admission.ce01_admission_path)).lineage;
+    checkFreshCE01(evidence.fresh_recheck,current,lineage);
+    const retained=evidence.node_identity?.retained_assertions;
+    if(retained!==undefined){
+     need(retained?.reference?.authority==='NODE_IDENTITY_OBSERVATION_ONLY'&&
+      retained.reference.same_runtime===true&&retained.reference.publication_authorized===false&&
+      evidence.producer?.job==='verificar','invalid CE01 observation');
+     checkFreshCE01(retained,current,lineage);
+    }
     need(evidence.checkout===inventory.sha&&evidence.records.every(row=>current.get(row.id)===row.content_sha256),
      'CE01 dependency report differs from live index');
     cell_ce01_dependency_evidence=evidence;
@@ -751,15 +985,18 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   let continuity;
   try{
    const {reconcileContinuity,validationInputs}=await import('./validate.mjs');
-   continuity=await reconcileContinuity(await validationInputs(coverage),
+   const inputs=await validationInputs(coverage);
+   continuity=await reconcileContinuity(inputs,
     {macro,dispatch,fronts:result},readFileSync,{currentCheckpoint,productionDispatch});
+   continuity.stem14=await reviewSuccessors(checkpoint,inputs);
   }catch(error){
    continuity={authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',checkout:inventory.sha,
     status:'REVIEW_REQUIRED',reason:error.message,new_pass:0};
   }
   continuity.sac=productivity.cell_games;
+  const stem15=paceSelection(matrix.stem15_performance?.projection,result,dispatch,checkpoint.continuity_attempt,inventory.sha);
   console.error('STEM_PLAY_MACRO '+JSON.stringify(macroSummary(macro)));
-  console.log(JSON.stringify({scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,continuity,productivity,criterion_dependency_evidence,cell_ce01_dependency_evidence},null,2));
+  console.log(JSON.stringify({stem05:planStem05Review(inventory.sha,result),stem04:observeNativeM0(inventory.sha),stem03:planStem03Overlap(inventory.sha,result.flatMap(front=>front.entries)),scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,continuity,productivity,stem15,criterion_dependency_evidence,cell_ce01_dependency_evidence},null,2));
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
 
@@ -819,4 +1056,37 @@ export function cellProviderProjection(bytes,pool){
  need(seen.size===450&&coverage.length===9&&new Set(coverage.map(x=>x.slice(0,2).join('/'))).size===9,'Cell coverage drift');
  return {version:3,mapping,checks,plan_sha256:createHash('sha256').update(bytes).digest('hex'),
   objectives:objectives.size,families:families.size,feedback:seen.size,coverage};
+}
+
+// STEM-15. A prior pace diagnosis is a baseline, never a second observation
+// of the current checkout. Match the complete cohort before selecting work.
+function paceDigest(value){return createHash('sha256').update(JSON.stringify(value)).digest('hex');}
+export function selectSacWork(projection,binding,checkout,writers,scope,ids){
+ const base={checkout,authority:'DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH',
+  new_pass:0,active_hours:null,savings_seconds:null,measurement:'MEASURE_AND_CONTINUE'};
+ const hold={...base,action:'RECOVER_EVIDENCE',ids:[]};
+ if(!projection||paceDigest(projection)!=='28a92d1f68dba0e19eeed3787e703c89c10a3a26994e50434f07ed9bff44d3c9'||
+    projection.binding!==binding||!/^[a-f0-9]{40}$/.test(checkout)||!Array.isArray(ids)||
+    ids.some(id=>typeof id!=='string'||!id.trim())||new Set(ids).size!==ids.length||
+    !ids.length||!scope||!writers||typeof writers!=='object'||Array.isArray(writers))return hold;
+ const {advice,window}=projection;
+ const observed={...base,source_run:projection.run,through:window.after_sha,signals:advice.signals,
+  cohort:window.cohort_sha256,decision:window.decision,advice:advice.action,scope};
+ const occupied=[scope,...ids.map(id=>'id:'+id)].some(key=>Object.hasOwn(writers,key));
+ if(occupied)return {...observed,action:'WAIT',recovery:'RECOVER_EXISTING',ids:[]};
+ if(advice.action==='INVESTIGATE'&&window.decision==='DIAGNOSE'&&ids.length===window.denominator)
+  return {...observed,action:'INVESTIGATE',ids};
+ if(advice.action==='CONTINUE'&&window.decision==='COMPLETE_COHORT')
+  return {...observed,action:'MEASURE_AND_CONTINUE',ids};
+ return hold;
+}
+
+export function paceSelection(projection,fronts,dispatch,attempt,checkout){
+ const cohort=fronts.filter(f=>f.block_id==='MAT-ARIT-01'&&f.scope.subtopic==='Operaciones');
+ const rows=cohort.length===1?cohort[0].entries:[];
+ const binding=paceDigest(rows.map(r=>[r.id,r.live_content_sha256,r.queue]).sort());
+ const lane=dispatch.lanes.find(l=>l.semantic_eligible&&l.block_id!=='MAT-ARIT-01');
+ const next=lane&&fronts.find(f=>scopeKey(f.scope)===scopeKey(lane.scope));
+ const ids=next?.entries.filter(r=>r.queue!=='EVIDENCIA_VIGENTE').map(r=>r.id)??[];
+ return selectSacWork(projection,binding,checkout,attempt?.writers??{},lane?.block_id,ids);
 }

@@ -8,12 +8,11 @@ import {MAIN_IDEA_CHOICE_CASES,type MainIdeaChoiceCase} from "./main-idea-choice
 import {basicMainIdeaChoiceCandidates} from "./main-idea-basic-choice-repair";
 import {intermediateMainIdeaChoiceCandidates} from "./main-idea-intermediate-choice-repair";
 import {advancedMainIdeaChoiceCandidates} from "./main-idea-advanced-choice-repair";
-// R243: proyección revisada de los sucesores docentes sobre el pool Quiz servido.
-// Cohorte activada: 17 sucesores avanzados que preservan la opción clave y, por tanto,
-// el oráculo privado de contraste. Los 19 restantes cambian la clave y el oráculo debe
-// rediseñarse editorialmente antes de activarlos. Las predecesoras no se reescriben.
+import {composeMainIdea} from './main-idea-composition';
+// Mantener readingSeedPool para el historial y recomponer la entrega actual.
+const QUIZ_REVISIONS=new Map([...basicMainIdeaChoiceCandidates(),...intermediateMainIdeaChoiceCandidates()].map(q=>[q.id,q]));
 const MAIN_IDEA_SUCCESSOR_IDS=new Set(["reading-main-quiz-v1-avanzado-19","reading-main-quiz-v1-avanzado-20","reading-main-quiz-v1-avanzado-21","reading-main-quiz-v1-avanzado-22","reading-main-quiz-v1-avanzado-23","reading-main-quiz-v1-avanzado-24","reading-main-quiz-v1-avanzado-25","reading-main-quiz-v1-avanzado-26","reading-main-quiz-v1-avanzado-27","reading-main-quiz-v1-avanzado-28","reading-main-quiz-v1-avanzado-29","reading-main-quiz-v1-avanzado-30","reading-main-quiz-v1-avanzado-31","reading-main-quiz-v1-avanzado-32","reading-main-quiz-v1-avanzado-33","reading-main-quiz-v1-avanzado-34","reading-main-quiz-v1-avanzado-35"]);
-const MAIN_IDEA_SUCCESSORS=new Map([...basicMainIdeaChoiceCandidates(),...intermediateMainIdeaChoiceCandidates(),...advancedMainIdeaChoiceCandidates()].filter(q=>MAIN_IDEA_SUCCESSOR_IDS.has(q.id)).map(q=>[q.id,q]));
+const MAIN_IDEA_SUCCESSORS=new Map(advancedMainIdeaChoiceCandidates().filter(q=>MAIN_IDEA_SUCCESSOR_IDS.has(q.id)).map(q=>[q.id,q]));
 import {MAIN_IDEA_DETECTIVE_CASES,type MainIdeaDetectiveCase} from "./main-idea-detective-cases";
 import {MAIN_IDEA_RECONSTRUCT_CASES,type MainIdeaReconstructCase} from "./main-idea-reconstruct-cases";
 import {INFERENCE_DETECTIVE_CASES,type InferenceDetectiveCase} from "./inference-detective-cases";
@@ -293,8 +292,23 @@ export function migrateReadingState(state:RotationState,ids:readonly string[],mo
  const mapIds=(xs:string[])=>[...new Set(xs.map(convert).filter((x):x is string=>x!==null))];
  return {version:1,seen:mapIds(state.seen),incorrect:mapIds(state.incorrect),last:mapIds(state.last)};
 }
+import {vocabularyLevel} from './vocabulary-r252';
+import {remainingIdeas} from './main-idea-r244';
+// The original R243 inventory remains available for historical receipts.
 export function readingPool(level:Level,subtopic:ReadingSubtopic,mode:Mode):ReadingItem[]{
+ if(subtopic==='Vocabulario en contexto')return vocabularyLevel(level,mode,readingPoolR243(level,subtopic,mode)).map(r=>r.item);
+ if(subtopic!=='Idea principal')return readingPoolR243(level,subtopic,mode);
+ const reviewed=remainingIdeas(level,mode);
+ if(mode!=='quiz')return reviewed;
+ const seeds=new Map(reviewed.map(x=>[x.id,x]));
+ return readingPoolR243(level,subtopic,mode).map(x=>seeds.get(x.id)??x);
+}
+export function readingPoolR243(level:Level,subtopic:ReadingSubtopic,mode:Mode):ReadingItem[]{
  const items=readingSeedPool(level,subtopic,mode);
+ if(mode==="quiz"&&subtopic==="Idea principal"){
+  const bases=items.filter(q=>!q.id.startsWith('m2-')&&!q.id.startsWith('m3-'));
+  return composeMainIdea(level,bases.map(item=>QUIZ_REVISIONS.get(item.id)??item));
+ }
  if(mode!=="quiz"||subtopic!=="Vocabulario en contexto")return items;
  return items.map(item=>{
   const patch=vocabularyM2[item.id]??vocabularyM3[item.id];

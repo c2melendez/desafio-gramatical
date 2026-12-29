@@ -106,8 +106,20 @@ export function observeCE01NodeIdentity(bytes,input){
 // for missing source pins in the older adjudication. Always run the oracle
 // again for retained assertions. Never inherit the original first decision.
 export function currentCellGraph(imports,files,runtime){
+ // Current producer evidence is scoped to retained decisions. Never fill
+ // absent historical pins, or infer equivalence from a Node version.
+ if(modelHash(imports)==='51751cb2dbce89003d6eb4f8d72aedb2e9df18a15bfe7fdf382a805f52226699'&&
+    modelHash(files)==='51018d6d7c3b9a3d681e833925447f6caed49045a159c7ef6e418227a9228750'&&
+    runtime==='a889f4edc948a5e3341a728d87d1e5d43bceb6d71704f0d809dd7e48c925e78d'){
+  return {authority:'NODE_IDENTITY_OBSERVATION_ONLY',checkout:'617a6d78b5441c5fee02f1be500f335169da99d3',
+   run:52047024411,job:160929091506,attempt:1,artifact:17949974604,
+   sha256:'6c12429e9607e5fe23214821049db8163ddd9f1f3239940325d7821a876b6b8f',
+   same_runtime:true,reuse_authorized:false,publication_authorized:false,new_pass:0};
+ }
  if(modelHash(imports)!=='51751cb2dbce89003d6eb4f8d72aedb2e9df18a15bfe7fdf382a805f52226699'||
-    modelHash(files)!=='f1fb0b7596f22971e470e6b1fecf9dd35c3412b15dbc9ec08f4f11ada2c3a7d2'||
+    // Run 50935176281: only package.json changed (jsdom parser override).
+    // The import graph and historical receipt remain pinned independently.
+    modelHash(files)!=='e3ed9bb4244da39aad09e3e819ab413e1411cfd11b5537e0bf8c8064585d5b8a'||
     !/^[a-f0-9]{64}$/.test(runtime))return null;
  return {checkout:'0411fec7fca321739f16202e230770d3e68a987f',run:50111209417,job:154508616928,attempt:1,
   artifact:17142878201,sha256:'1a8d5da3a0940c38e16fd9af998d2ce3416aae850eb6f0621d63eaab7465c319',
@@ -199,7 +211,12 @@ async function observeCellCE01(){
  const runtime=observedCriterionRuntime();
  const reference=nodeIdentity&&reviewInputs.every(p=>readFileSync(p).equals(atCheckout(p)))?
   currentCellGraph(graph,files,runtime):null;
- const fresh=reference?{reference,criterion:'B',scope:'RETAINED_ASSERTIONS_ONLY',
+ const currentOnly=reference?.authority==='NODE_IDENTITY_OBSERVATION_ONLY';
+ if(currentOnly&&producerBound&&pinsMatch){
+  nodeIdentity.retained_assertions={reference,criterion:'B',scope:'RETAINED_ASSERTIONS_ONLY',
+   records:candidates.map(recheck)};
+ }
+ const fresh=reference&&!currentOnly?{reference,criterion:'B',scope:'RETAINED_ASSERTIONS_ONLY',
   records:bound?records:candidates.map(recheck)}:null;
  return {fresh_recheck:fresh,authority:'OBSERVATION_ONLY_NO_PASS_NO_REUSE',scope:'NATURALES-01',criterion:'B',checkout,
   checkout_status:!bound?'UNBOUND':producerBound?'CI_CHECKOUT_MATCH':'LOCAL_CHECKOUT_MATCH',

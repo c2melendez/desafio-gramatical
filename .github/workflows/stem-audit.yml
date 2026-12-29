@@ -9,7 +9,28 @@ on:
   pull_request:
     paths:
       - ".github/scripts/**"
+      - "qa/stem/**"
       - ".github/workflows/stem-audit.yml"
+      - "qa/certification/batch-state.json"
+      - "qa/certification/rdg/continuity-v242.json"
+      - "qa/certification/rdg/continuity-cas.mjs"
+      - "qa/certification/rdg/production-batches.mjs"
+      - "qa/certification/rdg/incremental-index.mjs"
+      - "qa/certification/rdg/test-incremental-index.mjs"
+      - "scripts/phuma-pair-operations-index.mjs"
+  push:
+    branches: [main]
+    paths:
+      - ".github/scripts/**"
+      - ".github/workflows/stem-audit.yml"
+      - "qa/stem/**"
+      - "qa/certification/batch-state.json"
+      - "qa/certification/rdg/continuity-v242.json"
+      - "qa/certification/rdg/continuity-cas.mjs"
+      - "qa/certification/rdg/production-batches.mjs"
+      - "qa/certification/rdg/incremental-index.mjs"
+      - "qa/certification/rdg/test-incremental-index.mjs"
+      - "scripts/phuma-pair-operations-index.mjs"
   schedule:
     - cron: "57 * * * *"
   workflow_dispatch:
@@ -44,9 +65,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: .github/scripts
+          sparse-checkout: |
+            .github/scripts
+            qa/certification/rdg/criterion-impact.mjs
+      - name: Validar sintaxis de los instrumentos
+        run: python3 -m py_compile .github/scripts/implementation_audit.py .github/scripts/test_implementation_audit.py
       - name: Probar regresiones de auditoría STEM
-        run: python3 -m unittest discover -s .github/scripts -p 'test_stem_audit.py' -v
+        run: python3 -m unittest discover -s .github/scripts -p 'test_implementation_audit.py' -v
 
   audit:
     needs: test
@@ -56,11 +81,37 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: .github/scripts
+          sparse-checkout: |
+            .github/scripts
+            qa/stem
+            qa/certification/batch-state.json
+            qa/certification/rdg/plan.schema.json
+            qa/certification/rdg/criterion-impact.mjs
+            qa/certification/rdg/continuity-v242.json
+            qa/certification/rdg/production-batches.mjs
+            qa/certification/rdg/incremental-index.mjs
+            qa/certification/rdg/continuity-cas.mjs
+            qa/certification/rdg/test-incremental-index.mjs
+            qa/certification/rdg/plan.schema.json
+            qa/certification/spanish-oracles.mjs
+            qa/certification/rdg/visible-operation-oracle.mjs
+            qa/certification/rdg/operations-b-executor.mjs
+            src/lib/math-operations-r41-visible-oracle.ts
+            scripts/ts-resolve.mjs
+            .github/workflows
+            package.json
+            scripts/audit_stem_m0_overlap.py
+            scripts/qa_m0.py
+            scripts/phuma-pair-identity.mjs
+            scripts/phuma-pair-operations-index.mjs
+            scripts/preflight-changed-lint.sh
+            scripts/test-preflight-changed-lint.sh
+            scripts/wait-exact-ci.mjs
+            src/test/wait-exact-ci.test.ts
       - name: Auditar ventana
         env:
           GH_TOKEN: ${{ github.token }}
           AUDIT_SINCE: ${{ inputs.since }}
           AUDIT_UNTIL: ${{ inputs.until }}
           AUDIT_POST: ${{ (github.event_name == 'schedule' || inputs.post) && '1' || '0' }}
-        run: python3 .github/scripts/stem_audit.py
+        run: python3 .github/scripts/implementation_audit.py

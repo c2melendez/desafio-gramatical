@@ -89,14 +89,15 @@ export function playBatches(index,queue,dossiers,models=new Map(),criterionRevie
  need(dossiers.authority==='DOSSIER_ASSEMBLY_ONLY_NO_PASS_NO_REUSE'&&dossiers.new_pass===0&&queue.new_pass===0,'invalid native authority');
  const work=validateWorkQueue(index,queue),rows=new Map(index.entries.map(e=>[e.id,e]));
  need(work.size===queue.entries.length&&rows.size===index.entries.length&&work.size===rows.size&&dossiers.records.length===rows.size,'cohort mismatch');
- let scopedReview=new Map();
+ let scopedReview=new Map(),criterion_impact=null;
  if(criterionReview){
-  const {receipts,context,readDependency}=criterionReview;
+  const {receipts,context,readDependency,readSource=readDependency}=criterionReview;
   need(context.scope===dossiers.scope&&context.repository===dossiers.repository&&
     context.criteria_revision===dossiers.criteria_revision,'criterion review context mismatch');
-  const impact=planCriterionImpact(index,receipts,context,readDependency,dossiers.records);
-  scopedReview=new Map(impact.records.filter(row=>row.compatible_review_candidates.length>0&&
-    row.revalidation_candidates.length>0).map(row=>[row.id,row.revalidation_candidates]));
+  criterion_impact=planCriterionImpact(index,receipts,context,readDependency,dossiers.records,readSource);
+  // The planner's revalidation set is authoritative even when no compatible
+  // criterion survives; in that case it deliberately returns the broad set.
+  scopedReview=new Map(criterion_impact.records.map(row=>[row.id,row.revalidation_candidates]));
  }
  const seen=new Set(),tasks=[];
  for(const r of dossiers.records){
@@ -108,7 +109,10 @@ export function playBatches(index,queue,dossiers,models=new Map(),criterionRevie
   if(q.action==='REVALIDAR'){
    stage='REVALIDATE';
    // Use full revalidation unless the explicit review proved narrower impact.
-   missing=scopedReview.get(r.id)??[];
+   const liveContentHold=Array.isArray(e.reasons)&&(
+    e.reasons.includes('LIVE_ID_MISSING')||
+    (e.reasons.includes('LIVE_CONTENT_CHANGED')&&e.live_content_sha256===e.content_sha256));
+   missing=liveContentHold?[]:(scopedReview.has(r.id)?scopedReview.get(r.id):r.pending);
   }
   else if(q.action==='RECONCILIAR_CANDIDATO'){stage='RECONCILE_CANDIDATE';missing=[];}
   else if(q.action==='RESOLVER_BLOQUEO'&&stage!=='REPAIR'){stage='RESOLVE_BLOCKERS';missing=[];}
@@ -121,7 +125,10 @@ export function playBatches(index,queue,dossiers,models=new Map(),criterionRevie
   tasks.push({id:r.id,hash:r.content_sha256,scope:dossiers.scope,stage,criteria:missing,family:models.get(r.id)?.operation});
  }
  const result=buildBatches(tasks);
- return {...result,preserved:rows.size-tasks.length};
+ if(criterionReview?.observeWork){
+  criterionReview.observeWork(reconcileWork(tasks,result,dossiers.records,criterionReview.location).receipt);
+ }
+ return {...result,preserved:rows.size-tasks.length,criterion_impact};
 }
 // Independent native work: preserve successful observations even if a sibling
 // fails, but never treat a partial result as a successful global validation.
@@ -221,4 +228,55 @@ export function claimWriter(state,{scope,writer,expectedVersion,ids=[],files=[]}
  if(keys.every(k=>Object.hasOwn(writers,k)))return state;
  return {...state,version:state.version+1,writers:{...writers,...Object.fromEntries(keys.map(k=>[k,writer]))},
   history:[...state.history,{event:'WRITER_CLAIMED',scope,writer,expectedVersion,resources:keys}]};
+}
+
+// Reconcile the ungrouped work decisions against every native batch, including
+// deferred writer lanes. A recovered row skips preparation only, never a gate.
+import {createHash as batchHash} from 'node:crypto';
+export function reconcileWork(tasks,plan,records,location,prior=[]){
+ const started=performance.now();
+ const sha=value=>batchHash('sha256').update(JSON.stringify(value)).digest('hex');
+ need(plan.authority==='WORK_BATCHES_ONLY_NO_PASS_NO_REUSE'&&plan.new_pass===0&&
+  Number.isSafeInteger(plan.batch_limit)&&plan.batch_limit>0&&plan.batch_limit<=450,'invalid work authority');
+ const dossiers=new Map(records.map(r=>[r.id,r])),pending=new Map(tasks.map(t=>[t.id,t]));
+ need(dossiers.size===records.length&&pending.size===tasks.length&&tasks.length===plan.unique_ids,'duplicate or missing work');
+ const resumed=new Map(prior.map(r=>[r.id,r.fingerprint]));
+ need(resumed.size===prior.length,'duplicate recovery');
+ const prepared=new Map(),rows=[],partitions=[],decisions=[];
+ for(const b of plan.batches){
+  need(b.items.length>0&&b.items.length<=plan.batch_limit,'invalid batch size');
+  const operation=JSON.stringify([b.scope,b.stage,b.family,b.criteria]);
+  for(const {id,content_sha256:hash} of b.items){
+   const t=pending.get(id),r=dossiers.get(id);
+   need(t&&hex(hash)&&t.hash===hash&&r&&(r.content_sha256??r.content_hash)===hash&&
+    typeof r.decision==='string'&&r.decision.length>0,'foreign, stale or repeated ID');
+   pending.delete(id);
+   const family=typeof t.family==='string'&&t.family.trim()?t.family:null;
+   need(operation===JSON.stringify([t.scope,t.stage,family,[...t.criteria].sort()]),'incompatible work');
+   const [mode,level]=location(id);
+   need([mode,level].every(v=>typeof v==='string'&&v.trim()),'missing partition');
+   const decision=[id,hash,b.scope,b.stage,b.family,b.criteria,mode,level,r.decision];
+   const fingerprint=sha(decision);
+   decisions.push(decision);
+   rows.push({id,fingerprint});
+   if(resumed.has(id)){
+    need(resumed.get(id)===fingerprint,'stale recovery');
+    resumed.delete(id);
+    continue;
+   }
+   // Only the checklist is shared. Never coalesce writer or dossier decisions.
+   const key=JSON.stringify([operation,mode,level]);
+   let group=prepared.get(key);
+   if(!group||group.size===plan.batch_limit){
+    group={mode,level,criteria:[...b.criteria],size:0,ids:[]};
+    partitions.push(group);
+    prepared.set(key,group);
+   }
+   group.ids.push(id);group.size++;
+  }
+ }
+ need(!pending.size&&!resumed.size,'incomplete union or foreign recovery');
+ return {rows,receipt:{authority:'PREPARATION_ONLY_NO_PASS_NO_REUSE',new_pass:0,
+  shared_decisions:false,unique_ids:rows.length,recovered:prior.length,
+  decisions_sha256:sha(decisions),partitions,elapsed_ms:performance.now()-started}};
 }

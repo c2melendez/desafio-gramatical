@@ -16,14 +16,37 @@ const tmp=mkdtempSync(join(tmpdir(),'rdg-shared-')),bundle=join(tmp,'fixture.js'
 mkdirSync(out,{recursive:true});
 const sha=x=>createHash('sha256').update(x).digest('hex');
 let server;
+const priceRecords=[];
 const records=[],gameRecords=[],cardRecords=[],pairRecords=[],successorRecords=[];
 const checkout=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const pairs=JSON.parse(execFileSync('bun',['-e',`
- import {ideaCompositions,resolveVisiblePair} from "./qa/certification/rdg/reading-composition-review.mjs";
- const pairs=ideaCompositions().filter(r=>r.id.startsWith("m2-"));
- process.stdout.write(JSON.stringify(pairs.map(r=>({...r,...resolveVisiblePair(r.candidate)}))));
+const {pairs,ideaTriples}=JSON.parse(execFileSync('bun',['-e',`
+ import {reconcileIdeaPreview} from "./qa/certification/rdg/reading-composition-review.mjs";
+ const {composed}=await reconcileIdeaPreview();
+ process.stdout.write(JSON.stringify({pairs:composed.filter(r=>r.id.startsWith("m2-")),ideaTriples:composed.filter(r=>r.id.startsWith("m3-"))}));
 `],{encoding:'utf8',maxBuffer:4*1024*1024}));
 assert.equal(pairs.length,55);
+assert.equal(ideaTriples.length,50);
+const ideaTripleRecords=[];
+const remainder=JSON.parse(execFileSync('bun',['-e',`
+ import {reviewRemaining} from './qa/certification/rdg/main-idea-r244.mjs';
+ const {items,plan}=reviewRemaining();
+ process.stdout.write(JSON.stringify(items.map(({item,mode})=>({item,mode}))));
+`],{encoding:'utf8',maxBuffer:4*1024*1024}));
+assert.equal(new Set(remainder.map(x=>x.item.id)).size,309);
+const remainderRecords=[];
+const vocabulary=JSON.parse(execFileSync('bun',['-e',`
+ import {reviewVocabulary} from './qa/certification/rdg/vocabulary-r252-review.mjs';
+ process.stdout.write(JSON.stringify(reviewVocabulary().items));
+`],{encoding:'utf8',maxBuffer:8*1024*1024}));
+const vcRecords=[];
+const vcTriples=new Map(vocabulary.filter(r=>r.item.sourceContrast).map(r=>[r.item.id,r]));
+assert.equal(vcTriples.size,29);
+const remainingRows=[...remainder,...vocabulary.filter(r=>!r.item.sourceContrast)];
+const vcIds=new Set(vocabulary.map(x=>x.item.id));
+assert.equal(vcIds.size,414);
+
+
+const ideaExpected=new Map(ideaTriples.map(r=>[r.id,r.expected]));
 // Private successors, not the 36 live selections. Identify each meaning from
 // passage evidence before comparing the UI. Never infer it from a keyed index.
 const {reviewed,bases,revised}=JSON.parse(execFileSync('bun',['-e',`
@@ -162,7 +185,7 @@ assert.equal(successors.length,51);
 assert.equal(new Set(successors.map(r=>r.id)).size,51);
 assert.equal(successors.filter(r=>r.id.startsWith('m2-reading-vocabulario-en-contexto-')).length,15);
 const contrasts=JSON.parse(execFileSync('bun',['-e',`
- import {readingPool} from "./src/lib/reading.ts";
+ import {readingPoolR243 as readingPool} from "./src/lib/reading.ts";
  const items=["principiante","intermedio","avanzado"].flatMap(level=>readingPool(level,"Vocabulario en contexto","quiz")).filter(q=>q.sourceContrast);
  process.stdout.write(JSON.stringify(items));
 `],{encoding:'utf8',maxBuffer:4*1024*1024}));
@@ -284,6 +307,12 @@ try{
    [pin.mode,pin.level,pin.objective,pin.c09.lesson],item.id);
   return item;
  });
+ const priceSource='qa/certification/rdg/proportions-price-repairs.mjs';
+ const prices=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','--input-type=module','-e',`
+  import {projectPriceRepairs} from './qa/certification/rdg/proportions-price-repairs.mjs';
+  process.stdout.write(JSON.stringify(projectPriceRepairs().filter(r=>r.objective==='PR-01'||r.objective==='PR-07')));
+ `],{encoding:'utf8',maxBuffer:8*1024*1024}));
+ assert.equal(prices.length,435);
  const gameModels=JSON.stringify(cardModels);
  assert.equal(spawnSync('bun',['build',entry,'--target=browser','--outfile='+bundle],{stdio:'inherit'}).status,0);
  writeFileSync(bundle,'globalThis.ADM_PROPORTIONS_GAME_MODELS='+gameModels+';\n'+readFileSync(bundle,'utf8'));
@@ -424,12 +453,14 @@ try{
       writeFileSync(join(out,isR3?'vocabulary-r3-compositions.json':successor?'vocabulary-r251.json':baseIds.has(id)?'vocabulary-bases.json':historical?'idea-pairs.json':'reading-successors.json'),JSON.stringify({checkout,records,new_pass:0}));
      }
      assert.equal(round,220+204+28+4*revised.length+4*r3Pairs.length);
-     for(const candidate of [...triples,...r3m3]){
+     for(const candidate of [...triples,...r3m3,...Array.from(vcTriples.values(),r=>r.item),...ideaTriples.map(r=>r.candidate)]){
       const {id,sourceContrast:{options,explanation}}=candidate;
-      const expected=solveThree(candidate.passage,options);
+      const expected=vcTriples.get(id)?.expected??ideaExpected.get(id)??solveThree(candidate.passage,options);
       assert.equal(expected,options[candidate.answer],id);
-      assert.throws(()=>solveThree('',options));
-      assert.throws(()=>solveThree(candidate.passage,[...options,expected]));
+      if(!ideaExpected.has(id)&&!vcTriples.has(id)){
+       assert.throws(()=>solveThree('',options));
+       assert.throws(()=>solveThree(candidate.passage,[...options,expected]));
+      }
       const key=expected.slice(10).split(/; Fuente [BC]: /),paths=[];
       for(let trial=0;trial<7;trial++){
        await page.evaluate(item=>window.dispatchEvent(new CustomEvent('idea-pair',{detail:item})),candidate);
@@ -465,11 +496,91 @@ try{
        assert.equal(await page.locator('body').getAttribute('data-advanced'),String(round));
        paths.push({option,incorrectSource:trial<4?null:'ABC'[trial-4],correct});
       }
-      (r3ById.get(id)===sha(JSON.stringify(candidate))?r3TripleRecords:tripleRecords).push({id,content_sha256:sha(JSON.stringify(candidate)),engine,version:browser.version(),profile,viewport,paths});
+      (vcTriples.has(id)?vcRecords:ideaExpected.has(id)?ideaTripleRecords:r3ById.get(id)===sha(JSON.stringify(candidate))?r3TripleRecords:tripleRecords).push({id,content_sha256:sha(JSON.stringify(candidate)),engine,version:browser.version(),profile,viewport,paths});
      }
-     assert.equal(round,220+204+28+4*revised.length+4*r3Pairs.length+7*(triples.length+r3m3.length));
+     assert.equal(round,220+204+28+4*revised.length+4*r3Pairs.length+7*(triples.length+r3m3.length+ideaTriples.length+vcTriples.size));
+     writeFileSync(join(out,'idea-triples.json'),JSON.stringify({checkout,records:ideaTripleRecords,new_pass:0}));
      writeFileSync(join(out,'vocabulary-triples.json'),JSON.stringify({checkout,records:tripleRecords,new_pass:0}));
      writeFileSync(join(out,'vocabulary-r3-triples.json'),JSON.stringify({checkout,records:r3TripleRecords,new_pass:0}));
+     await page.goto(origin+'/?route=idea-remaining');
+     // Exercise the real components. H tests the interface against the model,
+     // never the correctness of the underlying semantic key (independent B).
+     const observed=await page.evaluate(async rows=>{
+      const result=[];
+      let round=0;
+      const yieldTask=()=>new Promise(resolve=>{
+       const {port1,port2}=new MessageChannel();
+       port1.onmessage=()=>{port1.close();port2.close();resolve();};
+       port2.postMessage(null);
+      });
+      for(const {item,mode} of rows){
+       const paths=[],id=item.id;
+       const need=(ok,what)=>{if(!ok)throw Error(id+' '+what);};
+       const wait=async read=>{
+        const start=performance.now();
+        while(!read()){
+         need(performance.now()-start<4000,'render timeout');
+         await yieldTask();
+        }
+       };
+       const types=['explicit','inference','unsupported'];
+       const choices=mode==='quiz'?[0,1,2,3]:mode==='construir'?[[0,1,2],[1,0,2],[0,2,1],[0,1,3]]:
+        [null,...[0,1,2].flatMap(i=>[1,2].map(d=>[i,d]))];
+       for(const choice of choices){
+        window.dispatchEvent(new CustomEvent('idea-remaining',{detail:{item,mode}}));
+        const selector='main[data-round="'+(++round)+'"]';
+        await wait(()=>document.querySelector(selector));
+        const view=document.querySelector(selector);
+        const fits=()=>document.documentElement.scrollWidth<=innerWidth+2;
+        const click=async button=>{
+         need(button&&!button.disabled,'button');
+         button.click();
+         await yieldTask();
+        };
+        const byText=text=>[...view.querySelectorAll('button')].find(b=>b.textContent.trim()===text);
+        need(fits(),'width');
+        const normalize=x=>x.replace(/\s+/g,' ').trim();
+        for(const part of item.passage.split(/(?=FUENTE [ABC]\n)/))need(normalize(view.textContent).includes(normalize(part)),'passage');
+        let expected,feedback;
+        if(mode==='quiz'){
+         expected=[choice===item.answer];feedback=[item.explanation];
+         for(const o of item.options)need(byText(o),'option');
+         await click(byText(item.options[choice]));
+        }else if(mode==='clasificar'){
+         const groups=view.querySelectorAll('[role=group]');
+         expected=item.claims.map((c,i)=>choice?.[0]!==i);
+         feedback=item.claims.map(c=>c.explanation);
+         for(const [i,c] of item.claims.entries()){
+          need(view.textContent.includes(c.text),'claim');
+          const idx=(types.indexOf(c.tag)+(choice?.[0]===i?choice[1]:0))%3;
+          await click(groups[i].querySelectorAll('button')[idx]);
+         }
+         await wait(()=>byText('Comprobar las tres afirmaciones'));
+         await click(byText('Comprobar las tres afirmaciones'));
+        }else{
+         const tiles=[...item.order.parts,item.order.distractor];
+         expected=[choice.join()==='0,1,2'];feedback=[item.order.explanation];
+         for(const text of tiles)need(byText(text),'tile '+text);
+         for(const i of choice)await click(byText(tiles[i]));
+         await wait(()=>!byText('Comprobar secuencia').disabled);
+         await click(byText('Comprobar secuencia'));
+        }
+        await wait(()=>view.querySelectorAll('[data-testid=learning-feedback]').length===expected.length);
+        need(document.body.dataset.result===JSON.stringify(expected),'grading');
+        for(const text of feedback)need(normalize(view.textContent).includes(normalize(text)),'feedback');
+        need(fits(),'feedback width');
+        paths.push({choice,outcomes:JSON.parse(document.body.dataset.result)});
+       }
+       result.push({id,mode,paths});
+      }
+      return result;
+     },remainingRows);
+     for(const [i,row] of observed.entries()){
+      assert.equal(row.id,remainingRows[i].item.id);
+      (vcIds.has(row.id)?vcRecords:remainderRecords).push({...row,content_sha256:sha(JSON.stringify(remainingRows[i].item)),engine,version:browser.version(),profile,viewport});
+     }
+     writeFileSync(join(out,'idea-r244.json'),JSON.stringify({checkout,records:remainderRecords,new_pass:0}));
+
      assert.equal(await page.evaluate(()=>localStorage.length),0);
      page.setDefaultTimeout(30000);
     }
@@ -531,6 +642,63 @@ try{
      cardRecords.push({id:model.id,content_sha256,mode:model.mode,engine,profile,paths,specific_feedback:true,keyboard:true,focus:true,storage_isolated:true,new_pass:0});
      console.log('ADM_PROPORTIONS_CARD_H '+JSON.stringify(cardRecords.at(-1)));
     }
+    if(engine==='chromium'){
+     // Serve one isolated entry per viewport. Each path mounts a fresh keyed
+     // card. Use actual DOM buttons and check the reported score and cause.
+     await page.goto(origin+'/?route=price-repair');
+     for(let start=0;start<prices.length;start+=15){
+      const group=prices.slice(start,start+15);
+      const observed=await page.evaluate(async ({models,start})=>{
+       const wait=async test=>{
+        const until=performance.now()+5000;
+        while(!test()){
+         if(performance.now()>until)throw Error('price review stalled at '+document.querySelector('main')?.dataset.round);
+         await new Promise(resolve=>setTimeout(resolve,0));
+        }
+       };
+       let round=start*2;
+       const result=[];
+       for(const model of models){
+        for(const correct of [true,false]){
+         ++round;
+         window.dispatchEvent(new CustomEvent('price-repair',{detail:model}));
+         await wait(()=>document.querySelector('main')?.dataset.round===String(round));
+         const main=document.querySelector('main');
+         if(main.querySelector('h2')?.textContent!==model.prompt)throw Error('prompt '+model.id);
+         const answers=model.mode==='clasificar'?model.assertions.map(c=>c.truth?'Verdadero':'Falso'):
+          model.mode==='quiz'?[model.expected]:model.steps.map(s=>s.choices[s.answerIndex]);
+         let cause;
+         for(const [i,value] of answers.entries()){
+          const buttons=[...main.querySelectorAll('button')];
+          const miss=!correct&&i===0;
+          const choice=buttons.find(b=>(b.textContent===value)!==miss);
+          if(!choice)throw Error('choice '+model.id);
+          if(miss)cause=model.mode==='clasificar'?model.assertionExplanations[model.assertions[i].text]:
+           (model.mode==='quiz'?model.optionExplanations:model.stepOptionExplanations)[choice.textContent];
+          if(document.documentElement.scrollWidth>innerWidth+2)throw Error('layout '+model.id);
+          choice.click();
+          if(i+1<answers.length)await wait(()=>main.textContent.includes(model.mode==='clasificar'?'Afirmación '+(i+2)+' de 3':'paso 2 de 2'));
+         }
+         const region=()=>main.querySelector('[aria-label="Explicación del resultado"]');
+         await wait(()=>region()&&region()===document.activeElement);
+         if(document.body.dataset.result!==String(correct)||!region().textContent.includes(model.explanation)||
+            (!correct&&(!cause||!region().querySelector('li')?.textContent.includes(cause)))||
+            document.documentElement.scrollWidth>innerWidth+2)throw Error('feedback '+model.id);
+         main.querySelector('button').click();
+         await wait(()=>document.body.dataset.advanced===String(round));
+        }
+        result.push(model.id);
+       }
+       if(localStorage.length)throw Error('price review storage');
+       return result;
+      },{models:group.map(r=>r.model),start});
+      assert.deepEqual(observed,group.map(r=>r.id));
+      for(const {model,...row} of group){
+       assert.equal(sha(JSON.stringify(model)),row.candidate_hash);
+       priceRecords.push({...row,profile,engine,paths:2,mode:model.mode,level:model.level,new_pass:0});
+      }
+     }
+    }
     assert.deepEqual(errors,[]);assert.deepEqual(third,[]);
    }finally{await context.close();}
   }
@@ -538,8 +706,44 @@ try{
  assert.equal(records.length,specs.length*4);
  assert.equal(gameRecords.length,12);
  assert.equal(cardRecords.length,15*2);
+ assert.equal(priceRecords.length,435*2);
+ for(const r of prices)assert.deepEqual(priceRecords.filter(p=>p.id===r.id).map(p=>p.profile).sort(),['desktop','mobile']);
+ writeFileSync(join(out,'proportions-price-repairs.json'),JSON.stringify({checkout,records:priceRecords,new_pass:0}));
+ console.log('ADM_PRICE_REPAIRS '+JSON.stringify({checkout,ids:435,paths:1740,activation:false,new_pass:0}));
+ assert.equal(vcRecords.length,828);
+ for(const {item,content_sha256,mode} of vocabulary){
+  const seen=vcRecords.filter(x=>x.id===item.id&&x.content_sha256===content_sha256);
+  assert.deepEqual(seen.map(x=>x.profile).sort(),['desktop','mobile']);
+  assert.ok(seen.every(x=>x.paths.length===(mode==='clasificar'||item.sourceContrast?7:4)));
+ }
+ writeFileSync(join(out,'vocabulary-r252.json'),JSON.stringify({checkout,records:vcRecords,new_pass:0}));
+ console.log('ADM_VC_R252 '+JSON.stringify({checkout,ids:414,paths:vcRecords.reduce((n,x)=>n+x.paths.length,0),new_pass:0}));
+ assert.equal(remainderRecords.length,618);
+ for(const {item,mode} of remainder){
+  const seen=remainderRecords.filter(x=>x.id===item.id&&x.content_sha256===sha(JSON.stringify(item)));
+  assert.deepEqual(seen.map(x=>x.profile).sort(),['desktop','mobile']);
+  assert.ok(seen.every(x=>x.paths.length===(mode==='clasificar'?7:4)));
+ }
+ console.log('ADM_IP_R244 '+JSON.stringify({checkout,ids:309,paths:remainderRecords.reduce((n,x)=>n+x.paths.length,0),new_pass:0}));
  assert.equal(pairRecords.length,110);
+ assert.equal(ideaTripleRecords.length,100);
+ for(const row of [...pairs,...ideaTriples]){
+  const results=(row.id.startsWith('m2-')?pairRecords:ideaTripleRecords)
+   .filter(r=>r.id===row.id&&r.content_sha256===row.content_sha256);
+  assert.deepEqual(results.map(r=>r.profile).sort(),['desktop','mobile']);
+ }
  assert.equal(successorRecords.length,102);
+ // Conciliar los archivos emitidos, incluidas las tres rutas negativas por trío.
+ execFileSync('bun',['-e',`
+  import {verifyIdeaWitnesses} from './qa/certification/rdg/reading-composition-review.mjs';
+  import {readFileSync,writeFileSync} from 'node:fs';
+  const dir=${JSON.stringify(out)}+'/';
+  const read=name=>JSON.parse(readFileSync(dir+name+'.json','utf8'));
+  const receipt=await verifyIdeaWitnesses(${JSON.stringify(checkout)},{
+   successors:read('reading-successors'),pairs:read('idea-pairs'),triples:read('idea-triples')
+  });
+  writeFileSync(dir+'idea-r243-verified.json',JSON.stringify(receipt));
+ `],{stdio:'inherit'});
  assert.equal(revisedRecords.length,2*revised.length);
  for(const {id,content_sha256} of revised){
   const rows=revisedRecords.filter(r=>r.id===id&&r.content_sha256===content_sha256);
@@ -570,7 +774,11 @@ try{
  console.log('ADM_VOCABULARY_BASES '+JSON.stringify({checkout,ids:7,paths:56,new_pass:0}));
  console.log('ADM_READING_SUCCESSORS '+JSON.stringify({checkout,ids:51,paths:408,new_pass:0}));
  console.log('ADM_IP03_M2_BROWSER '+JSON.stringify({checkout,ids:55,paths:440,new_pass:0}));
- const paths=[dossierPath,contractPath,...Object.keys(contract.dependency_hashes),
+ const paths=['qa/certification/rdg/vocabulary-r252.mjs','qa/certification/rdg/vocabulary-r252-review.mjs','qa/certification/rdg/main-idea-r244.mjs','src/lib/main-idea-r244.ts','src/lib/main-idea-r188-causal.ts','src/lib/main-idea-r214-reconstruction.ts','src/components/games/ReadingGames.tsx',priceSource,dossierPath,contractPath,...Object.keys(contract.dependency_hashes),
+ 'qa/certification/rdg/main-idea-r243-remaining.mjs','qa/certification/rdg/main-idea-r243-impact.mjs','src/lib/vocabulary-source-check.ts',
+ 'qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R205-quiz.json','qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R243-quiz.json',
+ 'qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R243-quiz-candidate.json','qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json',
+ 'qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-impact.json','qa/certification/rdg/candidates/ESPANOL-01-Idea-principal-R243-19-contrast-redesign.json',
  'qa/certification/select-frozen.mjs','qa/certification/rdg/route-scope-compatibility.mjs','src/components/games/MathExerciseCard.tsx','src/lib/math-m1.ts','src/lib/math-m3.ts','src/lib/rdg/genetics-transfer-candidate.ts','src/lib/main-idea-choice-cases.ts','src/lib/main-idea-basic-choice-repair.ts',
  'src/lib/main-idea-intermediate-choice-repair.ts','src/lib/main-idea-advanced-choice-repair.ts',
  'qa/certification/rdg/vocabulary-r251.mjs','qa/certification/rdg/vocabulary-r251-impact.mjs','qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R251-length.json',
@@ -579,3 +787,4 @@ try{
  'src/lib/m3-reading.ts','src/lib/reading-vocabulary-block.ts','src/lib/rdg/independence-candidate.ts','src/lib/rdg/connectors-candidate.ts','qa/certification/rdg/plans/ESPANOL-03-Conectores.json','qa/certification/rdg/plans/SOCIALES-01-Independencia.json',entry,'qa/certification/rdg/reading-composition-review.mjs','qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json','src/components/games/ReadingGames.tsx','src/components/games/Feedback.tsx','src/components/games/LearningFeedback.tsx','src/lib/reading.ts','src/lib/m2-reading.ts','scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts','src/routes/matematicas.tsx','qa/certification/rdg/proportions-game-preview.tsx','qa/certification/rdg/proportions-game-candidates.mjs'];
  writeFileSync(join(out,'report.json'),JSON.stringify({authority:'ISOLATED_SHARED_REVIEW_BROWSER_NO_RDG_READY',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),dependencies:Object.fromEntries(paths.map(p=>[p,sha(readFileSync(p))])),stylesheet_sha256:sha(css),records,game_preview:gameRecords,card_h:cardRecords,physical_device:false,screen_reader:false,new_pass:0},null,2)+'\n');
 }finally{if(server)await new Promise(r=>server.close(r));rmSync(tmp,{recursive:true,force:true});}
+await import('./audit-adm92-browser.mjs');

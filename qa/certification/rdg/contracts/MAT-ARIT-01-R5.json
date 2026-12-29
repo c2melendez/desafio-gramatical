@@ -21,11 +21,12 @@
     "src/components/review/OperationsReviewR5.tsx": "f98f49dbbabd2289192e648a21e8bd6d9e24f106d479e0390edfb81cb227f455",
     "src/lib/rdg/operations-r5.ts": "f5289f8df63fd11e78954cf48bd1923e96846890d650390af0e11937150c114d",
     "src/lib/rdg/operations.ts": "9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf",
-    "src/routes/index.tsx": "782b14fa487ff464d19ad37f9024694f5dde4b046ea603e1c9e66654e9fbbc42",
+    "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
     "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
     "qa/certification/rdg/evidence/MAT-ARIT-01-R5-C09-bidirectional.json": "948ae90b74e4e371147d18198404d03ab2b656a2025b222ab8d5295c8bf281b9",
     "qa/certification/rdg/evidence/MAT-ARIT-01-R5-publication.json": "161613c1146f0b3f831e68eafdfd088612fb519d793a3ffb09b20c2046e0bc82",
-    "src/test/rdg-operations-r5-c09-bidirectional.test.ts": "71cd2ce3041d61b97bff9adb9c5add7674f51eb816bafb3229a5da487084d069"
+    "src/test/rdg-operations-r5-c09-bidirectional.test.ts": "71cd2ce3041d61b97bff9adb9c5add7674f51eb816bafb3229a5da487084d069",
+    "src/lib/rdg/review-support.ts": "bd7a194e5a155ca331e89050338ccebab71919f6d544603ee966b9b2360f3007"
   },
   "objective_ids": [
     "OP-01",

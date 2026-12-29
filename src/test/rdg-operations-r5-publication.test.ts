@@ -43,3 +43,26 @@ it("R5 published route receipt binds production and pedagogical evidence without
  expect(r.c09).toBe("OPEN");expect(r.new_pass).toBe(0);expect(r.teacher_status).toBe("PENDING");expect(r.empirical_status).toBe("NOT_RUN");
  console.log("ADM_R5_PUBLICATION_RECEIPT "+JSON.stringify({scope:r.scope,checkout:p.checkout,status:r.status,ids:r.game_links.ids,c09:r.c09,new_pass:0}));
 });
+
+it("preserves the Idea guard before Operations and rejects any other selector drift",async()=>{
+ const {supportsReview}=await import("@/lib/rdg/review-support");
+ const {resolveReviewCandidate}=await import("@/components/review/ReadingCellCandidateShell");
+
+ const current=readFileSync("src/routes/index.tsx","utf8");
+ const {scopedReviewDependency}=await import("../../qa/certification/rdg/route-scope-compatibility.mjs");
+ const target="d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2";
+ const prior=scopedReviewDependency("ESPANOL-01","src/routes/index.tsx",target);
+ expect(createHash("sha256").update(prior).digest("hex")).toBe(target);
+ expect(scopedReviewDependency("MATEMATICAS-01","src/routes/index.tsx",target)).toEqual(Buffer.from(current));
+ const idea=current.indexOf('if(selected.area==="espanol"&&selected.tema==="Comprensión lectora"&&selected.subtema==="Idea principal")return <ReadingCellCandidateShell');
+ expect(idea).toBeGreaterThan(0);
+ expect(idea).toBeLessThan(current.indexOf("if(supportsReview(selected.area,selected.tema,selected.subtema))"));
+ expect(supportsReview("espanol","Comprensión lectora","Idea principal")).toBe(true);
+ expect(supportsReview("matematicas","Aritmética","Operaciones")).toBe(true);
+ expect(supportsReview("matematicas","Aritmética","Proporciones")).toBe(false);
+ expect(supportsReview("naturales","Biología","Célula")).toBe(false);
+ expect(resolveReviewCandidate({area:"matematicas",tema:"Aritmética",subtema:"Proporciones",modo:"quiz",nivel:"intermedio"})).toBeNull();
+ expect(digest(readFileSync("src/lib/rdg/operations.ts"))).toBe("57d7a6b8ebbf337650c73fb409a8c1ac7ae9b1c3");
+ const changed=Buffer.from(current.replace('selected.subtema==="Idea principal"','selected.subtema==="Proporciones"'));
+ expect(cellR2HistoricalIndex(changed)).toEqual(changed);
+});

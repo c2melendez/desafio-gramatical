@@ -72,7 +72,9 @@ export function historicalR229Compatibility(actual){
 // Recover the historic R205 shell for its pinned receipts. The live Idea
 // principal dispatch uses its successor task. The legacy Cell dispatch is identical.
 function historicalReadingCellShell(actual){
- const src=actual.toString('utf8');
+ let src=actual.toString('utf8');
+ const comment='// Deliberately not wired into public navigation until the individual RDG gates pass.\n';
+ if(!src.includes(comment))src=src.replace('export function ReadingCellCandidateShell',comment+'export function ReadingCellCandidateShell');
  const activeImports='import {CELULA_ROUTE} from "@/lib/rdg/reading-cell-candidates";\nimport {MAIN_IDEA_REVIEW} from "@/lib/rdg/main-idea-review";';
  const historicalImport='import {IDEA_PRINCIPAL_ROUTE,CELULA_ROUTE} from "@/lib/rdg/reading-cell-candidates";';
  const dispatch='return MAIN_IDEA_REVIEW;';
@@ -105,6 +107,10 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
 
  if(["ESPANOL-01","NATURALES-01"].includes(scope)&&path==="src/components/review/ReadingCellCandidateShell.tsx"&&expected==="2560af6ff459c78efaccab2d181b7fc7ae206e388d5934b574d61f24246ce145"){
   const previous=historicalReadingCellShell(actual);
+  return hash(previous)===expected?previous:actual;
+ }
+ if(["ESPANOL-01","NATURALES-01"].includes(scope)&&path==="src/components/review/ReadingCellReview.tsx"&&expected==="e08b08199c129696dfd141db1d7bc69c1141a00ebde5a129828ff8cb78f406c7"){
+  const previous=Buffer.from(actual.toString('utf8').replace(/aria-label=\{"Modo Repaso: "\+title\}/g,'aria-label={"Repaso candidato: "+title}'),'utf8');
   return hash(previous)===expected?previous:actual;
  }
  // Recover this exact earlier registry for its existing contracts. The two
@@ -171,6 +177,10 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   return hash(prior)===expected?prior:actual;
  }
  if(path!=="src/routes/index.tsx")return scopedReviewDependencyR5(scope,path,expected,read);
+ if(scope==='ESPANOL-01'&&expected==='d56ccfc52cb5ecfc0db25056a6bbaee200ce74c681fba06a127f0c5a45665af2'){
+  const prior=beforeIdeaDispatch(actual);
+  return hash(prior)===expected?prior:actual;
+ }
  // Current review dispatch consumers retain the original published route.
  if(["NATURALES-01","ESPANOL-01","MATEMATICAS-01"].includes(scope)&&
     expected==="f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b"){
@@ -247,9 +257,26 @@ export function cellR4HistoricalIndex(actual){
 // #464 changes only the inventory label and aria value outside Repaso.
 // Bind both ends, so an unrelated selector or dispatch edit cannot pass.
 function beforeCoverageLabel(actual){
+ actual=beforeIdeaDispatch(actual);
  if(cellBlob(actual)!=='4273c3c2789af9db4b0639f9574ba1c9b33d7596')return actual;
  const prior=Buffer.from(actual.toString('utf8').replace(
   "aria-valuenow={Math.min(availableCount,targetCount)}>\n     <div className=\"h-full bg-primary\" style={{width:`${Math.min(100,100*availableCount/targetCount)}%`}} />\n    </div>\n    <p className=\"text-sm text-muted-foreground\">{availableCount>=targetCount?\n      `Meta de cantidad alcanzada (${targetCount} ejercicios). La revisión pedagógica se evalúa por separado.`:\n      availableCount>=nucleus?\n      `Primera meta de contenido alcanzada (${nucleus} ejercicios). Siguiente meta: ${targetCount} ejercicios.`:\n      `Primera meta: ${nucleus} ejercicios.`}\n    </p>\n    <p className=\"text-xs text-muted-foreground\">",
   "aria-valuenow={availableCount}>\n     <div className=\"h-full bg-primary\" style={{width:`${Math.min(100,100*availableCount/targetCount)}%`}} />\n    </div>\n    <p className=\"text-sm text-muted-foreground\">{availableCount>=nucleus?\n      `Primera meta de contenido alcanzada (${nucleus} ejercicios). Falta revisión pedagógica y completar ${targetCount}.`:\n      `Primera meta: ${nucleus} ejercicios; actualmente faltan ${Math.max(0,nucleus-availableCount)} para ese mínimo.`}\n    </p>\n    <p className=\"text-xs text-muted-foreground\">"));
  return cellBlob(prior)==='1fb4b146cb4834aa48118c379a9168f3333e86a8'?prior:actual;
+}
+
+// 89c6fcb places the exact Idea principal branch before supportsReview.
+// The old resolver covered only Idea and Cell. Cell already returned first.
+// Reconstruct prior bytes for historical consumers only, never a new PASS.
+function beforeIdeaDispatch(actual){
+ if(hash(actual)!=='794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705')return actual;
+ const support=readFileSync('src/lib/rdg/review-support.ts');
+ if(hash(readFileSync('src/lib/rdg/operations.ts'))!=='9b66339c6e9861d3c1595e2c1ddd65d39cba5ea40418ee2dceee083a8c8b53bf')return actual;
+ if(hash(readFileSync('src/components/review/ReadingCellCandidateShell.tsx'))!=='d4458a4173f8056697ce40a15de27641a82a7de8920c79fc79937e0521ea061b')return actual;
+ if(hash(support)!=='bd7a194e5a155ca331e89050338ccebab71919f6d544603ee966b9b2360f3007')return actual;
+ const idea="  if(selected.area===\"espanol\"&&selected.tema===\"Comprensión lectora\"&&selected.subtema===\"Idea principal\")return <ReadingCellCandidateShell selection={selected} back={back}/>;\n";
+ const cell="  if(selected.area===\"naturales\"&&selected.tema===\"Biología\"&&selected.subtema===\"Célula\")return <CellReviewR4 back={back}/>;\n";
+ const resolver="  if(resolveReviewCandidate(selected))return <ReadingCellCandidateShell selection={selected} back={back}/>;\n";
+ const prior=Buffer.from(actual.toString('utf8').replace('@/lib/rdg/review-support"','@/lib/rdg/operations"').replace(idea,'').replace(cell,cell+resolver));
+ return cellBlob(prior)==='4273c3c2789af9db4b0639f9574ba1c9b33d7596'?prior:actual;
 }

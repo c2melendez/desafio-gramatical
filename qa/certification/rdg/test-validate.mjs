@@ -208,7 +208,20 @@ test('STEM-07: reject broken Cell provider subdecisions and missing guided links
  assert.throws(()=>cellProviderProjection(JSON.stringify(plan),pool),/guided/);
 });
 
-test('STEM-14: ordinary structural validity cannot substitute for explicit UNI evidence',()=>{
+test('STEM-14: ordinary structural validity cannot substitute for explicit UNI evidence',async()=>{
+ const {currentCheckpoint,reviewSuccessors}=await import('./incremental-index.mjs');
+ const inputs=await (await import('./validate.mjs')).validationInputs();
+ const run=read=>reviewSuccessors(currentCheckpoint(),inputs,read);
+ const rows=await run();
+ assert.deepEqual(rows.map(x=>x.reason||x.profiles),[4,8]);
+ assert.deepEqual(rows.map(x=>x.impacted.length),[2,0]);
+ assert.equal(rows[1].bridge_before_prediction,false);
+ assert.ok(rows.every(x=>!x.same_plan&&!x.promotion_authorized&&x.new_pass===0));
+ for(const file of [rows[0].contract,rows[0].evidence,rows[0].plan]){
+  const [bad,good]=await run(path=>path===file?Buffer.concat([readFileSync(path),Buffer.from(' ')]):readFileSync(path));
+  assert.match(bad.reason,/foreign|unreviewed/);
+  assert.deepEqual(good,rows[1]);
+ }
  const {p,a}=fixture();
  assert.deepEqual([...inspectPlan(p,a,ctx,schemas).values()],[null]);
  assert.throws(()=>inspectPlan(p,a,ctx,schemas,true),/UNI profile required/);
@@ -228,4 +241,35 @@ test('UNI: tres identificadores de un mismo diseño no son tres alternativas',()
  assert.equal(validateUniReview(route).profiles,4);
  family.alternatives=[a,b,c].map(x=>({...x,simulation:true}));
  assert.throws(()=>validateUniReview(route),/UNI non-simulation/);
+});
+
+test('Fracciones independent candidate: structural UNI profile and no block completion claim',()=>{
+ const result=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','qa/certification/rdg/validate.mjs','qa/certification/rdg/plans/MATEMATICAS-01-Fracciones.json','--uni'],{encoding:'utf8'}));
+ assert.equal(result.status,'PASS_STRUCTURAL');assert.equal(result.subtopics,1);assert.equal(result.uni[0].profiles,6);
+});
+
+import {buildBatches,reconcileWork} from './production-batches.mjs';
+test('STEM-11: reconcile separate decisions and resume without duplicate work',()=>{
+ const tasks11=Array.from({length:901},(_,i)=>({id:'op-'+i,hash:'a'.repeat(64),scope:'x',family:'op',stage:'COMPLETE_CRITERIA',criteria:['B']}));
+ const plan11=buildBatches(tasks11),records=tasks11.map(t=>({id:t.id,content_sha256:t.hash,decision:t.id==='op-1'?'HOLD':'REVIEW'}));
+ const run11=(p=plan11,prior=[])=>reconcileWork(tasks11,p,records,()=>['quiz','basico'],prior);
+ assert.deepEqual(plan11.batches.map(b=>b.items.length),[450,450,1]);
+ assert.throws(()=>buildBatches([...tasks11,tasks11[0]]),/identity/);
+ assert.throws(()=>buildBatches(tasks11,451),/batch limit/);
+ const full=run11(),resume=run11(plan11,full.rows.slice(0,451));
+ assert.deepEqual(full.receipt.partitions.map(p=>p.size),[450,450,1]);
+ assert.deepEqual(resume.rows,full.rows);
+ assert.equal(resume.receipt.recovered,451);
+ assert.deepEqual(resume.receipt.partitions.map(p=>p.size),[450]);
+ assert.equal(full.receipt.new_pass,0);
+ assert.equal(full.receipt.shared_decisions,false);
+ assert.throws(()=>run11(plan11,[full.rows[0],full.rows[0]]),/duplicate/);
+ assert.throws(()=>run11(plan11,[{...full.rows[0],fingerprint:'bad'}]),/stale/);
+ const bad=structuredClone(plan11);
+ bad.batches[0].family='other';
+ assert.throws(()=>run11(bad),/incompatible/);
+ assert.throws(()=>run11({...plan11,batches:plan11.batches.slice(1)}),/union/);
+ const split=reconcileWork(tasks11,plan11,records,id=>['quiz',id==='op-1'?'alto':'basico']);
+ assert.equal(split.receipt.partitions.filter(p=>p.level==='alto')[0].size,1);
+ assert.equal(split.rows.filter((r,i)=>r.fingerprint!==full.rows[i].fingerprint).length,1);
 });

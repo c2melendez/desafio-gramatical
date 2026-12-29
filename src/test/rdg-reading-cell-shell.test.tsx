@@ -2,7 +2,7 @@ import {afterEach,expect,it} from "vitest";
 import {cleanup,fireEvent,render,screen,within} from "@testing-library/react";
 import {ReadingCellCandidateShell,resolveReviewCandidate} from "@/components/review/ReadingCellCandidateShell";
 import {DISCOVERY} from "@/lib/rdg/reading-cell-discovery";
-import {supportsReview} from "@/lib/rdg/operations";
+import {supportsReview} from "@/lib/rdg/review-support";
 import type {StudySelection} from "@/lib/study-context";
 afterEach(cleanup);
 const selections:StudySelection[]=[{area:"espanol",tema:"Comprensión lectora",subtema:"Idea principal",modo:"quiz",nivel:"avanzado"},{area:"naturales",tema:"Biología",subtema:"Célula",modo:"construir",nivel:"intermedio"}];
@@ -13,7 +13,7 @@ for(const s of selections)it(s.subtema+" candidate shell preserves contextual re
  for(const link of screen.getAllByRole("link",{name:"Volver a los juegos"}))expect(link).toHaveAttribute("href",href);
  expect(JSON.stringify(localStorage)).toBe(before);
  expect(resolveReviewCandidate({...s,subtema:"Operaciones"})).toBeNull();
- expect(supportsReview(s.area,s.tema,s.subtema)).toBe(false);
+ expect(supportsReview(s.area,s.tema,s.subtema)).toBe(s.subtema==="Idea principal");
 });
 
 const idea = selections[0];

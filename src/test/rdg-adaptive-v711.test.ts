@@ -61,7 +61,7 @@ const scopedReceipts=[..."ABCDEFGH"].map(k=>{
 });
 const feedbackBytes={...originalBytes,feedback:"updated feedback"};
 const readFeedbackBytes=(key:keyof typeof feedbackBytes)=>feedbackBytes[key];
-const scopedContext={...context,dependencies:{...scopedHashes,feedback:digest(feedbackBytes.feedback)},criterion_dependencies:scopedPolicy};
+const scopedContext={...context,dependencies:{...scopedHashes,feedback:digest(feedbackBytes.feedback)},criterion_dependencies:scopedPolicy,criterion_dependency_policy_complete:true,criterion_dependency_policy_mode:'EXPLICIT_TEST_FIXTURE'};
 const staleIndex={current_dependency_hashes:scopedContext.dependencies,entries:[{...index.entries[0],queue:"REVALIDACION",reasons:["DEPENDENCY_CHANGED"],changed_dependencies:["feedback"]}]};
 it("DEP-04 isolates an exact feedback dependency change without replacing native admission",()=>{
  const r=planCriterionImpact(staleIndex,scopedReceipts,scopedContext,readFeedbackBytes);

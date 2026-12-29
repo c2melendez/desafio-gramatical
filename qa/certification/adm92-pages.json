@@ -1,0 +1,62 @@
+{
+  "review": "ADM-9.2-20261222",
+  "checkout": "76587a7bde685c1ff156e8c24692da5bc874219d",
+  "run": 51007630903,
+  "artifact": 17526252101,
+  "m4_sha256": "231dd48a3cc9805cd8d583d6b6d1485d4a734512ee201a5d8f25d1ebd763c3ca",
+  "dependencies": {
+    "qa/certification/rdg/proportions-game-preview.tsx": {
+      "original": "4ee0874455cf2cc0d1cc6f37e284a568a9038790ad4e714906dccb9387b27be3",
+      "candidate": "d9408b5faf8fbc1c9f7597ca5499d3c81e39dc34f82db0899032595efd0c8b13"
+    },
+    "src/components/games/LearningFeedback.tsx": {
+      "original": "377fafd3787a2d5a26ec0300826b4b724fc81d39d2a32ee84317b1a8b593e6d1",
+      "candidate": "960d632aab5e5a2ce16679b15fc4e78f29665e220aa1ebd32c3b91323d36822a"
+    },
+    "src/components/games/MathExerciseCard.tsx": {
+      "original": "12e54902a074f8194f7d9d2deb6e0e61d1f10ae7690f7ef91b4563a372bc2172",
+      "candidate": "3f526a17f554eedff61a07194a10ae748def234bc76694721e050ea8d8f2d7a5"
+    },
+    "src/components/games/MathExerciseCardR181.tsx": {
+      "original": "0d56171e7c61c3176644c57d93f68549c39c0c72ad25d4c7c746eecd2799beec",
+      "candidate": "37af082434f83ac5b97120535e95395a17437f367f42a4fcfc39c99fc5190136"
+    },
+    "src/components/games/ScienceExerciseCard.tsx": {
+      "original": "ac6be8e46f12c75098667ab9c45fa0e236635083fb996253917cb812b3a6a771",
+      "candidate": "c0c20bf324234dd72e1ba38fc59b4a04513d305f67fcbb6f373fcb62082c5e46"
+    },
+    "src/components/review/CellReviewR4.tsx": {
+      "original": "dc9beff26bdd173c4d54ca435d38a06ff7382b2b488f18981c49aa8aa2adcd81",
+      "candidate": "d773660f41c97b2fcc445b99bcc51d0f4c5766d6efb4851b0bb734fbbfc2457a"
+    },
+    "src/components/review/OperationsReviewR6.tsx": {
+      "original": "b2277d8ce4bbded1e1e3d98d688c2155b2f771198d21cabe1631973c1eee7596",
+      "candidate": "edc673e0a335a78dc85cd22528409b1d0476142c42ffcaa7816b7d1a5e42181e"
+    },
+    "src/components/review/SharedReview.tsx": {
+      "original": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+      "candidate": "1409b805afb174b78df0e72daa38ef0adab832da4295662aa97ba567dc3aadc6"
+    },
+    "src/pages-client.tsx": {
+      "original": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+      "candidate": "4e27b68e117855c622d44ea42a3b8709b86dcc04a3616754651fb0786efba9f0"
+    },
+    "src/Natural.tsx": {
+      "original": "336a2a5b726f7178f35e0fc3f404522988ede08bbed39e873236762640db6a62",
+      "candidate": "336a2a5b726f7178f35e0fc3f404522988ede08bbed39e873236762640db6a62"
+    },
+    "src/notation.mjs": {
+      "original": "f56ba5804551cca4dc9b0c2b6efd81fa98c4fd09fb276998e2d424936a2e1b0e",
+      "candidate": "f56ba5804551cca4dc9b0c2b6efd81fa98c4fd09fb276998e2d424936a2e1b0e"
+    },
+    "src/vendor/temml.mjs": {
+      "original": "315eed1afbc94393ef828f5ff541b5af49f3a0cb4d66d4824b8a4d0fec065a57",
+      "candidate": "315eed1afbc94393ef828f5ff541b5af49f3a0cb4d66d4824b8a4d0fec065a57"
+    }
+  },
+  "retained": {
+    "Operaciones": "6d8d5b66260ee4eed0e6e360be244019e47891cd1a3610eb5e62f2b9a22d88b2",
+    "Proporciones": "bd509c3a98ba6e3d250b1536e55064ff03d713525dbbe91346cae3dfa0c83729",
+    "Célula": "abf22055d6f9cba05f84db6a192c7ef14d79d519f67371af21a769d1dd8ea0aa"
+  }
+}

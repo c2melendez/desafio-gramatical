@@ -1,0 +1,104 @@
+# STEM-14 — Integridad de perfiles, contratos y dependencias sustantivas · ADM Play
+
+## 2026-12-28 · AP-14 · ADM v2.2 y STEM v2.2
+
+Base main `2f48a378db67a11e5ef175ea24a9c494dbd33d34` · [job 161625675000](https://github.com/c2melendez/desafio-gramatical/actions/runs/52264271013/job/161625675000) · [ZIP 18037986183](https://github.com/c2melendez/desafio-gramatical/actions/runs/52264271013/artifacts/18037986183) · `sha256:b190cf899f8e1a663be882c3b2781ef5a7735a9c480506b4a98b52f5a0173f9f`
+
+H14-01 · Se exige REPASO-UNI en el índice desde batch-state → v242, conservando los contratos históricos R4 y R205. H14-02 · Contrastar la salida con el consumidor PAA fijado. H14-03 · La evidencia anterior no acredita el sucesor. Corrección candidata en `qa/certification/rdg/incremental-index.mjs`, control positivo y sustituciones negativas en `qa/certification/rdg/test-validate.mjs`. Huellas y continuidad en `stem14_profiles` del índice. Verificar el nuevo SHA, job y ZIP en el consolidado.
+
+7.11 REVIEW_FULL_NATIVE_SCOPE · SAC COMPLETE_COHORT. Se reutiliza la cola base de 2329 entradas. PHUMA/UNAH 2026 pp. 7, 54, 56, 58 y 61 (8 perfiles) y 8, 28 y 73 (4). REVIEW de producto. Antes de promover, comprobar apoyo previo en la ruta activa de Operaciones R5 frente a R6 y renovar contrato y evidencia de plan y componente de Célula R4. Revalidar transferencia, accesibilidad y PC/PF/C09 por identidad. C09 histórico intacto, cero PASS nuevos.
+
+### Historial
+
+**Corte de auditoría:** 2026-12-26 · **Rama observada:** `main` · **HEAD con observación y recibos E1:** `c6ff3d3abaf8712b69ae131171b5162dcccce551` (observación inicial `8337f8adbb92564a00df19b4ebba9fe9eedd8312`)  
+**Estado histórico del índice 2026-12-16:** pendiente de adjudicación para STEM-14. **Resultado de esta auditoría:** implementación estructural observada en Play; vigencia actual REVALIDACIÓN PENDIENTE. Aceptación del producto: NO CONCEDIDA.
+
+## 1. Alcance real e instrumentos nativos
+
+- `qa/certification/rdg/validate.mjs`: validador estructural del perfil UNI (`validateUniReview`), exige `policy === 'REPASO-UNI-1.0'`, procedencia de fuente PHUMA/UNAH, investigación y perfiles con campos obligatorios. Comando vigente: `node qa/certification/rdg/validate.mjs <plan> --uni`.
+- `qa/certification/rdg/test-validate.mjs`: pruebas nativas del validador, incluido `UNI profile required`.
+- `qa/certification/rdg/continuity-v239.json`: continuidad vigente de Play (criterio 7.11), frentes Operaciones y Célula.
+- `.github/workflows/ci.yml`: ejecuta `test-validate.mjs` en el job verificar; `.github/workflows/pages-docente.yml` conserva restricciones de confianza, evento, rama protegida y publicación.
+
+## 2. Índice, planificador 7.11 y huellas
+
+El planificador 7.11 y las huellas E2 se contrastan por separado; esta ficha no concede PASS ni REUSE. STEM-14 consume 01/02/05/06/07.
+
+## 3. Recibos E1 contrastados
+
+- Recibo E1: [Run 51985231888 / job M4 160730863394](https://github.com/c2melendez/desafio-gramatical/actions/runs/51985231888/job/160730863394) / [artefacto m4-real-browser-privacy-accessibility 17926479364](https://github.com/c2melendez/desafio-gramatical/actions/runs/51985231888/artifacts/17926479364) · intento **1** · SUCCESS · rama `main` · checkout `c6ff3d3abaf8712b69ae131171b5162dcccce551` · SHA-256 `7e10088b893a46782061b0070dc12125282dcb03b643fd26d126c8978d2c67c5`.
+- Run Verificar Academia PHUMA Play [51985231888](https://github.com/c2melendez/desafio-gramatical/actions/runs/51985231888): SUCCESS, intento 1, evento `push`; jobs preflight `160730658977`, M4 `160730863394` y verificar `160730863346`, en éxito. [Artefacto m0-auditoria 17927365200](https://github.com/c2melendez/desafio-gramatical/actions/runs/51985231888/artifacts/17927365200) · SHA-256 `9b33270163a89adf6a232451a3c95ce8f3299cfa0e088063f5c23016d8ff47f0`. [Artefacto phuma-rdg-incremental-work-queue 17925829325](https://github.com/c2melendez/desafio-gramatical/actions/runs/51985231888/artifacts/17925829325) · SHA-256 `ae8edba8d4366a2632af84837bd1d43733d739810b1094e934f76f34a2cc60b4`. [Artefacto stem-policy-drift 17926846677](https://github.com/c2melendez/desafio-gramatical/actions/runs/51985231888/artifacts/17926846677) · SHA-256 `d038bcf00aba07e2183ea8200de1cf81e6ce7e7b44aaa850fe27f060dbe6b473`. [Artefacto m0-inventario 17926602268](https://github.com/c2melendez/desafio-gramatical/actions/runs/51985231888/artifacts/17926602268) · SHA-256 `2e7b481c7e0881ec3cf0a0264aa827f5f199b8ddb0e7e9bdee9298697e8f59d4`.
+- [Run Auditoría STEM horaria 51985231898 / job test 160730659207](https://github.com/c2melendez/desafio-gramatical/actions/runs/51985231898/job/160730659207): intento 1 · SUCCESS · evento `push` · job audit `160730725255`; ejecuta 69 pruebas, publica la observación local STEM-14 y no adjunta artefactos.
+- [Run Revisión docente - GitHub Pages 51986243068](https://github.com/c2melendez/desafio-gramatical/actions/runs/51986243068): SUCCESS · evento `workflow_run` sobre `c6ff3d3a`, intento 1; jobs build `160733884243` y deploy `160734724078`, en éxito; [artefacto github-pages 17925849574](https://github.com/c2melendez/desafio-gramatical/actions/runs/51986243068/artifacts/17925849574) · SHA-256 `e530db7507c8e40ff086bb4aeda1a1b9986a67589f795565478acb6a5a9ad89a`.
+- Recibo E1: [Run 51987018900 / job M4 160736494180](https://github.com/c2melendez/desafio-gramatical/actions/runs/51987018900/job/160736494180) / [artefacto m4-real-browser-privacy-accessibility 17927497626](https://github.com/c2melendez/desafio-gramatical/actions/runs/51987018900/artifacts/17927497626) · intento **1** · SUCCESS · rama `main` · checkout `8fae67543a877e1e1e40d3ebbe2633e017819578` · SHA-256 `eeb4cb08ecb4732d374e1783dd5290d0428b399cb7fe742624b55ff173d5e262`.
+- Run Verificar Academia PHUMA Play [51987018900](https://github.com/c2melendez/desafio-gramatical/actions/runs/51987018900): SUCCESS, intento 1, evento `push`; jobs preflight `160736311597`, M4 `160736494180` y verificar `160736494191`, en éxito. [Artefacto m0-auditoria 17928110402](https://github.com/c2melendez/desafio-gramatical/actions/runs/51987018900/artifacts/17928110402) · SHA-256 `b17a9fbfaa5bdc237863022f1c414641c0bca4a8d05f430d1ffa03a64e92a724`. [Artefacto phuma-rdg-incremental-work-queue 17927038529](https://github.com/c2melendez/desafio-gramatical/actions/runs/51987018900/artifacts/17927038529) · SHA-256 `9c443f826378a6db07c7495c908c1e27b27966b6a91d01391a8026ab7b0a8995`. [Artefacto stem-policy-drift 17926634031](https://github.com/c2melendez/desafio-gramatical/actions/runs/51987018900/artifacts/17926634031) · SHA-256 `53f9efa92c71c658db8133b47de2b18d8653a629594556ef0c8326a6c245ad9f`. [Artefacto m0-inventario 17927282549](https://github.com/c2melendez/desafio-gramatical/actions/runs/51987018900/artifacts/17927282549) · SHA-256 `37babfd8df625b0e5bace2b66e4479d8a169f0f3e2112bf30d728e2f94ee8510`.
+- [Run Auditoría STEM horaria 51987018945 / job test 160736312113](https://github.com/c2melendez/desafio-gramatical/actions/runs/51987018945/job/160736312113): intento 1 · SUCCESS · evento `push` · job audit `160736373912`; ejecuta 69 pruebas, publica la observación local STEM-14 y no adjunta artefactos.
+- [Run Revisión docente - GitHub Pages 51987905902](https://github.com/c2melendez/desafio-gramatical/actions/runs/51987905902): SUCCESS, evento `workflow_run` sobre `8fae6754`, intento 1; jobs build `160739146188` y deploy `160739906710`, en éxito; [artefacto github-pages 17926964479](https://github.com/c2melendez/desafio-gramatical/actions/runs/51987905902/artifacts/17926964479) · SHA-256 `656b28d10605d096c0caba57e1eafdda458c910d9e05a3a9cbdd332c3a139ab2`.
+- Estos recibos documentan CI sobre el commit de anotación STEM-14; no conceden PASS, REUSE ni adjudicación. La vigencia E1 sigue REVALIDACIÓN PENDIENTE.
+
+## 4. Hallazgos
+
+| ID | Hallazgo | Evidencia / límite | Estado |
+|---|---|---|---|
+| H14-01 | Contrato de perfil UNI presente en el validador nativo | `validate.mjs` contiene `validateUniReview`, `UNI profile required` y `REPASO-UNI-1.0`. | OBSERVADO |
+| H14-02 | Dependencia consumida por PAA no acreditada en esta ventana | Play conserva el validador; PAA no declara `uni_review` ni consumo explícito del perfil validado. | REVALIDACIÓN PENDIENTE |
+| H14-03 | Drift E1/E2 | Pendiente de renovar E1 sobre el HEAD sucesor que cambie los instrumentos. | REVALIDACIÓN PENDIENTE |
+
+## 5. Limitaciones
+
+- El observador es estático: no ejecuta `validate.mjs` con un plan real ni verifica rutas remotas.
+- No se demostró en esta ventana una ruta completa con perfil validado en ambos consumidores.
+
+## Observación local STEM-14 (2026-12-26)
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Hallazgos: ninguno en Play; la dependencia consumida por PAA y la ejecución real del validador quedan pendientes. Esta observación es estática y no concede PASS ni REUSE.
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AP-14
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+- Huella de la entrada local · `18680a5ffe81306a23cba1946d74ab13f063e1fed1120c4f0f13de35cc5c3c7b`
+- Acción del informe · Verificar perfil, fuente y dependencias sustantivas
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AP-14 · 26-dic-2026 · b829d3eb
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_b829d3eb · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AP-14 · main b829d3eb · REVIEW. Δ 0. Revalidate only if plan/profile/route/consumer contract or PAA dependency changes.
+
+
+### ADM · AP-14 · 26-dic-2026 · 23243356
+
+[Auditor de entrada](https://github.com/c2melendez/desafio-gramatical/actions/runs/52040913529/job/160909251209) · 2 metadatos verificados, 0 huellas verificadas y 0 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_23243356. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia PARCIAL en 1a6416b6. Se conserva el historial local. Sin nueva aceptación.
+
+**Próxima acción** 26-dic-2026 · AP-14 · main 23243356 · REVIEW. Δ 0 cierres. Revalidate only if plan/profile/route/consumer contract or PAA dependency changes.
+
+### AP-14 · 26-dic-2026 · 617a6d78
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024390/job/160929002115) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_617a6d78. Tras #570, 2 metadatos y 0 huellas verificadas, 0 filas REVIEW. Sin cambio de implementación. Conservar pendiente y acción del corte anterior. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AP-14 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 2 metadatos y 0 huellas verificadas, 0 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AP-14 · eeb5a056 · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AP-14 · Idea principal · 28 dic 2026
+
+ADM y STEM v2.2 · main `8a92b3de36c39776248a25fd86066b67fbc81daf` · `adm/ip-c09-e1-fcd3e4be` · 7.11 REVIEW. Juegos 450/450, 0 nuevos. RDG_READY y tres transferencias IP-T1 a IP-T3.
+
+H14-03 · PHUMA 2026 pp. 6 y 68. Tres objetivos, tres lecciones y transferencia en ambas direcciones. Se verificaron 50 + 9 por nivel, oráculo B y A–H por ID. Reabrir ante cambios del plan, del selector o del contenido. [Índice ip_c09_e1](../certification/stem-adm-matrix-2026-12-16.json) · [E1](https://github.com/c2melendez/academia-paa-phuma/blob/de26075d28241c21f5b9ab89c39bcffd30e69015/qa/certification/evidence/ADM-ESPANOL-01-ip-c09-pages-e1.json) · [Play](https://github.com/c2melendez/desafio-gramatical/actions/runs/52381293137) · [PAA](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52400590272). Verificar integración. Matriz 18092853675 en eb236dd5/8e2bfc7f. Bloques automáticos pendientes de sincronización. Se conserva la vigencia anterior sin nueva acreditación STEM.
+
+### Vocabulario en contexto · 28 dic 2026 · H14-03
+
+ADM y STEM v2.2 · 0a59a638 · Play main 270f7f16 → adm/vc-c09-270f7f16. Cinco títulos neutros en VC-T1 a T5, consignas y soluciones intactas. Se documentan tres vínculos secundarios VC-01 en principiante por tarea observable. No se suman como altas. 7.11 REVIEW_FULL_NATIVE_SCOPE. RECOVER_EVIDENCE y MEASURE_AND_CONTINUE. [Recibo E1](https://github.com/c2melendez/academia-paa-phuma/blob/93cd8fbd8de3e5f8594a9cfcda1e9ce5bfce7f1e/qa/certification/evidence/ADM-ESPANOL-01-vc-c09-pages-e1.json) · [Índice y dependencias](../certification/stem-adm-matrix-2026-12-16.json) · [Play](https://github.com/c2melendez/desafio-gramatical/actions/runs/52421482518) · [PAA](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52430064967). Contenido contrastado con Pages. Verificar integración de metadatos y proyección por stem_sync.py. 18092853675 observó versiones anteriores. Sin transferencia de vigencia, E2, E3 ni activación del examen.
+
+### Inferencias · 28 dic 2026 · 7.11 REVIEW_FULL_NATIVE_SCOPE
+
+ADM y STEM v2.2 · 6e1296a60c8f9cd825904cc89e3876c09bf796f7 → adm/inferencias-450-certification-20261220. H11-10 / H14-03 / H15-03. 450 publicados cotejados, 426 pasajes. 228 tareas híbridas omitían validar la modalidad real. Se corrigió la selección y se rechazaron dos mutantes antes aceptados. Quiz con clave única más larga 148/150 → 0/150 en la proyección, 45 lecturas y 105 combinaciones. Falta contrastar transferencia y feedback de Clasificar y Construir, ejecutar H y adjudicar por ID. Sin activación. RECOVER_EVIDENCE en Play. INVESTIGATE MAT-ARIT-01 y REVIEW_CURRENT_PAGES NATURALES-01/SIM no son decisiones de Inferencias. MEASURE_AND_CONTINUE. 18093676280 sin ventana comparable. Horas activas, tasa y coste desconocidos. [Índice inference_m1 y pruebas por identidad](../certification/stem-adm-matrix-2026-12-16.json). C09 abierto, 0 altas. Verificar CI, integración y proyección posterior a 18092853675.

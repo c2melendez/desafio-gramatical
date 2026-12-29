@@ -1,0 +1,195 @@
+# STEM-09 — Reutilización de evidencia entre etapas · ADM Play
+
+## AP-09 · 28-dic-2026 · IMPLEMENTADO en el corte transversal
+
+[Recibo 18036890938](https://github.com/c2melendez/Academia_Play/actions/runs/52262064801/artifacts/18036890938) · [Play #603](https://github.com/c2melendez/desafio-gramatical/pull/603) · [Academia_Play #369](https://github.com/c2melendez/Academia_Play/pull/369) · [Detalle bilateral](Auditoria-STEM-UNI-ADM-SCI.html#adm-revalidacion-09).
+
+**H-09-ADM-JSON y H-09-ADM-PAGES.** Correcciones R-09-ADM-JSON y R-09-ADM-PAGES integradas y verificadas para `178c299cf67c5161b29d45ee8b7bfaa9a2c3e22b`. [M0](https://github.com/c2melendez/desafio-gramatical/actions/runs/52259247156/artifacts/18036605158) se consumió una vez en [Pages](https://github.com/c2melendez/desafio-gramatical/actions/runs/52260678491). El marcador servido coincidió. La cola conserva 2.329 ID y sus huellas. Revalidar ante cambios del productor, del consumidor, de los oráculos o de la publicación. Verificar por separado cualquier sucesor documental y conservar el SHA servido. Sin nuevos PASS ni REUSE académicos.
+
+
+## AP-09 · 28-dic-2026 · revisión de recibos M0
+
+ADM y STEM v2.2 · Academia_Play 520148b7 · [informe anterior](https://github.com/c2melendez/Academia_Play/actions/runs/52250477876/artifacts/18032365630) · PARCIAL. [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261228_09. Entrada main `3b1d94f17a9f6f152be1834ebdd13be1661a89c4` · [productor](https://github.com/c2melendez/desafio-gramatical/actions/runs/52252487232/job/161587014319) · [ZIP 18032533501](https://github.com/c2melendez/desafio-gramatical/actions/runs/52252487232/artifacts/18032533501) · intento 1 · SHA-256 `60c8b4b6ca84ea590b0c3f1412b6a3b27e9df6af3a9d92b4ec267c960bfca6b4`.
+
+**H-09-ADM-JSON · R-09-ADM-JSON.** El lector aceptaba dos valores de module en la copia de prueba aunque la decisión dependía del orden. El ZIP original permanece intacto. `scripts/wait-exact-ci.mjs` exige claves únicas y números finitos antes de usar el informe. `src/test/wait-exact-ci.test.ts` cubre un recibo ambiguo con el digest recalculado y el control negativo de integridad. El auditor exige la entrada actual si existe. Las pruebas locales aceptaron el original y rechazaron la mutación. Corrección candidata hasta verificar el sucesor. 31 obligaciones de M0, 29 ejecuciones. Mantener M4, compilación aislada y prueba de navegador de Pages.
+
+**H-09-ADM-PAGES · R-09-ADM-PAGES.** [Build](https://github.com/c2melendez/desafio-gramatical/actions/runs/52253900968/job/161591358894) correcto y [deploy](https://github.com/c2melendez/desafio-gramatical/actions/runs/52253900968/job/161592383169) omitido por alcance. El contrato de publicación no cambia. Se conservan los recibos previos y las huellas compartidas de linaje. Cola 7.11 · 2329 ID, Δ 0. Sin ventanas SAC comparables, PASS ni REUSE académico.
+
+**Próxima acción** Validar CI, consumo único, pruebas específicas, despliegue y marcador del mismo checkout. Sin transferencia académica. Ver el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html) para la decisión transversal y la duración observada.
+
+### Historial de cierres
+
+## AP-09 · IMPLEMENTADO · 27/12/2026 · 20:30 Honduras
+
+Cierre técnico del checkout [`2092a3c4e623a11865c9e67a8f4c10286af3e9ac`](https://github.com/c2melendez/desafio-gramatical/commit/2092a3c4e623a11865c9e67a8f4c10286af3e9ac) · [PR #592](https://github.com/c2melendez/desafio-gramatical/pull/592) · [matriz transversal 18015781725](https://github.com/c2melendez/Academia_Play/actions/runs/52209622749/artifacts/18015781725).
+
+- E1 de push a main, intento 1 · [run 52207376534](https://github.com/c2melendez/desafio-gramatical/actions/runs/52207376534) · [job 161443125313](https://github.com/c2melendez/desafio-gramatical/actions/runs/52207376534/job/161443125313) · [ZIP 18013988948](https://github.com/c2melendez/desafio-gramatical/actions/runs/52207376534/artifacts/18013988948) · SHA-256 `ef317b62141933d505c13c44850b7bac54bb8d23e4990a942dc005c7f8435542`.
+- [Build 161445945835](https://github.com/c2melendez/desafio-gramatical/actions/runs/52208316184/job/161445945835) · [deploy 161446894307](https://github.com/c2melendez/desafio-gramatical/actions/runs/52208316184/job/161446894307) · marcador servido igual al checkout en el primer intento.
+- M0 cubrió 31 obligaciones en 29 ejecuciones. Pages cotejó el ZIP y recalculó sus dos informes independientes. M4 y las pruebas del sitio se conservaron. Comprobación del recibo en 870 ms. Desde el inicio de CI hasta el fin del despliegue transcurrieron 607 s.
+
+El cierre corresponde al SHA citado. Ante cambios de productor, consumidor, dependencias u omisiones, volver a contrastar el recibo. Sin transferencia de PASS ni REUSE académico.
+
+## Antecedentes previos al cierre
+
+**Corte observado:** 2026-12-25 · **Rama:** `main` · **HEAD observado:** `2bb2cfbfb2b153bf0c2c05200841d122221b3e81`  
+**Estado heredado del índice:** IMPLEMENTADO — VIGENTE. **Estado actual contrastado:** PARCIAL · **Vigencia:** REVALIDACIÓN PENDIENTE para el alcance ampliado. Se conserva el antecedente y no se revoca automáticamente; el código vigente debe demostrar el consumo efectivo.  
+**Autoridad:** STEM v2.2 §12 STEM-09 y perfil ADM v2.2. Esta ficha no concede PASS de producto, C09, adjudicación pedagógica, publicación ni permiso para omitir CI.
+
+## Alcance y flujo real
+
+Se contrastó el ensamblador 7.11 y su planificador de impacto, no solo el auditor horario:
+
+- `scripts/qa_m0.py` es el runner actual de M0. Su `run_regression_pair()` comparte una única ejecución entre dos obligaciones equivalentes dentro del mismo proceso, pero declara explícitamente: “No historical cache, no cross-job reuse, no second execution claim.” Esto no es reutilización transversal entre CI, adjudicación y Pages.
+- `qa/certification/rdg/incremental-index.mjs` conserva huellas de contenido, dependencias y evidencia de publicación por ID; es un índice nativo y no una autorización genérica para saltar ejecuciones.
+- `qa/certification/rdg/criterion-impact.mjs` declara expresamente que usa el ensamblador 7.11 existente. Es planificación consultiva: no escribe ledger, no concede PASS, no ejecuta REUSE automático ni autoriza omitir CI.
+- **Planificador 7.11 (alcance).** `qa/certification/rdg/criterion-impact.mjs` se usa como planificador; declara STEM-09 fuera del binding automático de REUSE (exclusión de alcance; `reuse_authorized:false`, `publication_authorized:false`; observación, no PASS/REUSE).
+- `qa/certification/rdg/adjudication.mjs` acepta revisiones 7.9, 7.10 y 7.11; para 7.11 admite dependencias por criterio A–H, exige que estén declaradas en el contexto y coteja cada recibo con las huellas del contexto. Conserva controles de identidad, alcance, revisión y dependencia.
+- La huella de ejecución revisada de Operaciones B incluye el ejecutor visible, los dos oráculos hoja, el resolver TypeScript, `.github/workflows/ci.yml` y `package.json`. El planificador contiene equivalencias direccionales revisadas para manifiestos Node y variantes específicas del workflow; no son equivalencias universales.
+- `.github/workflows/ci.yml` y `.github/workflows/pages-docente.yml` son obligaciones distintas. La primera no sustituye la construcción/publicación Pages, el verificador del sitio ni la comparación de `revision-docente.txt` servido con el checkout autorizado.
+- El índice de continuidad vigente observado es `qa/certification/rdg/continuity-v242.json`, con `criteria_revision: 7.11`. En contraste, `qa/certification/rdg/plan.schema.json` conserva `schema_version: 7.8`. No se presume que ambos archivos tengan idéntico alcance: es una discrepancia de versión que requiere reconciliar la ruta efectiva del planificador y sus validadores antes de declarar equivalencia de contrato. El índice conserva el estado nativo de los frentes; no es recibo de ejecución ni autoridad para saltar controles.
+
+## Hallazgos de reutilización
+
+| Etapa / obligación | Evidencia reutilizable | Control que permanece fresco |
+|---|---|---|
+| Ensamblaje/adjudicación | Dependencias declaradas y recibos exactos por criterio, solo tras revisión local | Identidad individual, autoridad, vigencia y adjudicación nativa |
+| Operaciones B | Equivalencia de entradas de ejecución revisada y acotada | Oráculo desde estímulo, dominio, ramas y negativos aplicables |
+| CI | Solo subcomprobaciones cuya equivalencia de entrada y salida se demuestre | CI del SHA actual y pruebas afectadas por cambios |
+| Pages | Ninguna equivalencia automática con CI | Build, deploy, verificación del sitio y revisión servida exacta |
+| Publicación | Marcador/revisión del SHA publicado puede reutilizarse solo si el checkout servido es idéntico | Verificación del destino y de la revisión cuando cambie el contenido publicado |
+
+**Resultado:** el índice conserva un antecedente heredado `IMPLEMENTADO — VIGENTE`, pero el código actual de `scripts/qa_m0.py` no realiza reutilización cross-job ni entre CI y Pages; su compartición es intraproceso y local al runner. El planificador 7.11 añade revisión de recibos/dependencias, pero declara autoridad consultiva y no habilita REUSE automático. No se encontró una cadena E1 actual que demuestre consumo único entre productor y consumidor en Play. Se mantiene **PARCIAL / REVALIDACIÓN PENDIENTE** para el alcance actual, sin revocar el estado histórico hasta reconciliar su versión y ámbito.
+
+## Huellas E2 del consumidor (Git blob SHA en HEAD observado)
+
+| Archivo | Git blob SHA |
+|---|---|
+| `scripts/qa_m0.py` | `03532a5bfa15789aab7f4f58c00ec8a091a42c65` |
+| `qa/certification/rdg/incremental-index.mjs` | `300c98c0a8618f053961103bcbc82422c2e02b67` |
+| `qa/certification/rdg/criterion-impact.mjs` | `99307e24202d208b83fa7f49723aa47ec99589bf` |
+| `qa/certification/rdg/adjudication.mjs` | `b3f71ec18b2299094229e87221bb2a2013380262` |
+| `qa/certification/rdg/operations-b-executor.mjs` | `cce73426d05ceba2439c50f954668900eeb2b5ac` |
+| `scripts/ts-resolve.mjs` | `7bd5fb415d488aa654981413e93ed040b7ea02fe` |
+| `.github/workflows/ci.yml` | `1e72cab4f95179f7b9e89c27fb13458e2e293a95` |
+| `.github/workflows/pages-docente.yml` | `3a1c9934ab43f3d0207249e3bd207771449a44ca` |
+| `package.json` | `bfc7037c7192c6737eeeee374511ffa398a657b1` |
+| `bun.lock` | `92c530b16019cd852f9471023b3b9a749c8e0758` |
+
+Estas son huellas E2 del HEAD consultado; no se presentan como huellas de un checkout E1 ni como recibos de ejecución. El auditor debe contrastarlas contra el checkout E1 declarado en el recibo antes de marcar VERIFIED_SOURCE.
+
+## Pruebas requeridas para cerrar
+
+1. Recibo E1 de un run exitoso del primer intento, con job, checkout, evento y productor autorizados.
+2. Artefacto del mismo run, identificador, nombre y digest cotejados; contenido del artefacto inspeccionado para verificar cobertura y omisiones.
+3. Huella transitiva de ejecutor, oráculos, fixtures, resolver, workflow, manifiesto/lockfile, runtime y configuración relevante; identidad y multiplicidad por obligación.
+4. Positivo: recibo compatible se consume una sola vez y omite únicamente la subcomprobación duplicada permitida.
+5. Negativos: checkout distinto, run/job/attempt ajeno, artefacto ausente/expirado/alterado, digest distinto, dependencia transitiva modificada, fixture/oráculo modificado y omisión nueva bloquean REUSE.
+6. Verificación independiente de CI, Pages build/deploy, verificador del sitio y `revision-docente.txt` servido, según el alcance que cambie.
+
+## Instrumentación y continuidad
+
+El auditor `.github/scripts/implementation_audit.py` debe leer esta ficha y verificar sus recibos/huellas contra E1; sus resultados son metadatos, no adjudicación. Las pruebas correspondientes deben demostrar que STEM-09 se procesa sin alterar los cierres históricos STEM-01–08 ni aceptar IDs o estados desconocidos. No se ha creado ledger, workflow, gate o planificador paralelo.
+
+## Observación local STEM-09
+
+Implementación observada: **True**. Vigencia de evidencia: **REVALIDACION_PENDIENTE**. Aceptación de producto: **NOT_GRANTED**. Sin discrepancias de las reglas locales STEM-09 en los archivos presentes. Esto no es PASS ni vigencia del HEAD.
+
+**E1 STEM-09:** NO_VERIFICADO. No se declara run/job/artefacto ni se inventa un recibo.  
+**Siguiente acción:** producir un recibo auténtico desde el flujo nativo y comprobar consumo/omisión en el consumidor, manteniendo fresca la verificación Pages cuando aplique.
+
+<!-- stem-sync:v1 -->
+## Sincronización documental · AP-09
+
+- [Informe transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) · 2026-12-24T01:10:18.672433+00:00 · artefacto 17724688023
+- Implementación en ese corte · PARCIAL · vigencia · PARCIAL
+- SHA observado · `1a6416b63b77b7d98051a39a529c6f2fa296784d`
+- [Fuente nativa](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/certification/stem-adm-matrix-2026-12-16.json) · Índice ADM · IMPLEMENTADO / VIGENTE · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+- Huella de la entrada local · `1fb043be728514d50b6049147a59d28c3eab54080064ad5ed3c17cba01157331`
+- Acción del informe · Consumir recibo equivalente una vez y separar pruebas, build y publicación
+
+Lectura documental. Contrastar con la revisión actual. No otorga aceptación, PASS ni REUSE. Registrar los hallazgos fuera de este bloque.
+<!-- /stem-sync:v1 -->
+
+### Continuidad ADM · AP-09 · 26-dic-2026 · b829d3eb
+
+[Índice y checkpoint](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_b829d3eb · STEM y ADM v2.2. [Corte transversal](https://github.com/c2melendez/Academia_Play/actions/runs/51479359723) anterior al consumidor. Se conserva el dictamen histórico y cada pendiente. Sin nueva aceptación ni reutilización.
+
+**Próxima acción** 26-dic-2026 · AP-09 · main b829d3eb · REVIEW. Δ 0. Conservar el binding exacto; revalidar solo por cambio de wait-exact-CI o Pages.
+
+H-09-ADM-PAGES · pages-docente.yml clasificaba el diff de este PR como publicable por las fichas y auditores. R-09-ADM-PAGES en validación. Al ejecutar las funciones Bash del workflow, el conjunto exacto pasó de publicar a omitir. Alcance vacío, mixto o desconocido conserva la ruta de publicación y sus controles. Sin cambios de permisos ni producto.
+
+**Próxima acción** H-09-ADM-PAGES · publicación indebida por metadatos STEM. Corrección candidata en publication_scope. Verificar alcance y deploy omitido en main.
+
+### Contraste tras integración · AP-09 · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52039052501/job/160903309531) · 23/23 metadatos, 57/88 huellas en el conjunto de fichas. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_2ec58c71. Vigencia pendiente. Sin aceptación de producto.
+
+
+
+**Próxima acción** 26-dic-2026 · AP-09 · main 2ec58c71 · REVIEW. H-09-ADM-PAGES · filtro integrado. Verificar omisión del deploy para cambios exclusivos STEM y mantener build y controles mixtos.
+
+
+### ADM · AP-09 · 26-dic-2026 · 23243356
+
+[Auditor de entrada](https://github.com/c2melendez/desafio-gramatical/actions/runs/52040913529/job/160909251209) · 0 metadatos verificados, 0 huellas verificadas y 10 filas REVIEW. [Continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_23243356. STEM/ADM v2.2. 7.11 conservador. Coordinador PARCIAL, vigencia PARCIAL en 1a6416b6. Se conserva el historial local. Sin nueva aceptación.
+
+**Próxima acción** 26-dic-2026 · AP-09 · main 23243356 · REVIEW. Δ 0 cierres. CI correcta. Sin nuevo deploy acreditado. Conservar comprobación de alcance mixto y marcador exacto.
+
+### AP-09 · 26-dic-2026 · 617a6d78
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52047024390/job/160929002115) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_617a6d78. Tras #570, 0 metadatos y 0 huellas verificadas, 10 filas REVIEW. Sin cambio de implementación. Conservar pendiente y acción del corte anterior. Δ 0 cierres. Sin PASS ni REUSE.
+
+### AP-09 · verificación tras integración · 26-dic-2026
+
+[Auditor de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52048986119/job/160935333405) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261226_eeb5a056 · 0 metadatos y 0 huellas verificadas, 10 filas REVIEW. Sin nuevos cierres, PASS ni REUSE.
+
+**Próxima acción** AP-09 · eeb5a056 · Sin cambio de dictamen. Conservar las obligaciones y acciones anteriores hasta verificar su resolución.
+
+### AP-09 · 27 de diciembre de 2026 · ADM
+
+STEM y ADM v2.2 · Academia_Play 54c44476 · c2melendez/desafio-gramatical · main `f2b20e7e5d7c7c7ee4f89370ad2b8f8ea49df43c`
+- [Trabajo 161364165540](https://github.com/c2melendez/desafio-gramatical/actions/runs/52182806959/job/161364165540) · [ZIP 18005831814](https://github.com/c2melendez/desafio-gramatical/actions/runs/52182806959/artifacts/18005831814) · SHA-256 `e38e796f2eb8c5ad07df43befc70e04999b55b359eaa5cfaa87f5fd30ca881d6`
+
+**H-09-ADM-PAGES · R-09-ADM-PAGES.** [Build y smoke](https://github.com/c2melendez/desafio-gramatical/actions/runs/52183841964/job/161367366901) correctos. [Deploy](https://github.com/c2melendez/desafio-gramatical/actions/runs/52183841964/job/161368032036) omitido por alcance documental. El filtro está verificado en este corte. M0 compartió regresión y mutaciones en el mismo proceso, 31 obligaciones y 29 ejecuciones. Pages consumió CI_EXACTO_RECIBO con preflight, verificar y M4 del mismo intento. Conservó la compilación estática y la prueba de navegador.
+
+**STEM09_SOURCE_DRIFT.** El auditor anterior aceptaba nombres en comentarios. Ahora contrasta 11 huellas del [índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_20261227_09. Prueba de alteración de cada entrada en `.github/scripts/test_implementation_audit.py`. El planificador 7.11 excluye la reutilización académica. Δ 0 ID, sin PASS, REUSE ni estimación de ahorro global.
+
+**Próxima acción** Contrastar el recibo sucesor y el [consolidado](https://github.com/c2melendez/desafio-gramatical/blob/main/qa/stem/Auditoria-STEM-UNI-ADM-SCI.html). Revalidar si cambia alguna dependencia. Mantener pendiente la publicación hasta verificar el marcador servido del checkout en un despliegue autorizado.
+
+28-dic-2026 · Play main 5e4aca13b1c1f2d84eee929da1f2f8ac8aa4b9bf · ADM y STEM v2.2 · AP-09, AP-12 H12-07/08 y AP-15 H15-03. IP-03 #615 integrado. [CI 52346349255](https://github.com/c2melendez/desafio-gramatical/actions/runs/52346349255), M0 161902602651 ZIP 18072845423, 935 pruebas. Cola 18072776037, 17 conservados y 19 conciliados. M4 161902602591 interrumpido por NS_BINDING_ABORTED en Firefox al pasar de Sociales a Respeto. M4 161907544232 intento 2 en éxito, 18070384855 con 1428 recorridos. [Pages 52349099634](https://github.com/c2melendez/desafio-gramatical/actions/runs/52349099634/job/161911790142) rechazó M0 por intento 2 según wait-exact-ci.mjs. Conservar esa protección. Aislar cada ruta en su página, mismo contexto, origen, señales de red y errores. Control local con dos páginas y tres señales negativas. Exigir primer intento completo y marcador exacto. 7.11 REVIEW_FULL_NATIVE_SCOPE, MEASURE_AND_CONTINUE, sin altas ni ahorro estimado. C09 abierto. PAA #422 integrado y Pages 52346235434 verificado en 5fce7ea3 sin admisión de IP-01/02. Proyección de fichas pendiente.
+
+28-dic-2026 · AP-09, AP-12 H12-07/08 y AP-15 H15-03. #616 adm/ip03-m4-aislar-navegacion 049ab489788884cec46629e798425e5fdcdc8b2f. REVERT_AND_DIAGNOSE. La navegación aislada pasó, pero [M4 161913180295](https://github.com/c2melendez/desafio-gramatical/actions/runs/52349417647/job/161913180295) detectó dependencia obsoleta de Célula en cell-r212-reviewed.ts:443. Se restaura 037ff95f53424547356a0154f5948db00427ea92 sin cambiar el contrato. Fallo de Firefox intermitente pendiente de observar. 7.11 amplio. IP-03 aceptó un job H alterado en reproducción local. Se exige correspondencia entre run y job M4 y la prueba de publicación, además del nombre del artefacto. Tres negativos nuevos y compatibilidad con los 17 registros. Verificar en CI y Pages del SHA exacto. Sin altas.
+
+### IP-03 · AP-09 · 28-dic-2026
+
+28-dic-2026 · ADM Play · ADM y STEM v2.2 · main dbcb7cf703658eeebc237ae5e58935774c7a79aa → adm/ip03-450-dbcb7cf7. IP-03, Juegos. [Recibo individual](../certification/rdg/evidence/ESPANOL-01-Idea-principal-R243-19-receipt.json) y [M4](https://github.com/c2melendez/desafio-gramatical/actions/runs/52352454715/job/161923544237). H12-07/08 y H15-03 de #616: job y run ligados, CI y [marcador](https://github.com/c2melendez/desafio-gramatical/actions/runs/52353814423/job/161929346260) correctos en este SHA. Mantener negativos de identidad y observar intermitencia Firefox, sin cierre global. SHA256 en recibo y dependencias del contrato R2 por ID. REVISIÓN AMPLIA 7.11 por grafo incompleto, sin trasladar PASS. Cola 18074981704: 17 vigentes y 19 en revisión → 36 en el índice local tras 152 elecciones. Inventario 450/450 cotejado contra Pages y 1312 entradas PAA 5fce7ea3 por ID y estímulo normalizado, sin colisiones exactas. Sin inferir ausencia de paráfrasis. SAC Play COMPLETE_COHORT, MEASURE_AND_CONTINUE. PAA INVESTIGATE pertenece a Operaciones. [Coordinador](https://github.com/c2melendez/Academia_Play/actions/runs/52334974845/artifacts/18067755711) 8dbfbbaf: 75 pares únicos, PLAY f4467765 y SIM 67a9b10d anteriores. No cubre este recibo. Tiempo académico, coste, ahorro y tasa comparables UNKNOWN. Verificar cola integrada, conservar activos y sincronizar por stem_sync.py cuando el corte común lo permita.
+
+**Hallazgo · STEM-09 · Juegos R244** 28-dic-2026 · ADM Play · ADM y STEM v2.2 · main 705bb9e00155679861b2a827580dfa8ffc3b46bb → adm/ip-r244-activar-309. H-04-03 / H15-03 / H12-07/08. [CI #617](https://github.com/c2melendez/desafio-gramatical/actions/runs/52365905012) verificó la corrección de carga de M0 y M4 en 07f325fff609bdd1a3b6d268c637a8cca0f214b6, mismo árbol 2689c3ae672dc68a7c4e6473c6d1686c4767d041. [M1](../certification/rdg/evidence/ESPANOL-01-Idea-principal-R244-m1.json) · 141 admitidos (+124), 309 adjudicables en 9 grupos con B por estímulo y H por ID (618 perfiles y 3372 rutas), sin PASS adicional. C09 abierto. PAA 5fce7ea3, 1312 entradas sin colisión exacta. 7.11 amplio por cambio de proveedor, conservar la selección y contrastar de nuevo CI, M4 y Pages de main antes de M2. MEASURE_AND_CONTINUE, sin ventana de coste ni ritmo activo comparable. Coordinador 8dbfbbaf, 75 pares, recibo 18067755711 anterior. Pendiente proyección del escritor programado y contraste SAC, sin REUSE.
+
+### AP-09 · Idea principal · M2 · 28-dic-2026
+
+CI y Pages sobre idéntico checkout. Revalidar el marcador si se publica M2. [Recibo por ID](../certification/rdg/evidence/ESPANOL-01-Idea-principal-R244-pass.json) · [Índice](../certification/stem-adm-matrix-2026-12-16.json) · stem_revalidation_ip244_m2_23b8adc7
+
+28-dic-2026 · ADM Play · Idea principal · ADM/STEM v2.2 en Academia_Play 8dbfbbaf. Desde main 23b8adc7014503aa7edceafe5e182ef8892569d3 (#618), escritor adm/ip-r244-m2-23b8adc7. H-04-03 / H-05-04 / H12-07/08 / H15-03. La cola 18080636725 tenía 141 vigentes y 309 fuera de selección. RECOVER_EVIDENCE recuperó el escritor #618. La CI 52367770691 falló en estado_y_contratos. El manifiesto apuntaba a reading.ts 2d1bfda2. Corrección 38ab5cbe, blob 53f21e49 y proveedor R244 fijados. scripts/check_m0_contract_lock.py falló antes y pasó después con 19 archivos y cuatro pruebas negativas. CI 52371444940 superada. [CI de main](https://github.com/c2melendez/desafio-gramatical/actions/runs/52372771393) job 161993247640, M4 161993247590 artefacto 18081474572, cola 18081354990. [Pages](https://github.com/c2melendez/desafio-gramatical/actions/runs/52374795936) build 161999950392, deploy 162000939713, paquete 18083611552 y marcador exacto. Comparación de 3150 posiciones frente a 705bb9e0. Solo cambiaron las 309 previstas. 7.11 REVIEW_FULL_NATIVE_SCOPE por proveedor, selección y lector. MEASURE_AND_CONTINUE, nueve grupos, 3372 recorridos, 309 expedientes y decisiones individuales, 141 preservados. R244 amplía la comprobación de IP-03 a las operaciones IP-01 e IP-02 de Construir y Clasificar. Pruebas de compatibilidad, ambigüedad, mutantes y rechazo de recibos alterados en test-main-idea-r244.mjs. C09 abierto. Sin traslado a PAA 5fce7ea3, sin E2/E3 ni coste, tiempo activo o ahorro comparables. El índice de Idea principal tardó 5777 ms en la cola de 23b8adc7. El coordinador 18068075016 solo cubre cinco ejecuciones anteriores de Play, una fallida. El corte transversal 18067755711 observa f4467765 y 67a9b10d. La proyección automática posterior de fichas está pendiente. Recuperar la cola integrada y comprobar 450 vigentes y cero pendientes antes de contar la integración de M2.
+
+### AP-09 · Idea principal · 28 dic 2026
+
+ADM y STEM v2.2 · main `8a92b3de36c39776248a25fd86066b67fbc81daf` · `adm/ip-c09-e1-fcd3e4be` · 7.11 REVIEW. Juegos 450/450, 0 nuevos. RDG_READY y tres transferencias IP-T1 a IP-T3.
+
+Pages 52394535617 omitió 27 reservados del total esperado. #424 valida 591 IDs y 2.364 recorridos al 200 %. Conservar control de las 41 sustituciones y de las 177 huellas. Proporciones conserva el auditor padre exacto. [Índice ip_c09_e1](../certification/stem-adm-matrix-2026-12-16.json) · [E1](https://github.com/c2melendez/academia-paa-phuma/blob/de26075d28241c21f5b9ab89c39bcffd30e69015/qa/certification/evidence/ADM-ESPANOL-01-ip-c09-pages-e1.json) · [Play](https://github.com/c2melendez/desafio-gramatical/actions/runs/52381293137) · [PAA](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52400590272). Verificar integración. Matriz 18092853675 en eb236dd5/8e2bfc7f. Bloques automáticos pendientes de sincronización. Se conserva la vigencia anterior sin nueva acreditación STEM.
+
+### AP-09 · Vocabulario R252 · E1 por ID · 2026-12-28
+
+PR #621, cabeza 80ea0f45c41b17d4d54ac7c834fbf69f90e0ab3c, CI 52411102828. La CI de main y el despliegue corresponden al mismo checkout. Build 162131485923, deploy 162132379010, marcador servido exacto y 450 ID cotejados en el artefacto 18098563950. Prueba negativa de marcador en test-vocabulary-r252.mjs. No atribuir una nueva publicación a un cambio de recibos.
+
+ADM Play · ADM y STEM v2.2 · main `23b616263aa4e054a2a33fa0f5058045e1d76c43` · `adm/vocabulario-450-e1-23b61626` · [decisiones por ID](../../qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252-pass.json) · [CI](https://github.com/c2melendez/desafio-gramatical/actions/runs/52412489424) · [Pages](https://github.com/c2melendez/desafio-gramatical/actions/runs/52413613413). 7.11 REVIEW del mecanismo, sin nueva acreditación. Control del producto por ID. Mantener C09 abierto, docente y empírico pendientes. Verificar cola tras la integración y contrastar las 14 posiciones de PAA en c9838134 sin transferir resultados. La matriz del coordinador 18092853675 refleja eb236dd5/8e2bfc7f. Proyección automática pendiente hasta actualizar los recibos de consumidor.
+
+### ADM Play · R252 · verificación integrada · 28 dic 2026
+
+AP-09. La primera CI de #623 agotó la espera de window.ce01 en scripts/audit-cell-r2-browser.mjs:40. M4 se recuperó. verifyM0Archive rechaza el segundo intento por diseño, incluso con CI SUCCESS. Mantener el gate probado en src/test/wait-exact-ci.test.ts y confirmar el siguiente checkout.
+
+ADM y STEM v2.2 · main 443bd2a68902c5a3eafcedb656d691db057c201b · adm/vocabulario-450-cola-443bd2a6 · 7.11 REVIEW de vigencia transversal. [Cola](https://github.com/c2melendez/desafio-gramatical/actions/runs/52416942435/artifacts/18102020859) · [continuidad y huellas](../certification/rdg/continuity-v244.json) · [rechazo de Pages](https://github.com/c2melendez/desafio-gramatical/actions/runs/52419094836). M4 18102201096 y 18102066953 reproducen los 4.386 recorridos de Vocabulario de 18098832475. Conservar publicación 23b61626, verificar sucesor, C09 abierto. Proyección automática pendiente. Sin nueva acreditación de mecanismo.
+
+### Vocabulario en contexto · 28 dic 2026 · VC E1
+
+ADM y STEM v2.2 · 0a59a638 · Play main 270f7f16 → adm/vc-c09-270f7f16. El rechazo de 52419094836 queda en el historial. El sucesor 52421482518 acredita 645528a4. Marcadores de ambos consumidores verificados. 7.11 REVIEW_FULL_NATIVE_SCOPE. RECOVER_EVIDENCE y MEASURE_AND_CONTINUE. [Recibo E1](https://github.com/c2melendez/academia-paa-phuma/blob/93cd8fbd8de3e5f8594a9cfcda1e9ce5bfce7f1e/qa/certification/evidence/ADM-ESPANOL-01-vc-c09-pages-e1.json) · [Índice y dependencias](../certification/stem-adm-matrix-2026-12-16.json) · [Play](https://github.com/c2melendez/desafio-gramatical/actions/runs/52421482518) · [PAA](https://github.com/c2melendez/academia-paa-phuma/actions/runs/52430064967). Contenido contrastado con Pages. Verificar integración de metadatos y proyección por stem_sync.py. 18092853675 observó versiones anteriores. Sin transferencia de vigencia, E2, E3 ni activación del examen.
