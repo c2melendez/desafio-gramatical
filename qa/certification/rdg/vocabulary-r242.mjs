@@ -11,13 +11,17 @@ const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const root='qa/certification/rdg/';
 export async function prepareVocabulary(){
  const front=read(root+'continuity-v241.json').fronts.find(f=>f.r241_path);
+ return assembleVocabulary(front);
+}
+
+export async function assembleVocabulary(front,successor=null){
  const contract=read(front.contract_path),dependencies=contract.dependency_hashes;
  const {current:context}=currentAdjudicationContexts(front.block_id,dependencies);
- const models=new Map(),index=await loadFront(front,undefined,scope=>liveInventory(scope,null,models,false,'VC-R242'));
+ const models=new Map(),index=await loadFront(front,undefined,scope=>liveInventory(scope,null,models,false,successor?'current':'VC-R242'));
  const receipts=[],records=[];
- for(const path of [front.r240_path,front.r241_path]){
+ for(const path of successor?[successor.path]:[front.r240_path,front.r241_path]){
   const bytes=readFileSync(path),source_sha256=hash(bytes);
-  for(const r of JSON.parse(bytes).records){
+  for(const r of successor?.records??JSON.parse(bytes).records){
    const {id,content_hash,objective_ids,sourceIds,PC,rubric,oracle_status}=r;
    const q=models.get(id),c=q.sourceContrast;
    assert.equal(hash(JSON.stringify(q)),content_hash,id);
@@ -35,17 +39,17 @@ export async function prepareVocabulary(){
     ...context,receipt_id:id+'-'+criterion,kind:'INDIVIDUAL_CRITERION',id,criterion,content_sha256:content_hash,
     source_ref:path,source_sha256,...value,...(criterion==='B'?{oracle_status}:{})
    });
-   records.push({id,area:front.scope.area,tema:front.scope.topic,subtema:q.subtopic,level:q.level,mode:'quiz',
-    family:id.slice(0,2),sourceIds,content_hash,objective_ids,links,PC,PF:'OPTIONAL_GAME',rubric,oracle_status,
+   records.push({id,area:front.scope.area,tema:front.scope.topic,subtema:q.subtopic,level:q.level,mode:successor?r.mode:'quiz',
+    family:successor?r.family:id.slice(0,2),sourceIds,content_hash,objective_ids,links,PC,PF:successor?'NO_APLICA_JUEGOS':'OPTIONAL_GAME',rubric,oracle_status,
     criteria_revision:context.criteria_revision,criterion_revisions:Object.fromEntries(Object.keys(rubric).map(k=>[k,context.criteria_revision])),
     semantic_status:'REVIEW',dependency_hashes:dependencies,evidence_fingerprint:{id,hash:content_hash,source_sha256},
-    stimulus:q.passage+'\n'+q.question,respuesta_esperada:c.options[q.answer],explicacion_verificada:c.explanation,
+    stimulus:q.passage+'\n'+(successor?r.prompt:q.question),respuesta_esperada:successor?r.response:c.options[q.answer],explicacion_verificada:successor?r.explanation:c.explanation,
     variation_justification:rubric.G.reason,evidence_refs:[path,selection.manifest,front.contract_path,'scripts/audit-shared-review-browser.mjs'],
     oraculo_independiente:{status:oracle_status,mismatches:0,reason:rubric.B.reason}});
   }
  }
  const dossiers=assembleDossiers(index,receipts,context);
- assert.equal(new Set(records.map(r=>r.id)).size,36);
+ assert.equal(new Set(records.map(r=>r.id)).size,successor?414:36);
  return {records,native_index:index,native_dossiers:dossiers,native_context:context,models};
 }
 

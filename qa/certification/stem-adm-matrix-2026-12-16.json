@@ -5199,6 +5199,32 @@
         "classification_three_distinct": 75,
         "mapped_vc04": 16,
         "action": "Revalidar M0, C02, M4, Pages y los nueve estratos. Mantener REVIEW por ID."
+      },
+      "individual_admission": {
+        "date": "2026-12-28",
+        "receipt": "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252-pass.json",
+        "sha256": "78b3cd9517b37fa2656e74336f24a534ee68a00ffcbf175062a74a270c7bda96",
+        "observed_main": "23b616263aa4e054a2a33fa0f5058045e1d76c43",
+        "writer": "adm/vocabulario-450-e1-23b61626",
+        "criteria_revision": "7.11",
+        "action": "RECOVER_EVIDENCE",
+        "measurement": "MEASURE_AND_CONTINUE",
+        "decision": "REVIEW",
+        "queue": 18098819839,
+        "m4": 18098832475,
+        "ci": 52412489424,
+        "pages": 52413613413,
+        "prior_pass": 36,
+        "individual_decisions": 414,
+        "selected": 450,
+        "pending_integration": 414,
+        "remaining_after_integration": 0,
+        "pages_ids": 450,
+        "active_hours": null,
+        "cost": null,
+        "rate": null,
+        "c09": "OPEN",
+        "next": "Verificar cola integrada y conservar evidencia de publicación. Recuperar las 14 posiciones PAA sin copiar dictámenes."
       }
     }
   },

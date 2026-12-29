@@ -180,6 +180,11 @@ function materializeArithmetic(data,read,topic,observations){
 
 export async function readNativeLedger(path,read=path=>readFileSync(path)){
  const bytes=read(path),data=JSON.parse(bytes);
+ if(path==='qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252-pass.json'){
+  need(hash(bytes)==='78b3cd9517b37fa2656e74336f24a534ee68a00ffcbf175062a74a270c7bda96','R252 decision drift');
+  const {materializeVC}=await import('./vocabulary-r252-admission.mjs');
+  return materializeVC(data);
+ }
  if(path==='qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R244-pass.json'){
   need(hash(bytes)==='94ad0df79f628aeaa3271bee3ef992f1446734bda4f75afcd0765c2364f3b13e','R244 decision drift');
   const {materializeR244}=await import('./main-idea-r243-admission.mjs');
@@ -255,10 +260,16 @@ async function materializeCellR230(data,read){
 
 // The historical admission module is pinned by CE01 and accepts Render only.
 // This scoped adapter consumes the same native dossiers and materialized rows.
-function admitVocabularyPages(index,dossiers,records,publication,context){
+export function admitVocabularyPages(index,dossiers,records,publication,context,rows=null){
+ const matches=r=>{
+  const item=rows.get(r.id);
+  return item&&r.content_hash===item.content_sha256&&r.level===item.item.level&&r.mode===item.mode&&
+   JSON.stringify(r.objective_ids)===JSON.stringify(item.objectives)&&r.PF==='NO_APLICA_JUEGOS'&&
+   r.evidence_refs.includes('qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
+ };
   const p=publication;
   need(context.scope==='ESPANOL-01'&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.11'&&
-   records.every(r=>r.subtema==='Vocabulario en contexto'&&/^m[23]-reading-vocabulario-en-contexto-quiz-/.test(r.id))&&
+   records.length>0&&records.every(r=>r.subtema==='Vocabulario en contexto'&&(rows?matches(r):/^m[23]-reading-vocabulario-en-contexto-quiz-/.test(r.id)))&&
    [p.pr_ci,p.production_ci,p.production_ci_job,p.browser_job,p.pages_run,p.pages_build,p.pages_deploy,p.artifact].every(n=>Number.isSafeInteger(n)&&n>0)&&
    p.pr_ci_status==='SUCCESS'&&p.production_ci_status==='SUCCESS'&&p.build_status==='SUCCESS'&&p.deploy_status==='SUCCESS'&&
    p.workflow==='pages-docente.yml'&&p.branch==='main'&&p.revision_docente===p.published_sha&&p.published_sha===p.checkout&&
@@ -270,7 +281,7 @@ function admitVocabularyPages(index,dossiers,records,publication,context){
    const d=byId.get(r.id),e=entries.get(r.id);
    need(e?.queue==='REVISION_SEMANTICA'&&e.content_sha256===r.content_hash&&e.live_content_sha256===r.content_hash&&d?.content_sha256===r.content_hash&&d.live_current,'Pages identity '+r.id);
    need(d.decision==='SUBMIT_NATIVE_ADJUDICATION'&&[d.pending,d.insufficient,d.conflicts,d.blockers].every(xs=>xs.length===0),'Pages incomplete dossier '+r.id);
-   need(r.area==='espanol'&&r.tema==='Comprensión lectora'&&r.mode==='quiz'&&r.PC&&r.criteria_revision==='7.11'&&d.criteria.B.oracle_status==='VERIFIED'&&r.oraculo_independiente.status==='VERIFIED'&&r.oraculo_independiente.mismatches===0,'Pages oracle '+r.id);
+   need(r.area==='espanol'&&r.tema==='Comprensión lectora'&&(rows?matches(r):r.mode==='quiz')&&r.PC&&r.criteria_revision==='7.11'&&d.criteria.B.oracle_status==='VERIFIED'&&r.oraculo_independiente.status==='VERIFIED'&&r.oraculo_independiente.mismatches===0,'Pages oracle '+r.id);
    need(Object.keys(r.rubric).sort().join('')==='ABCDEFGH'&&Object.entries(r.rubric).every(([k,v])=>{
     const c=d.criteria[k];
     return c.status==='ASSESSED_SUFFICIENT'&&c.score===v.score&&c.score>=3&&c.score<=4&&c.reason===v.reason&&v.reason.trim()&&r.criterion_revisions[k]===c.criteria_revision;

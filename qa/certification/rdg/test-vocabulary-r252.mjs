@@ -69,3 +69,19 @@ test('C02 · claves compuestas, orden de fuentes y negativos de identidad',async
  }
  assert.equal(derived,69);
 });
+
+test('R252 · la admisión por ID exige el checkout servido, H íntegra y decisiones inmutables', async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {readNativeLedger}=await import('./incremental-index.mjs');
+ const {ledger,materializeVC}=await import('./vocabulary-r252-admission.mjs');
+ const data=JSON.parse(readFileSync(ledger));
+ assert.equal(data.decisions.length,414);
+ assert.equal(new Set(data.decisions.map(x=>x.id)).size,414);
+ assert.equal(data.summary.registered_pass,450);
+ assert.equal(data.summary.remaining,0);
+ const {publication_evidence:p,h_evidence:h}=data;
+ await assert.rejects(materializeVC({...data,publication_evidence:{...p,revision_docente:'0'.repeat(40)}}),assert.AssertionError);
+ await assert.rejects(materializeVC({...data,h_evidence:{...h,report_sha256:'0'.repeat(64)}}),assert.AssertionError);
+ data.decisions[0].decision='REVIEW';
+ await assert.rejects(readNativeLedger(ledger,()=>Buffer.from(JSON.stringify(data)+'\n')),/R252 decision drift/);
+});
