@@ -67,11 +67,14 @@ jobs:
         with:
           sparse-checkout: |
             .github/scripts
+            qa/stem
             qa/certification/rdg/criterion-impact.mjs
       - name: Validar sintaxis de los instrumentos
         run: python3 -m py_compile .github/scripts/implementation_audit.py .github/scripts/test_implementation_audit.py
       - name: Probar regresiones de auditoría STEM
         run: python3 -m unittest discover -s .github/scripts -p 'test_implementation_audit.py' -v
+      - name: Probar identidad y proyección de la matriz STEM
+        run: python3 qa/stem/test_stem_sync.py
 
   audit:
     needs: test

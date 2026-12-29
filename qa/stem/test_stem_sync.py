@@ -1,4 +1,4 @@
-import json, unittest, sys
+import json, tempfile, unittest, sys, hashlib, zipfile
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -108,5 +108,56 @@ class Native(unittest.TestCase):
                 with self.assertRaises(UnicodeDecodeError):
                     sync.sheet_text(b,c,external,prior)
         self.assertEqual(sync.sheet_text(b'ok','AP-01',False,{}),'ok')
+
+
+class MatrixIdentity(unittest.TestCase):
+    def _bundle(self, root, wrong_uni_head=False, wrong_uni_branch=False):
+        main_sha='a'*40
+        heads={'AP':main_sha,'UNI':'b'*40,'PLAY':'c'*40,'SIM':'d'*40,'LITE':'e'*40,'PLUS':'f'*40}
+        branches={'AP':'main','UNI':'curriculum/mm110','PLAY':'main','SIM':'main','LITE':sync.REFS[3],'PLUS':sync.REFS[4]}
+        if wrong_uni_branch:
+            branches['UNI']='main'
+        cells=[]
+        extended=[]
+        for i,repo in enumerate(sync.REPOS):
+            key=sync.KEYS[i]
+            for n in range(1,16):
+                row={'repository':'c2melendez/'+repo,'stem':f'STEM-{n:02d}','head':heads[key],
+                     'state':'PARCIAL','vigence':{'status':'PARCIAL'}}
+                (cells if n<=8 else extended).append(row)
+        if wrong_uni_head:
+            cells[0]['head']=main_sha
+        report={'authority':'OBSERVATION_ONLY_NO_PASS_NO_REUSE','errors':{},'heads':heads,'branches':branches,
+                'matrix_75':{'total':75},'cells':cells,'extended_cells':extended}
+        archive=Path(root)/'audit.zip'
+        with zipfile.ZipFile(archive,'w') as z:
+            z.writestr('stem-implementation-audit.json',json.dumps(report))
+        run={'path':'.github/workflows/academia-play-contracts.yml','event':'push','conclusion':'success',
+             'repository':{'full_name':'c2melendez/Academia_Play','id':7},'head_branch':'main','id':42,'head_sha':main_sha}
+        meta={'artifact':{'name':'stem-implementation-audit','expired':False,
+                          'digest':'sha256:'+hashlib.sha256(archive.read_bytes()).hexdigest(),
+                          'workflow_run':{'head_branch':'main','id':42,'head_repository_id':7,
+                                          'repository_id':7,'head_sha':main_sha}},
+              'run':run}
+        return archive,meta,main_sha,heads['UNI']
+
+    def test_matrix_uses_curriculum_head_for_un(self):
+        with tempfile.TemporaryDirectory() as d:
+            archive,meta,main_sha,uni_sha=self._bundle(Path(d))
+            report,rows=sync.matrix(archive,meta)
+            self.assertEqual(rows[(0,'STEM-01')]['head'],uni_sha)
+            self.assertNotEqual(rows[(0,'STEM-01')]['head'],main_sha)
+
+    def test_matrix_rejects_coordinator_main_as_un_consumer(self):
+        with tempfile.TemporaryDirectory() as d:
+            archive,meta,_,_=self._bundle(Path(d),wrong_uni_head=True)
+            with self.assertRaises(ValueError):
+                sync.matrix(archive,meta)
+
+    def test_matrix_rejects_main_branch_for_un_consumer(self):
+        with tempfile.TemporaryDirectory() as d:
+            archive,meta,_,_=self._bundle(Path(d),wrong_uni_branch=True)
+            with self.assertRaises(ValueError):
+                sync.matrix(archive,meta)
 
 if __name__=='__main__':unittest.main()
