@@ -661,20 +661,6 @@ jobs:
           python3 scripts/verify_m0_report.py --report m0-evidence.json > m0-verification.json
           python3 scripts/audit_stem_m0_overlap.py --report m0-evidence.json > m0-stem-overlap.json
           cat m0-stem-overlap.json
-      - name: Conservar etapas M0 fallidas del PR
-        if: always() && github.event_name == 'pull_request'
-        shell: bash
-        run: |
-          if [ -s m0-evidence.json ] && [ "$(cat m0-exit-code.txt)" != "0" ]; then
-            python3 -c 'import json; print(json.dumps([s for s in json.load(open("m0-evidence.json"))["stages"] if s["status"]!="PASS"]))' > m0-failed-stages.json
-          fi
-      - name: Adjuntar diagnóstico M0 del PR
-        if: always() && github.event_name == 'pull_request' && hashFiles('m0-failed-stages.json') != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: m0-failed-stages
-          path: m0-failed-stages.json
-          retention-days: 3
       - name: Guardar evidencia M0
         if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4

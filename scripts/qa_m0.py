@@ -105,6 +105,11 @@ def main():
     # Print the actual failing stage, not only the aggregate M0 status.
     for stage in stages:
         if stage.get("required") and stage.get("status") != "PASS":
+            if __import__('os').environ.get('GITHUB_ACTIONS') == 'true':
+                # Report only failed stages. Escape workflow command metacharacters.
+                detail = str(stage.get('error') or stage.get('stderr') or stage.get('stdout') or '')[-1800:]
+                detail = detail.replace('%', '%25').replace(chr(13), '%0D').replace(chr(10), '%0A')
+                print(f"::error::M0 {stage['name']} {detail}", flush=True)
             print("M0_STAGE_FAILURE " + json.dumps({k: stage.get(k) for k in ("name", "status", "exit_code", "error", "stdout", "stderr")}, ensure_ascii=False), flush=True)
     try:
         revision = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
