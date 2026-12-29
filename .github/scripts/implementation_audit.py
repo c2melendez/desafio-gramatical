@@ -1936,6 +1936,32 @@ def observe_ip_e1(root):
     return observe_reading_e1(root, "Idea principal", "ip_c09_e1", 27)
 
 
+def observe_lc_m1(root):
+    """Local evidence only. No inference of product acceptance."""
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["lc_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "83d4f544bb25bc75bf5b620b3f9b9ee950ef41d321437ad6851f299445b6596b":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def lc_compatible(root, pins, blobs=False):
+    # Exact LC-only delta. Historical receipts and pins remain unchanged.
+    changes = {'src/lib/reading.ts': ('cf426239d0ab794271645ca20edaefbbb7a07fcb', 'fb0c8fbd6afd60aeec84ea2d7d207042e8605188'), 'scripts/audit-shared-review-browser.mjs': ('dfc090c259158d9f2573fee3ba7040b8270dbeeb', 'de62a47badc1694610fded0423ef58c78e73ff7f')} if blobs else {'src/lib/reading.ts': ('627e7312419cb38b1a46e78db14220a30a56ca15f95f192164c31b80ab122dd8', 'b3c6e295fef0f9d77058faaddb1e04298d7eff3c29aba865f033065b6a3f8486'), 'scripts/audit-shared-review-browser.mjs': ('bb3bf9c2680936ccefb7cde2b80366d487405b8d62c3eb57f6702feeadccc1b8', 'f527896ac39553ef63149b1745c3972cfc692c26f540d123e28a5fca0b723673')}
+    changes["src/components/games/TeacherGameReview.tsx"] = ('df7c4c1daafe03e1b7115248ea84817183b9d031', 'b412858e20bdf409fd21ffe45a7f9fbc6fad898b') if blobs else ('b4779ad4a96e1a9d2d1121ac6dd62bfe192fffa1fba333632cefd359aa24ae51', '5a3a2045d8c75881f3b0ebfa34571903e8f896c0cd3bc3212ac9726c1c0cd1e2')
+    if observe_lc_m1(root) != "MATCHED":
+        return pins
+    current = dict(pins)
+    for name, (old, new) in changes.items():
+        if pins.get(name) == old:
+            current[name] = new
+    return current
+
+
 def observe_inference_m1(root):
     """Observe work in progress without inferring product acceptance."""
     try:
@@ -1945,7 +1971,7 @@ def observe_inference_m1(root):
         sources = dict(ref["sources"])
         if observe_in_e1(root) == "MATCHED":
             sources["qa/certification/rdg/incremental-index.mjs"] = "34e1cdfcb34c11fd0905788f1793df9164c7257afd612579dd1e5d9761f2430c"
-        if any(hashlib.sha256(stem09_bytes(root, path)).hexdigest() != value for path, value in sources.items()):
+        if any(hashlib.sha256(stem09_bytes(root, path)).hexdigest() != value for path, value in lc_compatible(root, sources).items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError):
@@ -1987,7 +2013,7 @@ def observe_reading_e1(root, subtopic, key, quota):
                 pair["pages"]["conclusion"] != "success" or pair["ci"]["conclusion"] != "success" or
                 pair["sha256"] != ref["sha256"] or
                 hashlib.sha256(json.dumps(r, sort_keys=True).encode()).hexdigest() != ref["pair_sha256"] or
-                any(stem09_blob(root, k) != v for k, v in pins.items())):
+                any(stem09_blob(root, k) != v for k, v in lc_compatible(root, pins, blobs=True).items())):
             return "REVIEW"
         return "MATCHED"
     except (FileNotFoundError, subprocess.CalledProcessError):
@@ -2274,6 +2300,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_play_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
+    stem15_lines.append("H15-03 · Lectura crítica M1 · " + observe_lc_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Inferencias M1 · " + observe_inference_m1(Path(".")) + " · sin PASS.")
     stem15_lines.append("H15-03 · Inferencias E1 · " + observe_in_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · VC E1 · " + observe_vc_e1(Path(".")) + " · solo trazabilidad.")

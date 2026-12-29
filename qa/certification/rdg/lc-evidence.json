@@ -1,0 +1,587 @@
+{
+ "reading-principiante-0-2--quiz": [
+  "La biblioteca ya compró mesa"
+ ],
+ "reading-principiante-1-2--quiz": [
+  "El grupo con más agua creció"
+ ],
+ "reading-principiante-2-2--quiz": [
+  "La feria recibió exactamente"
+ ],
+ "reading-critical-choice-v1-principiante-0": [
+  "El comentario exagera lo anu"
+ ],
+ "reading-critical-choice-v1-principiante-1": [
+  "La valoración expresa un gus"
+ ],
+ "reading-critical-choice-v1-principiante-2": [
+  "Un testimonio individual no "
+ ],
+ "reading-critical-choice-v1-principiante-3": [
+  "Una fotografía de un momento"
+ ],
+ "reading-critical-choice-v1-principiante-4": [
+  "Los cinco comentarios no jus"
+ ],
+ "reading-critical-choice-v1-principiante-5": [
+  "La antigüedad del mapa exige"
+ ],
+ "reading-critical-choice-v1-principiante-6": [
+  "La conclusión debe limitarse"
+ ],
+ "reading-intermedio-3-2--quiz": [
+  "Los clubes causaron por sí s"
+ ],
+ "reading-intermedio-4-2--quiz": [
+  "En los tres sectores el cons"
+ ],
+ "reading-intermedio-5-2--quiz": [
+  "El museo ya demostró que uno"
+ ],
+ "reading-critical-choice-v1-intermedio-7": [
+  "El titular presenta como cau"
+ ],
+ "reading-critical-choice-v1-intermedio-8": [
+  "La escala gráfica puede exag"
+ ],
+ "reading-critical-choice-v1-intermedio-9": [
+  "Dos experiencias favorables "
+ ],
+ "reading-critical-choice-v1-intermedio-10": [
+  "Los mapas no permiten ese cá"
+ ],
+ "reading-critical-choice-v1-intermedio-11": [
+  "El patrocinio exige examinar"
+ ],
+ "reading-critical-choice-v1-intermedio-12": [
+  "La comparación necesita deno"
+ ],
+ "reading-critical-choice-v1-intermedio-13": [
+  "El titular omite un factor r"
+ ],
+ "reading-critical-choice-v1-intermedio-14": [
+  "La entrevista puede ser útil"
+ ],
+ "reading-critical-choice-v1-intermedio-15": [
+  "El razonamiento repite la te"
+ ],
+ "reading-critical-choice-v1-intermedio-16": [
+  "La muestra de usuarios del s"
+ ],
+ "reading-critical-choice-v1-intermedio-17": [
+  "El dato localizado respalda "
+ ],
+ "reading-critical-choice-v1-intermedio-18": [
+  "Antes de integrar cifras deb"
+ ],
+ "reading-avanzado-6-2--quiz": [
+  "Las tutorías explican necesa"
+ ],
+ "reading-avanzado-7-2--quiz": [
+  "Cada aviso adicional demuest"
+ ],
+ "reading-avanzado-8-2--quiz": [
+  "El resumen anónimo es la fue"
+ ],
+ "reading-critical-choice-v1-avanzado-19": [
+  "El título presenta causalida"
+ ],
+ "reading-critical-choice-v1-avanzado-20": [
+  "El comunicado exagera el con"
+ ],
+ "reading-critical-choice-v1-avanzado-21": [
+  "La selección previa impide a"
+ ],
+ "reading-critical-choice-v1-avanzado-22": [
+  "Las tasas brutas no bastan p"
+ ],
+ "reading-critical-choice-v1-avanzado-23": [
+  "La coincidencia de intervenc"
+ ],
+ "reading-critical-choice-v1-avanzado-24": [
+  "Una paráfrasis secundaria no"
+ ],
+ "reading-critical-choice-v1-avanzado-25": [
+  "La pérdida de participantes "
+ ],
+ "reading-critical-choice-v1-avanzado-26": [
+  "El lema oculta heterogeneida"
+ ],
+ "reading-critical-choice-v1-avanzado-27": [
+  "La nueva regla de registro p"
+ ],
+ "reading-critical-choice-v1-avanzado-28": [
+  "Una proyección condicional n"
+ ],
+ "reading-critical-choice-v1-avanzado-29": [
+  "La suma combina unidades de "
+ ],
+ "reading-critical-choice-v1-avanzado-30": [
+  "La síntesis debería diferenc"
+ ],
+ "reading-critical-choice-v1-avanzado-31": [
+  "El patrocinio no sustituye l"
+ ],
+ "reading-critical-choice-v1-avanzado-32": [
+  "Los denominadores deben armo"
+ ],
+ "reading-critical-choice-v1-avanzado-33": [
+  "Un caso no justifica extrapo"
+ ],
+ "reading-critical-choice-v1-avanzado-34": [
+  "Menor gasto no demuestra men"
+ ],
+ "reading-critical-choice-v1-avanzado-35": [
+  "Las diferencias de definició"
+ ],
+ "reading-principiante-0-2--clasificar": [
+  "La biblioteca amplía de dos ",
+  "Más estudiantes podrán visit",
+  "La biblioteca ya compró mesa"
+ ],
+ "reading-principiante-1-2--clasificar": [
+  "Las macetas recibieron disti",
+  "La luz podría influir en los",
+  "El grupo con más agua creció"
+ ],
+ "reading-principiante-2-2--clasificar": [
+  "Reciclaje registró 60 visita",
+  "Reciclaje recibió al menos 1",
+  "La feria recibió exactamente"
+ ],
+ "reading-critical-detective-v1-principiante-0": [
+  "El cartel recomienda separar",
+  "La recomendación podría orie",
+  "Se demostró una reducción ex"
+ ],
+ "reading-critical-detective-v1-principiante-1": [
+  "La estudiante valoró positiv",
+  "Citar fragmentos podría fort",
+  "Todos los lectores coinciden"
+ ],
+ "reading-critical-detective-v1-principiante-2": [
+  "Se consultó a diez clientes ",
+  "La selección podría favorece",
+  "El jugo es el favorito compr"
+ ],
+ "reading-critical-detective-v1-principiante-3": [
+  "Veinte alumnos cosecharon ve",
+  "El titular debería limitarse",
+  "La producción alimentó a tod"
+ ],
+ "reading-critical-detective-v1-principiante-4": [
+  "La primera fotografía fue to",
+  "El horario podría explicar p",
+  "La plaza no recibe visitante"
+ ],
+ "reading-critical-detective-v1-principiante-5": [
+  "La locutora entrevistó a dos",
+  "Puede haber desacuerdos dent",
+  "Todas las familias rechazaro"
+ ],
+ "reading-critical-detective-v1-principiante-6": [
+  "El ejemplo proviene de un te",
+  "Otras comunidades podrían ha",
+  "Todas las familias compartía"
+ ],
+ "reading-intermedio-3-2--clasificar": [
+  "El promedio del centro A pas",
+  "El centro A registró una mej",
+  "Los clubes causaron por sí s"
+ ],
+ "reading-intermedio-4-2--clasificar": [
+  "Norte pasó de 100 a 85, Cent",
+  "Los dispositivos pueden habe",
+  "En los tres sectores el cons"
+ ],
+ "reading-intermedio-5-2--clasificar": [
+  "Dos testimonios discrepan en",
+  "Contrastar documentos de épo",
+  "El museo ya demostró que uno"
+ ],
+ "reading-critical-detective-v1-intermedio-7": [
+  "Se encuestó a veinticinco cl",
+  "La selección del personal po",
+  "El 92 % representa necesaria"
+ ],
+ "reading-critical-detective-v1-intermedio-8": [
+  "El eje comienza en noventa.",
+  "La escala podría exagerar vi",
+  "Los valores del gráfico fuer"
+ ],
+ "reading-critical-detective-v1-intermedio-9": [
+  "La carta publicada no tiene ",
+  "La atribución podría requeri",
+  "El funcionario escribió sin "
+ ],
+ "reading-critical-detective-v1-intermedio-10": [
+  "El anuncio cita tres testimo",
+  "La publicidad no permite med",
+  "Todas las personas matricula"
+ ],
+ "reading-critical-detective-v1-intermedio-11": [
+  "Se observó lluvia durante un",
+  "El período estudiado podría ",
+  "El clima cambió definitivame"
+ ],
+ "reading-critical-detective-v1-intermedio-12": [
+  "La encuesta era de acceso ab",
+  "Las personas más interesadas",
+  "La cantidad de respuestas ga"
+ ],
+ "reading-critical-detective-v1-intermedio-13": [
+  "Los periódicos publicaron ci",
+  "Los métodos de conteo podría",
+  "Una de las cifras es automát"
+ ],
+ "reading-critical-detective-v1-intermedio-14": [
+  "El estudiante habló de su co",
+  "Datos de uso y costos podría",
+  "La opinión personal demuestr"
+ ],
+ "reading-critical-detective-v1-intermedio-15": [
+  "El fabricante proporcionó el",
+  "El patrocinio podría influir",
+  "Cada dato de la reseña es fa"
+ ],
+ "reading-critical-detective-v1-intermedio-16": [
+  "Dos grupos empeoraron.",
+  "La media podría ocultar dife",
+  "Todos los estudiantes mejora"
+ ],
+ "reading-critical-detective-v1-intermedio-17": [
+  "Las macetas recibían cantida",
+  "El riego podría explicar par",
+  "La lámpara es la única causa"
+ ],
+ "reading-critical-detective-v1-intermedio-18": [
+  "El testimonio fue grabado dé",
+  "Los recuerdos podrían conten",
+  "El testimonio carece de valo"
+ ],
+ "reading-avanzado-6-2--clasificar": [
+  "El grupo con tutorías pasó d",
+  "La diferencia de cambios es ",
+  "Las tutorías explican necesa"
+ ],
+ "reading-avanzado-7-2--clasificar": [
+  "El número de avisos aumentó ",
+  "Parte del aumento puede debe",
+  "Cada aviso adicional demuest"
+ ],
+ "reading-avanzado-8-2--clasificar": [
+  "Se examinaron un decreto, un",
+  "La combinación de procedenci",
+  "El resumen anónimo es la fue"
+ ],
+ "reading-critical-detective-v1-avanzado-19": [
+  "Los estudios usan definicion",
+  "La heterogeneidad podría inv",
+  "Un promedio resuelve automát"
+ ],
+ "reading-critical-detective-v1-avanzado-20": [
+  "Se omitieron ensayos con res",
+  "La selección podría sesgar l",
+  "La revisión demuestra consen"
+ ],
+ "reading-critical-detective-v1-avanzado-21": [
+  "El informe encuentra una cor",
+  "Otras variables podrían cont",
+  "La correlación demuestra cau"
+ ],
+ "reading-critical-detective-v1-avanzado-22": [
+  "Se redefinió la matrícula.",
+  "La nueva definición podría e",
+  "La caída demuestra que no hu"
+ ],
+ "reading-critical-detective-v1-avanzado-23": [
+  "Exámenes y horarios también ",
+  "Las otras modificaciones pod",
+  "Las tutorías produjeron con "
+ ],
+ "reading-critical-detective-v1-avanzado-24": [
+  "La empresa financió el estud",
+  "El financiamiento justifica ",
+  "Todo hallazgo financiado es "
+ ],
+ "reading-critical-detective-v1-avanzado-25": [
+  "La fuente consultada era sec",
+  "La atribución literal podría",
+  "El acta contiene exactamente"
+ ],
+ "reading-critical-detective-v1-avanzado-26": [
+  "Las regiones difieren en com",
+  "Parte de la diferencia podrí",
+  "La región con tasa más alta "
+ ],
+ "reading-critical-detective-v1-avanzado-27": [
+  "El estudio utiliza tres esce",
+  "Un cambio de supuestos podrí",
+  "El crecimiento futuro está m"
+ ],
+ "reading-critical-detective-v1-avanzado-28": [
+  "No completaron la prueba fin",
+  "La deserción podría sesgar e",
+  "Los ausentes mejoraron neces"
+ ],
+ "reading-critical-detective-v1-avanzado-29": [
+  "Se retiraron valores elevado",
+  "La exclusión podría cambiar ",
+  "Eliminar extremos siempre me"
+ ],
+ "reading-critical-detective-v1-avanzado-30": [
+  "Los sensores nuevos son más ",
+  "La mejora de detección podrí",
+  "Cada alerta prueba más emisi"
+ ],
+ "reading-critical-detective-v1-avanzado-31": [
+  "Un estudio mide personas y o",
+  "La suma podría crear una cif",
+  "Toda cantidad numérica puede"
+ ],
+ "reading-critical-detective-v1-avanzado-32": [
+  "Las tasas incluyen edades di",
+  "La comparación directa podrí",
+  "La tasa mayor refleja necesa"
+ ],
+ "reading-critical-detective-v1-avanzado-33": [
+  "Algunos participantes empeor",
+  "La media podría ocultar resu",
+  "Cada participante obtuvo exa"
+ ],
+ "reading-critical-detective-v1-avanzado-34": [
+  "Faltan datos sobre la obtenc",
+  "La procedencia podría modifi",
+  "Todo testimonio sin fecha es"
+ ],
+ "reading-critical-detective-v1-avanzado-35": [
+  "La propuesta omite mantenimi",
+  "Los costos omitidos podrían ",
+  "Un beneficio de tiempo vuelv"
+ ],
+ "reading-principiante-0-2--construir": [
+  "Identificar el cambio de hor",
+  "Distinguir la solicitud de m",
+  "Concluir qué se sabe y qué f"
+ ],
+ "reading-principiante-1-2--construir": [
+  "Registrar las condiciones de",
+  "Detectar diferencias de luz ",
+  "Proponer una comparación con"
+ ],
+ "reading-principiante-2-2--construir": [
+  "Localizar los dos conteos pu",
+  "Reconocer el registro que fa",
+  "Evitar calcular un total sin"
+ ],
+ "reading-critical-reconstruct-v1-principiante-0": [
+  "Identificar la revisión real",
+  "Observar que no existen dato",
+  "Concluir que un análisis pun"
+ ],
+ "reading-critical-reconstruct-v1-principiante-1": [
+  "Localizar la imagen tomada e",
+  "Reconocer que se trata de un",
+  "Concluir que una fotografía "
+ ],
+ "reading-critical-reconstruct-v1-principiante-2": [
+  "Identificar la recomendación",
+  "Reconocer preferencias difer",
+  "Concluir que una experiencia"
+ ],
+ "reading-critical-reconstruct-v1-principiante-3": [
+  "Reconocer la limpieza realiz",
+  "Identificar que las fuentes ",
+  "Concluir que una acción punt"
+ ],
+ "reading-critical-reconstruct-v1-principiante-4": [
+  "Identificar la comparación d",
+  "Observar que no se investiga",
+  "Concluir que un caso no demu"
+ ],
+ "reading-critical-reconstruct-v1-principiante-5": [
+  "Identificar la visita durant",
+  "Reconocer otros factores que",
+  "Concluir que la observación "
+ ],
+ "reading-critical-reconstruct-v1-principiante-6": [
+  "Identificar la opinión negat",
+  "Reconocer que no se ofrecen ",
+  "Concluir que una reseña debe"
+ ],
+ "reading-intermedio-3-2--construir": [
+  "Calcular los cambios respect",
+  "Examinar instrumentos y sele",
+  "Distinguir asociación observ"
+ ],
+ "reading-intermedio-4-2--construir": [
+  "Comparar el consumo inicial ",
+  "Identificar factores simultá",
+  "Formular una conclusión limi"
+ ],
+ "reading-intermedio-5-2--construir": [
+  "Identificar las versiones di",
+  "Buscar fuentes cercanas al a",
+  "Separar comprobaciones de in"
+ ],
+ "reading-critical-reconstruct-v1-intermedio-7": [
+  "Identificar el cambio de rec",
+  "Evaluar las condiciones simu",
+  "Concluir que el recorrido no"
+ ],
+ "reading-critical-reconstruct-v1-intermedio-8": [
+  "Identificar los valores y la",
+  "Considerar cómo la escala mo",
+  "Concluir que el gráfico podr"
+ ],
+ "reading-critical-reconstruct-v1-intermedio-9": [
+  "Identificar el horario de la",
+  "Reconocer a quienes quedaron",
+  "Concluir que la selección li"
+ ],
+ "reading-critical-reconstruct-v1-intermedio-10": [
+  "Identificar la ausencia de f",
+  "Revisar otras evidencias pos",
+  "Concluir que la autoría nece"
+ ],
+ "reading-critical-reconstruct-v1-intermedio-11": [
+  "Identificar la campaña y la ",
+  "Examinar lluvia y horario co",
+  "Concluir que la campaña no e"
+ ],
+ "reading-critical-reconstruct-v1-intermedio-12": [
+  "Identificar los procedimient",
+  "Comparar los denominadores y",
+  "Concluir que las tasas deben"
+ ],
+ "reading-critical-reconstruct-v1-intermedio-13": [
+  "Identificar el vínculo econó",
+  "Distinguir mediciones presen",
+  "Concluir que conviene revisa"
+ ],
+ "reading-critical-reconstruct-v1-intermedio-14": [
+  "Identificar la mejora del pr",
+  "Reconocer las excepciones en",
+  "Concluir que el promedio no "
+ ],
+ "reading-critical-reconstruct-v1-intermedio-15": [
+  "Identificar diferencias de r",
+  "Examinar escalas, proyeccion",
+  "Concluir que los mapas no pr"
+ ],
+ "reading-critical-reconstruct-v1-intermedio-16": [
+  "Identificar el período de ob",
+  "Reconocer los datos de largo",
+  "Concluir que una semana no d"
+ ],
+ "reading-critical-reconstruct-v1-intermedio-17": [
+  "Identificar la afiliación co",
+  "Reconocer perspectivas ausen",
+  "Concluir que la selección in"
+ ],
+ "reading-critical-reconstruct-v1-intermedio-18": [
+  "Identificar el descenso mone",
+  "Examinar cierres y tarifas c",
+  "Concluir que menor gasto no "
+ ],
+ "reading-avanzado-6-2--construir": [
+  "Comparar las líneas de base ",
+  "Calcular los cambios, no sol",
+  "Reconocer los límites causal"
+ ],
+ "reading-avanzado-7-2--construir": [
+  "Identificar cambios en el si",
+  "Contrastar lluvia, uso del s",
+  "Evitar atribuir una sola cau"
+ ],
+ "reading-avanzado-8-2--construir": [
+  "Examinar origen, fecha e int",
+  "Corroborar afirmaciones con ",
+  "Formular conclusiones según "
+ ],
+ "reading-critical-reconstruct-v1-avanzado-19": [
+  "Identificar diferencias de p",
+  "Examinar la influencia posib",
+  "Concluir que es necesario aj"
+ ],
+ "reading-critical-reconstruct-v1-avanzado-20": [
+  "Identificar la redefinición ",
+  "Reconocer que la comparabili",
+  "Concluir que no debe leerse "
+ ],
+ "reading-critical-reconstruct-v1-avanzado-21": [
+  "Identificar el cambio observ",
+  "Examinar autoselección y dif",
+  "Concluir que la atribución c"
+ ],
+ "reading-critical-reconstruct-v1-avanzado-22": [
+  "Identificar los diseños de f",
+  "Distinguir experiencias narr",
+  "Concluir que no todas las fu"
+ ],
+ "reading-critical-reconstruct-v1-avanzado-23": [
+  "Identificar la eliminación d",
+  "Examinar la ausencia de crit",
+  "Concluir que se necesita jus"
+ ],
+ "reading-critical-reconstruct-v1-avanzado-24": [
+  "Identificar los tres escenar",
+  "Reconocer supuestos y márgen",
+  "Concluir que una proyección "
+ ],
+ "reading-critical-reconstruct-v1-avanzado-25": [
+  "Identificar discrepancias en",
+  "Evaluar fecha, propósito y p",
+  "Concluir que la reconstrucci"
+ ],
+ "reading-critical-reconstruct-v1-avanzado-26": [
+  "Identificar promedio positiv",
+  "Contrastar el anuncio con da",
+  "Concluir que el éxito medio "
+ ],
+ "reading-critical-reconstruct-v1-avanzado-27": [
+  "Identificar el contenido de ",
+  "Examinar sus habilidades y e",
+  "Concluir que los porcentajes"
+ ],
+ "reading-critical-reconstruct-v1-avanzado-28": [
+  "Identificar la evidencia bas",
+  "Reconocer las diferencias de",
+  "Concluir que el resultado lo"
+ ],
+ "reading-critical-reconstruct-v1-avanzado-29": [
+  "Identificar las dos interven",
+  "Observar el aumento sin pode",
+  "Concluir que la atribución e"
+ ],
+ "reading-critical-reconstruct-v1-avanzado-30": [
+  "Identificar el mecanismo vol",
+  "Examinar la ausencia de un m",
+  "Concluir que el tamaño no co"
+ ],
+ "reading-critical-reconstruct-v1-avanzado-31": [
+  "Identificar los sensores nue",
+  "Examinar detección y lluvia ",
+  "Concluir que más avisos no e"
+ ],
+ "reading-critical-reconstruct-v1-avanzado-32": [
+  "Identificar la relación fina",
+  "Examinar transparencia metod",
+  "Concluir que el financiamien"
+ ],
+ "reading-critical-reconstruct-v1-avanzado-33": [
+  "Identificar los beneficios d",
+  "Reconocer los costos y restr",
+  "Concluir que una recomendaci"
+ ],
+ "reading-critical-reconstruct-v1-avanzado-34": [
+  "Identificar los rangos de ed",
+  "Examinar el efecto de denomi",
+  "Concluir que la comparación "
+ ],
+ "reading-critical-reconstruct-v1-avanzado-35": [
+  "Identificar la fuente única ",
+  "Examinar otras perspectivas ",
+  "Concluir que un testimonio n"
+ ]
+}
