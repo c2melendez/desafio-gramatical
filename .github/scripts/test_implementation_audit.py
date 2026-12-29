@@ -1390,3 +1390,21 @@ class IndependenceReceiptTest(unittest.TestCase):
         self.assertEqual(subject.observe_lc_m1(root), "MATCHED")
         with patch.object(subject, "stem09_bytes", lambda r,p: original(r,p) + (b" " if str(p) == "docs/m0-contract-lock.json" else b"")):
             self.assertEqual(subject.observe_lc_m1(root), "REVIEW")
+
+    def test_ih_e1_successors(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        original = subject.stem09_bytes
+        for check in (subject.observe_ih_e1, subject.observe_ge_m1, subject.observe_lc_m1,
+                      subject.observe_ge_e1, subject.observe_in_e1):
+            self.assertEqual(check(root), "MATCHED", check.__name__)
+            for file in ("incremental-index.mjs", "vocabulary-r242.mjs"):
+                path = "qa/certification/rdg/" + file
+                with self.subTest(check=check.__name__, path=path), patch.object(
+                        subject, "stem09_bytes", lambda r, p: original(r, p) + (b" " if p == path else b"")):
+                    # Prior M1 inventories predate the vocabulary admission dependency.
+                    independent = file == "vocabulary-r242.mjs" and check in (
+                        subject.observe_ge_m1, subject.observe_lc_m1)
+                    self.assertEqual(check(root), "MATCHED" if independent else "REVIEW")
