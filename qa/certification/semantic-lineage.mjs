@@ -2,6 +2,8 @@
  * Controla claves compuestas de lectura/redacción, no la verdad académica fuente.
  * También inventaría distractores sospechosos para decisión editorial.
  */
+import {createHash} from 'node:crypto';
+import {inspectCN,solveCN} from './rdg/cn-games.mjs';
 import {coverageRows} from '../../src/lib/coverage.ts';
 import {pool} from '../../scripts/inventory-items.mjs';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
@@ -27,12 +29,23 @@ const add=(kind,row,item,detail,blocking=false)=>{
  const record={kind,id:item.id,topic:row.topic,subtopic:row.subtopic,mode:row.mode,level:row.level,detail};
  (blocking?findings:reviews).push(record);
 };
+// CN #49: M2/M3 IDs retain provenance, not an inherited answer. Check
+// every original edge, then derive from the rewritten visible stimulus.
+const edges=inspectCN().map(({item})=>[item.id,item.sourceIds??[]]).sort(([a],[b])=>a<b?-1:a>b?1:0);
+if(createHash('sha256').update(JSON.stringify(edges)).digest('hex')!=='bab6e79bc537609ef5be0f477eeb2d2b4f5ef3988891817d457971db05b5025a')
+ findings.push({kind:'CN_SOURCE_ID_DRIFT'});
 const derive=(row,item)=>{
  const ids=item.sourceIds??[];
  if(!Array.isArray(ids)||!ids.length)return null;
  counts.source_linked++;
  let sources=ids.map(source);
  if(sources.some(s=>!s)){counts.unresolved_sources++;add('SOURCE_UNRESOLVED',row,item,ids.filter(id=>!source(id)).join(', '));return null;}
+ if(row.topic==='Redacción'&&row.subtopic==='Conectores'){
+  const text=item.steps?.slice().reverse()??item.gap??item.flawed;
+  const result=solveCN(text);
+  return {expected:item.steps?JSON.stringify(result):result,
+   actual:item.steps?JSON.stringify(item.steps):item.connector??item.correctConnector,sourceIds:ids};
+ }
  const key=()=>item.options?.[item.answer];
  // LC omite el punto final únicamente ante el separador entre fuentes.
  const clause=(q,i)=>{
