@@ -8,6 +8,7 @@ export function solve(q){
  const s=q.prompt;
  if(s.includes('archivo simulado')){
   const sorted=[...s.matchAll(/([ABC]) \((\d+)\)/g)].sort((a,b)=>Number(a[2])-Number(b[2]));
+  assert(sorted.every(x=>+x[2]>15&&+x[2]<=30), "septiembre fuera de rango");
   assert.equal(new Set(sorted.map(x=>x[2])).size,3);
   return ['Primero '+sorted[0][1],sorted.map(x=>x[1]).join(' → ')];
  }
@@ -40,6 +41,7 @@ function check(q){
  assert(q.explanation.includes(b)&&q.formula.includes(a));
 }
 export function inspectIH(){
+ assert.throws(()=>solve({prompt:'archivo simulado A (16) B (19) C (31)'}),/fuera de rango/);
  const items=[],ids=new Set(),prompts=new Set();
  for(const {level,mode,objective_ids} of plan.games){
   const args=[plan.scope.topic,plan.scope.subtopic,level,mode],rows=socialIHPool(...args);

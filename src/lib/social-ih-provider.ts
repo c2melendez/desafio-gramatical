@@ -19,7 +19,7 @@ const categories=["Dos obstáculos","Solo uno político","Solo uno fiscal","Ning
 const decisions=["Persistían la falta de fondos y el conflicto de autoridad.","Quedaba la disputa de autoridad, con los fondos completos.","Faltaban fondos, con la competencia ya resuelta.","Tanto la financiación como la competencia estaban resueltas."];
 function design(stage:number,n:number){
  if(stage===1){
-  const a=16+n%8,b=a+1+Math.floor(n/8)%6,c=b+1+n%3;
+  const a=16+n%8,b=a+1+Math.floor(n/8)%6,c=Math.min(30,b+1+n%3);
   const dates=[[a,b,c],[b,a,c],[c,a,b],[b,c,a],[a,c,b],[c,b,a]][(n*5+Math.floor(n/6))%6];
   const labels=['A','B','C'],rows=dates.map((d,i)=>labels[i]+' ('+d+'): '+actions[(n+i*3)%10]);
   const sequence=[0,1,2].sort((x,y)=>dates[x]-dates[y]).map(i=>labels[i]);

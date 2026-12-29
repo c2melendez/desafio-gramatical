@@ -221,7 +221,7 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
 /** Reconstruct only the exact R229 provider binding and inventory bytes. The
  * current candidate has nine replacements; historical evidence is not current admission. */
 export function beforeGenetics(path,actual,read=readFileSync){
- if(path==='scripts/inventory-items.mjs'&&cellBlob(actual)==='592c21d4558ca9222d13edccc528a6b95a82b940'&&cellBlob(read('src/lib/social-ih-provider.ts'))==='a1f0a2aefc7e825110f23f5c64b7e721cf52c666'){
+ if(path==='scripts/inventory-items.mjs'&&cellBlob(actual)==='592c21d4558ca9222d13edccc528a6b95a82b940'&&cellBlob(read('src/lib/social-ih-provider.ts'))==='b6540f7545d0106bef8281e4527c165402cc39db'){
   const prior=Buffer.from(actual.toString().replaceAll('socialIHPool','socialM3Pool').replace('social-ih-provider','social-m3'));
   if(cellBlob(prior)==='97162fa2975da882613a61318bda68a3f264eb29')actual=prior;
  }
