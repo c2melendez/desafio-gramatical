@@ -67,6 +67,8 @@ export const CONNECTORS_REVIEW: ReviewRoute = {
         "Como la ruta sur no tiene recuento, tampoco se puede describir la ruta norte.": "La falta de un segundo registro impide comparar, pero el primero permite describir lo observado en la ruta norte.",
       },
       bridge: [
+        { label: "Caso particular", text: "El centro ofrece talleres. Por ejemplo, organiza uno de dibujo. El dibujo es un caso de la categoría anunciada." },
+        { label: "Dato adicional", text: "El centro ofrece talleres. Además, presta libros. El préstamo es otro servicio. No es un taller ni una consecuencia." },
         { label: "Grupo observado", text: "En el turno de mañana aumentaron las devoluciones a tiempo. El informe puede describir ese turno." },
         { label: "Grupo sin recuento", text: "El turno de tarde carece de horarios registrados. Sin ese dato, no se pueden comparar ambos turnos." },
       ],
@@ -76,7 +78,7 @@ export const CONNECTORS_REVIEW: ReviewRoute = {
   summary: [
     { label: "Dirección", text: "Comprueba qué hecho explica al otro y en qué orden se presentan." },
     { label: "Contraste", text: "Relaciona la expectativa expresada con lo que se observó." },
-    { label: "Alcance", text: "Vincula cada afirmación con el grupo y los datos que la sostienen." },
+    { label: "Alcance", text: "Distingue un ejemplo de un dato añadido. Limita cada conclusión al grupo y al periodo observados." },
   ],
   transfer: [
     {

@@ -10526,8 +10526,8 @@
     "sources": {
       ".github/workflows/pages-docente.yml": "5cc14437b6e8d2563f92bfb4b3a3694e13dea82173911ce3abf8ccbc21414344",
       "docs/m0-contract-lock.json": "ba759fc712375a64373af6edffe22a1bde2ae53d8467c5556a4c9863554f9078",
-      "qa/certification/rdg/cn-games.mjs": "8648b6b728e72229ae103ca96416043faca1f770438313ea211b57cbe09b1bdf",
-      "qa/certification/rdg/continuity-v244.json": "37075501526a6fbae24f0fe475c28e9fd530fe2a407f9031d014e1000dc93bbb",
+      "qa/certification/rdg/cn-games.mjs": "2aae9f5fd283485aa0eb1e40c0753e456a4104f0145a5cbe2e8c289a4d425be8",
+      "qa/certification/rdg/continuity-v244.json": "63d4fe927683e6acdb19ecc04ce330a7ca722e024b0ed9b5fa19e3b11a197be2",
       "qa/certification/rdg/criterion-impact.mjs": "071c876c4a53452ff123c23eb41b277526702b22b8523d848d87cbc33ca16e93",
       "qa/certification/rdg/route-scope-compatibility.mjs": "ca1155c8cfae3383238d4d20ea9eda475eb364f617cd736347ffc960fc9b3605",
       "qa/certification/semantic-lineage.mjs": "7544671936c60b62187aebfe490587de4bb90df756c770e83b6ed910d0fcfafe",
@@ -10538,7 +10538,9 @@
       "src/lib/connector-provider.ts": "de9b62c6c0d698e592ab76d1be1c8315b4134c2a17cdce1e2ef073443ae2f2d9",
       "src/lib/teacher-game-scopes.ts": "70dd61a6c8f5eaeea9b01f58d031f8e6be17d773c51e990af7d9db327b2228a4",
       "src/lib/writing.ts": "45176c84bafb3434d69cee50ed62d3ce3db8426dadc56946295b41e1b8fb037a",
-      "src/test/writing-games.test.ts": "d194c4860a4161e9700b7728787fe92863868f632b225d19685b7f4d0b9b6ff1"
+      "src/test/writing-games.test.ts": "d194c4860a4161e9700b7728787fe92863868f632b225d19685b7f4d0b9b6ff1",
+      "src/lib/rdg/connectors-candidate.ts": "b564666b952f30dac39cd737440c87d6d58bce5caeaa4eaab8dcbd4e87cf4e38",
+      "qa/certification/rdg/plans/ESPANOL-03-Conectores.json": "ce34a554e980548eac4267a079ae9adf1cc89827b7000e1284b44c9efb5d7300"
     },
     "contract_qa": {
       "run": 52398595690,
@@ -10561,7 +10563,16 @@
       "STEM-13",
       "STEM-14",
       "STEM-15"
-    ]
+    ],
+    "cn_pc_01": {
+      "observation": "29 dic 2026 · ADM AP · main 1cfb8e58a8938261fc10cf9e52852cd5659999c1 · ADM/STEM v2.2 · 7.11 REVIEW. CN-PC-01 · 324 de 450 ID fuera del mapa propuesto y 62 respuestas de ejemplificación sin puente explícito. Corregir la distinción caso/adición en CN-A3. Mapa calculado por operación en las nueve celdas, sin alterar estímulos. Corrección candidata, sin altas. Revalidar --uni, M4 y Pages. #49 y H14-03 pendientes hasta E1. H15-03 · SAC anterior MEASURE_AND_CONTINUE, sin serie compatible, tiempo activo y coste desconocidos.",
+      "previous_pin": "a388efb73597ca6ea4bf764ecb68f858fbfc16cda50e5802563dcb2ffd3ca5ec",
+      "previous_plan": "55afefa6b1386e0ea862f2d41d1c8e9b1dc2c82f82fd2a377b5e44105f349a4a",
+      "prior": {
+        "qa/certification/rdg/cn-games.mjs": "8648b6b728e72229ae103ca96416043faca1f770438313ea211b57cbe09b1bdf",
+        "qa/certification/rdg/continuity-v244.json": "37075501526a6fbae24f0fe475c28e9fd530fe2a407f9031d014e1000dc93bbb"
+      }
+    }
   },
   "stem_revalidation_cn_m1_20261229": {
     "mechanisms": {

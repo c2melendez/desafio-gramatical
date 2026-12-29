@@ -79,12 +79,12 @@
       "foundations": [
         "La causa explica un hecho. La consecuencia es lo que se produjo. Una misma relación puede expresarse en ambos órdenes si el enlace y la puntuación se ajustan.",
         "Hay contraste si un segundo hecho contradice una expectativa construida por el primero. Dos sucesos consecutivos pueden ser compatibles y no justificar por sí solos un enlace causal.",
-        "Un enlace orienta la lectura, pero no amplía el conjunto observado ni transforma una comparación en una prueba causal."
+        "Un enlace orienta la lectura, pero no amplía el conjunto observado ni transforma una comparación en una prueba causal. «Por ejemplo» presenta un caso de una categoría. «Además» suma otro hecho sin afirmar que uno cause el otro."
       ],
       "bridges": [
         "Leer por separado qué ocurrió y por qué. Comprobar el sentido de la flecha motivo → efecto antes de elegir el enlace.",
         "Nombrar lo que se esperaba y cotejarlo con lo que ocurrió. Probar cómo cambia la interpretación al sustituir el enlace por uno de otra función.",
-        "Identificar a qué grupo alcanza cada dato. Comparar versiones que cambian solo el nexo con las que también cambian lo que puede concluirse."
+        "Identificar a qué grupo alcanza cada dato. Comparar versiones que cambian solo el nexo con las que también cambian lo que puede concluirse. Comprobar si la segunda idea concreta un caso de la primera o aporta otro dato independiente."
       ],
       "common_errors": [
         "Invertir la flecha atribuye al rótulo lo que ocurrió en su soporte. Adición solo enumera. Contraste introduce una expectativa contrariada que el caso no da.",
@@ -171,73 +171,88 @@
           "mode": "clasificar",
           "level": "principiante",
           "objective_ids": [
-            "CN-01"
+            "CN-02",
+            "CN-03"
           ],
-          "operation": "Identificar la relación y el enlace incompatible a partir de un párrafo autónomo. Mapa propuesto; certificar por ID."
+          "operation": "Identificar la relación y el enlace incompatible a partir de un párrafo autónomo."
         },
         {
           "mode": "quiz",
           "level": "principiante",
           "objective_ids": [
-            "CN-01"
+            "CN-01",
+            "CN-02",
+            "CN-03"
           ],
-          "operation": "Seleccionar la edición que conserva la relación solicitada. Mapa propuesto; certificar por ID."
+          "operation": "Seleccionar la edición que conserva la relación solicitada."
         },
         {
           "mode": "construir",
           "level": "principiante",
           "objective_ids": [
-            "CN-01"
+            "CN-01",
+            "CN-03"
           ],
-          "operation": "Relacionar segmentos y justificar el alcance con el editor existente. Mapa propuesto; certificar por ID."
+          "operation": "Relacionar segmentos y justificar el alcance con el editor existente."
         },
         {
           "mode": "clasificar",
           "level": "intermedio",
           "objective_ids": [
-            "CN-02"
+            "CN-01",
+            "CN-02",
+            "CN-03"
           ],
-          "operation": "Identificar la relación y el enlace incompatible a partir de un párrafo autónomo. Mapa propuesto; certificar por ID."
+          "operation": "Identificar la relación y el enlace incompatible a partir de un párrafo autónomo."
         },
         {
           "mode": "quiz",
           "level": "intermedio",
           "objective_ids": [
-            "CN-02"
+            "CN-01",
+            "CN-02",
+            "CN-03"
           ],
-          "operation": "Seleccionar la edición que conserva la relación solicitada. Mapa propuesto; certificar por ID."
+          "operation": "Seleccionar la edición que conserva la relación solicitada."
         },
         {
           "mode": "construir",
           "level": "intermedio",
           "objective_ids": [
-            "CN-02"
+            "CN-01",
+            "CN-02",
+            "CN-03"
           ],
-          "operation": "Relacionar segmentos y justificar el alcance con el editor existente. Mapa propuesto; certificar por ID."
+          "operation": "Relacionar segmentos y justificar el alcance con el editor existente."
         },
         {
           "mode": "clasificar",
           "level": "avanzado",
           "objective_ids": [
+            "CN-01",
+            "CN-02",
             "CN-03"
           ],
-          "operation": "Identificar la relación y el enlace incompatible a partir de un párrafo autónomo. Mapa propuesto; certificar por ID."
+          "operation": "Identificar la relación y el enlace incompatible a partir de un párrafo autónomo."
         },
         {
           "mode": "quiz",
           "level": "avanzado",
           "objective_ids": [
+            "CN-01",
+            "CN-02",
             "CN-03"
           ],
-          "operation": "Seleccionar la edición que conserva la relación solicitada. Mapa propuesto; certificar por ID."
+          "operation": "Seleccionar la edición que conserva la relación solicitada."
         },
         {
           "mode": "construir",
           "level": "avanzado",
           "objective_ids": [
+            "CN-02",
             "CN-03"
           ],
-          "operation": "Relacionar segmentos y justificar el alcance con el editor existente. Mapa propuesto; certificar por ID."
+          "operation": "Relacionar segmentos y justificar el alcance con el editor existente."
         }
       ],
       "acceptance": [
