@@ -1329,6 +1329,17 @@ class CriticalReadingEvidence(unittest.TestCase):
 
 
 class ConnectorReceiptTest(unittest.TestCase):
+    def test_cn_e1_and_receipt_drift(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_cn_e1(root), "MATCHED")
+        read = subject.stem09_bytes
+        for path in ['qa/certification/rdg/continuity-v244.json', 'qa/certification/rdg/cn-admission.mjs', 'qa/certification/rdg/evidence/ESPANOL-03-Conectores-450-pass.json', 'qa/certification/rdg/selections/ESPANOL-03-Conectores-450.json', 'qa/certification/rdg/contracts/ESPANOL-03-Conectores-R1.json', 'qa/certification/rdg/evidence/ESPANOL-03-Conectores-R1-pages.json', 'src/test/connectors-c09.test.ts', 'src/test/connectors-plan.test.ts']:
+            with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, k: read(r, k) + (b"x" if k == path else b"")):
+                self.assertNotEqual(subject.observe_cn_e1(root), "MATCHED")
+
     def test_cn_dependency_drift(self):
         from pathlib import Path
         from unittest.mock import patch
