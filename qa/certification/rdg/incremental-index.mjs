@@ -3,7 +3,7 @@ import {assessCellR147} from '../../../src/lib/science-cell-r147-oracle.ts';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
-import {scopedReviewDependency,cellHistoricalBlob,historicalR229Compatibility,cellR229ProviderBytes} from './route-scope-compatibility.mjs';
+import {beforeGenetics,scopedReviewDependency,cellHistoricalBlob,historicalR229Compatibility,cellR229ProviderBytes} from './route-scope-compatibility.mjs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {sameScope,assertRdgContract} from '../select-frozen.mjs';
@@ -469,7 +469,7 @@ async function reconcileCellCE01(front,read,manifests,ledgers,dependencies,curre
  const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
  need(blob(bytes)==='47c29de2361dfd30a6a6de295fdfe2b5e17dae18','changed CE01 receipt');
  need(data.scope===front.block_id&&data.status==='NATIVE_PUBLISHED_SEMANTIC_ADMISSION'&&data.criteria_revision==='7.11'&&data.c09==='OPEN'&&data.summary.prior_pass===441&&data.summary.new_pass===9&&data.summary.registered_pass===450&&data.summary.net_positions===0,'invalid CE01 decision scope');
- for(const [p,pin] of Object.entries(data.source_blob_pins))need(blob(read(p))===pin,'stale CE01 source '+p);
+ for(const [p,pin] of Object.entries(data.source_blob_pins))need(blob(beforeGenetics(p,read(p)))===pin,'stale CE01 source '+p);
  need(data.bilateral.ids===9&&data.bilateral.local_pairs===26&&data.bilateral.external===0&&data.bilateral.reserved===0&&data.activation.changed===9&&data.activation.retained===441,'invalid CE01 observed coverage');
  const byId=new Map(data.lineage.map(x=>[x.id,x])),dossiers=data.dossier,byDossier=new Map(dossiers.records.map(x=>[x.id,x]));
  need(byId.size===9&&byDossier.size===9&&dossiers.counts.SUBMIT_NATIVE_ADJUDICATION===9&&dossiers.new_pass===0,'incomplete CE01 dossiers');

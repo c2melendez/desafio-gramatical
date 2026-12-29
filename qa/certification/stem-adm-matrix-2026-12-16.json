@@ -9825,7 +9825,7 @@
     "sources": {
       "qa/certification/rdg/ge-check.mjs": "f0a62ad5593bf4c5147f8b3b4a4da31a0d131825e357d19190a686c434bfe5a6",
       "qa/certification/rdg/ge-review.mjs": "d4331f2961c7a5a785fc279d85f6af7ee15ffb07d57549a319383125857b20e1",
-      "qa/certification/rdg/route-scope-compatibility.mjs": "fa8297d85596bbb01e21c7ad0ac6b5af141c685d5f3867714b0d139273739444",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "c036c243b541cf5cc461d1191a8c3db6ec36720398975240a061d37ec29c79de",
       "scripts/audit-shared-review-browser.mjs": "02cd513d187d87f576e4a343deceddb2b8b991effecead32307625b4b8a0cb86",
       "scripts/inventory-items.mjs": "1677c2a06460c065c3c8883fa98818cce7e49c8b617479d47f75e2f8ad508907",
       "scripts/rdg-shared-review-browser-entry.tsx": "572e36463e49f2ef9c077c4ab423a30dfa7d98610c54b6838646edcfacd7a9d8",
@@ -9836,8 +9836,14 @@
       "qa/certification/rdg/contracts/NATURALES-01-Genetica-R1.json": "a2850a81b36962cfd84326870308875bc3c968c917461ce606e9bba65ac918ce",
       "qa/certification/rdg/plans/NATURALES-01-Genetica.json": "5167d49c29ab052aa576085011e3f068b95007f26a6e235bf350ef9994028208",
       "src/lib/rdg/genetics-candidate.ts": "6d76c8e2c72e8ac42f99aa634b7c81a9edfd5bca11449ede4d80044473bd9290",
-      "src/components/games/ScienceExerciseCard.tsx": "ac6be8e46f12c75098667ab9c45fa0e236635083fb996253917cb812b3a6a771"
-    }
+      "src/components/games/ScienceExerciseCard.tsx": "ac6be8e46f12c75098667ab9c45fa0e236635083fb996253917cb812b3a6a771",
+      "qa/certification/rdg/cell-ce01-dependency-evidence.mjs": "a83e5108cca76a06f8be0f17815c0253975a81030b7a5f7b3d14ee1a01e20aa4",
+      "qa/certification/rdg/incremental-index.mjs": "5c1bdf4da1188483fabe00c478640d7da392aa47364b3267a904c127048f8631",
+      "qa/certification/rdg/test-incremental-index.mjs": "81d7d803a70dfc50f2a459c0c3e627f727555d44e57d7694947b942e1bff0787"
+    },
+    "history": [
+      "29 dic · H14-03/H15-03 · 2d4dc7f · 52474552526 rechazó deriva del consumidor de Célula. Reconstrucción aislada de dos imports con triple pin y revalidación por ID. Cuatro pruebas CE01, negativos de ruta/inventario/proveedor y 4050 vigentes. Verificar CI y M4."
+    ]
   },
   "stem_revalidation_ge_m1_273f6cec": {
     "mechanisms": {

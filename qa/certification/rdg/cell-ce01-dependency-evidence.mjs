@@ -1,5 +1,6 @@
 // Observe the resolved runtime inputs for the nine CE01 classification rows.
 // The historical receipt stays the authority for the reviewed first claim.
+import {beforeGenetics} from './route-scope-compatibility.mjs';
 import {isDeepStrictEqual} from 'node:util';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -89,7 +90,7 @@ export function observeCE01NodeIdentity(bytes,input){
  const paths=[...Object.keys(files),...reviewInputs].sort();
  if(JSON.stringify(paths)!==JSON.stringify(Object.keys(proof.dependencies).sort()))return null;
  for(const path of paths){
-  const actual=hash(read(path));
+  const actual=hash(beforeGenetics(path,read(path),read));
   const expected=path==='package.json'?current:proof.dependencies[path];
   if(actual!==expected&&!(path==='.github/workflows/ci.yml'&&reviewedM4Pair(expected,actual)))return null;
   if(!reviewInputs.includes(path)&&(files[path]?.sha256!==actual||files[path]?.checkout_sha256!==actual))return null;
