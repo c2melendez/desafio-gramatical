@@ -304,6 +304,36 @@ jobs:
                           selector.select_option('0')
                           expect(page.get_by_text(f'Reactivo 1 de {count}', exact=True)).to_be_visible()
               assert len(all_ids) == 1350
+              # Compare the deployed native game selector with the individual ledgers.
+              import json
+              from pathlib import Path
+              rdg = Path('qa/certification/rdg')
+              checkpoint = json.loads((rdg / 'continuity-v244.json').read_text())
+              front = next(f for f in checkpoint['fronts'] if f.get('r252_selection_path'))
+              accepted = []
+              for ledger in front['ledger_paths']:
+                  data = json.loads(Path(ledger).read_text())
+                  accepted.extend(data['decisions'] if 'decisions' in data else data['records'])
+              assert len(accepted) == len({r['id'] for r in accepted}) == 450
+              def matches_vc(ids, level, mode):
+                  return ids == {r['id'] for r in accepted if r['level'] == level and r['mode'] == mode}
+              page.get_by_label('Subtema', exact=True).select_option('Vocabulario en contexto')
+              for level, count in [('principiante',30),('intermedio',50),('avanzado',70)]:
+                  page.get_by_label('Nivel', exact=True).select_option(level)
+                  for mode in ['clasificar','quiz','construir']:
+                      page.get_by_label('Modalidad', exact=True).select_option(mode)
+                      selector = page.get_by_label('Reactivo por ID', exact=True)
+                      expect(selector.locator('option')).to_have_count(count)
+                      ids = {s.split('. ',1)[1] for s in selector.locator('option').all_text_contents()}
+                      assert len(ids) == count and not ids.intersection(all_ids)
+                      assert matches_vc(ids, level, mode)
+                      assert not matches_vc(ids - {min(ids)}, level, mode)
+                      selector.select_option(str(count-1))
+                      expect(page.get_by_text(f'Reactivo {count} de {count}', exact=True)).to_be_visible()
+                      all_ids.update(ids)
+              assert len(all_ids) == 1800
+              print('ADM_VC_R252 450 IDs, 9 strata, exact records and missing-ID negative')
+
               # Review successors on the actual static artifact, with the same cards and IDs.
               # Do not alter student rotation, scoring, or the previous 1350 positions.
               before = page.evaluate('JSON.stringify(localStorage)')
