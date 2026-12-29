@@ -2703,12 +2703,19 @@
         "topic": "Comprensión lectora",
         "subtopic": "Inferencias"
       },
-      "phase": "P1",
+      "phase": "P2",
       "rdg_status": "RDG_READY",
       "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Inferencias.json",
       "contract_path": "qa/certification/rdg/contracts/ESPANOL-01-Inferencias-R1.json",
-      "next_action": "Recuperar candidatos existentes y cotejar estímulos y objetivos del Repaso antes de congelar selección. Reutilizar evidencia M4 exacta; completar los criterios individuales, PC/PF y C09 sin duplicación.",
-      "c09": "OPEN"
+      "next_action": "Recuperar H de #517 (inference-450.json), cotejar 450 hashes, adjudicar A–H por ID y conciliar con Pages y PAA antes de C09.",
+      "c09": "OPEN",
+      "selection_paths": [
+        "qa/certification/rdg/selections/ESPANOL-01-Inferencias-450.json"
+      ],
+      "ledger_paths": [],
+      "selected": 450,
+      "registered_pass": 0,
+      "remaining": 450
     },
     {
       "block_id": "ESPANOL-01",

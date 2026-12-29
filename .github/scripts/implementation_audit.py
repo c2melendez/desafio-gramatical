@@ -1936,6 +1936,19 @@ def observe_ip_e1(root):
     return observe_reading_e1(root, "Idea principal", "ip_c09_e1", 27)
 
 
+def observe_inference_m1(root):
+    """Observe work in progress without inferring product acceptance."""
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["inference_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "e7f6b255192f61dd758a65931e0edf363d7a9fcad00be93a205d630b80d900bf":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, path)).hexdigest() != value for path, value in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
 def observe_vc_e1(root):
     return observe_reading_e1(root, "Vocabulario en contexto", "vc_c09_e1", 18)
 
@@ -2250,6 +2263,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_play_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
+    stem15_lines.append("H15-03 · Inferencias M1 · " + observe_inference_m1(Path(".")) + " · sin PASS.")
     stem15_lines.append("H15-03 · VC E1 · " + observe_vc_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · ESPANOL-01 · trazabilidad E1 " + observe_ip_e1(Path(".")) + " · sin dictamen del auditor.")
 

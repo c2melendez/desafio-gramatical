@@ -1,0 +1,3664 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-01",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Inferencias"
+  },
+  "rdg_contract": {
+    "schema_version": "7.8",
+    "block_id": "ESPANOL-01",
+    "revision": "1",
+    "status": "RDG_READY",
+    "subtopic_scope": {
+      "area": "espanol",
+      "topic": "Comprensión lectora",
+      "subtopic": "Inferencias"
+    },
+    "route_path": "src/routes/index.tsx",
+    "route_sha256": "f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b",
+    "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Inferencias.json",
+    "plan_sha256": "2a3d4bb35340b9ece41b863a9a9eef91600cdc22724427c1e7ef3d1e71abb8e8",
+    "data_path": "src/lib/rdg/inference-candidate.ts",
+    "data_sha256": "28a60778eae5bd9eb3b702c0a22da9ffc0aacebb547594a0c615e61ef5a9ddc5",
+    "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+    "dependency_hashes": {
+      "src/routes/index.tsx": "f5abb7d712ff306f44c967986f01cac7d0a778e3006a86190f8c87805cff669b",
+      "qa/certification/rdg/plans/ESPANOL-01-Inferencias.json": "2a3d4bb35340b9ece41b863a9a9eef91600cdc22724427c1e7ef3d1e71abb8e8",
+      "src/lib/rdg/inference-candidate.ts": "28a60778eae5bd9eb3b702c0a22da9ffc0aacebb547594a0c615e61ef5a9ddc5",
+      "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+      "src/components/review/ReviewEntry.tsx": "ff2a0eebd1e05500a4020073b97f7f6d47c5bf8309dfb904c5d8d883862fec3e",
+      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+      "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+      "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+    },
+    "objective_ids": [
+      "IN-01",
+      "IN-02",
+      "IN-03"
+    ],
+    "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-01-Inferencias-Lectura-critica-R1-pages.json",
+    "readiness_limit": "Repaso publicado y recorrido. C09 del subtema y admisión individual del banco siguen pendientes.",
+    "teacher_status": "PENDING",
+    "empirical_status": "NOT_RUN",
+    "gate_evidence": {
+      "ci_run": 49571164242,
+      "ci": "SUCCESS",
+      "tested_sha": "c3ac66e2012eaaddecde63c45db720e2ecbda44f",
+      "head_sha": "c3ac66e2012eaaddecde63c45db720e2ecbda44f",
+      "event": "push",
+      "browser_artifact": 16896850346,
+      "browser_artifact_sha256": "cfb835190ea9890391d2886dccda71ed884b1f8b879a2cfc280e57cee67bfe1a",
+      "pages_run": 49572552955,
+      "pages_deploy_job": 152643474500,
+      "pages": "LIVE_WHEN_OBSERVED",
+      "pages_sha": "c3ac66e2012eaaddecde63c45db720e2ecbda44f",
+      "observed_browser_evidence_sha256": "9e6d7350bdec212ad946bc2e75934173191ca38be45b2884eded1a39fb29a965"
+    }
+  },
+  "items": [
+    {
+      "id": "reading-principiante-0-1--clasificar",
+      "content_sha256": "79d3456f81b48b1ec50195757706e98e9f71959aee5a0f72dfadf3581ac98045",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-principiante-1-1--clasificar",
+      "content_sha256": "99f7c1a4c69af9ba5d0fb2fc2353c08bc1640c9adea61ad7834238982401e7fd",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-principiante-2-1--clasificar",
+      "content_sha256": "c38efa2b97ce5dcd81ce4c7f3796b01fd2c528b5d40e140889b7a4ec8fbe8309",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-principiante-0",
+      "content_sha256": "fdf2f52782e1b7ec82d1a9d8486c8e373d368c81708b168d625e8f5b00552d80",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-principiante-1",
+      "content_sha256": "d4528aec0318dcf6d30190a872f8873e2e14fe6f402447bbd240de9bb8663487",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-principiante-2",
+      "content_sha256": "cd43a5fb4fae818c3c162c5bdcf85f3040bee741027e4caacff80acd518fb6d8",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-principiante-3",
+      "content_sha256": "dd8da1b20fdc93013bf6ee5ff4ba09d2a8d651414599d62674b55db5b4bd4738",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-principiante-4",
+      "content_sha256": "73caa56125f1e188767adb722e17aa7192c0564f1bd89c8008074797477355e6",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-principiante-5",
+      "content_sha256": "6f07027a3acf71d3b09006478805a3377f317bb097fb2008c0b8b5d9046cb84a",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-principiante-6",
+      "content_sha256": "729d8014d72ebacb810e55325df6f8331f8864c94220b63a3b7e1d19465c4ff0",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-principiante-1",
+      "content_sha256": "8feb7ee019c5537d42aec491270a19b5c7bbb79eb284f15bd212f2292ccc09a4",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-principiante-2",
+      "content_sha256": "dbc33311ac4d0afa240bd13f1f2514e86ed8b5951ac1dc0195ae43733d9a6612",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-principiante-3",
+      "content_sha256": "ab71eb0b70f29a1bbee02a4af87d2f2ad0650cd32ffa42af11f13e3e8e56a322",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-principiante-4",
+      "content_sha256": "056846109ea81576ccb311a488b6ac082377acf58c26c369d4947865deef1490",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-principiante-5",
+      "content_sha256": "0fc41decada59c66bc4151a1d8e2591b38930f9fc25103763e991b8be7f393a7",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-principiante-6",
+      "content_sha256": "e36d4c7bda6deb3c80ccb0cb27f2c0028e3030afc361ee83672bb60b04e4545e",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-principiante-7",
+      "content_sha256": "d0f7973d94320228e0d52be2b45ec775c2174577f154322dc3a62bf4f9f81374",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-principiante-8",
+      "content_sha256": "1f906f70c847b775b8dbe0e1e901ac128f9c420330c7a773338255aae78908e7",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-principiante-9",
+      "content_sha256": "b1ae0a4bd4b1af5521737d80ebd69aa8638c6d293d5c1f85441d8b4ed45932ab",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-principiante-10",
+      "content_sha256": "ed4c9bdf4008fa61cd7beb9b38c9d518336adc74b6e1392aadb68d8fc1c77d33",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-principiante-1",
+      "content_sha256": "4d545db2b9d5666bfc8b99101c7be9248d0a5a7fe9c98eee18ea0893507c1afa",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-principiante-2",
+      "content_sha256": "57a7da3f8e42efda371ac13968fa4381a720c7ec0817b62d4eb0ee1b00fb845d",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-principiante-3",
+      "content_sha256": "f93ea6c8a1f75b744db091f29b6755ee279adfffcf342c546447641580a17b9a",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-principiante-4",
+      "content_sha256": "b2e714aefb606f99cdd2ad06b81d33cadd401a0221657ccd693f04bf3dbaad62",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-principiante-5",
+      "content_sha256": "f9362949d7624a9b7b0439ae5d7063f6c42c7b4951125106ac51a16bf1265963",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-principiante-6",
+      "content_sha256": "3413fd818caf83ac9777372dd2961bc495ea264561c88e1cddb6c2db411c3bde",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-principiante-7",
+      "content_sha256": "5c67670d8641d70f832cab76d30c31c34de7f7631b416f6c8edd1cbb864d0555",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-principiante-8",
+      "content_sha256": "0606785bb11998dd169d4373e344c398e9815ec710f2b9f90c6bf1ccdb6df71a",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-principiante-9",
+      "content_sha256": "121e41f32a6aac6332393614c50cdb5dce5944f7bce7a445600c20d809987332",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-principiante-10",
+      "content_sha256": "001bb437ae770ee60679bde4dcc45ca1cf1cb4eb1a753c2d69add1c05ed2c87d",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-principiante-0-1--quiz",
+      "content_sha256": "6c042e1bfe1c0d41d29865aa06f14613d65b68fcff0534f5fda8fcd1119deae5",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-principiante-1-1--quiz",
+      "content_sha256": "3987963dbac15aebb1b24322cc0d6cd93b516cb4b4638c9c54e033ac27fa2dd8",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-principiante-2-1--quiz",
+      "content_sha256": "a2c4f5e67e5bd37c14a150f4152f5ead04f4fd1c9c6f943a15c6e3d5a964c2f7",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-principiante-0",
+      "content_sha256": "8fa1bfb9bdd44c06c89dc699596f82fe798e946508ba91481ade3b73d4f0e6b1",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-principiante-1",
+      "content_sha256": "85547482cc632068572ec6692f414d9057b9c7729dd0971e4f4cf9fa5623db0d",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-principiante-2",
+      "content_sha256": "a1155ea3110adb4ab6d37a073774af871936c4533efa8866f1d25cbd8f6bf053",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-principiante-3",
+      "content_sha256": "34d29fff5872b5bd81aa4843b75888cd3acaa6c8e29f44da750276094efcaa48",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-principiante-4",
+      "content_sha256": "3212e09e4e79f0e288b38c467851ea2c4a4cad8504eceb3cfef71f2004d7da02",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-principiante-5",
+      "content_sha256": "c59e3bdf093ab9ea15c4f426a4aafb8de9db6bd3cc265537ef75d4072593e37c",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-principiante-6",
+      "content_sha256": "e01c582215b8aac7782c94f4c82536d1d5f0a77e9466f42be0acf50e78e086a9",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-principiante-1",
+      "content_sha256": "b07b19e3466bd951fc5919a49a0a202332dc1cf099dd4d215283708cf202efac",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-principiante-2",
+      "content_sha256": "dc828973abd6b24475c65c6092023b26c4618d4a4234f141595f94903cfddc20",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-principiante-3",
+      "content_sha256": "4a4b15e8d473bcaffa06f874505ca610911e14a605b704be3cb29cfe2a012493",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-principiante-4",
+      "content_sha256": "c3ae72a44468a094e12c86a8a34f7bd1beddb263b3395a442d999115e81063df",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-principiante-5",
+      "content_sha256": "9333a185a1fc7c75adfd67982e17c7317e79f8d36c05f91d6ddaf5d1d4c4e4a9",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-principiante-6",
+      "content_sha256": "719bb12a6a98b965f8ca02317b14bf87b0ad2c2464e3e4fab8564515368b09e7",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-principiante-7",
+      "content_sha256": "84361d66888b634dcf7117cd749e1c2111874fae48a231344e9ad693caae4e02",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-principiante-8",
+      "content_sha256": "a7ffb2ce2d8ef34265e607b3a7421ad5c9fc903f8bf10210344422478309d148",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-principiante-9",
+      "content_sha256": "66da0743772c709ed842de5af63574b3254f108ffe7a708aa26f8c3489b78ffe",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-principiante-10",
+      "content_sha256": "85080df76e397e2eaf5a94b70b340af15b06f78838d2cee9f3969869feaa9562",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-principiante-1",
+      "content_sha256": "90012a378ad7052601ac1b4dbbb2355f968adbe5e475ac1973aa5be9b4494ccd",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-principiante-2",
+      "content_sha256": "035c9b5e370d3ab76304e4be14dafba64bcd7f52f19233ac9f1c95db47c7b2f1",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-principiante-3",
+      "content_sha256": "2b01962a94d265dbfa7ffdc6081cc5bac24475325338f4a7e96c3de647d04ed8",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-principiante-4",
+      "content_sha256": "7a521acf185d617f872943c0fe6f72361cbbaa4f386ad20888a4ffe226c58e0c",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-principiante-5",
+      "content_sha256": "e47f065eda7eba2e541c22d7d1dba1f4c9dc2584393255a7225e02bc0ea18353",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-principiante-6",
+      "content_sha256": "66f0e2c75683573642b34baf7aa286a41936c2572dc959b9ed1c16f59e5f7924",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-principiante-7",
+      "content_sha256": "47835b83a633f7d7f79bba1767e4bf4145cf0168441932d7417e3e9659583490",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-principiante-8",
+      "content_sha256": "4ffa5a1971431e330d07b32a31c08b02c38f03d8cad986978d7d4489151653fd",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-principiante-9",
+      "content_sha256": "8d87b8755c0944b3756e752e6a7e61b139adafa751afd2f8635bb3e6beedda1f",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-principiante-10",
+      "content_sha256": "735f68e6b8610fe3582c99ce4dcd5a54c434ecdc60debe3ce25b0b4512c75b5f",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-principiante-0-1--construir",
+      "content_sha256": "4e3132d5c994d06733ff518432c213ca14fde1c0a36362d9d373e8324b35bc0f",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-principiante-1-1--construir",
+      "content_sha256": "ac991cf018afe936aea2453ee90eeaf5af97b7f9d10ab888759cc9ceb03b1deb",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-principiante-2-1--construir",
+      "content_sha256": "a92b41a9950242c59a456b9e40b70d39225b269bd73ca292964635ef9974f23e",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-principiante-0",
+      "content_sha256": "515eb8256e35da95a127b027814c0b91f9c6f30ebe639efa72cd8926ad046037",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-principiante-1",
+      "content_sha256": "3e8eef58023fd48e4a9e80c6ad252c3516ffbe17028a8106afc48bd007955491",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-principiante-2",
+      "content_sha256": "e59e8ff521449a4b05d95c63e3f9c66967f2335b425e0bb179d74317ac3a8ae4",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-principiante-3",
+      "content_sha256": "3c882ef8ba907adf474e50376b109c9419e21a5785f58db186d7ccea5dc40aa4",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-principiante-4",
+      "content_sha256": "2013d1756444c83a0cbe8fca105938b0fdbdd7bf064aa8c21b4a9ba6082409d1",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-principiante-5",
+      "content_sha256": "70f130de796eaaf2cf599cf7279f20bb2d09fdf28d188bb7465ec0203af94723",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-principiante-6",
+      "content_sha256": "0f7aa7b142b480f53b63611dd26aeb0b100801e8c1b3ff994c828bb1fe6ed34d",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-principiante-1",
+      "content_sha256": "d23505148e22ed405f2785f972f3331d0c986e1cb31ae3c0a17496b3bf47beca",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-principiante-2",
+      "content_sha256": "a0171d9314ee5508734f2fc3ed73d737c2a998ffdcfc9da477ace8e3c0372880",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-principiante-3",
+      "content_sha256": "fe105140a2e6285fa1255ed160a09f90e8afcc67fedecd3840944a43212ff956",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-principiante-4",
+      "content_sha256": "974390d132a2050a4a6a5e211209e1b79ce8c67cb86c4c6e64ce3b26675dc740",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-principiante-5",
+      "content_sha256": "2ab98296787b83b19cb4a5d9701b2d6a9d8618b56fba05987e33a5e8e79aed76",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-principiante-6",
+      "content_sha256": "5299face3a4ff382744d13f8e592b182819e87b68b6e9c4ab4fb6ee8782afa42",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-principiante-7",
+      "content_sha256": "e3993b6e98ebaa764aa6a12f9efec3bbfd5c5b2bf96efc5d3b7c1b7898228c4a",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-principiante-8",
+      "content_sha256": "f5d96b07a6d4277651e79ce8d370662a1234cc94b772af5b5786c60fc9f5bdd4",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-principiante-9",
+      "content_sha256": "cc059118bd215cdcae192ff90e3832cc4bb1ba8c90def1a238c80fadb2cf8cf0",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-principiante-10",
+      "content_sha256": "4aeee45cfb18516dbba1776fdca9da38989a7a274fca80473e1baaa5edb08b91",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-principiante-1",
+      "content_sha256": "bed1cfd18970ea6f85ce6e3306761b350267ba33d8fe74c36ae8d4d37e8fb3db",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-principiante-2",
+      "content_sha256": "a32c4c6af27766c158c27961c5d17afe66b287510dcb4eec5612e0a5c019da50",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-principiante-3",
+      "content_sha256": "595e6b64a4680f44b757c8c4506b129a0ce72ee9f15de00f1a0492e7af290e07",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-principiante-4",
+      "content_sha256": "019a0112933929221c271aa3508074eaafdb855f953d92a2e8593ef6fd57398f",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-principiante-5",
+      "content_sha256": "50300127eb3ce4daeb4a4b149a440b8bdc4ef2f91cd43a12cf417369124d7431",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-principiante-6",
+      "content_sha256": "79063202bc7a2031d16335716c2243142f724e15c5649f2d1a48be73975fb5c5",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-principiante-7",
+      "content_sha256": "59fb04e36d5fc811de0f37a49659a2f4ef7bff4f5bb90d8600abe88e0efb52ce",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-principiante-8",
+      "content_sha256": "e50e9aeb9e0c313eda360b3e36aca97769de9c8cdc5c78cf3de56c132f70d791",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-principiante-9",
+      "content_sha256": "0fb17711dd31c5d7a575cd58b1c5d0ddd5fb2e0cbe0343457ed436167e983ff5",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-principiante-10",
+      "content_sha256": "3bf84082f8b76e6a46be463566fd017d38e3da053182e6f89ff3926bec7d45a5",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-intermedio-3-1--clasificar",
+      "content_sha256": "9fe5b09100775664a57b1c357776eb4f73a8b480cbe56f71df237306cc7c87de",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-intermedio-4-1--clasificar",
+      "content_sha256": "16511c7328bd1467e7f0395671ae2bb90ca97858006b3ccbf86b940fc0c015a8",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-intermedio-5-1--clasificar",
+      "content_sha256": "dd3ba289b817b95a5355058b3a003ffb66dfea022c54614246bb853b8b622a8f",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-intermedio-7",
+      "content_sha256": "66b219041236c4766ce9d837ce2909848ff401bffc00b4f999e4c051e4c71440",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-intermedio-8",
+      "content_sha256": "e3378326f48b2cf152b3ea70a1c29bfca07602b8cb865d403c855346fca72948",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-intermedio-9",
+      "content_sha256": "bc020406dcdd2aca39357afac7a764c53b92bae44024b8d1cdbfb866d24c2941",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-intermedio-10",
+      "content_sha256": "051362af512a98a611e181cef36fd8fdf97cf8f8ea02ca1467275506862c582a",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-intermedio-11",
+      "content_sha256": "8654937dbaa82696b58f9c02944b3dbaba45e04853e73a4bd19fd7f7ab954fbb",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-intermedio-12",
+      "content_sha256": "f822bd0dc6dcc9456764fa43e99b5f7b615d2a4f5a41e196c18a23e5c8b1b1f0",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-intermedio-13",
+      "content_sha256": "a6068b0cf7446a5f37bd0c7ddd46d085a8263a57641f430a4d89a8666d34cfc7",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-intermedio-14",
+      "content_sha256": "205bd59f0d766f1dd8648be4035f2c3b9ce3f54c4a6f5e1a9d55b7e510b568d2",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-intermedio-15",
+      "content_sha256": "40c218481c869f8e5ccc3d465cd5932624de2e9ee7ab3c99ffc0b190de028136",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-intermedio-16",
+      "content_sha256": "88b9dc8baa16439a928b14d1e6ef2809dc45d33f501faf5d62525efe312ed0e5",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-intermedio-17",
+      "content_sha256": "420a312bcec6cbd5de88767198eb0c8e618eab863a18298bebe71bf5cd6d4e4b",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-intermedio-18",
+      "content_sha256": "eca70665e36481041b26bc3700d0f6691e1f90d73dbaa7e040a8b1040d9355eb",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-1",
+      "content_sha256": "0db7a4ae49d0ec530a30e8801c249457f8551cb7c9f4eb01f333de9d5bea4317",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-2",
+      "content_sha256": "e2eca36e177c7ce5f42f6b8f7ef7b28d3d0a79c17613389cdcdea268f56afd7d",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-3",
+      "content_sha256": "4fbe3070a9f68368f2acd53bbf1cb3a1876c2b38d166193b688a5af7e16af27e",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-4",
+      "content_sha256": "b9c4f795a0897366a58111c0a4961604860d0b8cd483e08e86e001b30a187212",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-5",
+      "content_sha256": "bfb89b0c3fdf66b3adadbafb44bbcee60b40444c040b1b89dcb57b273d29c2c7",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-6",
+      "content_sha256": "3a653142628d5087927b685e3a0da7d528a4de87a79cef71faa60152ee70a828",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-7",
+      "content_sha256": "52a2509e907caaf7726ef23228d7ef46432141dda09750ebbfc9028886193916",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-8",
+      "content_sha256": "4b5c9243af2a62e0bf54b409085892bf1f59196ddec3685e3b15d27623dc97c4",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-9",
+      "content_sha256": "45df12f85f807960e66cd9774468849c4d9b041af1343c6c724851f43e0e837d",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-10",
+      "content_sha256": "29231fee3b20c1529e5033d1c79718e4fb965b56ab4f24d6e9cf85ce798d17b4",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-11",
+      "content_sha256": "0eb75d25ec6bf196b7d10be244dfcc1892a2d9eb3dfbd161677fafbffca43134",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-12",
+      "content_sha256": "f510d5bfd67ff14a8887b87739527735bf4c9da7effd84b1c2ee83fe02827220",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-13",
+      "content_sha256": "b57c032d34510b1efdbc3b91bbf205ce0ebeeed05fb0ae11ed3141d467be96c9",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-14",
+      "content_sha256": "4c8effd3bac6c779b2d237a282671a3b2d969a048fb863829adea4f4b65ba802",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-15",
+      "content_sha256": "a1eeb0b084b175c751fcd90b9f3973b29bef675c3ad5d874109140bdbe530602",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-16",
+      "content_sha256": "41dbc4a78737c28d97d6dae7ade41389b51c278eb930d49f1ea43eee16755fdf",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-17",
+      "content_sha256": "f0d085b22f0072e1d28f5b1641a4faaa5810f7843c17a0f4047559cc56f7f611",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-18",
+      "content_sha256": "a08d1b7f0989d7a3d3cbc1d02367631c9dc991831c399ee79983a90174bee780",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-19",
+      "content_sha256": "8864eb265dd9aa58f578d965fd38c0bc399678e7621f1fa18962b66c2a370806",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-intermedio-20",
+      "content_sha256": "fa6e55d436bff8dcf98503ee3a6acf4b0447b58305ddbc00dd3195759f842b8f",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-intermedio-1",
+      "content_sha256": "2dceee3027ced934e4662060b9dbc6f9b5013ad7c13b2d62125a97cb92253802",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-intermedio-2",
+      "content_sha256": "84e64a10a6e34a8f3e45c82d2a59cebed8af0c44576d3f5588a5280868bc17d3",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-intermedio-3",
+      "content_sha256": "ccfb27e933912a279d75ead13156aaa05a3fb65a2eb32a69e4fe76189d499df1",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-intermedio-4",
+      "content_sha256": "dbbba96485313dd1fa2d6f745068e2e8fb9de2900dfc012c3b42fc618922ed3c",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-intermedio-5",
+      "content_sha256": "0f71d1733e80b696da5fe7e7bb2d6c1e00c7c8f19171054effad47914955d4ce",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-intermedio-6",
+      "content_sha256": "cf4f960bd0c4c1f39d4f6c8bd10b58b4d9d7b8a1f8b1d115b02d60d7fa14a25e",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-intermedio-7",
+      "content_sha256": "037cbf3eaed33b55812ba1a68c2d5672eac62717df7b60d6bedb0af77416a089",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-intermedio-8",
+      "content_sha256": "74e88c64251e7b2ad5d8f8e65a446343d52060f42ba231bd8c105f091a11f258",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-intermedio-9",
+      "content_sha256": "4f6db4a8a7cc172d20da35676afb6b1f9fbff221533de2e3b0deae44dd20683f",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-intermedio-10",
+      "content_sha256": "ffb4f7a6f9a839e72181fdba18f3d84aebb9019061972d85da1dbae7f1b2ef40",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-intermedio-11",
+      "content_sha256": "c0e45012ce4d2df30d2ee636ac2052e77702fbbca51130b14c154dabc3a0d61a",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-intermedio-12",
+      "content_sha256": "c13fcc4bbe1beadb628ff5a012b34fa4cc7155a537093c63672e27c1113cc8f0",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-intermedio-13",
+      "content_sha256": "ca1b298a8275b76a342c3c3c90aa7d5036522bd6e081b6bdb96de04449e133ca",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-intermedio-14",
+      "content_sha256": "52351d9c1585996696a61553dba124217eeddd9d03cf2ddbf0e0bf137fa32744",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-intermedio-15",
+      "content_sha256": "1124b4427daf5a8cd3f36dbdd746bd798c7d23360fc3d944be2a0148740090f4",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-intermedio-3-1--quiz",
+      "content_sha256": "a1786b056e40f14513525384a65bdee961e797e87381b2e510ae07b8c67fdf2c",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-intermedio-4-1--quiz",
+      "content_sha256": "51eea2622585995634d3e49e68f14c16cd238035021ec2b211b0f720e63162b4",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-intermedio-5-1--quiz",
+      "content_sha256": "ff1990adfd544745f1ffc4e7920dcec5b1b2dec4b72d959c915c8249d5cd549b",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-intermedio-7",
+      "content_sha256": "77f3549e8bd6142e3ecb2d8fbc9b09778dd0791f109cd06839d2347d38fb38c2",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-intermedio-8",
+      "content_sha256": "edfe8434c443cc686211fab5f1e429878d2b2ddbc11f60ac3c36ed5d081dfe48",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-intermedio-9",
+      "content_sha256": "24334c3914739b8af56058431a67491227ac962c376d53f4f343e883b6dcb0f5",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-intermedio-10",
+      "content_sha256": "3290d8c44b2cf4ff2b294441c4a0019192c17318dc99363b54919127cb901106",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-intermedio-11",
+      "content_sha256": "2af0870fdf4cb2a28d8cc9b236d031947d2358251b073437e6680efd9a44270a",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-intermedio-12",
+      "content_sha256": "f0f47ce5942ca24abbc0206056c46ea9f579aaecda7e33ff388b6eabd33ee668",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-intermedio-13",
+      "content_sha256": "e55aee6a34140adac9d06c3649de31d09b41a3f74fd13f54de953283291aad1f",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-intermedio-14",
+      "content_sha256": "8044d4da492f21e3279e4e71ca608e4bc2e9e56871c1190a10b87f168659bcce",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-intermedio-15",
+      "content_sha256": "350bfeb0030774a25e52fbe6640730e5c8f6e4a2fecf942edd0de3a980b5d1ad",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-intermedio-16",
+      "content_sha256": "5390c87f0d310c2c914571b17d7e22b3251f85da8504d428fd399e5dddc929a8",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-intermedio-17",
+      "content_sha256": "b2a245991b83276e714f3a268e2ab06c6c4a8ca79b8681480a4654b6a8170a9c",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-intermedio-18",
+      "content_sha256": "95daacfe0a8e60425fb118a9503e62b89333ddf5d4f393004fd965c3b9d5c2ef",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-1",
+      "content_sha256": "88142312cb3392144113e2a6eb1723815f5481db1920dd597fadfbe8ebd7fa9f",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-2",
+      "content_sha256": "4d4d26922c7074b2d47d07ffd93f7c1a9ecc3c29a630382963a752d63310aca4",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-3",
+      "content_sha256": "861da9e356926e2a57fb5a64e33bead00c8b75c70c8e66e31ccab4921fb766ad",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-4",
+      "content_sha256": "90c9b6072859d179ade229e4407b29490e6b9c9ddade1158c4616141bb806c6d",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-5",
+      "content_sha256": "ae9d8b5e78ded1198253a316993d08106f7a131f198c949e7bc735f19265f03a",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-6",
+      "content_sha256": "0be2e227dc9e37323b840f75c5d348b06288b698a798457fa24a2221162affc8",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-7",
+      "content_sha256": "aec491517c36bef11a7e9e5b897bf1934b2d2193b52d02525cb9335119a850ca",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-8",
+      "content_sha256": "5af844f073010a6ae263d83ca9ea5ef44f8a707634dc3b145f374004c06d5ce6",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-9",
+      "content_sha256": "e250c1ee84c0ef4a172d81361251f767f48493c30e6a695fb0497de0b7b9ce27",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-10",
+      "content_sha256": "d3e03e23a823cdcda84c78597c33598a8688d3ae36d9c2a7c54bd9f4582e19d8",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-11",
+      "content_sha256": "7a02af92dc657fcebaa13069ad6c7feac82b1e95c7c4ed9dcd78702be4c50e90",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-12",
+      "content_sha256": "eeb78fe7df144984c47c4fa29eec1f5c72a337017ba62fdeede515f768bceed8",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-13",
+      "content_sha256": "baa799d550bf785a15534215c81134be90c5749e9927d05ed2da9e812f52397c",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-14",
+      "content_sha256": "82773951e83facecf2c390337dda7d02b654febc05bd79f01875d66b2455251e",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-15",
+      "content_sha256": "c7081e2fd19a2c6a7f7c9a7725233707202a575bd419112cb5eb2c3e1f0ad80b",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-16",
+      "content_sha256": "6cc5c838fdbe3ac4f0cd7140b048382d76d71b56be6682493a2efd11ab60be09",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-17",
+      "content_sha256": "e92e6a8ed19ad84e5aae2267dc95e1b6bea5b03384e40c756cedaf2be67d4b41",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-18",
+      "content_sha256": "ab59d20abfdaae8007e17de13ed8e56b7a15acb95ed01dce16253fd883bc6d07",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-19",
+      "content_sha256": "1e7e85fe97a521eee07fc84380e495ef2765520761b9cd2e9b3646a29d67ed71",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-intermedio-20",
+      "content_sha256": "c59534be24c77404ae8f01e0489a8095bfae8d7d4fe7fb9266c6c2d2d3709965",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-intermedio-1",
+      "content_sha256": "f9cff9212c56c57bfb03249e28917a854ab354d75b7d1b241ffd9c7f34f8a758",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-intermedio-2",
+      "content_sha256": "0c67e2c1745df7ac1a0cda5698da066dce847c0b73d58900799dab28366bb076",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-intermedio-3",
+      "content_sha256": "9abab09f1468b44a97b4cd56a0dc4c1ae931f1e90c088d7a2ab1d87c3d317965",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-intermedio-4",
+      "content_sha256": "718475c7008b1313336a748fc72c3451d79485b9290b979ac176df127658c602",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-intermedio-5",
+      "content_sha256": "c1c0fa34364c76058273e86d6ac4e72ee0a2a0eaaf83977557909fa2351f2f21",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-intermedio-6",
+      "content_sha256": "7b9bce0665f97d36fb5396950c0cf67aaf8de9a5c6df31e47866d0deba135d0c",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-intermedio-7",
+      "content_sha256": "da9c62b0be509f555d6909bc609c49467c0fbcd58c7547b55dfc19bf8e145fb7",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-intermedio-8",
+      "content_sha256": "23ed8609e143c983db1e3448c6a654d61c8727cd48a06db2d4d241064214308d",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-intermedio-9",
+      "content_sha256": "95a5f5f9dcc253daba4a12b6024409c07a4a3c24afcc163966d7c96cccd904a3",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-intermedio-10",
+      "content_sha256": "885e6b61d4b8af9646d77a795ef7799a4be885b7f4a5984ad7c1f1044a19faf3",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-intermedio-11",
+      "content_sha256": "e7b10d69c52c333d18c05d807bb456b526f7750402e3c905719e435aaa0cbcff",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-intermedio-12",
+      "content_sha256": "ef7fe02c39e9dde83557277e4ceff84d6c3efcd38f900270b9b526f9a3855e1b",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-intermedio-13",
+      "content_sha256": "53b0f44f279d291d01474192ee99b4f58f1c090a3100fd0acf1e34e9a32728c5",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-intermedio-14",
+      "content_sha256": "878bd92449b5e3c45d1e4c08fd1c404d90b8252b21ffa39f81a7920ad92364a6",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-intermedio-15",
+      "content_sha256": "f577012e742095a82b7e583a2588f4501ab8acae5a3ff57c798799bcc4ff6dbc",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-intermedio-3-1--construir",
+      "content_sha256": "2cfaae7a63b40e05a657502e964ef7fdfe67982e4e01e817cd9d9430e83a569d",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-intermedio-4-1--construir",
+      "content_sha256": "0100ebb2ef996c23644f973919d5e95f6da4ce9a25594c24028b23e5daa05f90",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-intermedio-5-1--construir",
+      "content_sha256": "47acda740838ccb676569fa8b3b23dc2485d5e78b4e8e1f550acb31c07c9c2e9",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-intermedio-7",
+      "content_sha256": "ea436df1f52f49b0c4d595b589c9dd92ef2ae04d29b412c35873d4f1e868fa7d",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-intermedio-8",
+      "content_sha256": "2e47d4a847abc5d36948464a43061b0cb336f361725d79928361d394d2c7a4bb",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-intermedio-9",
+      "content_sha256": "d93f94af7b1f133dc22d60b51aac1e5df335b915f79e856b7150f98a5d65cdbd",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-intermedio-10",
+      "content_sha256": "27a1a849e426c46ec83f7842438c663459514bd51b23dfcee0b8341c0b442f37",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-intermedio-11",
+      "content_sha256": "aa740f64aa08e86d7875848879b5e1bd15a75e0de74678fe3dfdf1150e690abd",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-intermedio-12",
+      "content_sha256": "c5a5e6eeead21ed1dcd1fd817f8863d1d66f8419a3a68bb6a30890415e83c551",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-intermedio-13",
+      "content_sha256": "806ab54ccff994463f43bb374ea3b5154cef5e1bf3c58d5d7dd7a9d6123c09ea",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-intermedio-14",
+      "content_sha256": "d9b565639c41824ad3523531c19792831c4dcd8cd1f94d51b449fdc5360e2cac",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-intermedio-15",
+      "content_sha256": "8cd89614e22e44af1f6127d55ec96399b012d0b6cab96db79ceea8afda389bbb",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-intermedio-16",
+      "content_sha256": "7794e612aab08de7764c00b6d281a87646f3e78577957f8d4e75ad5401cef7af",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-intermedio-17",
+      "content_sha256": "787f2882e10b392f764246b55b5d30f228e076b8c6769065d722b63fb35a4387",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-intermedio-18",
+      "content_sha256": "0c346eceff7364756375a815772b9c501b523454fcdf4c9cfc3247065cf80536",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-1",
+      "content_sha256": "f6a05c6d24650e62d90da8759228496251ce96e0acb0ae1bbeb26ae2d7520620",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-2",
+      "content_sha256": "2f1c57ec94fb4b9a26fa756397c4c36501161f7cb1aacebd261d7f1a52067473",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-3",
+      "content_sha256": "66dcf6302f2234380973c8642a8b145bdf0fa09952442f0d5028a27b22b10979",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-4",
+      "content_sha256": "c787f7c1bef3c5e69129e7359fe37c016fd4558d126e6d23d92215f62dc3b5a2",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-5",
+      "content_sha256": "2a228edb66f0535e48ec4c910d94f3646eed07e40f118209110b79ea773e1e30",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-6",
+      "content_sha256": "05614124c73e627d633e7806b88aa1de64719fca4f14a364e36c46ec9a40cc5f",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-7",
+      "content_sha256": "15d51ea0784d8580c74726d17d75fbccc3daa7e95a2c5973f7f5d622ec6bea14",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-8",
+      "content_sha256": "4651602f811a61433f8a98835e1e8827dffadd1d993d197601de4fff9d4765dc",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-9",
+      "content_sha256": "427f66bf933e066e76322d18b72425752c65d2ea0a12bf7900d4d139323d2104",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-10",
+      "content_sha256": "33050e26e7adc5519cc23f171fdd75424006ded49a7a29e421b42f67a61ff775",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-11",
+      "content_sha256": "da619995a267c1f20027256bed0e5290d603a719052cf2904c7f90c0e841c773",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-12",
+      "content_sha256": "dd45ef7044d16de03a23a045ca5710a75de05e906af00fce724835c503d1eb81",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-13",
+      "content_sha256": "8dd146401ebc2f59d6ab3d39147828a1c83137f80b151cb219defbfa400ca09e",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-14",
+      "content_sha256": "7de864c1c6ad4965a6121845877d4ef5f81d0f813ff1c0630e600b7484a88648",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-15",
+      "content_sha256": "cc8eeb26d299c96ebca24b2798a5774bf30dd3175582a52ad629c8b4f6380e0b",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-16",
+      "content_sha256": "0a0031d4fd58460a5def463e52e5d381fa006dc3dcff811ea1358fa361409682",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-17",
+      "content_sha256": "7babf4ce5e634e70384609f50e9d7a3b79a395688a3a189c2fddef5db5902012",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-18",
+      "content_sha256": "e89e01b6ac197ea461a1782eb4523bbffd7e87f4a93cc56cae8cce8d3f9b9b93",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-19",
+      "content_sha256": "f4fee7e4d524fff597aa973dfe11f082ac7ea1c4bdea11a7617f62791bd1ace6",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-intermedio-20",
+      "content_sha256": "a3c42de2dca8ec43f539671fca1e142a28fab33eae61c9705e258868167b736e",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-intermedio-1",
+      "content_sha256": "91866fce2f83238c42b3058ff8bb761d20e560e5e6433e1fec4ac858c29bb03e",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-intermedio-2",
+      "content_sha256": "e73cadab1b8071c23ea5e6a24741cbb4111bf4a3c79e9c1ab860a1a80143a4d9",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-intermedio-3",
+      "content_sha256": "85183e3177c0d33acf2d0619de2ebcb50ea79f45d99aa759841c1acb46cf2565",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-intermedio-4",
+      "content_sha256": "9114d775ee754b942b13b867fad38d3f5d6b8bf114889c15b9771aa5365d1ade",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-intermedio-5",
+      "content_sha256": "fe5eba69d68e1471c96d0c4d9d2a92a416133e8bdfde0b4447d98219299618dd",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-intermedio-6",
+      "content_sha256": "be0007607a17db0de9213a0524079eb694b8c6ad6ba02acdc7319e199800c6eb",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-intermedio-7",
+      "content_sha256": "f61aef79743c0a3477f3ba076aa75d42955165aebc1bfa72911736279dc64e88",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-intermedio-8",
+      "content_sha256": "bad32dff8c192e5bc8e3b9f489f6b9ad93ecc89b483193456e1b78aec6992c2c",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-intermedio-9",
+      "content_sha256": "5ed37f0c829468fa0fbe7b8b56f0d20b8b11069aa356da6d988120eb35e2ab13",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-intermedio-10",
+      "content_sha256": "eecc2d1435ecb56c13cfd15eeb875dcb840394f1f2067b6acdfb10daa6488448",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-intermedio-11",
+      "content_sha256": "f5a669f0b4c487300baf08d7b815baeba2481de595f197d55b0228d340d45769",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-intermedio-12",
+      "content_sha256": "7aabef568a526965289ba4e368a26445072f749a94e35f5504175440b71b8347",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-intermedio-13",
+      "content_sha256": "9076d9c1c311e047112a1c0b336b5bff295410a8b624f82628d518dfb8469165",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-intermedio-14",
+      "content_sha256": "6b0b4572447c0992dbd84278bc0530b2d5ba187c6abcaed77baee1068d4707e5",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-intermedio-15",
+      "content_sha256": "eb1df7fab4fbd990a4a8f67d096a433cbdee68fab7a412d9fed685e35dc077e8",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-6-1--clasificar",
+      "content_sha256": "001898ecd9ed96759adecd8f3b2d3cf21b9e0916c0f7d31dd0ab1c55e33fc562",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-7-1--clasificar",
+      "content_sha256": "a9b4f3c1ce991a5867da0f5051ea8b661168ac804e1ef2fed50f5f4b02f676d3",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-8-1--clasificar",
+      "content_sha256": "4f08171cea37a4caa9336c0625ccc39e5e4742b6d5c9b8ddf41fdcaa15b41c8b",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-avanzado-19",
+      "content_sha256": "9f8a68f1fa07f9227496ec431400bdca60f0425382b6ff67920cf2d401de405e",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-avanzado-20",
+      "content_sha256": "0873359ad2d40aa77fb55c00ad03e9b7cad3b71c5a5301acde383cad4ca041d8",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-avanzado-21",
+      "content_sha256": "7632efeb666003d046d954f5e4402ee884971eaa7077688b2bc5ff2b75ee6d13",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-avanzado-22",
+      "content_sha256": "f79c92bbabc3dcaec911d7cac71c65cecd6c374ec359c3d6f661f3b3c19048ad",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-avanzado-23",
+      "content_sha256": "65b1bebb9497d4c6f351b54775b52bc568bd538669785f112700a9c789be03a4",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-avanzado-24",
+      "content_sha256": "57bc33854ab71cc7261dffb1a6b802398c5c2480a49b946962d780d2734999e7",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-avanzado-25",
+      "content_sha256": "81b56c45731a84af0ea54bf6a34be65e1e1c9388bd277038e99819118a3595a1",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-avanzado-26",
+      "content_sha256": "b364f5593ab3901d4e2bb56c0925662da3c94baec7da876e9349527a818e3f28",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-avanzado-27",
+      "content_sha256": "0e60a88f89c57830bfccd51f1171024f356bde0a350eeed476691bd59170d43e",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-avanzado-28",
+      "content_sha256": "f6b7e310f51f10fc645a9ad6266629e2ee31f2f79563c14bf6286cf69065db13",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-avanzado-29",
+      "content_sha256": "20aa6ba099d588d556b47f6e8fe6515938dd7cdfd1d58f7d44ac6d1618f160c1",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-avanzado-30",
+      "content_sha256": "923aad43e028aa639fc306df9523f5d581ff239a83086a1df78d28ce16a0d7ce",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-avanzado-31",
+      "content_sha256": "4c63601b05cbb8dc91039046476cfab45817d18c11913a3eb8dc4f486a3b31f1",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-avanzado-32",
+      "content_sha256": "657b7b7ea2368e4aba7be164adc80927575dd38810db6a9069529cc14e9fa603",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-avanzado-33",
+      "content_sha256": "672ba65e1af445c22d149d967b094ca947d5705a6ecc4ee1036afa1ac048c7df",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-avanzado-34",
+      "content_sha256": "9c443a2afa23118baae7676c248ff9e96641a82fd46a191014eede546d677ea0",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-detective-v1-avanzado-35",
+      "content_sha256": "83e21f0ed4f30f1f0a0ae94f37cd3ce9516dbc757d812f47d53acb9f53348920",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-1",
+      "content_sha256": "14acfb6c5fe5bd1a3cee6297739405f529cc945aee7e79fd63086fe6c10b2107",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-2",
+      "content_sha256": "09861d7b719b0140e1a489f94041bb56a4dee9e202dfa16c6008528de9b239ed",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-3",
+      "content_sha256": "052482e583e5729e2cc7a70221ab9120f5b1aefbb05aae871c07f72f2661933f",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-4",
+      "content_sha256": "3ed8f1f8e6aa3b6d503edfc62b17b9d78d9db563bd7ec758d6219f6cc65b0bc2",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-5",
+      "content_sha256": "898fc9b06372fc702f0c020e0228ab8adc5b8d851233a9776e2e647fe81157ec",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-6",
+      "content_sha256": "57e31ad12f53a4e7063659782e1258d77b3a513dff40ba130901556b0f3b7018",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-7",
+      "content_sha256": "58f2d333d26f0e75616d8cdb9c1c0f7cc70351c5c245b7d6df5c0ff7b55c4878",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-8",
+      "content_sha256": "d807c8c4a46189c4294ebcd70a07fbf5b5887307faf004eccaa58d8265b3f4bc",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-9",
+      "content_sha256": "5a5061e4ad468a37e7e9e48793b6e3e56a3fe2437f251a77978e9ad26beae5fa",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-10",
+      "content_sha256": "f381cece7ce2d6150b2b2d996dc50923b56b4198982642737e6df85aaf13eb0c",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-11",
+      "content_sha256": "86e16fb630088104c2bb0a3bc098a719feae7d1a0fe701cb7414f8edfce4dc14",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-12",
+      "content_sha256": "492f2376fd2d88366bc4a40d487987d153148a5dfcd8468cec18ae134bb8d172",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-13",
+      "content_sha256": "d635fd009174aff9d673a14b767cfc1f2e79bf5f39c39d7f06a64262fbd75c9f",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-14",
+      "content_sha256": "0dadd363853b6dca0dbbcc32ceb0f2e4cf0ca7540d01fca9b63b1c4c36544b92",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-15",
+      "content_sha256": "10f60ae11d6ddb266f2c78bf2932deb222349a4aae995a128685fb9a42603553",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-16",
+      "content_sha256": "0fce6dfe87fd8b74b53a4c2510099bfcdbebaa605b03fcc8ce11e1b2271e3587",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-17",
+      "content_sha256": "0bf4123da89835b3c638d2dcd8d5e44a631c712b639cfc956f9b6ab6715057d9",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-18",
+      "content_sha256": "3f97fcabb76a83e192b681feba6408da8a17bc047c856310c58803caaf457615",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-19",
+      "content_sha256": "62f29ee9c0b59112f39887d7f8cfbbe514b15f72d50a4d81a886eb0705808a3c",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-20",
+      "content_sha256": "74db4ee43b76d9d8c77c47e2edb32d92eb186a1ea51f0d4bb24f498e6a076488",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-21",
+      "content_sha256": "7617e689cb36a1612b012bdcfa6622a4db62b211ee8a7dd29226f76500bd824e",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-22",
+      "content_sha256": "324d05717d4a7b94db8d598391800844aaa8bec76c6065e6f79d17f5e078fa87",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-23",
+      "content_sha256": "a6fed0ead82e33a89e96d383acb1b0b6718185c7f15f69bb1c1f889274eb14a3",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-24",
+      "content_sha256": "5aa0cb26e33cfbca93af1201f393c0fa60753bb471e58b4dfc33943dd072f0fc",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-clasificar-avanzado-25",
+      "content_sha256": "fa832e23c338c91fd8fe7147ca26ddd58a0213f04aa1855e987ea60b5ee10f10",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-1",
+      "content_sha256": "0784f96a79d98dd44dab14e22b41efae4462a066ee7df27a4200fccabbe5fdce",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-2",
+      "content_sha256": "3a7c6457e4aff5a0e9a06671ee19813f8d85d553cb6f296f1ffbcd8950af1cf0",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-3",
+      "content_sha256": "adb59eb461beeafef9595fc423e0981c338794ef97479ba106180cb4e75aa1c6",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-4",
+      "content_sha256": "90402c24fa6e40ecf22722be8c4d7afcdb053b0ff1bfbb467e6646cc9c7de6cf",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-5",
+      "content_sha256": "000505cd94b36880598a2ac93d61922b1f51cb63e0f840d2be33e1512f52822e",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-6",
+      "content_sha256": "242c3f8d059b25594887a55fa2dcff136968e04d87efac2a53757d5011a4872c",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-7",
+      "content_sha256": "1e3001cac18b59f044b78e3131fc93a35aac7b0f42afd4570ac1f2de009f12ef",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-8",
+      "content_sha256": "42ce680fc1f48a8ad727f4eb1480f07b81c3cca77af7caf39da2b930a29c7433",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-9",
+      "content_sha256": "b27304856a1bec55c96e0d99a432ddd2451f54cea38d1fad22745a884069e4c4",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-10",
+      "content_sha256": "a8b48799195aa0996f7ac90240cec596b4aaab0a64bc96c9a99bdbe3bff5a3d3",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-11",
+      "content_sha256": "f799d8d7eec63c5239abb7d919241383fc4c7fdd2ecb73079b6eda888db98197",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-12",
+      "content_sha256": "15119b326d90b2f6af2a005758442b821a1f0a1e07119df0eb6e751a9aeedfa5",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-13",
+      "content_sha256": "3cc3dacbc8e91ab066f1ae8ca28887fba47f4d906c4db10d4080643a2d610fd5",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-14",
+      "content_sha256": "15f25eecb203b67c86365114cb5c2682b32a4af74c0e505cac707e0ba32fe33f",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-15",
+      "content_sha256": "b9f6d23814e7f8a18cea010a3cafcaeb7681ee5354ea1e7b3428c9702862559a",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-16",
+      "content_sha256": "87af71e51e62f4e7a519138790590987f6dc2231215c8e0888f8d0b7e48d9e97",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-17",
+      "content_sha256": "e33f1ff33a4892ed5c6a436a6395070fcd774c880b6b6553dcb3973669b682d1",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-18",
+      "content_sha256": "0774e3078d1745df3ac3e1cc08c2db5a57a8bfbdca10b824489ae01184e22f00",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-19",
+      "content_sha256": "db3d561c13d3deedd1ea0763d5829e192bad8b33744bacf31143bfda019c91a3",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-20",
+      "content_sha256": "d1140180720fa04eb9e2e3872eee48df08400665b74cb2313fce046ad32ad7e4",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-21",
+      "content_sha256": "346b62d239daea2171878a97d7e29177732764d69bfc01587bb730051b3bc44f",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-22",
+      "content_sha256": "781b742ded3f644a8965a2d780c0b394348c88c74b398e42ec751852732d36f9",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-23",
+      "content_sha256": "102d4240f874c8fb1ceba5fc1409fe9c9d3f4e91ec481ca6631d7a2e902c4d01",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-24",
+      "content_sha256": "e60f40a7a8c43203f9525d2547989c8ab039b3351fa21b83334400b7a6d96b28",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-clasificar-avanzado-25",
+      "content_sha256": "512cbfaf1c57ec1f1ade5705066dedc37bc1dc94149843ab5b4db0e35c2daed2",
+      "objective_ids": [
+        "IN-01",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-6-1--quiz",
+      "content_sha256": "64dd4d6a6b5d86256c7c149862acfd4f311e68e7a20570aa10d38dab36256c5c",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-7-1--quiz",
+      "content_sha256": "72823154ee6869627f80cc228a6278de505409ee1daf87e499c8bdc54596d034",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-8-1--quiz",
+      "content_sha256": "fbf716917b7620fe7f501512d9161c73797eab2ad066bb0b837fdb68f689421d",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-avanzado-19",
+      "content_sha256": "5e7b6c969d76f8db95b836116cd56af3faba6a13e63d30a05eb2c0200b265703",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-avanzado-20",
+      "content_sha256": "f0ffcd4d29bf3c6dde1ab52a286f2f7512529dbbc82b614b20cd7a1d8657cbda",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-avanzado-21",
+      "content_sha256": "54a478033ea256b2d243280f7316d38ed128a336f9a61b0e1a485b5b0f35ba91",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-avanzado-22",
+      "content_sha256": "24269b4cfbf928e67620b853ddecbf4125381da98905808ac23d87f40c0ef4b7",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-avanzado-23",
+      "content_sha256": "c9311d451a950ee49c12ba568bdb56e8902ee2ebf1d1282344a8203335686867",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-avanzado-24",
+      "content_sha256": "d2befa78654921c3081491372836151a3dc07c7431e8c5c75061c185e33257fe",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-avanzado-25",
+      "content_sha256": "dc82b1c149a9dfdb687591a72a5c2106fedf08ef8b35687a111b775487d5e716",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-avanzado-26",
+      "content_sha256": "7438f2a8aaaa8365e630a54fbef3dedb5ca3275aa0e5730d0fa7908eae457af4",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-avanzado-27",
+      "content_sha256": "4aee65e6b781ddf8d6e3306aa435d0f5e5c2c7b24149ce86d33d8632e17507e2",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-avanzado-28",
+      "content_sha256": "5fc57dfa8051a62267ac5a0b40f482ad5ea7500f9e35e2cbff7ae0bdfb99d247",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-avanzado-29",
+      "content_sha256": "92044b95154598881c49975db8b71c4cf106db98ae51f6da18c6ecf22bd5378d",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-avanzado-30",
+      "content_sha256": "5003d69c010fdb9d62407132f089dc8f1870a90aadfcbbb70bf3a71bfe1acdc1",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-avanzado-31",
+      "content_sha256": "fb2714e9c67c91162540166b223037b321a8e88bcc6c98c95e8c76619bfc0967",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-avanzado-32",
+      "content_sha256": "fb6d545e9c6b8b80fc5e74fabdaa7f4e4f945e023fd282252bdbc46df742b77f",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-avanzado-33",
+      "content_sha256": "8aed3e7042bafa064ece64921967834a963d4a6fc88e55644c19970339838e82",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-avanzado-34",
+      "content_sha256": "d19c82a35629e4d6436e2c4b2d782f8c0743f7270cb26959a51afb3f9a0fd6db",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-choice-v1-avanzado-35",
+      "content_sha256": "f2ccf573310700d5a19ae7314ab3249c489e64dfcff230110daecfa2870f3977",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-1",
+      "content_sha256": "e032f78bab81676ab5f01438746ade4a315a0ec107c858e630624cebe47e1268",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-2",
+      "content_sha256": "b668463217cd22fffe6c5b5a095333fde37c8157d48942ab338319c487079f97",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-3",
+      "content_sha256": "d182eaf1944ce4c4676dc4b8d8ffc571eec9970efec896dd769d67377d9917a5",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-4",
+      "content_sha256": "97caeddb7f0073e263364acf97b6429e74454d26c622d2897b48097ad814e38d",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-5",
+      "content_sha256": "0a8727fbc1d02b5b9e2df4deda5e165e7871199f36108e3bcc7f0e34acb2ccf6",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-6",
+      "content_sha256": "2653a18727d217ec6cddf0aca86ee612bb5bc798d7626b487dcb0289347a976c",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-7",
+      "content_sha256": "f4da584f35f25d62a97908b610b44b3cfbedb2816fec3c1a6664a3168d82fdc8",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-8",
+      "content_sha256": "6c48e5a3a7ca50a9d5ff3344f8a290900140b125d3898cc70318553805bb50d9",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-9",
+      "content_sha256": "e0c5ba4eb0b8ad35b2f15466ce6ba1949da8bf43c066f5657f79185e60ef6552",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-10",
+      "content_sha256": "0c33f21625cf9b19354be422dd2d326896caa41dd0349b3c7437ef37213468ca",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-11",
+      "content_sha256": "9732d3341c7efe18b8119af18a81b2c2d0b48fdb69b04d7e2c0e30d07d96843b",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-12",
+      "content_sha256": "98c919f9d9988f158ce58649ff6f97ac26a59a04b1ad69efa53e732fdd2205e7",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-13",
+      "content_sha256": "7ea63d855f8c8265186e2bd8c7fe8300cff4acdab18ac24ddf198b02cda731cf",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-14",
+      "content_sha256": "bcc2417804e23ef4881f6282c199a8e44dcd168ec4052fe4dd8a8386af2ad5db",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-15",
+      "content_sha256": "635ef081c7e330f95a4d0795e5f2d3dbfa6b0ebb0fd4b484ff32d5aed9c933c2",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-16",
+      "content_sha256": "9814baf9298dd788dff1e11752d7f1b989b20628babcef4d8eb6ac445af3ffce",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-17",
+      "content_sha256": "56a1d6956ef38bcbcd1d220ba26e7c49870fa63f1b88567d7692ebd81457b65f",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-18",
+      "content_sha256": "c1c31b74a856e40c4195b5e3e35c028a681fc3a87316d143f77430fdfdb2d5e6",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-19",
+      "content_sha256": "40ff99bd1478c17fa32c869c4e5dfc4b0a28411528bd7bf60ab16e1f31b2298b",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-20",
+      "content_sha256": "880785c7f872bbfd60865df3a0f84d745afda2bd9a9857094f074f07e0c6b8d8",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-21",
+      "content_sha256": "d3ab825bb95fd9e206a1ae1413d6f5a59a06acc9aa3fad020cbd75e3f9a656b1",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-22",
+      "content_sha256": "b1a00b69e4b165393cd51577c70726abfcee2660386bfe445c6a3da32b795e75",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-23",
+      "content_sha256": "9e3f2c8c142af24b5016b7b6afa19923ea1fa234aa08ef3d728956e3e82ad9ff",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-24",
+      "content_sha256": "d1dfe31d1e1afa52eab078627c6fa3975f8b717c894dc04d334462e3a6e84e91",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-quiz-avanzado-25",
+      "content_sha256": "93536021819203f9f92e35e80fa6f2eea32ebc8f16018db01ae2c734f639bcd5",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-1",
+      "content_sha256": "7a172666ef4c5e5c783bb3215b0aecd8db2f2d2d16a7ceb97cb1b9cff0000422",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-2",
+      "content_sha256": "6a82d5cadd3550f54c1f4dd762a2b93807d95fe42cd2f25746c5f62359e1a940",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-3",
+      "content_sha256": "d8814274833954d4fb22bf9317c929440cbdf33b044e27e7387cd999651171c8",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-4",
+      "content_sha256": "12ef13f37616b7453306500e1b248a57cffb5c7bc25737be4f932a468a9382d0",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-5",
+      "content_sha256": "8fda6f922707ee0e1defa42e6bffc1f57b73f24dd2ff30f8261f4998b8391c81",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-6",
+      "content_sha256": "07906268b498fcb9996515520e0a8530118b4b962f488dfc6b5948bec30e9f83",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-7",
+      "content_sha256": "54b0616db151f3cacfb5ea5ea7be0a6b5172db8979e1013cd86467210f9020da",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-8",
+      "content_sha256": "8e82cc9ff2c6576cbdbc76e7894314cbed94d29f60c0f1d028b472dbbb03ed3f",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-9",
+      "content_sha256": "9282f7634a2f958b177ed08118fa42db867370891edc7c25a06582fc32bc8085",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-10",
+      "content_sha256": "80ea072fd9e4c29a782e35c04d50a04315dc3ad8d19af078eb705f6a9e129945",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-11",
+      "content_sha256": "7960339508957ee3cfb199fe61ed24f2ba6ee1809cd748291bc9fe748f0ac955",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-12",
+      "content_sha256": "099929f93b36ef1961bc85ef346695373523f87ba4bc4fc67ba0183f9336ac68",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-13",
+      "content_sha256": "dc6291e842e2d000396e2cb7cc04c8d6b06f80fe3e274f24877d8a70c8ee9b68",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-14",
+      "content_sha256": "8fcb0aeb2493515b159d0b23bd5bd08974a02e2b2086ce3add879fb7cea59c2d",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-15",
+      "content_sha256": "214e5431f9a5c6cd1469bfa238bace08a1234e35be58cf4d6b8a959b5cf144c0",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-16",
+      "content_sha256": "18c62b4fee0c49f10e69f1807674c7281cb30940aa1d8e198daa3758d7e104fe",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-17",
+      "content_sha256": "0ea55a54a2040d095742adb5eab4cea93eb52781cb5845fc7e5b3cbb7651e886",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-18",
+      "content_sha256": "033c892bda887255ba58513292f297c41c6952a4299ea6a87650b8a0d01939c2",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-19",
+      "content_sha256": "24cb1d743f8a6cfad1738a7431856debee54ee540f75c60a82534953ce03d6c7",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-20",
+      "content_sha256": "52895faf5949028910cc11bfa8601428c94efd3b773242e22dc6bddef423e86f",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-21",
+      "content_sha256": "949b665d982098d4729f8a1ec9da6c462f1f28c2b11339f6d3f90bd4ce02e2d6",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-22",
+      "content_sha256": "b8569e7e0bcb780416b01851edcb393fc30a164223c61f8970e1a81afbae7519",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-23",
+      "content_sha256": "9e68d0ffd98ceec02eddff25e02e3ade0f8b3b8b5673a231ff9c2bf8bf05a2f8",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-24",
+      "content_sha256": "07e86b25a068a7f4f4218b52a89020bd75a6418f66c7010cb1d8361d3ac96979",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-quiz-avanzado-25",
+      "content_sha256": "f1405e1697a5d0dc0b2d794b5fa4177bf915162f9d9cedfc5c5bc2bc36b7e1e1",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-6-1--construir",
+      "content_sha256": "10aefbd86e0fc82a04dabde4c34b4cc603f72ba8d316e050c9f7367dfc4c6912",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-7-1--construir",
+      "content_sha256": "5aaa97f6e0b488df670e090eb5a81bd1ec76b5007d5235c9e426991add2db001",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-8-1--construir",
+      "content_sha256": "357c97a35ff5376aef2a791723d20fc26f9eb646534042e1fd6bbcfc31214262",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-avanzado-19",
+      "content_sha256": "c9495f5d45ff4edc78b48aff93bcfb17b3e54026d0eb16a43bef30bf8a513b70",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-avanzado-20",
+      "content_sha256": "fb05d3aae1963c20cf7b049df2852d6f94d9fa7545a2206883f2adde2833f785",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-avanzado-21",
+      "content_sha256": "ea1b8cf3bfe83160513f0c96e60659ced945a155c2e38f025698d70fbda76c4d",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-avanzado-22",
+      "content_sha256": "b17ebf89b994d2b8617acea2b3bbd756a566efa46bec0944039fd5f4125eabf3",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-avanzado-23",
+      "content_sha256": "3bbbbadf7078ecf053645d5333c1586a28fd0dffd07e17f06c8cdf5d85b33196",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-avanzado-24",
+      "content_sha256": "07f8a1e5bac85b8b20f88c252675c8406e2cca3d0083ebf2ccc9d4675258ad17",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-avanzado-25",
+      "content_sha256": "2daff1b09096ecb9b1406d1cb5e21a3c00e54890ef05fd4efea58059eafbda7a",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-avanzado-26",
+      "content_sha256": "b14a136964eea1f3ca0a8522eaf3b8f04fb80bbfc3ea0981250e481aba8096f7",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-avanzado-27",
+      "content_sha256": "20c5f1029117a9bc0f5258d999f341e7504375ca44067ecd6ab916fb8cd11862",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-avanzado-28",
+      "content_sha256": "e9ca73a5c9fcadc0d1cdd0cb26a1ef01be2683436d87ef884e5d50562fd3f3f3",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-avanzado-29",
+      "content_sha256": "9f6da3b2e22fdcf01bb418b0090a9eb7ddd71bf489bdbd457114361bc12c267f",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-avanzado-30",
+      "content_sha256": "ebc57e931f984d0c1ecc476b3af8460aacebcef82be06a49ab00d3d414b00014",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-avanzado-31",
+      "content_sha256": "eb59d8da16adb0ddd2e479721d2bcae8c32c0d5879bb6b51e4c560fe9b7bd0f2",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-avanzado-32",
+      "content_sha256": "ccb469e922e177b818878bb748b735e2814c688fc2569bbe4ea1d24f2581d4ea",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-avanzado-33",
+      "content_sha256": "f0398cfc124e71d80bf227705b3d0b36321af5fc1edfc25e1d5e31b86fab4092",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-avanzado-34",
+      "content_sha256": "7f030ab90f6dc6ecff4dc410cda366865b7de6c0c122e0685707a602913ca840",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "reading-inference-reconstruct-v1-avanzado-35",
+      "content_sha256": "96acdba4c1feee49b72906ed301d8808fc876f22c444dbc74a727778b2567f08",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-1",
+      "content_sha256": "46f7f9f0a9cd16f2308883248f60cd16723c396d014b1e9d610d747160ac679a",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-2",
+      "content_sha256": "09572ec88346c85e9292bbcd94779b8fdd5397dbda9001706e384afbda1e5744",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-3",
+      "content_sha256": "15ff791e2a5ba853c4d84c729fc428d758633f6c9e60d2670a75fbc77775ac4a",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-4",
+      "content_sha256": "8eb42f70403d8e9c3365d8e25e4cdc5db52ddc2ada54e85c7bcc0fa77bd61646",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-5",
+      "content_sha256": "60996c7b8be76ebddced5b32b5de14a6f310e0654e3c137424afc61a082c5b91",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-6",
+      "content_sha256": "9fcdd701c5351ff8a1ec60a5b1b5664472a377f780a669cfe0a5b7c0d9fcea2a",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-7",
+      "content_sha256": "d1450b85dd91df33a1694832c91ac7f65bbee893781d0ee8aa6cfdb5293a5991",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-8",
+      "content_sha256": "0553b4ca685a9d36e735adb733a6e0a3f3aebc9dc30b983623b306c3b0baebb1",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-9",
+      "content_sha256": "86a91e0dc43e373ccff35826da41b231db20d9bcf2fc0ab78a5508b916fcf4b6",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-10",
+      "content_sha256": "d1425dc8d6c68b56864bc24e36da4b9e9382ccc0eb3bdf5cd306b43f005d50ca",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-11",
+      "content_sha256": "6ac5f34fe1415fa739f575ebd2bad379413416737aba20fab645acf55c1de79d",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-12",
+      "content_sha256": "72fb61adbf238f9194e2578e3f1a6619431dad3e95d5fddab0cabb9a16c3e2cb",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-13",
+      "content_sha256": "0bb3369a431359addf903859b64c53529a4d1a7855f3ab7f4379cb6aa3698ff7",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-14",
+      "content_sha256": "b4b5689ed663a15c0d71e9994eef5c6ce0ba10ccde964032d55095ab61d8e577",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-15",
+      "content_sha256": "835f0dbb3766f97086f8eb3676a5516e499fdf99a17c526f2de98ac9db34dd22",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-16",
+      "content_sha256": "ca3f1a1f4a6ba23c0a874f7a7bebf01d2c677da5febbe6d3759bf4df47122fb4",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-17",
+      "content_sha256": "5f38e703b52da69f4a46f014d2595858a6fa20256bc8cb31e86dc115ec256901",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-18",
+      "content_sha256": "3c6fe1b2a83d9a69874a5f5988a8190bf8c2adadc905292c9afb0e8066fbb1bf",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-19",
+      "content_sha256": "8a16e5c75dc24509a7094fea5de19f06ec64825b44393824715d9b8921bff4b9",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-20",
+      "content_sha256": "10316eba6c6b3e5400482eff2ee19be790bc5202ce8c5269cf611b59675d31bd",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-21",
+      "content_sha256": "5473bd7e38706d53ae25a94b556cb609f39d06eb55e71383a9c996b287bb1cdc",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-22",
+      "content_sha256": "fdc51238db246040b80ebedfff53462eba102a90472056bf934a7fbcbf4f53be",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-23",
+      "content_sha256": "f3832e9c097172c6c731006e1d074ceba252e483c32df3902cdd91f172e2e791",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-24",
+      "content_sha256": "435631fb476a45b3e98e6b3999912f5328615679ba96981a413cb9b0bf8c0177",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m2-reading-inferencias-construir-avanzado-25",
+      "content_sha256": "8592dbd3f7494c9772aab3933e8ffebc38e29f17a03e2d6f1e2fb169b10e57e9",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-1",
+      "content_sha256": "fd098e8231f07786b4d825dd1bce348d4dd532e592b09141044d72b1ca4b72a7",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-2",
+      "content_sha256": "08fbc5a0a235ae57f681c2c0a15f2e9f6b21967215f8f62b814b305fa0eb233b",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-3",
+      "content_sha256": "770442f4cc863d790b7f78d2fb69335f936105aa6f79879a4bb2610c620b8c1f",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-4",
+      "content_sha256": "53d742c6994e3f76b12f98702bc9724b684f057c18b3e1b508d894d0b6f89516",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-5",
+      "content_sha256": "11a69de0de9bc775a174668b354384fba8fdc811d69e99db9f2e256df8b61f88",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-6",
+      "content_sha256": "03a8ab64743b81257b0714ab550143a31194d116d9354b9fcb461448235a9c7d",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-7",
+      "content_sha256": "4e4be0187accc8554d1b83933bc01f83774e49ef312ad1ebeb46ecd00209a36c",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-8",
+      "content_sha256": "b478fb26d08cf3be89c87ec55637064234bc8848d1df4c42c2e8234e571b852f",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-9",
+      "content_sha256": "f2dd0c022335aa72c4e2cce1c46409027888bb188bafc63b68ce7e18c40856d2",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-10",
+      "content_sha256": "51bd7e9aee4b69f0a4de944943f6e888e1fc2c501f1cbbd5979c7d54e39367ab",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-11",
+      "content_sha256": "e271ba2c9e242ec7ea2ea95018792bbada4e3e5acab9825118d7fcd1f6d362eb",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-12",
+      "content_sha256": "d25179c7ee1986ff24089125fa7d0f9d73ca975dd4a2f649a67654bb0ae728f3",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-13",
+      "content_sha256": "4b1919b04f1d1dabdbe7d5a651a1268640b7e81e41aea92bddaa272e73b750be",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-14",
+      "content_sha256": "872049257dc0512c811edadfd80aec5a4b43051c79345e485f4ec181a1ce2558",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-15",
+      "content_sha256": "5cd54b0d814c35250e4e1f96ce26459f1fa744f03960618c80314a881a0476ab",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-16",
+      "content_sha256": "b241345e6b18dafa6cbd5aa53ee91445bdd023aa8f98134d9cf927b4b3e960dc",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-17",
+      "content_sha256": "9550600ad4cf5bc4bffd324770fd3c92b05a6f20c4765193d822029447ff638d",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-18",
+      "content_sha256": "4214e4efa1727fe3ff51bd422599bbb09de2f781c6be335a96c6997b56eb828d",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-19",
+      "content_sha256": "ce53fbbaf87f92550f3efb4f774ed394f2e3ef540f6580e9569f6f55075b6039",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-20",
+      "content_sha256": "1b13ee17a82dc3537b420f1bec59b2e5ab642b0b717eb66c872a1867dac09d09",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-21",
+      "content_sha256": "b45271b0b2567ca68fe7c8f506c8c93695f90ae37b60c73f791be1178e342f2f",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-22",
+      "content_sha256": "b293cfdcc9498376b73ca0f2251989b1b079c889ee85825f28c7903df432ec50",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-23",
+      "content_sha256": "3b30a7ac57f05cfe4e9c985d1f038cd696ff4d2c1161f0b1eda58ece1e9ab2b3",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-24",
+      "content_sha256": "b984e270d8d65c38d599576c0dca00ffbee66cc6783f9109cfd809f709adcde7",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    },
+    {
+      "id": "m3-reading-inferencias-construir-avanzado-25",
+      "content_sha256": "0b06900140a9e490d5802f1c3f458126adb9852ffc5165da3331bd74668f71ba",
+      "objective_ids": [
+        "IN-02",
+        "IN-03"
+      ]
+    }
+  ],
+  "batch_id": "ESPANOL-01-Inferencias-450"
+}
