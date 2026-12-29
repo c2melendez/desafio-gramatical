@@ -5561,5 +5561,123 @@
       "qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-R244-pass.json": "1c4c9b4bec38dfb6a744343e03d7c2f125005373",
       "qa/certification/rdg/test-main-idea-r244.mjs": "63fb32d07707bcf63a10a5a542e1861af475f971"
     }
+  },
+  "vc_c09_e1": {
+    "receipt": "https://github.com/c2melendez/academia-paa-phuma/blob/93cd8fbd8de3e5f8594a9cfcda1e9ce5bfce7f1e/qa/certification/evidence/ADM-ESPANOL-01-vc-c09-pages-e1.json",
+    "sha256": "112bfd864098c1edbcf94ca1cf58d460340d604460f8b1bb021ee2178e89d2c5",
+    "observed_sha": "270f7f160dd5acbc564d20077a48a44743008e5e",
+    "continuity": "Séptimo C09. 450 Juegos preservados y 168 admisiones PAA. RECOVER_EVIDENCE. Sin SAC comparable, MEASURE_AND_CONTINUE. Coste, tasa y horas activas desconocidos. Último coordinador 18092853675 con PLAY eb236dd5 y SIM 8e2bfc7f. Verificar siguiente proyección automática y conservar E2/E3 pendientes.",
+    "date": "2026-12-28",
+    "repository": "c2melendez/desafio-gramatical",
+    "consumer": "AP",
+    "branch": "adm/vc-c09-270f7f16",
+    "scope": "ESPANOL-01-VOCABULARIO",
+    "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "policy": "ADM y STEM v2.2 · 0a59a638 · 7.11",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "source_blobs": {
+      "qa/certification/rdg/plans/ESPANOL-01-Vocabulario-en-contexto.json": "c513f4d484edb2b99e8488cafcdccc1556665373",
+      "qa/certification/rdg/contracts/ESPANOL-01-Vocabulario-en-contexto-R2.json": "a714c70f197c327e7c70dfade4365298b1f91697",
+      "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R242-m2-pass.json": "279fb932439ddd603f52edc31135c6fb44063725",
+      "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R242-m3-pass.json": "493485860e0421fb4baeae66834993f91bbcbd28",
+      "qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252-pass.json": "44eed2101033be5717ffdb8567673042afe4472d",
+      "src/lib/rdg/vocabulary-candidate.ts": "5cc2f205994af8ae7ac65f3208d20874dd40915b",
+      "src/components/review/ReviewEntry.tsx": "94845c79f4a92aaf22a1dbd79f9cc6cf5c2635d2",
+      "src/test/vocabulary-c09.test.ts": "0b3c1f9bf6f956e8e0110d8fee90166f3e0bd5e9",
+      "qa/certification/rdg/validate.mjs": "edb17ed102ca22d2b93520e669c9918f0f14fd6d",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "b8e3a5b517bb6b02b3fbb4c450f847bcadd1a825",
+      "qa/certification/rdg/incremental-index.mjs": "607d37de960d435a64d5cd5c0fec87ef98225b14",
+      "docs/fuentes_certificacion_paa_phuma_v6.json": "4f0553ab30025b3ca958340eea5caa9d7a74dc01"
+    },
+    "play": {
+      "checkout": "645528a46e2f36ab05fa37d81d29512592b58584",
+      "marker": "645528a46e2f36ab05fa37d81d29512592b58584",
+      "ci_checkout": "645528a46e2f36ab05fa37d81d29512592b58584",
+      "ci_run": 52420393072,
+      "pages_run": 52421482518,
+      "build_job": 162158306089,
+      "deploy_job": 162159396547,
+      "artifact": 18103490640,
+      "artifact_sha256": "sha256:d39e206bd2cd80f0f188829766689cd3876217a2a0dff45097a763d301d28d16",
+      "queue": 18103426076,
+      "queue_sha256": "sha256:829713d8730422966392e5c942c062c092b3e7e3c838f98742cdbfc26fe85215",
+      "rdg_status": "RDG_READY",
+      "plan_sha256": "ae30852e41d3ff5c3f28f5eb1f0040e610729422caaf9b926141f39daf25f808",
+      "contract_sha256": "98b3bae4b1ab0b2d00dc373acd580c43c94e72a9bd66c114ae8cdb46dc08b88f",
+      "original_data": "53244e9d8ce60db0d6916ca845db04d63cff515023b5862c48ae00d0b5ac4d34",
+      "review_data": "ffad0b6a0adf3d92517de5d4a6fab784609348189362dc76ecc43e902933c3ba",
+      "change": "Cinco títulos de transferencia sustituidos por títulos neutros. Sin cambios de consigna, opciones, solución ni feedback.",
+      "supplement": {
+        "reading-principiante-1-3--quiz": "Cuatro semanas reformula periodo como intervalo completo de observación. La revisión de los lunes es parcial.",
+        "reading-principiante-0-3--construir": "La apertura a las once y el cierre a las dos se reformulan en la tercera pieza como distribución de las horas de servicio.",
+        "m3-reading-vocabulario-en-contexto-clasificar-principiante-1": "Distingue la reformulación expresa de banco como asiento para varias personas de las acepciones inferidas."
+      },
+      "games_index": "1cfc6e859d693d69498aa72e933e74067ad59f412b35defb7e9d84e93ae22217"
+    },
+    "paa": {
+      "checkout": "f538700f2b1a0dd2d7109766c95e637371aaa923",
+      "ci": {
+        "run": 52429045675,
+        "checkout": "f538700f2b1a0dd2d7109766c95e637371aaa923",
+        "conclusion": "success",
+        "artifact": 18105951776,
+        "artifact_sha256": "sha256:ba9e3c7036b1d0977c5fef5194ba72464b1af60a41d5c6f5d5b61a0141f854ec"
+      },
+      "pages": {
+        "run": 52430064967,
+        "marker": "f538700f2b1a0dd2d7109766c95e637371aaa923",
+        "build_job": 162187006870,
+        "deploy_job": 162187988299,
+        "artifact": 18106651745,
+        "artifact_sha256": "sha256:7de33920f296648990a5094f15c910b48cdbf6c6e3a1fcadc27fdd8c9fd734c9",
+        "destination": "github-pages",
+        "conclusion": "success",
+        "paths_per_surface": 672,
+        "files": {
+          "data/contractualPublished.js": "4f422e5ef42485d955f9df18f5c8ce0b4a6f6323294b41e1fc35e54b79039cbb",
+          "data/vocabularyStudyPublished.js": "b057067759ddf4ac051240923a866c6cc4d852225e705c315ee42a132d4a0754",
+          "data/questionBank.js": "efe8b4d61a6ca211bd596f1004c6118843aace25aaece4aee5a72b534c7f25e9",
+          "revision-docente-publica.json": "a89e2a208d0de491ec6af5183a8fa48b55642479237a78e1bffb34a38cc50a3c",
+          "src/revision-docente.js": "98bdfda11a59a0a6ef32b9cfe9f21549e83aca58f82b1f932051272b9d70eb4c",
+          "src/main.js": "a21ebcfdff41fec3befd54e21473977fe9b6a4e1b0df351201b55c15a0c06c9e",
+          "src/certification/contractualExam.js": "aeee59fc60af7e549a83e5795c8fae76845149edfe5cac1b413d87704d3947d4"
+        }
+      },
+      "receipt": "qa/certification/evidence/ADM-ESPANOL-01-vc-c09-pages-e1.json",
+      "sha256": "112bfd864098c1edbcf94ca1cf58d460340d604460f8b1bb021ee2178e89d2c5",
+      "receipt_commit": "93cd8fbd8de3e5f8594a9cfcda1e9ce5bfce7f1e"
+    },
+    "pair_sha256": "2a567a296d0429d20ae8ec616b1fc0eda90ea6a92029863afc64dedc16beafe8",
+    "limits": "Alcance exclusivo de producto. Sin cambio de estado de mecanismos.",
+    "test": "src/test/vocabulary-c09.test.ts"
+  },
+  "stem_revalidation_vc_c09_270f7f16": {
+    "mechanisms": {
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "vc_c09_e1",
+        "cohort": "1cfc6e859d693d69498aa72e933e74067ad59f412b35defb7e9d84e93ae22217"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "vc_c09_e1",
+        "cohort": "1cfc6e859d693d69498aa72e933e74067ad59f412b35defb7e9d84e93ae22217"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "vc_c09_e1",
+        "cohort": "1cfc6e859d693d69498aa72e933e74067ad59f412b35defb7e9d84e93ae22217"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "vc_c09_e1",
+        "cohort": "1cfc6e859d693d69498aa72e933e74067ad59f412b35defb7e9d84e93ae22217"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "vc_c09_e1",
+        "cohort": "1cfc6e859d693d69498aa72e933e74067ad59f412b35defb7e9d84e93ae22217"
+      }
+    }
   }
 }
