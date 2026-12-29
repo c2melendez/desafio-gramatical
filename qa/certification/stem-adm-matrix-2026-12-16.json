@@ -9711,5 +9711,99 @@
         "cohort": "3d95b8776bad064213116358cf79743584b9bd6aff56de73642761577e2ac88e"
       }
     }
+  },
+  "lc_c09_e1": {
+    "date": "2026-12-29",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "consumer": "AP",
+    "branch": "adm/lc-c09-a90d4a19",
+    "observed_sha": "a90d4a19a2ccf656b3e68b9fbd184a1a5f830c03",
+    "authority": "ADM/STEM v2.2",
+    "scope": "ESPANOL-01-LECTURA-CRITICA",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "receipt": "qa/certification/evidence/ADM-ESPANOL-01-lc-c09-pages-e1.json",
+    "sha256": "34a83422a18c1b481f097370242ac9bb8c9f8e3615ec9bb59ce975b2af4bad1d",
+    "cohort": "2fdfc251c0dd9a4ea5f5f18c81e0e8333fe2abfb55729fd46f36c585c1078f36",
+    "checkout": "79db77dff84633400f086d4d139733a4c005b9a7",
+    "ci": 52463857373,
+    "pages": 52465117197,
+    "artifact": 18120693055,
+    "baseline": 0,
+    "queue": [
+      450,
+      0
+    ],
+    "new_pass": 450,
+    "publication_delta": 0,
+    "coordinator": "0a59a638 / 18092853675 · PLAY eb236dd5, SIM 8e2bfc7f. Histórico, 75 pares, sin transferencia.",
+    "pace": "MEASURE_AND_CONTINUE",
+    "finding": "29 dic 2026 · ADM AP · main a90d4a19a2ccf656b3e68b9fbd184a1a5f830c03 · adm/lc-c09-a90d4a19 · ADM y STEM v2.2 · 7.11 REVIEW_FULL_NATIVE_SCOPE. H11-10/H14-03/H15-03 · Lectura crítica. 450 ID en nueve grupos, 450 negativos de oráculo y 4.500 recorridos Chromium. CI 52463857373 y Pages 52465117197, marcador y 450 huellas de 79db77df. M2 por ID resuelve la falta de decisión en M1. Confirmar integración y nueva proyección de admisiones. Examen deshabilitado. SAC sin ventana LC comparable, MEASURE_AND_CONTINUE. Tasa, coste y horas activas desconocidos. Sin aprobación docente ni empírica. Proyección programada pendiente.",
+    "projection": "PENDING",
+    "tests": "src/test/critical-c09.test.ts",
+    "pair_sha256": "0e101cd6fa2900b92e816d4938c93ada719a33aeaa77a2b987f41cf2a589359d",
+    "source_blobs": {
+      "qa/certification/rdg/lc-check.mjs": "19fe2ab0c85f28d9206a378eebe53149a34ae0b1",
+      "qa/certification/rdg/lc-review.mjs": "eee8c99951f970b9837474b940fb1cebc8d3ae8a",
+      "qa/certification/rdg/lc-evidence.json": "13da28ec7d7c0b184599485bbde6c20c20a3be46",
+      "src/lib/critical-contrast.ts": "9fc5a0f2436e0fe64b9ca781ca990524c72419f7",
+      "src/lib/reading.ts": "fb0c8fbd6afd60aeec84ea2d7d207042e8605188",
+      "scripts/audit-shared-review-browser.mjs": "de62a47badc1694610fded0423ef58c78e73ff7f",
+      "src/components/games/ReadingGames.tsx": "6739f675b7c9c1b79d673ce4441457073c667d33",
+      "qa/certification/rdg/contracts/ESPANOL-01-Lectura-critica-R1.json": "97b21d20eaf3eb32fba794eb4bf4f2699d0f5f4d",
+      "qa/certification/rdg/plans/ESPANOL-01-Lectura-critica.json": "945e87c45ca55728929dc4152ec4613d611f1878",
+      "src/lib/rdg/critical-candidate.ts": "5b34064c24d207a4a70fa425e948e84b8e6d2194",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "b8e3a5b517bb6b02b3fbb4c450f847bcadd1a825",
+      "qa/certification/rdg/incremental-index.mjs": "a8cfadf7b6def20abffd8722dba098b4e1181a01",
+      "src/components/games/TeacherGameReview.tsx": "b412858e20bdf409fd21ffe45a7f9fbc6fad898b",
+      "src/test/reading-m3-option-independence.test.ts": "8966c12dd9300ffe68cb3d171c36ac811ebae74e",
+      "docs/m0-contract-lock.json": "713cd725cb08e6d8d6abc851d3a8b384522c6a5c",
+      "qa/certification/semantic-lineage.mjs": "3cd81357ebd2d4a2155c170bbd85b1a63520c406",
+      "qa/certification/rdg/selections/ESPANOL-01-Lectura-critica-450.json": "6e01a49292fa3fa248b8168f4e4972f55461c989",
+      "qa/certification/rdg/evidence/ESPANOL-01-Lectura-critica-450-pass.json": "c2d9fa8be8e36c7b1eaef256b138ff1856c1083a",
+      "qa/certification/rdg/main-idea-r244.mjs": "b09181a9b66163f241553e8de40625926d90b195",
+      "qa/certification/rdg/lc-admission.mjs": "001808b0c2901e4cdaf8341c908ed5c5624ef643",
+      "qa/certification/rdg/vocabulary-r242.mjs": "ff2869ba04415bd9ca82fce9cdbde6dca5a068df",
+      "src/test/critical-c09.test.ts": "8f447db4342267135f8b23f0f199cbdad195c062"
+    }
+  },
+  "stem_revalidation_lc_c09_a90d4a19": {
+    "mechanisms": {
+      "STEM-03": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "lc_c09_e1",
+        "cohort": "2fdfc251c0dd9a4ea5f5f18c81e0e8333fe2abfb55729fd46f36c585c1078f36"
+      },
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "lc_c09_e1",
+        "cohort": "2fdfc251c0dd9a4ea5f5f18c81e0e8333fe2abfb55729fd46f36c585c1078f36"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "lc_c09_e1",
+        "cohort": "2fdfc251c0dd9a4ea5f5f18c81e0e8333fe2abfb55729fd46f36c585c1078f36"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "lc_c09_e1",
+        "cohort": "2fdfc251c0dd9a4ea5f5f18c81e0e8333fe2abfb55729fd46f36c585c1078f36"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "lc_c09_e1",
+        "cohort": "2fdfc251c0dd9a4ea5f5f18c81e0e8333fe2abfb55729fd46f36c585c1078f36"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "lc_c09_e1",
+        "cohort": "2fdfc251c0dd9a4ea5f5f18c81e0e8333fe2abfb55729fd46f36c585c1078f36"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "lc_c09_e1",
+        "cohort": "2fdfc251c0dd9a4ea5f5f18c81e0e8333fe2abfb55729fd46f36c585c1078f36"
+      }
+    }
   }
 }

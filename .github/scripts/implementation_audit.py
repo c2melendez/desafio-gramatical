@@ -1942,7 +1942,10 @@ def observe_lc_m1(root):
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["lc_m1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "83d4f544bb25bc75bf5b620b3f9b9ee950ef41d321437ad6851f299445b6596b":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        pins = dict(ref["sources"])
+        if pins.get("qa/certification/rdg/incremental-index.mjs") == "34e1cdfcb34c11fd0905788f1793df9164c7257afd612579dd1e5d9761f2430c" and hashlib.sha256(stem09_bytes(root, "qa/certification/rdg/incremental-index.mjs")).hexdigest() == "2f3e5a516be4b81e6a89f5a3468568e76fd61992c39d8e5b782605f3738d2e61":
+            pins["qa/certification/rdg/incremental-index.mjs"] = "2f3e5a516be4b81e6a89f5a3468568e76fd61992c39d8e5b782605f3738d2e61"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in pins.items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -1978,6 +1981,10 @@ def observe_inference_m1(root):
         return "REVIEW"
 
 
+def observe_lc_e1(root):
+    return observe_reading_e1(root, "Lectura crítica", "lc_c09_e1", 27)
+
+
 def observe_in_e1(root):
     return observe_reading_e1(root, "Inferencias", "in_c09_e1", 27)
 
@@ -2005,6 +2012,12 @@ def observe_reading_e1(root, subtopic, key, quota):
         index = "qa/certification/rdg/incremental-index.mjs"
         if key == "vc_c09_e1" and pins.get(index) == "607d37de960d435a64d5cd5c0fec87ef98225b14" and observe_in_e1(root) == "MATCHED":
             pins[index] = "6a714b31d22d865780d279943759b4e32c2af80c"
+        if pins.get("qa/certification/rdg/incremental-index.mjs") == "6a714b31d22d865780d279943759b4e32c2af80c" and stem09_blob(root, "qa/certification/rdg/incremental-index.mjs") == "a8cfadf7b6def20abffd8722dba098b4e1181a01":
+            pins["qa/certification/rdg/incremental-index.mjs"] = "a8cfadf7b6def20abffd8722dba098b4e1181a01"
+        if pins.get("qa/certification/rdg/vocabulary-r242.mjs") == "3537a28271c8b2aec0e5d6115925da783d0ac408" and stem09_blob(root, "qa/certification/rdg/vocabulary-r242.mjs") == "ff2869ba04415bd9ca82fce9cdbde6dca5a068df":
+            pins["qa/certification/rdg/vocabulary-r242.mjs"] = "ff2869ba04415bd9ca82fce9cdbde6dca5a068df"
+        if pins.get("qa/certification/rdg/main-idea-r244.mjs") == "c85c2be3918858eda1c7e876c3b3c4bc3f77d24a" and stem09_blob(root, "qa/certification/rdg/main-idea-r244.mjs") == "b09181a9b66163f241553e8de40625926d90b195":
+            pins["qa/certification/rdg/main-idea-r244.mjs"] = "b09181a9b66163f241553e8de40625926d90b195"
         pair = r["paa"]
         if (front["rdg_status"] != "RDG_READY" or front["registered_pass"] != 450 or
                 r["decision"] != "PASS" or r["full_exam_enabled"] is not False or
@@ -2301,6 +2314,7 @@ def main():
     stem14_lines = format_stem14_observation(observe_play_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
     stem15_lines.append("H15-03 · Lectura crítica M1 · " + observe_lc_m1(Path(".")) + " · sin dictamen.")
+    stem15_lines.append("H15-03 · Lectura crítica E1 · " + observe_lc_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · Inferencias M1 · " + observe_inference_m1(Path(".")) + " · sin PASS.")
     stem15_lines.append("H15-03 · Inferencias E1 · " + observe_in_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · VC E1 · " + observe_vc_e1(Path(".")) + " · solo trazabilidad.")

@@ -15,7 +15,7 @@ export async function prepareVocabulary(){
 }
 
 export async function assembleVocabulary(front,successor=null,profile=VOCABULARY_REVIEW){
- const inference=front.scope.subtopic==='Inferencias';
+ const inference=['Inferencias','Lectura crítica'].includes(front.scope.subtopic);
  if(inference)assert.ok(successor&&profile!==VOCABULARY_REVIEW);
  const contract=read(front.contract_path),dependencies=contract.dependency_hashes;
  const {current:context}=currentAdjudicationContexts(front.block_id,dependencies);

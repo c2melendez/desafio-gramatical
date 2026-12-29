@@ -191,7 +191,7 @@ export function reviewRemaining(){
 
 // Segunda lectura desde la operación visible. Solo contabiliza expedientes
 // con resultados reales de ambos perfiles, no decide su admisión.
-export function confirmR244Browser(report,checkout,items=reviewRemaining().items){
+export function confirmR244Browser(report,checkout,items=reviewRemaining().items,critical=false){
  assert.match(checkout,/^[a-f0-9]{40}$/);
  assert.equal(report.checkout,checkout);
  assert.equal(report.new_pass,0);
@@ -204,7 +204,7 @@ export function confirmR244Browser(report,checkout,items=reviewRemaining().items
    assert.equal(r.engine,'chromium');
    assert.equal(r.viewport.width,r.profile==='desktop'?1365:390);
    assert.ok(r.version&&r.mode===mode&&r.content_sha256===content_sha256,q.id);
-   const attempts=mode==='quiz'?[0,1,2,3]:mode==='construir'?[[0,1,2],[1,0,2],[0,2,1],[0,1,3]]:
+   const attempts=mode==='quiz'?[0,1,2,3]:mode==='construir'?[[0,1,2],[1,0,2],[0,2,1],critical&&q.subtopic==='Lectura crítica'&&!q.order.distractor?[2,1,0]:[0,1,3]]:
     [null,...[0,1,2].flatMap(i=>[1,2].map(d=>[i,d]))];
    const paths=attempts.map(choice=>{
     if(mode==='quiz')return {choice,outcomes:[q.options[choice]===expected]};
