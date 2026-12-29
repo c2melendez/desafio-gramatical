@@ -10527,7 +10527,7 @@
       ".github/workflows/pages-docente.yml": "5cc14437b6e8d2563f92bfb4b3a3694e13dea82173911ce3abf8ccbc21414344",
       "docs/m0-contract-lock.json": "ba759fc712375a64373af6edffe22a1bde2ae53d8467c5556a4c9863554f9078",
       "qa/certification/rdg/cn-games.mjs": "7747e1d633ef72d1f832a865b6341a16b5bf943a2f2f77c11968f2467def42f5",
-      "qa/certification/rdg/continuity-v244.json": "14ef29128b194c1167f9e8fc52158ee236f5bf0fd94522163d12b310e2a9e6d2",
+      "qa/certification/rdg/continuity-v244.json": "7c1b919c5fd2900df8d6baed5d2a646b88106d5761a2f41556835d56519875c9",
       "qa/certification/rdg/criterion-impact.mjs": "071c876c4a53452ff123c23eb41b277526702b22b8523d848d87cbc33ca16e93",
       "qa/certification/rdg/route-scope-compatibility.mjs": "ca1155c8cfae3383238d4d20ea9eda475eb364f617cd736347ffc960fc9b3605",
       "qa/certification/semantic-lineage.mjs": "7544671936c60b62187aebfe490587de4bb90df756c770e83b6ed910d0fcfafe",
@@ -10542,7 +10542,14 @@
       "src/lib/rdg/connectors-candidate.ts": "b564666b952f30dac39cd737440c87d6d58bce5caeaa4eaab8dcbd4e87cf4e38",
       "qa/certification/rdg/plans/ESPANOL-03-Conectores.json": "55afefa6b1386e0ea862f2d41d1c8e9b1dc2c82f82fd2a377b5e44105f349a4a",
       "src/test/connectors-plan.test.ts": "0a66c6156977335d264e3ac6142fa64e2a23fff994fab72a6df725788f6a600c",
-      "qa/certification/rdg/plans/ESPANOL-03-Conectores-R1.json": "ce34a554e980548eac4267a079ae9adf1cc89827b7000e1284b44c9efb5d7300"
+      "qa/certification/rdg/plans/ESPANOL-03-Conectores-R1.json": "ce34a554e980548eac4267a079ae9adf1cc89827b7000e1284b44c9efb5d7300",
+      "qa/certification/rdg/incremental-index.mjs": "0c9a36c78075be2406e76ec3b021ff00db15ae90e16d86b964123fa2a899a824",
+      "qa/certification/rdg/cn-admission.mjs": "e1f827df5b8e10406fcb5157c29ec27a19708c00a14f9ec7d28a198225ff755f",
+      "qa/certification/rdg/evidence/ESPANOL-03-Conectores-450-pass.json": "e80d9837ca9064230f516901b3925af67695a5de0797617517109b850c0c387a",
+      "qa/certification/rdg/selections/ESPANOL-03-Conectores-450.json": "e058c186f2ddb6145d9d104a7623d88f5a51a550a353023ee415bab4b3a9bfb1",
+      "qa/certification/rdg/contracts/ESPANOL-03-Conectores-R1.json": "62150c3c6342d90bd8cea9de89df7426c4606882a4de73147c2cd39505df0041",
+      "qa/certification/rdg/evidence/ESPANOL-03-Conectores-R1-pages.json": "0926e828fd0893efdaca143e3d2922657b74ddafc766252bf47b2ca0db37a225",
+      "src/test/connectors-c09.test.ts": "8d27ff9d83c2aefc6ffe01516532a134c5a73547369dca801e859d227f87db51"
     },
     "contract_qa": {
       "run": 52398595690,
@@ -10577,6 +10584,13 @@
       "history": [
         "29 dic · CN-PC-01 · #636 ef672a15 · 52621656521 falló en el control v7.8.1. Reproducido checkpoint plan hash mismatch en v235. Se conserva el plan de #396 y se liga el mapa corregido a R1 en v244. Verificar ambos lectores y la regresión de CI. Sin alta por este cambio."
       ]
+    },
+    "e1_lineage": {
+      "prior_digest": "5c78b36941ac81f048b1ef013d98059cf85e50de2f9fba9016e1467e1c5bcd20",
+      "prior_sources": {
+        "qa/certification/rdg/continuity-v244.json": "14ef29128b194c1167f9e8fc52158ee236f5bf0fd94522163d12b310e2a9e6d2"
+      },
+      "successor": "cn_c09_e1"
     }
   },
   "stem_revalidation_cn_m1_20261229": {
@@ -10656,6 +10670,261 @@
         "receipt": "cn_m1",
         "cohort": "Play · Repaso 3+3 y 450 Juegos"
       }
+    }
+  },
+  "cn_c09_e1": {
+    "date": "2026-12-29",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "consumer": "AP",
+    "branch": "main",
+    "observed_sha": "cb9c5419fb1c6b8ccddf1b398aa63ac37a3e0988",
+    "authority": "ADM/STEM v2.2 · 7.11",
+    "scope": "ESPANOL-03-CONECTORES",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "receipt": "https://github.com/c2melendez/academia-paa-phuma/blob/70cbbdf08213a4413bd2c29ebd29186f8f420a2b/qa/certification/evidence/ADM-ESPANOL-03-cn-c09-pages-e1.json",
+    "sha256": "96407390de2ba4fc71b09b4759a46ae1ed1d9ed3c72293c9e892f3a0f39121a4",
+    "cohort": "b448e6306177104c49aca969194505e25b92cf29608251b13e575c73aa042d8f",
+    "checkout": "cb9c5419fb1c6b8ccddf1b398aa63ac37a3e0988",
+    "ci": 52624939345,
+    "pages": 52626284996,
+    "artifact": 18189198143,
+    "baseline": 18188772197,
+    "queue": [
+      450,
+      0
+    ],
+    "individual_decisions": 450,
+    "new_pass": 450,
+    "publication_delta": 0,
+    "publication_basis": "Bancos visibles en M1. M2 acredita las decisiones individuales contra el contenido ya publicado.",
+    "coordinator": {
+      "run": 52398595690,
+      "attempt": 2,
+      "artifact": 18156969371,
+      "observation": 18159885061,
+      "policy": 18157444784,
+      "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+      "head": "ec37920fe21519219f08882cc0ce9d0c6b63dcd9",
+      "contract": "INTEROPERABILITY_VERIFIED",
+      "prior_cells": [
+        {
+          "stem": "STEM-01",
+          "state": "PARCIAL",
+          "vigence": "REVALIDACIÓN PENDIENTE"
+        },
+        {
+          "stem": "STEM-02",
+          "state": "PARCIAL",
+          "vigence": "PARCIAL"
+        },
+        {
+          "stem": "STEM-03",
+          "state": "PARCIAL",
+          "vigence": "PARCIAL"
+        },
+        {
+          "stem": "STEM-04",
+          "state": "PARCIAL",
+          "vigence": "REVALIDACIÓN PENDIENTE"
+        },
+        {
+          "stem": "STEM-05",
+          "state": "PARCIAL",
+          "vigence": "PARCIAL"
+        },
+        {
+          "stem": "STEM-06",
+          "state": "PARCIAL",
+          "vigence": "PARCIAL"
+        },
+        {
+          "stem": "STEM-07",
+          "state": "PARCIAL",
+          "vigence": "PARCIAL"
+        },
+        {
+          "stem": "STEM-08",
+          "state": "PARCIAL",
+          "vigence": "PARCIAL"
+        },
+        {
+          "stem": "STEM-09",
+          "state": "PARCIAL",
+          "vigence": "PARCIAL"
+        },
+        {
+          "stem": "STEM-10",
+          "state": "PARCIAL",
+          "vigence": "PARCIAL"
+        },
+        {
+          "stem": "STEM-11",
+          "state": "PARCIAL",
+          "vigence": "PARCIAL"
+        },
+        {
+          "stem": "STEM-12",
+          "state": "PARCIAL",
+          "vigence": "PARCIAL"
+        },
+        {
+          "stem": "STEM-13",
+          "state": "PARCIAL",
+          "vigence": "PARCIAL"
+        },
+        {
+          "stem": "STEM-14",
+          "state": "PARCIAL",
+          "vigence": "PARCIAL"
+        },
+        {
+          "stem": "STEM-15",
+          "state": "PARCIAL",
+          "vigence": "PARCIAL"
+        }
+      ],
+      "projection": "STEM-05 · 18156969371 tiene 40+35 pares únicos pero las 15 celdas UNI indican 0a59a638 en vez de fdc7677b. stem_sync.py rechazó la matriz y se conservó la anterior. 11 pruebas del sincronizador. Solicitar al coordinador corregir la identidad del consumidor y proyectar un recibo válido. SIM requiere revisión de scripts/qa-module.mjs. Sin transferencia de vigencia."
+    },
+    "pace": {
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+      "members": [
+        {
+          "line": "ADM",
+          "scope": "ESPANOL-03/Conectores",
+          "repository": "c2melendez/academia-paa-phuma",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "2a6c9c718d1d3fc2ad979fe8fca05284c860d967a144198607c82da6f801f8c3",
+          "denominator": 168,
+          "before_sha": "03580d6f21b5a77abbcd951057244207f55ece82",
+          "after_sha": "03580d6f21b5a77abbcd951057244207f55ece82",
+          "start": "2026-12-29T21:36:31Z",
+          "end": "2026-12-29T22:23:45.963665+00:00",
+          "evidence_ref": "qa/certification/evidence/ADM-ESPANOL-03-cn-c09-pages-e1.json",
+          "added": 168,
+          "revoked": 0,
+          "net": 168,
+          "coverage": 1.0,
+          "wall_hours": 0.7874899069444445,
+          "rate_wall": 213.33606757178666,
+          "rate_active": null,
+          "baseline": null,
+          "rate_basis": "rate_wall",
+          "signals": [],
+          "decision": "COMPLETE_COHORT",
+          "comparable_windows": 1,
+          "history_boundary": "START_OF_HISTORY",
+          "accepted_count": 168,
+          "remaining_in_cohort": 0
+        },
+        {
+          "line": "ADM",
+          "scope": "ESPANOL-03/Conectores",
+          "repository": "c2melendez/desafio-gramatical",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "57c476e6f043e1f0ee419503f4e1d82cd45a1a774307c2d07b7e2c8cf37670fe",
+          "denominator": 450,
+          "before_sha": "cb9c5419fb1c6b8ccddf1b398aa63ac37a3e0988",
+          "after_sha": "cb9c5419fb1c6b8ccddf1b398aa63ac37a3e0988",
+          "start": "2026-12-29T22:12:12Z",
+          "end": "2026-12-29T22:23:45.963665+00:00",
+          "evidence_ref": "qa/certification/rdg/continuity-v244.json",
+          "added": 450,
+          "revoked": 0,
+          "net": 450,
+          "coverage": 1.0,
+          "wall_hours": 0.19276768472222222,
+          "rate_wall": 2334.416168604447,
+          "rate_active": null,
+          "baseline": null,
+          "rate_basis": "rate_wall",
+          "signals": [],
+          "decision": "COMPLETE_COHORT",
+          "comparable_windows": 1,
+          "history_boundary": "START_OF_HISTORY",
+          "accepted_count": 450,
+          "remaining_in_cohort": 0
+        }
+      ],
+      "pairs": [
+        {
+          "line": "ADM",
+          "scope": "ESPANOL-03/Conectores",
+          "criterion": "C09/7.11",
+          "coverage_floor": 1.0,
+          "gap": 0.0,
+          "decision": "CONTINUE_PAIR",
+          "lagging": null
+        }
+      ],
+      "decision": "REVIEW_SIGNALS",
+      "sac": [
+        {
+          "line": "ADM",
+          "repository": "c2melendez/academia-paa-phuma",
+          "scope": "ESPANOL-03/Conectores",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "2a6c9c718d1d3fc2ad979fe8fca05284c860d967a144198607c82da6f801f8c3",
+          "before_sha": "03580d6f21b5a77abbcd951057244207f55ece82",
+          "after_sha": "03580d6f21b5a77abbcd951057244207f55ece82",
+          "start": "2026-12-29T21:36:31Z",
+          "end": "2026-12-29T22:23:45.963665+00:00",
+          "evidence_ref": "qa/certification/evidence/ADM-ESPANOL-03-cn-c09-pages-e1.json",
+          "signals": [],
+          "action": "CONTINUE",
+          "continue_independent": null,
+          "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+        },
+        {
+          "line": "ADM",
+          "repository": "c2melendez/desafio-gramatical",
+          "scope": "ESPANOL-03/Conectores",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "57c476e6f043e1f0ee419503f4e1d82cd45a1a774307c2d07b7e2c8cf37670fe",
+          "before_sha": "cb9c5419fb1c6b8ccddf1b398aa63ac37a3e0988",
+          "after_sha": "cb9c5419fb1c6b8ccddf1b398aa63ac37a3e0988",
+          "start": "2026-12-29T22:12:12Z",
+          "end": "2026-12-29T22:23:45.963665+00:00",
+          "evidence_ref": "qa/certification/rdg/continuity-v244.json",
+          "signals": [],
+          "action": "CONTINUE",
+          "continue_independent": null,
+          "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+        }
+      ]
+    },
+    "finding": "29 dic 2026 · ADM AP · Conectores · c2melendez/desafio-gramatical main cb9c5419fb1c6b8ccddf1b398aa63ac37a3e0988 · ADM/STEM v2.2 · H11-10/H14-03 · 7.11 REVIEW_FULL_NATIVE_SCOPE. CN-PC-01 · 324 desajustes de objetivo y 62 casos de ejemplificación. Puente en CN-A3 y mapa corregido. Repaso 3+3 en cuatro perfiles y 450 Juegos, 900 observaciones, 4.200 recorridos. CN-C02-01 y CN-STEM03-01 · conservar el control de linaje y los pines del flujo de Pages de #635. CI 52624939345, Pages 52626284996, artefacto 18189198143. E1 individual. Examen global deshabilitado. Dictamen docente y H físico pendientes. Revalidar integración, cola y publicación del sucesor ante cambio de contenido, fuente, contrato, índice, interfaz u oráculo. H15-03 · SAC sin tendencia comparable. Ventana local desde el push del contenido hasta el cotejo bilateral. Coste, tiempo activo y ahorro desconocidos. Coordinador 52398595690 intento 2, sin ventana conjunta. Proyección pendiente por identidad de UNI.",
+    "projection": "PENDING",
+    "tests": "vitest run src/test/connectors-plan.test.ts src/test/connectors-c09.test.ts",
+    "pair_sha256": "7311e382b371e1c54e345dd65e7d732fdda293bae35b4e6bb6dd35e836871ada",
+    "source_blobs": {
+      ".github/workflows/pages-docente.yml": "afe8c751ed9456c170d3b3b1f59d20947e3dd2e4",
+      "docs/m0-contract-lock.json": "7a13390b04560ef41168fa2498787af08ee15ff3",
+      "qa/certification/rdg/cn-games.mjs": "694709cd114022d53d8717e78a9a863a8d46ea00",
+      "qa/certification/rdg/continuity-v244.json": "f285f3655b0167a3fad4b7fcb2cf44fcaaceaac9",
+      "qa/certification/rdg/criterion-impact.mjs": "47f2f6094e01248f21f42c7ebedcf5de4ed485a2",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "229108000293d01cb304128d710a715d2f4f2222",
+      "qa/certification/semantic-lineage.mjs": "b9aabcb88879c15a8ce2c29e8fb892d04b4f1127",
+      "scripts/audit-shared-review-browser.mjs": "83fe2afee4eb240a759e2e982fe9e3f572a496cd",
+      "scripts/rdg-shared-review-browser-entry.tsx": "8245f16b996b8accfcd4937e1551949816c372d8",
+      "src/components/games/TeacherGameReview.tsx": "216a3efa469fc41a8dc40aa5a8f778740798a553",
+      "src/components/review/ReviewEntry.tsx": "704fe0975d1565a1fc1457819580a4b9d68702cc",
+      "src/lib/connector-provider.ts": "727bdcb0de56e0641c35d67d0b5157d2c4215a67",
+      "src/lib/teacher-game-scopes.ts": "e248393b9bfef1426dc942a7d953f36cb1a016d1",
+      "src/lib/writing.ts": "4fd80bb1addf1728ac2374befd5e2e29dcc96bab",
+      "src/test/writing-games.test.ts": "967f2320381fce83c4cf2980a808480fb86f7a89",
+      "src/lib/rdg/connectors-candidate.ts": "d4ee70f74f84a5af84b1ade54ae32cf2048d1b87",
+      "qa/certification/rdg/plans/ESPANOL-03-Conectores.json": "24b4c48d051007e6f011bfe6ed000321e8681c2e",
+      "src/test/connectors-plan.test.ts": "5a818806b4ea7dd7b8e66f1886631edf2f754279",
+      "qa/certification/rdg/plans/ESPANOL-03-Conectores-R1.json": "62d6c1f77934edfc4695a88412ed917613ae7991",
+      "qa/certification/rdg/incremental-index.mjs": "09010dc239cbb770f0ac66973c86c4462ebae214",
+      "qa/certification/rdg/vocabulary-r242.mjs": "e86488d242219f982da38c7cb39104cc991029a7",
+      "qa/certification/rdg/cn-admission.mjs": "d82092467b2f0abd53d35a6c5ed961bfc89fe8a9",
+      "qa/certification/rdg/evidence/ESPANOL-03-Conectores-450-pass.json": "b112f92731fc33c1f84644a19f1d5dd2c8cdd1b7",
+      "qa/certification/rdg/selections/ESPANOL-03-Conectores-450.json": "d38fd7996cf94f3dfe2ea72005e291ef43d4b24d",
+      "qa/certification/rdg/contracts/ESPANOL-03-Conectores-R1.json": "614de17d56631ffde09c5ca3e65a7561b4647ecd",
+      "qa/certification/rdg/evidence/ESPANOL-03-Conectores-R1-pages.json": "3291d03bcf4acff023cabfae6712503b835c197c",
+      "src/test/connectors-c09.test.ts": "0f8230d12df23ba179e73c120469b119c2fc3ae7"
     }
   }
 }

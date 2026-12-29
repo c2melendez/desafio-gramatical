@@ -1,0 +1,52 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-03",
+  "revision": "1",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Redacción",
+    "subtopic": "Conectores"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+  "plan_path": "qa/certification/rdg/plans/ESPANOL-03-Conectores-R1.json",
+  "plan_sha256": "ce34a554e980548eac4267a079ae9adf1cc89827b7000e1284b44c9efb5d7300",
+  "data_path": "src/lib/rdg/connectors-candidate.ts",
+  "data_sha256": "b564666b952f30dac39cd737440c87d6d58bce5caeaa4eaab8dcbd4e87cf4e38",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "qa/certification/rdg/plans/ESPANOL-03-Conectores-R1.json": "ce34a554e980548eac4267a079ae9adf1cc89827b7000e1284b44c9efb5d7300",
+    "src/lib/rdg/connectors-candidate.ts": "b564666b952f30dac39cd737440c87d6d58bce5caeaa4eaab8dcbd4e87cf4e38",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "8906d0477bb9a4bc18e542ba529ba72fe6786e993c0cee4addf96e61743c4897",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+  },
+  "objective_ids": [
+    "CN-01",
+    "CN-02",
+    "CN-03"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-03-Conectores-R1-pages.json",
+  "readiness_limit": "Tres objetivos y tres transferencias sin pistas. Evidencia de ruta y consumo. No concede admisión, dictamen docente ni equivalencia psicométrica.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 52624939345,
+    "ci": "SUCCESS",
+    "tested_sha": "cb9c5419fb1c6b8ccddf1b398aa63ac37a3e0988",
+    "head_sha": "cb9c5419fb1c6b8ccddf1b398aa63ac37a3e0988",
+    "event": "push",
+    "browser_artifact": 18187829133,
+    "browser_artifact_sha256": "3192b5847c42470951a372eb719308bcb863c808c107374a2e6825a67a92f732",
+    "pages_run": 52626284996,
+    "pages_deploy_job": 162854270010,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "cb9c5419fb1c6b8ccddf1b398aa63ac37a3e0988",
+    "observed_browser_evidence_sha256": "0926e828fd0893efdaca143e3d2922657b74ddafc766252bf47b2ca0db37a225"
+  }
+}
