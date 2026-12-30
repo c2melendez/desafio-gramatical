@@ -1,0 +1,871 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MATEMATICAS-04",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "matematicas",
+    "topic": "Estadística y probabilidad",
+    "subtopic": "Promedios"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "matematicas",
+        "topic": "Estadística y probabilidad",
+        "subtopic": "Promedios"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            55,
+            56
+          ],
+          "finding": "Guía UNAH 2026, preguntas 33 y 34. La primera usa el peso promedio de cajas. La segunda menciona salarios y dispersión. Dos extremos no determinan la media de un conjunto, por lo que aquí se especifican todos los datos o tamaños de grupo. Se conserva el formato de cuatro opciones."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-03",
+          "finding": "Reutiliza decisión registrada para ejemplos resueltos y representaciones; no nueva investigación.",
+          "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "AV-01",
+          "statement": "Interpretar la media como reparto equitativo.",
+          "operation": "Sumar los valores y dividir por el número de observaciones, incluidos los ceros.",
+          "depth": "Reparto directo",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "AV-02",
+          "statement": "Predecir el efecto de sustituir datos.",
+          "operation": "Restar el valor anterior y sumar el correcto antes de repartir entre el mismo número de registros.",
+          "depth": "Sustitución de valores",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "AV-03",
+          "statement": "Combinar medias con tamaños distintos.",
+          "operation": "Reconstruir el total de cada grupo multiplicando su media por su tamaño y dividir la suma entre todos los participantes.",
+          "depth": "Agregación ponderada",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "Sumar los valores y dividir por el número de observaciones, incluidos los ceros.",
+        "Restar el valor anterior y sumar el correcto antes de repartir entre el mismo número de registros.",
+        "Reconstruir el total de cada grupo multiplicando su media por su tamaño y dividir la suma entre todos los participantes."
+      ],
+      "bridges": [
+        "Con 1, 2 y 9 fichas hay 12 en total. Al formar tres grupos iguales quedan 4 en cada uno. Las 4 fichas no eran un dato inicial.",
+        "Con 4, 5 y 6 la media es 5. Sustituir el 5 por 8 añade 3 al total de 15. El nuevo total de 18 entre tres da 6.",
+        "Dos lectores con media de 4 páginas suman 8. Tres con media de 9 suman 27. En conjunto son 35 páginas entre 5 personas, es decir, 7 por lector."
+      ],
+      "common_errors": [
+        "Dividiste solo entre las cajas ocupadas.",
+        "12 es el total antes del reparto.",
+        "5 es el dato central al ordenar, pero tres grupos de 5 exigirían 15 libros.",
+        "6 corresponde al registro sin corregir.",
+        "Sumaste toda la diferencia a la media en lugar de repartirla.",
+        "9 es la nueva lectura individual.",
+        "9 da el mismo peso a dos equipos de tamaños distintos.",
+        "Sumar las medias ignora los tamaños.",
+        "60 es el total sin repartir."
+      ],
+      "activities": [
+        {
+          "id": "AV-A1",
+          "objective_ids": [
+            "AV-01"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Predecir el resultado, abrir un ejemplo si hace falta y contrastar el total después de elegir.",
+          "representation": "Tabla textual de cantidades, total reconstruido y número de observaciones. Repartir sin perder",
+          "prompt": "Tres cajas contienen 0, 5 y 7 libros. Si se redistribuyen por igual, ¿cuántos quedan por caja?",
+          "expected_reasoning": "12 libros entre 3 cajas dan 4. Tres grupos de 4 recuperan los 12 libros.",
+          "feedback": "Dividiste solo entre las cajas ocupadas. 12 es el total antes del reparto. 5 es el dato central al ordenar, pero tres grupos de 5 exigirían 15 libros.",
+          "help": "Cuenta también los recipientes vacíos.",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        },
+        {
+          "id": "AV-A2",
+          "objective_ids": [
+            "AV-02"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Predecir el resultado, abrir un ejemplo si hace falta y contrastar el total después de elegir.",
+          "representation": "Tabla textual de cantidades, total reconstruido y número de observaciones. Corregir una lectura",
+          "prompt": "Se registraron 3, 7 y 8 minutos. El 3 debía ser 9. ¿Cuál es la media corregida en minutos?",
+          "expected_reasoning": "La suma pasa de 18 a 24 al añadir 6. Siguen siendo tres tiempos y 24 entre 3 da 8.",
+          "feedback": "6 corresponde al registro sin corregir. Sumaste toda la diferencia a la media en lugar de repartirla. 9 es la nueva lectura individual.",
+          "help": "Distingue una sustitución de una observación nueva.",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        },
+        {
+          "id": "AV-A3",
+          "objective_ids": [
+            "AV-03"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Predecir el resultado, abrir un ejemplo si hace falta y contrastar el total después de elegir.",
+          "representation": "Tabla textual de cantidades, total reconstruido y número de observaciones. Reunir grupos",
+          "prompt": "Dos equipos de 2 y 4 personas promedian 6 y 12 puntos por persona, respectivamente. ¿Cuál es la media conjunta por persona?",
+          "expected_reasoning": "Los totales son 12 y 48. Los 60 puntos entre 6 personas dan 10.",
+          "feedback": "9 da el mismo peso a dos equipos de tamaños distintos. Sumar las medias ignora los tamaños. 60 es el total sin repartir.",
+          "help": "Cada persona tiene el mismo peso. ¿Cuántas representa cada media?",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        }
+      ],
+      "worked_examples": [
+        "Con 1, 2 y 9 fichas hay 12 en total. Al formar tres grupos iguales quedan 4 en cada uno. Las 4 fichas no eran un dato inicial.",
+        "Con 4, 5 y 6 la media es 5. Sustituir el 5 por 8 añade 3 al total de 15. El nuevo total de 18 entre tres da 6.",
+        "Dos lectores con media de 4 páginas suman 8. Tres con media de 9 suman 27. En conjunto son 35 páginas entre 5 personas, es decir, 7 por lector."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "Un ciclista recorrió 7, 0, 8 y 5 km en cuatro días. ¿Cuál fue su media diaria en km?",
+          "solution": "5 unidades por observación.",
+          "oracle": "Los cuatro días cuentan. La suma es 20 km y 20 dividido entre 4 da 5 km diarios.",
+          "objective_ids": [
+            "AV-01"
+          ]
+        },
+        {
+          "prompt": "En cuatro turnos se anotaron 8, 10, 14 y 16 piezas. El último recuento era 12. ¿Qué promedio por turno corresponde?",
+          "solution": "11 unidades por observación.",
+          "oracle": "El total de 48 pierde 4. Los 44 artículos entre cuatro turnos dan 11 por turno.",
+          "objective_ids": [
+            "AV-02"
+          ]
+        },
+        {
+          "prompt": "Tres parcelas producen en promedio 5 sacos cada una y otras siete promedian 15. ¿Cuál es la media de sacos por parcela en el conjunto?",
+          "solution": "12 unidades por observación.",
+          "oracle": "Las producciones suman 3 × 5 + 7 × 15 = 120. Entre 10 parcelas corresponden 12 sacos por parcela.",
+          "objective_ids": [
+            "AV-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "AV-01"
+          ],
+          "operation": "Juzgar afirmaciones desde el registro numérico. Sumar los valores y dividir por el número de observaciones, incluidos los ceros."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "AV-01"
+          ],
+          "operation": "Elegir una media y comprobar su total. Sumar los valores y dividir por el número de observaciones, incluidos los ceros."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "AV-01"
+          ],
+          "operation": "Reconstruir el total y después la media. Sumar los valores y dividir por el número de observaciones, incluidos los ceros."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "AV-02"
+          ],
+          "operation": "Juzgar afirmaciones desde el registro numérico. Restar el valor anterior y sumar el correcto antes de repartir entre el mismo número de registros."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "AV-02"
+          ],
+          "operation": "Elegir una media y comprobar su total. Restar el valor anterior y sumar el correcto antes de repartir entre el mismo número de registros."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "AV-02"
+          ],
+          "operation": "Reconstruir el total y después la media. Restar el valor anterior y sumar el correcto antes de repartir entre el mismo número de registros."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "AV-03"
+          ],
+          "operation": "Juzgar afirmaciones desde el registro numérico. Reconstruir el total de cada grupo multiplicando su media por su tamaño y dividir la suma entre todos los participantes."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "AV-03"
+          ],
+          "operation": "Elegir una media y comprobar su total. Reconstruir el total de cada grupo multiplicando su media por su tamaño y dividir la suma entre todos los participantes."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "AV-03"
+          ],
+          "operation": "Reconstruir el total y después la media. Reconstruir el total de cada grupo multiplicando su media por su tamaño y dividir la suma entre todos los participantes."
+        }
+      ],
+      "acceptance": [
+        "Diseño candidato para revisión; comprobar en P1 teclado, móvil, feedback causal, apoyo voluntario, transferencia sin pistas y regreso con avance persistente.",
+        "La forma específica y la correspondencia por ID en Estudio y Simulacro siguen en REVIEW. C09 requiere comparar los bancos observables y las plazas exclusivas."
+      ],
+      "external_research": {
+        "status": "LIMITADA",
+        "searches": [
+          {
+            "query": "site:illustrativemathematics.org mean fair share leveling out data",
+            "date": "2026-12-30",
+            "channel": "Búsqueda web y lectura parcial del recurso",
+            "results_reviewed": 1,
+            "finding": "El reparto permite visualizar que cambiar la distribución mantiene el total."
+          },
+          {
+            "query": "media aritmética sumar dividir datos ejemplo site:edu.xunta.gal",
+            "date": "2026-12-30",
+            "channel": "Búsqueda web y lectura parcial del recurso",
+            "results_reviewed": 1,
+            "finding": "La media con frecuencias requiere contabilizar cuántas veces interviene cada valor."
+          }
+        ],
+        "resources": [
+          {
+            "id": "reparto-im",
+            "url": "https://cms-assets.illustrativemathematics.org/irkpf3k2vplvfc9nwempdc9gsfgj",
+            "title": "Unit 8, Lesson 9",
+            "producer": "Illustrative Mathematics",
+            "lineage": "reparto-im",
+            "kind": "APUNTES",
+            "scope": "DISCIPLINAR",
+            "access": "PARCIAL",
+            "locator": "Página 1, interpretación del reparto",
+            "finding": "El reparto permite visualizar que cambiar la distribución mantiene el total.",
+            "quality": "Referencia escolar de acceso público para contrastar el razonamiento.",
+            "limitations": "Consulta parcial. No establece cupos, nivel oficial ni aprobación de PHUMA.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "media-xunta",
+            "url": "https://centros.edu.xunta.gal/iesbarro/aulavirtual/pluginfile.php/1148/mod_resource/content/2/Resumen_Estadistica_4ESOAPLIC.pdf",
+            "title": "Estadística",
+            "producer": "IES Barro, material alojado por Xunta de Galicia",
+            "lineage": "media-xunta",
+            "kind": "APUNTES",
+            "scope": "DISCIPLINAR",
+            "access": "PARCIAL",
+            "locator": "Página 11, medidas de centralización",
+            "finding": "La media con frecuencias requiere contabilizar cuántas veces interviene cada valor.",
+            "quality": "Referencia escolar de acceso público para contrastar el razonamiento.",
+            "limitations": "Consulta parcial. No establece cupos, nivel oficial ni aprobación de PHUMA.",
+            "decision": "REFUERZA"
+          }
+        ],
+        "coverage_note": "Reparto equitativo, sustitución y combinación de medias. La guía ancla el concepto pero no documenta la dificultad de cada familia.",
+        "stop_reason": "Existen dos contrastes para enseñar el concepto. Falta acreditar por ID la transferencia, la interfaz y el cierre bilateral.",
+        "limitations": "No hay inferencia sobre frecuencia, equivalencia de niveles ni eficacia. La fuente secundaria se usa solo para corroborar fundamentos.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "reparto-im",
+              "media-xunta"
+            ],
+            "operation": "Interpretar la media como reparto equitativo.",
+            "reasoning_steps": "Sumar los valores y dividir por el número de observaciones, incluidos los ceros.",
+            "prerequisites": "Sumar enteros y contar observaciones.",
+            "representations": "Tabla textual de cantidades, total reconstruido y número de observaciones. Repartir sin perder",
+            "reading_load": "Breve; mayor cuando hay dos observaciones y se debe acotar la conclusión.",
+            "distractors": "Dividiste solo entre las cajas ocupadas. 12 es el total antes del reparto. 5 es el dato central al ordenar, pero tres grupos de 5 exigirían 15 libros.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "Con 1, 2 y 9 fichas hay 12 en total. Al formar tres grupos iguales quedan 4 en cada uno. Las 4 fichas no eran un dato inicial.",
+            "decision": "Cuatro alternativas y un cálculo comprobable. La dificultad relativa depende del número de transformaciones."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "reparto-im",
+              "media-xunta"
+            ],
+            "operation": "Predecir el efecto de sustituir datos.",
+            "reasoning_steps": "Restar el valor anterior y sumar el correcto antes de repartir entre el mismo número de registros.",
+            "prerequisites": "Reconocer total y cantidad de registros.",
+            "representations": "Tabla textual de cantidades, total reconstruido y número de observaciones. Corregir una lectura",
+            "reading_load": "Breve; mayor cuando hay dos observaciones y se debe acotar la conclusión.",
+            "distractors": "6 corresponde al registro sin corregir. Sumaste toda la diferencia a la media en lugar de repartirla. 9 es la nueva lectura individual.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Con 4, 5 y 6 la media es 5. Sustituir el 5 por 8 añade 3 al total de 15. El nuevo total de 18 entre tres da 6.",
+            "decision": "Cuatro alternativas y un cálculo comprobable. La dificultad relativa depende del número de transformaciones."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "reparto-im",
+              "media-xunta"
+            ],
+            "operation": "Combinar medias con tamaños distintos.",
+            "reasoning_steps": "Reconstruir el total de cada grupo multiplicando su media por su tamaño y dividir la suma entre todos los participantes.",
+            "prerequisites": "Multiplicar y distinguir total de media.",
+            "representations": "Tabla textual de cantidades, total reconstruido y número de observaciones. Reunir grupos",
+            "reading_load": "Breve; mayor cuando hay dos observaciones y se debe acotar la conclusión.",
+            "distractors": "9 da el mismo peso a dos equipos de tamaños distintos. Sumar las medias ignora los tamaños. 60 es el total sin repartir.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Dos lectores con media de 4 páginas suman 8. Tres con media de 9 suman 27. En conjunto son 35 páginas entre 5 personas, es decir, 7 por lector.",
+            "decision": "Cuatro alternativas y un cálculo comprobable. La dificultad relativa depende del número de transformaciones."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "AV-01"
+            ],
+            "resource_ids": [
+              "reparto-im",
+              "media-xunta"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Sumar los valores y dividir por el número de observaciones, incluidos los ceros. Contrastar reparto y total conservado antes de la transferencia."
+          },
+          {
+            "objective_ids": [
+              "AV-02"
+            ],
+            "resource_ids": [
+              "reparto-im",
+              "media-xunta"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Restar el valor anterior y sumar el correcto antes de repartir entre el mismo número de registros. Contrastar reparto y total conservado antes de la transferencia."
+          },
+          {
+            "objective_ids": [
+              "AV-03"
+            ],
+            "resource_ids": [
+              "reparto-im",
+              "media-xunta"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Reconstruir el total de cada grupo multiplicando su media por su tamaño y dividir la suma entre todos los participantes. Contrastar reparto y total conservado antes de la transferencia."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-03",
+            "study_type": "Guía práctica WWC; página de recomendaciones consultada.",
+            "population": "K–12 y postsecundaria; tamaños individuales no verificados.",
+            "context": "Ciencias y otras áreas de alto contenido.",
+            "findings": "Evidencia moderada para ejemplos alternados y gráficos con explicaciones; mínima para preguntas previas; fuerte para recuperación y preguntas explicativas.",
+            "contradictions": "No se verificaron estudios individuales ni contradicciones; recomendaciones de fuerza distinta.",
+            "confidence": "Moderada para decisión general, no eficacia ADM.",
+            "topic": "Ejemplos y representaciones.",
+            "decision": "Reutilizar la evidencia consultada el 2026-12-03 para ejemplos, representaciones y retirada de ayudas; no inferir eficacia de Operaciones.",
+            "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "AV-01-familia",
+            "objective_ids": [
+              "AV-01"
+            ],
+            "observable": "Interpretar la media como reparto equitativo.",
+            "depth": "Sumar los valores y dividir por el número de observaciones, incluidos los ceros.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "Sumar los valores y dividir por el número de observaciones, incluidos los ceros.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "Dividiste solo entre las cajas ocupadas. 12 es el total antes del reparto. 5 es el dato central al ordenar, pero tres grupos de 5 exigirían 15 libros.",
+            "worked_example": "Con 1, 2 y 9 fichas hay 12 en total. Al formar tres grupos iguales quedan 4 en cada uno. Las 4 fichas no eran un dato inicial.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "Los cuatro días cuentan. La suma es 20 km y 20 dividido entre 4 da 5 km diarios.",
+            "transfer": "AV-T1",
+            "review": "Cuenta también los recipientes vacíos.",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Comprobar el total ayuda a descartar una media incompatible con el grupo.",
+            "indicator": "Recuperar el total del nuevo contexto y resolver sin ayudas. Sin medición empírica.",
+            "representation": "Tabla textual de cantidades, total reconstruido y número de observaciones. Repartir sin perder",
+            "representation_limit": "La relación completa debe quedar en texto para que la decisión no dependa del tamaño de pantalla.",
+            "sequence_rationale": "Comparar evidencia, modelar la justificación, practicar y probar en otro contexto sin apoyos.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Sumar enteros y contar observaciones.",
+                "depth": "Reconocimiento",
+                "provenance": "AV-A1",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "Sumar los valores y dividir por el número de observaciones, incluidos los ceros.",
+                "depth": "Comprensión",
+                "provenance": "AV-A1"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Con 1, 2 y 9 fichas hay 12 en total. Al formar tres grupos iguales quedan 4 en cada uno. Las 4 fichas no eran un dato inicial.",
+                "depth": "Contraste",
+                "provenance": "AV-A1"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Interpretar la media como reparto equitativo.",
+                "depth": "Aplicación",
+                "provenance": "AV-A1"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "Un ciclista recorrió 7, 0, 8 y 5 km en cuatro días. ¿Cuál fue su media diaria en km?",
+                "depth": "Transferencia",
+                "provenance": "AV-A1"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "AV-A1",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "AV-A1",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "AV-A1",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "AV-A1",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Relaciona media y total sin depender de un diagrama.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Tabla opcional de total y cantidad de datos, con ejemplo de reparto. Retirar ambos apoyos al transferir.",
+                "learning": "Conecta total y cantidad con la media por observación.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Hace visible por qué una asociación corresponde al registro seleccionado.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "matriz",
+            "selection_reason": "Reutiliza el organizador de Célula y Genética para distinguir observaciones con un equivalente textual y sin añadir pasos al caso autónomo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          },
+          {
+            "id": "AV-02-familia",
+            "objective_ids": [
+              "AV-02"
+            ],
+            "observable": "Predecir el efecto de sustituir datos.",
+            "depth": "Restar el valor anterior y sumar el correcto antes de repartir entre el mismo número de registros.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "Restar el valor anterior y sumar el correcto antes de repartir entre el mismo número de registros.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "6 corresponde al registro sin corregir. Sumaste toda la diferencia a la media en lugar de repartirla. 9 es la nueva lectura individual.",
+            "worked_example": "Con 4, 5 y 6 la media es 5. Sustituir el 5 por 8 añade 3 al total de 15. El nuevo total de 18 entre tres da 6.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "El total de 48 pierde 4. Los 44 artículos entre cuatro turnos dan 11 por turno.",
+            "transfer": "AV-T2",
+            "review": "Distingue una sustitución de una observación nueva.",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Comprobar el total ayuda a descartar una media incompatible con el grupo.",
+            "indicator": "Recuperar el total del nuevo contexto y resolver sin ayudas. Sin medición empírica.",
+            "representation": "Tabla textual de cantidades, total reconstruido y número de observaciones. Corregir una lectura",
+            "representation_limit": "La relación completa debe quedar en texto para que la decisión no dependa del tamaño de pantalla.",
+            "sequence_rationale": "Comparar evidencia, modelar la justificación, practicar y probar en otro contexto sin apoyos.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer total y cantidad de registros.",
+                "depth": "Reconocimiento",
+                "provenance": "AV-A2",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "Restar el valor anterior y sumar el correcto antes de repartir entre el mismo número de registros.",
+                "depth": "Comprensión",
+                "provenance": "AV-A2"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Con 4, 5 y 6 la media es 5. Sustituir el 5 por 8 añade 3 al total de 15. El nuevo total de 18 entre tres da 6.",
+                "depth": "Contraste",
+                "provenance": "AV-A2"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Predecir el efecto de sustituir datos.",
+                "depth": "Aplicación",
+                "provenance": "AV-A2"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "En cuatro turnos se anotaron 8, 10, 14 y 16 piezas. El último recuento era 12. ¿Qué promedio por turno corresponde?",
+                "depth": "Transferencia",
+                "provenance": "AV-A2"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "AV-A2",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "AV-A2",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "AV-A2",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "AV-A2",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Relaciona media y total sin depender de un diagrama.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Tabla opcional de total y cantidad de datos, con ejemplo de reparto. Retirar ambos apoyos al transferir.",
+                "learning": "Conecta total y cantidad con la media por observación.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Hace visible por qué una asociación corresponde al registro seleccionado.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "matriz",
+            "selection_reason": "Reutiliza el organizador de Célula y Genética para distinguir observaciones con un equivalente textual y sin añadir pasos al caso autónomo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          },
+          {
+            "id": "AV-03-familia",
+            "objective_ids": [
+              "AV-03"
+            ],
+            "observable": "Combinar medias con tamaños distintos.",
+            "depth": "Reconstruir el total de cada grupo multiplicando su media por su tamaño y dividir la suma entre todos los participantes.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "Reconstruir el total de cada grupo multiplicando su media por su tamaño y dividir la suma entre todos los participantes.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "9 da el mismo peso a dos equipos de tamaños distintos. Sumar las medias ignora los tamaños. 60 es el total sin repartir.",
+            "worked_example": "Dos lectores con media de 4 páginas suman 8. Tres con media de 9 suman 27. En conjunto son 35 páginas entre 5 personas, es decir, 7 por lector.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "Las producciones suman 3 × 5 + 7 × 15 = 120. Entre 10 parcelas corresponden 12 sacos por parcela.",
+            "transfer": "AV-T3",
+            "review": "Cada persona tiene el mismo peso. ¿Cuántas representa cada media?",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Comprobar el total ayuda a descartar una media incompatible con el grupo.",
+            "indicator": "Recuperar el total del nuevo contexto y resolver sin ayudas. Sin medición empírica.",
+            "representation": "Tabla textual de cantidades, total reconstruido y número de observaciones. Reunir grupos",
+            "representation_limit": "La relación completa debe quedar en texto para que la decisión no dependa del tamaño de pantalla.",
+            "sequence_rationale": "Comparar evidencia, modelar la justificación, practicar y probar en otro contexto sin apoyos.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Multiplicar y distinguir total de media.",
+                "depth": "Reconocimiento",
+                "provenance": "AV-A3",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "Reconstruir el total de cada grupo multiplicando su media por su tamaño y dividir la suma entre todos los participantes.",
+                "depth": "Comprensión",
+                "provenance": "AV-A3"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Dos lectores con media de 4 páginas suman 8. Tres con media de 9 suman 27. En conjunto son 35 páginas entre 5 personas, es decir, 7 por lector.",
+                "depth": "Contraste",
+                "provenance": "AV-A3"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Combinar medias con tamaños distintos.",
+                "depth": "Aplicación",
+                "provenance": "AV-A3"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "Tres parcelas producen en promedio 5 sacos cada una y otras siete promedian 15. ¿Cuál es la media de sacos por parcela en el conjunto?",
+                "depth": "Transferencia",
+                "provenance": "AV-A3"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "AV-A3",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "AV-A3",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "AV-A3",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "AV-A3",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Relaciona media y total sin depender de un diagrama.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Tabla opcional de total y cantidad de datos, con ejemplo de reparto. Retirar ambos apoyos al transferir.",
+                "learning": "Conecta total y cantidad con la media por observación.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Hace visible por qué una asociación corresponde al registro seleccionado.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "matriz",
+            "selection_reason": "Reutiliza el organizador de Célula y Genética para distinguir observaciones con un equivalente textual y sin añadir pasos al caso autónomo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

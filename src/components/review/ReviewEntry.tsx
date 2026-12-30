@@ -60,6 +60,16 @@ export const teacherReviewCandidates = [
   },
   ...arithmeticReviewEntries.map(({ load, ...entry }) => ({ ...entry, Preview: reviewPreview(entry.id, load, 2) })),
   {
+    id: "promedios",
+    area: "matematicas",
+    topic: "Estadística y probabilidad",
+    title: "Promedios",
+    Preview: reviewPreview(
+      "promedios",
+      () => import("@/lib/rdg/averages-candidate").then((m) => m.AVERAGES_REVIEW),
+    ),
+  },
+  {
     id: "biomoleculas",
     area: "naturales",
     topic: "Biología",
