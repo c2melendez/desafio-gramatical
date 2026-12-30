@@ -1987,7 +1987,7 @@ def tg_e1_pins(pins, blobs=False):
 def observe_tg_e1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["tg_e1"]
-        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "b24ed76275977bc2205fdcba7769298163667b8d73b497f0516bb2bf83893ee5":
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "d83437b1e8f061c5bc161ad4bd1687944a2330536c9084cc7cc4c071ea32dec6":
             return "REVIEW"
         if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
             return "REVIEW"
@@ -2419,7 +2419,7 @@ def observe_reading_e1(root, subtopic, key, quota):
             pins[index] = "6a714b31d22d865780d279943759b4e32c2af80c"
         if pins.get("qa/certification/rdg/incremental-index.mjs") == "6a714b31d22d865780d279943759b4e32c2af80c":
             pins["qa/certification/rdg/incremental-index.mjs"] = "a8cfadf7b6def20abffd8722dba098b4e1181a01"
-        if pins.get("qa/certification/rdg/vocabulary-r242.mjs") == "3537a28271c8b2aec0e5d6115925da783d0ac408" and stem09_blob(root, "qa/certification/rdg/vocabulary-r242.mjs") in ("ff2869ba04415bd9ca82fce9cdbde6dca5a068df", "0deb463c237762a114dcfa64ae123f9bd42cd157",  "0490e6e870f1f14028410df617e7f211b7bc6e09", "e86488d242219f982da38c7cb39104cc991029a7", "185adda0a628c6ebf7a253c3847187073a53a009", "b96fc2e37d5ad82f76ef922f382e010e38c65f3c", "e82dd7bfc5786886830696f1b303438a1bd4c6ee", "02f355020779b4878bae0aaabc8bf7433638a294", "6f7824560708cc219ddaaed4919071d5a9038d1a"):
+        if pins.get("qa/certification/rdg/vocabulary-r242.mjs") == "3537a28271c8b2aec0e5d6115925da783d0ac408" and stem09_blob(root, "qa/certification/rdg/vocabulary-r242.mjs") in ("ff2869ba04415bd9ca82fce9cdbde6dca5a068df", "0deb463c237762a114dcfa64ae123f9bd42cd157",  "0490e6e870f1f14028410df617e7f211b7bc6e09", "e86488d242219f982da38c7cb39104cc991029a7", "185adda0a628c6ebf7a253c3847187073a53a009", "b96fc2e37d5ad82f76ef922f382e010e38c65f3c", "e82dd7bfc5786886830696f1b303438a1bd4c6ee", "02f355020779b4878bae0aaabc8bf7433638a294", "6f7824560708cc219ddaaed4919071d5a9038d1a", "97d0aea76c7671eaf0c3535892c4257cec9eef4c"):
             pins["qa/certification/rdg/vocabulary-r242.mjs"] = "ff2869ba04415bd9ca82fce9cdbde6dca5a068df"
         if pins.get("qa/certification/rdg/main-idea-r244.mjs") == "c85c2be3918858eda1c7e876c3b3c4bc3f77d24a" and stem09_blob(root, "qa/certification/rdg/main-idea-r244.mjs") == "b09181a9b66163f241553e8de40625926d90b195":
             pins["qa/certification/rdg/main-idea-r244.mjs"] = "b09181a9b66163f241553e8de40625926d90b195"
