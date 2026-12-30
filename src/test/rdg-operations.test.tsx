@@ -39,8 +39,13 @@ it("R5 direct review keeps transfer free of revealing assistance",async()=>{
  expect(screen.getByText("Correcto",{exact:true})).toBeInTheDocument();
 });
 function mountHistoricalR4(){render(<OperationsReview back={<a href="/">Volver a los juegos</a>}/>);}
-it("does not publish a false review for a different subtopic",async()=>{
+it("PT-H-01 opens only the requested powers review on the actual router",async()=>{
  await mount(path.replace("subtema=Operaciones","subtema=Potencias")+"&repaso=true");
+ expect(await screen.findByRole("heading",{name:"Modo Repaso: Potencias"})).toBeInTheDocument();
+ expect(screen.queryByRole("heading",{name:"Modo Repaso: Operaciones"})).not.toBeInTheDocument();
+});
+it("does not publish a false review for a different subtopic",async()=>{
+ await mount(path.replace("subtema=Operaciones","subtema=MCD%20y%20MCM")+"&repaso=true");
  expect(await screen.findByRole("heading",{name:/Elige un juego/})).toBeInTheDocument();expect(screen.queryByRole("link",{name:/Modo Repaso/})).not.toBeInTheDocument();
 });
 it("independent arithmetic oracle covers all activity and transfer keys, rejects mutated keys",()=>{

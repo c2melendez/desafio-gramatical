@@ -1,0 +1,870 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MATEMATICAS-01",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "Potencias"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "matematicas",
+        "topic": "Aritmética",
+        "subtopic": "Potencias"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            7
+          ],
+          "finding": "Guía UNAH 2026, página física 7. Aritmética y operaciones con números reales. La descomposición en potencias es una aplicación y no acredita frecuencia ni dificultad oficial."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-03",
+          "finding": "Reutiliza decisión registrada para ejemplos resueltos y representaciones; no nueva investigación.",
+          "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "PT-01",
+          "statement": "Contar factores para calcular una potencia.",
+          "operation": "El exponente indica cuántos factores iguales a la base se multiplican. Suma cualquier término exterior solo después de multiplicar.",
+          "depth": "Contar factores",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "PT-02",
+          "statement": "Encadenar productos para calcular una potencia.",
+          "operation": "Para multiplicar potencias de igual base, conserva la base y suma los exponentes. Cada etapa añade factores.",
+          "depth": "Encadenar productos",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "PT-03",
+          "statement": "Deshacer grupos para calcular una potencia.",
+          "operation": "Para elevar una potencia a otra, multiplica exponentes. Al dividir por una potencia de la misma base no nula, resta el exponente del divisor.",
+          "depth": "Deshacer grupos",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "El exponente indica cuántos factores iguales a la base se multiplican. Suma cualquier término exterior solo después de multiplicar.",
+        "Para multiplicar potencias de igual base, conserva la base y suma los exponentes. Cada etapa añade factores.",
+        "Para elevar una potencia a otra, multiplica exponentes. Al dividir por una potencia de la misma base no nula, resta el exponente del divisor."
+      ],
+      "bridges": [
+        "En un cuadrado de lado 5 hay 5 filas de 5 unidades. El cuadrado de 5 vale 25. Si se añaden 2 unidades fuera, hay 27.",
+        "El cuadrado de 3 por el cubo de 3 reúne cinco factores de 3. El resultado es 243.",
+        "El cubo del cuadrado de 2 reúne seis factores de 2. Dividirlo entre el cuadrado de 2 cancela dos factores y quedan cuatro. El resultado es 16."
+      ],
+      "common_errors": [
+        "Multiplicaste la base por el exponente en lugar de repetir la base.",
+        "Calculaste la potencia, pero falta sumar dos.",
+        "Sumaste dos a la base antes de elevarla.",
+        "Sumaste los valores de las dos potencias.",
+        "Multiplicaste los exponentes como si fueran potencias anidadas.",
+        "Hallaste el exponente, aún falta calcular la potencia.",
+        "Falta dividir entre la base.",
+        "Sumaste los exponentes de la potencia anidada antes de restar uno.",
+        "Calculaste el cubo de tres sin partir del cuadrado ni dividir al final."
+      ],
+      "activities": [
+        {
+          "id": "PT-A1",
+          "objective_ids": [
+            "PT-01"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y comprobar los factores.",
+          "representation": "Descomposición en factores y contraste con la operación abreviada. Contar factores",
+          "prompt": "Eleva 4 al cubo y suma 2 al resultado. ¿Qué valor obtienes?",
+          "expected_reasoning": "4 × 4 × 4 = 64. Al añadir 2 obtienes 66.",
+          "feedback": "Multiplicaste la base por el exponente en lugar de repetir la base. Calculaste la potencia, pero falta sumar dos. Sumaste dos a la base antes de elevarla.",
+          "help": "Escribe un factor por cada unidad del exponente.",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        },
+        {
+          "id": "PT-A2",
+          "objective_ids": [
+            "PT-02"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y comprobar los factores.",
+          "representation": "Descomposición en factores y contraste con la operación abreviada. Encadenar productos",
+          "prompt": "Multiplica dos potencias de base 2 con exponentes 3 y 2. ¿Cuánto vale el producto?",
+          "expected_reasoning": "Hay cinco factores de 2. Los grupos valen 8 y 4, cuyo producto es 32.",
+          "feedback": "Sumaste los valores de las dos potencias. Multiplicaste los exponentes como si fueran potencias anidadas. Hallaste el exponente, aún falta calcular la potencia.",
+          "help": "Cuenta los factores de los dos grupos antes de multiplicar.",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        },
+        {
+          "id": "PT-A3",
+          "objective_ids": [
+            "PT-03"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y comprobar los factores.",
+          "representation": "Descomposición en factores y contraste con la operación abreviada. Deshacer grupos",
+          "prompt": "Eleva el cuadrado de 3 al cubo y divide entre 3. ¿Cuál es el resultado?",
+          "expected_reasoning": "El cuadrado vale 9. El cubo de 9 es 729. Al dividir entre 3 quedan 243.",
+          "feedback": "Falta dividir entre la base. Sumaste los exponentes de la potencia anidada antes de restar uno. Calculaste el cubo de tres sin partir del cuadrado ni dividir al final.",
+          "help": "Cuenta los factores antes de cancelar los del divisor.",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        }
+      ],
+      "worked_examples": [
+        "En un cuadrado de lado 5 hay 5 filas de 5 unidades. El cuadrado de 5 vale 25. Si se añaden 2 unidades fuera, hay 27.",
+        "El cuadrado de 3 por el cubo de 3 reúne cinco factores de 3. El resultado es 243.",
+        "El cubo del cuadrado de 2 reúne seis factores de 2. Dividirlo entre el cuadrado de 2 cancela dos factores y quedan cuatro. El resultado es 16."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "Un cubo tiene 3 piezas por arista. Hay además 5 piezas sueltas. ¿Cuántas piezas hay?",
+          "solution": "32 posibilidades o unidades según el contexto.",
+          "oracle": "Cada capa tiene 9 piezas y hay tres capas. Las 27 del cubo y las 5 sueltas suman 32.",
+          "objective_ids": [
+            "PT-01"
+          ]
+        },
+        {
+          "prompt": "Una señal se triplica en cada etapa. Pasa por 2 etapas y luego por otras 2. Si empieza en una unidad, ¿con cuántas termina?",
+          "solution": "81 posibilidades o unidades según el contexto.",
+          "oracle": "Tras las primeras dos etapas hay 9 unidades. Dos etapas más multiplican ese valor por 9 y dan 81.",
+          "objective_ids": [
+            "PT-02"
+          ]
+        },
+        {
+          "prompt": "Una clave tiene 3 bloques de 2 cifras binarias. Cada cifra puede ser cero o uno. Se fija la primera cifra. ¿Cuántas claves quedan?",
+          "solution": "32 posibilidades o unidades según el contexto.",
+          "oracle": "Los tres bloques contienen seis cifras. Al fijar una quedan cinco posiciones libres, cada una con dos opciones. El producto es 32.",
+          "objective_ids": [
+            "PT-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "PT-01"
+          ],
+          "operation": "Evaluar tres afirmaciones. El exponente indica cuántos factores iguales a la base se multiplican. Suma cualquier término exterior solo después de multiplicar."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "PT-01"
+          ],
+          "operation": "Identificar el resultado. El exponente indica cuántos factores iguales a la base se multiplican. Suma cualquier término exterior solo después de multiplicar."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "PT-01"
+          ],
+          "operation": "Hallar la potencia y sumar. El exponente indica cuántos factores iguales a la base se multiplican. Suma cualquier término exterior solo después de multiplicar."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "PT-02"
+          ],
+          "operation": "Evaluar tres afirmaciones. Para multiplicar potencias de igual base, conserva la base y suma los exponentes. Cada etapa añade factores."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "PT-02"
+          ],
+          "operation": "Identificar el resultado. Para multiplicar potencias de igual base, conserva la base y suma los exponentes. Cada etapa añade factores."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "PT-02"
+          ],
+          "operation": "Hallar la potencia y sumar. Para multiplicar potencias de igual base, conserva la base y suma los exponentes. Cada etapa añade factores."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "PT-03"
+          ],
+          "operation": "Evaluar tres afirmaciones. Para elevar una potencia a otra, multiplica exponentes. Al dividir por una potencia de la misma base no nula, resta el exponente del divisor."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "PT-03"
+          ],
+          "operation": "Identificar el resultado. Para elevar una potencia a otra, multiplica exponentes. Al dividir por una potencia de la misma base no nula, resta el exponente del divisor."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "PT-03"
+          ],
+          "operation": "Hallar la potencia y sumar. Para elevar una potencia a otra, multiplica exponentes. Al dividir por una potencia de la misma base no nula, resta el exponente del divisor."
+        }
+      ],
+      "acceptance": [
+        "Diseño candidato para revisión; comprobar en P1 teclado, móvil, feedback causal, apoyo voluntario, transferencia sin pistas y regreso con avance persistente.",
+        "La forma específica y la correspondencia por ID en Estudio y Simulacro siguen en REVIEW. C09 requiere comparar los bancos observables y las plazas exclusivas."
+      ],
+      "external_research": {
+        "status": "LIMITADA",
+        "searches": [
+          {
+            "query": "potencias producto misma base potencia de una potencia exponentes naturales site:edu.xunta.gal",
+            "date": "2026-12-30",
+            "channel": "Búsqueda web y lectura parcial del recurso",
+            "results_reviewed": 1,
+            "finding": "Contar factores permite justificar la suma de los exponentes."
+          },
+          {
+            "query": "site:openstax.org product rule quotient rule power rule exponents positive integer",
+            "date": "2026-12-30",
+            "channel": "Búsqueda web y lectura parcial del recurso",
+            "results_reviewed": 1,
+            "finding": "Se distinguen potencias de productos y cocientes, con restricciones para bases no nulas."
+          }
+        ],
+        "resources": [
+          {
+            "id": "pot-xunta",
+            "url": "https://centros.edu.xunta.gal/iescarloscasaresviana/aulavirtual/pluginfile.php/19293/mod_resource/content/1/Potencias.pdf",
+            "title": "Potencias",
+            "producer": "IES Carlos Casares",
+            "lineage": "pot-xunta",
+            "kind": "APUNTES",
+            "scope": "DISCIPLINAR",
+            "access": "PARCIAL",
+            "locator": "Producto de igual base",
+            "finding": "Contar factores permite justificar la suma de los exponentes.",
+            "quality": "Referencia escolar de acceso público para contrastar el razonamiento.",
+            "limitations": "Consulta parcial. No establece cupos, nivel oficial ni aprobación de PHUMA.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "pot-open",
+            "url": "https://openstax.org/books/college-algebra-corequisite-support/pages/1-key-equations",
+            "title": "College Algebra with Corequisite Support",
+            "producer": "OpenStax",
+            "lineage": "pot-open",
+            "kind": "APUNTES",
+            "scope": "DISCIPLINAR",
+            "access": "PARCIAL",
+            "locator": "Rules of Exponents",
+            "finding": "Se distinguen potencias de productos y cocientes, con restricciones para bases no nulas.",
+            "quality": "Referencia escolar de acceso público para contrastar el razonamiento.",
+            "limitations": "Consulta parcial. No establece cupos, nivel oficial ni aprobación de PHUMA.",
+            "decision": "REFUERZA"
+          }
+        ],
+        "coverage_note": "Potencias naturales de base positiva, productos y cocientes exactos. Sin extrapolación a exponentes reales.",
+        "stop_reason": "Dos referencias complementan la guía en las tres operaciones con ejemplos propios. No se infiere frecuencia oficial.",
+        "limitations": "La guía no cuantifica la dificultad de cada operación.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "pot-xunta",
+              "pot-open"
+            ],
+            "operation": "Contar factores",
+            "reasoning_steps": "El exponente indica cuántos factores iguales a la base se multiplican. Suma cualquier término exterior solo después de multiplicar.",
+            "prerequisites": "Multiplicar enteros positivos y reconocer factores iguales.",
+            "representations": "Descomposición en factores y contraste con la operación abreviada. Contar factores",
+            "reading_load": "Consigna breve con operaciones en orden explícito.",
+            "distractors": "Multiplicaste la base por el exponente en lugar de repetir la base. Calculaste la potencia, pero falta sumar dos. Sumaste dos a la base antes de elevarla.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "En un cuadrado de lado 5 hay 5 filas de 5 unidades. El cuadrado de 5 vale 25. Si se añaden 2 unidades fuera, hay 27.",
+            "decision": "Cuatro alternativas y un cálculo comprobable. La dificultad relativa depende del número de transformaciones."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "pot-xunta",
+              "pot-open"
+            ],
+            "operation": "Encadenar productos",
+            "reasoning_steps": "Para multiplicar potencias de igual base, conserva la base y suma los exponentes. Cada etapa añade factores.",
+            "prerequisites": "Multiplicar enteros positivos y reconocer factores iguales.",
+            "representations": "Descomposición en factores y contraste con la operación abreviada. Encadenar productos",
+            "reading_load": "Consigna breve con operaciones en orden explícito.",
+            "distractors": "Sumaste los valores de las dos potencias. Multiplicaste los exponentes como si fueran potencias anidadas. Hallaste el exponente, aún falta calcular la potencia.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "El cuadrado de 3 por el cubo de 3 reúne cinco factores de 3. El resultado es 243.",
+            "decision": "Cuatro alternativas y un cálculo comprobable. La dificultad relativa depende del número de transformaciones."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "pot-xunta",
+              "pot-open"
+            ],
+            "operation": "Deshacer grupos",
+            "reasoning_steps": "Para elevar una potencia a otra, multiplica exponentes. Al dividir por una potencia de la misma base no nula, resta el exponente del divisor.",
+            "prerequisites": "Multiplicar enteros positivos y reconocer factores iguales.",
+            "representations": "Descomposición en factores y contraste con la operación abreviada. Deshacer grupos",
+            "reading_load": "Consigna breve con operaciones en orden explícito.",
+            "distractors": "Falta dividir entre la base. Sumaste los exponentes de la potencia anidada antes de restar uno. Calculaste el cubo de tres sin partir del cuadrado ni dividir al final.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "El cubo del cuadrado de 2 reúne seis factores de 2. Dividirlo entre el cuadrado de 2 cancela dos factores y quedan cuatro. El resultado es 16.",
+            "decision": "Cuatro alternativas y un cálculo comprobable. La dificultad relativa depende del número de transformaciones."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "PT-01"
+            ],
+            "resource_ids": [
+              "pot-xunta",
+              "pot-open"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "El exponente indica cuántos factores iguales a la base se multiplican. Suma cualquier término exterior solo después de multiplicar. Se compara con la expansión en factores."
+          },
+          {
+            "objective_ids": [
+              "PT-02"
+            ],
+            "resource_ids": [
+              "pot-xunta",
+              "pot-open"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Para multiplicar potencias de igual base, conserva la base y suma los exponentes. Cada etapa añade factores. Se compara con la expansión en factores."
+          },
+          {
+            "objective_ids": [
+              "PT-03"
+            ],
+            "resource_ids": [
+              "pot-xunta",
+              "pot-open"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Para elevar una potencia a otra, multiplica exponentes. Al dividir por una potencia de la misma base no nula, resta el exponente del divisor. Se compara con la expansión en factores."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-03",
+            "study_type": "Guía práctica WWC; página de recomendaciones consultada.",
+            "population": "K–12 y postsecundaria; tamaños individuales no verificados.",
+            "context": "Ciencias y otras áreas de alto contenido.",
+            "findings": "Evidencia moderada para ejemplos alternados y gráficos con explicaciones; mínima para preguntas previas; fuerte para recuperación y preguntas explicativas.",
+            "contradictions": "No se verificaron estudios individuales ni contradicciones; recomendaciones de fuerza distinta.",
+            "confidence": "Moderada para decisión general, no eficacia ADM.",
+            "topic": "Ejemplos y representaciones.",
+            "decision": "Reutilizar la evidencia consultada el 2026-12-03 para ejemplos, representaciones y retirada de ayudas; no inferir eficacia de Operaciones.",
+            "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "PT-01-familia",
+            "objective_ids": [
+              "PT-01"
+            ],
+            "observable": "Contar factores para calcular una potencia.",
+            "depth": "El exponente indica cuántos factores iguales a la base se multiplican. Suma cualquier término exterior solo después de multiplicar.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "El exponente indica cuántos factores iguales a la base se multiplican. Suma cualquier término exterior solo después de multiplicar.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "Multiplicaste la base por el exponente en lugar de repetir la base. Calculaste la potencia, pero falta sumar dos. Sumaste dos a la base antes de elevarla.",
+            "worked_example": "En un cuadrado de lado 5 hay 5 filas de 5 unidades. El cuadrado de 5 vale 25. Si se añaden 2 unidades fuera, hay 27.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "Cada capa tiene 9 piezas y hay tres capas. Las 27 del cubo y las 5 sueltas suman 32.",
+            "transfer": "PT-T1",
+            "review": "Escribe un factor por cada unidad del exponente.",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Contar los factores ayudará a elegir la operación adecuada.",
+            "indicator": "Resolver el caso nuevo sin apoyo y explicar cuántos factores hay.",
+            "representation": "Descomposición en factores y contraste con la operación abreviada. Contar factores",
+            "representation_limit": "Solo exponentes naturales y bases positivas.",
+            "sequence_rationale": "Pasar del producto visible a la operación abreviada y después a una situación nueva.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Multiplicar enteros positivos y reconocer factores iguales.",
+                "depth": "Reconocimiento",
+                "provenance": "PT-A1",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "El exponente indica cuántos factores iguales a la base se multiplican. Suma cualquier término exterior solo después de multiplicar.",
+                "depth": "Comprensión",
+                "provenance": "PT-A1"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "En un cuadrado de lado 5 hay 5 filas de 5 unidades. El cuadrado de 5 vale 25. Si se añaden 2 unidades fuera, hay 27.",
+                "depth": "Contraste",
+                "provenance": "PT-A1"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Contar factores",
+                "depth": "Aplicación",
+                "provenance": "PT-A1"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "Un cubo tiene 3 piezas por arista. Hay además 5 piezas sueltas. ¿Cuántas piezas hay?",
+                "depth": "Transferencia",
+                "provenance": "PT-A1"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "PT-A1",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "PT-A1",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "PT-A1",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "PT-A1",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Relacionar la forma abreviada con los factores y el orden de las operaciones.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Tabla opcional de base y exponente, con ejemplo de producto. Retirar ambos apoyos al transferir.",
+                "learning": "Relacionar la forma abreviada con los factores y el orden de las operaciones.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Relacionar la forma abreviada con los factores y el orden de las operaciones.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "texto",
+            "selection_reason": "El texto permite conservar el orden de las operaciones y verbalizar la base.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          },
+          {
+            "id": "PT-02-familia",
+            "objective_ids": [
+              "PT-02"
+            ],
+            "observable": "Encadenar productos para calcular una potencia.",
+            "depth": "Para multiplicar potencias de igual base, conserva la base y suma los exponentes. Cada etapa añade factores.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "Para multiplicar potencias de igual base, conserva la base y suma los exponentes. Cada etapa añade factores.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "Sumaste los valores de las dos potencias. Multiplicaste los exponentes como si fueran potencias anidadas. Hallaste el exponente, aún falta calcular la potencia.",
+            "worked_example": "El cuadrado de 3 por el cubo de 3 reúne cinco factores de 3. El resultado es 243.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "Tras las primeras dos etapas hay 9 unidades. Dos etapas más multiplican ese valor por 9 y dan 81.",
+            "transfer": "PT-T2",
+            "review": "Cuenta los factores de los dos grupos antes de multiplicar.",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Contar los factores ayudará a elegir la operación adecuada.",
+            "indicator": "Resolver el caso nuevo sin apoyo y explicar cuántos factores hay.",
+            "representation": "Descomposición en factores y contraste con la operación abreviada. Encadenar productos",
+            "representation_limit": "Solo exponentes naturales y bases positivas.",
+            "sequence_rationale": "Pasar del producto visible a la operación abreviada y después a una situación nueva.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Multiplicar enteros positivos y reconocer factores iguales.",
+                "depth": "Reconocimiento",
+                "provenance": "PT-A2",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "Para multiplicar potencias de igual base, conserva la base y suma los exponentes. Cada etapa añade factores.",
+                "depth": "Comprensión",
+                "provenance": "PT-A2"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "El cuadrado de 3 por el cubo de 3 reúne cinco factores de 3. El resultado es 243.",
+                "depth": "Contraste",
+                "provenance": "PT-A2"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Encadenar productos",
+                "depth": "Aplicación",
+                "provenance": "PT-A2"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "Una señal se triplica en cada etapa. Pasa por 2 etapas y luego por otras 2. Si empieza en una unidad, ¿con cuántas termina?",
+                "depth": "Transferencia",
+                "provenance": "PT-A2"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "PT-A2",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "PT-A2",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "PT-A2",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "PT-A2",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Relacionar la forma abreviada con los factores y el orden de las operaciones.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Tabla opcional de base y exponente, con ejemplo de producto. Retirar ambos apoyos al transferir.",
+                "learning": "Relacionar la forma abreviada con los factores y el orden de las operaciones.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Relacionar la forma abreviada con los factores y el orden de las operaciones.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "texto",
+            "selection_reason": "El texto permite conservar el orden de las operaciones y verbalizar la base.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          },
+          {
+            "id": "PT-03-familia",
+            "objective_ids": [
+              "PT-03"
+            ],
+            "observable": "Deshacer grupos para calcular una potencia.",
+            "depth": "Para elevar una potencia a otra, multiplica exponentes. Al dividir por una potencia de la misma base no nula, resta el exponente del divisor.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "Para elevar una potencia a otra, multiplica exponentes. Al dividir por una potencia de la misma base no nula, resta el exponente del divisor.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "Falta dividir entre la base. Sumaste los exponentes de la potencia anidada antes de restar uno. Calculaste el cubo de tres sin partir del cuadrado ni dividir al final.",
+            "worked_example": "El cubo del cuadrado de 2 reúne seis factores de 2. Dividirlo entre el cuadrado de 2 cancela dos factores y quedan cuatro. El resultado es 16.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "Los tres bloques contienen seis cifras. Al fijar una quedan cinco posiciones libres, cada una con dos opciones. El producto es 32.",
+            "transfer": "PT-T3",
+            "review": "Cuenta los factores antes de cancelar los del divisor.",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Contar los factores ayudará a elegir la operación adecuada.",
+            "indicator": "Resolver el caso nuevo sin apoyo y explicar cuántos factores hay.",
+            "representation": "Descomposición en factores y contraste con la operación abreviada. Deshacer grupos",
+            "representation_limit": "Solo exponentes naturales y bases positivas.",
+            "sequence_rationale": "Pasar del producto visible a la operación abreviada y después a una situación nueva.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Multiplicar enteros positivos y reconocer factores iguales.",
+                "depth": "Reconocimiento",
+                "provenance": "PT-A3",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "Para elevar una potencia a otra, multiplica exponentes. Al dividir por una potencia de la misma base no nula, resta el exponente del divisor.",
+                "depth": "Comprensión",
+                "provenance": "PT-A3"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "El cubo del cuadrado de 2 reúne seis factores de 2. Dividirlo entre el cuadrado de 2 cancela dos factores y quedan cuatro. El resultado es 16.",
+                "depth": "Contraste",
+                "provenance": "PT-A3"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Deshacer grupos",
+                "depth": "Aplicación",
+                "provenance": "PT-A3"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "Una clave tiene 3 bloques de 2 cifras binarias. Cada cifra puede ser cero o uno. Se fija la primera cifra. ¿Cuántas claves quedan?",
+                "depth": "Transferencia",
+                "provenance": "PT-A3"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "PT-A3",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "PT-A3",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "PT-A3",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "PT-A3",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Relacionar la forma abreviada con los factores y el orden de las operaciones.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Tabla opcional de base y exponente, con ejemplo de producto. Retirar ambos apoyos al transferir.",
+                "learning": "Relacionar la forma abreviada con los factores y el orden de las operaciones.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Relacionar la forma abreviada con los factores y el orden de las operaciones.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "texto",
+            "selection_reason": "El texto permite conservar el orden de las operaciones y verbalizar la base.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

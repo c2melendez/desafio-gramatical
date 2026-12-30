@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const powers = `  {
+    id: "potencias",
+    area: "matematicas",
+    topic: "Aritmética",
+    title: "Potencias",
+    Preview: reviewPreview(
+      "potencias",
+      () => import("@/lib/rdg/powers-candidate").then((m) => m.POWERS_REVIEW),
+    ),
+  },
+`;
+  if(src.split(powers).length===2){
+   const prior=Buffer.from(src.replace(powers,""));
+   if(hash(prior)==="6fb8657ce72b3d80e17bdd0d633c03084207d36bee5d49876c0b0cd164c0295d"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const tables = `  {
     id: "tablas-y-graficas",
     area: "matematicas",

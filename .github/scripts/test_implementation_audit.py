@@ -1641,3 +1641,16 @@ class DispersionE1Test(unittest.TestCase):
         self.assertEqual(subject.observe_in_e1(root), "MATCHED")
         with patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p) == path else b"")):
             self.assertEqual(subject.observe_in_e1(root), "REVIEW")
+
+class PowersM1Test(unittest.TestCase):
+    def test_pt_m1(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_pt_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_tg_e1(root), "MATCHED")
+        original = subject.stem09_bytes
+        for path in ['.github/workflows/pages-docente.yml', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/plans/MATEMATICAS-01-Potencias.json', 'qa/certification/rdg/powers-games.mjs', 'qa/certification/rdg/route-scope-compatibility.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/math-m3.ts', 'src/lib/powers.ts', 'src/lib/rdg/powers-candidate.ts', 'src/lib/teacher-game-scopes.ts', 'src/test/rdg-powers.test.tsx', 'qa/certification/rdg/validate.mjs', 'qa/certification/rdg/architecture.json', 'src/lib/phuma-catalog.ts']:
+            with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
+                self.assertEqual(subject.observe_pt_m1(root), "REVIEW", path)
