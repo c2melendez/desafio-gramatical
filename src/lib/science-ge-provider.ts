@@ -1,3 +1,4 @@
+import {biomolecule} from "./biomolecules";
 import {scienceCE01FullCandidatePool as prior} from "./science-cell-ce01-provider";
 import type {ScienceItem} from "./science-m1";
 
@@ -39,5 +40,6 @@ function refine(q:ScienceItem):ScienceItem{
 }
 export function scienceCE01FullCandidatePool(...args:Parameters<typeof prior>){
  const rows=prior(...args);
+ if(args[0]==="Biología"&&args[1]==="Biomoléculas")return rows.map(biomolecule);
  return args[0]==="Biología"&&args[1]==="Genética"?rows.map(refine):rows;
 }

@@ -11273,5 +11273,228 @@
         "cohort": "85c31f5620786b5fbfe154ef3ad52d2db1fea7545fa875dc39779b3fe1d409a6"
       }
     }
+  },
+  "bm_m1": {
+    "date": "2026-12-29",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "consumer": "AP",
+    "branch": "adm/bm-m1-a7dac950",
+    "observed_sha": "d4983b753b3c3b52b55d1cb50bf0ba9828684e30",
+    "authority": "ADM/STEM v2.2",
+    "scope": "NATURALES-01-BIOMOLECULAS",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e",
+    "new_pass": 0,
+    "coordinator": "e6828790 / 18205461765 · PLAY a7dac950, SIM 9ab39884. Corte base, 75 pares, sin transferencia.",
+    "pace": "MEASURE_AND_CONTINUE",
+    "finding": "29 dic 2026 · ADM AP · main a7dac95084ee5da3c58f5e703fb8547dde321ed1 · adm/bm-m1-a7dac950 · ADM y STEM v2.2 · 7.11 REVIEW_FULL_NATIVE_SCOPE. H11-10/H14-03/H15-03 · Biomoléculas. 450 ID estables, 425 enunciados previos. Se reconstruyen 450 con evidencia de composición, comparaciones de proteínas o alcance de secuencia y se rechazan 450 claves mutadas. Plan #397 LIMITADA. Prueba en qa/certification/rdg/bm-review.mjs. SAC sin ventana BM comparable. MEASURE_AND_CONTINUE. Tasa, coste y horas activas desconocidos. Sin PASS ni aprobación docente. Verificar CI, H, marcador e identidad en Pages y adjudicar por ID. Proyección programada pendiente. 29 dic 2026 · H11-10/H15-03 · Play 484efea5. Una sola secuencia permitía responder Clasificar sin leer. Se alternan afirmaciones directas y de descarte, y se exige observar los seis patrones mixtos en cada nivel en bm-review.mjs. Revalidar M4 y los 150 ID de Clasificar. Sin altas. 29 dic 2026 · H14-03 · 52676685903. Tras cambiar la mezcla de afirmaciones, el mapa de compatibilidad conservaba la huella intermedia del lector de rutas. Actualizadas solo las huellas exactas del sucesor y revalidación de los recibos anteriores en test_implementation_audit.py. 29 dic 2026 · ADM AP · d4983b753b3c3b52b55d1cb50bf0ba9828684e30 · H11-10/H14-03/H15-03 · BM-01. La masa era decorativa. Ahora se comparan dos indicios. Invertir mayor/menor invalida la clave. 90 Juegos. M0 18210149080, CE01 52682172108 conserva 17949974604 solo para el manifiesto original y preflight 52681629941. minimatch de desarrollo 11.0.25, actualizado vínculo exacto del manifiesto en criterion-impact.mjs. Revalidar STEM-05, M0 y M4. Prueba bm-review.mjs. 7.11 REVIEW_FULL_NATIVE_SCOPE. Candidata, sin altas. QA 18210667304 bilateral REVIEW, SIM anterior. SAC MEASURE_AND_CONTINUE, horas, coste y ahorro desconocidos. Proyección pendiente.",
+    "projection": "PENDING",
+    "sources": {
+      ".github/workflows/pages-docente.yml": "7537830cd36f2d9dfed35535c7b53f8ddb92c92598b96e062477355afa4f9ac1",
+      "qa/certification/rdg/bm-review.mjs": "6232a058e5eccea43d89329a1ddcf1e02a3c1636939c7a84350e030939e5be1b",
+      "qa/certification/rdg/criterion-impact.mjs": "625cfd303111c00701998fffe73d8510bcdea0b4b7a217493940503a74a713d2",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "9dfe1e7eaeaaf7a790c46cd6344ab2dadc1478938a6dc28129380b13e503cb0a",
+      "scripts/audit-shared-review-browser.mjs": "664fa089342b64cdd6e5aeb699f82063e529ab70dc5286feb7c103aae5b04358",
+      "scripts/rdg-shared-review-browser-entry.tsx": "6d85daeffd3c117ccc81f93b0b1f786f969c3ccefa221d04c786c35459919472",
+      "src/components/review/ReviewEntry.tsx": "d9bd476cdb471376426448dfe0e6bb46a97baf7286953d88ec4c8ef3db13db03",
+      "src/lib/biomolecules.ts": "2e1c7f0e0c07c14312d006175b8cbf04e3dcebd7a31421019e842ba469bf61b3",
+      "src/lib/rdg/biomolecules-candidate.ts": "c3444199948c884234a4dae94921f1e1e8bea6da31def348804fc828a3533226",
+      "src/lib/science-ge-provider.ts": "2337d7c0973d0af31a44f7c35f14ddebaf0e8e7b81f7f24ed3f11ca371d7833b",
+      "src/lib/teacher-game-scopes.ts": "f2001f3f7b8b7f76f158ff3372215278ead76e6578f516f15e4653ca045da1d2",
+      "src/components/games/ScienceExerciseCard.tsx": "ac6be8e46f12c75098667ab9c45fa0e236635083fb996253917cb812b3a6a771",
+      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+      "qa/certification/rdg/test-incremental-index.mjs": "3dbea14af299de2a08b3f468571785f2f78f6fdb6403a2720739407b7450f36e",
+      "package.json": "7da2a55d51366b66418b4fbc57dbde46a0011bce62176e1f0f3c74c53d9fe22a",
+      "bun.lock": "5f1120bad6bdd3fd08f3d7161618fe3b55f62f3ba9b143aeaf318d47b59db11d"
+    },
+    "measurement": {
+      "line": "ADM",
+      "repository": "c2melendez/desafio-gramatical",
+      "scope": "Biomoléculas",
+      "criterion": "Juegos A-H 7.11",
+      "cohort_sha256": "b01d799eea7d44896aba2377215b05e88ea043e4483a4926083ae2bfa52fd0b5",
+      "before_sha": "a7dac95084ee5da3c58f5e703fb8547dde321ed1",
+      "after_sha": "a7dac95084ee5da3c58f5e703fb8547dde321ed1",
+      "start": "2026-12-30T03:59:48+00:00",
+      "end": "2026-12-30T04:01:42.379770+00:00",
+      "evidence_ref": "src/lib/science-ge-provider.ts",
+      "signals": [],
+      "action": "MEASURE_AND_CONTINUE",
+      "continue_independent": null,
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+    },
+    "limits": "Corte de lectura y pruebas locales. Sin telemetría horaria coordinada compatible. Auditoría previa #52665594438. El escritor de stem-sync conserva la vigencia histórica.",
+    "continuity": "Ejecutar H, comparar E1 y recuperar las decisiones por ID. No despachar en paralelo sobre esta partición.",
+    "coordinator_sample": {
+      "coverage_status": "COMPLETE_SAMPLE",
+      "observed_runs": 5,
+      "unobserved_runs": 0,
+      "distinct_heads": 5,
+      "failed_runs": 1,
+      "run_outcomes": {
+        "success": 4,
+        "failure": 1
+      },
+      "job_runner_seconds_by_outcome": {
+        "success": 4241.0,
+        "failure": 382.0
+      },
+      "runner_seconds": 4623.0,
+      "failed_job_seconds": 382.0,
+      "non_success_run_runner_seconds": 876.0,
+      "active_academic_hours": null
+    },
+    "coordinator_review": "REVIEW, sin transferencia. STEM-01/04 pendientes de revalidación. Contrato interoperable.",
+    "cohort_method": "sha256(JSON.stringify([id,content_sha256][]))"
+  },
+  "stem_revalidation_bm_m1_a7dac950": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_m1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-02": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_m1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-03": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_m1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-04": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_m1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_m1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-06": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_m1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-07": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_m1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-08": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_m1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_m1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_m1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_m1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-12": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_m1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-13": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_m1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_m1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_m1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      }
+    }
+  },
+  "bm_m1_previous_d4983b75": {
+    "date": "2026-12-29",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "consumer": "AP",
+    "branch": "adm/bm-m1-a7dac950",
+    "observed_sha": "a7dac95084ee5da3c58f5e703fb8547dde321ed1",
+    "authority": "ADM/STEM v2.2",
+    "scope": "NATURALES-01-BIOMOLECULAS",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "cohort": "915f2e15b989b53298a9a474f0da3243f562f1e9ea81c25ddd8137db1ab7e947",
+    "new_pass": 0,
+    "coordinator": "e6828790 / 18205461765 · PLAY a7dac950, SIM 9ab39884. Corte base, 75 pares, sin transferencia.",
+    "pace": "MEASURE_AND_CONTINUE",
+    "finding": "29 dic 2026 · ADM AP · main a7dac95084ee5da3c58f5e703fb8547dde321ed1 · adm/bm-m1-a7dac950 · ADM y STEM v2.2 · 7.11 REVIEW_FULL_NATIVE_SCOPE. H11-10/H14-03/H15-03 · Biomoléculas. 450 ID estables, 425 enunciados previos. Se reconstruyen 450 con evidencia de composición, comparaciones de proteínas o alcance de secuencia y se rechazan 450 claves mutadas. Plan #397 LIMITADA. Prueba en qa/certification/rdg/bm-review.mjs. SAC sin ventana BM comparable. MEASURE_AND_CONTINUE. Tasa, coste y horas activas desconocidos. Sin PASS ni aprobación docente. Verificar CI, H, marcador e identidad en Pages y adjudicar por ID. Proyección programada pendiente. 29 dic 2026 · H11-10/H15-03 · Play 484efea5. Una sola secuencia permitía responder Clasificar sin leer. Se alternan afirmaciones directas y de descarte, y se exige observar los seis patrones mixtos en cada nivel en bm-review.mjs. Revalidar M4 y los 150 ID de Clasificar. Sin altas. 29 dic 2026 · H14-03 · 52676685903. Tras cambiar la mezcla de afirmaciones, el mapa de compatibilidad conservaba la huella intermedia del lector de rutas. Actualizadas solo las huellas exactas del sucesor y revalidación de los recibos anteriores en test_implementation_audit.py.",
+    "projection": "PENDING",
+    "sources": {
+      ".github/workflows/pages-docente.yml": "7537830cd36f2d9dfed35535c7b53f8ddb92c92598b96e062477355afa4f9ac1",
+      "qa/certification/rdg/bm-review.mjs": "8cb580fa7639700ec6d1ae7130ef1caba2cbc538214127b1f5eeaaf3a7ad59bf",
+      "qa/certification/rdg/criterion-impact.mjs": "bdd74d309155960e363af46ac106666d6824ad2cd72820a2ae7a0a0aebb5ed67",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "b9536a30a4faf3b96f87c1d491c13acd6de1c7e94a5f5a09923549c01fcebc14",
+      "scripts/audit-shared-review-browser.mjs": "664fa089342b64cdd6e5aeb699f82063e529ab70dc5286feb7c103aae5b04358",
+      "scripts/rdg-shared-review-browser-entry.tsx": "6d85daeffd3c117ccc81f93b0b1f786f969c3ccefa221d04c786c35459919472",
+      "src/components/review/ReviewEntry.tsx": "d9bd476cdb471376426448dfe0e6bb46a97baf7286953d88ec4c8ef3db13db03",
+      "src/lib/biomolecules.ts": "aba77adc2d8cd2783fbabe17edf744626c52d8628c9c0ca302ca2b1b4f6c3132",
+      "src/lib/rdg/biomolecules-candidate.ts": "c3444199948c884234a4dae94921f1e1e8bea6da31def348804fc828a3533226",
+      "src/lib/science-ge-provider.ts": "2337d7c0973d0af31a44f7c35f14ddebaf0e8e7b81f7f24ed3f11ca371d7833b",
+      "src/lib/teacher-game-scopes.ts": "f2001f3f7b8b7f76f158ff3372215278ead76e6578f516f15e4653ca045da1d2",
+      "src/components/games/ScienceExerciseCard.tsx": "ac6be8e46f12c75098667ab9c45fa0e236635083fb996253917cb812b3a6a771",
+      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2"
+    },
+    "measurement": {
+      "line": "ADM",
+      "repository": "c2melendez/desafio-gramatical",
+      "scope": "Biomoléculas",
+      "criterion": "Juegos A-H 7.11",
+      "cohort_sha256": "b01d799eea7d44896aba2377215b05e88ea043e4483a4926083ae2bfa52fd0b5",
+      "before_sha": "a7dac95084ee5da3c58f5e703fb8547dde321ed1",
+      "after_sha": "a7dac95084ee5da3c58f5e703fb8547dde321ed1",
+      "start": "2026-12-30T03:59:48+00:00",
+      "end": "2026-12-30T04:01:42.379770+00:00",
+      "evidence_ref": "src/lib/science-ge-provider.ts",
+      "signals": [],
+      "action": "MEASURE_AND_CONTINUE",
+      "continue_independent": null,
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+    },
+    "limits": "Corte de lectura y pruebas locales. Sin telemetría horaria coordinada compatible. Auditoría previa #52665594438. El escritor de stem-sync conserva la vigencia histórica.",
+    "continuity": "Ejecutar H, comparar E1 y recuperar las decisiones por ID. No despachar en paralelo sobre esta partición.",
+    "coordinator_sample": {
+      "coverage_status": "COMPLETE_SAMPLE",
+      "observed_runs": 5,
+      "unobserved_runs": 0,
+      "distinct_heads": 5,
+      "failed_runs": 1,
+      "run_outcomes": {
+        "success": 4,
+        "failure": 1
+      },
+      "job_runner_seconds_by_outcome": {
+        "success": 4241.0,
+        "failure": 382.0
+      },
+      "runner_seconds": 4623.0,
+      "failed_job_seconds": 382.0,
+      "non_success_run_runner_seconds": 876.0,
+      "active_academic_hours": null
+    },
+    "coordinator_review": "REVIEW, sin transferencia. STEM-01/04 pendientes de revalidación. Contrato interoperable."
   }
 }

@@ -17,7 +17,8 @@ import {INDEPENDENCE_REVIEW} from "../src/lib/rdg/independence-candidate";
 import {CORRECTION_REVIEW} from "../src/lib/rdg/correction-candidate";
 import {CONNECTORS_REVIEW} from "../src/lib/rdg/connectors-candidate";
 import {GENETICS_TRANSFER_CANDIDATE} from "../src/lib/rdg/genetics-transfer-candidate";
-const routes={geneticsNext:GENETICS_TRANSFER_CANDIDATE,independence:INDEPENDENCE_REVIEW,correction:CORRECTION_REVIEW,connectors:CONNECTORS_REVIEW,proportions:PROPORTIONS_REVIEW,inference:INFERENCE_REVIEW,critical:CRITICAL_REVIEW,genetics:GENETICS_REVIEW,vocabulary:VOCABULARY_REVIEW} as const;
+import {BIOMOLECULES_REVIEW} from "../src/lib/rdg/biomolecules-candidate";
+const routes={biomolecules:BIOMOLECULES_REVIEW,geneticsNext:GENETICS_TRANSFER_CANDIDATE,independence:INDEPENDENCE_REVIEW,correction:CORRECTION_REVIEW,connectors:CONNECTORS_REVIEW,proportions:PROPORTIONS_REVIEW,inference:INFERENCE_REVIEW,critical:CRITICAL_REVIEW,genetics:GENETICS_REVIEW,vocabulary:VOCABULARY_REVIEW} as const;
 const q=new URLSearchParams(location.search),scope=q.get("route")??"";
 const app=createRoot(document.getElementById("app")!);
 

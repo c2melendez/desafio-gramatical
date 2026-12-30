@@ -26,6 +26,11 @@ const geItems=JSON.parse(execFileSync('bun',['-e',`
  import {reviewGE} from './qa/certification/rdg/ge-review.mjs';
  process.stdout.write(JSON.stringify(reviewGE()));
 `],{encoding:'utf8',maxBuffer:8*1024*1024}));
+const bmRecords=[];
+const bmItems=JSON.parse(execFileSync('bun',['-e',`
+ import {reviewBM} from './qa/certification/rdg/bm-review.mjs';
+ process.stdout.write(JSON.stringify(reviewBM()));
+`],{encoding:'utf8',maxBuffer:8*1024*1024}));
 const priceRecords=[];
 const records=[],gameRecords=[],cardRecords=[],pairRecords=[],successorRecords=[];
 const checkout=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
@@ -295,6 +300,7 @@ const specs=[
 ];
 const genetics=specs.find(s=>s.scope==='genetics');
 assert.equal(genetics.transfer.length,8);
+specs.push({"scope": "biomolecules", "title": "Biomoléculas", "prefix": "BM", "guided": ["El glucógeno de A es un carbohidrato de reserva; los fosfolípidos de B son lípidos de membrana.", "La aceleración de una transformación apoya la función enzimática de R; el refuerzo apoya la función estructural de S.", "Se documenta una diferencia en la secuencia de un ácido nucleico. El efecto sobre un producto celular queda sin observar."], "transfer": ["B es una reserva lipídica y C tiene componentes lipídicos de membrana. La clase química de A queda abierta.", "Los datos respaldan una función enzimática para P y una función estructural para Q.", "Solo coincide el tramo de ADN comparado. Faltan datos sobre otras regiones y las hojas."]});
 specs.push({...genetics,scope:'geneticsNext',transfer:[...genetics.transfer,'17']});
 specs.push({"scope": "correction", "title": "Corrección", "prefix": "CO", "guided": ["está", "En el salón había tres pupitres vacíos.", "Diana presentó a Ana el ensayo de Ana."], "transfer": ["Las señales del cruce necesitan pintura.", "Había dos demoras y las técnicas las habían explicado.", "Nora envió a Eva el boceto de Nora."]});
 specs.push({scope:'connectors',title:'Conectores',prefix:'CN',
@@ -442,7 +448,7 @@ try{
     if(engine==='chromium'){
      await page.goto(origin+'/?route=ge-card');
      await page.waitForFunction(()=>!!window.geMount);
-     for(const [items,records] of [[geItems,geRecords],[ihItems,ihRecords]]){
+     for(const [items,records] of [[bmItems,bmRecords],[geItems,geRecords],[ihItems,ihRecords]]){
      const observations=await page.evaluate(rows=>rows.map(({item,path,content_sha256})=>{
       const {id,mode}=item;
       const choices=mode==='quiz'?[item.options]:mode==='clasificar'?item.assertions.map(()=>['Verdadero','Falso']):item.steps.map(t=>t.choices);
@@ -800,6 +806,9 @@ try{
  assert.equal(ihRecords.length,900);
  assert.equal(new Set(ihRecords.map(x=>x.id)).size,450);
  writeFileSync(join(out,'independencia-450.json'),JSON.stringify({checkout,records:ihRecords,new_pass:0}));
+ assert.equal(bmRecords.length,900);
+ assert.equal(new Set(bmRecords.map(x=>x.id)).size,450);
+ writeFileSync(join(out,'biomolecules-450.json'),JSON.stringify({checkout,records:bmRecords,new_pass:0}));
  assert.equal(geRecords.length,900);
  assert.equal(new Set(geRecords.map(x=>x.id)).size,450);
  writeFileSync(join(out,'genetics-450.json'),JSON.stringify({checkout,records:geRecords,new_pass:0}));
@@ -892,7 +901,7 @@ try{
  'qa/certification/rdg/vocabulary-r251.mjs','qa/certification/rdg/vocabulary-r251-impact.mjs','qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R251-length.json',
  'qa/certification/rdg/vocabulary-r237.mjs','qa/certification/rdg/vocabulary-r236.mjs',
  'qa/certification/rdg/vocabulary-quiz-ce.ts','qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json',
- 'src/lib/m3-reading.ts','src/lib/reading-vocabulary-block.ts','src/lib/rdg/independence-candidate.ts','src/lib/rdg/connectors-candidate.ts','src/lib/rdg/correction-candidate.ts','src/lib/correction-provider.ts','qa/certification/rdg/co-games.mjs','qa/certification/rdg/plans/ESPANOL-03-Conectores-R1.json','qa/certification/rdg/plans/SOCIALES-01-Independencia.json',entry,'qa/certification/rdg/reading-composition-review.mjs','qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json','src/components/games/ReadingGames.tsx','src/components/games/Feedback.tsx','src/components/games/LearningFeedback.tsx','src/lib/reading.ts','src/lib/m2-reading.ts','scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts','src/routes/matematicas.tsx','qa/certification/rdg/proportions-game-preview.tsx','qa/certification/rdg/proportions-game-candidates.mjs'];
+ 'src/lib/m3-reading.ts','src/lib/reading-vocabulary-block.ts','src/lib/rdg/independence-candidate.ts','src/lib/rdg/connectors-candidate.ts','src/lib/rdg/biomolecules-candidate.ts','src/lib/biomolecules.ts','src/lib/rdg/correction-candidate.ts','src/lib/correction-provider.ts','qa/certification/rdg/co-games.mjs','qa/certification/rdg/plans/ESPANOL-03-Conectores-R1.json','qa/certification/rdg/plans/SOCIALES-01-Independencia.json',entry,'qa/certification/rdg/reading-composition-review.mjs','qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json','src/components/games/ReadingGames.tsx','src/components/games/Feedback.tsx','src/components/games/LearningFeedback.tsx','src/lib/reading.ts','src/lib/m2-reading.ts','scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts','src/routes/matematicas.tsx','qa/certification/rdg/proportions-game-preview.tsx','qa/certification/rdg/proportions-game-candidates.mjs'];
  writeFileSync(join(out,'report.json'),JSON.stringify({authority:'ISOLATED_SHARED_REVIEW_BROWSER_NO_RDG_READY',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),dependencies:Object.fromEntries(paths.map(p=>[p,sha(readFileSync(p))])),stylesheet_sha256:sha(css),records,game_preview:gameRecords,card_h:cardRecords,physical_device:false,screen_reader:false,new_pass:0},null,2)+'\n');
 }finally{if(server)await new Promise(r=>server.close(r));rmSync(tmp,{recursive:true,force:true});}
 await import('./audit-adm92-browser.mjs');

@@ -32,13 +32,13 @@ const operationsExecutionInputs={
  'scripts/ts-resolve.mjs':'ded81c46fa24e13a9d6fa153b3ad934a7428b209ca08e712983be8c6767ab23a',
  '.github/workflows/ci.yml':'6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1',
  // Reviewed Node execution input with Vite 8.1.7 and the jsdom-only parse5 8.1.1 override.
- 'package.json':'745698910a5f8334be367a584363300d064bc574009901a80a3f450f6c2ff556'
+ 'package.json':'7da2a55d51366b66418b4fbc57dbde46a0011bce62176e1f0f3c74c53d9fe22a'
 };
 // Directional, observation-only equivalence of the two reviewed Node manifests.
 // The Node oracle imports neither the Vite builder nor the jsdom parser. Never use this for receipt admission.
 export function reviewedNodeManifestPair(baseline,current){
  return baseline==='a11661e22db276887cf52bb45365a0aaec62af016c79534b6425f7e6b4c058bf'&&
-  current==='745698910a5f8334be367a584363300d064bc574009901a80a3f450f6c2ff556'&&
+  current==='7da2a55d51366b66418b4fbc57dbde46a0011bce62176e1f0f3c74c53d9fe22a'&&
   current===operationsExecutionInputs['package.json'];
 }
 // The M4 browser job is byte-identical to the reviewed main job. The exact
@@ -333,7 +333,7 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
 // command is not a successful run. Preserve both obligations and all IDs.
 const stem03Sources = {
   ".github/workflows/ci.yml": "89329a97685ba3a36ae939d5d673acba32b19c7abe50a4410cd7816a8d14f087",
-  ".github/workflows/pages-docente.yml": "4359223cadbc6c1b03589c803d22838b0528b3e596e6620b776d17e85f62576f",
+  ".github/workflows/pages-docente.yml": "7537830cd36f2d9dfed35535c7b53f8ddb92c92598b96e062477355afa4f9ac1",
   "scripts/phuma-pair-identity.mjs": "2635d602c8201d6b2b55eca0fa6c3bad5f4a503495e03e7cbe37ef0b3a0aea95",
   "scripts/phuma-pair-operations-index.mjs": "ac10fba257cd60bc93ad3cff738ffe4d8a3ab01a5bacd52cb3c20794f2abef27",
   "scripts/audit_stem_m0_overlap.py": "55ea32ebbc4d852dd279c2c49a18a55e70915a1e8cc43c238a8c806044f9ce58"
