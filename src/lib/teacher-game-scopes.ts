@@ -1,6 +1,7 @@
 // Only explicitly selected teacher-review scopes. A new scope reuses the existing
 // native bank and card, without changing admissions, student rotation or scoring.
 export const teacherGameScopes = [
+ {name:"Tablas y gráficas",route:"matematicas",kind:"math",topic:"Estadística y probabilidad"},
  {name:"Dispersión de datos",route:"matematicas",kind:"math",topic:"Estadística y probabilidad"},
  {name:"Probabilidad",route:"matematicas",kind:"math",topic:"Estadística y probabilidad"},
  {name:"Promedios",route:"matematicas",kind:"math",topic:"Estadística y probabilidad"},

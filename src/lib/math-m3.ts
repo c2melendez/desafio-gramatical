@@ -165,10 +165,16 @@ export function mathM3CurrentPool(topic:string,subtopic:string,level:Level,mode:
 }
 
 /** R130 student-facing bank. R114 current-pool name remains an immutable legacy evidence API. */
+import {adaptTables} from './tables';
 import {adaptDispersion} from './dispersion';
 import {adaptProbability} from './probability';
 import {adaptAverage} from "./averages";
 export function mathM3RuntimePool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{const bank=mathM3CurrentPool(topic,subtopic,level,mode);
+ if(topic==="Estadística y probabilidad" && subtopic==="Tablas y gráficas"){
+  const k=["principiante","intermedio","avanzado"].indexOf(level);
+  const start=["clasificar","quiz","construir"].indexOf(mode)*bank.length;
+  return bank.map((item,index)=>adaptTables(item,k,start+index));
+ }
  if(topic==="Estadística y probabilidad" && subtopic==="Dispersión de datos"){
   const k=["principiante","intermedio","avanzado"].indexOf(level);
   const start=["clasificar","quiz","construir"].indexOf(mode)*bank.length;

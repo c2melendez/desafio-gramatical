@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const tables = `  {
+    id: "tablas-y-graficas",
+    area: "matematicas",
+    topic: "Estadística y probabilidad",
+    title: "Tablas y gráficas",
+    Preview: reviewPreview(
+      "tablas-y-graficas",
+      () => import("@/lib/rdg/tables-candidate").then((m) => m.TABLES_REVIEW),
+    ),
+  },
+`;
+  if(src.split(tables).length===2){
+   const prior=Buffer.from(src.replace(tables,""));
+   if(hash(prior)==="482971f0804a92b60584d86f828fc050d88574f2dd3fa62ad08aacac67b6a186"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const dispersion = `  {
     id: "dispersion-de-datos",
     area: "matematicas",
