@@ -11800,5 +11800,17 @@
       "https://github.com/c2melendez/desafio-gramatical/actions/runs/52691235589/job/163070315043",
       "PYTHONPATH=.github/scripts python -m unittest test_implementation_audit.VerdictTests"
     ]
+  },
+  "averages_m1": {
+    "observation": "30 dic 2026 · ADM v2.2 / STEM v2.2 · c2melendez/desafio-gramatical main f38601dd2d2cd05bdd5550cdefb1120e6124d6d5 → adm/averages-m1-f38601dd · MATEMATICAS-04 Promedios M1 · H11-10/H14-03/H15-03. Cola 52691235820, 450 plazas sin adjudicación. 392 enunciados diferentes y afirmaciones constantes. Conservar ID. Reparación aislada en averages-games.mjs, 450 enunciados y huellas de datos distintos. Plan UNI de tres perfiles y Repaso candidato. Prueba en scripts/audit-shared-review-browser.mjs, exigir recorrido por ID y rechazar claves alteradas. 7.11 REVIEW_FULL_NATIVE_SCOPE. SAC REVIEW_CURRENT_PAGES es de NATURALES-01, sin ventana AV comparable. MEASURE_AND_CONTINUE. Coste y tasa UNKNOWN. Contract QA 52696253493, recibo 18218975202, 75 pares. PAA REVIEW_REQUIRED. REVIEW hasta comprobar CI, E1, PC/PF y exclusividad bilateral. Sin RDG_READY ni admisión. Siguiente paso, recuperar el intento por SHA, verificar mutantes y evaluar por ID.",
+    "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "new_pass": 0,
+    "sources": {
+      "qa/certification/rdg/plans/MATEMATICAS-04-Promedios.json": "4499367b69c95a33d1e0a287c554a0cb82e2712b9d9b7b29ef3ab5e34f613149",
+      "src/lib/rdg/averages-candidate.ts": "a89c8f5e528bd0b6d1d2a8ac6ddf339328e54569ba4a80868ec963d3994e48e3",
+      "qa/certification/rdg/averages-games.mjs": "9cc0a60a19f5d89f647c0e66a486a9d3084950f180ed1526cf76cc8b09d3ee68",
+      "scripts/audit-shared-review-browser.mjs": "497112c280f415be793230c36a31e5ac0e800b543bb278067b99856d9045bd05",
+      "scripts/rdg-shared-review-browser-entry.tsx": "526ae2f238f52cbfd503a9090836eb56bf31ad4cba457094ab904eb32f52fc10"
+    }
   }
 }
