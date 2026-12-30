@@ -2,7 +2,7 @@ import type {ScienceItem} from "./science-m1";
 
 const storage=["glucógeno","triglicéridos","fosfolípidos","almidón"];
 const functions=["reserva de carbohidratos en animales","reserva de lípidos neutros","estructura lipídica de membrana","reserva de carbohidratos en plantas"];
-const places=["una célula muscular","un adipocito","una envoltura celular","una semilla"];
+
 const clues=["polímero de glucosa de reserva animal","grasas neutras con tres ácidos grasos","lípidos con cabeza fosfatada en una bicapa","mezcla vegetal de amilosa y amilopectina"];
 const functionsP=["solo actividad catalítica","solo función de soporte","ambas funciones","ninguna de las dos funciones con estos datos"];
 const functionsD=["coincidencia local sin dato de producto","diferencia local sin dato de producto","coincidencia local y cantidades distintas","diferencia local y cantidades iguales"];
@@ -13,9 +13,12 @@ export function biomolecule(q:ScienceItem,i:number):ScienceItem{
  let scenario:string,names:string[],answers:string[],why:string;
  if(q.level==="principiante"){
   const mg=2+Math.floor(r/4);
-  scenario="En "+places[k]+" se identifican "+mg+" mg de "+clues[k]+".";
+  const other=(k+1+mg%3)%4, high=(mg+k)%2===0, alt=mg+(high?-1:2);
+  const pair=[mg+" mg de "+clues[k],alt+" mg de "+clues[other]];
+  if((mg+mode)%3===0)pair.reverse();
+  scenario="En una muestra se detectan "+pair.join(" y ")+". Analiza únicamente el componente de "+(high?"mayor":"menor")+" masa.";
   names=storage;answers=functions;
-  why="La descripción «"+clues[k]+"» identifica "+names[k]+". La cantidad indica masa, no determina la clase química.";
+  why="Al comparar "+mg+" y "+alt+" mg, corresponde elegir "+mg+" mg. La descripción «"+clues[k]+"» identifica "+names[k]+". La cantidad indica masa, no determina la clase química.";
  }else if(q.level==="intermedio"){
   const a=2+Math.floor(r/4),b=k===0||k===2?a*3:a,c=k===1||k===2;
   scenario="En el mismo intervalo, el producto pasa de "+a+" unidades sin R a "+b+" con R. Una fibra se deforma sin R y "+(c?"conserva su forma":"también se deforma")+" con R.";

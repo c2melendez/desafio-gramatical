@@ -7,7 +7,11 @@ export function inspectBM(q){
  let n,concept,property;
  if(t.includes('mg de')){
   n=1;
-  const matches=[[/reserva animal/,/^glucógeno$/, /carbohidratos en animales/],[/tres ácidos/,/^triglicéridos$/, /lípidos neutros/],[/fosfatada/,/^fosfolípidos$/, /lipídica de membrana/],[/amilosa/,/^almidón$/, /carbohidratos en plantas/]].filter(([re])=>re.test(t));
+  const pair=[...t.matchAll(/(\d+) mg de /g)];
+  assert.equal(pair.length,2);assert.notEqual(pair[0][1],pair[1][1]);
+  const [x,y]=pair;
+  const focus=(Number(x[1])>Number(y[1]))===t.includes('mayor masa')?t.slice(x.index,y.index):t.slice(y.index);
+  const matches=[[/reserva animal/,/^glucógeno$/, /carbohidratos en animales/],[/tres ácidos/,/^triglicéridos$/, /lípidos neutros/],[/fosfatada/,/^fosfolípidos$/, /lipídica de membrana/],[/amilosa/,/^almidón$/, /carbohidratos en plantas/]].filter(([re])=>re.test(focus));
   assert.equal(matches.length,1);[,concept,property]=matches[0];
  }else if(t.includes('unidades sin R')){
   n=2;const [,a,b]=t.match(/de (\d+) unidades sin R a (\d+) con R/);
@@ -47,6 +51,7 @@ export function reviewBM(){
  for(const level of ['principiante','intermedio','avanzado'])for(const mode of ['quiz','clasificar','construir']){
   for(const item of pool('Biología','Biomoléculas',level,mode)){
    const {path,objectives,name}=inspectBM(item);
+   if(item.level==='principiante')assert.throws(()=>inspectBM({...item,prompt:item.prompt.replace(/mayor|menor/,m=>m==='mayor'?'menor':'mayor')}));
    assert.throws(()=>inspectBM({...item,answerIndex:(item.answerIndex+1)%4}));const key=JSON.stringify([mode,item.prompt.replace(/Caso \d+\./g,''),mode==='clasificar'?item.assertions.map(a=>a.text).sort():mode==='quiz'?[...item.options].sort():item.steps.map(s=>[...s.choices].sort())]);
    assert(!unique.has(key),item.id);unique.add(key);
    items.push({item,path,objectives,name,mode,content_sha256:createHash('sha256').update(JSON.stringify(item)).digest('hex')});

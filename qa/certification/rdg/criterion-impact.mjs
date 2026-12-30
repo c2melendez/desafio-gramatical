@@ -32,13 +32,13 @@ const operationsExecutionInputs={
  'scripts/ts-resolve.mjs':'ded81c46fa24e13a9d6fa153b3ad934a7428b209ca08e712983be8c6767ab23a',
  '.github/workflows/ci.yml':'6d4edf140d014bb758605ba27c731173af952b193bb890c0238e833bb891c8f1',
  // Reviewed Node execution input with Vite 8.1.7 and the jsdom-only parse5 8.1.1 override.
- 'package.json':'745698910a5f8334be367a584363300d064bc574009901a80a3f450f6c2ff556'
+ 'package.json':'7da2a55d51366b66418b4fbc57dbde46a0011bce62176e1f0f3c74c53d9fe22a'
 };
 // Directional, observation-only equivalence of the two reviewed Node manifests.
 // The Node oracle imports neither the Vite builder nor the jsdom parser. Never use this for receipt admission.
 export function reviewedNodeManifestPair(baseline,current){
  return baseline==='a11661e22db276887cf52bb45365a0aaec62af016c79534b6425f7e6b4c058bf'&&
-  current==='745698910a5f8334be367a584363300d064bc574009901a80a3f450f6c2ff556'&&
+  current==='7da2a55d51366b66418b4fbc57dbde46a0011bce62176e1f0f3c74c53d9fe22a'&&
   current===operationsExecutionInputs['package.json'];
 }
 // The M4 browser job is byte-identical to the reviewed main job. The exact
