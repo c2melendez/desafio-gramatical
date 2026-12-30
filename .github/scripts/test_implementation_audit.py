@@ -1461,3 +1461,15 @@ class CorrectionE1Test(unittest.TestCase):
         with patch.object(subject, "stem09_blob", lambda r, p: "0"*40 if str(p).endswith("vocabulary-r242.mjs") else actual(r, p)):
             for check in (subject.observe_in_e1,subject.observe_vc_e1,subject.observe_co_e1):
                 self.assertEqual(check(root), "REVIEW")
+
+class BiomoleculesReceiptTest(unittest.TestCase):
+    def test_bm_scope(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_bm_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_co_e1(root), "MATCHED")
+        original = subject.stem09_bytes
+        with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p).endswith('.github/workflows/pages-docente.yml') else original(r, p)):
+            self.assertEqual(subject.observe_bm_m1(root), "REVIEW")

@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const biomolecules = `  {
+    id: "biomoleculas",
+    area: "naturales",
+    topic: "Biología",
+    title: "Biomoléculas",
+    Preview: reviewPreview(
+      "biomoleculas",
+      () => import("@/lib/rdg/biomolecules-candidate").then((m) => m.BIOMOLECULES_REVIEW),
+    ),
+  },
+`;
+  if(src.split(biomolecules).length===2){
+   const prior=Buffer.from(src.replace(biomolecules,""));
+   if(hash(prior)==='0d9863c2c54efcd0cd565d5d9965d0bf865b3c35de75600ccb5008427ce000b5'){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const correction = `  {
     id: "correccion",
     area: "espanol",
@@ -263,7 +281,7 @@ export function beforeGenetics(path,actual,read=readFileSync){
  }
  // Only the two inspected GE bindings can reconstruct the prior Célula imports.
  const ge={"scripts/inventory-items.mjs": ["583847e63091ed1c7dcf140ddf83829b8592477a", "97162fa2975da882613a61318bda68a3f264eb29"], "src/routes/naturales.tsx": ["691d3f9d437134efb33448d919178fb0186bd1d7", "02ccb93d2b5ea12253224f8ec6d4342c4913cc0f"]}[path];
- if(ge&&cellBlob(actual)===ge[1]&&cellBlob(read('src/lib/science-ge-provider.ts'))==='176f6e5c89871e89c5036749293e2897befc8c40'){
+ if(ge&&cellBlob(actual)===ge[1]&&(cellBlob(read('src/lib/science-ge-provider.ts'))==='176f6e5c89871e89c5036749293e2897befc8c40'||(cellBlob(read('src/lib/science-ge-provider.ts'))==='cdc238e0a1dec3ea15e1da97d880bd2ef137f702'&&cellBlob(read('src/lib/biomolecules.ts'))==='48c0ae545cc0d51fb7158ea78b6e5917dd74219c'))){
   const prior=Buffer.from(actual.toString().replace('science-ge-provider','science-cell-ce01-provider')
     .replace("(revision==='CE01'||subtopic==='Genética')","revision==='CE01'"));
   if(cellBlob(prior)===ge[0])actual=prior;

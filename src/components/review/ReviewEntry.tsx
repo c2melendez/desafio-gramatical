@@ -60,6 +60,16 @@ export const teacherReviewCandidates = [
   },
   ...arithmeticReviewEntries.map(({ load, ...entry }) => ({ ...entry, Preview: reviewPreview(entry.id, load, 2) })),
   {
+    id: "biomoleculas",
+    area: "naturales",
+    topic: "Biología",
+    title: "Biomoléculas",
+    Preview: reviewPreview(
+      "biomoleculas",
+      () => import("@/lib/rdg/biomolecules-candidate").then((m) => m.BIOMOLECULES_REVIEW),
+    ),
+  },
+  {
     id: "genetica",
     area: "naturales",
     topic: "Biología",

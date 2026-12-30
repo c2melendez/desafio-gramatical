@@ -3,6 +3,7 @@
 export const teacherGameScopes = [
  {name:"Operaciones",route:"matematicas",kind:"math",topic:"Aritmética"},
  {name:"Célula",route:"naturales",kind:"science",topic:"Biología"},
+ {name:"Biomoléculas",route:"naturales",kind:"science",topic:"Biología"},
  {name:"Genética",route:"naturales",kind:"science",topic:"Biología"},
  {name:"Independencia",route:"sociales",kind:"science",topic:"Historia de Honduras"},
  {name:"Proporciones",route:"matematicas",kind:"math",topic:"Aritmética"},
