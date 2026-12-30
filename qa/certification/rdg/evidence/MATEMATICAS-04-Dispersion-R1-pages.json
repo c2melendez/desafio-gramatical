@@ -1,0 +1,81 @@
+{
+  "scope": {
+    "area": "matematicas",
+    "topic": "Estadística y probabilidad",
+    "subtopic": "Dispersión de datos"
+  },
+  "checkout": "f7a20e48de7649d3eb715df434ac6a649869209e",
+  "native_ci": {
+    "run": 52787447790,
+    "checkout": "f7a20e48de7649d3eb715df434ac6a649869209e",
+    "status": "SUCCESS",
+    "job": 163392155299,
+    "artifact": 18258055098,
+    "digest": "ec7d38d2899b15f5f6daedd9c09bb194ec406d7426515ff73a5a9d8a760fd86e",
+    "report_sha256": "20c3045f45831e69e74f3dda9b9c4768b1c5b89ca481a0b86c91aed6d9d774bf"
+  },
+  "native_pages": {
+    "run": 52789609759,
+    "checkout": "f7a20e48de7649d3eb715df434ac6a649869209e",
+    "marker": "f7a20e48de7649d3eb715df434ac6a649869209e",
+    "status": "SUCCESS",
+    "build_job": 163399110889,
+    "deploy_job": 163400626260,
+    "artifact": 18255948829,
+    "digest": "d8e60f2d096a36f395d000f45b99dc1da725d5b52f603bf5bf7ed20e8d0e219b"
+  },
+  "records": [
+    {
+      "scope": "dispersion",
+      "engine": "chromium",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "dispersion",
+      "engine": "chromium",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "dispersion",
+      "engine": "firefox",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "dispersion",
+      "engine": "firefox",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    }
+  ],
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "physical_device": "NOT_RUN",
+  "screen_reader": "NOT_RUN"
+}
