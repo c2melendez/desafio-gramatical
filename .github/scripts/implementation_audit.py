@@ -1984,6 +1984,19 @@ def mc_m1_pins(pins, blobs=False):
     return result
 
 
+def observe_mc_review(root):
+    """Reconcile MC publication evidence without granting admission."""
+    try:
+        evidence = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["mc_review"]
+        if hashlib.sha256(json.dumps(evidence, sort_keys=True).encode()).hexdigest() != "9263fbea5244b9a69bd9743da585d5c11e4c3d64080718ed4c73a974149f2698":
+            return "REVIEW"
+        if observe_mc_m1(root) != "MATCHED" or evidence["new_pass"] != 0:
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
 def observe_mc_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["mc_m1"]
@@ -2783,6 +2796,7 @@ def main():
     stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
     stem15_lines.append("H15-03 · Probabilidad m1 · " + observe_pb_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Dispersión de datos e1 · " + observe_dd_e1(Path(".")) + " · trazabilidad.")
+    stem15_lines.append("H15-03 · MCD y MCM · C09 pendiente · recibo " + observe_mc_review(Path(".")))
     stem15_lines.append("H15-03 · MCD y MCM m1 · " + observe_mc_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Potencias m1 · " + observe_pt_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Potencias e1 · " + observe_pt_e1(Path(".")) + " · trazabilidad.")
