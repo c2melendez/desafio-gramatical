@@ -17193,5 +17193,250 @@
         "cohort": "f57e97af192001907390bcc8676ddc0dd1f7f7c1e1e16a91f2488e51597f3c31"
       }
     }
+  },
+  "mc_m1": {
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "adm/mc-m1-11b2b27c",
+    "observed_sha": "11b2b27c6112c7e10720e285153d83a6b095d446",
+    "date": "2026-12-30",
+    "consumer": "AP",
+    "authority": "ADM y STEM v2.2",
+    "scope": "MCD y MCM",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "sources": {
+      ".github/workflows/pages-docente.yml": "2ed09f315eb8c8ee2644bbbfd9b5602345422043c6a6370a3f36476b5bff5722",
+      "qa/certification/rdg/criterion-impact.mjs": "04904e45a4a77bdf8e4fa881b19cbf1d3553f75b8be49ca9cd822d3186a02e1f",
+      "qa/certification/rdg/plans/MATEMATICAS-01-MCD-MCM.json": "b4824231fb40c25369d94ce165c90d341444801fa2d40ecd392e2b77ea874f82",
+      "qa/certification/rdg/factors-games.mjs": "5c97e992b1ad8f9f314e0237d387761a90482fedeb31bce21e9fde68028e27ee",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "e272b26cf80ba6ae89035810b64c387e6484704f4bdf041b9d7bb1863a372f2e",
+      "scripts/audit-shared-review-browser.mjs": "88269f296f4faec35e916465f6d76482558370165f7dce99bf5a03485793a8e5",
+      "scripts/rdg-shared-review-browser-entry.tsx": "ba45089b5443f93152286f68449b55cf8be747e4922d39d0dcc826bb2ae0bfce",
+      "src/components/review/ReviewEntry.tsx": "73befbfd6b7aadc76afa281a0c82a670dbf7e27fe7defa9c0179ba3ac0b6e3c3",
+      "src/lib/math-m3.ts": "b858b6a282d78cb841b328cd2071d9fa1ca47931d21613d991cbd1de81e64216",
+      "src/lib/factors.ts": "2755b0787a640e44d71f73bca329b91a39c9c225a8456bb1dac147c9e1f84067",
+      "src/lib/rdg/factors-candidate.ts": "425946e24e53d35a3f70cbeaab406ec321806766a47d380fcd94bde6a132046e",
+      "src/lib/teacher-game-scopes.ts": "87423aa9406e98e33de117308ad37521b450aee4fec59408f59fc752c73194a6",
+      "src/test/rdg-factors.test.tsx": "536585191f8442fcc390a24bf0c67c33da24eaf20d25fe46abd217c82e8cd0f8",
+      "qa/certification/rdg/validate.mjs": "6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330",
+      "qa/certification/rdg/architecture.json": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+      "src/lib/phuma-catalog.ts": "35e32f3f0335297365432965a1e84ace22395c76dd54376d3ae6bd506e49a777",
+      "src/test/rdg-operations.test.tsx": "1aabae6dac16ec8d53d9bf2a29447da136af781ff2ae2125aa9792fbd607c6b1"
+    },
+    "dependencies": {
+      ".github/workflows/pages-docente.yml": [
+        "ebdcdf8301fe3693f0338eb6e6b1656cecdb237c8be38cf0f481f4b939b5f92c",
+        "2ed09f315eb8c8ee2644bbbfd9b5602345422043c6a6370a3f36476b5bff5722"
+      ],
+      "qa/certification/rdg/criterion-impact.mjs": [
+        "2d3403e309307d65e0f52faadfa67f533696a52aae28c64e0023ccf45b8790cf",
+        "04904e45a4a77bdf8e4fa881b19cbf1d3553f75b8be49ca9cd822d3186a02e1f"
+      ],
+      "qa/certification/rdg/route-scope-compatibility.mjs": [
+        "c5002be361873f142c32b9cf43377851ff7b5302cfdc0e1392897d519dc2f877",
+        "e272b26cf80ba6ae89035810b64c387e6484704f4bdf041b9d7bb1863a372f2e"
+      ],
+      "scripts/audit-shared-review-browser.mjs": [
+        "e1b12409bb4fdedb6df91dd1bb2d3ff689f9ef29993b1e6eb75415eab6d335d9",
+        "88269f296f4faec35e916465f6d76482558370165f7dce99bf5a03485793a8e5"
+      ],
+      "scripts/rdg-shared-review-browser-entry.tsx": [
+        "51641c3c73ff806d2a51f15237522223ead11567e7382e314bcc4f1de7ba89be",
+        "ba45089b5443f93152286f68449b55cf8be747e4922d39d0dcc826bb2ae0bfce"
+      ],
+      "src/components/review/ReviewEntry.tsx": [
+        "b6af3ef1a4c54a85b9023e42781cf32d0b5f76aff998a30df32992c32f2358c0",
+        "73befbfd6b7aadc76afa281a0c82a670dbf7e27fe7defa9c0179ba3ac0b6e3c3"
+      ],
+      "src/lib/math-m3.ts": [
+        "e580ae406c2578ea950973332e147d1c67699a3343f721e8429ae4845b04d8db",
+        "b858b6a282d78cb841b328cd2071d9fa1ca47931d21613d991cbd1de81e64216"
+      ],
+      "src/lib/teacher-game-scopes.ts": [
+        "45bc3ececbd94f84715831182b219753dc997f2b669138d346da90d23b18a991",
+        "87423aa9406e98e33de117308ad37521b450aee4fec59408f59fc752c73194a6"
+      ],
+      "src/test/rdg-operations.test.tsx": [
+        "147b9354643a2cc8bf45c5cec703a77c2280a0f98c1290cf7c4279ee905aba00",
+        "1aabae6dac16ec8d53d9bf2a29447da136af781ff2ae2125aa9792fbd607c6b1"
+      ]
+    },
+    "cohort": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121",
+    "new_pass": 0,
+    "coordinator": {
+      "run": 52821505860,
+      "artifact": 18270817288,
+      "flow": {
+        "coverage_status": "COMPLETE_SAMPLE",
+        "observed_runs": 5,
+        "unobserved_runs": 0,
+        "distinct_heads": 5,
+        "failed_runs": 1,
+        "run_outcomes": {
+          "success": 4,
+          "failure": 1
+        },
+        "job_runner_seconds_by_outcome": {
+          "success": 4030.0,
+          "failure": 461.0
+        },
+        "runner_seconds": 4491.0,
+        "failed_job_seconds": 461.0,
+        "non_success_run_runner_seconds": 791.0,
+        "active_academic_hours": null
+      },
+      "heads": {
+        "LITE": "b0ddeeca7f81eba774d55f477bb60aee7ddafd7d",
+        "PLUS": "8072230ac2ee02d4fd493f865681db8eb2c9dc3f",
+        "AP": "06744050734d36cf5686c9d014a51f009f4ceacf",
+        "PLAY": "f9f87700e7054edb64c86d294ca736ead20a0ec0",
+        "SIM": "ab079cfe0dd1759ca5124fa119c466c8e98c6f8b",
+        "UNI": "3f44e1d762ca2953960104d14c025feb27786cee"
+      },
+      "policy_signals": 94,
+      "vigence": {
+        "STEM-01": "REVALIDACIÓN PENDIENTE",
+        "STEM-02": "PARCIAL",
+        "STEM-03": "PARCIAL",
+        "STEM-04": "REVALIDACIÓN PENDIENTE",
+        "STEM-05": "PARCIAL",
+        "STEM-06": "PARCIAL",
+        "STEM-07": "PARCIAL",
+        "STEM-08": "PARCIAL",
+        "STEM-09": "PARCIAL",
+        "STEM-10": "PARCIAL",
+        "STEM-11": "PARCIAL",
+        "STEM-12": "PARCIAL",
+        "STEM-13": "PARCIAL",
+        "STEM-14": "PARCIAL",
+        "STEM-15": "PARCIAL"
+      }
+    },
+    "projection": "PENDING",
+    "measurement": {
+      "line": "ADM",
+      "scope": "MCD y MCM",
+      "repository": "c2melendez/desafio-gramatical",
+      "criterion": "Juegos A-H 7.11",
+      "cohort_sha256": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121",
+      "denominator": 450,
+      "before_sha": "11b2b27c6112c7e10720e285153d83a6b095d446",
+      "after_sha": "11b2b27c6112c7e10720e285153d83a6b095d446",
+      "start": "2026-12-30T22:20:33+00:00",
+      "end": "2026-12-30T22:28:07.089858+00:00",
+      "evidence_ref": "52846542728/18280612309 · qa/certification/rdg/continuity-v244.json",
+      "added": 0,
+      "revoked": 0,
+      "net": 0,
+      "coverage": 0.0,
+      "wall_hours": 0.12613607166666665,
+      "rate_wall": 0.0,
+      "rate_active": null,
+      "baseline": null,
+      "rate_basis": "rate_wall",
+      "signals": [],
+      "decision": "MEASURE",
+      "comparable_windows": 1,
+      "history_boundary": "START_OF_HISTORY",
+      "accepted_count": 0,
+      "remaining_in_cohort": 450
+    },
+    "sac": {
+      "line": "ADM",
+      "repository": "c2melendez/desafio-gramatical",
+      "scope": "MCD y MCM",
+      "criterion": "Juegos A-H 7.11",
+      "cohort_sha256": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121",
+      "before_sha": "11b2b27c6112c7e10720e285153d83a6b095d446",
+      "after_sha": "11b2b27c6112c7e10720e285153d83a6b095d446",
+      "start": "2026-12-30T22:20:33+00:00",
+      "end": "2026-12-30T22:28:07.089858+00:00",
+      "evidence_ref": "52846542728/18280612309 · qa/certification/rdg/continuity-v244.json",
+      "signals": [],
+      "action": "MEASURE_AND_CONTINUE",
+      "continue_independent": null,
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+    },
+    "finding": "30 dic 2026 · ADM/STEM v2.2 · AP c2melendez/desafio-gramatical main 11b2b27c6112c7e10720e285153d83a6b095d446 → adm/mc-m1-11b2b27c. H11-10/H14-03/H15-03 · 7.11 REVIEW_FULL_NATIVE_SCOPE · MCD y MCM. Cola 52846542728, 406 enunciados únicos en 450 plazas. Conservar IDs, reparar familias y comprobar por enumeración en factors-games.mjs. Repaso MC-01 a MC-03 con transferencia sin ayuda. PAA #455 separada. 450 enunciados distintos tras reparación. Sin admisión. Recuperar CI, M4 y Pages antes de adjudicar. SAC MEASURE_AND_CONTINUE, tasa activa desconocida. 52821505860/18270817288 anterior al consumidor, proyección pendiente."
+  },
+  "stem_revalidation_mc_m1_11b2b27c": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121"
+      },
+      "STEM-02": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121"
+      },
+      "STEM-03": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121"
+      },
+      "STEM-04": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121"
+      },
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121"
+      },
+      "STEM-06": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121"
+      },
+      "STEM-07": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121"
+      },
+      "STEM-08": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121"
+      },
+      "STEM-12": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121"
+      },
+      "STEM-13": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "mc_m1",
+        "cohort": "a92b31f825eeb6089782046a315757bf6630623bb69ab94cfe876579c83e1121"
+      }
+    },
+    "new_pass": 0
   }
 }
