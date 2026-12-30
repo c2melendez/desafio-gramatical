@@ -1,0 +1,79 @@
+{
+  "scope": {
+    "area": "matematicas",
+    "topic": "Estadística y probabilidad",
+    "subtopic": "Promedios"
+  },
+  "checkout": "3eb6f09bb72d669bd4889edf9bf6a3eb1dd8c6fc",
+  "native_ci": {
+    "run": 52701255530,
+    "checkout": "3eb6f09bb72d669bd4889edf9bf6a3eb1dd8c6fc",
+    "status": "SUCCESS",
+    "job": 163101178357,
+    "artifact": 18219933788,
+    "digest": "1f7c010d88ca332b92cde14a60b5373bf04f2a7ac8b5f9ab8a4dc20e9b54ca23",
+    "report_sha256": "70f3b1f9d7223e3e9b794b7d441fb44133f0bddecf1c60ca9965d3d2990bda19"
+  },
+  "native_pages": {
+    "run": 52702685872,
+    "marker": "3eb6f09bb72d669bd4889edf9bf6a3eb1dd8c6fc",
+    "deploy_job": 163106674741,
+    "build_job": 163105651780,
+    "artifact": 18220577766,
+    "digest": "890657f6751c5fa616a0e60f1ad7d3ea8ab6eef2b080724001892c5398c15338"
+  },
+  "records": [
+    {
+      "scope": "averages",
+      "engine": "chromium",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "averages",
+      "engine": "chromium",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "averages",
+      "engine": "firefox",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "averages",
+      "engine": "firefox",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    }
+  ],
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "physical_device": false,
+  "screen_reader": false
+}

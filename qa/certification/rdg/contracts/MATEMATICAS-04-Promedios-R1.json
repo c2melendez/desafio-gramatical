@@ -1,0 +1,52 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MATEMATICAS-04",
+  "subtopic_scope": {
+    "area": "matematicas",
+    "topic": "Estadística y probabilidad",
+    "subtopic": "Promedios"
+  },
+  "revision": 1,
+  "status": "RDG_READY",
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+  "plan_path": "qa/certification/rdg/plans/MATEMATICAS-04-Promedios.json",
+  "plan_sha256": "4499367b69c95a33d1e0a287c554a0cb82e2712b9d9b7b29ef3ab5e34f613149",
+  "data_path": "src/lib/rdg/averages-candidate.ts",
+  "data_sha256": "a89c8f5e528bd0b6d1d2a8ac6ddf339328e54569ba4a80868ec963d3994e48e3",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "qa/certification/rdg/plans/MATEMATICAS-04-Promedios.json": "4499367b69c95a33d1e0a287c554a0cb82e2712b9d9b7b29ef3ab5e34f613149",
+    "src/lib/rdg/averages-candidate.ts": "a89c8f5e528bd0b6d1d2a8ac6ddf339328e54569ba4a80868ec963d3994e48e3",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "44dd342e956c5313932517b803576d9992709aa71196f97cc2aaa8c5acb31df0",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+  },
+  "objective_ids": [
+    "AV-01",
+    "AV-02",
+    "AV-03"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/MATEMATICAS-04-Promedios-R1-pages.json",
+  "readiness_limit": "Tres objetivos y transferencias. PF limitada por formato. Pendientes observaciones docente y empírica.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 52701255530,
+    "ci": "SUCCESS",
+    "tested_sha": "3eb6f09bb72d669bd4889edf9bf6a3eb1dd8c6fc",
+    "head_sha": "3eb6f09bb72d669bd4889edf9bf6a3eb1dd8c6fc",
+    "event": "push",
+    "browser_artifact": 18219933788,
+    "browser_artifact_sha256": "1f7c010d88ca332b92cde14a60b5373bf04f2a7ac8b5f9ab8a4dc20e9b54ca23",
+    "pages_run": 52702685872,
+    "pages_deploy_job": 163106674741,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "3eb6f09bb72d669bd4889edf9bf6a3eb1dd8c6fc",
+    "observed_browser_evidence_sha256": "a87cc7855facbd5af72244ec950004f2111402aa8b5ce8b40a06441204ec1269"
+  }
+}
