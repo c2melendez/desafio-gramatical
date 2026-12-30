@@ -1,0 +1,109 @@
+{
+  "authority": "OBSERVED_PUBLISHED_REVIEW_WITH_NATIVE_M4_AND_BILATERAL_VISIBLE_SCREEN_NO_PASS",
+  "checkout": "6d3c0988dc54c08448d4295efaf4e9af362dbe01",
+  "publication": {
+    "run": 52659271267,
+    "build_job": 162963224969,
+    "deploy_job": 162964548544,
+    "marker": "6d3c0988dc54c08448d4295efaf4e9af362dbe01",
+    "pages_artifact": 18203660195,
+    "pages_artifact_sha256": "a78c4100f26fe22948bfd219d17d74009ca28b307bb2e67e58d7171aeb1e42a1"
+  },
+  "M4": {
+    "run": 52658110464,
+    "job": 162959616571,
+    "artifact": 18203101166,
+    "artifact_sha256": "15b300942db7ee628d53c64456a666e10a86005238b64412b80b4951a91779a7",
+    "report_path": "m4-rdg-shared-candidate-evidence/report.json",
+    "report_sha256": "b0b6df3fd988da4fc7f8348acc6bbfa1f25e3db747df66ab18a4509fd06011de",
+    "records": [
+      {
+        "scope": "correction",
+        "engine": "chromium",
+        "profile": "desktop",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "correction",
+        "engine": "chromium",
+        "profile": "mobile",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "correction",
+        "engine": "firefox",
+        "profile": "desktop",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "correction",
+        "engine": "firefox",
+        "profile": "mobile",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      }
+    ],
+    "physical_device": false,
+    "screen_reader": false
+  },
+  "G": {
+    "method": "Estímulo normalizado sin alternativas. Identidades de Juegos contrastadas con el proveedor de inventario. Comparación con ambos bancos PAA y panel docente.",
+    "positions": 40500,
+    "bank": 1042,
+    "game": 270,
+    "teacher": 2238,
+    "unique_texts": 39358,
+    "sha256": "fb74710356e40eecb069d4d5d6494cc78c584045223f8838f758397dd7c0cd80",
+    "signals": [],
+    "records": [
+      {
+        "id": "CO-A1",
+        "content_sha256": "42f61e734c763ec339df93b4d7c2c57558f2463065ebed448f08b0a5c4740280"
+      },
+      {
+        "id": "CO-A2",
+        "content_sha256": "b14d9622dd6fde0ba3f6fb46743a3bcc5f037a5f48c921301a4b944b2dea1ada"
+      },
+      {
+        "id": "CO-A3",
+        "content_sha256": "be25b51d107acb3cbd57ef72eec7e20ddbc98a7907ffe305a0a55601a8e167ba"
+      },
+      {
+        "id": "CO-T1",
+        "content_sha256": "c8e8f3fc36e5f2eaa1801b6e0dd124b0c34459342bec71f6dc0ad7a29da9b0e7"
+      },
+      {
+        "id": "CO-T2",
+        "content_sha256": "cf69cd13879cdf6a7ffad65c441c7a8ccff58b33bd5d77223196b1e9b78349ef"
+      },
+      {
+        "id": "CO-T3",
+        "content_sha256": "14fde6f7d5cde067f89b262c161c46643151579c08b6c9c06fd1fe9fe52b2317"
+      }
+    ]
+  },
+  "new_pass": 0
+}

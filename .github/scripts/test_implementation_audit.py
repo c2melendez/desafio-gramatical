@@ -1445,3 +1445,19 @@ class CorrectionReceiptTest(unittest.TestCase):
         original = subject.stem09_bytes
         with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p).endswith('.github/workflows/pages-docente.yml') else original(r, p)):
             self.assertEqual(subject.observe_co_m1(root), "REVIEW")
+
+class CorrectionE1Test(unittest.TestCase):
+    def test_co_receipt(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        for check in (subject.observe_co_m1,subject.observe_co_e1,subject.observe_cn_e1,subject.observe_ih_e1,subject.observe_ge_e1,subject.observe_lc_e1,subject.observe_vc_e1):
+            self.assertEqual(check(root), "MATCHED", check.__name__)
+        original = subject.stem09_bytes
+        with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p).endswith(('co-admission.mjs','co-c09.mjs')) else original(r, p)):
+            self.assertEqual(subject.observe_co_e1(root), "REVIEW")
+        actual = subject.stem09_blob
+        with patch.object(subject, "stem09_blob", lambda r, p: "0"*40 if str(p).endswith("vocabulary-r242.mjs") else actual(r, p)):
+            for check in (subject.observe_in_e1,subject.observe_vc_e1,subject.observe_co_e1):
+                self.assertEqual(check(root), "REVIEW")
