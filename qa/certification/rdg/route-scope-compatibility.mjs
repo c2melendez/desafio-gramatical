@@ -281,7 +281,7 @@ export function beforeGenetics(path,actual,read=readFileSync){
  }
  // Only the two inspected GE bindings can reconstruct the prior Célula imports.
  const ge={"scripts/inventory-items.mjs": ["583847e63091ed1c7dcf140ddf83829b8592477a", "97162fa2975da882613a61318bda68a3f264eb29"], "src/routes/naturales.tsx": ["691d3f9d437134efb33448d919178fb0186bd1d7", "02ccb93d2b5ea12253224f8ec6d4342c4913cc0f"]}[path];
- if(ge&&cellBlob(actual)===ge[1]&&(cellBlob(read('src/lib/science-ge-provider.ts'))==='176f6e5c89871e89c5036749293e2897befc8c40'||(cellBlob(read('src/lib/science-ge-provider.ts'))==='cdc238e0a1dec3ea15e1da97d880bd2ef137f702'&&cellBlob(read('src/lib/biomolecules.ts'))==='48c0ae545cc0d51fb7158ea78b6e5917dd74219c'))){
+ if(ge&&cellBlob(actual)===ge[1]&&(cellBlob(read('src/lib/science-ge-provider.ts'))==='176f6e5c89871e89c5036749293e2897befc8c40'||(cellBlob(read('src/lib/science-ge-provider.ts'))==='cdc238e0a1dec3ea15e1da97d880bd2ef137f702'&&cellBlob(read('src/lib/biomolecules.ts'))==='32241936c3bc1ea33f6c13102da1a504a238744f'))){
   const prior=Buffer.from(actual.toString().replace('science-ge-provider','science-cell-ce01-provider')
     .replace("(revision==='CE01'||subtopic==='Genética')","revision==='CE01'"));
   if(cellBlob(prior)===ge[0])actual=prior;

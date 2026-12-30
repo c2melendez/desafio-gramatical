@@ -1939,7 +1939,7 @@ def observe_ip_e1(root):
 def observe_bm_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["bm_m1"]
-        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != '9f53433eedf1e613b731bf8664c6dd3fc41c70220ea705545c9f756f397d3015':
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != '5b670e255668d41796ce6c6f4db84dda1121831021d21a62a36b384b1a7c21ad':
             return "REVIEW"
         if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
             return "REVIEW"

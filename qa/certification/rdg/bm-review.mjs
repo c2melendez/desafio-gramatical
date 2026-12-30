@@ -23,7 +23,7 @@ export function inspectBM(q){
  const select=(options,re)=>{assert.equal(new Set(options).size,4);const hits=options.filter(s=>re.test(s));assert.equal(hits.length,1,q.id);return options.indexOf(hits[0])};
  const name=q.steps[0].choices[select(q.steps[0].choices,concept)];
  const key=select(q.options,property);
- const truth=q.assertions.map(a=>property.test(a.text));
+ const truth=q.assertions.map(a=>a.text.startsWith('Los datos descartan')?!property.test(a.text):property.test(a.text));
  const steps=[select(q.steps[0].choices,concept),select(q.steps[1].choices,property)];
  assert.equal(q.answerIndex,key,q.id);
  assert.equal(q.concept,name,q.id);assert.equal(q.expected,q.options[key]);
@@ -51,6 +51,10 @@ export function reviewBM(){
    assert(!unique.has(key),item.id);unique.add(key);
    items.push({item,path,objectives,name,mode,content_sha256:createHash('sha256').update(JSON.stringify(item)).digest('hex')});
   }
+ }
+ for(const l of ['principiante','intermedio','avanzado']){
+  const patterns=items.filter(x=>x.mode==='clasificar'&&x.item.level===l).map(x=>x.path.join());
+  assert.equal(new Set(patterns).size,6,l);
  }
  assert.equal(unique.size,450);
  return items;

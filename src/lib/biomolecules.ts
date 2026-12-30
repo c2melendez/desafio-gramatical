@@ -30,11 +30,14 @@ export function biomolecule(q:ScienceItem,i:number):ScienceItem{
   why=(matched?"Coinciden todas las posiciones examinadas.":"Una posición difiere en el tramo leído.")+(k<2?" Falta la medición del producto.":k===2?" Cuatro y siete son cantidades distintas.":" Ambas cantidades son seis.")+" Estos datos no establecen causalidad ni describen el resto del ADN.";
  }
  const concept=names[k],expected=answers[k],options=rotate(answers,(r*3+Math.floor(r/7))%4);
- const group=rotate([k,(k+1)%4,(k+3)%4].map(x=>answers[x]),r%3);
+ const group=rotate([k,(k+1)%4,(k+3)%4].map(x=>answers[x]),(i+Math.floor(i/7))%3);
  const choices=rotate(names,Math.floor(r/3)+mode);
  const prompt=scenario+" "+["¿Qué interpretación respaldan los datos?","Juzga cada interpretación solo según el registro.","Elige la identificación y después su interpretación."][mode];
  return {...q,concept,expected,prompt,formula:concept+" → "+expected,explanation:why+" La interpretación respaldada es «"+expected+"».",
   family:"BM-"+q.level+"-"+k,oracle:{concept,property:expected,scenario},options,answerIndex:options.indexOf(expected),
-  assertions:group.map(text=>({text:"El registro respalda esta interpretación: "+text+".",truth:text===expected})),
+  assertions:group.map(text=>{
+   const negative=(i+Math.floor(i/5))%2===1&&text===answers[(k+1)%4];
+   return {text:(negative?"Los datos descartan esta interpretación: ":"El registro respalda esta interpretación: ")+text+".",truth:negative?text!==expected:text===expected};
+  }),
   steps:[{label:"Identificación o lectura de datos",choices,answerIndex:choices.indexOf(concept)},{label:"Interpretación respaldada",choices:options,answerIndex:options.indexOf(expected)}]};
 }
