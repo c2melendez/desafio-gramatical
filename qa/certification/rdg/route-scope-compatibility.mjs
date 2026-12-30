@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const factors = `  {
+    id: "mcd-y-mcm",
+    area: "matematicas",
+    topic: "Aritmética",
+    title: "MCD y MCM",
+    Preview: reviewPreview(
+      "mcd-y-mcm",
+      () => import("@/lib/rdg/factors-candidate").then((m) => m.FACTORS_REVIEW),
+    ),
+  },
+`;
+  if(src.split(factors).length===2){
+   const prior=Buffer.from(src.replace(factors,""));
+   if(hash(prior)==="b6af3ef1a4c54a85b9023e42781cf32d0b5f76aff998a30df32992c32f2358c0"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const powers = `  {
     id: "potencias",
     area: "matematicas",

@@ -1,0 +1,863 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MATEMATICAS-01",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "MCD y MCM"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "matematicas",
+        "topic": "Aritmética",
+        "subtopic": "MCD y MCM"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            7
+          ],
+          "finding": "Guía UNAH 2026, página física 7. Aritmética y operaciones con números reales. La divisibilidad es una aplicación de este marco. No se infiere una frecuencia oficial de MCD y MCM."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-03",
+          "finding": "Reutiliza decisión registrada para ejemplos resueltos y representaciones; no nueva investigación.",
+          "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "MC-01",
+          "statement": "Elegir el máximo común divisor para formar grupos iguales sin sobrantes.",
+          "operation": "Un divisor común deja resto cero en ambas cantidades. El MCD es el mayor de esos divisores.",
+          "depth": "Divisores",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "MC-02",
+          "statement": "Identificar la primera coincidencia positiva de dos ciclos.",
+          "operation": "El mínimo común múltiplo o MCM es el primer múltiplo positivo compartido. El MCD multiplicado por el MCM da el producto de ambos enteros positivos.",
+          "depth": "Ciclos",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "MC-03",
+          "statement": "Encontrar la primera coincidencia estrictamente posterior a un instante dado.",
+          "operation": "Calcula el periodo común y busca su primer múltiplo mayor que el límite. Si el límite coincide con un evento, avanza otro periodo.",
+          "depth": "Ciclos con límite",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "Un divisor común deja resto cero en ambas cantidades. El MCD es el mayor de esos divisores.",
+        "El mínimo común múltiplo o MCM es el primer múltiplo positivo compartido. El MCD multiplicado por el MCM da el producto de ambos enteros positivos.",
+        "Calcula el periodo común y busca su primer múltiplo mayor que el límite. Si el límite coincide con un evento, avanza otro periodo."
+      ],
+      "bridges": [
+        "Con 8 lápices y 12 gomas puedes armar 4 paquetes de 2 lápices y 3 gomas. Los divisores comunes son 1, 2 y 4.",
+        "Para 4 y 6 minutos, las listas 4, 8, 12 y 6, 12 coinciden en 12. El MCD es 2 y 24 entre 2 da 12.",
+        "Con ciclos de 3 y 5 minutos hay coincidencias en 15, 30 y 45. Tras el minuto 30 la primera es 45."
+      ],
+      "common_errors": [
+        "3 sirve, pero permite duplicar la cantidad de bolsas.",
+        "12 no divide 18 exactamente.",
+        "42 cuenta las frutas, no las bolsas iguales.",
+        "3 divide los periodos, pero ninguna luz ha repetido aún.",
+        "15 suma los periodos y no es múltiplo de 6.",
+        "54 es una coincidencia posterior.",
+        "20 es anterior a la llegada.",
+        "35 no es múltiplo de 4 ni de 10.",
+        "60 omite la coincidencia en 40."
+      ],
+      "activities": [
+        {
+          "id": "MC-A1",
+          "objective_ids": [
+            "MC-01"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Predecir el resultado, abrir un ejemplo si hace falta y contrastar el resultado después de elegir.",
+          "representation": "Tabla textual de datos y comprobaciones de divisibilidad. Repartir al máximo",
+          "prompt": "Se reparten 18 naranjas y 24 manzanas en bolsas idénticas sin sobrantes. ¿Cuántas bolsas pueden hacerse como máximo?",
+          "expected_reasoning": "Los divisores comunes son 1, 2, 3 y 6. Con 6 bolsas van 3 naranjas y 4 manzanas en cada una.",
+          "feedback": "3 sirve, pero permite duplicar la cantidad de bolsas. 12 no divide 18 exactamente. 42 cuenta las frutas, no las bolsas iguales.",
+          "help": "Busca los divisores de la cantidad menor y prueba cuáles sirven en la mayor.",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        },
+        {
+          "id": "MC-A2",
+          "objective_ids": [
+            "MC-02"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Predecir el resultado, abrir un ejemplo si hace falta y contrastar el resultado después de elegir.",
+          "representation": "Tabla textual de datos y comprobaciones de divisibilidad. Coincidir por primera vez",
+          "prompt": "Dos luces se encienden juntas y repiten cada 6 y 9 segundos. ¿Tras cuántos segundos volverán a coincidir por primera vez?",
+          "expected_reasoning": "Los múltiplos 6, 12, 18 y 9, 18 coinciden primero en 18.",
+          "feedback": "3 divide los periodos, pero ninguna luz ha repetido aún. 15 suma los periodos y no es múltiplo de 6. 54 es una coincidencia posterior.",
+          "help": "Escribe los tiempos de cada ciclo a partir de su primera repetición.",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        },
+        {
+          "id": "MC-A3",
+          "objective_ids": [
+            "MC-03"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Predecir el resultado, abrir un ejemplo si hace falta y contrastar el resultado después de elegir.",
+          "representation": "Tabla textual de datos y comprobaciones de divisibilidad. Superar un límite",
+          "prompt": "Dos alarmas parten juntas y suenan cada 4 y 10 minutos. ¿En qué minuto desde el inicio coinciden por primera vez después del minuto 35?",
+          "expected_reasoning": "El MCM es 20. La lista 20, 40, 60 supera por primera vez 35 en 40.",
+          "feedback": "20 es anterior a la llegada. 35 no es múltiplo de 4 ni de 10. 60 omite la coincidencia en 40.",
+          "help": "Marca el límite en la lista de coincidencias. Descarta también la igualdad.",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        }
+      ],
+      "worked_examples": [
+        "Con 8 lápices y 12 gomas puedes armar 4 paquetes de 2 lápices y 3 gomas. Los divisores comunes son 1, 2 y 4.",
+        "Para 4 y 6 minutos, las listas 4, 8, 12 y 6, 12 coinciden en 12. El MCD es 2 y 24 entre 2 da 12.",
+        "Con ciclos de 3 y 5 minutos hay coincidencias en 15, 30 y 45. Tras el minuto 30 la primera es 45."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "Dos listones de 20 y 30 cm se cortan en piezas iguales sin desperdicio. ¿Cuál es la longitud máxima en cm?",
+          "solution": "10 como resultado del problema.",
+          "oracle": "Los divisores comunes son 1, 2, 5 y 10. Con 10 cm se obtienen dos piezas de un listón y tres del otro.",
+          "objective_ids": [
+            "MC-01"
+          ]
+        },
+        {
+          "prompt": "Dos rutas de autobús salen juntas y repiten cada 8 y 12 minutos. ¿Cuántos minutos faltan para la siguiente salida conjunta?",
+          "solution": "24 como resultado del problema.",
+          "oracle": "Las salidas a los 8, 16 y 24 minutos y a los 12 y 24 coinciden primero en 24.",
+          "objective_ids": [
+            "MC-02"
+          ]
+        },
+        {
+          "prompt": "Dos satélites dan una señal simultánea al iniciar y repiten cada 6 y 8 horas. ¿En qué hora desde el inicio coinciden por primera vez después de la hora 48?",
+          "solution": "72 como resultado del problema.",
+          "oracle": "El MCM es 24. La coincidencia en 48 no es posterior al límite. La siguiente ocurre en 72.",
+          "objective_ids": [
+            "MC-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "MC-01"
+          ],
+          "operation": "Juzgar afirmaciones desde el registro numérico. Un divisor común deja resto cero en ambas cantidades. El MCD es el mayor de esos divisores."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "MC-01"
+          ],
+          "operation": "Seleccionar el valor compatible con ambas condiciones. Un divisor común deja resto cero en ambas cantidades. El MCD es el mayor de esos divisores."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "MC-01"
+          ],
+          "operation": "Obtener el valor intermedio y aplicar el criterio final. Un divisor común deja resto cero en ambas cantidades. El MCD es el mayor de esos divisores."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "MC-02"
+          ],
+          "operation": "Juzgar afirmaciones desde el registro numérico. El mínimo común múltiplo o MCM es el primer múltiplo positivo compartido. El MCD multiplicado por el MCM da el producto de ambos enteros positivos."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "MC-02"
+          ],
+          "operation": "Seleccionar el valor compatible con ambas condiciones. El mínimo común múltiplo o MCM es el primer múltiplo positivo compartido. El MCD multiplicado por el MCM da el producto de ambos enteros positivos."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "MC-02"
+          ],
+          "operation": "Obtener el valor intermedio y aplicar el criterio final. El mínimo común múltiplo o MCM es el primer múltiplo positivo compartido. El MCD multiplicado por el MCM da el producto de ambos enteros positivos."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "MC-03"
+          ],
+          "operation": "Juzgar afirmaciones desde el registro numérico. Calcula el periodo común y busca su primer múltiplo mayor que el límite. Si el límite coincide con un evento, avanza otro periodo."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "MC-03"
+          ],
+          "operation": "Seleccionar el valor compatible con ambas condiciones. Calcula el periodo común y busca su primer múltiplo mayor que el límite. Si el límite coincide con un evento, avanza otro periodo."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "MC-03"
+          ],
+          "operation": "Obtener el valor intermedio y aplicar el criterio final. Calcula el periodo común y busca su primer múltiplo mayor que el límite. Si el límite coincide con un evento, avanza otro periodo."
+        }
+      ],
+      "acceptance": [
+        "Diseño candidato para revisión; comprobar en P1 teclado, móvil, feedback causal, apoyo voluntario, transferencia sin pistas y regreso con avance persistente.",
+        "La forma específica y la correspondencia por ID en Estudio y Simulacro siguen en REVIEW. C09 requiere comparar los bancos observables y las plazas exclusivas."
+      ],
+      "external_research": {
+        "status": "LIMITADA",
+        "searches": [
+          {
+            "query": "máximo común divisor mínimo común múltiplo divisores site:edu.xunta.gal",
+            "date": "2026-12-30",
+            "channel": "Web, lectura parcial de materiales escolares",
+            "results_reviewed": 2,
+            "finding": "Listas de divisores, múltiplos y factorización como contraste."
+          }
+        ],
+        "resources": [
+          {
+            "id": "ies-div",
+            "url": "https://centros.edu.xunta.gal/iesasfontinas/aulavirtual/pluginfile.php/54747/mod_resource/content/1/Apuntes%20N%C3%BAmeros%20enteiros.pdf",
+            "title": "Números naturales",
+            "producer": "IES As Fontiñas",
+            "lineage": "ies-div",
+            "kind": "APUNTES",
+            "scope": "DISCIPLINAR",
+            "access": "PARCIAL",
+            "locator": "Página 11",
+            "finding": "Comparar listas de divisores o factores para seleccionar el máximo compartido.",
+            "quality": "Material escolar para contrastar divisibilidad y recuento.",
+            "limitations": "Fragmento de material escolar. No establece dificultad oficial PHUMA.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "ceip-div",
+            "url": "https://centros.edu.xunta.gal/ceipmanuelsueiro/aulavirtual/pluginfile.php/3057/mod_folder/content/0/6%20programa%20estudo%20eficaz%20alumno.pdf?forcedownload=1",
+            "title": "Esquemas de Matemáticas",
+            "producer": "CEIP Manuel Sueiro",
+            "lineage": "ceip-div",
+            "kind": "APUNTES",
+            "scope": "DISCIPLINAR",
+            "access": "PARCIAL",
+            "locator": "Página 14",
+            "finding": "Separar divisores de múltiplos y ordenar las listas.",
+            "quality": "Material escolar para contrastar divisibilidad y recuento.",
+            "limitations": "Fragmento de material escolar. No establece dificultad oficial PHUMA.",
+            "decision": "REFUERZA"
+          }
+        ],
+        "coverage_note": "Aplicación aritmética, reparto y sincronización. Evidencia curricular indirecta.",
+        "stop_reason": "La guía no atribuye dificultad a estas variantes. Corresponde validar transferencia y forma por ID.",
+        "limitations": "La guía no cuantifica la dificultad de cada operación.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "ies-div",
+              "ceip-div"
+            ],
+            "operation": "Elegir el máximo común divisor para formar grupos iguales sin sobrantes.",
+            "reasoning_steps": "Un divisor común deja resto cero en ambas cantidades. El MCD es el mayor de esos divisores.",
+            "prerequisites": "Dividir sin resto.",
+            "representations": "Tabla textual de datos y comprobaciones de divisibilidad. Repartir al máximo",
+            "reading_load": "Consigna breve con operaciones en orden explícito.",
+            "distractors": "3 sirve, pero permite duplicar la cantidad de bolsas. 12 no divide 18 exactamente. 42 cuenta las frutas, no las bolsas iguales.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "Con 8 lápices y 12 gomas puedes armar 4 paquetes de 2 lápices y 3 gomas. Los divisores comunes son 1, 2 y 4.",
+            "decision": "Cuatro alternativas y un cálculo comprobable. La dificultad relativa depende del número de transformaciones."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "ies-div",
+              "ceip-div"
+            ],
+            "operation": "Identificar la primera coincidencia positiva de dos ciclos.",
+            "reasoning_steps": "El mínimo común múltiplo o MCM es el primer múltiplo positivo compartido. El MCD multiplicado por el MCM da el producto de ambos enteros positivos.",
+            "prerequisites": "Enumerar múltiplos positivos.",
+            "representations": "Tabla textual de datos y comprobaciones de divisibilidad. Coincidir por primera vez",
+            "reading_load": "Consigna breve con operaciones en orden explícito.",
+            "distractors": "3 divide los periodos, pero ninguna luz ha repetido aún. 15 suma los periodos y no es múltiplo de 6. 54 es una coincidencia posterior.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Para 4 y 6 minutos, las listas 4, 8, 12 y 6, 12 coinciden en 12. El MCD es 2 y 24 entre 2 da 12.",
+            "decision": "Cuatro alternativas y un cálculo comprobable. La dificultad relativa depende del número de transformaciones."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "ies-div",
+              "ceip-div"
+            ],
+            "operation": "Encontrar la primera coincidencia estrictamente posterior a un instante dado.",
+            "reasoning_steps": "Calcula el periodo común y busca su primer múltiplo mayor que el límite. Si el límite coincide con un evento, avanza otro periodo.",
+            "prerequisites": "Comparar instantes y repetir periodos.",
+            "representations": "Tabla textual de datos y comprobaciones de divisibilidad. Superar un límite",
+            "reading_load": "Consigna breve con operaciones en orden explícito.",
+            "distractors": "20 es anterior a la llegada. 35 no es múltiplo de 4 ni de 10. 60 omite la coincidencia en 40.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Con ciclos de 3 y 5 minutos hay coincidencias en 15, 30 y 45. Tras el minuto 30 la primera es 45.",
+            "decision": "Cuatro alternativas y un cálculo comprobable. La dificultad relativa depende del número de transformaciones."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "MC-01"
+            ],
+            "resource_ids": [
+              "ies-div",
+              "ceip-div"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Un divisor común deja resto cero en ambas cantidades. El MCD es el mayor de esos divisores. Contrastar reparto y total conservado antes de la transferencia."
+          },
+          {
+            "objective_ids": [
+              "MC-02"
+            ],
+            "resource_ids": [
+              "ies-div",
+              "ceip-div"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "El mínimo común múltiplo o MCM es el primer múltiplo positivo compartido. El MCD multiplicado por el MCM da el producto de ambos enteros positivos. Contrastar reparto y total conservado antes de la transferencia."
+          },
+          {
+            "objective_ids": [
+              "MC-03"
+            ],
+            "resource_ids": [
+              "ies-div",
+              "ceip-div"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Calcula el periodo común y busca su primer múltiplo mayor que el límite. Si el límite coincide con un evento, avanza otro periodo. Contrastar reparto y total conservado antes de la transferencia."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-03",
+            "study_type": "Guía práctica WWC; página de recomendaciones consultada.",
+            "population": "K–12 y postsecundaria; tamaños individuales no verificados.",
+            "context": "Ciencias y otras áreas de alto contenido.",
+            "findings": "Evidencia moderada para ejemplos alternados y gráficos con explicaciones; mínima para preguntas previas; fuerte para recuperación y preguntas explicativas.",
+            "contradictions": "No se verificaron estudios individuales ni contradicciones; recomendaciones de fuerza distinta.",
+            "confidence": "Moderada para decisión general, no eficacia ADM.",
+            "topic": "Ejemplos y representaciones.",
+            "decision": "Reutilizar la evidencia consultada el 2026-12-03 para ejemplos, representaciones y retirada de ayudas; no inferir eficacia de Operaciones.",
+            "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "MC-01-familia",
+            "objective_ids": [
+              "MC-01"
+            ],
+            "observable": "Elegir el máximo común divisor para formar grupos iguales sin sobrantes.",
+            "depth": "Un divisor común deja resto cero en ambas cantidades. El MCD es el mayor de esos divisores.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "Un divisor común deja resto cero en ambas cantidades. El MCD es el mayor de esos divisores.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "3 sirve, pero permite duplicar la cantidad de bolsas. 12 no divide 18 exactamente. 42 cuenta las frutas, no las bolsas iguales.",
+            "worked_example": "Con 8 lápices y 12 gomas puedes armar 4 paquetes de 2 lápices y 3 gomas. Los divisores comunes son 1, 2 y 4.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "Los divisores comunes son 1, 2, 5 y 10. Con 10 cm se obtienen dos piezas de un listón y tres del otro.",
+            "transfer": "MC-T1",
+            "review": "Busca los divisores de la cantidad menor y prueba cuáles sirven en la mayor.",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Comparar listas distingue reparto y repetición.",
+            "indicator": "Identificar la operación del nuevo contexto y resolver sin ayudas. Sin medición empírica.",
+            "representation": "Tabla textual de datos y comprobaciones de divisibilidad. Repartir al máximo",
+            "representation_limit": "Se usan enteros positivos y dos ciclos que parten juntos.",
+            "sequence_rationale": "Pasar de las listas a una comprobación aritmética y después a una situación nueva.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Dividir sin resto.",
+                "depth": "Reconocimiento",
+                "provenance": "MC-A1",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "Un divisor común deja resto cero en ambas cantidades. El MCD es el mayor de esos divisores.",
+                "depth": "Comprensión",
+                "provenance": "MC-A1"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Con 8 lápices y 12 gomas puedes armar 4 paquetes de 2 lápices y 3 gomas. Los divisores comunes son 1, 2 y 4.",
+                "depth": "Contraste",
+                "provenance": "MC-A1"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Elegir el máximo común divisor para formar grupos iguales sin sobrantes.",
+                "depth": "Aplicación",
+                "provenance": "MC-A1"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "Dos listones de 20 y 30 cm se cortan en piezas iguales sin desperdicio. ¿Cuál es la longitud máxima en cm?",
+                "depth": "Transferencia",
+                "provenance": "MC-A1"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "MC-A1",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "MC-A1",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "MC-A1",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "MC-A1",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Distinguir divisores de múltiplos con listas.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Tabla opcional de divisores y múltiplos con una comprobación. Retirar ambos apoyos al transferir.",
+                "learning": "Distinguir divisores de múltiplos con listas.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Distinguir divisores de múltiplos con listas.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "texto",
+            "selection_reason": "El texto permite conservar el orden de las operaciones y verbalizar la base.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          },
+          {
+            "id": "MC-02-familia",
+            "objective_ids": [
+              "MC-02"
+            ],
+            "observable": "Identificar la primera coincidencia positiva de dos ciclos.",
+            "depth": "El mínimo común múltiplo o MCM es el primer múltiplo positivo compartido. El MCD multiplicado por el MCM da el producto de ambos enteros positivos.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "El mínimo común múltiplo o MCM es el primer múltiplo positivo compartido. El MCD multiplicado por el MCM da el producto de ambos enteros positivos.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "3 divide los periodos, pero ninguna luz ha repetido aún. 15 suma los periodos y no es múltiplo de 6. 54 es una coincidencia posterior.",
+            "worked_example": "Para 4 y 6 minutos, las listas 4, 8, 12 y 6, 12 coinciden en 12. El MCD es 2 y 24 entre 2 da 12.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "Las salidas a los 8, 16 y 24 minutos y a los 12 y 24 coinciden primero en 24.",
+            "transfer": "MC-T2",
+            "review": "Escribe los tiempos de cada ciclo a partir de su primera repetición.",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Comparar listas distingue reparto y repetición.",
+            "indicator": "Identificar la operación del nuevo contexto y resolver sin ayudas. Sin medición empírica.",
+            "representation": "Tabla textual de datos y comprobaciones de divisibilidad. Coincidir por primera vez",
+            "representation_limit": "Se usan enteros positivos y dos ciclos que parten juntos.",
+            "sequence_rationale": "Pasar de las listas a una comprobación aritmética y después a una situación nueva.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Enumerar múltiplos positivos.",
+                "depth": "Reconocimiento",
+                "provenance": "MC-A2",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "El mínimo común múltiplo o MCM es el primer múltiplo positivo compartido. El MCD multiplicado por el MCM da el producto de ambos enteros positivos.",
+                "depth": "Comprensión",
+                "provenance": "MC-A2"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Para 4 y 6 minutos, las listas 4, 8, 12 y 6, 12 coinciden en 12. El MCD es 2 y 24 entre 2 da 12.",
+                "depth": "Contraste",
+                "provenance": "MC-A2"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Identificar la primera coincidencia positiva de dos ciclos.",
+                "depth": "Aplicación",
+                "provenance": "MC-A2"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "Dos rutas de autobús salen juntas y repiten cada 8 y 12 minutos. ¿Cuántos minutos faltan para la siguiente salida conjunta?",
+                "depth": "Transferencia",
+                "provenance": "MC-A2"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "MC-A2",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "MC-A2",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "MC-A2",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "MC-A2",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Distinguir divisores de múltiplos con listas.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Tabla opcional de divisores y múltiplos con una comprobación. Retirar ambos apoyos al transferir.",
+                "learning": "Distinguir divisores de múltiplos con listas.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Distinguir divisores de múltiplos con listas.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "texto",
+            "selection_reason": "El texto permite conservar el orden de las operaciones y verbalizar la base.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          },
+          {
+            "id": "MC-03-familia",
+            "objective_ids": [
+              "MC-03"
+            ],
+            "observable": "Encontrar la primera coincidencia estrictamente posterior a un instante dado.",
+            "depth": "Calcula el periodo común y busca su primer múltiplo mayor que el límite. Si el límite coincide con un evento, avanza otro periodo.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "Calcula el periodo común y busca su primer múltiplo mayor que el límite. Si el límite coincide con un evento, avanza otro periodo.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "20 es anterior a la llegada. 35 no es múltiplo de 4 ni de 10. 60 omite la coincidencia en 40.",
+            "worked_example": "Con ciclos de 3 y 5 minutos hay coincidencias en 15, 30 y 45. Tras el minuto 30 la primera es 45.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "El MCM es 24. La coincidencia en 48 no es posterior al límite. La siguiente ocurre en 72.",
+            "transfer": "MC-T3",
+            "review": "Marca el límite en la lista de coincidencias. Descarta también la igualdad.",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Comparar listas distingue reparto y repetición.",
+            "indicator": "Identificar la operación del nuevo contexto y resolver sin ayudas. Sin medición empírica.",
+            "representation": "Tabla textual de datos y comprobaciones de divisibilidad. Superar un límite",
+            "representation_limit": "Se usan enteros positivos y dos ciclos que parten juntos.",
+            "sequence_rationale": "Pasar de las listas a una comprobación aritmética y después a una situación nueva.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Comparar instantes y repetir periodos.",
+                "depth": "Reconocimiento",
+                "provenance": "MC-A3",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "Calcula el periodo común y busca su primer múltiplo mayor que el límite. Si el límite coincide con un evento, avanza otro periodo.",
+                "depth": "Comprensión",
+                "provenance": "MC-A3"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Con ciclos de 3 y 5 minutos hay coincidencias en 15, 30 y 45. Tras el minuto 30 la primera es 45.",
+                "depth": "Contraste",
+                "provenance": "MC-A3"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Encontrar la primera coincidencia estrictamente posterior a un instante dado.",
+                "depth": "Aplicación",
+                "provenance": "MC-A3"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "Dos satélites dan una señal simultánea al iniciar y repiten cada 6 y 8 horas. ¿En qué hora desde el inicio coinciden por primera vez después de la hora 48?",
+                "depth": "Transferencia",
+                "provenance": "MC-A3"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "MC-A3",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "MC-A3",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "MC-A3",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "MC-A3",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Distinguir divisores de múltiplos con listas.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Tabla opcional de divisores y múltiplos con una comprobación. Retirar ambos apoyos al transferir.",
+                "learning": "Distinguir divisores de múltiplos con listas.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Distinguir divisores de múltiplos con listas.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "texto",
+            "selection_reason": "El texto permite conservar el orden de las operaciones y verbalizar la base.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

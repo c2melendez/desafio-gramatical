@@ -1667,3 +1667,13 @@ class PowersE1Test(unittest.TestCase):
         for path in ['qa/certification/rdg/continuity-v244.json', 'qa/certification/rdg/contracts/MATEMATICAS-01-Potencias-R1.json', 'qa/certification/rdg/evidence/MATEMATICAS-01-Potencias-450-pass.json', 'qa/certification/rdg/evidence/MATEMATICAS-01-Potencias-R1-pages.json', 'qa/certification/rdg/incremental-index.mjs', 'qa/certification/rdg/pt-admission.mjs', 'qa/certification/rdg/selections/MATEMATICAS-01-Potencias-450.json', 'qa/certification/rdg/vocabulary-r242.mjs', 'src/test/powers-c09.test.ts', 'qa/certification/rdg/validate.mjs', 'qa/certification/rdg/architecture.json', 'src/lib/phuma-catalog.ts']:
             with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
                 self.assertEqual(subject.observe_pt_e1(root), "REVIEW", path)
+
+class FactorsReceiptTest(unittest.TestCase):
+    def test_mc_m1(self):
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(audit.observe_mc_m1(root), "MATCHED")
+        read = audit.stem09_bytes
+        for path in ['.github/workflows/pages-docente.yml', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/plans/MATEMATICAS-01-MCD-MCM.json', 'qa/certification/rdg/factors-games.mjs', 'qa/certification/rdg/route-scope-compatibility.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/math-m3.ts', 'src/lib/factors.ts', 'src/lib/rdg/factors-candidate.ts', 'src/lib/teacher-game-scopes.ts', 'src/test/rdg-factors.test.tsx', 'qa/certification/rdg/validate.mjs', 'qa/certification/rdg/architecture.json', 'src/lib/phuma-catalog.ts', 'src/test/rdg-operations.test.tsx']:
+            with patch.object(audit, "stem09_bytes", lambda r,p: b"{}" if str(p)==path else read(r,p)):
+                self.assertEqual(audit.observe_mc_m1(root), "REVIEW", path)

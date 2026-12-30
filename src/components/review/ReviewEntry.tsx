@@ -60,6 +60,16 @@ export const teacherReviewCandidates = [
   },
   ...arithmeticReviewEntries.map(({ load, ...entry }) => ({ ...entry, Preview: reviewPreview(entry.id, load, 2) })),
   {
+    id: "mcd-y-mcm",
+    area: "matematicas",
+    topic: "Aritmética",
+    title: "MCD y MCM",
+    Preview: reviewPreview(
+      "mcd-y-mcm",
+      () => import("@/lib/rdg/factors-candidate").then((m) => m.FACTORS_REVIEW),
+    ),
+  },
+  {
     id: "potencias",
     area: "matematicas",
     topic: "Aritmética",
