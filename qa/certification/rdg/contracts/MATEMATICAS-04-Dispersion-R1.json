@@ -1,0 +1,52 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MATEMATICAS-04",
+  "revision": "1",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "matematicas",
+    "topic": "Estadística y probabilidad",
+    "subtopic": "Dispersión de datos"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+  "plan_path": "qa/certification/rdg/plans/MATEMATICAS-04-Dispersion.json",
+  "plan_sha256": "c59203daccff867084bfbee2569c74243cb092e2f4ff0351b56d9446be670e7e",
+  "data_path": "src/lib/rdg/dispersion-candidate.ts",
+  "data_sha256": "be1a1d0e05191adcfa6e6ff952891dcb69bfeb9badc4cbce6ba0a78736ad8632",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "qa/certification/rdg/plans/MATEMATICAS-04-Dispersion.json": "c59203daccff867084bfbee2569c74243cb092e2f4ff0351b56d9446be670e7e",
+    "src/lib/rdg/dispersion-candidate.ts": "be1a1d0e05191adcfa6e6ff952891dcb69bfeb9badc4cbce6ba0a78736ad8632",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "482971f0804a92b60584d86f828fc050d88574f2dd3fa62ad08aacac67b6a186",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+  },
+  "objective_ids": [
+    "DD-01",
+    "DD-02",
+    "DD-03"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/MATEMATICAS-04-Dispersion-R1-pages.json",
+  "readiness_limit": "Tres objetivos y tres transferencias sin pistas. Evidencia de ruta y consumo. No concede admisión, dictamen docente ni equivalencia psicométrica.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 52787447790,
+    "ci": "SUCCESS",
+    "tested_sha": "f7a20e48de7649d3eb715df434ac6a649869209e",
+    "head_sha": "f7a20e48de7649d3eb715df434ac6a649869209e",
+    "event": "push",
+    "browser_artifact": 18258055098,
+    "browser_artifact_sha256": "ec7d38d2899b15f5f6daedd9c09bb194ec406d7426515ff73a5a9d8a760fd86e",
+    "pages_run": 52789609759,
+    "pages_deploy_job": 163400626260,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "f7a20e48de7649d3eb715df434ac6a649869209e",
+    "observed_browser_evidence_sha256": "07dab843a4598e8bad62fbce331b4352e4c14be464d5f51dbb50e4ca2e4a4327"
+  }
+}

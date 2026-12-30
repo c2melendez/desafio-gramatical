@@ -925,7 +925,8 @@ try{
  console.log('ADM_VOCABULARY_BASES '+JSON.stringify({checkout,ids:7,paths:56,new_pass:0}));
  console.log('ADM_READING_SUCCESSORS '+JSON.stringify({checkout,ids:51,paths:408,new_pass:0}));
  console.log('ADM_IP03_M2_BROWSER '+JSON.stringify({checkout,ids:55,paths:440,new_pass:0}));
- const paths=['qa/certification/rdg/vocabulary-r252.mjs','qa/certification/rdg/vocabulary-r252-review.mjs','qa/certification/rdg/main-idea-r244.mjs','src/lib/main-idea-r244.ts','src/lib/main-idea-r188-causal.ts','src/lib/main-idea-r214-reconstruction.ts','src/components/games/ReadingGames.tsx',priceSource,dossierPath,contractPath,...Object.keys(contract.dependency_hashes),
+ const paths=['src/lib/rdg/dispersion-candidate.ts','src/lib/dispersion.ts','qa/certification/rdg/plans/MATEMATICAS-04-Dispersion.json',
+ 'qa/certification/rdg/dispersion-games.mjs','qa/certification/rdg/vocabulary-r252.mjs','qa/certification/rdg/vocabulary-r252-review.mjs','qa/certification/rdg/main-idea-r244.mjs','src/lib/main-idea-r244.ts','src/lib/main-idea-r188-causal.ts','src/lib/main-idea-r214-reconstruction.ts','src/components/games/ReadingGames.tsx',priceSource,dossierPath,contractPath,...Object.keys(contract.dependency_hashes),
  'qa/certification/rdg/main-idea-r243-remaining.mjs','qa/certification/rdg/main-idea-r243-impact.mjs','src/lib/vocabulary-source-check.ts',
  'qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R205-quiz.json','qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R243-quiz.json',
  'qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R243-quiz-candidate.json','qa/certification/rdg/contracts/ESPANOL-01-Idea-principal-R2.json',

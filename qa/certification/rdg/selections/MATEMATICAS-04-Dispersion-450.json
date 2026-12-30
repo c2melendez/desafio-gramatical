@@ -1,0 +1,3214 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MATEMATICAS-04",
+  "subtopic_scope": {
+    "area": "matematicas",
+    "topic": "Estadística y probabilidad",
+    "subtopic": "Dispersión de datos"
+  },
+  "rdg_contract": {
+    "schema_version": "7.8",
+    "block_id": "MATEMATICAS-04",
+    "revision": "1",
+    "status": "RDG_READY",
+    "subtopic_scope": {
+      "area": "matematicas",
+      "topic": "Estadística y probabilidad",
+      "subtopic": "Dispersión de datos"
+    },
+    "route_path": "src/routes/index.tsx",
+    "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "plan_path": "qa/certification/rdg/plans/MATEMATICAS-04-Dispersion.json",
+    "plan_sha256": "c59203daccff867084bfbee2569c74243cb092e2f4ff0351b56d9446be670e7e",
+    "data_path": "src/lib/rdg/dispersion-candidate.ts",
+    "data_sha256": "be1a1d0e05191adcfa6e6ff952891dcb69bfeb9badc4cbce6ba0a78736ad8632",
+    "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+    "dependency_hashes": {
+      "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+      "qa/certification/rdg/plans/MATEMATICAS-04-Dispersion.json": "c59203daccff867084bfbee2569c74243cb092e2f4ff0351b56d9446be670e7e",
+      "src/lib/rdg/dispersion-candidate.ts": "be1a1d0e05191adcfa6e6ff952891dcb69bfeb9badc4cbce6ba0a78736ad8632",
+      "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+      "src/components/review/ReviewEntry.tsx": "482971f0804a92b60584d86f828fc050d88574f2dd3fa62ad08aacac67b6a186",
+      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+      "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+      "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+    },
+    "objective_ids": [
+      "DD-01",
+      "DD-02",
+      "DD-03"
+    ],
+    "evidence_ref": "qa/certification/rdg/evidence/MATEMATICAS-04-Dispersion-R1-pages.json",
+    "readiness_limit": "Tres objetivos y tres transferencias sin pistas. Evidencia de ruta y consumo. No concede admisión, dictamen docente ni equivalencia psicométrica.",
+    "teacher_status": "PENDING",
+    "empirical_status": "NOT_RUN",
+    "gate_evidence": {
+      "ci_run": 52787447790,
+      "ci": "SUCCESS",
+      "tested_sha": "f7a20e48de7649d3eb715df434ac6a649869209e",
+      "head_sha": "f7a20e48de7649d3eb715df434ac6a649869209e",
+      "event": "push",
+      "browser_artifact": 18258055098,
+      "browser_artifact_sha256": "ec7d38d2899b15f5f6daedd9c09bb194ec406d7426515ff73a5a9d8a760fd86e",
+      "pages_run": 52789609759,
+      "pages_deploy_job": 163400626260,
+      "pages": "LIVE_WHEN_OBSERVED",
+      "pages_sha": "f7a20e48de7649d3eb715df434ac6a649869209e",
+      "observed_browser_evidence_sha256": "07dab843a4598e8bad62fbce331b4352e4c14be464d5f51dbb50e4ca2e4a4327"
+    }
+  },
+  "items": [
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-0",
+      "content_sha256": "1d51e896e0a515d537eec6f854066c3391fed8d7f18f968d633bef9f11081e07",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-1",
+      "content_sha256": "d371167e19aec6792da8850f1d5abd3ffbf13f3b678c7552bc857ea3b2f12244",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-2",
+      "content_sha256": "53dc8100dc703360c180663c9e07e1019f52d696657e4db28aa440a09317b583",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-3",
+      "content_sha256": "991296c8fe888ac0326d703d8517f830c0552ad78e13043f9da846032318def8",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-4",
+      "content_sha256": "c6d42af704f53cd3b13d0ab86335116b0f6b88e676900fa18c2bbc8c40019d2b",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-5",
+      "content_sha256": "246bedc31c2f43532df13b464a28dda08409a0446181abd03139b1e6d54ccbab",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-6",
+      "content_sha256": "511212798379bb060d004e787ad5730faeb4084543e42ab248a7311fae219e9d",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-7",
+      "content_sha256": "fbf5fbf708cfc07ca463af8bf8c1351666a6b101c897a658df9d7661d4765e1a",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-8",
+      "content_sha256": "8b323e8f99d99f110593a64e8c76ec6ac4486ae7617a374410c1a95b5bff4b88",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-9",
+      "content_sha256": "fd57dfebefa56ef17d856b869f2567bcc32fc3e478fae1e6afd63c5626472b72",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-0",
+      "content_sha256": "e1f17c8bed7e67388b4ddbd57ee48f3aaa6551bc78e83fa6ada3f83d2d0bbabb",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-1",
+      "content_sha256": "43871f59d3833f330dc9bdd56fb8f8ea9012f2cdda04093ca26c82d001f7db8e",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-2",
+      "content_sha256": "801a48698bfd77919ce007c5f6faae3f9574208a53886dd5e3c0ba793ce78a1a",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-3",
+      "content_sha256": "9408846004354e3b0277c515a5218f733c32c6751b3900a9ddbadbc05ac605ac",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-4",
+      "content_sha256": "b8360f1d0f04e95c0d223fba08c7d76e735871adac93a05a216ad9f1c7bf7c92",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-5",
+      "content_sha256": "7bd4879b995bcf96e2a6d2fe32eaa44ff5cc800b8bf21459e3ac045793c2e8e7",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-6",
+      "content_sha256": "ef31a9b71c485a9b924ce65ba411753b38893b6bf466ab0f7f3bf17292e3ecae",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-7",
+      "content_sha256": "e13ecf3bb9d3452178569904f83ba0039473484969857fd08b69d02181b2df54",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-8",
+      "content_sha256": "9771d3cb4494e09e64a59dab8a1072c827f49f23b252337eb7e94280a842805a",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-9",
+      "content_sha256": "470647c809f4ec1fe855dcb1c111d3f25e1fb879195cc828408676d7504c8987",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-0",
+      "content_sha256": "66c853decdf4acdaa415f86cebde3dd8ebdeb8a24673d0a624af6e07634d8d8c",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-1",
+      "content_sha256": "51eb1ff2d2529c2a1c69e613c5e3a282e6a6349910aa7f8a3efdfa78edfb0a06",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-2",
+      "content_sha256": "b4f2cc32fbd98b6b539a8142377ad92b24ab945667fc4cc6d4976202e8bf4cd1",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-3",
+      "content_sha256": "340caddf337522387c78540866a513265eaed609725b1494ce60e53672d19ecb",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-4",
+      "content_sha256": "f946581a317b07b7fb4eb47ac301a50184b9c36a92ca1147548a28b75de3a2a2",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-5",
+      "content_sha256": "69a80b1a201b397837be1380b91f2050a28ea9b12d0966d646d59f188cc19b34",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-6",
+      "content_sha256": "bc9cb2eda226565a92e62092ce6d91aacb068ef5c6a0e36912b3b96adedad587",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-7",
+      "content_sha256": "1f9f70b63a0477d5d2f203e208e3257bcbe94a4cf75f72a44764b9822410b85f",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-8",
+      "content_sha256": "668b6e7ec8129e062b479854aac2b0ea510fb24fd47cd9532f86315dfc6b55ea",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-principiante-9",
+      "content_sha256": "93cbdd86f4033688b232a3d709e6b973d630166c1240c9676c64399f1d1493c4",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-0",
+      "content_sha256": "f5ea6e87ae9e17fe33350d65938bebed74a8a08f35c6f2908da2052329676991",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-1",
+      "content_sha256": "e52914e3ed4c1a224ea107f85681266f51f8fcd138c07edb9314ba262782c4a3",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-2",
+      "content_sha256": "0cb2e162568db1d4621906cf04c3f928c38b366c6412a03ecb9d319b648eaa2b",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-3",
+      "content_sha256": "cea827cc4f988bfb52401a2c83694d6a6cb7f416797637ab3d9e0a8ee3673f68",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-4",
+      "content_sha256": "86f9f026aee07276bf3b0c06b0dca55d345a68f99ac2918be8281d265db7406e",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-5",
+      "content_sha256": "0319364425b71d32479d0aaebf3aec082d1ec8ba9cabb0fd93eb2b759ddaac2b",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-6",
+      "content_sha256": "935bc1d09352bb7c3e6cb5386de1a22c448f65b545c6b2e6a24d12ae6e76a46f",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-7",
+      "content_sha256": "7ff0ea3527ac1226c09b4406d1620cc433f070e9b4926a5cb2180f2a63d1dc78",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-8",
+      "content_sha256": "448f18954bc00f64bf9a786b536c22c243ca60a9682ac8118f35648baeb5bb8c",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-9",
+      "content_sha256": "e943d8689ede2b09c5838050eff741c8192c6cb1a0ab6023370b6c2f58be04e0",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-0",
+      "content_sha256": "93bea7ebde547fce8b4c87b79711170fce7fa0f7b5339f098e361b6b6e5ef7de",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-1",
+      "content_sha256": "c16e3ec8c188096c4adeb231a4834c9d6649130bbb6ac5cf52440bd01fd2ee22",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-2",
+      "content_sha256": "07de235296623d721bb5a52c080d07b11e86adfe1c911303e8d1a8c739421aac",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-3",
+      "content_sha256": "e80a347da21ff46789877b47bf9bb9baaab892ceb02e0f753d05d255378be178",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-4",
+      "content_sha256": "3810c64bf374fd32fd2650a6cbe7cfd9077a8e42c2ff979ec8a3a0b9e6a0f2d7",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-5",
+      "content_sha256": "65172b1cde4544dfcc6fab7ff82fc949b25e27528f43135fc7a17fb51ed980c5",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-6",
+      "content_sha256": "9d32b165d14c8c3a1df55fc98864e1805981f501c5e19631dd0d1e590d7baf70",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-7",
+      "content_sha256": "15f0de382206725d24e75549144bf8b8f718a4c2becf7f922b10e857cea21ff9",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-8",
+      "content_sha256": "e77e5460c634d5694b80912f9a911a34b15721c2a1dd327188b9b738092f9af2",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-9",
+      "content_sha256": "902667da499fa7bb8ba37a0f49d0f94718b738bf38b249ec51f935788afffb02",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-0",
+      "content_sha256": "35ddf3be338c348a9b4e78cd9ca7a607fbc313534b85baa2d3cb909e732c605e",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-1",
+      "content_sha256": "16531d0f11b93cdcce273304afc3d4d786151d50983e2a7315ca0117ce8fd5bb",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-2",
+      "content_sha256": "ba4bb5d7895c421968d1662eeddcfec31fd4181cc1a32a1841bc8fda4270f478",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-3",
+      "content_sha256": "a3ff97b13eebc04ef6e9e537c2fe909981005bfceda9898dcfae0928e3a9a072",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-4",
+      "content_sha256": "8e36404f86f1fb9b3051f7ac1ff4ee7f06bbe3f3bf88d4c875c6d9879c42a0f6",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-5",
+      "content_sha256": "1e34dd72df55ce4a7a77b1e046f97379a1d6c8f098257c3541003ddb8a92d84b",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-6",
+      "content_sha256": "661704a41e602e21a03d02f0c063444163da85bab1b3d8c467651c5051c9e88d",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-7",
+      "content_sha256": "b9526d460ae7385019916e36923f8e9be30b5b9f0f0e390b324095a16ec5e19d",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-8",
+      "content_sha256": "e2e00a99fc88ecbd7a14c7ca02105bc669a41f00136a31bbfaa427cec6636b77",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-principiante-9",
+      "content_sha256": "0fc1c20755def1a6821f12f1bdefd2ac7320e0f3675fb6f9e41a9e2ba391c8b0",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-0",
+      "content_sha256": "a315e45f99aa0f0fca72149680295cf00db2be80b5d4a3969e9764b5e53f337c",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-1",
+      "content_sha256": "e3ade090caee245541d50f2ebc667fcd8cda1ac2d4966bd0c1b20c020c1f0860",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-2",
+      "content_sha256": "3888f9ecc277d8ef97227240145802ef5dff26120c17da3083fb7cd502a4d3cb",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-3",
+      "content_sha256": "acf737b93399044d7a06e15356e4bfa301017c5d9a0f8dadbb6af164a5dfc771",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-4",
+      "content_sha256": "399541b9f2677f1b23276fa264fae95854fe1a9446e1c5e87a93f8c4428490f3",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-5",
+      "content_sha256": "dbab61594d8e74269e0e017dabefec8df649e59a210d2e263a60d076ca05cd62",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-6",
+      "content_sha256": "f5909f2750f770c683da6f5b900ad36dcf0691701413abf9b6e1e36de57570fc",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-7",
+      "content_sha256": "9be6c9f0b873e902196ee75dd1ec09dadd5e3ce2158aa55e641972d6d2d9c74e",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-8",
+      "content_sha256": "0cf2eec9d7e745a0dcb9060719adeb1404f134633e59f61ca437538660b042d3",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-9",
+      "content_sha256": "bdfc95c73fff59e5c125fcc4059f82365fc8ab447590a72144baf429dd4aacac",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-0",
+      "content_sha256": "638f7aeaa6c009b6b9f60d35718925bf2eb28cece378739ab70f852b6c7db175",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-1",
+      "content_sha256": "9be3c294892cb9d718ad29be2127cdc51583450e61da5c6d1f98760af09633e4",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-2",
+      "content_sha256": "59cca0dbbfd36062cc0bdc9f7bf884f9ed8a388b14430f20f9d6cde5ca70203c",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-3",
+      "content_sha256": "e3a1a4a1808e35f45078a84d9bedad328fe7a4a7d23011e4293e3ee0e68fe0b6",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-4",
+      "content_sha256": "695718cb43961616913f8f721584153fb215cd7c2324ed6890fe510bdcb467eb",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-5",
+      "content_sha256": "4f1197021c200fdd368a4e31936b1c4cf11dade2af616a5c62d60b3832bfa89e",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-6",
+      "content_sha256": "098ae0138a4b934e8d616922b79ddc07a37665d2c71f690fba55a1275ce27887",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-7",
+      "content_sha256": "1eb9249b705f8a49aabf3eb243c3ba40090b0b55dde4e7db1584ed891280b35a",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-8",
+      "content_sha256": "b3c348effa2e287fab382ff5ddda7771580203fa562e9ac7ec40dd3faf42185b",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-9",
+      "content_sha256": "d80b102c7de0861309e1d5a05dc0e9db2780a2744c8a0b815f62bae9a3df8bcf",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-0",
+      "content_sha256": "62abf888a5504fcd21e90123781e9502cf62e2b95ebe7a2feafe69898832e5c3",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-1",
+      "content_sha256": "b24db4adbf16ec2b8303084f65c340abe7821db55aa3cea990fcd30b426c5cd2",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-2",
+      "content_sha256": "a973bd0a44ba431c26666ded07381404dffb2d87be6077cc32dc21eef89a337b",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-3",
+      "content_sha256": "939144980d334816e2a23cf3b23d2aedba00e4dd33111022969228ce55323591",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-4",
+      "content_sha256": "9a382fe52957a5ba6e69d63064d535e6d15c282611c69630bbd4cef0daedb1cf",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-5",
+      "content_sha256": "2c1f9a9952b0fecde333c447fe4f3fd41328464626e9c7fc1841a49206e66ef4",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-6",
+      "content_sha256": "318181fdbc864386f158dac9f2d2c19a30de0e1504b0d91d9cc3026acb619d78",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-7",
+      "content_sha256": "90c2a3b03edb2042c366db332910142507f2b7c438a48497c2ee431d43d1dc8a",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-8",
+      "content_sha256": "f52303497e12cff95dffd3e329a8f6035c216a2d1493edefd232ed47fb15d6bb",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-principiante-9",
+      "content_sha256": "19173c5de90ce0f4db31584572bda62ca2eef5366bf9b6a6cb064cb22ce61f2b",
+      "objective_ids": [
+        "DD-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-0",
+      "content_sha256": "bb76f5e574466652aa13c62a7850561c64145701ef9626c8c4dd369d844b98c5",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-1",
+      "content_sha256": "1726eeaa9f24247914fb8c66ff6c25d165544dd45cde61841a0784bae795910a",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-2",
+      "content_sha256": "144dee2255a448ab8392f2d797912716d27529cd2fa77b09f02bb44da57233f6",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-3",
+      "content_sha256": "517cb80108c708075882318d2ef2efe074537862873ed2b20f9cb46266f71698",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-4",
+      "content_sha256": "6b58971579c6b89dcd8ecf27c385d7436f74450e17655b0d79ea76ab065f4fc9",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-5",
+      "content_sha256": "c066c9aec0dd88f9bf57f824527113e6b6793b72a88a5cfb6de2840b67736b02",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-6",
+      "content_sha256": "c9c820008f027c40652cf9113a720ee488e8c9e013c8fec53843f3d5a5bdc3f2",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-7",
+      "content_sha256": "c864621192efe8ba257e23170ed633a56590b5f8e378d546087a3e783e9431c3",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-8",
+      "content_sha256": "1dac654b3b784dddfbbfb181a29921e06b8325586fb05669ff2353db679cd730",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-9",
+      "content_sha256": "b98974a7ac956bd637fbe7126c4ac448e4baca56649f6923047611311fc35abb",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-10",
+      "content_sha256": "d0df0550ebd35ba04a357affad01fe3ba25984204ae28d2c568944a6438b7246",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-11",
+      "content_sha256": "a5c81212c0415a0a092d7af229dab6da5f0b021802f55e6f340a2e983203a1db",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-12",
+      "content_sha256": "80f8b67dc193c23f95ffbb727fe179edf44125d0fc94a36979edaf6ebe831a31",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-13",
+      "content_sha256": "496d0ccdc8729a68676a1b15eed3503b726ef8b392edeb1eafe7817b23fc20ad",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-14",
+      "content_sha256": "7139e906731f54eaf71876df6a1bff563152b6ab545ee2cc9116253f289256a8",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-0",
+      "content_sha256": "481821627de017439f6beb3060ae156dfe80c4570e92f37e5d5c78b6982e0685",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-1",
+      "content_sha256": "5d45bad3f25011fc24a5a1a95da4001e7ed054dff587485a818622390abdb6e7",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-2",
+      "content_sha256": "5eb7486267dd8e12e50e43a5a3e3a58339985635d5d230004ce70f52f7164331",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-3",
+      "content_sha256": "29ffdf3cc79ec6f74384c188c38c9c363b8d3da92d56727a78c25e151a560f99",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-4",
+      "content_sha256": "e79520272f67e94e791f5bfbccfcea0ea8f7cda4eefcd23420ecac14b21603f0",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-5",
+      "content_sha256": "542ae26501740820dbeb918f1f7341d54d0f1e173b5f93123b8cc255f910f03f",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-6",
+      "content_sha256": "e10a67a1eae028cd8245941ad363b26c5d615a8342b0c88d20b47f619415f011",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-7",
+      "content_sha256": "8166a3571e4079a74765a0e709fef64d3b69143547677b8010dcb8c81f606c54",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-8",
+      "content_sha256": "664306b18f9cebbbb6fc843a5dc378fac0ae84ff39dab2ca9c8e650073757a82",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-9",
+      "content_sha256": "5f674ab686d61dfb7bdd74a1d21b0e6cbaf4dd0e70cead5fd5a0ec7eb1651d78",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-10",
+      "content_sha256": "0a370c830f07ccc412ab6b11ecdaf0551b34a416954568ec82d6f050d6643d0b",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-11",
+      "content_sha256": "a026bcbf15c8c0c9c1f9221f88e1a06cce6f386c68fb31484a7d4ef619946320",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-12",
+      "content_sha256": "28d7ce35f3e40965640c8a3195096c2aaae1bfd4c274810e1cc96fd5f785a279",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-13",
+      "content_sha256": "cb9fc9d3ead7ef19205af77885b49755d7e96efeafb46c9ed2a9ec2c01fdd64b",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-14",
+      "content_sha256": "495a788139d1970b5aa222bc8495542e65c58844c292d5a366b333473798d7cb",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-15",
+      "content_sha256": "adf97efe46ff99bcd0f7cf1ecaaee00abfe15c89f3453b2881490d9f207c700a",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-16",
+      "content_sha256": "cab5e8a803db58985c3539f1fab2125105ded2e722fa34eae23bdef8326b71d9",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-17",
+      "content_sha256": "5365e4be49dad7aa7728bef81a1de43503ef80d96d8e0b877541b32f75e85496",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-18",
+      "content_sha256": "79f4f9c46db37684f98283386e4167d1ac96f3da627ace95c0e0d8c986b7ff77",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-19",
+      "content_sha256": "c47f997d2eb5094dcb83e00a57c8191a94a4c86a1cd457ab001844af949e5a37",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-0",
+      "content_sha256": "7db4f5f149be3047638e28e458b6dd2743a946e2b173cff3ba767fe50f1400c1",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-1",
+      "content_sha256": "bf86f9efe50ad32cb692e5554d55cf522ca97c97d2cd590384a68d308e08c1d4",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-2",
+      "content_sha256": "9cdddccf5951291cd21c1e581670d338c8dbbe50fd093e9085bdcd6b3807fcdf",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-3",
+      "content_sha256": "b40fec1f807681e8f74de6bef7ab327c882c095a7a1ee8c1572e18c82c863700",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-4",
+      "content_sha256": "594839cec3a3c2dea5eadb177b06bcc93e2cd30894dc29bb5a098dc6d1f914f8",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-5",
+      "content_sha256": "bfa99c9e310de218d4f397f248199c392b38d227b5e29c7925d853b565ad943d",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-6",
+      "content_sha256": "4188965d2191a8ca28266b3d1784446a9f86024d2344c16ff6638bd3647d98b7",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-7",
+      "content_sha256": "29349c9e1107d8e0a59c7d079b822f81585e74d9f3fc0544658cc4423ef4a63c",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-8",
+      "content_sha256": "7658a52f9f1084148e17a1782105c99ffa2432007a27b9bd334330c1b08d5f0d",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-9",
+      "content_sha256": "f0586fcfedb0bebb4cac89a9229d0e1690ec4248d061bbe77a5b26ecb3b178e5",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-10",
+      "content_sha256": "a07a4185daba0a9f45ce8b3e489bd22cf0419d8ab97098f70a206d5676bade1c",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-11",
+      "content_sha256": "4abc017630ab19bae1cd2cc60ad8898fefa5910e0769d2ae493130f1a4af0eb9",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-12",
+      "content_sha256": "3dcfc7ef174bfb116025a28960aa9540b31554c5f16576a505559a0e44798481",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-13",
+      "content_sha256": "e23088a3f2079b8e030bb22cbe0e3b9e4d6f356c18807b736cc9b6ce09d4b2a0",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-intermedio-14",
+      "content_sha256": "e3ff50c7e1deb7a7647c01e1994b0e82c393ebf1cb77b361bcc2aab3df30d91c",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-0",
+      "content_sha256": "36bcc4df776dd60d7f31f702f2cbf5e78fc8c8732a94b50822ef1b63132401a8",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-1",
+      "content_sha256": "0fec3b7884fa6c16387d5a5c3e3761283dba561b0d1720265c4b6a015bccdff4",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-2",
+      "content_sha256": "0bb44c6415fec9799e91c4bf96be97cec7932c75e4bfd461d16835fc643f0e1b",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-3",
+      "content_sha256": "e834e44025871c9e22f4b785ae0374b600c421754df84da0a85bda527dc9d824",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-4",
+      "content_sha256": "2575edcbdb05dc4dec40b5f8dfbbbe4d7490ba7a80d69d9acfafb0e127f92da8",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-5",
+      "content_sha256": "29da60af6e79bffd86fc42638a5ccb0d64c64a0150ac626c34813b8bfd4d7c83",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-6",
+      "content_sha256": "850e42bdb7d457bd26d404918b55bc5246b622f5747a719734af3e7238dd831d",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-7",
+      "content_sha256": "53b816a594ea19876830085f193751423b487a768a11bbfbd6a1365e06d8746b",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-8",
+      "content_sha256": "4a452db579215511dc711e2fd38235ea0143fbfc0b1844cd93b46715f5e7c508",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-9",
+      "content_sha256": "5d9d548ab2811c602173c6ee0d58d5c58b5c18052e8bfa2d87efa22439ee89c8",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-10",
+      "content_sha256": "51414191240aa5119c9e6ee2679ee3d7c09cdf1a4a740df14bbfdf9632888d82",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-11",
+      "content_sha256": "eb88e937e6ec401985fecf7b0b1ac1f7ca6efb5a7436879d4380ee030f60ef20",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-12",
+      "content_sha256": "beb29b16ec2dd58f8a74e5738280fcf9efc70f5d6490f6b768174f21674f5082",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-13",
+      "content_sha256": "2a5d6e5cf0d396bdebba999e62eeaa851af7478fa4ad29c63985445d5b4979c2",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-14",
+      "content_sha256": "7389e3719bed6a1034505478549c75f229f021f995f8d30381ce6d26167071f4",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-0",
+      "content_sha256": "d3afb6b866948c27b0ba8879598f63776a3dc08a4356edecd982ab7c54683d4a",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-1",
+      "content_sha256": "e889b3f6c3406a6ea4bd00903cac7f992ba4bc374b089c46d6ffb4cde47e9a17",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-2",
+      "content_sha256": "50160eb0ff171ab83f3741cfa0f2861d43694d4e8b64e019ce0210636de7ded5",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-3",
+      "content_sha256": "77f9bc032de755f100f423e58f3d81d6047b04d6005764d82558a420c63028ba",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-4",
+      "content_sha256": "389ea6fcd7c24952e6f2acf9b59c3bddacee930b2af277f449abf27b610a8278",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-5",
+      "content_sha256": "0492353bf2d376e6f31484ae265d536b08a74cda370e7250173f61cf8c27fccd",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-6",
+      "content_sha256": "f6aaa5ac9afa77f993aa7ca24d2ee4bf1bc89b24afb4a28471ac48503f2a690a",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-7",
+      "content_sha256": "afc28f5a316ee7cd8edf44ba392fa4cffc25c7387f7a416aaa91c218769576b9",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-8",
+      "content_sha256": "2e767508d3a31712469815a0691b6005268af8352074cd0f68e770df740163eb",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-9",
+      "content_sha256": "a7c302ec6308a944a3b1e75af6047266795f8e3930a2e436a8f74aca1e6fa85f",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-10",
+      "content_sha256": "1888def26b02a912bcd656161dc72e59bc15e199fe0b7c32417cb117fb17b98b",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-11",
+      "content_sha256": "f997013b1125fdbf855ffd4ab1aaf9967361d0f02e49eed89ed631cbc99d6cd0",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-12",
+      "content_sha256": "02d15365ccbb257ff698c9e8d77cfab346fdfd89d4b06915e7732ef04621a967",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-13",
+      "content_sha256": "c68e448e3f77013f2f6d071ff71ce1b401cc1b6cdb5106652cab78c258980109",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-14",
+      "content_sha256": "2be4b6d81f0584f7a9a4391393c7a61160e5aeed469019f64cc0c7c5b705a29b",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-15",
+      "content_sha256": "64617697360139dbe9c7ad9ee3f1f9750725c0c26d3e4a128fa89a7e380a557b",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-16",
+      "content_sha256": "af85160234f644ab0ad8bde618c0f45050a61d8e5be6d0d64ea93e6d59bbaafd",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-17",
+      "content_sha256": "5c3aeff429a40364ca6f7f9f4823aa71276bff48d92722c57af106fa0b7d368f",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-18",
+      "content_sha256": "9e235430e1cc187d15a8ce5eeda68737288ae5024f59dc6b1578cb479f55362f",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-19",
+      "content_sha256": "246bb8999ff6270d2eb75415ff939f81a54c850f441b74588e6cab9e3446eca5",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-0",
+      "content_sha256": "3d6b9457424079c6f2f31edcb4c5df27bf0b2ba25dbb9b1f189d232c2818c8bb",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-1",
+      "content_sha256": "aa4bf92d22d11c65ebca2867d45c7ab6cad0e4931cbae88dde26639ee58759d1",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-2",
+      "content_sha256": "020a6bcfbf5bbb5cfd27e7cbdb9231ebfb7cfccf3a3f6c8595393089a3e9f895",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-3",
+      "content_sha256": "717e8c642f1d588c42d89d436fa07931ad1975f013fe5aeb8419255235aaf658",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-4",
+      "content_sha256": "b4fc9fb7aa6fee75fab5db3af35344e27a26bc06d7ad124185feab598a868a8f",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-5",
+      "content_sha256": "67131354ca1411e4cbc04ce21ceb06bcd266b6c437cae988059a4035488785d8",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-6",
+      "content_sha256": "7545f72a9eb1a7a790f24a1b4aa29a7931e168e78f68c81d4546b8d669f047b1",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-7",
+      "content_sha256": "44fdbc90e36180a4de129c7ecd6acbd9726ca9fb5f09a4ba7a1c57271c439222",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-8",
+      "content_sha256": "c0901d7eb2ce870813e62f09e5780dab2bf83a31392e8c15aafa78ce3ba47a87",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-9",
+      "content_sha256": "3189b89399f8a9c314c18cdbc9d63622bc1ffe258f1c63ad0e55e4384ff6245c",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-10",
+      "content_sha256": "3c76df808e7a3a2561293758f5017f3963d699e4fcceb9b608b02152d0a81f28",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-11",
+      "content_sha256": "ee2673eaa0a8a7f6edacdbfdeafd88df70e345e33f28a709d8464261037e6159",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-12",
+      "content_sha256": "5544e3b45e9c5d8229ccd1961f65611d87ece67a2528694dd5a2b5ea2436fae8",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-13",
+      "content_sha256": "e487d8e04a7ec1586db9135c06baf75418c4ebe438229213e7e5d5e60dccc6cc",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-intermedio-14",
+      "content_sha256": "b2c4cb3d5168c41bc1e97bfbfaeee45ca353576d03e51e4bde16526d19e45c13",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-0",
+      "content_sha256": "4cb5633460ff559ad2d0cba9cc3c90f1bd64e9403a22d9f15a579455bb3b89c5",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-1",
+      "content_sha256": "b015c5044ba13e44861b40bbbad597f8976c3672acf9be7c52a4f0870f234d55",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-2",
+      "content_sha256": "dcbc4634acf6ddb1d5013aaa470f31318ef09fa65aae41456b1a3f71a5d21e07",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-3",
+      "content_sha256": "afa304380be51b15136226ccd74fd50966ae66ef1b0350503b02b07d4b0a2fe2",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-4",
+      "content_sha256": "0fb4d36cc56eaa27f7e4bf7a7fd67b4bc3db8feb641e1d7feb164c8954160409",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-5",
+      "content_sha256": "b45d00de09534bca2e5a7e5e00a75e2d03d41ad111e03d60f2f9fa168cc7ab1e",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-6",
+      "content_sha256": "fb3e29a4dfcfdebfd9af9a7327917c8dbfbeb3921a3701552979507a192b1fbd",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-7",
+      "content_sha256": "049d847264eb60c00d0519cd3b13c3f99403ebb6ac4ae39d879678be53041a0a",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-8",
+      "content_sha256": "c5008ffb2bfeec1cf5f8ef05b3d2877a771b3caf2b1756216572e937b79e912f",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-9",
+      "content_sha256": "7502ad0481825d4c02526d2aa5eaa6430b20ee1fc731bcf9159ce1fa0c3f9b42",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-10",
+      "content_sha256": "4ad0618ed0d911679b988ae0e0c6cc6b612c68e5a72e54fec9c87ac40c10d70b",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-11",
+      "content_sha256": "6c4252baf7370ffd52adfd8da6d1d075dcf12dc4bfbecaa3eb0376113dd2e765",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-12",
+      "content_sha256": "35e7361b29ec3d157d5da5b894b2bf64862c4f5833fb209b38154c17f27911e6",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-13",
+      "content_sha256": "b3b566dbeaf06d005a6611c672139c71cdb48b0dcfa885391f2a5d6fae29f332",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-14",
+      "content_sha256": "af7e2cb74be424dd620aad4d71074f2d6fc15456718927466d5106f50140db60",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-0",
+      "content_sha256": "2524c57a48ef399a19d33d84711dfaa738dfaedc5ccde2a6f99591790c4c685e",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-1",
+      "content_sha256": "263e1958595fe48084872855dbd36f2a5ad816c9c4999dae42c64c73b3b6b879",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-2",
+      "content_sha256": "a8a781ab877423a90525f1121204e32b0b6504f052e1b4f18c456b1e18ee0301",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-3",
+      "content_sha256": "69fe22dfb8144d5c8db700dabd8502f93861045d53fb7c9ae14709e0db0151a8",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-4",
+      "content_sha256": "a32d1aa29934fc263620e22c74c6c2f315fa785450695cc28ebbe6a7b06224ac",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-5",
+      "content_sha256": "e068ba10ab8de4f118df0c43033cd546e58d16022b61b15cb26fda5bbdea74b8",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-6",
+      "content_sha256": "6e8cf89689204d05be5ed93f6f3079b1e35f54e7e86a426afa0209ef67ee2eac",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-7",
+      "content_sha256": "096992857c7e9633364e7e7332dc2dda1a48fdc35dfcdafc01341d7a524647b1",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-8",
+      "content_sha256": "cd5b311a10413ceb41df9ffa37cc494f59ce4a19893fb259be1dcca4cc2d0ac3",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-9",
+      "content_sha256": "531e7334cc5d7fd1a73f4398504a1706c2946beafd486eccbf908ec2c2d0e078",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-10",
+      "content_sha256": "f2a4cd17f8b31cfdd0f9431b4f92cdcab41cec7f3e152347beed9beb32096e6c",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-11",
+      "content_sha256": "2773ec858028ddcdf1f1f6af0cb05541e41b7cd4f2c775ffa05586b9cb2a05a5",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-12",
+      "content_sha256": "7ead5080b54643689991ecbf913bbe383564f73e84f018512f882e6fc29ddff8",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-13",
+      "content_sha256": "b023ced87b36b7bb2a006d32147187760b7c0a9407453a4cc4a57815894c3833",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-14",
+      "content_sha256": "d432b638773b1f84a6e9481d8e15b0c09fca7b4b2c133e6c88d696ad48f4b086",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-15",
+      "content_sha256": "1d8ba131dda054fc2c5658d074efad0170c379654b3816cf514ca783fd9c0b82",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-16",
+      "content_sha256": "4035203c3aaf85396615002fba5aadc8044f60ecdf17ccd00d7e7c79b8c5d144",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-17",
+      "content_sha256": "950a0100953a6b3cf38b5102d1a904aa0296d0874e56c5a1b1106d8bcfec06a1",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-18",
+      "content_sha256": "e3533011b6a816fffeaec1aea238be8b11aac42ac0afb59d473be2b25125d57c",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-19",
+      "content_sha256": "14350651d7864b518647de6fc8598c4d5c6368beea669a633061956937e5b4bd",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-0",
+      "content_sha256": "b472044406b0c5bc241c1cb92abc802f6a12ac67fe437db2123c3e258b3b32f8",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-1",
+      "content_sha256": "9b7229870aa7ecc0033acd4bd81310de69a7c71b68ebe237abcbf4c1d3c035c0",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-2",
+      "content_sha256": "71c063c12b0d1af002e7c702223fedd831b033ab2812823916b744bdebf95b6f",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-3",
+      "content_sha256": "b592782f87fc23c4f906d54e43123edee0b13bcc4b7f54a3349d7fd39f905d34",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-4",
+      "content_sha256": "6f15025e341eac668a63b1da15203d62246ae95b51d19a76e5b39918e7cf3cb6",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-5",
+      "content_sha256": "d591c9ccb037889956a71c218a548db1ac3e3853f6ab731c6f8585d984cf8f35",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-6",
+      "content_sha256": "72e2d6783f9d48c34efa75e2feb65ea73f0ac84a6e6029fbcab548c303cd57d8",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-7",
+      "content_sha256": "6882d65f84901ad6d29374125881be3f1afd4bc54c02295d8ac6424ff536ee87",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-8",
+      "content_sha256": "cde12035a3067b0a4df40765b8eac31395a6f45430597675e199ef84e50bd893",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-9",
+      "content_sha256": "c3a7edea8b5cb9c89d3a90fb2426899af91bce3938edb0153f1e7659f136c16e",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-10",
+      "content_sha256": "62621c8d9202b7749622573d6d0718dc5bfe18b05cf8502922aaf6b9f11e82c4",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-11",
+      "content_sha256": "d8e085a122e1bc454994e1d8aa6a7e8b1436b4da0912acde43d98aece6b87403",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-12",
+      "content_sha256": "4d60830325446f84d3dcdf24efda02c173c276adbe1100d7870f4ba225398c67",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-13",
+      "content_sha256": "4218ea855d032a61544debfbbfd5f2d41b88314f7902ba965ebd6007328ee1a7",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-intermedio-14",
+      "content_sha256": "95ca9bd5cd57ffc47902a04f690576a5495ce2aba7d3bb2471083c2893ca7d5e",
+      "objective_ids": [
+        "DD-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-0",
+      "content_sha256": "43e82a82a287b22ad0dc087b20dadf75a61bb542cbe9a729fccfc55e8305fc98",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-1",
+      "content_sha256": "13682e57e9cb2e8be69bcccf3e6da83e37ab5a0e3b25a4db78eb7b2d284e530b",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-2",
+      "content_sha256": "11480159ca42d20b30b4d3281cf4e4149be97a868076e73ad2c6e016b536e782",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-3",
+      "content_sha256": "88431f8de54e7e74320fedbc98777796a9dd3a8487b97dc45b82955f88bd15d2",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-4",
+      "content_sha256": "7395d1e5a634bfc79bea60bbf3c5ad1a1b0cce583776e8b6ae61641ac9151daf",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-5",
+      "content_sha256": "122bb15bdfee9b1ecd6a05673940a76ecca69c8c603658ac1360f9e2ef73b131",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-6",
+      "content_sha256": "dddf74697ff95a938dda95a7b591b8938246d5be80cf0d63c085bdfe4a5e9c84",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-7",
+      "content_sha256": "00edf3e3b1cf113d665e6cd2964659969ba1e027f084a135058088d0a360dcd7",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-8",
+      "content_sha256": "8ac841008bcca02462e3862042edcdf02b11c75754509ad30c6e48133afb56e0",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-9",
+      "content_sha256": "eb17400d36f20deac09521c44806f1d83a539760ed9551c8803d4d7858cb7503",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-10",
+      "content_sha256": "1999f5a846525e4fdcfc3d78e12b1071593b92db3d63bab1a57c331ef2512e7f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-11",
+      "content_sha256": "aa1929810f6429de3d354c2c955800a6c14fd5b65258dd2164d6a30c2d4035e5",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-12",
+      "content_sha256": "55d45aa0a6121ac8843e9485813bf6c5d1f160a49a9d7ebe07bd41af6b7a75f5",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-13",
+      "content_sha256": "3fc71b78b9f9889611562df5a59f656e98ed9fa91a52b0cd1a3102e735fb5522",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-14",
+      "content_sha256": "8d9acc82c9b6a7c38972838bbce04966e01382ad0c17d4c745269eb91f8fbcf9",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-15",
+      "content_sha256": "0565d231be23810ad2be69b5120d3b5b06412338aee1c8c8a19e2c256c237f2c",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-16",
+      "content_sha256": "15df50d5c46719ff3bbffe70178d13c2c6b8431feee5ef8b183f52a0e53b42ab",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-17",
+      "content_sha256": "cd96c0b5ff100ac8bf130543c8f4198d581188d1e7bb57912ef804e2213d8ba1",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-18",
+      "content_sha256": "b88692193e7d0603fd6b9a00ff9514d9ec5887c612913df75f93bc04c32e82e9",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-19",
+      "content_sha256": "113f5ff0b16fa046ee944a0f6297d0ec060ddb714765cd72358af68066e6d48e",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-0",
+      "content_sha256": "369f736ce4a9f96d22e5fd49ccb6373b73caed878b458f470d50194c16a8897e",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-1",
+      "content_sha256": "ed9166b76140f3359a255b1913dc12c5b7a9ee8103cffa19a43ebe94f376c1a2",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-2",
+      "content_sha256": "5c20171c808f8208999752dcc5144fb59930283b5ee6c1f9f87bf4542fff245c",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-3",
+      "content_sha256": "e00b18e452e48a959a814bc495b2604842363f6675f9656918dd48f9f854a0e0",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-4",
+      "content_sha256": "a470d1f76d24050efca76bf96272edb059e88c325465f8ec8972a7d98574644d",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-5",
+      "content_sha256": "fde9ce66a984b34dec9831e99d7c1361374235e057af73c024e3b1d470802303",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-6",
+      "content_sha256": "d677d5a7d9834f17b50ca06600e5d6d15244f800e890c4ec0b84a4380647e53a",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-7",
+      "content_sha256": "614c4d77efb08829ecf623197bd989fcc2bab95e914eb25560aa7bdef2b40b87",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-8",
+      "content_sha256": "39879462e4e318bc9e0a251f66581d0e163485ba924a2502b9f2f1576188e4d2",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-9",
+      "content_sha256": "53eb910096529b513ed3ec0c87c9625c3f588ea0c758690f765dd212fbc9532f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-10",
+      "content_sha256": "ab654735cd5e3b39eb6f25f46da2b4cceca59dfe1983b8da094a077d43202729",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-11",
+      "content_sha256": "d8a449506849241b02457dc7603b38935eff50b864f553c15062d136cb918bb2",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-12",
+      "content_sha256": "bd005a126e28247b4f80a9bed1bc3353fd7957d91ba42d983ce931bb52c5b414",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-13",
+      "content_sha256": "2297a09734b1c145e88da78c9cb10e01907202639b2ca27fc60b61b94f8a0764",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-14",
+      "content_sha256": "6b0f77809f3dda9c0d39c9eaf2cd89cd47c66c366273bcb297c8e06eb1a2dd2d",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-15",
+      "content_sha256": "a13e28347c90e7a134a0f6bda9d392ee25d47aeab926f073801d36fdd39c1e7f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-16",
+      "content_sha256": "4ef069287d07537829dbaa9c091dbe39edf19b20241c6f727d296756ea99502f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-17",
+      "content_sha256": "b5aff8e328178a1eb2af6819c4d4cf3eafd0ff0cfb37e32cf17aebc3b771ca19",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-18",
+      "content_sha256": "ef87a97f1713abe45db39d84209a24b9bd7895b3d36b2d1f4ca4c7f6ff298a2f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-19",
+      "content_sha256": "89ae9a3b7c79efde35deb6c9b6a54a722c079350c39b509ef27e28b00982e11f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-20",
+      "content_sha256": "c3bb1b7d07e10210f82d8aa4cce3cb7b3decf7cc6add4f64187ca40b9d4e41d7",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-21",
+      "content_sha256": "0f25b77ea11be1f3d55616c5bd2644a8ea8611dcb2df6f1c8bb83942bef4c486",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-22",
+      "content_sha256": "16f7259d193d8e96e97249630cf7f175649fb20167aa2469018e2441f8181775",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-23",
+      "content_sha256": "8393eada5f56684e24c7b5fde12f063fd6e3dddb11601ca5462ddf4c67036bb7",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-24",
+      "content_sha256": "d33d500f9943772fbc5ba5004917096575f8c3a3fd723c9a27295646a9568acd",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-0",
+      "content_sha256": "43ce0b5aedeea925d12464296d527bba8c21301fc99a4654cb093944a29eb9b7",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-1",
+      "content_sha256": "5995c9839646227ef3cee937d244d9b78009f44aa54e81fef1f1dc066322054a",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-2",
+      "content_sha256": "c8295c37f5e51a461ab030ec244c567c0e5f0c007cbf7953471086739b686cbe",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-3",
+      "content_sha256": "a0c92c742250b2ba556f5cdbedb1e5b77470f578fdf1ffdbd2a290de1edda48f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-4",
+      "content_sha256": "d0fbf5cf6245417355a0d94613ce94baf461286a8a80d02e6adbe8e4d4dc6a4d",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-5",
+      "content_sha256": "d2b82b46b18f7091a3e9cd568a6db8ecfc5bef1c6e41d8a1f9ed632e3c6f9cb7",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-6",
+      "content_sha256": "f2c577d0e37a1e841b66dc6f7e78d7ec3b59a720cf74ce002885c17367b78290",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-7",
+      "content_sha256": "68008b9c3dd8e473861e5abba769507302470733e0dbb18414f6a7ecb8eecee4",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-8",
+      "content_sha256": "68d5abfb07ecc8ea8d18272d9f394a719744e9a48da921c94563ccd13b67053f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-9",
+      "content_sha256": "504926f186777113c3ee77586a0c8890d6127d6a1951c3e6fd5d1bc32e749313",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-10",
+      "content_sha256": "12199bfcae068e7be3ece4e22ba3107c3342750df1663f72d993b75db7943a77",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-11",
+      "content_sha256": "eac44368559428799fff9b6071659bd12b684026ac8ecab2ac5032227ecd63e4",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-12",
+      "content_sha256": "8cd916c01cbdb22ff05f4819b80922aed87e52f4ca0fa49c4823c09369a1e4a5",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-13",
+      "content_sha256": "0f72090f97b1738ce4a4b5c8821ab2901267f3d5927b061ff9b96bfb2a67e2c9",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-14",
+      "content_sha256": "c1e9abfcfb54584b0de9f212083956eae1d6c0a5fb7e5abe3475542fb3c838a5",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-15",
+      "content_sha256": "7bf4c3712521f0b9ba1d36c49ad0c31da2ee22cd8e2318cef5d7ca64fec49546",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-16",
+      "content_sha256": "7237a418b6716575a6e3afccfaac8ae59b297f1e80b28efbb00c179b8cef2d2b",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-17",
+      "content_sha256": "3e01eae66b84be1d1de1f708d86b712a1b947c61f0c20ae462c3ee99210ef24b",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-18",
+      "content_sha256": "aaa07790709bff96f535b4a840bb2779e203bc5c8cb0382c0733c36b8ca6e19f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-19",
+      "content_sha256": "0840af7c0fa3728a435d04280cfedfcc78d9cf8a4279ab74b0171b75fc2996b8",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-20",
+      "content_sha256": "0bbb595e8475218912e29dcb1473a7c3c6788c3727f18d49d4f90277d52efe1f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-21",
+      "content_sha256": "9c1beb3ac0ccab244083565728503039d40c4624a6cc28ab0a1b756141a0094e",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-22",
+      "content_sha256": "10de61c15cdeb9596124ba18b93bd8cc9dc91f5f9b539f6bf3593db6428f825d",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-23",
+      "content_sha256": "39b54534d178a46d2cfb0fb196aa886d91226a6dd374ed4c5fd1f6c35fc26efe",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-clasificar-avanzado-24",
+      "content_sha256": "f9efd51c2459dd35b06bf22a80db52101630076f8405edb5cd4c3a00e6364a07",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-0",
+      "content_sha256": "a28f4bf9531c8a0517be67bff303e62af7550b81a26a59ffefed898ce899eff8",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-1",
+      "content_sha256": "b81ff23de78728ce1b99e096b0caf63b7264a5e19f68e9c45f4b1fa070652ef6",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-2",
+      "content_sha256": "ccea8f2afbc5f2d3ce1487720480efc6da621f5533f5475cc6f35d5d17d35d54",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-3",
+      "content_sha256": "4b8b77a6d6d21741cd737aa246001c7bd17dd27693b00069f5200d2de5739bc0",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-4",
+      "content_sha256": "75c79ac3cc1fe5568a7951a5ab2cbcf141b23f323ac9c775c7338746ebcd4943",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-5",
+      "content_sha256": "b49b8b3b84edc1be7ed0c7ac94763c57f262aded4c891f4ab943056fcc103ed0",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-6",
+      "content_sha256": "22f6118faa889f1672be8c307992a87a2f0db8443b1a085f0664f66d3f1a5750",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-7",
+      "content_sha256": "75df85322281f6e712fd77944f01eb265e50b3d0783d8c3ad09cf5eed6939cb7",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-8",
+      "content_sha256": "dda286da8f8fbde36c4d7fa4e17a562605f8cba52fe4843a346bfd8a861a4ee9",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-9",
+      "content_sha256": "a52f194a8faf0a89fcacfc53a85246093b45b43b8889fe08666604e496cbe1b0",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-10",
+      "content_sha256": "c023e45060915e2044d965a56d42f537039083bf9d7da0a734736959bb771402",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-11",
+      "content_sha256": "77ce3e6f2c0bed56dbcd91f6c6abf099afb15592a917f1822f7f22760bb260bb",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-12",
+      "content_sha256": "39bfed9d2f188d7f835d1a9705c77b985b62c88609adebbbda297bcb5cd7dac0",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-13",
+      "content_sha256": "6f8a47cf4b4494dac24a7b2b01e6171182b043fba71c313efb1abbe53e8f6640",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-14",
+      "content_sha256": "307a9118fc61180a898d3f3cfbd028a2525712aaaebe718ec041fcccfd2e033b",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-15",
+      "content_sha256": "5c5cb9cba250228032ffe173d326e6216057fa680c7ade526463cb4256f5c778",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-16",
+      "content_sha256": "c0804878ddae1914e64bc6a9aa8897f503b75bd2fa6049c8e0e8a265724fcd3f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-17",
+      "content_sha256": "75e108059cd090663ba4566a8c12f0ef37c83b2d2724f6e306949a387acd8f2c",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-18",
+      "content_sha256": "e7215d1f494c9f91c0184c028390ab0004bb1b6d71948bd29725fb4e45e269f7",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-19",
+      "content_sha256": "33d599a26df0b39809ba2e7d870f66555b0dea4ac1b311c41fce106b2ff33ebe",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-0",
+      "content_sha256": "e5d3c7149ca294a5fd8e969739fd86b68ecaf41657524e152db4f9de2341394d",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-1",
+      "content_sha256": "e41792d0b4aefa7640190042d9727834686bca2a25043eb157dbe92363a6a999",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-2",
+      "content_sha256": "793c262e25b94f7d8414a74feed69a655b0993012c47a0acb570bb5d60ce1690",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-3",
+      "content_sha256": "f7d8381d067e19362cade3c475fd46461e756cb4c2428ed046c50e4ace1cc5d1",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-4",
+      "content_sha256": "225adb69816266ec32f961a68e8d4985d3fb2a5d2d610930f50c1b5b8957ca24",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-5",
+      "content_sha256": "199ee94cc1daf60c0bb4874526cadf33416fbadcbb5f7f7127e96f61b34a7503",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-6",
+      "content_sha256": "ccdb960bc46beaba444de1cac6377489260a630eaff97024a75b9ecc2ed0cb53",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-7",
+      "content_sha256": "589189d54b9b735f2f25977080d678f70ad49c9e2147cf7db44dc6bb7e33bc6e",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-8",
+      "content_sha256": "69bb88e680ab3fa31ddbaefbaec66d4ef0901e6530becc39ef42b1c7eb370709",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-9",
+      "content_sha256": "4573ceefabd7b0b182fbadf75c66cf06e3a555992eb1e785d98b1f53e3dad542",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-10",
+      "content_sha256": "aa84ce0033731dcb39707152d8aee74f4247c801fde540046831822bda10e8ef",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-11",
+      "content_sha256": "f11ece4fed442d988d432d656585152232a4d3e120996f5c76e0f3564ba62447",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-12",
+      "content_sha256": "c5c6da956caf8ee85af4236d1b1ccad065c9aa08760149aca3fe7d7ad6963b78",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-13",
+      "content_sha256": "347f2a4795afd8f18e9fae0d98067ae138ba3aeae2b7df2d064cb7a458821273",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-14",
+      "content_sha256": "daf2c99a9f9ade4a62fe94e94056a25c35a05dc5910904db7ac0559b9e0bc16c",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-15",
+      "content_sha256": "557c7f0de080ad62c3e62eb447211c3595000c9c913c4c11a5c13c34024df9aa",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-16",
+      "content_sha256": "6b1e2946eae4d333c80713db6b4123478c02f2c35a40aa4a745d853800f94a30",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-17",
+      "content_sha256": "7b40be564160c5e9eb42e66bb968dfb677bc6e89eb4a93f45649273005702310",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-18",
+      "content_sha256": "9d326e18caa5125ee371746c995aba1615dbe894a0118e9e59602272f3657711",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-19",
+      "content_sha256": "f50a3770aed8b4f1ab92397b0cca95150c5aab270cc07b37c0dab902c81a1eb0",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-20",
+      "content_sha256": "d99b9822ad47e6677a9534b5c3e93d61a8037f38e41ad892da776033bfa188b5",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-21",
+      "content_sha256": "3cd830aabf1ca7a9edb14e8cdeef05a88ac25e0f08bfee37084190ad0140bd04",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-22",
+      "content_sha256": "05d84796cb579582868b692310a8d04b042aaac631328d510e3bda3b678eb0f6",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-23",
+      "content_sha256": "8420d49b6c95ac1af25e032b3f04be128184dd8f8d2cd80075005b9d9fa40009",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-24",
+      "content_sha256": "58802f51558266807641ff7815aa3674db1c9c4f385510ec5dffc70e4ab2a879",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-0",
+      "content_sha256": "433db78ad5f60676d1797b72f45794d4cc6960be53db3e8b6ec35ad8829b1b9f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-1",
+      "content_sha256": "77db6c3e58302d1a2d7d22367f7e7999b87559e1a715cd5c85f73225f9465333",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-2",
+      "content_sha256": "33499a95261a87bda4faa56e928847ea3aab104143cc9fd6e0e7889123270675",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-3",
+      "content_sha256": "dac49732eb118c84e4e3de595ef364ae8e4823caab7195014441e769923d64e4",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-4",
+      "content_sha256": "690a30b276ff4fc7f52af6f475f1d1a3c7acd0b1e264c7acdb0b911a2bd229d3",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-5",
+      "content_sha256": "367b799c4e5a2c0cac83143554ea00d8f949b7068b2948dfc08ae73861db6b36",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-6",
+      "content_sha256": "3320521b1e3a879296f335f7c2c14343057c7019bfe050206cd09cb5e06b0f7f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-7",
+      "content_sha256": "5816ace4e8480e666a2d77e54a0c8c0299bf1949210904e2d008d3361053c1c9",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-8",
+      "content_sha256": "6f814e3b5da83b14ff10a1ede0e5869af90fe9143f3207e5042be811539b68d8",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-9",
+      "content_sha256": "0b6077716566726db9568b0f7f5aa6ab2f97d09da4369cea7354d2a993a7138e",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-10",
+      "content_sha256": "aa7fc9b733951d931e7d4c6f15133d1c662afcf5557ad8d902c8620eea93744a",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-11",
+      "content_sha256": "20c98d1995d4a5211214aad51350163f28e28e15fdf1807a6e688fe8035b704a",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-12",
+      "content_sha256": "dbc25ece3c3ca89cfa649abfd56da5d6387696b4432a78e3cb763d48f4027609",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-13",
+      "content_sha256": "ed6aaa0b752e1e24339d7c8f82e5fa0235c9ddffa226bb16f9a552e869779812",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-14",
+      "content_sha256": "7be225e96f477c2e06340ba9e0dadc311f43424fd72c8d7c1d5a427485d454a5",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-15",
+      "content_sha256": "0c26b7c8771eb81a8e316244bdb6e0f70a701f0d998763d0a76fc1e1e455dff7",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-16",
+      "content_sha256": "a973d6dbfdb9a0a4786aa72c586389c5448a4d3e99118537cbebac9130375f69",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-17",
+      "content_sha256": "d59fa6e37303ef6db8c8a8143ae44c962f597b20ebce7642373ebfccadac5bfd",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-18",
+      "content_sha256": "8a06cc101c3edea6a42a7b68f72bda0c4c46b5d6f8ef797a1f408f1654f20048",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-19",
+      "content_sha256": "a04232966159009b3cb4b8fa5e414ad3462e72a589d26e9ec3a21654ff30e9ed",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-20",
+      "content_sha256": "30d4f18a898f3b4dfa755c1ebdaa067a85a0d8adf05f46a1e0bfead78ee0b4d7",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-21",
+      "content_sha256": "95eb2ef95461dd96f98bf6808d7414f77d04bf9a0720b54e760c72c846741c0e",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-22",
+      "content_sha256": "4e7bc3432fe9cdf97e98103b0936518056e3e766cae0b63c29fcc96c85950308",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-23",
+      "content_sha256": "9b880fa6e486608d9c826e8138002d46d5acbcbb234123ea999ae36017b81912",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-quiz-avanzado-24",
+      "content_sha256": "a94566685a628c10e84cade5c17149e42482338420acac38ecf4d772ec0e321c",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-0",
+      "content_sha256": "1fdc6e7997e146c173e35fc4df9f1fda34e73b68af282fbecc588fc4aa950d28",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-1",
+      "content_sha256": "77756ee2556d8d5ed5921dbfa8a1febc5b1a15a4d18d52105a6c9b429407681a",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-2",
+      "content_sha256": "fb5965535920dba18f3df8bbe4e84d36ff515059f48312a8d26f121769332b59",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-3",
+      "content_sha256": "67a81171ed96a344c6cc6e8add1749f94ec4a57711552fdee213d3de38ff87e6",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-4",
+      "content_sha256": "83c7b392761873f7d156e7b1d18eec4745ee01eed5a4d5e43318afb1c6b2da9e",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-5",
+      "content_sha256": "26d0e671860c24915b4f222a6d7ce372ecb64012efa8a6417df05f3ceadc371b",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-6",
+      "content_sha256": "99fc492aab243d51b8b4eca11060e06ecb693b212d6af5e71e2e8d523a7a281b",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-7",
+      "content_sha256": "6b3a79dcf6f2ec337d74fe16a22b97ab53c42bf5f9c9e94651e43d32d4010058",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-8",
+      "content_sha256": "57318933eaf4619329ddb359924cbc7d933e1639b3a1c95e4d3d1658f5461dc1",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-9",
+      "content_sha256": "5254ad1bf3207436f8297da0744f10a2700298cc2d4676a6b1d1f534dc9e384c",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-10",
+      "content_sha256": "a7a969dba8a6ca5e1ebffc1b3babd2fd35125f49ff02732d18ed9bae0a657e70",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-11",
+      "content_sha256": "b3ea4614f4ba942cd82355b98298c8c644285aaf120752540e90cb9ca13c3068",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-12",
+      "content_sha256": "427b1de8d4f99b4fc30bdea783c2634622edbd1566b12598468e1d986cff103c",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-13",
+      "content_sha256": "d26ccbf3805e02aa71211c412ff407d4f6056133cfda0a349859ee2ad4ea9fae",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-14",
+      "content_sha256": "1f7b4e7b62b372088aa7cf9b5b32b286e77c4a312325e54172d546151140877c",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-15",
+      "content_sha256": "ee7e561bba4f04a6af363eb459414682dbc5a41d55c6ddcea53479b44e48ead5",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-16",
+      "content_sha256": "b98d80b12948e080e52d4797a982ae7f078aa824148e1662ad9bcfeace86bd19",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-17",
+      "content_sha256": "fed3d7a26e57eff59ec5f8926f642bf86f0d9fe5ffae47b8f9080ed9280ae5cf",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-18",
+      "content_sha256": "6c7e73a65281cd0090d56b7041d5786f3d94be836593ea0017972473fe695bd5",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-19",
+      "content_sha256": "c495125fab06619cd5119d95b2573b1f76e32d8edf082f7367ce5ec4e547f72f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-0",
+      "content_sha256": "c35f3944e6b8bbcb41e030f8b9ef7abc97a409f4837f89ab906b40f3a11f41e8",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-1",
+      "content_sha256": "7c4cd511d691976297a75192e1b1bf4485fdcfcc9c08527a423d915acd3bd939",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-2",
+      "content_sha256": "abbedae4197afba50a1524bb9b8ba17a435de40f3a46a2f32acb1f1184b80fee",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-3",
+      "content_sha256": "b75a3cd217da8cf9acd1ef0b2b3791989a00e371fa018bd37f068b655db1c625",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-4",
+      "content_sha256": "89f4a242d504449003247a8b670521c45ab92d70659c2ce48dd3887870ebf4d7",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-5",
+      "content_sha256": "219c71f4d6513f302088d59f760f2c92e0ca9015274e7924b4860fdfa1c3c017",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-6",
+      "content_sha256": "d0b231c726a8fbb8bd47e67d0891b51ec8ddf831088451093e8f7df5fc245086",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-7",
+      "content_sha256": "82f52f98d0f16ddf1ce059744e34cd8a62ad4d83df7291ccc1f152cc96cbb4b8",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-8",
+      "content_sha256": "fec4367e48e330a3217c087f69fc66b19eb037da789e257c6914edf2353e6a1e",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-9",
+      "content_sha256": "75226672bc7ce6ed69d2aca71539224ccadda53909d7c7833977fbcb2539f6fb",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-10",
+      "content_sha256": "cf08661b0516bf9dbe924b6c89d0781e3fbb43cfc0e5671e8317fa0c419d8d5c",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-11",
+      "content_sha256": "cb506dff7f129addb677fc0cb8595c227f46f0d31527eb450e1de405cbaaaaea",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-12",
+      "content_sha256": "5b8a12f14247556924d3ab6bd8077c826276b43434ba1ba0e45a143842d703d7",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-13",
+      "content_sha256": "7632426cc81643de64b5fcf7a3edc61de8609ffba96d7a5833caec7a940f92f1",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-14",
+      "content_sha256": "54339bd985ecc7a97401aec86bbe2d851bcb67ff8ca523029d8304fb1f59a38f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-15",
+      "content_sha256": "d0d35579fc7974bae908febe31538ac62fe3e3f9cf5c35f1c0487ab9e041d0f4",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-16",
+      "content_sha256": "ceb5ecc9b84140fab13e8f835c16bf9c0611a7315fb816c12124be80cfe8346c",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-17",
+      "content_sha256": "4238953e1a197f0e9d60120a4535abe5ec95b03c2f642226284e1ce7c8303636",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-18",
+      "content_sha256": "e161127ced18ad06d1560955536e7ec88649741622b3736ef4c496eced6c2984",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-19",
+      "content_sha256": "0e49347fe89d2ad0dddd5a716552eada6c2d7570e061a1133adc3127322a057f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-20",
+      "content_sha256": "8b352c19bf72bdc56be011cb6df9377551f9dfa5a515d6b6b8d705001027fbee",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-21",
+      "content_sha256": "75b4f8a0b0b24ef550ab01ad65c45411b3dc5eeafca03e413bef56306e902141",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-22",
+      "content_sha256": "232accc66b70ff7be39e5ef5ffadaf1091b7f040b538b83517394af72eb746d4",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-23",
+      "content_sha256": "46b058fb37034970e751c06d0a66ce2922c1008a5adf79632886e785ef343a30",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-24",
+      "content_sha256": "27dffb403b079768f06f477cee5f788ed972237c787bda943386e45524779552",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-0",
+      "content_sha256": "8d737f04a403bb19255e272ca8b0b57d194d68b5b7c9fce01d8802732e74aaff",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-1",
+      "content_sha256": "bf682d83716237de1ca7c6a2daca0c9a3ae7d4610628395c7fe6735e9d3aa1c8",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-2",
+      "content_sha256": "0b5a1d8c832e602bad8fa5e52d7efa46c69daa29ffc9ab98e52c546c3b7bd8d8",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-3",
+      "content_sha256": "44d0b620f2e16f8bcbe35a32324ecd06be2bcc324eaae9b7be8a47b77db4b5df",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-4",
+      "content_sha256": "3863c0a28eb631e759c56af80cd0d9f4083bde878fbd03daebfcf8dfb0fc9e07",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-5",
+      "content_sha256": "abff49858ea39c8c442b29e6e09384686a3df2ac53768a62f11209e25c5aecb9",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-6",
+      "content_sha256": "7bfebdc090c55a7aa1826a9e13b3c0ad3bf69f35dd2f630e413380c98e09f308",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-7",
+      "content_sha256": "0a430c99bbba4dc5606e6c8d451ee32e6939664a3881f6ff33eea6e14613be6d",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-8",
+      "content_sha256": "a7f06af3aa291c79445d7ae0330aeae766eb6090e3dcae57da963f16f765c14f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-9",
+      "content_sha256": "af6466c8cdce49ebc13bfa395321fd321772a7e4b914eb891849c2cbc0784b17",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-10",
+      "content_sha256": "60f93f8b7f891735c37a3a32204349aeae02599cc5f300e1e693f7532dacc5a5",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-11",
+      "content_sha256": "6362e085260874cc42055792f52cfd0677af9f7c7f25ac812a41488118be1d4e",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-12",
+      "content_sha256": "6a2f80bcef1ec829d2981c9bff661b38f8dd150d3e145a532da678acedfeacc6",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-13",
+      "content_sha256": "96b3faf5653a5829c0e068100984612e03d0e4abb34b57d5ff1873e00e272ac9",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-14",
+      "content_sha256": "0bc76eb853e68ad3dad3f5cc5bd557c317e3f58b60a7c6b545c11fafc4e68b8c",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-15",
+      "content_sha256": "c6b2748df964175a9220718120591127d5275d8b493c4888acb5791c050d08c0",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-16",
+      "content_sha256": "e944505c9d00812eae8209b0180ba2c0b34c1b1c35245d8213d50b35e62c277f",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-17",
+      "content_sha256": "91ef8941771a05fca24ba14087ceb02ffcf29688472c806c924048c61dae1210",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-18",
+      "content_sha256": "cd792167c343cbd4515caccb0081d2e785a65c5e3fbbd54a57d97f4faccbd7d9",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-19",
+      "content_sha256": "455294cb13fa615adaad48bcf31b2a346df2895443640f0556baac9ab65253fa",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-20",
+      "content_sha256": "b75fcdd7f59b61979904134bf90933b1eec7afe26cfd84079b15732ec9a4b5aa",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-21",
+      "content_sha256": "9dd14bad8879db649f7a3907cfbddf0116133395cb2cac8327a71401a28a9d3b",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-22",
+      "content_sha256": "6bb1e4ddf96f8bbf5138c933a7b95029f9e2194a631be550ab7c0e6beda02b22",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-23",
+      "content_sha256": "a742b053c704ca8144a9fc666608d6841cfe4c8b6210b3ffa8bac0ccf44f6c69",
+      "objective_ids": [
+        "DD-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-dispersion-de-datos-construir-avanzado-24",
+      "content_sha256": "072f8b9d960b1556e76e693196ac194859aaae4f6dce4ae56f71ba6737f090dd",
+      "objective_ids": [
+        "DD-03"
+      ]
+    }
+  ],
+  "batch_id": "MATEMATICAS-04-Dispersion-450"
+}
