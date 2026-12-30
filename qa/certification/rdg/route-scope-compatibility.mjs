@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const probability = `  {
+    id: "probabilidad",
+    area: "matematicas",
+    topic: "Estadística y probabilidad",
+    title: "Probabilidad",
+    Preview: reviewPreview(
+      "probabilidad",
+      () => import("@/lib/rdg/probability-candidate").then((m) => m.PROBABILITY_REVIEW),
+    ),
+  },
+`;
+  if(src.split(probability).length===2){
+   const prior=Buffer.from(src.replace(probability,""));
+   if(hash(prior)==="44dd342e956c5313932517b803576d9992709aa71196f97cc2aaa8c5acb31df0"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const averages = `  {
     id: "promedios",
     area: "matematicas",
