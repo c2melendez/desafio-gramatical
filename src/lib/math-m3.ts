@@ -165,7 +165,14 @@ export function mathM3CurrentPool(topic:string,subtopic:string,level:Level,mode:
 }
 
 /** R130 student-facing bank. R114 current-pool name remains an immutable legacy evidence API. */
-export function mathM3RuntimePool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{const bank=mathM3CurrentPool(topic,subtopic,level,mode);return topic==="Aritmética"&&subtopic==="Operaciones"?bank.map(repairOperationR119Candidate):bank;}
+import {adaptAverage} from "./averages";
+export function mathM3RuntimePool(topic:string,subtopic:string,level:Level,mode:Mode):MathModel[]{const bank=mathM3CurrentPool(topic,subtopic,level,mode);
+ if(topic==="Estadística y probabilidad" && subtopic==="Promedios"){
+  const k=["principiante","intermedio","avanzado"].indexOf(level);
+  const start=["clasificar","quiz","construir"].indexOf(mode)*bank.length;
+  return bank.map((item,index)=>adaptAverage(item,k,start+index));
+ }
+ return topic==="Aritmética"&&subtopic==="Operaciones"?bank.map(repairOperationR119Candidate):bank;}
 
 import {repairOperationR123Candidate} from "./math-operations-r123-candidate";
 /** R141 live projection; R130 runtime pool stays frozen for historical tests. */

@@ -1290,6 +1290,18 @@ def assess_play_stem09_observation(obs):
 STEM09_SOURCES = ('.github/workflows/ci.yml', '.github/workflows/pages-docente.yml', 'scripts/wait-exact-ci.mjs', 'qa/certification/rdg/criterion-impact.mjs', 'package.json', 'scripts/qa_m0.py', 'scripts/test_qa_m0.py', 'src/test/wait-exact-ci.test.ts', 'qa/certification/rdg/test-incremental-index.mjs', 'scripts/m0-checked-inputs.mjs', 'vite.pages.config.ts')
 
 
+from functools import lru_cache
+
+
+@lru_cache(maxsize=512)
+def _sparse_at_commit(root, path, revision, index_identity):
+    # Only immutable objects. Changed index or checkout requires a new sparse check.
+    state = subprocess.check_output(["git", "ls-files", "-t", "--", path], cwd=root, text=True)
+    if state.strip() != "S " + path:
+        raise ValueError(path)
+    return subprocess.check_output(["git", "show", revision + ":" + path], cwd=root)
+
+
 def stem09_bytes(root, path):
     """Read omitted sparse paths from this checkout, never replace a deleted file."""
     import hashlib
@@ -1299,6 +1311,19 @@ def stem09_bytes(root, path):
     if f.is_file():
         data = f.read_bytes()
     else:
+        # The CI checkout is read-only here. Always prefer the worktree above.
+        import re
+        git = root / ".git"
+        try:
+            head = (git / "HEAD").read_text().strip()
+            if re.fullmatch(r"ref: refs/heads/[a-zA-Z0-9_./-]+", head) and ".." not in head:
+                head = (git / head[5:]).read_text().strip()
+            idx = (git / "index").stat()
+        except OSError:
+            head = ""
+        if re.fullmatch("[0-9a-f]{40}", head) and not os.environ.get("GIT_INDEX_FILE") and not os.environ.get("GIT_DIR"):
+            return _sparse_at_commit(root.resolve(), path, head,
+                                     (idx.st_dev, idx.st_ino, idx.st_size, idx.st_mtime_ns, idx.st_ctime_ns))
         state = subprocess.check_output(["git", "ls-files", "-t", "--", path], cwd=root, text=True)
         if state.strip() != "S " + path:
             raise ValueError(path)
@@ -1950,6 +1975,29 @@ def observe_bm_e1(root):
     return observe_reading_e1(root, "Biomoléculas", "bm_c09_e1", 18)
 
 
+def observe_av_m1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["av_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "03fead167764c3a8e54e6d00c23f891594e9e71756bac479b103f155df0be8fc":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def av_successor(root, pins, blobs=False):
+    changes = {'.github/workflows/pages-docente.yml': ('7743ca0e0ef70c7d78efec6d63cddba9ffb141a1', '7b15f2c30908a6948f81392a446c2b7a49c3ee2b'), 'qa/certification/rdg/criterion-impact.mjs': ('c0de9cb68aa6e4422aa06321cb36ed73e4597bda', '9c757dfdcc42862a8103ac416f548f687c464f11'), 'qa/certification/rdg/route-scope-compatibility.mjs': ('d22e2ed7e0787011a8e8f337e5b30a86f76e3368', '1544c03bade2a7f50ea0659dbf272a97e3e4dfb3'), 'scripts/audit-shared-review-browser.mjs': ('cfa7f61c433cd8f89133fd2a1d474594183111cf', 'd012f0cd17ab0a58e71a5dc45fe40e5f431ac801'), 'scripts/rdg-shared-review-browser-entry.tsx': ('1d741f0e4917a66f1daa337cf72edf9592decef9', '08b7d18110b9b019ea9cc8553be152a59f7f8a10'), 'src/components/review/ReviewEntry.tsx': ('7ca181117d43216af61f894fb590649cbb19a931', 'b92c59e03c3ffad6b834c81ba9c109792fa754c8'), 'src/lib/math-m3.ts': ('1fea89339b141712b6e388db57f442cf14a011f9', 'f5f1bbc4b6a73061c1cb45ea17c86570ca244ce9'), 'src/lib/teacher-game-scopes.ts': ('f9e5057b3b6df176f1ac6d8c002600577f094131', '7a3acf51090f88ccde8c5e6622f4c261148c49b7')} if blobs else {'.github/workflows/pages-docente.yml': ('7537830cd36f2d9dfed35535c7b53f8ddb92c92598b96e062477355afa4f9ac1', '2c7e098da560fc035229df861d411e890029bcdd18283e6b8753f6bb5d8cfe8e'), 'qa/certification/rdg/criterion-impact.mjs': ('625cfd303111c00701998fffe73d8510bcdea0b4b7a217493940503a74a713d2', 'a84d216119efca29177515db183d9e26c2d8ec2cde5237894bc5628e2845dad0'), 'qa/certification/rdg/route-scope-compatibility.mjs': ('9dfe1e7eaeaaf7a790c46cd6344ab2dadc1478938a6dc28129380b13e503cb0a', 'e634823960d0b19767531e96366e5fb24d99baae82a26059c2391ee13c9306e9'), 'scripts/audit-shared-review-browser.mjs': ('664fa089342b64cdd6e5aeb699f82063e529ab70dc5286feb7c103aae5b04358', '497112c280f415be793230c36a31e5ac0e800b543bb278067b99856d9045bd05'), 'scripts/rdg-shared-review-browser-entry.tsx': ('6d85daeffd3c117ccc81f93b0b1f786f969c3ccefa221d04c786c35459919472', '526ae2f238f52cbfd503a9090836eb56bf31ad4cba457094ab904eb32f52fc10'), 'src/components/review/ReviewEntry.tsx': ('d9bd476cdb471376426448dfe0e6bb46a97baf7286953d88ec4c8ef3db13db03', '44dd342e956c5313932517b803576d9992709aa71196f97cc2aaa8c5acb31df0'), 'src/lib/math-m3.ts': ('b8ad3f621f550aa81468645abf2eff2edc2455ad0a76d6075a2f1dafc3cc62e7', 'e8831540a3ae457cc858cf014aebc9dc0dfa888e96826224557ee967e61c1f77'), 'src/lib/teacher-game-scopes.ts': ('f2001f3f7b8b7f76f158ff3372215278ead76e6578f516f15e4653ca045da1d2', 'de4d680ff19bcb0a8f79b1c2362b1a038088eb19ab998f77b4b8e3777a7a0f8b')}
+    if not any(pins.get(k) == old for k, (old, new) in changes.items()) or observe_av_m1(root) != "MATCHED":
+        return pins
+    result = dict(pins)
+    for name, (old, new) in changes.items():
+        if result.get(name) == old:
+            result[name] = new
+    return result
+
+
 def observe_bm_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["bm_m1"]
@@ -1961,7 +2009,7 @@ def observe_bm_m1(root):
         if ref["sources"].get(repair["source"]) != repair["old_sha256"]:
             return "REVIEW"
         ref["sources"][repair["source"]] = repair["new_sha256"]
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in av_successor(root, ref["sources"]).items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -1995,7 +2043,7 @@ def bm_successor(root, pins, blobs=False):
     test = "qa/certification/rdg/test-incremental-index.mjs"
     if result.get(test) == ("98180af277070b55862f542d43c5864887a914d7" if blobs else "3dbea14af299de2a08b3f468571785f2f78f6fdb6403a2720739407b7450f36e"):
         result[test] = "05b5c5192dc866358ed9f0cd887edcdd98779279" if blobs else "b2ba681b908a6d58d166ce24467f6239e48d36f443a5fa86696d438c4ba1fc77"
-    return result
+    return av_successor(root, result, blobs)
 
 
 def observe_co_m1(root):
@@ -2523,6 +2571,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_play_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
+    stem15_lines.append("H15-03 · Promedios M1 · " + observe_av_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Biomoléculas E1 · " + observe_bm_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · Biomoléculas M1 · " + observe_bm_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Corrección E1 · " + observe_co_e1(Path(".")) + " · solo trazabilidad.")

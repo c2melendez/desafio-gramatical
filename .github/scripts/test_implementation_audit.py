@@ -1359,6 +1359,20 @@ class ConnectorReceiptTest(unittest.TestCase):
                 self.assertEqual(subject.observe_cn_m1(root), "REVIEW")
 
 
+class AverageReceiptTest(unittest.TestCase):
+    def test_av_dependency_drift(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        read = subject.stem09_bytes
+        for check in (subject.observe_av_m1, subject.observe_bm_m1, subject.observe_bm_e1):
+            self.assertEqual(check(root), "MATCHED", check.__name__)
+        for path in ['.github/workflows/pages-docente.yml', 'qa/certification/rdg/averages-games.mjs', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/plans/MATEMATICAS-04-Promedios.json', 'qa/certification/rdg/route-scope-compatibility.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/averages.ts', 'src/lib/math-m3.ts', 'src/lib/rdg/averages-candidate.ts', 'src/lib/teacher-game-scopes.ts', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
+            with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
+                self.assertEqual(subject.observe_av_m1(root), "REVIEW")
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -1492,3 +1506,31 @@ class BiomoleculesE1Test(unittest.TestCase):
         read = subject.stem09_bytes
         with patch.object(subject, "stem09_bytes", side_effect=lambda r,p: b"changed" if str(p) == "qa/certification/stem-adm-matrix-2026-12-16.json" else read(r,p)):
             self.assertNotEqual(subject.observe_bm_e1(root), "MATCHED")
+
+
+class SparseReceiptReadTest(unittest.TestCase):
+    def test_sparse_scope_and_invalidation(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        import implementation_audit as subject
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            git = root / ".git"
+            git.mkdir()
+            (git / "HEAD").write_text("a" * 40)
+            (git / "index").write_bytes(b"one")
+            read = subject.stem09_bytes
+            with patch.object(subject.subprocess, "check_output",
+                              side_effect=["S item", b"a", "S item", b"b", "H item"]) as run:
+                self.assertEqual(read(root, "item"), b"a")
+                self.assertEqual(read(root, "item"), b"a")
+                self.assertEqual(run.call_count, 2)
+                (root / "item").write_bytes(b"modified")
+                self.assertEqual(read(root, "item"), b"modified")
+                (root / "item").unlink()
+                (git / "HEAD").write_text("b" * 40)
+                self.assertEqual(read(root, "item"), b"b")
+                (git / "index").write_bytes(b"materialized")
+                with self.assertRaises(ValueError):
+                    read(root, "item")

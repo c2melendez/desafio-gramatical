@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const averages = `  {
+    id: "promedios",
+    area: "matematicas",
+    topic: "Estadística y probabilidad",
+    title: "Promedios",
+    Preview: reviewPreview(
+      "promedios",
+      () => import("@/lib/rdg/averages-candidate").then((m) => m.AVERAGES_REVIEW),
+    ),
+  },
+`;
+  if(src.split(averages).length===2){
+   const prior=Buffer.from(src.replace(averages,""));
+   if(hash(prior)==="d9bd476cdb471376426448dfe0e6bb46a97baf7286953d88ec4c8ef3db13db03"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const biomolecules = `  {
     id: "biomoleculas",
     area: "naturales",
