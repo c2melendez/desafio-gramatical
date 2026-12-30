@@ -1,0 +1,3214 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MATEMATICAS-04",
+  "subtopic_scope": {
+    "area": "matematicas",
+    "topic": "Estadística y probabilidad",
+    "subtopic": "Tablas y gráficas"
+  },
+  "rdg_contract": {
+    "schema_version": "7.8",
+    "block_id": "MATEMATICAS-04",
+    "revision": "1",
+    "status": "RDG_READY",
+    "subtopic_scope": {
+      "area": "matematicas",
+      "topic": "Estadística y probabilidad",
+      "subtopic": "Tablas y gráficas"
+    },
+    "route_path": "src/routes/index.tsx",
+    "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "plan_path": "qa/certification/rdg/plans/MATEMATICAS-04-Tables.json",
+    "plan_sha256": "e893a1c1f02b876df897e5f0402ec656b0e645fd7462c7b8e03636d22eb7c17b",
+    "data_path": "src/lib/rdg/tables-candidate.ts",
+    "data_sha256": "3b7062010513d6b51a544cf40d568865cdd549b7d1540871fd50d1db617c654c",
+    "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+    "dependency_hashes": {
+      "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+      "qa/certification/rdg/plans/MATEMATICAS-04-Tables.json": "e893a1c1f02b876df897e5f0402ec656b0e645fd7462c7b8e03636d22eb7c17b",
+      "src/lib/rdg/tables-candidate.ts": "3b7062010513d6b51a544cf40d568865cdd549b7d1540871fd50d1db617c654c",
+      "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+      "src/components/review/ReviewEntry.tsx": "6fb8657ce72b3d80e17bdd0d633c03084207d36bee5d49876c0b0cd164c0295d",
+      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+      "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+      "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+    },
+    "objective_ids": [
+      "TG-01",
+      "TG-02",
+      "TG-03"
+    ],
+    "evidence_ref": "qa/certification/rdg/evidence/MATEMATICAS-04-Tables-R1-pages.json",
+    "readiness_limit": "Tres objetivos y tres transferencias sin pistas. Evidencia de ruta y consumo. No concede admisión, dictamen docente ni equivalencia psicométrica.",
+    "teacher_status": "PENDING",
+    "empirical_status": "NOT_RUN",
+    "gate_evidence": {
+      "ci_run": 52823985663,
+      "ci": "SUCCESS",
+      "tested_sha": "98bde531c07e8c442829b3036890a3d7ea9d8ab1",
+      "head_sha": "98bde531c07e8c442829b3036890a3d7ea9d8ab1",
+      "event": "push",
+      "browser_artifact": 18271667089,
+      "browser_artifact_sha256": "af3ff2da8a64926dca2c56b4a6479c8f027c9e6b8b176f8f3cb1700f4d8384a8",
+      "pages_run": 52825787387,
+      "pages_deploy_job": 163524089838,
+      "pages": "LIVE_WHEN_OBSERVED",
+      "pages_sha": "98bde531c07e8c442829b3036890a3d7ea9d8ab1",
+      "observed_browser_evidence_sha256": "b4e0568585b28235668e4f17533804c1dd6ea774245637bcb592423b647a15cd"
+    }
+  },
+  "items": [
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-0",
+      "content_sha256": "7072e9f98e29aa9dbf62abbb8e502bca53c13b8254d97c209c7a125ee1ee60b3",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-1",
+      "content_sha256": "3b5ab889c745eb6713a64634ae31b2ffba4d0e6f2bc490997943dca117f3c52d",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-2",
+      "content_sha256": "7efcbeab85704b10dba4ac2ecd5f65fcf4a6aaaf2d4cf5cbf7c989e06d16442c",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-3",
+      "content_sha256": "cbe0540d731be8baa2f69d9132e1057ffeb61e020f4b87cad897e0cc89617dc4",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-4",
+      "content_sha256": "9a766f7aa05ca9465f4d6ef119667da739645f006c3e27b6bad54998b3517a92",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-5",
+      "content_sha256": "7d3453e44d73b0540fc8d9bdf29401c328c030ad65c0e09b0a1aae61acd2b255",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-6",
+      "content_sha256": "2afc02572416586a6aaa4323e1159c92057fe20abcc3b9b0b656da8eda1845db",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-7",
+      "content_sha256": "1e6b18664c94f29fe21ad3a240e710f5329ee6147ad1ed8f3220a044e945153e",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-8",
+      "content_sha256": "aab877173b45b04db35231e10d1b2f74957d3e735089e99c8d564bba5b54c462",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-9",
+      "content_sha256": "d632a4045d0173f3285a0c3381416cb7b9e3e7e94ea38a85f35fcb7ef9cf3674",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-0",
+      "content_sha256": "adf0ccf66e7768f777ce13bfe3190b7550746a6c932977c905f447ddccd76e5a",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-1",
+      "content_sha256": "3846649ddc124f8f3861accc1ead60e8d53eb06e25aaaf7be611a9760785a813",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-2",
+      "content_sha256": "59fd49f500fe03f62c14e454530982df0e327eb9be4472d7643296c945560e8d",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-3",
+      "content_sha256": "1e119bdae578faa52eb865a5d46360c90bf77e4401c9707ce577197e87b6aa4a",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-4",
+      "content_sha256": "83875acc59e02b69c063e0b4b659dc9cc9918eed3308124b4da44087adae949a",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-5",
+      "content_sha256": "a28b03d6accae6ddbebefb15ce3aee0b27b45d9a7ecc41f954fb9544b90163e4",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-6",
+      "content_sha256": "a62e2a1db2cee992d0ed838ee43def56695a5b6e7655ff2b70c2c8137df5abca",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-7",
+      "content_sha256": "c9fa6fd13b193ded90d44801922870f35154b57ae1a4ed036bdc5d85540ea6bf",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-8",
+      "content_sha256": "292f2a0d264a79b21eb7c4e5943173480adec59cb9d1d3a3aa4a86bd59b83d62",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-9",
+      "content_sha256": "00d693adc11f89e5299ac6ce8df04e42d7e5e7e82a94cbc3b3f0be46c32c4447",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-0",
+      "content_sha256": "3017b0675d6efd538e6c26f293b485d07b1a2fed9b761e1af4dbda347638bc8f",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-1",
+      "content_sha256": "ff472fbedb84a0e10cbaf613ce3b55b65bf33a02ce379ac8f345c7151f6f89a2",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-2",
+      "content_sha256": "d11cbe89943c7062d72f455405b9c6562d36c97672b7e696bed3b8056c34e897",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-3",
+      "content_sha256": "997740911eda1753f8c41e444107dd382fdadfd6176a1025bc35585399bd984f",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-4",
+      "content_sha256": "47b1d9d3ef48067f89b0d9868b818b096639f945e3ca9c792e9e24dd858779c7",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-5",
+      "content_sha256": "f79c70f4c46c4fc8024150cf65cd6a2d0ce847d98adcbf003879aee46a85ce5d",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-6",
+      "content_sha256": "ebe6fc464820d01fc887c83c061b0198fb1bad832585bf34ea0ba97c1f4dd0f6",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-7",
+      "content_sha256": "fe5de607556133365512264cc91fd2025c02fcaa86f6cd640e8b1f3149070903",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-8",
+      "content_sha256": "4c108cfa6d04c678d387bbafdd7762c31e5d36d85c36bbda6319b86cd8c367e3",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-principiante-9",
+      "content_sha256": "eee3f5a384337538419e597e2613cbe01fca338302f65811b0aced0bd8685942",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-0",
+      "content_sha256": "c9c0abe1dd535e7131e7a0e329a571245425ddca10a32d0ea0ab85dac4976044",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-1",
+      "content_sha256": "ab58a1758a7898168d9b5fe8d19131e50255107fcd7ecad6a55f02c86e2b2396",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-2",
+      "content_sha256": "39235c519196f238cb2e27b7ecd256a577d38eca0a057d0388791a2fcc737b88",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-3",
+      "content_sha256": "b78326517d4a7c13706dc106564808643bc55ff0901af6ec0775c6a8a7aa7a84",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-4",
+      "content_sha256": "8d1b25ed635bda5daff2ee25f63aeb0d8ea74ccc426b5d514ff971bd9b608cfb",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-5",
+      "content_sha256": "47d8e74d68b8e78fde9c8053a4325cfd3d706b2a169309237d1847b8355b4d6d",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-6",
+      "content_sha256": "9c8518b33e9806274df2eee7859a28b3bfa76823554386f7dd5fe3380ae2a3a3",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-7",
+      "content_sha256": "42f288e333bbc7ad0d7d6e51e4598fa0663299b2d9a4e22cdebbaf24930d6d13",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-8",
+      "content_sha256": "c3d34d3b26e394bcafd8b6574e6076ee3c83e67693e82e79be062b499b06130e",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-9",
+      "content_sha256": "ecd9510515e46629c3cc58be175b9002248fba02f0f8f20d3613ecf84ae19134",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-0",
+      "content_sha256": "c367485a1322891af1233f11e566548e5a38f73d65ccef56d4b62e331de62e86",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-1",
+      "content_sha256": "498c2732a02fece6ff1afcaa3baff54e07e4670f492172d8603a398fe3c5e028",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-2",
+      "content_sha256": "5d8b99760ebfdebb942fd0fe3989575a8a70f141c6eaf2867e9493cf56416c93",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-3",
+      "content_sha256": "669494ea68f54a11a1377e542d4d032e080e71c39a68ee503548a92168a6eec2",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-4",
+      "content_sha256": "52e31b1965d446e674d97c904a9207a454e35edb2241f75883f57bfe9f4286b7",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-5",
+      "content_sha256": "504e42104e2f6fcf03bef91cf83b7ea7dac21f239e1a3b79a07add8a21868d59",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-6",
+      "content_sha256": "4e10b098a3b52e7114ede602da65dd5698c587ca1c18a47c2eec717f03c86593",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-7",
+      "content_sha256": "b0f61985f64e80f6c76311657e9b29bb7cc8934e6ca36d237d6e712953e63401",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-8",
+      "content_sha256": "a90a3a7f812e99bff66dfb720ac919c834c6f1412f47afa60316474130a68331",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-9",
+      "content_sha256": "211ee6e03a29ec1143e5281384278c7baa4a38d6c4705da966291308ae3e2a2b",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-0",
+      "content_sha256": "030f688499914cd01b1cb37800175c03bdf6e5acb6e4a06fd0d0b9c40887e192",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-1",
+      "content_sha256": "bea5d243e3c39c0a935505a62b14b39e62ee60ffcedfdf59e983b3bb15f84938",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-2",
+      "content_sha256": "db43d94ada49ad236ee95a2646312703327fce828d716ba1e73ae2fa16d124f9",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-3",
+      "content_sha256": "a47e7c47c5e01d73b150190877fe34a8bf890510ff68e2c5871cc27629b9d7e3",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-4",
+      "content_sha256": "fa97dd4e31530f9da4b0bb708f0781309423dffaa96aa8709295c3177498c2eb",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-5",
+      "content_sha256": "8306f58f9dbdbfe7b0b39534a971fe9826f47c6d466bdc8ae1147a85131a44e2",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-6",
+      "content_sha256": "70e0ec8a3ab5f45c25c1579eb28cc7fb3b30b96f6d93c54ffd4b2dad680ec32d",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-7",
+      "content_sha256": "19d48e18a19e4121ca8a87e0b364506a5fd28845f040141bb0ebe1b13ebe0215",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-8",
+      "content_sha256": "bdecd46efcf2cc8d557476a572d6bbb81b22ed53f71c471b37fbece45cece81b",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-principiante-9",
+      "content_sha256": "24c5680073ef5183b22fbe17c597734ebcd6c44eafd92e3c89bcb0375dfe8866",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-0",
+      "content_sha256": "f11726c622b5b1b6f12e5ca280e27b4473edc3d0eca860c3c0953d5cf0fa4226",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-1",
+      "content_sha256": "df2f7225e801285b7f43ca4d716cd6f21482fb064b943a170907b8078404844e",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-2",
+      "content_sha256": "b3d136c18be0cc8f66ab5db67437d8d68146026cbae3d3d8885d40e012dd6eed",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-3",
+      "content_sha256": "06ba5294fd0d9ff16292a8c79f76d74274fc7f1635c763934a49e455eccfc499",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-4",
+      "content_sha256": "f873648082367f8261e9cf3b0d525d0f45d86d720a834571350bd7c5e9b962af",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-5",
+      "content_sha256": "b2c3a38464024f3cb44abe93075bce2091ce3cf295f90f7b8475c17725e4d5e8",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-6",
+      "content_sha256": "f4e1badbabca13af76c19fc575c518b96174783ac7ba330131bec2cfee4913c0",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-7",
+      "content_sha256": "03975d2929249d9338bb9dda7316168926ccb8447507e75c3bda319e05267196",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-8",
+      "content_sha256": "5d5b5f61f93271419a1ea3fd741cb086a861b38c565e7dee163a5b593c11a3d8",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-9",
+      "content_sha256": "cb76ce05786ea423dccf3d237b99c84c020732bb07ab9bd185a19249f33753aa",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-0",
+      "content_sha256": "79691cbd9b10b0cba7b120e5da254336baa955b4dad24c4e54ae99e3cef5a7f2",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-1",
+      "content_sha256": "860c9e0b15a6e9cb9fec2832d315419895173ca61a181605fea686086dc72b37",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-2",
+      "content_sha256": "635f8d0942cd6a474ee8fee9aa9cbab6fe05441f5a5c9f02f5287619e569f1e3",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-3",
+      "content_sha256": "a32339d9b3e41bba6d96075bc75fc0386ecbe7ba90ee4c41e49d18296a8db760",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-4",
+      "content_sha256": "aa9b8476f69d239a1c793a09c76114da88d247fa30e825484e3487c39b3223ba",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-5",
+      "content_sha256": "30985d4af61d856ad93449738eb01a2a4444e687cef6297bbfb46854a9b5de15",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-6",
+      "content_sha256": "d8a9adb94d296520418b90370f3f77ac5f3c54e4df9e351f1036d42b5c7b29e0",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-7",
+      "content_sha256": "6bffd85d983ae3a63d37dc762535348d774809c591022a5f8f3b1740b1567adb",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-8",
+      "content_sha256": "c2b9c781c904b8d91921e71d2f856dbb2ccf29e711c2c72f603b18d69f93ec52",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-9",
+      "content_sha256": "37d998bd7b61ebb408e5ebb28f13a795c238fb714b835cdf539c91dd31033f76",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-0",
+      "content_sha256": "7921d128769dc3387acb84b99bb371a4e65e707e1e86f3f75d5a641743d6e3fb",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-1",
+      "content_sha256": "ea381a8fea88cda20c8735a0d9847c1d2b3553504c4260edf5c77bd06abf0754",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-2",
+      "content_sha256": "613db42eec976e2cd9a64ee591556e064038a7b9c49c38b0983fc369bf4a4446",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-3",
+      "content_sha256": "8605f4eb653c373fd28834bc5e22189e65eef9e854909b345f0c9096398939d1",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-4",
+      "content_sha256": "36b36abcc4c003c633b5a0d700580d8122c38c0b622c920ad41ddc9c05a7daae",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-5",
+      "content_sha256": "92e47e51077bc1e15b7fb63f7062fa8fd03e41a0185d0d555e4f00071fdc61f4",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-6",
+      "content_sha256": "3f3c6a0060cb42c3b3e5901ddb341ba3d673c25b31a26bec7a59620911476243",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-7",
+      "content_sha256": "31a19a3ecb8b42eca056ce4ca035d27a3df907dfe7e00886f59e86423ac38d0e",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-8",
+      "content_sha256": "447be0424728e3d9d0496d7b6f12a485a568fe4ceb6ea9a9ccb17df88998e6cb",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-principiante-9",
+      "content_sha256": "52d27fa7db12033a6af6b1dfc9496d90da3f5c7b8f7d3dfbcd89eb87d1ae0ee8",
+      "objective_ids": [
+        "TG-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-0",
+      "content_sha256": "7fafa121fae86330a11e7a56a72c0f095d74b8c37c0b4d2289e0eaed16391751",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-1",
+      "content_sha256": "7933ca7aab284495b407ba34f9c8fe70fe8fd69a8e35a8073efd53a514ba0a4f",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-2",
+      "content_sha256": "ec0633b1d8764d352ab5eb12d7f3d936d949120ae6313cc94761e02015b018bc",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-3",
+      "content_sha256": "5c51f0c0e624712898bbdb196c983100764a5d7689702706f151e96623bf301d",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-4",
+      "content_sha256": "1a9a64a2254db52d7e1730cc843a65ebacddc20d5df0a16687ee4c94f48a6bda",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-5",
+      "content_sha256": "24f2288a6b5df2f26d80e81491568161cdba0dc243dc75feaa134c26bc51c910",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-6",
+      "content_sha256": "d2b01fadc67a4e88076213a1a2a73319562352fe9b10cf724ddcf4b1b1a356f8",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-7",
+      "content_sha256": "52f7c5ee54df82fe413c8309ff88ce3b2f95dc8d87914865e5648cea0f1be507",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-8",
+      "content_sha256": "4c3ed2d0131fb7a56fc661b170e499fc33f64f32bce0cd5794f80d8bce012ef9",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-9",
+      "content_sha256": "8fd75f526a00c67d90eb3adfa4f8623e50839dc26f845682ae70ecb8da1f56e3",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-10",
+      "content_sha256": "e4a15de0d24503fa1f87eb565915e276940cbc511487287201e96258ed0c2740",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-11",
+      "content_sha256": "58cc034a2d465a00afa865ba5568f9afdeae2c4588385d84c5a837e22348439b",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-12",
+      "content_sha256": "327b5f56887cb1548b04b05f0bb8ed0ef6e86b5d5de7c4c1a27522ba6c087423",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-13",
+      "content_sha256": "9be3e108df154657f331d06bb917d7d93162c8fe13b4fcedf8574294614d36ff",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-14",
+      "content_sha256": "79ce277db6437fd07fb3b849cc4aa7efa06aa58d5b45c03e95c0375f5de61104",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-0",
+      "content_sha256": "d05b91aba5089e39924f829ac867eae585385cf520d8fe31207b810bd707e3c8",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-1",
+      "content_sha256": "d2af2023dec31d1224d779164c2b2cafbb18f8c30476579e4ddb488ef627d555",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-2",
+      "content_sha256": "3be330c3be35b9e79d4e11456f7f5e205b705a3e45870a47366622abe895bc92",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-3",
+      "content_sha256": "48accf0c2e5cf2940e929ee9c902c0a5cf9e43de8f30e362ee1441a037b76c8b",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-4",
+      "content_sha256": "36c67a7e5cd6346f1ac0e19e2765a2d5ba4a2cfa99116e1f979eaf1aef0d57b6",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-5",
+      "content_sha256": "35da69f8e8cf996625bf1fd4b109ba08be07b925182ea8e16b1f139323e642a0",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-6",
+      "content_sha256": "7d616f423fb0b921e307d251bb46ac73c031217c7a880801a3d16a98fc649a97",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-7",
+      "content_sha256": "7306b5042ad02767e3eb1dea71cba79c1117e2075b54e1cb9af33add2ba32ba7",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-8",
+      "content_sha256": "90bb7ba2c770ce2ae0455b594df3e63299035639a25ee013e70b0278e62beba2",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-9",
+      "content_sha256": "47e8a29c514f16bca68786baf34e053a034dcf133ad754e83fcbf83afd02913f",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-10",
+      "content_sha256": "8279c6618a77293f3a77ea8a70f545f340d89eaa0a4c7da05faf2737958f57d4",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-11",
+      "content_sha256": "778e1f33fd2f2dc8060d761e2cbd676f8f0189574def7a3286dad5c42c7f76d1",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-12",
+      "content_sha256": "5839ea788b5925d1b143dfb1453806d38844a13fd30da14abb94def6d23127a6",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-13",
+      "content_sha256": "ef350935e2ca868cd9ef20651645adfb94c89063490f945c389eb5ae0d8b011c",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-14",
+      "content_sha256": "18b7356508bff6e5ebbe373b8a8769ff889897ad1c92c386377859dc0bceb8cb",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-15",
+      "content_sha256": "a50dbbc38149697f02c0077c542621e9a56ee8d617e51ab354fecc3adcf0b170",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-16",
+      "content_sha256": "441daddd0e59ee122a8b952349bab0da0472081a106c09f5d4ec8862df7f621f",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-17",
+      "content_sha256": "d742681d16ac8d144290f707c8dbfa8299c72c207e72c9f22c4d1567d53d47e6",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-18",
+      "content_sha256": "30b2e4f33ef9e95e7e6e4328a013d0a88018ef8e0b4755f909959e820c719985",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-19",
+      "content_sha256": "5e0e27b0d5de85d4f79b35719a37646f3aaddf0afe8cc89a460f14db79856b88",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-0",
+      "content_sha256": "b06942a36f7b93a9a776294a4d46da78114c765c54bd92afab6de1da97e6e5a0",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-1",
+      "content_sha256": "14359623c27d1d0382d6313a5b6aca7544d4e4d225f9902fc7bb8ffdedbbc772",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-2",
+      "content_sha256": "55013a694a3affa1d2101e0b1c75c2523a70ed291013901816d612d2adaa71b3",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-3",
+      "content_sha256": "c003ddd8256797ad35d1a28769e511dae3abaa103083238e59f34df7c24832c5",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-4",
+      "content_sha256": "5b679e2329be51d06c0818966fb7c82346ef903a1b2ffa39abe10de45cbc067c",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-5",
+      "content_sha256": "d10b2ab99bb59a6f1ebed605425dba9026c122b13264c6eefef5929b0995017c",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-6",
+      "content_sha256": "aa5eac73edcc547baa603f748acdd4bc23f56a6c4a2fb961b0f13f320bcdaee3",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-7",
+      "content_sha256": "161e4bae0fee54d018840473aaea424cbc508eb8c8a3f9a3030f0632ab8dcffe",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-8",
+      "content_sha256": "e50672df70bec976849b07504f007fae9ef44c2b81dc3d9355ff352412cea4e7",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-9",
+      "content_sha256": "08aa62806b61cd1b1ecdebacd9de7acec464166ca6b0836892c5ea14b9ed329e",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-10",
+      "content_sha256": "f41fa0487673493ad50e1222e1c743d8f0fcc7c9806e003799dc97ecb550e64f",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-11",
+      "content_sha256": "182207abc985e468f8031587a5462b6d2aed3777d82b0ed0f090678fc6a58867",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-12",
+      "content_sha256": "75b9edcc1e82182819b9d724d9b3d4138d95a44be88389e604ec9461be36554e",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-13",
+      "content_sha256": "0fa2ec00726a097cc7703ab9bd3807d5181a95f7226f374957f9e38780cd4cc6",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-intermedio-14",
+      "content_sha256": "d1b48087c4bf91166a3c4970c64ed35828ccfcfd2a5462e29f5b07060837da57",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-0",
+      "content_sha256": "a0cd4ad030993a4a97a2dd42600cd218f3d545bbac8afcf6fa11b3c82bb0b546",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-1",
+      "content_sha256": "b359dc0cf4e98d48da8a36e21da1558e8480937faffcd7b3980dbcc6cabc0b6f",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-2",
+      "content_sha256": "42b0bb45deea78ace6ba6def8d8a6d786f7c2694468a771dc392773cc4f49a46",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-3",
+      "content_sha256": "55618c6dc75119f18097d09d13f70993be3fc44a6b08f891d137936a06e63f3a",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-4",
+      "content_sha256": "5ad595eba462a8754b40c4e24e9ff1c41c038eb38b9415dce7a18700a7e885ee",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-5",
+      "content_sha256": "6ffdecc740c76b2188213ebb89d4ed99ed5fead5daf635516afff5a27c3f050e",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-6",
+      "content_sha256": "db3ee94a3536b2ab08a509946c6738e5c7e83e1df7b27534349123b0195074af",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-7",
+      "content_sha256": "9bcc0ccdf7b19d9a5fcb697ea7a05249eaf85adfd7bf02b05b9f9a068ecea852",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-8",
+      "content_sha256": "b534220f8ab5229112a53b596cd3cd26dd15ffcf3e1211efaa22929714fda611",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-9",
+      "content_sha256": "342b90007402bcae340e68622884f5923d7ae03c0209b425c5c305b612c5d89b",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-10",
+      "content_sha256": "a1aad0d486296473b95a2039bfd0319a159479b7ceeafc48be6ba1cd0af290d0",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-11",
+      "content_sha256": "b81cb1d09ec0f90755d09c660b588d031419bcf9c83f036be0132339d870f6f8",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-12",
+      "content_sha256": "4bebf96678284788f9c9eabff4b6aeb030092ec852484f05b3d4e390d302eb05",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-13",
+      "content_sha256": "db0019d3adc44325f9f136cccd03c09e4861f1ea18eeccac71ff4c816dccd62d",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-14",
+      "content_sha256": "e8a306ad89f20874cbdc290d15c5724f581b065d4e99ecdb5c8ba528e2cb4b4c",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-0",
+      "content_sha256": "994af8901edc5f8c12db77b056db05d3af348b20a2b547401f2bd379aca747ec",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-1",
+      "content_sha256": "874204f3edaa3ae036a378148ab56d5da96152a903ff5f9ba3af0b791164c8b0",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-2",
+      "content_sha256": "efb9edff9bf0935e209efdcd9ae3975e09dc0630245ebfafaa220e3b0b9673e8",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-3",
+      "content_sha256": "7d44ee1713cdfa64197726d38b78267c3f863319c2af8a9574be7117159c1e8f",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-4",
+      "content_sha256": "d2c0358f052a058ca6b4b74276078aa133de936a8de23822f83264df076fd96f",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-5",
+      "content_sha256": "47332472e49a2d2d280f22b2dba011adf8451942f1ea181ca0740fdfc228dcfe",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-6",
+      "content_sha256": "594ef9886dac1d7e19d4d07232fd3e987eb80190888943fac3b218675997160f",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-7",
+      "content_sha256": "24a68ba3f562d9ee279af5f16b70d2e539042bfe0344e7270946477d9db887eb",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-8",
+      "content_sha256": "d6eafb9de2aa24f8b1991b08d5e7891981bc82e8fa9a622bfaf48417c84e5bd1",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-9",
+      "content_sha256": "fe5c2b7d64710a11ec9b7ffa4b3e5c7e12edf1b8a24f372b6889c722f240af55",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-10",
+      "content_sha256": "7dce095b9340b15798461025d52a20dab932b91c454455cddc7b3089274747dc",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-11",
+      "content_sha256": "1e0d1f9c05b7f8ea581c206ee7bc033fada7f868ab2eab08395b716da6478d90",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-12",
+      "content_sha256": "343fe4954681a31ba6ff350c22feec3218dcff88ef181c31bee8adf5707c37d5",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-13",
+      "content_sha256": "4200e9d74a3d4d165b33db9f682f7221bc949cd324865149c14d7d3898b17623",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-14",
+      "content_sha256": "699c21d7f50df4112143bd6e40efc90730b850ef58d1135db85a379056f7d6c5",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-15",
+      "content_sha256": "bd3255e2bbdd5ef16a8c76afdfeacd0efd9efac33a5329e9ae945ab9d3220914",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-16",
+      "content_sha256": "5b2be51fb385e00216d2e9ff7e4db517a4f9a09b8ff27c07f3f35c79ac36c403",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-17",
+      "content_sha256": "9628a8afff46102733bb30d5857d37b0c796d4e3bf0ea153a059e1e0ae561d19",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-18",
+      "content_sha256": "aa91c5b4e6a0bdadb892fd39f50b6c2ea0ed9c472c4119f74b18745472055e48",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-19",
+      "content_sha256": "43c7fc5f76273c62cf08c359923cfd6b9061a9f04830a441ff68feee7a37282d",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-0",
+      "content_sha256": "2617a752418a17fcb29eb6b7c5bf6da256e0879376b6a670199281681e9f1b8b",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-1",
+      "content_sha256": "1af854ff7da79dbb7e29cdce74b6d25192f6e1d88eab74d92d8b3428eaca28a3",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-2",
+      "content_sha256": "e0062a63da7ab1b41eabc1a4eff56a8a9b67a7689876bc202b2a302d9df4b159",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-3",
+      "content_sha256": "77a74dd86bccff479fa6e70d758008a97d2b884b816dc080205533b90f2fbfad",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-4",
+      "content_sha256": "299c741ab9e0a14ebe1e6ac39aab5dc65dc658993441755c905da352c6c21486",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-5",
+      "content_sha256": "6c80fa55eff6887055f9eec30594053a63242eafe3640dd1efd01249458b7008",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-6",
+      "content_sha256": "234d7536d0413a827a04710103486284ebf458acd155b86f9990534b23c37540",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-7",
+      "content_sha256": "bb2b6410837f8f547294a804833d0a062341790eb6aa64cd30aaf98808afeea9",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-8",
+      "content_sha256": "ad9a77a5784fe3207fdd8f87a5ceada55bd0fa740e1712fd038968a19ca7d1d6",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-9",
+      "content_sha256": "809268c9dc0078744ea837a4761254393c3531164359ac8ea3d18b88c329bcf3",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-10",
+      "content_sha256": "a897be49d4e657a9f1ac8da2ce708f77d41250dc85861a0bebf5ae68305300b9",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-11",
+      "content_sha256": "595cc169548a3f36de8b168c47176219429cdf16d30461278471cebe804e6d93",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-12",
+      "content_sha256": "db75dba908b0c32b26a5aa1caf44936f641af669ab7ad5c32ae851d0f2416ed9",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-13",
+      "content_sha256": "d0e8b456bdaa325c5b85401c77a8df7c227d4b507d058332fc9b9ce5d64a78e0",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-intermedio-14",
+      "content_sha256": "1936a995d7783a86c3253d34933f859be887cc391629fc02a2c4869052d6c71b",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-0",
+      "content_sha256": "9303ea75d582bf39a203875b51b389b2a39e17c07561ad8f5819fc9e362c5dcb",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-1",
+      "content_sha256": "8f81e5704a3f2b272fa99ac125ce62c6833bbbc3505db65c687d91c583632248",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-2",
+      "content_sha256": "74053c9685a72ac49a1e806242f3e065045e2de8a435d803a5ca6271c165badc",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-3",
+      "content_sha256": "12e2d017390d1c294921f2435126ae52136a9c940d67e0778ae405959f2cdaab",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-4",
+      "content_sha256": "fcffcd272bc4e0914ba1e051ff2c5bcc6bcaf9b182de697aaca32d78ae34efee",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-5",
+      "content_sha256": "33218a426b7966dcebfb1436ef815552ab2f03efe67adcd6990c3693af3040c4",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-6",
+      "content_sha256": "2211a451182c04abc8139a00155f7c5e166ad2699ee242c300177f50b11cf6fa",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-7",
+      "content_sha256": "36e4a54dcf4925b3dfb1f29c412a5ad4ccad61c5fc28bb6679423a9ed1677607",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-8",
+      "content_sha256": "456e16ccfff4fa91dacc920a125f5eed5917b81bd6b50e2624dcae39f338b8a5",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-9",
+      "content_sha256": "b8f3564568ebe5779e38999ff48684ce1306aa4180bde7aa4ee5f9389b6b2904",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-10",
+      "content_sha256": "4f1bd20f78d55b884d555b2c65c6ba41afa6b10893f909ff5ccd3d2af52a85b2",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-11",
+      "content_sha256": "301376e3196b1ac613d52254ec1e9b90f6f9999026233f70c51bd9b7f6ee76e8",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-12",
+      "content_sha256": "3a2cb531787079fd2e7b5da025a2210b0d2e409d2b184e961df74193544b3cb1",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-13",
+      "content_sha256": "12e1099fd7e20bd1b39e375d6753c98cebb4c7861642b68a4bf64401e1f00bae",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-14",
+      "content_sha256": "a8245cad46548e9742ba504f10f9b5c2e54a4c67c890f40755525284dcd090d3",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-0",
+      "content_sha256": "25d43208ba4dc5073331d9d894f9a545bc9f6e800a104c563f7d694d3e481a00",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-1",
+      "content_sha256": "12b5281632311bb7801e680aa2f505d90a47bc70c11ca218e46769558723a2de",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-2",
+      "content_sha256": "689eb800dd0a299818facb42bb9f567325a74a99d08768b54c0919552d5b1f31",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-3",
+      "content_sha256": "456f557132e11e0c0f1fffd6c5ee6f834a24cf4dd516a02ca8ebebdc47b658c8",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-4",
+      "content_sha256": "b59f872d2c41ee5520cdb449c74cf764f026eb0c339db90441896b5a9d52c6b0",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-5",
+      "content_sha256": "28eea3514360c9b8a1a361d614da81e33dd06f5a3c1394d999042c6e4d369e74",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-6",
+      "content_sha256": "ffaad606735594e8725b07c1eb3be22db152b8247791611f2c03ee9f8f2b4fdd",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-7",
+      "content_sha256": "bfac50c8fff621a17577eb9c40c5e77549a64277614bc59312ba142d06913dc1",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-8",
+      "content_sha256": "2c164425cf4c8c12eea652813a056b5fc9d2b05c37be60cdfe6bd8b73e52289e",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-9",
+      "content_sha256": "f08ff48ae4235284d7988551c03d4fed51ae00839bb66b62464efc2ce40313a2",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-10",
+      "content_sha256": "bb3058f378e18d042163ca575cbe1a392fa88a4fcf9dc11ac727f758ffb4179a",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-11",
+      "content_sha256": "84c80aa9d80ddb1dc400eb718deaef25951aadac35e71b7f0b8092f80fed6be4",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-12",
+      "content_sha256": "01d264dd41af460f047a2c978978c66e97c27329e361a1d6044f3900db425b71",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-13",
+      "content_sha256": "7a16754ef9e6eeedacd952e507655f738e20b9b3bfe31d540ed411b69eecafd8",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-14",
+      "content_sha256": "9ac12b85128bcf8f6908285f09828d0143fb1eb38db8e0eb395e3ba8069bfe15",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-15",
+      "content_sha256": "94f7286bd422d0e1d06c422e55dc3c2dee74e0449f6b889d7489a192b2c044e6",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-16",
+      "content_sha256": "b60a42fa1683eb596b5c67a1bc330158f71c60b52e47deb7403f3963d04a0f6f",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-17",
+      "content_sha256": "97801cd7c8331bab0cf8810558f9181f879161c697216d0cd1635e52535d9e0c",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-18",
+      "content_sha256": "4fa1a8af921e4cadf9e39343b326bd56ad9bdda3dfc4d912994777e69ef14230",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-19",
+      "content_sha256": "a09047be4ce92c20b1dcdabf791ea435e840bc3fcaf7c43f906dbd86243fc0d9",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-0",
+      "content_sha256": "ce3a4811da8f715f37016260f50c6e45af9b9a5a6330daf03ed21d4d273c519e",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-1",
+      "content_sha256": "85d174a70bf568c55a4f47baf2ecd050db9383d787c5da6a7786d864068470d1",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-2",
+      "content_sha256": "47274aa94103f8537d2aed4ce179689043213142db81241bbd1b75606cbaf749",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-3",
+      "content_sha256": "2b7decd180c752c5c66af00eaf8ee76f4a527f5b4c55f625a367ac7ac388e988",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-4",
+      "content_sha256": "4732659e517e80d0c333c1944ef404e776f83ff3a34d3b0b61e254f41338f373",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-5",
+      "content_sha256": "7b3a75efd69f13eedd0c624fd9c45468a78e8ade9ce21f6402b1b607661a4480",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-6",
+      "content_sha256": "04f40ba5aad9b28016fd25dd06e491aa1eb080cc90fa26cb024f3f15b64f6a9b",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-7",
+      "content_sha256": "90495a1ea6cd5eeccaa5731dd3655a4aacec4643428f2bfe51f8c38beb4abee3",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-8",
+      "content_sha256": "8954791e48ad9e973987c2f1bdffbf5bf5d0c2af81aaeb82cd870d8ac8f0bfa6",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-9",
+      "content_sha256": "c386a6903718fdce4af71176e3704ff766296bb85ca7a9905cd0c637af9aceeb",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-10",
+      "content_sha256": "a34be660877c065202584da6b081cf393f4fa54db8e60b627c39fb77c6156863",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-11",
+      "content_sha256": "610d97e7ea8dd9268fe4d4d5a65d9ca13cd6814158c563f2e6238cc4a76da62c",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-12",
+      "content_sha256": "ec8f9429066f3ea335cdafea1bafc55e98633d5cc63f8d5560ea9720c10a2cea",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-13",
+      "content_sha256": "c21fa7eea5fdede8f92fccbd768199feb6a3d37e140fdb6f6751874a92f69098",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-intermedio-14",
+      "content_sha256": "62f29af97d2da6d0ab7c1db5e4d62a637b87f9e5ac589a9ea006fd6348f5c1d4",
+      "objective_ids": [
+        "TG-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-0",
+      "content_sha256": "d5abfdc75463658345fce30b28b365949a611da36c6f89c8c5fe5a7e4d8a5a7e",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-1",
+      "content_sha256": "8810b7263c70f0e648bacc9b0e603084c8ad787cc65f327fef6cc9a8784a3408",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-2",
+      "content_sha256": "31e6c8b13ed2b8455d53571c60c7ba00bb462f07b9212c41fe1497e954044d00",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-3",
+      "content_sha256": "8cd70cbd19d86cf9a58bcb60430da17a7d4fa460ef77947fb326871a202fe41c",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-4",
+      "content_sha256": "3af19208e1ac3619d9f053fa16dc507e61733f00cd6ef6a839fecf5f6a296119",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-5",
+      "content_sha256": "794a0bf0f17d50c470ddcfb430a57967652ef13368bd5351810363120a38d7c5",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-6",
+      "content_sha256": "4c173d3110fc635bb337c842c193e4d8e4d0ce9c457e8c78d3e0a4904cc98c4c",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-7",
+      "content_sha256": "7a6c3943220228d167e390d15f6ee1d3e3f2bc3b512b21b5983349b0a646622c",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-8",
+      "content_sha256": "19ccf0120432131652f78cc475a1c08dd259265d8860d8c9b1da4c8652a7febe",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-9",
+      "content_sha256": "f5cc3e01b0af9a9b50a86fa1b06669258c577915f64932f3f22caf9b852c497d",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-10",
+      "content_sha256": "ef3eb16ac1704a42653c1cfc2ab1411056143b94f444812fc48ebc63374e7671",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-11",
+      "content_sha256": "aad4ba12535132cd03c6f58e8ac18fe6091b3f2e067d961bca7cf59555c817d1",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-12",
+      "content_sha256": "12a69af6f34903d66359e2fdaecda5950f23897dafdcff889f43bd09e1a34574",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-13",
+      "content_sha256": "5eaee2e9927ac16213b9aae675e6d62c81e5c9e821b6a01a4164d684b23eeab0",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-14",
+      "content_sha256": "bcc5e9f5da16963cede9d33ade2919faf93f5770fe4c752c50d0f46c7403ff07",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-15",
+      "content_sha256": "9d2c34655b130bf6ae9fd82b4d2486846ade4250d48ad736d2a4ce61e5a44e10",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-16",
+      "content_sha256": "0b501887c6c191ceea6e4edf210fded46ade6765da12933d2899e735d3a41825",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-17",
+      "content_sha256": "9799910bc7238a79e01c051d635a5165a7a0df93921517f27c21032525c4bf8b",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-18",
+      "content_sha256": "36dd1cca344f849acd5dbfd534ebce1185877397185b71d908fa0f59f9a1c1d3",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-19",
+      "content_sha256": "ba8eb7e44a1320dbd12121dee3b9e0bef141b751adfed8b6436818c7027d5493",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-0",
+      "content_sha256": "71fbadfb6b55efeb7b0a19692fe24be8108fa3a56ac3a26a7bbc96e3f00eec2a",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-1",
+      "content_sha256": "0f428c702b40d31c60961cb18c0bc01e8557f67d505b93f78aa8cf7c8916c41b",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-2",
+      "content_sha256": "b70e9754f22497207b36df54da7557303a21298c09828b02f08a874c849f1c0f",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-3",
+      "content_sha256": "c3b6339cb152331a5e1ce4a8cca34b0afd83a39dc4a1b35f5bfc4c300d6b988b",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-4",
+      "content_sha256": "665a0d955778556e347d802474a23da57b6e805369f74c1fb7298281681dcd8c",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-5",
+      "content_sha256": "078f02424e5a9033c21c9cd2f71247472fb247087647ed2ed9a55692613a428e",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-6",
+      "content_sha256": "a0f26eb897799a46bc0d113d227fc60a410a729793a0f6582f30db95d8b25b66",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-7",
+      "content_sha256": "0d9c11aa569d1b89d91a00ab810bee8eb29950f24b8444fc758a147701f69213",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-8",
+      "content_sha256": "4de658b317504b862b074b294c4662567c24b6eae1d01ad336f849dcbb88fe93",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-9",
+      "content_sha256": "66edd02ed262d464e20c4ed65e91cd124f1cfd0d9c7dc0b841196dc3cd91c082",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-10",
+      "content_sha256": "749d718c983b211448c991ba45c3be401a8656faa3397aada3213574b0c210be",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-11",
+      "content_sha256": "117a1c1202bbb882edfd3fb3a01f36c2aef6c8b4d51cfa85f062861767d13e49",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-12",
+      "content_sha256": "94833701bf733196620b15e2f5a3dd82d7fca189ed0a4cd0eb360f9f0f4f272d",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-13",
+      "content_sha256": "45aad61790c5561151c4b4694e53c39bab2f42a6e3879a534715afb0b5645188",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-14",
+      "content_sha256": "853b9f4ba448234a0a22ea518fd1ef325cc0b65ea1dadbd280992d7499b089ed",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-15",
+      "content_sha256": "0045d8c0a51269602cd36e2a1f4da9f9511c69fcb1318669d36c55cbf385012a",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-16",
+      "content_sha256": "a386abfa951bdd2cdec480975e4255397327f2eb1e794dc1c805828ea91fda40",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-17",
+      "content_sha256": "3d0eb019ae4d6d5355c216405d854a30f8bef71188c6cefbb9927ff7f8893533",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-18",
+      "content_sha256": "7f29abfafcc130052e7a34d69edc7988b213d256e3ecdf493623c48e66c899dd",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-19",
+      "content_sha256": "dc6d33099c841a64f3e2e4626ea1fe64663134578b772efa425fd2c951a08fee",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-20",
+      "content_sha256": "adaa0168da421424df6710d5aacff27206436f96b9b156bdc61c2b9cd6e3b340",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-21",
+      "content_sha256": "91479030be0481383c0f199bc57f496314d647ce565d60340d73ca1b679c44b1",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-22",
+      "content_sha256": "9424e5d8f4133e73caa79ac2e6334e7ca3346fbac55e5958de039471fc62d587",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-23",
+      "content_sha256": "7dcffcd20f0dae17bb0c7268953818a7de24e31a10a3b608709f51c0f36051a5",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-24",
+      "content_sha256": "6a3fceb73e6bc2d24bdfe4fabb78099f9fc8b372dc29870f27c67a125a26ae97",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-0",
+      "content_sha256": "751029caa84f3af7303ac783b2cfa76cd2e8c301dadfe3541997f22110f7377c",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-1",
+      "content_sha256": "98d912a2231b3d266bb56d3d98873ceaa7582bc291d9d252e68ecbc6c717cd6e",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-2",
+      "content_sha256": "a592bd4a69a9efeb74ad1534017c045adfcb6d2ce272335f8a3fa696afa54bde",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-3",
+      "content_sha256": "46ab0799947f8ee225c76ad370e8e324d5c387498f0a13b13b152b53a63278eb",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-4",
+      "content_sha256": "068bdf224ae32792dd2060b342e6a2123210975ee17037a9f0147a86b1073d85",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-5",
+      "content_sha256": "7cc28df9684e66a88b11b8f67755ae4bbc0301b778b8d2075a299d7c4ecbf1d9",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-6",
+      "content_sha256": "b38fa05375310a3bc556d2f26e2f516d447982ae04c539ed6e3fc4d2d92cb80c",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-7",
+      "content_sha256": "162147d0d1e4818cf3cf63123171ffebb48220324adca50f7313e7fff9824b61",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-8",
+      "content_sha256": "d0a906bd63b258c8605a42f09c8e3a5a2f191b70282eeece400a644bba2ae177",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-9",
+      "content_sha256": "781e3cac49db8d4280f2443df1e3b47d56704fed08079e04dad18600eac1bc70",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-10",
+      "content_sha256": "5a79ff4ae33ff2f8290b37542003f35d061eed28d8512a65934728a87f627298",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-11",
+      "content_sha256": "acabdb43d7e0e28b72a08eceb3671e0e35ed79da0f59b9bb33d7cb0e147b7847",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-12",
+      "content_sha256": "b4f3cf1ace5c9014dacf7d9f4d703a2ff004383ac57d15b5599187a757a2876b",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-13",
+      "content_sha256": "47fcdbe2206687fee6716a91378e7a9152c82e9754e0a171a2ecda3d4609d5d7",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-14",
+      "content_sha256": "f2706fe5d0e75888270585a3e5c979d95d4fa356d5fa335b49113aefbc092f4b",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-15",
+      "content_sha256": "2c4707fc87875a4a66e88e3af9d237b2bc0fbdfb5c71fb05b613b42206a64886",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-16",
+      "content_sha256": "5d85ee71f9626c567e8c216b0101d2103cfef3ed0240de23e3fdd69d739755de",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-17",
+      "content_sha256": "c5055bca99f5af5dd9d8d4279fff1408b7371ead0183a74114c08e57c5a5e71d",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-18",
+      "content_sha256": "f71fa12e74e7baa695a3e4224001d00584860791480244b00a0bcd8afe1d1f6b",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-19",
+      "content_sha256": "9973951e1fab280af4f149cf9d7ac9090943398ae278eac490f3fc25098016e0",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-20",
+      "content_sha256": "ef61d5b1cbe1de706825d6f013544a05f4c08a924d98a4f6621b35161cd275d5",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-21",
+      "content_sha256": "7a4150b6a64a477d364472106e48f820a81facaf0fcf1699ce00f1390de00ae4",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-22",
+      "content_sha256": "981609e007c429e85b15cea0ab9212cca47d5b1c595fe33748b4d1c36ed44351",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-23",
+      "content_sha256": "bb6fea30acaedd96ca97b9bca9bd1122f59adc33b020de5362e66651edb69517",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-clasificar-avanzado-24",
+      "content_sha256": "91914ae761ed75745d4e5a9ed106b6ceba2949a96c1b22c46a522b7205ae6224",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-0",
+      "content_sha256": "1714f63f7b5c75c5c44b1e481593824d6aaf8a6487b55f384cdc9c2ab2b02612",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-1",
+      "content_sha256": "3e751431cd7477f667ad1fd7a7a10a6e90f92705437db7d1274f81905e57f279",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-2",
+      "content_sha256": "4bfa7576f9b846ca72e0837522bf192dfe0d09136b4a564c4d6191341276142a",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-3",
+      "content_sha256": "d942d6214cc64afec996a7c27bd4f1864156e83705590ab673af5e2e2ec39b66",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-4",
+      "content_sha256": "40f003ff894434a026f4dfba674ef115bc61111f43438fe84164025835cbdb12",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-5",
+      "content_sha256": "271a5c460dcd0e6107dcf0e579c6c8757ba9f66a49ed8fee3a3cdd76fa453966",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-6",
+      "content_sha256": "0446bc3957e36a436b743681b62e0541d3c7bea337e45f34d0a48b51b7bdbe6f",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-7",
+      "content_sha256": "9021a90ff196981b84869b234d543df427a208f3c2f21049cf3d6652f67b846f",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-8",
+      "content_sha256": "f144ea37fe1f77dc30e63c91366dc860b67c105f51b028ddd97891f5114ea1de",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-9",
+      "content_sha256": "498cd984db3991fcc2bad1e013fec8de2de0a685efe4c6819f2de0c1893d7d51",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-10",
+      "content_sha256": "668ba0e18f4375da835012f7e4c19a3ad70e41ac868f4f0d1a77f724fc35aed6",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-11",
+      "content_sha256": "3cb53c38ca68fabb2fb999182c394e1c43e5f3d3ce1a83523eba2c485c4ffb29",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-12",
+      "content_sha256": "d5670603a113aa2fb759f10bb655ea7f0cad0c4b6fdd6e46d012114579295da2",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-13",
+      "content_sha256": "98f42eb2812bef99d5f5133a72242f4ee2879dcee9bc5c757f57e778a59b76c3",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-14",
+      "content_sha256": "b976893d9cf696d455f2ad7e8368b477f56d6805f2f5e3c8041f8d6fb2efffc6",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-15",
+      "content_sha256": "c8f2613d79abd46b7838e86fe63589e515943230d183af93afa233d8ba65ea51",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-16",
+      "content_sha256": "ebbf7a71d3644319f1e64040f851b798fde5c637733ed60cb086698b96051513",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-17",
+      "content_sha256": "7b51fb3cd57a9bc942d6eb11b850eb22aa0e1cae7c562b0476de2dbaa7be7b2b",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-18",
+      "content_sha256": "6489d9f62fb8186359586d7b790676bd7723509767787c6c656d28c91e1504b9",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-19",
+      "content_sha256": "bcedbc4bc377e0e981923e0039022ebc0e68934bb657ae8c899b6d827d92663d",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-0",
+      "content_sha256": "964d7697778eb590832e0000ba0c423e672f646cad4141d679b7654f2823882c",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-1",
+      "content_sha256": "0d9f80c21b98e82c4c2f850362ce56cbe5ef842c73627b8a62cf20e75a3f1b64",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-2",
+      "content_sha256": "764f2f340018a5599cbe515d2e2d1b72f6d893d88a18f7dd04e32461fcea94b7",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-3",
+      "content_sha256": "73a45aaa946c9372caa31c52aff4e6338505d4b314853359078d77ffce7cc315",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-4",
+      "content_sha256": "c81511f391e26607db3d9317b8817ec562b53dcd181d4893ad18b6038bbfa275",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-5",
+      "content_sha256": "aa9b65f6ccb16c919d9c85253235b4686778f109b334e663788e31b337a4ca89",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-6",
+      "content_sha256": "17179f5900d269304dd639939eb24736eb00a131c77978b0f36f75e0547af13b",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-7",
+      "content_sha256": "284e03e382ef97de1a551e55ce6bcdb2bce35c29d91d358f22a1121517ee9bca",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-8",
+      "content_sha256": "56d1c4f44066c3f5356357a6e52692ed54c110413e60fbd5e29d8109a217ed0a",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-9",
+      "content_sha256": "623abd83c7867ecf58abd048d039f28cfbf7613e6eee359d68bff593eea710b4",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-10",
+      "content_sha256": "0057720b510b13ae5b6eecee71cf22bfbcdf3035c52add4824a9ec8c26a3e7b3",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-11",
+      "content_sha256": "fd202ab323558574d2ebde015b7c9d406f2e915b38ab30c855828883a19fea4a",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-12",
+      "content_sha256": "f529c1758ab7541a82d1c8d4adbfe5ade2a15dc55febbf92335e5bc507836509",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-13",
+      "content_sha256": "3024cebb1d3ba7e7a4159c78ba22c3ce9b44c6c350cd5aa5343690ef701cf01e",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-14",
+      "content_sha256": "3eed2e8b5ac6d5d657083551bea41d455558de96f50638777f752e14c761bb09",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-15",
+      "content_sha256": "178cc5023b79242eb8a2cba8780db6c36babedd7c09e6d0a8283f9e106547638",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-16",
+      "content_sha256": "cb63984b2cd83a07c11b6ee062161bab1477092fb3cfdfed696c236eb2a7038a",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-17",
+      "content_sha256": "ce2a0159db9e8d2ff950acb428047e65346a4a17e5d7c640003ce5a79bbc365b",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-18",
+      "content_sha256": "795f48743e7de41493aee6905c7e085175bf884f7e9774014feb86c5d6853517",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-19",
+      "content_sha256": "c2dc723d4583f410b4e0138a689083946926175a8ed67442196e8d6f2e698baa",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-20",
+      "content_sha256": "2f5d3e1c59459809d9ae5b788e3be245bf6b757b45579017e5cbde71283dcf95",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-21",
+      "content_sha256": "dcb0d03858da9840276f135f14c7e79b8d8a4ab9cd6041c4ab58d82ad6f3b41f",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-22",
+      "content_sha256": "aec04e59ef08f5b50dc4ae53d0fbb56544a46ee42873b37b65d0123f65d1176b",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-23",
+      "content_sha256": "329451089e160d68e998f58101a40aab47f13d8d1c21da15a824f847f40af2b7",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-24",
+      "content_sha256": "de2ef47a1ef94257eb23d4664644ab3ee428364f1ee4b877dbabcbfcfa5c6e9b",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-0",
+      "content_sha256": "4e5970fbe0b9fcaae8c20158350a798d0b5c6c1ebf51fddb0e1875bec3032849",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-1",
+      "content_sha256": "834a75711ecc055d40d171f0a7f8fc25feb5395e5128b531e3a1bea50f7b0388",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-2",
+      "content_sha256": "b2cac9ce07a191cd6a8839df7e16904c4084294e359cd6a70bee2991f9a40f45",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-3",
+      "content_sha256": "60e3d5979e4787500f119eb68b3248ba563460ba3d4ed805e5735de57402301c",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-4",
+      "content_sha256": "8241e3eae25330e7bea80dea8e41eeee4c14d394d856c149f0d4e717eeabebc6",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-5",
+      "content_sha256": "afe866b14f13dd3d6226d62f6292756d77a28645787e65c0737b30130d235b86",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-6",
+      "content_sha256": "4a1817d0a61df5e5dda5e10c7bae15d022dc5730ddc464d9c0b66374e9f2ad97",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-7",
+      "content_sha256": "80d36b9e851f299a30acc1a6d94b50508004c1065cdef550771d6fba2ee582e5",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-8",
+      "content_sha256": "7ffc271deda355c3b5508784d925198037ef3a9c5e4fcdb23ba1b6c29a28e6bb",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-9",
+      "content_sha256": "e26ea2471e523006539c0b7e20293312266fe5f9a594df5c2122acf25ea82f21",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-10",
+      "content_sha256": "b5c81cb0e745e873b03ddaf036f9d2426aced222118dc48bc62e0d3ff391f5a7",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-11",
+      "content_sha256": "a7fe5407ed20264c8eae92e10b6ecae58744209d3fd5cf2762da6ed4fd8b5c17",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-12",
+      "content_sha256": "ea81b575ceef702634779e1c3e9967c90a6503f6829187aa7bfc4b300e4c13de",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-13",
+      "content_sha256": "453d466fdafd4df7e62bcabecf225fc04805c8138a4184009343b4ec3f3d10dc",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-14",
+      "content_sha256": "508e35a1bfda1ed0548a9dab92a7de5be1451f2d8cb19680b004cf82da7f12cf",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-15",
+      "content_sha256": "2d7047e26a7353a8a30debb83d16f1e93aafda7050980b5182c224d39ae2385f",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-16",
+      "content_sha256": "64c7d6fd714965eed9ba0525fc6e2aa31170588d072d17f35c0f48b926ed5090",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-17",
+      "content_sha256": "c11d2950e35db4f46d1290b84007a4c3ad87833218ba5b4b511301884e84e1be",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-18",
+      "content_sha256": "2031ccfb5d329f75e7fbeb2511802f5bf32af01332025169d11bc21e83da3da5",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-19",
+      "content_sha256": "9e658f926c95e13f079ea3d09396f87e57cf8cbfd6e0344907b5c776c87fde29",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-20",
+      "content_sha256": "1ba3d77d8e91595ba5be898d27215639b4f0d9591c517125cb88562cbc8ccdad",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-21",
+      "content_sha256": "9b9cdcf20b0b812b460ffd88d20150976b3385b3acdb65289c105a4a528ab1b0",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-22",
+      "content_sha256": "b4cc879c4e6227184b1d5ac775e95cac22fc921eef85618ecac08703eec0fdea",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-23",
+      "content_sha256": "3f9c0350d1d7416ad4374a67db4067b1bfb1ebe7dfb0b4c131d89f1bde6fd257",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-quiz-avanzado-24",
+      "content_sha256": "b470fd9c469ed7c1e1620f303b3805e7c088fbde1ecacd44f07c5c2af2bdd33b",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-0",
+      "content_sha256": "fc561abfef25b2dca01fc7659366cd4958046a6b7eb5804a9e4ab4e2973d9fb6",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-1",
+      "content_sha256": "e0cb01190a6192d8bd81f8ca0dc6e12de354f8b4ef150ee5cf2d5efab6fb6b3c",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-2",
+      "content_sha256": "42ebe6daad71d7852d63fabca2ca98214d783aebd1343ce71c77daf00e2743e5",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-3",
+      "content_sha256": "5d4b286c0d7750ea0e8dbb62c692b288be94411ac638c7a6c1f6a1eebaed0c9a",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-4",
+      "content_sha256": "53dd123c4d171136c132056422d54dd9c345ba3809e19cce4256bda5ca31b868",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-5",
+      "content_sha256": "d7c942754974e8cfd8ab9f83f5079859aff1a9a2b8d8425abc7d5c84e3f4320f",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-6",
+      "content_sha256": "3e04985d8334454eff2b0625b3713b5cce1ec1878abbdece60f881a21d6f8acd",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-7",
+      "content_sha256": "63f874863150aa6b12aca4ed466a3601ec8cf01eed95818c6d7319bd701b4387",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-8",
+      "content_sha256": "20037f15c176bc50c667729bb01169af65252d2d0b511f5a6eae0a0589218f98",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-9",
+      "content_sha256": "c7269a6fc174d247c1f7eee34c00c2f7313efbf1fb147b00c320bf8f34205d34",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-10",
+      "content_sha256": "37c2ace04b56ec7a7a9ab14a5eb2479f6f2ee183c954f700f87127cd6cb3dea9",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-11",
+      "content_sha256": "0584c6d8ad76ad735d877a0c09cbbdfa468e320bf828e67ec03523ae51b47aea",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-12",
+      "content_sha256": "a2ae91753b4b8c9c36f598801a01ba91a93bd6f2731f76a6512d49324998cfe8",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-13",
+      "content_sha256": "d5e0ce7e4266f4cc0e5389c2c84785e1f980316c20eb6319052ebb6f9bb2f9ff",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-14",
+      "content_sha256": "86a7a3506a4581ed1b3236941b111a07a68cf1e21c0b86457b620032786a8dfa",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-15",
+      "content_sha256": "49ee5bb7edd0a4d12dc36901ed56b04858c39afb2e5ee8f0dd5e15665796b487",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-16",
+      "content_sha256": "d0e571be22a575822bf3e46176e3f152c18c9a86113f0b21a3cc6520be4a3261",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-17",
+      "content_sha256": "58bda698dd07cb3de1106f4bb3b5bb89af91c2e08961c87089c8306074a14c3d",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-18",
+      "content_sha256": "eb24fd23b3b842ff4de58a8958915aa4053cb0891f43f714bb244cfa937a72c0",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-19",
+      "content_sha256": "059f6b7d3fc49b8e718ef17bcea7db54b92dab832cc5120252d776cf4e5ce47d",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-0",
+      "content_sha256": "a2efe3566c45d2f37ffa92c068b12f8dc55de2f04e01e1a6bca626c4cfcd5570",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-1",
+      "content_sha256": "35ab287ebc7fe4a55e50fdb0e1a57dfe9f1de5c2cb83103ede8a1b1e4d2bc80b",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-2",
+      "content_sha256": "812c29bfb6a4bbf74967af243395b89fbed40b63842b89f54721e82032e590ad",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-3",
+      "content_sha256": "d2c38caeb722ae3208625569dbaa09853543b7bc6cc30b61e62b66d162bc8ec0",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-4",
+      "content_sha256": "29c786999b1f4c9b35e977677b4ea7c8fa5b91c6cefa267ec881c807007d8648",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-5",
+      "content_sha256": "67cebfb01d0e39899d1c06c3ee7259cd4937a2156383677e1ef81e319201e760",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-6",
+      "content_sha256": "68fbab82ed45fdccf9af3017dfa26b0ffe62e4f9a4731ff75491000088923363",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-7",
+      "content_sha256": "944f4624bd11a08093a2467147449acedbbf9cb975c88b4af58ca147f70755e3",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-8",
+      "content_sha256": "d49e1652d41903bdd774b20e9f2ac6586dd8cf17535ccab7e33820fe3f574188",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-9",
+      "content_sha256": "2de724017af6954b8cbc14df6db6f4809e5b6f047cb93cf7526ee8ed50e50a6a",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-10",
+      "content_sha256": "30b5b7dca66798950e2f62cb0b837e4b96fab8bfeb62e32445c2373ec54efcee",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-11",
+      "content_sha256": "2583f18e6486d7cd20e5fc91043cbac68bd83ef40838e6ec38deec8aaf0856c7",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-12",
+      "content_sha256": "7dc953aaa920934b6f142f51cef6c78022cc041bf3ba4fb326bf7b3df4d46548",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-13",
+      "content_sha256": "ce115d3c787dac2c0abb28009b6b8eab7cf19ae931b8e2cc7dba04f644c10e5d",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-14",
+      "content_sha256": "ef03fa2d224566360506788a0377fc7411895ac62c69306c21fe62ce8cd531eb",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-15",
+      "content_sha256": "020bcfaeee7b2189e39fe3a61bff717a0bc873dbf7364012e0d8a7aa73c2b795",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-16",
+      "content_sha256": "d97b94257269921acbf95d7117da53cf3497a3946377448dff0b53a9fda91b7c",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-17",
+      "content_sha256": "b6b2927b59867a9566f3a19afbda972c7071f5ebdbfaf478a8ee5e42628ff991",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-18",
+      "content_sha256": "e140aa9399439229b853de4ba4b68e9eef338a9234dcbbbf434238ea0bdd5595",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-19",
+      "content_sha256": "43dcb38d1c0e6d92110c73fbf2afeb2fdbd0f943dc324dabdd3c25d307524b4e",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-20",
+      "content_sha256": "47072119414acf6a74cbaae5642e60c4fef6e3c233d4872f1bfee95cb174a29a",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-21",
+      "content_sha256": "a45628c274f53ef273088de4ed5848fe896207f35b61d85444b29cf4b46969af",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-22",
+      "content_sha256": "e94eca1389e15710f579a2edb3f74fc7ba95f619a145b1dffd4d42ad7f8fe20d",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-23",
+      "content_sha256": "e7f77e349ebeca63f1ceaf1578da0929de0396e8c7b5a15f62d811e65721aa67",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-24",
+      "content_sha256": "6a5a029c33fcf3d166d15b87f68720bc80550aef7334d82a452e5fe1e333c365",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-0",
+      "content_sha256": "b795faa9d10973e4cc3ce2bb27cc89734e85bc1d6c1fc80f787bee897f4375dd",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-1",
+      "content_sha256": "32c1192e6b2efbd03355e7fc363c7d8d95938ef9d4c3ab7f1788fe876816a237",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-2",
+      "content_sha256": "4e95fd8c673ae0fd9e6344150fd0dae488e4f9d285e96222148983486a458872",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-3",
+      "content_sha256": "69876b44830d8830da5a8530c181fbe909c8a0bac250bd647e0ab65560aeed05",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-4",
+      "content_sha256": "4f108d162737fd863a015b973c8a5e719225e562e951a38f04f8e660980ad88a",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-5",
+      "content_sha256": "c620c775ba7f0ce7770a0502b63c8ffa71e374e7bc41d3e76a5d38267dde7fe3",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-6",
+      "content_sha256": "ffec082806a46ff600c7a221501d6732ae9390bec0474c676e31bb89e53dd0b5",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-7",
+      "content_sha256": "db9876997014dbeb369a429c0bcb56640ac8375889e63755cc981e84288f8db0",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-8",
+      "content_sha256": "f9fb5f52bd94abed0f43c9438d6082f0ba1c994c78030d74d0243bf0b666c958",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-9",
+      "content_sha256": "a74d31713a9a4181b3f2e2cd851b4be710c53f7bbb18f01d39c7eb8eb730a0ea",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-10",
+      "content_sha256": "2a5ba224027fe1a8ce0e0c0868b93e93b8659db15bcec04d17e9ff48b39a9a65",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-11",
+      "content_sha256": "4f4074c062fdef13dd99eac75ad72a3ac22999eee5fa8cee275004f5bdaed398",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-12",
+      "content_sha256": "3cbaa03ab36638e19df64b65180e8feaf3b5fc1a4000a0e027948a2e2b786199",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-13",
+      "content_sha256": "7463154a73a2f345692081080ab4d6ea79282cf83ca28398b0a78455a5ea85ea",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-14",
+      "content_sha256": "e8c0b78d2f2d359c9313f26878636bd4e13f0c44ddce8bb6f288f6532e62bcde",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-15",
+      "content_sha256": "3d6ab9c9c1cf95ca435950c8d1304202bcc92c3ce2fd0960e714295c5daf4e88",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-16",
+      "content_sha256": "cb90f1c757bf76b2c828965bce234b4c987035307c3bf9c00d0a7cd11bedc9bb",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-17",
+      "content_sha256": "f5e003c85c43d2913cc44f6ffbe81747b16885cd00f76e1390eb11d6987c6060",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-18",
+      "content_sha256": "ed4de554781a0b77b902527f50a6ba77b5f4a793ac2a48f86611c206967a5bfc",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-19",
+      "content_sha256": "55222370a5e498cee4aab15d9a7c8c76f325b2951aa2cc44f4d1c885395c4f5e",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-20",
+      "content_sha256": "1477614a00c2a3767039afa09bc86369ed8ee3b1ce8cf2076f8ecd3f749231fd",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-21",
+      "content_sha256": "d4fa2973ae164b26c9643622355ae945d9050aa93d5c643aea5a613ea360f777",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-22",
+      "content_sha256": "83894242e80bc533a04f904de091fce00eb2f80fe598ec78cbd67635017e4371",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-23",
+      "content_sha256": "66bebf79f8a260d07facc9920a534c9d7672b1f7603e5526127a940bff1fe4cf",
+      "objective_ids": [
+        "TG-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-tablas-y-graficas-construir-avanzado-24",
+      "content_sha256": "528535e5b487adb9129c22ce7438565f5eda93434cb7252f63fb612c4681a035",
+      "objective_ids": [
+        "TG-03"
+      ]
+    }
+  ],
+  "batch_id": "MATEMATICAS-04-Tables-450"
+}

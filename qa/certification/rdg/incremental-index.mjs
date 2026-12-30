@@ -206,6 +206,11 @@ export async function readNativeLedger(path,read=path=>readFileSync(path)){
   const {materializeCO}=await import('./co-admission.mjs');
   return materializeCO(data);
  }
+ if(path==='qa/certification/rdg/evidence/MATEMATICAS-04-Tables-450-pass.json'){
+  need(hash(bytes)==='b88646f022956e4568c44e30b557a3b81b6bb5cc8d775be0c72ac969f4e57426','Tablas y gráficas decision drift');
+  const {materializeTG}=await import('./tg-admission.mjs');
+  return materializeTG(data);
+ }
  if(path==='qa/certification/rdg/evidence/MATEMATICAS-04-Dispersion-450-pass.json'){
   need(hash(bytes)==='6d38dc68be31c961862a3d9922b67e203b0ef46aca41875ec433772fbb56c330','Dispersión de datos decision drift');
   const {materializeDD}=await import('./dd-admission.mjs');
@@ -312,13 +317,13 @@ async function materializeCellR230(data,read){
 // The historical admission module is pinned by CE01 and accepts Render only.
 // This scoped adapter consumes the same native dossiers and materialized rows.
 export function admitVocabularyPages(index,dossiers,records,publication,context,rows=null,subtopic='Vocabulario en contexto'){
- const dd=subtopic==='Dispersión de datos',pb=dd||subtopic==='Probabilidad',av=pb||subtopic==='Promedios',co=subtopic==='Corrección',cn=subtopic==='Conectores',ih=subtopic==='Independencia',bm=subtopic==='Biomoléculas',ge=bm||subtopic==='Genética',critical=subtopic==='Lectura crítica',inference=av||co||cn||ih||ge||critical||subtopic==='Inferencias';
+ const tg=subtopic==='Tablas y gráficas',dd=tg||subtopic==='Dispersión de datos',pb=dd||subtopic==='Probabilidad',av=pb||subtopic==='Promedios',co=subtopic==='Corrección',cn=subtopic==='Conectores',ih=subtopic==='Independencia',bm=subtopic==='Biomoléculas',ge=bm||subtopic==='Genética',critical=subtopic==='Lectura crítica',inference=av||co||cn||ih||ge||critical||subtopic==='Inferencias';
  need(inference?rows?.size===450:subtopic==='Vocabulario en contexto','invalid reading profile');
  const matches=r=>{
   const item=rows.get(r.id);
   return item&&r.content_hash===item.content_sha256&&r.level===item.item.level&&r.mode===item.mode&&
    JSON.stringify(r.objective_ids)===JSON.stringify(item.objectives)&&r.PF==='NO_APLICA_JUEGOS'&&
-   r.evidence_refs.includes(dd?'qa/certification/rdg/dispersion-games.mjs':pb?'qa/certification/rdg/probability-games.mjs':av?'qa/certification/rdg/averages-games.mjs':co?'qa/certification/rdg/co-games.mjs':cn?'qa/certification/rdg/cn-games.mjs':ih?'qa/certification/rdg/ih-games.mjs':bm?'qa/certification/rdg/bm-review.mjs':ge?'qa/certification/rdg/ge-review.mjs':critical?'qa/certification/rdg/lc-review.mjs':inference?'qa/certification/rdg/inference-450-certification.mjs':'qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
+   r.evidence_refs.includes(tg?'qa/certification/rdg/tables-games.mjs':dd?'qa/certification/rdg/dispersion-games.mjs':pb?'qa/certification/rdg/probability-games.mjs':av?'qa/certification/rdg/averages-games.mjs':co?'qa/certification/rdg/co-games.mjs':cn?'qa/certification/rdg/cn-games.mjs':ih?'qa/certification/rdg/ih-games.mjs':bm?'qa/certification/rdg/bm-review.mjs':ge?'qa/certification/rdg/ge-review.mjs':critical?'qa/certification/rdg/lc-review.mjs':inference?'qa/certification/rdg/inference-450-certification.mjs':'qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
  };
   const p=publication;
   need(context.scope===(av?'MATEMATICAS-04':(co||cn)?'ESPANOL-03':ih?'SOCIALES-01':ge?'NATURALES-01':'ESPANOL-01')&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.11'&&
@@ -471,7 +476,7 @@ export function currentCheckpoint(read=path=>readFileSync(path)){
  }
  return checkpoint;
 }
-export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>['Biomoléculas','Promedios','Probabilidad','Dispersión de datos'].includes(scope.subtopic)?liveInventory(scope):liveInventory(scope,null,null,!front.r99_selection_path&&!front.r205_selection_path,front.ce01_admission_path?'CE01':front.r229_selection_path?'R229':front.r222_selection_path?'R222':front.r205_selection_path?'R205':front.r141_selection_path?'R141':front.r130_selection_path?'current':front.r114_selection_path?'R114':'R103')){
+export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>['Biomoléculas','Promedios','Probabilidad','Dispersión de datos','Tablas y gráficas'].includes(scope.subtopic)?liveInventory(scope):liveInventory(scope,null,null,!front.r99_selection_path&&!front.r205_selection_path,front.ce01_admission_path?'CE01':front.r229_selection_path?'R229':front.r222_selection_path?'R222':front.r205_selection_path?'R205':front.r141_selection_path?'R141':front.r130_selection_path?'current':front.r114_selection_path?'R114':'R103')){
  const load=path=>JSON.parse(read(path));
  need(front.rdg_status==='RDG_READY','route is not RDG_READY');
  const contract=load(front.contract_path);

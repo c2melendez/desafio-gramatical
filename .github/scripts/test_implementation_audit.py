@@ -1575,6 +1575,20 @@ class Probabilitye1Test(unittest.TestCase):
                 self.assertEqual(subject.observe_pb_e1(root), "REVIEW")
 
 
+class TablesE1Test(unittest.TestCase):
+    def test_receipt_and_source_drift(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        read = subject.stem09_bytes
+        self.assertEqual(subject.observe_tg_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_tg_m1(root), "MATCHED")
+        for path in ['.github/workflows/pages-docente.yml', 'qa/certification/rdg/continuity-v244.json', 'qa/certification/rdg/contracts/MATEMATICAS-04-Tables-R1.json', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/tg-admission.mjs', 'qa/certification/rdg/tables-games.mjs', 'qa/certification/rdg/evidence/MATEMATICAS-04-Tables-450-pass.json', 'qa/certification/rdg/evidence/MATEMATICAS-04-Tables-R1-pages.json', 'qa/certification/rdg/incremental-index.mjs', 'qa/certification/rdg/plans/MATEMATICAS-04-Tables.json', 'qa/certification/rdg/route-scope-compatibility.mjs', 'qa/certification/rdg/selections/MATEMATICAS-04-Tables-450.json', 'qa/certification/rdg/vocabulary-r242.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/tables.ts', 'src/lib/math-m3.ts', 'src/lib/rdg/tables-candidate.ts', 'src/lib/teacher-game-scopes.ts', 'src/test/rdg-tables.test.tsx', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
+            with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
+                self.assertEqual(subject.observe_tg_e1(root), "REVIEW")
+
+
 class Tablesm1Test(unittest.TestCase):
     def test_receipt_and_source_drift(self):
         from pathlib import Path
