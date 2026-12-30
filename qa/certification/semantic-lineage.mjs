@@ -3,6 +3,7 @@
  * También inventaría distractores sospechosos para decisión editorial.
  */
 import {createHash} from 'node:crypto';
+import {inspectCO,solveCO} from './rdg/co-games.mjs';
 import {inspectCN,solveCN} from './rdg/cn-games.mjs';
 import {coverageRows} from '../../src/lib/coverage.ts';
 import {pool} from '../../scripts/inventory-items.mjs';
@@ -34,15 +35,18 @@ const add=(kind,row,item,detail,blocking=false)=>{
 const edges=inspectCN().map(({item})=>[item.id,item.sourceIds??[]]).sort(([a],[b])=>a<b?-1:a>b?1:0);
 if(createHash('sha256').update(JSON.stringify(edges)).digest('hex')!=='bab6e79bc537609ef5be0f477eeb2d2b4f5ef3988891817d457971db05b5025a')
  findings.push({kind:'CN_SOURCE_ID_DRIFT'});
+const correctionEdges=inspectCO().map(({item})=>[item.id,item.sourceIds??[]]).sort(([a],[b])=>a<b?-1:a>b?1:0);
+if(createHash('sha256').update(JSON.stringify(correctionEdges)).digest('hex')!=='34539aef89b48b185c1c02b371e3717526f58cbce03e23d30ec30d001675be81')
+ findings.push({kind:'CO_SOURCE_ID_DRIFT'});
 const derive=(row,item)=>{
  const ids=item.sourceIds??[];
  if(!Array.isArray(ids)||!ids.length)return null;
  counts.source_linked++;
  let sources=ids.map(source);
  if(sources.some(s=>!s)){counts.unresolved_sources++;add('SOURCE_UNRESOLVED',row,item,ids.filter(id=>!source(id)).join(', '));return null;}
- if(row.topic==='Redacción'&&row.subtopic==='Conectores'){
+ if(row.topic==='Redacción'&&['Corrección','Conectores'].includes(row.subtopic)){
   const text=item.steps?.slice().reverse()??item.gap??item.flawed;
-  const result=solveCN(text);
+  const result=row.subtopic==='Corrección'?solveCO(text):solveCN(text);
   return {expected:item.steps?JSON.stringify(result):result,
    actual:item.steps?JSON.stringify(item.steps):item.connector??item.correctConnector,sourceIds:ids};
  }

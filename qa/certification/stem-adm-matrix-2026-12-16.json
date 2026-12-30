@@ -10926,5 +10926,142 @@
       "qa/certification/rdg/evidence/ESPANOL-03-Conectores-R1-pages.json": "3291d03bcf4acff023cabfae6712503b835c197c",
       "src/test/connectors-c09.test.ts": "0f8230d12df23ba179e73c120469b119c2fc3ae7"
     }
+  },
+  "co_m1": {
+    "date": "2026-12-29",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "consumer": "AP",
+    "branch": "adm/co-m1-6be14d62",
+    "observed_sha": "6be14d62257fe39cbf9fc528726c5265b4b68ed1",
+    "authority": "ADM/STEM v2.2",
+    "scope": "ESPANOL-03-CORRECCION",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "cohort": "450 ID y 3+3 de Repaso",
+    "new_pass": 0,
+    "coordinator": "f8d06d71 / 18198188517 · PLAY 6be14d62, SIM 46c3fce4. Corte base, 75 pares, sin transferencia.",
+    "pace": "MEASURE_AND_CONTINUE",
+    "finding": "29 dic 2026 · ADM AP · main 6be14d62257fe39cbf9fc528726c5265b4b68ed1 · adm/co-m1-6be14d62 · ADM y STEM v2.2 · 7.11 REVIEW_FULL_NATIVE_SCOPE. H11-10/H14-03/H15-03 · Corrección. CO-01–03. 210 enunciados con caso resuelto en Quiz y Clasificar. Se sustituyen las tres familias, se conserva el linaje y se contrasta el orden en Construir. co-games.mjs, semantic-lineage.mjs y validate.mjs --uni. Comprobar H, marcador e integridad bilateral. SAC sin ventana CO comparable. MEASURE_AND_CONTINUE. Tasa, coste y horas activas desconocidos. Sin PASS ni aprobación docente. Verificar CI, H, marcador e identidad en Pages y adjudicar por ID. Proyección programada pendiente. 29 dic 2026 · H11-10/H14-03 · a04e4743 · CI 52654004369. El control histórico reutilizaba la clave A tras la reescritura. 248 incidencias reproducidas. Se fijan los 100 ID prioritarios de Corrección y se contrasta el estímulo actual y el linaje. high-impact-review.mjs revisó 53 originales prioritarios y 56 derivados, sin incidencias. Rechazó la clave mutada en la cola. Revalidar en CI. Sin altas. 29 dic 2026 · H11-10 · 2735d57a · puerta M0 52655306746. Se reprodujo una expectativa obsoleta de editorial-triage-147 en 7 sucesores. Se conserva la comprobación del original y se comprueban los 30 tríos activos de sujeto, regla y resultado. Verificar la suite en CI. Sin altas.",
+    "projection": "PENDING",
+    "sources": {
+      ".github/workflows/pages-docente.yml": "4359223cadbc6c1b03589c803d22838b0528b3e596e6620b776d17e85f62576f",
+      "docs/m0-contract-lock.json": "d38ed365da2fdc37d35444a20c978f39297818e4ada138073dc17b68742f528d",
+      "qa/certification/rdg/co-games.mjs": "cabb069dfea0e19c8ad827c04533345021c84af4d5de563494c009ad4789882b",
+      "qa/certification/rdg/continuity-v244.json": "af3a20b30523f6d31b3bc4990e3aa5f2fd30f18e028c84e1d6a8d1fb4ed00073",
+      "qa/certification/rdg/criterion-impact.mjs": "90bc29ffc51afb19ec7d6edf968a2be12ed0b6892406b98c6ad45f35a359a84a",
+      "qa/certification/rdg/plans/ESPANOL-03-Correccion-R1.json": "3c2e6bc22384f5aa50a561574080ce6345fb8c48353e120c62bdc77e8303b723",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "bef5ec74d12be6fa66ba040b696d8946bd5cb99f5d34075a5965aaf564bf9853",
+      "qa/certification/semantic-lineage.mjs": "1022cf81486fbbb9a8d26fa81ecb3a29cef916981a816575e7422ba4ca3ba941",
+      "scripts/audit-shared-review-browser.mjs": "3d67ef0c9c28da93e6fb3d19a9243b52ed085d52c90d69f8dfe2ca845894b2e9",
+      "scripts/rdg-shared-review-browser-entry.tsx": "1bdb03b3009a7118f117815f11423a1b5b187d5c48e3fbd75d3b7e5e2e5922f6",
+      "src/components/games/TeacherGameReview.tsx": "40f176250f2659ce37f3ca7c74501a363315a7d140de71e41650e980c51176fd",
+      "src/components/review/ReviewEntry.tsx": "0d9863c2c54efcd0cd565d5d9965d0bf865b3c35de75600ccb5008427ce000b5",
+      "src/lib/correction-provider.ts": "591452ec3d889bcf319824bf06283ca1dd95b1877387c2abc08c6b2565212c03",
+      "src/lib/rdg/correction-candidate.ts": "c6f24985650e2f9d0eaa170aac1c84e3adb30a50e2f7f4c94d5badf5eeae2167",
+      "src/lib/teacher-game-scopes.ts": "4e83a9500756d54acc7e05a56acacf2512b725769007dd5609755627da9ee2b7",
+      "src/lib/writing.ts": "0399f5e189afbc7ba2f5d2a5e9a275c9120e442aa2e8402b2d16e880aaf78891",
+      "src/components/games/WritingGames.tsx": "7b583e115582805812248ef6cdcb4799145c24d6b56ea66f63386156b28a0d9b",
+      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+      "qa/certification/high-impact-review.mjs": "17c5c8fd1959b69154e55a4ce70502a7796a00f972df41df49cf63a71eebb1f8",
+      "qa/certification/high-impact-anchor-rules.json": "fd25b20d06e1f4416aa762a137a13a7c951633fc680c479993a8a6b7e4d5d88e",
+      "src/test/editorial-triage-147.test.ts": "c0560669e018406baf01fa8b16083dba2ef5953697786efad06e202aeecafc57"
+    },
+    "measurement": {
+      "line": "ADM",
+      "repository": "c2melendez/desafio-gramatical",
+      "scope": "Corrección",
+      "criterion": "Juegos A-H 7.11",
+      "cohort_sha256": "e4abcd6856bc2933b56ed61a92027e6f1e31709cf4f831a6a28aa078052ad5e3",
+      "before_sha": "6be14d62257fe39cbf9fc528726c5265b4b68ed1",
+      "after_sha": "6be14d62257fe39cbf9fc528726c5265b4b68ed1",
+      "start": "2026-12-30T01:16:11Z",
+      "end": "2026-12-30T01:18:55.426442+00:00",
+      "evidence_ref": "src/lib/writing.ts",
+      "signals": [],
+      "action": "MEASURE_AND_CONTINUE",
+      "continue_independent": null,
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+    },
+    "limits": "Corte de lectura y pruebas locales. Sin telemetría horaria coordinada compatible. Auditoría previa #52650501932. El escritor de stem-sync conserva la vigencia histórica.",
+    "continuity": "Ejecutar H, comparar E1 y recuperar las decisiones por ID. No despachar en paralelo sobre esta partición."
+  },
+  "stem_revalidation_co_m1_6be14d62": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "450 ID y 3+3 de Repaso"
+      },
+      "STEM-02": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "450 ID y 3+3 de Repaso"
+      },
+      "STEM-03": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "450 ID y 3+3 de Repaso"
+      },
+      "STEM-04": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "450 ID y 3+3 de Repaso"
+      },
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "450 ID y 3+3 de Repaso"
+      },
+      "STEM-06": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "450 ID y 3+3 de Repaso"
+      },
+      "STEM-07": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "450 ID y 3+3 de Repaso"
+      },
+      "STEM-08": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "450 ID y 3+3 de Repaso"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "450 ID y 3+3 de Repaso"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "450 ID y 3+3 de Repaso"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "450 ID y 3+3 de Repaso"
+      },
+      "STEM-12": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "450 ID y 3+3 de Repaso"
+      },
+      "STEM-13": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "450 ID y 3+3 de Repaso"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "450 ID y 3+3 de Repaso"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "co_m1",
+        "cohort": "450 ID y 3+3 de Repaso"
+      }
+    }
   }
 }
