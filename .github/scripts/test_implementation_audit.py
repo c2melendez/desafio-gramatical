@@ -1602,3 +1602,14 @@ class DispersionE1Test(unittest.TestCase):
             with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
                 self.assertEqual(subject.observe_dd_e1(root), "REVIEW")
 
+
+    def test_prior_inference_rejects_unregistered_successor(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        path = "qa/certification/rdg/vocabulary-r242.mjs"
+        read = subject.stem09_bytes
+        self.assertEqual(subject.observe_in_e1(root), "MATCHED")
+        with patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p) == path else b"")):
+            self.assertEqual(subject.observe_in_e1(root), "REVIEW")

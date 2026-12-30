@@ -15215,7 +15215,8 @@
       "STEM-05": {
         "decision": "REVIEW",
         "receipt": "dd_e1",
-        "cohort": "Dispersión de datos"
+        "cohort": "Dispersión de datos",
+        "recurrence": "30 dic 2026 · DD-05-01 · Play 5d6fabaf · [auditoría 52793331731](https://github.com/c2melendez/desafio-gramatical/actions/runs/52793331731) · cinco fallos por la huella de vocabulary-r242.mjs en observe_reading_e1. Único cambio de la lista, Dispersión de datos. Incorporar la sucesión 02f35502 → 6f782456 y rechazar una mutación no registrada. Validar Inferencias y los consumidores posteriores en la CI del PR. Sin cambio del producto ni de las decisiones."
       },
       "STEM-06": {
         "decision": "REVIEW",
