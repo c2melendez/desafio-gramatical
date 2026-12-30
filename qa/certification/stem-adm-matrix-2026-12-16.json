@@ -11781,5 +11781,24 @@
       }
     },
     "new_pass": 0
+  },
+  "stem_revalidation_bm_attempt_52688764690": {
+    "observation": "30 dic 2026 · ADM Play · c2melendez/desafio-gramatical · adm/bm-stem-trace-d731fbd1 · d731fbd13d1ab8509bd30b11be8ff87b19a29260 · ADM y STEM v2.2 · H15-03 / VIGENCIA-STEM-001 · 7.11 DIAGNOSE. Biomoléculas 450. M4 52688764690 job 163060516157 agotó 30 s esperando window.ce01. Reintento acotado 163064198846 satisfactorio. CI main 52691235820 M4 163068440731 correcta. La auditoría horaria 52691235589 job 163070315043 rechazó la identidad del primer intento de 52688764690 sin indicar el campo discrepante. REVIEW. No sustituir el primer resultado por el último. Se conservan el rechazo y el código de error. Corrección candidata en ci_state y main para mostrar los campos y la trazabilidad independiente. VerdictTests, cuatro fallos de diagnóstico antes y ocho pruebas satisfactorias después. Revalidar la ventana original con el lector instrumentado. La medición SAC no aporta una ventana comparable. Sin PASS adicional. Proyección del corte 18214669032 pendiente por stem_sync.py, aún observa Play 7ec15af0.",
+    "authority": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+    "new_pass": 0,
+    "dependencies": {
+      ".github/scripts/implementation_audit.py": [
+        "d5af77ce669b81f5791a3d7128294d6d2ff1d9dd75e5b3674115084efd862f2f",
+        "083308e524fe0a9b596bf7fa029e6098ddd6e2b7fc92c6eb0f0bc0f3d0595ade"
+      ],
+      ".github/scripts/test_implementation_audit.py": [
+        "9df60acf50be095c63e0117ccac2dfa0095e72a6f27b32fe0a4dcdc1bf61653a",
+        "0c6caf18d8c17d4e8c4aca874a29ed974d9fbc20ad5f7df10b1bce0eee7c2ab3"
+      ]
+    },
+    "evidence": [
+      "https://github.com/c2melendez/desafio-gramatical/actions/runs/52691235589/job/163070315043",
+      "PYTHONPATH=.github/scripts python -m unittest test_implementation_audit.VerdictTests"
+    ]
   }
 }
