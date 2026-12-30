@@ -1941,7 +1941,11 @@ def observe_co_m1(root):
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["co_m1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != 'b9033872526027aad404143abebd7d77ba9bb1fec54e6f21ad170a50854866db':
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        pins = dict(ref["sources"])
+        for key, (before, after) in {'qa/certification/rdg/continuity-v244.json': ('af3a20b30523f6d31b3bc4990e3aa5f2fd30f18e028c84e1d6a8d1fb4ed00073', '2d5eb4ec099732d35c22840a6eaaf37a108c280530669d3518cfbd805c912996'), 'qa/certification/rdg/incremental-index.mjs': ('0c9a36c78075be2406e76ec3b021ff00db15ae90e16d86b964123fa2a899a824', '60de87ee36544ed67b0fa5d910d6420380d1c64cd65c28c4f991ed27b9bd8bd2'), 'qa/certification/rdg/vocabulary-r242.mjs': ('d279ca2bbef129016261797e04488cc3e21f70aa6bb79d65ebb44a7a3da13af9', '4c5d21c45587d9e363b59fd85c9ba554bf26552a30cc2a04e974da576c89bb7c')}.items():
+            if pins.get(key) == before and hashlib.sha256(stem09_bytes(root, key)).hexdigest() == after:
+                pins[key] = after
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in pins.items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -1954,6 +1958,10 @@ def co_successor(root, pins, blobs=False):
         return pins
     result = dict(pins)
     for name, (old, new) in changes.items():
+        if result.get(name) == old:
+            result[name] = new
+    successor = {'qa/certification/rdg/continuity-v244.json': ('10cd5865e8da884213184b6104ca520b6f9c3ed6', 'cbb39c8ce565c239a5a15d368ee22bcc506b4c89'), 'qa/certification/rdg/incremental-index.mjs': ('09010dc239cbb770f0ac66973c86c4462ebae214', '62bb5146a2de67f308aedee822b213d5f79b799b'), 'qa/certification/rdg/vocabulary-r242.mjs': ('e86488d242219f982da38c7cb39104cc991029a7', '185adda0a628c6ebf7a253c3847187073a53a009')} if blobs else {'qa/certification/rdg/continuity-v244.json': ('af3a20b30523f6d31b3bc4990e3aa5f2fd30f18e028c84e1d6a8d1fb4ed00073', '2d5eb4ec099732d35c22840a6eaaf37a108c280530669d3518cfbd805c912996'), 'qa/certification/rdg/incremental-index.mjs': ('0c9a36c78075be2406e76ec3b021ff00db15ae90e16d86b964123fa2a899a824', '60de87ee36544ed67b0fa5d910d6420380d1c64cd65c28c4f991ed27b9bd8bd2'), 'qa/certification/rdg/vocabulary-r242.mjs': ('d279ca2bbef129016261797e04488cc3e21f70aa6bb79d65ebb44a7a3da13af9', '4c5d21c45587d9e363b59fd85c9ba554bf26552a30cc2a04e974da576c89bb7c')}
+    for name, (old, new) in successor.items():
         if result.get(name) == old:
             result[name] = new
     return result
@@ -2113,6 +2121,10 @@ def observe_ih_e1(root):
     return observe_reading_e1(root, "Independencia", "ih_c09_e1", 12)
 
 
+def observe_co_e1(root):
+    return observe_reading_e1(root, "Corrección", "co_c09_e1", 27)
+
+
 def observe_ge_e1(root):
     return observe_reading_e1(root, "Genética", "ge_c09_e1", 18)
 
@@ -2150,7 +2162,7 @@ def observe_reading_e1(root, subtopic, key, quota):
             pins[index] = "6a714b31d22d865780d279943759b4e32c2af80c"
         if pins.get("qa/certification/rdg/incremental-index.mjs") == "6a714b31d22d865780d279943759b4e32c2af80c":
             pins["qa/certification/rdg/incremental-index.mjs"] = "a8cfadf7b6def20abffd8722dba098b4e1181a01"
-        if pins.get("qa/certification/rdg/vocabulary-r242.mjs") == "3537a28271c8b2aec0e5d6115925da783d0ac408" and stem09_blob(root, "qa/certification/rdg/vocabulary-r242.mjs") in ("ff2869ba04415bd9ca82fce9cdbde6dca5a068df", "0deb463c237762a114dcfa64ae123f9bd42cd157",  "0490e6e870f1f14028410df617e7f211b7bc6e09", "e86488d242219f982da38c7cb39104cc991029a7"):
+        if pins.get("qa/certification/rdg/vocabulary-r242.mjs") == "3537a28271c8b2aec0e5d6115925da783d0ac408" and stem09_blob(root, "qa/certification/rdg/vocabulary-r242.mjs") in ("ff2869ba04415bd9ca82fce9cdbde6dca5a068df", "0deb463c237762a114dcfa64ae123f9bd42cd157",  "0490e6e870f1f14028410df617e7f211b7bc6e09", "e86488d242219f982da38c7cb39104cc991029a7", "185adda0a628c6ebf7a253c3847187073a53a009"):
             pins["qa/certification/rdg/vocabulary-r242.mjs"] = "ff2869ba04415bd9ca82fce9cdbde6dca5a068df"
         if pins.get("qa/certification/rdg/main-idea-r244.mjs") == "c85c2be3918858eda1c7e876c3b3c4bc3f77d24a" and stem09_blob(root, "qa/certification/rdg/main-idea-r244.mjs") == "b09181a9b66163f241553e8de40625926d90b195":
             pins["qa/certification/rdg/main-idea-r244.mjs"] = "b09181a9b66163f241553e8de40625926d90b195"
@@ -2449,6 +2461,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_play_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
+    stem15_lines.append("H15-03 · Corrección E1 · " + observe_co_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · Corrección M1 · " + observe_co_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Conectores E1 · " + observe_cn_e1(Path(".")) + " · trazabilidad sin despacho.")
     stem15_lines.append("H15-03 · Conectores M1 · " + observe_cn_m1(Path(".")) + " · sin dictamen.")

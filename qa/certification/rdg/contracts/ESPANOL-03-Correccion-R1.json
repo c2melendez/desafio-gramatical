@@ -1,0 +1,52 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-03",
+  "revision": "1",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Redacción",
+    "subtopic": "Corrección"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+  "plan_path": "qa/certification/rdg/plans/ESPANOL-03-Correccion-R1.json",
+  "plan_sha256": "3c2e6bc22384f5aa50a561574080ce6345fb8c48353e120c62bdc77e8303b723",
+  "data_path": "src/lib/rdg/correction-candidate.ts",
+  "data_sha256": "c6f24985650e2f9d0eaa170aac1c84e3adb30a50e2f7f4c94d5badf5eeae2167",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "0d9863c2c54efcd0cd565d5d9965d0bf865b3c35de75600ccb5008427ce000b5",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+    "qa/certification/rdg/plans/ESPANOL-03-Correccion-R1.json": "3c2e6bc22384f5aa50a561574080ce6345fb8c48353e120c62bdc77e8303b723",
+    "src/lib/rdg/correction-candidate.ts": "c6f24985650e2f9d0eaa170aac1c84e3adb30a50e2f7f4c94d5badf5eeae2167"
+  },
+  "objective_ids": [
+    "CO-01",
+    "CO-02",
+    "CO-03"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-03-Correccion-R1-pages.json",
+  "readiness_limit": "Repaso verificado en dos navegadores y dos anchos. CO-01 concordancia, CO-02 haber impersonal y auxiliar, CO-03 atribución. Sin inferir admisión de bancos ni aprobación docente.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 52658110464,
+    "ci": "SUCCESS",
+    "tested_sha": "6d3c0988dc54c08448d4295efaf4e9af362dbe01",
+    "head_sha": "6d3c0988dc54c08448d4295efaf4e9af362dbe01",
+    "event": "push",
+    "browser_artifact": 18203101166,
+    "browser_artifact_sha256": "15b300942db7ee628d53c64456a666e10a86005238b64412b80b4951a91779a7",
+    "pages_run": 52659271267,
+    "pages_deploy_job": 162964548544,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "6d3c0988dc54c08448d4295efaf4e9af362dbe01",
+    "observed_browser_evidence_sha256": "a2e9d8779cd9a68ccd2c749a704dd89a72a9fd06bd5f82410ba3712b4b40b9a2"
+  }
+}
