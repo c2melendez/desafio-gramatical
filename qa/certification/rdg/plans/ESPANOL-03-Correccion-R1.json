@@ -1,0 +1,892 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-03",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "espanol",
+    "topic": "Redacción",
+    "subtopic": "Corrección"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "espanol",
+        "topic": "Redacción",
+        "subtopic": "Corrección"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            6,
+            14,
+            16
+          ],
+          "finding": "Guía impresa p. 5, corrección en textos literarios y no literarios. Ejemplos de las páginas impresas 13 y 15 para contrastar cuatro opciones según información explícita e inferencias. El contenido gramatical se aplica a situaciones originales."
+        },
+        {
+          "source_id": "PAA-CB-PRACTICA",
+          "sha256": "5801f046a0caa7236fc80f4680c511fbb09203c547e979b4d710cc05cd349c86",
+          "pages": [
+            5
+          ],
+          "finding": "Práctica PAA en español, p. física 5. Complementa la contrastación de inferencias con información disponible del pasaje. Conserva el alcance local de PHUMA."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-11",
+          "finding": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+          "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "CO-01",
+          "statement": "Identificar el núcleo del sujeto y corregir la concordancia verbal.",
+          "operation": "Identificar el núcleo del sujeto y corregir la concordancia verbal.",
+          "depth": "Separar núcleo y complemento y verificar número y persona.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "CO-02",
+          "statement": "Distinguir existencia y tiempo compuesto para revisar la forma de haber.",
+          "operation": "Distinguir existencia y tiempo compuesto para revisar la forma de haber.",
+          "depth": "Comprobar si hay participio y sujeto antes de elegir la forma verbal.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "CO-03",
+          "statement": "Resolver una referencia ambigua conservando autoría y dirección de la acción.",
+          "operation": "Resolver una referencia ambigua conservando autoría y dirección de la acción.",
+          "depth": "Cruzar el papel de cada persona con la atribución explícita de la obra.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "El verbo concuerda en número y persona con el núcleo del sujeto.",
+        "Haber existencial se mantiene en singular. Como auxiliar concuerda con el sujeto.",
+        "Un posesivo puede remitir a más de una persona. La revisión debe nombrar al referente documentado y conservar las acciones."
+      ],
+      "bridges": [
+        "Aparta el complemento introducido por «de» y vuelve a leer el sujeto.",
+        "Comprueba si el verbo indica que algo existe o acompaña a un participio.",
+        "Distingue a quien presenta el texto de quien lo escribió."
+      ],
+      "common_errors": [
+        "La proximidad del complemento distrae del núcleo.",
+        "El plural posterior al impersonal induce una concordancia indebida.",
+        "Elegir el nombre más cercano puede invertir la autoría."
+      ],
+      "activities": [
+        {
+          "id": "CO-A1",
+          "objective_ids": [
+            "CO-01"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Elegir una revisión en cuatro opciones y justificarla con el contexto.",
+          "representation": "Organizador textual con regla y ejemplo independiente. La palabra que rige el verbo.",
+          "prompt": "En el aviso «La caja de pinturas ___ abierta», ¿qué forma de estar concuerda con el sujeto?",
+          "expected_reasoning": "El núcleo es «caja», singular. Las pinturas están dentro de la caja y no determinan el número del verbo.",
+          "feedback": "La proximidad del complemento distrae del núcleo.",
+          "help": "Aparta el complemento introducido por «de» y vuelve a leer el sujeto.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "CO-A2",
+          "objective_ids": [
+            "CO-02"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Elegir una revisión en cuatro opciones y justificarla con el contexto.",
+          "representation": "Organizador textual con regla y ejemplo independiente. Existencia o tiempo compuesto.",
+          "prompt": "El informe dice «En el salón habían tres pupitres vacíos». ¿Qué revisión expresa existencia en el mismo tiempo verbal?",
+          "expected_reasoning": "Para expresar existencia, haber es impersonal. El imperfecto singular conserva el tiempo del informe.",
+          "feedback": "El plural posterior al impersonal induce una concordancia indebida.",
+          "help": "Comprueba si el verbo indica que algo existe o acompaña a un participio.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "CO-A3",
+          "objective_ids": [
+            "CO-03"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Elegir una revisión en cuatro opciones y justificarla con el contexto.",
+          "representation": "Organizador textual con regla y ejemplo independiente. Un referente inequívoco.",
+          "prompt": "Diana presentó a Ana su ensayo. Ana lo escribió sola. ¿Qué revisión aclara la autoría sin cambiar quién hizo la presentación?",
+          "expected_reasoning": "Diana presenta el trabajo y Ana lo escribe. El complemento «de Ana» identifica a la autora sin invertir los papeles.",
+          "feedback": "Elegir el nombre más cercano puede invertir la autoría.",
+          "help": "Distingue a quien presenta el texto de quien lo escribió.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        }
+      ],
+      "worked_examples": [
+        "La llave de los armarios está aquí. El núcleo «llave» es singular.",
+        "Había dudas. Las alumnas habían preguntado. El segundo verbo acompaña al participio «preguntado».",
+        "Lina leyó a Ruth su poema. Si Ruth es la autora, precisa «el poema de Ruth»."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "Un parte describe varias señales dañadas. ¿Qué versión concuerda con el sujeto sin alterar la cantidad?",
+          "solution": "Las señales del cruce necesitan pintura.",
+          "oracle": "«Señales» sigue en plural y exige «necesitan». El sustantivo «cruce» forma parte del complemento.",
+          "objective_ids": [
+            "CO-01"
+          ]
+        },
+        {
+          "prompt": "El parte anterior registra dos demoras y afirma que las técnicas ya las habían explicado. ¿Qué opción conserva ambas afirmaciones en pasado?",
+          "solution": "Había dos demoras y las técnicas las habían explicado.",
+          "oracle": "«Había» indica existencia. En «habían explicado» hay un sujeto plural, las técnicas, y un participio.",
+          "objective_ids": [
+            "CO-02"
+          ]
+        },
+        {
+          "prompt": "Nora envió a Eva su boceto. La firma pertenece únicamente a quien lo envió y acredita su autoría. ¿Qué versión elimina la ambigüedad y conserva la dirección del envío?",
+          "solution": "Nora envió a Eva el boceto de Nora.",
+          "oracle": "Nora es la remitente y, según la firma, también la autora. Eva recibe el boceto.",
+          "objective_ids": [
+            "CO-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "CO-01"
+          ],
+          "operation": "Sustituir el fragmento señalado por la única alternativa compatible."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "CO-01"
+          ],
+          "operation": "Completar el texto según la evidencia gramatical y contextual."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "CO-01"
+          ],
+          "operation": "Ordenar el texto, su diagnóstico y la corrección justificada."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "CO-02"
+          ],
+          "operation": "Sustituir el fragmento señalado por la única alternativa compatible."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "CO-02"
+          ],
+          "operation": "Completar el texto según la evidencia gramatical y contextual."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "CO-02"
+          ],
+          "operation": "Ordenar el texto, su diagnóstico y la corrección justificada."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "CO-03"
+          ],
+          "operation": "Sustituir el fragmento señalado por la única alternativa compatible."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "CO-03"
+          ],
+          "operation": "Completar el texto según la evidencia gramatical y contextual."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "CO-03"
+          ],
+          "operation": "Ordenar el texto, su diagnóstico y la corrección justificada."
+        }
+      ],
+      "acceptance": [
+        "Comprobar una única solución a partir del estímulo.",
+        "Revisar cada alternativa con una explicación específica.",
+        "Retirar pistas durante la transferencia.",
+        "Validar el regreso al contexto y la navegación con teclado."
+      ],
+      "external_research": {
+        "status": "CALIBRACION_CUALITATIVA",
+        "searches": [
+          {
+            "query": "Concordancia · Concordancia verbal",
+            "date": "2026-12-29",
+            "channel": "Consulta documental web",
+            "results_reviewed": 1,
+            "finding": "El verbo concuerda en número y persona con el núcleo del sujeto."
+          },
+          {
+            "query": "Haber · Usos impersonales y tiempos compuestos",
+            "date": "2026-12-29",
+            "channel": "Consulta documental web",
+            "results_reviewed": 1,
+            "finding": "Haber existencial se mantiene en singular. Como auxiliar concuerda con el sujeto."
+          },
+          {
+            "query": "Guía práctica · Posesivos, p. 47",
+            "date": "2026-12-29",
+            "channel": "Consulta documental web",
+            "results_reviewed": 1,
+            "finding": "Al revisar posesivos conviene considerar las posibles lecturas y la necesidad del determinante."
+          }
+        ],
+        "resources": [
+          {
+            "id": "dpd-num",
+            "url": "https://www.rae.es/dpd/concordancia",
+            "title": "Concordancia",
+            "producer": "RAE y ASALE",
+            "lineage": "dpd",
+            "kind": "OTRO",
+            "access": "CONSULTADO",
+            "locator": "Concordancia verbal",
+            "finding": "El verbo concuerda en número y persona con el núcleo del sujeto.",
+            "quality": "Referencia lingüística o guía universitaria de redacción.",
+            "limitations": "Sin calibración estadística PHUMA.",
+            "decision": "REFUERZA",
+            "scope": "DISCIPLINAR"
+          },
+          {
+            "id": "dpd-haber",
+            "url": "https://www.rae.es/dpd/haber",
+            "title": "Haber",
+            "producer": "RAE y ASALE",
+            "lineage": "dpd",
+            "kind": "OTRO",
+            "access": "CONSULTADO",
+            "locator": "Usos impersonales y tiempos compuestos",
+            "finding": "Haber existencial se mantiene en singular. Como auxiliar concuerda con el sujeto.",
+            "quality": "Referencia lingüística o guía universitaria de redacción.",
+            "limitations": "Sin calibración estadística PHUMA.",
+            "decision": "REFUERZA",
+            "scope": "DISCIPLINAR"
+          },
+          {
+            "id": "uoc-pos",
+            "url": "https://openaccess.uoc.edu/server/api/core/bitstreams/fc06093b-e01b-4b63-ac23-a658b9e3a752/content",
+            "title": "Guía práctica",
+            "producer": "UOC",
+            "lineage": "uoc",
+            "kind": "OTRO",
+            "access": "CONSULTADO",
+            "locator": "Posesivos, p. 47",
+            "finding": "Al revisar posesivos conviene considerar las posibles lecturas y la necesidad del determinante.",
+            "quality": "Referencia lingüística o guía universitaria de redacción.",
+            "limitations": "Sin calibración estadística PHUMA.",
+            "decision": "REFUERZA",
+            "scope": "DISCIPLINAR"
+          }
+        ],
+        "coverage_note": "Número verbal, impersonalidad y referencia posesiva en tareas originales de edición contextual.",
+        "stop_reason": "Las anclas y dos linajes disciplinares permiten delimitar el prototipo. Queda por recuperar una forma oficial de edición directa antes de validar ese uso evaluativo.",
+        "limitations": "Dificultad cualitativa; sin tiempo ni equivalencia psicométrica. Ejemplos y transferencias propios, sin reutilizar textos de examen.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "dpd-num"
+            ],
+            "operation": "Identificar el núcleo del sujeto y corregir la concordancia verbal.",
+            "reasoning_steps": "Separar núcleo y complemento y verificar número y persona.",
+            "prerequisites": "Reconocer nombres y formas verbales en una oración.",
+            "representations": "Organizador textual con regla y ejemplo independiente. La palabra que rige el verbo.",
+            "reading_load": "Dos o tres segmentos breves de una misma situación.",
+            "distractors": "La proximidad del complemento distrae del núcleo.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "La llave de los armarios está aquí. El núcleo «llave» es singular.",
+            "decision": "Revisar la forma lingüística y conservar la información original. La edición directa se usa como preparación."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "dpd-haber"
+            ],
+            "operation": "Distinguir existencia y tiempo compuesto para revisar la forma de haber.",
+            "reasoning_steps": "Comprobar si hay participio y sujeto antes de elegir la forma verbal.",
+            "prerequisites": "Distinguir una acción de una indicación de existencia.",
+            "representations": "Organizador textual con regla y ejemplo independiente. Existencia o tiempo compuesto.",
+            "reading_load": "Dos o tres segmentos breves de una misma situación.",
+            "distractors": "El plural posterior al impersonal induce una concordancia indebida.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Había dudas. Las alumnas habían preguntado. El segundo verbo acompaña al participio «preguntado».",
+            "decision": "Revisar la forma lingüística y conservar la información original. La edición directa se usa como preparación."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "uoc-pos"
+            ],
+            "operation": "Resolver una referencia ambigua conservando autoría y dirección de la acción.",
+            "reasoning_steps": "Cruzar el papel de cada persona con la atribución explícita de la obra.",
+            "prerequisites": "Localizar quién realiza y quién recibe una acción.",
+            "representations": "Organizador textual con regla y ejemplo independiente. Un referente inequívoco.",
+            "reading_load": "Dos o tres segmentos breves de una misma situación.",
+            "distractors": "Elegir el nombre más cercano puede invertir la autoría.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "Lina leyó a Ruth su poema. Si Ruth es la autora, precisa «el poema de Ruth».",
+            "decision": "Revisar la forma lingüística y conservar la información original. La edición directa se usa como preparación."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "CO-01"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "dpd-num"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Separar núcleo y complemento y verificar número y persona."
+          },
+          {
+            "objective_ids": [
+              "CO-02"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "dpd-haber"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Comprobar si hay participio y sujeto antes de elegir la forma verbal."
+          },
+          {
+            "objective_ids": [
+              "CO-03"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "uoc-pos"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Cruzar el papel de cada persona con la atribución explícita de la obra."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "topic": "Ejemplos resueltos alternados con resolución",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-11",
+            "study_type": "Guía de práctica con revisión de evidencia",
+            "population": "Contextos escolares de instrucción con contenidos; sin muestra local.",
+            "context": "Alternancia entre ejemplos resueltos, práctica propia y mayor autonomía.",
+            "findings": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+            "contradictions": "La guía no compara los tres diseños de esta ruta de corrección.",
+            "confidence": "Moderada en la recomendación general. Pertinencia local por comprobar.",
+            "decision": "Alternar ejemplo y aplicación guiada con una transferencia sin pista.",
+            "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "CO-01-familia",
+            "objective_ids": [
+              "CO-01"
+            ],
+            "observable": "Identificar el núcleo del sujeto y corregir la concordancia verbal.",
+            "depth": "Separar núcleo y complemento y verificar número y persona.",
+            "diagnosis": "En el aviso «La caja de pinturas ___ abierta», ¿qué forma de estar concuerda con el sujeto?",
+            "recovery": "El verbo concuerda en número y persona con el núcleo del sujeto.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "La proximidad del complemento distrae del núcleo.",
+            "worked_example": "La llave de los armarios está aquí. El núcleo «llave» es singular.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "«Señales» sigue en plural y exige «necesitan». El sustantivo «cruce» forma parte del complemento.",
+            "transfer": "CO-T1",
+            "review": "Volver a la regla y comprobar su aplicación en un contexto nuevo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Identificar la evidencia antes de editar puede reducir las respuestas por proximidad.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Organizador textual con regla y ejemplo independiente. La palabra que rige el verbo.",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Reconocer nombres y formas verbales en una oración. Separar núcleo y complemento y verificar número y persona.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer nombres y formas verbales en una oración.",
+                "depth": "Separar núcleo y complemento y verificar número y persona.",
+                "provenance": "PHUMA 2026, página impresa 5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "El verbo concuerda en número y persona con el núcleo del sujeto.",
+                "depth": "Separar núcleo y complemento y verificar número y persona.",
+                "provenance": "dpd-num"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Aparta el complemento introducido por «de» y vuelve a leer el sujeto.",
+                "depth": "Separar núcleo y complemento y verificar número y persona.",
+                "provenance": "CO-A1"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Identificar el núcleo del sujeto y corregir la concordancia verbal.",
+                "depth": "Separar núcleo y complemento y verificar número y persona.",
+                "provenance": "CO-01"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "Un parte describe varias señales dañadas. ¿Qué versión concuerda con el sujeto sin alterar la cantidad?",
+                "depth": "Separar núcleo y complemento y verificar número y persona.",
+                "provenance": "CO-T1"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Reconocer nombres y formas verbales en una oración.",
+                "provenance": "CO-01",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "El verbo concuerda en número y persona con el núcleo del sujeto.",
+                "provenance": "CO-01",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Separar núcleo y complemento y verificar número y persona.",
+                "provenance": "CO-01",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "«Señales» sigue en plural y exige «necesitan». El sustantivo «cruce» forma parte del complemento.",
+                "provenance": "CO-01",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Organizador textual con regla y ejemplo independiente. La palabra que rige el verbo.",
+                "learning": "Identificar el núcleo del sujeto y corregir la concordancia verbal.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Contrastar dos borradores anotados e identificar qué significado se pierde.",
+                "learning": "Identificar una alteración del significado atribuible a la edición.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Separar núcleo y complemento y verificar número y persona.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de edición y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar en tres tarjetas el borrador, el diagnóstico y la revisión.",
+                "learning": "Vincular el cambio propuesto con su motivo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La regla y el ejemplo pueden consultarse en orden antes de una aplicación independiente.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "CO-02-familia",
+            "objective_ids": [
+              "CO-02"
+            ],
+            "observable": "Distinguir existencia y tiempo compuesto para revisar la forma de haber.",
+            "depth": "Comprobar si hay participio y sujeto antes de elegir la forma verbal.",
+            "diagnosis": "El informe dice «En el salón habían tres pupitres vacíos». ¿Qué revisión expresa existencia en el mismo tiempo verbal?",
+            "recovery": "Haber existencial se mantiene en singular. Como auxiliar concuerda con el sujeto.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "El plural posterior al impersonal induce una concordancia indebida.",
+            "worked_example": "Había dudas. Las alumnas habían preguntado. El segundo verbo acompaña al participio «preguntado».",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "«Había» indica existencia. En «habían explicado» hay un sujeto plural, las técnicas, y un participio.",
+            "transfer": "CO-T2",
+            "review": "Volver a la regla y comprobar su aplicación en un contexto nuevo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Identificar la evidencia antes de editar puede reducir las respuestas por proximidad.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Organizador textual con regla y ejemplo independiente. Existencia o tiempo compuesto.",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Distinguir una acción de una indicación de existencia. Comprobar si hay participio y sujeto antes de elegir la forma verbal.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir una acción de una indicación de existencia.",
+                "depth": "Comprobar si hay participio y sujeto antes de elegir la forma verbal.",
+                "provenance": "PHUMA 2026, página impresa 5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Haber existencial se mantiene en singular. Como auxiliar concuerda con el sujeto.",
+                "depth": "Comprobar si hay participio y sujeto antes de elegir la forma verbal.",
+                "provenance": "dpd-haber"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Comprueba si el verbo indica que algo existe o acompaña a un participio.",
+                "depth": "Comprobar si hay participio y sujeto antes de elegir la forma verbal.",
+                "provenance": "CO-A2"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Distinguir existencia y tiempo compuesto para revisar la forma de haber.",
+                "depth": "Comprobar si hay participio y sujeto antes de elegir la forma verbal.",
+                "provenance": "CO-02"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "El parte anterior registra dos demoras y afirma que las técnicas ya las habían explicado. ¿Qué opción conserva ambas afirmaciones en pasado?",
+                "depth": "Comprobar si hay participio y sujeto antes de elegir la forma verbal.",
+                "provenance": "CO-T2"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Distinguir una acción de una indicación de existencia.",
+                "provenance": "CO-02",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Haber existencial se mantiene en singular. Como auxiliar concuerda con el sujeto.",
+                "provenance": "CO-02",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Comprobar si hay participio y sujeto antes de elegir la forma verbal.",
+                "provenance": "CO-02",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "«Había» indica existencia. En «habían explicado» hay un sujeto plural, las técnicas, y un participio.",
+                "provenance": "CO-02",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Organizador textual con regla y ejemplo independiente. Existencia o tiempo compuesto.",
+                "learning": "Distinguir existencia y tiempo compuesto para revisar la forma de haber.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Contrastar dos borradores anotados e identificar qué significado se pierde.",
+                "learning": "Identificar una alteración del significado atribuible a la edición.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Comprobar si hay participio y sujeto antes de elegir la forma verbal.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de edición y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar en tres tarjetas el borrador, el diagnóstico y la revisión.",
+                "learning": "Vincular el cambio propuesto con su motivo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La regla y el ejemplo pueden consultarse en orden antes de una aplicación independiente.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "CO-03-familia",
+            "objective_ids": [
+              "CO-03"
+            ],
+            "observable": "Resolver una referencia ambigua conservando autoría y dirección de la acción.",
+            "depth": "Cruzar el papel de cada persona con la atribución explícita de la obra.",
+            "diagnosis": "Diana presentó a Ana su ensayo. Ana lo escribió sola. ¿Qué revisión aclara la autoría sin cambiar quién hizo la presentación?",
+            "recovery": "Un posesivo puede remitir a más de una persona. La revisión debe nombrar al referente documentado y conservar las acciones.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Elegir el nombre más cercano puede invertir la autoría.",
+            "worked_example": "Lina leyó a Ruth su poema. Si Ruth es la autora, precisa «el poema de Ruth».",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "Nora es la remitente y, según la firma, también la autora. Eva recibe el boceto.",
+            "transfer": "CO-T3",
+            "review": "Volver a la regla y comprobar su aplicación en un contexto nuevo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Identificar la evidencia antes de editar puede reducir las respuestas por proximidad.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Organizador textual con regla y ejemplo independiente. Un referente inequívoco.",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Localizar quién realiza y quién recibe una acción. Cruzar el papel de cada persona con la atribución explícita de la obra.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Localizar quién realiza y quién recibe una acción.",
+                "depth": "Cruzar el papel de cada persona con la atribución explícita de la obra.",
+                "provenance": "PHUMA 2026, página impresa 5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Un posesivo puede remitir a más de una persona. La revisión debe nombrar al referente documentado y conservar las acciones.",
+                "depth": "Cruzar el papel de cada persona con la atribución explícita de la obra.",
+                "provenance": "uoc-pos"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Distingue a quien presenta el texto de quien lo escribió.",
+                "depth": "Cruzar el papel de cada persona con la atribución explícita de la obra.",
+                "provenance": "CO-A3"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Resolver una referencia ambigua conservando autoría y dirección de la acción.",
+                "depth": "Cruzar el papel de cada persona con la atribución explícita de la obra.",
+                "provenance": "CO-03"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "Nora envió a Eva su boceto. La firma pertenece únicamente a quien lo envió y acredita su autoría. ¿Qué versión elimina la ambigüedad y conserva la dirección del envío?",
+                "depth": "Cruzar el papel de cada persona con la atribución explícita de la obra.",
+                "provenance": "CO-T3"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Localizar quién realiza y quién recibe una acción.",
+                "provenance": "CO-03",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Un posesivo puede remitir a más de una persona. La revisión debe nombrar al referente documentado y conservar las acciones.",
+                "provenance": "CO-03",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Cruzar el papel de cada persona con la atribución explícita de la obra.",
+                "provenance": "CO-03",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Nora es la remitente y, según la firma, también la autora. Eva recibe el boceto.",
+                "provenance": "CO-03",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Organizador textual con regla y ejemplo independiente. Un referente inequívoco.",
+                "learning": "Resolver una referencia ambigua conservando autoría y dirección de la acción.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Contrastar dos borradores anotados e identificar qué significado se pierde.",
+                "learning": "Identificar una alteración del significado atribuible a la edición.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Cruzar el papel de cada persona con la atribución explícita de la obra.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de edición y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar en tres tarjetas el borrador, el diagnóstico y la revisión.",
+                "learning": "Vincular el cambio propuesto con su motivo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La regla y el ejemplo pueden consultarse en orden antes de una aplicación independiente.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

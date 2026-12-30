@@ -68,7 +68,12 @@ const connectors=JSON.parse(execFileSync(process.execPath,['--import','./scripts
  process.stdout.write(JSON.stringify(inspectCN()));
 `],{encoding:'utf8',maxBuffer:4*1024*1024}));
 const cnIds=new Set(connectors.map(r=>r.item.id)),cnRecords=[];
-const remainingRows=[...connectors,...critical,...remainder,...inference.filter(r=>!triple(r)),...vocabulary.filter(r=>!r.item.sourceContrast)];
+const correction=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','--input-type=module','-e',`
+ import {inspectCO} from './qa/certification/rdg/co-games.mjs';
+ process.stdout.write(JSON.stringify(inspectCO()));
+`],{encoding:'utf8',maxBuffer:4*1024*1024}));
+const coIds=new Set(correction.map(r=>r.item.id)),coRecords=[];
+const remainingRows=[...correction,...connectors,...critical,...remainder,...inference.filter(r=>!triple(r)),...vocabulary.filter(r=>!r.item.sourceContrast)];
 const vcIds=new Set(vocabulary.map(x=>x.item.id));
 assert.equal(vcIds.size,414);
 
@@ -291,6 +296,7 @@ const specs=[
 const genetics=specs.find(s=>s.scope==='genetics');
 assert.equal(genetics.transfer.length,8);
 specs.push({...genetics,scope:'geneticsNext',transfer:[...genetics.transfer,'17']});
+specs.push({"scope": "correction", "title": "Corrección", "prefix": "CO", "guided": ["está", "En el salón había tres pupitres vacíos.", "Diana presentó a Ana el ensayo de Ana."], "transfer": ["Las señales del cruce necesitan pintura.", "Había dos demoras y las técnicas las habían explicado.", "Nora envió a Eva el boceto de Nora."]});
 specs.push({scope:'connectors',title:'Conectores',prefix:'CN',
   guided:['Cedió el soporte. Por eso se desprendió el rótulo.','Sin embargo','En la ruta norte se registraron menos retrasos, pero no hay datos para comparar con la sur.'],
   transfer:['El marco se hinchó. Por eso se bloqueó la puerta.','La guía se instaló para reducir las peticiones. Sin embargo, el registro mostró un aumento.','En el sector alto se registraron menos averías. Sin embargo, los datos disponibles no permiten extender el resultado al sector bajo.']});
@@ -576,7 +582,7 @@ try{
         }
        };
        const types=['explicit','inference','unsupported'];
-       const cn=item.subtopic==='Conectores';
+       const cn=['Conectores','Corrección'].includes(item.subtopic);
        const choices=cn?(item.steps?[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]:[0,1,2,3]):mode==='quiz'?[0,1,2,3]:mode==='construir'?[[0,1,2],[1,0,2],[0,2,1],item.order.distractor?[0,1,3]:[2,1,0]]:
         [null,...[0,1,2].flatMap(i=>[1,2].map(d=>[i,d]))];
        for(const choice of choices){
@@ -644,7 +650,7 @@ try{
      },remainingRows);
      for(const [i,row] of observed.entries()){
       assert.equal(row.id,remainingRows[i].item.id);
-      (cnIds.has(row.id)?cnRecords:lcIds.has(row.id)?lcRecords:inIds.has(row.id)?inRecords:vcIds.has(row.id)?vcRecords:remainderRecords).push({...row,content_sha256:sha(JSON.stringify(remainingRows[i].item)),engine,version:browser.version(),profile,viewport});
+      (coIds.has(row.id)?coRecords:cnIds.has(row.id)?cnRecords:lcIds.has(row.id)?lcRecords:inIds.has(row.id)?inRecords:vcIds.has(row.id)?vcRecords:remainderRecords).push({...row,content_sha256:sha(JSON.stringify(remainingRows[i].item)),engine,version:browser.version(),profile,viewport});
      }
      writeFileSync(join(out,'idea-r244.json'),JSON.stringify({checkout,records:remainderRecords,new_pass:0}));
 
@@ -784,6 +790,13 @@ try{
   assert(reports.every(x=>x.paths.length===(item.steps?6:4)));
  }
  writeFileSync(join(out,'conectores-450.json'),JSON.stringify({checkout,records:cnRecords,new_pass:0}));
+ assert.equal(coRecords.length,900);
+ for(const {item,content_sha256} of correction){
+  const reports=coRecords.filter(x=>x.id===item.id&&x.content_sha256===content_sha256);
+  assert.deepEqual(reports.map(x=>x.profile).sort(),['desktop','mobile']);
+  assert(reports.every(x=>x.paths.length===(item.steps?6:4)));
+ }
+ writeFileSync(join(out,'correccion-450.json'),JSON.stringify({checkout,records:coRecords,new_pass:0}));
  assert.equal(ihRecords.length,900);
  assert.equal(new Set(ihRecords.map(x=>x.id)).size,450);
  writeFileSync(join(out,'independencia-450.json'),JSON.stringify({checkout,records:ihRecords,new_pass:0}));
@@ -879,7 +892,7 @@ try{
  'qa/certification/rdg/vocabulary-r251.mjs','qa/certification/rdg/vocabulary-r251-impact.mjs','qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R251-length.json',
  'qa/certification/rdg/vocabulary-r237.mjs','qa/certification/rdg/vocabulary-r236.mjs',
  'qa/certification/rdg/vocabulary-quiz-ce.ts','qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json',
- 'src/lib/m3-reading.ts','src/lib/reading-vocabulary-block.ts','src/lib/rdg/independence-candidate.ts','src/lib/rdg/connectors-candidate.ts','qa/certification/rdg/plans/ESPANOL-03-Conectores-R1.json','qa/certification/rdg/plans/SOCIALES-01-Independencia.json',entry,'qa/certification/rdg/reading-composition-review.mjs','qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json','src/components/games/ReadingGames.tsx','src/components/games/Feedback.tsx','src/components/games/LearningFeedback.tsx','src/lib/reading.ts','src/lib/m2-reading.ts','scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts','src/routes/matematicas.tsx','qa/certification/rdg/proportions-game-preview.tsx','qa/certification/rdg/proportions-game-candidates.mjs'];
+ 'src/lib/m3-reading.ts','src/lib/reading-vocabulary-block.ts','src/lib/rdg/independence-candidate.ts','src/lib/rdg/connectors-candidate.ts','src/lib/rdg/correction-candidate.ts','src/lib/correction-provider.ts','qa/certification/rdg/co-games.mjs','qa/certification/rdg/plans/ESPANOL-03-Conectores-R1.json','qa/certification/rdg/plans/SOCIALES-01-Independencia.json',entry,'qa/certification/rdg/reading-composition-review.mjs','qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json','src/components/games/ReadingGames.tsx','src/components/games/Feedback.tsx','src/components/games/LearningFeedback.tsx','src/lib/reading.ts','src/lib/m2-reading.ts','scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts','src/routes/matematicas.tsx','qa/certification/rdg/proportions-game-preview.tsx','qa/certification/rdg/proportions-game-candidates.mjs'];
  writeFileSync(join(out,'report.json'),JSON.stringify({authority:'ISOLATED_SHARED_REVIEW_BROWSER_NO_RDG_READY',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),dependencies:Object.fromEntries(paths.map(p=>[p,sha(readFileSync(p))])),stylesheet_sha256:sha(css),records,game_preview:gameRecords,card_h:cardRecords,physical_device:false,screen_reader:false,new_pass:0},null,2)+'\n');
 }finally{if(server)await new Promise(r=>server.close(r));rmSync(tmp,{recursive:true,force:true});}
 await import('./audit-adm92-browser.mjs');

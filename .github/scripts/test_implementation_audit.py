@@ -1433,3 +1433,15 @@ class IndependenceReceiptTest(unittest.TestCase):
                     independent = file == "vocabulary-r242.mjs" and check in (
                         subject.observe_ge_m1, subject.observe_lc_m1)
                     self.assertEqual(check(root), "MATCHED" if independent else "REVIEW")
+
+class CorrectionReceiptTest(unittest.TestCase):
+    def test_co_scope(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_co_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_cn_e1(root), "MATCHED")
+        original = subject.stem09_bytes
+        with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p).endswith('.github/workflows/pages-docente.yml') else original(r, p)):
+            self.assertEqual(subject.observe_co_m1(root), "REVIEW")

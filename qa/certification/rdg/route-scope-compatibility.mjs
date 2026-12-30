@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const correction = `  {
+    id: "correccion",
+    area: "espanol",
+    topic: "Redacción",
+    title: "Corrección",
+    Preview: reviewPreview(
+      "correccion",
+      () => import("@/lib/rdg/correction-candidate").then((m) => m.CORRECTION_REVIEW),
+    ),
+  },
+`;
+  if(src.split(correction).length===2){
+   const prior=Buffer.from(src.replace(correction,""));
+   if(hash(prior)==='8906d0477bb9a4bc18e542ba529ba72fe6786e993c0cee4addf96e61743c4897'){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const connectors = `  {
     id: "conectores",
     area: "espanol",
