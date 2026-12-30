@@ -102,6 +102,23 @@ jobs:
           test ! -L m0-evidence.json
           test -s m0-evidence.json
           (set -o noclobber; printf '%s\n' "$code" > m0-exit-code.txt)
+      - name: Identificar bloqueos M0 del PR de Biomoléculas
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          with open("m0-evidence.json") as source:
+              failures = [s for s in json.load(source)["stages"] if s["status"] != "PASS"]
+          with open("bm-m0-failures.json", "x") as result:
+              json.dump(failures, result)
+          PYTHON
+      - name: Conservar diagnóstico M0 del PR
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bm-m0-failures
+          path: bm-m0-failures.json
+          retention-days: 1
       - name: Congelar inventario individual y detectar colisiones de ID
         id: m0_inventory
         if: ${{ !cancelled() && steps.m0_runner.outcome == 'success' }}
