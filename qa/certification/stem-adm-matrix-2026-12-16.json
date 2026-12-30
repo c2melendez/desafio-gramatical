@@ -10941,7 +10941,7 @@
     "new_pass": 0,
     "coordinator": "f8d06d71 / 18198188517 · PLAY 6be14d62, SIM 46c3fce4. Corte base, 75 pares, sin transferencia.",
     "pace": "MEASURE_AND_CONTINUE",
-    "finding": "29 dic 2026 · ADM AP · main 6be14d62257fe39cbf9fc528726c5265b4b68ed1 · adm/co-m1-6be14d62 · ADM y STEM v2.2 · 7.11 REVIEW_FULL_NATIVE_SCOPE. H11-10/H14-03/H15-03 · Corrección. CO-01–03. 210 enunciados con caso resuelto en Quiz y Clasificar. Se sustituyen las tres familias, se conserva el linaje y se contrasta el orden en Construir. co-games.mjs, semantic-lineage.mjs y validate.mjs --uni. Comprobar H, marcador e integridad bilateral. SAC sin ventana CO comparable. MEASURE_AND_CONTINUE. Tasa, coste y horas activas desconocidos. Sin PASS ni aprobación docente. Verificar CI, H, marcador e identidad en Pages y adjudicar por ID. Proyección programada pendiente.",
+    "finding": "29 dic 2026 · ADM AP · main 6be14d62257fe39cbf9fc528726c5265b4b68ed1 · adm/co-m1-6be14d62 · ADM y STEM v2.2 · 7.11 REVIEW_FULL_NATIVE_SCOPE. H11-10/H14-03/H15-03 · Corrección. CO-01–03. 210 enunciados con caso resuelto en Quiz y Clasificar. Se sustituyen las tres familias, se conserva el linaje y se contrasta el orden en Construir. co-games.mjs, semantic-lineage.mjs y validate.mjs --uni. Comprobar H, marcador e integridad bilateral. SAC sin ventana CO comparable. MEASURE_AND_CONTINUE. Tasa, coste y horas activas desconocidos. Sin PASS ni aprobación docente. Verificar CI, H, marcador e identidad en Pages y adjudicar por ID. Proyección programada pendiente. 29 dic 2026 · H11-10/H14-03 · a04e4743 · CI 52654004369. El control histórico reutilizaba la clave A tras la reescritura. 248 incidencias reproducidas. Se fijan los 100 ID prioritarios de Corrección y se contrasta el estímulo actual y el linaje. high-impact-review.mjs revisó 53 originales prioritarios y 56 derivados, sin incidencias. Rechazó la clave mutada en la cola. Revalidar en CI. Sin altas.",
     "projection": "PENDING",
     "sources": {
       ".github/workflows/pages-docente.yml": "4359223cadbc6c1b03589c803d22838b0528b3e596e6620b776d17e85f62576f",
@@ -10961,7 +10961,9 @@
       "src/lib/teacher-game-scopes.ts": "4e83a9500756d54acc7e05a56acacf2512b725769007dd5609755627da9ee2b7",
       "src/lib/writing.ts": "0399f5e189afbc7ba2f5d2a5e9a275c9120e442aa2e8402b2d16e880aaf78891",
       "src/components/games/WritingGames.tsx": "7b583e115582805812248ef6cdcb4799145c24d6b56ea66f63386156b28a0d9b",
-      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2"
+      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+      "qa/certification/high-impact-review.mjs": "17c5c8fd1959b69154e55a4ce70502a7796a00f972df41df49cf63a71eebb1f8",
+      "qa/certification/high-impact-anchor-rules.json": "fd25b20d06e1f4416aa762a137a13a7c951633fc680c479993a8a6b7e4d5d88e"
     },
     "measurement": {
       "line": "ADM",

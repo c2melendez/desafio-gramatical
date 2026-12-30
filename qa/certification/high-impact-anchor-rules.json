@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "context": "32 preguntas originales de entre 62 casos de revisión prioritaria; 30 restantes son composiciones con sourceIds.",
+  "context": "Se conservan las anclas de origen y se incorporan los nuevos estímulos prioritarios de Corrección. Los sourceIds describen linaje. La respuesta de cada reescritura se calcula desde su contexto.",
   "review_status": "RULE_JUSTIFIED_NOT_EXTERNAL_ACADEMIC_CERTIFICATION",
   "rules": [
     {
@@ -67,165 +67,456 @@
       "rationale": "El sujeto plural «Las niñas» exige la forma de tercera persona plural «estudian»."
     },
     {
-      "id": "writing-correction-hunter-v1-intermedio-14",
-      "kind": "writing_original",
-      "expected": "cómo",
-      "context": "Los docentes explicaron",
-      "rationale": "La interrogativa indirecta de modo se introduce con el adverbio tónico «cómo», con tilde."
-    },
-    {
-      "id": "writing-correction-hunter-v1-intermedio-7",
-      "kind": "writing_original",
-      "expected": "demuestran",
-      "context": "Las conclusiones del estudio",
-      "rationale": "El sujeto plural «Las conclusiones» exige «demuestran» en tercera persona plural."
-    },
-    {
-      "id": "writing-correction-quiz-v1-avanzado-32",
-      "kind": "writing_original",
-      "expected": "fueran",
-      "context": "El grupo solicitó que",
-      "rationale": "El verbo de petición en pasado introduce aquí el imperfecto de subjuntivo plural «fueran»."
-    },
-    {
-      "id": "writing-correction-quiz-v1-intermedio-10",
-      "kind": "writing_original",
-      "expected": "cómo",
-      "context": "El equipo investigó",
-      "rationale": "La pregunta indirecta «cómo se produjo» exige la forma tónica con tilde."
-    },
-    {
-      "id": "writing-correction-quiz-v1-intermedio-9",
-      "kind": "writing_original",
-      "expected": "cautela",
-      "context": "La conclusión se redactó",
-      "rationale": "En «con cautela», la preposición rige el sustantivo «cautela» y no el adjetivo ni adverbio."
-    },
-    {
-      "id": "writing-correction-hunter-v1-avanzado-28",
-      "kind": "writing_original",
-      "expected": "este",
-      "context": "El texto señala",
-      "rationale": "El demostrativo que determina «resultado» se escribe sin tilde diacrítica."
-    },
-    {
       "id": "writing-correction-hunter-v1-principiante-0",
       "kind": "writing_original",
-      "expected": "corre",
-      "context": "La niña",
-      "rationale": "«La niña» exige tercera persona singular del presente «corre»."
+      "context": "En la estación, la carpeta de los textos «están» en revisión.",
+      "expected": "está",
+      "rationale": "El núcleo singular «carpeta» rige el verbo aunque el complemento sea plural."
     },
     {
       "id": "writing-correction-hunter-v1-principiante-1",
       "kind": "writing_original",
-      "expected": "estudiamos",
-      "context": "Nosotros",
-      "rationale": "«Nosotros» concuerda con primera persona plural «estudiamos»."
+      "context": "En la estación, las copias del expediente sobre las solicitudes «está» en revisión.",
+      "expected": "están",
+      "rationale": "El sujeto tiene por núcleo «copias». El complemento del expediente no determina la concordancia."
+    },
+    {
+      "id": "writing-correction-hunter-v1-principiante-2",
+      "kind": "writing_original",
+      "context": "En la escuela, las copias del expediente sobre las actas «está» en revisión.",
+      "expected": "están",
+      "rationale": "El sujeto tiene por núcleo «copias». El complemento del expediente no determina la concordancia."
     },
     {
       "id": "writing-correction-hunter-v1-principiante-3",
       "kind": "writing_original",
-      "expected": "terminó",
-      "context": "Mi hermana",
-      "rationale": "El pretérito de tercera persona singular «terminó» lleva tilde final."
+      "context": "En la escuela, la carpeta de los informes «están» en revisión.",
+      "expected": "está",
+      "rationale": "El núcleo singular «carpeta» rige el verbo aunque el complemento sea plural."
     },
     {
       "id": "writing-correction-hunter-v1-principiante-4",
       "kind": "writing_original",
-      "expected": "llegaron",
-      "context": "Los alumnos",
-      "rationale": "El sujeto plural y el adverbio temporal exigen el pretérito plural «llegaron»."
+      "context": "En la escuela, las copias del expediente sobre las copias «está» en revisión.",
+      "expected": "están",
+      "rationale": "El sujeto tiene por núcleo «copias». El complemento del expediente no determina la concordancia."
     },
     {
-      "id": "writing-correction-quiz-v1-avanzado-35",
+      "id": "writing-correction-hunter-v1-principiante-5",
       "kind": "writing_original",
-      "expected": "verificable",
-      "context": "La crítica insistió",
-      "rationale": "El atributo adjetival «verificable» concuerda con «análisis» en singular."
+      "context": "En la escuela, la carpeta de los textos «están» en revisión.",
+      "expected": "está",
+      "rationale": "El núcleo singular «carpeta» rige el verbo aunque el complemento sea plural."
     },
     {
-      "id": "writing-correction-quiz-v1-intermedio-11",
+      "id": "writing-correction-hunter-v1-principiante-6",
       "kind": "writing_original",
-      "expected": "habían",
-      "context": "Los investigadores ya",
-      "rationale": "El sujeto plural y el participio «revisado» requieren el auxiliar plural «habían»."
+      "context": "En la escuela, las copias del expediente sobre las solicitudes «está» en revisión.",
+      "expected": "están",
+      "rationale": "El sujeto tiene por núcleo «copias». El complemento del expediente no determina la concordancia."
     },
     {
-      "id": "writing-correction-quiz-v1-intermedio-13",
+      "id": "writing-principiante-0-0--quiz",
       "kind": "writing_original",
-      "expected": "a las",
-      "context": "La propuesta debe responder",
-      "rationale": "«Responder» en este sentido rige «a» y «necesidades» exige el artículo femenino plural «las»."
+      "context": "En la estación, la carpeta de los planos ___ en revisión.",
+      "expected": "está",
+      "rationale": "El núcleo singular «carpeta» rige el verbo aunque el complemento sea plural."
     },
     {
-      "id": "writing-correction-quiz-v1-avanzado-19",
+      "id": "writing-principiante-0-1--quiz",
       "kind": "writing_original",
-      "expected": "debían",
-      "context": "La investigadora sostuvo",
-      "rationale": "«Los resultados» es el sujeto plural de «debían» en la subordinada."
+      "context": "En la estación, las copias del expediente sobre las cartas ___ en revisión.",
+      "expected": "están",
+      "rationale": "El sujeto tiene por núcleo «copias». El complemento del expediente no determina la concordancia."
     },
     {
-      "id": "writing-correction-quiz-v1-avanzado-22",
+      "id": "writing-principiante-0-2--quiz",
       "kind": "writing_original",
-      "expected": "cuyas",
-      "context": "El equipo revisó",
-      "rationale": "El relativo posesivo concuerda con el sustantivo femenino plural «procedencias»: «cuyas»."
-    },
-    {
-      "id": "writing-correction-quiz-v1-avanzado-25",
-      "kind": "writing_original",
-      "expected": "heterogéneas",
-      "context": "Las variaciones observadas",
-      "rationale": "El atributo predicativo concuerda con «variaciones» en femenino plural."
-    },
-    {
-      "id": "writing-correction-quiz-v1-intermedio-16",
-      "kind": "writing_original",
-      "expected": "fueron",
-      "context": "Las preguntas, así como las respuestas",
-      "rationale": "El núcleo plural «Las preguntas» exige «fueron archivadas»."
+      "context": "En la estación, la carpeta de los carteles ___ en revisión.",
+      "expected": "está",
+      "rationale": "El núcleo singular «carpeta» rige el verbo aunque el complemento sea plural."
     },
     {
       "id": "writing-correction-quiz-v1-principiante-0",
       "kind": "writing_original",
-      "expected": "estudian",
-      "context": "Mis compañeros",
-      "rationale": "El sujeto plural «Mis compañeros» concuerda con «estudian»."
+      "context": "En la estación, las copias del expediente sobre las notas ___ en revisión.",
+      "expected": "están",
+      "rationale": "El sujeto tiene por núcleo «copias». El complemento del expediente no determina la concordancia."
     },
     {
       "id": "writing-correction-quiz-v1-principiante-1",
       "kind": "writing_original",
-      "expected": "llegó",
-      "context": "Ayer, mi papá",
-      "rationale": "«Mi papá» es singular y el pretérito «llegó» exige tilde."
+      "context": "En la estación, la carpeta de los permisos ___ en revisión.",
+      "expected": "está",
+      "rationale": "El núcleo singular «carpeta» rige el verbo aunque el complemento sea plural."
+    },
+    {
+      "id": "writing-correction-quiz-v1-principiante-2",
+      "kind": "writing_original",
+      "context": "En la escuela, la carpeta de los planos ___ en revisión.",
+      "expected": "está",
+      "rationale": "El núcleo singular «carpeta» rige el verbo aunque el complemento sea plural."
     },
     {
       "id": "writing-correction-quiz-v1-principiante-3",
       "kind": "writing_original",
-      "expected": "leímos",
-      "context": "Nosotras",
-      "rationale": "La forma de primera persona plural del pretérito «leímos» lleva tilde por hiato."
+      "context": "En la escuela, las copias del expediente sobre las cartas ___ en revisión.",
+      "expected": "están",
+      "rationale": "El sujeto tiene por núcleo «copias». El complemento del expediente no determina la concordancia."
     },
     {
       "id": "writing-correction-quiz-v1-principiante-4",
       "kind": "writing_original",
-      "expected": "Ahí",
-      "context": "está la respuesta correcta",
-      "rationale": "«Ahí» es adverbio de lugar que indica dónde se encuentra la respuesta."
+      "context": "En la escuela, la carpeta de los carteles ___ en revisión.",
+      "expected": "está",
+      "rationale": "El núcleo singular «carpeta» rige el verbo aunque el complemento sea plural."
     },
     {
       "id": "writing-correction-quiz-v1-principiante-5",
       "kind": "writing_original",
-      "expected": "entregaron",
-      "context": "Los estudiantes",
-      "rationale": "El sujeto plural y «ayer» exigen tercera persona plural pretérita «entregaron»."
+      "context": "En la escuela, las copias del expediente sobre las notas ___ en revisión.",
+      "expected": "están",
+      "rationale": "El sujeto tiene por núcleo «copias». El complemento del expediente no determina la concordancia."
     },
     {
       "id": "writing-correction-quiz-v1-principiante-6",
       "kind": "writing_original",
-      "expected": "mucho",
-      "context": "El árbol creció",
-      "rationale": "«Mucho» modifica la magnitud de la acción de crecer como adverbio invariable."
+      "context": "En la escuela, la carpeta de los permisos ___ en revisión.",
+      "expected": "está",
+      "rationale": "El núcleo singular «carpeta» rige el verbo aunque el complemento sea plural."
+    },
+    {
+      "id": "writing-correction-hunter-v1-intermedio-7",
+      "kind": "writing_original",
+      "context": "En la estación las revisoras «había» solicitado los textos antes del cierre.",
+      "expected": "habían",
+      "rationale": "El participio «solicitado» exige el auxiliar. Su sujeto explícito «las revisoras» es plural."
+    },
+    {
+      "id": "writing-correction-hunter-v1-intermedio-8",
+      "kind": "writing_original",
+      "context": "En la estación «habían» 6 consultas pendientes sobre las solicitudes.",
+      "expected": "había",
+      "rationale": "La oración expresa existencia. Las consultas no son sujeto y el verbo se mantiene en singular."
+    },
+    {
+      "id": "writing-correction-hunter-v1-intermedio-9",
+      "kind": "writing_original",
+      "context": "En la escuela «habían» 9 consultas pendientes sobre las actas.",
+      "expected": "había",
+      "rationale": "La oración expresa existencia. Las consultas no son sujeto y el verbo se mantiene en singular."
+    },
+    {
+      "id": "writing-correction-hunter-v1-intermedio-10",
+      "kind": "writing_original",
+      "context": "En la escuela las revisoras «había» solicitado los informes antes del cierre.",
+      "expected": "habían",
+      "rationale": "El participio «solicitado» exige el auxiliar. Su sujeto explícito «las revisoras» es plural."
+    },
+    {
+      "id": "writing-correction-hunter-v1-intermedio-11",
+      "kind": "writing_original",
+      "context": "En la escuela «habían» 6 consultas pendientes sobre las copias.",
+      "expected": "había",
+      "rationale": "La oración expresa existencia. Las consultas no son sujeto y el verbo se mantiene en singular."
+    },
+    {
+      "id": "writing-correction-hunter-v1-intermedio-12",
+      "kind": "writing_original",
+      "context": "En la escuela las revisoras «había» solicitado los textos antes del cierre.",
+      "expected": "habían",
+      "rationale": "El participio «solicitado» exige el auxiliar. Su sujeto explícito «las revisoras» es plural."
+    },
+    {
+      "id": "writing-correction-hunter-v1-intermedio-13",
+      "kind": "writing_original",
+      "context": "En la escuela «habían» 3 consultas pendientes sobre las solicitudes.",
+      "expected": "había",
+      "rationale": "La oración expresa existencia. Las consultas no son sujeto y el verbo se mantiene en singular."
+    },
+    {
+      "id": "writing-correction-hunter-v1-intermedio-14",
+      "kind": "writing_original",
+      "context": "En el museo «habían» 6 consultas pendientes sobre las actas.",
+      "expected": "había",
+      "rationale": "La oración expresa existencia. Las consultas no son sujeto y el verbo se mantiene en singular."
+    },
+    {
+      "id": "writing-correction-hunter-v1-intermedio-15",
+      "kind": "writing_original",
+      "context": "En el museo las revisoras «había» solicitado los informes antes del cierre.",
+      "expected": "habían",
+      "rationale": "El participio «solicitado» exige el auxiliar. Su sujeto explícito «las revisoras» es plural."
+    },
+    {
+      "id": "writing-correction-hunter-v1-intermedio-16",
+      "kind": "writing_original",
+      "context": "En el museo «habían» 3 consultas pendientes sobre las copias.",
+      "expected": "había",
+      "rationale": "La oración expresa existencia. Las consultas no son sujeto y el verbo se mantiene en singular."
+    },
+    {
+      "id": "writing-correction-hunter-v1-intermedio-17",
+      "kind": "writing_original",
+      "context": "En el museo las revisoras «había» solicitado los textos antes del cierre.",
+      "expected": "habían",
+      "rationale": "El participio «solicitado» exige el auxiliar. Su sujeto explícito «las revisoras» es plural."
+    },
+    {
+      "id": "writing-correction-hunter-v1-intermedio-18",
+      "kind": "writing_original",
+      "context": "En el museo «habían» 9 consultas pendientes sobre las solicitudes.",
+      "expected": "había",
+      "rationale": "La oración expresa existencia. Las consultas no son sujeto y el verbo se mantiene en singular."
+    },
+    {
+      "id": "writing-intermedio-1-0--quiz",
+      "kind": "writing_original",
+      "context": "En la estación las revisoras ___ solicitado los planos antes del cierre.",
+      "expected": "habían",
+      "rationale": "El participio «solicitado» exige el auxiliar. Su sujeto explícito «las revisoras» es plural."
+    },
+    {
+      "id": "writing-intermedio-1-1--quiz",
+      "kind": "writing_original",
+      "context": "En la estación ___ 5 consultas pendientes sobre las cartas.",
+      "expected": "había",
+      "rationale": "La oración expresa existencia. Las consultas no son sujeto y el verbo se mantiene en singular."
+    },
+    {
+      "id": "writing-intermedio-1-2--quiz",
+      "kind": "writing_original",
+      "context": "En la estación las revisoras ___ solicitado los carteles antes del cierre.",
+      "expected": "habían",
+      "rationale": "El participio «solicitado» exige el auxiliar. Su sujeto explícito «las revisoras» es plural."
+    },
+    {
+      "id": "writing-correction-quiz-v1-intermedio-7",
+      "kind": "writing_original",
+      "context": "En la estación ___ 2 consultas pendientes sobre las notas.",
+      "expected": "había",
+      "rationale": "La oración expresa existencia. Las consultas no son sujeto y el verbo se mantiene en singular."
+    },
+    {
+      "id": "writing-correction-quiz-v1-intermedio-8",
+      "kind": "writing_original",
+      "context": "En la estación las revisoras ___ solicitado los permisos antes del cierre.",
+      "expected": "habían",
+      "rationale": "El participio «solicitado» exige el auxiliar. Su sujeto explícito «las revisoras» es plural."
+    },
+    {
+      "id": "writing-correction-quiz-v1-intermedio-9",
+      "kind": "writing_original",
+      "context": "En la escuela las revisoras ___ solicitado los planos antes del cierre.",
+      "expected": "habían",
+      "rationale": "El participio «solicitado» exige el auxiliar. Su sujeto explícito «las revisoras» es plural."
+    },
+    {
+      "id": "writing-correction-quiz-v1-intermedio-10",
+      "kind": "writing_original",
+      "context": "En la escuela ___ 2 consultas pendientes sobre las cartas.",
+      "expected": "había",
+      "rationale": "La oración expresa existencia. Las consultas no son sujeto y el verbo se mantiene en singular."
+    },
+    {
+      "id": "writing-correction-quiz-v1-intermedio-11",
+      "kind": "writing_original",
+      "context": "En la escuela las revisoras ___ solicitado los carteles antes del cierre.",
+      "expected": "habían",
+      "rationale": "El participio «solicitado» exige el auxiliar. Su sujeto explícito «las revisoras» es plural."
+    },
+    {
+      "id": "writing-correction-quiz-v1-intermedio-12",
+      "kind": "writing_original",
+      "context": "En la escuela ___ 8 consultas pendientes sobre las notas.",
+      "expected": "había",
+      "rationale": "La oración expresa existencia. Las consultas no son sujeto y el verbo se mantiene en singular."
+    },
+    {
+      "id": "writing-correction-quiz-v1-intermedio-13",
+      "kind": "writing_original",
+      "context": "En la escuela las revisoras ___ solicitado los permisos antes del cierre.",
+      "expected": "habían",
+      "rationale": "El participio «solicitado» exige el auxiliar. Su sujeto explícito «las revisoras» es plural."
+    },
+    {
+      "id": "writing-correction-quiz-v1-intermedio-14",
+      "kind": "writing_original",
+      "context": "En el museo las revisoras ___ solicitado los planos antes del cierre.",
+      "expected": "habían",
+      "rationale": "El participio «solicitado» exige el auxiliar. Su sujeto explícito «las revisoras» es plural."
+    },
+    {
+      "id": "writing-correction-quiz-v1-intermedio-15",
+      "kind": "writing_original",
+      "context": "En el museo ___ 8 consultas pendientes sobre las cartas.",
+      "expected": "había",
+      "rationale": "La oración expresa existencia. Las consultas no son sujeto y el verbo se mantiene en singular."
+    },
+    {
+      "id": "writing-correction-quiz-v1-intermedio-16",
+      "kind": "writing_original",
+      "context": "En el museo las revisoras ___ solicitado los carteles antes del cierre.",
+      "expected": "habían",
+      "rationale": "El participio «solicitado» exige el auxiliar. Su sujeto explícito «las revisoras» es plural."
+    },
+    {
+      "id": "writing-correction-quiz-v1-intermedio-17",
+      "kind": "writing_original",
+      "context": "En el museo ___ 5 consultas pendientes sobre las notas.",
+      "expected": "había",
+      "rationale": "La oración expresa existencia. Las consultas no son sujeto y el verbo se mantiene en singular."
+    },
+    {
+      "id": "writing-correction-quiz-v1-intermedio-18",
+      "kind": "writing_original",
+      "context": "En el museo las revisoras ___ solicitado los permisos antes del cierre.",
+      "expected": "habían",
+      "rationale": "El participio «solicitado» exige el auxiliar. Su sujeto explícito «las revisoras» es plural."
+    },
+    {
+      "id": "writing-correction-hunter-v1-avanzado-28",
+      "kind": "writing_original",
+      "context": "Sara mostró a Vera una crónica. Solo quien la mostró la escribió y la firmó. Para precisar la autoría, completa la expresión la crónica «de Vera».",
+      "expected": "de Sara",
+      "rationale": "El verbo que describe a la autora determina el referente. Se explicita la autoría con «de Sara»."
+    },
+    {
+      "id": "writing-correction-quiz-v1-avanzado-19",
+      "kind": "writing_original",
+      "context": "Julia mostró a Karla una reseña. Solo quien la recibió la escribió y la firmó. Para precisar la autoría, completa la expresión «la reseña ___».",
+      "expected": "de Karla",
+      "rationale": "El verbo que describe a la autora determina el referente. Se explicita la autoría con «de Karla»."
+    },
+    {
+      "id": "writing-correction-quiz-v1-avanzado-22",
+      "kind": "writing_original",
+      "context": "Teresa mostró a Vera una reseña. Solo quien la mostró la escribió y la firmó. Para precisar la autoría, completa la expresión «la reseña ___».",
+      "expected": "de Teresa",
+      "rationale": "El verbo que describe a la autora determina el referente. Se explicita la autoría con «de Teresa»."
+    },
+    {
+      "id": "writing-correction-quiz-v1-avanzado-25",
+      "kind": "writing_original",
+      "context": "Helena mostró a Julia una reseña. Solo quien la mostró la escribió y la firmó. Para precisar la autoría, completa la expresión «la reseña ___».",
+      "expected": "de Helena",
+      "rationale": "El verbo que describe a la autora determina el referente. Se explicita la autoría con «de Helena»."
+    },
+    {
+      "id": "writing-correction-quiz-v1-avanzado-32",
+      "kind": "writing_original",
+      "context": "Inés mostró a Luz una crónica. Solo quien la mostró la escribió y la firmó. Para precisar la autoría, completa la expresión «la crónica ___».",
+      "expected": "de Inés",
+      "rationale": "El verbo que describe a la autora determina el referente. Se explicita la autoría con «de Inés»."
+    },
+    {
+      "id": "writing-correction-quiz-v1-avanzado-35",
+      "kind": "writing_original",
+      "context": "Sara mostró a Ada una crónica. Solo quien la recibió la escribió y la firmó. Para precisar la autoría, completa la expresión «la crónica ___».",
+      "expected": "de Ada",
+      "rationale": "El verbo que describe a la autora determina el referente. Se explicita la autoría con «de Ada»."
     }
+  ],
+  "correctionPriority": [
+    "m2-writing-correccion-clasificar-intermedio-1",
+    "m2-writing-correccion-clasificar-intermedio-10",
+    "m2-writing-correccion-clasificar-intermedio-11",
+    "m2-writing-correccion-clasificar-intermedio-12",
+    "m2-writing-correccion-clasificar-intermedio-13",
+    "m2-writing-correccion-clasificar-intermedio-14",
+    "m2-writing-correccion-clasificar-intermedio-15",
+    "m2-writing-correccion-clasificar-intermedio-18",
+    "m2-writing-correccion-clasificar-intermedio-19",
+    "m2-writing-correccion-clasificar-intermedio-2",
+    "m2-writing-correccion-clasificar-intermedio-20",
+    "m2-writing-correccion-clasificar-intermedio-3",
+    "m2-writing-correccion-clasificar-intermedio-4",
+    "m2-writing-correccion-clasificar-intermedio-5",
+    "m2-writing-correccion-clasificar-intermedio-6",
+    "m2-writing-correccion-clasificar-intermedio-7",
+    "m2-writing-correccion-clasificar-intermedio-8",
+    "m2-writing-correccion-clasificar-intermedio-9",
+    "m2-writing-correccion-clasificar-principiante-1",
+    "m2-writing-correccion-clasificar-principiante-10",
+    "m2-writing-correccion-clasificar-principiante-2",
+    "m2-writing-correccion-clasificar-principiante-3",
+    "m2-writing-correccion-clasificar-principiante-4",
+    "m2-writing-correccion-clasificar-principiante-5",
+    "m2-writing-correccion-clasificar-principiante-6",
+    "m2-writing-correccion-clasificar-principiante-7",
+    "m2-writing-correccion-clasificar-principiante-8",
+    "m2-writing-correccion-clasificar-principiante-9",
+    "m2-writing-correccion-quiz-intermedio-1",
+    "m2-writing-correccion-quiz-intermedio-10",
+    "m2-writing-correccion-quiz-intermedio-11",
+    "m2-writing-correccion-quiz-intermedio-12",
+    "m2-writing-correccion-quiz-intermedio-13",
+    "m2-writing-correccion-quiz-intermedio-14",
+    "m2-writing-correccion-quiz-intermedio-15",
+    "m2-writing-correccion-quiz-intermedio-18",
+    "m2-writing-correccion-quiz-intermedio-19",
+    "m2-writing-correccion-quiz-intermedio-2",
+    "m2-writing-correccion-quiz-intermedio-20",
+    "m2-writing-correccion-quiz-intermedio-3",
+    "m2-writing-correccion-quiz-intermedio-4",
+    "m2-writing-correccion-quiz-intermedio-5",
+    "m2-writing-correccion-quiz-intermedio-6",
+    "m2-writing-correccion-quiz-intermedio-7",
+    "m2-writing-correccion-quiz-intermedio-8",
+    "m2-writing-correccion-quiz-intermedio-9",
+    "m2-writing-correccion-quiz-principiante-1",
+    "m2-writing-correccion-quiz-principiante-10",
+    "m2-writing-correccion-quiz-principiante-2",
+    "m2-writing-correccion-quiz-principiante-3",
+    "m2-writing-correccion-quiz-principiante-4",
+    "m2-writing-correccion-quiz-principiante-5",
+    "m2-writing-correccion-quiz-principiante-6",
+    "m2-writing-correccion-quiz-principiante-7",
+    "m2-writing-correccion-quiz-principiante-8",
+    "m2-writing-correccion-quiz-principiante-9",
+    "writing-correction-hunter-v1-intermedio-10",
+    "writing-correction-hunter-v1-intermedio-11",
+    "writing-correction-hunter-v1-intermedio-12",
+    "writing-correction-hunter-v1-intermedio-13",
+    "writing-correction-hunter-v1-intermedio-14",
+    "writing-correction-hunter-v1-intermedio-15",
+    "writing-correction-hunter-v1-intermedio-16",
+    "writing-correction-hunter-v1-intermedio-17",
+    "writing-correction-hunter-v1-intermedio-18",
+    "writing-correction-hunter-v1-intermedio-7",
+    "writing-correction-hunter-v1-intermedio-8",
+    "writing-correction-hunter-v1-intermedio-9",
+    "writing-correction-hunter-v1-principiante-0",
+    "writing-correction-hunter-v1-principiante-1",
+    "writing-correction-hunter-v1-principiante-2",
+    "writing-correction-hunter-v1-principiante-3",
+    "writing-correction-hunter-v1-principiante-4",
+    "writing-correction-hunter-v1-principiante-5",
+    "writing-correction-hunter-v1-principiante-6",
+    "writing-correction-quiz-v1-intermedio-10",
+    "writing-correction-quiz-v1-intermedio-11",
+    "writing-correction-quiz-v1-intermedio-12",
+    "writing-correction-quiz-v1-intermedio-13",
+    "writing-correction-quiz-v1-intermedio-14",
+    "writing-correction-quiz-v1-intermedio-15",
+    "writing-correction-quiz-v1-intermedio-16",
+    "writing-correction-quiz-v1-intermedio-17",
+    "writing-correction-quiz-v1-intermedio-18",
+    "writing-correction-quiz-v1-intermedio-7",
+    "writing-correction-quiz-v1-intermedio-8",
+    "writing-correction-quiz-v1-intermedio-9",
+    "writing-correction-quiz-v1-principiante-0",
+    "writing-correction-quiz-v1-principiante-1",
+    "writing-correction-quiz-v1-principiante-2",
+    "writing-correction-quiz-v1-principiante-3",
+    "writing-correction-quiz-v1-principiante-4",
+    "writing-correction-quiz-v1-principiante-5",
+    "writing-correction-quiz-v1-principiante-6",
+    "writing-intermedio-1-0--quiz",
+    "writing-intermedio-1-1--quiz",
+    "writing-intermedio-1-2--quiz",
+    "writing-principiante-0-0--quiz",
+    "writing-principiante-0-1--quiz",
+    "writing-principiante-0-2--quiz"
   ]
 }
