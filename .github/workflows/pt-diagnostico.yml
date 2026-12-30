@@ -1,0 +1,26 @@
+name: Potencias · diagnóstico aislado M0
+on:
+  push:
+    branches: ['adm/pt-diagnostico-ec7d6882']
+permissions:
+  contents: read
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: python3 scripts/qa_m0.py --output m0-evidence.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pt-diagnostico
+          path: m0-evidence.json
+          retention-days: 1
