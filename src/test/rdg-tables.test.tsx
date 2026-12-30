@@ -1,6 +1,6 @@
 import {expect,it} from "vitest";
 import {cleanup,fireEvent,render,screen} from "@testing-library/react";
-import {ReviewActivity} from "@/components/review/SharedReview";
+import {ReviewActivity,SharedReview} from "@/components/review/SharedReview";
 import {TABLES_REVIEW as route} from "@/lib/rdg/tables-candidate";
 
 it("TG · cada alternativa de Repaso y transferencia se contrasta con los datos visibles",()=>{
@@ -21,4 +21,19 @@ it("TG · cada alternativa de Repaso y transferencia se contrasta con los datos 
    cleanup();
   }
  });
+});
+
+it("TG-H-01 · la síntesis conecta los tres objetivos con la transferencia sin ayudas",()=>{
+ render(<SharedReview route={route} back={null}/>);
+ fireEvent.click(screen.getByRole("button",{name:"Síntesis"}));
+ expect(screen.getByRole("heading",{name:"Conecta las ideas"})).toBeTruthy();
+ expect(route.summary).toHaveLength(3);
+ route.summary.forEach((step,i)=>{
+  if(i)fireEvent.click(screen.getByRole("button",{name:"Revelar siguiente paso"}));
+  expect(screen.getByText(step.text)).toBeTruthy();
+ });
+ fireEvent.click(screen.getByRole("button",{name:"Siguiente"}));
+ expect(screen.getByText(route.transfer[0].prompt)).toBeTruthy();
+ expect(screen.queryByRole("region",{name:"Organizador de razonamiento"})).toBeNull();
+ cleanup();
 });

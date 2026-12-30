@@ -101,6 +101,11 @@ export const TABLES_REVIEW: ReviewRoute = {
       ]
     }
   ],
+  "summary": [
+    {"label":"Leer la representación","text":"En una tabla cruza fila y columna. En una gráfica identifica la categoría y multiplica las divisiones por el valor de cada una."},
+    {"label":"Comparar los totales","text":"Agrupa los datos de cada conjunto y resta en el orden pedido. Un saldo negativo indica cuánto le falta al primer conjunto para igualar al segundo."},
+    {"label":"Revisar los cambios","text":"Corrige solo las celdas o barras indicadas. Calcula de nuevo los totales y comprueba si el saldo cambia en la dirección esperada."}
+  ],
   "transfer": [
     {
       "id": "TG-T1",

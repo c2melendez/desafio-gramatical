@@ -1987,7 +1987,7 @@ def tg_m1_pins(pins, blobs=False):
 def observe_tg_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["tg_m1"]
-        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "638d3950459b188c7fd79ac9fdb32cd75527c9379467d561a861a59046bf06b0":
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "f3dc11beca05a7f3cbd7a81bbf5be041d5f7f2e985463a6cf31246f8f49d1b7b":
             return "REVIEW"
         if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
             return "REVIEW"

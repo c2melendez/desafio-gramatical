@@ -15297,7 +15297,7 @@
         "before_sha": "e8dae6646cd8ec2bd25cc89559b0d259986ac7dc",
         "after_sha": "e8dae6646cd8ec2bd25cc89559b0d259986ac7dc",
         "start": "2026-12-30T19:02:33.506952+00:00",
-        "end": "2026-12-30T19:07:52.531209+00:00",
+        "end": "2026-12-30T19:19:11.525385+00:00",
         "denominator": 450,
         "accepted_before": [],
         "accepted_after": [],
@@ -15316,13 +15316,13 @@
             "before_sha": "e8dae6646cd8ec2bd25cc89559b0d259986ac7dc",
             "after_sha": "e8dae6646cd8ec2bd25cc89559b0d259986ac7dc",
             "start": "2026-12-30T19:02:33.506952+00:00",
-            "end": "2026-12-30T19:07:52.531209+00:00",
+            "end": "2026-12-30T19:19:11.525385+00:00",
             "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
             "added": 0,
             "revoked": 0,
             "net": 0,
             "coverage": 0.0,
-            "wall_hours": 0.08861784916666667,
+            "wall_hours": 0.2772273425,
             "rate_wall": 0.0,
             "rate_active": null,
             "baseline": null,
@@ -15354,7 +15354,7 @@
             "before_sha": "e8dae6646cd8ec2bd25cc89559b0d259986ac7dc",
             "after_sha": "e8dae6646cd8ec2bd25cc89559b0d259986ac7dc",
             "start": "2026-12-30T19:02:33.506952+00:00",
-            "end": "2026-12-30T19:07:52.531209+00:00",
+            "end": "2026-12-30T19:19:11.525385+00:00",
             "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
             "signals": [],
             "action": "MEASURE_AND_CONTINUE",
@@ -15372,7 +15372,7 @@
         "before_sha": "e8dae6646cd8ec2bd25cc89559b0d259986ac7dc",
         "after_sha": "e8dae6646cd8ec2bd25cc89559b0d259986ac7dc",
         "start": "2026-12-30T19:02:33.506952+00:00",
-        "end": "2026-12-30T19:07:52.531209+00:00",
+        "end": "2026-12-30T19:19:11.525385+00:00",
         "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
         "signals": [],
         "action": "MEASURE_AND_CONTINUE",
@@ -15381,7 +15381,7 @@
       }
     },
     "tests": "src/test/rdg-tables.test.tsx · qa/certification/rdg/tables-games.mjs · scripts/audit-shared-review-browser.mjs",
-    "history": "30 dic 2026 · ADM AP · c2melendez/desafio-gramatical · main e8dae6646cd8ec2bd25cc89559b0d259986ac7dc · ADM y STEM v2.2 · Tablas y gráficas. PHUMA pp. 7, 55, 56 y 59. 7.11 REVIEW_FULL_NATIVE_SCOPE. H11-10 · TG-G-01 · 19 ternas repetidas corregidas conservando ID. 450 ternas distintas, 450 controles positivos y mutación de barras por ID. H14-03 · plan --uni estructural, 3 actividades y 3 transferencias. H15-03 · recuperar M4, confirmar RDG_READY, CI y Pages, adjudicar por ID. 0 altas. Contract QA 52799716937, matriz 18260403639 (40+35), AP interoperable y SIM en revisión al corte previo a #451. Sin transferencia. Coste, tiempo activo y ahorro desconocidos. Proyección programada pendiente. Sin PASS de mecanismo ni dictamen docente.",
+    "history": "30 dic 2026 · ADM AP · c2melendez/desafio-gramatical · main e8dae6646cd8ec2bd25cc89559b0d259986ac7dc · ADM y STEM v2.2 · Tablas y gráficas. PHUMA pp. 7, 55, 56 y 59. 7.11 REVIEW_FULL_NATIVE_SCOPE. H11-10 · TG-G-01 · 19 ternas repetidas corregidas conservando ID. 450 ternas distintas, 450 controles positivos y mutación de barras por ID. H14-03 · plan --uni estructural, 3 actividades y 3 transferencias. H15-03 · recuperar M4, confirmar RDG_READY, CI y Pages, adjudicar por ID. 0 altas. Contract QA 52799716937, matriz 18260403639 (40+35), AP interoperable y SIM en revisión al corte previo a #451. Sin transferencia. Coste, tiempo activo y ahorro desconocidos. Proyección programada pendiente. Sin PASS de mecanismo ni dictamen docente. TG-H-01 · M4 52820335166, job 163504546007, artefacto 18270562343. Faltó summary al llegar a Conecta las ideas. Se incorporan los tres pasos y prueba directa de transición sin apoyo. Corrección candidata, revalidar en los cuatro perfiles.",
     "projection": "PENDING",
     "sources": {
       ".github/workflows/pages-docente.yml": "5f89434b6117747ffc83fe12e1f5b0f5177700d435b14b9169ed2b55d588f9bb",
@@ -15394,9 +15394,9 @@
       "src/components/review/ReviewEntry.tsx": "6fb8657ce72b3d80e17bdd0d633c03084207d36bee5d49876c0b0cd164c0295d",
       "src/lib/tables.ts": "3bd83650f7923dbb5a795ea063746c3ffde8ec508fd21bbda0a519736cf9d266",
       "src/lib/math-m3.ts": "6166667ab99f794c2d477b16054cb6a1483702a31171c984a0ba402172cf5190",
-      "src/lib/rdg/tables-candidate.ts": "55fbe75829e2df45dce13c48f74fda1c24a726c4912910edddeea141a72e24f7",
+      "src/lib/rdg/tables-candidate.ts": "3b7062010513d6b51a544cf40d568865cdd549b7d1540871fd50d1db617c654c",
       "src/lib/teacher-game-scopes.ts": "393a90d9f8b4ebab0844da63744c264d976d8e1411bb09aa313aa43d1e563bbd",
-      "src/test/rdg-tables.test.tsx": "56e0487f26407eb1bdf73db0702935ad024fb1e9bbd75e5e310dae1b959be403"
+      "src/test/rdg-tables.test.tsx": "dcd95c7ec69839a9f9727ac778e1afa9dd46aae700fb3773509f07a05c9af48a"
     },
     "source_blobs": {
       ".github/workflows/pages-docente.yml": "d415b532011ebb2b204f16fbe2f7b91233b66779",
@@ -15409,9 +15409,9 @@
       "src/components/review/ReviewEntry.tsx": "027578809e4aaaa88a2e9072961124785f022974",
       "src/lib/tables.ts": "2cf3959b628bd272dc0d65f49f11aedd32a305ee",
       "src/lib/math-m3.ts": "10eeed178ffae4dc29665f4f6ee8a4039ebd1114",
-      "src/lib/rdg/tables-candidate.ts": "e58a9cf79d402ff4d076c940619d9852f7903ea6",
+      "src/lib/rdg/tables-candidate.ts": "addef3c20ab5dfa57369557f262e91a748a25d38",
       "src/lib/teacher-game-scopes.ts": "7de51b52e42c80bbe570f91e862bd19e61fa8a54",
-      "src/test/rdg-tables.test.tsx": "9bed9aa9ab123bfcc7cc984632b145c6608c1cc6"
+      "src/test/rdg-tables.test.tsx": "dc333a6afb91bc7afcf6d87cee37fba3f0777a13"
     }
   },
   "stem_revalidation_tg_m1_20261230": {
