@@ -176,6 +176,12 @@ class VerdictTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Identidad del primer intento"):
                 self.verdict([run(run_attempt=2)])
 
+    def test_first_attempt_diagnostic_preserves_rejection(self):
+        for key, value in (("id", 2), ("run_attempt", 2), ("created_at", LATE), ("head_sha", OTHER)):
+            with self.subTest(key=key), patch.object(audit, "gh", return_value=run(**{key: value})):
+                with self.assertRaisesRegex(ValueError, "run 1 .*" + key):
+                    self.verdict([run(run_attempt=2)])
+
     def test_green_on_one_sha_does_not_hide_other_shas_or_a_failing_run(self):
         with patch.object(audit, "collection", return_value=[self.job]):
             self.assertEqual(self.verdict([run()], {SHA, OTHER}), audit.UNVERIFIED)

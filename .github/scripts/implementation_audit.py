@@ -150,10 +150,14 @@ def comments_in_window(start, end):
 def ci_state(run, end):
     if run["run_attempt"] > 1:
         original = gh(f"repos/{REPO}/actions/runs/{run['id']}/attempts/1")
-        if original["run_attempt"] != 1 or any(
-            original[key] != run[key] for key in ("id", "head_sha", "created_at")
-        ):
-            raise ValueError(f"Identidad del primer intento inconsistente: run {run['id']}")
+        expected = {key: run[key] for key in ("id", "head_sha", "created_at")}
+        expected["run_attempt"] = 1
+        mismatches = [key for key, value in expected.items() if original.get(key) != value]
+        if mismatches:
+            raise ValueError(
+                f"Identidad del primer intento inconsistente: run {run['id']} "
+                f"(campos: {', '.join(mismatches)})"
+            )
         run = original
     if run["status"] != "completed" or parse(run["updated_at"]) > end:
         return "pending"
@@ -2539,7 +2543,12 @@ def main():
     runs_new = [r for r in runs if r["_new_sha"]]
     runs_old = [r for r in runs if not r["_new_sha"]]
 
-    verdict = window_verdict(new_shas, runs, comments, end)
+    try:
+        verdict = window_verdict(new_shas, runs, comments, end)
+    except ValueError:
+        # Preserve independent receipt diagnostics. Never publish a verdict on broken identity.
+        print("REVIEW · trazabilidad local sin veredicto de ventana", *stem15_lines, sep="\n")
+        raise
 
     tg = lambda d: d.astimezone(TGU).strftime("%Y-%m-%d %H:%M")
     L = [f"### {verdict}",
