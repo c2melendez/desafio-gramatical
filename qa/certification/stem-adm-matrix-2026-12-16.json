@@ -13785,5 +13785,277 @@
         "cohort": "Probabilidad"
       }
     }
+  },
+  "dd_m1": {
+    "date": "2026-12-30",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "main",
+    "checkout": "e1883fc10804577c2d1e912a12e2a09d2bfe4598",
+    "project": "ADM",
+    "consumer": "AP",
+    "authority": "ADM 2.2 / STEM 2.2",
+    "scope": "MATEMATICAS-04/Dispersión de datos",
+    "criterion": "7.11",
+    "cohort": "caa3d65a2497810cb5820f0441c559c309701c6924b6ad42d4494e96ffe54b4a",
+    "items": 450,
+    "baseline": 0,
+    "individual_decisions": 0,
+    "planner": "REVIEW",
+    "coordinator": 52696253493,
+    "observation": {
+      "window": {
+        "line": "ADM",
+        "scope": "MATEMATICAS-04/Dispersión de datos",
+        "criterion": "C09/7.11",
+        "repository": "c2melendez/desafio-gramatical",
+        "source_kind": "REVIEWED_LOCAL_LEDGER",
+        "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
+        "before_sha": "e1883fc10804577c2d1e912a12e2a09d2bfe4598",
+        "after_sha": "e1883fc10804577c2d1e912a12e2a09d2bfe4598",
+        "start": "2026-12-30T15:46:04.791703+00:00",
+        "end": "2026-12-30T15:46:34.128570+00:00",
+        "denominator": 450,
+        "accepted_before": [],
+        "accepted_after": [],
+        "cohort_sha256": "a592d42316385085493650bb9147a6e9a5918f5df272e47c4a7c95ec28369634"
+      },
+      "diagnostic": {
+        "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+        "members": [
+          {
+            "line": "ADM",
+            "scope": "MATEMATICAS-04/Dispersión de datos",
+            "repository": "c2melendez/desafio-gramatical",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "a592d42316385085493650bb9147a6e9a5918f5df272e47c4a7c95ec28369634",
+            "denominator": 450,
+            "before_sha": "e1883fc10804577c2d1e912a12e2a09d2bfe4598",
+            "after_sha": "e1883fc10804577c2d1e912a12e2a09d2bfe4598",
+            "start": "2026-12-30T15:46:04.791703+00:00",
+            "end": "2026-12-30T15:46:34.128570+00:00",
+            "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 0.0,
+            "wall_hours": 0.008149129722222223,
+            "rate_wall": 0.0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "MEASURE",
+            "comparable_windows": 1,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 0,
+            "remaining_in_cohort": 450
+          }
+        ],
+        "pairs": [
+          {
+            "line": "ADM",
+            "scope": "MATEMATICAS-04/Dispersión de datos",
+            "criterion": "C09/7.11",
+            "decision": "MEASURE_MISSING_MEMBER"
+          }
+        ],
+        "decision": "REVIEW_SIGNALS",
+        "sac": [
+          {
+            "line": "ADM",
+            "repository": "c2melendez/desafio-gramatical",
+            "scope": "MATEMATICAS-04/Dispersión de datos",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "a592d42316385085493650bb9147a6e9a5918f5df272e47c4a7c95ec28369634",
+            "before_sha": "e1883fc10804577c2d1e912a12e2a09d2bfe4598",
+            "after_sha": "e1883fc10804577c2d1e912a12e2a09d2bfe4598",
+            "start": "2026-12-30T15:46:04.791703+00:00",
+            "end": "2026-12-30T15:46:34.128570+00:00",
+            "evidence_ref": "qa/certification/stem-adm-matrix-2026-12-16.json",
+            "signals": [],
+            "action": "MEASURE_AND_CONTINUE",
+            "continue_independent": null,
+            "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+          }
+        ]
+      },
+      "comparison": {
+        "STEM-01": [
+          "f38601dd2d2cd05bdd5550cdefb1120e6124d6d5",
+          "REVALIDACIÓN PENDIENTE"
+        ],
+        "STEM-02": [
+          "f38601dd2d2cd05bdd5550cdefb1120e6124d6d5",
+          "PARCIAL"
+        ],
+        "STEM-03": [
+          "f38601dd2d2cd05bdd5550cdefb1120e6124d6d5",
+          "PARCIAL"
+        ],
+        "STEM-04": [
+          "f38601dd2d2cd05bdd5550cdefb1120e6124d6d5",
+          "REVALIDACIÓN PENDIENTE"
+        ],
+        "STEM-05": [
+          "f38601dd2d2cd05bdd5550cdefb1120e6124d6d5",
+          "PARCIAL"
+        ],
+        "STEM-06": [
+          "f38601dd2d2cd05bdd5550cdefb1120e6124d6d5",
+          "PARCIAL"
+        ],
+        "STEM-07": [
+          "f38601dd2d2cd05bdd5550cdefb1120e6124d6d5",
+          "PARCIAL"
+        ],
+        "STEM-08": [
+          "f38601dd2d2cd05bdd5550cdefb1120e6124d6d5",
+          "PARCIAL"
+        ],
+        "STEM-09": [
+          "f38601dd2d2cd05bdd5550cdefb1120e6124d6d5",
+          "PARCIAL"
+        ],
+        "STEM-10": [
+          "f38601dd2d2cd05bdd5550cdefb1120e6124d6d5",
+          "PARCIAL"
+        ],
+        "STEM-11": [
+          "f38601dd2d2cd05bdd5550cdefb1120e6124d6d5",
+          "PARCIAL"
+        ],
+        "STEM-12": [
+          "f38601dd2d2cd05bdd5550cdefb1120e6124d6d5",
+          "PARCIAL"
+        ],
+        "STEM-13": [
+          "f38601dd2d2cd05bdd5550cdefb1120e6124d6d5",
+          "PARCIAL"
+        ],
+        "STEM-14": [
+          "f38601dd2d2cd05bdd5550cdefb1120e6124d6d5",
+          "PARCIAL"
+        ],
+        "STEM-15": [
+          "f38601dd2d2cd05bdd5550cdefb1120e6124d6d5",
+          "PARCIAL"
+        ]
+      },
+      "coordinator_branch": "main",
+      "reconciliation": "OBSERVATION_ONLY_NO_PASS_NO_REUSE",
+      "review": "INTEROPERABILITY_VERIFIED"
+    },
+    "tests": "src/test/rdg-dispersion.test.tsx · qa/certification/rdg/dispersion-games.mjs · scripts/audit-shared-review-browser.mjs",
+    "history": "30 dic 2026 · ADM AP · c2melendez/desafio-gramatical · main e1883fc10804577c2d1e912a12e2a09d2bfe4598 · ADM y STEM v2.2 · Dispersión de datos · PHUMA pp. 7, 57 y 59, calibración limitada. DD-G-01 · 450 ID previos, 400 enunciados. Se conservan los ID y se cotejan por distancias entre pares. Repaso probado en 24 alternativas. DD-05-01 · Verificar cambios en archivos compartidos con Probabilidad mediante sucesión exacta y prueba de mutación. Conservar los pendientes previos. src/test/rdg-dispersion.test.tsx · qa/certification/rdg/dispersion-games.mjs · scripts/audit-shared-review-browser.mjs. 7.11 REVIEW_FULL_NATIVE_SCOPE por grafo incompleto de Play. Revisión local completa del subtema en cada consumidor. H15-03 · MEASURE_AND_CONTINUE. Coordinador 52696253493 anterior a ambos consumidores, sin SAC comparable. Candidatos locales sin dictamen. Cotejar CI, M4 y Pages por SHA antes de E1. Sin autorización de REUSE ni PASS de mecanismo. Proyección programada pendiente.",
+    "projection": "PENDING",
+    "sources": {
+      ".github/workflows/pages-docente.yml": "382fecf7f045c956060c1aee507bd4c28e535a29c95719154695ac4e5e65834f",
+      "qa/certification/rdg/criterion-impact.mjs": "a4b13dd5aa338287a5052dcf647e3a59eec2e9cc9bc6f1d82a172d072eebfc42",
+      "qa/certification/rdg/dispersion-games.mjs": "e0c4e29bc49daa96f2a109c4708411f301f97c6d381e69f584eee7d2cfa43979",
+      "qa/certification/rdg/plans/MATEMATICAS-04-Dispersion.json": "c59203daccff867084bfbee2569c74243cb092e2f4ff0351b56d9446be670e7e",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "cb138950a621f7dac68139f7c38f53a87ef25d5bd80b89f0376816e3c79876eb",
+      "scripts/audit-shared-review-browser.mjs": "b8fb8c43e65c10b7b1c4062f24279cfbb2ade9e53cb43cc0283abe4488ff5123",
+      "scripts/rdg-shared-review-browser-entry.tsx": "47051ef1b54803473f7dff1b8157a91b3b30d1a7b6ad45df2706898ec819b731",
+      "src/components/review/ReviewEntry.tsx": "482971f0804a92b60584d86f828fc050d88574f2dd3fa62ad08aacac67b6a186",
+      "src/lib/dispersion.ts": "6587b23d6dcf2dc3106b11af15e552377ff9cc0f4cb4691e227fc5257202dd40",
+      "src/lib/math-m3.ts": "32a6b4a76ffd1c3ecc5c57c8db96abee8fdd822e821a02bd6d09a5b54a98c98d",
+      "src/lib/rdg/dispersion-candidate.ts": "be1a1d0e05191adcfa6e6ff952891dcb69bfeb9badc4cbce6ba0a78736ad8632",
+      "src/lib/teacher-game-scopes.ts": "90be35d149fa8c354cf0456df360f42629a3be3d182e5f3ab050219f5559128d",
+      "src/test/rdg-dispersion.test.tsx": "2c8cf5444d2533cdb598e5132b9a725addb732187160a878db8a375bc77614a1"
+    },
+    "source_blobs": {
+      ".github/workflows/pages-docente.yml": "9feb9a6746c854836cae03b264e6556c4e6070ee",
+      "qa/certification/rdg/criterion-impact.mjs": "ff7117f6dc65c742ba19b52afc9ecfc45712f57c",
+      "qa/certification/rdg/dispersion-games.mjs": "057589c1720631ef15e6200fc28c1dc980350847",
+      "qa/certification/rdg/plans/MATEMATICAS-04-Dispersion.json": "0e5253adbcfeacbf73d0fe1eec17d6465823c42d",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "35ed592acb6f6e91d24f3c216d3b2784a49dd216",
+      "scripts/audit-shared-review-browser.mjs": "523231b87cdd9e12ab55db7a6f05881f81483eb5",
+      "scripts/rdg-shared-review-browser-entry.tsx": "3ed2a33932dc87d9948725b5593d1db3f07aab7f",
+      "src/components/review/ReviewEntry.tsx": "927397ca0718bbe0cdf0a3ec6e789915b95587c5",
+      "src/lib/dispersion.ts": "f76f7835615b05dc2040dd5e922c14165cf5037c",
+      "src/lib/math-m3.ts": "e706f7cc7508f931a10a4b32fd42049a1f56285d",
+      "src/lib/rdg/dispersion-candidate.ts": "8e9557e5da8d33fec5be608d8cf8a49fa1559421",
+      "src/lib/teacher-game-scopes.ts": "931ba6e473ce2a1c7ca6ef97faace056b153dc5c",
+      "src/test/rdg-dispersion.test.tsx": "74d7ccdd012ddf153010426075e05e27525bb244"
+    }
+  },
+  "stem_revalidation_dd_m1_20261230": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW",
+        "receipt": "dd_m1",
+        "cohort": "Dispersión de datos"
+      },
+      "STEM-02": {
+        "decision": "REVIEW",
+        "receipt": "dd_m1",
+        "cohort": "Dispersión de datos"
+      },
+      "STEM-03": {
+        "decision": "REVIEW",
+        "receipt": "dd_m1",
+        "cohort": "Dispersión de datos"
+      },
+      "STEM-04": {
+        "decision": "REVIEW",
+        "receipt": "dd_m1",
+        "cohort": "Dispersión de datos"
+      },
+      "STEM-05": {
+        "decision": "REVIEW",
+        "receipt": "dd_m1",
+        "cohort": "Dispersión de datos"
+      },
+      "STEM-06": {
+        "decision": "REVIEW",
+        "receipt": "dd_m1",
+        "cohort": "Dispersión de datos"
+      },
+      "STEM-07": {
+        "decision": "REVIEW",
+        "receipt": "dd_m1",
+        "cohort": "Dispersión de datos"
+      },
+      "STEM-08": {
+        "decision": "REVIEW",
+        "receipt": "dd_m1",
+        "cohort": "Dispersión de datos"
+      },
+      "STEM-09": {
+        "decision": "REVIEW",
+        "receipt": "dd_m1",
+        "cohort": "Dispersión de datos"
+      },
+      "STEM-10": {
+        "decision": "REVIEW",
+        "receipt": "dd_m1",
+        "cohort": "Dispersión de datos"
+      },
+      "STEM-11": {
+        "decision": "REVIEW",
+        "receipt": "dd_m1",
+        "cohort": "Dispersión de datos"
+      },
+      "STEM-12": {
+        "decision": "REVIEW",
+        "receipt": "dd_m1",
+        "cohort": "Dispersión de datos"
+      },
+      "STEM-13": {
+        "decision": "REVIEW",
+        "receipt": "dd_m1",
+        "cohort": "Dispersión de datos"
+      },
+      "STEM-14": {
+        "decision": "REVIEW",
+        "receipt": "dd_m1",
+        "cohort": "Dispersión de datos"
+      },
+      "STEM-15": {
+        "decision": "REVIEW",
+        "receipt": "dd_m1",
+        "cohort": "Dispersión de datos"
+      }
+    }
   }
 }

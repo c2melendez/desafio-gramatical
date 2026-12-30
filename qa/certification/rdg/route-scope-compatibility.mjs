@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const dispersion = `  {
+    id: "dispersion-de-datos",
+    area: "matematicas",
+    topic: "Estadística y probabilidad",
+    title: "Dispersión de datos",
+    Preview: reviewPreview(
+      "dispersion-de-datos",
+      () => import("@/lib/rdg/dispersion-candidate").then((m) => m.DISPERSION_REVIEW),
+    ),
+  },
+`;
+  if(src.split(dispersion).length===2){
+   const prior=Buffer.from(src.replace(dispersion,""));
+   if(hash(prior)==="1c8551f78b264e4239684d10f02a92e9e46d4a79e9e29a411d0930acdb3adba4"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const probability = `  {
     id: "probabilidad",
     area: "matematicas",

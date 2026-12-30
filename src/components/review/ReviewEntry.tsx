@@ -60,6 +60,16 @@ export const teacherReviewCandidates = [
   },
   ...arithmeticReviewEntries.map(({ load, ...entry }) => ({ ...entry, Preview: reviewPreview(entry.id, load, 2) })),
   {
+    id: "dispersion-de-datos",
+    area: "matematicas",
+    topic: "Estadística y probabilidad",
+    title: "Dispersión de datos",
+    Preview: reviewPreview(
+      "dispersion-de-datos",
+      () => import("@/lib/rdg/dispersion-candidate").then((m) => m.DISPERSION_REVIEW),
+    ),
+  },
+  {
     id: "probabilidad",
     area: "matematicas",
     topic: "Estadística y probabilidad",

@@ -1,0 +1,844 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MATEMATICAS-04",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "matematicas",
+    "topic": "Estadística y probabilidad",
+    "subtopic": "Dispersión de datos"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "matematicas",
+        "topic": "Estadística y probabilidad",
+        "subtopic": "Dispersión de datos"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            7,
+            57,
+            59
+          ],
+          "finding": "El temario incluye las medidas de dispersión. Los ejercicios con salarios y edades usan desviación estándar. Rango y comparación preparan el contraste de distancias. Se explicita cuándo los datos constituyen la población completa."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-03",
+          "finding": "Reutiliza decisión registrada para ejemplos resueltos y representaciones; no nueva investigación.",
+          "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "DD-01",
+          "statement": "Interpretar la variación de un conjunto. Medir el recorrido",
+          "operation": "Localiza el mínimo y el máximo en toda la lista. El rango es el máximo menos el mínimo, no el número de valores.",
+          "depth": "Medir el recorrido",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "DD-02",
+          "statement": "Interpretar la variación de un conjunto. Comparar dos rangos",
+          "operation": "Calcula cada rango por separado. Resta el menor rango del mayor para conocer la diferencia sin mezclar los grupos.",
+          "depth": "Comparar dos rangos",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "DD-03",
+          "statement": "Interpretar la variación de un conjunto. Volver a las unidades originales",
+          "operation": "Resta la media a cada dato y eleva cada diferencia al cuadrado. Divide la suma entre el tamaño de la población y toma la raíz cuadrada.",
+          "depth": "Volver a las unidades originales",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "Localiza el mínimo y el máximo en toda la lista. El rango es el máximo menos el mínimo, no el número de valores.",
+        "Calcula cada rango por separado. Resta el menor rango del mayor para conocer la diferencia sin mezclar los grupos.",
+        "Resta la media a cada dato y eleva cada diferencia al cuadrado. Divide la suma entre el tamaño de la población y toma la raíz cuadrada."
+      ],
+      "bridges": [
+        "En 8, 2, 5 y 10, el mínimo es 2. El recorrido de 2 a 10 mide 8.",
+        "Para A (2, 3, 8) y B (9, 10, 11), los rangos son 6 y 2. Difieren en 4, aunque B tiene valores más altos.",
+        "En la población 6 y 12, la media es 9. Las diferencias son −3 y 3. La raíz del promedio de 9 y 9 es 3."
+      ],
+      "common_errors": [
+        "21 es solo el máximo.",
+        "Contaste días en lugar de medir la distancia.",
+        "Elegiste 18 como extremo, pero también hay un 21.",
+        "Comparaste los promedios.",
+        "Calculaste solo el rango de A.",
+        "Calculaste solo el rango de B.",
+        "Ese valor es la varianza, expresada en minutos cuadrados.",
+        "Calculaste la media.",
+        "Sumaste los cuadrados sin promediar ni extraer la raíz."
+      ],
+      "activities": [
+        {
+          "id": "DD-A1",
+          "objective_ids": [
+            "DD-01"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Elegir un resultado y comprobar qué mide en las unidades indicadas.",
+          "representation": "Lista textual de observaciones y cálculo explicado. Medir el recorrido",
+          "prompt": "Las temperaturas diarias en grados fueron 18, 12, 21 y 18. ¿Cuál es el rango en grados?",
+          "expected_reasoning": "De 12 a 21 hay 21 − 12 = 9 grados. Repetir 18 no cambia los extremos.",
+          "feedback": "21 es solo el máximo. Contaste días en lugar de medir la distancia. Elegiste 18 como extremo, pero también hay un 21.",
+          "help": "Busca los extremos aunque no aparezcan al inicio y al final.",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        },
+        {
+          "id": "DD-A2",
+          "objective_ids": [
+            "DD-02"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Elegir un resultado y comprobar qué mide en las unidades indicadas.",
+          "representation": "Lista textual de observaciones y cálculo explicado. Comparar dos rangos",
+          "prompt": "Los tiempos en minutos fueron A (5, 10, 15) y B (8, 10, 12). ¿En cuántos minutos difieren los rangos?",
+          "expected_reasoning": "Ambos promedios son 10. Los rangos son 15 − 5 = 10 y 12 − 8 = 4. Su diferencia es 6 minutos.",
+          "feedback": "Comparaste los promedios. Calculaste solo el rango de A. Calculaste solo el rango de B.",
+          "help": "Calcula la amplitud de cada grupo antes de compararlos.",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        },
+        {
+          "id": "DD-A3",
+          "objective_ids": [
+            "DD-03"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Elegir un resultado y comprobar qué mide en las unidades indicadas.",
+          "representation": "Lista textual de observaciones y cálculo explicado. Volver a las unidades originales",
+          "prompt": "Toda la población está formada por los tiempos de 3, 3, 7 y 7 minutos. ¿Cuál es la desviación estándar poblacional en minutos?",
+          "expected_reasoning": "La media es 5. Las cuatro diferencias al cuadrado valen 4 cada una. La varianza es 16 ÷ 4 = 4 y su raíz es 2 minutos.",
+          "feedback": "Ese valor es la varianza, expresada en minutos cuadrados. Calculaste la media. Sumaste los cuadrados sin promediar ni extraer la raíz.",
+          "help": "Usa los cuatro datos como población completa. La varianza todavía tiene unidades al cuadrado.",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        }
+      ],
+      "worked_examples": [
+        "En 8, 2, 5 y 10, el mínimo es 2. El recorrido de 2 a 10 mide 8.",
+        "Para A (2, 3, 8) y B (9, 10, 11), los rangos son 6 y 2. Difieren en 4, aunque B tiene valores más altos.",
+        "En la población 6 y 12, la media es 9. Las diferencias son −3 y 3. La raíz del promedio de 9 y 9 es 3."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "Una tienda registró ventas de 30, 25, 30, 36 y 28 unidades. ¿Cuál es el rango de ventas?",
+          "solution": "11 en las unidades indicadas.",
+          "oracle": "El menor dato es 25 y el mayor es 36. Al restar, 36 − 25 = 11.",
+          "objective_ids": [
+            "DD-01"
+          ]
+        },
+        {
+          "prompt": "Dos equipos anotaron A (12, 15, 18) y B (8, 15, 22) puntos. ¿Cuál es la diferencia absoluta entre sus rangos?",
+          "solution": "8 en las unidades indicadas.",
+          "oracle": "Los rangos son 6 y 14 puntos. La distancia entre ellos es 14 − 6 = 8 puntos.",
+          "objective_ids": [
+            "DD-02"
+          ]
+        },
+        {
+          "prompt": "Las masas de todos los paquetes de un envío son 7, 9, 10, 11 y 13 kg. ¿Cuál es la desviación estándar poblacional en kg?",
+          "solution": "2 en las unidades indicadas.",
+          "oracle": "La media es 10 kg. Los cuadrados suman 9 + 1 + 0 + 1 + 9 = 20. La raíz de 20 ÷ 5 es 2 kg.",
+          "objective_ids": [
+            "DD-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "DD-01"
+          ],
+          "operation": "Evaluar tres afirmaciones. Localiza el mínimo y el máximo en toda la lista. El rango es el máximo menos el mínimo, no el número de valores."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "DD-01"
+          ],
+          "operation": "Elegir la respuesta y verificar la medida. Localiza el mínimo y el máximo en toda la lista. El rango es el máximo menos el mínimo, no el número de valores."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "DD-01"
+          ],
+          "operation": "Calcular el paso intermedio y completar la medida. Localiza el mínimo y el máximo en toda la lista. El rango es el máximo menos el mínimo, no el número de valores."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "DD-02"
+          ],
+          "operation": "Evaluar tres afirmaciones. Calcula cada rango por separado. Resta el menor rango del mayor para conocer la diferencia sin mezclar los grupos."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "DD-02"
+          ],
+          "operation": "Elegir la respuesta y verificar la medida. Calcula cada rango por separado. Resta el menor rango del mayor para conocer la diferencia sin mezclar los grupos."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "DD-02"
+          ],
+          "operation": "Calcular el paso intermedio y completar la medida. Calcula cada rango por separado. Resta el menor rango del mayor para conocer la diferencia sin mezclar los grupos."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "DD-03"
+          ],
+          "operation": "Evaluar tres afirmaciones. Resta la media a cada dato y eleva cada diferencia al cuadrado. Divide la suma entre el tamaño de la población y toma la raíz cuadrada."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "DD-03"
+          ],
+          "operation": "Elegir la respuesta y verificar la medida. Resta la media a cada dato y eleva cada diferencia al cuadrado. Divide la suma entre el tamaño de la población y toma la raíz cuadrada."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "DD-03"
+          ],
+          "operation": "Calcular el paso intermedio y completar la medida. Resta la media a cada dato y eleva cada diferencia al cuadrado. Divide la suma entre el tamaño de la población y toma la raíz cuadrada."
+        }
+      ],
+      "acceptance": [
+        "Diseño candidato para revisión; comprobar en P1 teclado, móvil, feedback causal, apoyo voluntario, transferencia sin pistas y regreso con avance persistente.",
+        "La forma específica y la correspondencia por ID en Estudio y Simulacro siguen en REVIEW. C09 requiere comparar los bancos observables y las plazas exclusivas."
+      ],
+      "external_research": {
+        "status": "LIMITADA",
+        "searches": [
+          {
+            "query": "https://www.mathsisfun.com/data/standard-deviation.html",
+            "date": "2026-12-30",
+            "channel": "Lectura web parcial directa",
+            "results_reviewed": 1,
+            "finding": "Para una población completa, promediar las distancias al cuadrado da la varianza. Al extraer su raíz se recupera la unidad original."
+          }
+        ],
+        "resources": [
+          {
+            "id": "dd-base",
+            "url": "https://www.mathsisfun.com/data/standard-deviation.html",
+            "title": "Standard Deviation and Variance",
+            "producer": "Math is Fun",
+            "lineage": "math-is-fun",
+            "kind": "APUNTES",
+            "scope": "DISCIPLINAR",
+            "access": "PARCIAL",
+            "locator": "Ejemplo de alturas, cálculo de la media y de la varianza",
+            "finding": "Para una población completa, promediar las distancias al cuadrado da la varianza. Al extraer su raíz se recupera la unidad original.",
+            "quality": "Referencia escolar de acceso público para contrastar el razonamiento.",
+            "limitations": "Consulta parcial. No establece cupos, nivel oficial ni aprobación de PHUMA.",
+            "decision": "REFUERZA"
+          }
+        ],
+        "coverage_note": "Guía UNAH y contraste conceptual externo. Sin equiparar demanda exacta ni dificultad empírica.",
+        "stop_reason": "Se conservan tres operaciones distintas y verificables con datos completos. No se atribuye calibración empírica.",
+        "limitations": "No hay inferencia sobre frecuencia, equivalencia de niveles ni eficacia. La fuente secundaria se usa solo para corroborar fundamentos.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "dd-base"
+            ],
+            "operation": "Interpretar la variación de un conjunto. Medir el recorrido",
+            "reasoning_steps": "Localiza el mínimo y el máximo en toda la lista. El rango es el máximo menos el mínimo, no el número de valores.",
+            "prerequisites": "Comparar y restar cantidades de igual unidad.",
+            "representations": "Lista textual de observaciones y cálculo explicado. Medir el recorrido",
+            "reading_load": "Breve; mayor cuando hay dos observaciones y se debe acotar la conclusión.",
+            "distractors": "21 es solo el máximo. Contaste días en lugar de medir la distancia. Elegiste 18 como extremo, pero también hay un 21.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "En 8, 2, 5 y 10, el mínimo es 2. El recorrido de 2 a 10 mide 8.",
+            "decision": "El rango introduce la variabilidad. La desviación estándar considera cada observación y exige definir la población."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "dd-base"
+            ],
+            "operation": "Interpretar la variación de un conjunto. Comparar dos rangos",
+            "reasoning_steps": "Calcula cada rango por separado. Resta el menor rango del mayor para conocer la diferencia sin mezclar los grupos.",
+            "prerequisites": "Reconocer extremos y restar rangos sin mezclar grupos.",
+            "representations": "Lista textual de observaciones y cálculo explicado. Comparar dos rangos",
+            "reading_load": "Breve; mayor cuando hay dos observaciones y se debe acotar la conclusión.",
+            "distractors": "Comparaste los promedios. Calculaste solo el rango de A. Calculaste solo el rango de B.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Para A (2, 3, 8) y B (9, 10, 11), los rangos son 6 y 2. Difieren en 4, aunque B tiene valores más altos.",
+            "decision": "El rango introduce la variabilidad. La desviación estándar considera cada observación y exige definir la población."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "dd-base"
+            ],
+            "operation": "Interpretar la variación de un conjunto. Volver a las unidades originales",
+            "reasoning_steps": "Resta la media a cada dato y eleva cada diferencia al cuadrado. Divide la suma entre el tamaño de la población y toma la raíz cuadrada.",
+            "prerequisites": "Calcular medias, cuadrados y raíces sencillas.",
+            "representations": "Lista textual de observaciones y cálculo explicado. Volver a las unidades originales",
+            "reading_load": "Breve; mayor cuando hay dos observaciones y se debe acotar la conclusión.",
+            "distractors": "Ese valor es la varianza, expresada en minutos cuadrados. Calculaste la media. Sumaste los cuadrados sin promediar ni extraer la raíz.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "En la población 6 y 12, la media es 9. Las diferencias son −3 y 3. La raíz del promedio de 9 y 9 es 3.",
+            "decision": "El rango introduce la variabilidad. La desviación estándar considera cada observación y exige definir la población."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "DD-01"
+            ],
+            "resource_ids": [
+              "dd-base"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Localiza el mínimo y el máximo en toda la lista. El rango es el máximo menos el mínimo, no el número de valores. Comprobar las unidades y distinguir centro de dispersión."
+          },
+          {
+            "objective_ids": [
+              "DD-02"
+            ],
+            "resource_ids": [
+              "dd-base"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Calcula cada rango por separado. Resta el menor rango del mayor para conocer la diferencia sin mezclar los grupos. Comprobar las unidades y distinguir centro de dispersión."
+          },
+          {
+            "objective_ids": [
+              "DD-03"
+            ],
+            "resource_ids": [
+              "dd-base"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Resta la media a cada dato y eleva cada diferencia al cuadrado. Divide la suma entre el tamaño de la población y toma la raíz cuadrada. Comprobar las unidades y distinguir centro de dispersión."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-03",
+            "study_type": "Guía práctica WWC; página de recomendaciones consultada.",
+            "population": "K–12 y postsecundaria; tamaños individuales no verificados.",
+            "context": "Ciencias y otras áreas de alto contenido.",
+            "findings": "Evidencia moderada para ejemplos alternados y gráficos con explicaciones; mínima para preguntas previas; fuerte para recuperación y preguntas explicativas.",
+            "contradictions": "No se verificaron estudios individuales ni contradicciones; recomendaciones de fuerza distinta.",
+            "confidence": "Moderada para decisión general, no eficacia ADM.",
+            "topic": "Ejemplos y representaciones.",
+            "decision": "Reutilizar la evidencia consultada el 2026-12-03 para ejemplos, representaciones y retirada de ayudas; no inferir eficacia de Operaciones.",
+            "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "DD-01-familia",
+            "objective_ids": [
+              "DD-01"
+            ],
+            "observable": "Interpretar la variación de un conjunto. Medir el recorrido",
+            "depth": "Localiza el mínimo y el máximo en toda la lista. El rango es el máximo menos el mínimo, no el número de valores.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "Localiza el mínimo y el máximo en toda la lista. El rango es el máximo menos el mínimo, no el número de valores.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "21 es solo el máximo. Contaste días en lugar de medir la distancia. Elegiste 18 como extremo, pero también hay un 21.",
+            "worked_example": "En 8, 2, 5 y 10, el mínimo es 2. El recorrido de 2 a 10 mide 8.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "El menor dato es 25 y el mayor es 36. Al restar, 36 − 25 = 11.",
+            "transfer": "DD-T1",
+            "review": "Busca los extremos aunque no aparezcan al inicio y al final.",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Comparar extremos y distancias a la media ayuda a distinguir dispersión de tendencia central.",
+            "indicator": "Resolver el nuevo escenario sin ayudas y justificar las unidades.",
+            "representation": "Lista textual de observaciones y cálculo explicado. Medir el recorrido",
+            "representation_limit": "La relación completa debe quedar en texto para que la decisión no dependa del tamaño de pantalla.",
+            "sequence_rationale": "Comparar evidencia, modelar la justificación, practicar y probar en otro contexto sin apoyos.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Comparar y restar cantidades de igual unidad.",
+                "depth": "Reconocimiento",
+                "provenance": "DD-A1",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "Localiza el mínimo y el máximo en toda la lista. El rango es el máximo menos el mínimo, no el número de valores.",
+                "depth": "Comprensión",
+                "provenance": "DD-A1"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "En 8, 2, 5 y 10, el mínimo es 2. El recorrido de 2 a 10 mide 8.",
+                "depth": "Contraste",
+                "provenance": "DD-A1"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Las temperaturas diarias en grados fueron 18, 12, 21 y 18. ¿Cuál es el rango en grados?",
+                "depth": "Aplicación",
+                "provenance": "DD-A1"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "Una tienda registró ventas de 30, 25, 30, 36 y 28 unidades. ¿Cuál es el rango de ventas?",
+                "depth": "Transferencia",
+                "provenance": "DD-A1"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "DD-A1",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "DD-A1",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "DD-A1",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "DD-A1",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Separa la lectura de las observaciones y la interpretación de la medida.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Dos pasos de texto opcionales, primero el criterio y luego un ejemplo resuelto. Se retiran en transferencia.",
+                "learning": "Separa la lectura de las observaciones y la interpretación de la medida.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Separa la lectura de las observaciones y la interpretación de la medida.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "matriz",
+            "selection_reason": "Reutiliza el organizador de Célula y Genética para distinguir observaciones con un equivalente textual y sin añadir pasos al caso autónomo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          },
+          {
+            "id": "DD-02-familia",
+            "objective_ids": [
+              "DD-02"
+            ],
+            "observable": "Interpretar la variación de un conjunto. Comparar dos rangos",
+            "depth": "Calcula cada rango por separado. Resta el menor rango del mayor para conocer la diferencia sin mezclar los grupos.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "Calcula cada rango por separado. Resta el menor rango del mayor para conocer la diferencia sin mezclar los grupos.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "Comparaste los promedios. Calculaste solo el rango de A. Calculaste solo el rango de B.",
+            "worked_example": "Para A (2, 3, 8) y B (9, 10, 11), los rangos son 6 y 2. Difieren en 4, aunque B tiene valores más altos.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "Los rangos son 6 y 14 puntos. La distancia entre ellos es 14 − 6 = 8 puntos.",
+            "transfer": "DD-T2",
+            "review": "Calcula la amplitud de cada grupo antes de compararlos.",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Comparar extremos y distancias a la media ayuda a distinguir dispersión de tendencia central.",
+            "indicator": "Resolver el nuevo escenario sin ayudas y justificar las unidades.",
+            "representation": "Lista textual de observaciones y cálculo explicado. Comparar dos rangos",
+            "representation_limit": "La relación completa debe quedar en texto para que la decisión no dependa del tamaño de pantalla.",
+            "sequence_rationale": "Comparar evidencia, modelar la justificación, practicar y probar en otro contexto sin apoyos.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer extremos y restar rangos sin mezclar grupos.",
+                "depth": "Reconocimiento",
+                "provenance": "DD-A2",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "Calcula cada rango por separado. Resta el menor rango del mayor para conocer la diferencia sin mezclar los grupos.",
+                "depth": "Comprensión",
+                "provenance": "DD-A2"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Para A (2, 3, 8) y B (9, 10, 11), los rangos son 6 y 2. Difieren en 4, aunque B tiene valores más altos.",
+                "depth": "Contraste",
+                "provenance": "DD-A2"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Los tiempos en minutos fueron A (5, 10, 15) y B (8, 10, 12). ¿En cuántos minutos difieren los rangos?",
+                "depth": "Aplicación",
+                "provenance": "DD-A2"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "Dos equipos anotaron A (12, 15, 18) y B (8, 15, 22) puntos. ¿Cuál es la diferencia absoluta entre sus rangos?",
+                "depth": "Transferencia",
+                "provenance": "DD-A2"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "DD-A2",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "DD-A2",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "DD-A2",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "DD-A2",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Separa la lectura de las observaciones y la interpretación de la medida.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Dos pasos de texto opcionales, primero el criterio y luego un ejemplo resuelto. Se retiran en transferencia.",
+                "learning": "Separa la lectura de las observaciones y la interpretación de la medida.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Separa la lectura de las observaciones y la interpretación de la medida.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "matriz",
+            "selection_reason": "Reutiliza el organizador de Célula y Genética para distinguir observaciones con un equivalente textual y sin añadir pasos al caso autónomo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          },
+          {
+            "id": "DD-03-familia",
+            "objective_ids": [
+              "DD-03"
+            ],
+            "observable": "Interpretar la variación de un conjunto. Volver a las unidades originales",
+            "depth": "Resta la media a cada dato y eleva cada diferencia al cuadrado. Divide la suma entre el tamaño de la población y toma la raíz cuadrada.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "Resta la media a cada dato y eleva cada diferencia al cuadrado. Divide la suma entre el tamaño de la población y toma la raíz cuadrada.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "Ese valor es la varianza, expresada en minutos cuadrados. Calculaste la media. Sumaste los cuadrados sin promediar ni extraer la raíz.",
+            "worked_example": "En la población 6 y 12, la media es 9. Las diferencias son −3 y 3. La raíz del promedio de 9 y 9 es 3.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "La media es 10 kg. Los cuadrados suman 9 + 1 + 0 + 1 + 9 = 20. La raíz de 20 ÷ 5 es 2 kg.",
+            "transfer": "DD-T3",
+            "review": "Usa los cuatro datos como población completa. La varianza todavía tiene unidades al cuadrado.",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Comparar extremos y distancias a la media ayuda a distinguir dispersión de tendencia central.",
+            "indicator": "Resolver el nuevo escenario sin ayudas y justificar las unidades.",
+            "representation": "Lista textual de observaciones y cálculo explicado. Volver a las unidades originales",
+            "representation_limit": "La relación completa debe quedar en texto para que la decisión no dependa del tamaño de pantalla.",
+            "sequence_rationale": "Comparar evidencia, modelar la justificación, practicar y probar en otro contexto sin apoyos.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Calcular medias, cuadrados y raíces sencillas.",
+                "depth": "Reconocimiento",
+                "provenance": "DD-A3",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "Resta la media a cada dato y eleva cada diferencia al cuadrado. Divide la suma entre el tamaño de la población y toma la raíz cuadrada.",
+                "depth": "Comprensión",
+                "provenance": "DD-A3"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "En la población 6 y 12, la media es 9. Las diferencias son −3 y 3. La raíz del promedio de 9 y 9 es 3.",
+                "depth": "Contraste",
+                "provenance": "DD-A3"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Toda la población está formada por los tiempos de 3, 3, 7 y 7 minutos. ¿Cuál es la desviación estándar poblacional en minutos?",
+                "depth": "Aplicación",
+                "provenance": "DD-A3"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "Las masas de todos los paquetes de un envío son 7, 9, 10, 11 y 13 kg. ¿Cuál es la desviación estándar poblacional en kg?",
+                "depth": "Transferencia",
+                "provenance": "DD-A3"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "DD-A3",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "DD-A3",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "DD-A3",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "DD-A3",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Separa la lectura de las observaciones y la interpretación de la medida.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Dos pasos de texto opcionales, primero el criterio y luego un ejemplo resuelto. Se retiran en transferencia.",
+                "learning": "Separa la lectura de las observaciones y la interpretación de la medida.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Separa la lectura de las observaciones y la interpretación de la medida.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "matriz",
+            "selection_reason": "Reutiliza el organizador de Célula y Genética para distinguir observaciones con un equivalente textual y sin añadir pasos al caso autónomo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
