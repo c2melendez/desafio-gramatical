@@ -1936,11 +1936,27 @@ def observe_ip_e1(root):
     return observe_reading_e1(root, "Idea principal", "ip_c09_e1", 27)
 
 
+def observe_bm_e1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["bm_c09_e1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "f7ea9e61bfc53dd7c06cca2a202e5953712b89c5aaae5647824f4a5b62a561bb":
+            return "REVIEW"
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError):
+        return "REVIEW"
+    return observe_reading_e1(root, "Biomoléculas", "bm_c09_e1", 18)
+
+
 def observe_bm_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["bm_m1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != 'a7fad0cd72348a1fc7a0c5812b4f3ad8bde4192ed610ebca0b071f607412f4cb':
             return "REVIEW"
+        repair = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["stem_revalidation_bm_cas_324d1fbd"]
+        if hashlib.sha256(json.dumps(repair, sort_keys=True).encode()).hexdigest() != "9e345b3c47781a75969492b59c0c0ece675ec70e4db1c0fcb9fab62d6425e6af":
+            return "REVIEW"
+        if ref["sources"].get(repair["source"]) != repair["old_sha256"]:
+            return "REVIEW"
+        ref["sources"][repair["source"]] = repair["new_sha256"]
         if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
             return "REVIEW"
         return "MATCHED"
@@ -1954,12 +1970,27 @@ def bm_successor(root, pins, blobs=False):
         changes["qa/certification/rdg/test-incremental-index.mjs"] = ("14b777921665f1a95227557c9b3abc58b9655756", "98180af277070b55862f542d43c5864887a914d7")
     if blobs == False:
         changes["qa/certification/rdg/test-incremental-index.mjs"] = ("81d7d803a70dfc50f2a459c0c3e627f727555d44e57d7694947b942e1bff0787", "3dbea14af299de2a08b3f468571785f2f78f6fdb6403a2720739407b7450f36e")
+    if not blobs:
+        changes["qa/certification/rdg/incremental-index.mjs"] = ("60de87ee36544ed67b0fa5d910d6420380d1c64cd65c28c4f991ed27b9bd8bd2", "040f0350704815550a667409dba7076e49f2c86b802cee8bb16d155953df2cf3")
+    if not blobs:
+        changes["qa/certification/rdg/vocabulary-r242.mjs"] = ("4c5d21c45587d9e363b59fd85c9ba554bf26552a30cc2a04e974da576c89bb7c", "118b2c80932f4ad60d83d755415de17e6f3f9fd8f8c0d2ede2da91b1d37f60dc")
+    if not blobs:
+        changes["qa/certification/rdg/continuity-v244.json"] = ("2d5eb4ec099732d35c22840a6eaaf37a108c280530669d3518cfbd805c912996", "b25fb33a32a2f4dc863da30cd235cea6ec3465a8e1b79ba60c3c18c68b824186")
+    if blobs:
+        changes["qa/certification/rdg/incremental-index.mjs"] = ("62bb5146a2de67f308aedee822b213d5f79b799b", "0b04f3ec75b9a1e3ec27bf40cb6c6eec938496a7")
+    if blobs:
+        changes["qa/certification/rdg/vocabulary-r242.mjs"] = ("185adda0a628c6ebf7a253c3847187073a53a009", "b96fc2e37d5ad82f76ef922f382e010e38c65f3c")
+    if blobs:
+        changes["qa/certification/rdg/continuity-v244.json"] = ("cbb39c8ce565c239a5a15d368ee22bcc506b4c89", "f50a02268fd565274fa4d7f777145aebb2958d7b")
     if observe_bm_m1(root) != "MATCHED":
         return pins
     result = dict(pins)
     for name, (old, new) in changes.items():
         if result.get(name) == old:
             result[name] = new
+    test = "qa/certification/rdg/test-incremental-index.mjs"
+    if result.get(test) == ("98180af277070b55862f542d43c5864887a914d7" if blobs else "3dbea14af299de2a08b3f468571785f2f78f6fdb6403a2720739407b7450f36e"):
+        result[test] = "05b5c5192dc866358ed9f0cd887edcdd98779279" if blobs else "b2ba681b908a6d58d166ce24467f6239e48d36f443a5fa86696d438c4ba1fc77"
     return result
 
 
@@ -1970,7 +2001,7 @@ def observe_co_m1(root):
             return "REVIEW"
         pins = dict(ref["sources"])
         for key, (before, after) in {'qa/certification/rdg/continuity-v244.json': ('af3a20b30523f6d31b3bc4990e3aa5f2fd30f18e028c84e1d6a8d1fb4ed00073', '2d5eb4ec099732d35c22840a6eaaf37a108c280530669d3518cfbd805c912996'), 'qa/certification/rdg/incremental-index.mjs': ('0c9a36c78075be2406e76ec3b021ff00db15ae90e16d86b964123fa2a899a824', '60de87ee36544ed67b0fa5d910d6420380d1c64cd65c28c4f991ed27b9bd8bd2'), 'qa/certification/rdg/vocabulary-r242.mjs': ('d279ca2bbef129016261797e04488cc3e21f70aa6bb79d65ebb44a7a3da13af9', '4c5d21c45587d9e363b59fd85c9ba554bf26552a30cc2a04e974da576c89bb7c')}.items():
-            if pins.get(key) == before and hashlib.sha256(stem09_bytes(root, key)).hexdigest() == after:
+            if pins.get(key) == before and hashlib.sha256(stem09_bytes(root, key)).hexdigest() == bm_successor(root, {key: after})[key]:
                 pins[key] = after
         if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in bm_successor(root, pins).items()):
             return "REVIEW"
@@ -2189,7 +2220,7 @@ def observe_reading_e1(root, subtopic, key, quota):
             pins[index] = "6a714b31d22d865780d279943759b4e32c2af80c"
         if pins.get("qa/certification/rdg/incremental-index.mjs") == "6a714b31d22d865780d279943759b4e32c2af80c":
             pins["qa/certification/rdg/incremental-index.mjs"] = "a8cfadf7b6def20abffd8722dba098b4e1181a01"
-        if pins.get("qa/certification/rdg/vocabulary-r242.mjs") == "3537a28271c8b2aec0e5d6115925da783d0ac408" and stem09_blob(root, "qa/certification/rdg/vocabulary-r242.mjs") in ("ff2869ba04415bd9ca82fce9cdbde6dca5a068df", "0deb463c237762a114dcfa64ae123f9bd42cd157",  "0490e6e870f1f14028410df617e7f211b7bc6e09", "e86488d242219f982da38c7cb39104cc991029a7", "185adda0a628c6ebf7a253c3847187073a53a009"):
+        if pins.get("qa/certification/rdg/vocabulary-r242.mjs") == "3537a28271c8b2aec0e5d6115925da783d0ac408" and stem09_blob(root, "qa/certification/rdg/vocabulary-r242.mjs") in ("ff2869ba04415bd9ca82fce9cdbde6dca5a068df", "0deb463c237762a114dcfa64ae123f9bd42cd157",  "0490e6e870f1f14028410df617e7f211b7bc6e09", "e86488d242219f982da38c7cb39104cc991029a7", "185adda0a628c6ebf7a253c3847187073a53a009", "b96fc2e37d5ad82f76ef922f382e010e38c65f3c"):
             pins["qa/certification/rdg/vocabulary-r242.mjs"] = "ff2869ba04415bd9ca82fce9cdbde6dca5a068df"
         if pins.get("qa/certification/rdg/main-idea-r244.mjs") == "c85c2be3918858eda1c7e876c3b3c4bc3f77d24a" and stem09_blob(root, "qa/certification/rdg/main-idea-r244.mjs") == "b09181a9b66163f241553e8de40625926d90b195":
             pins["qa/certification/rdg/main-idea-r244.mjs"] = "b09181a9b66163f241553e8de40625926d90b195"
@@ -2488,6 +2519,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_play_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
+    stem15_lines.append("H15-03 · Biomoléculas E1 · " + observe_bm_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · Biomoléculas M1 · " + observe_bm_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Corrección E1 · " + observe_co_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · Corrección M1 · " + observe_co_m1(Path(".")) + " · sin dictamen.")

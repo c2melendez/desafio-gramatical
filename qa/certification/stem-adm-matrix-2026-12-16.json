@@ -11496,5 +11496,290 @@
       "active_academic_hours": null
     },
     "coordinator_review": "REVIEW, sin transferencia. STEM-01/04 pendientes de revalidación. Contrato interoperable."
+  },
+  "bm_c09_e1": {
+    "date": "2026-12-29",
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "consumer": "AP",
+    "branch": "adm/bm-m2-7ec15af0",
+    "observed_sha": "7ec15af03d89a60f44569e82ef6992d4ec22d91e",
+    "authority": "ADM/STEM v2.2",
+    "scope": "NATURALES-01-BIOMOLECULAS",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "receipt": "qa/certification/evidence/ADM-NATURALES-01-bm-c09-pages-e1.json",
+    "sha256": "1bb1e90ff0a83e46b5db51ac11b85387d5db5f3a68dd407814aec480d5dc3de7",
+    "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e",
+    "checkout": "7ec15af03d89a60f44569e82ef6992d4ec22d91e",
+    "ci": 52683599982,
+    "pages": 52685024072,
+    "artifact": 18213403003,
+    "baseline": 0,
+    "queue": [
+      450,
+      0
+    ],
+    "new_pass": 450,
+    "publication_delta": 0,
+    "coordinator": "52677292185 / 18210667304 · 40 + 35 únicos, bilateral REVIEW, SIM anterior",
+    "pace": "MEASURE_AND_CONTINUE",
+    "finding": "29 dic 2026 · ADM AP · adm/bm-m2-7ec15af0 sobre 7ec15af03d89a60f44569e82ef6992d4ec22d91e · ADM y STEM v2.2 · H11-10/H14-03/H15-03 · Biomoléculas. 7.11 REVIEW_FULL_NATIVE_SCOPE. M0 y STEM-05 revalidados. 52685653028 detectó truncamiento en el traslado de continuity-v244.json. Se restituyó el JSON completo y se contrastó el linaje exacto de Corrección tras 52685653082. Se corrigió el inventario actual de 0 a 450 huellas coincidentes en incremental-index.mjs mediante el proveedor de Naturales. Rechazo de clave, marcador, ID faltante y huella alterada. CI 52683599982 y Pages 52685024072 coinciden. Cola 450 → 0 al integrar. MEASURE_AND_CONTINUE hasta la adjudicación, tiempo activo, ahorro y coste desconocidos. Proyección automática pendiente. Mantener examen inactivo y separar la evaluación humana.",
+    "projection": "PENDING",
+    "tests": "src/test/biomolecules-c09.test.ts",
+    "measurement": {
+      "line": "ADM",
+      "scope": "Biomoléculas",
+      "repository": "c2melendez/desafio-gramatical",
+      "criterion": "Juegos A-H 7.11",
+      "cohort_sha256": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e",
+      "denominator": 450,
+      "before_sha": "aa51a70013c48068b2e84e30dc97a1a2d125cc45",
+      "after_sha": "7ec15af03d89a60f44569e82ef6992d4ec22d91e",
+      "start": "2026-12-30T04:53:17.5609149Z",
+      "end": "2026-12-30T05:16:46Z",
+      "evidence_ref": "qa/certification/rdg/bm-review.mjs",
+      "added": 0,
+      "revoked": 0,
+      "net": 0,
+      "coverage": 0.0,
+      "wall_hours": 0.39123307944444446,
+      "rate_wall": 0.0,
+      "rate_active": null,
+      "baseline": null,
+      "rate_basis": "rate_wall",
+      "signals": [],
+      "decision": "MEASURE",
+      "comparable_windows": 1,
+      "history_boundary": "START_OF_HISTORY",
+      "accepted_count": 0,
+      "remaining_in_cohort": 450
+    },
+    "sac": {
+      "line": "ADM",
+      "repository": "c2melendez/desafio-gramatical",
+      "scope": "Biomoléculas",
+      "criterion": "Juegos A-H 7.11",
+      "cohort_sha256": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e",
+      "before_sha": "aa51a70013c48068b2e84e30dc97a1a2d125cc45",
+      "after_sha": "7ec15af03d89a60f44569e82ef6992d4ec22d91e",
+      "start": "2026-12-30T04:53:17.5609149Z",
+      "end": "2026-12-30T05:16:46Z",
+      "evidence_ref": "qa/certification/rdg/bm-review.mjs",
+      "signals": [],
+      "action": "MEASURE_AND_CONTINUE",
+      "continue_independent": null,
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+    },
+    "coordinator_sample": {
+      "run": 52677292185,
+      "artifact": 18210017707,
+      "observed_at": "2026-12-30T04:18:57.834172+00:00",
+      "summary": {
+        "c2melendez/desafio-gramatical": {
+          "coverage_status": "COMPLETE_SAMPLE",
+          "observed_runs": 5,
+          "unobserved_runs": 0,
+          "distinct_heads": 5,
+          "failed_runs": 2,
+          "run_outcomes": {
+            "failure": 2,
+            "success": 3
+          },
+          "job_runner_seconds_by_outcome": {
+            "success": 3742.0,
+            "failure": 901.0
+          },
+          "runner_seconds": 4643.0,
+          "failed_job_seconds": 901.0,
+          "non_success_run_runner_seconds": 1921.0,
+          "active_academic_hours": null
+        },
+        "c2melendez/academia-paa-phuma": {
+          "coverage_status": "COMPLETE_SAMPLE",
+          "observed_runs": 5,
+          "unobserved_runs": 0,
+          "distinct_heads": 5,
+          "failed_runs": 0,
+          "run_outcomes": {
+            "success": 5
+          },
+          "job_runner_seconds_by_outcome": {
+            "success": 3250.0
+          },
+          "runner_seconds": 3250.0,
+          "failed_job_seconds": 0,
+          "non_success_run_runner_seconds": 0,
+          "active_academic_hours": null
+        },
+        "c2melendez/Academia_Play": {
+          "coverage_status": "COMPLETE_SAMPLE",
+          "observed_runs": 5,
+          "unobserved_runs": 0,
+          "distinct_heads": 4,
+          "failed_runs": 0,
+          "run_outcomes": {
+            "success": 5
+          },
+          "job_runner_seconds_by_outcome": {
+            "success": 1716.0
+          },
+          "runner_seconds": 1716.0,
+          "failed_job_seconds": 0,
+          "non_success_run_runner_seconds": 0,
+          "active_academic_hours": null
+        }
+      }
+    },
+    "continuity": "Verificar integración, proyección y recibos de cada consumidor. Mantener docente y empírico pendientes.",
+    "pair_sha256": "ec597555856e724f566ca126d9eff152397e36a16a0b055757d531f64845ebe2",
+    "source_blobs": {
+      ".github/workflows/pages-docente.yml": "7743ca0e0ef70c7d78efec6d63cddba9ffb141a1",
+      "qa/certification/rdg/bm-review.mjs": "87db638e66a643213febbc80f95defeca9bda64d",
+      "qa/certification/rdg/criterion-impact.mjs": "c0de9cb68aa6e4422aa06321cb36ed73e4597bda",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "d22e2ed7e0787011a8e8f337e5b30a86f76e3368",
+      "scripts/audit-shared-review-browser.mjs": "cfa7f61c433cd8f89133fd2a1d474594183111cf",
+      "scripts/rdg-shared-review-browser-entry.tsx": "1d741f0e4917a66f1daa337cf72edf9592decef9",
+      "src/components/review/ReviewEntry.tsx": "7ca181117d43216af61f894fb590649cbb19a931",
+      "src/lib/biomolecules.ts": "c9515fc23d79a0e9aef7a0d7adb8f0146ef2562d",
+      "src/lib/rdg/biomolecules-candidate.ts": "b30d308314141a71fb38827ac2ce98f75016af74",
+      "src/lib/science-ge-provider.ts": "cdc238e0a1dec3ea15e1da97d880bd2ef137f702",
+      "src/lib/teacher-game-scopes.ts": "f9e5057b3b6df176f1ac6d8c002600577f094131",
+      "src/components/games/ScienceExerciseCard.tsx": "a2c4a4cc96b506185f741df957b446b66a0324fc",
+      "src/components/review/SharedReview.tsx": "5ae6fcb1174ee6c2e991cf3830bcb65e2096f3fb",
+      "qa/certification/rdg/test-incremental-index.mjs": "98180af277070b55862f542d43c5864887a914d7",
+      "package.json": "82fe36a0ceaf9b10cffbeb292a3b7cad8ce350b9",
+      "bun.lock": "87f3833f14b3306cbf780d95f8c82ac6df292ed9",
+      "src/test/biomolecules-c09.test.ts": "612f572ba3782837ab8c136cb12a6bfc42907534",
+      "qa/certification/rdg/incremental-index.mjs": "0b04f3ec75b9a1e3ec27bf40cb6c6eec938496a7",
+      "qa/certification/rdg/vocabulary-r242.mjs": "b96fc2e37d5ad82f76ef922f382e010e38c65f3c",
+      "qa/certification/rdg/bm-admission.mjs": "69979a50c1be5298c5fde649208dfceaf86e4cf1",
+      "qa/certification/rdg/evidence/NATURALES-01-Biomoleculas-450-pass.json": "8abde54e4051f01816738d045c7b7180e250e4c5",
+      "qa/certification/rdg/selections/NATURALES-01-Biomoleculas-450.json": "42e8f981e78af84149bb3506380ce2d07643cf88",
+      "qa/certification/rdg/contracts/NATURALES-01-Biomoleculas-R1.json": "a0de26c7cb21e7ecd52342def4ae5165df1b3730",
+      "qa/certification/rdg/evidence/NATURALES-01-Biomoleculas-R1-pages.json": "6c542e829e9cc84fea75ccb89dc442bd40a4e11a"
+    }
+  },
+  "stem_revalidation_bm_c09_7ec15af0": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-02": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-03": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-04": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-06": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-07": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-08": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-12": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-13": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
+      }
+    }
+  },
+  "stem_revalidation_bm_cas_324d1fbd": {
+    "observation": "29 dic 2026 · ADM Play · c2melendez/desafio-gramatical · adm/bm-m2-7ec15af0 · 324d1fbdd1a4e51b684e3d7beeb4894f3e472806 · ADM y STEM v2.2 · H15-03 / VIGENCIA-STEM-001. Biomoléculas M2, 7.11 DIAGNOSE → RUN. Job 163051306664 de 52685979596. El lector posterior al CAS falló con ENOBUFS al superar 1 MiB. El checkpoint de 1.126.618 bytes se leyó íntegro con el mismo límite de 32 MiB que usa el escritor. Se verificaron bytes, lectura pequeña y rechazo de objeto ausente. Revalidar el control de escritor canónico STEM-06 y la cola completa en CI. El remedio no cambia las decisiones ni el examen. PAA #444 integrado en f9ba8b97. Sin tasa SAC comparable. Proyección con contract QA 52687228175, artefacto 18214592184, previa a esta integración.",
+    "source": "qa/certification/rdg/test-incremental-index.mjs",
+    "old_sha256": "3dbea14af299de2a08b3f468571785f2f78f6fdb6403a2720739407b7450f36e",
+    "new_sha256": "b2ba681b908a6d58d166ce24467f6239e48d36f443a5fa86696d438c4ba1fc77",
+    "old_blob": "98180af277070b55862f542d43c5864887a914d7",
+    "new_blob": "05b5c5192dc866358ed9f0cd887edcdd98779279",
+    "job": 163051306664,
+    "run": 52685979596,
+    "checkout": "324d1fbdd1a4e51b684e3d7beeb4894f3e472806",
+    "mechanisms": {
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "Biomoléculas 450"
+      },
+      "STEM-06": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "Biomoléculas 450"
+      },
+      "STEM-08": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "Biomoléculas 450"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "Biomoléculas 450"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "Biomoléculas 450"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "Biomoléculas 450"
+      }
+    },
+    "new_pass": 0
   }
 }

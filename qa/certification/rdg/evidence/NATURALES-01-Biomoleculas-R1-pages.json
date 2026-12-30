@@ -1,0 +1,98 @@
+{
+  "authority": "OBSERVED_PUBLISHED_REVIEW_WITH_NATIVE_M4_AND_BILATERAL_VISIBLE_SCREEN_NO_PASS",
+  "checkout": "7ec15af03d89a60f44569e82ef6992d4ec22d91e",
+  "scope": {
+    "area": "naturales",
+    "topic": "Biología",
+    "subtopic": "Biomoléculas"
+  },
+  "publication": {
+    "run": 52685024072,
+    "build_job": 163047970333,
+    "deploy_job": 163048960751,
+    "marker": "7ec15af03d89a60f44569e82ef6992d4ec22d91e",
+    "pages_artifact": 18213403003,
+    "pages_artifact_sha256": "5169ac996fd79a0ff6a286807d4cf2e511eeb176c43feb72f2a7fe39b004ed32"
+  },
+  "ci": {
+    "run": 52683599982,
+    "checkout": "7ec15af03d89a60f44569e82ef6992d4ec22d91e",
+    "conclusion": "success"
+  },
+  "M4": {
+    "run": 52683599982,
+    "job": 163043557043,
+    "artifact": 18212129110,
+    "profiles": [
+      {
+        "scope": "biomolecules",
+        "engine": "chromium",
+        "profile": "desktop",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "biomolecules",
+        "engine": "chromium",
+        "profile": "mobile",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "biomolecules",
+        "engine": "firefox",
+        "profile": "desktop",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "biomolecules",
+        "engine": "firefox",
+        "profile": "mobile",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      }
+    ],
+    "paths": 4500,
+    "sha256": "faf90c91a67d86608639210905060ae3b877bb54de4fece4fb4b423816102894",
+    "review_sha256": "5609cfe90e679e0425a2b46ba2ba74470ce83431032de686ab11a3f48e23879b"
+  },
+  "G": {
+    "distinct": 618,
+    "prior_screen": 42288
+  },
+  "source": [
+    {
+      "source_id": "PHUMA-UNAH-2026",
+      "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+      "pages": [
+        8,
+        30
+      ],
+      "finding": "Página física 8 (impresa 7): el temario incluye carbohidratos, lípidos, proteínas, enzimas y ácidos nucleicos. Página física 30 (impresa 29), ejemplo 1 de Química: una situación breve exige identificar una categoría entre cuatro. La explicación de un distractor enumera clases de biomoléculas. La forma se compara solo en el nivel de clasificación desde evidencia; ese ejemplo no evalúa las funciones de las biomoléculas, y no acredita PF por familia."
+    }
+  ],
+  "new_pass": 0,
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN"
+}
