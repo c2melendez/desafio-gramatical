@@ -1936,6 +1936,16 @@ def observe_ip_e1(root):
     return observe_reading_e1(root, "Idea principal", "ip_c09_e1", 27)
 
 
+def observe_bm_e1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["bm_c09_e1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "4f2d628217a0da1243b16c57fbbf78e0c5abc95af3551bb9904a8da54f4a78ca":
+            return "REVIEW"
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError):
+        return "REVIEW"
+    return observe_reading_e1(root, "Biomoléculas", "bm_c09_e1", 18)
+
+
 def observe_bm_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["bm_m1"]
@@ -1954,6 +1964,14 @@ def bm_successor(root, pins, blobs=False):
         changes["qa/certification/rdg/test-incremental-index.mjs"] = ("14b777921665f1a95227557c9b3abc58b9655756", "98180af277070b55862f542d43c5864887a914d7")
     if blobs == False:
         changes["qa/certification/rdg/test-incremental-index.mjs"] = ("81d7d803a70dfc50f2a459c0c3e627f727555d44e57d7694947b942e1bff0787", "3dbea14af299de2a08b3f468571785f2f78f6fdb6403a2720739407b7450f36e")
+    if not blobs:
+        changes["qa/certification/rdg/incremental-index.mjs"] = ("60de87ee36544ed67b0fa5d910d6420380d1c64cd65c28c4f991ed27b9bd8bd2", "040f0350704815550a667409dba7076e49f2c86b802cee8bb16d155953df2cf3")
+    if not blobs:
+        changes["qa/certification/rdg/vocabulary-r242.mjs"] = ("4c5d21c45587d9e363b59fd85c9ba554bf26552a30cc2a04e974da576c89bb7c", "118b2c80932f4ad60d83d755415de17e6f3f9fd8f8c0d2ede2da91b1d37f60dc")
+    if blobs:
+        changes["qa/certification/rdg/incremental-index.mjs"] = ("62bb5146a2de67f308aedee822b213d5f79b799b", "0b04f3ec75b9a1e3ec27bf40cb6c6eec938496a7")
+    if blobs:
+        changes["qa/certification/rdg/vocabulary-r242.mjs"] = ("185adda0a628c6ebf7a253c3847187073a53a009", "b96fc2e37d5ad82f76ef922f382e010e38c65f3c")
     if observe_bm_m1(root) != "MATCHED":
         return pins
     result = dict(pins)
@@ -2488,6 +2506,7 @@ def main():
     stem13_lines.append(stem13_summary(Path(".")))
     stem14_lines = format_stem14_observation(observe_play_stem14(Path(".")))
     stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
+    stem15_lines.append("H15-03 · Biomoléculas E1 · " + observe_bm_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · Biomoléculas M1 · " + observe_bm_m1(Path(".")) + " · sin dictamen.")
     stem15_lines.append("H15-03 · Corrección E1 · " + observe_co_e1(Path(".")) + " · solo trazabilidad.")
     stem15_lines.append("H15-03 · Corrección M1 · " + observe_co_m1(Path(".")) + " · sin dictamen.")

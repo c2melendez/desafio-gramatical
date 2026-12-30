@@ -21,6 +21,7 @@ const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 
 // Reuse the live inventory producer and the selector's exact item serialization.
 export async function liveInventory(scope,locations=null,models=null,historical=false,revision='current'){
+ if(!historical&&revision==='current'&&scope.area==='naturales'&&scope.topic==='Biología'&&scope.subtopic==='Biomoléculas')revision='CE01';
  const [{coverageRows},{pool}]=await Promise.all([import('../../../src/lib/coverage.ts'),import('../../../scripts/inventory-items.mjs')]);
  const current=new Map();
  if(revision==='VC-R242'&&scope.subtopic==='Vocabulario en contexto'){
@@ -185,6 +186,11 @@ export async function readNativeLedger(path,read=path=>readFileSync(path)){
   const {materializeLC}=await import('./lc-admission.mjs');
   return materializeLC(data);
  }
+ if(path==='qa/certification/rdg/evidence/NATURALES-01-Biomoleculas-450-pass.json'){
+  need(hash(bytes)==='c4d39095761770d3014d58b9eec935b14d35d96ecb8974ee7f8d8c61aac0ae95','BM decision drift');
+  const {materializeBM}=await import('./bm-admission.mjs');
+  return materializeBM(data);
+ }
  if(path==='qa/certification/rdg/evidence/NATURALES-01-Genetica-450-pass.json'){
   need(hash(bytes)==='8c1f6c3b224cee38b78c0bb9d9fafc24e8bc4dccabd73417216a96a60a6d6c10','GE decision drift');
   const {materializeGE}=await import('./ge-admission.mjs');
@@ -291,13 +297,13 @@ async function materializeCellR230(data,read){
 // The historical admission module is pinned by CE01 and accepts Render only.
 // This scoped adapter consumes the same native dossiers and materialized rows.
 export function admitVocabularyPages(index,dossiers,records,publication,context,rows=null,subtopic='Vocabulario en contexto'){
- const co=subtopic==='Corrección',cn=subtopic==='Conectores',ih=subtopic==='Independencia',ge=subtopic==='Genética',critical=subtopic==='Lectura crítica',inference=co||cn||ih||ge||critical||subtopic==='Inferencias';
+ const co=subtopic==='Corrección',cn=subtopic==='Conectores',ih=subtopic==='Independencia',bm=subtopic==='Biomoléculas',ge=bm||subtopic==='Genética',critical=subtopic==='Lectura crítica',inference=co||cn||ih||ge||critical||subtopic==='Inferencias';
  need(inference?rows?.size===450:subtopic==='Vocabulario en contexto','invalid reading profile');
  const matches=r=>{
   const item=rows.get(r.id);
   return item&&r.content_hash===item.content_sha256&&r.level===item.item.level&&r.mode===item.mode&&
    JSON.stringify(r.objective_ids)===JSON.stringify(item.objectives)&&r.PF==='NO_APLICA_JUEGOS'&&
-   r.evidence_refs.includes(co?'qa/certification/rdg/co-games.mjs':cn?'qa/certification/rdg/cn-games.mjs':ih?'qa/certification/rdg/ih-games.mjs':ge?'qa/certification/rdg/ge-review.mjs':critical?'qa/certification/rdg/lc-review.mjs':inference?'qa/certification/rdg/inference-450-certification.mjs':'qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
+   r.evidence_refs.includes(co?'qa/certification/rdg/co-games.mjs':cn?'qa/certification/rdg/cn-games.mjs':ih?'qa/certification/rdg/ih-games.mjs':bm?'qa/certification/rdg/bm-review.mjs':ge?'qa/certification/rdg/ge-review.mjs':critical?'qa/certification/rdg/lc-review.mjs':inference?'qa/certification/rdg/inference-450-certification.mjs':'qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
  };
   const p=publication;
   need(context.scope===((co||cn)?'ESPANOL-03':ih?'SOCIALES-01':ge?'NATURALES-01':'ESPANOL-01')&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.11'&&
@@ -450,7 +456,7 @@ export function currentCheckpoint(read=path=>readFileSync(path)){
  }
  return checkpoint;
 }
-export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>liveInventory(scope,null,null,!front.r99_selection_path&&!front.r205_selection_path,front.ce01_admission_path?'CE01':front.r229_selection_path?'R229':front.r222_selection_path?'R222':front.r205_selection_path?'R205':front.r141_selection_path?'R141':front.r130_selection_path?'current':front.r114_selection_path?'R114':'R103')){
+export async function loadFront(front,read=path=>readFileSync(path),inventory=scope=>scope.subtopic==='Biomoléculas'?liveInventory(scope):liveInventory(scope,null,null,!front.r99_selection_path&&!front.r205_selection_path,front.ce01_admission_path?'CE01':front.r229_selection_path?'R229':front.r222_selection_path?'R222':front.r205_selection_path?'R205':front.r141_selection_path?'R141':front.r130_selection_path?'current':front.r114_selection_path?'R114':'R103')){
  const load=path=>JSON.parse(read(path));
  need(front.rdg_status==='RDG_READY','route is not RDG_READY');
  const contract=load(front.contract_path);
