@@ -1654,3 +1654,16 @@ class PowersM1Test(unittest.TestCase):
         for path in ['.github/workflows/pages-docente.yml', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/plans/MATEMATICAS-01-Potencias.json', 'qa/certification/rdg/powers-games.mjs', 'qa/certification/rdg/route-scope-compatibility.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/math-m3.ts', 'src/lib/powers.ts', 'src/lib/rdg/powers-candidate.ts', 'src/lib/teacher-game-scopes.ts', 'src/test/rdg-powers.test.tsx', 'qa/certification/rdg/validate.mjs', 'qa/certification/rdg/architecture.json', 'src/lib/phuma-catalog.ts']:
             with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
                 self.assertEqual(subject.observe_pt_m1(root), "REVIEW", path)
+
+class PowersE1Test(unittest.TestCase):
+    def test_pt_e1(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_pt_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_pt_m1(root), "MATCHED")
+        original = subject.stem09_bytes
+        for path in ['qa/certification/rdg/continuity-v244.json', 'qa/certification/rdg/contracts/MATEMATICAS-01-Potencias-R1.json', 'qa/certification/rdg/evidence/MATEMATICAS-01-Potencias-450-pass.json', 'qa/certification/rdg/evidence/MATEMATICAS-01-Potencias-R1-pages.json', 'qa/certification/rdg/incremental-index.mjs', 'qa/certification/rdg/pt-admission.mjs', 'qa/certification/rdg/selections/MATEMATICAS-01-Potencias-450.json', 'qa/certification/rdg/vocabulary-r242.mjs', 'src/test/powers-c09.test.ts', 'qa/certification/rdg/validate.mjs', 'qa/certification/rdg/architecture.json', 'src/lib/phuma-catalog.ts']:
+            with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
+                self.assertEqual(subject.observe_pt_e1(root), "REVIEW", path)
