@@ -1545,3 +1545,17 @@ class SparseReceiptReadTest(unittest.TestCase):
                 (git / "index").write_bytes(b"materialized")
                 with self.assertRaises(ValueError):
                     read(root, "item")
+
+
+class Probabilitym1Test(unittest.TestCase):
+    def test_receipt_and_source_drift(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        read = subject.stem09_bytes
+        self.assertEqual(subject.observe_pb_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_av_e1(root), "MATCHED")
+        for path in ['.github/workflows/pages-docente.yml', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/plans/MATEMATICAS-04-Probabilidad.json', 'qa/certification/rdg/probability-games.mjs', 'qa/certification/rdg/route-scope-compatibility.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/math-m3.ts', 'src/lib/probability.ts', 'src/lib/rdg/probability-candidate.ts', 'src/lib/teacher-game-scopes.ts', 'src/test/rdg-probability.test.tsx', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
+            with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
+                self.assertEqual(subject.observe_pb_m1(root), "REVIEW")

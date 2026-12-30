@@ -31,7 +31,7 @@ const bmItems=JSON.parse(execFileSync('bun',['-e',`
  import {reviewBM} from './qa/certification/rdg/bm-review.mjs';
  process.stdout.write(JSON.stringify(reviewBM()));
 `],{encoding:'utf8',maxBuffer:8*1024*1024}));
-const priceRecords=[],averageRecords=[];
+const priceRecords=[],averageRecords=[],pbRecords=[];
 const records=[],gameRecords=[],cardRecords=[],pairRecords=[],successorRecords=[];
 const checkout=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const {pairs,ideaTriples}=JSON.parse(execFileSync('bun',['-e',`
@@ -300,6 +300,7 @@ const specs=[
 ];
 const genetics=specs.find(s=>s.scope==='genetics');
 assert.equal(genetics.transfer.length,8);
+specs.push({scope:'probability',title:'Probabilidad',prefix:'PB',guided:['3/8','7/12','3/10'],transfer:['2/5','3/5','2/7']});
 specs.push({"scope": "averages", "title": "Promedios", "prefix": "AV", "guided": ["4", "8", "10"], "transfer": ["5", "11", "12"]});
 specs.push({"scope": "biomolecules", "title": "Biomoléculas", "prefix": "BM", "guided": ["El glucógeno de A es un carbohidrato de reserva; los fosfolípidos de B son lípidos de membrana.", "La aceleración de una transformación apoya la función enzimática de R; el refuerzo apoya la función estructural de S.", "Se documenta una diferencia en la secuencia de un ácido nucleico. El efecto sobre un producto celular queda sin observar."], "transfer": ["B es una reserva lipídica y C tiene componentes lipídicos de membrana. La clase química de A queda abierta.", "Los datos respaldan una función enzimática para P y una función estructural para Q.", "Solo coincide el tramo de ADN comparado. Faltan datos sobre otras regiones y las hojas."]});
 specs.push({...genetics,scope:'geneticsNext',transfer:[...genetics.transfer,'17']});
@@ -360,7 +361,14 @@ try{
   for(const q of rows)assert.throws(()=>inspectAverage({...q,answerIndex:(q.answerIndex+1)%4}),assert.AssertionError);
   process.stdout.write(JSON.stringify(rows));
  `],{encoding:'utf8',maxBuffer:8*1024*1024})).map(model=>({id:model.id,candidate_hash:sha(JSON.stringify(model)),model}));
- const mathRows=prices.concat(averages);
+ const probability=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','--input-type=module','-e',`
+  import {probabilityGames,inspectProbability} from './qa/certification/rdg/probability-games.mjs';
+  import assert from 'node:assert/strict';
+  const rows=probabilityGames();
+  for(const q of rows)assert.throws(()=>inspectProbability({...q,answerIndex:(q.answerIndex+1)%4}),assert.AssertionError);
+  process.stdout.write(JSON.stringify(rows));
+ `],{encoding:'utf8',maxBuffer:8*1024*1024})).map(model=>({id:model.id,candidate_hash:sha(JSON.stringify(model)),model}));
+ const mathRows=prices.concat(averages,probability);
  const gameModels=JSON.stringify(cardModels);
  assert.equal(spawnSync('bun',['build',entry,'--target=browser','--outfile='+bundle],{stdio:'inherit'}).status,0);
  writeFileSync(bundle,'globalThis.ADM_PROPORTIONS_GAME_MODELS='+gameModels+';\n'+readFileSync(bundle,'utf8'));
@@ -783,7 +791,7 @@ try{
       assert.deepEqual(observed,group.map(r=>r.id));
       for(const {model,...row} of group){
        assert.equal(sha(JSON.stringify(model)),row.candidate_hash);
-       (start<prices.length?priceRecords:averageRecords).push({...row,profile,engine,paths:2,mode:model.mode,level:model.level,new_pass:0});
+       (start<prices.length?priceRecords:start<prices.length+averages.length?averageRecords:pbRecords).push({...row,profile,engine,paths:2,mode:model.mode,level:model.level,new_pass:0});
       }
      }
     }
@@ -794,6 +802,9 @@ try{
  assert.equal(records.length,specs.length*4);
  assert.equal(gameRecords.length,12);
  assert.equal(cardRecords.length,15*2);
+ assert.equal(pbRecords.length,900);
+ for(const r of probability)assert.deepEqual(pbRecords.filter(x=>x.id===r.id).map(x=>x.profile).sort(),['desktop','mobile']);
+ writeFileSync(join(out,'probabilidad-450.json'),JSON.stringify({checkout,records:pbRecords,new_pass:0}));
  assert.equal(averageRecords.length,900);
  for(const r of averages)assert.deepEqual(averageRecords.filter(x=>x.id===r.id).map(x=>x.profile).sort(),['desktop','mobile']);
  writeFileSync(join(out,'promedios-450.json'),JSON.stringify({checkout,records:averageRecords,new_pass:0}));

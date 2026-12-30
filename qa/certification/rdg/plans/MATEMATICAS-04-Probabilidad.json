@@ -1,0 +1,852 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MATEMATICAS-04",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "matematicas",
+    "topic": "Estadística y probabilidad",
+    "subtopic": "Probabilidad"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "matematicas",
+        "topic": "Estadística y probabilidad",
+        "subtopic": "Probabilidad"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            7,
+            48
+          ],
+          "finding": "La guía sitúa Estadística y probabilidad en el área matemática. Solo se compara la presentación de la selección única. No consta una exigencia específica de estos tres cálculos."
+        },
+        {
+          "source_id": "PAA-CB-PRACTICA",
+          "sha256": "5801f046a0caa7236fc80f4680c511fbb09203c547e979b4d710cc05cd349c86",
+          "pages": [
+            23,
+            32
+          ],
+          "finding": "Contraste complementario de eventos simples, complementos y recuento de pares. La extracción sin devolución es una extensión didáctica propia."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-03",
+          "finding": "Reutiliza decisión registrada para ejemplos resueltos y representaciones; no nueva investigación.",
+          "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "PB-01",
+          "statement": "Resolver una situación aleatoria mediante recuento. Casos favorables",
+          "operation": "Cuenta los objetos que cumplen la condición y divide entre todos los objetos igualmente probables.",
+          "depth": "Casos favorables",
+          "source_refs": [
+            "PAA-CB-PRACTICA"
+          ],
+          "classification": "PAA_COMPLEMENT"
+        },
+        {
+          "id": "PB-02",
+          "statement": "Resolver una situación aleatoria mediante recuento. El evento contrario",
+          "operation": "Para hallar la probabilidad de que un evento no ocurra, resta sus casos del total y conserva el mismo denominador.",
+          "depth": "El evento contrario",
+          "source_refs": [
+            "PAA-CB-PRACTICA"
+          ],
+          "classification": "PAA_COMPLEMENT"
+        },
+        {
+          "id": "PB-03",
+          "statement": "Resolver una situación aleatoria mediante recuento. Dos elecciones sin devolución",
+          "operation": "Para dos extracciones sin devolución, cuenta los pares ordenados. Tras apartar el primer objeto queda uno menos para el segundo lugar.",
+          "depth": "Dos elecciones sin devolución",
+          "source_refs": [
+            "PAA-CB-PRACTICA"
+          ],
+          "classification": "PAA_COMPLEMENT"
+        }
+      ],
+      "foundations": [
+        "Cuenta los objetos que cumplen la condición y divide entre todos los objetos igualmente probables.",
+        "Para hallar la probabilidad de que un evento no ocurra, resta sus casos del total y conserva el mismo denominador.",
+        "Para dos extracciones sin devolución, cuenta los pares ordenados. Tras apartar el primer objeto queda uno menos para el segundo lugar."
+      ],
+      "bridges": [
+        "De 7 sobres equiprobables, 2 contienen una foto. La probabilidad de obtener foto es 2/7.",
+        "En 9 casillas iguales hay 2 trampas. Al elegir al azar se evita la trampa en 7 de 9 casos.",
+        "Con 2 fichas A y 4 B, sacar A y luego B sin reposición al azar admite 8 pares entre 6 × 5 = 30. La probabilidad es 4/15."
+      ],
+      "common_errors": [
+        "Comparaste verdes con negros, excluyendo los verdes del total.",
+        "Contaste los negros como favorables.",
+        "Dos colores no implican dos grupos iguales.",
+        "Ese es el evento opuesto.",
+        "Dividiste por los sectores con estrella. El total es 12.",
+        "Una sola vuelta puede acabar en cualquiera de los 7 sectores favorables.",
+        "Contaste cinco opciones en la segunda extracción.",
+        "Incluiste el orden inverso.",
+        "Retiraste una gris aunque salió blanca."
+      ],
+      "activities": [
+        {
+          "id": "PB-A1",
+          "objective_ids": [
+            "PB-01"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Predecir una fracción y justificar el denominador tras comprobar.",
+          "representation": "Texto lineal con recuento de casos favorables y posibles. Casos favorables",
+          "prompt": "Una caja contiene 3 lápices verdes y 5 negros. Si todos tienen la misma oportunidad de salir, ¿qué probabilidad hay de sacar uno verde?",
+          "expected_reasoning": "Las 3 opciones verdes están entre 8 lápices. Por eso la probabilidad es 3/8.",
+          "feedback": "Comparaste verdes con negros, excluyendo los verdes del total. Contaste los negros como favorables. Dos colores no implican dos grupos iguales.",
+          "help": "Cuenta los dos colores para formar el denominador.",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        },
+        {
+          "id": "PB-A2",
+          "objective_ids": [
+            "PB-02"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Predecir una fracción y justificar el denominador tras comprobar.",
+          "representation": "Texto lineal con recuento de casos favorables y posibles. El evento contrario",
+          "prompt": "Una ruleta tiene 12 sectores iguales. Hay 5 con estrella. ¿Qué probabilidad hay de que no salga estrella?",
+          "expected_reasoning": "Hay 12 − 5 = 7 sectores sin estrella. Los 12 siguen siendo posibles. El resultado es 7/12.",
+          "feedback": "Ese es el evento opuesto. Dividiste por los sectores con estrella. El total es 12. Una sola vuelta puede acabar en cualquiera de los 7 sectores favorables.",
+          "help": "Identifica qué sectores quedan fuera de la estrella.",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        },
+        {
+          "id": "PB-A3",
+          "objective_ids": [
+            "PB-03"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Predecir una fracción y justificar el denominador tras comprobar.",
+          "representation": "Texto lineal con recuento de casos favorables y posibles. Dos elecciones sin devolución",
+          "prompt": "En una bolsa hay 3 bolas blancas y 2 grises. Se sacan dos al azar sin devolución. ¿Cuál es la probabilidad de obtener blanca y luego gris?",
+          "expected_reasoning": "Hay 5 × 4 = 20 pares y 3 × 2 = 6 favorables. Simplifica 6/20 a 3/10.",
+          "feedback": "Contaste cinco opciones en la segunda extracción. Incluiste el orden inverso. Retiraste una gris aunque salió blanca.",
+          "help": "Si la primera bola es blanca, ¿cuántas grises siguen dentro?",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        }
+      ],
+      "worked_examples": [
+        "De 7 sobres equiprobables, 2 contienen una foto. La probabilidad de obtener foto es 2/7.",
+        "En 9 casillas iguales hay 2 trampas. Al elegir al azar se evita la trampa en 7 de 9 casos.",
+        "Con 2 fichas A y 4 B, sacar A y luego B sin reposición al azar admite 8 pares entre 6 × 5 = 30. La probabilidad es 4/15."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "Entre 10 boletos equiprobables, 4 dan premio. ¿Qué probabilidad tiene un boleto de ganar?",
+          "solution": "2/5 de probabilidad.",
+          "oracle": "De los 10 boletos sirven 4. Al dividir ambos términos entre 2, resulta 2/5.",
+          "objective_ids": [
+            "PB-01"
+          ]
+        },
+        {
+          "prompt": "De 15 tarjetas, 6 tienen sello. Se elige una al azar. ¿Cuál es la probabilidad de elegir una sin sello?",
+          "solution": "3/5 de probabilidad.",
+          "oracle": "Quedan 9 tarjetas sin sello de 15 posibles. Simplifica 9/15 a 3/5.",
+          "objective_ids": [
+            "PB-02"
+          ]
+        },
+        {
+          "prompt": "Se sortean dos puestos entre 4 músicos y 3 pintores, sin repetir persona. ¿Qué probabilidad hay de elegir primero un pintor y luego un músico?",
+          "solution": "2/7 de probabilidad.",
+          "oracle": "Hay 7 × 6 pares posibles y 3 × 4 pares favorables. Así, 12/42 equivale a 2/7.",
+          "objective_ids": [
+            "PB-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "PB-01"
+          ],
+          "operation": "Juzgar afirmaciones desde el registro numérico. Cuenta los objetos que cumplen la condición y divide entre todos los objetos igualmente probables."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "PB-01"
+          ],
+          "operation": "Elegir una fracción y comprobar su denominador. Cuenta los objetos que cumplen la condición y divide entre todos los objetos igualmente probables."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "PB-01"
+          ],
+          "operation": "Contar casos favorables y después formar la razón. Cuenta los objetos que cumplen la condición y divide entre todos los objetos igualmente probables."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "PB-02"
+          ],
+          "operation": "Juzgar afirmaciones desde el registro numérico. Para hallar la probabilidad de que un evento no ocurra, resta sus casos del total y conserva el mismo denominador."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "PB-02"
+          ],
+          "operation": "Elegir una fracción y comprobar su denominador. Para hallar la probabilidad de que un evento no ocurra, resta sus casos del total y conserva el mismo denominador."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "PB-02"
+          ],
+          "operation": "Contar casos favorables y después formar la razón. Para hallar la probabilidad de que un evento no ocurra, resta sus casos del total y conserva el mismo denominador."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "PB-03"
+          ],
+          "operation": "Juzgar afirmaciones desde el registro numérico. Para dos extracciones sin devolución, cuenta los pares ordenados. Tras apartar el primer objeto queda uno menos para el segundo lugar."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "PB-03"
+          ],
+          "operation": "Elegir una fracción y comprobar su denominador. Para dos extracciones sin devolución, cuenta los pares ordenados. Tras apartar el primer objeto queda uno menos para el segundo lugar."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "PB-03"
+          ],
+          "operation": "Contar casos favorables y después formar la razón. Para dos extracciones sin devolución, cuenta los pares ordenados. Tras apartar el primer objeto queda uno menos para el segundo lugar."
+        }
+      ],
+      "acceptance": [
+        "Diseño candidato para revisión; comprobar en P1 teclado, móvil, feedback causal, apoyo voluntario, transferencia sin pistas y regreso con avance persistente.",
+        "La forma específica y la correspondencia por ID en Estudio y Simulacro siguen en REVIEW. C09 requiere comparar los bancos observables y las plazas exclusivas."
+      ],
+      "external_research": {
+        "status": "LIMITADA",
+        "searches": [
+          {
+            "query": "https://www.mathsisfun.com/data/probability.html",
+            "date": "2026-12-30",
+            "channel": "Lectura web parcial directa",
+            "results_reviewed": 1,
+            "finding": "Los resultados equiprobables permiten comparar el número de casos favorables con el total."
+          }
+        ],
+        "resources": [
+          {
+            "id": "pb-base",
+            "url": "https://www.mathsisfun.com/data/probability.html",
+            "title": "Probability",
+            "producer": "Math is Fun",
+            "lineage": "math-is-fun",
+            "kind": "APUNTES",
+            "scope": "DISCIPLINAR",
+            "access": "PARCIAL",
+            "locator": "Ejemplos de moneda y dado",
+            "finding": "Los resultados equiprobables permiten comparar el número de casos favorables con el total.",
+            "quality": "Referencia escolar de acceso público para contrastar el razonamiento.",
+            "limitations": "Consulta parcial. No establece cupos, nivel oficial ni aprobación de PHUMA.",
+            "decision": "REFUERZA"
+          }
+        ],
+        "coverage_note": "Fundamento elemental y práctica PAA. Comparabilidad exclusivamente formal con PHUMA.",
+        "stop_reason": "Se prioriza el recuento exhaustivo para comprobar los tres casos y se mantiene calibración limitada.",
+        "limitations": "No hay inferencia sobre frecuencia, equivalencia de niveles ni eficacia. La fuente secundaria se usa solo para corroborar fundamentos.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "pb-base"
+            ],
+            "operation": "Resolver una situación aleatoria mediante recuento. Casos favorables",
+            "reasoning_steps": "Cuenta los objetos que cumplen la condición y divide entre todos los objetos igualmente probables.",
+            "prerequisites": "Contar posibilidades, multiplicar enteros y simplificar fracciones.",
+            "representations": "Texto lineal con recuento de casos favorables y posibles. Casos favorables",
+            "reading_load": "Breve; mayor cuando hay dos observaciones y se debe acotar la conclusión.",
+            "distractors": "Comparaste verdes con negros, excluyendo los verdes del total. Contaste los negros como favorables. Dos colores no implican dos grupos iguales.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "De 7 sobres equiprobables, 2 contienen una foto. La probabilidad de obtener foto es 2/7.",
+            "decision": "Comparar solo el formato de cuatro alternativas. La operación es complementaria."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "pb-base"
+            ],
+            "operation": "Resolver una situación aleatoria mediante recuento. El evento contrario",
+            "reasoning_steps": "Para hallar la probabilidad de que un evento no ocurra, resta sus casos del total y conserva el mismo denominador.",
+            "prerequisites": "Contar posibilidades, multiplicar enteros y simplificar fracciones.",
+            "representations": "Texto lineal con recuento de casos favorables y posibles. El evento contrario",
+            "reading_load": "Breve; mayor cuando hay dos observaciones y se debe acotar la conclusión.",
+            "distractors": "Ese es el evento opuesto. Dividiste por los sectores con estrella. El total es 12. Una sola vuelta puede acabar en cualquiera de los 7 sectores favorables.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "En 9 casillas iguales hay 2 trampas. Al elegir al azar se evita la trampa en 7 de 9 casos.",
+            "decision": "Comparar solo el formato de cuatro alternativas. La operación es complementaria."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "pb-base"
+            ],
+            "operation": "Resolver una situación aleatoria mediante recuento. Dos elecciones sin devolución",
+            "reasoning_steps": "Para dos extracciones sin devolución, cuenta los pares ordenados. Tras apartar el primer objeto queda uno menos para el segundo lugar.",
+            "prerequisites": "Contar posibilidades, multiplicar enteros y simplificar fracciones.",
+            "representations": "Texto lineal con recuento de casos favorables y posibles. Dos elecciones sin devolución",
+            "reading_load": "Breve; mayor cuando hay dos observaciones y se debe acotar la conclusión.",
+            "distractors": "Contaste cinco opciones en la segunda extracción. Incluiste el orden inverso. Retiraste una gris aunque salió blanca.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Con 2 fichas A y 4 B, sacar A y luego B sin reposición al azar admite 8 pares entre 6 × 5 = 30. La probabilidad es 4/15.",
+            "decision": "Comparar solo el formato de cuatro alternativas. La operación es complementaria."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "PB-01"
+            ],
+            "resource_ids": [
+              "pb-base"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Cuenta los objetos que cumplen la condición y divide entre todos los objetos igualmente probables. Verificar por enumeración de resultados."
+          },
+          {
+            "objective_ids": [
+              "PB-02"
+            ],
+            "resource_ids": [
+              "pb-base"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Para hallar la probabilidad de que un evento no ocurra, resta sus casos del total y conserva el mismo denominador. Verificar por enumeración de resultados."
+          },
+          {
+            "objective_ids": [
+              "PB-03"
+            ],
+            "resource_ids": [
+              "pb-base"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Para dos extracciones sin devolución, cuenta los pares ordenados. Tras apartar el primer objeto queda uno menos para el segundo lugar. Verificar por enumeración de resultados."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-03",
+            "study_type": "Guía práctica WWC; página de recomendaciones consultada.",
+            "population": "K–12 y postsecundaria; tamaños individuales no verificados.",
+            "context": "Ciencias y otras áreas de alto contenido.",
+            "findings": "Evidencia moderada para ejemplos alternados y gráficos con explicaciones; mínima para preguntas previas; fuerte para recuperación y preguntas explicativas.",
+            "contradictions": "No se verificaron estudios individuales ni contradicciones; recomendaciones de fuerza distinta.",
+            "confidence": "Moderada para decisión general, no eficacia ADM.",
+            "topic": "Ejemplos y representaciones.",
+            "decision": "Reutilizar la evidencia consultada el 2026-12-03 para ejemplos, representaciones y retirada de ayudas; no inferir eficacia de Operaciones.",
+            "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "PB-01-familia",
+            "objective_ids": [
+              "PB-01"
+            ],
+            "observable": "Resolver una situación aleatoria mediante recuento. Casos favorables",
+            "depth": "Cuenta los objetos que cumplen la condición y divide entre todos los objetos igualmente probables.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "Cuenta los objetos que cumplen la condición y divide entre todos los objetos igualmente probables.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "Comparaste verdes con negros, excluyendo los verdes del total. Contaste los negros como favorables. Dos colores no implican dos grupos iguales.",
+            "worked_example": "De 7 sobres equiprobables, 2 contienen una foto. La probabilidad de obtener foto es 2/7.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "De los 10 boletos sirven 4. Al dividir ambos términos entre 2, resulta 2/5.",
+            "transfer": "PB-T1",
+            "review": "Cuenta los dos colores para formar el denominador.",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Contar los resultados posibles evita confundir grupos con objetos.",
+            "indicator": "Resolver el nuevo escenario sin ayudas y explicar el espacio muestral.",
+            "representation": "Texto lineal con recuento de casos favorables y posibles. Casos favorables",
+            "representation_limit": "La relación completa debe quedar en texto para que la decisión no dependa del tamaño de pantalla.",
+            "sequence_rationale": "Comparar evidencia, modelar la justificación, practicar y probar en otro contexto sin apoyos.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Contar posibilidades, multiplicar enteros y simplificar fracciones.",
+                "depth": "Reconocimiento",
+                "provenance": "PB-A1",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "Cuenta los objetos que cumplen la condición y divide entre todos los objetos igualmente probables.",
+                "depth": "Comprensión",
+                "provenance": "PB-A1"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "De 7 sobres equiprobables, 2 contienen una foto. La probabilidad de obtener foto es 2/7.",
+                "depth": "Contraste",
+                "provenance": "PB-A1"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Una caja contiene 3 lápices verdes y 5 negros. Si todos tienen la misma oportunidad de salir, ¿qué probabilidad hay de sacar uno verde?",
+                "depth": "Aplicación",
+                "provenance": "PB-A1"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "De los 10 boletos sirven 4. Al dividir ambos términos entre 2, resulta 2/5.",
+                "depth": "Transferencia",
+                "provenance": "PB-A1"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "PB-A1",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "PB-A1",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "PB-A1",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "PB-A1",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Distingue casos favorables y posibles antes de formar la fracción.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Tabla opcional de casos favorables y posibles, con ejemplo de recuento. Retirar ambos apoyos al transferir.",
+                "learning": "Distingue casos favorables y posibles antes de formar la fracción.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Distingue casos favorables y posibles antes de formar la fracción.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "matriz",
+            "selection_reason": "Reutiliza el organizador de Célula y Genética para distinguir observaciones con un equivalente textual y sin añadir pasos al caso autónomo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          },
+          {
+            "id": "PB-02-familia",
+            "objective_ids": [
+              "PB-02"
+            ],
+            "observable": "Resolver una situación aleatoria mediante recuento. El evento contrario",
+            "depth": "Para hallar la probabilidad de que un evento no ocurra, resta sus casos del total y conserva el mismo denominador.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "Para hallar la probabilidad de que un evento no ocurra, resta sus casos del total y conserva el mismo denominador.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "Ese es el evento opuesto. Dividiste por los sectores con estrella. El total es 12. Una sola vuelta puede acabar en cualquiera de los 7 sectores favorables.",
+            "worked_example": "En 9 casillas iguales hay 2 trampas. Al elegir al azar se evita la trampa en 7 de 9 casos.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "Quedan 9 tarjetas sin sello de 15 posibles. Simplifica 9/15 a 3/5.",
+            "transfer": "PB-T2",
+            "review": "Identifica qué sectores quedan fuera de la estrella.",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Contar los resultados posibles evita confundir grupos con objetos.",
+            "indicator": "Resolver el nuevo escenario sin ayudas y explicar el espacio muestral.",
+            "representation": "Texto lineal con recuento de casos favorables y posibles. El evento contrario",
+            "representation_limit": "La relación completa debe quedar en texto para que la decisión no dependa del tamaño de pantalla.",
+            "sequence_rationale": "Comparar evidencia, modelar la justificación, practicar y probar en otro contexto sin apoyos.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Contar posibilidades, multiplicar enteros y simplificar fracciones.",
+                "depth": "Reconocimiento",
+                "provenance": "PB-A2",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "Para hallar la probabilidad de que un evento no ocurra, resta sus casos del total y conserva el mismo denominador.",
+                "depth": "Comprensión",
+                "provenance": "PB-A2"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "En 9 casillas iguales hay 2 trampas. Al elegir al azar se evita la trampa en 7 de 9 casos.",
+                "depth": "Contraste",
+                "provenance": "PB-A2"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Una ruleta tiene 12 sectores iguales. Hay 5 con estrella. ¿Qué probabilidad hay de que no salga estrella?",
+                "depth": "Aplicación",
+                "provenance": "PB-A2"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "Quedan 9 tarjetas sin sello de 15 posibles. Simplifica 9/15 a 3/5.",
+                "depth": "Transferencia",
+                "provenance": "PB-A2"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "PB-A2",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "PB-A2",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "PB-A2",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "PB-A2",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Distingue casos favorables y posibles antes de formar la fracción.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Tabla opcional de casos favorables y posibles, con ejemplo de recuento. Retirar ambos apoyos al transferir.",
+                "learning": "Distingue casos favorables y posibles antes de formar la fracción.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Distingue casos favorables y posibles antes de formar la fracción.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "matriz",
+            "selection_reason": "Reutiliza el organizador de Célula y Genética para distinguir observaciones con un equivalente textual y sin añadir pasos al caso autónomo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          },
+          {
+            "id": "PB-03-familia",
+            "objective_ids": [
+              "PB-03"
+            ],
+            "observable": "Resolver una situación aleatoria mediante recuento. Dos elecciones sin devolución",
+            "depth": "Para dos extracciones sin devolución, cuenta los pares ordenados. Tras apartar el primer objeto queda uno menos para el segundo lugar.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "Para dos extracciones sin devolución, cuenta los pares ordenados. Tras apartar el primer objeto queda uno menos para el segundo lugar.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "Contaste cinco opciones en la segunda extracción. Incluiste el orden inverso. Retiraste una gris aunque salió blanca.",
+            "worked_example": "Con 2 fichas A y 4 B, sacar A y luego B sin reposición al azar admite 8 pares entre 6 × 5 = 30. La probabilidad es 4/15.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "Hay 7 × 6 pares posibles y 3 × 4 pares favorables. Así, 12/42 equivale a 2/7.",
+            "transfer": "PB-T3",
+            "review": "Si la primera bola es blanca, ¿cuántas grises siguen dentro?",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Contar los resultados posibles evita confundir grupos con objetos.",
+            "indicator": "Resolver el nuevo escenario sin ayudas y explicar el espacio muestral.",
+            "representation": "Texto lineal con recuento de casos favorables y posibles. Dos elecciones sin devolución",
+            "representation_limit": "La relación completa debe quedar en texto para que la decisión no dependa del tamaño de pantalla.",
+            "sequence_rationale": "Comparar evidencia, modelar la justificación, practicar y probar en otro contexto sin apoyos.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Contar posibilidades, multiplicar enteros y simplificar fracciones.",
+                "depth": "Reconocimiento",
+                "provenance": "PB-A3",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "Para dos extracciones sin devolución, cuenta los pares ordenados. Tras apartar el primer objeto queda uno menos para el segundo lugar.",
+                "depth": "Comprensión",
+                "provenance": "PB-A3"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Con 2 fichas A y 4 B, sacar A y luego B sin reposición al azar admite 8 pares entre 6 × 5 = 30. La probabilidad es 4/15.",
+                "depth": "Contraste",
+                "provenance": "PB-A3"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "En una bolsa hay 3 bolas blancas y 2 grises. Se sacan dos al azar sin devolución. ¿Cuál es la probabilidad de obtener blanca y luego gris?",
+                "depth": "Aplicación",
+                "provenance": "PB-A3"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "Hay 7 × 6 pares posibles y 3 × 4 pares favorables. Así, 12/42 equivale a 2/7.",
+                "depth": "Transferencia",
+                "provenance": "PB-A3"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "PB-A3",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "PB-A3",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "PB-A3",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "PB-A3",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Distingue casos favorables y posibles antes de formar la fracción.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Tabla opcional de casos favorables y posibles, con ejemplo de recuento. Retirar ambos apoyos al transferir.",
+                "learning": "Distingue casos favorables y posibles antes de formar la fracción.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Distingue casos favorables y posibles antes de formar la fracción.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "matriz",
+            "selection_reason": "Reutiliza el organizador de Célula y Genética para distinguir observaciones con un equivalente textual y sin añadir pasos al caso autónomo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -60,6 +60,16 @@ export const teacherReviewCandidates = [
   },
   ...arithmeticReviewEntries.map(({ load, ...entry }) => ({ ...entry, Preview: reviewPreview(entry.id, load, 2) })),
   {
+    id: "probabilidad",
+    area: "matematicas",
+    topic: "Estadística y probabilidad",
+    title: "Probabilidad",
+    Preview: reviewPreview(
+      "probabilidad",
+      () => import("@/lib/rdg/probability-candidate").then((m) => m.PROBABILITY_REVIEW),
+    ),
+  },
+  {
     id: "promedios",
     area: "matematicas",
     topic: "Estadística y probabilidad",
