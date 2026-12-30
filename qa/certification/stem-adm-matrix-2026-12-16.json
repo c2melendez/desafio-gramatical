@@ -16746,7 +16746,8 @@
       "src/test/rdg-powers.test.tsx": "e9f992f5ada054f20a94dd681848c6f084468b0f8d8e8ca622c98ea5c5307108",
       "qa/certification/rdg/validate.mjs": "6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330",
       "qa/certification/rdg/architecture.json": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
-      "src/lib/phuma-catalog.ts": "35e32f3f0335297365432965a1e84ace22395c76dd54376d3ae6bd506e49a777"
+      "src/lib/phuma-catalog.ts": "35e32f3f0335297365432965a1e84ace22395c76dd54376d3ae6bd506e49a777",
+      "src/test/rdg-operations.test.tsx": "147b9354643a2cc8bf45c5cec703a77c2280a0f98c1290cf7c4279ee905aba00"
     },
     "dependencies": {
       ".github/workflows/pages-docente.yml": [
@@ -16877,7 +16878,7 @@
         "STEM-15": "PARCIAL"
       }
     },
-    "finding": "30 dic 2026 · ADM/STEM v2.2 · c2melendez/desafio-gramatical main 13583046c6c71fd3aa027737a8d6220955dc4003 · adm/pt-m1-13583046 · 7.11 REVIEW_FULL_NATIVE_SCOPE · Potencias. H11-10/H14-03/H15-03. 450 ID, 233 enunciados iniciales. Variación y oráculo por modalidad. Cola previa 8100 reutilizables (52829867458/18274046611). Sin admisión en M1. Verificar CI, marcador, H web y adjudicar por ID. SAC MEASURE_AND_CONTINUE. Sin tasa activa comparable. Corte 52821505860 anterior al consumidor. Proyección programada pendiente. Sin aval docente ni prueba física.",
+    "finding": "30 dic 2026 · ADM/STEM v2.2 · c2melendez/desafio-gramatical main 13583046c6c71fd3aa027737a8d6220955dc4003 · adm/pt-m1-13583046 · 7.11 REVIEW_FULL_NATIVE_SCOPE · Potencias. H11-10/H14-03/H15-03. 450 ID, 233 enunciados iniciales. Variación y oráculo por modalidad. Cola previa 8100 reutilizables (52829867458/18274046611). Sin admisión en M1. Verificar CI, marcador, H web y adjudicar por ID. SAC MEASURE_AND_CONTINUE. Sin tasa activa comparable. Corte 52821505860 anterior al consumidor. Proyección programada pendiente. Sin aval docente ni prueba física. PT-H-01 · 30 dic 2026 · PR 653, M0 52836707452. Diagnóstico 52838350605 de ec7d6882. El negativo de Operaciones usaba Potencias ya habilitado. Comprobar la nueva ruta y conservar negativo sobre MCD y MCM. M4 18277337353, 1800 recorridos y cuatro perfiles de Repaso. Revalidar CI sin trasladar resultados a main.",
     "projection": "PENDING"
   },
   "stem_revalidation_pt_m1_13583046": {
