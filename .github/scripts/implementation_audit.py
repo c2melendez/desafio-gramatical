@@ -1951,6 +1951,12 @@ def observe_bm_m1(root):
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["bm_m1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != 'a7fad0cd72348a1fc7a0c5812b4f3ad8bde4192ed610ebca0b071f607412f4cb':
             return "REVIEW"
+        repair = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["stem_revalidation_bm_cas_324d1fbd"]
+        if hashlib.sha256(json.dumps(repair, sort_keys=True).encode()).hexdigest() != "9e345b3c47781a75969492b59c0c0ece675ec70e4db1c0fcb9fab62d6425e6af":
+            return "REVIEW"
+        if ref["sources"].get(repair["source"]) != repair["old_sha256"]:
+            return "REVIEW"
+        ref["sources"][repair["source"]] = repair["new_sha256"]
         if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
             return "REVIEW"
         return "MATCHED"
@@ -1982,6 +1988,9 @@ def bm_successor(root, pins, blobs=False):
     for name, (old, new) in changes.items():
         if result.get(name) == old:
             result[name] = new
+    test = "qa/certification/rdg/test-incremental-index.mjs"
+    if result.get(test) == ("98180af277070b55862f542d43c5864887a914d7" if blobs else "3dbea14af299de2a08b3f468571785f2f78f6fdb6403a2720739407b7450f36e"):
+        result[test] = "05b5c5192dc866358ed9f0cd887edcdd98779279" if blobs else "b2ba681b908a6d58d166ce24467f6239e48d36f443a5fa86696d438c4ba1fc77"
     return result
 
 

@@ -11737,5 +11737,49 @@
         "cohort": "37fdb78cb0cbd92f36ee90746e50ae4350558de1ee8155f32361d5668c30e75e"
       }
     }
+  },
+  "stem_revalidation_bm_cas_324d1fbd": {
+    "observation": "29 dic 2026 · ADM Play · c2melendez/desafio-gramatical · adm/bm-m2-7ec15af0 · 324d1fbdd1a4e51b684e3d7beeb4894f3e472806 · ADM y STEM v2.2 · H15-03 / VIGENCIA-STEM-001. Biomoléculas M2, 7.11 DIAGNOSE → RUN. Job 163051306664 de 52685979596. El lector posterior al CAS falló con ENOBUFS al superar 1 MiB. El checkpoint de 1.126.618 bytes se leyó íntegro con el mismo límite de 32 MiB que usa el escritor. Se verificaron bytes, lectura pequeña y rechazo de objeto ausente. Revalidar el control de escritor canónico STEM-06 y la cola completa en CI. El remedio no cambia las decisiones ni el examen. PAA #444 integrado en f9ba8b97. Sin tasa SAC comparable. Proyección con contract QA 52687228175, artefacto 18214592184, previa a esta integración.",
+    "source": "qa/certification/rdg/test-incremental-index.mjs",
+    "old_sha256": "3dbea14af299de2a08b3f468571785f2f78f6fdb6403a2720739407b7450f36e",
+    "new_sha256": "b2ba681b908a6d58d166ce24467f6239e48d36f443a5fa86696d438c4ba1fc77",
+    "old_blob": "98180af277070b55862f542d43c5864887a914d7",
+    "new_blob": "05b5c5192dc866358ed9f0cd887edcdd98779279",
+    "job": 163051306664,
+    "run": 52685979596,
+    "checkout": "324d1fbdd1a4e51b684e3d7beeb4894f3e472806",
+    "mechanisms": {
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "Biomoléculas 450"
+      },
+      "STEM-06": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "Biomoléculas 450"
+      },
+      "STEM-08": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "Biomoléculas 450"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "Biomoléculas 450"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "Biomoléculas 450"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "bm_c09_e1",
+        "cohort": "Biomoléculas 450"
+      }
+    },
+    "new_pass": 0
   }
 }
